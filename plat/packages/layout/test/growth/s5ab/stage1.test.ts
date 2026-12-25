@@ -54,9 +54,11 @@ describe('S5a, k = 1', () => {
   // hand in each arena; stage 1 given the water traces over it with its water gates as commitS3Slice does, level digest
   // for level digest, and returns the same warnings.
   it('with a river band given: the same arena, the same water gates and strips, the same warnings', { timeout: 120_000 }, () => {
-    const band = [P(30_000, -200_000), P(34_000, -200_000), P(34_000, 200_000), P(30_000, 200_000)];
+    // It runs out of the frame, and no limit stops the town's walls at it (Q339): they cross it.
+    const band = [P(30_000, -252_000), P(34_000, -252_000), P(34_000, 252_000), P(30_000, 252_000)];
     for (const seed of [1, 2]) {
-      const site = flatFixture(seed, { water: { faces: [band], decks: [{ id: 'bridge:1', a: P(30_000, 0), b: P(34_000, 0) }] } });
+      const drawn = flatFixture(seed, { water: { faces: [band], decks: [{ id: 'bridge:1', a: P(30_000, 0), b: P(34_000, 0) }] } });
+      const site = { ...drawn, land: { ...drawn.land, riverLimitM: 1_000 } };
       const slice = s3Slice(site);
       const a = kernelFor(site);
       expect(commitOuterRing(site, a.k).ok).toBe(true);

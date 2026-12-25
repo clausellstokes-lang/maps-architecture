@@ -1,10 +1,15 @@
 // M0-c-01's test support: the flat fixture's slice per seed (cached: one slice costs about half a second), small sites
 // for the property tests, towns derived through S1 and S3, and the readers the tests share.
 import { createHash } from 'node:crypto';
-import { createRng, ok, STAGES, stageText, type ConcernId, type LatticePoint, type SearchGraph, type Seed } from '@plat/kernel';
+import { createRng, err, ok, STAGES, stageText, type ConcernId, type KernelResult, type LatticePoint, type SearchGraph, type Seed } from '@plat/kernel';
+import type { Terrain, WaterSet } from '@plat/model';
 import { parseTable, TABLE_IDS, tableView, type TableView } from '@plat/tables';
 import { s6Table } from '../../src/districts/table.js';
 import { baseArena, buildLattice, createRegistry, edgeBetween, flatFixture, registerBase, RIVER_BLUEPRINT, run, s3Slice, type BaseBlueprint, type Field, type FlatFixtureOptions, type Lattice, type S3Slice, type Site } from '../../src/index.js';
+import type { S4Output } from '../../src/backbone/stage.js';
+import { commitS3Slice, type S3Commit } from '../../src/enceinte/commit.js';
+import { baseSite, waterPlanOf, type BaseRunBlueprint } from '../../src/pipeline/base.js';
+import type { PipelineContext } from '../../src/pipeline/registry.js';
 import type { XY } from '../../src/siting/geom.js';
 
 const SLICES = new Map<number, S3Slice>();
@@ -22,13 +27,16 @@ export function sliceOf(seed: number): S3Slice {
 /** The seeds the fixture-level tests run on. */
 export const SEEDS: readonly number[] = [1, 7, 20251005];
 
-/** A small flat site: a 4 km² frame (2 km square) with a 30 ha walled area, quick to build. */
+/** The site with a limit no river of a test is as wide as: what the walls crossed before the rivers could stop them (Q339) they cross. */
+export const unbounded = (site: Site): Site => ({ ...site, land: { ...site.land, riverLimitM: 1_000 } });
+
+/** A small flat site: a 4 km² frame (2 km square) with a 30 ha walled area, quick to build; made water does not stop its walls. */
 export function smallSite(seed: number, opts: FlatFixtureOptions = {}): Site {
-  return flatFixture(seed, { frameAreaHa: 400, walledHa: 30, ...opts });
+  return unbounded(flatFixture(seed, { frameAreaHa: 400, walledHa: 30, ...opts }));
 }
 
 /** The tables view every fixture reads, with the cells given (`table/row/cell`) at other values. */
-export function tablesWith(cells: Readonly<Record<string, number>>, base: TableView = tableView(TABLE_IDS, [s6Table()])): TableView {
+export function tablesWith(cells: Readonly<Record<string, number | readonly number[]>>, base: TableView = tableView(TABLE_IDS, [s6Table()])): TableView {
   const changed = new Map<string, ReturnType<typeof parseTable>>();
   for (const id of new Set(Object.keys(cells).map((k) => k.split('/')[0]))) {
     const t = base.table(id as never);
@@ -149,11 +157,12 @@ export function vertexIndex(ring: readonly LatticePoint[], p: LatticePoint): num
   return ring.findIndex((q) => q.x === p.x && q.y === p.y);
 }
 
-/** Everything the slice hands on that is not the lattice, as one digest. */
+/** Everything the slice hands on that is not the lattice, as one digest; what it reports of its rivers (Q339) left out. */
 export function digestOf(s: S3Slice): string {
+  const { river: _river, ...report } = s.report;
   const l = s.levelSet;
   const set = { t: l.t, selected: [...l.selected].join(''), filled: l.filled, landCm2: l.landCm2, contour: l.contour, contourEdges: l.contourEdges, rings: l.rings, outline: l.outline, smoothPasses: l.smoothPasses };
-  return createHash('sha256').update(JSON.stringify([s.n, s.picks, s.routes, s.solvedRoutes.map((r) => r.nodes), [...s.field.T], s.threshold, set, s.gates, s.gateSites, s.destinations, s.report])).digest('hex').slice(0, 16);
+  return createHash('sha256').update(JSON.stringify([s.n, s.picks, s.routes, s.solvedRoutes.map((r) => r.nodes), [...s.field.T], s.threshold, set, s.gates, s.gateSites, s.destinations, report])).digest('hex').slice(0, 16);
 }
 
 /** The sharpest outward turn (degrees) of a counter-clockwise ring where `where` says, read every 5 m with arms of 25 m along the ring. */
@@ -182,14 +191,45 @@ export function sharpest(ring: readonly XY[], where: (p: XY) => boolean = () => 
 /** The river's site on rolling ground, 60 m of relief (the site spike's relief-60 fixture). */
 export const RELIEF_60: BaseBlueprint = { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null }, terrain: 'base' };
 
+/** How a town of `derived` is to differ from the run's own: its tables, its site as S3 has it, and whether S4 runs too. */
+export interface TownOptions {
+  tables?: TableView;
+  site?: (site: Site) => Site;
+  s4?: boolean;
+}
+
+/** The river's width band at one width (m), the other tables as shipped. */
+export const riverOf = (widthM: number): TableView => tablesWith({ 'terrain/river/widthBandM.river': [widthM, widthM] });
+
 /** The blueprint at `seed` through S1 and S3 (every later stage writes nothing): S3's bugs and the slice it was laid from. */
-export function derived(bp: BaseBlueprint, seed: number): { bugs: string[]; slice: S3Slice | undefined } {
+export function derived(bp: BaseBlueprint, seed: number, opts: TownOptions = {}): { bugs: string[]; slice: S3Slice | undefined; commit: S3Commit | undefined; s4: S4Output | undefined } {
   const registry = createRegistry();
   registerBase(registry);
   const product = registry.products.get('base');
   if (product === undefined) throw new Error('support: the registry holds no base product');
-  const stages = product.stages.map((s) => (['S1', 'S3'].includes(stageText(s.id)) ? s : Object.freeze({ ...s, run: () => ok({}) })));
+  const { tables, site: change, s4 = false } = opts;
+  const last = s4 ? ['S1', 'S3', 'S4'] : ['S1', 'S3'];
+  const sited = (input: { bp: BaseRunBlueprint; terrain: Terrain; water: WaterSet }, ctx: PipelineContext): KernelResult<Record<string, unknown>> => {
+    const plan = waterPlanOf(ctx.kernel, input.water);
+    if (!plan.ok) return err(plan.code, plan.detail);
+    const site = (change as (s: Site) => Site)(baseSite(input.bp, input.terrain, plan.value, ctx));
+    const c = commitS3Slice(s3Slice(site), ctx.kernel, { outerRing: 'present', water: input.water });
+    if (!c.ok) return err(c.code, c.detail);
+    const { slice, plaza, enceinte, gates } = c.value;
+    return ok({ s3: { site }, 's3.slice': slice, 's3.commit': c.value, reservations: [plaza], enceintes: [enceinte], gates: [...gates] });
+  };
+  const stages = product.stages.map((s) => {
+    const id = stageText(s.id);
+    if (!last.includes(id)) return Object.freeze({ ...s, run: () => ok({}) });
+    return id === 'S3' && change !== undefined ? Object.freeze({ ...s, run: sited as typeof s.run }) : s;
+  });
   product.stages.splice(0, product.stages.length, ...stages);
-  const out = run(registry, { ...bp, seed: seed as Seed }, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
-  return { bugs: out.report.bugs.map((b) => `${b.stage} ${b.cls}`), slice: out.model.data.get('s3.slice') as S3Slice | undefined };
+  const out = run(registry, { ...bp, seed: seed as Seed }, { kind: 'all' }, { arenas: () => [baseArena(bp, tables)], ...(tables === undefined ? {} : { tables }) });
+  const { data } = out.model;
+  return {
+    bugs: out.report.bugs.map((b) => `${b.stage} ${b.cls}`),
+    slice: data.get('s3.slice') as S3Slice | undefined,
+    commit: data.get('s3.commit') as S3Commit | undefined,
+    s4: data.get('s4') as S4Output | undefined,
+  };
 }

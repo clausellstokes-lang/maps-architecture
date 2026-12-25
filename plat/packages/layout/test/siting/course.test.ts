@@ -247,7 +247,8 @@ describe('a street on a made slope (C-0603)', () => {
     for (const [grade, x0, decks, seed] of [[0.4, 15_000, [-10_000, 10_000], 8]] as const) {
       const band = [P(x0, -100_000), P(x0 + 2_000, -100_000), P(x0 + 2_000, 100_000), P(x0, 100_000)];
       const water = { faces: [band], decks: decks.map((y, i) => ({ id: `bridge:${String(i)}`, a: P(x0, y), b: P(x0 + 2_000, y) })) };
-      const s = s3Slice(onGround(smallSite(seed, { tables: EVEN, water }), (x, y) => 500_000 - grade * Math.hypot(Math.min(x, x0), y)), { requestedN: 5 });
+      // One wall, for the first of two would hold no real piece of land beyond the river and stop at it (Q339).
+      const s = s3Slice(onGround(smallSite(seed, { tables: EVEN, water, rings: { walls: 1 } }), (x, y) => 500_000 - grade * Math.hypot(Math.min(x, x0), y)), { requestedN: 5 });
       expect(s.routes.some((r, i) => r.nodes.join() !== s.solvedRoutes[i].nodes.join())).toBe(true);
       lawful(s);
     }

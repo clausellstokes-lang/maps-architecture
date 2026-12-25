@@ -21,10 +21,11 @@ import type { Site, WaterPlan } from '../siting/types.js';
 export const CITY_MATCHED_WALLED_HA = 220;
 
 /**
- * A town's walls: one, or two with the factor by which the walled land grew from the first to the second; and the share of
- * the whole town that stands outside the last of them (absent: the rung's `ribbonShare`).
+ * A town's walls: one, or two with the factor by which the walled land grew from the first to the second; the share of the
+ * whole town that stands outside the last of them (absent: the rung's `ribbonShare`); and, each absent for the town's own draw,
+ * the width (m) from which a river stops the walls, and whether town is to stand between two walls that end at such a river.
  */
-export type Rings = ({ readonly walls: 1 } | { readonly walls: 2; readonly growth: number }) & { readonly outside?: number };
+export type Rings = ({ readonly walls: 1 } | { readonly walls: 2; readonly growth: number }) & { readonly outside?: number; readonly riverLimitM?: number; readonly between?: boolean };
 
 /** The flat fixture's options: a smaller frame (§4.13 EP-20's capped case), another walled area, an empty water plan. */
 export interface FlatFixtureOptions {
@@ -50,20 +51,28 @@ function hectares(v: number): number {
   return Math.round(v * 1_000_000) / 1_000_000;
 }
 
+/** The share of the towns with two walls at a bounding river that have town between the two there: our choice, no finding (J897). */
+const BETWEEN_SHARE = 1 / 3;
+
 /**
- * A town's walls drawn (Q293): three uniforms of the concern `stages.rings` under S2 and the town's key, always all and
+ * A town's walls drawn (Q293, Q339): five uniforms of the concern `stages.rings` under S2 and the town's key, always all and
  * in this order — the first below the row's `oneWallShare` is one wall, the second the growth, even over `wallGrowth`, the
- * third the share outside the last wall, even over `outsideShare`. The draw reads the key alone, so a town keeps its walls
- * whatever its size and its frame.
+ * third the share outside the last wall, even over `outsideShare`, the fourth, u, the width from which a river stops the walls,
+ * lo + (hi − lo) · u² over `riverLimitM` (walls.json's `gateLaw` pair; without it no limit is given), so that most towns stop
+ * at a middling river, the fifth whether town stands between two walls at such a river. The draw reads the key alone, so a town
+ * keeps its walls whatever its size and its frame.
  */
-export function drawRings(townKey: Hash128, rows: StageRowRef): Rings {
+export function drawRings(townKey: Hash128, rows: StageRowRef, riverLimitM?: readonly [number, number]): Rings {
   const { oneWallShare, wallGrowth, outsideShare } = rows;
   if (oneWallShare === undefined || wallGrowth === undefined || outsideShare === undefined) throw new RangeError('drawRings: the rung\'s row draws no walls (CITY\'s alone does)');
   const s = createRng().stream(townKey, STAGES.S2, CONCERNS['stages.rings'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
   const one = s.float01() < oneWallShare;
   const growth = wallGrowth[0] + (wallGrowth[1] - wallGrowth[0]) * s.float01();
   const outside = outsideShare[0] + (outsideShare[1] - outsideShare[0]) * s.float01();
-  return one ? { walls: 1, outside } : { walls: 2, growth, outside };
+  const u = s.float01();
+  const between = s.float01() < BETWEEN_SHARE;
+  const river = { ...(riverLimitM === undefined ? {} : { riverLimitM: riverLimitM[0] + (riverLimitM[1] - riverLimitM[0]) * u * u }), between };
+  return one ? { walls: 1, outside, ...river } : { walls: 2, growth, outside, ...river };
 }
 
 /** a ÷ b for a share b in (0, 1), through the kernel's checked division (both sides × 10⁶). */
@@ -112,7 +121,10 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
   const totalHa = whole.value;
   const townKey = entityKey(seedKey(seed), [0, 0], GROUND_KEY);
   const rings = opts.rings ?? 'drawn';
-  const land = ringStages(rings === 'drawn' ? drawRings(townKey, rows) : rings, walledHa, totalHa, rows);
+  // The town's own draw stands for whatever the given walls do not name of the rivers.
+  const own = drawRings(townKey, rows, tables.table('walls').pair('gateLaw', 'riverLimitM')) as Rings & { readonly riverLimitM: number; readonly between: boolean };
+  const given = rings === 'drawn' ? own : rings;
+  const land = { ...ringStages(given, walledHa, totalHa, rows), riverLimitM: given.riverLimitM ?? own.riverLimitM, between: given.between ?? own.between };
 
   const w = frame.value.widthCm;
   const h = frame.value.heightCm;

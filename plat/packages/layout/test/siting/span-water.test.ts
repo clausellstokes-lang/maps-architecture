@@ -7,7 +7,8 @@ import type { Field, Lattice } from '../../src/siting/types.js';
 import { EVEN, P, sliceOf, smallSite } from './support.js';
 
 const REACH = 15_000;
-const TOWN = { frameAreaHa: 900, walledHa: 100 };
+// One wall about all of it: a first wall of two would hold no real piece of land beyond some of these rivers and stop at them (Q339).
+const TOWN = { frameAreaHa: 900, walledHa: 100, rings: { walls: 1 } } as const;
 
 const town = (water: Site['water'], seed = 3): S3Slice => s3Slice(smallSite(seed, { ...TOWN, water, tables: EVEN }), { requestedN: 3 });
 
@@ -57,7 +58,7 @@ const wetIn = (L: Lattice, selected: Uint8Array): number => selected.reduce((n, 
 describe('an unwalled stage takes the water between its own banks and no other (C-0602)', () => {
   for (const [width, x0, seed] of [
     [6_000, 5_000, 3],
-    [10_000, 10_000, 3],
+    [10_000, 22_000, 4],
     [20_000, 14_000, 4],
   ] as const) {
     it(`a river ${String(width / 100)} m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside`, () => {

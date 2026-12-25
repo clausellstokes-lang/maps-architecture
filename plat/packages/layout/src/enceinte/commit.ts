@@ -13,6 +13,7 @@
 import { createRng, err, kernelOp, STAGES, type Committed, type ConcernId, type Kernel, type KernelResult, type KernelTx, type LatticePoint, type Overlay, type PlatKey, type StageId } from '@plat/kernel';
 import type { ChainRef, Enceinte, Gate, Handle, Reservation, StreamOpts, WaterSet } from '@plat/model';
 import { arenaReach } from '@plat/site';
+import { lastWalled, quayCm } from '../siting/bank.js';
 import { quot } from '../siting/geom.js';
 import { PLAZA_AREA_BAND_HA } from '../siting/plaza.js';
 import { withGatesAt } from '../siting/slice.js';
@@ -238,11 +239,15 @@ function roadOf(slice: S3Slice, route: S3Slice['routes'][number]): LatticePoint[
 /**
  * What stage 1's course is laid from (C-0650): the slice's rounded outline, its gates and their routes (a gate may move along its
  * route's own nodes only, `withGatesAt`), the water and the arena's vertices, the plaza, the ground; the map's border with the outer strip's width as its clearance; walls.json's
- * numbers.
+ * numbers. The rivers that bound stage 1 (`S3Slice.bank`) with the outer strip's width too, the wall's own clear ground; where town is to
+ * stand between this wall and the next at the river, with the next one's quay and the least distance between two walls.
  */
 export function courseInputOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet): CourseInput {
   const site = slice.site;
   const { points } = slice.lattice;
+  const { outer } = stripWidths(site.tables.table('walls').row('era.default'));
+  const last = lastWalled(site);
+  const before = slice.bank?.between === true && last > 1 ? quayCm(site, last, false) + site.tables.table('walls').num('gateLaw', 'wallsApartM') * 100 : outer;
   return {
     edge: slice.levelSet.outline,
     streets: slice.gates.map((g) => {
@@ -254,7 +259,8 @@ export function courseInputOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: 
     core: [slice.plaza.ring],
     height: heightAt(site.terrain),
     near: arenaVertices(k, arena),
-    frame: { ring: site.frameRing, clearanceCm: stripWidths(site.tables.table('walls').row('era.default')).outer },
+    frame: { ring: site.frameRing, clearanceCm: outer },
+    ...(slice.bank === null ? {} : { apart: slice.bank.rivers.map((r) => ({ ring: r.ring, cm: r.quayCm === undefined ? before : outer })) }),
     ...courseCells(site),
   };
 }

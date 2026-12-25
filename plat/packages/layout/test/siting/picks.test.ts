@@ -235,14 +235,15 @@ describe('picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204)', 
   // the trace refused (`gate … is not on the committed trace`, R-28). §4.2 S3 (7)'s deck rule re-solves that route off
   // the decks straddling the boundary, T and the boundary kept as (5) solved it (C-0397): every gate stands on ground.
   const layouts: readonly { seed: number; x0: number; deckY: number; bridgehead: boolean }[] = [
-    { seed: 21, x0: 10_000, deckY: 20_000, bridgehead: false },
+    { seed: 21, x0: 8_000, deckY: 20_000, bridgehead: false },
     { seed: 3, x0: 20_000, deckY: 0, bridgehead: true },
   ];
   for (const { seed, x0, deckY, bridgehead } of layouts) {
     it(`seed ${String(seed)}, river at x ${String(x0 / 100)}–${String(x0 / 100 + 40)} m, deck at y ${String(deckY / 100)} m: no pick or gate on water, every route served, N gates`, () => {
       const band = [P(x0, -100_000), P(x0 + 4_000, -100_000), P(x0 + 4_000, 100_000), P(x0, 100_000)];
       const water = { faces: [band], decks: [{ id: 'bridge:0', a: P(x0, deckY), b: P(x0 + 4_000, deckY) }] };
-      const s = s3Slice(smallSite(seed, { water, tables: EVEN }), { requestedN: 3 });
+      // One wall about it all: a first wall of two would hold no real piece beyond the river and stop at it (Q339).
+      const s = s3Slice(smallSite(seed, { water, tables: EVEN, rings: { walls: 1 } }), { requestedN: 3 });
       const L = unlaid(s);
       const contour = s.pickSet;
       // The premise: the pick contour's selection reaches over the river, and the contour crosses edges out of water.

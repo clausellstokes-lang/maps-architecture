@@ -1418,3 +1418,172 @@ Verdict in `checks/M0-c-01-s11.md` (F1, F2: two promises of LINE 3 without a pin
 | N-s11c-2 | **For the session (a lawful town, our own intermediate, no refusal): N-s9c-2's kind stands, at another seed.** Small river frame (30 ha, 6 ha walled) seed 670: gate 1's route leaves by its gate, comes back into the stage for three nodes (dry land, about 70 m) and leaves again; the reroute rung finds no way outside (`reroute`, attempt 1, `to` −1) and the route stays; the slice reports the rung, S1 to S5 build with no bug (`probe2/smallriver-670.json`). It is the one such town of the builder's 1 995 at S3 (its store, read; seed 386 of S9's check has none now) and of this check's 812; `joinCourses`' premise 'each crosses the boundary once, at its gate' and §13.2's 'roads leaving the walled stage = N' are not held on that slice. The rung is written before `finish`: the course is the solve's, not the join's. | As N-s9c-2: a further re-solve or a typed outcome where the reroute finds none. | the chain, or M4 |
 | N-s11c-3 | The BEFORE side was not derived (no tree of the round's base on this container, no git in a seat): the census' before column, 'both strengths 0 give the bytes of the tree without LINE 1', 'relief-60 CITY 96 and 97 byte-identical' and the stage times are the builder's, read and PLAUSIBLE; `land.test.ts` holds the first by every open edge costing `edgeCost` alone, no stream opened, and two digests that the builder recorded on this round's tree with the two factors of `buildLattice` taken out. No timing was taken (this is not the timing reference). | As N-s9c-3: a base mirror kept beside a round's build. | — |
 | N-s11c-4 | Mutants of this check that fall to another test than their sentence's own under `--bail=1`: L3a (the join in the land left out) and L3b (from the gate's first node) are red first in 'outside: … it takes the earlier one's way between the first and the last node they share'; the pins of 'in the land' were not run against them alone. | None asked: the builder's C1 and C2 are the same two. | — |
+
+## Hardening round S18 (lane `build/M0-c-01-fix-s18`, 2026-12-25) — the builder's outcome
+
+The session's round on walls at rivers (queue rows Q339 and Q349, ledger rows J896 and J897), the first of three: each town has one limit, and a river at least so wide stops its walls. Choices row C-0800; ledger
+row L-1350. Read beyond the design, all named by the round's entry: `docs/validation/walls-at-rivers-2026-12-25/README.md` (the section 'The trial') and `probe/trial-form.diff`, and the list of the base's own reds,
+`docs/validation/ribbon-switch-2026-12-25/reds-j2-final.txt`. Probes, stores and logs: `/home/user/maps-scratch/waves/build-M0-c-01-fix-s18/`; mutants ran in the lane's mirrors alone.
+
+### LINE 1 — one limit a town, one draw for what lies between two walls: FIXED, PINNED
+
+`drawRings` takes five uniforms; the pair of `gateLaw.riverLimitM` is its optional third argument. `Site.land` has `riverLimitM` and `between`, the town's own draw wherever the given walls do not name them. The three older numbers of
+seeds 1 to 60 are those of the base by digest (`rings.test.ts`); each of the five is read there against the stream itself.
+
+### LINE 2 — which rivers bound the town, and its own bank: FIXED (DECLARED SHIFT), PINNED
+
+* **siting/bank.ts** (`bankOf`, once a slice). `S3Slice.bank`, `S3Slice.bankLater`, `S3Report.river`. The report is absent on a site without water; the tests' digest of a slice leaves it out.
+* **Read into the line:** a face whose decks the plaza cannot reach at all counts as one with no deck; a pocket of the level set that no road leads to (T infinite) is no piece beyond a river that has a deck; a town whose FIRST
+  stage has no wall is bounded by none (no M0 regime gives one).
+* **A river that ends inside the map** (made water alone; every river of M0's own runs from rim to rim) does not part the banks: both sides are the plaza's own, no piece lies beyond, and a wall that comes to it stops at it. The line
+  words `own` so. The test site of `enceinte/water.test.ts` was such a river and runs out of the frame now (N-s18-1).
+
+### LINE 3 — a walled stage on its own bank behind a strip of quay: FIXED (DECLARED SHIFT), PINNED
+
+* `walledView` gives `room`, the closed nodes as water and the river's edges shut; the level set and the rounding read it by one predicate, `isClosed` (rounded.ts). Measured on the made river: 30 m at the middle, 185 m
+  with town between, nine points in ten within a metre of it, on eight seeds of eight.
+* The line at a rim node beyond the quay is the lesser of the frame's place and the room's end.
+* On the towns censused the committed wall never stands nearer than 15.0 m to a bounding river; the edge itself comes to 12.0 m at one place of relief-60 23 at 45 m (a sharp bend, cut by the smoothing).
+
+### LINE 4 — the gates by the river and the bridge's: FIXED (DECLARED SHIFT), PINNED
+
+* `frontShare`, `gatesByWater`, `pickCandidates` (`cornerCm`), `gatePicks` (`made`), `landLattice`, `bridgeOf`. `layCourses` and `joinCourses` run on the land's lattice too, so that no course laid again or joined runs on the quay.
+* `bridgeOf` asks S4's own functions for the approaches (`crossingsOf`, `approachUsable`), on the points as found and as `straighten` will lay them, **and one law more of S4's**: from the deck's end to the dry node beside it the road
+  meets no water (`meetsWaterOff`). Without it river CITY 151 had a bridge gate whose road S4 gave up as wet.
+* **ONE PIN AT ITS EDGE.** "No gate of the first wall but the bridge's nearer than 100 m to the front" holds on S3's slice of river CITY 25 at 60 m (100.8 m); once the wall's course has slid the gates it is 93 m there, and on river 20 at
+  45 m 90 m on S3's slice. The rule is on the picks, which keep 100 m of room everywhere; the test holds the gates to 90 m.
+* **Where the front is the last wall's alone, one front node a deck is tried, as the line says, and it finds few:** in M0's own place 6 of 49 bounded CITY towns have no bridge gate (river 127, 151, relief-60 9, 13, 16, 83; on 13 the first
+  wall alone is bounded and its front is empty). Six front nodes would find relief-60 9 one (N-s18-2).
+
+### LINE 5 — the approach read over the whole road: FIXED (DECLARED SHIFT at S4), PINNED
+
+* `LadderOptions.lead`, handed by `outwardCourse` to every rung and target and read by `simple`; the held stretch ends at the dry node before the first deck beyond the gate.
+* **Built beside the line, for the same end: a deck that begins on the gate's own edge.** The course of a wall that stands 15 m from the bank slides the bridge's gate past the last dry node (river CITY 25 with a limit of 15, centre moved: node at 15.9 m,
+  wall at 15.0 m). The dry node before the deck is then INSIDE the gate, the part beyond began in the river, and S4 gave it up. The outward part now goes from the gate to the deck's end and over, where S4's approach law allows it.
+* **The whole road is stricter too.** Of 688 censused towns with no bounding river eight lose a bridge at S4 whose approach, read back through the gate, lies inside a turning circle: river CITY 59, relief-60 38, small river 6, 22, 45, 53, 105 and
+  145. Each road is laid all the same, along its own bank. No part committed before is given up, in any town.
+
+### LINE 6 — the wall's course keeps off the bank: FIXED, PINNED
+
+`CourseInput.apart`, `nearnessOf`, `withoutFingers` (course.ts), `courseInputOf` (commit.ts). A finger is told by the measure `selfTouches` has, two sides within 26 cm. The pin's finger with a gate at its tip is 120 m long: at 90 m the
+course with that gate touches nothing. The eighty nudged courses are held by ten digests of the base's.
+
+### LINE 7 — a moved node's open edges: FIXED (DECLARED SHIFT), PINNED
+
+Of the six towns the closing check of S11 names, one still has such an edge on this round's base (relief-60 15); the tables have moved since. Looked for on the base: river CITY 11, 25 and 59, relief-60 11, 15, 34 and 64, the test size's 2, 72 and
+387, one or two edges each. All are clear now, and the pin names nine of them beside the check's six.
+
+### The refusal census (J264; S1 to S4, base → tree, 860 towns)
+
+| family | towns | refused | bounded by a river | with a bridge gate | S4 parts unserved in the bounded ones | S3 byte-identical elsewhere |
+|---|---|---|---|---|---|---|
+| river CITY 1 – 200 | 200 | 0 → 0 | 24 | 22 | 11 → 0 | 176 of 176 |
+| relief-60 CITY 1 – 120 | 120 | 0 → 0 | 25 | 21 | 16 → 0 | 95 of 95 |
+| flat CITY 1 – 20 | 20 | 0 → 0 | – | – | – | 20 of 20 |
+| river, 400 ha, 1 – 150 | 150 | 0 → 0 | 19 | 16 | 2 → 0 | 131 of 131 |
+| river, 30 ha, 1 – 150 | 150 | 0 → 0 | 25 | 7 | 0 → 0 | 125 of 125 |
+| river CITY 1 – 40, centre 60 to 300 m from the bank, at 25, 45, 60, 110 m | 160 | 5 → 0 | 53 | 53 | 41 → 0 | 107 of 107 |
+| relief-60 CITY 1 – 30, so, at 45 and 110 m | 60 | 5 → 1 | 26 | 26 | 25 → 0 | 34 of 34 |
+
+The one left, relief-60 25 at 110 m, has its plaza too near the river for a wall between (`near`) and is refused as before: LAWFUL, MAKE-IT-SUCCEED, by the centre's place (M1). In every bounded town no node of the first stage stands beyond the river, no
+point of its line or wall lies over it, no land road crosses it or runs on its quay, and each bridge gate's road holds its span at S4. Seven of the 172 fall back from the course to the trace (small river 9, 27, 35, 46, 114, 400 ha 6, relief-60 20 at
+110 m; base: none of them), each at 15 m from the bank or more (N-s18-3).
+
+### The tests that move with the shift
+
+**The six neighbour folders at ten draws** (seed 779804154, `near10/`, 135 files, in a copy of the tree): 177 red, 173 of them the base's own. The four new ones: `backbone/frame.test.ts` 22 (its road loses the bridge by LINE 5; small river 100 now),
+`backbone/water.test.ts` seed 2 (its U-shaped river stopped the town; 24 ha now) and `growth/s5ab/stage1.test.ts` 'with a river band given' (the band ran out inside the map) are put right and green; **`backbone/outward.test.ts` 'river CITY 9 …' is
+named and not edited** (M0-c-03 S7's town: its river bounds it now, `piece`, and its one road over the river is the bridge's, held; the session chooses a town whose bridge is too tight). Five of the base's reds are green.
+
+**NEAR at full strength** (seed 460932783, `nearfull/`: `test/siting` whole, seven files of `test/backbone`, seven of `test/enceinte`, 42 files): 576 green, 105 red: 104 of the base's list and `outward` CITY 9. The tests that read sources, at 1000: 2 of 2.
+
+**Tests of made sites put right here**, each by naming that no river stops its walls, by one wall in place of two, or by a river that runs out of the frame: siting `support` (`smallSite`), `apart`, `course` 'beside a river …', `picks` seed 21, `span-water`,
+`stage-edge` (the new cell), `rings`, `wide`; backbone `support` (`smallSite`), `frame`, `water`; enceinte `support` (`RIVER`, `riverCommitted`), `bend` (45 ha for 30); growth `s5ab/stage1`.
+
+**The base's own reds that fail on another figure now, each because a river or pond bounds its town:** siting `shore` (the five river sites and 'a dry gate on a deck edge'), `picks` 'a gate on a deck edge whose point is dry', `levelset` 'spans a river',
+`selection` 'beside the rounding …', `decks` (four small river frames), `rounded` relief-60 95, `stage-edge` river 9 and 23, relief-60 1 and 12; backbone `spines` small river 9, `frame` 3535584350 (LINE 5); enceinte `banks` relief-60 121, `laid` river 13;
+growth `held` relief-60 156, `later-towns` river 9; pipeline `run` seed 5; districts `integration` river 2. They wait for the session's choice of towns with the others.
+
+### The round's mutant table
+
+Each ran on the pins of its line (`bank`, `rings`, `wide`, `course`, `bridge` `.test.ts`, `--bail=1`, one worker) in the lane's mirrors, each source restored from the tree and compared: 63 mutants, 62 red, one alive. Nine lived through the first
+pass (L2m a fault that changed nothing, put right; L3h, L3j, L4j, L4k, L4l, L4n, L6a, L6d); their pins were added and they are red now.
+
+| id | the fault | first red in |
+|---|---|---|
+| L1a | the fourth number drawn before the third | `rings`: the limit from which a river stops the walls, and whether town stands between two walls… |
+| L1b | u in place of u squared | `rings`: the limit from which a river stops the walls, and whether town stands between two walls… |
+| L1c | the limit drawn only where the rings are | `rings`: is the town's own whatever its size and its frame, and the run's as the bare fixture's… |
+| L1d | the fifth number drawn before the fourth | `rings`: the limit from which a river stops the walls, and whether town stands between two walls… |
+| L2a | the narrowest deck's width for the river's | `bank`: it is as wide as the deck the town reaches first, and that one width holds for all of it… |
+| L2b | the limit read as 'more than' | `bank`: a river as wide as the limit bounds, one a centimetre under it does not… |
+| L2c | 'wet' asked of the nodes | `bank`: the plaza's own bank: no node beyond, though an edge spans a river of 18 m from dry node… |
+| L2d | a face with no deck taken for a brook | `bank`: one no deck leads over is wider than any limit… |
+| L2e | the plaza's room not asked | `bank`: 38 m between plaza and bank for the quay and the wall: at 37 m the river is crossed, at… |
+| L2f | the reach not asked | `bank`: one the last wall does not come to bounds nothing: the town as with no limit at all, its… |
+| L2g | the hectares asked and not the depth | `bank`: or where all of it lies within 100 m of the river, however long it is… |
+| L2h | the depth asked and not the hectares | `bank`: a river of 20 m under a limit of 40: crossed where the town holds land beyond, bounding… |
+| L2j | a river that bounds the first wall alone left out of its bank | `bank`: relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of qua… |
+| L2k | the first wall's own river kept off by the stage's quay | `bank`: the room of a node: its distance less the quay on its own bank, less than none in the ri… |
+| L2l | the reserved nodes not of the own bank | `bank`: one the last wall does not come to bounds nothing: the town as with no limit at all, its… |
+| L2m | the distance grid stops a square early | `bank`: each distance to a bank is exact up to 300 m and Infinity beyond, and read again for the… |
+| L3a | the closed ground left as land the rounding counts as not chosen | `bank`: the room of a node: its distance less the quay on its own bank, less than none in the ri… |
+| L3b | closed nodes joined by the rounding (the water of the hairpin) | `bank`: relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of qua… |
+| L3c | the crossing at the share alone | `bank`: relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of qua… |
+| L3d | the open field handed to the level set at the end | `bank`: relief-60 CITY 20 with a limit of 40: it bounds the first wall alone, behind 30 m of qua… |
+| L3e | the plaza's nodes closed | `bank`: with the centre 80 m from the bank the plaza stands inside and clear, the line nearer th… |
+| L3f | the distances not read again on the moved points | `bank`: the slice hands on T over every deck as its own field, and the walled one with its level… |
+| L3g | the room for the town between not asked | `bank`: two walls: 185 m where town is to stand between them, 30 m where not, or where the plaza… |
+| L3h | closed nodes stay chosen where the plaza's triangles hold them | `bank`: no closed node is chosen, whatever reached it: not by a ring the stage keeps clear that… |
+| L3i | the spread over water passes the river to a brook beyond | `bank`: a brook beyond the river is never reached, though the pick contour is not rounded… |
+| L3j | a closed node held, or read as water | `bank`: in the rounding a closed node keeps its plain land share, held or not, though a brook ru… |
+| L3k | one quay for every wall | `bank`: two walls: 185 m where town is to stand between them, 30 m where not, or where the plaza… |
+| L3l | the pick contour over every deck | `bank`: a brook beyond the river is never reached, though the pick contour is not rounded… |
+| L4a | the front's nodes left to the picks | `bank`: no land pick within 100 m of the river's line where another place is left; in a town all… |
+| L4b | the corner's 100 m left out | `bank`: fewer gates where a tenth of the edge runs along the water: of those above two a quarter… |
+| L4c | the corner kept where nothing else is left | `bank`: no land pick within 100 m of the river's line where another place is left; in a town all… |
+| L4d | the reduction applied to a requested N | `bank`: fewer gates where a tenth of the edge runs along the water: of those above two a quarter… |
+| L4e | the bridge counted beside N | `bank`: fewer gates where a tenth of the edge runs along the water: of those above two a quarter… |
+| L4f | the land roads on the open lattice | `bank`: river CITY 190 with a limit of 15, its first wall far from the river: gate 0 leads over… |
+| L4g | the reach asked of the far end | `bank`: fewer gates where a tenth of the edge runs along the water: of those above two a quarter… |
+| L4h | the first wall's front alone | `bank`: river CITY 190 with a limit of 15, its first wall far from the river: gate 0 leads over… |
+| L4i | the approach not asked | `bank`: river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the rive… |
+| L4r | the shore beside the deck's ends not asked | `bank`: river CITY 151: a deck whose dry node on the far bank lies round a corner of the shore i… |
+| L4j | the bridge's course laid again by layCourses | `bank`: river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the rive… |
+| L4k | a land road joined to the bridge's | `bank`: river CITY 84 and 9 and relief-60 CITY 9 with a limit of 40, in M0's own place: the rive… |
+| L4l | no node barred at a deck | `bank`: the nodes about a deck that no approach may pass are kept off from the start: two towns… |
+| L4m | the picks do not see the bridge's | `bank`: the picks count from the bridge's and draw what they draw without it… |
+| L4n | the pick of the last wall's bridge left at the river | `bank`: river CITY 190 with a limit of 15, its first wall far from the river: gate 0 leads over… |
+| L4o | a bridge asked though the picks are given | `bank`: with picks given no bridge is asked for… |
+| L4p | the river crossed beside any deck | ALIVE: see below |
+| L4q | the front's tenth read as more than | `bank`: fewer gates where a tenth of the edge runs along the water: of those above two a quarter… |
+| L5a | the lead without the gate's own nodes | `bridge`: seed 5, a deck of 45 m: the outward way holds the span, the bridge is built, no part is… |
+| L5b | the crossing's index not moved | `bridge`: seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is… |
+| L5c | the held stretch ends on the deck | `bridge`: seed 1, a deck of 110 m: the outward way holds the span, the bridge is built, no part is… |
+| L5d | a deck that begins on the gate's own edge | `bridge`: a gate the wall's course has slid onto the lattice edge the deck begins on: the road goe… |
+| L5e | no lead handed | `bridge`: seed 1, a deck of 45 m: the outward way holds the span, the bridge is built, no part is… |
+| L6a | the finger's longer way dropped | `course`: a finger of the edge narrower than two sides falls out at its neck, every gate on the li… |
+| L6b | the law asked in the pull alone | `course`: an edge that stands nearer than asked: the wall keeps what the edge keeps, less half a m… |
+| L6c | asked at the wall's points and not of its sides | `course`: an edge 30 m behind a waving bank: 15 m at the least, on level ground and on ground that… |
+| L6d | the edge's own distance not read | `course`: an edge that stands nearer than asked: the wall keeps what the edge keeps, less half a m… |
+| L6e | a finger with a gate on it dropped | `course`: a finger of the edge narrower than two sides falls out at its neck, every gate on the li… |
+| L6f | a finger dropped though no line is named | `course`: a finger of the edge narrower than two sides falls out at its neck, every gate on the li… |
+| L6g | one clearance for every wall | `bank`: 15 m from the bank for the last wall and for one whose line the next shares; 180 m where… |
+| L6h | the law asked in the cut alone | `course`: an edge 30 m behind a waving bank: 15 m at the least, on level ground and on ground that… |
+| L7a | the water alone asked, not the reservation | `wide`: a middle node stays where an open edge would then meet water off a deck, or a reservatio… |
+| L7b | every edge asked, the closed ones too | `wide`: a middle node stays where an open edge would then meet water off a deck, or a reservatio… |
+| L7c | the neighbour's place before the move read | `wide`: a middle node stays where an open edge would then meet water off a deck, or a reservatio… |
+| L7d | the rule left out | `wide`: a middle node stays where an open edge would then meet water off a deck, or a reservatio… |
+
+* **L4p, alive:** the way from the front node to the far one may then take another deck near by. It leads S4 to a lawful bridge all the same and the report names the deck the road takes (`deckTaken`), so no law is broken; on the towns tried
+  it moves the gate by the distance of the two decks at most.
+
+### Notes
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s18-1 | A river or pond with a deck that ends inside the map leaves its far bank the plaza's own by the walk round its end, so `piece` reads nothing beyond and the wall stops at it, whatever land it would take there. No river of M0's own does so. | The piece read as the land the stage loses with the face shut, when M1 draws ponds with bridges or rivers with a source on the map. | M1 |
+| N-s18-2 | Where only the last wall comes to the river, one front node a deck is tried for the bridge's way; relief-60 CITY 9 would have a gate with six. A town without one has its N land gates and crosses by S5b's roads. | Six there too, if M0-c-04 S14's towns miss the bridge. | the chain |
+| N-s18-3 | On frames of 30 ha the bridge's gate and a land gate stand 100 m apart on a wall of 60 m radius, and in seven towns the course is refused beside the bridge's gate ('the street of gate 0 does not cross the line at its own gate' five times, a gate's angle and a strip once each); the trace stands in its place and holds. | With the course's next round. | M0's hardening |
+| N-s18-4 | A pond with no deck bounds a town however small it is, as LINE 2 words it: 30 m of quay about a pool of a few square metres. M0 draws none; the hand-laid ponds of `shore.test.ts` are such, and with their towns' old walls (two, a growth of 1.6) three more of its cases would turn red. | A least size for a water that stops a wall, when M1 draws ponds; or the shore tests' ponds with a rule of their own. | M1 |
+| N-s18-5 | Where the edge turns from the land to the quay it can turn by more than 60 degrees over arms of 25 m: 71 on river CITY 23, 94 on relief-60 12 (`stage-edge.test.ts`'s bound for a rounded edge). The wall's course rounds it. | The bound read off the river front, with those towns. | the chain |

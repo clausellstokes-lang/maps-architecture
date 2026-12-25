@@ -4,7 +4,8 @@
 // level, the level that keeps the region's land. What is narrower than about 0.62 of the reach goes, on either side of the
 // line (93 m at 150 m, calculated for a long straight strip); broad curves stay. The line crosses each lattice edge where
 // the share passes the level, so the lattice's staircase goes too. "Land" is an interior node out of the water
-// (`lattice.interior`, `lattice.water`); a rim node is no ground at all.
+// (`lattice.interior`, `lattice.water`); a rim node is no ground at all. Nor is a CLOSED node (`lattice.room` at 0 or less;
+// bank.ts): it is never spanned, joined or held, and towards it the line stands where the room ends, along the bank.
 import { BinaryHeap } from '@plat/kernel';
 import { quot } from './geom.js';
 import type { Field, Lattice } from './types.js';
@@ -34,6 +35,8 @@ export interface Rounded {
   readonly rimAt: number;
   /** The nodes of the result that do not pass the level themselves: the pockets it encloses. */
   readonly filled: number;
+  /** The lattice's `room`, where a river bounds the stage. */
+  readonly room?: Float64Array | undefined;
 }
 
 /** The least parameter a crossing takes from either end of its lattice edge, so that the line never meets a node. */
@@ -46,10 +49,15 @@ function isLand(lattice: Lattice, i: number): boolean {
   return lattice.interior[i] === 1 && lattice.water[i] === 0;
 }
 
+/** Is the node closed to a walled stage: on the quay of a bounding river, in it or beyond it (bank.ts)? */
+export function isClosed(lattice: Pick<Lattice, 'room'>, i: number): boolean {
+  return lattice.room !== undefined && lattice.room[i] <= 0;
+}
+
 /**
  * Per node, the weight of the chosen land within `reachCm` over the weight of the ground there, a node at squared
  * distance d² weighing reachCm² − d²; −1 where no ground lies within the reach. The ground is the land; with `overWater`
- * it is the interior water too, which counts as not chosen. The sums are of whole cm² and there is one division, so a
+ * it is the interior water too, which counts as not chosen. A closed node is no ground either way. The sums are of whole cm² and there is one division, so a
  * share is the same double on every machine and in every order of the nodes.
  */
 export function landShare(field: Field, chosen: Uint8Array, reachCm: number, overWater = false): Float64Array {
@@ -77,9 +85,10 @@ export function landShare(field: Field, chosen: Uint8Array, reachCm: number, ove
   const mine = new Int32Array(cells.length);
   const at = new Int32Array(n);
   const ours = (i: number): boolean => chosen[i] === 1 && water[i] === 0;
+  const isGround = (i: number): boolean => interior[i] === 1 && (water[i] === 0 || (overWater && !isClosed(field.lattice, i)));
   for (let i = 0; i < n; i += 1) {
     at[i] = along(points[i].y - y0) * cols + along(points[i].x - x0);
-    if (interior[i] !== 1 || (water[i] === 1 && !overWater)) continue;
+    if (!isGround(i)) continue;
     cells[at[i]].push(i);
     if (ours(i)) mine[at[i]] += 1;
   }
@@ -97,7 +106,7 @@ export function landShare(field: Field, chosen: Uint8Array, reachCm: number, ove
       }
     }
     // Ground with only chosen land about it, or none, needs no sum: it is within its own reach.
-    if ((held === 0 || held === ground) && interior[i] === 1 && (water[i] === 0 || overWater)) {
+    if ((held === 0 || held === ground) && isGround(i)) {
       out[i] = held === 0 ? 0 : 1;
       continue;
     }
@@ -121,13 +130,14 @@ export function landShare(field: Field, chosen: Uint8Array, reachCm: number, ove
 
 /**
  * 1 on the interior water between two chosen banks: on one of the lattice's three axes the first land node each way is
- * chosen, and the two stand at most twice `reachCm` apart. Water with a chosen bank on one side alone is not.
+ * chosen, and the two stand at most twice `reachCm` apart. Water with a chosen bank on one side alone is not, nor is any
+ * past a closed node.
  */
 export function spannedWater(field: Field, chosen: Uint8Array, reachCm: number): Uint8Array {
   const { lattice } = field;
   const { points, adjacency, interior, water } = lattice;
   const out = new Uint8Array(points.length);
-  const wet = (i: number): boolean => i !== -1 && interior[i] === 1 && water[i] === 1;
+  const wet = (i: number): boolean => i !== -1 && interior[i] === 1 && water[i] === 1 && !isClosed(lattice, i);
   const bank = (i: number): boolean => i !== -1 && isLand(lattice, i) && chosen[i] === 1;
   for (let d = 0; d < 3; d += 1) {
     for (let i = 0; i < out.length; i += 1) {
@@ -177,7 +187,7 @@ function widest(adjacency: Int32Array, sources: readonly number[], value: Float6
  * (`selectNodes`'s rule). A node's value is its land share; for water that is not spanned, the lesser of that and its
  * share of all the ground, so that over open water the line follows the shore; for a held node 1. Water is spanned between
  * two banks of `chosen`, and between two banks of the result. A held node that is not joined to the seeds goes with its
- * part: one ring is one town.
+ * part: one ring is one town. A closed node keeps its plain land share and joins nothing: it is in the result in a pocket alone.
  *
  * THE LAND is the nearest to `wantNodes` that any level gives, the larger of two equally near; a level lies from 0 up
  * to the greatest value joined, so a town is never rounded to nothing. It is exact to a cell but in three cases: nodes
@@ -196,6 +206,7 @@ export function roundSelection(field: Field, chosen: Uint8Array, opts: RoundOpti
   for (;;) {
     const share = land.map((v, i) => {
       if (interior[i] !== 1) return NaN;
+      if (isClosed(lattice, i)) return Math.max(0, v);
       if (keep?.[i] === 1) return 1;
       // No land within the reach: none of it is chosen, so a crossing towards the node reads 0, not `landShare`'s mark.
       return Math.max(0, water[i] === 1 && spanned[i] === 0 ? Math.min(v, open[i]) : v);
@@ -223,7 +234,7 @@ function cutAt(lattice: Lattice, share: Float64Array, opts: RoundOptions): Round
   // in from the rim meets only nodes that have not joined. Below that level it is selected, above it it is not.
   const rims: number[] = [];
   for (let i = 0; i < n; i += 1) if (rim[i] === 1) rims.push(i);
-  const joins = widest(adjacency, opts.seeds, share.map((s) => (s > 0 ? s : -Infinity)));
+  const joins = widest(adjacency, opts.seeds, share.map((s, i) => (s > 0 && !isClosed(lattice, i) ? s : -Infinity)));
   const inside = widest(adjacency, rims, joins.map((j) => (j > 0 ? -j : 0))).map((v) => -v);
 
   // The land grows as the level falls past each of these; the best of them, the later (the larger) of two equally near.
@@ -247,21 +258,31 @@ function cutAt(lattice: Lattice, share: Float64Array, opts: RoundOptions): Round
     if (!(joins[i] > level)) filled += 1;
   }
   // At the frame the first wall's line stops short of a later one's, so that the two do not run together there.
-  return { selected, share, level, rimAt: opts.first ? CROSS_MIN : 0.5, filled };
+  return { selected, share, level, rimAt: opts.first ? CROSS_MIN : 0.5, filled, ...(lattice.room === undefined ? {} : { room: lattice.room }) };
+}
+
+/** a ÷ (a + b) for a > 0 and b ≥ 0, both times 2¹⁰⁶, exactly: a share is a quotient of whole numbers below 2⁵³, so the sum passes `quot`'s floor. */
+function partOf(a: number, b: number): number {
+  return quot(a * EXACT * EXACT, (a + b) * EXACT * EXACT, 'count', 'share crossing');
 }
 
 /**
  * Where the rounded line crosses the lattice edge from the chosen node u to the unchosen node v: the parameter from u at
  * which the value passes the level, held in [0.1, 0.9]; `rimAt` where v is a rim node; 0.5 where u does not pass the level
- * (a filled node).
+ * (a filled node). Towards a closed v it is the lesser of that place (the far end where v's value does not fall below the
+ * level) and the one where the room ends, so that the line runs along the bank at the quay's width.
  */
-export function crossingAt(rounded: Pick<Rounded, 'share' | 'level' | 'rimAt'>, u: number, v: number): number {
-  const { share, level, rimAt } = rounded;
-  if (Number.isNaN(share[v])) return rimAt;
+export function crossingAt(rounded: Pick<Rounded, 'share' | 'level' | 'rimAt' | 'room'>, u: number, v: number): number {
+  const { share, level, rimAt, room } = rounded;
   const above = share[u] - level;
   const below = level - share[v];
+  const held = (f: number): number => Math.min(1 - CROSS_MIN, Math.max(CROSS_MIN, f));
+  if (room !== undefined && room[v] <= 0) {
+    const byShare = Number.isNaN(share[v]) ? rimAt : !(above > 0) ? 0.5 : below > 0 ? partOf(above, below) : 1;
+    const byRoom = room[u] === Infinity ? 1 : room[u] > 0 ? partOf(room[u], -room[v]) : 0.5;
+    return held(Math.min(byShare, byRoom));
+  }
+  if (Number.isNaN(share[v])) return rimAt;
   if (!(above > 0 && below >= 0)) return 0.5;
-  // Both terms times 2¹⁰⁶, exactly: a share is a quotient of whole numbers below 2⁵³, so the sum passes `quot`'s floor.
-  const f = quot(above * EXACT * EXACT, (above + below) * EXACT * EXACT, 'count', 'share crossing');
-  return Math.min(1 - CROSS_MIN, Math.max(CROSS_MIN, f));
+  return held(partOf(above, below));
 }

@@ -14,10 +14,12 @@
 // nodes with T ≤ t, so that a pocket filled above stands inside that land and not on top of it. The contour then crosses
 // each lattice edge where the share passes the level (`crossingPoint`). An unwalled stage may ask that water be taken only
 // between two of its own banks (`spanReachCm`; no stage asks yet).
+// A stage a river bounds reads all this on a view of the lattice (bank.ts `walledView`; Q339) whose CLOSED nodes, the river, the far
+// bank and the quay before it, are no land: none is chosen, whatever reached it, but in a pocket the stage grows all round.
 import { BinaryHeap, chaikin, LATTICE, simplify, type Cm, type LatticePoint, type Polygon } from '@plat/kernel';
 import { fieldSources } from './field.js';
 import { area2Of, distToSegment2, insideRing, latticeAt, ringIsSimple, segmentsMeet, type XY } from './geom.js';
-import { crossingAt, landShare, roundSelection, spannedWater } from './rounded.js';
+import { crossingAt, isClosed, landShare, roundSelection, spannedWater } from './rounded.js';
 import type { Field, LevelSet } from './types.js';
 
 /** The Chaikin passes the outline is smoothed with (C-0201 (5): §4.3's two passes of a way's chain, read for the line). */
@@ -128,8 +130,8 @@ function clearNodes(field: Field, selected: Uint8Array, clear: readonly (readonl
  * The selection of `field` at `t`: the land nodes (interior, not in water) with T ≤ t; then the water the selection
  * reaches across from its banks — a water node whose least bank T plus the distance across the water to it is ≤ t, the
  * water never carrying cost back to land (C-0201 (8)), so the stage's boundary crosses a river where its reach ends;
- * then every vertex of a lattice triangle near a ring of `keepClear` (`clearNodes`; Q122, C-0496); then every
- * unselected node not connected (through unselected nodes) to the lattice's rim filled in. Returns the selection and the
+ * then every vertex of a lattice triangle near a ring of `keepClear` (`clearNodes`; Q122, C-0496); less every closed node;
+ * then every unselected node not connected (through unselected nodes) to the lattice's rim filled in. Returns the selection and the
  * filled count.
  */
 export function selectNodes(field: Field, t: number, keepClear: readonly (readonly XY[])[] = []): { selected: Uint8Array; filled: number } {
@@ -146,6 +148,7 @@ function choose(field: Field, t: number, keepClear: readonly (readonly XY[])[]):
   spreadOverWater(field, t, selected);
   // The rings kept clear (Q122, C-0496): the lattice triangles near them selected whole.
   if (keepClear.length > 0) clearNodes(field, selected, keepClear);
+  if (lattice.room !== undefined) for (let i = 0; i < n; i += 1) if (isClosed(lattice, i)) selected[i] = 0;
   return { selected, pockets: fillPockets(field, selected) };
 }
 
@@ -206,11 +209,13 @@ function spreadOverWater(field: Field, t: number, selected: Uint8Array): void {
   const reach = new Float64Array(n).fill(Infinity);
   const heap = new BinaryHeap();
   const len = (i: number, j: number): number => Math.sqrt((points[j].x - points[i].x) * (points[j].x - points[i].x) + (points[j].y - points[i].y) * (points[j].y - points[i].y));
+  /** May the spread take the node: interior water that no bounding river closes? */
+  const wet = (w: number): boolean => w !== -1 && water[w] === 1 && interior[w] === 1 && !isClosed(lattice, w);
   for (let i = 0; i < n; i += 1) {
     if (selected[i] !== 1) continue;
     for (let d = 0; d < 6; d += 1) {
       const w = adjacency[6 * i + d];
-      if (w === -1 || water[w] !== 1 || interior[w] !== 1) continue;
+      if (!wet(w)) continue;
       const r = T[i] + len(i, w);
       if (r < reach[w]) {
         reach[w] = r;
@@ -225,7 +230,7 @@ function spreadOverWater(field: Field, t: number, selected: Uint8Array): void {
     selected[u] = 1;
     for (let d = 0; d < 6; d += 1) {
       const w = adjacency[6 * u + d];
-      if (w === -1 || water[w] !== 1 || interior[w] !== 1 || selected[w] === 1) continue;
+      if (!wet(w) || selected[w] === 1) continue;
       const r = ru + len(u, w);
       if (r < reach[w]) {
         reach[w] = r;
@@ -462,7 +467,7 @@ function selectionOf(field: Field, t: number, opts: LevelSetOptions): Selection 
     const r = roundChosen(field, t, selected, clear, round);
     selected = r.selected;
     filled = r.filled;
-    rounded = { share: r.share, level: r.level, rimAt: r.rimAt };
+    rounded = { share: r.share, level: r.level, rimAt: r.rimAt, ...(r.room === undefined ? {} : { room: r.room }) };
   } else if (span !== undefined) filled = spanWater(field, selected, chosen.pockets, span, clear).length;
   let count = 0;
   for (let i = 0; i < selected.length; i += 1) if (lattice.water[i] === 0) count += selected[i];

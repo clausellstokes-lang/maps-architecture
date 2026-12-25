@@ -353,15 +353,17 @@ const FACE_ROWS = new WeakMap<object, RingRows>();
  * straddling the boundary (`resolveOffDecks`).
  */
 export function meetsWater(lattice: Lattice, a: XY, b: XY): boolean {
-  for (const face of lattice.costs.water.faces) {
-    let r = FACE_ROWS.get(face);
-    if (r === undefined) {
-      r = rowsOf(face, lattice.spacingCm);
-      FACE_ROWS.set(face, r);
-    }
-    if (boxMeets(r.box, a, b) && segmentMeetsRows(r, a, b)) return true;
+  return lattice.costs.water.faces.some((face) => meetsFace(lattice, face, a, b));
+}
+
+/** Does the segment ab meet this one water face of the lattice's? */
+export function meetsFace(lattice: Lattice, face: readonly XY[], a: XY, b: XY): boolean {
+  let r = FACE_ROWS.get(face);
+  if (r === undefined) {
+    r = rowsOf(face, lattice.spacingCm);
+    FACE_ROWS.set(face, r);
   }
-  return false;
+  return boxMeets(r.box, a, b) && segmentMeetsRows(r, a, b);
 }
 
 /** Does the point lie in a water face of the lattice's stored costs, its shore included (§4.2 S3 (7)'s deck rule)? */

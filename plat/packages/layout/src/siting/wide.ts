@@ -13,6 +13,7 @@
 // The field T, the pick contour, the deck rule's re-solve and S4's ladder keep the six directions.
 import { BinaryHeap, type LatticePoint } from '@plat/kernel';
 import { latticeAt, quot, type XY } from './geom.js';
+import { edgeCost } from './lattice.js';
 import type { GateRoute, Lattice, LongSteps } from './types.js';
 
 /** The factor on the lattice's own cost of the short edge `e` from `u` to `v`; +∞ closed. */
@@ -283,8 +284,9 @@ export function laidPoints(lattice: Lattice, nodes: readonly number[], middles: 
 /**
  * The lattice with the middle nodes of the routes' long steps laid onto the middles of their lines, in the routes' ordinal order, each
  * test read on the points as moved so far. A node stays where another course passes it by other steps or ends at it, where it or
- * a neighbour stands beside the boundary of `selected`, where it has fewer than six neighbours, and where a triangle of the lattice
- * would fold or fall under 50 m². The weights stay as priced, for the courses were chosen by them; the length of every edge at a
+ * a neighbour stands beside the boundary of `selected`, where it has fewer than six neighbours, where a triangle of the lattice
+ * would fold or fall under 50 m², and where one of its open edges would then meet water off a deck, or a reservation: the weight
+ * would stay open, and a later road would run over it. The weights stay as priced, for the courses were chosen by them; the length of every edge at a
  * moved node is measured anew and the bounds per cm lowered to what the edges then cost. The lattice given is not written; it is
  * given back itself where nothing moves.
  */
@@ -314,6 +316,8 @@ export function straighten(lattice: Lattice, routes: readonly Pick<GateRoute, 'o
       const at = latticeAt((points[u].x + points[z].x) * 0.5, (points[u].y + points[z].y) * 0.5);
       const holds = [0, 1, 2, 3, 4, 5].every((d) => twiceArea(at, points[adjacency[6 * v + d]], points[adjacency[6 * v + (d === 5 ? 0 : d + 1)]]) >= 2 * LEAST_TRIANGLE_CM2);
       if (!holds) continue;
+      const crosses = [0, 1, 2, 3, 4, 5].some((d) => graph.weights[slot[6 * v + d]] < Infinity && edgeCost(lattice.costs, at, points[adjacency[6 * v + d]], 0, 0, lattice.spacingCm) === Infinity);
+      if (crosses) continue;
       seen.add(v);
       points[v] = at;
       moved.push(v);

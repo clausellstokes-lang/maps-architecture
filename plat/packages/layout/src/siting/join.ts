@@ -7,7 +7,8 @@
 //   IN THE LAND, from its fifth node beyond the gate on, where it comes within `joinCm` of an earlier road and one or two open steps
 // lead there, it goes on as that road to the frame: so two old roads that come together cross a later wall at one place.
 // A course so joined takes the earlier one's nodes, the middle nodes of its long steps with them. Its gate stays, with its edge and
-// its own bearing. A join whose course would come to a node twice is not taken.
+// its own bearing. A join whose course would come to a node twice is not taken. Beyond its gate none joins the road over the bridge
+// of a river that bounds the town (bank.ts).
 import type { LatticePoint } from '@plat/kernel';
 import { meetsWater } from './lattice.js';
 import type { Gate, GatePick, GateRoute, Lattice } from './types.js';
@@ -23,6 +24,8 @@ export interface JoinOptions {
   readonly selected: Uint8Array;
   readonly picks: readonly GatePick[];
   readonly joinCm: number;
+  /** The ordinal of the bridge's route (bank.ts), which none joins beyond its gate: it would go over the river with it. */
+  readonly bridge?: number | undefined;
 }
 
 /** One side of the boundary's part of a course that stands: its nodes from the plaza, or from its gate's outside node. */
@@ -140,7 +143,7 @@ export function joinCourses(lattice: Lattice, routes: readonly GateRoute[], gate
       placed[i] = { ...gate, routeIndex };
     }
     inward.push(standingPart(a.nodes, joined[at]));
-    outward.push(standingPart(c.nodes, joined[at]));
+    if (gate.ordinal !== opts.bridge) outward.push(standingPart(c.nodes, joined[at]));
   }
   return { routes: joined, gates: placed };
 }

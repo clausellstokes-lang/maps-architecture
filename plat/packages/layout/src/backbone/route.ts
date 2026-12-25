@@ -264,6 +264,11 @@ export interface LadderOptions extends Omit<SolveOptions, 'class'> {
   readonly searchBandCm: number;
   /** The route part's name in the report. */
   readonly route: string;
+  /**
+   * The road's nodes before this part, from the plaza through its gate: an approach to a bridge is read back over them, for a part that
+   * begins a step before the deck holds too little of the road to say whether it comes round in time. Absent: none.
+   */
+  readonly lead?: readonly number[];
 }
 
 /** A route the ladder found: its nodes, the class it was routed at, its crossings. */
@@ -333,7 +338,9 @@ export function routeLadder(rg: RouteGraph, sources: readonly number[], targets:
     }
     const cs = crossingsOf(rg, nodes);
     const r = opts.radiusCm(cls);
-    const bad = cs.filter((c) => !approachUsable(rg, nodes as number[], c, r));
+    const lead = opts.lead ?? [];
+    const road = [...lead, ...nodes];
+    const bad = cs.filter((c) => !approachUsable(rg, road, { ...c, before: c.before + lead.length, after: c.after + lead.length }, r));
     if (bad.length === 0) {
       if (firstGivenUp !== null) {
         const given = midpoint(firstGivenUp);

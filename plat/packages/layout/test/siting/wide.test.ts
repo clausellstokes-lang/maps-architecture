@@ -6,10 +6,10 @@ import { describe, expect, it } from 'vitest';
 import { buildLattice, edgeBetween, flatFixture, levelSet, RIVER_BLUEPRINT, s3Slice, siteCosts, type GatePick, type Lattice, type S3Slice, type Site } from '../../src/index.js';
 import type { XY } from '../../src/siting/geom.js';
 import { turnCourse } from '../../src/siting/course.js';
-import { meetsWater } from '../../src/siting/lattice.js';
+import { edgeCost, meetsWater } from '../../src/siting/lattice.js';
 import { resolveOffDecks } from '../../src/siting/routes.js';
 import { leastCourse, leastPerCm, stepCost, straighten, type StepFactor } from '../../src/siting/wide.js';
-import { derived, EVEN, P, priced, searched, smallSite, solvedField, tablesWith, twelve, unlaid } from './support.js';
+import { derived, EVEN, P, priced, RELIEF_60, searched, smallSite, solvedField, tablesWith, twelve, unbounded, unlaid } from './support.js';
 
 const REGULAR = tablesWith({ 'lattice/route/jitterM': 0 }, EVEN);
 const latticeOf = (site: Site): Lattice => buildLattice(site, siteCosts(site));
@@ -200,8 +200,12 @@ function sound(s: S3Slice): void {
   const L = s.lattice;
   // One lattice in every field, never the selection of the one before the move.
   expect(s.field.lattice).toBe(L);
-  expect(s.levelSet.field).toBe(s.field);
-  expect(s.pickSet.field.lattice).toBe(L);
+  // Where a river bounds the town (bank.ts) its stage 1 has its own view of that lattice: the same points, the river shut.
+  if (s.bank === null) expect(s.levelSet.field).toBe(s.field);
+  const own = s.levelSet.field.lattice;
+  expect([own.points, own.length]).toEqual([L.points, L.length]);
+  expect(own.points).toBe(L.points);
+  expect(s.pickSet.field.lattice).toBe(own);
   s.picks.forEach((p) => expect(p.at).toEqual(L.points[p.node]));
   let least = Infinity;
   let [longLeast, folded, wrong] = [Infinity, 0, 0];
@@ -296,6 +300,68 @@ describe('the lattice the roads lie on (C-0604)', () => {
     expect(other([across, v, L0.adjacency[6 * v + 1]])).toBe(L0);
     expect(other([across, v])).toBe(L0);
     expect(other([z, v, u])).not.toBe(L0);
+  });
+
+  it('a middle node stays where an open edge would then meet water off a deck, or a reservation (Q349); a closed one does not hold it, nor a deck\'s own', () => {
+    const L0 = latticeOf(smallSite(2, { frameAreaHa: 100, tables: REGULAR }));
+    const u = nearest(L0, 0, 0);
+    const [v, z] = [L0.long?.middle[6 * u] ?? -1, L0.long?.to[6 * u] ?? -1];
+    const route = { ordinal: 0, nodes: [L0.adjacency[6 * u + 3], u, v, z, L0.adjacency[6 * z]], middles: [v] };
+    const none = new Uint8Array(L0.points.length);
+    const mid = { x: (L0.points[u].x + L0.points[z].x) / 2, y: (L0.points[u].y + L0.points[z].y) / 2 };
+    const moved = (l: Lattice): boolean => l !== straighten(l, [route], none);
+    expect(moved(L0)).toBe(true);
+    // A metre of water on the way from the middle's new place, five metres from it, to the neighbour across the old one from z; off every edge as it was.
+    const behind = L0.adjacency[6 * v + ([0, 1, 2, 3, 4, 5].find((d) => L0.adjacency[6 * v + d] === z) ?? 0) + 3 - ([3, 4, 5].some((d) => L0.adjacency[6 * v + d] === z) ? 6 : 0)];
+    const [dx, dy] = [L0.points[behind].x - mid.x, L0.points[behind].y - mid.y];
+    const f = 500 / Math.hypot(dx, dy);
+    const corner = P(Math.round(mid.x + dx * f), Math.round(mid.y + dy * f));
+    const spot = [P(corner.x - 50, corner.y - 50), P(corner.x + 50, corner.y - 50), P(corner.x + 50, corner.y + 50), P(corner.x - 50, corner.y + 50)];
+    const open = (l: Lattice, at: (i: number) => XY): number => [0, 1, 2, 3, 4, 5].filter((d) => edgeCost(l.costs, at(v), at(L0.adjacency[6 * v + d]), 0, 0, l.spacingCm) < Infinity).length;
+    const wet: Lattice = { ...L0, costs: { ...L0.costs, water: { faces: [spot], decks: [] } } };
+    const kept: Lattice = { ...L0, costs: { ...L0.costs, reservations: [{ id: 'plaza:0', ring: spot, attach: [] }] } };
+    for (const l of [wet, kept]) {
+      expect([open(l, (i) => L0.points[i]), open(l, (i) => (i === v ? mid : L0.points[i]))]).toEqual([6, 5]);
+      expect(straighten(l, [route], none)).toBe(l);
+    }
+    // The edge closed by its weight, both ways: it may lie where it will.
+    const weights = L0.graph.weights.slice();
+    for (const e of [edgeBetween(L0, v, behind), edgeBetween(L0, behind, v)]) weights[e] = Infinity;
+    for (const l of [wet, kept]) expect(moved({ ...l, graph: { ...l.graph, weights } })).toBe(true);
+    // A deck along it: the edge would be the deck's.
+    const over: Lattice = { ...wet, costs: { ...wet.costs, water: { faces: [spot], decks: [{ id: 'bridge:0', a: P(Math.round(mid.x), Math.round(mid.y)), b: L0.points[behind] }] } } };
+    expect(moved(over)).toBe(true);
+    // The neighbour is read where it lies by then: laid onto its own road's line before, its edge meets water that it did not.
+    const at = [0, 1, 2, 3, 4, 5].flatMap((d) => L0.points.flatMap((_, a) => (L0.long?.middle[6 * a + d] === behind ? [[a, L0.long.to[6 * a + d]]] : []))).find(([a, b]) => ![u, v, z].includes(a) && ![u, v, z].includes(b)) ?? [-1, -1];
+    const first = { ordinal: 0, nodes: [at[0], behind, at[1]], middles: [behind] };
+    const second = { ...route, ordinal: 1 };
+    const there = { x: (L0.points[at[0]].x + L0.points[at[1]].x) / 2, y: (L0.points[at[0]].y + L0.points[at[1]].y) / 2 };
+    const laid = (l: Lattice): boolean => Math.hypot(l.points[behind].x - there.x, l.points[behind].y - there.y) < 1;
+    expect(laid(straighten(L0, [first, second], none))).toBe(true);
+    const place = (i: number): XY => (i === v ? mid : i === behind ? there : L0.points[i]);
+    const nine = P(Math.round(mid.x + 0.6 * (there.x - mid.x)), Math.round(mid.y + 0.6 * (there.y - mid.y)));
+    const by: Lattice = { ...L0, costs: { ...L0.costs, water: { faces: [[P(nine.x - 50, nine.y - 50), P(nine.x + 50, nine.y - 50), P(nine.x + 50, nine.y + 50), P(nine.x - 50, nine.y + 50)]], decks: [] } } };
+    expect(open(by, (i) => (i === v ? mid : L0.points[i]))).toBe(6);
+    expect(open(by, place)).toBe(5);
+    const both = straighten(by, [first, second], none);
+    expect(laid(both)).toBe(true);
+    expect(both.points[v]).toBe(L0.points[v]);
+  });
+
+  it('no open edge of a slice\'s lattice meets water off a deck, or the plaza: river CITY 11, 18, 25 and 59, relief-60 CITY 9, 11, 15, 34, 64 and 88, small river towns', { timeout: 600_000 }, () => {
+    // Red before the rule in river 11, 25 and 59, relief-60 11, 15, 34 and 64 and the test size's 2 and 72, an edge or two each.
+    const size = (areaHa: number, walledHa: number): typeof RIVER_BLUEPRINT => ({ ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa }, walledHa });
+    for (const [bp, seeds] of [[RIVER_BLUEPRINT, [11, 18, 25, 59]], [RELIEF_60, [9, 11, 15, 34, 64, 88]], [size(400, 30), [2, 72, 130]], [size(30, 6), [631]]] as const) {
+      for (const seed of seeds) {
+        const { lattice: L, routes } = derived(bp, seed, { site: unbounded }).slice as S3Slice;
+        expect(routes.some((r) => r.middles.length > 0)).toBe(true);
+        for (const v of new Set(routes.flatMap((r) => r.middles))) {
+          for (let e = L.graph.offsets[v]; e < L.graph.offsets[v + 1]; e += 1) {
+            if (L.graph.weights[e] < Infinity) expect(edgeCost(L.costs, L.points[v], L.points[L.graph.targets[e]], 0, 0, L.spacingCm), `${String(seed)}: ${String(v)}`).toBeLessThan(Infinity);
+          }
+        }
+      }
+    }
   });
 
   it('flat CITY 1 to 20: the slice\'s lattice sound, no two roads across one another but at a node, the axes no longer seen', { timeout: 300_000 }, () => {

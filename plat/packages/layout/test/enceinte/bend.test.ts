@@ -327,8 +327,9 @@ describe('the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled 
   }, 300_000);
 });
 
-describe('the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the replay of M0-x-02 s2 finding (b))', () => {
-  const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30, rings: { walls: 2, growth: 1.6 } };
+describe('the base RIVER fixture at seed 2, 900 ha, 45 ha walled (Q40; the replay of M0-x-02 s2 finding (b))', () => {
+  // 45 ha, not the finding's 30: of those the first wall would hold 3 ha beyond the river and stop at it, and no limit stops the town (Q339).
+  const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 45, rings: { walls: 2, growth: 1.6, riverLimitM: 1_000 } };
 
   it('runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run', () => {
     const r = runBase(RIVER, 2, { kind: 'all' });
