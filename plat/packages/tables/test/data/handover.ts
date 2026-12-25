@@ -4,7 +4,8 @@
 // table is held to its version-1 content (handover-v1.json) cell by cell: no version-1 cell lost; a cell that moved, or
 // a cell added, lies inside one of the table's hand-overs and carries the 'M-1 ⟨date⟩' provenance with its unit and its
 // calibratable flag kept; every other cell keeps its version-1 content (value, unit, provenance, flag and markers). A
-// table no run item receives stays at its golden version. Not a test file.
+// table no run item receives stays at its golden version. Past the golden version a table also holds the cells M0-s-02
+// itself added to it (OWN_CELLS), each with exactly its content there: no run item writes them. Not a test file.
 import { expect } from 'vitest';
 import { parseTable, provenanceForm, TABLE_SOURCES, type Cell, type M0TableId, type Table } from '../../src/index.js';
 import golden from './golden.json';
@@ -44,16 +45,33 @@ export const HAND_OVERS: Readonly<Record<string, readonly HandOver[]>> = {
   bands: [{ receiver: 'M0-c-07b', what: 'the band table on a statistics miss', rows: '*', cells: '*' }],
 };
 
+/** `interior/⟨band⟩/laneFallsToAlley`: may a refused back lane of that band fall to a through alley (§4.6; Q270)? */
+const laneFallsToAlley = (value: boolean): Cell => ({ value, unit: 'none', provenance: 'own', calibratable: false });
+
+/** The cells M0-s-02 itself added past version 1, by table, row and cell, each whole: no run item may write them. */
+export const OWN_CELLS: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, Cell>>>>>> = {
+  interior: {
+    squalid: { laneFallsToAlley: laneFallsToAlley(true) },
+    poor: { laneFallsToAlley: laneFallsToAlley(true) },
+    modest: { laneFallsToAlley: laneFallsToAlley(true) },
+    comfortable: { laneFallsToAlley: laneFallsToAlley(true) },
+    prosperous: { laneFallsToAlley: laneFallsToAlley(false) },
+    rich: { laneFallsToAlley: laneFallsToAlley(false) },
+  },
+};
+
 /** The version-1 raw files of the handed-over tables, by id. */
 export const V1 = v1.tables as Readonly<Record<string, unknown>>;
 
 /**
  * A fresh copy of a table's raw file as a simulated hand-over starts from: the version-1 copy for a handed-over table
- * (so a simulation means the same thing after a real hand-over has bumped the shipped file), the shipped file otherwise.
+ * (so a simulation means the same thing after a real hand-over has bumped the shipped file) with the item's own cells
+ * added, the shipped file otherwise.
  */
 export function simBase<T>(id: string): T {
-  const raw = V1[id] ?? TABLE_SOURCES.get(id as M0TableId);
-  return JSON.parse(JSON.stringify(raw)) as T;
+  const raw = JSON.parse(JSON.stringify(V1[id] ?? TABLE_SOURCES.get(id as M0TableId))) as { rows: Record<string, Record<string, Cell>> };
+  for (const [rk, own] of Object.entries(OWN_CELLS[id] ?? {})) for (const [ck, c] of Object.entries(own)) raw.rows[rk][ck] = { ...c };
+  return raw as T;
 }
 
 /** Is the table at its golden.json version (the design's defaults) rather than past it (a run item's declared change)? */
@@ -102,11 +120,19 @@ export function handOverProblems(t: Table): string[] {
       }
     }
   }
+  if (t.version > base.version) {
+    for (const [rk, own] of Object.entries(OWN_CELLS[t.id] ?? {})) {
+      for (const ck of Object.keys(own)) if (!t.has(rk, ck)) out.push(`${at(rk, ck)}: one of the item's own cells lost`);
+    }
+  }
   for (const [rk, row] of t.rows) {
     for (const [ck, now] of row) {
       if (base.has(rk, ck)) continue;
       moved = true;
-      if (!handedOver(t.id, rk, ck)) out.push(`${at(rk, ck)}: added outside the table's hand-overs`);
+      const own = OWN_CELLS[t.id]?.[rk]?.[ck];
+      if (own !== undefined) {
+        if (content(now) !== content(own)) out.push(`${at(rk, ck)}: one of the item's own cells changed`);
+      } else if (!handedOver(t.id, rk, ck)) out.push(`${at(rk, ck)}: added outside the table's hand-overs`);
       else if (provenanceForm(now.provenance) !== 'M-1') out.push(`${at(rk, ck)}: added without the hand-over's provenance 'M-1 ⟨date⟩'`);
     }
   }

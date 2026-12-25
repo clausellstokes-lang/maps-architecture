@@ -1,59 +1,65 @@
 {
   "table": "interior",
-  "version": 1,
+  "version": 2,
   "section": "§4.6",
   "rows": {
     "squalid": {
       "reach.open": {"value": 0.25, "unit": "weight", "provenance": "own", "calibratable": true},
       "reach.passage": {"value": 0.75, "unit": "weight", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
       "reach.gated": {"value": 0, "unit": "weight", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
-      "hiddenShare": {"value": 0.2, "unit": "share", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}}
+      "hiddenShare": {"value": 0.2, "unit": "share", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
+      "laneFallsToAlley": {"value": true, "unit": "none", "provenance": "own", "calibratable": false}
     },
     "poor": {
-      "shares.court": {"value": 0.35, "unit": "share", "provenance": "own", "calibratable": true},
-      "shares.backLane": {"value": 0.25, "unit": "share", "provenance": "own", "calibratable": true},
-      "shares.throughAlley": {"value": 0.3, "unit": "share", "provenance": "own", "calibratable": true},
-      "shares.rearPlots": {"value": 0.1, "unit": "share", "provenance": "own", "calibratable": true},
+      "shares.court": {"value": 0.355, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
+      "shares.backLane": {"value": 0.248, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
+      "shares.throughAlley": {"value": 0.298, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
+      "shares.rearPlots": {"value": 0.099, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
       "reach.open": {"value": 0.25, "unit": "weight", "provenance": "own", "calibratable": true},
       "reach.passage": {"value": 0.75, "unit": "weight", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
       "reach.gated": {"value": 0, "unit": "weight", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
-      "hiddenShare": {"value": 0.12, "unit": "share", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}}
+      "hiddenShare": {"value": 0.12, "unit": "share", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
+      "laneFallsToAlley": {"value": true, "unit": "none", "provenance": "own", "calibratable": false}
     },
     "modest": {
-      "shares.court": {"value": 0.45, "unit": "share", "provenance": "own", "calibratable": true},
-      "shares.backLane": {"value": 0.3, "unit": "share", "provenance": "own", "calibratable": true},
-      "shares.throughAlley": {"value": 0.15, "unit": "share", "provenance": "own", "calibratable": true},
-      "shares.rearPlots": {"value": 0.1, "unit": "share", "provenance": "own", "calibratable": true},
+      "shares.court": {"value": 0.457, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
+      "shares.backLane": {"value": 0.296, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
+      "shares.throughAlley": {"value": 0.148, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
+      "shares.rearPlots": {"value": 0.099, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
       "reach.open": {"value": 0.7, "unit": "weight", "provenance": "own", "calibratable": true},
       "reach.passage": {"value": 0.3, "unit": "weight", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
       "reach.gated": {"value": 0, "unit": "weight", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
-      "hiddenShare": {"value": 0.04, "unit": "share", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}}
+      "hiddenShare": {"value": 0.04, "unit": "share", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
+      "laneFallsToAlley": {"value": true, "unit": "none", "provenance": "own", "calibratable": false}
     },
     "comfortable": {
       "reach.open": {"value": 0.8, "unit": "weight", "provenance": "own", "calibratable": true},
       "reach.passage": {"value": 0.15, "unit": "weight", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
       "reach.gated": {"value": 0.05, "unit": "weight", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
-      "hiddenShare": {"value": 0.02, "unit": "share", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}}
+      "hiddenShare": {"value": 0.02, "unit": "share", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
+      "laneFallsToAlley": {"value": true, "unit": "none", "provenance": "own", "calibratable": false}
     },
     "prosperous": {
-      "shares.court": {"value": 0.65, "unit": "share", "provenance": "own", "calibratable": true},
-      "shares.backLane": {"value": 0.15, "unit": "share", "provenance": "own", "calibratable": true},
-      "shares.throughAlley": {"value": 0.05, "unit": "share", "provenance": "own", "calibratable": true},
-      "shares.rearPlots": {"value": 0.15, "unit": "share", "provenance": "own", "calibratable": true},
+      "shares.court": {"value": 0.659, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
+      "shares.backLane": {"value": 0.146, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
+      "shares.throughAlley": {"value": 0.049, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
+      "shares.rearPlots": {"value": 0.146, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
       "reach.open": {"value": 0.6, "unit": "weight", "provenance": "own", "calibratable": true},
       "reach.passage": {"value": 0.05, "unit": "weight", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
       "reach.gated": {"value": 0.35, "unit": "weight", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
-      "hiddenShare": {"value": 0.04, "unit": "share", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}}
+      "hiddenShare": {"value": 0.04, "unit": "share", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
+      "laneFallsToAlley": {"value": false, "unit": "none", "provenance": "own", "calibratable": false}
     },
     "rich": {
-      "shares.court": {"value": 0.75, "unit": "share", "provenance": "own", "calibratable": true},
-      "shares.backLane": {"value": 0.1, "unit": "share", "provenance": "own", "calibratable": true},
+      "shares.court": {"value": 0.761, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
+      "shares.backLane": {"value": 0.096, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
       "shares.throughAlley": {"value": 0, "unit": "share", "provenance": "own", "calibratable": true},
-      "shares.rearPlots": {"value": 0.15, "unit": "share", "provenance": "own", "calibratable": true},
+      "shares.rearPlots": {"value": 0.143, "unit": "share", "provenance": "M-1 2026-10-04", "calibratable": true},
       "reach.open": {"value": 0.3, "unit": "weight", "provenance": "own", "calibratable": true},
       "reach.passage": {"value": 0, "unit": "weight", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
       "reach.gated": {"value": 0.7, "unit": "weight", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
-      "hiddenShare": {"value": 0.08, "unit": "share", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}}
+      "hiddenShare": {"value": 0.08, "unit": "share", "provenance": "own", "calibratable": true, "extension": {"over": "both", "mode": "weight"}},
+      "laneFallsToAlley": {"value": false, "unit": "none", "provenance": "own", "calibratable": false}
     },
     "settings": {
       "deepFactor": {"value": 2, "unit": "ratio", "provenance": "architecture 2026-09-25", "calibratable": false},
