@@ -296,16 +296,16 @@ const river = (x0: number, width: number, deckY: number): Site['water'] => ({
 });
 const SMALL = { frameAreaHa: 30, walledHa: 6 };
 
-/** The folder's small-site slices, dry and on a river, with their digests: recorded by round S9, whose edge and picks moved every one (C-0602). */
+/** The folder's small-site slices, dry and on a river, with their digests: recorded by round S15, whose roads moved every one (C-0603). */
 const RECORDED: readonly { name: string; site: () => Site; opts?: SliceOptions; digest: string }[] = [
-  ...([[1, '537a5088df4d5435'], [2, 'b0ec893a949f5de5'], [3, '5e546d2d39366f62'], [7, 'aed73c08d1d3e312'], [11, 'ba56eae8deadd689'], [13, 'c660eebf4782f5ff']] as const).map(([seed, digest]) => ({ name: `small site ${String(seed)}`, site: () => smallSite(seed), digest })),
-  { name: 'the capped site 4', site: () => smallSite(4, { frameAreaHa: 100, walledHa: 220 }), opts: { requestedN: 3 }, digest: '7429243277cfa1da' },
-  ...([[81, '621671fec5849909'], [136, 'da590079c7244bcb'], [1229, '089a98c028113194'], [1484, '530a55b8986245ea'], [1902, '35d2cdfad0c93858'], [2402, 'f8739213e5dacb86'], [2466, '61909877cf6e01a7'], [2643, '5db16b0fd1d8f332'], [3529, '91b09396da5ab37a'], [3716, 'd42e5a93a9ff1c91'], [19818, 'fb6db086e8da2416']] as const).map(([seed, digest]) => ({ name: `small flat frame ${String(seed)}`, site: () => smallSite(seed, SMALL), digest })),
-  { name: 'river site 3', site: () => smallSite(3, { water: river(20_000, 2_000, 10_000) }), opts: { requestedN: 6 }, digest: '679bd1f1690dfad8' },
-  { name: 'river site 4', site: () => smallSite(4, { water: river(25_000, 4_000, 5_000) }), opts: { requestedN: 3 }, digest: '10c5221112980169' },
-  { name: 'river site 21, deck at 0', site: () => smallSite(21, { water: river(10_000, 4_000, 0) }), opts: { requestedN: 3 }, digest: '82294ce66f1e2d63' },
-  { name: 'river site 21, deck at 200 m', site: () => smallSite(21, { water: river(10_000, 4_000, 20_000) }), opts: { requestedN: 3 }, digest: 'ace2fb441790c458' },
-  { name: 'river site 25', site: () => smallSite(25, { water: river(20_000, 4_000, 0) }), opts: { requestedN: 3 }, digest: '7057370134364e1e' },
+  ...([[1, 'cfcd43db81dbcd2f'], [2, 'e27b6736a9cddcfb'], [3, 'bed2f99212272230'], [7, '65b272c2d4f1d835'], [11, '1b311277ac2fb4c3'], [13, '1e08a19001cecf9e']] as const).map(([seed, digest]) => ({ name: `small site ${String(seed)}`, site: () => smallSite(seed), digest })),
+  { name: 'the capped site 4', site: () => smallSite(4, { frameAreaHa: 100, walledHa: 220 }), opts: { requestedN: 3 }, digest: '9d6b19751b414804' },
+  ...([[81, '343570052faba0a6'], [136, '355dc713d358bf8c'], [1229, 'bcf2e55cb588d944'], [1484, '95d7413f44bf7493'], [1902, '53588370bea6487c'], [2402, 'def1dbef75a5b29a'], [2466, 'e4b279ca7d78a30d'], [2643, 'fc6c0fa2508a6977'], [3529, '5d02b6b5bd9ad7f4'], [3716, '7f61def4203e4400'], [19818, '86c8b7a5611618b7']] as const).map(([seed, digest]) => ({ name: `small flat frame ${String(seed)}`, site: () => smallSite(seed, SMALL), digest })),
+  { name: 'river site 3', site: () => smallSite(3, { water: river(20_000, 2_000, 10_000) }), opts: { requestedN: 6 }, digest: 'd8a7c317ada4294b' },
+  { name: 'river site 4', site: () => smallSite(4, { water: river(25_000, 4_000, 5_000) }), opts: { requestedN: 3 }, digest: 'b9a8ae02dc22994d' },
+  { name: 'river site 21, deck at 0', site: () => smallSite(21, { water: river(10_000, 4_000, 0) }), opts: { requestedN: 3 }, digest: '1aeccb0e478eb8ff' },
+  { name: 'river site 21, deck at 200 m', site: () => smallSite(21, { water: river(10_000, 4_000, 20_000) }), opts: { requestedN: 3 }, digest: '3d8a9ef4844f15dd' },
+  { name: 'river site 25', site: () => smallSite(25, { water: river(20_000, 4_000, 0) }), opts: { requestedN: 3 }, digest: '40bde1313f74b952' },
 ];
 
 describe('a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602)', () => {

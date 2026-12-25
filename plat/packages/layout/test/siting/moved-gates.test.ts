@@ -38,7 +38,7 @@ describe('withGatesAt: a slice takes its gates\' new places (C-0602)', () => {
   it('each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was', () => {
     const s = sliceOf(1);
     const before = digestOf(s);
-    const slides = [3_800, -3_800, 1_000, -1_000, 6_000, 0, -200];
+    const slides = [3_800, -3_800, 2_000, -2_000, 6_000, 0, -200];
     const to = s.gates.map((g, i) => along(s, g, slides[i]));
     const m = moved(s, to.map((q) => q.at));
     expect(m.gates).toHaveLength(s.gates.length);

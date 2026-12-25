@@ -93,16 +93,12 @@ describe('gates on the boundary (§4.2 S3 (7))', () => {
 
   it('takes the first exit when a route leaves, re-enters and leaves again', () => {
     const s = sliceOf(1);
-    const g = s.gates[0];
-    const r = s.routes[0];
+    // A gate whose inside node has another unselected neighbour: a second, later exit.
+    const exits = s.gates.map((q) => [...s.lattice.adjacency.subarray(6 * q.edge[0], 6 * q.edge[0] + 6)].find((x) => x !== -1 && x !== q.edge[1] && s.levelSet.selected[x] === 0) ?? -1);
+    const i = exits.findIndex((x) => x !== -1);
+    expect(i).not.toBe(-1);
+    const [g, r, w] = [s.gates[i], s.routes[i], exits[i]];
     const [u, v] = g.edge;
-    // Another unselected neighbour of the gate's inside node: a second, later exit.
-    let w = -1;
-    for (let d = 0; d < 6; d += 1) {
-      const x = s.lattice.adjacency[6 * u + d];
-      if (x !== -1 && x !== v && s.levelSet.selected[x] === 0) w = x;
-    }
-    expect(w).not.toBe(-1);
     const nodes = [...r.nodes.slice(0, g.routeIndex + 2), u, w, ...r.nodes.slice(g.routeIndex + 2)];
     const [again] = gatesOnBoundary([{ ...r, nodes }], s.threshold.t, s.levelSet);
     expect(again?.edge).toEqual([u, v]);
@@ -174,7 +170,7 @@ describe('gate routes (§4.2 S3 (5))', () => {
       }
     });
 
-    it(`seed ${String(seed)}: the inward part is the plaza-rooted tree's path to the pick, the outward a least-cost path to the frame`, () => {
+    it(`seed ${String(seed)}: the inward part is the plaza-rooted tree's path to the pick, the outward the least-cost path to the rim on its own radius`, () => {
       const s = sliceOf(seed);
       const tree = plazaTree(s.lattice);
       const rim: number[] = [];
@@ -185,16 +181,22 @@ describe('gate routes (§4.2 S3 (5))', () => {
         expect(r.nodes[r.pickAt]).toBe(pick?.node);
         // Inward: the tree path.
         for (let k = 1; k <= r.pickAt; k += 1) expect(tree.prev[r.nodes[k]]).toBe(r.nodes[k - 1]);
-        // Outward: ends on the frame's rim, at the least cost any path from the pick to the rim has.
+        // Outward: ends on the frame's rim, at the bearing of the pick seen from the nucleus (C-0603), at the least cost any
+        // path from the pick to that rim node has; the cheapest way to the whole rim is no dearer.
         const end = r.nodes[r.nodes.length - 1];
         expect(s.lattice.rim[end]).toBe(1);
-        const best = astar(s.lattice.graph, r.nodes[r.pickAt], rim);
-        expect(best.ok).toBe(true);
-        if (best.ok) expect(r.cost - tree.dist[r.nodes[r.pickAt]]).toBeCloseTo(best.value.cost, 3);
+        const best = astar(s.lattice.graph, r.nodes[r.pickAt], [end]);
+        const any = astar(s.lattice.graph, r.nodes[r.pickAt], rim);
+        expect(best.ok && any.ok).toBe(true);
+        if (best.ok && any.ok) {
+          expect(r.cost - tree.dist[r.nodes[r.pickAt]]).toBeCloseTo(best.value.cost, 3);
+          expect(any.value.cost).toBeLessThanOrEqual(best.value.cost);
+        }
         // The bearing is the direction from the pick to the rim node reached.
         const a = s.lattice.points[r.nodes[r.pickAt]];
         const b = s.lattice.points[end];
         expect(r.bearingCdeg).toBe(bearingCdeg(b.x - a.x, b.y - a.y));
+        expect(angularGap(r.bearingCdeg, bearingCdeg(a.x - s.site.centre.x, a.y - s.site.centre.y))).toBeLessThanOrEqual(300);
         // Consecutive nodes are lattice neighbours over passable edges.
         for (let k = 1; k < r.nodes.length; k += 1) expect(s.lattice.adjacency.subarray(6 * r.nodes[k - 1], 6 * r.nodes[k - 1] + 6)).toContain(r.nodes[k]);
         // A simple path: S4 commits it as one way (C-0249).
@@ -321,8 +323,21 @@ describe('gate routes (§4.2 S3 (5))', () => {
       expect(u.count).toBe(50);
       expect(u.limit).toBe(50);
     }
-    // A limit one above the largest route's own charge serves every route.
-    const most = Math.max(...s.routes.map((r) => r.charged));
+    // A limit one above the most nodes a FIRST search labels (to the whole rim, this test's own count) serves every route; the
+    // second search, along the radius, refuses none (C-0603).
+    const { frame, points, minCostPerCm, rimInsetCm, graph, rim } = s.lattice;
+    const targets = points.map((_, i) => i).filter((i) => rim[i] === 1);
+    const most = Math.max(
+      ...s.picks.map((p) => {
+        let labelled = 0;
+        astar(graph, p.node, targets, (v) => {
+          labelled += 1;
+          const q = points[v];
+          return minCostPerCm * Math.max(0, Math.min(q.x - frame.minX, frame.maxX - q.x, q.y - frame.minY, frame.maxY - q.y) - rimInsetCm);
+        });
+        return labelled;
+      }),
+    );
     expect(gateRoutes(tree, s.picks, { nodeLimit: most + 1 }).unserved).toEqual([]);
     expect(gateRoutes(tree, s.picks, { nodeLimit: most }).unserved.length).toBeGreaterThan(0);
   });

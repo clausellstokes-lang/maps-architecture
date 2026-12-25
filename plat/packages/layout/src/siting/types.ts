@@ -122,9 +122,9 @@ export interface GatePick {
   ordinal: number;
   node: number;
   at: LatticePoint;
-  /** The candidate nodes in score order, the pick first (F-WALL's re-draw reads the next, §4.2 S3 (7)). */
+  /** The candidate nodes in score order, the pick first (F-WALL's re-draw takes one not yet offered, §4.2 S3 (7)). */
   ranked: number[];
-  /** The bearing it serves when one was requested (cdeg); absent: the route's least-cost outward bearing. */
+  /** The bearing it serves when one was requested (cdeg); absent: its own radius from the nucleus, or the cheapest way out (C-0603). */
   requestedBearingCdeg?: number;
   forced: boolean;
 }
@@ -138,12 +138,12 @@ export interface GateRoute {
   attachIndex: number;
   /** The lattice nodes from the attach node through the pick to the rim. */
   nodes: number[];
-  /** Index of the pick within `nodes` (after a reroute, at most the gate's inside node). */
+  /** Index of the pick within `nodes`; on a route that no longer passes it, at most the gate's inside node's. */
   pickAt: number;
-  /** The least-cost outward direction from the pick to the frame (cdeg), or the requested bearing. */
+  /** The direction from the pick to the rim node the route ends at (cdeg; after a reroute, from its gate), or the requested bearing. */
   bearingCdeg: number;
   cost: number;
-  /** route.nodes charged by the heap A* beyond the pick. */
+  /** route.nodes charged by the route's searches beyond the pick. */
   charged: number;
 }
 
@@ -223,7 +223,7 @@ export interface GateRung {
   /** redraw / drop: F-WALL's gate rungs; reroute: a route's outward stretch re-solved outside the stage (C-0201 (6)). */
   rung: 'redraw' | 'drop' | 'reroute';
   ordinal: number;
-  /** The pick ordinal whose gate it coincided with (−1 for a reroute). */
+  /** The pick ordinal whose gate it stood too near to (−1 for a reroute). */
   with: number;
   /** The re-draw's or reroute's attempt (1 … 3); 0 for a drop. */
   attempt: number;
@@ -251,7 +251,10 @@ export interface S3Slice {
   /** N₁ by the land law (or the request). */
   n: number;
   picks: GatePick[];
+  /** The routes in the courses S4 commits and the strips are cut along: those of (5) to (7), each laid again where it doubles back (C-0603). */
   routes: GateRoute[];
+  /** `field`'s road set: the routes as (5) solved them, a rerouted one as rerouted. Whoever recomputes `field` reads these. */
+  solvedRoutes: GateRoute[];
   field: Field;
   threshold: Threshold;
   levelSet: LevelSet;
@@ -263,7 +266,7 @@ export interface S3Slice {
 
 /** The slice's report (§5.4's rows it fills). */
 export interface S3Report {
-  /** route.nodes charged: the tree's settled nodes, then each route's A*. */
+  /** route.nodes charged: the tree's settled nodes, then each route's searches. */
   work: { 'route.nodes': number };
   routeNodesLimit: number;
   gateRungs: GateRung[];
@@ -272,4 +275,8 @@ export interface S3Report {
   shortfallCm2: number;
   /** N less the gates placed: picks dropped by F-WALL or left unserved (main gates < N, reported). */
   gatesDropped: number;
+  /** Per gate, in the gates' order: the length (cm) of its whole route that lies nearer than `primary`'s separation to another leg of it. */
+  nearCm: number[];
+  /** The pairs of routes that meet, part and meet again: S4 joins them where they meet. */
+  meetAgain: number;
 }

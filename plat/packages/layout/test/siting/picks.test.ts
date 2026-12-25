@@ -190,7 +190,7 @@ describe("§4.2 S3 (7)'s deck rule excludes a straddling deck edge in both direc
 
   it('a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only', () => {
     // The river at x 250–290 m, its deck at y 50 m: seed 4's second route leaves the stage on the deck edge from the west
-    // bank's last node into the water, its gate (241.90 m, 65.46 m) on land, west of the shore. NO-SHIFT: such a gate
+    // bank's last node into the water, its gate (242.03 m, 65.46 m) on land, west of the shore. NO-SHIFT: such a gate
     // was pinned by the trace before the rule, and stands (C-0397).
     const x0 = 25_000;
     const band = [P(x0, -100_000), P(x0 + 4_000, -100_000), P(x0 + 4_000, 100_000), P(x0, 100_000)];
@@ -200,7 +200,7 @@ describe("§4.2 S3 (7)'s deck rule excludes a straddling deck edge in both direc
     const solved = gateRoutes(plazaTree(L), s.picks, { nodeLimit: s.report.routeNodesLimit }).routes;
     expect(s.routes).toEqual(solved);
     const g = s.gates.find((q) => q.ordinal === 1);
-    expect(g?.at).toEqual(P(24_190, 6_546));
+    expect(g?.at).toEqual(P(24_203, 6_546));
     if (g === undefined) return;
     expect(meetsWater(L, L.points[g.edge[0]], L.points[g.edge[1]])).toBe(true);
     expect(inWater(L, g.at)).toBe(false);
@@ -219,7 +219,7 @@ describe('picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204)', 
   // the decks straddling the boundary, T and the boundary kept as (5) solved it (C-0397): every gate stands on ground.
   const layouts: readonly { seed: number; x0: number; deckY: number; bridgehead: boolean }[] = [
     { seed: 21, x0: 10_000, deckY: 20_000, bridgehead: false },
-    { seed: 25, x0: 20_000, deckY: 0, bridgehead: true },
+    { seed: 3, x0: 20_000, deckY: 0, bridgehead: true },
   ];
   for (const { seed, x0, deckY, bridgehead } of layouts) {
     it(`seed ${String(seed)}, river at x ${String(x0 / 100)}–${String(x0 / 100 + 40)} m, deck at y ${String(deckY / 100)} m: no pick or gate on water, every route served, N gates`, () => {

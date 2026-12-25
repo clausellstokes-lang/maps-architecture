@@ -2,6 +2,8 @@
 // for the property tests, towns derived through S1 and S3, and the readers the tests share.
 import { createHash } from 'node:crypto';
 import { ok, stageText, type LatticePoint, type Seed } from '@plat/kernel';
+import { parseTable, TABLE_IDS, tableView, type TableView } from '@plat/tables';
+import { s6Table } from '../../src/districts/table.js';
 import { baseArena, createRegistry, flatFixture, registerBase, RIVER_BLUEPRINT, run, s3Slice, type BaseBlueprint, type FlatFixtureOptions, type S3Slice, type Site } from '../../src/index.js';
 import type { XY } from '../../src/siting/geom.js';
 
@@ -25,6 +27,38 @@ export function smallSite(seed: number, opts: FlatFixtureOptions = {}): Site {
   return flatFixture(seed, { frameAreaHa: 400, walledHa: 30, ...opts });
 }
 
+/** The tables view every fixture reads, with the cells given (`table/row/cell`) at other values. */
+export function tablesWith(cells: Readonly<Record<string, number>>, base: TableView = tableView(TABLE_IDS, [s6Table()])): TableView {
+  const changed = new Map<string, ReturnType<typeof parseTable>>();
+  for (const id of new Set(Object.keys(cells).map((k) => k.split('/')[0]))) {
+    const t = base.table(id as never);
+    const rows: Record<string, Record<string, unknown>> = {};
+    for (const [rk, row] of t.rows) {
+      const out: Record<string, unknown> = {};
+      for (const [ck, c] of row) out[ck] = { ...c, value: cells[`${id}/${rk}/${ck}`] ?? c.value };
+      rows[rk] = out;
+    }
+    changed.set(id, parseTable(id as never, { table: id, version: t.version, section: t.section, rows }));
+  }
+  return Object.assign(Object.create(base) as TableView, { table: (id: string) => changed.get(id) ?? base.table(id as never) });
+}
+
+/** The ground of the pins that measure roads on flat or made ground: no older field lines, no good and poor ground (`site.land`'s two strengths 0). */
+export const EVEN_GROUND: Readonly<Record<string, number>> = { 'ways/graph/grainAcross': 0, 'ways/graph/groundVary': 0 };
+export const EVEN: TableView = tablesWith(EVEN_GROUND);
+
+/** The site with its ground at `height(x, y)` (cm, at the raster's cell centres). */
+export function onGround(site: Site, height: (x: number, y: number) => number): Site {
+  const t = site.terrain;
+  for (let j = 0; j < t.rows; j += 1) for (let i = 0; i < t.cols; i += 1) t.heightCm[j * t.cols + i] = Math.round(height(t.originX + (i + 0.5) * t.cellCm, t.originY + (j + 0.5) * t.cellCm));
+  return site;
+}
+
+/** The site on a plane rising `east` and `north` (rise over run). */
+export function tilted(site: Site, east: number, north: number): Site {
+  return onGround(site, (x, y) => east * x + north * y);
+}
+
 /** A lattice point. */
 export function P(x: number, y: number): LatticePoint {
   return { x, y } as LatticePoint;
@@ -39,7 +73,7 @@ export function vertexIndex(ring: readonly LatticePoint[], p: LatticePoint): num
 export function digestOf(s: S3Slice): string {
   const l = s.levelSet;
   const set = { t: l.t, selected: [...l.selected].join(''), filled: l.filled, landCm2: l.landCm2, contour: l.contour, contourEdges: l.contourEdges, rings: l.rings, outline: l.outline, smoothPasses: l.smoothPasses };
-  return createHash('sha256').update(JSON.stringify([s.n, s.picks, s.routes, [...s.field.T], s.threshold, set, s.gates, s.gateSites, s.destinations, s.report])).digest('hex').slice(0, 16);
+  return createHash('sha256').update(JSON.stringify([s.n, s.picks, s.routes, s.solvedRoutes.map((r) => r.nodes), [...s.field.T], s.threshold, set, s.gates, s.gateSites, s.destinations, s.report])).digest('hex').slice(0, 16);
 }
 
 /** The sharpest outward turn (degrees) of a counter-clockwise ring where `where` says, read every 5 m with arms of 25 m along the ring. */
