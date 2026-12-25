@@ -212,7 +212,7 @@ export function onGateSide(points: readonly RoutePoint[], spans: readonly { at: 
   const out = withoutCrossings(points.filter((_p, i) => keep[i]), (a, b) => {
     if (partLeavesWall([a, b], wall, inward)) return false;
     return a.pin === 'gate' ? !joinNearWall(a.at, b.at, wall) : b.pin !== 'gate' || !joinNearWall(b.at, a.at, wall);
-  });
+  }, points);
   if (out === null) return { points: points.slice(), spans: spans.slice() };
   return { points: out.slice(), spans: spans.map((x) => ({ at: out.indexOf(points[x.at]), bridge: x.bridge })) };
 }
@@ -387,7 +387,7 @@ export function runS4(input: S4Input, opts: S4Options = {}): KernelResult<S4Outp
     plaza: slice.plaza.ring,
     wall: input.commit.traced.line,
     bridges: water.bridges,
-    gates: input.commit.gates.filter((g) => g.kind === 'main'),
+    gates: input.commit.gates,
     rungs: built.rungs,
     routeNodes: built.work,
     unserved: built.unserved,

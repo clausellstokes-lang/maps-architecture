@@ -681,3 +681,120 @@ mirror `/home/user/maps-scratch/waves/check-M0-c-03/s5`, PLAT_FUZZ_RUNS=1000, PL
 | N-s5c-5 | **relief-3000 seed 109, now reaching S6, fails the bench's `countLaw`, `gateWards` and `corpus` bars** in both configurations (countLaw off by 83, 121 district faces with 10 roof downgrades: 3 `notSimple`, 7 `sharpCorner`). Seed 18 fails the same three bars on the base and on the head alike, so it is the family's state on relief-3000 (M0-e-06's bars, the districts' items'), not the round's; before the round seed 109 left them unobserved. CONFIRMED (the bench's own harness in this seat's mirrors, `--seeds 1 --first 109 / 18 --fixture relief-3000 --config both`). | M0-e-06's next summary run re-records the town (the builder's N-s5-4); the bars' owners read it there | the session |
 | N-s5c-6 | **`simple.test.ts`' coarse cell is not the bench's whole coarse configuration**: it registers the coarse RiverStrategy and runs the base's S6, where the bench's `coarse` also switches S6's second half (`composedS6Run(true)`, `fieldsCoarsen`). S4's input is the same either way, and the bench's own harness commits S6 on seed 109 coarse. A tightening of the claim "in both configurations", not a gap in the fix. CONFIRMED (the test's text, the bench's run). | Say so in the test's header, or compose S6 as the bench does when the layout package may read it | M4 |
 | N-s5c-7 | **RELATED@1000's three reds at PLAT_FUZZ_SEED=20261223, all on the head's declared list, none the round's.** (1) `bench/test/site/summary.test.ts`' canary: 'relief-60 coarse seed 46 moved: re-run the summary (Q36)', derived digest `4c9647bf…` against the summary's `eb2046dd…` — the SAME red with the same derived digest on the round's base (this lane's `mirror-base`), and the canary's town is equal on the base / head twin of S4: the summary was stale before the round (J772 (7)). (2) `bench/test/timing-phase/script.test.ts`' real-detector case named another worker of its chunk ('MainThread … at ≥ 10 % CPU'); alone at one worker and the same seed 19 / 19 (Q209's load flake). (3) `bench/test/ladder-coverage/entry.test.ts`' summary-path assertion, red from a mirror only (the path holds no `/plat/`). CONFIRMED (the three runs and the two re-runs). | (1) M0-e-06's next summary run; (2) M0-t-00 S2, in flight; (3) none | the session |
+
+## Hardening round S6 (lane `build/M0-c-03-fix-s6`, 2026-12-23): the builder's row-by-row outcome
+
+The session's hardening round S6 (J237 (2), J238, J567, J858, J859) on rows Q275 and Q274 (a) to (e). Choices row C-0578,
+ledger row L-1004. One Claude Code cloud container, linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0. The change
+is the round's prototype (`docs/validation/spec-c03-s6-2026-12-23/prototype.patch`), read whole against the entry before it was
+taken; nothing of it was altered. Every figure below was measured by this seat on its own base, the head that holds the wall group's
+two seams, unless it says otherwise.
+
+| row | outcome | evidence |
+|---|---|---|
+| LINE 1, Q275: the first wall's water gates lose their records at S4 | **FIXED** | `stage.ts`: `runS4` hands `commitRoutes` the whole of `input.commit.gates`; three comments. Pins: `stage.test.ts` "hands on every gate of S3's commit …", `frame.test.ts` seed 6, and the loan `test/enceinte/bend.test.ts`. |
+| LINE 2, Q274 (a), N-s5-2: a cut loop loses a pin or a held point | **FIXED** | `graph.ts` `cutLoops`: null where a point between the two visits is kept (`isKept`, read by `withoutCrossings` too); the first visit takes the second's pin or hold unless it has a pin. `rewrite` gives no unmoved route up. |
+| LINE 3, Q274 (b), N-s5-1: a street that passes itself within `attractCm` | **FIXED** (make it succeed; OUR OWN INTERMEDIATE) | `graph.ts` `laidPoints`, `passNear`, `crossingOf`, `coursesMeet`, `withoutCrossings`' third and fourth arguments; `commit.ts` (the ways' block moved up, the check of two chains, the spur cut's two readings); `stage.ts` (the hold's course as given). |
+| LINE 4, Q274 (c), N-s5c-1 to N-s5c-3: three guards without a test | **PINNED** (tests only) | four pins: M12 and M21 in `commit.test.ts`, M22 in `stage.test.ts`, M24 in `graph.test.ts`. |
+| LINE 5, Q274 (d), N-s5-3: a merge left out stands in no list | **FIXED** | `JunctionKeptApart.why` gains 'crossing'; `mergePlan` lists such a pair after the two older reasons. |
+| LINE 6, Q274 (e), N-s5c-6: the coarse cell's header | **DONE** (text only) | `simple.test.ts`. |
+
+**The pins on the base.** The new tests over the base's four sources (PLAT_FUZZ_RUNS=1000, seed 20261223): 24 red, 61 green. Red are all the pins
+the entry names red; green there, as it says, are LINE 4's M12, M21 and M22, and the street with a held spur of its own, folded and merged beside it.
+`bend.test.ts` is red there too, with the list of two gates.
+
+**Mutants** (the lane's mirrors, each file restored from the tree and compared; `graph`, `commit` and `stage.test.ts`, for LINE 1 `frame` and
+`bend.test.ts` as well; one worker, PLAT_FUZZ_RUNS=1000, seed 20261223, no `--bail`; the control without a mutant green, 64 / 64).
+
+| the fault | red |
+|---|---|
+| LINE 1: the filter back / the others before the main ones / in the reverse order / a gate no node carries dropped / such a gate given a way | 3 / 3 / 3 / 3 / 2 |
+| LINE 2: the condition removed / pins only / held points only | 5 / 5 / 3 |
+| the second visit carries nothing / its pin only / it takes the place of the first visit's own pin | 4 / 4 / 1 |
+| an unmoved route cut without the condition / given up | 1 / does not end (killed at 75 s, no worker left) |
+| LINE 3: the reach at 25 / at 27 cm | 7 / 9 |
+| the exact test for two segments apart / for two that share an end / the segments' boxes without the reach | 9 / 3 / 3 |
+| a short segment read as a segment / the unpinned point kept / the ends not pinned / a part's held points not pinned | 3 / 2 / 2 / 1 |
+| the loop from the first point of a short stretch / to the first point of one | 1 / 1 |
+| the course as given left out at the fold / the merge / the hold; passed over where only one segment was given | 1 / 1 / 1; 14 |
+| one smoothed chain read exactly / two read exactly / two not read / the chains' boxes without the reach | 3 / 3 / 3 / 1 |
+| any point in common taken for a shared end, in one course / between two | 1 / 1 |
+| two chains of one way at 26 cm / that reach asked of all / two ways of one street as one / none as one / the points in the shared end counted | 2 / 1 / 1 / 1 / 4 |
+| the junctions left out at the merge / the fold / the spur cut; no second reading at the spur cut | 2 / 1 / 1; 1 |
+| the stretch's first end left out / its last / the junction's reach at 26 cm / its points read as the earlier only / as the later only | 1 / 1 / 4 / 1 / 3 |
+| LINE 4: M12 / M21 / M22 / M24 | 2 / 1 / 1 / does not end (killed at 75 s) |
+| LINE 5: the pair unlisted / listed 'both_pinned' / a gate near it listed 'crossing' | 6 / 6 / 1 |
+
+54 mutants, no survivor.
+
+**The towns.** `towns.mts` on the base and on the tree, the 459 towns of its header, through S4: 456 have the same roots, level
+digests, refusals, bugs and main gates. Three move, all relief-3000 at 900 ha, all for LINE 3's defect:
+
+| town | S4, base to tree | S5, base to tree | the street read as meeting itself | chains unsmoothed |
+|---|---|---|---|---|
+| seed 6 | a692cd85e521 to fea173beb70d | ada81f74eb33 to 06e7832cc629 | `gate:1/in`: smoothed (-725, -4213) (-218, -4194) (-415, -4225), the third point beside the first segment; the first batch was refused | 7 of 7 to 2 |
+| seed 41 | 6f4b4fb66d71 to 92cdc6df4d01 | 8fc8b19bf85d to 25c74cdceeb4 | `gate:1/in`: (-3970, -616) (-4301, -142) (-4268, -191) (-3979, -605), back over its first point, smoothed and simplified | 3 of 11 to 4 |
+| seed 91 | d58472c1cd8d to 5d064191fd77 | refused before and after | `gate:0/in`: (3832, -2082) (3905, -1987) (3752, -2213) (3400, -2728), the same | 1 of 7 to 2 |
+
+No other town moves. No merge was given up in any (no pair 'crossing').
+
+**The list of records.** 27 of the 459 towns have a first wall that crosses the river (small river 10, relief-60 6, river 900 ha 4,
+river from the north 4, river at CITY 3). In each of them the run's `gates` and the list inside the record `s4` gain that wall's water gates, after the main ones,
+and nothing else of the run moves; on the base each of these walls names gates without a record, on the tree none does.
+Twenty-two towns derived through S5 on both sides (the three movers; river 900 ha 2, 5, 17, 22; the ten small river frames; river at CITY 303 and 307; flat 900 ha 1;
+north 900 ha 1; relief-60 900 ha 2): the nineteen that are no movers have equal roots and level digests at S5 too, and the seventeen of them whose first wall crosses the river
+show the first wall's `w0` and `w1` in the list (before the second wall's `w2` and `w3` where a second wall stands), each gate a wall names with its record. Four are refused at S5
+with the same words on both sides, over the second wall and not this round's: relief-3000 seed 91 ('band: the inserted trace departs …') and the small frames 6, 22 and 49 (F-WALL, M1's rungs).
+Row Q275 says that the model's digest moves with the list. At M0 it does not: every stage root and the run's root are read from
+the arenas alone, and no stage puts a record into `ModelDigest`.
+
+**The refusal census (J264, N-58).** S4 over the 459 towns: 0 before, 0 after, no bug entry on either side; first batches the kernel
+refused 1 before (seed 6), 0 after. Constructed streets, handed to `commitRoutes` by a generator of this seat's own (two or three walks on a jittered lattice
+of 25 m, some points held):
+
+| 2 000 towns each | first batch refused, base / tree | the town refused, base / tree |
+|---|---|---|
+| plain streets | 23 / 0 | 0 / 0 |
+| the first street led back to a held point 20 to 45 cm beside a point of its own, a road ending there | 1 398 / 1 187 | 1 376 / 1 187 |
+
+In the second kind 299 towns of the base's refusals commit and 110 that the base committed are refused (N-s6-1).
+
+**Gates** (the tree, the final files): `install --frozen-lockfile` 0; `lint` 0 (probe-red ok, 9 whole-tree checks); `build` 0. NEAR, `packages/layout/test/backbone/`
+and `bend.test.ts` at full strength: 14 files, 179 / 179. RELATED@1000 over `graph.ts`, `commit.ts`, `stage.ts` and `types.ts` (PLAT_FUZZ_SEED=20261223, 26 chunks of 12 files):
+306 files, 3 895 passed, 3 failed. The three stand on the brief's declared list, and each was run on the round's base too, with the same values there:
+`bench/test/site/summary.test.ts`' canary (J772 (7); relief-60 coarse seed 46, derived digest 50a5ae29… on both sides) and two of `test/growth/s5cd/trim.test.ts`, 'the trim on the runs
+the closing check met' (Q296; seed 5: 14 trims and 11 prunes on both sides; CITY seed 8: 8 and 6 on both). The 17 files that read sources from disk (J812): 210 / 210.
+The content scan: 0 unreviewed.
+
+**Notes for the session and M4.**
+* **N-s6-1** (M4; fails safe, typed) *Constructed streets that the base commits and the tree refuses.* Of the 2 000 constructed towns above,
+  110: in 45 the base had cut a pin or a held point out of a street to get there (LINE 2's defect, so the refusal is the ruled outcome). In 65 it had not: in
+  58 of these the spur cut leaves a part as given that the base's cut mended, in three it cuts more, in four it does the same and a fold is not
+  taken. Read through in seed 97 of the generator, one of the 58: the course (-4501, 4927) held, (-3459, 6632), … (-255, 4200), (-3484, 6647) held, (1116, 2094)
+  held crosses itself outright, and S5's exact reading cut that loop and was done; the reading within 26 cm finds the smaller loop back to (-3459, 6632) first, cuts it, and then
+  stands before a loop that holds the held point, so `withoutSpurs` returns the part as given, the crossing with it. The way out would be the next larger
+  loop where the innermost cannot go, or a third, exact reading at the spur cut. Not built: the entry fixes the pair and the cut, and no town meets it (none
+  of the 459 is refused; in the 176 towns of N-s6-2 `withoutCrossings` gave no part up). CONFIRMED (the runs, seed 97's reading); PLAUSIBLE (the way out).
+* **N-s6-2** (M4; not met) *A smoothed chain is read with its two ends pinned, the insertion pins its held points as well.* `opsFor` lists every held point that is
+  still on the course; `crossingOf(course(i))` and `coursesMeet` pin the ends only, as the entry says. The two differ where a point of the smoothed course
+  stands within 26 cm BEFORE a held one. Read in 176 of the towns, 912 chains with 3 725 held points inside: none stands so, and no answer differs. CONFIRMED (the count).
+* **N-s6-3** (the session; M0-e-06) Three comments of the site bench are untrue now and were left alone, as the entry says: the doc of `waterGateReceipt`
+  (`bench/src/site/receipts.ts`) and two in `bench/test/site/spike.test.ts` ("S4's gates … hold the main gates only", "S5's gates hold no
+  stage-1 water gate"). No number changes there. For M0-e-06's last round, which runs the summary anyway.
+* **N-s6-4** (the session; M0-c-04) `roadFault` (`growth/mainRoads.ts`) reads a later main road against itself exactly, and S5b has no second try: LINE 3's gap,
+  not met. That file was not touched; `crossingOf` can be taken from `backbone/graph.ts` by path.
+* **N-s6-5** (the session; row Q301) Two main streets that cross off the lattice with no junction there: the entry's own finding, the same before and
+  after this round, left alone.
+* **N-s6-6** (the session) The loan `packages/layout/test/enceinte/bend.test.ts` (one expectation, its comment, one added check) lies outside this item's
+  owns: `landed` refuses it here, so the managing session writes M0-c-02's record at the landing.
+
+## Closing check of S6 (lane `check/M0-c-03-close-s6`, 2026-12-25), for M4 and the session
+
+The verdict is `checks/M0-c-03-s6.md` (PASS). The rows below are this lane's non-blocking findings (its mutants, census and
+made towns in its own scratch `/home/user/maps-scratch/waves/check-M0-c-03/s6`, PLAT_FUZZ_RUNS=1000, PLAT_FUZZ_SEED=20261225;
+ledger row in `CLEAN-ROOM.md`). 56 mutants of its own, no survivor.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s6c-1 | **N-s6-1 measured on another generator, and read town by town.** 6 000 made towns to `commitRoutes`: one simple street on a 25 m lattice, one later inner point moved to stand 20 to 45 cm beside an earlier point of the street (held in half of the towns), in half a road ending on that earlier point. Refused: base 789, tree 351; a second batch after a refused first: base 94, tree 0; 515 of the base's refusals commit on the tree. **77 towns that the base commits are refused on the tree** ('(way, way:0) branches …; on the lattice courses too'), every one with the moved point HELD and more than 26 cm from the earlier point. Read in seeds 89 and 379: the reading within 26 cm cuts the loop back to the earlier point; the street then runs earlier point, held point, and on past the earlier point within `attractCm` (11 cm and 0.7 cm); that loop of two points holds the held point, `withoutCrossings` answers null in both readings of the spur cut, and `withoutSpurs` returns the part as given, the first loop with it. The base's exact reading made the one cut, and its smoothing then happened to round the earlier point away. Of the 77 the base's town was right in 44; in 27 its way did not pass the held point; in 4 its cut had taken the junction out of the street, so that the road ended 26 to 45 cm beside it (seed 35); in 2 its way began at the hook's tip (seed 1864). MADE input; fails safe, typed; S4 refuses 0 of the 459 towns of the census before and after. CONFIRMED (the counts, the six towns read). | With N-s6-1. Where the spur cut's last loop is the unpinned point and the held point beside it, let the held point take the unpinned point's place when no other part ends there (as `laidPoints` reads it within 26 cm), or keep the cuts already made instead of the part as given; PLAUSIBLE, not tried. Verdict by N-58: MAKE-IT-SUCCEED. | M4 |
+| N-s6c-2 | **A pin of one street within `attractCm` of ANOTHER street's segment is laid onto that street, and nothing reports it.** In 4 of the 6 000 towns above (seeds 444, 1698, 5997, 4423) the road passes the street's gate, or the attach point, at 13 to 25 cm. Both chains fall back to their lattice courses (they meet on every course they have), the kernel takes the batch, and the way ends on the road beside its pin: seed 444, `way:0` ends at (-15000, 2513) for the gate at (-15000, 2500); seed 5997, `way:0` begins at (7, 4) on the road for the attach point (0, 0). No junction is written there. The same on the base in the three towns it commits (it refuses 4423 for LINE 3's reason). MADE input: the road passes the pin by chance. The near relative of N-s6-5 / Q301 (two streets that meet off the lattice with no junction). CONFIRMED (three of the towns read on the tree, the rows of all four on both sides). | With Q301's round: two chains of two ways that still meet on their lattice courses are given their junction or are reported, never taken silently. | M4 (with Q301) |

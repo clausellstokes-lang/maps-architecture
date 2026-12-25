@@ -109,6 +109,7 @@ const TABLE: [string[], 'default' | number | '—'][] = [
   [['view.weather'], 0],
   [['site.land'], 'default'],
   [['stages.rings'], 'default'],
+  [['growth.weight'], 'default'],
 ];
 
 /** §6.1: "The registry marks which are [rerollable]: exactly …". */
@@ -246,7 +247,8 @@ describe('the concern registry: every §6.1 row present with its cap, in row ord
     for (const row of CONCERN_REGISTRY.rows) expect(concernRow(row.id)).toBe(row);
     expect(CONCERNS['terrain.noise']).toBe(0);
     expect([CONCERNS['site.land'], CONCERNS['stages.rings']]).toEqual([93, 94]);
-    expect(CONCERNS['stages.rings']).toBe(CONCERN_COUNT - 1);
+    expect(CONCERNS['growth.weight']).toBe(95);
+    expect(CONCERNS['growth.weight']).toBe(CONCERN_COUNT - 1);
     expect(concernRow(CONCERN_COUNT)).toBeUndefined();
   });
 });
