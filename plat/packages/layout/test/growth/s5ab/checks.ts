@@ -1,8 +1,10 @@
 // The item's stated promises checked on a grown run, each from the arena's own tables and plane helpers written here
 // (never through the code under test): §4.4 S5a's nested stages and gates on their boundary, S5b's N_k − c primaries and
-// the gate count, the walls and roads, T one field re-settled; and §13.2's two S5b statistics.
+// the gate count, the walls and roads, T one field re-settled; and §13.2's two S5b statistics. Since M0-c-04 S9 also: the
+// land a walled stage's rounded set holds itself, that set's outline round and outside the last wall, its wall the line of
+// its course; and of the later roads, how far apart they leave and that none crosses its stage's edge twice.
 import { fieldT, levelSet } from '../../../src/index.js';
-import { area, insideRing, lengthInside, meetings, ringDist, roleEdges, segDist, verticesWith, type Grown } from './support.js';
+import { area, cross, insideRing, lengthInside, meetings, ringDist, roleEdges, segDist, verticesWith, type Grown } from './support.js';
 
 const HA = 100_000_000;
 
@@ -51,6 +53,20 @@ export function violations(g: Grown): string[] {
         break;
       }
     }
+    // The set itself, not the threshold alone: a rounded one holds the threshold's land to one cell, or its held nodes' where
+    // those are more; one that is not rounded holds it with the pockets filled in on top.
+    const own = landOfNodes(lattice, b.set.selected);
+    const heldLand = b.held === undefined || b.held === null ? 0 : landOfNodes(lattice, b.held);
+    if (st.walled ? Math.abs(own - Math.max(b.landCm2, heldLand)) > cell : own < b.landCm2) say(`stage ${String(st.k)}: its set holds ${String(own)} cm² of land, the threshold's is ${String(b.landCm2)}, the held nodes' ${String(heldLand)}`);
+    if (st.walled) {
+      // The rounding: the boundary carries it and the outline has no point to an arterial — but where the town fills its frame,
+      // whose corner no rounding cuts (a point within the reach of the frame) —; and the last wall lies inside.
+      if (b.roundReachCm !== 15_000 || b.spanReachCm !== undefined) say(`stage ${String(st.k)}: walled, its boundary's reaches ${String(b.roundReachCm)} and ${String(b.spanReachCm)}`);
+      const f = lattice.frame;
+      const corner = sharpest(b.set.outline, (q) => Math.min(q.x - f.minX, f.maxX - q.x, q.y - f.minY, f.maxY - q.y) > 15_000);
+      if (corner > 60) say(`stage ${String(st.k)}: its outline turns outward by ${corner.toFixed(1)} degrees at one point`);
+      if (prevWall.some((q) => !insideRing(b.set.outline, q)) || meetings(sidesOf(prevWall), b.set.outline).length > 0) say(`stage ${String(st.k)}: the last wall does not lie inside its edge`);
+    } else if (b.spanReachCm !== 15_000 || b.roundReachCm !== undefined) say(`stage ${String(st.k)}: unwalled, its boundary's reaches ${String(b.spanReachCm)} and ${String(b.roundReachCm)}`);
     // (2) T as it stood is one field: S3's re-settled by the earlier stages' roads, equal to a full recompute.
     const full = fieldT(lattice, [...slice.routes, ...roadsSoFar], slice.field.a);
     let diff = 0;
@@ -77,13 +93,41 @@ export function violations(g: Grown): string[] {
     const grazes = recountC(g, st.k, wayEdges, 'meetings') - cArena;
     const want = Math.max(0, st.count.n - c);
     if (st.picks.length + st.short !== want) say(`stage ${String(st.k)}: ${String(st.picks.length)} picks and ${String(st.short)} short for N_k ${String(st.count.n)} − c ${String(c)}`);
-    if (!b.capped && st.short !== 0) say(`stage ${String(st.k)}: ${String(st.short)} destinations short on an uncapped stage`);
+    // An uncapped stage is short only where nothing is left to pick: the candidates counted here, those nearer than the
+    // floor to a crossing or a pick struck out on an unwalled stage.
+    if (!b.capped && st.short !== 0) {
+      const taken = [...st.crossings, ...st.picks].map((x) => x.bearingCdeg);
+      const left = approachable(g, st.k, clearCm, wayEdges).filter((c) => (st.walled ? !st.picks.some((p) => p.edge[0] === c.edge[0] && p.edge[1] === c.edge[1]) : taken.every((t) => gapOf(t, c.bearingCdeg) * st.count.n >= 18_000)));
+      if (left.length > 0) say(`stage ${String(st.k)}: ${String(st.short)} destinations short with ${String(left.length)} candidates left, one at bearing ${String(left[0].bearingCdeg)}`);
+    }
     if (st.roads.length + st.unserved.length !== st.picks.length) say(`stage ${String(st.k)}: ${String(st.roads.length)} roads and ${String(st.unserved.length)} unserved for ${String(st.picks.length)} picks`);
     if (st.roads.length !== want - st.short) say(`stage ${String(st.k)}: ${String(st.roads.length)} primaries added for N_k ${String(st.count.n)} − c ${String(c)} (unserved ${JSON.stringify(st.unserved)})`);
-    // (4) Each destination lies on the boundary it was picked on (a contour vertex of the stage's selection).
+    // (4) Each destination lies on the boundary it was picked on (a contour vertex of the stage's selection); a road that
+    // stays outside the stage — an unwalled one's alone — has its own on the outside node of a crossed edge, and no node inside.
     for (const r of st.roads) {
-      if (!b.set.contour.some((q) => q.x === r.pick.at.x && q.y === r.pick.at.y)) say(`stage ${String(st.k)}: destination (${String(r.pick.at.x)}, ${String(r.pick.at.y)}) is no contour vertex`);
+      if (r.pick.outside) {
+        const [u, v] = r.pick.edge;
+        const p = lattice.points[v];
+        if (st.walled) say(`${r.way.id}: outside a walled stage`);
+        if (b.set.selected[u] !== 1 || b.set.selected[v] !== 0 || p.x !== r.pick.at.x || p.y !== r.pick.at.y) say(`${r.way.id}: its destination (${String(r.pick.at.x)}, ${String(r.pick.at.y)}) is no outside node of a crossed edge`);
+        if (r.nodes.some((i) => b.set.selected[i] === 1) || insideRing(b.set.outline, r.from.at)) say(`${r.way.id}: a road that stays outside enters stage ${String(st.k)}`);
+        if (!r.nodes.includes(v)) say(`${r.way.id}: its course does not pass its destination`);
+      } else if (!b.set.contour.some((q) => q.x === r.pick.at.x && q.y === r.pick.at.y)) say(`stage ${String(st.k)}: destination (${String(r.pick.at.x)}, ${String(r.pick.at.y)}) is no contour vertex`);
     }
+    // No later road crosses its stage's edge more than once; the destinations keep their distances: in an unwalled stage half
+    // the even spacing of N_k roads from every crossing and from one another, in a walled one more than gateLaw.apartM.
+    const apartCm = walls.num('gateLaw', 'apartM') * 100;
+    st.roads.forEach((r, i) => {
+      const times = wayMeetings(wayEdges.get(r.way.id) ?? [], b.set.outline).length;
+      if (times > 1) say(`${r.way.id}: crosses its stage's edge ${String(times)} times`);
+      if (gapOf(r.pick.bearingCdeg, compass(r.pick.at.x - g.site.centre.x, r.pick.at.y - g.site.centre.y)) > 1) say(`${r.way.id}: its bearing ${String(r.pick.bearingCdeg)} is not its destination's`);
+      const others = [...st.crossings.map((x) => ({ what: x.way, at: x.at, bearing: x.bearingCdeg })), ...st.roads.slice(0, i).map((x) => ({ what: x.way.id, at: x.pick.at, bearing: x.pick.bearingCdeg }))];
+      for (const o of others) {
+        const near = Math.hypot(o.at.x - r.pick.at.x, o.at.y - r.pick.at.y);
+        if (st.walled && near <= apartCm) say(`${r.way.id}: its gate stands ${near.toFixed(0)} cm from ${o.what}'s`);
+        if (!st.walled && gapOf(o.bearing, r.pick.bearingCdeg) * st.count.n < 18_000) say(`${r.way.id}: ${String(gapOf(o.bearing, r.pick.bearingCdeg))} cdeg from ${o.what}, nearer than half the spacing of ${String(st.count.n)} roads`);
+      }
+    });
     // (5) The roads: each leaves a vertex of a standing way outside the previous wall (beyond its strip), runs as a
     // `primary` of stage k to the frame, meets no wall but the stage's own trace, carries its junction rows.
     for (const r of st.roads) {
@@ -144,8 +188,9 @@ export function violations(g: Grown): string[] {
       }
       roadsSoFar.push({ nodes: [...r.nodes] });
     }
-    // (6) The walled stage's gates: every meeting of a way with its committed wall is a gate vertex on that way, and the
-    // gates are no fewer than the crossings c; each gate lies on the boundary it was picked on.
+    // (6) The walled stage's gates: every meeting of a way with its committed wall is a gate vertex on that way — on a wall
+    // laid by its course, all but the further crossings its report counts — and the gates are the crossings c and the roads
+    // laid; each gate lies on the line it was laid on: the course's, or the boundary it was picked on.
     if (st.walled) {
       const tr = st.trace;
       if (tr === null) {
@@ -154,7 +199,11 @@ export function violations(g: Grown): string[] {
       }
       const line = tr.traced.line;
       const mains = st.gates.filter((x) => x.kind === 'main');
-      if (mains.length < c) say(`stage ${String(st.k)}: ${String(mains.length)} gates for ${String(c)} crossings`);
+      if (mains.length !== c + grazes + st.roads.length) say(`stage ${String(st.k)}: ${String(mains.length)} gates for ${String(c)} crossings, ${String(grazes)} grazes and ${String(st.roads.length)} roads`);
+      const course = tr.traced.report.course;
+      if (course === null) say(`stage ${String(st.k)}: its wall's report does not say how it came by its line`);
+      const byCourse = course?.laid === true;
+      const laidOn = byCourse ? line : b.set.outline;
       // The crossings become the stage's main gates: N_k of them when N_k > c (each spawned primary one gate), else c —
       // and a graze, should one occur, its pin (C-0452 (9)).
       if (st.short === 0 && st.unserved.length === 0 && mains.length !== Math.max(st.count.n, c) + grazes) say(`stage ${String(st.k)}: ${String(mains.length)} gates for max(N_k ${String(st.count.n)}, c ${String(c)}) and ${String(grazes)} grazes`);
@@ -169,19 +218,20 @@ export function violations(g: Grown): string[] {
           return;
         }
         if (!line.some((q) => q.x === p.x && q.y === p.y)) say(`${x.id}: not a vertex of the committed trace`);
-        // On the boundary it was picked on: the crossing, or the way's own vertex within twice the attraction distance.
-        if (ringDist(p, b.set.outline) > 53) say(`${x.id}: ${String(ringDist(p, b.set.outline))} cm off the boundary it was picked on`);
+        // On its line: the crossing, or the way's own vertex within twice the attraction distance.
+        if (ringDist(p, laidOn) > 53) say(`${x.id}: ${String(ringDist(p, laidOn))} cm off the line it was laid on`);
+        // A course stays in the search band about the edge, its gates with it.
+        if (ringDist(p, b.set.outline) > walls.num('trace', 'searchBandM') * 100) say(`${x.id}: ${String(ringDist(p, b.set.outline))} cm off its stage's edge`);
         const onWay = x.way === null ? [] : (wayEdges.get(x.way) ?? []);
         if (!onWay.some(([a, q]) => (a.x === p.x && a.y === p.y) || (q.x === p.x && q.y === p.y))) say(`${x.id}: not a vertex of its way ${String(x.way)}`);
       });
-      let meet = 0;
-      for (const [, edges] of wayEdges) {
-        for (const p of meetings(edges, line)) {
-          meet += 1;
-          if (!gatePts.some((q) => q !== null && Math.hypot(q.x - p.x, q.y - p.y) < 1)) say(`stage ${String(st.k)}: a way meets the wall off its gates at (${String(Math.round(p.x))}, ${String(Math.round(p.y))})`);
-        }
-      }
-      if (meet !== mains.length) say(`stage ${String(st.k)}: ${String(meet)} way meetings with the wall, ${String(mains.length)} gates`);
+      // Read against the wall as committed: the insertion may move it by a hand's breadth off the line it was handed. A road
+      // that touches the wall and passes nowhere is no crossing; off a laid wall it is none of the trace's either.
+      const wallNow = closedRing(wallEdges.get(tr.enceinte.id) ?? []);
+      const gatesNow = gatePts.filter((q) => q !== null);
+      const off = passesOffGates([...wayEdges.values()], wallNow, gatesNow);
+      if (!byCourse) for (const at of off) say(`stage ${String(st.k)}: a way passes the wall off its gates at ${at}`);
+      if (byCourse && off.size !== course.furtherCrossings) say(`stage ${String(st.k)}: ways cross the wall off its gates at ${[...off].join(' ')}, the course's report counts ${String(course.furtherCrossings)}`);
       // The trace encloses the previous one and never crosses it.
       if (prevWall.some((q) => !insideRing(line, q))) say(`stage ${String(st.k)}: the previous wall is not inside the trace`);
       if (meetings(prevWall.map((q, i) => [q, prevWall[(i + 1) % prevWall.length]] as [typeof q, typeof q]), line).length > 0) say(`stage ${String(st.k)}: the trace meets the previous wall`);
@@ -199,6 +249,185 @@ export function violations(g: Grown): string[] {
 }
 
 type Pt = { x: number; y: number };
+
+/** A closed ring's sides. */
+function sidesOf(ring: readonly Pt[]): [Pt, Pt][] {
+  return ring.map((q, i) => [q, ring[(i + 1) % ring.length]]);
+}
+
+/** The closed ring a wall's edges make, from one of its points on. */
+export function closedRing(edges: readonly [Pt, Pt][]): Pt[] {
+  const key = (p: Pt): string => `${String(p.x)},${String(p.y)}`;
+  const beside = new Map<string, Pt[]>();
+  for (const [a, b] of edges) {
+    beside.set(key(a), [...(beside.get(key(a)) ?? []), b]);
+    beside.set(key(b), [...(beside.get(key(b)) ?? []), a]);
+  }
+  const ring: Pt[] = [];
+  const seen = new Set<string>();
+  for (let p: Pt | undefined = edges[0]?.[0]; p !== undefined; p = beside.get(key(p))?.find((q) => !seen.has(key(q)))) {
+    ring.push(p);
+    seen.add(key(p));
+  }
+  return ring;
+}
+
+/** A way's edges in order, one path from each loose end (or round, where it has none). */
+function pathsOf(edges: readonly [Pt, Pt][]): Pt[][] {
+  const key = (p: Pt): string => `${String(p.x)},${String(p.y)}`;
+  const beside = new Map<string, { to: Pt; e: number }[]>();
+  edges.forEach(([a, b], e) => {
+    for (const [p, q] of [[a, b], [b, a]]) beside.set(key(p), [...(beside.get(key(p)) ?? []), { to: q, e }]);
+  });
+  const used = new Set<number>();
+  const from = [...edges.flat().filter((p) => beside.get(key(p))?.length === 1), ...edges.flat()];
+  const out: Pt[][] = [];
+  for (const p of from) {
+    const path = [p];
+    for (let next = beside.get(key(p))?.find((x) => !used.has(x.e)); next !== undefined; next = beside.get(key(path[path.length - 1]))?.find((x) => !used.has(x.e))) {
+      used.add(next.e);
+      path.push(next.to);
+    }
+    if (path.length > 1) out.push(path);
+  }
+  return out;
+}
+
+/**
+ * The places where the ways pass from one side of a closed ring to the other with no gate on them, each once, written here:
+ * a way is cut where it meets the ring, each piece is inside, outside or on the ring's line, and between two pieces on
+ * different sides lies one passage, a point or a stretch along the ring.
+ */
+export function passesOffGates(ways: readonly (readonly [Pt, Pt][])[], ring: readonly Pt[], gates: readonly Pt[]): Set<string> {
+  const out = new Set<string>();
+  for (const path of ways.flatMap(pathsOf)) {
+    let side: boolean | null = null;
+    let place: Pt[] = [];
+    path.slice(1).forEach((b, i) => {
+      const a = path[i];
+      const l = Math.hypot(b.x - a.x, b.y - a.y);
+      const cuts = [a, ...meetings([[a, b]], ring), b].sort((p, q) => Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(q.x - a.x, q.y - a.y));
+      cuts.slice(1).forEach((q, j) => {
+        const p = cuts[j];
+        if (l === 0 || Math.hypot(q.x - p.x, q.y - p.y) < 1) return;
+        const mid = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+        if (ringDist(mid, ring) < 0.5) {
+          place.push(p, q);
+          return;
+        }
+        const now = insideRing(ring, mid);
+        place.push(p);
+        if (side !== null && now !== side && !place.some((x) => gates.some((g) => Math.hypot(g.x - x.x, g.y - x.y) < 1.5))) out.add(`(${String(Math.round(place[0].x))}, ${String(Math.round(place[0].y))})`);
+        side = now;
+        place = [];
+      });
+    });
+  }
+  return out;
+}
+
+/** The land of a node set, counted here: its interior dry nodes' cells (cm²). */
+function landOfNodes(lattice: Grown['slice']['lattice'], set: Uint8Array): number {
+  let n = 0;
+  for (let i = 0; i < set.length; i += 1) if (set[i] === 1 && lattice.interior[i] === 1 && lattice.water[i] === 0) n += 1;
+  return n * lattice.cellAreaCm2;
+}
+
+/** The largest outward turn at a vertex of a ring (degrees) of those `asked`, whichever way round it runs. */
+export function sharpest(ring: readonly Pt[], asked: (q: Pt) => boolean = () => true): number {
+  let twice = 0;
+  for (const [a, b] of sidesOf(ring)) twice += a.x * b.y - b.x * a.y;
+  let most = 0;
+  ring.forEach((b, i) => {
+    const a = ring[(i + ring.length - 1) % ring.length];
+    const c = ring[(i + 1) % ring.length];
+    const turn = (Math.atan2((b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x), (b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y)) * 180) / Math.PI;
+    if (asked(b)) most = Math.max(most, twice > 0 ? turn : -turn);
+  });
+  return most;
+}
+
+/** The compass bearing (cdeg, clockwise from north) of a direction, and the angle between two bearings. */
+function compass(dx: number, dy: number): number {
+  return ((Math.round((Math.atan2(dx, dy) * 18_000) / Math.PI) % 36_000) + 36_000) % 36_000;
+}
+export function gapOf(a: number, b: number): number {
+  const d = Math.abs(a - b) % 36_000;
+  return d > 18_000 ? 36_000 - d : d;
+}
+
+/**
+ * The places a later road could have left stage k at, found here from the arena and the lattice alone (§4.4 S5b): the
+ * crossed edges within 35° of radial whose outside node reaches the frame and whose inside node is reached in the ring from
+ * a standing road's vertex inside the edge, or, on an unwalled stage, whose outside node is reached from one outside it —
+ * over no water, no deck and no edge a standing road crosses. The standing roads are those before stage k's S5b; a vertex
+ * that is a junction or a gate starts none, nor one within the last wall's clearance.
+ */
+export function approachable(g: Grown, k: number, clearCm: number, wayEdges: Map<string, [Pt, Pt][]> = roleEdges(g.plat, 'way')): { edge: readonly [number, number]; bearingCdeg: number; outside: boolean }[] {
+  const st = g.growth.stages[k - 1];
+  const b = st.boundary;
+  if (b === null) return [];
+  const L = g.slice.lattice;
+  const sel = b.set.selected;
+  const before = g.growth.stages.filter((s) => s.k < k);
+  const wall = before.map((s) => s.wall).filter((w) => w !== null).at(-1) ?? [];
+  const inner = before.filter((s) => s.boundary !== null).at(-1)?.boundary?.set.selected ?? new Uint8Array(sel.length);
+  const clear = (p: Pt): boolean => !insideRing(wall, p) && ringDist(p, wall) > clearCm;
+  const standing = [...g.s4.network.ways.map((w) => w.id), ...before.flatMap((s) => s.roads.map((r) => r.way.id))].flatMap((id) => wayEdges.get(id) ?? []);
+  const late = new Set(g.growth.stages.filter((s) => s.k >= k).flatMap((s) => s.roads.flatMap((r) => [r.from.junction, r.end])));
+  const barred = new Set([...g.growth.junctions.filter((j) => !late.has(j.id)).flatMap((j) => verticesWith(g.plat, 'junction', j.id)), ...before.flatMap((s) => s.gates).flatMap((x) => verticesWith(g.plat, 'gate', x.id))].map((p) => `${String(p.x)},${String(p.y)}`));
+  const reach2 = L.spacingCm * L.spacingCm;
+  const starts = [...new Map(standing.flat().map((p) => [`${String(p.x)},${String(p.y)}`, p])).entries()].filter(([key, p]) => !barred.has(key) && clear(p)).map(([, p]) => p);
+  // The standing roads' sides by the square of 100 m they touch, so that an edge asks only those beside it.
+  const cell = 10_000;
+  const cells = new Map<string, [Pt, Pt][]>();
+  for (const s of standing) {
+    for (let x = Math.floor(Math.min(s[0].x, s[1].x) / cell); x <= Math.floor(Math.max(s[0].x, s[1].x) / cell); x += 1)
+      for (let y = Math.floor(Math.min(s[0].y, s[1].y) / cell); y <= Math.floor(Math.max(s[0].y, s[1].y) / cell); y += 1) cells.set(`${String(x)},${String(y)}`, [...(cells.get(`${String(x)},${String(y)}`) ?? []), s]);
+  }
+  const open = (u: number, d: number): boolean => {
+    const e = L.slot[6 * u + d];
+    if (e === -1 || g.growth.rg.deckOf[e] !== -1 || !(L.graph.weights[e] < Infinity)) return false;
+    const a = L.points[u];
+    const c = L.points[L.adjacency[6 * u + d]];
+    const near = new Set([a, c, { x: a.x, y: c.y }, { x: c.x, y: a.y }].flatMap((p) => cells.get(`${String(Math.floor(p.x / cell))},${String(Math.floor(p.y / cell))}`) ?? []));
+    for (const [p, q] of near) if (cross(a, c, p, q) !== null) return false;
+    return true;
+  };
+  const flood = (from: number[], within: (i: number) => boolean): Set<number> => {
+    const out = new Set(from);
+    const todo = [...out];
+    for (let u = todo.pop(); u !== undefined; u = todo.pop()) {
+      for (let d = 0; d < 6; d += 1) {
+        const v = L.adjacency[6 * u + d];
+        if (v === -1 || out.has(v) || !within(v) || !open(u, d)) continue;
+        out.add(v);
+        todo.push(v);
+      }
+    }
+    return out;
+  };
+  const ring = (i: number): boolean => sel[i] === 1 && inner[i] !== 1 && L.interior[i] === 1 && L.water[i] === 0 && clear(L.points[i]);
+  const outer = (i: number): boolean => sel[i] !== 1 && L.water[i] === 0;
+  const beside = (inside: boolean, within: (i: number) => boolean): number[] => {
+    const from = starts.filter((p) => insideRing(b.set.outline, p) === inside);
+    return L.points.flatMap((q, i) => (within(i) && from.some((p) => (p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y) <= reach2) ? [i] : []));
+  };
+  const inTown = flood(beside(true, ring), ring);
+  const outTown = st.walled ? new Set<number>() : flood(beside(false, outer), outer);
+  const toFrame = flood(L.points.flatMap((_q, i) => (L.rim[i] === 1 && outer(i) ? [i] : [])), outer);
+  const c = g.site.centre;
+  return b.set.contourEdges.flatMap(([u, v], i) => {
+    if (L.interior[u] !== 1 || L.water[u] !== 0 || !toFrame.has(v)) return [];
+    const e = { x: L.points[v].x - L.points[u].x, y: L.points[v].y - L.points[u].y };
+    const r = { x: b.set.contour[i].x - c.x, y: b.set.contour[i].y - c.y };
+    if (e.x * r.x + e.y * r.y < Math.cos((35 * Math.PI) / 180) * Math.hypot(e.x, e.y) * Math.hypot(r.x, r.y)) return [];
+    const inside = inTown.has(u) && open(u, [0, 1, 2, 3, 4, 5].find((d) => L.adjacency[6 * u + d] === v) ?? 0);
+    if (!inside && !outTown.has(v)) return [];
+    const at = inside ? b.set.contour[i] : L.points[v];
+    return [{ edge: [u, v] as const, bearingCdeg: compass(at.x - c.x, at.y - c.y), outside: !inside }];
+  });
+}
 
 /**
  * The meetings of one way's edges with a closed ring (two within 1 cm once), each marked a crossing when the way passes
@@ -230,13 +459,14 @@ export function wayMeetings(edges: readonly [Pt, Pt][], ring: readonly Pt[]): { 
  * boundary): the crossings (`wayMeetings`; a graze no crossing, C-0452 (9)) — or, with `what` 'meetings', every
  * meeting — read from the arena's `way` edge rows and counted per way, of the ways that stood before stage k's S5b (S4's
  * and the earlier stages' S5b roads) with the stage's boundary as picked: S3's level set at the stage's threshold over
- * its union field, no destination pinned. 0 for a folded stage.
+ * its union field — a walled stage's rounded over the enclosure it held, an unwalled one's with water between two banks —,
+ * no destination pinned. 0 for a folded stage.
  */
 export function recountC(g: Grown, k: number, wayEdges: Map<string, [Pt, Pt][]> = roleEdges(g.plat, 'way'), what: 'crossings' | 'meetings' = 'crossings'): number {
   const st = g.growth.stages[k - 1];
   const b = st.boundary;
   if (b === null) return 0;
-  const outline = levelSet(b.field, b.threshold.t).outline;
+  const outline = levelSet(b.field, b.threshold.t, st.walled ? { round: { reachCm: 15_000, keep: b.held ?? null, first: false } } : { spanReachCm: 15_000 }).outline;
   const standing = [...g.s4.network.ways.map((w) => w.id), ...g.growth.stages.filter((s) => s.k < k).flatMap((s) => s.roads.map((r) => r.way.id))];
   let c = 0;
   for (const id of standing) c += wayMeetings(wayEdges.get(id) ?? [], outline).filter((m) => what === 'meetings' || m.crossing).length;
