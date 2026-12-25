@@ -1943,10 +1943,10 @@ index 32efe2e0..d8d1c66e 100644
    const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });
 diff --git a/plat/packages/layout/src/growth/clusters.ts b/plat/packages/layout/src/growth/clusters.ts
 new file mode 100644
-index 00000000..b75973b6
+index 00000000..d7bbb6c9
 --- /dev/null
 +++ b/plat/packages/layout/src/growth/clusters.ts
-@@ -0,0 +1,271 @@
+@@ -0,0 +1,286 @@
 +// Trial (subject P): loose clusters of plots outside the last wall, besides the gate roads' suburbs and the rows along the wall. Each
 +// stands on a main road beyond the end of its suburb, or on a side lane of its own that leaves such a road; between it and the town
 +// lies open land, so each has a ring of its own beside the stage's edge. Their land comes out of the stage's
@@ -1982,7 +1982,7 @@ index 00000000..b75973b6
 +export const CLUSTER_ROWS = 24;
 +export const CLUSTER_SIDES = 6;
 +/** The numbers a row reads. */
-+export const ROW_DRAWS = 22;
++export const ROW_DRAWS = 26;
 +export const CLUSTER_DRAWS = 2 + CLUSTER_SIDES + ROW_DRAWS * CLUSTER_ROWS;
 +
 +function segGap(p: XY, a: XY, b: XY): number {
@@ -2083,7 +2083,7 @@ index 00000000..b75973b6
 +  const most = ((G.__CLSHARE ?? 15) / 100) * askedCm2;
 +  const far = 140_000;
 +  for (let i = 0; i < CLUSTER_ROWS && list.length < wanted; i += 1) {
-+    const [uKind, uRoad, uSize, uSide, uAt, uTurn, uGap, uKnee, uKneeTurn, uBend, uLeft, uRight, uShort, uFrom, ...uArm] = d.slice(2 + CLUSTER_SIDES + ROW_DRAWS * i, 2 + CLUSTER_SIDES + ROW_DRAWS * (i + 1));
++    const [uKind, uRoad, uSize, uSide, uAt, uTurn, uGap, uKnee, uKneeTurn, uBend, uLeft, uRight, uShort, uFrom, uCutLeft, uThenLeft, uCutRight, uThenRight, ...uArm] = d.slice(2 + CLUSTER_SIDES + ROW_DRAWS * i, 2 + CLUSTER_SIDES + ROW_DRAWS * (i + 1));
 +    const no = (why: string): void => { failed.push(`row ${String(i)}: ${why}`); };
 +    const kind = uKind < 0.25 ? 'gate' : uKind < 0.5 ? 'fork' : uKind < 0.75 ? 'road' : 'wedge';
 +    const lane = kind === 'gate' || kind === 'wedge';
@@ -2102,7 +2102,18 @@ index 00000000..b75973b6
 +    // One in four is built on one side alone; no large one, and none that would be longer so than a side may be.
 +    const sides = big || want > 0.9e8 || uSide >= 0.25 ? 3 : uSide < 0.125 ? 1 : 2; // 1 left, 2 right, 3 both
 +    // Each side of its own depth, 25 to 45 m; of two sides one runs the whole length, the other half to all of it, from a place of its own.
-+    const [dl, dr] = [2_500 + 2_000 * uLeft, 2_500 + 2_000 * uRight];
++    // A side stands in two parts, cut in the middle half of its length; the second part is at least 6 m deeper or shallower.
++    const twoDepths = (uFirst: number, uCut: number, uThen: number): { first: number; cut: number; then: number; mean: number; most: number } => {
++      const first = 2_500 + 2_000 * uFirst;
++      const cut = 0.25 + 0.5 * uCut;
++      const below = Math.max(0, first - 600 - 2_500);
++      const above = Math.max(0, 4_500 - first - 600);
++      const t = uThen * (below + above);
++      const then = t < below ? 2_500 + t : first + 600 + (t - below);
++      return { first, cut, then, mean: first * cut + then * (1 - cut), most: Math.max(first, then) };
++    };
++    const [left, right] = [twoDepths(uLeft, uCutLeft, uThenLeft), twoDepths(uRight, uCutRight, uThenRight)];
++    const [dl, dr] = [left.mean, right.mean];
 +    const longLeft = uShort < 0.5;
 +    const part = 0.5 + 0.5 * ((2 * uShort) % 1);
 +    const wide = sides === 1 ? dl : sides === 2 ? dr : longLeft ? dl + part * dr : dr + part * dl;
@@ -2156,14 +2167,14 @@ index 00000000..b75973b6
 +        const p = r.line.at(at + len / 2);
 +        [1, -1].forEach((s, a) => {
 +          const [uDl, uDr, uTl, uTr] = uArm.slice(4 * a, 4 * a + 4);
-+          const [left, right, tl, tr] = [2_500 + 2_000 * uDl, 2_500 + 2_000 * uDr, 0.5 + 0.5 * uTl, 0.5 + 0.5 * uTr];
-+          const from = s === 1 ? dl : dr;
-+          const each = Math.min(24_000, rest / 2 / (tl * left + tr * right));
++          const [al, ar, tl, tr] = [2_500 + 2_000 * uDl, 2_500 + 2_000 * uDr, 0.5 + 0.5 * uTl, 0.5 + 0.5 * uTr];
++          const from = (s === 1 ? left : right).most;
++          const each = Math.min(24_000, rest / 2 / (tl * al + tr * ar));
 +          if (each < 6_000) return;
 +          const dir = off(way(at + len / 2), s as 1 | -1, (uTurn + (s < 0 ? 0.5 : 0)) % 1);
 +          const q = (v: number): XY => ({ x: p.x + dir.x * v, y: p.y + dir.y * v });
 +          const whole = from + each * Math.max(tl, tr);
-+          arms.push({ line: [q(0), q(whole)], left, right, toLeft: from + each * tl, toRight: from + each * tr });
++          arms.push({ line: [q(0), q(whole)], left: al, right: ar, toLeft: from + each * tl, toRight: from + each * tr });
 +          lanes.push([q(0), q(whole)]);
 +        });
 +      }
@@ -2173,7 +2184,11 @@ index 00000000..b75973b6
 +    // The sides: from where to where along the core, and how deep.
 +    const shorter = part * core.L;
 +    const place = uFrom * (core.L - shorter);
-+    const spans = ([[1, dl, longLeft], [2, dr, !longLeft]] as const).filter(([b]) => (sides & b) !== 0).map(([b, depth, long]) => ({ left: b === 1, depth, s0: sides !== 3 || long ? 0 : place, s1: sides !== 3 || long ? core.L : place + shorter }));
++    const spans = ([[1, left, longLeft], [2, right, !longLeft]] as const).filter(([b]) => (sides & b) !== 0).flatMap(([b, d2, long]) => {
++      const [s0, s1] = sides !== 3 || long ? [0, core.L] : [place, place + shorter];
++      const c = s0 + (s1 - s0) * d2.cut;
++      return [{ left: b === 1, depth: d2.first, s0, s1: c }, { left: b === 1, depth: d2.then, s0: c, s1 }];
++    });
 +    // The ground asked by points 10 m apart over the plots, and what stands near it.
 +    const probe: XY[] = [];
 +    const ask = (k: ReturnType<typeof lineOf>, s0: number, s1: number, depth: number, left: boolean): void => {
@@ -2194,7 +2209,7 @@ index 00000000..b75973b6
 +    if (cores.some((k) => probe.some((p) => k.some((q) => dist(p, q) < 8_000)))) { no('at another'); return false; }
 +    if (out.some((o) => o !== r && probe.some((p) => lineGap(p, o.line.cut(0, o.line.L)) < 3_000))) { no('at a road'); return false; }
 +    const pieces = [...spans.flatMap((q) => band(core.cut(q.s0, q.s1), q.left ? q.depth : over, q.left ? over : q.depth)), ...arms.flatMap((a) => [...band(lineOf(a.line).cut(0, a.toLeft), a.left, 200), ...band(lineOf(a.line).cut(0, a.toRight), 200, a.right)])];
-+    const size = spans.reduce((s, q) => s + (q.s1 - q.s0) * q.depth, 0) + arms.reduce((s, a, i) => s + (a.toLeft - (i === 0 ? dl : dr)) * a.left + (a.toRight - (i === 0 ? dl : dr)) * a.right, 0);
++    const size = spans.reduce((s, q) => s + (q.s1 - q.s0) * q.depth, 0) + arms.reduce((s, a, i) => s + (a.toLeft - (i === 0 ? left : right).most) * a.left + (a.toRight - (i === 0 ? left : right).most) * a.right, 0);
 +    if (size < 0.39e8) { no('too small'); return false; }
 +    if (area + size > most) { no('over the share'); return false; }
 +    if (probe.some((p) => out.every((o) => dist(p, o.line.at(0)) > 150_000))) { no('too far out'); return false; }
