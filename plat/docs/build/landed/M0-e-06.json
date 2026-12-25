@@ -1,18 +1,18 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-e-06",
-  "lane": "build/M0-e-06-fix-s5",
-  "lanes": ["build/M0-e-06", "build/M0-e-06-fix1", "build/M0-e-06-fix-s1", "build/M0-e-06-fix-s2", "build/M0-e-06-fix-s3", "session/e06-anchor-1", "build/M0-e-06-fix-s4", "build/M0-e-06-fix-s5"],
+  "lane": "session/wall-group-7",
+  "lanes": ["build/M0-e-06", "build/M0-e-06-fix1", "build/M0-e-06-fix-s1", "build/M0-e-06-fix-s2", "build/M0-e-06-fix-s3", "session/e06-anchor-1", "build/M0-e-06-fix-s4", "build/M0-e-06-fix-s5", "session/wall-group-7"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-22T17:37:53.369Z",
+  "date": "2026-12-25T18:28:14.417Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/bench/src/site/", "plat/bench/test/site/", "plat/docs/build/summaries/M0-e-06.json"],
   "counts": { "created": 17, "changed": 1, "unchanged": 0, "deleted": 0 },
   "files": [
     { "path": "plat/bench/src/site/anchor.ts", "status": "created", "sha256": "31425926165f419d1b0ce7daee274acdc7cfdae97a09b6c5bd77dae63089430d", "size": 8029 },
     { "path": "plat/bench/src/site/compose.ts", "status": "created", "sha256": "4d066d753126cbbaa9a86c5f1f7ca8bd54ba432943693864f84126e4aae12337", "size": 15840 },
-    { "path": "plat/bench/src/site/fixtures.ts", "status": "created", "sha256": "e63992d57012541dabc943116d15fa5f39f44bb4d3cfc98987c2e928472cfb38", "size": 3020 },
+    { "path": "plat/bench/src/site/fixtures.ts", "status": "created", "sha256": "7e9b423091f6d28a963b626bb9f7ff15b4fa40f89ddac2d28bc71f106c7de6da", "size": 3129 },
     { "path": "plat/bench/src/site/index.ts", "status": "changed", "sha256": "be53d505074f28dca1b89e94197d3e8232b3660c30738320ff909bdf88c52b2e", "size": 13231 },
     { "path": "plat/bench/src/site/pool.ts", "status": "created", "sha256": "fe698d8b630cb867825136ff367c71658649611568d629bf8b2c908e8ef9e02e", "size": 3602 },
     { "path": "plat/bench/src/site/receipts.ts", "status": "created", "sha256": "cb87b85592eaca99a041a420053443d5b7154921ade553385b33ca2455535c14", "size": 47491 },
@@ -32,14 +32,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0334", "L-0340", "L-0369", "L-0697", "L-0710", "L-0812", "L-0870"],
-      "lines": ["59f895c03f9be4c4", "9526a16dde8b0c88", "96aa9bb0e6b30ef2", "467397cb86d520da", "8c0e3ffeab19dfb2", "a2dd99e63449fbaf", "9a7dd0b54d741764"],
-      "removed": []
+      "ids": ["L-0334", "L-0340", "L-0369", "L-0697", "L-0710", "L-0812", "L-0870", "L-1202"],
+      "lines": ["59f895c03f9be4c4", "9526a16dde8b0c88", "96aa9bb0e6b30ef2", "467397cb86d520da", "8c0e3ffeab19dfb2", "a2dd99e63449fbaf", "9a7dd0b54d741764", "c671fca9c4fe86c0"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0271", "C-0275", "C-0291", "C-0447", "C-0453", "C-0494", "C-0519"],
-      "lines": ["3beaee8c152efd0a", "bde7776016f4f104", "a7fe1677ba8ac9a0", "eb225b0e83fcb5bf", "d9da861b2c1261c1", "24be564b442ffecb", "80f67457894fe607"],
+      "ids": ["C-0271", "C-0275", "C-0291", "C-0447", "C-0453", "C-0494", "C-0519", "C-0770"],
+      "lines": ["3beaee8c152efd0a", "bde7776016f4f104", "a7fe1677ba8ac9a0", "eb225b0e83fcb5bf", "d9da861b2c1261c1", "24be564b442ffecb", "80f67457894fe607", "4edf42504925c10f"],
       "removed": []
     }
   ]

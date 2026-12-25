@@ -1,16 +1,16 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-d-01",
-  "lane": "session/gate-weights-1",
-  "lanes": ["session/older-rows-1", "session/wall-seams-2", "session/gate-weights-1"],
+  "lane": "session/wall-group-7",
+  "lanes": ["session/older-rows-1", "session/wall-seams-2", "session/gate-weights-1", "session/wall-group-7"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T10:39:15.449Z",
+  "date": "2026-12-25T18:28:12.490Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/kernel/src/rng/", "plat/packages/kernel/src/registry/", "plat/packages/kernel/src/registry/concerns.json", "plat/packages/kernel/src/registry/stages.json", "plat/packages/kernel/test/rng/", "plat/packages/kernel/test/vectors/xoshiro/", "plat/vendor/xoshiro/"],
   "counts": { "created": 0, "changed": 5, "unchanged": 27, "deleted": 0 },
   "files": [
-    { "path": "plat/packages/kernel/src/registry/concerns.json", "status": "changed", "sha256": "af635d58a6a11946067a7272fc2e01f7506d4e59e4c94ec57d67845c0b076377", "size": 37736 },
+    { "path": "plat/packages/kernel/src/registry/concerns.json", "status": "changed", "sha256": "9ea882e30ab4b4a4cc7058a63e249546888a39c26d9d15d671da8e3138218f29", "size": 37793 },
     { "path": "plat/packages/kernel/src/registry/ids.ts", "status": "changed", "sha256": "a42072299872df332d0fb097ba27c59aa39a48ee0a66c96bef9ba451e8894057", "size": 5143 },
     { "path": "plat/packages/kernel/src/registry/index.ts", "status": "unchanged", "sha256": "3a6867d2376f2e1b1a50d72a63cf05a1af31a446b908dc629dfc41d3587406d7", "size": 8197 },
     { "path": "plat/packages/kernel/src/registry/stages.json", "status": "unchanged", "sha256": "ea6a832e291e247cddf7fde5a0db57c44dd5e466c9d0f3bd679c7877a32aff49", "size": 2891 },
@@ -46,14 +46,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0903", "L-0994", "L-0999"],
-      "lines": ["cd8db05f2ef3279d", "ca2458017efacf40", "b9b32cc97f11cadd"],
+      "ids": ["L-0903", "L-0994", "L-0999", "L-1202"],
+      "lines": ["cd8db05f2ef3279d", "ca2458017efacf40", "b9b32cc97f11cadd", "c671fca9c4fe86c0"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0530", "C-0531"],
-      "lines": ["2f64b9ab374aba59", "915d6474be93485f"],
+      "ids": ["C-0530", "C-0531", "C-0770"],
+      "lines": ["2f64b9ab374aba59", "915d6474be93485f", "4edf42504925c10f"],
       "removed": []
     }
   ]

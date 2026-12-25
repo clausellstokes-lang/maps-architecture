@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-s-02",
-  "lane": "session/gate-weights-1",
-  "lanes": ["build/M0-s-02-consolidate-1", "build/M0-s-02-fix-s1", "session/wall-seams-1", "session/wall-seams-2", "session/wall-cells-1", "session/gate-weights-1"],
+  "lane": "session/wall-group-7",
+  "lanes": ["build/M0-s-02-consolidate-1", "build/M0-s-02-fix-s1", "session/wall-seams-1", "session/wall-seams-2", "session/wall-cells-1", "session/gate-weights-1", "session/wall-group-7"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T10:51:32.931Z",
+  "date": "2026-12-25T18:28:15.422Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/tables/src/loader/", "plat/packages/tables/src/cell/", "plat/packages/tables/data/ladder.json", "plat/packages/tables/data/granularity.json", "plat/packages/tables/data/faces.json", "plat/packages/tables/data/regimes.json", "plat/packages/tables/data/ways.json", "plat/packages/tables/data/cut.json", "plat/packages/tables/data/walls.json", "plat/packages/tables/data/lattice.json", "plat/packages/tables/data/district.json", "plat/packages/tables/data/fields.json", "plat/packages/tables/data/bands.json", "plat/packages/tables/data/terrain.json", "plat/packages/tables/data/interior.json", "plat/packages/tables/test/loader/", "plat/packages/tables/test/cell/", "plat/packages/tables/test/data/"],
   "counts": { "created": 3, "changed": 20, "unchanged": 15, "deleted": 0 },
@@ -17,7 +17,7 @@
     { "path": "plat/packages/tables/data/fields.json", "status": "unchanged", "sha256": "a1ecd8adc44e5f13a10bccb27dc766454af70150dfcbdce3f7c1b9c13557cdce", "size": 8267 },
     { "path": "plat/packages/tables/data/granularity.json", "status": "unchanged", "sha256": "3a91f18685d54a3742b1d366483fae56a52be692ab94416e94f9bb2a4058843e", "size": 2002 },
     { "path": "plat/packages/tables/data/interior.json", "status": "unchanged", "sha256": "0d20044493222b5f3cbd98478832a6a9a1c5ea359b3dd4e41e7e6d91e9589679", "size": 5877 },
-    { "path": "plat/packages/tables/data/ladder.json", "status": "changed", "sha256": "28fafcba4cdab352638afeb0f65aa1d0065f440dc62752e6cce59f2b28936fe8", "size": 14382 },
+    { "path": "plat/packages/tables/data/ladder.json", "status": "changed", "sha256": "4bff05b8f600c37d1677d502cb3267ad1932027b4ca993c8d79e45d53d100a21", "size": 14736 },
     { "path": "plat/packages/tables/data/lattice.json", "status": "unchanged", "sha256": "d75df813531e3b410e97156c8031f6fcf224adaec3cfbc2f9f7d7ec7d9927340", "size": 993 },
     { "path": "plat/packages/tables/data/regimes.json", "status": "unchanged", "sha256": "29e8dcd31b9acb7dbfd713a7ce95ebfc48b5ee1e5c23daa06017e026be310f31", "size": 6307 },
     { "path": "plat/packages/tables/data/terrain.json", "status": "unchanged", "sha256": "56bcb8fe79c70b405838ff0d2256c7ee929bb2999fe1ac0e7079b79ab105639c", "size": 7151 },
@@ -30,7 +30,7 @@
     { "path": "plat/packages/tables/src/loader/bands.ts", "status": "unchanged", "sha256": "4d3e282da11053955d778ce3da8053165abdff37fe448cd0b56f0eb121614e63", "size": 6800 },
     { "path": "plat/packages/tables/src/loader/census.ts", "status": "changed", "sha256": "71e2611e5879d97f333d4494aabde706fd2e5b26e6e5a3c56d94acd036fe281f", "size": 1696 },
     { "path": "plat/packages/tables/src/loader/index.ts", "status": "unchanged", "sha256": "76ce07d5cd9624a6d30f15d37c18f59f0dbe94ca100256cc1cd925f0befb498e", "size": 990 },
-    { "path": "plat/packages/tables/src/loader/ladder.ts", "status": "changed", "sha256": "5131c73a3d4775c4f4a04f16944522e0f722283852d76505504c530e4c7e72b1", "size": 9521 },
+    { "path": "plat/packages/tables/src/loader/ladder.ts", "status": "changed", "sha256": "e53064f07369eb6f29b86f994c86088f949d7a88d7f75c1aca7b58be02d7c16f", "size": 9796 },
     { "path": "plat/packages/tables/src/loader/registry.ts", "status": "changed", "sha256": "416c1dfd3f25112358e4343ef4d580dde6cb960d3df9075dd36325c5a6e6be49", "size": 2061 },
     { "path": "plat/packages/tables/src/loader/table.ts", "status": "changed", "sha256": "bc5e4342b6590bafdb0cb148fd96d8ee94c5b371126ce917522a35e2770abe9a", "size": 12494 },
     { "path": "plat/packages/tables/src/loader/view.ts", "status": "changed", "sha256": "7041ccd8dc5c589afcc6c594f57748e4616ed52296b464a05bc5514c52741003", "size": 4467 },
@@ -38,28 +38,28 @@
     { "path": "plat/packages/tables/test/data/calibratable-census.json", "status": "changed", "sha256": "a7eef365d8484a5d64cede581a004d41fa1cfcd1efecb79373719753bb7e42a7", "size": 6868 },
     { "path": "plat/packages/tables/test/data/census.test.ts", "status": "changed", "sha256": "fdbbf26b268be797de4b9b574e066883edba1bec0c22b9faccde06b84a0a686f", "size": 5471 },
     { "path": "plat/packages/tables/test/data/extension-cells.json", "status": "unchanged", "sha256": "7eab7ff477047094c681ca8e60446f1a99e19772dccfd903059451325f2eeed3", "size": 2312 },
-    { "path": "plat/packages/tables/test/data/golden.json", "status": "changed", "sha256": "e88292e5e8006e24636ccbad94b7d98be4c8afe78bc1f144e0236438a1c17de0", "size": 1606 },
+    { "path": "plat/packages/tables/test/data/golden.json", "status": "changed", "sha256": "14798097d13a5e6e5a38f672d09eb2d51472a6be31246b535071ea04b39f0aee", "size": 1606 },
     { "path": "plat/packages/tables/test/data/golden.test.ts", "status": "changed", "sha256": "528e45e8c9e7d34c88ef18894c4f519b0636a0fdaab0e41a63d048c06f5cccd7", "size": 1650 },
     { "path": "plat/packages/tables/test/data/handover-v1.json", "status": "created", "sha256": "4f6febed54c3001be78462c3a5103786e0ed281df27f90113cf6532f63e18ede", "size": 26779 },
     { "path": "plat/packages/tables/test/data/handover.ts", "status": "created", "sha256": "b4bb640a8effe67ceced2f8a759e884528f39b69255110b47818aae31fc5b4e3", "size": 6281 },
     { "path": "plat/packages/tables/test/data/string-values.json", "status": "unchanged", "sha256": "ceb47a73e1339fa8129c698ebe91b1af6e4a517ff9f46377be821a4443d9fb08", "size": 394 },
     { "path": "plat/packages/tables/test/data/tables.test.ts", "status": "changed", "sha256": "ef59148274539a353501e1f2f0457ff59119a523dedb9f08ff48803d20b05a6a", "size": 36338 },
     { "path": "plat/packages/tables/test/loader/bands.test.ts", "status": "changed", "sha256": "4e0da0f742aa87579c0ccfce692012da342d15d368ea66787db1b6747392c74c", "size": 10444 },
-    { "path": "plat/packages/tables/test/loader/ladder.test.ts", "status": "changed", "sha256": "a754e75fbc86d671d77a6dcf73634ccddde25326ef10af72588cc632b5b66b98", "size": 9606 },
+    { "path": "plat/packages/tables/test/loader/ladder.test.ts", "status": "changed", "sha256": "4e84da02ffcd74cc11fd1a808f7cf4ac98658645177426f3be6319688e69d029", "size": 9650 },
     { "path": "plat/packages/tables/test/loader/loader.test.ts", "status": "changed", "sha256": "c1f42457e2912a822c40ba1aa7d096b0a4b30f30b81ddc892676970b71cff7b9", "size": 18899 },
     { "path": "plat/packages/tables/test/loader/support.ts", "status": "created", "sha256": "d5c637e3f07c7e4294a2f4b739449b530a9c40a7865b606d330d86516e97d0df", "size": 2972 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0441", "L-0639", "L-0993", "L-0994", "L-0996", "L-0999"],
-      "lines": ["33429f0136956752", "df61928905c3371f", "1671f93e79e3ec08", "ca2458017efacf40", "3f084edbe6aac1d1", "b9b32cc97f11cadd"],
+      "ids": ["L-0441", "L-0639", "L-0993", "L-0994", "L-0996", "L-0999", "L-1202"],
+      "lines": ["33429f0136956752", "df61928905c3371f", "1671f93e79e3ec08", "ca2458017efacf40", "3f084edbe6aac1d1", "b9b32cc97f11cadd", "c671fca9c4fe86c0"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0323", "C-0416"],
-      "lines": ["893e4e7e42b34cb1", "220546af739979f5"],
+      "ids": ["C-0323", "C-0416", "C-0770"],
+      "lines": ["893e4e7e42b34cb1", "220546af739979f5", "4edf42504925c10f"],
       "removed": []
     }
   ]

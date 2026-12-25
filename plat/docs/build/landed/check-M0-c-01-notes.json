@@ -1,22 +1,22 @@
 {
   "schema": "plat-landed-record/1",
   "item": "check-M0-c-01-notes",
-  "lane": "check/M0-c-01-close-s15",
-  "lanes": ["check/M0-c-01-close-r1", "check/M0-c-01-close-s1", "check/M0-c-01-consolidate-close-1", "check/M0-c-01-close-s2", "check/M0-c-01-close-s3", "check/M0-c-01-close-s4", "check/M0-c-01-close-s6", "session/notes-rows-1", "check/M0-c-01-close-s8", "session/wall-group-1", "check/M0-c-01-close-s7", "check/M0-c-01-close-s9", "check/M0-c-01-close-s15"],
+  "lane": "check/M0-c-01-close-s11",
+  "lanes": ["check/M0-c-01-close-r1", "check/M0-c-01-close-s1", "check/M0-c-01-consolidate-close-1", "check/M0-c-01-close-s2", "check/M0-c-01-close-s3", "check/M0-c-01-close-s4", "check/M0-c-01-close-s6", "session/notes-rows-1", "check/M0-c-01-close-s8", "session/wall-group-1", "check/M0-c-01-close-s7", "check/M0-c-01-close-s9", "check/M0-c-01-close-s15", "check/M0-c-01-close-s11"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T12:05:28.909Z",
+  "date": "2026-12-25T18:28:01.314Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-c-01-notes.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-c-01-notes.md", "status": "created", "sha256": "849548e8ba2baf52f57dcd74ed543bcaecf6486759b8b8dfc4a622500f29769d", "size": 138051 }
+    { "path": "plat/docs/build/checks/M0-c-01-notes.md", "status": "created", "sha256": "e326825ff45b7019ce42f0c5fcd944332f118eb57e5437e6384958dc274ad712", "size": 161766 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0179", "L-0365", "L-0461", "L-0604", "L-0817", "L-0887", "L-0908", "L-0965", "L-1104", "L-1150", "L-1210"],
-      "lines": ["dce280eb2912f4a8", "55fed6bbedaf8f82", "89c34da2e35ceef1", "dcc7346178f92b3f", "e013db9ea59efec0", "bc29ac8ee8b45af7", "5c0ae5aeb000ed91", "18b03523dd86b5be", "159e1a4fdfdd5006", "e348bdae6a7d3178", "40b71897d7659543"],
+      "ids": ["L-0179", "L-0365", "L-0461", "L-0604", "L-0817", "L-0887", "L-0908", "L-0965", "L-1104", "L-1150", "L-1290", "L-1210"],
+      "lines": ["dce280eb2912f4a8", "55fed6bbedaf8f82", "89c34da2e35ceef1", "dcc7346178f92b3f", "e013db9ea59efec0", "bc29ac8ee8b45af7", "5c0ae5aeb000ed91", "18b03523dd86b5be", "159e1a4fdfdd5006", "e348bdae6a7d3178", "93ca4b1ac360efa0", "40b71897d7659543"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

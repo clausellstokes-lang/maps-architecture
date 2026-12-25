@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-06",
-  "lane": "session/wall-seams-2",
-  "lanes": ["build/M0-c-06", "session/fusion-1000-1", "build/M0-c-06-fix-s1", "build/M0-c-06-fix-s2", "session/older-rows-1", "session/b03s9-seam-1", "session/wall-seams-2"],
+  "lane": "session/wall-group-7",
+  "lanes": ["build/M0-c-06", "session/fusion-1000-1", "build/M0-c-06-fix-s1", "build/M0-c-06-fix-s2", "session/older-rows-1", "session/b03s9-seam-1", "session/wall-seams-2", "session/wall-group-7"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T09:51:30.390Z",
+  "date": "2026-12-25T18:28:11.581Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/bench/src/fusion/", "plat/bench/test/fusion/", "plat/docs/build/summaries/M0-c-06.json"],
   "counts": { "created": 23, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -17,10 +17,10 @@
     { "path": "plat/bench/src/fusion/pool.ts", "status": "created", "sha256": "616e2fd421adef4cda6bde671c317cc3b0a0db98a7119e2ab5746d16c6bc9826", "size": 2826 },
     { "path": "plat/bench/src/fusion/ramp.ts", "status": "created", "sha256": "7b0f4176b2ff3104fd9dbb0282fb05544dc979cf80f8d83d457cbc47609a32a5", "size": 3180 },
     { "path": "plat/bench/src/fusion/report.ts", "status": "created", "sha256": "219f107a8415eb420b7cc4718f7c677a8b739d1a8ac7c10fa2160711facb9014", "size": 33796 },
-    { "path": "plat/bench/src/fusion/runs.ts", "status": "created", "sha256": "53bc04fd510b936d2b308a6a88d20cd358ec468ee3b2a578015d391a055c10b2", "size": 22950 },
+    { "path": "plat/bench/src/fusion/runs.ts", "status": "created", "sha256": "aee2e97940b00aa061e2b9c15165773a5fe7054e65762c11816257d79d5b399c", "size": 23069 },
     { "path": "plat/bench/src/fusion/timing.ts", "status": "created", "sha256": "698490ff4feefb22b20b4c4cdc83972b0d65593ebdfd52efd1fc5b35d69ce08c", "size": 4306 },
     { "path": "plat/bench/src/fusion/worker.ts", "status": "created", "sha256": "5f05c68d39bc34ca1836b86315cf11450055a32cdabdad46c3bc6f77f9f0d692", "size": 341 },
-    { "path": "plat/bench/test/fusion/derive.test.ts", "status": "created", "sha256": "9b80577f5bd689633ae4fd2581354bcdb30a32a9a85500e6c1ccf46e33a6cb64", "size": 10608 },
+    { "path": "plat/bench/test/fusion/derive.test.ts", "status": "created", "sha256": "cb2b516dd9202faec178409071958c9c0cf51b403ca82115c6c37faf97242220", "size": 10629 },
     { "path": "plat/bench/test/fusion/drift-fixtures.json", "status": "created", "sha256": "8e65bf8f93e7a35beead1fa20685bb52149723a3712bd4a391649109f568cee6", "size": 30767 },
     { "path": "plat/bench/test/fusion/drift.test.ts", "status": "created", "sha256": "4938c33b31a895364dcdfc950156208a6403f2a5ac31b1721bd0d8ea594e2256", "size": 41284 },
     { "path": "plat/bench/test/fusion/entry.test.ts", "status": "created", "sha256": "a02bbff57782c5d48e0ccd81cae439f71536521d8548504ed0bb281b68e5744b", "size": 6325 },
@@ -30,22 +30,22 @@
     { "path": "plat/bench/test/fusion/ramp.test.ts", "status": "created", "sha256": "61f719bf06be73c299ff1193eb988c6093b3c1760bb2215b140d57aa9caddc2f", "size": 3883 },
     { "path": "plat/bench/test/fusion/report.test.ts", "status": "created", "sha256": "bf619dc717b10d4ee2963c91b98c9cc50b3e437ab3ca1d8dd4bac56e3c410dce", "size": 22873 },
     { "path": "plat/bench/test/fusion/restart.test.ts", "status": "created", "sha256": "01b54c44b380acf742891fee40627af0a8d68b142bc368cf23daf245e874420e", "size": 3160 },
-    { "path": "plat/bench/test/fusion/stagework.test.ts", "status": "created", "sha256": "c9bf98d16b83a336b720e02f7ca13b6422f24a1519034bc9494587327b1959c5", "size": 16385 },
-    { "path": "plat/bench/test/fusion/support.ts", "status": "created", "sha256": "5158eeccd5f83222f20a19cfc3fc3de8b1211f7959b1279855da0ab7bad7b43d", "size": 2338 },
+    { "path": "plat/bench/test/fusion/stagework.test.ts", "status": "created", "sha256": "b4d49134ad3321ec49b3adb73fadb769495e901df720263cd74cdaa1a3f666c0", "size": 16521 },
+    { "path": "plat/bench/test/fusion/support.ts", "status": "created", "sha256": "646d73a1300e40012e9bdf7b8f15afa5f14d69b9bbe1d3f7ed9bc9a884d8518a", "size": 2479 },
     { "path": "plat/bench/test/fusion/timing.test.ts", "status": "created", "sha256": "67bd37514b072256dda38612a8c7d13fb921c2721ed9bb1071dd956dd9ef153c", "size": 3109 },
     { "path": "plat/docs/build/summaries/M0-c-06.json", "status": "created", "sha256": "f3829f1011e7ca6c5dc6a4817d8ca3c74c37b0db3d0e7a2421a8ce695a4d5e53", "size": 44948 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0332", "L-0338", "L-0435", "L-0679", "L-0680", "L-0681", "L-0748", "L-0750", "L-0903", "L-0977", "L-0994"],
-      "lines": ["c921b0af47898da1", "6cecf07c1b8f02ad", "8b02a4e30001c277", "59a748d2df3f0e93", "fefb006b80333486", "1355041880300062", "acbfa48e6bcba1c2", "b61a91a832f63b85", "cd8db05f2ef3279d", "034a8b47585d2a25", "ca2458017efacf40"],
+      "ids": ["L-0332", "L-0338", "L-0435", "L-0679", "L-0680", "L-0681", "L-0748", "L-0750", "L-0903", "L-0977", "L-0994", "L-1202"],
+      "lines": ["c921b0af47898da1", "6cecf07c1b8f02ad", "8b02a4e30001c277", "59a748d2df3f0e93", "fefb006b80333486", "1355041880300062", "acbfa48e6bcba1c2", "b61a91a832f63b85", "cd8db05f2ef3279d", "034a8b47585d2a25", "ca2458017efacf40", "c671fca9c4fe86c0"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0270", "C-0320", "C-0437", "C-0438", "C-0439", "C-0467", "C-0468", "C-0530", "C-0531"],
-      "lines": ["b6ad372e6d180436", "ad805b6ee44d5586", "95e781476c7f6cc2", "5c46ddf09e758d37", "0e45b6f729978ae7", "e9d389732cc7351e", "3ea115cf36beedcc", "2f64b9ab374aba59", "915d6474be93485f"],
+      "ids": ["C-0270", "C-0320", "C-0437", "C-0438", "C-0439", "C-0467", "C-0468", "C-0530", "C-0531", "C-0770"],
+      "lines": ["b6ad372e6d180436", "ad805b6ee44d5586", "95e781476c7f6cc2", "5c46ddf09e758d37", "0e45b6f729978ae7", "e9d389732cc7351e", "3ea115cf36beedcc", "2f64b9ab374aba59", "915d6474be93485f", "4edf42504925c10f"],
       "removed": []
     }
   ]
