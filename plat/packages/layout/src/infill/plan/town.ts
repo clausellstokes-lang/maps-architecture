@@ -19,10 +19,14 @@
 // the net holds every edge. So an end of a line on a ring's vertex is read from the net each time it is asked, for a lane
 // can change it, and an end elsewhere is read once (`FarEnd`). The lines that pass such a far end are read too: a portal
 // of theirs near it counts on the line that ends there.
+//
+// THE POINTS OF A RUN ARE FROZEN where the array is built, and so is a line's list of runs: sides.ts `lengthAtKept` keeps the
+// arc lengths of a line by the identity of its array, so an array edited in place would be read stale. A line that gains a
+// vertex gets a new array.
 import { compareKeys, err, faceWalk, idOf, ok, outgoing, resolve, rowKey, rowsOn, type FaceId, type Id, type KernelResult, type LatticePoint, type Plat, type PlatKey, type VertexId } from '@plat/kernel';
 import type { Seam } from '@plat/model';
 import type { KerbPortal } from '../planner.js';
-import { lengthAt } from '../sides.js';
+import { lengthAtKept } from '../sides.js';
 import type { FaceNet, NetCut, NetRow, PlanParts } from './parts.js';
 
 /** Where a line has a point; `vertex` numbers it in the net if one of the district's rings passes there, and is −1 elsewhere. */
@@ -229,9 +233,9 @@ export function readDistrict(plat: Plat, key: PlatKey, district: Id, widths: Rea
     const runs = runsOf(id).map((vs): TownRun => {
       const closed = vs[0] === vs[vs.length - 1];
       const points = vs.map((v): LinePoint => ({ x: plat.vertices.x[v], y: plat.vertices.y[v], vertex: ringVertex.get(v) ?? -1 }) as LinePoint);
-      return { points, closed, far: [farEnd(vs[0]), closed ? null : farEnd(vs[vs.length - 1])] };
+      return { points: Object.freeze(points), closed, far: [farEnd(vs[0]), closed ? null : farEnd(vs[vs.length - 1])] };
     });
-    lines.push({ id, halfWidthCm: (widths.get(id) ?? 0) / 2, touches, runs, seams: held.flatMap((s, i) => (s.lines.includes(li) ? [i] : [])) });
+    lines.push({ id, halfWidthCm: (widths.get(id) ?? 0) / 2, touches, runs: Object.freeze(runs), seams: held.flatMap((s, i) => (s.lines.includes(li) ? [i] : [])) });
   }
 
   // The junction rows; the far sides.
@@ -275,6 +279,20 @@ export function lineEnds(town: Town, line: number, run: number): [boolean, boole
 
 const same = (a: LatticePoint, b: LatticePoint): boolean => a.x === b.x && a.y === b.y;
 
+/** The lists of points `wholeLine` put together, by the list of runs they were made of. */
+const WHOLE = new WeakMap<readonly TownRun[], readonly LinePoint[]>();
+
+/** A line's points, its runs end to end (portals.ts `chainLine`): of one run its own array, else one array as long as the runs stand. */
+export function wholeLine(runs: readonly TownRun[]): readonly LinePoint[] {
+  if (runs.length === 1) return runs[0].points;
+  let whole = WHOLE.get(runs);
+  if (whole === undefined) {
+    whole = Object.freeze(runs.flatMap((r) => r.points));
+    WHOLE.set(runs, whole);
+  }
+  return whole;
+}
+
 /** The portals of every seam that holds the line and stand on it, each once: the plan's recorded under it first (`kerbPortals`). */
 function portalsOnLine(town: Town, line: number): TownPortal[] {
   const l = town.lines[line];
@@ -297,10 +315,10 @@ export function runPortals(town: Town, line: number, run: number, reachCm: (lane
   for (const [end, q] of ends) {
     for (const o of end !== null ? end.lines : linesAt(town, q.vertex)) {
       if (o === line || town.lines[o].seams.length === 0) continue;
-      const whole = town.lines[o].runs.flatMap((r) => r.points);
-      const sv = lengthAt(whole, q);
+      const whole = wholeLine(town.lines[o].runs);
+      const sv = lengthAtKept(whole, q);
       for (const kp of portalsOnLine(town, o)) {
-        const pastCm = Math.abs(lengthAt(whole, kp.at) - sv);
+        const pastCm = Math.abs(lengthAtKept(whole, kp.at) - sv);
         if (!(pastCm < reachCm(kp.widthCm))) continue;
         portals.push({ at: { x: q.x, y: q.y }, laneWidthCm: kp.widthCm, pastCm });
         across += 1;
@@ -336,16 +354,16 @@ const before = (a: LatticePoint, b: LatticePoint): number => a.y - b.y || a.x - 
  * A line's runs once a vertex stands between two of its consecutive points, as the arena gives them: a closed run starts
  * at its lowest point (a point put on an edge can stand a centimetre lower), the runs by their first two points.
  */
-function lengthened(runs: readonly TownRun[], s: number, t: number, q: LinePoint): TownRun[] {
+function lengthened(runs: readonly TownRun[], s: number, t: number, q: LinePoint): readonly TownRun[] {
   const out = runs.map((r): TownRun => {
     const i = r.points.findIndex((z, k) => k > 0 && ((z.vertex === t && r.points[k - 1].vertex === s) || (z.vertex === s && r.points[k - 1].vertex === t)));
     if (i < 0) return r;
-    const points = [...r.points.slice(0, i), q, ...r.points.slice(i)];
+    const points = Object.freeze([...r.points.slice(0, i), q, ...r.points.slice(i)]);
     if (!r.closed || before(q, points[0]) > 0) return { ...r, points };
-    return { ...r, points: [...points.slice(i, -1), ...points.slice(0, i), q], far: [null, null] };
+    return { ...r, points: Object.freeze([...points.slice(i, -1), ...points.slice(0, i), q]), far: [null, null] };
   });
   check(out.some((r, i) => r !== runs[i]), `no line of the edge a lane ends on holds it: (${String(q.x)}, ${String(q.y)})`);
-  return out.sort((a, b) => before(a.points[0], b.points[0]) || before(a.points[1], b.points[1]));
+  return Object.freeze(out.sort((a, b) => before(a.points[0], b.points[0]) || before(a.points[1], b.points[1])));
 }
 
 /** The two vertices each split of the net's last cut stood between, as it was made (a later one can have split a part again). */
@@ -386,7 +404,7 @@ export function cutLane(town: Town, parts: Pick<PlanParts, 'cutNet'>, face: numb
   const line = town.lines.length;
   const own = cut.vertices.map(pointOf);
   if (before(own[0], own[own.length - 1]) > 0) own.reverse();
-  town.lines.push({ id: lane.id, halfWidthCm: lane.widthCm / 2, touches: true, runs: [{ points: own, closed: false, far: [null, null] }], seams: [] });
+  town.lines.push({ id: lane.id, halfWidthCm: lane.widthCm / 2, touches: true, runs: Object.freeze([{ points: Object.freeze(own), closed: false, far: [null, null] } as const]), seams: [] });
   town.lineOf.set(lane.id, line);
 
   const ends = ([0, 1] as const).map((e): TownLaneEnd => {
