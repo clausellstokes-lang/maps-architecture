@@ -23,7 +23,7 @@ vi.mock('../../../src/enceinte/trace.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/enceinte/trace.js')>();
   const trace: typeof real.baseEnceinte.trace = (...a) => {
     extra.calls += 1;
-    const laid = { line: deepLine(a[1][0].at, a[8]?.bandSlackCm ?? 0), edge: a[0], crossings: [] };
+    const laid = { line: deepLine(a[1][0].at, a[8]?.bandSlackCm ?? 0), edge: a[0], crossings: [], shores: [] };
     const r = real.baseEnceinte.trace(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], extra.own ? { ...a[8], laid } : a[8]);
     if (r.ok) extra.open?.(a[7]);
     return r;
