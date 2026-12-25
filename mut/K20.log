@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 835988229 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=835988229 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (20 tests | 1 failed) 4421ms
+   ❯ a street on a made slope (C-0603) (9)
+     × on tilted CITY ground, a road re-routed outside among them, the same holds 727ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > on tilted CITY ground, a road re-routed outside among them, the same holds
+AssertionError: expected 341010 to be 481348 // Object.is equality
+
+- Expected
++ Received
+
+- 481348
++ 341010
+
+ ❯ test/siting/course.test.ts:214:42
+    212|     lawful(s);
+    213|     // route.nodes: the tree, then every search of every route, those …
+    214|     expect(s.report.work['route.nodes']).toBe(plazaTree(s.lattice).set…
+       |                                          ^
+    215|     expect(s.routes.reduce((a, r) => a + r.charged, 0)).toBeGreaterTha…
+    216|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (3)
+      Tests  1 failed | 8 passed (20)
+   Start at  10:29:00
+   Duration  7.76s (tests 58%, transform 34%, import 8%)
+
+  Transform  |layout| transforming modules took 2.57s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

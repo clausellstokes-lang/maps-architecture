@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2086972140 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2086972140 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 16ms
+   ❯ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     × a pick at 30, 45 and 60 degrees ends within 3 degrees of its own bearing, by the least-cost way to that rim node 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > a pick at 30, 45 and 60 degrees ends within 3 degrees of its own bearing, by the least-cost way to that rim node
+AssertionError: expected 1149 to be less than or equal to 300
+ ❯ test/siting/radius.test.ts:53:57
+     51|       const pick = pickAt(degrees, 40_000);
+     52|       const [r] = gateRoutes(TREE, [pick]).routes;
+     53|       expect(angularGap(r.bearingCdeg, seenFrom(pick))).toBeLessThanOr…
+       |                                                         ^
+     54|       const end = endOf(r);
+     55|       expect(end).toBe(rimAtBearing(L, pick.at.x, pick.at.y, seenFrom(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed (11)
+   Start at  10:15:36
+   Duration  4.79s (transform 65%, import 34%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.01s · 65% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

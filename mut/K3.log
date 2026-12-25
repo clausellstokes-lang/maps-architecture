@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 556131630 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=556131630 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/decks.test.ts (9 tests | 1 failed) 11191ms
+   ❯ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (8)
+     × the river at CITY, seed 62: gates 1 and 5 stand in the river as (5) solves their routes 4181ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the river at CITY, seed 62: gates 1 and 5 stand in the river as (5) solves their routes
+AssertionError: expected '13693f4ec160327b' to be '3be0103a7d45788e' // Object.is equality
+
+Expected: "3be0103a7d45788e"
+Received: "13693f4ec160327b"
+
+ ❯ test/siting/decks.test.ts:75:31
+     73|       expect(slice.solvedRoutes.map((r) => r.nodes)).toEqual(solved.ma…
+     74|       expect(Buffer.from(slice.field.T.buffer).equals(Buffer.from(fiel…
+     75|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     76|     });
+     77|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (3)
+      Tests  1 failed | 7 passed (9)
+   Start at  10:26:27
+   Duration  14.68s (tests 77%, transform 19%, import 3%)
+

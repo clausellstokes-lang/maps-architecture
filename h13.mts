@@ -1,0 +1,10 @@
+const plat = '/home/user/maps-scratch/waves/build-M0-c-01-s15/snap2';
+const S: any = await import(`${plat}/packages/layout/test/siting/support.ts`);
+const L: any = await import(`${plat}/packages/layout/src/index.ts`);
+const dir = (l: any, u: number, v: number) => { for (let d = 0; d < 6; d++) if (l.adjacency[6 * u + d] === v) return d; return -1; };
+const turns = (l: any, n: number[]) => { const o = [0, 0, 0, 0]; for (let i = 2; i < n.length; i++) { const t = Math.abs(dir(l, n[i - 2], n[i - 1]) - dir(l, n[i - 1], n[i])); o[Math.min(t, 6 - t)]++; } return o; };
+const len = (l: any, n: number[]) => n.slice(1).reduce((a, v, i) => a + l.length[L.edgeBetween(l, n[i], v)], 0);
+const rep = (nm: string, mk: (s: number) => any) => { let ok = 0, all = 0; const ratio: number[] = [], bySeed: string[] = []; for (let seed = 1; seed <= 12; seed++) { const s = L.s3Slice(mk(seed)); let good = true; let near0 = 0; s.routes.forEach((r: any, i: number) => { const t = turns(s.lattice, r.nodes); const b = 2 * t[2] + len(s.lattice, r.nodes) / 1e4; all++; if (t[1] <= b) ok++; else good = false; ratio.push(t[1] / b); }); bySeed.push(seed + (good ? '+' : '-')); } ratio.sort((a, b) => a - b); console.log(nm, ok, '/', all, 'median', ratio[ratio.length >> 1].toFixed(2), 'max', ratio[ratio.length - 1].toFixed(2), bySeed.join(' ')); };
+rep('flat', (s) => S.smallSite(s, { tables: S.EVEN }));
+for (const c of [.15, .3, .6]) rep('cone' + c, (s) => S.onGround(S.smallSite(s, { tables: S.EVEN }), (x: number, y: number) => 500000 - c * Math.hypot(x, y)));
+for (const [e, n] of [[.3, 0], [0, .3], [.3, .1], [.2, .2], [.6, 0], [0, .6]]) rep(`plane${e},${n}`, (s) => S.tilted(S.smallSite(s, { tables: S.EVEN }), e, n));

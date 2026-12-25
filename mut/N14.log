@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1154485233 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1154485233 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/fwall.test.ts (12 tests | 1 failed) 576ms
+   ❯ F-WALL's gate rungs (C-0085) (12)
+     × well apart is half the even spacing of the gates asked, 180 degrees ÷ n, from every gate that stands 220ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > well apart is half the even spacing of the gates asked, 180 degrees ÷ n, from every gate that stands
+AssertionError: expected [ 2923, 4210 ] to deeply equal [ 4210 ]
+
+- Expected
++ Received
+
+  [
++   2923,
+    4210,
+  ]
+
+ ❯ test/siting/fwall.test.ts:105:63
+    103|     expect(to(2, [], [a, near, wide])).toEqual([wide]);
+    104|     // Beside a third gate, though far from the twin, is not well apar…
+    105|     expect(to(4, [candidateAt(PLAIN, 180)], [a, wide, near])).toEqual(…
+       |                                                               ^
+    106|   });
+    107|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 15 passed (23)
+   Start at  10:16:01
+   Duration  8.54s (tests 39%, transform 36%, import 24%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.98s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

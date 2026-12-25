@@ -1,0 +1,55 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1980854401 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1980854401 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/fwall.test.ts (12 tests | 1 failed) 338ms
+   ❯ F-WALL's gate rungs (C-0085) (12)
+     × a re-draw takes the first candidate well apart from the other gates, wherever it stands in the list 84ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a re-draw takes the first candidate well apart from the other gates, wherever it stands in the list
+AssertionError: expected [ { rung: 'redraw', …(5) }, …(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,17 @@
+    {
+      "attempt": 1,
+      "from": 2925,
+      "ordinal": 1,
+      "rung": "redraw",
++     "to": 2925,
++     "with": 0,
++   },
++   {
++     "attempt": 2,
++     "from": 2925,
++     "ordinal": 1,
++     "rung": "redraw",
+      "to": 4517,
+      "with": 0,
+    },
+  ]
+
+ ❯ test/siting/fwall.test.ts:88:32
+     86|     expect(new Set([a, c, d]).size).toBe(3);
+     87|     const s = s3Slice(SITE, { requestedN: 2, picks: [pick(0, a, [a], P…
+     88|     expect(s.report.gateRungs).toEqual([{ rung: 'redraw', ordinal: 1, …
+       |                                ^
+     89|     expect(s.picks.map((p) => p.node)).toEqual([a, c]);
+     90|     expect(s.gates.length).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 3 passed (12)
+   Start at  10:14:55
+   Duration  4.62s (transform 75%, import 17%, tests 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.33s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

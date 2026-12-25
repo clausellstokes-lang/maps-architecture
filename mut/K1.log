@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1809328524 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1809328524 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/fwall.test.ts (12 tests | 1 failed) 1723ms
+   ❯ F-WALL's gate rungs (C-0085) (12)
+     × a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 564ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6))
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/siting/fwall.test.ts:194:112
+    192|     expect(s.report.work['route.nodes']).toBe(plazaTree(s.lattice).set…
+    193|     // T is the field of the routes that stand, as they were solved.
+    194|     expect(Buffer.from(s.field.T.buffer).equals(Buffer.from(fieldT(s.l…
+       |                                                                                                                ^
+    195|   });
+    196|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (3)
+      Tests  1 failed | 9 passed (12)
+   Start at  10:20:51
+   Duration  5.41s (transform 53%, tests 33%, import 14%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.77s · 53% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

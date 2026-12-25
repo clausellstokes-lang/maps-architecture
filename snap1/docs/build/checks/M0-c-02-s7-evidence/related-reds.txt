@@ -1,0 +1,79 @@
+# M0-c-02 hardening round S7 — RELATED@1000's reds and their base replays (checks/M0-c-02-notes.md N-75).
+# Tree: 24 chunks of 12 files, `PLAT_FUZZ_RUNS=1000 PLAT_FUZZ_SEED=20261112 corepack pnpm exec vitest run --passWithNoTests <files>`;
+# base: the tree before the round (scratch mirror), each red file at one worker, the same runs and seed; alone: the tree, one worker, the same.
+
+chunk-01 exit 0: 12 files, 89 tests, 89 passed, 0 failed, 0 skipped
+chunk-02 exit 0: 12 files, 94 tests, 94 passed, 0 failed, 0 skipped
+chunk-03 exit 0: 12 files, 101 tests, 101 passed, 0 failed, 0 skipped
+chunk-04 exit 0: 12 files, 89 tests, 89 passed, 0 failed, 0 skipped
+chunk-05 exit 1: 12 files, 176 tests, 173 passed, 3 failed, 0 skipped
+chunk-06 exit 0: 12 files, 204 tests, 204 passed, 0 failed, 0 skipped
+chunk-07 exit 1: 12 files, 122 tests, 121 passed, 1 failed, 0 skipped
+chunk-08 exit 0: 12 files, 132 tests, 132 passed, 0 failed, 0 skipped
+chunk-09 exit 0: 12 files, 133 tests, 119 passed, 0 failed, 14 skipped
+chunk-10 exit 0: 12 files, 131 tests, 131 passed, 0 failed, 0 skipped
+chunk-11 exit 0: 12 files, 66 tests, 66 passed, 0 failed, 0 skipped
+chunk-12 exit 1: 12 files, 84 tests, 81 passed, 3 failed, 0 skipped
+chunk-13 exit 0: 12 files, 131 tests, 131 passed, 0 failed, 0 skipped
+chunk-14 exit 0: 12 files, 107 tests, 107 passed, 0 failed, 0 skipped
+chunk-15 exit 0: 12 files, 156 tests, 156 passed, 0 failed, 0 skipped
+chunk-16 exit 0: 12 files, 508 tests, 508 passed, 0 failed, 0 skipped
+chunk-17 exit 0: 12 files, 218 tests, 218 passed, 0 failed, 0 skipped
+chunk-18 exit 0: 12 files, 76 tests, 76 passed, 0 failed, 0 skipped
+chunk-19 exit 0: 12 files, 119 tests, 119 passed, 0 failed, 0 skipped
+chunk-20 exit 0: 12 files, 186 tests, 186 passed, 0 failed, 0 skipped
+chunk-21 exit 1: 12 files, 114 tests, 112 passed, 2 failed, 0 skipped
+chunk-22 exit 0: 12 files, 58 tests, 58 passed, 0 failed, 0 skipped
+chunk-23 exit 1: 12 files, 308 tests, 307 passed, 1 failed, 0 skipped
+chunk-24 exit 0: 4 files, 101 tests, 101 passed, 0 failed, 0 skipped
+total: 280 files, 3503 tests, 3479 passed, 10 failed, 14 skipped
+
+bench/test/site/compose.test.ts > hardening round S3: a refused stage's record carries the runner's code and detail (Q122) relief-3000 default seed 1 (test size) refuses at S5: the record names S5 with the runner's code and its detail text, and the class carries it once
+  tree  bench/test/site/compose.test.ts:270: AssertionError: expected +0 to be 1 // Object.is equality
+  base  12 passed, 0 failed
+
+bench/test/site/spike.test.ts > containment never counts an S1 land face as held (§4.5; C-0265) relief-3000, seed 1 (S5 refused, S6 not reached): over the arena S4 left, a perimeter at the frame meets land:<n> faces, each counted against the bar
+  tree  bench/test/site/spike.test.ts:555: AssertionError: expected { …(9) } to be undefined
+  base  10 passed, 0 failed
+
+bench/test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36)
+  tree  bench/test/site/summary.test.ts:258: AssertionError: relief-60 coarse seed 46 moved: re-run the summary (Q36): expected '8fa421a04260d262d278a585f844d3dc26920…' to be 'eb2046ddce3ce2c1d605e075f6b0228c8d28d…' // Object.is equality
+  base  12 passed, 1 failed
+      AssertionError: relief-60 coarse seed 46 moved: re-run the summary (Q36): expected '4c9647bf15914e6d5f21b2986131f1600cb44…' to be 'eb2046ddce3ce2c1d605e075f6b0228c8d28d…' // Object.is equality
+
+packages/layout/test/backbone/spines.test.ts > the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) small river 36: a way laid along the wall against its direction is counted from the arena
+  tree  packages/layout/test/backbone/spines.test.ts:200: AssertionError: expected [] to deeply equal [ 'gate:0/in' ]
+  base  12 passed, 0 failed
+  alone 11 passed, 1 failed
+      AssertionError: expected [] to deeply equal [ 'gate:0/in' ]
+
+packages/layout/test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+  tree  packages/layout/test/growth/s5ab/held.test.ts:151: AssertionError: expected 695 to be 700 // Object.is equality
+  base  7 passed, 0 failed
+  alone 6 passed, 1 failed
+      AssertionError: expected 695 to be 700 // Object.is equality
+
+packages/layout/test/growth/s5ab/q173.test.ts > Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) relief-60 default seed 118 (the wall chain branches at the ways' vertices beside two of its gates): the boundary handed clean, the trace's refusal verbatim
+  tree  packages/layout/test/growth/s5ab/q173.test.ts:73: AssertionError: expected 'ok' to be 'E_INVARIANT (wall, enceinte:2) branch…' // Object.is equality
+  base  2 passed, 0 failed
+
+packages/layout/test/growth/s5ab/q173.test.ts > Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) relief-3000 default seed 32 (gate:7's vertex leaves the trace for the way's vertex 66 cm beside it): the boundary handed clean, the trace's refusal verbatim
+  tree  packages/layout/test/growth/s5ab/q173.test.ts:73: AssertionError: expected 'ok' to be 'E_INVARIANT trace: gate gate:7 is not…' // Object.is equality
+  base  2 passed, 0 failed
+
+packages/testkit/test/ladders/coverage.test.ts > the combined report (C-0109) every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered
+  tree  packages/testkit/test/ladders/coverage.test.ts:33: AssertionError: expected [ 'S8 F-CUT W_CUT_SLID', false ] to deeply equal [ 'S8 F-CUT W_CUT_SLID', true ]
+  base  17 passed, 0 failed
+  alone 16 passed, 1 failed
+      AssertionError: expected [ 'S8 F-CUT W_CUT_SLID', false ] to deeply equal [ 'S8 F-CUT W_CUT_SLID', true ]
+
+packages/testkit/test/ladders/rungs-s8.test.ts > each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) cut/slide — the small flat town (seed 2) through the base chain: (c)’s foot slid 30 steps, W_CUT_SLID 30 in S8’s record and the generation report
+  tree  packages/testkit/test/ladders/rungs-s8.test.ts:133: AssertionError: expected {} to deeply equal { 'S8 F-CUT W_CUT_SLID': 30, …(3) }
+  base  11 passed, 0 failed
+  alone 10 passed, 1 failed
+      AssertionError: expected {} to deeply equal { 'S8 F-CUT W_CUT_SLID': 30, …(3) }
+
+packages/testkit/test/runner/constructive.test.ts > the static reading from the built bundle (N-7) kernel-reads-no-model resolves @plat/kernel through the package, from testkit's dist/index.js as from its source
+  tree  packages/testkit/test/runner/constructive.test.ts:305: AssertionError: packages/testkit/dist/index.js — run corepack pnpm build first: expected false to be true // Object.is equality
+  base  154 passed, 0 failed
+  tree after `corepack pnpm build`: 154 passed (154)

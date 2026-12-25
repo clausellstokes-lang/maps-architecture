@@ -1,0 +1,119 @@
+[
+  {
+    "file": "docs/digest/INDEX.md",
+    "sha256": "293ee71d734f8fe536ab2c9d467c13bfad0ee0a582b4b9024b428aed8351e5f3",
+    "rows": 35,
+    "date": "2026-12-22",
+    "checks": ["C3", "C5"],
+    "checkerSeat": "L-0875",
+    "statement": "Digest file, read whole by the checker; report D-0001: 0 code excerpts, 0 reference word lists, palettes or tables, 0 deny-list hits in the content scan. rows is the file line count. C3 and C5 were applied to the prose by script, not by baselines:check, which does not read digest files."
+  },
+  {
+    "file": "docs/digest/01-ng-sigma-frame.md",
+    "sha256": "6204b873baea3f0f82fbc077edad083d8a0e27161dc39af7c0e243c06dbf614c",
+    "rows": 93,
+    "date": "2026-12-22",
+    "checks": ["C3", "C5"],
+    "checkerSeat": "L-0873",
+    "statement": "Digest file read whole, report D-0002: 0 code excerpts, 0 reference word lists, palettes or tables, 0 scan hits. rows is the line count; C3 and C5 applied to the prose by script. Replaces the record of 7583e7f5b9470311276e2a1e86ef8453b05c64e1b0abcdeded722ba6650dd4b1: line 57 had a wrong count, corrected after countersigning; that version was never committed."
+  },
+  {
+    "file": "docs/digest/02-depth-rows-refit.md",
+    "sha256": "8d97212fd68f1dd6cc2b8c06be0d5d69b2a0480a3ef3c6919aef22a4c5dd3859",
+    "rows": 95,
+    "date": "2026-12-22",
+    "checks": ["C3", "C5"],
+    "checkerSeat": "L-0875",
+    "statement": "Digest file, read whole by the checker; report D-0001: 0 code excerpts, 0 reference word lists, palettes or tables, 0 deny-list hits in the content scan. rows is the file line count. C3 and C5 were applied to the prose by script, not by baselines:check, which does not read digest files."
+  },
+  {
+    "file": "docs/digest/03-r4-definition.md",
+    "sha256": "383381c9675e80fb5b9875f7ed43a1917c000072478cc75f954d9763aaed063b",
+    "rows": 66,
+    "date": "2026-12-22",
+    "checks": ["C3", "C5"],
+    "checkerSeat": "L-0875",
+    "statement": "Digest file, read whole by the checker; report D-0001: 0 code excerpts, 0 reference word lists, palettes or tables, 0 deny-list hits in the content scan. rows is the file line count. C3 and C5 were applied to the prose by script, not by baselines:check, which does not read digest files."
+  },
+  {
+    "file": "docs/digest/04-hollow-block-definition.md",
+    "sha256": "b9cc26d567cfa7680e011069ed3a41d769facc098f39cd89916917971b3ec62a",
+    "rows": 69,
+    "date": "2026-12-22",
+    "checks": ["C3", "C5"],
+    "checkerSeat": "L-0875",
+    "statement": "Digest file, read whole by the checker; report D-0001: 0 code excerpts, 0 reference word lists, palettes or tables, 0 deny-list hits in the content scan. rows is the file line count. C3 and C5 were applied to the prose by script, not by baselines:check, which does not read digest files."
+  },
+  {
+    "file": "docs/digest/05-junction-census.md",
+    "sha256": "b46d7218722a8d1ff69a8c0e3a28f9df6039edc0ef534554fe6e5785948b4668",
+    "rows": 77,
+    "date": "2026-12-22",
+    "checks": ["C3", "C5"],
+    "checkerSeat": "L-0875",
+    "statement": "Digest file, read whole by the checker; report D-0001: 0 code excerpts, 0 reference word lists, palettes or tables, 0 deny-list hits in the content scan. rows is the file line count. C3 and C5 were applied to the prose by script, not by baselines:check, which does not read digest files."
+  },
+  {
+    "file": "docs/digest/06-deep-interior-shares.md",
+    "sha256": "8064b73e6d9c3bd3d034013f8bf3560d1b191ea78b708f5ed8c768f6cbcf9f96",
+    "rows": 70,
+    "date": "2026-12-22",
+    "checks": ["C3", "C5"],
+    "checkerSeat": "L-0875",
+    "statement": "Digest file, read whole by the checker; report D-0001: 0 code excerpts, 0 reference word lists, palettes or tables, 0 deny-list hits in the content scan. rows is the file line count. C3 and C5 were applied to the prose by script, not by baselines:check, which does not read digest files."
+  },
+  {
+    "file": "docs/digest/07-derived-graph-twin.md",
+    "sha256": "98481b1f29527fa3a414b0397273929dc485925a67e37836f449699629f5e26b",
+    "rows": 101,
+    "date": "2026-12-22",
+    "checks": ["C3", "C5"],
+    "checkerSeat": "L-0875",
+    "statement": "Digest file, read whole by the checker; report D-0001: 0 code excerpts, 0 reference word lists, palettes or tables, 0 deny-list hits in the content scan. rows is the file line count. C3 and C5 were applied to the prose by script, not by baselines:check, which does not read digest files."
+  },
+  {
+    "file": "docs/digest/08-ng-declared-scale.md",
+    "sha256": "7031687c2cf5e599c9f44b772738adc3218cd82b1390a3144769975a3a6116ea",
+    "rows": 73,
+    "date": "2026-12-22",
+    "checks": ["C3", "C5"],
+    "checkerSeat": "L-0875",
+    "statement": "Digest file, read whole by the checker; report D-0001: 0 code excerpts, 0 reference word lists, palettes or tables, 0 deny-list hits in the content scan. rows is the file line count. C3 and C5 were applied to the prose by script, not by baselines:check, which does not read digest files."
+  },
+  {
+    "file": "docs/digest/09-ftg-city-family.md",
+    "sha256": "8219a11cf68d7c3eedf473847fe5db9714da2a73b1d695fc8f40c4df8b074b4a",
+    "rows": 83,
+    "date": "2026-12-22",
+    "checks": ["C3", "C5"],
+    "checkerSeat": "L-0875",
+    "statement": "Digest file, read whole by the checker; report D-0001: 0 code excerpts, 0 reference word lists, palettes or tables, 0 deny-list hits in the content scan. rows is the file line count. C3 and C5 were applied to the prose by script, not by baselines:check, which does not read digest files."
+  },
+  {
+    "file": "packages/testkit/baselines/baselines.json",
+    "sha256": "ec7152364a2881e04ccb63f53a8d733b013789868aecc2f74a4912e9a70a126c",
+    "rows": 491,
+    "date": "2026-12-22",
+    "checks": ["C1", "C2", "C3", "C4", "C5", "C6", "C7"],
+    "checkerSeat": "L-0873",
+    "statement": "Numbers, units, our ids, provenance; 54 rows and every note read. Replaces the record of 061953e819ba98f205e3bd4201538609c6a069ec363ecaebab422e4b24274b51: scanVersion in the in-file entry was a number, now a string; that version was never committed; the 491 rows are unchanged. Scan: 8 list hits, lines 23, 24058 (ids), 66 (notes): ordinary words of ours."
+  },
+  {
+    "file": "packages/testkit/baselines/ng-faces.json",
+    "sha256": "eb0be05983efbc625dadd1d51907274028c8db174a9c91cee0576f797f514fcc",
+    "rows": 374,
+    "date": "2026-12-22",
+    "checks": ["C1", "C2", "C3", "C4", "C5", "C6", "C7"],
+    "checkerSeat": "L-0876",
+    "statement": "Integers, build id, seed labels and four template keys only; 10 of 374 faces read, every string listed by script; no scan hit. The rings are measured geometry, admitted by section 17.1 (4). Faces nest: 1150 cut entries are 379 distinct cuts."
+  },
+  {
+    "file": "packages/testkit/baselines/denylist.json",
+    "sha256": "7b3d79936f32dccd0770bf37cf7381a747555a1a0a543b185749842f18c223c6",
+    "rows": 1274849,
+    "date": "2026-12-22",
+    "checks": ["C1", "C3"],
+    "checkerSeat": "L-0876",
+    "statement": "Salted digests only; header fields and array lengths read, no digest read by eye; rows counts digests. C1 and C3 are the only checks this kind runs. The scanner loads the file at normalisation version 1. Generation record G-0001."
+  }
+]

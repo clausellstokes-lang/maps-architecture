@@ -1,0 +1,59 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "M0-e-03",
+  "lane": "build/M0-e-03-fix-s7",
+  "lanes": ["build/M0-e-03", "build/M0-e-03-fix1", "build/M0-e-03-int-g12-fix1", "build/M0-e-03-fix-s1", "build/M0-e-03-fix-s2", "build/M0-e-03-consolidate-1", "build/M0-e-03-fix-s3", "build/M0-e-03-fix-s4", "build/M0-e-03-fix-s5", "session/s1-speed-1", "build/M0-e-03-fix-s7"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-23T10:25:42.295Z",
+  "ownsSource": "docs/build/M0-work.json",
+  "owns": ["plat/packages/site/src/water/", "plat/packages/site/test/water/"],
+  "counts": { "created": 30, "changed": 1, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/packages/site/src/water/crossings.ts", "status": "created", "sha256": "a89ea84a172cadc893be1c6879617599482a12972d3c1b7251bfb57e71f50d8a", "size": 7200 },
+    { "path": "plat/packages/site/src/water/faces.ts", "status": "created", "sha256": "90d0ec9d6b5a6832b23f30a8c1eb07aafdab7a3d1eb80a73e117bbf77992688c", "size": 15291 },
+    { "path": "plat/packages/site/src/water/geometry.ts", "status": "created", "sha256": "a27d79be071efc8a5949ba585e0fa0b275dca3eaefd68246db64fb37b424ba73", "size": 8034 },
+    { "path": "plat/packages/site/src/water/index.ts", "status": "changed", "sha256": "2b7d867ab38e057c0918b59be67bd2c8af38dcec29de660e0426b7599266cc92", "size": 2189 },
+    { "path": "plat/packages/site/src/water/offset.ts", "status": "created", "sha256": "6f2de6e983ea9411aa2002b2e1784e85831c6f9ec893dd5bd48c0bfd469b5b3b", "size": 26689 },
+    { "path": "plat/packages/site/src/water/outfalls.ts", "status": "created", "sha256": "c6e223773a1df451bc613dfaf487c03d3b7efea558102b01d0c7a700a48c55b6", "size": 10310 },
+    { "path": "plat/packages/site/src/water/params.ts", "status": "created", "sha256": "82d4e961cc88a09ef7ccde090aa9cb11460651eca9f7f2d9dc6f36148210d9f2", "size": 2707 },
+    { "path": "plat/packages/site/src/water/polygons.ts", "status": "created", "sha256": "e0c43f4f7e4d18dfa28756c4fb8064441d0212150ef8427cde14a9dc866e547b", "size": 50734 },
+    { "path": "plat/packages/site/src/water/stage.ts", "status": "created", "sha256": "dc588241562f07e34fbee51eb984e402f9513ce2fcd5d013c0278bc15b8244ff", "size": 19418 },
+    { "path": "plat/packages/site/src/water/types.ts", "status": "created", "sha256": "1a216bc7f1cdc24d81956ad7800ea5ae6fda54ed097c61a12d6d24aa3151f6dd", "size": 4772 },
+    { "path": "plat/packages/site/test/water/crossings.test.ts", "status": "created", "sha256": "5af3d6d7272ef88fe89ce211645f592ea3e8b2a25fb66b1c2d25d14d97f3260b", "size": 15617 },
+    { "path": "plat/packages/site/test/water/exit-bar.test.ts", "status": "created", "sha256": "7d3ea6e27ca10ffbe5b559daaf52684d1ae689130b43215c9122d7fc4bd4f281", "size": 10411 },
+    { "path": "plat/packages/site/test/water/faces.test.ts", "status": "created", "sha256": "ef300c11d6a1cf0ede9dd5c96acfcf34b5cbe54251e458c6493b84542d074e6f", "size": 14419 },
+    { "path": "plat/packages/site/test/water/fixtures/jog-rings.json", "status": "created", "sha256": "eb2ca02e79cc48fe85f7b0c91737657ac6755c0bd5c43b34e2855524c364a776", "size": 1110 },
+    { "path": "plat/packages/site/test/water/fixtures/jog-slices.json", "status": "created", "sha256": "197b1bae492c97647569fdb314599712528378c879b22cb77f3cebd2a830718a", "size": 655 },
+    { "path": "plat/packages/site/test/water/fixtures/q20-slow-rings.json", "status": "created", "sha256": "e8647bb1bd248f5c232f3abb8838215658ad235494dc36f34432f7eb500abed3", "size": 8553 },
+    { "path": "plat/packages/site/test/water/fixtures/s7-courses.json", "status": "created", "sha256": "80a3c6546c6e25b68f4ba63177c07ed891313366170e0f69e647b1f3ebc0b420", "size": 40484 },
+    { "path": "plat/packages/site/test/water/fixtures/tip-slices.json", "status": "created", "sha256": "432183f36b9814e75b45321f075d9675b6ec5719a97050d798aa9026a6d41ef0", "size": 3704 },
+    { "path": "plat/packages/site/test/water/hardening-s4.test.ts", "status": "created", "sha256": "b75d4b58e9e839dec69be705f5ff8d64625580b1d38ac0f72c31bae092597575", "size": 14766 },
+    { "path": "plat/packages/site/test/water/hardening-s5.test.ts", "status": "created", "sha256": "1fc132153c6960db5d6c4f7422c4a6b96bf7f1532a823c914cc0edcf75b9075b", "size": 5089 },
+    { "path": "plat/packages/site/test/water/hardening-s7.test.ts", "status": "created", "sha256": "9d05bf2b6f2ecee2ce700a1d74eadabda3d48afff94b4657196aac771211365a", "size": 25857 },
+    { "path": "plat/packages/site/test/water/mouths.test.ts", "status": "created", "sha256": "25eaf304c98861eca1c45d447a453a30f8d9e29840f4fb129e8ee5bf4e2db5d9", "size": 10584 },
+    { "path": "plat/packages/site/test/water/one-door.test.ts", "status": "created", "sha256": "1027af3e706e4cb589f3d97715e14952fe089e1336d24eba2d95418d17dc98bb", "size": 5299 },
+    { "path": "plat/packages/site/test/water/outfalls-rows.test.ts", "status": "created", "sha256": "46e11afccc1a40493105078449c3f4e1021506d20df9ced1f4bec431cb4c5afe", "size": 14754 },
+    { "path": "plat/packages/site/test/water/outfalls.test.ts", "status": "created", "sha256": "adb8054997968db198123bc68370b69a7c85ad2dae1d2494e0bf29be5c50cd54", "size": 9527 },
+    { "path": "plat/packages/site/test/water/references-row.test.ts", "status": "created", "sha256": "1e717f8941abc6d51007da0857e789cec3ededb4d7a6c830283b36462018adb0", "size": 11593 },
+    { "path": "plat/packages/site/test/water/rings.test.ts", "status": "created", "sha256": "32ee3b5eff2664cddc61cb73c704bfd37feefd9c0277966d735d303bb6992619", "size": 11287 },
+    { "path": "plat/packages/site/test/water/s7.ts", "status": "created", "sha256": "57f5969023c88db38c442ec0e731eb13f34191646e47838e8185e0c18ba25b06", "size": 6596 },
+    { "path": "plat/packages/site/test/water/slow-rings.test.ts", "status": "created", "sha256": "b484ff7d2173816e2e00d2112c3c5241ffb3d7514111df8461ecd2084463581f", "size": 20863 },
+    { "path": "plat/packages/site/test/water/stage.test.ts", "status": "created", "sha256": "76d8499402cae80b2339222f7d3dcbaf77dc53903b5375162b5cbf02c25efe29", "size": 14483 },
+    { "path": "plat/packages/site/test/water/support.ts", "status": "created", "sha256": "def93f0a9e998b42696ffc4774c50cee3e9af91e2c095d04fcca9308240c905a", "size": 11217 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0225", "L-0241", "L-0282", "L-0406", "L-0413", "L-0499", "L-0673", "L-0823", "L-0851", "L-0932", "L-1100", "P-0030", "P-0031"],
+      "lines": ["09172f5f92cbd14e", "8ab34c8456e6b4f8", "8c27efc9c3c38afe", "ba64c5c792bf4cd1", "b95f39532dd9121a", "287de190982fb2e9", "0a4b8faca02118b9", "9eb842339a0bb4a5", "3144dcf1b9955516", "5b0f7aab16cf507a", "87516267260d92b4", "0d36844d95bae9d4", "d16cec95503b11c7"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    },
+    {
+      "file": "plat/docs/build/choices.md",
+      "ids": ["C-0229", "C-0233", "C-0251", "C-0307", "C-0310", "C-0348", "C-0434", "C-0499", "C-0512", "C-0552", "C-0600"],
+      "lines": ["f9981a60ba004bb1", "31317179eae79a80", "57bc8e96c76ad5f0", "5aaa92ef33a7a611", "f104d01cc2b6bbed", "daf6cb562c9a1ffc", "d8afb4865288d14c", "03fdb963bb48a2c3", "cb0e8bd767409636", "6cab51bd46e0ece4", "ac879b71165ca086"],
+      "removed": []
+    }
+  ]
+}

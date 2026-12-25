@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 149405488 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=149405488 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (20 tests | 1 failed) 396ms
+   ❯ a street on a made slope (C-0603) (9)
+     × 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not 386ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not
+AssertionError: expected [ +0, +0, 5182 ] to deeply equal [ +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+    0,
+    0,
+-   0,
++   5182,
+  ]
+
+ ❯ test/siting/course.test.ts:121:33
+    119|         lawful(s);
+    120|         expect(Math.max(...s.solvedRoutes.map((r) => bends(l, r.nodes)…
+    121|         expect(s.report.nearCm).toEqual(s.gates.map(() => 0));
+       |                                 ^
+    122|         // Longer legs, not a street straight up the hill: the town's …
+    123|         if (grade === 0.3) expect(Math.max(...s.routes.map((r) => stee…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (3)
+      Tests  1 failed (20)
+   Start at  10:29:34
+   Duration  4.03s (transform 72%, import 16%, tests 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.78s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,68 @@
+1 0.15 0.4 7 3270 7 -> 20353 6 redraw6/2 redraw6/2 redraw6/3 drop6/0
+2 0.15 0.4 5 2072 5 -> 16801 5 redraw4/1
+2 0.15 0.4 7 2097 7 -> 16400 6 redraw4/1 redraw5/4 redraw6/5 redraw6/3 redraw6/5 drop6/5
+3 0.15 0.4 7 491 7 -> 10504 6 redraw4/2 redraw4/1 redraw5/4 redraw5/1 redraw5/1 redraw6/1 redraw6/1 redraw6/5 drop6/3
+4 0.15 0.4 7 7028 7 -> 11418 7 redraw6/2 redraw6/3
+5 0.15 0.4 7 7349 7 -> 11999 7 redraw5/2 redraw6/1 redraw6/5 reroute1/-1
+6 0.15 0.4 7 6886 7 -> 15913 7 redraw5/2 redraw5/1 redraw6/5 redraw6/1 redraw6/1
+7 0.15 0.4 7 5399 7 -> 16582 6 redraw5/1 redraw5/0 redraw6/5 redraw6/0 redraw6/5 drop6/0
+8 0.15 0.4 7 6118 7 -> 11796 7 redraw5/2 redraw5/2 redraw6/5
+9 0.15 0.4 5 2371 5 -> 20617 5 redraw4/2
+9 0.15 0.4 7 423 7 -> 15317 6 redraw4/2 redraw4/2 redraw5/4 redraw5/1 redraw5/4 drop5/4 redraw6/1 redraw6/0 redraw6/1 reroute6/-1
+10 0.15 0.4 5 7928 5 -> 14362 5 redraw4/3
+10 0.15 0.4 7 7527 7 -> 12410 6 redraw5/2 redraw4/3 redraw6/5 redraw6/4 redraw6/5 drop6/1
+12 0.3 0 5 4683 5 -> 22085 5 redraw4/3
+12 0.3 0 7 4874 7 -> 20475 6 redraw4/3 redraw5/4 redraw5/4 redraw5/4 redraw6/5 redraw6/5 redraw6/5 drop6/5
+12 0.15 0.4 5 8704 5 -> 19664 5 redraw4/2
+12 0.15 0.4 7 1174 7 -> 11041 6 redraw6/0 redraw6/1 redraw6/0 drop6/1
+13 0.15 0.4 5 7809 5 -> 19953 5 redraw4/2
+13 0.15 0.4 7 7397 7 -> 18566 6 redraw4/2 redraw4/2 redraw5/4 redraw5/3 redraw5/0 drop5/3
+14 0.15 0.4 5 9032 5 -> 24748 4 redraw4/1 redraw4/2 redraw4/0 drop4/1
+14 0.15 0.4 7 230 7 -> 24748 4 redraw4/1 redraw4/2 redraw4/0 drop4/1 redraw5/0 redraw5/2 redraw5/3 drop5/0 redraw6/2 redraw6/3 redraw6/2 drop6/3
+15 0.15 0.4 5 7334 5 -> 11094 5 redraw4/0 redraw4/0
+15 0.15 0.4 7 7185 7 -> 10704 6 redraw4/0 redraw4/0 redraw5/4 redraw6/5 redraw6/5 redraw6/3 drop6/5 reroute5/-1
+16 0.15 0.4 7 6279 7 -> 24904 6 redraw6/2 redraw6/2 redraw6/3 drop6/2
+17 0.3 0 5 6024 5 -> 19439 5 redraw4/2
+17 0.3 0 7 8042 7 -> 17886 7 redraw4/2
+17 0.15 0.4 5 5766 5 -> 24618 5 redraw4/2
+17 0.15 0.4 7 5827 7 -> 10769 7 redraw4/2 redraw4/2 redraw5/4 redraw6/5
+18 0.15 0.4 7 3068 7 -> 23216 6 redraw5/3 redraw6/2 redraw6/2 redraw6/5 drop6/2 reroute2/-1
+19 0.15 0.4 5 2732 5 -> 10182 5 redraw4/1 redraw4/1 redraw4/0
+19 0.15 0.4 7 2541 7 -> 18388 5 redraw4/1 redraw4/1 redraw4/0 drop4/1 redraw5/0 redraw5/2 redraw5/3 drop5/0 redraw6/2
+20 0.3 0 5 2640 5 -> 14824 5 redraw4/2
+20 0.3 0 7 2486 7 -> 14497 7 redraw4/2 redraw4/2 redraw5/4
+20 0.15 0.4 7 4660 7 -> 15017 7 redraw6/3 redraw6/3
+21 0.15 0.4 5 7938 5 -> 20273 5 redraw4/0
+21 0.15 0.4 7 9348 7 -> 11867 7 redraw4/0
+23 0.3 0 5 9442 5 -> 16135 5 redraw4/0
+23 0.3 0 7 9098 7 -> 13574 7 redraw4/0
+23 0.15 0.4 7 7304 7 -> 15384 6 redraw6/3 redraw6/1 redraw6/1 drop6/3
+24 0.15 0.4 7 3164 7 -> 11071 6 redraw5/1 redraw6/2 redraw6/5 redraw6/2 drop6/5
+25 0.15 0.4 7 6302 7 -> 12828 6 redraw5/2 redraw6/5 redraw6/5 redraw6/5 drop6/5 reroute2/-1
+27 0.15 0.4 7 4679 7 -> 13363 7 redraw6/3 redraw6/2
+28 0.15 0.4 7 5458 7 -> 10133 7 redraw6/0 redraw6/1 redraw6/0
+29 0.15 0.4 5 5698 5 -> 22500 5 redraw4/1
+29 0.15 0.4 7 5697 7 -> 12108 7 redraw4/1
+30 0.3 0 7 6236 7 -> 16637 6 redraw6/2 redraw6/1 redraw6/1 drop6/2
+30 0.15 0.4 5 5548 5 -> 20879 5 redraw4/1 redraw4/0 reroute3/-1
+30 0.15 0.4 7 1761 7 -> 20879 5 redraw4/1 redraw4/0 redraw5/0 redraw5/4 redraw5/4 drop5/2 redraw6/4 redraw6/4 redraw6/4 drop6/4 reroute3/-1
+31 0.3 0 7 7553 7 -> 16786 7 redraw5/1 redraw6/5
+32 0.15 0.4 5 9035 5 -> 27771 4 redraw4/2 redraw4/1 redraw4/0 drop4/2
+32 0.15 0.4 7 6087 7 -> 10169 6 redraw5/0 redraw6/5 redraw6/1 redraw6/1 drop6/5
+33 0.15 0.4 5 198 5 -> 10792 5 redraw4/2
+33 0.15 0.4 7 414 7 -> 10957 6 redraw4/2 redraw4/3 redraw5/4 redraw6/5 redraw6/3 redraw6/3 drop6/3 reroute5/-1
+34 0.3 0 5 9319 5 -> 21590 5 redraw4/2
+34 0.3 0 7 8114 7 -> 13019 7 redraw4/2 redraw5/4 redraw6/5
+34 0.15 0.4 5 9634 5 -> 13875 5 redraw4/3
+34 0.15 0.4 7 1412 7 -> 13546 6 redraw6/2 redraw4/3 redraw4/2 redraw6/4 redraw6/2 drop6/2
+35 0.15 0.4 5 5962 5 -> 21854 4 redraw4/1 redraw4/3 redraw4/1 drop4/0
+35 0.15 0.4 7 1739 7 -> 21854 4 redraw4/1 redraw5/2 redraw5/4 redraw5/0 redraw4/3 redraw4/1 drop4/0 drop5/3 redraw6/0 redraw6/3 redraw6/0 drop6/0
+36 0.15 0.4 5 9590 5 -> 14486 5 redraw4/3
+36 0.15 0.4 7 4922 7 -> 11585 6 redraw4/3 redraw5/2 redraw6/5 redraw6/4 redraw6/0 drop6/4
+37 0.3 0 7 7013 7 -> 11350 7 redraw6/2
+37 0.15 0.4 5 5212 5 -> 23173 5 redraw4/3
+37 0.15 0.4 7 3125 7 -> 17066 6 redraw4/3 redraw5/4 redraw6/2 redraw6/5 redraw6/5 drop6/2
+38 0.15 0.4 7 7662 7 -> 18740 6 redraw5/2 redraw6/3 redraw6/5 redraw6/5 drop6/0
+39 0.3 0 7 2471 7 -> 14701 7 redraw5/1
+40 0.15 0.4 7 1077 7 -> 11360 7 redraw5/3
+67 of 320

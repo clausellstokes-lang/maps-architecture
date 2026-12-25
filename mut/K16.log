@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1053947036 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1053947036 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (20 tests | 1 failed) 5419ms
+   ❯ streets that meet, part and meet again are counted (C-0603) (2)
+     × the slice reports them, of its routes as laid 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > streets that meet, part and meet again are counted (C-0603) > the slice reports them, of its routes as laid
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/siting/course.test.ts:342:32
+    340|     const s = on(0.3, 4);
+    341|     expect(s.report.meetAgain).toBe(meetAgain(s.routes));
+    342|     expect(s.report.meetAgain).toBe(1);
+       |                                ^
+    343|     expect(on(0.3, 2).report.meetAgain).toBe(0);
+    344|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (3)
+      Tests  1 failed | 16 passed (20)
+   Start at  10:28:30
+   Duration  9.18s (tests 60%, transform 33%, import 7%)
+
+  Transform  |layout| transforming modules took 2.99s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

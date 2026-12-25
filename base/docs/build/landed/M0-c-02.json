@@ -1,0 +1,60 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "M0-c-02",
+  "lane": "session/wall-seams-1",
+  "lanes": ["build/M0-c-02", "build/M0-c-02-fix1", "build/M0-c-02-fix-s1", "build/M0-c-02-fix-s2", "build/M0-c-02-fix-s3", "build/M0-c-02-fix-s4", "build/M0-c-02-consolidate-1", "build/M0-c-02-fix-s5", "build/M0-c-02-fix-s6", "build/M0-c-02-fix-s7", "session/a08s6-scope-1", "session/wall-seams-1"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-23T09:22:11.230Z",
+  "ownsSource": "docs/build/M0-work.json",
+  "owns": ["plat/packages/layout/src/enceinte/", "plat/packages/layout/test/enceinte/", "plat/packages/testkit/test/edge/repins.test.ts (seam from M0-x-06: J601 — the Q37 census pin re-pinned by c-02 S5)"],
+  "counts": { "created": 31, "changed": 1, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/packages/layout/src/enceinte/closure.ts", "status": "created", "sha256": "eaed5b713b3ae48fb8b689f59b118fb456cd80d1d01c6f3a6f4636fa71e6abd6", "size": 2373 },
+    { "path": "plat/packages/layout/src/enceinte/commit.ts", "status": "created", "sha256": "68200a2b7d45bd94764f0e05aa1f3b16c0fa794bc65bff62ba73b4d450b0560f", "size": 12209 },
+    { "path": "plat/packages/layout/src/enceinte/index.ts", "status": "changed", "sha256": "9ffd0a6e32abf2105f6d445d3ad7042efbd7b57d8bb95842128125e408d3f406", "size": 1804 },
+    { "path": "plat/packages/layout/src/enceinte/plane.ts", "status": "created", "sha256": "67213e290e4be264519d42d0617721b3670a92b3e40d7082d93ae4026ae9e22d", "size": 19742 },
+    { "path": "plat/packages/layout/src/enceinte/pull.ts", "status": "created", "sha256": "ba20855b0b4de0eca65b4a1ae4db70392a952a66c786700794caf57519c29c0a", "size": 25753 },
+    { "path": "plat/packages/layout/src/enceinte/rungs.ts", "status": "created", "sha256": "fdf1465f283fe32825533567c4ab3e196606bf575d9a6d30409dd7e3c8cae7e3", "size": 7191 },
+    { "path": "plat/packages/layout/src/enceinte/strips.ts", "status": "created", "sha256": "68c56fdf874e8a6f8c571734bca27dbb6ad1036b99e6d91ebdfb8070f6831e2b", "size": 47816 },
+    { "path": "plat/packages/layout/src/enceinte/trace.ts", "status": "created", "sha256": "df61f4ea3d5c1b7b4c7e6d938fc6f113c0748a5aa911e8b9065de18e852ab6cc", "size": 35229 },
+    { "path": "plat/packages/layout/src/enceinte/types.ts", "status": "created", "sha256": "9ebfa54887a9447d3a4c5f4431fcd862f89f91c8ed30f309c0629882afda80b6", "size": 7718 },
+    { "path": "plat/packages/layout/src/enceinte/water.ts", "status": "created", "sha256": "20bc13587255f3edd80b031bd675d3879dbb76efcd62fc025b7a0d48642d7ab3", "size": 27685 },
+    { "path": "plat/packages/layout/src/enceinte/wet.ts", "status": "created", "sha256": "a509c1620e9d9bb03be2063729f127f2f7ffa3c7f295cb99e6fa82f89644baff", "size": 11059 },
+    { "path": "plat/packages/layout/test/enceinte/bend.test.ts", "status": "created", "sha256": "58c686bbe05f9638ba5bc57a1b0f9ee6037481bbb58e2a57e63964ea74d2518f", "size": 26900 },
+    { "path": "plat/packages/layout/test/enceinte/chord.test.ts", "status": "created", "sha256": "15ccbb10e45c760b50a4c67630f3a29a31e011ce9972ae48617c7ff4a1e11f7d", "size": 19937 },
+    { "path": "plat/packages/layout/test/enceinte/commit.test.ts", "status": "created", "sha256": "3e04387410fa79faa36f4ff718e2924e8b60c27f09f91f1e4d0735e271493be5", "size": 9842 },
+    { "path": "plat/packages/layout/test/enceinte/corridor.test.ts", "status": "created", "sha256": "02c0b60b23054014a58263890ca8ec91529c5b12a0a72e5d2c6df07915b47963", "size": 25051 },
+    { "path": "plat/packages/layout/test/enceinte/fixtures/ep20-496296019.json", "status": "created", "sha256": "8dc7bba2c845a2157154b0dad5bcb57bc74d80a45413f80183f4c7d06aac5e7f", "size": 1975 },
+    { "path": "plat/packages/layout/test/enceinte/fixtures/n52-gateless-way.json", "status": "created", "sha256": "75abef769e47f00c8c68e65b2f56abab365f923a961f21e98f87fa491eb7bebc", "size": 855 },
+    { "path": "plat/packages/layout/test/enceinte/fixtures/relief60-s9-stage2.json", "status": "created", "sha256": "63a96a9fe2c78b43e3ff92f1af6ec3bb7f34ccb9cedcb174da9e34acf20c9cfe", "size": 184128 },
+    { "path": "plat/packages/layout/test/enceinte/frame.test.ts", "status": "created", "sha256": "0f806382810045c2293c239c619b980ee61f9d3c659a6d95c96b9b54ca831109", "size": 11232 },
+    { "path": "plat/packages/layout/test/enceinte/fwall.test.ts", "status": "created", "sha256": "461dfefe922550ec807d3462ca64f7adfef7f5e6c7962f084c170bd2cdc51690", "size": 14157 },
+    { "path": "plat/packages/layout/test/enceinte/gatefloor.test.ts", "status": "created", "sha256": "eaa86ec062570f3f455aef0768633b1978b9f768db7f51050c100ba183ff1505", "size": 12716 },
+    { "path": "plat/packages/layout/test/enceinte/pull.test.ts", "status": "created", "sha256": "d07c4efff5a4cc62093e78f2431907df47bf153d758fb62eb28445eee9de8734", "size": 17981 },
+    { "path": "plat/packages/layout/test/enceinte/q173sites.test.ts", "status": "created", "sha256": "e2c56c660ab26130d356860180b277d9e28c890a11bc844a0dcbb891f7815f39", "size": 7440 },
+    { "path": "plat/packages/layout/test/enceinte/s3seeds.test.ts", "status": "created", "sha256": "405e99c8c186c9d757ff62317400969c2d8ba7550525abf36a858dfb4f38a2b4", "size": 7273 },
+    { "path": "plat/packages/layout/test/enceinte/s5seeds.test.ts", "status": "created", "sha256": "375541be37e39d4b4c9c13d0be00db44ebe103d05223c92421213db59320eaf3", "size": 8356 },
+    { "path": "plat/packages/layout/test/enceinte/sides.test.ts", "status": "created", "sha256": "97b5a71e16669f7f6cafb7ddaf599653c24f6630397b6e782215c721d72951c7", "size": 21580 },
+    { "path": "plat/packages/layout/test/enceinte/simplify.test.ts", "status": "created", "sha256": "56bb3df45d1a18686bb6b9875f58f254fa747744fd0ff99d42f8c732576f6960", "size": 6766 },
+    { "path": "plat/packages/layout/test/enceinte/strips.test.ts", "status": "created", "sha256": "8f40c98975747f7487cd6a9e30f306b20695e19045fcdb172cf8f17a1dc0fb82", "size": 23778 },
+    { "path": "plat/packages/layout/test/enceinte/support.ts", "status": "created", "sha256": "674c81dfcca843a98a1c98c4a2c9a38ae55db7229111f2812fd6570d493cbbbc", "size": 23577 },
+    { "path": "plat/packages/layout/test/enceinte/trace.test.ts", "status": "created", "sha256": "e5ae441eea831413db86a39e3e4d4012fdefb39c0eab92e181861c4888228135", "size": 24751 },
+    { "path": "plat/packages/layout/test/enceinte/water.test.ts", "status": "created", "sha256": "8952195ad0bfb4fc4197b997d1de9bf776f6916a55ba86789eebc4acdd396e82", "size": 20148 },
+    { "path": "plat/packages/layout/test/enceinte/ways.test.ts", "status": "created", "sha256": "5069ad9a63c86151055fda152e3b88093d9018f941f297e3e29d047ded80dde0", "size": 7828 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0224", "L-0243", "L-0352", "L-0388", "L-0415", "L-0444", "L-0478", "L-0700", "L-0763", "L-0940", "L-0993"],
+      "lines": ["280a019e57f34af9", "9c0e54beadd96c67", "cba5119a2b700d41", "b313b563ab2a849c", "068621240819c84a", "ccc0bdbef1259cd5", "c4515b40afaf5c0b", "b5a5e6b8c5879048", "c151644e9fcc7f3e", "2df1e77d5db59421", "1671f93e79e3ec08"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    },
+    {
+      "file": "plat/docs/build/choices.md",
+      "ids": ["C-0226", "C-0232", "C-0282", "C-0300", "C-0311", "C-0324", "C-0340", "C-0448", "C-0474", "C-0556"],
+      "lines": ["7db1ed31c5c3d9fc", "a4766984c183a59f", "e37b56539bf732bc", "3c8da99275c6b184", "07a22ba387fbc0f6", "59c634a853cff735", "ea36c59d9424d15b", "8e9ea49de17255bc", "cb5352e13b2a670f", "15d2314f99d6cb14"],
+      "removed": []
+    }
+  ]
+}
