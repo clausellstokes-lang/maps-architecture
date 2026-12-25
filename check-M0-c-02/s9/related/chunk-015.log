@@ -1,0 +1,120 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/base/order.test.ts (2 tests) 13ms
+ ✓ |layout| test/scaffold/smoke.test.ts (3 tests) 13ms
+ ✓ |layout| test/pipeline/base/table.test.ts (22 tests) 188ms
+ ✓ |layout| test/siting/clear.test.ts (20 tests) 18342ms
+   ✓ the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) (5)
+     ✓ Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza 4915ms
+     ✓ every slice of the item's small sites keeps its plaza inside and clear: no boundary point, no gate, inside the reservation 1037ms
+   ✓ the clearing on the registered family's slices (C-0496's declared +1 node; round S5's pins of the s4 check's F1 / F2) (3)
+     ✓ the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ plus exactly one node, the plaza kept clear 5795ms
+     ✓ the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ plus exactly one node, the plaza kept clear 6006ms
+ ✓ |layout| test/pipeline/base/view.test.ts (3 tests) 32463ms
+   ✓ the base reads the run's one tables view (Q99, J480; x-04 S2, C-0464) (3)
+     ✓ runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages 17937ms
+     ✓ runBase handed a view: the arena, S6 and its sited features read that very view 14517ms
+ ✓ |layout| test/pipeline/core/order.test.ts (13 tests) 288ms
+ ✓ |layout| test/pipeline/base/watermask.test.ts (9 tests) 15917ms
+   ✓ the water mask by rows, on hand-built water (5)
+     ✓ equals it on star-shaped lakes with an island, every vertex on the half-cell lattice 3130ms
+   ✓ the water mask by rows, on the registered S1's water (4)
+     ✓ the river on plain ground, seed 1: the same array, no point located, one walk a face 2323ms
+     ✓ the river with an estuary, seed 2: the same array, no point located, one walk a face 2347ms
+     ✓ the river on rolling ground, seed 1: the same array, no point located, one walk a face 3094ms
+     ✓ the river and a tributary on hilly ground, seed 3: the same array, no point located, one walk a face 4927ms
+ ✓ |layout| test/pipeline/core/registry.test.ts (12 tests) 15ms
+ ✓ |layout| test/pipeline/core/rows.test.ts (13 tests) 164ms
+ ✓ |layout| test/pipeline/core/runner.test.ts (52 tests) 719ms
+ ✓ |layout| test/pipeline/core/rows-base.test.ts (2 tests) 15725ms
+   ✓ the base table declares no row without an evaluator (Q32 walker) (2)
+     ✓ on the flat fixture every declared stage-end row of every base stage is reported at its end, and the guard refuses nothing 15712ms
+ ❯ |layout| test/pipeline/base/run.test.ts (20 tests | 2 failed) 252437ms
+   ✓ the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) (2)
+     ✓ flat: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 18188ms
+     ✓ river: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 30780ms
+   ✓ two runs of the flat fixture and the river fixture at one seed give identical model digests (the item’s test) (3)
+     ✓ flat: equal roots, stage roots, level digests, records and reports 12382ms
+     ✓ river: equal roots, stage roots, level digests, records and reports 25384ms
+     ✓ the digest tells the fixtures and the seeds apart (a constant root would pass the equality above) 12303ms
+   ✓ the composition equals the items' own through S5 (M0-c-01 … M0-c-05) (1)
+     ✓ S3's site is the flat fixture's with S1's terrain; the slice, S4's and S5's records equal runS4 and runS5 over the fixture 3341ms
+   ✓ the run option `rerolls` reaches the stage it names (C-0090) and no stage before it (1)
+     ✓ rerolls { S3: 1 } moves S3 on; { S5: 1 } moves S5 on and leaves S1 – S4 as they were 24347ms
+   ✓ S3's planned water and S6's input are composed from what S1 and S5 committed (C-0264 (3), (5)) (2)
+     ✓ river: S3's site plans each body's L0 faces as water and each S1 bridge's deck at its two deck_end vertices, in order 4ms
+     ✓ flat: S6's input is S5's last boundary with land, every stage's outline, the walls, the gates, the ways and the town root's reroll 2ms
+   ✓ the data keys `enceintes` and `reservations` (x-04 note 4; C-0443 (7)) (2)
+     ✓ flat: enceintes is S3's enceinte, then every walled stage's trace enceinte in stage order; reservations is [S3's plaza] 1ms
+     ✓ river: enceintes is S3's enceinte, then every walled stage's trace enceinte in stage order; reservations is [S3's plaza] 0ms
+   ❯ S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) (2)
+     ✓ river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features come in the order the bridges reach S6, and follow it reversed 20332ms
+     × the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and S6 seeds their deck ends in S4’s order 53686ms
+   ❯ S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) (1)
+     × river at seed 5: S4 builds bridge:8 on a through way, both deck ends seed S6 as bridgeheads; withholding S4’s bridges moves S6 and only S6 4ms
+   ✓ S6's second half: pass 1 over the arena S6 left, from the run's records (C-0255 (12); C-0264 (5), (11)) (2)
+     ✓ flat: the fields record equals fieldsPass1 recomputed from S5's ways and gates, the plaza, S1's water, terrain and resources; the bands in order 2474ms
+     ✓ river: the fields record equals fieldsPass1 recomputed from S5's ways and gates, the plaza, S1's water, terrain and resources; the bands in order 12422ms
+   ✓ S3's commits take S1's water: a stage-1 trace across the river gates it (C-0087; C-0264 (3)) (1)
+     ✓ river from the north at seed 1: the trace crosses the river and S3 commits its water gates on S1’s river body 25822ms
+   ✓ the river stage's F-WORK limit and report reach the run (C-0173 (8)) (2)
+     ✓ the river run keeps S1 (3)’s report on S1’s record and its requests in the report; no cut at the law’s limit 0ms
+     ✓ a hydro.cells limit below the grid coarsens it once: work_cut on S1’s record and an F-WORK ladder use on the town root’s water.river 9735ms
+   ✓ S1 (10) runs in the registered S1, after the water (C-0165 (5); C-0264 (11)) (1)
+     ✓ the resources cover the resource grid; on the river fixture the water's cells hold nothing and fish lie beside them; none on the flat 1223ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) > the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and S6 seeds their deck ends in S4’s order
+AssertionError: expected [ 'bridge:19/end:1' ] to deeply equal [ 'bridge:18/end:0', …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "bridge:18/end:0",
+-   "bridge:18/end:1",
+-   "bridge:19/end:0",
+    "bridge:19/end:1",
+  ]
+
+ ❯ test/pipeline/base/run.test.ts:430:98
+    428|     ]);
+    429|     const s6 = r.model.data.get('s6') as S6Output;
+    430|     expect(s6.grow.grown.filter((g) => g.seed.kind === 'bridgehead').m…
+       |                                                                                                  ^
+    431|   });
+    432| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) > river at seed 5: S4 builds bridge:8 on a through way, both deck ends seed S6 as bridgeheads; withholding S4’s bridges moves S6 and only S6
+AssertionError: expected [] to deeply equal [ 'bridge:8/end:0', 'bridge:8/end:1' ]
+
+- Expected
++ Received
+
+- [
+-   "bridge:8/end:0",
+-   "bridge:8/end:1",
+- ]
++ []
+
+ ❯ test/pipeline/base/run.test.ts:449:23
+    447|     const s6 = r.model.data.get('s6') as S6Output;
+    448|     const heads = (o: S6Output): (string | undefined)[] => o.grow.grow…
+    449|     expect(heads(s6)).toEqual(['bridge:8/end:0', 'bridge:8/end:1']);
+       |                       ^
+    450|     // the same run with S6 given no `bridges` key: S1's sites stand i…
+    451|     const registry = createRegistry();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  2 failed | 169 passed (171)
+   Start at  12:05:41
+   Duration  256.22s (tests 96%, transform 2%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s9/related/chunk-015.json

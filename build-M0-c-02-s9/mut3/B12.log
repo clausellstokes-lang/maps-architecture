@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 258ms
+   ❯ the shape on hand rings (16)
+     × P11: two streets that change places between the edge and the side: the gates stand in the side's order 255ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:41:51
+   Duration  4.47s (transform 80%, import 13%, tests 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.42s · 80% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1435859208 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1435859208 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > P11: two streets that change places between the edge and the side: the gates stand in the side's order
+Error: course.test: no course: touches itself
+ ❯ laid test/enceinte/course.test.ts:84:25
+     82| function laid(c: CourseInput): Course {
+     83|   const r = layCourse(c);
+     84|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     85|   return r;
+     86| }
+ ❯ test/enceinte/course.test.ts:366:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 1126ms
+   ❯ the shape on hand rings (16)
+     × P3: a gate on a tip of 25 degrees slides along its street to the straight side 1118ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:39:55
+   Duration  5.24s (transform 66%, tests 22%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.34s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 356759251 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=356759251 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > P3: a gate on a tip of 25 degrees slides along its street to the straight side
+AssertionError: expected 35.21534135284634 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:246:45
+    244|     const c = laid(input(tip, FOUR));
+    245|     const { line } = street(tip, 0.3);
+    246|     expect(outwardTurn(c.line, c.gates[0])).toBeLessThanOrEqual(10);
+       |                                             ^
+    247|     expect(distToRing(c.gates[0], line)).toBeLessThanOrEqual(1);
+    248|     // It slid: the tip stands some 20 m outside the side.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

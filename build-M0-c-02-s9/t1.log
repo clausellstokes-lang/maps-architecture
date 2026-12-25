@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2022836892 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2022836892 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/course.test.ts (27 tests | 1 failed) 107153ms
+   ❯ P10: why there is no course, and what is left as it was (8)
+     × a gate whose street misses its side keeps its place, and the reason is given 363ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > a gate whose street misses its side keeps its place, and the reason is given
+AssertionError: expected { x: 57313, y: 17729 } to deeply equal { x: 57312, y: 17729 }
+
+- Expected
++ Received
+
+  {
+-   "x": 57312,
++   "x": 57313,
+    "y": 17729,
+  }
+
+ ❯ test/enceinte/course.test.ts:379:24
+    377|     const at = onRay(RING, 0.3);
+    378|     const c = laid(input(RING, [], { streets: [{ at, line: [at, P(at.x…
+    379|     expect(c.gates[0]).toEqual(at);
+       |                        ^
+    380|     expect(c.held).toContainEqual({ at: 'gate', index: 0, why: 'missed…
+    381|     expect(c.held.filter((h) => h.index === 1)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 passed (27)
+   Start at  06:00:44
+   Duration  111.76s (tests 96%, transform 3%, import 1%)
+

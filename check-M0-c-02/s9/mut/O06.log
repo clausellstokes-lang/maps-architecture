@@ -1,0 +1,329 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s9/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1636118272 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1636118272 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed) 159928ms
+   ✓ the shape on hand rings (16)
+     ✓ P1: on level ground the points keep their places on the edge, and no side is over 77 m 570ms
+     ✓ P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 713ms
+     ✓ P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 2264ms
+     ✓ P3: a gate on a tip of 25 degrees slides along its street to the straight side 761ms
+     ✓ P4: a slanting river is crossed by the shortest chord the slides allow 401ms
+     ✓ a wide river: the ends slide only as far as the whole chord keeps the band 1051ms
+     ✓ a crossing whose neighbours are drawn inward has them pushed out until it turns by at most 10 degrees 94ms
+     ✓ P14: every point keeps the clearance inside the map's border 92ms
+     ✓ a slid crossing keeps the clearance too: a river that narrows outward 857ms
+     ✓ P12: a gate with a river's bank inside its arm turns outward, and is told with its angle 380ms
+     ✓ P5: between a crossing and a gate 28 m from it stands no point 391ms
+     ✓ a street that ends just outside the edge draws its side out to it 277ms
+     ✓ P11: two streets that change places between the edge and the side: the gates stand in the side's order 257ms
+     ✓ gates at one place, alone on the ring, leave the whole ring to its points 258ms
+     ✓ a ring of four points keeps its places: a pair of corners is read once 7ms
+     ✓ a pond across the edge is passed on dry land 328ms
+   ✓ the stored CITY edges (22)
+     ✓ P6: flat-1-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 5745ms
+     ✓ P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 3044ms
+     ✓ P6: relief-3000-8-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 6653ms
+     ✓ P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 15293ms
+     ✓ P6: relief-60-5-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 13948ms
+     ✓ P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 23274ms
+     ✓ P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 16029ms
+     ✓ P6: relief-60-coarse-197-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 6953ms
+     ✓ P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 29525ms
+     ✓ P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 10596ms
+     ✓ P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore 662ms
+     ✓ P7, P9, P12, P14: relief-3000-7-wall1: in few steps, every outward turn told, no end beside a corner of its shore 303ms
+     ✓ P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore 721ms
+     ✓ P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1623ms
+     ✓ P7, P9, P12, P14: relief-60-5-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1330ms
+     ✓ P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 2388ms
+     ✓ P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1655ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 707ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore 3209ms
+     ✓ P7, P9, P12, P14: river-9-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1142ms
+     ✓ P15: a gate whose street meets its side far along the wall stands there, on its street 697ms
+     ✓ P8: the input is unchanged, two calls and the edge the other way round give the same bytes 1309ms
+   ❯ P10: why there is no course, and what is left as it was (15)
+     ✓ few points: a ring of 20 m radius with two gates, and an edge that is no ring 0ms
+     ✓ turned inside out: a ring of 40 m radius with two gates 0ms
+     ✓ a street in a crossing 6ms
+     ✓ touches itself: two rounds joined by a neck 6 m wide 101ms
+     × over the core: a core that reaches farther across the edge than the wall can go round it 311ms
+     ✓ over water: a river that ends 16 m outside the edge, where the map ends 92ms
+     ✓ out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 293ms
+     ✓ a gate whose street misses its side keeps its place, and the reason is given 273ms
+     ✓ no gate stands within 54 cm of water 795ms
+     ✓ a side stands half a metre clear of water 573ms
+     ✓ a gate whose street meets its side more than 120 m away keeps its place, told once with its turn 274ms
+     ✓ a gate whose street cuts its side beyond the band keeps its place, and the reason is given 268ms
+     ✓ a crossing whose cheapest chord cannot be cleared takes the next 848ms
+     ✓ the second laying is not kept where its list of reasons is the longer 149ms
+     ✓ a crossing no pair of ends clears stays as it was found, and the reason is given 418ms
+   ✓ P13: heightAt (2)
+     ✓ has one slope on both sides of a line through cells' centres where the ground's slope changes 0ms
+     ✓ gives a plane its own height in metres, each cell's value at its centre, and stays finite off the grid 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > over the core: a core that reaches farther across the edge than the wall can go round it
+AssertionError: expected { line: [ …(54) ], gates: [], …(3) } to deeply equal { why: 'over the core' }
+
+- Expected
++ Received
+
+  {
+-   "why": "over the core",
++   "counts": {
++     "layings": [
++       {
++         "newtonSteps": 4,
++         "pass": 0,
++         "unslid": [],
++       },
++       {
++         "newtonSteps": 4,
++         "pass": 1,
++         "unslid": [],
++       },
++     ],
++   },
++   "crossings": [],
++   "gates": [],
++   "held": [],
++   "line": [
++     {
++       "x": 57800,
++       "y": 0,
++     },
++     {
++       "x": 58190,
++       "y": 6803,
++     },
++     {
++       "x": 57820,
++       "y": 13703,
++     },
++     {
++       "x": 56279,
++       "y": 20484,
++     },
++     {
++       "x": 53666,
++       "y": 26952,
++     },
++     {
++       "x": 50185,
++       "y": 33008,
++     },
++     {
++       "x": 45992,
++       "y": 38592,
++     },
++     {
++       "x": 41182,
++       "y": 43650,
++     },
++     {
++       "x": 35828,
++       "y": 48125,
++     },
++     {
++       "x": 29997,
++       "y": 51956,
++     },
++     {
++       "x": 23762,
++       "y": 55086,
++     },
++     {
++       "x": 17206,
++       "y": 57473,
++     },
++     {
++       "x": 10418,
++       "y": 59083,
++     },
++     {
++       "x": 3488,
++       "y": 59893,
++     },
++     {
++       "x": -3488,
++       "y": 59893,
++     },
++     {
++       "x": -10418,
++       "y": 59084,
++     },
++     {
++       "x": -17207,
++       "y": 57474,
++     },
++     {
++       "x": -23763,
++       "y": 55088,
++     },
++     {
++       "x": -29998,
++       "y": 51958,
++     },
++     {
++       "x": -35826,
++       "y": 48123,
++     },
++     {
++       "x": -41171,
++       "y": 43638,
++     },
++     {
++       "x": -45959,
++       "y": 38564,
++     },
++     {
++       "x": -50125,
++       "y": 32968,
++     },
++     {
++       "x": -53613,
++       "y": 26926,
++     },
++     {
++       "x": -56377,
++       "y": 20520,
++     },
++     {
++       "x": -58377,
++       "y": 13836,
++     },
++     {
++       "x": -59589,
++       "y": 6965,
++     },
++     {
++       "x": -59995,
++       "y": 0,
++     },
++     {
++       "x": -59589,
++       "y": -6965,
++     },
++     {
++       "x": -58377,
++       "y": -13836,
++     },
++     {
++       "x": -56377,
++       "y": -20520,
++     },
++     {
++       "x": -53613,
++       "y": -26926,
++     },
++     {
++       "x": -50125,
++       "y": -32968,
++     },
++     {
++       "x": -45959,
++       "y": -38564,
++     },
++     {
++       "x": -41171,
++       "y": -43638,
++     },
++     {
++       "x": -35826,
++       "y": -48123,
++     },
++     {
++       "x": -29998,
++       "y": -51958,
++     },
++     {
++       "x": -23763,
++       "y": -55088,
++     },
++     {
++       "x": -17207,
++       "y": -57474,
++     },
++     {
++       "x": -10418,
++       "y": -59084,
++     },
++     {
++       "x": -3488,
++       "y": -59893,
++     },
++     {
++       "x": 3488,
++       "y": -59893,
++     },
++     {
++       "x": 10418,
++       "y": -59083,
++     },
++     {
++       "x": 17206,
++       "y": -57473,
++     },
++     {
++       "x": 23762,
++       "y": -55086,
++     },
++     {
++       "x": 29997,
++       "y": -51956,
++     },
++     {
++       "x": 35828,
++       "y": -48125,
++     },
++     {
++       "x": 41182,
++       "y": -43650,
++     },
++     {
++       "x": 45992,
++       "y": -38592,
++     },
++     {
++       "x": 50185,
++       "y": -33008,
++     },
++     {
++       "x": 53666,
++       "y": -26952,
++     },
++     {
++       "x": 56279,
++       "y": -20484,
++     },
++     {
++       "x": 57820,
++       "y": -13703,
++     },
++     {
++       "x": 58190,
++       "y": -6803,
++     },
++   ],
+  }
+
+ ❯ test/enceinte/course.test.ts:509:65
+    507|     const core = (east: number, west = 58000): Pt[] => [P(west, -2000)…
+    508|     // Inward the wall could pass the first, and would leave it outsid…
+    509|     expect(layCourse(input(RING, [], { core: [core(66000)] }))).toEqua…
+       |                                                                 ^
+    510|     expect(layCourse(input(RING, [], { core: [core(66000, 50000)] })))…
+    511|     // One that reaches 20 m out is held inside the wall.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 passed (55)
+   Start at  09:36:17
+   Duration  162.27s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s9/mut/O06.json

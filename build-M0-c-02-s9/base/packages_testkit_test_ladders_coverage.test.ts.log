@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |testkit| test/ladders/coverage.test.ts (17 tests | 1 failed) 156691ms
+   ❯ the combined report (C-0109) (5)
+     × every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 156254ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/ladders/coverage.test.ts > the combined report (C-0109) > every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered
+AssertionError: expected [ 'S8 F-CUT antenna', false ] to deeply equal [ 'S8 F-CUT antenna', true ]
+
+- Expected
++ Received
+
+  [
+    "S8 F-CUT antenna",
+-   true,
++   false,
+  ]
+
+ ❯ test/ladders/coverage.test.ts:33:74
+     31|     expect(built.length).toBe(28);
+     32|     for (const r of built) {
+     33|       expect([r.leaf, r.exercised !== null && r.exercised.fixture >= 1…
+       |                                                                          ^
+     34|       expect([r.leaf, r.exercised?.control]).toEqual([r.leaf, 0]);
+     35|       // §13.1 *`bugs` empty*: no fixture run left a bug, nor did a co…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  12:37:07
+   Duration  161.78s (tests 97%, transform 3%)
+

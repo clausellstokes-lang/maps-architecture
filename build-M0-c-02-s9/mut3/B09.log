@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 1890ms
+   ❯ the shape on hand rings (16)
+     × P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 1887ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:41:30
+   Duration  6.29s (transform 59%, tests 31%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.58s · 59% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 640906873 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=640906873 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn
+AssertionError: expected 5.15 to be less than or equal to 0.5
+ ❯ test/enceinte/course.test.ts:238:43
+    236|       return (near[0].x + near[1].x - 2 * S) / 200;
+    237|     };
+    238|     expect(Math.abs(drawn(25000) - 14.6)).toBeLessThanOrEqual(0.5);
+       |                                           ^
+    239|     expect(Math.abs(drawn(3000) - 13.2)).toBeLessThanOrEqual(0.5);
+    240|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

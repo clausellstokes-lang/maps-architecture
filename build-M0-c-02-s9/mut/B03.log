@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (31 tests | 1 failed | 30 skipped) 1596ms
+   ❯ the shape on hand rings (12)
+     × P3: a gate on a tip of 25 degrees slides along its street to the straight side 1594ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 skipped (31)
+   Start at  06:11:08
+   Duration  5.33s (transform 58%, tests 31%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.00s · 58% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -127525341 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-127525341 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > P3: a gate on a tip of 25 degrees slides along its street to the straight side
+AssertionError: expected 0 to be greater than 1000
+ ❯ test/enceinte/course.test.ts:226:46
+    224|     expect(distToRing(c.gates[0], line)).toBeLessThanOrEqual(1);
+    225|     // It slid: the tip stands some 20 m outside the side.
+    226|     expect(gap(c.gates[0], onRay(tip, 0.3))).toBeGreaterThan(1000);
+       |                                              ^
+    227|     expect(c.held).toEqual([]);
+    228|   }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

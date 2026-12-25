@@ -1,0 +1,56 @@
+flat 4 gates max 0.00 cm n 55/55 [] | [] [2,2] 446
+P1 steady slope 0.02 max 0.00 cm n 55/55 [] | [] [2,2] 389
+P1 steady slope 0.05 max 0.00 cm n 55/55 [] | [] [2,2] 454
+P1 steady slope 0.1 max 0.00 cm n 55/55 [] | [] [2,2] 548
+P1 steady slope 0.3 max 0.00 cm n 55/55 [] | [] [2,2] 367
+no gates max 0.00 cm n 54/54 [] | [] [2,2] 245
+one gate max 0.00 cm n 54/54 [] | [] [2,2] 349
+tiny R=20 m, 2 gates why few points | few points 0
+tiny R=40 m, 2 gates why turned inside out | turned inside out 0
+tiny R=60 m, 2 gates max 7.45 cm n 6/6 [{"at":"gate","index":0,"why":"outward","turnCdeg":3005},{"at":"gate","index":1,"why":"outward","turnCdeg":3006}] | ["gate 0: turns 30.2 outward","gate 1: turns 30.2 outward"] [2,2] 9
+tiny R=90 m, 2 gates max 0.00 cm n 10/10 [{"at":"gate","index":0,"why":"outward","turnCdeg":1293},{"at":"gate","index":1,"why":"outward","turnCdeg":1263}] | ["gate 0: turns 12.9 outward","gate 1: turns 12.6 outward"] [5,5] 19
+tiny R=120 m, 2 gates max 0.00 cm n 12/12 [] | [] [3,3] 30
+tiny R=200 m, 2 gates max 0.00 cm n 19/19 [] | [] [1,1] 54
+tiny R=40 m, no gates max 2830.29 cm n 4/4 [] | [] [12,12] 7
+tiny R=90 m, no gates max 0.00 cm n 9/9 [] | [] [2,2] 22
+two gates 10 m apart max 0.00 cm n 55/55 [] | [] [2,2] 309
+two gates 1 m apart max 0.00 cm n 56/56 [] | [] [4,4] 402
+eight gates 50 m apart max 0.00 cm n 56/56 [] | [] [4,4] 444
+thirty gates 60 m apart max 0.00 cm n 60/60 [{"at":"gate","index":0,"why":"missed"},{"at":"gate","index":1,"why":"missed"},{"at":"gate","index":2,"why":"missed"},{"at":"gate","index":3,"why":"missed"},{"at":"gate","index":4,"why":"missed"},{"at":"gate","index":5,"why":"missed"},{"at":"gate","index":6,"why":"missed"},{"at":"gate","index":7,"why":"missed"},{"at":"gate","index":8,"why":"missed"},{"at":"gate","index":9,"why":"missed"},{"at":"gate","index":10,"why":"missed"},{"at":"gate","index":11,"why":"missed"},{"at":"gate","index":12,"why":"missed"},{"at":"gate","index":13,"why":"missed"},{"at":"gate","index":14,"why":"missed"},{"at":"gate","index":15,"why":"missed"},{"at":"gate","index":16,"why":"missed"},{"at":"gate","index":17,"why":"missed"},{"at":"gate","index":18,"why":"missed"},{"at":"gate","index":19,"why":"missed"},{"at":"gate","index":20,"why":"missed"},{"at":"gate","index":21,"why":"missed"},{"at":"gate","index":22,"why":"missed"},{"at":"gate","index":23,"why":"missed"},{"at":"gate","index":24,"why":"missed"},{"at":"gate","index":25,"why":"missed"},{"at":"gate","index":26,"why":"missed"},{"at":"gate","index":27,"why":"missed"},{"at":"gate","index":28,"why":"missed"},{"at":"gate","index":29,"why":"missed"},{"at":"gate","index":0,"why":"outward","turnCdeg":1924},{"at":"gate","index":29,"why":"outward","turnCdeg":1918}] | ["gate 0: the street misses the side","gate 1: the street misses the side","gate 2: the street misses the side","gate 3: the street misses the side","gate 4: the street misses the side","gate 5: the street misses the side","gate 6: the street misses the side","gate 7: the street misses the side","gate 8: the street misses the side","gate 9: the street misses the side","gate 10: the street misses the side","gate 11: the street misses the side","gate 12: the street misses the side","gate 13: the street misses the side","gate 14: the street misses the side","gate 15: the street misses the side","gate 16: the street misses the side","gate 17: the street misses the side","gate 18: the street misses the side","gate 19: the street misses the side","gate 20: the street misses the side","gate 21: the street misses the side","gate 22: the street misses the side","gate 23: the street misses the side","gate 24: the street misses the side","gate 25: the street misses the side","gate 26: the street misses the side","gate 27: the street misses the side","gate 28: the street misses the side","gate 29: the street misses the side"] [2,2] 264
+gate on a tip of 25 max 0.00 cm n 55/55 [] | [] [2,2] 1426
+gate on a tip of 40 max 0.00 cm n 55/55 [] | [] [2,2] 1736
+gate on a tip of 60 max 0.00 cm n 57/57 [] | [] [3,2] 1384
+street meets the wall at 60 deg max 0.00 cm n 55/55 [] | [] [2,2] 499
+street meets the wall at 30 deg max 0.00 cm n 55/55 [] | [] [2,2] 533
+street meets the wall at 15 deg max 0.00 cm n 55/55 [] | [] [2,2] 526
+street meets the wall at 8 deg max 0.00 cm n 56/56 [] | [] [2,2] 537
+ridge half length 250 m, 5 m high {} max 0.00 cm n 70/70 [] | [] [11,17] 1592
+ridge half length 250 m, 5 m high {"cap":1000000000} max 0.00 cm n 70/70 [] | [] [12,16] 2208
+ridge half length 250 m, 5 m high {"mu":0} max 0.00 cm n 70/70 [] | [] [3,3] 1195
+ridge half length 250 m, 50 m high {} max 0.00 cm n 70/70 [] | [] [15,15] 1786
+ridge half length 250 m, 50 m high {"cap":1000000000} max 0.00 cm n 70/70 [] | [] [15,18] 1934
+ridge half length 250 m, 50 m high {"mu":0} max 0.00 cm n 70/70 [] | [] [3,3] 1270
+ridge half length 30 m, 5 m high {} max 0.00 cm n 70/70 [] | [] [11,19] 1549
+ridge half length 30 m, 5 m high {"cap":1000000000} max 0.00 cm n 70/70 [] | [] [11,18] 2108
+ridge half length 30 m, 5 m high {"mu":0} max 0.00 cm n 70/70 [] | [] [3,3] 1073
+ridge half length 30 m, 50 m high {} max 0.00 cm n 70/70 [] | [] [11,17] 2196
+ridge half length 30 m, 50 m high {"cap":1000000000} max 0.00 cm n 70/70 [] | [] [15,16] 2194
+ridge half length 30 m, 50 m high {"mu":0} max 0.00 cm n 70/70 [] | [] [3,3] 1258
+ridge half length 10 m, 50 m high {} max 0.00 cm n 70/70 [] | [] [14,15] 2131
+ridge half length 10 m, 50 m high {"cap":1000000000} max 0.00 cm n 70/70 [] | [] [11,18] 2050
+ridge half length 10 m, 50 m high {"mu":0} max 0.00 cm n 70/70 [] | [] [3,3] 654
+river 90 at x 0 slide 40 max 0.00 cm n 57/57 [] | [] [9,9] 583
+river 90 at x 0 slide 0 max 0.00 cm n 57/57 [] | [] [9,9] 438
+river 90 at x 300 slide 40 max 0.00 cm n 58/58 [] | [] [4,4] 424
+river 90 at x 300 slide 0 max 0.00 cm n 57/57 [] | [] [9,9] 459
+river 90 at x 450 slide 40 max 0.00 cm n 59/59 [] | [] [5,5] 483
+river 90 at x 450 slide 0 max 0.00 cm n 57/57 [] | [] [11,11] 720
+river 90 at x 550 slide 40 max 0.00 cm n 59/59 [{"at":"gate","index":0,"why":"outward","turnCdeg":1694}] | ["gate 0: turns 16.9 outward"] [4,4] 512
+river 90 at x 550 slide 0 max 0.00 cm n 56/56 [] | [] [5,5] 543
+gate 5 m from the crossing max 0.00 cm n 58/58 [] | [] [8,8] 581
+gate 15 m from the crossing max 0.00 cm n 58/58 [] | [] [9,9] 509
+gate 28 m from the crossing max 0.00 cm n 58/58 [] | [] [11,11] 489
+gate 69 m from the crossing max 0.00 cm n 57/57 [] | [] [6,6] 530
+gate 71 m from the crossing max 0.00 cm n 58/58 [] | [] [3,3] 427
+gate 80 m from the crossing max 0.00 cm n 58/58 [] | [] [3,3] 469
+gate in the crossing why a street in a crossing | a street in a crossing 6

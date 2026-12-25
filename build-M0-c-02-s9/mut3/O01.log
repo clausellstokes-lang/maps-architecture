@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 382ms
+   ❯ the shape on hand rings (16)
+     × a wide river: the ends slide only as far as the whole chord keeps the band 380ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:44:39
+   Duration  4.70s (transform 78%, import 13%, tests 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.50s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1515259270 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1515259270 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > a wide river: the ends slide only as far as the whole chord keeps the band
+Error: course.test: no course: out of the band
+ ❯ laid test/enceinte/course.test.ts:84:25
+     82| function laid(c: CourseInput): Course {
+     83|   const r = layCourse(c);
+     84|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     85|   return r;
+     86| }
+ ❯ test/enceinte/course.test.ts:277:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

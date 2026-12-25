@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 537ms
+   ❯ the shape on hand rings (16)
+     × a street that ends just outside the edge draws its side out to it 535ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:47:26
+   Duration  4.66s (transform 74%, import 13%, tests 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.33s · 74% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -620972093 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-620972093 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > a street that ends just outside the edge draws its side out to it
+AssertionError: expected 300.48294460751015 to be less than or equal to 1
+ ❯ test/enceinte/course.test.ts:355:42
+    353|     const line = [point(at.x * 1.005, at.y * 1.005), P(at.x * 2, at.y …
+    354|     const c = laid(input(RING, [], { streets: [{ at, line }, street(RI…
+    355|     expect(distToRing(c.gates[0], line)).toBeLessThanOrEqual(1);
+       |                                          ^
+    356|     expect(Math.hypot(c.gates[0].x, c.gates[0].y)).toBeGreaterThan(602…
+    357|     expect(c.held).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

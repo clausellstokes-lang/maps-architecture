@@ -1,0 +1,62 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/pipeline/base/run.test.ts (20 tests | 2 failed) 286690ms
+   ❯ S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) (2)
+     × the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and S6 seeds their deck ends in S4’s order 64924ms
+   ❯ S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) (1)
+     × river at seed 5: S4 builds bridge:8 on a through way, both deck ends seed S6 as bridgeheads; withholding S4’s bridges moves S6 and only S6 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) > the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and S6 seeds their deck ends in S4’s order
+AssertionError: expected [ 'bridge:19/end:1' ] to deeply equal [ 'bridge:18/end:0', …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "bridge:18/end:0",
+-   "bridge:18/end:1",
+-   "bridge:19/end:0",
+    "bridge:19/end:1",
+  ]
+
+ ❯ test/pipeline/base/run.test.ts:430:98
+    428|     ]);
+    429|     const s6 = r.model.data.get('s6') as S6Output;
+    430|     expect(s6.grow.grown.filter((g) => g.seed.kind === 'bridgehead').m…
+       |                                                                                                  ^
+    431|   });
+    432| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) > river at seed 5: S4 builds bridge:8 on a through way, both deck ends seed S6 as bridgeheads; withholding S4’s bridges moves S6 and only S6
+AssertionError: expected [] to deeply equal [ 'bridge:8/end:0', 'bridge:8/end:1' ]
+
+- Expected
++ Received
+
+- [
+-   "bridge:8/end:0",
+-   "bridge:8/end:1",
+- ]
++ []
+
+ ❯ test/pipeline/base/run.test.ts:449:23
+    447|     const s6 = r.model.data.get('s6') as S6Output;
+    448|     const heads = (o: S6Output): (string | undefined)[] => o.grow.grow…
+    449|     expect(heads(s6)).toEqual(['bridge:8/end:0', 'bridge:8/end:1']);
+       |                       ^
+    450|     // the same run with S6 given no `bridges` key: S1's sites stand i…
+    451|     const registry = createRegistry();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 passed (20)
+   Start at  12:31:53
+   Duration  290.43s (tests 99%, transform 1%)
+

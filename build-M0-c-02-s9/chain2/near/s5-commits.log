@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/s5seeds.test.ts (16 tests | 1 skipped) 1553409ms
+   ✓ F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) (15)
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 8: S1 – S5 commit, no bug 14073ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 12: S1 – S5 commit, no bug 8196ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 14: S1 – S5 commit, no bug 17753ms
+     ✓ RIVER_BLUEPRINT (Q46: 3, 4 S5 F-WALL; 5 S3 F-WALL) — seed 3: S1 – S5 commit, no bug 38172ms
+     ✓ RIVER_BLUEPRINT (Q46: 3, 4 S5 F-WALL; 5 S3 F-WALL) — seed 4: S1 – S5 commit, no bug 89710ms
+     ✓ RIVER_BLUEPRINT (Q46: 3, 4 S5 F-WALL; 5 S3 F-WALL) — seed 5: S1 – S5 commit, no bug 92371ms
+     ✓ the relief-60 site spike, default (N-33, Q88: seed 2) — seed 2: S1 – S5 commit, no bug 84442ms
+     ✓ the relief-60 site spike, coarse (Q88: seed 1; e-06 S5 F-WALL) — seed 1: S1 – S5 commit, no bug 179772ms
+     ✓ the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 1: S1 – S5 commit, no bug 223572ms
+     ✓ the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 31: S1 – S5 commit, no bug 119091ms
+     ✓ the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 20: S1 – S5 commit, no bug 101599ms
+     ✓ the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 44: S1 – S5 commit, no bug 394663ms
+     ✓ the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 67: S1 – S5 commit, no bug 146730ms
+     ✓ RIVER from the north 900 ha (KI-10, R-30; Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 1: S1 – S5 commit, no bug 20465ms
+     ✓ RIVER from the north 900 ha (KI-10, R-30; Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 6: S1 – S5 commit, no bug 22787ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed | 1 skipped (16)
+   Start at  10:35:19
+   Duration  1557.25s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-s9/chain2/near/s5-commits.json

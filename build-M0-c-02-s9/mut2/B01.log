@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (53 tests | 1 failed | 52 skipped) 146ms
+   ❯ the shape on hand rings (16)
+     × P14: every point keeps the clearance inside the map's border 144ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 52 skipped (53)
+   Start at  09:22:46
+   Duration  4.02s (transform 81%, import 14%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.12s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 869176931 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=869176931 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > P14: every point keeps the clearance inside the map's border
+AssertionError: expected 30 to be greater than or equal to 1500
+ ❯ test/enceinte/course.test.ts:312:27
+    310|     const c = input(edge, [0, Math.PI]);
+    311|     const kept = laid({ ...c, frame: { ring: border, clearanceCm: 1500…
+    312|     expect(nearest(kept)).toBeGreaterThanOrEqual(1500);
+       |                           ^
+    313|     expect(kept.held).toEqual([]);
+    314|     expect(nearest(laid(c))).toBeLessThan(1500);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

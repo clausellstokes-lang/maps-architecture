@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/siting/lattice-rows.test.ts (12 tests | 1 failed) 9058ms
+   ❯ what an edge reads (2)
+     × the river on rolling ground, seed 1, 900 ha: under a twentieth of the orientation tests every side takes 7767ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/lattice-rows.test.ts > what an edge reads > the river on rolling ground, seed 1, 900 ha: under a twentieth of the orientation tests every side takes
+AssertionError: expected 156153 to be greater than 1000000
+ ❯ test/siting/lattice-rows.test.ts:345:21
+    343|     const bySides = calls.orient2d;
+    344|     expect(edgesOf(L)).toEqual(every);
+    345|     expect(bySides).toBeGreaterThan(1_000_000);
+       |                     ^
+    346|     expect(byRows * 20).toBeLessThan(bySides);
+    347|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  12:29:07
+   Duration  11.78s (tests 78%, transform 18%, import 4%)
+

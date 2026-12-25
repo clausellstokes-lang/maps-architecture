@@ -1,0 +1,350 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (53 tests | 1 failed | 40 skipped) 6191ms
+   ❯ P10: why there is no course, and what is left as it was (13)
+     × a street in a crossing 675ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed | 40 skipped (53)
+   Start at  09:29:56
+   Duration  9.84s (tests 64%, transform 30%, import 5%)
+
+  Transform  |layout| transforming modules took 2.93s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 373257981 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=373257981 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > a street in a crossing
+AssertionError: expected { line: [ …(57) ], …(4) } to deeply equal { why: 'a street in a crossing' }
+
+- Expected
++ Received
+
+  {
+-   "why": "a street in a crossing",
++   "counts": {
++     "layings": [
++       {
++         "newtonSteps": 8,
++         "pass": 0,
++         "unslid": [],
++       },
++       {
++         "newtonSteps": 8,
++         "pass": 1,
++         "unslid": [],
++       },
++     ],
++   },
++   "crossings": [
++     {
++       "body": "w",
++       "chord": true,
++       "clear": true,
++       "course": [
++         {
++           "x": 31500,
++           "y": 51090,
++         },
++         {
++           "x": 28500,
++           "y": 51393,
++         },
++       ],
++       "entry": {
++         "x": 31500,
++         "y": 51090,
++       },
++       "exit": {
++         "x": 28500,
++         "y": 51393,
++       },
++     },
++     {
++       "body": "w",
++       "chord": true,
++       "clear": true,
++       "course": [
++         {
++           "x": 28500,
++           "y": -52763,
++         },
++         {
++           "x": 31500,
++           "y": -52460,
++         },
++       ],
++       "entry": {
++         "x": 28500,
++         "y": -52763,
++       },
++       "exit": {
++         "x": 31500,
++         "y": -52460,
++       },
++     },
++   ],
++   "gates": [
++     {
++       "x": 30000,
++       "y": 51962,
++     },
++     {
++       "x": -57367,
++       "y": -15163,
++     },
++   ],
++   "held": [
++     {
++       "at": "gate",
++       "index": 0,
++       "turnCdeg": NaN,
++       "why": "outward",
++     },
++   ],
++   "line": [
++     {
++       "x": 31500,
++       "y": 51090,
++     },
++     {
++       "x": 28500,
++       "y": 51393,
++     },
++     {
++       "x": 21962,
++       "y": 55251,
++     },
++     {
++       "x": 15554,
++       "y": 57809,
++     },
++     {
++       "x": 8811,
++       "y": 59375,
++     },
++     {
++       "x": 1909,
++       "y": 60021,
++     },
++     {
++       "x": -5019,
++       "y": 59821,
++     },
++     {
++       "x": -11877,
++       "y": 58823,
++     },
++     {
++       "x": -18574,
++       "y": 57051,
++     },
++     {
++       "x": -25023,
++       "y": 54525,
++     },
++     {
++       "x": -31140,
++       "y": 51277,
++     },
++     {
++       "x": -36843,
++       "y": 47347,
++     },
++     {
++       "x": -42054,
++       "y": 42785,
++     },
++     {
++       "x": -46705,
++       "y": 37652,
++     },
++     {
++       "x": -50734,
++       "y": 32019,
++     },
++     {
++       "x": -54091,
++       "y": 25960,
++     },
++     {
++       "x": -56737,
++       "y": 19557,
++     },
++     {
++       "x": -58638,
++       "y": 12893,
++     },
++     {
++       "x": -59753,
++       "y": 6051,
++     },
++     {
++       "x": -60017,
++       "y": -876,
++     },
++     {
++       "x": -59321,
++       "y": -7762,
++     },
++     {
++       "x": -57367,
++       "y": -15163,
++     },
++     {
++       "x": -55412,
++       "y": -22569,
++     },
++     {
++       "x": -52726,
++       "y": -28693,
++     },
++     {
++       "x": -49231,
++       "y": -34406,
++     },
++     {
++       "x": -45077,
++       "y": -39661,
++     },
++     {
++       "x": -40363,
++       "y": -44416,
++     },
++     {
++       "x": -35156,
++       "y": -48622,
++     },
++     {
++       "x": -29518,
++       "y": -52226,
++     },
++     {
++       "x": -23515,
++       "y": -55181,
++     },
++     {
++       "x": -17221,
++       "y": -57450,
++     },
++     {
++       "x": -10716,
++       "y": -59007,
++     },
++     {
++       "x": -4079,
++       "y": -59853,
++     },
++     {
++       "x": 2615,
++       "y": -60012,
++     },
++     {
++       "x": 9309,
++       "y": -59521,
++     },
++     {
++       "x": 15947,
++       "y": -58358,
++     },
++     {
++       "x": 22390,
++       "y": -56328,
++     },
++     {
++       "x": 28500,
++       "y": -52763,
++     },
++     {
++       "x": 31500,
++       "y": -52460,
++     },
++     {
++       "x": 34684,
++       "y": -50157,
++     },
++     {
++       "x": 37867,
++       "y": -47853,
++     },
++     {
++       "x": 42665,
++       "y": -42947,
++     },
++     {
++       "x": 46939,
++       "y": -37649,
++     },
++     {
++       "x": 50730,
++       "y": -32042,
++     },
++     {
++       "x": 53969,
++       "y": -26115,
++     },
++     {
++       "x": 56568,
++       "y": -19883,
++     },
++     {
++       "x": 58460,
++       "y": -13401,
++     },
++     {
++       "x": 59609,
++       "y": -6745,
++     },
++     {
++       "x": 59996,
++       "y": 0,
++     },
++     {
++       "x": 59616,
++       "y": 6745,
++     },
++     {
++       "x": 58479,
++       "y": 13405,
++     },
++     {
++       "x": 56601,
++       "y": 19895,
++     },
++     {
++       "x": 54004,
++       "y": 26132,
++     },
++     {
++       "x": 50718,
++       "y": 32035,
++     },
++     {
++       "x": 46783,
++       "y": 37524,
++     },
++     {
++       "x": 42253,
++       "y": 42531,
++     },
++     {
++       "x": 37199,
++       "y": 47007,
++     },
++   ],
+  }
+
+ ❯ test/enceinte/course.test.ts:489:84
+    487|
+    488|   it('a street in a crossing', () => {
+    489|     expect(layCourse(input(RING, [Math.PI / 3, 3.4], { waters: [river(…
+       |                                                                                    ^
+    490|   });
+    491|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

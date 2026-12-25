@@ -1,0 +1,402 @@
+{"tag":"k1 R756m lobes2 amp64m gates6 river x-36m w10.96m","n":76,"held":[],"steps":44,"layings":2,"farBandCm":1928,"deepestCm":0,"longestCm":7653}
+{"tag":"k2 R865m lobes5 amp34m gates1 river x-274m w35.28m plaza","n":82,"held":[],"steps":6,"layings":2,"farBandCm":1676,"deepestCm":0,"longestCm":7240}
+{"tag":"k3 R773m lobes2 amp67m gates4","n":75,"held":[],"steps":2,"layings":2,"farBandCm":1946,"deepestCm":0,"longestCm":7521}
+{"tag":"k4 R150m lobes3 amp4m gates3","n":15,"held":["gate0:outward@1740","gate1:outward@1541"],"steps":6,"layings":2,"farBandCm":3065,"deepestCm":0,"longestCm":6944}
+{"tag":"k5 R625m lobes5 amp50m gates5 plaza level","n":61,"held":[],"steps":2,"layings":2,"farBandCm":2203,"deepestCm":0,"longestCm":7569}
+{"tag":"k6 R790m lobes2 amp80m gates0 plaza","n":72,"held":[],"steps":2,"layings":2,"farBandCm":1509,"deepestCm":0,"longestCm":7120}
+{"tag":"k7 R734m lobes4 amp43m gates7 river x232m w46.24m plaza","n":77,"held":[],"steps":6,"layings":2,"farBandCm":2467,"deepestCm":0,"longestCm":7659}
+{"tag":"k8 R187m lobes4 amp22m gates4 plaza","n":21,"held":[],"steps":6,"layings":2,"farBandCm":3239,"deepestCm":0,"longestCm":7329}
+{"tag":"k9 R179m lobes4 amp5m gates0 river x-61m w44.58m","n":20,"held":[],"steps":7,"layings":2,"farBandCm":3353,"deepestCm":0,"longestCm":7616}
+{"tag":"k10 R758m lobes2 amp56m gates7 plaza","n":75,"held":[],"steps":3,"layings":2,"farBandCm":1953,"deepestCm":0,"longestCm":7658}
+{"tag":"k11 R273m lobes2 amp28m gates1 river x22m w25.98m level","n":27,"held":["water0:outward@1750"],"steps":7,"layings":2,"farBandCm":1264,"deepestCm":0,"longestCm":7599}
+{"tag":"k12 R687m lobes3 amp48m gates5 river x181m w39.38m","n":66,"held":["water1:outward@1009"],"steps":7,"layings":2,"farBandCm":2087,"deepestCm":0,"longestCm":7662}
+{"tag":"k13 R892m lobes5 amp50m gates4 river x393m w49.02m","n":89,"held":[],"steps":14,"layings":2,"farBandCm":2789,"deepestCm":0,"longestCm":7603}
+{"tag":"k14 R816m lobes3 amp68m gates5 level","n":77,"held":[],"steps":2,"layings":2,"farBandCm":715,"deepestCm":0,"longestCm":7676}
+{"tag":"k15 R831m lobes4 amp86m gates4 river x249m w26.02m plaza","n":85,"held":[],"steps":4,"layings":2,"farBandCm":2085,"deepestCm":0,"longestCm":7685}
+{"tag":"k16 R581m lobes3 amp48m gates5 river x297m w22.7m level","n":57,"held":[],"steps":3,"layings":2,"farBandCm":1497,"deepestCm":0,"longestCm":7682}
+{"tag":"k17 R157m lobes2 amp5m gates3 river x47m w37.88m","n":22,"held":["water1:outward@5074"],"steps":13,"layings":2,"farBandCm":3970,"deepestCm":0,"longestCm":7700}
+{"tag":"k18 R536m lobes4 amp20m gates1 level","n":49,"held":[],"steps":2,"layings":2,"farBandCm":1141,"deepestCm":0,"longestCm":7600}
+{"tag":"k19 R503m lobes5 amp45m gates8 river x80m w55.58m plaza","n":55,"held":["water1:outward@3162"],"steps":17,"layings":2,"farBandCm":3970,"deepestCm":0,"longestCm":7660}
+{"tag":"k20 R343m lobes3 amp40m gates2 plaza","n":32,"held":[],"steps":4,"layings":2,"farBandCm":2790,"deepestCm":0,"longestCm":7345}
+{"tag":"k21 R363m lobes5 amp40m gates3","n":37,"held":[],"steps":7,"layings":2,"farBandCm":3026,"deepestCm":0,"longestCm":7475}
+{"tag":"k22 R348m lobes4 amp11m gates3 plaza","n":34,"held":[],"steps":2,"layings":2,"farBandCm":3517,"deepestCm":0,"longestCm":7294}
+{"tag":"k23 R710m lobes5 amp4m gates5 plaza level","n":65,"held":[],"steps":2,"layings":2,"farBandCm":652,"deepestCm":0,"longestCm":7685}
+{"tag":"k24 R237m lobes3 amp2m gates3 river x136m w53.26m plaza level","n":29,"held":["water1:outward@2078"],"steps":12,"layings":2,"farBandCm":3966,"deepestCm":0,"longestCm":7643}
+{"tag":"k25 R856m lobes4 amp17m gates0 river x-244m w57.78m","n":78,"held":[],"steps":5,"layings":2,"farBandCm":1570,"deepestCm":0,"longestCm":7354}
+{"tag":"k26 R204m lobes2 amp19m gates5 river x117m w52.44m plaza","n":24,"held":["gate4:outward@1303","water0:outward@2363"],"steps":20,"layings":2,"farBandCm":3989,"deepestCm":0,"longestCm":7678}
+{"tag":"k27 R322m lobes5 amp5m gates2 plaza","n":29,"held":[],"steps":2,"layings":2,"farBandCm":2661,"deepestCm":0,"longestCm":7474}
+{"tag":"k28 R290m lobes5 amp6m gates4 river x98m w26.82m plaza","n":33,"held":[],"steps":8,"layings":2,"farBandCm":1981,"deepestCm":0,"longestCm":7604}
+{"tag":"k29 R655m lobes2 amp9m gates4","n":65,"held":[],"steps":2,"layings":2,"farBandCm":1959,"deepestCm":0,"longestCm":7517}
+{"tag":"k30 R415m lobes4 amp7m gates0 river x165m w17.4m","n":40,"held":[],"steps":6,"layings":2,"farBandCm":1726,"deepestCm":0,"longestCm":7281}
+{"tag":"k31 R885m lobes2 amp19m gates2 river x-199m w51.04m plaza","n":84,"held":[],"steps":6,"layings":2,"farBandCm":1739,"deepestCm":0,"longestCm":7600}
+{"tag":"k32 R570m lobes3 amp54m gates0 plaza","n":53,"held":[],"steps":3,"layings":2,"farBandCm":1636,"deepestCm":0,"longestCm":7174}
+{"tag":"k33 R823m lobes4 amp68m gates3 level","n":78,"held":[],"steps":2,"layings":2,"farBandCm":936,"deepestCm":0,"longestCm":7698}
+{"tag":"k34 R587m lobes3 amp24m gates2 plaza level","n":53,"held":[],"steps":2,"layings":2,"farBandCm":912,"deepestCm":0,"longestCm":7682}
+{"tag":"k35 R810m lobes4 amp88m gates7 river x203m w29.38m plaza","n":87,"held":[],"steps":5,"layings":2,"farBandCm":2080,"deepestCm":0,"longestCm":7697}
+{"tag":"k36 R370m lobes4 amp17m gates4 river x47m w59.96m","n":43,"held":[],"steps":11,"layings":2,"farBandCm":3799,"deepestCm":0,"longestCm":7441}
+{"tag":"k37 R703m lobes2 amp41m gates4 river x365m w14.8m","n":68,"held":[],"steps":8,"layings":2,"farBandCm":1993,"deepestCm":0,"longestCm":7613}
+{"tag":"k38 R334m lobes5 amp36m gates3 river x-33m w19.82m","n":36,"held":[],"steps":30,"layings":2,"farBandCm":3024,"deepestCm":0,"longestCm":7633}
+{"tag":"k39 R787m lobes3 amp16m gates6 river x-401m w32.66m","n":79,"held":[],"steps":6,"layings":2,"farBandCm":2109,"deepestCm":0,"longestCm":7552}
+{"tag":"k40 R591m lobes4 amp66m gates8 plaza","n":65,"held":[],"steps":2,"layings":2,"farBandCm":3322,"deepestCm":0,"longestCm":7027}
+{"tag":"k41 R759m lobes3 amp18m gates5","n":72,"held":[],"steps":8,"layings":2,"farBandCm":1824,"deepestCm":0,"longestCm":7585}
+{"tag":"k42 R211m lobes2 amp3m gates6 plaza level","n":23,"held":[],"steps":53,"layings":2,"farBandCm":2500,"deepestCm":0,"longestCm":7352}
+{"tag":"k43 R664m lobes4 amp29m gates2 plaza","n":61,"held":[],"steps":2,"layings":2,"farBandCm":2054,"deepestCm":0,"longestCm":7611}
+{"tag":"k44 R255m lobes5 amp31m gates3 plaza","n":27,"held":["gate1:outward@1454","gate2:outward@1043"],"steps":15,"layings":2,"farBandCm":3742,"deepestCm":0,"longestCm":7673}
+{"tag":"k45 R390m lobes5 amp17m gates0 plaza","n":36,"held":[],"steps":2,"layings":2,"farBandCm":2100,"deepestCm":0,"longestCm":7189}
+{"tag":"k46 R496m lobes3 amp48m gates4 river x-25m w41.58m","n":53,"held":[],"steps":6,"layings":2,"farBandCm":1694,"deepestCm":0,"longestCm":7693}
+{"tag":"k47 R210m lobes4 amp23m gates6 plaza","n":24,"held":["gate3:outward@1027","gate5:outward@1411"],"steps":6,"layings":2,"farBandCm":3710,"deepestCm":0,"longestCm":7519}
+{"tag":"k48 R300m lobes2 amp32m gates2 river x136m w54.76m plaza","n":34,"held":[],"steps":7,"layings":2,"farBandCm":2874,"deepestCm":0,"longestCm":7284}
+{"tag":"k49 R649m lobes3 amp16m gates8 river x108m w41.02m plaza","n":71,"held":["water1:outward@1309"],"steps":7,"layings":2,"farBandCm":1884,"deepestCm":0,"longestCm":7602}
+{"tag":"k50 R690m lobes3 amp51m gates1 river x-358m w48.54m plaza","n":64,"held":[],"steps":4,"layings":2,"farBandCm":2799,"deepestCm":0,"longestCm":7500}
+{"tag":"k51 R306m lobes4 amp18m gates8","n":34,"held":["gate4:far@6848"],"steps":7,"layings":2,"farBandCm":3484,"deepestCm":0,"longestCm":7591}
+{"tag":"k52 R591m lobes2 amp59m gates6 river x-98m w52.24m plaza level","n":57,"held":[],"steps":3,"layings":2,"farBandCm":747,"deepestCm":0,"longestCm":7678}
+{"tag":"k53 R344m lobes5 amp26m gates6 plaza level","n":37,"held":[],"steps":6,"layings":2,"farBandCm":2990,"deepestCm":0,"longestCm":7429}
+{"tag":"k54 R853m lobes3 amp76m gates3 plaza","n":81,"held":[],"steps":2,"layings":2,"farBandCm":1736,"deepestCm":0,"longestCm":7670}
+{"tag":"k55 R889m lobes2 amp63m gates4 river x163m w27.74m plaza","n":86,"held":[],"steps":4,"layings":2,"farBandCm":1707,"deepestCm":0,"longestCm":7606}
+{"tag":"k56 R854m lobes2 amp80m gates5","n":80,"held":[],"steps":2,"layings":2,"farBandCm":1882,"deepestCm":0,"longestCm":7611}
+{"tag":"k57 R602m lobes5 amp9m gates4 river x-302m w44.36m plaza","n":59,"held":[],"steps":5,"layings":2,"farBandCm":1986,"deepestCm":0,"longestCm":7602}
+{"tag":"k58 R578m lobes2 amp5m gates4 river x-212m w11.68m plaza","n":56,"held":[],"steps":6,"layings":2,"farBandCm":2003,"deepestCm":0,"longestCm":7504}
+{"tag":"k59 R364m lobes3 amp10m gates4 river x-28m w10.64m","n":36,"held":["water1:outward@1785"],"steps":8,"layings":2,"farBandCm":2313,"deepestCm":0,"longestCm":7685}
+{"tag":"k60 R565m lobes3 amp11m gates7 plaza","n":56,"held":[],"steps":2,"layings":2,"farBandCm":1376,"deepestCm":0,"longestCm":7698}
+{"tag":"k61 R444m lobes3 amp38m gates4 river x-41m w42.22m","n":49,"held":[],"steps":12,"layings":2,"farBandCm":1807,"deepestCm":0,"longestCm":7401}
+{"tag":"k62 R481m lobes2 amp44m gates5","n":49,"held":[],"steps":2,"layings":2,"farBandCm":2194,"deepestCm":0,"longestCm":7504}
+{"tag":"k63 R341m lobes2 amp30m gates1 river x103m w45.18m","n":33,"held":["water1:outward@1009"],"steps":12,"layings":2,"farBandCm":1661,"deepestCm":0,"longestCm":7652}
+{"tag":"k64 R865m lobes5 amp7m gates7 river x-458m w54.86m plaza","n":85,"held":[],"steps":14,"layings":2,"farBandCm":2288,"deepestCm":0,"longestCm":7563}
+{"tag":"k65 R429m lobes5 amp51m gates2 river x-233m w43.16m plaza","n":48,"held":[],"steps":15,"layings":2,"farBandCm":3799,"deepestCm":0,"longestCm":7647}
+{"tag":"k66 R480m lobes2 amp55m gates1","n":44,"held":[],"steps":3,"layings":2,"farBandCm":2244,"deepestCm":0,"longestCm":7381}
+{"tag":"k67 R706m lobes3 amp72m gates8 river x362m w41.04m plaza level","n":73,"held":[],"steps":13,"layings":2,"farBandCm":2612,"deepestCm":0,"longestCm":7700}
+{"tag":"k68 R724m lobes3 amp82m gates3 river x86m w10.08m plaza","n":72,"held":[],"steps":17,"layings":2,"farBandCm":1911,"deepestCm":0,"longestCm":7550}
+{"tag":"k69 R859m lobes3 amp95m gates6 river x-510m w33.62m plaza","n":87,"held":[],"steps":6,"layings":2,"farBandCm":2156,"deepestCm":0,"longestCm":7673}
+{"tag":"k70 R360m lobes3 amp31m gates0 river x-38m w47.22m","n":35,"held":[],"steps":8,"layings":2,"farBandCm":1752,"deepestCm":0,"longestCm":7466}
+{"tag":"k71 R159m lobes3 amp5m gates2","n":15,"held":[],"steps":8,"layings":2,"farBandCm":3744,"deepestCm":0,"longestCm":7147}
+{"tag":"k72 R322m lobes4 amp9m gates7 river x-71m w36.9m plaza","why":"touches itself"}
+{"tag":"k73 R341m lobes2 amp24m gates2 plaza","n":33,"held":[],"steps":2,"layings":2,"farBandCm":1989,"deepestCm":0,"longestCm":7533}
+{"tag":"k74 R893m lobes3 amp12m gates2","n":85,"held":[],"steps":2,"layings":2,"farBandCm":1561,"deepestCm":0,"longestCm":7029}
+{"tag":"k75 R219m lobes2 amp6m gates1","n":20,"held":[],"steps":3,"layings":2,"farBandCm":2820,"deepestCm":0,"longestCm":7268}
+{"tag":"k76 R154m lobes4 amp5m gates4 plaza","n":15,"held":[],"steps":4,"layings":2,"farBandCm":2868,"deepestCm":0,"longestCm":7590}
+{"tag":"k77 R507m lobes5 amp28m gates5 plaza","n":50,"held":[],"steps":2,"layings":2,"farBandCm":1969,"deepestCm":0,"longestCm":7666}
+{"tag":"k78 R640m lobes4 amp72m gates1 river x-34m w14.86m","n":63,"held":[],"steps":7,"layings":2,"farBandCm":1697,"deepestCm":0,"longestCm":7581}
+{"tag":"k79 R546m lobes4 amp10m gates2","n":52,"held":[],"steps":2,"layings":2,"farBandCm":2104,"deepestCm":0,"longestCm":7435}
+{"tag":"k80 R805m lobes4 amp8m gates8","n":75,"held":[],"steps":5,"layings":2,"farBandCm":1982,"deepestCm":0,"longestCm":7679}
+{"tag":"k81 R513m lobes3 amp9m gates6 plaza","n":54,"held":[],"steps":4,"layings":2,"farBandCm":2091,"deepestCm":0,"longestCm":7667}
+{"tag":"k82 R467m lobes4 amp35m gates4 river x54m w37.88m","n":47,"held":[],"steps":7,"layings":2,"farBandCm":2423,"deepestCm":0,"longestCm":7657}
+{"tag":"k83 R214m lobes2 amp11m gates5","n":22,"held":[],"steps":6,"layings":2,"farBandCm":3092,"deepestCm":0,"longestCm":7280}
+{"tag":"k84 R810m lobes4 amp48m gates4 river x-313m w20.34m plaza","n":80,"held":[],"steps":6,"layings":2,"farBandCm":2112,"deepestCm":0,"longestCm":7631}
+{"tag":"k85 R467m lobes3 amp16m gates4","n":45,"held":[],"steps":2,"layings":2,"farBandCm":2223,"deepestCm":0,"longestCm":7510}
+{"tag":"k86 R793m lobes4 amp69m gates0 river x-456m w29.64m plaza","n":77,"held":[],"steps":2,"layings":2,"farBandCm":2269,"deepestCm":0,"longestCm":7178}
+{"tag":"k87 R627m lobes5 amp21m gates5 river x58m w38.86m level","n":62,"held":[],"steps":4,"layings":2,"farBandCm":1037,"deepestCm":0,"longestCm":7692}
+{"tag":"k88 R723m lobes4 amp41m gates6 plaza","n":72,"held":[],"steps":2,"layings":2,"farBandCm":2146,"deepestCm":0,"longestCm":7623}
+{"tag":"k89 R657m lobes4 amp24m gates1 plaza level","n":60,"held":[],"steps":2,"layings":2,"farBandCm":372,"deepestCm":0,"longestCm":7693}
+{"tag":"k90 R524m lobes4 amp24m gates5 river x-126m w53.8m level","n":53,"held":[],"steps":7,"layings":2,"farBandCm":2984,"deepestCm":0,"longestCm":7700}
+{"tag":"k91 R453m lobes5 amp15m gates8 river x-21m w16.98m","n":52,"held":[],"steps":6,"layings":2,"farBandCm":1993,"deepestCm":0,"longestCm":7644}
+{"tag":"k92 R637m lobes4 amp25m gates3 river x-229m w30.82m","n":64,"held":[],"steps":6,"layings":2,"farBandCm":2085,"deepestCm":0,"longestCm":7592}
+{"tag":"k93 R393m lobes4 amp31m gates0 plaza","n":37,"held":[],"steps":2,"layings":2,"farBandCm":1929,"deepestCm":0,"longestCm":7181}
+{"tag":"k94 R805m lobes3 amp14m gates3","n":77,"held":[],"steps":2,"layings":2,"farBandCm":1759,"deepestCm":0,"longestCm":7587}
+{"tag":"k95 R771m lobes2 amp43m gates5 river x48m w37.36m","n":75,"held":[],"steps":5,"layings":2,"farBandCm":1883,"deepestCm":0,"longestCm":7693}
+{"tag":"k96 R648m lobes3 amp21m gates2 plaza level","n":59,"held":[],"steps":2,"layings":2,"farBandCm":598,"deepestCm":0,"longestCm":7685}
+{"tag":"k97 R752m lobes5 amp47m gates8 plaza","n":80,"held":[],"steps":9,"layings":2,"farBandCm":2200,"deepestCm":0,"longestCm":7677}
+{"tag":"k98 R463m lobes4 amp6m gates2 plaza","n":44,"held":[],"steps":2,"layings":2,"farBandCm":2012,"deepestCm":0,"longestCm":7481}
+{"tag":"k99 R438m lobes4 amp27m gates1 river x121m w41.06m plaza","n":43,"held":[],"steps":6,"layings":2,"farBandCm":1724,"deepestCm":0,"longestCm":7304}
+{"tag":"k100 R629m lobes5 amp69m gates8","n":70,"held":[],"steps":13,"layings":2,"farBandCm":2502,"deepestCm":0,"longestCm":7663}
+{"tag":"k101 R561m lobes5 amp32m gates4 river x-164m w52.14m plaza level","n":58,"held":["water0:outward@1061"],"steps":10,"layings":2,"farBandCm":1326,"deepestCm":0,"longestCm":7680}
+{"tag":"k102 R588m lobes2 amp30m gates7 plaza","n":62,"held":[],"steps":2,"layings":2,"farBandCm":2019,"deepestCm":0,"longestCm":7683}
+{"tag":"k103 R384m lobes3 amp19m gates6 plaza","n":37,"held":[],"steps":2,"layings":2,"farBandCm":3294,"deepestCm":0,"longestCm":7644}
+{"tag":"k104 R278m lobes4 amp24m gates2 river x-113m w52.98m","n":30,"held":[],"steps":18,"layings":2,"farBandCm":3550,"deepestCm":0,"longestCm":7659}
+{"tag":"k105 R526m lobes3 amp49m gates5 plaza level","n":52,"held":[],"steps":2,"layings":2,"farBandCm":1253,"deepestCm":0,"longestCm":7650}
+{"tag":"k106 R310m lobes3 amp10m gates3 plaza level","n":29,"held":[],"steps":2,"layings":2,"farBandCm":1382,"deepestCm":0,"longestCm":7580}
+{"tag":"k107 R747m lobes3 amp18m gates0","n":68,"held":[],"steps":2,"layings":2,"farBandCm":1533,"deepestCm":0,"longestCm":7060}
+{"tag":"k108 R719m lobes3 amp46m gates6 river x-144m w53.54m plaza","n":72,"held":[],"steps":14,"layings":2,"farBandCm":2034,"deepestCm":0,"longestCm":7673}
+{"tag":"k109 R225m lobes3 amp19m gates7","n":25,"held":["gate0:outward@1332","gate1:outward@1267","gate2:outward@1414","gate4:outward@1063"],"steps":5,"layings":2,"farBandCm":3357,"deepestCm":0,"longestCm":7343}
+{"tag":"k110 R619m lobes5 amp20m gates4 plaza","n":60,"held":[],"steps":2,"layings":2,"farBandCm":2233,"deepestCm":0,"longestCm":7669}
+{"tag":"k111 R608m lobes4 amp64m gates6 plaza","n":63,"held":[],"steps":2,"layings":2,"farBandCm":2550,"deepestCm":0,"longestCm":7575}
+{"tag":"k112 R707m lobes5 amp5m gates1 river x210m w42.24m plaza level","n":65,"held":[],"steps":11,"layings":2,"farBandCm":956,"deepestCm":0,"longestCm":7679}
+{"tag":"k113 R458m lobes5 amp23m gates3 plaza","n":45,"held":[],"steps":3,"layings":2,"farBandCm":2277,"deepestCm":0,"longestCm":7596}
+{"tag":"k114 R676m lobes3 amp64m gates8","n":66,"held":[],"steps":4,"layings":2,"farBandCm":2164,"deepestCm":0,"longestCm":7692}
+{"tag":"k115 R802m lobes4 amp51m gates1 river x-171m w33.06m plaza","n":78,"held":[],"steps":4,"layings":2,"farBandCm":1613,"deepestCm":0,"longestCm":7182}
+{"tag":"k116 R716m lobes2 amp38m gates0 river x316m w40.74m plaza","n":67,"held":[],"steps":4,"layings":2,"farBandCm":1527,"deepestCm":0,"longestCm":7255}
+{"tag":"k117 R448m lobes4 amp19m gates3 river x55m w52.28m","n":44,"held":[],"steps":8,"layings":2,"farBandCm":1954,"deepestCm":0,"longestCm":7611}
+{"tag":"k118 R219m lobes4 amp4m gates3 river x-77m w24.56m","n":26,"held":[],"steps":7,"layings":2,"farBandCm":2106,"deepestCm":0,"longestCm":7645}
+{"tag":"k119 R790m lobes5 amp94m gates2 plaza level","n":77,"held":[],"steps":3,"layings":2,"farBandCm":1544,"deepestCm":0,"longestCm":7667}
+{"tag":"k120 R179m lobes3 amp21m gates4 river x-30m w45.4m","n":23,"held":["water0:outward@4386","water1:outward@1033"],"steps":14,"layings":2,"farBandCm":3799,"deepestCm":0,"longestCm":7290}
+{"tag":"k121 R601m lobes2 amp25m gates3 river x326m w40.44m plaza level","n":58,"held":[],"steps":5,"layings":2,"farBandCm":1990,"deepestCm":0,"longestCm":7669}
+{"tag":"k122 R758m lobes5 amp56m gates0 river x-101m w27.48m","n":73,"held":[],"steps":7,"layings":2,"farBandCm":1762,"deepestCm":0,"longestCm":7304}
+{"tag":"k123 R529m lobes3 amp18m gates4","n":52,"held":[],"steps":2,"layings":2,"farBandCm":1600,"deepestCm":0,"longestCm":7590}
+{"tag":"k124 R304m lobes2 amp11m gates3 level","n":28,"held":[],"steps":5,"layings":2,"farBandCm":1252,"deepestCm":0,"longestCm":7591}
+{"tag":"k125 R555m lobes4 amp38m gates1 plaza level","n":51,"held":[],"steps":3,"layings":2,"farBandCm":1428,"deepestCm":0,"longestCm":7553}
+{"tag":"k126 R635m lobes2 amp33m gates7 river x293m w58m plaza level","n":63,"held":[],"steps":6,"layings":2,"farBandCm":2749,"deepestCm":0,"longestCm":7699}
+{"tag":"k127 R462m lobes2 amp52m gates4","n":43,"held":[],"steps":22,"layings":2,"farBandCm":2209,"deepestCm":0,"longestCm":7518}
+{"tag":"k128 R837m lobes4 amp70m gates2 plaza","n":80,"held":[],"steps":2,"layings":2,"farBandCm":2086,"deepestCm":0,"longestCm":7466}
+{"tag":"k129 R626m lobes4 amp21m gates2 river x-50m w57.8m","n":60,"held":[],"steps":5,"layings":2,"farBandCm":1660,"deepestCm":0,"longestCm":7653}
+{"tag":"k130 R874m lobes2 amp80m gates0 river x215m w36.34m level","n":81,"held":[],"steps":2,"layings":2,"farBandCm":210,"deepestCm":0,"longestCm":7044}
+{"tag":"k131 R477m lobes5 amp2m gates8 plaza level","n":45,"held":[],"steps":2,"layings":2,"farBandCm":1627,"deepestCm":0,"longestCm":7678}
+{"tag":"k132 R403m lobes4 amp13m gates3 river x-205m w59.36m plaza","n":42,"held":[],"steps":6,"layings":2,"farBandCm":3191,"deepestCm":0,"longestCm":7657}
+{"tag":"k133 R816m lobes3 amp3m gates3 river x-82m w52.1m plaza","n":78,"held":[],"steps":5,"layings":2,"farBandCm":1853,"deepestCm":0,"longestCm":7652}
+{"tag":"k134 R407m lobes5 amp12m gates3 plaza","n":39,"held":[],"steps":2,"layings":2,"farBandCm":1780,"deepestCm":0,"longestCm":7580}
+{"tag":"k135 R705m lobes3 amp19m gates1","n":66,"held":[],"steps":2,"layings":2,"farBandCm":1607,"deepestCm":0,"longestCm":7089}
+{"tag":"k136 R438m lobes5 amp39m gates4 river x-161m w56.88m","n":47,"held":[],"steps":21,"layings":2,"farBandCm":2903,"deepestCm":0,"longestCm":7455}
+{"tag":"k137 R875m lobes3 amp0m gates1 river x-336m w43.78m plaza","n":81,"held":[],"steps":7,"layings":2,"farBandCm":1833,"deepestCm":0,"longestCm":7683}
+{"tag":"k138 R327m lobes4 amp36m gates4","n":34,"held":[],"steps":33,"layings":2,"farBandCm":2733,"deepestCm":0,"longestCm":7686}
+{"tag":"k139 R349m lobes3 amp7m gates4 plaza","n":34,"held":[],"steps":2,"layings":2,"farBandCm":2403,"deepestCm":0,"longestCm":7620}
+{"tag":"k140 R321m lobes4 amp33m gates8 plaza","n":36,"held":["gate0:outward@1663","gate3:outward@1678"],"steps":11,"layings":2,"farBandCm":3343,"deepestCm":0,"longestCm":7456}
+{"tag":"k141 R695m lobes3 amp25m gates1 plaza level","n":63,"held":[],"steps":2,"layings":2,"farBandCm":400,"deepestCm":0,"longestCm":7685}
+{"tag":"k142 R432m lobes2 amp19m gates7 plaza","n":48,"held":[],"steps":2,"layings":2,"farBandCm":2234,"deepestCm":0,"longestCm":7505}
+{"tag":"k143 R591m lobes2 amp71m gates7 plaza level","n":55,"held":[],"steps":2,"layings":2,"farBandCm":851,"deepestCm":0,"longestCm":7697}
+{"tag":"k144 R161m lobes3 amp16m gates3","n":18,"held":[],"steps":8,"layings":2,"farBandCm":2130,"deepestCm":0,"longestCm":7597}
+{"tag":"k145 R332m lobes3 amp2m gates4 river x-67m w41.86m","n":35,"held":[],"steps":8,"layings":2,"farBandCm":3307,"deepestCm":0,"longestCm":7606}
+{"tag":"k146 R886m lobes3 amp91m gates7 river x297m w41.9m","n":94,"held":[],"steps":8,"layings":2,"farBandCm":2101,"deepestCm":0,"longestCm":7683}
+{"tag":"k147 R767m lobes2 amp45m gates3","n":71,"held":[],"steps":2,"layings":2,"farBandCm":1846,"deepestCm":0,"longestCm":7570}
+{"tag":"k148 R563m lobes3 amp64m gates5 river x173m w57.54m level","n":57,"held":[],"steps":5,"layings":2,"farBandCm":2194,"deepestCm":0,"longestCm":7699}
+{"tag":"k149 R283m lobes3 amp25m gates1 river x-21m w48.9m","n":28,"held":[],"steps":8,"layings":2,"farBandCm":3799,"deepestCm":0,"longestCm":7620}
+{"tag":"k150 R741m lobes5 amp38m gates8 river x-173m w35.22m level","n":74,"held":[],"steps":2,"layings":2,"farBandCm":1302,"deepestCm":0,"longestCm":7684}
+{"tag":"k151 R645m lobes3 amp0m gates6 river x179m w24.12m level","n":62,"held":[],"steps":13,"layings":2,"farBandCm":954,"deepestCm":0,"longestCm":7697}
+{"tag":"k152 R569m lobes4 amp31m gates4","n":57,"held":[],"steps":2,"layings":2,"farBandCm":2041,"deepestCm":0,"longestCm":7682}
+{"tag":"k153 R341m lobes2 amp24m gates3","n":33,"held":[],"steps":2,"layings":2,"farBandCm":2389,"deepestCm":0,"longestCm":7664}
+{"tag":"k154 R425m lobes5 amp50m gates1 plaza level","n":43,"held":[],"steps":7,"layings":2,"farBandCm":2549,"deepestCm":0,"longestCm":6933}
+{"tag":"k155 R169m lobes5 amp15m gates8 plaza","n":20,"held":["gate1:outward@1704","gate3:outward@1633","gate4:outward@2223","gate7:outward@3131"],"steps":9,"layings":2,"farBandCm":3799,"deepestCm":0,"longestCm":7251}
+{"tag":"k156 R488m lobes5 amp21m gates5 plaza","n":49,"held":[],"steps":2,"layings":2,"farBandCm":2319,"deepestCm":0,"longestCm":7653}
+{"tag":"k157 R403m lobes5 amp40m gates3 plaza","n":42,"held":[],"steps":9,"layings":2,"farBandCm":3056,"deepestCm":0,"longestCm":7422}
+{"tag":"k158 R752m lobes5 amp7m gates0 river x-34m w28.38m","n":70,"held":[],"steps":5,"layings":2,"farBandCm":1567,"deepestCm":0,"longestCm":7110}
+{"tag":"k159 R412m lobes2 amp9m gates2 river x68m w11.06m plaza","n":42,"held":[],"steps":60,"layings":2,"farBandCm":1632,"deepestCm":0,"longestCm":7553}
+{"tag":"k160 R409m lobes2 amp42m gates0 river x-136m w38.84m","n":39,"held":[],"steps":6,"layings":2,"farBandCm":1713,"deepestCm":0,"longestCm":7226}
+{"tag":"k161 R497m lobes5 amp8m gates0 river x275m w46.12m level","n":48,"held":[],"steps":14,"layings":2,"farBandCm":2466,"deepestCm":0,"longestCm":7219}
+{"tag":"k162 R200m lobes3 amp16m gates1 river x-18m w35.98m","n":23,"held":[],"steps":10,"layings":2,"farBandCm":3982,"deepestCm":0,"longestCm":7327}
+{"tag":"k163 R476m lobes2 amp56m gates1 plaza","n":46,"held":[],"steps":2,"layings":2,"farBandCm":1604,"deepestCm":0,"longestCm":7107}
+{"tag":"k164 R278m lobes3 amp16m gates1","n":25,"held":[],"steps":4,"layings":2,"farBandCm":2237,"deepestCm":0,"longestCm":7498}
+{"tag":"k165 R559m lobes2 amp19m gates3 river x-18m w48.64m","n":58,"held":[],"steps":7,"layings":2,"farBandCm":1594,"deepestCm":0,"longestCm":7663}
+{"tag":"k166 R710m lobes2 amp1m gates5 river x141m w33.7m","n":74,"held":[],"steps":5,"layings":2,"farBandCm":1709,"deepestCm":0,"longestCm":7643}
+{"tag":"k167 R250m lobes2 amp13m gates2 plaza","n":28,"held":[],"steps":7,"layings":2,"farBandCm":1828,"deepestCm":0,"longestCm":6802}
+{"tag":"k168 R429m lobes3 amp50m gates3 river x187m w33.7m plaza","n":50,"held":[],"steps":14,"layings":2,"farBandCm":3739,"deepestCm":0,"longestCm":7327}
+{"tag":"k169 R237m lobes5 amp19m gates6","n":26,"held":["gate4:outward@1204"],"steps":60,"layings":2,"farBandCm":3368,"deepestCm":0,"longestCm":7687}
+{"tag":"k170 R849m lobes2 amp58m gates4 plaza","n":85,"held":[],"steps":2,"layings":2,"farBandCm":1886,"deepestCm":0,"longestCm":7534}
+{"tag":"k171 R171m lobes4 amp16m gates0 river x-10m w33.46m","n":18,"held":["water0:outward@1045"],"steps":8,"layings":2,"farBandCm":1657,"deepestCm":0,"longestCm":6954}
+{"tag":"k172 R464m lobes5 amp32m gates4 plaza","n":46,"held":[],"steps":6,"layings":2,"farBandCm":2570,"deepestCm":0,"longestCm":7600}
+{"tag":"k173 R440m lobes4 amp1m gates1 river x-77m w29.76m plaza","n":43,"held":["water0:outward@2150"],"steps":10,"layings":2,"farBandCm":1613,"deepestCm":0,"longestCm":7439}
+{"tag":"k174 R186m lobes5 amp9m gates3 river x-97m w55.92m plaza","n":25,"held":["water1:outward@2074"],"steps":12,"layings":2,"farBandCm":3992,"deepestCm":0,"longestCm":7295}
+{"tag":"k175 R866m lobes3 amp25m gates5 river x364m w20.42m plaza","n":88,"held":[],"steps":4,"layings":2,"farBandCm":1755,"deepestCm":0,"longestCm":7671}
+{"tag":"k176 R433m lobes2 amp15m gates6 river x72m w23.96m","n":47,"held":[],"steps":9,"layings":2,"farBandCm":2023,"deepestCm":0,"longestCm":7675}
+{"tag":"k177 R415m lobes5 amp30m gates4 river x178m w55.92m plaza","n":45,"held":[],"steps":18,"layings":2,"farBandCm":2875,"deepestCm":0,"longestCm":7652}
+{"tag":"k178 R179m lobes2 amp15m gates0 river x34m w57.16m level","n":20,"held":[],"steps":30,"layings":2,"farBandCm":3123,"deepestCm":0,"longestCm":7445}
+{"tag":"k179 R680m lobes2 amp16m gates5 river x-303m w41.92m","n":70,"held":[],"steps":2,"layings":2,"farBandCm":1952,"deepestCm":0,"longestCm":7593}
+{"tag":"k180 R820m lobes4 amp3m gates7 plaza level","n":75,"held":[],"steps":2,"layings":2,"farBandCm":510,"deepestCm":0,"longestCm":7690}
+{"tag":"k181 R284m lobes5 amp16m gates3 river x-111m w42.86m plaza","n":32,"held":[],"steps":20,"layings":2,"farBandCm":2449,"deepestCm":0,"longestCm":7673}
+{"tag":"k182 R340m lobes2 amp38m gates7 level","n":36,"held":[],"steps":3,"layings":2,"farBandCm":1233,"deepestCm":0,"longestCm":7689}
+{"tag":"k183 R744m lobes5 amp26m gates8 level","n":75,"held":[],"steps":3,"layings":2,"farBandCm":958,"deepestCm":0,"longestCm":7697}
+{"tag":"k184 R389m lobes5 amp9m gates6 plaza","n":41,"held":[],"steps":2,"layings":2,"farBandCm":2391,"deepestCm":0,"longestCm":7549}
+{"tag":"k185 R418m lobes5 amp22m gates8 plaza","n":42,"held":["gate3:outward@1925"],"steps":7,"layings":2,"farBandCm":2482,"deepestCm":0,"longestCm":7645}
+{"tag":"k186 R400m lobes2 amp33m gates5 plaza level","n":38,"held":[],"steps":2,"layings":2,"farBandCm":1142,"deepestCm":0,"longestCm":7682}
+{"tag":"k187 R479m lobes2 amp8m gates4 river x262m w12.9m","n":52,"held":[],"steps":7,"layings":2,"farBandCm":1585,"deepestCm":0,"longestCm":7390}
+{"tag":"k188 R884m lobes4 amp64m gates3 plaza","n":87,"held":[],"steps":2,"layings":2,"farBandCm":1719,"deepestCm":0,"longestCm":7654}
+{"tag":"k189 R738m lobes4 amp83m gates7","n":77,"held":[],"steps":2,"layings":2,"farBandCm":1745,"deepestCm":0,"longestCm":7680}
+{"tag":"k190 R235m lobes4 amp26m gates1 river x13m w59.02m","n":24,"held":[],"steps":8,"layings":2,"farBandCm":2736,"deepestCm":0,"longestCm":7489}
+{"tag":"k191 R648m lobes3 amp36m gates3 river x-265m w30.12m plaza","n":64,"held":[],"steps":12,"layings":2,"farBandCm":1746,"deepestCm":0,"longestCm":7598}
+{"tag":"k192 R890m lobes2 amp91m gates0 river x-287m w59.82m","n":82,"held":[],"steps":10,"layings":2,"farBandCm":2542,"deepestCm":0,"longestCm":7281}
+{"tag":"k193 R385m lobes2 amp6m gates5 plaza","n":38,"held":[],"steps":2,"layings":2,"farBandCm":2221,"deepestCm":0,"longestCm":7450}
+{"tag":"k194 R785m lobes3 amp44m gates1 river x35m w59.12m","n":74,"held":["water1:outward@1145"],"steps":8,"layings":2,"farBandCm":1437,"deepestCm":0,"longestCm":7594}
+{"tag":"k195 R798m lobes2 amp69m gates2 plaza","n":73,"held":[],"steps":2,"layings":2,"farBandCm":1900,"deepestCm":0,"longestCm":7581}
+{"tag":"k196 R800m lobes4 amp84m gates8 plaza","n":82,"held":[],"steps":2,"layings":2,"farBandCm":2307,"deepestCm":0,"longestCm":7692}
+{"tag":"k197 R428m lobes4 amp29m gates8 plaza","n":47,"held":[],"steps":2,"layings":2,"farBandCm":2060,"deepestCm":0,"longestCm":7677}
+{"tag":"k198 R426m lobes4 amp23m gates4 river x182m w48.84m plaza","n":47,"held":[],"steps":11,"layings":2,"farBandCm":2461,"deepestCm":0,"longestCm":7661}
+{"tag":"k199 R470m lobes3 amp40m gates3 river x-27m w47.5m","n":50,"held":[],"steps":5,"layings":2,"farBandCm":1778,"deepestCm":0,"longestCm":7450}
+{"tag":"k200 R337m lobes4 amp35m gates0","n":32,"held":[],"steps":4,"layings":2,"farBandCm":2299,"deepestCm":0,"longestCm":7259}
+{"tag":"k201 R398m lobes3 amp6m gates0 plaza","n":36,"held":[],"steps":3,"layings":2,"farBandCm":1627,"deepestCm":0,"longestCm":7188}
+{"tag":"k202 R532m lobes5 amp46m gates2 plaza level","n":52,"held":[],"steps":2,"layings":2,"farBandCm":886,"deepestCm":0,"longestCm":7652}
+{"tag":"k203 R207m lobes2 amp6m gates5 river x-32m w35.16m","n":28,"held":["gate0:outward@1089","water1:outward@3150"],"steps":11,"layings":2,"farBandCm":3998,"deepestCm":0,"longestCm":7631}
+{"tag":"k204 R313m lobes4 amp10m gates1 plaza level","n":28,"held":[],"steps":2,"layings":2,"farBandCm":1849,"deepestCm":0,"longestCm":7490}
+{"tag":"k205 R389m lobes5 amp46m gates0 plaza","n":38,"held":[],"steps":2,"layings":2,"farBandCm":2801,"deepestCm":0,"longestCm":7230}
+{"tag":"k206 R556m lobes2 amp24m gates1 river x192m w13.64m plaza","n":53,"held":[],"steps":5,"layings":2,"farBandCm":1983,"deepestCm":0,"longestCm":7500}
+{"tag":"k207 R525m lobes3 amp2m gates4 river x153m w40.6m plaza","n":56,"held":[],"steps":6,"layings":2,"farBandCm":1723,"deepestCm":0,"longestCm":7682}
+{"tag":"k208 R491m lobes4 amp9m gates0 river x250m w18.42m","n":47,"held":[],"steps":9,"layings":2,"farBandCm":1602,"deepestCm":0,"longestCm":7674}
+{"tag":"k209 R768m lobes2 amp29m gates8 level","n":72,"held":[],"steps":2,"layings":2,"farBandCm":563,"deepestCm":0,"longestCm":7686}
+{"tag":"k210 R497m lobes3 amp50m gates6 river x22m w18.34m","n":53,"held":["water1:outward@1606"],"steps":10,"layings":2,"farBandCm":1810,"deepestCm":0,"longestCm":7577}
+{"tag":"k211 R155m lobes3 amp10m gates4 plaza","n":15,"held":[],"steps":7,"layings":2,"farBandCm":3721,"deepestCm":0,"longestCm":7593}
+{"tag":"k212 R517m lobes4 amp55m gates0 plaza","n":49,"held":[],"steps":2,"layings":2,"farBandCm":1862,"deepestCm":0,"longestCm":7280}
+{"tag":"k213 R256m lobes2 amp29m gates3","n":26,"held":[],"steps":11,"layings":2,"farBandCm":2743,"deepestCm":0,"longestCm":7378}
+{"tag":"k214 R792m lobes4 amp37m gates0","n":72,"held":[],"steps":2,"layings":2,"farBandCm":1545,"deepestCm":0,"longestCm":7166}
+{"tag":"k215 R730m lobes2 amp52m gates6 plaza","n":74,"held":[],"steps":2,"layings":2,"farBandCm":1892,"deepestCm":0,"longestCm":7563}
+{"tag":"k216 R249m lobes2 amp1m gates5 plaza","n":24,"held":[],"steps":7,"layings":2,"farBandCm":2622,"deepestCm":0,"longestCm":7468}
+{"tag":"k217 R789m lobes5 amp83m gates7 river x-446m w19.32m plaza","n":85,"held":[],"steps":6,"layings":2,"farBandCm":2469,"deepestCm":0,"longestCm":7651}
+{"tag":"k218 R636m lobes2 amp18m gates8 plaza","n":64,"held":[],"steps":3,"layings":2,"farBandCm":1968,"deepestCm":0,"longestCm":7534}
+{"tag":"k219 R430m lobes5 amp29m gates3 plaza","n":41,"held":[],"steps":3,"layings":2,"farBandCm":2840,"deepestCm":0,"longestCm":7666}
+{"tag":"k220 R341m lobes3 amp27m gates3","n":34,"held":[],"steps":8,"layings":2,"farBandCm":2114,"deepestCm":0,"longestCm":7684}
+{"tag":"k221 R538m lobes4 amp61m gates7","n":56,"held":[],"steps":14,"layings":2,"farBandCm":2532,"deepestCm":0,"longestCm":7604}
+{"tag":"k222 R447m lobes3 amp24m gates5","n":45,"held":[],"steps":2,"layings":2,"farBandCm":2246,"deepestCm":0,"longestCm":7603}
+{"tag":"k223 R404m lobes2 amp44m gates7 plaza level","n":39,"held":[],"steps":2,"layings":2,"farBandCm":1162,"deepestCm":0,"longestCm":7698}
+{"tag":"k224 R822m lobes5 amp15m gates3 plaza","n":78,"held":[],"steps":2,"layings":2,"farBandCm":1532,"deepestCm":0,"longestCm":7667}
+{"tag":"k225 R557m lobes5 amp64m gates6 plaza","n":60,"held":[],"steps":3,"layings":2,"farBandCm":2525,"deepestCm":0,"longestCm":7673}
+{"tag":"k226 R575m lobes2 amp32m gates1 river x-340m w55.58m","n":56,"held":[],"steps":23,"layings":2,"farBandCm":2974,"deepestCm":0,"longestCm":7541}
+{"tag":"k227 R370m lobes5 amp12m gates6 river x-48m w10.28m","n":39,"held":[],"steps":8,"layings":2,"farBandCm":2517,"deepestCm":0,"longestCm":7637}
+{"tag":"k228 R689m lobes3 amp37m gates1","n":63,"held":[],"steps":2,"layings":2,"farBandCm":1944,"deepestCm":0,"longestCm":7514}
+{"tag":"k229 R879m lobes3 amp100m gates6 plaza","n":87,"held":[],"steps":2,"layings":2,"farBandCm":1845,"deepestCm":0,"longestCm":7688}
+{"tag":"k230 R331m lobes2 amp4m gates7 river x129m w36.12m plaza","n":36,"held":["gate0:outward@1204"],"steps":7,"layings":2,"farBandCm":2360,"deepestCm":0,"longestCm":7687}
+{"tag":"k231 R375m lobes3 amp32m gates0 level","n":35,"held":[],"steps":2,"layings":2,"farBandCm":446,"deepestCm":0,"longestCm":6849}
+{"tag":"k232 R408m lobes5 amp2m gates1 plaza level","n":37,"held":[],"steps":2,"layings":2,"farBandCm":848,"deepestCm":0,"longestCm":7638}
+{"tag":"k233 R535m lobes3 amp24m gates4 river x-290m w13.68m plaza","n":55,"held":[],"steps":11,"layings":2,"farBandCm":2025,"deepestCm":0,"longestCm":7589}
+{"tag":"k234 R844m lobes5 amp87m gates3 plaza level","n":81,"held":[],"steps":2,"layings":2,"farBandCm":1057,"deepestCm":0,"longestCm":7684}
+{"tag":"k235 R415m lobes3 amp20m gates8","n":48,"held":[],"steps":2,"layings":2,"farBandCm":2275,"deepestCm":0,"longestCm":7596}
+{"tag":"k236 R663m lobes4 amp68m gates3 river x-155m w55.88m","n":67,"held":[],"steps":7,"layings":2,"farBandCm":2402,"deepestCm":0,"longestCm":7664}
+{"tag":"k237 R232m lobes3 amp13m gates7 river x-1m w27.74m level","n":29,"held":[],"steps":8,"layings":2,"farBandCm":2440,"deepestCm":0,"longestCm":7525}
+{"tag":"k238 R688m lobes3 amp79m gates7 river x152m w44.9m plaza","n":68,"held":[],"steps":6,"layings":2,"farBandCm":2043,"deepestCm":0,"longestCm":7697}
+{"tag":"k239 R878m lobes2 amp35m gates3 river x-248m w54.66m level","n":81,"held":[],"steps":3,"layings":2,"farBandCm":1329,"deepestCm":0,"longestCm":7688}
+{"tag":"k240 R173m lobes5 amp20m gates0 river x98m w57.06m level","n":21,"held":[],"steps":23,"layings":2,"farBandCm":3981,"deepestCm":0,"longestCm":7432}
+{"tag":"k241 R886m lobes3 amp97m gates8 plaza","n":91,"held":[],"steps":2,"layings":2,"farBandCm":1940,"deepestCm":0,"longestCm":7700}
+{"tag":"k242 R821m lobes2 amp39m gates1 river x207m w13.74m level","n":77,"held":[],"steps":3,"layings":2,"farBandCm":535,"deepestCm":0,"longestCm":7673}
+{"tag":"k243 R696m lobes3 amp35m gates7 plaza","n":75,"held":[],"steps":2,"layings":2,"farBandCm":1787,"deepestCm":0,"longestCm":7057}
+{"tag":"k244 R696m lobes3 amp78m gates4 river x-325m w32.78m","n":74,"held":[],"steps":8,"layings":2,"farBandCm":2987,"deepestCm":0,"longestCm":7648}
+{"tag":"k245 R412m lobes2 amp33m gates5 river x71m w12.52m","n":42,"held":[],"steps":6,"layings":2,"farBandCm":2165,"deepestCm":0,"longestCm":7624}
+{"tag":"k246 R344m lobes5 amp20m gates3 river x-37m w11.44m","n":38,"held":["water1:outward@1304"],"steps":7,"layings":2,"farBandCm":3130,"deepestCm":0,"longestCm":7394}
+{"tag":"k247 R355m lobes2 amp19m gates5 plaza level","n":33,"held":[],"steps":2,"layings":2,"farBandCm":1253,"deepestCm":0,"longestCm":7611}
+{"tag":"k248 R762m lobes2 amp82m gates4 river x98m w56.68m plaza","n":76,"held":[],"steps":5,"layings":2,"farBandCm":1696,"deepestCm":0,"longestCm":7688}
+{"tag":"k249 R426m lobes2 amp10m gates4 plaza","n":43,"held":[],"steps":2,"layings":2,"farBandCm":1741,"deepestCm":0,"longestCm":7665}
+{"tag":"k250 R303m lobes2 amp36m gates0 plaza level","n":28,"held":[],"steps":2,"layings":2,"farBandCm":326,"deepestCm":0,"longestCm":6913}
+{"tag":"k251 R705m lobes4 amp75m gates6 plaza","n":74,"held":[],"steps":2,"layings":2,"farBandCm":2362,"deepestCm":0,"longestCm":7565}
+{"tag":"k252 R497m lobes4 amp49m gates3 river x272m w22.98m plaza","n":53,"held":[],"steps":59,"layings":2,"farBandCm":2121,"deepestCm":0,"longestCm":7699}
+{"tag":"k253 R393m lobes4 amp11m gates8 level","n":41,"held":[],"steps":5,"layings":2,"farBandCm":1538,"deepestCm":0,"longestCm":7677}
+{"tag":"k254 R656m lobes4 amp31m gates8","n":63,"held":[],"steps":2,"layings":2,"farBandCm":2192,"deepestCm":0,"longestCm":7665}
+{"tag":"k255 R389m lobes3 amp46m gates4 river x-220m w47.24m level","n":43,"held":[],"steps":18,"layings":2,"farBandCm":3552,"deepestCm":0,"longestCm":7687}
+{"tag":"k256 R712m lobes2 amp73m gates1","n":67,"held":[],"steps":3,"layings":2,"farBandCm":1558,"deepestCm":0,"longestCm":7114}
+{"tag":"k257 R458m lobes3 amp31m gates1 plaza level","n":42,"held":[],"steps":2,"layings":2,"farBandCm":614,"deepestCm":0,"longestCm":7686}
+{"tag":"k258 R645m lobes5 amp46m gates8 river x64m w35.8m level","n":67,"held":[],"steps":4,"layings":2,"farBandCm":1753,"deepestCm":0,"longestCm":7687}
+{"tag":"k259 R219m lobes2 amp26m gates1 river x48m w40.02m","n":24,"held":[],"steps":10,"layings":2,"farBandCm":3800,"deepestCm":0,"longestCm":7555}
+{"tag":"k260 R445m lobes5 amp40m gates6 river x-95m w20.74m level","n":49,"held":[],"steps":22,"layings":2,"farBandCm":2440,"deepestCm":0,"longestCm":7696}
+{"tag":"k261 R726m lobes5 amp52m gates1 plaza level","n":68,"held":[],"steps":2,"layings":2,"farBandCm":835,"deepestCm":0,"longestCm":7650}
+{"tag":"k262 R551m lobes4 amp19m gates1 river x-92m w32.02m","n":55,"held":[],"steps":4,"layings":2,"farBandCm":1686,"deepestCm":0,"longestCm":7086}
+{"tag":"k263 R820m lobes3 amp55m gates5 plaza level","n":76,"held":[],"steps":2,"layings":2,"farBandCm":718,"deepestCm":0,"longestCm":7697}
+{"tag":"k264 R669m lobes4 amp22m gates5","n":62,"held":[],"steps":2,"layings":2,"farBandCm":2071,"deepestCm":0,"longestCm":7691}
+{"tag":"k265 R239m lobes5 amp27m gates4 plaza level","n":25,"held":[],"steps":9,"layings":2,"farBandCm":3120,"deepestCm":0,"longestCm":7420}
+{"tag":"k266 R286m lobes4 amp10m gates5 river x-163m w41.58m level","n":36,"held":[],"steps":6,"layings":2,"farBandCm":2618,"deepestCm":0,"longestCm":7688}
+{"tag":"k267 R380m lobes2 amp16m gates0","n":35,"held":[],"steps":2,"layings":2,"farBandCm":1567,"deepestCm":0,"longestCm":7101}
+{"tag":"k268 R791m lobes5 amp50m gates6 plaza level","n":74,"held":[],"steps":2,"layings":2,"farBandCm":967,"deepestCm":0,"longestCm":7688}
+{"tag":"k269 R260m lobes5 amp28m gates2","n":27,"held":[],"steps":25,"layings":2,"farBandCm":3543,"deepestCm":0,"longestCm":7691}
+{"tag":"k270 R631m lobes2 amp60m gates5 river x-343m w41.76m level","n":63,"held":[],"steps":5,"layings":2,"farBandCm":2640,"deepestCm":0,"longestCm":7690}
+{"tag":"k271 R482m lobes3 amp35m gates2 plaza","n":48,"held":[],"steps":2,"layings":2,"farBandCm":1706,"deepestCm":0,"longestCm":7128}
+{"tag":"k272 R448m lobes5 amp50m gates2 plaza","n":45,"held":[],"steps":6,"layings":2,"farBandCm":3401,"deepestCm":0,"longestCm":7233}
+{"tag":"k273 R790m lobes3 amp68m gates8 river x86m w39.64m plaza level","n":77,"held":[],"steps":15,"layings":2,"farBandCm":804,"deepestCm":0,"longestCm":7700}
+{"tag":"k274 R732m lobes4 amp51m gates1","n":67,"held":[],"steps":3,"layings":2,"farBandCm":2204,"deepestCm":0,"longestCm":7384}
+{"tag":"k275 R890m lobes3 amp103m gates8 river x-131m w27.08m plaza","n":89,"held":[],"steps":60,"layings":2,"farBandCm":1894,"deepestCm":0,"longestCm":7679}
+{"tag":"k276 R312m lobes5 amp22m gates1 level","n":29,"held":[],"steps":2,"layings":2,"farBandCm":3053,"deepestCm":0,"longestCm":7164}
+{"tag":"k277 R537m lobes4 amp42m gates3 river x160m w31.28m plaza","n":53,"held":["water0:outward@1261"],"steps":8,"layings":2,"farBandCm":2383,"deepestCm":0,"longestCm":7373}
+{"tag":"k278 R180m lobes3 amp15m gates4","n":19,"held":["gate0:outward@2841","gate1:outward@2272"],"steps":60,"layings":2,"farBandCm":2484,"deepestCm":0,"longestCm":7680}
+{"tag":"k279 R693m lobes5 amp68m gates1 river x41m w10.1m","n":69,"held":[],"steps":21,"layings":2,"farBandCm":1890,"deepestCm":0,"longestCm":7615}
+{"tag":"k280 R437m lobes3 amp20m gates1 river x-194m w50.52m plaza","n":44,"held":[],"steps":10,"layings":2,"farBandCm":3325,"deepestCm":0,"longestCm":7527}
+{"tag":"k281 R780m lobes3 amp36m gates2 river x-409m w28.68m plaza","n":73,"held":[],"steps":6,"layings":2,"farBandCm":1853,"deepestCm":0,"longestCm":7670}
+{"tag":"k282 R632m lobes5 amp41m gates4 plaza","n":64,"held":["gate2:outward@1161"],"steps":4,"layings":2,"farBandCm":1830,"deepestCm":0,"longestCm":7181}
+{"tag":"k283 R368m lobes4 amp9m gates2 plaza","n":34,"held":[],"steps":2,"layings":2,"farBandCm":2503,"deepestCm":0,"longestCm":7505}
+{"tag":"k284 R566m lobes4 amp19m gates0 plaza","n":52,"held":[],"steps":2,"layings":2,"farBandCm":1605,"deepestCm":0,"longestCm":7106}
+{"tag":"k285 R385m lobes4 amp20m gates0 river x83m w12.46m plaza level","n":37,"held":[],"steps":3,"layings":2,"farBandCm":634,"deepestCm":0,"longestCm":7021}
+{"tag":"k286 R805m lobes3 amp70m gates5 river x-434m w56.6m","n":84,"held":[],"steps":7,"layings":2,"farBandCm":2645,"deepestCm":0,"longestCm":7589}
+{"tag":"k287 R330m lobes2 amp11m gates6 plaza","n":33,"held":["gate3:outward@1360"],"steps":4,"layings":2,"farBandCm":2329,"deepestCm":0,"longestCm":7662}
+{"tag":"k288 R738m lobes2 amp9m gates3 river x-393m w24.58m plaza","n":76,"held":[],"steps":8,"layings":2,"farBandCm":1708,"deepestCm":0,"longestCm":7622}
+{"tag":"k289 R366m lobes2 amp20m gates6 plaza","n":43,"held":[],"steps":2,"layings":2,"farBandCm":2313,"deepestCm":0,"longestCm":7621}
+{"tag":"k290 R718m lobes4 amp67m gates1 plaza","n":67,"held":[],"steps":2,"layings":2,"farBandCm":1948,"deepestCm":0,"longestCm":7568}
+{"tag":"k291 R880m lobes4 amp42m gates6 plaza level","n":82,"held":[],"steps":2,"layings":2,"farBandCm":698,"deepestCm":0,"longestCm":7696}
+{"tag":"k292 R350m lobes5 amp7m gates5","n":39,"held":[],"steps":3,"layings":2,"farBandCm":2071,"deepestCm":0,"longestCm":7501}
+{"tag":"k293 R820m lobes2 amp86m gates7 plaza","n":88,"held":[],"steps":2,"layings":2,"farBandCm":1937,"deepestCm":0,"longestCm":7650}
+{"tag":"k294 R658m lobes5 amp51m gates4 plaza level","n":65,"held":[],"steps":3,"layings":2,"farBandCm":1291,"deepestCm":0,"longestCm":7687}
+{"tag":"k295 R593m lobes5 amp10m gates0 plaza","n":54,"held":[],"steps":2,"layings":2,"farBandCm":1651,"deepestCm":0,"longestCm":7116}
+{"tag":"k296 R645m lobes2 amp28m gates0 river x111m w59.32m plaza","n":59,"held":[],"steps":5,"layings":2,"farBandCm":1538,"deepestCm":0,"longestCm":7320}
+{"tag":"k297 R536m lobes4 amp11m gates6 plaza level","n":51,"held":[],"steps":3,"layings":2,"farBandCm":1068,"deepestCm":0,"longestCm":7694}
+{"tag":"k298 R192m lobes4 amp22m gates8 plaza","n":23,"held":["gate3:outward@1350"],"steps":7,"layings":2,"farBandCm":3763,"deepestCm":0,"longestCm":7666}
+{"tag":"k299 R197m lobes5 amp19m gates8 river x47m w25.82m","n":28,"held":["gate5:outward@1376","water0:outward@1665","water1:outward@2099"],"steps":60,"layings":2,"farBandCm":3798,"deepestCm":0,"longestCm":7266}
+{"tag":"k300 R376m lobes5 amp33m gates5 plaza level","n":41,"held":[],"steps":3,"layings":2,"farBandCm":2474,"deepestCm":0,"longestCm":7576}
+{"tag":"k301 R719m lobes3 amp23m gates5 river x170m w31.96m plaza level","n":70,"held":[],"steps":3,"layings":2,"farBandCm":687,"deepestCm":0,"longestCm":7692}
+{"tag":"k302 R834m lobes5 amp62m gates4","n":81,"held":[],"steps":2,"layings":2,"farBandCm":2352,"deepestCm":0,"longestCm":7652}
+{"tag":"k303 R320m lobes4 amp13m gates5 river x-96m w18.9m plaza level","n":39,"held":["water1:outward@1653"],"steps":12,"layings":2,"farBandCm":2311,"deepestCm":0,"longestCm":7585}
+{"tag":"k304 R505m lobes5 amp4m gates2 plaza","n":46,"held":[],"steps":2,"layings":2,"farBandCm":2013,"deepestCm":0,"longestCm":7607}
+{"tag":"k305 R394m lobes4 amp29m gates1 plaza level","n":37,"held":[],"steps":2,"layings":2,"farBandCm":779,"deepestCm":0,"longestCm":7685}
+{"tag":"k306 R206m lobes5 amp6m gates5","n":25,"held":[],"steps":60,"layings":2,"farBandCm":3259,"deepestCm":0,"longestCm":7562}
+{"tag":"k307 R589m lobes4 amp26m gates5 plaza","n":58,"held":[],"steps":2,"layings":2,"farBandCm":2221,"deepestCm":0,"longestCm":7653}
+{"tag":"k308 R383m lobes2 amp12m gates2 plaza","n":35,"held":[],"steps":3,"layings":2,"farBandCm":2227,"deepestCm":0,"longestCm":7385}
+{"tag":"k309 R666m lobes3 amp9m gates0 river x-381m w47.64m plaza","n":63,"held":[],"steps":5,"layings":2,"farBandCm":2471,"deepestCm":0,"longestCm":7128}
+{"tag":"k310 R238m lobes5 amp9m gates4","n":25,"held":[],"steps":6,"layings":2,"farBandCm":2564,"deepestCm":0,"longestCm":7693}
+{"tag":"k311 R259m lobes3 amp19m gates6","n":25,"held":["gate0:outward@1449"],"steps":7,"layings":2,"farBandCm":2820,"deepestCm":0,"longestCm":7582}
+{"tag":"k312 R550m lobes3 amp37m gates3 plaza","n":54,"held":[],"steps":3,"layings":2,"farBandCm":1895,"deepestCm":0,"longestCm":7621}
+{"tag":"k313 R353m lobes3 amp17m gates1 river x-200m w35.18m level","n":36,"held":[],"steps":13,"layings":2,"farBandCm":1812,"deepestCm":0,"longestCm":7573}
+{"tag":"k314 R171m lobes3 amp5m gates8 plaza","n":23,"held":["gate7:far@3898","gate5:far@2951","gate0:far@2115","gate4:far@2426","gate6:far@3585"],"steps":7,"layings":2,"farBandCm":3800,"deepestCm":0,"longestCm":7604}
+{"tag":"k315 R773m lobes2 amp2m gates5 plaza","n":75,"held":[],"steps":3,"layings":2,"farBandCm":1876,"deepestCm":0,"longestCm":7547}
+{"tag":"k316 R397m lobes3 amp21m gates6 river x147m w33.38m plaza","n":45,"held":[],"steps":8,"layings":2,"farBandCm":2453,"deepestCm":0,"longestCm":7651}
+{"tag":"k317 R854m lobes4 amp49m gates0 plaza","n":78,"held":[],"steps":2,"layings":2,"farBandCm":1575,"deepestCm":0,"longestCm":7164}
+{"tag":"k318 R252m lobes4 amp6m gates7 plaza","n":33,"held":[],"steps":9,"layings":2,"farBandCm":2791,"deepestCm":0,"longestCm":7488}
+{"tag":"k319 R445m lobes2 amp44m gates6 river x-135m w28.36m plaza","n":47,"held":[],"steps":8,"layings":2,"farBandCm":1961,"deepestCm":0,"longestCm":7569}
+{"tag":"k320 R358m lobes3 amp41m gates6 river x70m w20.9m plaza","n":41,"held":[],"steps":51,"layings":2,"farBandCm":1747,"deepestCm":0,"longestCm":7620}
+{"tag":"k321 R446m lobes3 amp31m gates5 river x-190m w53.56m","n":48,"held":[],"steps":5,"layings":2,"farBandCm":2672,"deepestCm":0,"longestCm":7612}
+{"tag":"k322 R803m lobes2 amp29m gates7 river x-374m w26.06m plaza","n":88,"held":[],"steps":15,"layings":2,"farBandCm":1673,"deepestCm":0,"longestCm":7579}
+{"tag":"k323 R313m lobes4 amp1m gates4 river x-7m w55.82m","n":35,"held":["water0:outward@1970"],"steps":30,"layings":2,"farBandCm":2715,"deepestCm":0,"longestCm":7409}
+{"tag":"k324 R740m lobes2 amp33m gates5 plaza","n":72,"held":[],"steps":2,"layings":2,"farBandCm":2012,"deepestCm":0,"longestCm":7546}
+{"tag":"k325 R274m lobes3 amp17m gates8 river x-59m w30.24m","n":34,"held":["water1:outward@1611"],"steps":8,"layings":2,"farBandCm":3979,"deepestCm":0,"longestCm":7653}
+{"tag":"k326 R323m lobes5 amp35m gates4 plaza","n":35,"held":[],"steps":40,"layings":2,"farBandCm":3553,"deepestCm":0,"longestCm":7680}
+{"tag":"k327 R664m lobes2 amp70m gates2 river x-141m w12.64m","n":65,"held":[],"steps":5,"layings":2,"farBandCm":1578,"deepestCm":0,"longestCm":7686}
+{"tag":"k328 R573m lobes4 amp35m gates1 plaza","n":52,"held":[],"steps":2,"layings":2,"farBandCm":2356,"deepestCm":0,"longestCm":7285}
+{"tag":"k329 R761m lobes5 amp3m gates2 plaza level","n":69,"held":[],"steps":2,"layings":2,"farBandCm":546,"deepestCm":0,"longestCm":7677}
+{"tag":"k330 R243m lobes5 amp13m gates7 plaza","n":28,"held":[],"steps":12,"layings":2,"farBandCm":3995,"deepestCm":0,"longestCm":7008}
+{"tag":"k331 R276m lobes3 amp20m gates5","n":29,"held":[],"steps":5,"layings":2,"farBandCm":2947,"deepestCm":0,"longestCm":7589}
+{"tag":"k332 R539m lobes4 amp24m gates6 river x78m w12.02m level","n":56,"held":[],"steps":3,"layings":2,"farBandCm":1016,"deepestCm":0,"longestCm":7695}
+{"tag":"k333 R301m lobes4 amp20m gates2 river x128m w11.88m","n":30,"held":[],"steps":8,"layings":2,"farBandCm":3718,"deepestCm":0,"longestCm":7623}
+{"tag":"k334 R797m lobes3 amp90m gates7","n":87,"held":[],"steps":2,"layings":2,"farBandCm":1781,"deepestCm":0,"longestCm":7697}
+{"tag":"k335 R816m lobes3 amp53m gates5 level","n":77,"held":[],"steps":2,"layings":2,"farBandCm":725,"deepestCm":0,"longestCm":7698}
+{"tag":"k336 R387m lobes2 amp21m gates3 river x-18m w12.94m level","n":41,"held":[],"steps":10,"layings":2,"farBandCm":1114,"deepestCm":0,"longestCm":7543}
+{"tag":"k337 R576m lobes5 amp66m gates5 river x-82m w29.18m plaza","n":66,"held":[],"steps":14,"layings":2,"farBandCm":2769,"deepestCm":0,"longestCm":7647}
+{"tag":"k338 R621m lobes2 amp46m gates8 river x217m w46.74m","n":68,"held":[],"steps":8,"layings":2,"farBandCm":1882,"deepestCm":0,"longestCm":7560}
+{"tag":"k339 R881m lobes3 amp98m gates3 river x-47m w17.32m","n":87,"held":[],"steps":5,"layings":2,"farBandCm":1767,"deepestCm":0,"longestCm":7687}
+{"tag":"k340 R681m lobes5 amp11m gates4 river x169m w47.76m plaza","n":68,"held":[],"steps":5,"layings":2,"farBandCm":2074,"deepestCm":0,"longestCm":7554}
+{"tag":"k341 R235m lobes5 amp22m gates2 plaza level","n":23,"held":[],"steps":7,"layings":2,"farBandCm":3406,"deepestCm":0,"longestCm":7547}
+{"tag":"k342 R240m lobes2 amp1m gates7 plaza","n":26,"held":[],"steps":28,"layings":2,"farBandCm":2650,"deepestCm":0,"longestCm":7324}
+{"tag":"k343 R595m lobes5 amp2m gates7 level","n":55,"held":[],"steps":2,"layings":2,"farBandCm":652,"deepestCm":0,"longestCm":7682}
+{"tag":"k344 R879m lobes5 amp55m gates6","n":86,"held":[],"steps":3,"layings":2,"farBandCm":2151,"deepestCm":0,"longestCm":7687}
+{"tag":"k345 R348m lobes4 amp15m gates0 river x55m w39.82m level","n":33,"held":[],"steps":8,"layings":2,"farBandCm":1597,"deepestCm":0,"longestCm":7494}
+{"tag":"k346 R166m lobes2 amp17m gates1 river x-98m w16.2m plaza","n":21,"held":[],"steps":22,"layings":2,"farBandCm":2352,"deepestCm":0,"longestCm":7582}
+{"tag":"k347 R626m lobes2 amp63m gates7 river x195m w35.54m plaza","n":71,"held":["water1:outward@1658"],"steps":12,"layings":2,"farBandCm":1852,"deepestCm":0,"longestCm":7642}
+{"tag":"k348 R878m lobes4 amp13m gates3 river x480m w50.58m plaza","n":83,"held":[],"steps":9,"layings":2,"farBandCm":2532,"deepestCm":0,"longestCm":7586}
+{"tag":"k349 R718m lobes2 amp39m gates0 river x335m w57.98m plaza level","n":68,"held":[],"steps":5,"layings":2,"farBandCm":2848,"deepestCm":0,"longestCm":7135}
+{"tag":"k350 R738m lobes4 amp39m gates0 river x138m w47.6m","n":68,"held":[],"steps":6,"layings":2,"farBandCm":1629,"deepestCm":0,"longestCm":7480}
+{"tag":"k351 R709m lobes2 amp45m gates0 plaza","n":64,"held":[],"steps":2,"layings":2,"farBandCm":1560,"deepestCm":0,"longestCm":7148}
+{"tag":"k352 R800m lobes2 amp93m gates6 river x361m w18.26m","n":84,"held":[],"steps":5,"layings":2,"farBandCm":1893,"deepestCm":0,"longestCm":7699}
+{"tag":"k353 R571m lobes4 amp43m gates7 plaza","n":61,"held":[],"steps":2,"layings":2,"farBandCm":1947,"deepestCm":0,"longestCm":7685}
+{"tag":"k354 R555m lobes5 amp65m gates0 river x121m w48.06m","n":56,"held":[],"steps":2,"layings":2,"farBandCm":2721,"deepestCm":0,"longestCm":7372}
+{"tag":"k355 R386m lobes3 amp23m gates1","n":35,"held":[],"steps":2,"layings":2,"farBandCm":2130,"deepestCm":0,"longestCm":7435}
+{"tag":"k356 R208m lobes4 amp19m gates7","n":25,"held":["gate0:outward@1464","gate5:outward@1738"],"steps":27,"layings":2,"farBandCm":2965,"deepestCm":0,"longestCm":7394}
+{"tag":"k357 R711m lobes3 amp30m gates5 river x214m w27.9m plaza level","n":67,"held":[],"steps":3,"layings":2,"farBandCm":878,"deepestCm":0,"longestCm":7686}
+{"tag":"k358 R188m lobes4 amp18m gates4 river x35m w33.32m","n":23,"held":["gate1:outward@1077","water1:outward@2229"],"steps":11,"layings":2,"farBandCm":2617,"deepestCm":0,"longestCm":7225}
+{"tag":"k359 R373m lobes5 amp30m gates7 river x-72m w46.72m","n":46,"held":["water1:outward@1260"],"steps":8,"layings":2,"farBandCm":3605,"deepestCm":0,"longestCm":7594}
+{"tag":"k360 R542m lobes3 amp19m gates4 level","n":50,"held":[],"steps":2,"layings":2,"farBandCm":732,"deepestCm":0,"longestCm":7682}
+{"tag":"k361 R507m lobes3 amp46m gates2 river x-244m w30.84m","n":51,"held":[],"steps":7,"layings":2,"farBandCm":1924,"deepestCm":0,"longestCm":7548}
+{"tag":"k362 R573m lobes2 amp29m gates5","n":57,"held":[],"steps":2,"layings":2,"farBandCm":2255,"deepestCm":0,"longestCm":7634}
+{"tag":"k363 R207m lobes2 amp18m gates0 plaza","n":19,"held":[],"steps":5,"layings":2,"farBandCm":1794,"deepestCm":0,"longestCm":7353}
+{"tag":"k364 R760m lobes4 amp67m gates7 river x353m w58.86m","n":82,"held":[],"steps":22,"layings":2,"farBandCm":3055,"deepestCm":0,"longestCm":7483}
+{"tag":"k365 R614m lobes2 amp26m gates5 river x100m w22.08m plaza","n":66,"held":[],"steps":7,"layings":2,"farBandCm":2024,"deepestCm":0,"longestCm":7484}
+{"tag":"k366 R857m lobes3 amp25m gates8","n":86,"held":[],"steps":2,"layings":2,"farBandCm":1887,"deepestCm":0,"longestCm":7600}
+{"tag":"k367 R249m lobes5 amp11m gates4 river x88m w51.52m plaza","n":32,"held":["water0:outward@3381"],"steps":60,"layings":2,"farBandCm":3949,"deepestCm":0,"longestCm":7620}
+{"tag":"k368 R728m lobes5 amp15m gates2 plaza","n":68,"held":[],"steps":2,"layings":2,"farBandCm":1635,"deepestCm":0,"longestCm":7656}
+{"tag":"k369 R751m lobes2 amp41m gates4","n":71,"held":[],"steps":2,"layings":2,"farBandCm":1943,"deepestCm":0,"longestCm":7663}
+{"tag":"k370 R590m lobes3 amp42m gates4 river x27m w22.84m level","n":59,"held":[],"steps":6,"layings":2,"farBandCm":968,"deepestCm":0,"longestCm":7668}
+{"tag":"k371 R545m lobes2 amp7m gates8 plaza","n":57,"held":[],"steps":2,"layings":2,"farBandCm":2049,"deepestCm":0,"longestCm":7523}
+{"tag":"k372 R797m lobes5 amp45m gates8 plaza","n":81,"held":[],"steps":3,"layings":2,"farBandCm":2083,"deepestCm":0,"longestCm":7686}
+{"tag":"k373 R332m lobes3 amp5m gates4 river x160m w55.02m plaza","n":36,"held":["water1:outward@1581"],"steps":10,"layings":2,"farBandCm":2640,"deepestCm":0,"longestCm":7517}
+{"tag":"k374 R741m lobes2 amp16m gates4","n":70,"held":[],"steps":2,"layings":2,"farBandCm":1912,"deepestCm":0,"longestCm":7553}
+{"tag":"k375 R671m lobes2 amp62m gates4 river x-283m w30m","n":71,"held":[],"steps":5,"layings":2,"farBandCm":1926,"deepestCm":0,"longestCm":7647}
+{"tag":"k376 R772m lobes2 amp18m gates5 level","n":72,"held":[],"steps":2,"layings":2,"farBandCm":532,"deepestCm":0,"longestCm":7686}
+{"tag":"k377 R287m lobes5 amp12m gates5 plaza","n":29,"held":[],"steps":4,"layings":2,"farBandCm":2452,"deepestCm":0,"longestCm":7630}
+{"tag":"k378 R166m lobes3 amp15m gates2 plaza level","n":18,"held":[],"steps":22,"layings":2,"farBandCm":1945,"deepestCm":0,"longestCm":7286}
+{"tag":"k379 R285m lobes3 amp34m gates2 river x127m w25.08m","n":31,"held":["water1:outward@1161"],"steps":57,"layings":2,"farBandCm":2405,"deepestCm":0,"longestCm":7690}
+{"tag":"k380 R638m lobes3 amp61m gates7 river x147m w25.32m","n":66,"held":[],"steps":5,"layings":2,"farBandCm":2227,"deepestCm":0,"longestCm":7564}
+{"tag":"k381 R207m lobes4 amp10m gates2 plaza","n":20,"held":[],"steps":13,"layings":2,"farBandCm":2424,"deepestCm":0,"longestCm":7678}
+{"tag":"k382 R321m lobes5 amp21m gates2 river x-52m w34.6m","n":33,"held":[],"steps":23,"layings":2,"farBandCm":3972,"deepestCm":0,"longestCm":7399}
+{"tag":"k383 R753m lobes2 amp41m gates7","n":73,"held":[],"steps":2,"layings":2,"farBandCm":1941,"deepestCm":0,"longestCm":7678}
+{"tag":"k384 R238m lobes2 amp17m gates1","n":22,"held":[],"steps":2,"layings":2,"farBandCm":2307,"deepestCm":0,"longestCm":7476}
+{"tag":"k385 R375m lobes3 amp5m gates5 plaza","n":37,"held":[],"steps":13,"layings":2,"farBandCm":2088,"deepestCm":0,"longestCm":7448}
+{"tag":"k386 R375m lobes3 amp43m gates8 river x154m w33.44m plaza","n":40,"held":[],"steps":15,"layings":2,"farBandCm":2441,"deepestCm":0,"longestCm":7571}
+{"tag":"k387 R368m lobes4 amp38m gates2 river x151m w38.1m plaza","n":38,"held":[],"steps":8,"layings":2,"farBandCm":3076,"deepestCm":0,"longestCm":7544}
+{"tag":"k388 R478m lobes5 amp45m gates7","n":53,"held":[],"steps":60,"layings":2,"farBandCm":3049,"deepestCm":0,"longestCm":7549}
+{"tag":"k389 R690m lobes4 amp39m gates5 river x-348m w30.26m","n":72,"held":[],"steps":8,"layings":2,"farBandCm":1677,"deepestCm":0,"longestCm":7665}
+{"tag":"k390 R152m lobes4 amp18m gates6 level","n":19,"held":["gate5:far@6805"],"steps":6,"layings":2,"farBandCm":3791,"deepestCm":0,"longestCm":7564}
+{"tag":"k391 R818m lobes2 amp11m gates6 river x372m w57.36m plaza","n":80,"held":[],"steps":35,"layings":2,"farBandCm":1983,"deepestCm":0,"longestCm":7696}
+{"tag":"k392 R551m lobes5 amp44m gates2","n":53,"held":[],"steps":2,"layings":2,"farBandCm":2683,"deepestCm":0,"longestCm":7582}
+{"tag":"k393 R179m lobes2 amp16m gates5 plaza","n":18,"held":[],"steps":60,"layings":2,"farBandCm":3070,"deepestCm":0,"longestCm":7377}
+{"tag":"k394 R335m lobes4 amp37m gates4 river x148m w47.02m plaza","n":41,"held":[],"steps":17,"layings":2,"farBandCm":2945,"deepestCm":0,"longestCm":7491}
+{"tag":"k395 R782m lobes2 amp92m gates2 river x-156m w38.88m plaza","n":74,"held":[],"steps":5,"layings":2,"farBandCm":1735,"deepestCm":0,"longestCm":7694}
+{"tag":"k396 R464m lobes3 amp10m gates0 plaza","n":42,"held":[],"steps":2,"layings":2,"farBandCm":1575,"deepestCm":0,"longestCm":7185}
+{"tag":"k397 R809m lobes3 amp21m gates1","n":75,"held":[],"steps":2,"layings":2,"farBandCm":1607,"deepestCm":0,"longestCm":7092}
+{"tag":"k398 R558m lobes3 amp64m gates0 river x-208m w31.1m level","n":54,"held":[],"steps":43,"layings":2,"farBandCm":1736,"deepestCm":0,"longestCm":7132}
+{"tag":"k399 R783m lobes2 amp6m gates8","n":81,"held":[],"steps":3,"layings":2,"farBandCm":1865,"deepestCm":0,"longestCm":7665}
+{"tag":"k400 R484m lobes2 amp33m gates2 plaza level","n":44,"held":[],"steps":2,"layings":2,"farBandCm":833,"deepestCm":0,"longestCm":7649}
+{"summary":{"laid":399,"why: touches itself":1},"threw":0,"broke":0,"count":400}
+{"calls":799,"diffs":0}

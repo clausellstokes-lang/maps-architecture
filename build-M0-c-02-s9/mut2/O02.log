@@ -1,0 +1,285 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (53 tests | 1 failed | 40 skipped) 5309ms
+   ❯ P10: why there is no course, and what is left as it was (13)
+     × out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 596ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed | 40 skipped (53)
+   Start at  09:27:25
+   Duration  8.87s (tests 61%, transform 33%, import 6%)
+
+  Transform  |layout| transforming modules took 2.87s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 631893821 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=631893821 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid
+AssertionError: expected { line: [ …(42) ], gates: [], …(3) } to deeply equal { why: 'out of the band' }
+
+- Expected
++ Received
+
+  {
+-   "why": "out of the band",
++   "counts": {
++     "layings": [
++       {
++         "newtonSteps": 9,
++         "pass": 0,
++         "unslid": [],
++       },
++       {
++         "newtonSteps": 9,
++         "pass": 1,
++         "unslid": [],
++       },
++     ],
++   },
++   "crossings": [
++     {
++       "body": "w",
++       "chord": true,
++       "clear": true,
++       "course": [
++         {
++           "x": 30000,
++           "y": 51962,
++         },
++         {
++           "x": -30000,
++           "y": 51962,
++         },
++       ],
++       "entry": {
++         "x": 30000,
++         "y": 51962,
++       },
++       "exit": {
++         "x": -30000,
++         "y": 51962,
++       },
++     },
++     {
++       "body": "w",
++       "chord": true,
++       "clear": true,
++       "course": [
++         {
++           "x": -30000,
++           "y": -51962,
++         },
++         {
++           "x": 30000,
++           "y": -51962,
++         },
++       ],
++       "entry": {
++         "x": -30000,
++         "y": -51962,
++       },
++       "exit": {
++         "x": 30000,
++         "y": -51962,
++       },
++     },
++   ],
++   "gates": [],
++   "held": [
++     {
++       "at": "water",
++       "index": 0,
++       "why": "unslid",
++     },
++     {
++       "at": "water",
++       "index": 1,
++       "why": "unslid",
++     },
++   ],
++   "line": [
++     {
++       "x": 30000,
++       "y": 51962,
++     },
++     {
++       "x": -30000,
++       "y": 51962,
++     },
++     {
++       "x": -34104,
++       "y": 51629,
++     },
++     {
++       "x": -38208,
++       "y": 51296,
++     },
++     {
++       "x": -43793,
++       "y": 46386,
++     },
++     {
++       "x": -47514,
++       "y": 39850,
++     },
++     {
++       "x": -50684,
++       "y": 33322,
++     },
++     {
++       "x": -53649,
++       "y": 26933,
++     },
++     {
++       "x": -56256,
++       "y": 20468,
++     },
++     {
++       "x": -58270,
++       "y": 13805,
++     },
++     {
++       "x": -59532,
++       "y": 6956,
++     },
++     {
++       "x": -59963,
++       "y": 0,
++     },
++     {
++       "x": -59540,
++       "y": -6957,
++     },
++     {
++       "x": -58282,
++       "y": -13808,
++     },
++     {
++       "x": -56260,
++       "y": -20470,
++     },
++     {
++       "x": -53620,
++       "y": -26919,
++     },
++     {
++       "x": -50581,
++       "y": -33255,
++     },
++     {
++       "x": -47307,
++       "y": -39677,
++     },
++     {
++       "x": -43547,
++       "y": -46126,
++     },
++     {
++       "x": -38202,
++       "y": -51288,
++     },
++     {
++       "x": -34101,
++       "y": -51625,
++     },
++     {
++       "x": -30000,
++       "y": -51962,
++     },
++     {
++       "x": 30000,
++       "y": -51962,
++     },
++     {
++       "x": 34104,
++       "y": -51629,
++     },
++     {
++       "x": 38208,
++       "y": -51296,
++     },
++     {
++       "x": 43793,
++       "y": -46386,
++     },
++     {
++       "x": 47514,
++       "y": -39850,
++     },
++     {
++       "x": 50684,
++       "y": -33322,
++     },
++     {
++       "x": 53649,
++       "y": -26933,
++     },
++     {
++       "x": 56256,
++       "y": -20468,
++     },
++     {
++       "x": 58270,
++       "y": -13805,
++     },
++     {
++       "x": 59532,
++       "y": -6956,
++     },
++     {
++       "x": 59963,
++       "y": 0,
++     },
++     {
++       "x": 59540,
++       "y": 6957,
++     },
++     {
++       "x": 58282,
++       "y": 13808,
++     },
++     {
++       "x": 56260,
++       "y": 20470,
++     },
++     {
++       "x": 53620,
++       "y": 26919,
++     },
++     {
++       "x": 50581,
++       "y": 33255,
++     },
++     {
++       "x": 47307,
++       "y": 39677,
++     },
++     {
++       "x": 43547,
++       "y": 46126,
++     },
++     {
++       "x": 38202,
++       "y": 51288,
++     },
++     {
++       "x": 34101,
++       "y": 51625,
++     },
++   ],
+  }
+
+ ❯ test/enceinte/course.test.ts:529:71
+    527|
+    528|   it('out of the band: a river 600 m wide, whose chord runs 80 m insid…
+    529|     expect(layCourse(input(RING, [], { waters: [river(0, 30000)] }))).…
+       |                                                                       ^
+    530|   });
+    531|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

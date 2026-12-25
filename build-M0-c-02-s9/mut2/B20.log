@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (53 tests | 1 failed | 52 skipped) 4546ms
+   ❯ the stored CITY edges (22)
+     × P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 4544ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 52 skipped (53)
+   Start at  09:26:27
+   Duration  8.29s (tests 56%, transform 37%, import 6%)
+
+  Transform  |layout| transforming modules took 3.02s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 304428208 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=304428208 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+AssertionError: expected [ { at: 'gate', index: 3, …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "at": "gate",
++     "index": 3,
++     "turnCdeg": 1030,
++     "why": "outward",
++   },
++ ]
+
+ ❯ test/enceinte/course.test.ts:440:29
+    438|       expect(read.map((h) => h.index)).toEqual([0]);
+    439|       expect(Math.abs(read[0].turn - 27.8)).toBeLessThanOrEqual(0.5);
+    440|     } else expect(ref.held).toEqual([]);
+       |                             ^
+    441|     // P14: an end is a corner of its shore or stands more than 50 cm …
+    442|     const given = ref.counts.layings.length > 2 ? [0] : [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

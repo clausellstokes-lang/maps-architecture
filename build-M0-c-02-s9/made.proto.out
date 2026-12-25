@@ -1,0 +1,75 @@
+flat 4 gates n 55 side max 69.7 min 67.40 off 5.4 offsets -141..59 cm | gates 0.1 0.1 0.1 0.1 offstreet 0.00 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 4 2046 ms
+P1 steady slope 0.02 n 55 side max 71.2 min 66.96 off 18.0 offsets -1427..1216 cm | gates -0.0 0.2 0.4 0.0 offstreet 0.00 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 4 2362 ms
+P1 steady slope 0.05 n 55 side max 71.6 min 66.70 off 18.9 offsets -1500..1528 cm | gates -0.0 0.3 0.5 0.0 offstreet 0.00 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 4 2180 ms
+P1 steady slope 0.1 n 55 side max 71.6 min 66.68 off 18.9 offsets -1500..1596 cm | gates 0.0 0.3 0.5 -0.0 offstreet 0.00 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 4 2304 ms
+P1 steady slope 0.3 n 55 side max 71.7 min 66.63 off 18.9 offsets -1500..1648 cm | gates -0.0 0.3 0.4 0.0 offstreet 0.00 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 4 2163 ms
+no gates n 54 side max 69.8 min 69.76 off 0.1 offsets -5..3 cm | gates  offstreet  | water  | held [] halved 0 touch false same true newton 4 1999 ms
+one gate n 54 side max 69.8 min 69.65 off 5.4 offsets -138..58 cm | gates 0.1 offstreet 0.00 | water  | held [] halved 0 touch false same true newton 4 2241 ms
+tiny R=20 m, 2 gates why: few points 0 ms
+tiny R=40 m, 2 gates why: turned inside out 9 ms
+tiny R=60 m, 2 gates n 6 side max 55.8 min 46.83 off 36.4 offsets -84..86 cm | gates 30.2 30.2 offstreet 0.00 0.00 | water  | held ["gate 0: turns 30.2 outward","gate 1: turns 30.2 outward"] halved 0 touch false same true newton 14 36 ms
+tiny R=90 m, 2 gates n 10 side max 60.2 min 48.06 off 29.7 offsets -594..823 cm | gates 12.9 12.6 offstreet 0.00 0.00 | water  | held ["gate 0: turns 12.9 outward","gate 1: turns 12.6 outward"] halved 0 touch false same true newton 10 84 ms
+tiny R=120 m, 2 gates n 12 side max 62.0 min 58.05 off 26.7 offsets -883..859 cm | gates 8.4 8.4 offstreet 0.00 0.00 | water  | held [] halved 0 touch false same true newton 6 109 ms
+tiny R=200 m, 2 gates n 19 side max 68.9 min 61.28 off 16.9 offsets -545..195 cm | gates 2.2 2.1 offstreet 0.00 0.00 | water  | held [] halved 0 touch false same true newton 2 204 ms
+tiny R=40 m, no gates n 4 side max 18.1 min 16.52 off 28.3 offsets -2832..-2722 cm | gates  offstreet  | water  | held [] halved 0 touch false same true newton 120 82 ms
+tiny R=90 m, no gates n 9 side max 61.6 min 61.58 off 0.2 offsets 4..15 cm | gates  offstreet  | water  | held [] halved 0 touch false same true newton 4 91 ms
+two gates 10 m apart n 55 side max 70.0 min 9.90 off 6.2 offsets -153..66 cm | gates 0.0 0.0 0.1 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 4 2141 ms
+two gates 1 m apart n 56 side max 70.4 min 1.00 off 5.5 offsets -139..420 cm | gates 0.0 0.0 0.1 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 8 2025 ms
+eight gates 50 m apart n 56 side max 74.9 min 46.94 off 36.6 offsets -53..1638 cm | gates 0.0 0.0 0.0 -0.0 -0.0 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 0.00 0.00 0.01 0.01 0.00 | water  | held [] halved 0 touch false same true newton 8 1883 ms
+thirty gates 60 m apart n 60 side max 75.4 min 42.90 off 38.0 offsets -1500..3800 cm | gates 19.2 9.1 7.3 7.4 7.4 7.4 7.4 7.4 7.4 7.3 7.4 7.4 7.4 7.4 7.4 7.4 7.3 7.4 7.4 7.4 7.4 7.4 7.4 7.3 7.4 7.4 7.4 7.4 9.2 19.2 offstreet 0.09 0.02 0.09 0.03 0.07 0.04 0.06 0.05 0.05 0.05 0.04 0.06 0.04 0.07 0.03 0.08 0.02 0.08 0.01 0.10 0.01 0.10 0.00 0.09 0.02 0.08 0.03 0.07 0.04 0.07 | water  | held ["gate 0: the street misses the side","gate 1: the street misses the side","gate 2: the street misses the side","gate 3: the street misses the side","gate 4: the street misses the side","gate 5: the street misses the side","gate 6: the street misses the side","gate 7: the street misses the side","gate 8: the street misses the side","gate 9: the street misses the side","gate 10: the street misses the side","gate 11: the street misses the side","gate 12: the street misses the side","gate 13: the street misses the side","gate 14: the street misses the side","gate 15: the street misses the side","gate 16: the street misses the side","gate 17: the street misses the side","gate 18: the street misses the side","gate 19: the street misses the side","gate 20: the street misses the side","gate 21: the street misses the side","gate 22: the street misses the side","gate 23: the street misses the side","gate 24: the street misses the side","gate 25: the street misses the side","gate 26: the street misses the side","gate 27: the street misses the side","gate 28: the street misses the side","gate 29: the street misses the side"] halved 0 touch false same true newton 4 1260 ms
+gate on a tip of 25 n 55 side max 69.7 min 65.42 off 21.2 offsets -346..201 cm | gates 0.9 0.1 0.1 0.1 offstreet 0.00 0.01 0.00 0.01 | water  | held [] halved 0 touch false same true newton 4 7934 ms
+gate on a tip of 40 n 55 side max 73.5 min 52.13 off 29.1 offsets -760..426 cm | gates 2.9 0.1 0.1 0.1 offstreet 0.00 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 4 7374 ms
+gate on a tip of 60 n 57 side max 69.7 min 34.78 off 35.7 offsets -1500..1017 cm | gates 8.1 0.1 0.1 0.1 offstreet 0.00 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 5 8151 ms
+street meets the wall at 60 deg n 55 side max 69.8 min 67.33 off 5.5 offsets -140..59 cm | gates 0.1 0.1 offstreet 0.00 0.00 | water  | held [] halved 0 touch false same true newton 4 1849 ms
+street meets the wall at 30 deg n 55 side max 69.9 min 67.61 off 5.5 offsets -139..56 cm | gates 0.1 0.1 offstreet 0.00 0.00 | water  | held [] halved 0 touch false same true newton 4 1797 ms
+street meets the wall at 15 deg n 55 side max 71.1 min 68.12 off 5.5 offsets -139..59 cm | gates 0.2 0.1 offstreet 0.00 0.00 | water  | held [] halved 0 touch false same true newton 4 1729 ms
+street meets the wall at 8 deg n 56 side max 69.8 min 43.42 off 5.5 offsets -141..57 cm | gates 2.1 0.1 offstreet 0.00 0.00 | water  | held [] halved 0 touch false same true newton 4 1592 ms
+ridge half length 250 m, 5 m high {} n 70 side max 71.3 min 26.63 off 27.5 offsets -3414..1527 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 28 6337 ms
+    x at |y|<250 m: 15.0 15.3 14.8 14.6 14.6 14.8 15.3 15.0
+ridge half length 250 m, 5 m high {"cap":1000000000} n 70 side max 71.3 min 26.56 off 27.5 offsets -3414..1990 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 28 6611 ms
+    x at |y|<250 m: 19.6 19.9 19.7 19.8 19.8 19.7 19.9 19.6
+ridge half length 250 m, 5 m high {"mu":0} n 70 side max 70.2 min 51.89 off 18.1 offsets -0..1814 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 6 5151 ms
+    x at |y|<250 m: 18.1 13.6 14.9 14.6 14.6 14.9 13.6 18.1
+ridge half length 250 m, 50 m high {} n 70 side max 71.3 min 26.62 off 27.5 offsets -3415..1118 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 30 6425 ms
+    x at |y|<250 m: 11.1 10.4 9.7 9.5 9.5 9.7 10.4 11.2
+ridge half length 250 m, 50 m high {"cap":1000000000} n 70 side max 71.3 min 26.57 off 27.5 offsets -3411..2017 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 33 7662 ms
+    x at |y|<250 m: 20.2 19.9 20.0 20.0 20.0 20.0 19.9 20.2
+ridge half length 250 m, 50 m high {"mu":0} n 70 side max 70.0 min 51.89 off 14.1 offsets -0..1414 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 6 6769 ms
+    x at |y|<250 m: 14.1 8.0 10.2 9.4 9.4 10.2 7.9 14.1
+ridge half length 30 m, 5 m high {} n 70 side max 71.3 min 26.71 off 27.5 offsets -3411..1324 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 30 8929 ms
+    x at |y|<250 m: 1.3 2.9 7.6 13.2 13.0 7.3 2.7 1.2
+ridge half length 30 m, 5 m high {"cap":1000000000} n 70 side max 71.3 min 26.66 off 27.5 offsets -3415..1935 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 29 9342 ms
+    x at |y|<250 m: 1.2 3.8 10.7 19.4 19.3 10.6 3.8 1.2
+ridge half length 30 m, 5 m high {"mu":0} n 70 side max 70.0 min 51.89 off 16.1 offsets -0..1607 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 6 7328 ms
+    x at |y|<250 m: 0.0 0.0 1.5 16.1 15.4 1.4 0.0 0.0
+ridge half length 30 m, 50 m high {} n 70 side max 71.3 min 26.71 off 27.5 offsets -3411..1437 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 28 9389 ms
+    x at |y|<250 m: 1.3 3.2 8.3 14.3 14.4 8.4 3.3 1.4
+ridge half length 30 m, 50 m high {"cap":1000000000} n 70 side max 71.3 min 26.66 off 27.5 offsets -3415..2003 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 31 8670 ms
+    x at |y|<250 m: 1.6 4.6 11.9 20.0 20.0 11.7 4.5 1.6
+ridge half length 30 m, 50 m high {"mu":0} n 70 side max 70.0 min 51.89 off 16.9 offsets -0..1685 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 6 6740 ms
+    x at |y|<250 m: 0.0 0.0 2.3 16.6 16.9 2.3 0.0 0.0
+ridge half length 10 m, 50 m high {} n 70 side max 71.3 min 26.63 off 27.5 offsets -3415..829 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 29 7599 ms
+    x at |y|<250 m: 1.0 1.5 4.2 7.8 7.8 4.1 1.5 1.0
+ridge half length 10 m, 50 m high {"cap":1000000000} n 70 side max 71.3 min 26.66 off 27.5 offsets -3415..1985 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 29 7766 ms
+    x at |y|<250 m: 1.2 3.8 10.8 19.9 19.8 10.7 3.8 1.2
+ridge half length 10 m, 50 m high {"mu":0} n 70 side max 70.0 min 51.89 off 9.2 offsets -0..919 cm | gates 0.0 0.0 0.0 offstreet 0.00 0.00 0.00 | water  | held [] halved 0 touch false same true newton 6 6599 ms
+    x at |y|<250 m: 0.0 0.0 0.0 9.2 9.1 0.0 0.0 0.0
+river 90 at x 0 slide 40 n 57 side max 70.2 min 30.00 off 5.5 offsets -149..253 cm | gates 0.1 0.1 offstreet 0.00 0.00 | water len 30.0 turn 5.4 nearest other 70.1; len 30.0 turn 5.4 nearest other 70.1 | held [] halved 0 touch false same true newton 18 2378 ms
+river 90 at x 0 slide 0 n 57 side max 70.2 min 30.00 off 5.5 offsets -149..253 cm | gates 0.1 0.1 offstreet 0.00 0.00 | water len 30.0 turn 5.4 nearest other 70.1; len 30.0 turn 5.4 nearest other 70.1 | held [] halved 0 touch false same true newton 18 2756 ms
+river 90 at x 300 slide 40 n 58 side max 75.9 min 30.15 off 12.2 offsets -554..1027 cm | gates 0.1 0.1 offstreet 0.00 0.00 | water len 30.2 turn 5.1 nearest other 70.1; len 30.2 turn 5.6 nearest other 39.3 | held [] halved 0 touch false same true newton 8 2556 ms
+river 90 at x 300 slide 0 n 57 side max 70.2 min 34.65 off 5.6 offsets -161..291 cm | gates 0.1 0.1 offstreet 0.01 0.00 | water len 34.6 turn 5.4 nearest other 70.2; len 34.6 turn 5.4 nearest other 70.2 | held [] halved 0 touch false same true newton 18 2782 ms
+river 90 at x 450 slide 40 n 59 side max 71.2 min 30.15 off 20.9 offsets -944..1399 cm | gates 0.1 0.1 offstreet 0.00 0.00 | water len 30.2 turn 3.9 nearest other 45.8; len 30.2 turn 5.9 nearest other 48.0 | held [] halved 0 touch false same true newton 10 2855 ms
+river 90 at x 450 slide 0 n 57 side max 70.3 min 45.39 off 5.4 offsets -143..380 cm | gates 0.0 0.1 offstreet 0.01 0.00 | water len 45.4 turn 5.4 nearest other 70.2; len 45.4 turn 5.4 nearest other 70.2 | held [] halved 0 touch false same true newton 22 2067 ms
+river 90 at x 550 slide 40 n 59 side max 70.5 min 30.15 off 17.0 offsets -138..875 cm | gates 16.9 0.1 offstreet 0.01 0.00 | water len 30.2 turn 5.6 nearest other 51.3; len 30.2 turn 5.7 nearest other 47.2 | held ["gate 0: turns 16.9 outward"] halved 0 touch false same true newton 8 2476 ms
+river 90 at x 550 slide 0 n 56 side max 75.8 min 25.81 off 7.3 offsets -138..728 cm | gates 3.0 0.1 offstreet 0.01 0.00 | water len 75.8 turn 5.7 nearest other 25.8; len 75.8 turn 5.5 nearest other 70.4 | held [] halved 0 touch false same true newton 10 2028 ms
+gate 5 m from the crossing n 58 side max 70.7 min 11.58 off 12.2 offsets -497..1028 cm | gates -8.4 0.1 offstreet 0.00 0.00 | water len 30.2 turn 5.1 nearest other 11.6; len 30.2 turn 5.6 nearest other 39.3 | held [] halved 0 touch false same true newton 16 2175 ms
+gate 15 m from the crossing n 58 side max 70.7 min 21.39 off 12.2 offsets -429..1028 cm | gates -8.8 0.1 offstreet 0.00 0.00 | water len 30.2 turn 5.2 nearest other 21.4; len 30.2 turn 5.6 nearest other 39.3 | held [] halved 0 touch false same true newton 18 2318 ms
+gate 28 m from the crossing n 58 side max 70.7 min 30.15 off 12.2 offsets -331..1028 cm | gates -9.5 0.1 offstreet 0.00 0.00 | water len 30.2 turn 5.3 nearest other 34.1; len 30.2 turn 5.6 nearest other 39.3 | held [] halved 0 touch false same true newton 22 2842 ms
+gate 69 m from the crossing n 57 side max 74.3 min 30.15 off 12.2 offsets -141..1028 cm | gates -0.0 0.1 offstreet 0.00 0.00 | water len 30.2 turn 5.5 nearest other 70.5; len 30.2 turn 5.6 nearest other 39.3 | held [] halved 0 touch false same true newton 12 2670 ms
+gate 71 m from the crossing n 58 side max 70.7 min 30.15 off 12.2 offsets -907..1047 cm | gates 4.1 0.1 offstreet 0.00 0.00 | water len 30.2 turn 8.2 nearest other 41.7; len 30.2 turn 5.6 nearest other 39.3 | held [] halved 0 touch false same true newton 6 2345 ms
+gate 80 m from the crossing n 58 side max 70.7 min 30.15 off 12.2 offsets -881..1047 cm | gates 3.8 0.1 offstreet 0.00 0.00 | water len 30.2 turn 7.9 nearest other 46.1; len 30.2 turn 5.6 nearest other 39.3 | held [] halved 0 touch false same true newton 6 2548 ms
+gate in the crossing why: a street in a crossing 5 ms
+
+real	3m22.795s
+user	3m24.087s
+sys	0m0.404s

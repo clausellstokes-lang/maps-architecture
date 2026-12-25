@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (31 tests | 1 failed | 30 skipped) 89ms
+   ❯ the shape on hand rings (12)
+     × a ring of four points keeps its places: a pair of corners is read once 87ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 skipped (31)
+   Start at  06:15:09
+   Duration  4.21s (transform 83%, import 14%, tests 2%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.31s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2001706875 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2001706875 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > a ring of four points keeps its places: a pair of corners is read once
+AssertionError: expected 2718.2377314430914 to be less than or equal to 50
+ ❯ test/enceinte/course.test.ts:307:69
+    305|     const c = laid(input(ringOf(4000, 60), []));
+    306|     expect(c.line).toHaveLength(4);
+    307|     for (const p of c.line) expect(distToRing(p, ringOf(4000, 60))).to…
+       |                                                                     ^
+    308|     for (const l of c.counts.layings) expect(l.newtonSteps).toBeLessTh…
+    309|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

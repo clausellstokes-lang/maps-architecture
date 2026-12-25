@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 780ms
+   ❯ the shape on hand rings (16)
+     × P4: a slanting river is crossed by the shortest chord the slides allow 776ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:40:01
+   Duration  4.92s (transform 70%, tests 17%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.32s · 70% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -320279473 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-320279473 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > P4: a slanting river is crossed by the shortest chord the slides allow
+AssertionError: expected 3464.576308872414 to be less than or equal to 3060.1852829490317
+ ❯ test/enceinte/course.test.ts:263:36
+    261|       let least = Infinity;
+    262|       for (let a = -4000; a <= 4000; a += 100) for (let b = -4000; b <…
+    263|       expect(gap(x.entry, x.exit)).toBeLessThanOrEqual(1.02 * least);
+       |                                    ^
+    264|       expect(gap(P(28500, Math.round(place(28500, way))), P(31500, Mat…
+    265|       for (const e of [x.entry, x.exit]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,323 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (31 tests | 1 failed | 21 skipped) 3692ms
+   ❯ P10: why there is no course, and what is left as it was (10)
+     × touches itself: two rounds joined by a neck 6 m wide 457ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed | 21 skipped (31)
+   Start at  06:14:51
+   Duration  7.69s (tests 49%, transform 43%, import 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.23s · 43% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -103461929 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-103461929 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > touches itself: two rounds joined by a neck 6 m wide
+AssertionError: expected { line: [ …(66) ], gates: [], …(3) } to deeply equal { why: 'touches itself' }
+
+- Expected
++ Received
+
+  {
+-   "why": "touches itself",
++   "counts": {
++     "layings": [
++       {
++         "newtonSteps": 2,
++         "pass": 0,
++         "slid": true,
++       },
++       {
++         "newtonSteps": 2,
++         "pass": 1,
++         "slid": true,
++       },
++     ],
++   },
++   "crossings": [],
++   "gates": [],
++   "held": [],
++   "line": [
++     {
++       "x": 17608,
++       "y": -2920,
++     },
++     {
++       "x": 20995,
++       "y": -7105,
++     },
++     {
++       "x": 24198,
++       "y": -13117,
++     },
++     {
++       "x": 27723,
++       "y": -18802,
++     },
++     {
++       "x": 32353,
++       "y": -23705,
++     },
++     {
++       "x": 38121,
++       "y": -27360,
++     },
++     {
++       "x": 44660,
++       "y": -29466,
++     },
++     {
++       "x": 51525,
++       "y": -29939,
++     },
++     {
++       "x": 58314,
++       "y": -28787,
++     },
++     {
++       "x": 64659,
++       "y": -26117,
++     },
++     {
++       "x": 70220,
++       "y": -22074,
++     },
++     {
++       "x": 74722,
++       "y": -16871,
++     },
++     {
++       "x": 77918,
++       "y": -10787,
++     },
++     {
++       "x": 79646,
++       "y": -4128,
++     },
++     {
++       "x": 79813,
++       "y": 2745,
++     },
++     {
++       "x": 78398,
++       "y": 9477,
++     },
++     {
++       "x": 75488,
++       "y": 15710,
++     },
++     {
++       "x": 71229,
++       "y": 21107,
++     },
++     {
++       "x": 65851,
++       "y": 25401,
++     },
++     {
++       "x": 59643,
++       "y": 28356,
++     },
++     {
++       "x": 52914,
++       "y": 29820,
++     },
++     {
++       "x": 46037,
++       "y": 29688,
++     },
++     {
++       "x": 39398,
++       "y": 27912,
++     },
++     {
++       "x": 33434,
++       "y": 24568,
++     },
++     {
++       "x": 28535,
++       "y": 19885,
++     },
++     {
++       "x": 24776,
++       "y": 14350,
++     },
++     {
++       "x": 21521,
++       "y": 8398,
++     },
++     {
++       "x": 17602,
++       "y": 3015,
++     },
++     {
++       "x": 14498,
++       "y": 1082,
++     },
++     {
++       "x": 7598,
++       "y": -448,
++     },
++     {
++       "x": 698,
++       "y": -823,
++     },
++     {
++       "x": -6202,
++       "y": -607,
++     },
++     {
++       "x": -13102,
++       "y": 586,
++     },
++     {
++       "x": -17608,
++       "y": 2920,
++     },
++     {
++       "x": -20995,
++       "y": 7105,
++     },
++     {
++       "x": -24198,
++       "y": 13117,
++     },
++     {
++       "x": -27723,
++       "y": 18802,
++     },
++     {
++       "x": -32353,
++       "y": 23705,
++     },
++     {
++       "x": -38121,
++       "y": 27360,
++     },
++     {
++       "x": -44660,
++       "y": 29466,
++     },
++     {
++       "x": -51525,
++       "y": 29939,
++     },
++     {
++       "x": -58314,
++       "y": 28787,
++     },
++     {
++       "x": -64659,
++       "y": 26117,
++     },
++     {
++       "x": -70220,
++       "y": 22074,
++     },
++     {
++       "x": -74722,
++       "y": 16871,
++     },
++     {
++       "x": -77918,
++       "y": 10787,
++     },
++     {
++       "x": -79646,
++       "y": 4128,
++     },
++     {
++       "x": -79813,
++       "y": -2745,
++     },
++     {
++       "x": -78398,
++       "y": -9477,
++     },
++     {
++       "x": -75488,
++       "y": -15710,
++     },
++     {
++       "x": -71229,
++       "y": -21107,
++     },
++     {
++       "x": -65851,
++       "y": -25401,
++     },
++     {
++       "x": -59643,
++       "y": -28356,
++     },
++     {
++       "x": -52914,
++       "y": -29820,
++     },
++     {
++       "x": -46037,
++       "y": -29688,
++     },
++     {
++       "x": -39398,
++       "y": -27912,
++     },
++     {
++       "x": -33434,
++       "y": -24568,
++     },
++     {
++       "x": -28535,
++       "y": -19885,
++     },
++     {
++       "x": -24776,
++       "y": -14350,
++     },
++     {
++       "x": -21521,
++       "y": -8398,
++     },
++     {
++       "x": -17602,
++       "y": -3015,
++     },
++     {
++       "x": -14498,
++       "y": -1082,
++     },
++     {
++       "x": -7598,
++       "y": 448,
++     },
++     {
++       "x": -698,
++       "y": 823,
++     },
++     {
++       "x": 6202,
++       "y": 607,
++     },
++     {
++       "x": 13102,
++       "y": -586,
++     },
++   ],
+  }
+
+ ❯ test/enceinte/course.test.ts:390:109
+    388|         return point(cx + 30000 * Math.cos(a), 30000 * Math.sin(a));
+    389|       });
+    390|     expect(layCourse(input([...round(50000, e - Math.PI, Math.PI - e),…
+       |                                                                                                             ^
+    391|   });
+    392|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

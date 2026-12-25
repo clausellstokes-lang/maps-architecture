@@ -1,0 +1,55 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s9/mb
+
+ ❯ |testkit| test/ladders/coverage.test.ts (17 tests | 1 failed) 140556ms
+   ❯ the combined report (C-0109) (5)
+     ✓ both names are @plat/testkit’s: M0-k-04’s ladderCoverage and this folder’s stageLadderCoverage (no TS2308) 2ms
+     × every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 140217ms
+     ✓ every §5.2 ladder is named, in §5.2’s order; the stage rows are the registry’s, in its order 3ms
+     ✓ contains every row of ladderCoverage() unchanged, first, and its whole report as `kernel` 183ms
+     ✓ reproduces byte for byte (seeded): two whole runs, one JSON 2ms
+   ✓ the check fails where it must (planted fixtures) (12)
+     ✓ every planted fixture leaving its leaf, the controls nothing: covered 134ms
+     ✓ a planted fixture that reaches no rung fails the check, on its row alone 3ms
+     ✓ a fixture leaving another rung’s code only does not cover its own 1ms
+     ✓ a control leaving a rung’s code fails that row: the code must appear only where its fixture forces it 1ms
+     ✓ a table missing a ladder fails the check even when every fixture passes 1ms
+     ✓ a table that lost a row a stage declares fails the check, with the walker’s message, though every fixture passes (notes row 1, C-0435 (1)) 1ms
+     ✓ a fixture run that leaves a bug fails its row, though it reaches its rung; a control that leaves one fails the check (notes row 2) 2ms
+     ✓ the kernel ladders are the kernel report’s own: a report that lost F-SKELETON leaves it missing from the table (notes row 4) 1ms
+     ✓ a kernel report not covered makes the whole report not covered 0ms
+     ✓ `only` runs the named rows’ fixtures; every other built row is unrun, so not covered 1ms
+     ✓ the shipped fixtures are the registry’s: one per built row 0ms
+     ✓ the summary is numbers and ids only: the counts per leaf, the deferred rows by milestone, the verdicts 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/ladders/coverage.test.ts > the combined report (C-0109) > every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered
+AssertionError: expected [ 'S8 F-CUT antenna', false ] to deeply equal [ 'S8 F-CUT antenna', true ]
+
+- Expected
++ Received
+
+  [
+    "S8 F-CUT antenna",
+-   true,
++   false,
+  ]
+
+ ❯ test/ladders/coverage.test.ts:33:74
+     31|     expect(built.length).toBe(28);
+     32|     for (const r of built) {
+     33|       expect([r.leaf, r.exercised !== null && r.exercised.fixture >= 1…
+       |                                                                          ^
+     34|       expect([r.leaf, r.exercised?.control]).toEqual([r.leaf, 0]);
+     35|       // §13.1 *`bugs` empty*: no fixture run left a bug, nor did a co…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  12:37:37
+   Duration  145.60s (tests 97%, transform 3%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s9/alone/base-1000-packages_testkit_test_ladders_coverage.test.ts.json

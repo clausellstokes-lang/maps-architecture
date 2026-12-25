@@ -1,0 +1,120 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 5 failed | 45 skipped) 25028ms
+   ❯ the stored CITY edges (22)
+     × P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore 2329ms
+     × P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 4531ms
+     × P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore 3097ms
+     × P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 1288ms
+     × P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore 7475ms
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 5 passed | 45 skipped (55)
+   Start at  12:44:08
+   Duration  29.06s (tests 87%, transform 11%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 450404323 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=450404323 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+AssertionError: crossing 3: 2.8284271247461903 cm: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/enceinte/course.test.ts:452:95
+    450|         const nearest = Math.min(...shore.map((q) => gap(q, e)));
+    451|         if (given.includes(i)) continue;
+    452|         expect(nearest === 0 || nearest > 50, `crossing ${String(i)}: …
+       |                                                                                               ^
+    453|       }
+    454|     });
+ ❯ test/enceinte/course.test.ts:447:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+AssertionError: crossing 1: 1 cm: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/enceinte/course.test.ts:452:95
+    450|         const nearest = Math.min(...shore.map((q) => gap(q, e)));
+    451|         if (given.includes(i)) continue;
+    452|         expect(nearest === 0 || nearest > 50, `crossing ${String(i)}: …
+       |                                                                                               ^
+    453|       }
+    454|     });
+ ❯ test/enceinte/course.test.ts:447:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+AssertionError: crossing 2: 18.867962264113206 cm: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/enceinte/course.test.ts:452:95
+    450|         const nearest = Math.min(...shore.map((q) => gap(q, e)));
+    451|         if (given.includes(i)) continue;
+    452|         expect(nearest === 0 || nearest > 50, `crossing ${String(i)}: …
+       |                                                                                               ^
+    453|       }
+    454|     });
+ ❯ test/enceinte/course.test.ts:447:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+AssertionError: crossing 1: 18.60107523773827 cm: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/enceinte/course.test.ts:452:95
+    450|         const nearest = Math.min(...shore.map((q) => gap(q, e)));
+    451|         if (given.includes(i)) continue;
+    452|         expect(nearest === 0 || nearest > 50, `crossing ${String(i)}: …
+       |                                                                                               ^
+    453|       }
+    454|     });
+ ❯ test/enceinte/course.test.ts:447:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+AssertionError: crossing 0: 29.068883707497267 cm: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/enceinte/course.test.ts:452:95
+    450|         const nearest = Math.min(...shore.map((q) => gap(q, e)));
+    451|         if (given.includes(i)) continue;
+    452|         expect(nearest === 0 || nearest > 50, `crossing ${String(i)}: …
+       |                                                                                               ^
+    453|       }
+    454|     });
+ ❯ test/enceinte/course.test.ts:447:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+

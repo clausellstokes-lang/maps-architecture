@@ -1,0 +1,196 @@
+B01 RED the border no law [-t P14: every] Tests  1 failed | 52 skipped (53)
+      × P14: every point keeps the clearance inside the map's border 144ms
+      AssertionError: expected 30 to be greater than or equal to 1500
+B02 RED the gate's slide left out [-t P3] Tests  1 failed | 52 skipped (53)
+      × P3: a gate on a tip of 25 degrees slides along its street to the straight side 1003ms
+      AssertionError: expected 35.21534135284634 to be less than or equal to 10
+B03 RED the crossing's slide left out [-t P4] Tests  1 failed | 52 skipped (53)
+      × P4: a slanting river is crossed by the shortest chord the slides allow 586ms
+      AssertionError: expected 3464.576308872414 to be less than or equal to 3060.1852829490317
+B04 RED the gate kept as a corner of the shape [-t P3] Tests  1 failed | 52 skipped (53)
+      × P3: a gate on a tip of 25 degrees slides along its street to the straight side 1270ms
+      AssertionError: expected 0 to be greater than 1000
+B05 RED the point between gate and crossing kept [-t P5] Tests  1 failed | 52 skipped (53)
+      × P5: between a crossing and a gate 28 m from it stands no point 569ms
+      AssertionError: expected false to be true // Object.is equality
+B06 RED no Newton step [-t P6: (flat|relief-60-1-|relief-60-42)] Tests  3 failed | 50 skipped (53)
+      × P6: flat-1-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 2673ms
+      × P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 5199ms
+      × P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 9849ms
+      AssertionError: draw 2: expected 50.16149951846513 to be less than or equal to 30
+      AssertionError: expected 437.9342335335608 to be less than or equal to 50
+      AssertionError: draw 2: expected 99.01314605557815 to be less than or equal to 30
+B07 RED the whole cost counting the turns three times [-t P6: (river-9|relief-60-5-|relief-60-156|relief-60-coarse-242)] Tests  4 failed | 49 skipped (53)
+      × P6: relief-60-5-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 3977ms
+      × P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 8767ms
+      × P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 16411ms
+      × P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 3003ms
+      AssertionError: draw 1: expected 375.0311087869557 to be less than or equal to 30
+      AssertionError: draw 3: expected 74.93798224506149 to be less than or equal to 30
+      AssertionError: draw 3: expected 206.95366820409095 to be less than or equal to 60
+      AssertionError: draw 1: expected 80.53057966470341 to be less than or equal to 30
+B08 RED heights between four cells [-t P13] Tests  1 failed | 1 passed | 51 skipped (53)
+      × has one slope on both sides of a line through cells' centres where the ground's slope changes 10ms
+      AssertionError: expected 0.004999999999997229 to be less than or equal to 0.00004999999999997229
+B09 RED the height's gain without its cap [-t P2] Tests  1 failed | 52 skipped (53)
+      × P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 1795ms
+      AssertionError: expected 5.15 to be less than or equal to 0.5
+B10 RED the second laying without slide left out [-t P7.*relief-60-42] Tests  1 failed | 52 skipped (53)
+      × P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1131ms
+B11 RED the turn's price left out [-t P2] Tests  1 failed | 52 skipped (53)
+      × P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 1597ms
+      AssertionError: expected 2.6400000000000006 to be less than or equal to 0.5
+B12 RED the gates in the edge's order [-t P11] Tests  1 failed | 52 skipped (53)
+      × P11: two streets that change places between the edge and the side: the gates stand in the side's order 232ms
+B13 RED the last reading left out [-t P12] Tests  2 failed | 9 passed | 42 skipped (53)
+      × P12: a gate with a river's bank inside its arm turns outward, and is told with its angle 695ms
+      × P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 986ms
+      AssertionError: expected [] to deeply equal [ { at: 'gate', index: +0, …(2) } ]
+      AssertionError: expected [] to deeply equal [ { at: 'gate', index: +0, …(2) } ]
+B14 RED a long side left [-t P6: (relief-3000-7|river-9)] Tests  2 failed | 51 skipped (53)
+      × P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 652ms
+      × P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 1751ms
+      AssertionError: expected 8425.545264254413 to be less than or equal to 7700
+      AssertionError: expected 10685.113476234119 to be less than or equal to 7700
+B15 RED the slide's steps not held lawful [-t P6: relief-60-(1-|coarse-242)] Tests  1 failed | 1 passed | 51 skipped (53)
+      × P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 4282ms
+      AssertionError: expected 327.4690548183066 to be less than or equal to 50
+B16 RED the dry straight beyond a slid end not asked [-t P6: relief-60-156] Tests  1 failed | 52 skipped (53)
+      × P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 10720ms
+      AssertionError: draw 2: expected 2150.7003150892574 to be less than or equal to 30
+B17 RED a side halved at the edge's farthest vertex [-t P6: relief-60-coarse-242] Tests  1 failed | 52 skipped (53)
+      × P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 10913ms
+      AssertionError: draw 1: expected 2887.4821684676813 to be less than or equal to 60
+B18 RED the 50 cm of clearance left out [-t P7.*relief-60-42|half a metre clear] Tests  2 failed | 51 skipped (53)
+      × P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 2010ms
+      × a side stands half a metre clear of water 726ms
+      AssertionError: expected 10 to be greater than or equal to 47
+B19 RED the slide given up only at all crossings at once [-t P7.*relief-60-coarse-197] Tests  1 failed | 52 skipped (53)
+      × P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 1355ms
+B20 RED the points beside a gate at 70 m [-t P7.*relief-60-42] Tests  1 failed | 52 skipped (53)
+      × P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 4544ms
+      AssertionError: expected [ { at: 'gate', index: 3, …(2) } ] to deeply equal []
+B21 RED a missed gate centred on its old place [-t P15|P7.*relief-3000-8] Tests  2 failed | 51 skipped (53)
+      × P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore 1261ms
+      × P15: a gate whose street meets its side far along the wall stands there, on its street 1196ms
+      AssertionError: expected [ { at: 'gate', index: 6, …(2) } ] to deeply equal [ { at: 'gate', index: 6, …(2) } ]
+      AssertionError: expected 1086.9913388713467 to be less than or equal to 100
+B22 RED 80 m in place of 120 [-t P15|P7.*relief-3000-8] Tests  2 failed | 51 skipped (53)
+      × P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore 1241ms
+      × P15: a gate whose street meets its side far along the wall stands there, on its street 1165ms
+      AssertionError: expected [ { at: 'gate', index: 6, …(2) } ] to deeply equal [ { at: 'gate', index: 6, …(2) } ]
+      AssertionError: expected 2665.485912109174 to be less than or equal to 100
+B23 RED the shore's corner not taken [-t P7] Tests  5 failed | 5 passed | 43 skipped (53)
+      × P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore 2551ms
+      × P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 4784ms
+      × P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore 2627ms
+      × P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 1018ms
+      × P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore 4885ms
+      AssertionError: crossing 3: 2.8284271247461903 cm: expected false to be true // Object.is equality
+      AssertionError: crossing 1: 1 cm: expected false to be true // Object.is equality
+      AssertionError: crossing 2: 18.867962264113206 cm: expected false to be true // Object.is equality
+      AssertionError: crossing 1: 18.60107523773827 cm: expected false to be true // Object.is equality
+      AssertionError: crossing 0: 29.068883707497267 cm: expected false to be true // Object.is equality
+O01 RED a slide's ends alone in the band [-t wide river] Tests  1 failed | 52 skipped (53)
+      × a wide river: the ends slide only as far as the whole chord keeps the band 378ms
+O02 RED the band unread on the finished line [-t P10] Tests  1 failed | 12 passed | 40 skipped (53)
+      × out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 596ms
+      AssertionError: expected { line: [ …(42) ], gates: [], …(3) } to deeply equal { why: 'out of the band' }
+O04 RED a core left outside let pass [-t over the core] Tests  1 failed | 52 skipped (53)
+      × over the core: a core that reaches farther across the edge than the wall can go round it 586ms
+      AssertionError: expected { line: [ …(54) ], gates: [], …(3) } to deeply equal { why: 'over the core' }
+O05 RED the self-touch unread [-t P10] Tests  1 failed | 12 passed | 40 skipped (53)
+      × touches itself: two rounds joined by a neck 6 m wide 454ms
+      AssertionError: expected { line: [ …(66) ], gates: [], …(3) } to deeply equal { why: 'touches itself' }
+O06 RED the winding unread [-t P10] Tests  1 failed | 12 passed | 40 skipped (53)
+      × turned inside out: a ring of 40 m radius with two gates 13ms
+      AssertionError: expected { why: 'touches itself' } to deeply equal { why: 'turned inside out' }
+O07 RED water unread on the finished line [-t over water] Tests  1 failed | 52 skipped (53)
+      × over water: a river that ends 16 m outside the edge, where the map ends 221ms
+      AssertionError: expected { line: [ …(31) ], gates: [], …(3) } to deeply equal { why: 'over water' }
+O08 RED a pair of corners read twice in a ring of four [-t ring of four] Tests  1 failed | 52 skipped (53)
+      × a ring of four points keeps its places: a pair of corners is read once 72ms
+      AssertionError: expected 2718.2377314430914 to be less than or equal to 50
+O10 RED a crossing no pair clears not told [-t no pair of ends] Tests  1 failed | 52 skipped (53)
+      × a crossing no pair of ends clears stays as it was found, and the reason is given 681ms
+      AssertionError: expected [] to deeply equal [ …(2) ]
+O11 RED a crossing unslid for a wet side told [-t P7.*relief-60-42] Tests  1 failed | 52 skipped (53)
+      × P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 3516ms
+      AssertionError: expected [ { at: 'water', index: +0, …(1) } ] to deeply equal []
+O12 RED a clockwise edge reversed whole [-t P8] Tests  1 failed | 52 skipped (53)
+      × P8: the input is unchanged, two calls and the edge the other way round give the same bytes 2037ms
+      AssertionError: expected [ { x: 60258, y: 2107 }, …(54) ] to deeply equal [ { x: 59985, y: 2 }, …(54) ]
+O13 RED a point beside a gate inward as any other [-t P1b] Tests  1 failed | 52 skipped (53)
+      × P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 521ms
+      AssertionError: expected 1846.8630914356963 to be less than or equal to 1700
+O14 RED one pass [-t P7.*flat] Tests  1 failed | 52 skipped (53)
+      × P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore 558ms
+      AssertionError: expected [ [ +0, [] ] ] to deeply equal [ [ +0, [] ], [ 1, [] ] ]
+O15 RED a gate however far from its place [-t more than 120 m] Tests  1 failed | 52 skipped (53)
+      × a gate whose street meets its side more than 120 m away keeps its place, told once with its turn 473ms
+      AssertionError: expected { x: 44986, y: 36805 } to deeply equal { x: 51146, y: 31358 }
+O16 RED a gate beyond the band [-t beyond the band] Tests  1 failed | 52 skipped (53)
+      × a gate whose street cuts its side beyond the band keeps its place, and the reason is given 300ms
+O17 RED no push at a crossing [-t drawn inward] Tests  1 failed | 52 skipped (53)
+      × a crossing whose neighbours are drawn inward has them pushed out until it turns by at most 10 degrees 212ms
+      AssertionError: expected 29.24517190044979 to be less than or equal to 10
+O18 RED a gate however near water [-t 54 cm] Tests  1 failed | 52 skipped (53)
+      × no gate stands within 54 cm of water 995ms
+      AssertionError: expected [] to deeply equal [ { at: 'gate', index: +0, …(1) } ]
+O19 RED no departure price [-t P1|P2] Tests  9 failed | 23 passed | 21 skipped (53)
+      × P1: on level ground the points keep their places on the edge, and no side is over 77 m 493ms
+      × P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 523ms
+      × P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 1407ms
+      × P12: a gate with a river's bank inside its arm turns outward, and is told with its angle 891ms
+      × P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore 1250ms
+      × P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 4067ms
+      × P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore 3349ms
+      × P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 969ms
+      × P15: a gate whose street meets its side far along the wall stands there, on its street 1139ms
+      AssertionError: point 0: expected 3765 to be less than or equal to 10
+      AssertionError: expected 3760.298562891761 to be less than or equal to 1700
+      AssertionError: expected 5.244999999999999 to be less than or equal to 0.5
+      AssertionError: expected 0.6350303422839438 to be less than or equal to 0.5
+      AssertionError: expected [ { at: 'gate', index: 1, …(2) } ] to deeply equal [ { at: 'gate', index: 1, …(2) } ]
+      AssertionError: expected 52 to be less than or equal to 45
+      AssertionError: expected [ [ +0, [] ], [ +0, [ +0 ] ], …(2) ] to deeply equal [ [ +0, [] ], [ 1, [] ] ]
+      AssertionError: expected [ +0, 2 ] to deeply equal [ +0 ]
+      AssertionError: expected 391.43157876902114 to be less than or equal to 100
+O20 RED a side that misses its street unpriced [-t just outside] Tests  1 failed | 52 skipped (53)
+      × a street that ends just outside the edge draws its side out to it 506ms
+      AssertionError: expected 300.48294460751015 to be less than or equal to 1
+O21 RED a street in a crossing let through [-t P10] Tests  1 failed | 12 passed | 40 skipped (53)
+      × a street in a crossing 675ms
+      AssertionError: expected { line: [ …(57) ], …(4) } to deeply equal { why: 'a street in a crossing' }
+O23 RED the slid ends free of the frame [-t keep the clearance too] Tests  1 failed | 52 skipped (53)
+      × a crossing's ends keep the clearance too, where the river narrows towards the border 1478ms
+      AssertionError: expected 63804 to be less than or equal to 60100
+O25 RED a gate left in place and turning told twice [-t more than 120 m] Tests  1 failed | 52 skipped (53)
+      × a gate whose street meets its side more than 120 m away keeps its place, told once with its turn 582ms
+      AssertionError: expected [ Array(2) ] to deeply equal [ { at: 'gate', index: 3, …(2) } ]
+O03 RED a core cut through let pass [-t over the core] Tests  1 failed | 54 skipped (55)
+      × over the core: a core that reaches farther across the edge than the wall can go round it 604ms
+      AssertionError: expected { line: [ …(98) ], gates: [], …(3) } to deeply equal { why: 'over the core' }
+O09 RED no side halved [-t P6: relief-60-coarse-242] Tests  1 failed | 54 skipped (55)
+      × P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 4811ms
+O22 RED the grid's pair not brought down [-t P6: relief-60-(156|coarse-242)] Tests  2 failed | 53 skipped (55)
+      × P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 2396ms
+      × P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 4036ms
+      AssertionError: expected 188.47449272088784 to be less than or equal to 50
+      AssertionError: expected 63.26359554874221 to be less than or equal to 50
+O24 RED a crossing's place on the edge where its slid ends lie [-t P6: relief-60-(1-|42)] Tests  2 failed | 53 skipped (55)
+      × P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 2261ms
+      × P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 2160ms
+      AssertionError: expected 2332.953447010172 to be less than or equal to 50
+      AssertionError: expected 4009.22053091876 to be less than or equal to 50
+O26 RED one start alone [-t takes the next] Tests  1 failed | 54 skipped (55)
+      × a crossing whose cheapest chord cannot be cleared takes the next 1130ms
+      AssertionError: expected [ false, true ] to deeply equal [ true, true ]
+O27 RED the second pass kept however long its list [-t second laying is not kept] Tests  1 failed | 54 skipped (55)
+      × the second laying is not kept where its list of reasons is the longer 285ms
+      AssertionError: expected [ Array(2) ] to have a length of 1 but got 2
+O28 RED the normals and places read on the edge as it came [-t P6: (relief-60-1-|relief-60-156|relief-60-coarse-242)|P7] Tests  2 failed | 11 passed | 42 skipped (55)
+      × P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 3794ms
+      × P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore 3581ms
+      AssertionError: expected 442.7731956748376 to be less than or equal to 50
+      AssertionError: expected [ [ +0, [] ], [ 1, [] ], …(2) ] to deeply equal [ [ +0, [] ], [ 1, [] ] ]

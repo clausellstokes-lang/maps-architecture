@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 849ms
+   ❯ P10: why there is no course, and what is left as it was (15)
+     × a crossing no pair of ends clears stays as it was found, and the reason is given 846ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:45:52
+   Duration  4.64s (transform 68%, tests 19%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.03s · 68% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -592667569 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-592667569 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > a crossing no pair of ends clears stays as it was found, and the reason is given
+AssertionError: expected [] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "at": "water",
+-     "index": 0,
+-     "why": "unslid",
+-   },
+-   {
+-     "at": "water",
+-     "index": 1,
+-     "why": "unslid",
+-   },
+- ]
++ []
+
+ ❯ test/enceinte/course.test.ts:632:20
+    630|     const c = laid(input(RING, [], { waters: [river(0)], near }));
+    631|     expect(c.crossings.map((x) => x.clear)).toEqual([false, false]);
+    632|     expect(c.held).toEqual([{ at: 'water', index: 0, why: 'unslid' }, …
+       |                    ^
+    633|     expect(c.counts.layings).toHaveLength(2);
+    634|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

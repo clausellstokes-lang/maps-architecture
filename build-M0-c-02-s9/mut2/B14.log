@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (53 tests | 2 failed | 51 skipped) 2406ms
+   ❯ the stored CITY edges (22)
+     × P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 652ms
+     × P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 1751ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 51 skipped (53)
+   Start at  09:25:02
+   Duration  6.47s (transform 52%, tests 38%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.27s · 52% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1050682746 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1050682746 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+AssertionError: expected 8425.545264254413 to be less than or equal to 7700
+ ❯ test/enceinte/course.test.ts:418:30
+    416|     const c = stored(name);
+    417|     const ref = laid(c);
+    418|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+       |                              ^
+    419|     const place = PASSES[name];
+    420|     if (place !== undefined) expect(distToRing(place, ref.line)).toBeL…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+AssertionError: expected 10685.113476234119 to be less than or equal to 7700
+ ❯ test/enceinte/course.test.ts:418:30
+    416|     const c = stored(name);
+    417|     const ref = laid(c);
+    418|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+       |                              ^
+    419|     const place = PASSES[name];
+    420|     if (place !== undefined) expect(distToRing(place, ref.line)).toBeL…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

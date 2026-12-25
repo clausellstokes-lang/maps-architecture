@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (31 tests | 1 failed | 26 skipped) 68910ms
+   ❯ the stored CITY edges (7)
+     × P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told 6893ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 26 skipped (31)
+   Start at  06:18:44
+   Duration  72.87s (tests 95%, transform 4%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 667581128 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=667581128 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told
+AssertionError: draw 5: expected 15.615039912876558 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:330:128
+    328|     // P6: no side but a crossing over 77 m; no place of the wall move…
+    329|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    330|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    331|     // P9: two passes, each laid again without the slides on relief-60…
+    332|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

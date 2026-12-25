@@ -1,0 +1,95 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/decks.test.ts (8 tests) 85526ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (7)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 10314ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 16683ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 28226ms
+     ✓ the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 6407ms
+     ✓ the small river frame at seed 765046355 (Q52 D) 8510ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 5869ms
+     ✓ the small river frame at seed 3484178840 (Q52 D) 9420ms
+ ✓ |layout| test/siting/field.test.ts (8 tests) 685ms
+   ✓ the field T (6)
+     ✓ the water-pull term at weight 0 is byte-identical to the term absent; at a positive weight it lowers T 460ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 644ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 533ms
+ ✓ |layout| test/siting/fwall.test.ts (10 tests) 2867ms
+   ✓ F-WALL's gate rungs (C-0085) (10)
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 409ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3) 855ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 1084ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1840ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 442ms
+     ✓ seed 7: N gates, each on the level set at its route's first point at T = t₁, none shared 330ms
+     ✓ seed 20251005: N gates, each on the level set at its route's first point at T = t₁, none shared 330ms
+ ❯ |layout| test/siting/lattice-rows.test.ts (12 tests | 1 failed) 13326ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 1069ms
+     ✓ the river band with its deck, at both penalties; the band wholly north of the nucleus 108ms
+     ✓ a tilted plane under the river band: the slope term on every dry edge 10ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ a shore of two level sides nearer to each other than an edge is long, each longer than ten edges 20ms
+     ✓ a narrow arm just above a row line: the edges across it reach it in their upper row alone 20ms
+     ✓ a spike narrower than an edge, upright and slanted, off a wide shore 30ms
+     ✓ a shore vertex on a node, and a level side through one: every edge that ends there is wet 33ms
+     ✓ a shore vertex on an edge between its ends: the edge is wet, whichever side the water lies 114ms
+     ✓ a reservation inside the frame beside water, its attach nodes with it 36ms
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 607ms
+   ❯ what an edge reads (2)
+     ✓ an end on the ring answers by itself: no side is asked whether it meets the edge 5ms
+     × the river on rolling ground, seed 1, 900 ha: under a twentieth of the orientation tests every side takes 11270ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 6483ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 390ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 510ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 3387ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1661ms
+ ✓ |layout| test/siting/levelset.test.ts (18 tests) 2557ms
+   ✓ the stage-1 level set (C-0017) (18)
+     ✓ seed 1: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 862ms
+     ✓ seed 7: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 627ms
+     ✓ seed 20251005: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 494ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 829ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 444ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 2899ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1769ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 444ms
+     ✓ seed 7: the slice's plaza is at the nucleus and its vertices are the attach points 319ms
+ ✓ |layout| test/siting/selection.test.ts (9 tests) 19219ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (7)
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 5584ms
+   ✓ no source of the package writes what a kept selection stands on (2)
+     ✓ no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 6597ms
+     ✓ it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none 6092ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 1170ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ fields drawn at random, with ties, water, a rim and nodes never reached; the field is not written 413ms
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 747ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/lattice-rows.test.ts > what an edge reads > the river on rolling ground, seed 1, 900 ha: under a twentieth of the orientation tests every side takes
+AssertionError: expected 156153 to be greater than 1000000
+ ❯ test/siting/lattice-rows.test.ts:345:21
+    343|     const bySides = calls.orient2d;
+    344|     expect(edgesOf(L)).toEqual(every);
+    345|     expect(bySides).toBeGreaterThan(1_000_000);
+       |                     ^
+    346|     expect(byRows * 20).toBeLessThan(bySides);
+    347|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 137 passed (138)
+   Start at  08:50:40
+   Duration  153.73s (tests 91%, import 5%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-s9/chain/related/16.json

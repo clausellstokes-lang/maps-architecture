@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 9764ms
+   ❯ the stored CITY edges (22)
+     × P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 9759ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:43:03
+   Duration  13.62s (tests 73%, transform 23%, import 4%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1021910514 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1021910514 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+AssertionError: draw 2: expected 2150.7003150892574 to be less than or equal to 30
+ ❯ test/enceinte/course.test.ts:425:128
+    423|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    424|     for (const place of PASSES[name] ?? []) expect(distToRing(place, r…
+    425|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    426|   }, 600_000);
+    427|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

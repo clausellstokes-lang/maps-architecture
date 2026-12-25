@@ -1,0 +1,139 @@
+B01 RED the gate's slide left out [-t P3] Tests  1 failed | 30 skipped (31)
+      × P3: a gate on a tip of 25 degrees slides along its street to the straight side 1564ms
+      AssertionError: expected 35.38056175436022 to be less than or equal to 10
+B02 RED the crossing's slide left out [-t P4] Tests  1 failed | 30 skipped (31)
+      × P4: a slanting river is crossed by the shortest chord the slides allow 574ms
+      AssertionError: expected 3464.576308872414 to be less than or equal to 3060.1852829490317
+B03 RED the gate kept as a corner of the shape [-t P3] Tests  1 failed | 30 skipped (31)
+      × P3: a gate on a tip of 25 degrees slides along its street to the straight side 1594ms
+      AssertionError: expected 0 to be greater than 1000
+B04 RED the point between gate and crossing kept [-t P5] Tests  1 failed | 30 skipped (31)
+      × P5: between a crossing and a gate 28 m from it stands no point 525ms
+      AssertionError: expected false to be true // Object.is equality
+B05 RED no Newton step [-t P6] Tests  5 failed | 26 skipped (31)
+      × P6, P9, P12: flat-1-wall1: steady under a centimetre, in few steps, every outward turn told 2122ms
+      × P6, P9, P12: relief-3000-7-wall1: steady under a centimetre, in few steps, every outward turn told 878ms
+      × P6, P9, P12: relief-60-5-wall2: steady under a centimetre, in few steps, every outward turn told 3556ms
+      × P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told 4836ms
+      × P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told 2372ms
+      AssertionError: draw 1: expected 26.013404883338133 to be less than or equal to 10
+      AssertionError: draw 1: expected 1061.1800503658505 to be less than or equal to 10
+      AssertionError: draw 1: expected 35.70478945733389 to be less than or equal to 10
+      AssertionError: draw 1: expected 10.556733317220344 to be less than or equal to 10
+      AssertionError: draw 1: expected 23.28264171369113 to be less than or equal to 10
+B06 RED the whole cost counting the turns three times [-t P6] Tests  5 failed | 26 skipped (31)
+      × P6, P9, P12: flat-1-wall1: steady under a centimetre, in few steps, every outward turn told 2717ms
+      × P6, P9, P12: relief-3000-7-wall1: steady under a centimetre, in few steps, every outward turn told 5025ms
+      × P6, P9, P12: relief-60-5-wall2: steady under a centimetre, in few steps, every outward turn told 3793ms
+      × P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told 4734ms
+      × P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told 2481ms
+      AssertionError: draw 1: expected 44.33693982949211 to be less than or equal to 10
+      AssertionError: draw 8: expected 1064.1214443900647 to be less than or equal to 10
+      AssertionError: draw 1: expected 34.740961619101945 to be less than or equal to 10
+      AssertionError: draw 1: expected 25.866306200624397 to be less than or equal to 10
+      AssertionError: draw 1: expected 65.57186999810902 to be less than or equal to 10
+B07 RED heights between four cells [-t P13] Tests  1 failed | 1 passed | 29 skipped (31)
+      × has one slope on both sides of a line through cells' centres where the ground's slope changes 7ms
+      AssertionError: expected 0.004999999999997229 to be less than or equal to 0.00004999999999997229
+B08 RED the height's gain without its cap [-t P2] Tests  1 failed | 30 skipped (31)
+      × P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 1853ms
+      AssertionError: expected 5.15 to be less than or equal to 0.5
+B09 RED the second laying without slide left out [-t P7] Tests  1 failed | 30 skipped (31)
+      × P7: relief-60 42: the slid course lies over water round a corner of the bank, the unslid one is given and told 720ms
+B10 RED the turn's price left out [-t P2] Tests  1 failed | 30 skipped (31)
+      × P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 1841ms
+      AssertionError: expected 2.615 to be less than or equal to 0.5
+B11 RED the gates in the edge's order [-t P11] Tests  1 failed | 30 skipped (31)
+      × P11: two streets that change places between the edge and the side: the gates stand in the side's order 202ms
+B12 RED the last reading left out [-t P12] Tests  1 failed | 4 passed | 26 skipped (31)
+      × P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told 25265ms
+      AssertionError: expected [] to deeply equal [ { at: 'gate', index: 3 }, …(1) ]
+B13 RED a long side left [-t P6] Tests  3 failed | 2 passed | 26 skipped (31)
+      × P6, P9, P12: relief-3000-7-wall1: steady under a centimetre, in few steps, every outward turn told 479ms
+      × P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told 2826ms
+      × P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told 1197ms
+      AssertionError: expected 13576.53343088728 to be less than or equal to 7700
+      AssertionError: expected 8196.506145913636 to be less than or equal to 7700
+      AssertionError: expected 10684.957744418085 to be less than or equal to 7700
+O01 RED a slide's ends alone in the band [-t wide river] Tests  1 failed | 30 skipped (31)
+      × a wide river: the ends slide only as far as the whole chord keeps the band 301ms
+O02 RED the band unread on the finished line [-t P10] Tests  1 failed | 9 passed | 21 skipped (31)
+      × out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 1424ms
+      AssertionError: expected { line: [ …(42) ], gates: [], …(3) } to deeply equal { why: 'out of the band' }
+O03 RED the core unread on the finished line [-t P10] Tests  1 failed | 9 passed | 21 skipped (31)
+      × over the core: a core that reaches across the edge 481ms
+      AssertionError: expected { line: [ …(86) ], gates: [], …(3) } to deeply equal { why: 'over the core' }
+O04 RED the self-touch unread [-t P10] Tests  1 failed | 9 passed | 21 skipped (31)
+      × touches itself: two rounds joined by a neck 6 m wide 457ms
+      AssertionError: expected { line: [ …(66) ], gates: [], …(3) } to deeply equal { why: 'touches itself' }
+O05 RED the winding unread [-t P10] Tests  1 failed | 9 passed | 21 skipped (31)
+      × turned inside out: a ring of 40 m radius with two gates 13ms
+      AssertionError: expected { why: 'touches itself' } to deeply equal { why: 'turned inside out' }
+O06 RED a pair of corners read twice in a ring of four [-t ring of four] Tests  1 failed | 30 skipped (31)
+      × a ring of four points keeps its places: a pair of corners is read once 87ms
+      AssertionError: expected 2718.2377314430914 to be less than or equal to 50
+O07 RED two gates at one place leave no stretch between them [-t gates at one place] Tests  1 failed | 30 skipped (31)
+      × gates at one place, alone on the ring, leave the whole ring to its points 13ms
+O08 GREEN no side halved [-t pond across] Tests  1 passed | 30 skipped (31)
+O09 RED an unslid crossing not told [-t P7|no pair of ends] Tests  2 failed | 29 skipped (31)
+      × P7: relief-60 42: the slid course lies over water round a corner of the bank, the unslid one is given and told 3557ms
+      × a crossing no pair of ends clears stays as it was found, and the reason is given 853ms
+      AssertionError: expected [] to deeply equal [ …(2) ]
+      AssertionError: expected [] to deeply equal [ …(2) ]
+O10 GREEN a clockwise edge reversed whole [-t P8] Tests  1 passed | 30 skipped (31)
+O11 RED a point beside a gate inward as any other [-t P1b] Tests  1 failed | 30 skipped (31)
+      × P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 483ms
+      AssertionError: expected 1785.5696832509277 to be less than or equal to 1700
+O12 RED one pass [-t P9] Tests  5 failed | 26 skipped (31)
+      × P6, P9, P12: flat-1-wall1: steady under a centimetre, in few steps, every outward turn told 4703ms
+      × P6, P9, P12: relief-3000-7-wall1: steady under a centimetre, in few steps, every outward turn told 3228ms
+      × P6, P9, P12: relief-60-5-wall2: steady under a centimetre, in few steps, every outward turn told 9248ms
+      × P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told 4362ms
+      × P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told 2051ms
+      AssertionError: expected [ [ +0, true ] ] to deeply equal [ [ +0, true ], [ 1, true ] ]
+      AssertionError: draw 2: expected 1007.4182311426148 to be less than or equal to 10
+      AssertionError: draw 1: expected 15.60758243962142 to be less than or equal to 10
+O13 RED a gate however far from its place [-t more than 80 m] Tests  1 failed | 30 skipped (31)
+      × a gate whose street meets its side more than 80 m away keeps its place, and the reason is given 515ms
+      AssertionError: expected { x: 47493, y: 34263 } to deeply equal { x: 51146, y: 31358 }
+O14 GREEN no push at a crossing [-t tight ring] Tests  1 passed | 30 skipped (31)
+O15 RED a gate however near water [-t 54 cm] Tests  1 failed | 30 skipped (31)
+      × no gate stands within 54 cm of water 838ms
+      AssertionError: expected [] to deep equally contain { Object (at, index, ...) }
+O16 RED no departure price [-t P1|P2] Tests  9 failed | 12 passed | 10 skipped (31)
+      × P1: on level ground the points keep their places on the edge, and no side is over 77 m 577ms
+      × P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 515ms
+      × P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 1788ms
+      × P6, P9, P12: flat-1-wall1: steady under a centimetre, in few steps, every outward turn told 1925ms
+      × P6, P9, P12: relief-3000-7-wall1: steady under a centimetre, in few steps, every outward turn told 958ms
+      × P6, P9, P12: relief-60-5-wall2: steady under a centimetre, in few steps, every outward turn told 3666ms
+      × P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told 4740ms
+      × P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told 1913ms
+      × over the core: a core that reaches across the edge 440ms
+      AssertionError: point 0: expected 3765 to be less than or equal to 10
+      AssertionError: expected 3679.2010226313305 to be less than or equal to 1700
+      AssertionError: expected 5.235000000000001 to be less than or equal to 0.5
+      AssertionError: draw 1: expected 55.48860969939856 to be less than or equal to 10
+      AssertionError: draw 1: expected 20.585628845110964 to be less than or equal to 10
+      AssertionError: draw 1: expected 50.882931274437 to be less than or equal to 10
+      AssertionError: draw 1: expected 115.82201395139553 to be less than or equal to 10
+      AssertionError: draw 1: expected 28.422616563420124 to be less than or equal to 10
+      AssertionError: expected { line: [ …(54) ], gates: [], …(3) } to deeply equal { why: 'over the core' }
+O17 GREEN a side that misses its street unpriced [-t P] Tests  26 passed | 5 skipped (31)
+O18 RED a street in a crossing let through [-t P10] Tests  1 failed | 9 passed | 21 skipped (31)
+      × a street in a crossing 527ms
+      AssertionError: expected { line: [ …(57) ], …(4) } to deeply equal { why: 'a street in a crossing' }
+O19 RED the grid's pair not refined [-t P6] Tests  1 failed | 4 passed | 26 skipped (31)
+      × P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told 6893ms
+      AssertionError: draw 5: expected 15.615039912876558 to be less than or equal to 10
+O08 RED no side halved [-t pond across] Tests  1 failed | 31 skipped (32)
+      × a pond across the edge is passed on dry land: sides over it are halved 308ms
+O10 RED a clockwise edge reversed whole [-t P8] Tests  1 failed | 31 skipped (32)
+      × P8: the input is unchanged, two calls and the edge the other way round give the same bytes 2073ms
+      AssertionError: expected [ { x: 60258, y: 2107 }, …(54) ] to deeply equal [ { x: 59985, y: 2 }, …(54) ]
+O14 RED no push at a crossing [-t drawn inward] Tests  1 failed | 31 skipped (32)
+      × a crossing whose neighbours are drawn inward has them pushed out until it turns by at most 10 degrees 194ms
+      AssertionError: expected 29.24517190044979 to be less than or equal to 10
+O17 RED a side that misses its street unpriced [-t just outside] Tests  1 failed | 31 skipped (32)
+      × a street that ends just outside the edge draws its side out to it 450ms
+      AssertionError: expected 300.48294460751015 to be less than or equal to 1

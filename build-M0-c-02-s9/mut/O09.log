@@ -1,0 +1,82 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (31 tests | 2 failed | 29 skipped) 4412ms
+   ❯ the stored CITY edges (7)
+     × P7: relief-60 42: the slid course lies over water round a corner of the bank, the unslid one is given and told 3557ms
+   ❯ P10: why there is no course, and what is left as it was (10)
+     × a crossing no pair of ends clears stays as it was found, and the reason is given 853ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 29 skipped (31)
+   Start at  06:15:25
+   Duration  8.93s (tests 51%, transform 42%, import 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.63s · 42% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 10281487 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=10281487 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7: relief-60 42: the slid course lies over water round a corner of the bank, the unslid one is given and told
+AssertionError: expected [] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "at": "water",
+-     "index": 0,
+-     "why": "unslid",
+-   },
+-   {
+-     "at": "water",
+-     "index": 1,
+-     "why": "unslid",
+-   },
+- ]
++ []
+
+ ❯ test/enceinte/course.test.ts:355:52
+    353|     const c = laid(stored('relief-60-42-wall2'));
+    354|     expect(c.crossings).toHaveLength(2);
+    355|     expect(c.held.filter((h) => h.at === 'water')).toEqual([{ at: 'wat…
+       |                                                    ^
+    356|   });
+    357|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > a crossing no pair of ends clears stays as it was found, and the reason is given
+AssertionError: expected [] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "at": "water",
+-     "index": 0,
+-     "why": "unslid",
+-   },
+-   {
+-     "at": "water",
+-     "index": 1,
+-     "why": "unslid",
+-   },
+- ]
++ []
+
+ ❯ test/enceinte/course.test.ts:441:20
+    439|     const c = laid(input(RING, [], { waters: [river(0)], near }));
+    440|     expect(c.crossings.map((x) => x.clear)).toEqual([false, false]);
+    441|     expect(c.held).toEqual([{ at: 'water', index: 0, why: 'unslid' }, …
+       |                    ^
+    442|     expect(c.counts.layings).toHaveLength(2);
+    443|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

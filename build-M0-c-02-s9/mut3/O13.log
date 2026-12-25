@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 543ms
+   ❯ the shape on hand rings (16)
+     × P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 538ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:46:14
+   Duration  4.48s (transform 74%, tests 13%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.19s · 74% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1270728476 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1270728476 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > P1b: a steady slope moves the wall uphill, by at most 17 m at 30 %
+AssertionError: expected 1846.8630914356963 to be less than or equal to 1700
+ ❯ test/enceinte/course.test.ts:208:56
+    206|     const c = laid(input(RING, FOUR, { height: (p) => (p.x / 100) * 0.…
+    207|     const shape = shapeOf(c);
+    208|     for (const p of shape) expect(distToRing(p, RING)).toBeLessThanOrE…
+       |                                                        ^
+    209|     // A gate on its straight side stands farther off.
+    210|     for (const g of c.gates) expect(distToRing(g, RING)).toBeLessThanO…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

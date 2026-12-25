@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 551ms
+   ❯ P10: why there is no course, and what is left as it was (15)
+     × a gate whose street meets its side more than 120 m away keeps its place, told once with its turn 549ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:48:13
+   Duration  4.81s (transform 75%, import 12%, tests 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.45s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2145254446 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2145254446 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > a gate whose street meets its side more than 120 m away keeps its place, told once with its turn
+AssertionError: expected [ Array(2) ] to deeply equal [ { at: 'gate', index: 3, …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": "gate",
+      "index": 3,
++     "why": "far",
++   },
++   {
++     "at": "gate",
++     "index": 3,
+      "turnCdeg": 6434,
+-     "why": "far",
++     "why": "outward",
+    },
+  ]
+
+ ❯ test/enceinte/course.test.ts:581:20
+    579|     const at = inARow(8, 17).streets[3].at;
+    580|     expect(c.gates[3]).toEqual(at);
+    581|     expect(c.held).toEqual([{ at: 'gate', index: 3, why: 'far', turnCd…
+       |                    ^
+    582|   });
+    583|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

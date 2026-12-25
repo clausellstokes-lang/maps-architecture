@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (53 tests | 1 failed | 40 skipped) 5707ms
+   ❯ P10: why there is no course, and what is left as it was (13)
+     × turned inside out: a ring of 40 m radius with two gates 13ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed | 40 skipped (53)
+   Start at  09:27:57
+   Duration  9.61s (tests 60%, transform 33%, import 6%)
+
+  Transform  |layout| transforming modules took 3.15s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1337378039 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1337378039 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > turned inside out: a ring of 40 m radius with two gates
+AssertionError: expected { why: 'touches itself' } to deeply equal { why: 'turned inside out' }
+
+- Expected
++ Received
+
+  {
+-   "why": "turned inside out",
++   "why": "touches itself",
+  }
+
+ ❯ test/enceinte/course.test.ts:485:60
+    483|
+    484|   it('turned inside out: a ring of 40 m radius with two gates', () => {
+    485|     expect(layCourse(input(ringOf(4000, 60), [0.3, 3.4]))).toEqual({ w…
+       |                                                            ^
+    486|   });
+    487|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

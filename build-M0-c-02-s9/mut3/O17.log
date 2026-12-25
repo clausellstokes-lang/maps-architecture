@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 240ms
+   ❯ the shape on hand rings (16)
+     × a crossing whose neighbours are drawn inward has them pushed out until it turns by at most 10 degrees 238ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:46:34
+   Duration  4.12s (transform 79%, import 13%, tests 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.13s · 79% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1987056969 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1987056969 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > a crossing whose neighbours are drawn inward has them pushed out until it turns by at most 10 degrees
+AssertionError: expected 29.24517190044979 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:293:79
+    291|     const c = laid(input(ringOf(20000, 180), [], { waters: [river(0)],…
+    292|     expect(c.crossings).toHaveLength(2);
+    293|     for (const x of c.crossings) expect(outwardTurn(c.line, x.entry, x…
+       |                                                                               ^
+    294|     expect(c.held).toEqual([]);
+    295|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

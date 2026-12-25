@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (53 tests | 1 failed | 51 skipped) 13ms
+   ❯ P13: heightAt (2)
+     × has one slope on both sides of a line through cells' centres where the ground's slope changes 10ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 51 skipped (53)
+   Start at  09:24:09
+   Duration  3.83s (transform 83%, import 15%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.06s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2115148098 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2115148098 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P13: heightAt > has one slope on both sides of a line through cells' centres where the ground's slope changes
+AssertionError: expected 0.004999999999997229 to be less than or equal to 0.00004999999999997229
+ ❯ test/enceinte/course.test.ts:618:38
+    616|     const after = h({ x: x + 1, y: 15000 }) - mid;
+    617|     expect(after).toBeGreaterThan(0);
+    618|     expect(Math.abs(after - before)).toBeLessThanOrEqual(0.01 * after);
+       |                                      ^
+    619|     // The rows alike.
+    620|     const v = heightAt(grid((_, row) => Math.max(0, row - 4) * 1000));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,85 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/edge/ep01-s5c.test.ts (6 tests) 53788ms
+   ✓ EP-01 at S5c (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5c/zero-length 12446ms
+     ✓ EP-01/S5c/zero-area 9803ms
+     ✓ EP-01/S5c/self-touching 10223ms
+     ✓ EP-01/S5c/collinear 10243ms
+     ✓ EP-01/S5c/coincident 11067ms
+ ✓ |testkit| test/edge/handling.test.ts (8 tests) 119ms
+ ✓ |testkit| test/edge/hardening.test.ts (12 tests) 227ms
+ ✓ |testkit| test/edge/kinds.test.ts (3 tests) 298ms
+ ✓ |testkit| test/edge/ep01-s6-s8.test.ts (11 tests) 61286ms
+   ✓ EP-01 at S6 and S8 (B-EDGE, PLAT_EDGE_SEEDS = 10) (11)
+     ✓ EP-01/S6/zero-length 10049ms
+     ✓ EP-01/S6/zero-area 17780ms
+     ✓ EP-01/S6/self-touching 10157ms
+     ✓ EP-01/S6/collinear 8442ms
+     ✓ EP-01/S6/coincident 10225ms
+     ✓ EP-01/S8/zero-length 788ms
+     ✓ EP-01/S8/zero-area 1303ms
+     ✓ EP-01/S8/self-touching 1050ms
+     ✓ EP-01/S8/collinear 910ms
+     ✓ EP-01/S8/coincident 573ms
+ ✓ |testkit| test/edge/rows.test.ts (9 tests) 30210ms
+   ✓ §4.13's M0 rows beside EP-01 (B-EDGE, PLAT_EDGE_SEEDS = 10) (9)
+     ✓ EP-04/S5b 8707ms
+     ✓ EP-04/S5c 6154ms
+     ✓ EP-05/S5d 6555ms
+     ✓ EP-06/S6/single-face 365ms
+     ✓ EP-06/S6/degenerate-face 961ms
+     ✓ EP-20/M0 7288ms
+ ✓ |testkit| test/edge/repins.test.ts (29 tests) 35831ms
+   ✓ every refused-safe cell, re-pinned on a named seed of the committed tree (B4, Q14) (18)
+     ✓ every named seed of every rare pin refuses with the pin's code on its first state, the arena put back (c2-1) 2041ms
+     ✓ EP-01/S1/self-touching at seed 2893352673: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 365ms
+     ✓ EP-01/S3/zero-length at seed 2376620364: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 523ms
+     ✓ EP-01/S3/zero-area at seed 642402145: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 440ms
+     ✓ EP-01/S3/self-touching at seed 2065051154: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 430ms
+     ✓ EP-01/S3/collinear at seed 2401321442: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 366ms
+     ✓ EP-01/S5a/zero-length at seed 1924675773: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 1168ms
+     ✓ EP-01/S5a/zero-area at seed 2829448911: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1410ms
+     ✓ EP-01/S5a/self-touching at seed 3380957245: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1097ms
+     ✓ EP-01/S5a/collinear at seed 716606205: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1147ms
+     ✓ EP-01/S5b/zero-length at seed 3504584308: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 2498ms
+     ✓ EP-01/S5b/self-touching at seed 1745954339: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 2060ms
+     ✓ EP-01/S6/zero-area at seed 3899199413: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1876ms
+   ✓ the outcomes the round names, re-pinned to the committed stages (N-56 (6), J267, Q22) (6)
+     ✓ EP-01/S6/self-touching at 2191303060 is absorbed (M0-e-04 s2: the collinear ring N-56 (2) read as a refusal) 1222ms
+     ✓ EP-01/S6/self-touching at 4101706098, 2461000155 and 3009257304 and EP-01/S6/coincident at 2708765650 and 14238338 — the seeds once pinned refused-safe — are absorbed on their first state (M0-e-04 S4's buffer rung C-0458; Q140, J691: both cells 1 000 of 1 000 on the landed tree) 7999ms
+     ✓ EP-01/S5a/coincident at the five seeds once pinned refused-safe is absorbed on its first state (M0-a-05 S9's declared shift, RQ3, item 130 (e); Q106) 3413ms
+     ✓ EP-01/S5a/coincident at Q22's seeds 3443032966 and 2300104848 is absorbed on its first state (M0-c-02 s3) 1185ms
+   ✓ bridge × frame where S4 builds a span (the hardening round S1, note 5) (3)
+     ✓ cell/bridge×frame at 22: a span built, both deck ends inside the frame, a site beyond it never spanned 464ms
+     ✓ cell/bridge×frame at 3418200249: a span built, both deck ends inside the frame, a site beyond it never spanned 481ms
+     ✓ cell/bridge×frame at 2148998138: a span built, both deck ends inside the frame, a site beyond it never spanned 2796ms
+   ✓ J264's census on the named lawful-input refusals (C-0342 (2), (3)) (2)
+     ✓ Q37's three seeds 957349493, 2306189499 and 4102748823: EP-01/S5a/coincident commits on its first state (M0-c-02 s5) 2153ms
+ ✓ |testkit| test/edge/seeds.test.ts (4 tests) 71ms
+ ✓ |testkit| test/edge/s8kind.test.ts (3 tests) 1171ms
+   ✓ S8's kind reaches the faces S8 cuts (3)
+     ✓ every kind stands in the west district's faces (scale 1); the kindless state carries none 374ms
+     ✓ every kind stands in the west district's faces (scale 3); the kindless state carries none 749ms
+ ✓ |testkit| test/fuzz/contacts.test.ts (9 tests) 1150ms
+ ✓ |testkit| test/edge/standing.test.ts (10 tests) 8326ms
+   ✓ the states the 1 000-seed run found missing their homes now reach them (B3) (4)
+     ✓ EP-05/S5d at seed 3370761151 (no face whose reserves cover its land) 2076ms
+     ✓ EP-01/S5b/zero-area at seed 4289703501 (no main road at stage 2) 1897ms
+     ✓ EP-04/S5b at seed 2606651115 (no stage k ≥ 2 with N_k ≤ c) 1598ms
+     ✓ cell/bridge×frame at seed 430280188 (no crossing site beyond the frame) 2746ms
+ ✓ |testkit| test/edge/ep01-s5d.test.ts (6 tests) 113263ms
+   ✓ EP-01 at S5d (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5d/zero-length 25184ms
+     ✓ EP-01/S5d/zero-area 23419ms
+     ✓ EP-01/S5d/self-touching 23606ms
+     ✓ EP-01/S5d/collinear 22647ms
+     ✓ EP-01/S5d/coincident 18402ms
+
+ Test Files  12 passed (12)
+      Tests  110 passed (110)
+   Start at  12:13:30
+   Duration  116.47s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s9/related/chunk-020.json

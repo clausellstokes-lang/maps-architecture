@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (31 tests | 1 failed | 26 skipped) 73360ms
+   ❯ the stored CITY edges (7)
+     × P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told 25265ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 26 skipped (31)
+   Start at  06:12:30
+   Duration  77.11s (tests 95%, transform 4%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1162653108 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1162653108 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told
+AssertionError: expected [] to deeply equal [ { at: 'gate', index: 3 }, …(1) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "at": "gate",
+-     "index": 3,
+-   },
+-   {
+-     "at": "gate",
+-     "index": 6,
+-   },
+- ]
++ []
+
+ ❯ test/enceinte/course.test.ts:339:61
+    337|     ].filter((r) => r.turn > 10);
+    338|     const told = ref.held.filter((h) => h.why === 'outward');
+    339|     expect(told.map((h) => ({ at: h.at, index: h.index }))).toEqual(re…
+       |                                                             ^
+    340|     told.forEach((h, i) => expect(Math.abs((h.turnCdeg ?? 0) - 100 * r…
+    341|     if (name === 'relief-60-42-wall2') {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

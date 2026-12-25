@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 637ms
+   ❯ the shape on hand rings (16)
+     × P5: between a crossing and a gate 28 m from it stands no point 635ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:40:14
+   Duration  4.53s (transform 71%, tests 15%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.10s · 71% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1620913275 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1620913275 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > P5: between a crossing and a gate 28 m from it stands no point
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/enceinte/course.test.ts:346:59
+    344|     const c = laid(input(RING, [Math.acos(28500 / 60000) + 2800 / 6000…
+    345|     const at = indexOf(c.line, c.gates[0]);
+    346|     expect(isCrossing(c, c.line[at - 2], c.line[at - 1])).toBe(true);
+       |                                                           ^
+    347|     expect(gap(c.line[at], c.line[at + 1])).toBeGreaterThan(3000);
+    348|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

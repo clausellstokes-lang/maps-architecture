@@ -1,0 +1,70 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (53 tests | 2 failed | 42 skipped) 21162ms
+   ❯ the shape on hand rings (16)
+     × P12: a gate with a river's bank inside its arm turns outward, and is told with its angle 695ms
+   ❯ the stored CITY edges (22)
+     × P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 986ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed | 42 skipped (53)
+   Start at  09:24:36
+   Duration  24.79s (tests 86%, transform 12%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1607162655 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1607162655 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > P12: a gate with a river's bank inside its arm turns outward, and is told with its angle
+AssertionError: expected [] to deeply equal [ { at: 'gate', index: +0, …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "at": "gate",
+-     "index": 0,
+-     "turnCdeg": 1698,
+-     "why": "outward",
+-   },
+- ]
++ []
+
+ ❯ test/enceinte/course.test.ts:340:20
+    338|     const c = laid(input(RING, [0.3, 3.4], { waters: [river(55000)], c…
+    339|     expect(Math.abs(outwardTurn(c.line, c.gates[0]) - 17)).toBeLessTha…
+    340|     expect(c.held).toEqual([{ at: 'gate', index: 0, why: 'outward', tu…
+       |                    ^
+    341|   });
+    342|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+AssertionError: expected [] to deeply equal [ { at: 'gate', index: +0, …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "at": "gate",
+-     "index": 0,
+-     "turnCdeg": 2784,
+-     "why": "outward",
+-   },
+- ]
++ []
+
+ ❯ test/enceinte/course.test.ts:436:22
+    434|       ...ref.crossings.map((x, index) => ({ at: 'water', index, turn: …
+    435|     ].filter((h) => h.turn > 10);
+    436|     expect(ref.held).toEqual(read.map(({ at, index, turn }) => ({ at, …
+       |                      ^
+    437|     if (name === 'relief-60-coarse-197-wall1') {
+    438|       expect(read.map((h) => h.index)).toEqual([0]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

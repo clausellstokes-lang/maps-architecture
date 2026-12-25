@@ -1,0 +1,325 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (50 tests | 3 failed) 252964ms
+   ❯ P10: why there is no course, and what is left as it was (10)
+     × over the core: a core that reaches across the edge 426ms
+     × no gate stands within 54 cm of water 778ms
+     × a gate whose street meets its side more than 80 m away keeps its place, and the reason is given 528ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > over the core: a core that reaches across the edge
+AssertionError: expected { line: [ …(54) ], gates: [], …(3) } to deeply equal { why: 'over the core' }
+
+- Expected
++ Received
+
+  {
+-   "why": "over the core",
++   "counts": {
++     "layings": [
++       {
++         "newtonSteps": 4,
++         "pass": 0,
++         "unslid": [],
++       },
++       {
++         "newtonSteps": 4,
++         "pass": 1,
++         "unslid": [],
++       },
++     ],
++   },
++   "crossings": [],
++   "gates": [],
++   "held": [],
++   "line": [
++     {
++       "x": 62420,
++       "y": 0,
++     },
++     {
++       "x": 61096,
++       "y": 7139,
++     },
++     {
++       "x": 58959,
++       "y": 13974,
++     },
++     {
++       "x": 56473,
++       "y": 20555,
++     },
++     {
++       "x": 53554,
++       "y": 26896,
++     },
++     {
++       "x": 50060,
++       "y": 32925,
++     },
++     {
++       "x": 45925,
++       "y": 38535,
++     },
++     {
++       "x": 41159,
++       "y": 43626,
++     },
++     {
++       "x": 35825,
++       "y": 48122,
++     },
++     {
++       "x": 29999,
++       "y": 51960,
++     },
++     {
++       "x": 23764,
++       "y": 55090,
++     },
++     {
++       "x": 17207,
++       "y": 57475,
++     },
++     {
++       "x": 10418,
++       "y": 59084,
++     },
++     {
++       "x": 3488,
++       "y": 59893,
++     },
++     {
++       "x": -3488,
++       "y": 59893,
++     },
++     {
++       "x": -10418,
++       "y": 59083,
++     },
++     {
++       "x": -17207,
++       "y": 57474,
++     },
++     {
++       "x": -23763,
++       "y": 55088,
++     },
++     {
++       "x": -29998,
++       "y": 51958,
++     },
++     {
++       "x": -35826,
++       "y": 48123,
++     },
++     {
++       "x": -41171,
++       "y": 43639,
++     },
++     {
++       "x": -45959,
++       "y": 38564,
++     },
++     {
++       "x": -50125,
++       "y": 32968,
++     },
++     {
++       "x": -53613,
++       "y": 26926,
++     },
++     {
++       "x": -56377,
++       "y": 20520,
++     },
++     {
++       "x": -58377,
++       "y": 13836,
++     },
++     {
++       "x": -59589,
++       "y": 6965,
++     },
++     {
++       "x": -59995,
++       "y": 0,
++     },
++     {
++       "x": -59589,
++       "y": -6965,
++     },
++     {
++       "x": -58377,
++       "y": -13836,
++     },
++     {
++       "x": -56377,
++       "y": -20520,
++     },
++     {
++       "x": -53613,
++       "y": -26926,
++     },
++     {
++       "x": -50125,
++       "y": -32968,
++     },
++     {
++       "x": -45959,
++       "y": -38564,
++     },
++     {
++       "x": -41171,
++       "y": -43639,
++     },
++     {
++       "x": -35826,
++       "y": -48123,
++     },
++     {
++       "x": -29998,
++       "y": -51958,
++     },
++     {
++       "x": -23763,
++       "y": -55088,
++     },
++     {
++       "x": -17207,
++       "y": -57474,
++     },
++     {
++       "x": -10418,
++       "y": -59083,
++     },
++     {
++       "x": -3488,
++       "y": -59893,
++     },
++     {
++       "x": 3488,
++       "y": -59893,
++     },
++     {
++       "x": 10418,
++       "y": -59084,
++     },
++     {
++       "x": 17207,
++       "y": -57475,
++     },
++     {
++       "x": 23764,
++       "y": -55090,
++     },
++     {
++       "x": 29999,
++       "y": -51960,
++     },
++     {
++       "x": 35825,
++       "y": -48122,
++     },
++     {
++       "x": 41159,
++       "y": -43626,
++     },
++     {
++       "x": 45925,
++       "y": -38535,
++     },
++     {
++       "x": 50060,
++       "y": -32925,
++     },
++     {
++       "x": 53554,
++       "y": -26896,
++     },
++     {
++       "x": 56473,
++       "y": -20555,
++     },
++     {
++       "x": 58959,
++       "y": -13974,
++     },
++     {
++       "x": 61096,
++       "y": -7139,
++     },
++   ],
+  }
+
+ ❯ test/enceinte/course.test.ts:503:120
+    501|
+    502|   it('over the core: a core that reaches across the edge', () => {
+    503|     expect(layCourse(input(RING, [], { core: [[P(58000, -2000), P(6200…
+       |                                                                                                                        ^
+    504|   });
+    505|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > no gate stands within 54 cm of water
+AssertionError: expected [] to deep equally contain { Object (at, index, ...) }
+
+- Expected:
+{
+  "at": "gate",
+  "index": 0,
+  "why": "missed",
+}
+
++ Received:
+[]
+
+ ❯ test/enceinte/course.test.ts:524:20
+    522|     const pond = [P(at.x + 5, at.y + 40), P(at.x + 300, at.y + 100), P…
+    523|     const c = laid(input(RING, [0, 3], { waters: [{ body: 'w', ring: p…
+    524|     expect(c.held).toContainEqual({ at: 'gate', index: 0, why: 'missed…
+       |                    ^
+    525|     expect(c.gates[0]).toEqual(P(60000, 0));
+    526|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > a gate whose street meets its side more than 80 m away keeps its place, and the reason is given
+AssertionError: expected [ { at: 'gate', index: 3, …(2) } ] to deep equally contain { at: 'gate', index: 3, why: 'far' }
+
+- Expected:
+{
+  "at": "gate",
+  "index": 3,
+  "why": "far",
+}
+
++ Received:
+[
+  {
+    "at": "gate",
+    "index": 3,
+    "turnCdeg": 6411,
+    "why": "far",
+  },
+]
+
+ ❯ test/enceinte/course.test.ts:538:20
+    536|     const c = laid(input(RING, [], { streets }));
+    537|     expect(c.gates[3]).toEqual(at);
+    538|     expect(c.held).toContainEqual({ at: 'gate', index: 3, why: 'far' }…
+       |                    ^
+    539|   });
+    540|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 47 passed (50)
+   Start at  09:12:10
+   Duration  259.44s (tests 98%, transform 2%)
+

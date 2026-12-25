@@ -1,0 +1,207 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (53 tests | 1 failed | 52 skipped) 224ms
+   ❯ P10: why there is no course, and what is left as it was (13)
+     × over water: a river that ends 16 m outside the edge, where the map ends 221ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 52 skipped (53)
+   Start at  09:28:07
+   Duration  3.94s (transform 79%, import 14%, tests 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.98s · 79% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -426534328 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-426534328 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > over water: a river that ends 16 m outside the edge, where the map ends
+AssertionError: expected { line: [ …(31) ], gates: [], …(3) } to deeply equal { why: 'over water' }
+
+- Expected
++ Received
+
+  {
+-   "why": "over water",
++   "counts": {
++     "layings": [
++       {
++         "newtonSteps": 7,
++         "pass": 0,
++         "unslid": [],
++       },
++       {
++         "newtonSteps": 7,
++         "pass": 1,
++         "unslid": [],
++       },
++     ],
++   },
++   "crossings": [
++     {
++       "body": "w",
++       "chord": true,
++       "clear": true,
++       "course": [
++         {
++           "x": 15700,
++           "y": -569,
++         },
++         {
++           "x": 15700,
++           "y": 569,
++         },
++       ],
++       "entry": {
++         "x": 15700,
++         "y": -569,
++       },
++       "exit": {
++         "x": 15700,
++         "y": 569,
++       },
++     },
++   ],
++   "gates": [],
++   "held": [],
++   "line": [
++     {
++       "x": -17300,
++       "y": 0,
++     },
++     {
++       "x": -17300,
++       "y": -1644,
++     },
++     {
++       "x": -17300,
++       "y": -1849,
++     },
++     {
++       "x": -17300,
++       "y": -1952,
++     },
++     {
++       "x": -17245,
++       "y": -1998,
++     },
++     {
++       "x": -16835,
++       "y": -1980,
++     },
++     {
++       "x": -16014,
++       "y": -1945,
++     },
++     {
++       "x": -15800,
++       "y": -4912,
++     },
++     {
++       "x": -13386,
++       "y": -10876,
++     },
++     {
++       "x": -10691,
++       "y": -13487,
++     },
++     {
++       "x": -4620,
++       "y": -15595,
++     },
++     {
++       "x": 1955,
++       "y": -15800,
++     },
++     {
++       "x": 8510,
++       "y": -14932,
++     },
++     {
++       "x": 12607,
++       "y": -12267,
++     },
++     {
++       "x": 15326,
++       "y": -7568,
++     },
++     {
++       "x": 15700,
++       "y": -569,
++     },
++     {
++       "x": 15700,
++       "y": 569,
++     },
++     {
++       "x": 15315,
++       "y": 7568,
++     },
++     {
++       "x": 12596,
++       "y": 12259,
++     },
++     {
++       "x": 8510,
++       "y": 14920,
++     },
++     {
++       "x": 1955,
++       "y": 15800,
++     },
++     {
++       "x": -4620,
++       "y": 15635,
++     },
++     {
++       "x": -10697,
++       "y": 13510,
++     },
++     {
++       "x": -13395,
++       "y": 10879,
++     },
++     {
++       "x": -15800,
++       "y": 4912,
++     },
++     {
++       "x": -16014,
++       "y": 1945,
++     },
++     {
++       "x": -16835,
++       "y": 1980,
++     },
++     {
++       "x": -17245,
++       "y": 1998,
++     },
++     {
++       "x": -17300,
++       "y": 1952,
++     },
++     {
++       "x": -17300,
++       "y": 1849,
++     },
++     {
++       "x": -17300,
++       "y": 1644,
++     },
++   ],
+  }
+
+ ❯ test/enceinte/course.test.ts:525:64
+    523|     );
+    524|     const frame = { ring: [P(-half, -half), P(half, -half), P(half, ha…
+    525|     expect(layCourse(input(edge, [], { waters: [w], frame }))).toEqual…
+       |                                                                ^
+    526|   });
+    527|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

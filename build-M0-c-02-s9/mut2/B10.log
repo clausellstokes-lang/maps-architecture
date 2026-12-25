@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (53 tests | 1 failed | 52 skipped) 1133ms
+   ❯ the stored CITY edges (22)
+     × P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1131ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 52 skipped (53)
+   Start at  09:24:20
+   Duration  4.80s (transform 64%, tests 24%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.96s · 64% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1967722387 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1967722387 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+Error: course.test: no course: over water
+ ❯ laid test/enceinte/course.test.ts:84:25
+     82| function laid(c: CourseInput): Course {
+     83|   const r = layCourse(c);
+     84|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     85|   return r;
+     86| }
+ ❯ test/enceinte/course.test.ts:426:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

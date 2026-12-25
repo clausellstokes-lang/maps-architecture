@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s9/mb
+
+ ❯ |layout| test/siting/lattice-rows.test.ts (12 tests | 1 failed) 10571ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 1008ms
+     ✓ the river band with its deck, at both penalties; the band wholly north of the nucleus 105ms
+     ✓ a tilted plane under the river band: the slope term on every dry edge 13ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ a shore of two level sides nearer to each other than an edge is long, each longer than ten edges 23ms
+     ✓ a narrow arm just above a row line: the edges across it reach it in their upper row alone 19ms
+     ✓ a spike narrower than an edge, upright and slanted, off a wide shore 27ms
+     ✓ a shore vertex on a node, and a level side through one: every edge that ends there is wet 24ms
+     ✓ a shore vertex on an edge between its ends: the edge is wet, whichever side the water lies 80ms
+     ✓ a reservation inside the frame beside water, its attach nodes with it 18ms
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 407ms
+   ❯ what an edge reads (2)
+     ✓ an end on the ring answers by itself: no side is asked whether it meets the edge 4ms
+     × the river on rolling ground, seed 1, 900 ha: under a twentieth of the orientation tests every side takes 8840ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/lattice-rows.test.ts > what an edge reads > the river on rolling ground, seed 1, 900 ha: under a twentieth of the orientation tests every side takes
+AssertionError: expected 156153 to be greater than 1000000
+ ❯ test/siting/lattice-rows.test.ts:345:21
+    343|     const bySides = calls.orient2d;
+    344|     expect(edgesOf(L)).toEqual(every);
+    345|     expect(bySides).toBeGreaterThan(1_000_000);
+       |                     ^
+    346|     expect(byRows * 20).toBeLessThan(bySides);
+    347|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  12:35:10
+   Duration  13.92s (tests 77%, transform 19%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s9/alone/base-1000-packages_layout_test_siting_lattice-rows.test.ts.json

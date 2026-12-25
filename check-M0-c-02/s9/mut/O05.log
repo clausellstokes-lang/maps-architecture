@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s9/m3
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 352664595 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=352664595 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/enceinte/course.test.ts (55 tests) 154579ms
+   ✓ the shape on hand rings (16)
+     ✓ P1: on level ground the points keep their places on the edge, and no side is over 77 m 555ms
+     ✓ P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 605ms
+     ✓ P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 2236ms
+     ✓ P3: a gate on a tip of 25 degrees slides along its street to the straight side 736ms
+     ✓ P4: a slanting river is crossed by the shortest chord the slides allow 430ms
+     ✓ a wide river: the ends slide only as far as the whole chord keeps the band 1003ms
+     ✓ a slid crossing keeps the clearance too: a river that narrows outward 824ms
+     ✓ P12: a gate with a river's bank inside its arm turns outward, and is told with its angle 415ms
+     ✓ P5: between a crossing and a gate 28 m from it stands no point 388ms
+     ✓ a pond across the edge is passed on dry land 310ms
+   ✓ the stored CITY edges (22)
+     ✓ P6: flat-1-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 5679ms
+     ✓ P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 3009ms
+     ✓ P6: relief-3000-8-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 6522ms
+     ✓ P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 14658ms
+     ✓ P6: relief-60-5-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 12969ms
+     ✓ P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 22682ms
+     ✓ P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 15670ms
+     ✓ P6: relief-60-coarse-197-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 6831ms
+     ✓ P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 27866ms
+     ✓ P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 10454ms
+     ✓ P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore 626ms
+     ✓ P7, P9, P12, P14: relief-3000-7-wall1: in few steps, every outward turn told, no end beside a corner of its shore 313ms
+     ✓ P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore 683ms
+     ✓ P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1561ms
+     ✓ P7, P9, P12, P14: relief-60-5-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1286ms
+     ✓ P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 2335ms
+     ✓ P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1631ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 700ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore 2988ms
+     ✓ P7, P9, P12, P14: river-9-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1079ms
+     ✓ P15: a gate whose street meets its side far along the wall stands there, on its street 683ms
+     ✓ P8: the input is unchanged, two calls and the edge the other way round give the same bytes 1288ms
+   ✓ P10: why there is no course, and what is left as it was (15)
+     ✓ over the core: a core that reaches farther across the edge than the wall can go round it 533ms
+     ✓ no gate stands within 54 cm of water 801ms
+     ✓ a side stands half a metre clear of water 589ms
+     ✓ a crossing whose cheapest chord cannot be cleared takes the next 824ms
+     ✓ a crossing no pair of ends clears stays as it was found, and the reason is given 437ms
+
+ Test Files  1 passed (1)
+      Tests  55 passed (55)
+   Start at  09:36:03
+   Duration  156.91s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s9/mut/O05.json

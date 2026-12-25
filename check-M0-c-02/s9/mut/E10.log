@@ -1,0 +1,102 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s9/m3
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1469239135 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1469239135 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 4 failed) 121604ms
+   ✓ the shape on hand rings (16)
+     ✓ P1: on level ground the points keep their places on the edge, and no side is over 77 m 542ms
+     ✓ P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 641ms
+     ✓ P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 2228ms
+     ✓ P3: a gate on a tip of 25 degrees slides along its street to the straight side 751ms
+     ✓ P4: a slanting river is crossed by the shortest chord the slides allow 408ms
+     ✓ a wide river: the ends slide only as far as the whole chord keeps the band 1026ms
+     ✓ a crossing whose neighbours are drawn inward has them pushed out until it turns by at most 10 degrees 114ms
+     ✓ P14: every point keeps the clearance inside the map's border 93ms
+     ✓ a slid crossing keeps the clearance too: a river that narrows outward 830ms
+     ✓ P12: a gate with a river's bank inside its arm turns outward, and is told with its angle 379ms
+     ✓ P5: between a crossing and a gate 28 m from it stands no point 389ms
+     ✓ a street that ends just outside the edge draws its side out to it 279ms
+     ✓ P11: two streets that change places between the edge and the side: the gates stand in the side's order 253ms
+     ✓ gates at one place, alone on the ring, leave the whole ring to its points 247ms
+     ✓ a ring of four points keeps its places: a pair of corners is read once 7ms
+     ✓ a pond across the edge is passed on dry land 317ms
+   ❯ the stored CITY edges (22)
+     ✓ P6: flat-1-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 5750ms
+     ✓ P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 2929ms
+     ✓ P6: relief-3000-8-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 6484ms
+     ✓ P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 14254ms
+     ✓ P6: relief-60-5-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 13569ms
+     × P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 662ms
+     ✓ P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 14889ms
+     × P6: relief-60-coarse-197-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 405ms
+     ✓ P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 26767ms
+     ✓ P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 9777ms
+     ✓ P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore 616ms
+     ✓ P7, P9, P12, P14: relief-3000-7-wall1: in few steps, every outward turn told, no end beside a corner of its shore 291ms
+     ✓ P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore 682ms
+     ✓ P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1443ms
+     ✓ P7, P9, P12, P14: relief-60-5-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1310ms
+     × P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 643ms
+     ✓ P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1557ms
+     × P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 400ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore 2965ms
+     ✓ P7, P9, P12, P14: river-9-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1077ms
+     ✓ P15: a gate whose street meets its side far along the wall stands there, on its street 705ms
+     ✓ P8: the input is unchanged, two calls and the edge the other way round give the same bytes 1334ms
+   ✓ P10: why there is no course, and what is left as it was (15)
+     ✓ few points: a ring of 20 m radius with two gates, and an edge that is no ring 0ms
+     ✓ turned inside out: a ring of 40 m radius with two gates 0ms
+     ✓ a street in a crossing 6ms
+     ✓ touches itself: two rounds joined by a neck 6 m wide 107ms
+     ✓ over the core: a core that reaches farther across the edge than the wall can go round it 550ms
+     ✓ over water: a river that ends 16 m outside the edge, where the map ends 39ms
+     ✓ out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 289ms
+     ✓ a gate whose street misses its side keeps its place, and the reason is given 267ms
+     ✓ no gate stands within 54 cm of water 809ms
+     ✓ a side stands half a metre clear of water 581ms
+     ✓ a gate whose street meets its side more than 120 m away keeps its place, told once with its turn 279ms
+     ✓ a gate whose street cuts its side beyond the band keeps its place, and the reason is given 267ms
+     ✓ a crossing whose cheapest chord cannot be cleared takes the next 833ms
+     ✓ the second laying is not kept where its list of reasons is the longer 140ms
+     ✓ a crossing no pair of ends clears stays as it was found, and the reason is given 404ms
+   ✓ P13: heightAt (2)
+     ✓ has one slope on both sides of a line through cells' centres where the ground's slope changes 0ms
+     ✓ gives a plane its own height in metres, each cell's value at its centre, and stays finite off the grid 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6: relief-60-coarse-197-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+Error: course.test: no course: over water
+ ❯ laid test/enceinte/course.test.ts:84:25
+     82| function laid(c: CourseInput): Course {
+     83|   const r = layCourse(c);
+     84|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     85|   return r;
+     86| }
+ ❯ test/enceinte/course.test.ts:422:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+Error: course.test: no course: over water
+ ❯ laid test/enceinte/course.test.ts:84:25
+     82| function laid(c: CourseInput): Course {
+     83|   const r = layCourse(c);
+     84|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     85|   return r;
+     86| }
+ ❯ test/enceinte/course.test.ts:430:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 51 passed (55)
+   Start at  09:24:11
+   Duration  124.02s (tests 98%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s9/mut/E10.json

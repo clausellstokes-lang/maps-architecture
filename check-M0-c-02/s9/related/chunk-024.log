@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/scaffold/smoke.test.ts (3 tests) 10ms
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 867ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 847ms
+ ✓ |testkit| test/runner/deferred.test.ts (9 tests) 5727ms
+   ✓ the report's deferred counts equal M0-k-02's tags (C-0038) (5)
+     ✓ the counts report and its summary carry the same deferred counts 450ms
+   ✓ the summary names each ladder fixture whole and reports the oracle draw guard (the hardening round S1: N-12, N-13) (2)
+     ✓ §13.1's ≥ 10⁵ unattracted draws are reported per oracle primitive (met at this size, projected to 10⁶), never asserted 4596ms
+ ✓ |testkit| test/runner/planted.test.ts (12 tests) 3472ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 595ms
+     ✓ a mandatory chain refused E_OUT_OF_RANGE in the real insertChain family is a bug abort: a `bugs` entry per such input, never an invalid output (N-4) 351ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 614ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 669ms
+     ✓ negative controls: nothing planted, nothing counted 439ms
+ ✓ |testkit| test/scanner/scanner.test.ts (76 tests) 10522ms
+   ✓ a deny-list at the committed size (N-36: one load per run, every class a digest-keyed set) (1)
+     ✓ a synthetic list at the committed counts loads and the planted hits are found on it 10138ms
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 19060ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 462ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 1833ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ insertChain: a mandatory chain refused E_BELOW_MIN_EDGE (planted, nothing committed) is invalid; an optional one is not 300ms
+     ✓ insertChain: a refusal returned after the batch committed (a refused batch that writes) is caught 466ms
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 3231ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 1881ms
+     ✓ a permutation divergence is caught on every sampled input 1689ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 3942ms
+     ✓ kerb (kerb planted) 1589ms
+     ✓ query (query planted) 361ms
+     ✓ encodeArena (encodeArena planted) 370ms
+     ✓ tileRings (tileRings planted) 355ms
+   ✓ insetRing empties monotonically on its collapsed branch too (N-18) (1)
+     ✓ a collapse planted at the smaller distance while the larger one is ok is caught as "collapsed but … did not" 355ms
+ ✓ |testkit| test/runner/primitives.test.ts (31 tests) 13654ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (31)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 695ms
+     ✓ warp: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 316ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2893ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2699ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1227ms
+     ✓ encodeArena: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 334ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1392ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 1503ms
+     ✓ a run is a function of (family, index): twice the same report, and [first, first + n) a slice of a longer run 367ms
+
+ Test Files  7 passed (7)
+      Tests  171 passed (171)
+   Start at  12:23:14
+   Duration  24.32s (tests 79%, transform 15%, import 6%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s9/related/chunk-024.json

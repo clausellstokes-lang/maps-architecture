@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 2 failed | 53 skipped) 5579ms
+   ❯ the stored CITY edges (22)
+     × P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 2678ms
+     × P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 2898ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 53 skipped (55)
+   Start at  12:48:02
+   Duration  9.61s (tests 59%, transform 34%, import 6%)
+
+  Transform  |layout| transforming modules took 3.20s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2122750390 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2122750390 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+AssertionError: expected 2332.953447010172 to be less than or equal to 50
+ ❯ test/enceinte/course.test.ts:424:81
+    422|     const ref = laid(c);
+    423|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    424|     for (const place of PASSES[name] ?? []) expect(distToRing(place, r…
+       |                                                                                 ^
+    425|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+    426|   }, 600_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+AssertionError: expected 4009.22053091876 to be less than or equal to 50
+ ❯ test/enceinte/course.test.ts:424:81
+    422|     const ref = laid(c);
+    423|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    424|     for (const place of PASSES[name] ?? []) expect(distToRing(place, r…
+       |                                                                                 ^
+    425|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+    426|   }, 600_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

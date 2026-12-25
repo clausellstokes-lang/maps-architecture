@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 1423ms
+   ❯ P10: why there is no course, and what is left as it was (15)
+     × a crossing whose cheapest chord cannot be cleared takes the next 1421ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:48:19
+   Duration  5.53s (transform 62%, tests 27%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.35s · 62% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 154769425 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=154769425 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > a crossing whose cheapest chord cannot be cleared takes the next
+AssertionError: expected [ false, true ] to deeply equal [ true, true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+    true,
+  ]
+
+ ❯ test/enceinte/course.test.ts:604:45
+    602|     };
+    603|     const c = laid(input(RING, [], { waters: [w], near }));
+    604|     expect(c.crossings.map((x) => x.clear)).toEqual([true, true]);
+       |                                             ^
+    605|     expect(c.held).toEqual([]);
+    606|     expect(gap(c.crossings[0].entry, entry) + gap(c.crossings[0].exit,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

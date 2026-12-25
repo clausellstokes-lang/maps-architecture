@@ -1,0 +1,80 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/spawn.test.ts (6 tests) 646ms
+   ✓ mainRoadCount (1)
+     ✓ walled: the land law on the land inside the enceinte; unwalled: one per 450 m of boundary at CITY 615ms
+ ✓ |layout| test/growth/s5ab/stage1.test.ts (3 tests) 36187ms
+   ✓ S5a, k = 1 (3)
+     ✓ commits S3's trace byte for byte: every level digest equal to commitS3Slice's arena 12954ms
+     ✓ with a river band given: the same arena, the same water gates and strips, the same warnings 21282ms
+     ✓ S5 starts from stage 1 as S3 and S4 left it: S3's boundary, field and trace, S4's network, no S5b 1948ms
+ ✓ |layout| test/growth/s5ab/ways.test.ts (1 test) 3872ms
+   ✓ the S5 caller hands the arena's Way records to the stage's strips (Q132; N-61 (1); C-0474) (1)
+     ✓ stage 2's outer strip beside the lane's stretch stops at the lane's corridor (6 m out), beside the street's at the street's (2 m out) 3869ms
+ ✓ |layout| test/growth/s5cd/capacity.test.ts (12 tests) 95947ms
+   ✓ the plain fixture takes no top-up (the stand-in demand, C-0016) (6)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60}: every stage within 5 %, no top-up, a whole report 5919ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60}: every stage within 5 %, no top-up, a whole report 4130ms
+     ✓ seed 1 {}: every stage within 5 %, no top-up, a whole report 14313ms
+   ✓ the top-up (F-BUDGET-STAGE) (5)
+     ✓ an unwalled stage short by > 5 % takes ONE top-up: its level set grows, S5c grows the rim, the remainder is reported 13996ms
+     ✓ the rim’s streets continue the stage’s acceptance index: their lineage keys are the stage’s next, none reused (§6.3) 24949ms
+     ✓ a stage within 5 % takes none 14645ms
+     ✓ a walled stage short by > 5 % accepts and reports its shortfall (its arc’s re-trace is M1’s); its boundary unchanged 5988ms
+     ✓ a capped stage (no reachable land left) takes none: its shortfall reported 11971ms
+ ✓ |layout| test/growth/s5cd/city.test.ts (11 tests) 67771ms
+   ✓ S5 on the flat fixture (5)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 6022ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 4712ms
+     ✓ seed 1 {}: streets in their stage, no wall crossed, records = arena 15962ms
+     ✓ is deterministic: two runs give the same records and the same level digests 10486ms
+   ✓ the seeds (C-0254 (3)) (4)
+     ✓ lie on the arterials inside stage 1’s wall, half a seed spacing apart along each, their sides alternating, clear of the bands 2597ms
+     ✓ each seed’s side follows its position along its run — left at an even n, right at an odd one — never the count of seeds kept (C-0260 (2)) 13458ms
+     ✓ seed 2 {}: S5c's streets leave their arterials on both sides 14518ms
+ ✓ |layout| test/growth/s5cd/draws.test.ts (15 tests) 356298ms
+   ✓ Q150: the growth stage draws at every seed of the site fixture from the sweep's boundary frame (1 100 ha, 50 ha walled) (12)
+     ✓ seed 1: S5c seeds stage 1 and draws from the growth stage's own streams 29813ms
+     ✓ seed 2: S5c seeds stage 1 and draws from the growth stage's own streams 35531ms
+     ✓ seed 3: S5c seeds stage 1 and draws from the growth stage's own streams 34944ms
+     ✓ seed 4: S5c seeds stage 1 and draws from the growth stage's own streams 32405ms
+     ✓ seed 5: S5c seeds stage 1 and draws from the growth stage's own streams 20279ms
+     ✓ seed 6: S5c seeds stage 1 and draws from the growth stage's own streams 26177ms
+     ✓ seed 7: S5c seeds stage 1 and draws from the growth stage's own streams 24022ms
+     ✓ seed 8: S5c seeds stage 1 and draws from the growth stage's own streams 27856ms
+     ✓ seed 9: S5c seeds stage 1 and draws from the growth stage's own streams 24699ms
+     ✓ seed 10: S5c seeds stage 1 and draws from the growth stage's own streams 29094ms
+     ✓ seed 11: S5c seeds stage 1 and draws from the growth stage's own streams 27926ms
+     ✓ seed 12: S5c seeds stage 1 and draws from the growth stage's own streams 15839ms
+   ✓ Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for (3)
+     ✓ seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 7632ms
+     ✓ seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 12400ms
+     ✓ seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 7674ms
+ ✓ |layout| test/growth/s5cd/growth.test.ts (22 tests) 7868ms
+   ✓ S5c on a walled hand case (9)
+     ✓ every junction it made has its arms ≥ 30° apart (the 30° rule) 465ms
+     ✓ both sides of the arterial grow streets: the seeds alternate sides along it (C-0254 (3)), walled and ribbon 614ms
+     ✓ at growthArea’s own spacing — seeds half a seed spacing apart, the sides alternating — every seed’s street grows, on both sides (C-0260 (1)) 2104ms
+     ✓ walled, at growthArea’s spacing and at 0.9 of it, no street leaving the arterial dead-ends after one or two steps: every later step reads the far side of the way its street left (C-0263 (1)) 1095ms
+     ✓ on a bent arterial at growthArea’s spacing — 8° (walled) and 6° (ribbon) per seed spacing, short segments — every seed’s street grows, on its own side (C-0262 (1)) 2573ms
+ ✓ |layout| test/growth/s5cd/heading.test.ts (9 tests) 197ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (40 tests) 248ms
+ ✓ |layout| test/growth/s5cd/locator.test.ts (8 tests) 38861ms
+   ✓ faceLocator equals pointLocate on the CITY fixture (2)
+     ✓ for every cell and its three neighbour points 33238ms
+     ✓ every vertex of level 1 or coarser lies on an edge of level 1 or coarser 5169ms
+ ✓ |layout| test/growth/s5cd/prune.test.ts (6 tests) 52497ms
+   ✓ the prune and trim on the CITY town (frame 900 ha) (5)
+     ✓ seed 1: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 18011ms
+     ✓ seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 12619ms
+     ✓ seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 10451ms
+     ✓ an arterial handed to the trim as a provisional street is never trimmed 11406ms
+ ✓ |layout| test/growth/s5cd/rim.test.ts (2 tests) 11119ms
+
+ Test Files  12 passed (12)
+      Tests  135 passed (135)
+   Start at  08:38:55
+   Duration  686.22s (tests 98%, import 1%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-s9/chain/related/12.json

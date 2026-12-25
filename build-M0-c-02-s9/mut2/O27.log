@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 287ms
+   ❯ P10: why there is no course, and what is left as it was (15)
+     × the second laying is not kept where its list of reasons is the longer 285ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  09:39:50
+   Duration  3.88s (transform 78%, import 13%, tests 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.89s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1392364084 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1392364084 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > the second laying is not kept where its list of reasons is the longer
+AssertionError: expected [ Array(2) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/enceinte/course.test.ts:620:20
+    618|     const c = laid(input(ring, [], { streets }));
+    619|     expect(c.counts.layings).toHaveLength(2);
+    620|     expect(c.held).toHaveLength(1);
+       |                    ^
+    621|   });
+    622|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

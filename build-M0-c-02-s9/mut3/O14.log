@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (55 tests | 1 failed | 54 skipped) 612ms
+   ❯ the stored CITY edges (22)
+     × P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore 610ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  12:46:19
+   Duration  4.42s (transform 72%, tests 14%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.08s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 522188843 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=522188843 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+AssertionError: expected [ [ +0, [] ] ] to deeply equal [ [ +0, [] ], [ 1, [] ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      0,
+      [],
+    ],
+-   [
+-     1,
+-     [],
+-   ],
+  ]
+
+ ❯ test/enceinte/course.test.ts:432:63
+    430|     const ref = laid(c);
+    431|     // P9: two passes, and a laying more for a side over water; P7: re…
+    432|     expect(ref.counts.layings.map((l) => [l.pass, l.unslid])).toEqual(…
+       |                                                               ^
+    433|     for (const l of ref.counts.layings) expect(l.newtonSteps).toBeLess…
+    434|     expect(ref.counts.layings[0].newtonSteps).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

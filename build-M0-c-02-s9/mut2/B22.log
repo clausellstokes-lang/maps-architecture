@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (53 tests | 2 failed | 51 skipped) 2409ms
+   ❯ the stored CITY edges (22)
+     × P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore 1241ms
+     × P15: a gate whose street meets its side far along the wall stands there, on its street 1165ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 51 skipped (53)
+   Start at  09:26:44
+   Duration  6.46s (transform 52%, tests 39%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.23s · 52% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1482703841 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1482703841 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+AssertionError: expected [ { at: 'gate', index: 6, …(2) } ] to deeply equal [ { at: 'gate', index: 6, …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": "gate",
+      "index": 6,
+      "turnCdeg": 2576,
+-     "why": "outward",
++     "why": "missed",
+    },
+  ]
+
+ ❯ test/enceinte/course.test.ts:436:22
+    434|       ...ref.crossings.map((x, index) => ({ at: 'water', index, turn: …
+    435|     ].filter((h) => h.turn > 10);
+    436|     expect(ref.held).toEqual(read.map(({ at, index, turn }) => ({ at, …
+       |                      ^
+    437|     if (name === 'relief-60-coarse-197-wall1') {
+    438|       expect(read.map((h) => h.index)).toEqual([0]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P15: a gate whose street meets its side far along the wall stands there, on its street
+AssertionError: expected 2665.485912109174 to be less than or equal to 100
+ ❯ test/enceinte/course.test.ts:459:39
+    457|     const moved = ref.gates.map((g, i) => gap(g, c.streets[i].at));
+    458|     const i = moved.indexOf(Math.max(...moved));
+    459|     expect(Math.abs(moved[i] - 9400)).toBeLessThanOrEqual(100);
+       |                                       ^
+    460|     const { line } = c.streets[i];
+    461|     expect(distToRing(ref.gates[i], [...line, ...line.slice(1, -1).rev…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

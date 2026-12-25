@@ -1,0 +1,2 @@
+relief-60-coarse-242-wall1.json n 79/79 vs proto max 0.00 cm held [] cr 6 | proto [] counts {"layings":[{"pass":0,"unslid":[],"newtonSteps":14},{"pass":1,"unslid":[],"newtonSteps":0}]} longest 188.8,107.4,76.5 5812 ms | 12.0cm 10.9cm 24.5cm 12.8cm 8.5cm 6.7cm 21.2cm 27.1cm
+river-9-wall2.json n 86/86 vs proto max 0.00 cm held [] cr 2 | proto [] counts {"layings":[{"pass":0,"unslid":[],"newtonSteps":15},{"pass":1,"unslid":[],"newtonSteps":6}]} longest 77.0,76.5,76.1 1660 ms | 12.0cm 4.2cm 4.2cm 6.7cm 4.5cm 3.6cm 4.4cm 7.0cm

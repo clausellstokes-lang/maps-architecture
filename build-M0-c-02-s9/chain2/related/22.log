@@ -1,0 +1,124 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |testkit| test/ladders/rungs-s8.test.ts (12 tests | 1 failed) 16624ms
+   ❯ each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) (7)
+     ✓ cut/reflex — the L’s top face is split at its reflex vertex first: the pre-cut takes, nothing else 1403ms
+     ✓ cut/turned-frame — the top face’s attempt-0 plan is refused and the frame turned once cuts (its turn 36°) 74ms
+     ✓ cut/mean-normal — the three frames refused, rung (b) cuts the face 305ms
+     ✓ cut/court — a face within (d)’s area bound that no rung cuts becomes a court block (the substitution, C-0036) 20ms
+     ✓ above (d)’s bound — F-CUT concave #106 (seed 1), 2.08 × e_hi²: every rung before (c) and every straight foot refused, (c) cuts it, never a court (§4.6 step 8 (d); M0-b-03 N-3) 281ms
+     ✓ cut/slide — a yard with two pads, above (d)’s bound: (a) and (b) refused, (c)’s foot slid 3 steps past refused feet, W_CUT_SLID 3 in S8’s record and in a generation report 59ms
+     × cut/antenna — the small flat town (seed 6): a face whose ring carries a dead-end way’s antenna is split from its tip 4293ms
+   ✓ S8’s warnings in the generation report (§5.4) (1)
+     ✓ the small flat town (seed 2) through the base chain, S8 on one district: the report’s S8 entry holds every code and count of the district’s record, no other stage any of them 7376ms
+   ✓ F-WORK on S8’s cut counters (C-0085) (1)
+     ✓ work/cut — two districts under cut.recursionDepth floor 2: the recursion stops at depth 2, work_cut with the count, the faces there blocks 603ms
+   ✓ the plain district and the reader (3)
+     ✓ plain/s8 — a 200 m × 150 m rectangle district takes no F-CUT rung beyond (a) at attempt 0, no work_cut 585ms
+     ✓ plain/s8-convex — a regular hexagon district (110 m radius; convex, not a rectangle) takes no F-CUT rung beyond (a) at attempt 0, no work_cut (notes row 8) 1614ms
+     ✓ readS8 counts a rung where it took: refusals, attempt-0 cuts and the deep spine are not counted; W_CUT_SLID summed; work_cut per record 1ms
+ ✓ |testkit| test/ladders/table.test.ts (15 tests) 35ms
+ ✓ |testkit| test/layout/districts/collinear-chain.test.ts (3 tests) 10229ms
+   ✓ S6 on a boundary with collinear vertices (N-56 (2)) (3)
+     ✓ seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter 3540ms
+     ✓ a natural outline with a collinear vertex (seed 103): S6 commits the merged outline’s perimeter — the shift the round makes, by rule 1896ms
+     ✓ self-touching 2191303060 was the collinear defect (its outline carries two collinear vertices): now absorbed; coincident 2708765650 (the ring given twice) absorbed on the buffer rung since round S4 4790ms
+ ✓ |testkit| test/layout/districts/renumber.test.ts (2 tests) 2763ms
+   ✓ S6’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 1564ms
+     ✓ every grower’s turns reproduce under a slot renumbering: the same turn log, seeds, districts and seams 1197ms
+stdout | test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"1-6","junctions":{"p5":75.63588239200763,"median":92.51744859103935,"share4":0.01937046004842615},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":1,"p5":70.86877099597154,"median":92.82461493034462,"share4":0,"grown":59},{"seed":2,"p5":80.86688332720209,"median":91.56587927845521,"share4":0,"grown":60},{"seed":3,"p5":79.07165915782,"median":91.25409865246661,"share4":0.015384615384615385,"grown":55},{"seed":4,"p5":64.28480071729325,"median":92.49081739775913,"share4":0.08108108108108109,"grown":59},{"seed":5,"p5":77.33354576069296,"median":93.0016694216088,"share4":0.013888888888888888,"grown":61},{"seed":6,"p5":77.73382892572208,"median":93.21526901597595,"share4":0,"grown":54}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-1.test.ts (7 tests) 66345ms
+   ✓ the S5 bar on the flat fixture, seeds 1 – 6 (7)
+     ✓ seed 1 13599ms
+     ✓ seed 2 10907ms
+     ✓ seed 3 10777ms
+     ✓ seed 4 11014ms
+     ✓ seed 5 10065ms
+     ✓ seed 6 9889ms
+stdout | test/layout/growth-s5cd/bar-2.test.ts > the S5 bar on the flat fixture, seeds 7 – 12 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"7-12","junctions":{"p5":75.37095081496875,"median":92.04136315855351,"share4":0.03132530120481928},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":7,"p5":74.67511161104238,"median":92.95204531888204,"share4":0.05970149253731343,"grown":51},{"seed":8,"p5":75.24221694205687,"median":92.27344760419153,"share4":0.014285714285714285,"grown":57},{"seed":9,"p5":77.4799057535864,"median":92.42595537602402,"share4":0.043478260869565216,"grown":57},{"seed":10,"p5":67.26874981902567,"median":90.6780005983062,"share4":0.04225352112676056,"grown":55},{"seed":11,"p5":80.68767193637294,"median":91.98410890231811,"share4":0,"grown":55},{"seed":12,"p5":71.53435533923846,"median":92.39382458788359,"share4":0.02857142857142857,"grown":53}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-2.test.ts (7 tests) 60785ms
+   ✓ the S5 bar on the flat fixture, seeds 7 – 12 (7)
+     ✓ seed 7 10397ms
+     ✓ seed 8 10176ms
+     ✓ seed 9 9855ms
+     ✓ seed 10 8840ms
+     ✓ seed 11 10143ms
+     ✓ seed 12 11265ms
+stdout | test/layout/growth-s5cd/bar-3.test.ts > the S5 bar on the flat fixture, seeds 13 – 18 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"13-18","junctions":{"p5":75.24173597463958,"median":92.41525474555135,"share4":0.029411764705882353},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":13,"p5":79.08009745994873,"median":91.97722274300153,"share4":0.014705882352941176,"grown":57},{"seed":14,"p5":76.32878274352427,"median":91.38140464268778,"share4":0.024691358024691357,"grown":67},{"seed":15,"p5":69.29113248554256,"median":92.63574663685512,"share4":0.027777777777777776,"grown":57},{"seed":16,"p5":66.61281003670406,"median":91.78858725973689,"share4":0.04225352112676056,"grown":57},{"seed":17,"p5":76.42094191035285,"median":92.7466488408198,"share4":0.025974025974025976,"grown":62},{"seed":18,"p5":77.20539236315022,"median":92.96245776897369,"share4":0.0410958904109589,"grown":53}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-3.test.ts (7 tests) 64666ms
+   ✓ the S5 bar on the flat fixture, seeds 13 – 18 (7)
+     ✓ seed 13 12492ms
+     ✓ seed 14 11079ms
+     ✓ seed 15 10633ms
+     ✓ seed 16 10765ms
+     ✓ seed 17 9649ms
+     ✓ seed 18 9936ms
+stdout | test/layout/growth-s5cd/bar-4.test.ts > the S5 bar on the flat fixture, seeds 19 – 24 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"19-24","junctions":{"p5":65.0570868477075,"median":92.13300747507358,"share4":0.05057471264367816},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":19,"p5":61.457637693693044,"median":92.13576620982823,"share4":0.05333333333333334,"grown":62},{"seed":20,"p5":79.07633074695322,"median":91.176679862752,"share4":0.04411764705882353,"grown":59},{"seed":21,"p5":52.598575258309474,"median":92.06536158557942,"share4":0.07792207792207792,"grown":59},{"seed":22,"p5":74.83167095084765,"median":92.70874873498362,"share4":0.05555555555555555,"grown":53},{"seed":23,"p5":75.77086695470815,"median":92.26472052539452,"share4":0.029411764705882353,"grown":53},{"seed":24,"p5":63.50294211378288,"median":92.21050695377647,"share4":0.04,"grown":60}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-4.test.ts (7 tests) 61346ms
+   ✓ the S5 bar on the flat fixture, seeds 19 – 24 (7)
+     ✓ seed 19 12190ms
+     ✓ seed 20 9967ms
+     ✓ seed 21 10369ms
+     ✓ seed 22 9921ms
+     ✓ seed 23 9458ms
+     ✓ seed 24 9338ms
+ ✓ |testkit| test/layout/growth-s5cd/bar-row.test.ts (2 tests) 7ms
+ ✓ |testkit| test/layout/growth-s5cd/derivation-unit.test.ts (2 tests) 4490ms
+   ✓ S5c’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 2563ms
+     ✓ its record — ways keyed by the growth stage in acceptance order — is the same on every slot assignment 1925ms
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"dense_core","windows":192,"p50":20.334041099244185,"p90":47.406326220593165,"over90":0}
+
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"ribbon","windows":644,"p50":17.334206294378852,"p90":45.89565793086854,"over90":0}
+
+ ✓ |testkit| test/layout/growth-s5cd/drift-grown.test.ts (2 tests) 150406ms
+   ✓ §13.5 growth drift on S5c’s grown streets (a pool that can fail) (2)
+     ✓ dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 12432ms
+     ✓ ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 137971ms
+ ✓ |testkit| test/layout/growth-s5cd/drift.test.ts (7 tests) 977ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/ladders/rungs-s8.test.ts > each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) > cut/antenna — the small flat town (seed 6): a face whose ring carries a dead-end way’s antenna is split from its tip
+AssertionError: expected { 'S8 F-CUT a@attempt>=1': 3, …(2) } to deeply equal { 'S8 F-CUT a@attempt>=1': 1, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "S8 F-CUT a@attempt>=1": 1,
+-   "S8 F-CUT antenna": 1,
++   "S8 F-CUT a@attempt>=1": 3,
++   "S8 F-CUT d": 2,
++   "S8 F-CUT pre": 1,
+  }
+
+ ❯ test/ladders/rungs-s8.test.ts:163:42
+    161|
+    162|   it('cut/antenna — the small flat town (seed 6): a face whose ring ca…
+    163|     expect(fixture('cut/antenna').run()).toEqual({ 'S8 F-CUT a@attempt…
+       |                                          ^
+    164|     const run = ladderChain({ blueprint: ladderSmallFlat(), seed: 6, u…
+    165|     const rep = (run.model.data.get('infill') as S8Output['infill']).r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 72 passed (73)
+   Start at  12:14:29
+   Duration  452.14s (tests 97%, import 1%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-s9/chain2/related/22.json

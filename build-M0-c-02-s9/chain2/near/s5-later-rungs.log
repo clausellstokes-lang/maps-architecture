@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/s5seeds.test.ts (16 tests | 8 skipped) 1578123ms
+   ✓ F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) (15)
+     ✓ the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 1: S1 – S5 commit, no bug 231833ms
+     ✓ the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 31: S1 – S5 commit, no bug 126248ms
+     ✓ the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 20: S1 – S5 commit, no bug 86472ms
+     ✓ the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 44: S1 – S5 commit, no bug 423587ms
+     ✓ the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 67: S1 – S5 commit, no bug 155483ms
+     ✓ RIVER from the north 900 ha (KI-10, R-30; Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 1: S1 – S5 commit, no bug 24227ms
+     ✓ RIVER from the north 900 ha (KI-10, R-30; Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 6: S1 – S5 commit, no bug 24244ms
+   ✓ F-WALL's later rungs (M1): the stage-2 boundary as given meets the core — refused, typed, verbatim (RL2; J263 Q6; C-0474) (1)
+     ✓ the relief-60 site spike, default, seed 42 (C-0474 (i); the S7 census): S5 refused E_SELF_INTERSECT, the message naming notBuilt('M1') 506020ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed | 8 skipped (16)
+   Start at  10:48:07
+   Duration  1581.83s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-s9/chain2/near/s5-later-rungs.json

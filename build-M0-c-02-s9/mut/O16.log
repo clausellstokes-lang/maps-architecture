@@ -1,0 +1,377 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (31 tests | 9 failed | 10 skipped) 20493ms
+   ❯ the shape on hand rings (12)
+     × P1: on level ground the points keep their places on the edge, and no side is over 77 m 577ms
+     × P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 515ms
+     × P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 1788ms
+   ❯ the stored CITY edges (7)
+     × P6, P9, P12: flat-1-wall1: steady under a centimetre, in few steps, every outward turn told 1925ms
+     × P6, P9, P12: relief-3000-7-wall1: steady under a centimetre, in few steps, every outward turn told 958ms
+     × P6, P9, P12: relief-60-5-wall2: steady under a centimetre, in few steps, every outward turn told 3666ms
+     × P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told 4740ms
+     × P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told 1913ms
+   ❯ P10: why there is no course, and what is left as it was (10)
+     × over the core: a core that reaches across the edge 440ms
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 12 passed | 10 skipped (31)
+   Start at  06:16:33
+   Duration  24.32s (tests 85%, transform 13%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 88766762 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=88766762 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > P1: on level ground the points keep their places on the edge, and no side is over 77 m
+AssertionError: point 0: expected 3765 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:179:77
+    177|     // The ring's own length is a hair under the circle's: the places …
+    178|     for (const [i, p] of free.line.entries()) {
+    179|       expect(gap(p, onRay(RING, (i * step) / 60000)), `point ${String(…
+       |                                                                             ^
+    180|     }
+    181|     expect(longestSide(free)).toBeLessThanOrEqual(7700);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > P1b: a steady slope moves the wall uphill, by at most 17 m at 30 %
+AssertionError: expected 3679.2010226313305 to be less than or equal to 1700
+ ❯ test/enceinte/course.test.ts:192:56
+    190|     const c = laid(input(RING, FOUR, { height: (p) => (p.x / 100) * 0.…
+    191|     const shape = shapeOf(c);
+    192|     for (const p of shape) expect(distToRing(p, RING)).toBeLessThanOrE…
+       |                                                        ^
+    193|     // A point beside a gate goes inward at most 15 m: the western gat…
+    194|     const beside = c.gates.flatMap((g) => [-1, 1].map((d) => c.line[(i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn
+AssertionError: expected 5.235000000000001 to be less than or equal to 0.5
+ ❯ test/enceinte/course.test.ts:218:43
+    216|       return (near[0].x + near[1].x - 2 * S) / 200;
+    217|     };
+    218|     expect(Math.abs(drawn(25000) - 14.6)).toBeLessThanOrEqual(0.5);
+       |                                           ^
+    219|     expect(Math.abs(drawn(3000) - 13.1)).toBeLessThanOrEqual(0.5);
+    220|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: flat-1-wall1: steady under a centimetre, in few steps, every outward turn told
+AssertionError: draw 1: expected 55.48860969939856 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:328:128
+    326|     // P6: no side but a crossing over 77 m; no place of the wall move…
+    327|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    328|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    329|     // P9: two passes, each laid again without the slides on relief-60…
+    330|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: relief-3000-7-wall1: steady under a centimetre, in few steps, every outward turn told
+AssertionError: draw 1: expected 20.585628845110964 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:328:128
+    326|     // P6: no side but a crossing over 77 m; no place of the wall move…
+    327|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    328|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    329|     // P9: two passes, each laid again without the slides on relief-60…
+    330|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: relief-60-5-wall2: steady under a centimetre, in few steps, every outward turn told
+AssertionError: draw 1: expected 50.882931274437 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:328:128
+    326|     // P6: no side but a crossing over 77 m; no place of the wall move…
+    327|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    328|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    329|     // P9: two passes, each laid again without the slides on relief-60…
+    330|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told
+AssertionError: draw 1: expected 115.82201395139553 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:328:128
+    326|     // P6: no side but a crossing over 77 m; no place of the wall move…
+    327|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    328|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    329|     // P9: two passes, each laid again without the slides on relief-60…
+    330|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told
+AssertionError: draw 1: expected 28.422616563420124 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:328:128
+    326|     // P6: no side but a crossing over 77 m; no place of the wall move…
+    327|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    328|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    329|     // P9: two passes, each laid again without the slides on relief-60…
+    330|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > over the core: a core that reaches across the edge
+AssertionError: expected { line: [ …(54) ], gates: [], …(3) } to deeply equal { why: 'over the core' }
+
+- Expected
++ Received
+
+  {
+-   "why": "over the core",
++   "counts": {
++     "layings": [
++       {
++         "newtonSteps": 9,
++         "pass": 0,
++         "slid": true,
++       },
++       {
++         "newtonSteps": 9,
++         "pass": 1,
++         "slid": true,
++       },
++     ],
++   },
++   "crossings": [],
++   "gates": [],
++   "held": [],
++   "line": [
++     {
++       "x": 63558,
++       "y": 0,
++     },
++     {
++       "x": 63130,
++       "y": 7375,
++     },
++     {
++       "x": 61849,
++       "y": 14663,
++     },
++     {
++       "x": 59738,
++       "y": 21743,
++     },
++     {
++       "x": 56820,
++       "y": 28531,
++     },
++     {
++       "x": 53129,
++       "y": 34948,
++     },
++     {
++       "x": 48725,
++       "y": 40885,
++     },
++     {
++       "x": 43660,
++       "y": 46271,
++     },
++     {
++       "x": 37994,
++       "y": 51042,
++     },
++     {
++       "x": 31822,
++       "y": 55116,
++     },
++     {
++       "x": 25216,
++       "y": 58446,
++     },
++     {
++       "x": 18255,
++       "y": 60991,
++     },
++     {
++       "x": 11057,
++       "y": 62706,
++     },
++     {
++       "x": 3707,
++       "y": 63572,
++     },
++     {
++       "x": -3707,
++       "y": 63579,
++     },
++     {
++       "x": -11060,
++       "y": 62724,
++     },
++     {
++       "x": -18264,
++       "y": 61021,
++     },
++     {
++       "x": -25234,
++       "y": 58487,
++     },
++     {
++       "x": -31850,
++       "y": 55166,
++     },
++     {
++       "x": -38037,
++       "y": 51099,
++     },
++     {
++       "x": -43719,
++       "y": 46333,
++     },
++     {
++       "x": -48800,
++       "y": 40948,
++     },
++     {
++       "x": -53221,
++       "y": 35009,
++     },
++     {
++       "x": -56930,
++       "y": 28586,
++     },
++     {
++       "x": -59862,
++       "y": 21788,
++     },
++     {
++       "x": -61986,
++       "y": 14695,
++     },
++     {
++       "x": -63275,
++       "y": 7392,
++     },
++     {
++       "x": -63706,
++       "y": 0,
++     },
++     {
++       "x": -63277,
++       "y": -7392,
++     },
++     {
++       "x": -61990,
++       "y": -14696,
++     },
++     {
++       "x": -59868,
++       "y": -21790,
++     },
++     {
++       "x": -56937,
++       "y": -28590,
++     },
++     {
++       "x": -53229,
++       "y": -35015,
++     },
++     {
++       "x": -48808,
++       "y": -40955,
++     },
++     {
++       "x": -43727,
++       "y": -46342,
++     },
++     {
++       "x": -38044,
++       "y": -51110,
++     },
++     {
++       "x": -31857,
++       "y": -55178,
++     },
++     {
++       "x": -25239,
++       "y": -58500,
++     },
++     {
++       "x": -18268,
++       "y": -61035,
++     },
++     {
++       "x": -11062,
++       "y": -62738,
++     },
++     {
++       "x": -3708,
++       "y": -63592,
++     },
++     {
++       "x": 3708,
++       "y": -63585,
++     },
++     {
++       "x": 11059,
++       "y": -62718,
++     },
++     {
++       "x": 18258,
++       "y": -61001,
++     },
++     {
++       "x": 25220,
++       "y": -58455,
++     },
++     {
++       "x": 31826,
++       "y": -55124,
++     },
++     {
++       "x": 37998,
++       "y": -51048,
++     },
++     {
++       "x": 43664,
++       "y": -46275,
++     },
++     {
++       "x": 48728,
++       "y": -40888,
++     },
++     {
++       "x": 53132,
++       "y": -34950,
++     },
++     {
++       "x": 56823,
++       "y": -28533,
++     },
++     {
++       "x": 59740,
++       "y": -21744,
++     },
++     {
++       "x": 61851,
++       "y": -14663,
++     },
++     {
++       "x": 63131,
++       "y": -7375,
++     },
++   ],
+  }
+
+ ❯ test/enceinte/course.test.ts:394:120
+    392|
+    393|   it('over the core: a core that reaches across the edge', () => {
+    394|     expect(layCourse(input(RING, [], { core: [[P(58000, -2000), P(6200…
+       |                                                                                                                        ^
+    395|   });
+    396|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+

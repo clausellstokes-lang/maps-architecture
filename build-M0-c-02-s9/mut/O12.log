@@ -1,0 +1,73 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (31 tests | 5 failed | 26 skipped) 23595ms
+   ❯ the stored CITY edges (7)
+     × P6, P9, P12: flat-1-wall1: steady under a centimetre, in few steps, every outward turn told 4703ms
+     × P6, P9, P12: relief-3000-7-wall1: steady under a centimetre, in few steps, every outward turn told 3228ms
+     × P6, P9, P12: relief-60-5-wall2: steady under a centimetre, in few steps, every outward turn told 9248ms
+     × P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told 4362ms
+     × P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told 2051ms
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 26 skipped (31)
+   Start at  06:15:48
+   Duration  27.57s (tests 86%, transform 12%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 244371077 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=244371077 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: flat-1-wall1: steady under a centimetre, in few steps, every outward turn told
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: relief-3000-7-wall1: steady under a centimetre, in few steps, every outward turn told
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: relief-60-5-wall2: steady under a centimetre, in few steps, every outward turn told
+AssertionError: expected [ [ +0, true ] ] to deeply equal [ [ +0, true ], [ 1, true ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      0,
+      true,
+    ],
+-   [
+-     1,
+-     true,
+-   ],
+  ]
+
+ ❯ test/enceinte/course.test.ts:331:61
+    329|     // P9: two passes, each laid again without the slides on relief-60…
+    330|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+    331|     expect(ref.counts.layings.map((l) => [l.pass, l.slid])).toEqual(sl…
+       |                                                             ^
+    332|     for (const l of ref.counts.layings) {
+    333|       expect(l.newtonSteps).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told
+AssertionError: draw 2: expected 1007.4182311426148 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:328:128
+    326|     // P6: no side but a crossing over 77 m; no place of the wall move…
+    327|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    328|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    329|     // P9: two passes, each laid again without the slides on relief-60…
+    330|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told
+AssertionError: draw 1: expected 15.60758243962142 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:328:128
+    326|     // P6: no side but a crossing over 77 m; no place of the wall move…
+    327|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    328|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    329|     // P9: two passes, each laid again without the slides on relief-60…
+    330|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+

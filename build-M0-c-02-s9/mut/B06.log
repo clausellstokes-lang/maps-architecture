@@ -1,0 +1,80 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s9/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (31 tests | 5 failed | 26 skipped) 18751ms
+   ❯ the stored CITY edges (7)
+     × P6, P9, P12: flat-1-wall1: steady under a centimetre, in few steps, every outward turn told 2717ms
+     × P6, P9, P12: relief-3000-7-wall1: steady under a centimetre, in few steps, every outward turn told 5025ms
+     × P6, P9, P12: relief-60-5-wall2: steady under a centimetre, in few steps, every outward turn told 3793ms
+     × P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told 4734ms
+     × P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told 2481ms
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 26 skipped (31)
+   Start at  06:11:38
+   Duration  22.36s (tests 85%, transform 13%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1859038218 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1859038218 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: flat-1-wall1: steady under a centimetre, in few steps, every outward turn told
+AssertionError: draw 1: expected 44.33693982949211 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:325:128
+    323|     // P6: no side but a crossing over 77 m; no place of the wall move…
+    324|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    325|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    326|     // P9: two passes, each laid again without the slides on relief-60…
+    327|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: relief-3000-7-wall1: steady under a centimetre, in few steps, every outward turn told
+AssertionError: draw 8: expected 1064.1214443900647 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:325:128
+    323|     // P6: no side but a crossing over 77 m; no place of the wall move…
+    324|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    325|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    326|     // P9: two passes, each laid again without the slides on relief-60…
+    327|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: relief-60-5-wall2: steady under a centimetre, in few steps, every outward turn told
+AssertionError: draw 1: expected 34.740961619101945 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:325:128
+    323|     // P6: no side but a crossing over 77 m; no place of the wall move…
+    324|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    325|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    326|     // P9: two passes, each laid again without the slides on relief-60…
+    327|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: relief-60-42-wall2: steady under a centimetre, in few steps, every outward turn told
+AssertionError: draw 1: expected 25.866306200624397 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:325:128
+    323|     // P6: no side but a crossing over 77 m; no place of the wall move…
+    324|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    325|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    326|     // P9: two passes, each laid again without the slides on relief-60…
+    327|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6, P9, P12: river-9-wall2: steady under a centimetre, in few steps, every outward turn told
+AssertionError: draw 1: expected 65.57186999810902 to be less than or equal to 10
+ ❯ test/enceinte/course.test.ts:325:128
+    323|     // P6: no side but a crossing over 77 m; no place of the wall move…
+    324|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    325|     for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c…
+       |                                                                                                                                ^
+    326|     // P9: two passes, each laid again without the slides on relief-60…
+    327|     const slides = name === 'relief-60-42-wall2' ? [[0, true], [0, fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
