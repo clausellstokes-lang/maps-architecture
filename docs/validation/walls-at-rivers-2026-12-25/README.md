@@ -92,11 +92,11 @@ The rule was built as a trial (probe/trial-form.diff, on wip/wall-joined-2) and 
 | ways of S4 not served | 79 | 35 |
 | metres of later main road at a wall's foot | 9 491 | 6 540 |
 
-- **Two walls (31 towns).** 20 share one line over 250 to 2 554 m; each meets the older wall at 57 to 121 degrees. Three towns drew the town between and had room for it: 151 to 194 m between the walls. Two lines closer than 150 m are left in one town of city size (relief-60 `coarse` 38: roads and water close every side) and in the two of 6 ha, where all of the outer line is near.
+- **Two walls (31 towns).** 20 share one line over 250 to 2 554 m; each meets the older wall at 57 to 121 degrees. Three towns drew the town between and had room for it: 151 to 194 m between the walls. Two lines closer than 150 m are left in one town of city size (relief-60 38: roads and water close every side) and in the two of 6 ha, where all of the outer line is near.
 - **The land between two walls** has, in every town of city size, a part at least 150 m wide of 17 ha or more, a gate in and a gate out.
 - **Gates.** By the river a wall asks for fewer (the quarter less of the design's shore rule). A later wall that shares its line lays one less of its own, for the older wall's gate on that stretch serves both. No wall is short of the number it asked for.
 - **How often the town between comes.** Of 600 towns in M0's own place 82 are bounded by a river, 54 of them have two walls and 17 get it: 31 %. With the centre near the bank it is 3 of 22.
-- **Quarters and houses (S6, S8)** were run on four towns of the new form (river 9 and 91, relief-60 12, relief-60 `coarse` 20): no refusal and no fault reported; 19 to 22 quarters.
+- **Quarters and houses (S6, S8)** were run on four towns of the new form (river 9 and 91, relief-60 12, river 20): no refusal and no fault reported; 19 to 22 quarters.
 - **A cure that came out of it.** A land gate at the corner where the wall turns from the river left four towns with two close lines and got one refused. So no land gate stands within 100 m of the river front.
 
 The source for a town between an older and a later river wall is Cologne: the Roman wall stood back from the Rhine, with a market before it, until the wall was carried down to the bank before 950 (Militzer, p. 88, [link][koeln]). It shows that the form existed, not that it was usual. The third of the towns that draw it, the 150 m and the 100 m are our choices.
