@@ -5,7 +5,7 @@
   "lanes": ["build/M0-c-02", "build/M0-c-02-fix1", "build/M0-c-02-fix-s1", "build/M0-c-02-fix-s2", "build/M0-c-02-fix-s3", "build/M0-c-02-fix-s4", "build/M0-c-02-consolidate-1", "build/M0-c-02-fix-s5", "build/M0-c-02-fix-s6", "build/M0-c-02-fix-s7", "build/M0-c-02-fix-s9", "session/wall-group-3", "build/M0-c-02-fix-s10", "session/wall-group-5"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T11:46:45.272Z",
+  "date": "2026-12-25T13:03:33.468Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/enceinte/", "plat/packages/layout/test/enceinte/", "plat/packages/testkit/test/edge/repins.test.ts (seam from M0-x-06: J601 — the Q37 census pin re-pinned by c-02 S5)"],
   "counts": { "created": 54, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -23,7 +23,7 @@
     { "path": "plat/packages/layout/src/enceinte/water.ts", "status": "created", "sha256": "41bbc0a52ffd8bc22c4b063c5186c116bdf46b1af66955f37cd07b200d25991d", "size": 37018 },
     { "path": "plat/packages/layout/src/enceinte/wet.ts", "status": "created", "sha256": "a509c1620e9d9bb03be2063729f127f2f7ffa3c7f295cb99e6fa82f89644baff", "size": 11059 },
     { "path": "plat/packages/layout/test/enceinte/bandslack.test.ts", "status": "created", "sha256": "3caed6d6cb807356fa38f293ded1e456b2452498e94d28212e7447f935f58ebb", "size": 9851 },
-    { "path": "plat/packages/layout/test/enceinte/bend.test.ts", "status": "created", "sha256": "788cf14c2dd8b3d17fedbaed15df3e774736299ea364f5d1c6e64e6630e7e98c", "size": 26516 },
+    { "path": "plat/packages/layout/test/enceinte/bend.test.ts", "status": "created", "sha256": "0512ad6d64bdfe8eaaf87e4603a10636fb6fdc17be053819e8f5d73a1f76652f", "size": 26764 },
     { "path": "plat/packages/layout/test/enceinte/chord.test.ts", "status": "created", "sha256": "0f731539b292c54c31cbd5bde73301f885761dff064402bf075a3170b8d9718f", "size": 19520 },
     { "path": "plat/packages/layout/test/enceinte/commit.test.ts", "status": "created", "sha256": "335ba77fda7d56b2786f97721f1ad3480f7db54128806486166dc32c6cf8ebc5", "size": 10928 },
     { "path": "plat/packages/layout/test/enceinte/corridor.test.ts", "status": "created", "sha256": "f77e789d288bd3a35a984f008dbe3ff9b60b735f841b8d44a77dc54937ad4364", "size": 25312 },
@@ -69,8 +69,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0224", "L-0243", "L-0352", "L-0388", "L-0415", "L-0444", "L-0478", "L-0700", "L-0763", "L-0940", "L-1170", "L-1171", "L-1180", "L-1172"],
-      "lines": ["280a019e57f34af9", "9c0e54beadd96c67", "cba5119a2b700d41", "b313b563ab2a849c", "068621240819c84a", "ccc0bdbef1259cd5", "c4515b40afaf5c0b", "b5a5e6b8c5879048", "c151644e9fcc7f3e", "2df1e77d5db59421", "bfb5452541495e1e", "0c5b900be91692f9", "388e8b7cc17bea94", "52040bfbcb7a4eb9"],
+      "ids": ["L-0224", "L-0243", "L-0352", "L-0388", "L-0415", "L-0444", "L-0478", "L-0700", "L-0763", "L-0940", "L-1170", "L-1171", "L-1172", "L-1180"],
+      "lines": ["280a019e57f34af9", "9c0e54beadd96c67", "cba5119a2b700d41", "b313b563ab2a849c", "068621240819c84a", "ccc0bdbef1259cd5", "c4515b40afaf5c0b", "b5a5e6b8c5879048", "c151644e9fcc7f3e", "2df1e77d5db59421", "bfb5452541495e1e", "0c5b900be91692f9", "52040bfbcb7a4eb9", "388e8b7cc17bea94"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
