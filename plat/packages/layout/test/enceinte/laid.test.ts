@@ -63,7 +63,7 @@ function laid(line: readonly LatticePoint[], more: { edge?: readonly LatticePoin
   const water = more.ring === undefined ? NO_WATER : handBuildWater(k, more.ring);
   const r = traceBase(EDGE, [site0(more.gate ?? GATE)], [], site.terrain, water, OPEN, siteContext(site), k, {
     ...(more.core === undefined ? {} : { core: [more.core] }),
-    laid: { line, edge: more.edge ?? EDGE, crossings: more.crossings ?? [] },
+    laid: { line, edge: more.edge ?? EDGE, crossings: more.crossings ?? [], shores: [] },
     ...more.opts,
   });
   return { r, plat };

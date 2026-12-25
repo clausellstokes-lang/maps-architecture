@@ -1,0 +1,35 @@
+// census.mts <out.tsv> <files...>: each captured town laid by today's function and by the line's form in one process; one row a town.
+// The instrumented copy in today's form (course-form.ts) counts the stretches cut beside a gate and must give today's bytes.
+import { appendFileSync } from 'node:fs';
+import { ccw, CO, corners, dist, f1, gatesOf, load, nearestOn, turnAt } from './lib.mts';
+const F = (await import(`/home/user/wt-eh1/plat/packages/layout/src/enceinte/course-form.ts`)) as any;
+const N = (await import(`/home/user/wt-eh1/plat/packages/layout/src/enceinte/${process.env.MOD ?? 'course-clean'}.ts`)) as any;
+const [out, ...files] = process.argv.slice(2);
+CO.layCourse(load(files[0])); N.layCourse(load(files[0]));
+const heldText = (c: any): string => c.held.map((h: any) => `${h.at}${h.index}:${h.why}${h.turnCdeg === undefined ? '' : `:${f1(h.turnCdeg / 100)}`}`).join(',') || '-';
+const placed = (c: any, i: number): boolean => !c.held.some((h: any) => h.at === 'gate' && h.index === i);
+function read(c: any, edge: any): any {
+  if (c.why) return { laid: c.why, corner: [], outward: [], near: [], away: [], worst: 0 };
+  const g = gatesOf(c, edge); const all = corners(c, edge);
+  const sharp = all.filter((k: any) => Math.abs(k.t) > 60 && Math.abs(k.e70) < 60);
+  return {
+    laid: 'laid', corner: g.filter((x) => Math.abs(x.t5) > 1 && placed(c, x.i)).map((x) => `${x.i}:${f1(x.t5)}`),
+    outward: g.filter((x) => x.t70 > 10).map((x) => `${x.i}:${f1(x.t70)}`),
+    near: sharp.filter((k: any) => k.gate <= 10000).map((k: any) => `${f1(k.t)}/${f1(k.e70)}`),
+    away: sharp.filter((k: any) => k.gate > 10000 && k.bank > 10000),
+  };
+}
+for (const f of files) {
+  const d = load(f); const name = f.split('/').pop()!.replace('.json', '');
+  if (d === null) { appendFileSync(out, `${name}\trefused before the course\n`); continue; }
+  const edge = ccw(d.edge);
+  (globalThis as any).__FORM = 'today'; const st = { cut: 0, missed: 0 }; const added: any[] = []; (globalThis as any).__STAT = st; (globalThis as any).__ADDED = added;
+  const t = F.layCourse(d); (globalThis as any).__STAT = undefined; (globalThis as any).__ADDED = undefined;
+  const a0 = performance.now(); const x = CO.layCourse(d); const a1 = performance.now(); const y = N.layCourse(d); const a2 = performance.now();
+  const same = JSON.stringify(x) === JSON.stringify(y); const p = read(x, edge); const q = read(y, edge);
+  const moved = same || x.why || y.why ? [] : x.gates.flatMap((g: any, i: number) => (dist(g, y.gates[i]) > 0 ? [`${i}:${f1(dist(g, y.gates[i]) / 100)}m`] : []));
+  const isAdded = (k: any): boolean => { const l = x.line; const z = l.findIndex((v: any) => v.x === k.at.x && v.y === k.at.y); return [-1, 0, 1].some((o) => added.some((v) => { const w = l[(z + o + l.length) % l.length]; return v.x === w.x && v.y === w.y; })); };
+  const away = p.away.map((k: any) => `${k.at.x},${k.at.y}:${f1(k.t)}/${f1(k.e70)}${isAdded(k) ? ':halved' : ''}`);
+  const j = (l: string[]): string => l.join(' ') || '-';
+  appendFileSync(out, [name, JSON.stringify(t) === JSON.stringify(x) ? 'ok' : 'CONTROL', st.cut, added.length, same ? 'same' : 'moved', p.laid, q.laid, x.why ? 0 : x.gates.length, j(p.corner), j(q.corner), j(p.outward), j(q.outward), j(p.near), j(q.near), j(moved), x.why ? '-' : heldText(x), y.why ? '-' : heldText(y), j(away), f1(a1 - a0), f1(a2 - a1), x.why ? 0 : x.line.length, y.why ? 0 : y.line.length].join('\t') + '\n');
+}

@@ -193,6 +193,14 @@ export function sideDeparture(a: XY, b: XY, ring: readonly XY[], floor = 0): num
 }
 
 /**
+ * An open line as a closed ring that runs there and back over it: `sideDeparture` and `sideHolds` read closed rings, and
+ * the chord between the line's two ends is no part of it.
+ */
+export function thereAndBack<T extends XY>(line: readonly T[]): T[] {
+  return [...line, ...line.slice(1, -1).reverse()];
+}
+
+/**
  * An upper bound on the largest distance from the closed ring `ring` of the points of segment ab: the distance at
  * samples no more than `stepCm` apart (both ends among them), plus half their spacing — a distance from a set changes
  * by at most the distance moved, so no point of the segment lies farther than that (C-0232 (2)).

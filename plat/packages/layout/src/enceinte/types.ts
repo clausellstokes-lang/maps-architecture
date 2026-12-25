@@ -66,6 +66,8 @@ export interface LaidLine {
   readonly edge: readonly XY[];
   /** The water crossings the course returned (not the streets'). */
   readonly crossings: readonly WaterCrossing[];
+  /** The stretches of bank that stand for the edge in the band (`Course.shores`; C-0700); empty where the edge follows none. */
+  readonly shores: readonly (readonly LatticePoint[])[];
 }
 
 /** F-WALL's trace rung as it ran (§5.2; C-0085, C-0650): reported with what triggered it and whether it held. */
@@ -124,7 +126,10 @@ export interface TraceReport {
   readonly simplify: { readonly before: number; readonly after: number; readonly skipped: boolean; readonly refused?: string };
   /** F-WALL's trace rung (C-0085) where it ran; at most one entry. */
   readonly rungs: readonly WallRung[];
-  /** The largest distance of the committed trace from the boundary as given (cm), within `DEPARTURE_TOL_CM` below the exact value (N-7): ≤ the band (C-0232). */
+  /**
+   * The largest distance of the committed trace from the boundary as given (cm), within `DEPARTURE_TOL_CM` below the exact
+   * value (N-7): ≤ the band (C-0232), but where a side keeps it to a bank that stands for the boundary (C-0700).
+   */
   readonly departureCm: number;
   /** The water gates written (not counted in N, C-0087). */
   readonly waterGates: number;

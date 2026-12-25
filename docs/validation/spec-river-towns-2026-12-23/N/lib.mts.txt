@@ -1,0 +1,67 @@
+// Shared by the probes: a captured input back as a CourseInput, and the measures of a laid wall.
+import { readFileSync } from 'node:fs';
+const R = process.env.PLAT_DIR ?? '/home/user/wt-eh1/plat';
+export const CO = (await import(`${R}/packages/layout/src/enceinte/course.ts`)) as any;
+export type P = { x: number; y: number };
+export const RAD = 180 / Math.PI;
+export const dist = (a: P, b: P): number => Math.hypot(a.x - b.x, a.y - b.y);
+export function load(file: string): any {
+  const d = JSON.parse(readFileSync(file, 'utf8'));
+  if (d.refused !== undefined) return null;
+  const n = d.numbers ?? { pointSpacingCm: 7000, crossingSlideCm: 4000, turnWeight: 1, departureWeight: 1, heightCapM: 1 };
+  return { ways: [], ...d, ...n, height: d.terrain ? CO.heightAt(d.terrain) : () => 0, near: (b: any) => (d.nearPts ?? d.waters.flatMap((w: any) => [w.ring, ...(w.holes ?? [])].flat())).filter((q: P) => q.x >= b.minX && q.x <= b.maxX && q.y >= b.minY && q.y <= b.maxY) };
+}
+export function nearestOn(p: P, r: readonly P[]): { i: number; t: number; d: number } {
+  let best = Infinity; let bi = 0; let bt = 0;
+  for (let i = 0; i < r.length; i += 1) {
+    const a = r[i]; const b = r[(i + 1) % r.length];
+    const dx = b.x - a.x; const dy = b.y - a.y; const l2 = dx * dx + dy * dy;
+    const t = l2 === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2));
+    const d = Math.hypot(a.x + t * dx - p.x, a.y + t * dy - p.y);
+    if (d < best) { best = d; bi = i; bt = t; }
+  }
+  return { i: bi, t: bt, d: best };
+}
+export const area2 = (r: readonly P[]): number => r.reduce((s, a, i) => s + a.x * r[(i + 1) % r.length].y - r[(i + 1) % r.length].x * a.y, 0);
+export const ccw = (r: readonly P[]): P[] => (area2(r) < 0 ? [...r].reverse() : [...r]);
+export function turn(a: P, b: P, c: P, d: P): number {
+  const ux = b.x - a.x; const uy = b.y - a.y; const vx = d.x - c.x; const vy = d.y - c.y;
+  return Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy) * RAD;
+}
+export function along(r: readonly P[], i: number, t: number, step: 1 | -1, far: number): P {
+  const n = r.length;
+  let from: P = { x: r[i].x + t * (r[(i + 1) % n].x - r[i].x), y: r[i].y + t * (r[(i + 1) % n].y - r[i].y) };
+  let k = step === 1 ? (i + 1) % n : i;
+  let left = far;
+  for (let guard = 0; guard < 4 * n; guard += 1) {
+    const to = r[k]; const l = dist(from, to);
+    if (l >= left && l > 0) return { x: from.x + ((to.x - from.x) * left) / l, y: from.y + ((to.y - from.y) * left) / l };
+    left -= l; from = to; k = (k + step + n) % n;
+  }
+  return from;
+}
+export function turnAt(r: readonly P[], i: number, t: number, arm: number): number {
+  const n = r.length;
+  const at: P = { x: r[i].x + t * (r[(i + 1) % n].x - r[i].x), y: r[i].y + t * (r[(i + 1) % n].y - r[i].y) };
+  return turn(along(r, i, t, -1, arm), at, at, along(r, i, t, 1, arm));
+}
+export const f1 = (x: number): string => x.toFixed(1);
+export interface GateRow { i: number; t5: number; t15: number; t70: number; toEdge: number; corner: number; cornerEdge: number; cornerAt: number; held: string }
+/** Every corner of the wall: its own turn, the edge's over 70 m arms, the nearest gate and crossing end. */
+export function corners(c: any, edge: readonly P[]): any[] {
+  const l = c.line; const n = l.length;
+  return l.map((p: P, z: number) => {
+    const t = turn(l[(z + n - 1) % n], p, p, l[(z + 1) % n]);
+    if (Math.abs(t) <= 30) return null;
+    const e = nearestOn(p, edge);
+    return { at: p, t, e70: turnAt(edge, e.i, e.t, 7000), off: e.d, gate: Math.min(Infinity, ...c.gates.map((g: P) => dist(g, p))), bank: Math.min(Infinity, ...c.crossings.flatMap((x: any) => [dist(x.entry, p), dist(x.exit, p)])), isGate: c.gates.some((g: P) => g.x === p.x && g.y === p.y) };
+  }).filter((x: any) => x !== null);
+}
+export function gatesOf(c: any, edge: readonly P[]): GateRow[] {
+  const l = c.line; const all = corners(c, edge);
+  return c.gates.map((g: P, i: number) => {
+    const z = l.findIndex((q: P) => q.x === g.x && q.y === g.y);
+    const near = all.filter((k) => !k.isGate && dist(k.at, g) <= 10000).sort((a, b) => Math.abs(b.t) - Math.abs(a.t))[0];
+    return { i, t5: turnAt(l, z, 0, 500), t15: turnAt(l, z, 0, 1500), t70: turnAt(l, z, 0, 7000), toEdge: nearestOn(g, edge).d / 100, corner: near?.t ?? 0, cornerEdge: near?.e70 ?? 0, cornerAt: near === undefined ? 0 : dist(near.at, g) / 100, held: c.held.filter((h: any) => h.at === 'gate' && h.index === i).map((h: any) => h.why).join() };
+  });
+}
