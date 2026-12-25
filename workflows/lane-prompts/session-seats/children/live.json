@@ -427,7 +427,8 @@
    "created": "2026-12-23T00:45:18Z",
    "round": "subject M: the towns the hunt finds without a map (Q316, Q317, Q318; class 1): a line for M0-c-01 S11 first",
    "lanes": [],
-   "silent_minutes": 90
+   "silent_minutes": 90,
+   "state": "rests: subject M handed back in three parts (d0bfac89d), filed"
   },
   {
    "letter": "FT",
@@ -554,7 +555,8 @@
    "lanes": [
     "build/M0-b-03-fix-s11",
     "check/M0-b-03-close-s11"
-   ]
+   ],
+   "state": "done: M0-b-03 S11 built and checked (FAIL on one missing pin alone = LINE 3 of S12; final 4eb3b8040), lands with S12, archived"
   },
   {
    "letter": "GC",
@@ -613,7 +615,8 @@
    "lanes": [
     "build/M0-a-06-fix-s14",
     "check/M0-a-06-close-s14"
-   ]
+   ],
+   "state": "landed 01c4d40de (the 131st, 2026-12-25), archived"
   },
   {
    "letter": "GH",
@@ -653,7 +656,8 @@
    "lanes": [
     "build/M0-c-03-fix-s6",
     "check/M0-c-03-close-s6"
-   ]
+   ],
+   "state": "landed 14300c137 (the 132nd, 2026-12-25), archived"
   },
   {
    "letter": "GL",
@@ -687,7 +691,8 @@
    "round": "M0-c-02 S10, BUILDONLY (the walls' switch; arm B of the wall chain, base ce5126ca; NEXT 15)",
    "lanes": [
     "build/M0-c-02-fix-s10"
-   ]
+   ],
+   "state": "done: M0-c-02 S10 built, joined on wip/wall-group-b @ fbbefb338 (checked by GS), archived"
   },
   {
    "letter": "GQ",
@@ -708,6 +713,19 @@
    "round": "closing check of M0-c-01 S15 (CHECKONLY; base wip/wall-group @ 10aaf49c; fable; NEXT 16)",
    "lanes": [
     "check/M0-c-01-close-s15"
+   ],
+   "state": "done: M0-c-01 S15 checked (FAIL on one missing test alone, written by this seat; final ca8a5b6ae), archived"
+  },
+  {
+   "letter": "GS",
+   "session": "session_01FE9mEw6NZjDPjcE1ptENcV",
+   "branch": "wip/child-c02s10-check",
+   "created": "2026-12-25T11:59Z",
+   "round": "M0-c-02 S10, the CLOSING CHECK alone (the wall on the laid course, its strips on the exact engine; J878, J889: on `wip/wall-group-b` @ fbbefb338, the build as child GM handed it back joined with the seam session/wall-group-5; checker fable; a further round is s15; ledger ids L-1220, C-0690 on)",
+   "lanes": [
+    "check/M0-c-02-close-s10",
+    "build/M0-c-02-fix-s15",
+    "check/M0-c-02-close-s15"
    ]
   }
  ],
@@ -956,7 +974,7 @@
    "name": "hunt",
    "session": "session_01FE9mEwMPDP9AMqREhJRKRx",
    "what": "rare towns of the whole new form: about 1 500 new seeds through S6, every tenth to blocks (child FR's trial tree)",
-   "state": "runs since 09:05Z 2026-12-25; pushes to wip/child-river-towns-runs"
+   "state": "done: 1 683 towns, filed (docs/validation/spec-river-towns-2026-12-23/HUNT/), archived"
   }
  ]
 }

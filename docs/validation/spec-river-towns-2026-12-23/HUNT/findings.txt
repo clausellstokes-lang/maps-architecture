@@ -1,0 +1,528 @@
+wall-corner	CITY	river	44	S6	wall 1 1 over 60 degrees
+crossing	CITY	river	59	S6	way:3 and way:12 pass one point at (-941, -1621) inside both
+gate-outward	CITY	relief-60	42	S6	wall 1 101 degrees at (892, 235)
+wall-corner	CITY	relief-60	42	S6	wall 1 1 over 60 degrees
+plain-trace	CITY	relief-60	44	S6	wall 1 wet side at 39657,-40247
+gate-outward	CITY	relief-60	44	S6	wall 1 25 degrees at (-486, 1359)
+gate-outward	CITY	relief-60	44	S6	wall 1 85 degrees at (-141, -678)
+gate-outward	CITY	relief-60	44	S6	wall 1 28 degrees at (678, -49)
+gate-outward	CITY	relief-60	44	S6	wall 1 31 degrees at (-744, 0)
+gate-outward	CITY	relief-60	44	S6	wall 1 20 degrees at (567, 724)
+gate-outward	CITY	relief-60	44	S6	wall 1 34 degrees at (-494, -409)
+gate-outward	CITY	relief-60	44	S6	wall 1 11 degrees at (-868, 649)
+gate-outward	CITY	relief-60	44	S6	wall 1 77 degrees at (572, -432)
+wall-corner	CITY	relief-60	44	S6	wall 1 2 over 60 degrees
+crossing	CITY	relief-60	44	S6	way:3 and way:11 pass one point at (-1762, -803) inside both
+gate-outward	CITY	relief-60c	11	S6	wall 1 12 degrees at (-634, 363)
+plain-trace	CITY	relief-60c	17	S6	wall 2 wet side at -81093,18833
+gate-outward	CITY	relief-60c	17	S6	wall 2 51 degrees at (-1414, -1)
+gate-outward	CITY	relief-60c	17	S6	wall 2 33 degrees at (1063, -176)
+gate-outward	CITY	relief-60c	17	S6	wall 2 32 degrees at (-120, 819)
+gate-outward	CITY	relief-60c	17	S6	wall 2 28 degrees at (-826, -459)
+wall-corner	CITY	relief-60c	20	S6	wall 2 1 over 60 degrees
+street-off-gate	CITY	relief-3000	17	S6	wall 1 way:2 at (314, 189)
+gate-outward	CITY	relief-3000	17	S6	wall 1 25 degrees at (257, 288)
+crossing	CITY	relief-3000	17	S6	way:3 and way:5 pass one point at (65, 411) inside both
+crossing	CITY	relief-3000	17	S6	way:3 and way:5 pass one point at (52, 432) inside both
+street-off-gate	CITY	relief-3000	20	S6	wall 2 way:1 at (-609, -526)
+street-off-gate	CITY	relief-3000	23	S6	wall 2 way:30 at (-921, -88)
+gate-outward	CITY	relief-3000	23	S6	wall 2 13 degrees at (445, -795)
+gate-outward	CITY	relief-3000	24	S6	wall 2 13 degrees at (-349, 778)
+street-off-gate	CITY	relief-3000	26	S6	wall 1 way:4 at (815, -154)
+crossing	CITY	relief-3000	26	S6	way:4 and way:8 pass one point at (816, -153) inside both
+crossing	CITY	relief-3000	25	S6	way:1 and way:6 pass one point at (433, -65) inside both
+refusal	CITY	relief-3000	27	S6	S3 E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-250000, -250000) lies 314815 cm from the trace, beyond the strip's 1500 cm
+plain-trace	CITY	relief-3000	27	S6	wall 1 E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-250000, -250000) lies 315037 cm from the trace, beyond the strip's 1500 cm
+gate-outward	CITY	relief-3000	29	S6	wall 1 12 degrees at (-277, -341)
+street-off-gate	CITY	relief-3000	30	S6	wall 2 way:29 at (749, -89)
+street-off-gate	CITY	relief-3000	34	S6	wall 1 way:0 at (406, -769)
+street-off-gate	CITY	relief-3000	34	S6	wall 1 way:0 at (378, -783)
+street-off-gate	CITY	relief-3000	34	S6	wall 1 way:0 at (374, -785)
+street-off-gate	CITY	relief-3000	34	S6	wall 1 way:0 at (346, -799)
+gate-outward	CITY	relief-3000	34	S6	wall 1 18 degrees at (422, -761)
+gate-outward	CITY	relief-3000c	2	S6	wall 1 11 degrees at (434, 886)
+plain-trace	CITY	relief-3000c	3	S6	wall 1 E_INVARIANT layStrips: a side's lines closed no strip face — the inner side: vertex (38661, -6631) is gate:2's gate vertex (the face crosses its corridor)
+gate-outward	CITY	relief-3000c	3	S6	wall 1 18 degrees at (-258, -368)
+gate-outward	CITY	relief-3000c	3	S6	wall 1 15 degrees at (408, -60)
+gate-outward	CITY	relief-3000c	3	S6	wall 1 11 degrees at (80, -420)
+street-off-gate	CITY	relief-3000c	6	S6	wall 2 way:1 at (-347, 801)
+gate-outward	CITY	relief-3000c	9	S6	wall 1 13 degrees at (-357, -165)
+plain-trace	CITY	relief-3000c	13	S6	wall 1 E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-250000, -250000) lies 310307 cm from the trace, beyond the strip's 1500 cm
+gate-outward	CITY	relief-3000c	13	S6	wall 1 27 degrees at (245, 367)
+gate-outward	CITY	relief-3000c	13	S6	wall 1 15 degrees at (190, -387)
+gate-outward	CITY	relief-3000c	13	S6	wall 1 22 degrees at (-430, -92)
+street-off-gate	CITY	relief-3000c	17	S6	wall 1 way:2 at (314, 189)
+gate-outward	CITY	relief-3000c	17	S6	wall 1 25 degrees at (257, 288)
+crossing	CITY	relief-3000c	17	S6	way:3 and way:5 pass one point at (65, 411) inside both
+crossing	CITY	relief-3000c	17	S6	way:3 and way:5 pass one point at (52, 432) inside both
+street-off-gate	CITY	relief-3000c	20	S6	wall 2 way:1 at (-609, -526)
+gate-outward	CITY	river	75	S6	wall 1 73 degrees at (-284, -629)
+wall-corner	CITY	river	75	S6	wall 1 1 over 60 degrees
+wall-corner	CITY	relief-60	63	S6	wall 2 1 over 60 degrees
+wall-corner	CITY	relief-60	67	S6	wall 1 1 over 60 degrees
+gate-outward	CITY	relief-60	62	S6	wall 2 26 degrees at (627, -328)
+street-off-gate	CITY	relief-60	69	S6	wall 1 way:8 at (810, -242)
+street-off-gate	CITY	relief-60	69	S6	wall 1 way:8 at (815, -190)
+crossing	CITY	relief-60	69	S6	way:9 and way:15 pass one point at (322, 565) inside both
+crossing	CITY	relief-60	69	S6	way:8 and way:17 pass one point at (760, -413) inside both
+crossing	CITY	relief-60	69	S6	way:7 and way:20 pass one point at (-372, -914) inside both
+crossing	CITY	relief-60	64	S6	way:2 and way:7 pass one point at (-409, 20) inside both
+gate-outward	CITY	relief-60	75	S6	wall 1 12 degrees at (-319, -555)
+street-off-gate	CITY	relief-60c	23	S6	wall 1 way:6 at (-274, -412)
+street-off-gate	CITY	relief-60c	23	S6	wall 1 way:6 at (-168, -413)
+street-off-gate	CITY	relief-60c	23	S6	wall 1 way:6 at (-148, -412)
+street-off-gate	CITY	relief-60c	23	S6	wall 1 way:6 at (-130, -412)
+wall-corner	CITY	relief-60c	32	S6	wall 1 1 over 60 degrees
+crossing	CITY	relief-3000	39	S6	way:3 and way:7 pass one point at (274, 263) inside both
+street-off-gate	CITY	relief-3000	44	S6	wall 1 way:2 at (496, 960)
+street-off-gate	CITY	relief-3000	44	S6	wall 1 way:2 at (471, 975)
+street-off-gate	CITY	relief-3000	44	S6	wall 1 way:2 at (455, 984)
+street-off-gate	CITY	relief-3000	44	S6	wall 1 way:2 at (436, 996)
+gate-outward	CITY	relief-3000	44	S6	wall 1 34 degrees at (414, 1009)
+crossing	CITY	relief-3000	45	S6	way:5 and way:9 pass one point at (247, 566) inside both
+gate-outward	CITY	relief-3000	48	S6	wall 1 11 degrees at (154, 389)
+street-off-gate	CITY	relief-3000	49	S6	wall 2 way:1 at (-548, -748)
+street-off-gate	CITY	relief-3000	49	S6	wall 2 way:1 at (-627, -682)
+gate-outward	CITY	relief-3000	49	S6	wall 2 16 degrees at (-514, -776)
+plain-trace	CITY	relief-3000	51	S6	wall 1 E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-250000, -250000) lies 308669 cm from the trace, beyond the strip's 1500 cm
+gate-outward	CITY	relief-3000	51	S6	wall 1 19 degrees at (-252, 499)
+street-off-gate	CITY	relief-3000c	23	S6	wall 2 way:30 at (-921, -88)
+gate-outward	CITY	relief-3000c	23	S6	wall 2 13 degrees at (445, -795)
+gate-outward	CITY	relief-3000c	24	S6	wall 2 13 degrees at (-349, 778)
+crossing	CITY	relief-3000c	25	S6	way:1 and way:6 pass one point at (433, -65) inside both
+street-off-gate	CITY	relief-3000c	26	S6	wall 1 way:4 at (815, -154)
+crossing	CITY	relief-3000c	26	S6	way:4 and way:8 pass one point at (816, -153) inside both
+refusal	CITY	relief-3000c	27	S6	S3 E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-250000, -250000) lies 314815 cm from the trace, beyond the strip's 1500 cm
+plain-trace	CITY	relief-3000c	27	S6	wall 1 E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-250000, -250000) lies 315037 cm from the trace, beyond the strip's 1500 cm
+gate-outward	CITY	relief-3000c	29	S6	wall 1 12 degrees at (-277, -341)
+street-off-gate	CITY	relief-3000c	30	S6	wall 2 way:29 at (749, -89)
+street-off-gate	CITY	relief-3000c	34	S6	wall 1 way:0 at (406, -769)
+street-off-gate	CITY	relief-3000c	34	S6	wall 1 way:0 at (378, -783)
+street-off-gate	CITY	relief-3000c	34	S6	wall 1 way:0 at (374, -785)
+street-off-gate	CITY	relief-3000c	34	S6	wall 1 way:0 at (346, -799)
+gate-outward	CITY	relief-3000c	34	S6	wall 1 18 degrees at (422, -761)
+crossing	CITY	relief-3000c	39	S6	way:3 and way:7 pass one point at (274, 263) inside both
+crossing	CITY	flat	86	S6	way:3 and way:9 pass one point at (-422, -2314) inside both
+crossing	CITY	flat	86	S6	way:3 and way:9 pass one point at (536, -1013) inside both
+street-off-gate	CITY	flat	98	S6	wall 2 way:30 at (-571, 41)
+plain-trace	CITY	river	84	S6	wall 2 a street in a crossing
+gate-outward	CITY	river	84	S6	wall 2 34 degrees at (481, 693)
+gate-outward	CITY	river	84	S6	wall 2 23 degrees at (-711, -259)
+gate-outward	CITY	river	84	S6	wall 2 53 degrees at (652, -742)
+gate-outward	CITY	river	84	S6	wall 2 31 degrees at (-983, 701)
+gate-outward	CITY	river	84	S6	wall 2 11 degrees at (817, -327)
+gate-outward	CITY	river	91	S6	wall 1 11 degrees at (-257, 447)
+wall-corner	CITY	river	91	S6	wall 1 1 over 60 degrees
+wall-corner	CITY	river	96	S6	wall 1 3 over 60 degrees
+crossing	CITY	river	97	S6	way:1 and way:16 pass one point at (1491, 2410) inside both
+crossing	CITY	river	97	S6	way:1 and way:16 pass one point at (2059, 2376) inside both
+gate-outward	CITY	relief-60	84	S6	wall 1 13 degrees at (576, -296)
+wall-corner	CITY	relief-60	84	S6	wall 2 2 over 60 degrees
+wall-corner	CITY	relief-60	91	S6	wall 1 3 over 60 degrees
+refusal	CITY	relief-60	95	S6	S3 E_INVARIANT band: the trace departs from its boundary by more than 4000 cm on 2 side(s), first from -89038,7144 (§4.2 S3 (9); C-0232)
+plain-trace	CITY	relief-60	95	S6	wall 1 wet side at -89008,7891
+gate-outward	CITY	relief-60c	42	S6	wall 1 12 degrees at (-532, -1051)
+plain-trace	CITY	relief-60c	44	S6	wall 1 wet side at 18268,-49048
+gate-outward	CITY	relief-60c	44	S6	wall 1 32 degrees at (-425, 1385)
+gate-outward	CITY	relief-60c	44	S6	wall 1 62 degrees at (386, -675)
+gate-outward	CITY	relief-60c	44	S6	wall 1 11 degrees at (-634, -129)
+gate-outward	CITY	relief-60c	44	S6	wall 1 15 degrees at (620, 282)
+gate-outward	CITY	relief-60c	44	S6	wall 1 43 degrees at (-205, -685)
+gate-outward	CITY	relief-60c	44	S6	wall 1 42 degrees at (-883, 369)
+gate-outward	CITY	relief-60c	44	S6	wall 1 32 degrees at (644, -239)
+gate-outward	CITY	relief-60c	44	S6	wall 1 39 degrees at (365, 973)
+crossing	CITY	relief-3000	58	S6	way:0 and way:4 pass one point at (-571, -560) inside both
+street-off-gate	CITY	relief-3000	61	S6	wall 1 way:2 at (-569, -889)
+street-off-gate	CITY	relief-3000	61	S6	wall 1 way:2 at (-602, -871)
+street-off-gate	CITY	relief-3000	61	S6	wall 1 way:2 at (-608, -867)
+street-off-gate	CITY	relief-3000	61	S6	wall 1 way:2 at (-628, -856)
+gate-outward	CITY	relief-3000	61	S6	wall 1 42 degrees at (-565, -892)
+wall-corner	CITY	relief-3000	61	S6	wall 1 1 over 60 degrees
+street-off-gate	CITY	relief-3000	64	S6	wall 1 way:6 at (-342, 152)
+street-off-gate	CITY	relief-3000	64	S6	wall 1 way:6 at (-325, 178)
+street-off-gate	CITY	relief-3000	64	S6	wall 1 way:6 at (-296, 224)
+street-off-gate	CITY	relief-3000	64	S6	wall 1 way:6 at (-280, 250)
+gate-outward	CITY	relief-3000	64	S6	wall 1 18 degrees at (-270, 267)
+plain-trace	CITY	relief-3000	60	S6	wall 1 E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-92588, -250000) lies 228653 cm from the trace, beyond the strip's 1500 cm
+gate-outward	CITY	relief-3000	60	S6	wall 1 14 degrees at (-249, -297)
+gate-outward	CITY	relief-3000	60	S6	wall 1 12 degrees at (-113, -371)
+gate-outward	CITY	relief-3000	60	S6	wall 1 16 degrees at (257, -289)
+gate-outward	CITY	relief-3000	60	S6	wall 1 13 degrees at (-320, 196)
+street-off-gate	CITY	relief-3000	66	S6	wall 1 way:4 at (-376, -178)
+street-off-gate	CITY	relief-3000	66	S6	wall 1 way:4 at (-405, -91)
+gate-outward	CITY	relief-3000	66	S6	wall 1 32 degrees at (-420, -44)
+street-off-gate	CITY	relief-3000	66	S6	wall 2 way:1 at (-590, -513)
+crossing	CITY	relief-3000	75	S6	way:2 and way:6 pass one point at (37, -371) inside both
+plain-trace	CITY	relief-3000	74	S6	wall 1 E_INVARIANT layStrips: a side's lines closed no strip face — the inner side: its side (47642, -3590) → (47610, -5269) runs 74 cm or more inside gate:3's corrido
+gate-outward	CITY	relief-3000	74	S6	wall 1 16 degrees at (-546, -9)
+gate-outward	CITY	relief-3000	74	S6	wall 1 10 degrees at (-351, -408)
+gate-outward	CITY	relief-3000	74	S6	wall 1 12 degrees at (471, -133)
+street-off-gate	CITY	relief-3000c	44	S6	wall 1 way:2 at (496, 960)
+street-off-gate	CITY	relief-3000c	44	S6	wall 1 way:2 at (471, 975)
+street-off-gate	CITY	relief-3000c	44	S6	wall 1 way:2 at (455, 984)
+street-off-gate	CITY	relief-3000c	44	S6	wall 1 way:2 at (436, 996)
+gate-outward	CITY	relief-3000c	44	S6	wall 1 34 degrees at (414, 1009)
+crossing	CITY	relief-3000c	45	S6	way:5 and way:9 pass one point at (247, 566) inside both
+gate-outward	CITY	relief-3000c	48	S6	wall 1 11 degrees at (154, 389)
+street-off-gate	CITY	relief-3000c	49	S6	wall 2 way:1 at (-652, -651)
+gate-outward	CITY	relief-3000c	49	S6	wall 2 15 degrees at (-525, -766)
+plain-trace	CITY	relief-3000c	51	S6	wall 1 E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-250000, -250000) lies 308669 cm from the trace, beyond the strip's 1500 cm
+gate-outward	CITY	relief-3000c	51	S6	wall 1 19 degrees at (-252, 499)
+crossing	CITY	relief-3000c	58	S6	way:0 and way:4 pass one point at (-571, -560) inside both
+plain-trace	CITY	relief-3000c	60	S6	wall 1 E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-250000, -250000) lies 315929 cm from the trace, beyond the strip's 1500 cm
+gate-outward	CITY	relief-3000c	60	S6	wall 1 14 degrees at (-249, -297)
+gate-outward	CITY	relief-3000c	60	S6	wall 1 12 degrees at (-113, -371)
+gate-outward	CITY	relief-3000c	60	S6	wall 1 16 degrees at (257, -289)
+gate-outward	CITY	relief-3000c	60	S6	wall 1 13 degrees at (-320, 196)
+gate-outward	CITY	river	107	S6	wall 1 10 degrees at (-1212, -27)
+gate-outward	CITY	relief-60c	62	S6	wall 1 11 degrees at (587, 106)
+wall-corner	CITY	relief-60c	63	S6	wall 2 1 over 60 degrees
+crossing	CITY	relief-60c	64	S6	way:0 and way:3 pass one point at (376, 177) inside both
+gate-outward	CITY	relief-60c	67	S6	wall 1 12 degrees at (-301, -612)
+wall-corner	CITY	relief-60c	67	S6	wall 1 1 over 60 degrees
+crossing	CITY	relief-60c	67	S6	way:3 and way:15 pass one point at (669, -2136) inside both
+street-off-gate	CITY	relief-60c	69	S6	wall 1 way:7 at (-959, -626)
+street-off-gate	CITY	relief-60c	69	S6	wall 1 way:7 at (-1006, -605)
+street-off-gate	CITY	relief-60c	69	S6	wall 1 way:8 at (807, -238)
+street-off-gate	CITY	relief-60c	69	S6	wall 1 way:8 at (812, -194)
+street-off-gate	CITY	relief-60c	69	S6	wall 1 way:8 at (812, -190)
+street-off-gate	CITY	relief-60c	69	S6	wall 1 way:8 at (816, -149)
+crossing	CITY	relief-60c	69	S6	way:8 and way:15 pass one point at (754, -432) inside both
+crossing	CITY	relief-60c	69	S6	way:7 and way:21 pass one point at (-372, -914) inside both
+gate-outward	CITY	relief-60c	75	S6	wall 1 12 degrees at (-319, -555)
+twin-gates	CITY	relief-3000	79	S6	wall 1 38 m at (-574, 756)
+plain-trace	CITY	relief-3000	80	S6	wall 1 E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (11772, -250000) lies 212481 cm from the trace, beyond the strip's 1500 cm
+street-off-gate	CITY	relief-3000	80	S6	wall 1 way:0 at (-49, 342)
+street-off-gate	CITY	relief-3000	80	S6	wall 1 way:0 at (-33, 344)
+street-off-gate	CITY	relief-3000	80	S6	wall 1 way:0 at (-12, 346)
+street-off-gate	CITY	relief-3000	80	S6	wall 1 way:0 at (23, 347)
+street-off-gate	CITY	relief-3000	80	S6	wall 1 way:0 at (42, 347)
+street-off-gate	CITY	relief-3000	80	S6	wall 1 way:0 at (51, 346)
+street-off-gate	CITY	relief-3000	80	S6	wall 1 way:6 at (-362, 16)
+street-off-gate	CITY	relief-3000	80	S6	wall 1 way:6 at (-360, 33)
+gate-outward	CITY	relief-3000	80	S6	wall 1 14 degrees at (83, 344)
+gate-outward	CITY	relief-3000	80	S6	wall 1 17 degrees at (-54, -382)
+gate-outward	CITY	relief-3000	80	S6	wall 1 24 degrees at (397, 44)
+gate-outward	CITY	relief-3000	80	S6	wall 1 16 degrees at (-356, 53)
+street-off-gate	CITY	relief-3000	80	S6	wall 2 way:1 at (900, 137)
+gate-outward	CITY	relief-3000	80	S6	wall 2 11 degrees at (899, 20)
+street-off-gate	CITY	relief-3000	89	S6	wall 1 way:2 at (-437, 189)
+street-off-gate	CITY	relief-3000	89	S6	wall 1 way:2 at (-427, 209)
+gate-outward	CITY	relief-3000	89	S6	wall 1 18 degrees at (-379, 301)
+twin-gates	CITY	relief-3000	89	S6	wall 1 4 m at (81, 436)
+street-off-gate	CITY	relief-3000	91	S6	wall 2 way:1 at (726, -603)
+gate-outward	CITY	relief-3000	90	S6	wall 1 14 degrees at (219, 319)
+street-off-gate	CITY	relief-3000c	61	S6	wall 1 way:2 at (-569, -889)
+street-off-gate	CITY	relief-3000c	61	S6	wall 1 way:2 at (-602, -871)
+street-off-gate	CITY	relief-3000c	61	S6	wall 1 way:2 at (-608, -867)
+street-off-gate	CITY	relief-3000c	61	S6	wall 1 way:2 at (-628, -856)
+gate-outward	CITY	relief-3000c	61	S6	wall 1 42 degrees at (-565, -892)
+wall-corner	CITY	relief-3000c	61	S6	wall 1 1 over 60 degrees
+street-off-gate	CITY	relief-3000	93	S6	wall 2 way:22 at (-480, 737)
+gate-outward	CITY	relief-3000	94	S6	wall 1 10 degrees at (247, 347)
+street-off-gate	CITY	relief-3000c	64	S6	wall 1 way:6 at (-342, 152)
+street-off-gate	CITY	relief-3000c	64	S6	wall 1 way:6 at (-325, 178)
+street-off-gate	CITY	relief-3000c	64	S6	wall 1 way:6 at (-296, 224)
+street-off-gate	CITY	relief-3000c	64	S6	wall 1 way:6 at (-280, 250)
+gate-outward	CITY	relief-3000c	64	S6	wall 1 18 degrees at (-270, 267)
+street-off-gate	CITY	relief-3000c	66	S6	wall 1 way:4 at (-376, -178)
+street-off-gate	CITY	relief-3000c	66	S6	wall 1 way:4 at (-405, -91)
+gate-outward	CITY	relief-3000c	66	S6	wall 1 32 degrees at (-420, -44)
+street-off-gate	CITY	relief-3000c	66	S6	wall 2 way:1 at (-590, -513)
+crossing	CITY	relief-3000c	75	S6	way:2 and way:6 pass one point at (37, -371) inside both
+plain-trace	CITY	relief-3000c	74	S6	wall 1 E_INVARIANT layStrips: a side's lines closed no strip face — the inner side: its side (47642, -3590) → (47610, -5269) runs 74 cm or more inside gate:3's corrido
+gate-outward	CITY	relief-3000c	74	S6	wall 1 16 degrees at (-546, -9)
+gate-outward	CITY	relief-3000c	74	S6	wall 1 10 degrees at (-351, -408)
+gate-outward	CITY	relief-3000c	74	S6	wall 1 12 degrees at (471, -133)
+twin-gates	CITY	relief-3000c	79	S6	wall 1 38 m at (-574, 756)
+plain-trace	CITY	relief-3000c	80	S6	wall 1 E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-17441, -250000) lies 212941 cm from the trace, beyond the strip's 1500 cm
+street-off-gate	CITY	relief-3000c	80	S6	wall 1 way:0 at (-49, 342)
+street-off-gate	CITY	relief-3000c	80	S6	wall 1 way:0 at (-33, 344)
+street-off-gate	CITY	relief-3000c	80	S6	wall 1 way:0 at (-12, 346)
+street-off-gate	CITY	relief-3000c	80	S6	wall 1 way:0 at (23, 347)
+street-off-gate	CITY	relief-3000c	80	S6	wall 1 way:0 at (42, 347)
+street-off-gate	CITY	relief-3000c	80	S6	wall 1 way:0 at (51, 346)
+street-off-gate	CITY	relief-3000c	80	S6	wall 1 way:6 at (-362, 16)
+street-off-gate	CITY	relief-3000c	80	S6	wall 1 way:6 at (-360, 33)
+gate-outward	CITY	relief-3000c	80	S6	wall 1 14 degrees at (83, 344)
+gate-outward	CITY	relief-3000c	80	S6	wall 1 17 degrees at (-54, -382)
+gate-outward	CITY	relief-3000c	80	S6	wall 1 24 degrees at (397, 44)
+gate-outward	CITY	relief-3000c	80	S6	wall 1 16 degrees at (-356, 53)
+street-off-gate	CITY	relief-3000c	80	S6	wall 2 way:1 at (900, 137)
+gate-outward	CITY	relief-3000c	80	S6	wall 2 11 degrees at (899, 20)
+crossing	CITY	relief-60	125	S6	way:1 and way:15 pass one point at (-588, -2439) inside both
+gate-outward	CITY	relief-60	127	S6	wall 2 27 degrees at (-361, 750)
+wall-corner	CITY	relief-60c	84	S6	wall 2 1 over 60 degrees
+street-off-gate	CITY	relief-60c	88	S6	wall 1 way:3 at (137, -457)
+street-off-gate	CITY	relief-60c	88	S6	wall 1 way:3 at (104, -455)
+twin-gates	CITY	relief-60c	88	S6	wall 2 27 m at (249, 834)
+crossing	CITY	relief-60c	88	S6	way:4 and way:6 pass one point at (250, 818) inside both
+crossing	CITY	relief-60c	88	S6	way:3 and way:8 pass one point at (-298, -303) inside both
+crossing	CITY	relief-60c	88	S6	way:3 and way:10 pass one point at (-434, 21) inside both
+wall-corner	CITY	relief-60c	96	S6	wall 1 1 over 60 degrees
+refusal	CITY	relief-3000	96	S6	S4 E_DEGENERATE S4: the spines' batch was refused (E_DEGENERATE: insertChain (op 28): empty); on the lattice courses too: insertChain (op 28): empty
+gate-outward	CITY	relief-3000	96	S6	wall 1 25 degrees at (322, -734)
+twin-gates	CITY	relief-3000	96	S6	wall 1 1 m at (-539, 716)
+plain-trace	CITY	relief-60c	95	S6	wall 1 wet side at -31312,78037
+street-off-gate	CITY	relief-60c	95	S6	wall 1 way:2 at (-412, 778)
+street-off-gate	CITY	relief-60c	95	S6	wall 1 way:2 at (-425, 774)
+gate-outward	CITY	relief-60c	95	S6	wall 1 30 degrees at (236, -1024)
+gate-outward	CITY	relief-60c	95	S6	wall 1 24 degrees at (696, 259)
+gate-outward	CITY	relief-60c	95	S6	wall 1 56 degrees at (-698, -557)
+gate-outward	CITY	relief-60c	95	S6	wall 1 39 degrees at (275, 644)
+gate-outward	CITY	relief-60c	95	S6	wall 1 37 degrees at (840, -283)
+gate-outward	CITY	relief-60c	95	S6	wall 1 26 degrees at (-174, -948)
+gate-outward	CITY	relief-60c	95	S6	wall 1 25 degrees at (-796, 561)
+crossing	CITY	relief-3000	99	S6	way:1 and way:10 pass one point at (-313, 411) inside both
+street-off-gate	CITY	relief-3000c	89	S6	wall 1 way:2 at (-437, 189)
+street-off-gate	CITY	relief-3000c	89	S6	wall 1 way:2 at (-427, 209)
+gate-outward	CITY	relief-3000c	89	S6	wall 1 18 degrees at (-379, 301)
+twin-gates	CITY	relief-3000c	89	S6	wall 1 4 m at (81, 436)
+street-off-gate	CITY	relief-3000c	91	S6	wall 2 way:1 at (726, -603)
+gate-outward	CITY	relief-3000c	90	S6	wall 1 14 degrees at (219, 319)
+refusal	CITY	relief-3000c	96	S6	S4 E_DEGENERATE S4: the spines' batch was refused (E_DEGENERATE: insertChain (op 28): empty); on the lattice courses too: insertChain (op 28): empty
+gate-outward	CITY	relief-3000c	96	S6	wall 1 25 degrees at (322, -734)
+twin-gates	CITY	relief-3000c	96	S6	wall 1 1 m at (-539, 716)
+street-off-gate	CITY	relief-3000c	93	S6	wall 2 way:22 at (-480, 737)
+gate-outward	CITY	relief-3000c	94	S6	wall 1 10 degrees at (247, 347)
+crossing	CITY	flat	148	S6	way:1 and way:9 pass one point at (2326, 2263) inside both
+crossing	CITY	relief-60	141	S6	way:4 and way:8 pass one point at (52, -46) inside both
+gate-outward	CITY	relief-60	153	S6	wall 1 12 degrees at (-410, 262)
+wall-corner	CITY	relief-60	153	S6	wall 2 1 over 60 degrees
+gate-outward	CITY	river	172	S6	wall 1 12 degrees at (-313, 625)
+gate-outward	CITY	river	173	S6	wall 1 20 degrees at (657, 47)
+wall-corner	CITY	relief-60	162	S6	wall 2 1 over 60 degrees
+wall-corner	CITY	relief-60	178	S6	wall 1 1 over 60 degrees
+crossing	CITY	relief-60c	125	S6	way:1 and way:15 pass one point at (-588, -2439) inside both
+gate-outward	CITY	flat	193	S6	wall 1 11 degrees at (-249, -473)
+refusal	CITY	river	190	S6	S5 E_INVARIANT band: the trace departs from its boundary by more than 4000 cm on 3 side(s), first from 4009,-64935 (§4.2 S3 (9); C-0232)
+plain-trace	CITY	river	190	S6	wall 2 band at 6025,-64145
+gate-outward	CITY	river	188	S6	wall 2 12 degrees at (528, -648)
+wall-corner	CITY	river	188	S6	wall 2 1 over 60 degrees
+crossing	CITY	relief-60c	141	S6	way:4 and way:8 pass one point at (52, -46) inside both
+gate-outward	CITY	relief-60c	153	S6	wall 1 24 degrees at (149, -429)
+wall-corner	CITY	relief-60c	153	S6	wall 1 1 over 60 degrees
+street-off-gate	CITY	relief-60c	156	S6	wall 1 way:3 at (-196, -269)
+street-off-gate	CITY	relief-60c	156	S6	wall 1 way:3 at (-236, -236)
+street-off-gate	CITY	relief-60c	156	S6	wall 1 way:3 at (-243, -230)
+street-off-gate	CITY	relief-60c	156	S6	wall 1 way:3 at (-257, -216)
+crossing	CITY	relief-60c	156	S6	way:3 and way:9 pass one point at (-327, -133) inside both
+gate-outward	CITY	relief-60c	160	S6	wall 1 28 degrees at (-532, -309)
+wall-corner	CITY	flat	202	S6	wall 1 1 over 60 degrees
+gate-outward	CITY	river	206	S6	wall 1 22 degrees at (-472, -693)
+street-off-gate	CITY	river	208	S6	wall 1 way:1 at (-5, -455)
+street-off-gate	CITY	river	208	S6	wall 1 way:1 at (-47, -467)
+street-off-gate	CITY	river	208	S6	wall 1 way:1 at (-98, -478)
+street-off-gate	CITY	river	208	S6	wall 1 way:1 at (-99, -478)
+street-off-gate	CITY	river	208	S6	wall 1 way:1 at (-80, 345)
+street-off-gate	CITY	river	208	S6	wall 1 way:1 at (-46, 355)
+crossing	CITY	river	208	S6	way:1 and way:3 pass one point at (-229, 259) inside both
+crossing	CITY	river	208	S6	way:1 and way:5 pass one point at (367, 195) inside both
+crossing	CITY	river	208	S6	way:1 and way:7 pass one point at (-448, -302) inside both
+gate-outward	CITY	river	213	S6	wall 2 11 degrees at (-743, -940)
+gate-outward	CITY	river	215	S6	wall 2 10 degrees at (214, 972)
+crossing	CITY	relief-60	203	S6	way:1 and way:10 pass one point at (-1994, 78) inside both
+wall-corner	CITY	relief-60	207	S6	wall 2 3 over 60 degrees
+wall-corner	CITY	relief-60	217	S6	wall 1 1 over 60 degrees
+wall-corner	CITY	relief-60c	162	S6	wall 1 2 over 60 degrees
+refusal	CITY	river	239	S6	S3 E_INVARIANT band: the trace departs from its boundary by more than 4000 cm on 1 side(s), first from 9153,8015 (§4.2 S3 (9); C-0232)
+plain-trace	CITY	river	239	S6	wall 1 wet side at 15665,5025
+plain-trace	CITY	river	238	S6	wall 2 touches itself
+gate-outward	CITY	river	238	S6	wall 2 11 degrees at (493, 1077)
+gate-outward	CITY	river	238	S6	wall 2 40 degrees at (-447, -951)
+gate-outward	CITY	river	238	S6	wall 2 31 degrees at (855, 212)
+gate-outward	CITY	river	238	S6	wall 2 24 degrees at (-713, 112)
+wall-corner	CITY	relief-60	224	S6	wall 1 1 over 60 degrees
+crossing	CITY	relief-60	233	S6	way:1 and way:5 pass one point at (-202, -540) inside both
+wall-corner	CITY	relief-60c	197	S6	wall 2 2 over 60 degrees
+street-off-gate	CITY	flat	241	S6	wall 1 way:5 at (245, 304)
+wall-corner	CITY	river	241	S6	wall 1 1 over 60 degrees
+gate-outward	CITY	river	245	S6	wall 1 22 degrees at (-601, 89)
+gate-outward	CITY	river	280	S6	wall 1 11 degrees at (-1087, -22)
+crossing	CITY	flat	283	S6	way:3 and way:15 pass one point at (-2311, -2487) inside both
+wall-corner	CITY	flat	297	S6	wall 1 1 over 60 degrees
+crossing	CITY	river	288	S6	way:1 and way:11 pass one point at (-2438, 890) inside both
+street-off-gate	CITY	flat	304	S6	wall 2 way:38 at (107, -730)
+crossing	CITY	river	304	S6	way:3 and way:10 pass one point at (-1949, -784) inside both
+wall-corner	CITY	river	319	S6	wall 1 2 over 60 degrees
+crossing	CITY	river	320	S6	way:4 and way:12 pass one point at (-51, 62) inside both
+crossing	CITY	flat	340	S6	way:1 and way:15 pass one point at (-1429, 2474) inside both
+crossing	CITY	river	340	S6	way:1 and way:15 pass one point at (-1429, 2474) inside both
+gate-outward	CITY	river	344	S6	wall 2 68 degrees at (-734, 499)
+wall-corner	CITY	river	344	S6	wall 2 1 over 60 degrees
+wall-corner	CITY	river	349	S6	wall 2 2 over 60 degrees
+wall-corner	CITY	river	350	S6	wall 2 1 over 60 degrees
+wall-corner	CITY	river	352	S6	wall 2 1 over 60 degrees
+gate-outward	CITY	flat	361	S6	wall 1 13 degrees at (871, 38)
+gate-outward	CITY	river	361	S6	wall 1 17 degrees at (159, 694)
+crossing	CITY	river	375	S6	way:7 and way:9 pass one point at (277, -2125) inside both
+gate-outward	CITY	river	376	S6	wall 2 16 degrees at (670, -838)
+street-off-gate	CITY	flat	382	S6	wall 2 way:37 at (-719, 13)
+crossing	CITY	flat	400	S6	way:7 and way:13 pass one point at (2363, 2396) inside both
+crossing	CITY	river	386	S6	way:1 and way:11 pass one point at (692, -2406) inside both
+street-off-gate	CITY	flat	415	S6	wall 2 way:26 at (359, 669)
+refusal	CITY	river	413	S6	S3 E_INVARIANT band: the trace departs from its boundary by more than 4000 cm on 3 side(s), first from -29862,15553 (§4.2 S3 (9); C-0232)
+plain-trace	CITY	river	413	S6	wall 1 band at -30882,13645
+gate-outward	CITY	river	439	S6	wall 2 14 degrees at (130, -738)
+street-off-gate	CITY	river	440	S6	wall 2 way:41 at (136, 771)
+gate-outward	CITY	river	440	S6	wall 2 19 degrees at (1172, -20)
+wall-corner	CITY	river	440	S6	wall 2 1 over 60 degrees
+refusal	METROPOLIS	flat	1	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	4	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	3	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	2	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	5	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	7	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	6	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	8	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+crossing	METROPOLIS	flat	8	S6	way:7 and way:9 pass one point at (1398, -3751) inside both
+refusal	METROPOLIS	flat	10	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	9	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	12	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+street-off-gate	METROPOLIS	flat	12	S6	wall 3 way:79 at (440, -1062)
+refusal	METROPOLIS	flat	11	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	14	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	13	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	15	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	16	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	19	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+wall-corner	METROPOLIS	flat	19	S6	wall 3 1 over 60 degrees
+refusal	METROPOLIS	flat	20	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	17	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	18	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	3	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	2	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	4	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	1	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0, land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+twin-gates	METROPOLIS	river	1	S6	wall 2 1 m at (-1083, -107)
+wall-corner	METROPOLIS	river	1	S6	wall 3 1 over 60 degrees
+refusal	METROPOLIS	river	7	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	5	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	6	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	8	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	10	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	11	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	9	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0, land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+crossing	METROPOLIS	river	9	S6	way:3 and way:6 pass one point at (-959, -151) inside both
+crossing	METROPOLIS	river	9	S6	way:3 and way:12 pass one point at (-361, -582) inside both
+refusal	METROPOLIS	river	12	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	14	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	13	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	15	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	16	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0, land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+plain-trace	METROPOLIS	river	16	S6	wall 3 a street in a crossing
+gate-outward	METROPOLIS	river	16	S6	wall 3 41 degrees at (1114, -893)
+gate-outward	METROPOLIS	river	16	S6	wall 3 31 degrees at (-1628, -853)
+gate-outward	METROPOLIS	river	16	S6	wall 3 15 degrees at (-1809, -536)
+gate-outward	METROPOLIS	river	16	S6	wall 3 39 degrees at (1391, -328)
+gate-outward	METROPOLIS	river	16	S6	wall 3 13 degrees at (306, -1173)
+refusal	METROPOLIS	river	17	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	19	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	18	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	20	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+crossing	TOWN	flat	33	S6	way:3 and way:9 pass one point at (599, -964) inside both
+gate-outward	TOWN	river	22	S6	wall 1 13 degrees at (-499, 3)
+street-off-gate	TOWN	river	37	S6	wall 1 way:3 at (-350, -174)
+street-off-gate	TOWN	river	37	S6	wall 1 way:3 at (-439, -15)
+gate-outward	TOWN	river	37	S6	wall 1 10 degrees at (-436, 19)
+refusal	METROPOLIS	flat	23	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	22	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	21	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	24	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	26	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	25	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	27	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	28	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	31	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	30	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	29	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	32	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+twin-gates	METROPOLIS	flat	32	S6	wall 3 23 m at (-1573, -6)
+refusal	METROPOLIS	flat	33	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	34	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	35	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	36	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	37	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	38	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	39	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	flat	40	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	21	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	22	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	23	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0, land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+crossing	METROPOLIS	river	23	S6	way:7 and way:14 pass one point at (-602, 567) inside both
+crossing	METROPOLIS	river	23	S6	way:7 and way:14 pass one point at (-600, 601) inside both
+refusal	METROPOLIS	river	24	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	28	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	27	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	26	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	25	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	31	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	30	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+crossing	METROPOLIS	river	30	S6	way:7 and way:11 pass one point at (-3671, 3978) inside both
+refusal	METROPOLIS	river	29	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	32	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	36	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	35	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+crossing	METROPOLIS	river	35	S6	way:7 and way:13 pass one point at (-3850, 3538) inside both
+refusal	METROPOLIS	river	33	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+gate-outward	METROPOLIS	river	33	S6	wall 3 10 degrees at (-444, -1538)
+refusal	METROPOLIS	river	34	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	39	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	37	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0, land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+refusal	METROPOLIS	river	38	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:0, land:1 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+wall-corner	METROPOLIS	river	38	S6	wall 2 1 over 60 degrees
+refusal	METROPOLIS	river	40	S6	S6 E_INVARIANT S6: no claimable land inside the perimeter of S5's last boundary — its L1 faces are owned by land:1, land:2 (S1's land components, C-0229 (3)), and S6 claims only unowned faces (C-0245 (2)) (C-0264 (9))
+street-off-gate	METROPOLIS	river	40	S6	wall 3 way:1 at (-541, 816)
+crossing	METROPOLIS	river	40	S6	way:5 and way:9 pass one point at (1097, -1341) inside both
+crossing	METROPOLIS	river	40	S6	way:1 and way:11 pass one point at (-1867, 1668) inside both
+block-uncut	CITY	relief-3000	16	S8	unresolved 20994 m2 at (-411, -402)
+block-uncut	CITY	relief-3000	16	S8	42299 m2 in no block at (368, -298)
+street-off-gate	CITY	relief-3000	26	S8	wall 1 way:4 at (815, -154)
+crossing	CITY	relief-3000	26	S8	way:4 and way:7 pass one point at (811, -145) inside both
+crossing	CITY	relief-3000	26	S8	way:4 and way:8 pass one point at (816, -153) inside both
+block-uncut	CITY	relief-3000	26	S8	unresolved 21264 m2 at (-621, -491)
+block-uncut	CITY	relief-3000	26	S8	unresolved 25708 m2 at (206, -737)
+block-uncut	CITY	relief-3000	26	S8	1687 m2 in no block at (904, -352)
+block-uncut	CITY	relief-3000c	18	S8	unresolved 10253 m2 at (-837, 5)
+block-uncut	CITY	relief-3000c	18	S8	unresolved 10171 m2 at (-868, 84)
+block-no-road	CITY	relief-3000c	18	S8	29 m2 at (253, 744)
+block-uncut	CITY	relief-3000c	18	S8	1915 m2 in no block at (-864, 373)
+gate-outward	CITY	relief-3000c	29	S8	wall 1 12 degrees at (-277, -341)
+crossing	CITY	relief-3000c	39	S8	way:3 and way:7 pass one point at (274, 263) inside both
+crossing	CITY	relief-3000c	39	S8	way:2 and way:7 pass one point at (266, 264) inside both
+block-uncut	CITY	relief-3000c	39	S8	unresolved 203077 m2 at (463, 266)
+block-uncut	CITY	relief-3000c	39	S8	unresolved 60923 m2 at (-318, 9)
+gate-outward	CITY	relief-60c	11	S8	wall 1 12 degrees at (-634, 363)
+block-no-road	CITY	relief-60c	1	S8	42 m2 at (-787, 307)
+block-no-road	CITY	relief-60c	1	S8	138 m2 at (-787, 221)
+block-uncut	CITY	flat	81	S8	2004 m2 in no block at (942, -71)
+street-off-gate	CITY	relief-3000c	49	S8	wall 2 way:1 at (-652, -651)
+gate-outward	CITY	relief-3000c	49	S8	wall 2 15 degrees at (-525, -766)
+block-uncut	CITY	relief-3000c	49	S8	unresolved 11011 m2 at (-43, 469)
+twin-gates	CITY	relief-3000c	79	S8	wall 1 38 m at (-574, 756)
+gate-outward	CITY	river	91	S8	wall 1 11 degrees at (-257, 447)
+wall-corner	CITY	river	91	S8	wall 1 1 over 60 degrees
+block-uncut	CITY	relief-3000c	100	S8	unresolved 13837 m2 at (-57, -440)
+block-uncut	CITY	relief-3000c	100	S8	unresolved 40643 m2 at (-41, 607)
+crossing	CITY	relief-60	141	S8	way:4 and way:8 pass one point at (52, -46) inside both
+block-uncut	CITY	relief-3000	98	S8	unresolved 19008 m2 at (-437, -11)
+block-no-road	CITY	relief-60	151	S8	6502 m2 at (-221, 805)
+street-off-gate	CITY	relief-3000c	89	S8	wall 1 way:2 at (-437, 189)
+street-off-gate	CITY	relief-3000c	89	S8	wall 1 way:2 at (-427, 209)
+gate-outward	CITY	relief-3000c	89	S8	wall 1 18 degrees at (-379, 301)
+twin-gates	CITY	relief-3000c	89	S8	wall 1 4 m at (81, 436)
+block-uncut	CITY	relief-3000c	89	S8	unresolved 19943 m2 at (-267, 413)
+block-uncut	CITY	relief-3000c	89	S8	1672 m2 in no block at (-1073, 682)
+crossing	CITY	relief-60c	141	S8	way:4 and way:8 pass one point at (52, -46) inside both
+block-uncut	CITY	relief-60	211	S8	1621 m2 in no block at (-55, -178)
+block-uncut	CITY	river	232	S8	unresolved 11404 m2 at (456, 488)
+block-uncut	CITY	river	232	S8	unresolved 11504 m2 at (313, 668)
+block-uncut	CITY	river	232	S8	3064 m2 in no block at (672, -581)
+street-off-gate	CITY	flat	241	S8	wall 1 way:5 at (245, 304)
+block-uncut	CITY	river	253	S8	9806 m2 in no block at (-445, -908)
+block-uncut	CITY	flat	341	S8	37276 m2 in no block at (727, 299)
+block-uncut	CITY	flat	321	S8	1524 m2 in no block at (-314, 56)
+block-uncut	CITY	flat	321	S8	2107 m2 in no block at (628, 1319)
+block-no-road	CITY	river	343	S8	264 m2 at (-1223, 115)
+gate-outward	CITY	flat	361	S8	wall 1 13 degrees at (871, 38)
+block-no-road	CITY	river	424	S8	320 m2 at (-830, 213)

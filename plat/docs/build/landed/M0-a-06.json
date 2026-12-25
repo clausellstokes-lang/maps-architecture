@@ -5,7 +5,7 @@
   "lanes": ["build/M0-a-06", "build/M0-a-06-fix1", "build/M0-a-06-fix-s1", "build/M0-a-06-fix-s2", "build/M0-a-06-fix-s3", "build/M0-a-06-fix-s4", "build/M0-a-06-fix-s5", "build/M0-a-06-consolidate-1", "build/M0-a-06-fix-s6", "build/M0-a-06-fix-s7", "build/M0-a-06-fix-s8", "build/M0-a-06-fix-s9", "build/M0-a-06-fix-s10", "build/M0-a-06-fix-s11", "build/M0-a-06-fix-s14"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T11:42:58.902Z",
+  "date": "2026-12-25T12:23:43.747Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/kernel/src/tx/", "plat/packages/kernel/test/tx/"],
   "counts": { "created": 44, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -66,7 +66,7 @@
     {
       "file": "plat/docs/build/choices.md",
       "ids": ["C-0185", "C-0189", "C-0219", "C-0223", "C-0225", "C-0287", "C-0299", "C-0350", "C-0356", "C-0372", "C-0465", "C-0488", "C-0538", "C-0567", "C-0577"],
-      "lines": ["2729e53ec298cd78", "3604319b667d0a73", "57ce5ec689d269ca", "5459e96c06f9d0a9", "9b947bbb1af309c4", "7c59430cbc618455", "676a0b2b38ae1df7", "2e7b1e7046d41d78", "3f55293adef42548", "8b62a36f17857cad", "7f7a1e010ffe3b08", "2b48b26dfdd8a67e", "bc70bd0c9f556850", "192336e6b6942b17", "7084d8d25590e9dd"],
+      "lines": ["2729e53ec298cd78", "3604319b667d0a73", "57ce5ec689d269ca", "5459e96c06f9d0a9", "9b947bbb1af309c4", "7c59430cbc618455", "676a0b2b38ae1df7", "2e7b1e7046d41d78", "3f55293adef42548", "8b62a36f17857cad", "7f7a1e010ffe3b08", "2b48b26dfdd8a67e", "bc70bd0c9f556850", "192336e6b6942b17", "3e90b66b2fa809ea"],
       "removed": []
     }
   ]

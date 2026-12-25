@@ -1,0 +1,13 @@
+{
+ "add_line": {
+  "file": "round-c03-s7.json",
+  "after": "lines[1]",
+  "line": {
+   "line": "LINE 3 — A FORK LESS THAN 1 M FROM A GATE IS THE GATE.",
+   "evidence": "backbone/graph.ts `mergePlan` never merges a junction with a gate ('a gate carries its road out and its street in alone'). While a gate stood on the middle of a lattice edge nothing came so near. The course (M0-c-02 S10) moves a gate along its street to where the wall crosses it, and on relief-3000 CITY 96, both river configurations, that is 27 cm from the node where two old roads part, (-54008, 71496) and gate:5 at (-54035, 71493): the way between the two lands on one vertex and the batch is refused, 'insertChain (op 28): empty', on both courses, for both hold that piece. No map. f526b721 has no such refusal because its gates do not move yet; M0-c-03 S7's LINES 1 and 2 do not touch it.",
+   "required_change": "In `mergePlan`, before a pair with a gate is kept apart: when the two stand less than 100 cm from each other and the other is no pin, the junction is merged into the gate, which keeps its place, its pin and its id; the merge is recorded in `merges` as any. At 100 cm and beyond the pair is kept apart and reported as today, and so are two gates and a gate with any other pin. The roads that met at the fork then part at the gate. PINS: a made graph with a fork 27 cm from a gate: one merge into the gate, no chain shorter than 100 cm, the batch commits (red today: 'empty'); at 100 cm: kept apart, why 'gate'; the case of graph.test.ts with the gate 6 m off is unchanged; two gates 27 cm apart: kept apart; relief-3000 CITY 96, `default` and `coarse`, goes through S4 on the joined tree. MUTANTS: the gate merged into the fork; two pins merged; the bound at 8 m, the merge's own; a merge that is not recorded."
+  }
+ },
+ "base": "f526b721",
+ "note": "the round's `this` says two small lines in backbone/stage.ts: three then, the third in backbone/graph.ts; its owns already hold src/backbone/. Its last pin needs the joined tree, where the gates move: until then the made graph alone reads it."
+}
