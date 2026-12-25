@@ -902,6 +902,17 @@
     "build/M0-c-04-fix-s15",
     "check/M0-c-04-close-s15"
    ]
+  },
+  {
+   "letter": "HD",
+   "session": "session_01FE9mEuJaV6yPFQBKgALYAv",
+   "branch": "wip/child-c02s18",
+   "created": "2026-12-25T23:10Z",
+   "round": "M0-c-02 S18 (Q365: a wall crosses a river by the short way; with Q333, Q334, Q337): trial, text, build, closing check, next 19",
+   "lanes": [
+    "build/M0-c-02-fix-s18",
+    "check/M0-c-02-close-s18"
+   ]
   }
  ],
  "runs": [

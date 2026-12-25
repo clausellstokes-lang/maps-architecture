@@ -20,6 +20,7 @@
 | HA | session_01FE9mEvBweaq5yHdxZe91dP | `wip/child-c04s10-check` | closing check of M0-c-04 S10 (built by GX; CHECKONLY on wip/child-c04s10-leg1 @ 9197eefe5; fable, NEXT 17; ids L-1400, C-0840 on) |
 | HC | session_01FE9mEtNP9v9qav9DBMY5Wb | `wip/child-c01s18-check` | M0-c-01 S18, closing check (walls that stop at a river), check only, next 20 |
 | HB | session_01FE9mEwt3SkZZ2HtaymjXSS | `wip/child-c04s15` | M0-c-04 S15 (weights, reach, rows, loose clusters), whole round, next 19; sends its hash when the build lands |
+| HD | session_01FE9mEuJaV6yPFQBKgALYAv | `wip/child-c02s18` | M0-c-02 S18 (Q365: a wall crosses a river by the short way; with Q333, Q334, Q337): trial, text, build, closing check, next 19 |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
