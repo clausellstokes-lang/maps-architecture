@@ -1,0 +1,67 @@
+--- a/plat/packages/kernel/src/insert/insertChain.ts
++++ b/plat/packages/kernel/src/insert/insertChain.ts
+@@ -76,7 +76,7 @@
+   type VertexId,
+ } from '../arena/index.js';
+ import { beginIndexBatch, endIndexBatch, indexChange, indexDelete, indexOf, isItemLive, query } from '../index/index.js';
+-import { belowMinEdge, err, LATTICE, ok, ratio, type KernelResult, type Warning } from '../num/index.js';
++import { belowMinEdge, err, LATTICE, ok, orient2d, ratio, type KernelResult, type Warning } from '../num/index.js';
+ import type { LatticePoint, Level } from '../types/index.js';
+ import { applyAttraction, planAttraction } from './attractVertex.js';
+ import { charge, check, classOutcome, classRefusal, cloneWarnings, foldWarnings, INSERT_ATTRACT_QUERIES, INSERT_PLACEMENT_CANDIDATES, passOn, warn, workLimitHit, type ChainClass, type InsertTx } from './classes.js';
+@@ -1750,13 +1750,14 @@
+           const va = w.vertices[0];
+           const vb = w.vertices[w.vertices.length - 1];
+           const breach = wholeBreach(ctx, from, [va, vb]);
+-          if (breach === null && !outsideL0(ctx, from) && inFidelity(ctx, from, pa, pb)) {
++          const over = breach === null ? passedOver(pa, pb, path, w.vertices) : null;
++          if (breach === null && over === null && !outsideL0(ctx, from) && inFidelity(ctx, from, pa, pb)) {
+             if (a < 0) warnMoved(pa, path[0]);
+             if (b < 0) warnMoved(pb, path[path.length - 1]);
+             if (ctx.fifth != null) ctx.fifth.viaPorts = true;
+             return { a: va, b: vb, landMark };
+           }
+-          blame = breach === null ? null : portBehind(path, w.vertices, breach);
++          blame = over !== null ? { port: over, host: false } : breach === null ? null : portBehind(path, w.vertices, breach);
+         } else {
+           if (w.refusal.code === 'E_WORK_LIMIT') break;
+           blame = { port: w.at, host: false };
+@@ -1772,6 +1773,38 @@
+       rollback(ctx, log, from);
+       return null;
+     };
++    /**
++     * Does a written path pass a standing vertex of level ≤ n on the other side than the input segment does — a vertex
++     * strictly inside the closed walk pa → the path → pb → pa (winding number not 0; exact)? The nearest port to it, or null.
++     */
++    const passedOver = (pa: LatticePoint, pb: LatticePoint, path: readonly Port[], vertices: readonly VertexId[]): number | null => {
++      const walk: readonly { readonly x: number; readonly y: number }[] = [pa, ...path, pb];
++      const mine = tx.journal.vertices.slice(start.vertices); // the chain's own, no standing vertex
++      const box = segmentBox(pa.x, pa.y, pb.x, pb.y, Math.ceil(FIDELITY));
++      for (const v of query(p, tx.key, 4, box, { vertices: true }).vertices) {
++        if (p.vertices.level[v] > n || vertices.includes(v) || mine.includes(v)) continue;
++        const x = p.vertices.x[v];
++        const y = p.vertices.y[v];
++        let wind = 0;
++        let on = false;
++        for (let i = 0; i < walk.length; i++) {
++          const s = walk[i];
++          const t = walk[i + 1 === walk.length ? 0 : i + 1];
++          const o = orient2d(s.x, s.y, t.x, t.y, x, y);
++          if (o === 0 && Math.min(s.x, t.x) <= x && x <= Math.max(s.x, t.x) && Math.min(s.y, t.y) <= y && y <= Math.max(s.y, t.y)) on = true;
++          if (s.y <= y && t.y > y && o > 0) wind += 1;
++          else if (t.y <= y && s.y > y && o < 0) wind -= 1;
++        }
++        if (on || wind === 0) continue;
++        let best = 0;
++        const d = (g: { readonly x: number; readonly y: number }): number => (g.x - x) * (g.x - x) + (g.y - y) * (g.y - y);
++        path.forEach((g, i) => {
++          if (d(g) < d(path[best])) best = i;
++        });
++        return best;
++      }
++      return null;
++    };
+     /** W_ATTRACTED at an input point the port route landed elsewhere. */
+     const warnMoved = (pt: LatticePoint, g: Port): void => {
+       if (g.x !== pt.x || g.y !== pt.y) warn(tx, ctx.warnings, 'W_ATTRACTED', pt);
