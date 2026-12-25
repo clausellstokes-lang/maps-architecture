@@ -1,0 +1,32 @@
+ok   river 60 m at x 150 m, seed 3: one ring, crossed once at each end, the far bank inside, no water beyond the town's ends — rings 1, crossings 2 (plain 2), far land 239/239, wet 72 (plain 90), wet beyond the town's ends 0 (plain 0)
+ok   river 60 m at x 150 m, seed 4: one ring, crossed once at each end, the far bank inside, no water beyond the town's ends — rings 1, crossings 2 (plain 2), far land 241/241, wet 75 (plain 92), wet beyond the town's ends 0 (plain 0)
+ok   river 60 m at x 250 m, seed 3: one ring, the town on one bank, no water beyond the town's ends — rings 1, crossings 0 (plain 2), far land 0/0, wet 0 (plain 113), wet beyond the town's ends 0 (plain 0)
+ok   river 60 m at x 250 m, seed 4: one ring, the town on one bank, no water beyond the town's ends — rings 1, crossings 0 (plain 2), far land 0/0, wet 0 (plain 103), wet beyond the town's ends 0 (plain 0)
+ok   river 60 m at x 400 m, seed 3: one ring, the town on one bank, no water beyond the town's ends — rings 1, crossings 0 (plain 0), far land 0/0, wet 0 (plain 8), wet beyond the town's ends 0 (plain 0)
+ok   river 60 m at x 400 m, seed 4: one ring, the town on one bank, no water beyond the town's ends — rings 1, crossings 0 (plain 2), far land 0/0, wet 0 (plain 33), wet beyond the town's ends 0 (plain 0)
+ok   river 100 m at x 150 m, seed 3: one ring, crossed once at each end, the far bank inside, no water beyond the town's ends — rings 1, crossings 2 (plain 2), far land 201/201, wet 127 (plain 152), wet beyond the town's ends 0 (plain 0)
+ok   river 100 m at x 150 m, seed 4: one ring, crossed once at each end, the far bank inside, no water beyond the town's ends — rings 1, crossings 2 (plain 2), far land 207/207, wet 124 (plain 151), wet beyond the town's ends 0 (plain 0)
+ok   river 100 m at x 250 m, seed 3: one ring, crossed once at each end, the far bank inside, no water beyond the town's ends — rings 1, crossings 2 (plain 2), far land 97/97, wet 100 (plain 126), wet beyond the town's ends 0 (plain 0)
+ok   river 100 m at x 250 m, seed 4: one ring, the town on one bank, no water beyond the town's ends — rings 1, crossings 0 (plain 2), far land 0/0, wet 0 (plain 155), wet beyond the town's ends 0 (plain 0)
+ok   river 100 m at x 400 m, seed 3: one ring, the town on one bank, no water beyond the town's ends — rings 1, crossings 0 (plain 0), far land 0/0, wet 0 (plain 8), wet beyond the town's ends 0 (plain 0)
+ok   river 100 m at x 400 m, seed 4: one ring, the town on one bank, no water beyond the town's ends — rings 1, crossings 0 (plain 0), far land 0/0, wet 0 (plain 36), wet beyond the town's ends 0 (plain 0)
+ok   river 200 m at x 150 m, seed 3: one ring, crossed once at each end, the far bank inside, no water beyond the town's ends — rings 1, crossings 2 (plain 2), far land 131/131, wet 153 (plain 314), wet beyond the town's ends 0 (plain 0)
+ok   river 200 m at x 150 m, seed 4: one ring, crossed once at each end, the far bank inside, no water beyond the town's ends — rings 1, crossings 2 (plain 2), far land 136/136, wet 151 (plain 319), wet beyond the town's ends 0 (plain 0)
+ok   river 200 m at x 250 m, seed 3: one ring, the town on one bank, no water beyond the town's ends — rings 1, crossings 0 (plain 2), far land 0/0, wet 0 (plain 265), wet beyond the town's ends 0 (plain 0)
+ok   river 200 m at x 250 m, seed 4: one ring, the town on one bank, no water beyond the town's ends — rings 1, crossings 0 (plain 2), far land 0/0, wet 0 (plain 236), wet beyond the town's ends 0 (plain 0)
+ok   river 200 m at x 400 m, seed 3: one ring, the town on one bank, no water beyond the town's ends — rings 1, crossings 0 (plain 0), far land 0/0, wet 0 (plain 8), wet beyond the town's ends 0 (plain 0)
+ok   river 200 m at x 400 m, seed 4: one ring, the town on one bank, no water beyond the town's ends — rings 1, crossings 0 (plain 0), far land 0/0, wet 0 (plain 36), wet beyond the town's ends 0 (plain 0)
+ok   a lake 200 m wide, seed 3, reach 50 m: one ring — rings 1
+ok   a lake 200 m wide, seed 3, reach 150 m: one ring — rings 1
+ok   a lake 200 m wide, seed 5, reach 50 m: one ring — rings 1
+ok   a lake 200 m wide, seed 5, reach 150 m: one ring — rings 1
+ok   dry seed 1: byte-identical with the reach given
+ok   dry seed 2: byte-identical with the reach given
+ok   dry seed 3: byte-identical with the reach given
+ok   dry seed 4: byte-identical with the reach given
+ok   dry seed 5: byte-identical with the reach given
+ok   dry seed 6: byte-identical with the reach given
+ok   dry seed 7: byte-identical with the reach given
+ok   dry seed 8: byte-identical with the reach given
+info picks by ordinal: flat CITY 1-10, 220 -> 222 ha: 22 of 70 picks stand at another bearing by more than 3 degrees
+SPAN PROBES: all ok

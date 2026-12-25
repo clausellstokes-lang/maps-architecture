@@ -1,0 +1,151 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1488955104 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1488955104 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/selection.test.ts (12 tests | 1 failed) 1666ms
+   ❯ levelSet answers as on a fresh field, whatever it was asked before (10)
+     × with another reach, other nodes held (by the array handed in) and a later stage between 570ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > with another reach, other nodes held (by the array handed in) and a later stage between
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -3551,34 +3551,14 @@
+      0,
+      0,
+      0,
+      0,
+      0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
+-     0,
++     1,
++     1,
++     1,
++     1,
+      0,
+      0,
+      0,
+      0,
+      0,
+@@ -3651,10 +3631,14 @@
+      0,
+      0,
+      0,
+      0,
+      0,
++     1,
++     1,
++     1,
++     1,
+      0,
+      0,
+      0,
+      0,
+      0,
+@@ -3726,10 +3710,15 @@
+      0,
+      0,
+      0,
+      0,
+      0,
++     1,
++     1,
++     1,
++     1,
++     1,
+      0,
+      0,
+      0,
+      0,
+      0,
+@@ -3800,10 +3789,15 @@
+      0,
+      0,
+      0,
+      0,
+      0,
++     1,
++     1,
++     1,
++     1,
++     1,
+      0,
+      0,
+      0,
+      0,
+      0,
+@@ -3877,10 +3871,14 @@
+      0,
+      0,
+      0,
+      0,
+      0,
++     1,
++     1,
++     1,
++     1,
+      0,
+      0,
+      0,
+      0,
+      0,
+@@ -3953,10 +3951,12 @@
+      0,
+      0,
+      0,
+      0,
+      0,
++     1,
++     1,
+      0,
+      0,
+      0,
+      0,
+      0,
+
+ ❯ test/siting/selection.test.ts:137:26
+    135|     // The held nodes are read, not written, with a ring kept clear be…
+    136|     levelSet(f, t, { round: { reachCm: 15_000, first: false, keep: one…
+    137|     expect([one, other]).toEqual(held);
+       |                          ^
+    138|   });
+    139|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (12)
+   Start at  09:43:38
+   Duration  5.31s (transform 53%, tests 32%, import 14%)
+
+  Transform  |layout| transforming modules took 2.74s · 53% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

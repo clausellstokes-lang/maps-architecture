@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 225806559 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=225806559 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/moved-gates.test.ts (7 tests | 1 failed) 1322ms
+   ❯ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     × on a node of the route the point stands on two edges: the lower index is taken 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/moved-gates.test.ts > withGatesAt: a slice takes its gates' new places (C-0602) > on a node of the route the point stands on two edges: the lower index is taken
+AssertionError: expected 29 to be 28 // Object.is equality
+
+- Expected
++ Received
+
+- 28
++ 29
+
+ ❯ test/siting/moved-gates.test.ts:84:28
+     82|     m.gates.forEach((g, i) => {
+     83|       expect(g.at).toEqual(points[i]);
+     84|       expect(g.routeIndex).toBe(s.gates[i].routeIndex);
+       |                            ^
+     85|       expect(g.edge).toEqual(s.gates[i].edge);
+     86|     });
+ ❯ test/siting/moved-gates.test.ts:82:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (7)
+   Start at  09:44:09
+   Duration  4.78s (transform 61%, tests 29%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.85s · 61% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

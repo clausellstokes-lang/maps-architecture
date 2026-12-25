@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 458029795 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=458029795 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/rounded.test.ts (24 tests | 1 failed) 471ms
+   ❯ crossingAt: where the line crosses a lattice edge (4)
+     × towards the rim it stops at 0.1 for the first walled stage and at 0.5 for a later one 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/rounded.test.ts > crossingAt: where the line crosses a lattice edge > towards the rim it stops at 0.1 for the first walled stage and at 0.5 for a later one
+AssertionError: expected 0.5 to be 0.1 // Object.is equality
+
+- Expected
++ Received
+
+- 0.1
++ 0.5
+
+ ❯ test/siting/rounded.test.ts:302:40
+    300|       for (const [u, v] of crossed[0].edges) {
+    301|         expect(FLAT.rim[v]).toBe(1);
+    302|         expect(crossingAt(full, u, v)).toBe(at);
+       |                                        ^
+    303|       }
+    304|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 10 passed (24)
+   Start at  09:47:58
+   Duration  3.47s (transform 72%, tests 14%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.41s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

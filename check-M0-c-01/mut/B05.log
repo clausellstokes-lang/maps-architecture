@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2092215334 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2092215334 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/picks.test.ts (14 tests | 1 failed) 522ms
+   ❯ nested picks (§4.2 S3 (4)) (10)
+     × draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are
+AssertionError: expected 862716804 to be 906311693 // Object.is equality
+
+- Expected
++ Received
+
+- 906311693
++ 862716804
+
+ ❯ test/siting/picks.test.ts:104:24
+    102|       const s2 = streamFromKey([5, 6, 7, 8]);
+    103|       for (let i = 0; i < 3 * 360; i += 1) s2.float01();
+    104|       expect(s1.u32()).toBe(s2.u32());
+       |                        ^
+    105|     }
+    106|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (14)
+   Start at  09:43:54
+   Duration  4.24s (transform 73%, import 13%, tests 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.98s · 73% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

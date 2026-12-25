@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2091226246 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2091226246 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/selection.test.ts (12 tests | 1 failed) 1637ms
+   ❯ levelSet answers as on a fresh field, whatever it was asked before (10)
+     × with another reach, other nodes held (by the array handed in) and a later stage between 677ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > with another reach, other nodes held (by the array handed in) and a later stage between
+AssertionError: expected [ …(8) ] to deeply equal [ …(8) ]
+
+- Expected
++ Received
+
+@@ -33419,11 +33419,11 @@
+        },
+      ],
+      "rings": 1,
+      "rounded": {
+        "level": 0.4610626945293195,
+-       "rimAt": 0.5,
++       "rimAt": 0.1,
+        "share": Float64Array [
+          NaN,
+          NaN,
+          NaN,
+          NaN,
+
+ ❯ test/siting/selection.test.ts:124:69
+    122|     ];
+    123|     const want = asked.map((round) => fresh(s.field, t, { round }));
+    124|     expect(asked.map((round) => record(levelSet(f, t, { round })))).to…
+       |                                                                     ^
+    125|     // Each of the three matters. On a town clear of the frame the sta…
+    126|     expect(want[1].selected).not.toEqual(want[0].selected);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (12)
+   Start at  09:41:44
+   Duration  5.87s (transform 56%, tests 29%, import 14%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.19s · 56% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

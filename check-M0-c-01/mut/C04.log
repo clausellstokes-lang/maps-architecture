@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1142945733 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1142945733 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/moved-gates.test.ts (7 tests | 1 failed) 511ms
+   ❯ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     × each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was 505ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/moved-gates.test.ts > withGatesAt: a slice takes its gates' new places (C-0602) > each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was
+AssertionError: expected { ordinal: +0, …(4) } to deeply equal { ordinal: +0, …(4) }
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  {
+    "at": {
+-     "x": 36474,
+-     "y": -67263,
++     "x": 34772,
++     "y": -63879,
+    },
+    "bearingCdeg": 17242,
+    "forced": false,
+    "kind": "main",
+    "ordinal": 0,
+
+ ❯ test/siting/moved-gates.test.ts:51:30
+     49|       // The bearing and the ordinal are the route's; the edge is the …
+     50|       expect(m.gates[i]).toEqual({ ordinal: g.ordinal, at, edge: [r.no…
+     51|       expect(m.gateSites[i]).toEqual({ ...s.gateSites[i], at });
+       |                              ^
+     52|       expect(m.destinations.filter((d) => d.id === `gate:${String(g.or…
+     53|       if (index !== g.routeIndex) crossed += 1;
+ ❯ test/siting/moved-gates.test.ts:46:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (7)
+   Start at  09:44:04
+   Duration  4.22s (transform 76%, tests 13%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.08s · 76% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

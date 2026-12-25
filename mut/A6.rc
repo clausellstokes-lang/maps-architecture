@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > an unwalled stage 1 is not rounded: its edge is T's own, the crossings the edges' midpoints

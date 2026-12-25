@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there

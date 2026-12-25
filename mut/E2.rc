@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/decks.test.ts > F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6)) > smallSite(2), river at x 200–220 m, deck at y 100 m, N 6: one deck re-solve of gate 5, one re-draw

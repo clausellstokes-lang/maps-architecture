@@ -1,0 +1,57 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 814173291 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=814173291 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/gates.test.ts (0 test)
+ ❯ |layout| test/siting/stage-edge.test.ts (12 tests | 1 failed) 540ms
+   ❯ a walled stage 1 stands on its rounded edge (C-0602) (12)
+     × flat, seed 1: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 537ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/gates.test.ts [ packages/layout/test/siting/gates.test.ts ]
+RangeError: levelSet: the pin (17198, -19434) is not a contour vertex
+ ❯ pinIndices src/siting/levelset.ts:395:25
+    393|   for (const p of pins) {
+    394|     const i = ring.findIndex((q) => q.x === p.x && q.y === p.y);
+    395|     if (i === -1) throw new RangeError(`levelSet: the pin (${String(p.…
+       |                         ^
+    396|     if (!out.includes(i)) out.push(i);
+    397|   }
+ ❯ levelSet src/siting/levelset.ts:503:16
+ ❯ stageOneSet src/siting/slice.ts:89:10
+ ❯ pinGates src/siting/slice.ts:99:13
+ ❯ finish src/siting/slice.ts:293:26
+ ❯ s3Slice src/siting/slice.ts:272:12
+ ❯ test/siting/gates.test.ts:210:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > flat, seed 1: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line
+RangeError: levelSet: the pin (34755, -63853) is not a contour vertex
+ ❯ pinIndices src/siting/levelset.ts:395:25
+    393|   for (const p of pins) {
+    394|     const i = ring.findIndex((q) => q.x === p.x && q.y === p.y);
+    395|     if (i === -1) throw new RangeError(`levelSet: the pin (${String(p.…
+       |                         ^
+    396|     if (!out.includes(i)) out.push(i);
+    397|   }
+ ❯ levelSet src/siting/levelset.ts:503:16
+ ❯ stageOneSet src/siting/slice.ts:89:10
+ ❯ pinGates src/siting/slice.ts:99:13
+ ❯ finish src/siting/slice.ts:293:26
+ ❯ s3Slice src/siting/slice.ts:272:12
+ ❯ sliceOf test/siting/support.ts:14:9
+ ❯ test/siting/stage-edge.test.ts:41:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  1 failed (12)
+   Start at  09:41:51
+   Duration  4.91s (tests 48%, import 35%, transform 10%, setup 6%, worker 1%)
+

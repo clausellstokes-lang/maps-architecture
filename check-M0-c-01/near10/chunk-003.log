@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/sides.test.ts (17 tests) 10682ms
+   ✓ through the strategy: no committed wall edge over water but a water gate's (the property, per edge) (5)
+     ✓ the synthetic river (water.test's seed 1): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 3629ms
+     ✓ the synthetic river (water.test's seed 4): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 2528ms
+     ✓ a graze along a bulged shore arc commits: the trace follows the shore, no wall edge midpoint more than 2 cm in the water, no gate 1198ms
+   ✓ the relief-60 CITY seed 9 stage-2 replay (N-54 (1) Q5): the ring and boundary beside a ~22 m river (1)
+     ✓ every committed wall edge is dry or a water gate's course edge; the four crossings are its four water gates 2796ms
+ ✓ |layout| test/enceinte/pull.test.ts (15 tests) 2347ms
+   ✓ pull and pin (5)
+     ✓ through the strategy: the committed trace moves toward the ridge, within 40 m of the boundary, every gate exactly on it 1549ms
+   ✓ the base's default cost surface: the terrain's, high ground preferred (C-0226 (3); §4.4's "penalty for leaving high ground") (3)
+     ✓ the trace with no cost field given takes the terrain's: on the slope the committed line stands east (uphill) of its boundary 572ms
+ ✓ |layout| test/enceinte/fwall.test.ts (12 tests) 19416ms
+   ✓ F-WALL's trace rungs (C-0085) (8)
+     ✓ a 60 m notch (narrower than twice the band) whose walls the pull brings together self-touches; the re-offset rung repairs it 1981ms
+     ✓ with a gate on the wall of a second, 70 m notch the re-offset would close over, the re-offset loses the gate and the union-simplify rung repairs the trace 2106ms
+     ✓ a trace crossing the core that neither rung repairs is refused, E_SELF_INTERSECT, nothing committed 4110ms
+     ✓ a boundary as given that touches itself (a slot 20 cm wide, a gate on its wall) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim (RL2; C-0474) 5919ms
+   ✓ the pull's own crossings undone (Q122, Q88 / Q46; C-0474) (4)
+     ✓ property: on a simple ring, any pull along the normals untangles to a line no two sides of which touch (fast-check) 1190ms
+     ✓ property: the smoothing kept simple leaves a simple line simple, its pins exact (fast-check) 3903ms
+ ✓ |layout| test/enceinte/gatefloor.test.ts (7 tests) 31379ms
+   ✓ (c) property over the item's own seeds: no committed trace carries an angle under its gate's floor (C-0556) (3)
+     ✓ the small flat site, seeds 1 – 12, flat: every gate at or above its floor on the committed line 11858ms
+     ✓ the small flat site, seeds 1 – 12, a pit at the centre: every gate at or above its floor on the committed line 17463ms
+     ✓ property: where the free pull and smoothing keep every gate's floor, the floored ones are the same, path for path (fast-check) 1818ms
+ ✓ |layout| test/enceinte/q173sites.test.ts (8 tests | 7 skipped) 45138ms
+   ✓ Q173 / Q187 (a): the eight runs commit S5's stage-2 trace, every gate crossed at its floor or above (C-0556) (8)
+     ✓ relief-60 default seed 118 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 45136ms
+ ✓ |layout| test/enceinte/simplify.test.ts (8 tests) 4421ms
+   ✓ the trace's simplify and its refusals (5)
+     ✓ removes the spike's tip (interior angle 90° < 100°) when nothing refuses it 432ms
+     ✓ a removal that would make the trace touch itself is refused: with a notch reaching up under the spike, the tip stands and the trace stays simple 1058ms
+     ✓ a removal that would enter a reservation (the core) is refused 513ms
+     ✓ a removal that would cross the water is refused 558ms
+     ✓ a pinned vertex is never removed: a gate on the spike's tip 353ms
+   ✓ the simplify held within the band (C-0226 (4), C-0232 (1)) (1)
+     ✓ a side of its input that leaves the band is not the simplify's to repair: it returns null (the line then refused), never a result with that side 1502ms
+
+ Test Files  6 passed (6)
+      Tests  60 passed | 7 skipped (67)
+   Start at  10:18:13
+   Duration  119.81s (tests 95%, transform 2%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/near10/chunk-003.json

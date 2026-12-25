@@ -1,0 +1,909 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 1 failed) 67770ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 22735ms
+     ✓ the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 121ms
+     ✓ the S5b roads: ways after S4's, a T junction on a standing way, an end at the frame, rows in the arena 19ms
+     ✓ T is one field: stage 2 reads S3's field itself, stage 3 the field S5b re-settled, never a new one 3ms
+     × pins the junction each S5b road leaves on seed 2 6ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 4704ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 9334ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad stream 8717ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 4368ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 5201ms
+   ✓ S5a / S5b on the frames whose stages take the other branches (3)
+     ✓ N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 5342ms
+     ✓ a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 1) 5114ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (400 ha, seed 3) 2101ms
+ ❯ |layout| test/growth/s5ab/boundary.test.ts (16 tests | 1 failed) 1606ms
+   ❯ stageBoundary (7)
+     × stage 1 is S3's contour: its threshold, its selection, its contour 757ms
+     ✓ stage k ≥ 2: {T ≤ t_k} ∪ enclosure(k − 1) holds stages 1 … k's land within one cell and the enclosure 554ms
+     ✓ the union keeps the stages nested where T stands higher than t_k inside the previous enclosure (a moat's case) 19ms
+     ✓ the union field: T held at 0 on the enclosure, unchanged elsewhere; null is T itself 134ms
+     ✓ a stage on a frame its land cannot fill is capped (the shortfall reported); one that adds no land folds 92ms
+     ✓ refuses a stage out of range and a stage k ≥ 2 without its enclosure 0ms
+     ✓ withPins keeps the selection and puts each pin (a contour vertex) in the outline 40ms
+   ✓ boundaryCrossings (2)
+     ✓ counts each crossing once, in way order then along the way, with its side, half-edge and bearing 1ms
+     ✓ a way through an outline vertex counts once; a way that only touches it counts 0ms
+   ✓ crossingsThrough: c counts a crossing, not a graze (§4.4 S5b; N-9, C-0452 (9)) (2)
+     ✓ a way tangent to the outline at a vertex of its own, or touching a corner from outside, is no crossing 1ms
+     ✓ every crossing is kept: through a side, through an outline vertex, at a way vertex on a side, at a run's end 1ms
+   ✓ insertOnOutline (1)
+     ✓ puts each point in on its side, in order along it, without doubling a vertex 1ms
+   ✓ squareGates (4)
+     ✓ a way square to the side: the vertices within the reach replaced by the two points on its normal 2ms
+     ✓ an oblique way: the wall crosses it square, the points along its normal in the outline's direction 0ms
+     ✓ stops at another gate and keeps the outline where squaring would make it touch itself 0ms
+     ✓ keeps the outline where a squaring would make it touch itself as the trace reads a touch, though it stays simple (C-0475 (1)) 0ms
+ ✓ |layout| test/growth/s5ab/guards.test.ts (14 tests) 15ms
+stdout | test/growth/s5ab/bar-5.test.ts > the S5a / S5b bar on CITY seeds 81 – 100 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+81: 4.117 km/km², gates on primaries 1 of 15
+82: 4.017 km/km², gates on primaries 1 of 15
+83: 4.024 km/km², gates on primaries 1 of 15
+84: 4.119 km/km², gates on primaries 1 of 15
+85: 4.256 km/km², gates on primaries 1 of 15
+86: 4.160 km/km², gates on primaries 1 of 15
+87: 4.112 km/km², gates on primaries 1 of 15
+88: 3.943 km/km², gates on primaries 1 of 15
+89: 3.958 km/km², gates on primaries 1 of 15
+90: 3.866 km/km², gates on primaries 1 of 15
+91: 3.885 km/km², gates on primaries 1 of 15
+92: 4.047 km/km², gates on primaries 1 of 15
+93: 4.169 km/km², gates on primaries 1 of 15
+94: 3.869 km/km², gates on primaries 1 of 15
+95: 3.956 km/km², gates on primaries 1 of 15
+96: 4.070 km/km², gates on primaries 1 of 15
+97: 4.005 km/km², gates on primaries 1 of 15
+98: 3.938 km/km², gates on primaries 1 of 15
+99: 4.137 km/km², gates on primaries 1 of 15
+100: 4.058 km/km², gates on primaries 1 of 15
+
+ ✓ |layout| test/growth/s5ab/bar-5.test.ts (1 test) 133015ms
+   ✓ the S5a / S5b bar on CITY seeds 81 – 100 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 133013ms
+stdout | test/growth/s5ab/bar-3.test.ts > the S5a / S5b bar on CITY seeds 41 – 60 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+41: 3.849 km/km², gates on primaries 1 of 15
+42: 4.033 km/km², gates on primaries 1 of 15
+43: 3.944 km/km², gates on primaries 1 of 15
+44: 3.979 km/km², gates on primaries 1 of 15
+45: 4.066 km/km², gates on primaries 1 of 15
+46: 4.068 km/km², gates on primaries 1 of 15
+47: 3.917 km/km², gates on primaries 1 of 15
+48: 3.925 km/km², gates on primaries 1 of 15
+49: 4.101 km/km², gates on primaries 1 of 15
+50: 3.985 km/km², gates on primaries 1 of 15
+51: 4.224 km/km², gates on primaries 1 of 15
+52: 3.982 km/km², gates on primaries 1 of 15
+53: 4.034 km/km², gates on primaries 1 of 15
+54: 3.866 km/km², gates on primaries 1 of 15
+55: 3.992 km/km², gates on primaries 1 of 15
+56: 4.109 km/km², gates on primaries 1 of 15
+57: 3.894 km/km², gates on primaries 1 of 15
+58: 4.024 km/km², gates on primaries 1 of 15
+59: 4.026 km/km², gates on primaries 1 of 15
+60: 3.963 km/km², gates on primaries 1 of 15
+
+ ✓ |layout| test/growth/s5ab/bar-3.test.ts (1 test) 138835ms
+   ✓ the S5a / S5b bar on CITY seeds 41 – 60 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 138832ms
+stdout | test/growth/s5ab/bar-4.test.ts > the S5a / S5b bar on CITY seeds 61 – 80 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+61: 4.043 km/km², gates on primaries 1 of 15
+62: 4.157 km/km², gates on primaries 1 of 15
+63: 3.776 km/km², gates on primaries 1 of 15
+64: 3.968 km/km², gates on primaries 1 of 15
+65: 4.100 km/km², gates on primaries 1 of 15
+66: 4.113 km/km², gates on primaries 1 of 15
+67: 4.216 km/km², gates on primaries 1 of 15
+68: 3.786 km/km², gates on primaries 1 of 15
+69: 3.790 km/km², gates on primaries 1 of 15
+70: 3.980 km/km², gates on primaries 1 of 15
+71: 3.927 km/km², gates on primaries 1 of 15
+72: 3.750 km/km², gates on primaries 1 of 15
+73: 3.873 km/km², gates on primaries 1 of 15
+74: 3.951 km/km², gates on primaries 1 of 15
+75: 4.001 km/km², gates on primaries 1 of 15
+76: 4.116 km/km², gates on primaries 1 of 15
+77: 4.045 km/km², gates on primaries 1 of 15
+78: 4.053 km/km², gates on primaries 1 of 15
+79: 3.805 km/km², gates on primaries 1 of 15
+80: 4.112 km/km², gates on primaries 1 of 15
+
+ ✓ |layout| test/growth/s5ab/bar-4.test.ts (1 test) 144855ms
+   ✓ the S5a / S5b bar on CITY seeds 61 – 80 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 144852ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/boundary.test.ts > stageBoundary > stage 1 is S3's contour: its threshold, its selection, its contour
+AssertionError: expected [ Array(46201) ] to deeply equal [ Array(46201) ]
+
+- Expected
++ Received
+
+@@ -16693,10 +16693,12 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -16890,14 +16892,12 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+-   0,
+-   0,
+-   0,
++   1,
++   1,
+    1,
+    1,
+    1,
+    1,
+    0,
+@@ -16916,10 +16916,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17091,23 +17092,20 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+-   0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+-   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17117,11 +17115,13 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
++   1,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17303,12 +17303,13 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+-   1,
++   0,
++   0,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17491,11 +17492,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -17506,10 +17506,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -17519,11 +17520,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17721,10 +17721,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17920,11 +17921,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -18889,11 +18889,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -18924,11 +18924,12 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
++   0,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -19124,11 +19125,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -19325,11 +19325,12 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
++   0,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -19486,11 +19487,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -19883,12 +19883,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -20082,10 +20081,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -20281,11 +20281,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -20531,11 +20530,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -20881,10 +20880,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -20933,11 +20933,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -21081,10 +21081,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -21279,12 +21280,12 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+-   0,
++   1,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -21479,11 +21480,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -21534,11 +21535,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -22334,11 +22334,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -23081,11 +23081,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -23281,10 +23280,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -23530,11 +23530,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -23929,11 +23929,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -24080,11 +24080,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -24129,10 +24129,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -24327,11 +24328,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -24527,11 +24527,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -25127,10 +25127,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -25327,11 +25328,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -25482,11 +25482,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -25529,10 +25528,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -25929,11 +25929,12 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -26083,11 +26084,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -27687,12 +27687,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -27887,13 +27885,13 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   1,
+-   1,
++   0,
++   0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -27919,10 +27917,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -28087,10 +28086,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -28116,11 +28116,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -28288,10 +28287,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -28898,13 +28898,13 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+-   1,
+-   1,
++   0,
++   0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -29089,11 +29089,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -29105,22 +29104,20 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+-   0,
+-   0,
+-   0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -29292,10 +29289,14 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
++   1,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -29312,10 +29313,11 @@
+    0,
+    1,
+    1,
+    1,
+    1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -29490,10 +29492,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -29507,15 +29510,12 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+-   0,
+-   0,
+-   0,
+-   0,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+
+ ❯ test/growth/s5ab/boundary.test.ts:39:33
+     37|     expect(b.threshold.t).toBe(s.threshold.t);
+     38|     expect(b.landCm2).toBe(s.threshold.landCm2);
+     39|     expect([...b.set.selected]).toEqual([...s.levelSet.selected]);
+       |                                 ^
+     40|     expect(b.set.contour).toEqual(s.levelSet.contour);
+     41|     expect(b.enclosureCm2).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > pins the junction each S5b road leaves on seed 2
+AssertionError: expected [ 'way:14 way:3 53817,-50202', …(7) ] to deeply equal [ 'way:14 way:13 -7422,77862', …(6) ]
+
+- Expected
++ Received
+
+  [
+-   "way:14 way:13 -7422,77862",
+-   "way:15 way:11 12015,-94144",
+-   "way:16 way:7 77028,49706",
+-   "way:17 way:13 -10717,95941",
+-   "way:18 way:1 84997,-41209",
+-   "way:19 way:15 -33425,-79288",
+-   "way:20 way:15 -10662,-85885",
++   "way:14 way:3 53817,-50202",
++   "way:15 way:9 9434,94037",
++   "way:16 way:7 -81815,-43308",
++   "way:17 way:14 -3888,-75932",
++   "way:18 way:5 82044,43450",
++   "way:19 way:15 -11963,86353",
++   "way:20 way:11 101402,-4414",
++   "way:21 way:3 76844,-52197",
+  ]
+
+ ❯ test/growth/s5ab/growth.test.ts:132:17
+    130|     const g = cityGrown(2);
+    131|     const got = g.growth.stages.flatMap((s) => s.roads.map((r) => `${r…
+    132|     expect(got).toEqual(FROM_SEED_2);
+       |                 ^
+    133|   });
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 44 passed (46)
+   Start at  10:19:38
+   Duration  491.95s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/near10/chunk-005.json

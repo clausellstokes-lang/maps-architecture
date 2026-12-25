@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/moved-gates.test.ts > withGatesAt: a slice takes its gates' new places (C-0602) > a list of another length than the gates is refused

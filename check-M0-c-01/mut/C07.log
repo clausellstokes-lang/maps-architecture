@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -198653217 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-198653217 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/moved-gates.test.ts (7 tests | 1 failed) 452ms
+   ❯ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     × each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was 436ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/moved-gates.test.ts > withGatesAt: a slice takes its gates' new places (C-0602) > each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was
+AssertionError: expected '437fe6216ff5b29f' to be '790095a60f894937' // Object.is equality
+
+Expected: "790095a60f894937"
+Received: "437fe6216ff5b29f"
+
+ ❯ test/siting/moved-gates.test.ts:60:25
+     58|     expect({ ...m, gates: s.gates, gateSites: s.gateSites, destination…
+     59|     // The slice given is not written.
+     60|     expect(digestOf(s)).toBe(before);
+       |                         ^
+     61|   });
+     62|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (7)
+   Start at  09:48:24
+   Duration  3.66s (transform 75%, tests 13%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.65s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

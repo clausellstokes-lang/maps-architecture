@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -194757606 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-194757606 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/span-water.test.ts (9 tests | 1 failed) 1441ms
+   ❯ an unwalled stage takes the water between its own banks and no other (C-0602) (9)
+     × a lake 200 m wide inside the town leaves one ring, whether the reach spans it or not 179ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > a lake 200 m wide inside the town leaves one ring, whether the reach spans it or not
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/siting/span-water.test.ts:108:25
+    106|     for (const spanReachCm of [REACH, 6_000]) {
+    107|       const set = levelSet(field, threshold.t, { spanReachCm });
+    108|       expect(set.rings).toBe(1);
+       |                         ^
+    109|       expect(set.landCm2).toBe(threshold.landCm2);
+    110|       L.points.forEach((p, i) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (9)
+   Start at  09:44:26
+   Duration  5.06s (transform 61%, tests 29%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.99s · 61% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

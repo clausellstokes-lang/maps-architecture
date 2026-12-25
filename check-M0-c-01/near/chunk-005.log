@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |tables| test/workLimits/table.test.ts (40 tests) 147ms
+ ✓ |tables| test/workLimits/report.test.ts (5 tests) 220ms
+
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+   Start at  09:40:35
+   Duration  2.78s (transform 64%, import 18%, tests 15%, setup 3%, worker 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/near/chunk-005.json

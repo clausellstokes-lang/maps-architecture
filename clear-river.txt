@@ -1,0 +1,9 @@
+{"seed":45,"tmiss":1,"miss":0,"after":0,"off":0,"inPlain":0,"clearBare":true,"clear":true,"rungs":"","rings":1,"bugs":[]}
+{"seed":47,"tmiss":2,"miss":0,"after":0,"off":0,"inPlain":0,"clearBare":true,"clear":true,"rungs":"","rings":1,"bugs":[]}
+{"seed":103,"tmiss":0,"miss":1,"after":0,"off":0,"inPlain":0,"clearBare":true,"clear":true,"rungs":"","rings":1,"bugs":[]}
+{"seed":179,"tmiss":1,"miss":0,"after":0,"off":0,"inPlain":0,"clearBare":true,"clear":true,"rungs":"","rings":1,"bugs":[]}
+{"seed":353,"tmiss":1,"miss":0,"after":0,"off":0,"inPlain":0,"clearBare":true,"clear":true,"rungs":"","rings":1,"bugs":[]}
+{"seed":386,"tmiss":0,"miss":0,"after":0,"off":0,"inPlain":0,"clearBare":true,"clear":true,"rungs":"reroute","rings":1,"bugs":[]}
+{"seed":404,"tmiss":1,"miss":0,"after":0,"off":0,"inPlain":0,"clearBare":true,"clear":true,"rungs":"","rings":1,"bugs":[]}
+{"seed":459,"tmiss":1,"miss":0,"after":0,"off":0,"inPlain":0,"clearBare":true,"clear":true,"rungs":"","rings":1,"bugs":[]}
+done

@@ -1,0 +1,142 @@
+ok   flat CITY 1: the slice's set is rounded
+ok   flat CITY 1: rounded and plain differ
+ok   flat CITY 1: plain after rounded on one field = plain fresh
+ok   flat CITY 1: rounded after plain on one field = rounded fresh
+ok   flat CITY 1: reach 100 m after 150 m = fresh
+ok   flat CITY 1: later stage after first = fresh
+ok   flat CITY 1: other held nodes (another array) after one = fresh
+ok   flat CITY 1: an all-zero keep = no keep
+ok   flat CITY 1: span after rounded = span fresh
+ok   flat CITY 1: plain after span = plain fresh
+ok   flat CITY 1: span is not read with round
+ok   flat CITY 1: round after round+span = rounded fresh
+ok   flat CITY 1: no clear rings after clear rings = fresh
+ok   flat CITY 1: a dry field with spanReachCm is byte-identical
+ok   flat CITY 1: s3Slice twice, the same
+ok   flat CITY 1: every gate a vertex of the outline
+ok   flat 400/30 seed 5: the slice's set is rounded
+ok   flat 400/30 seed 5: rounded and plain differ
+ok   flat 400/30 seed 5: plain after rounded on one field = plain fresh
+ok   flat 400/30 seed 5: rounded after plain on one field = rounded fresh
+ok   flat 400/30 seed 5: reach 100 m after 150 m = fresh
+ok   flat 400/30 seed 5: later stage after first = fresh
+ok   flat 400/30 seed 5: other held nodes (another array) after one = fresh
+ok   flat 400/30 seed 5: an all-zero keep = no keep
+ok   flat 400/30 seed 5: span after rounded = span fresh
+ok   flat 400/30 seed 5: plain after span = plain fresh
+ok   flat 400/30 seed 5: span is not read with round
+ok   flat 400/30 seed 5: round after round+span = rounded fresh
+ok   flat 400/30 seed 5: no clear rings after clear rings = fresh
+ok   flat 400/30 seed 5: a dry field with spanReachCm is byte-identical
+ok   flat 400/30 seed 5: s3Slice twice, the same
+ok   flat 400/30 seed 5: every gate a vertex of the outline
+ok   flat 900/100 with a river, seed 3: the slice's set is rounded
+ok   flat 900/100 with a river, seed 3: rounded and plain differ
+ok   flat 900/100 with a river, seed 3: plain after rounded on one field = plain fresh
+ok   flat 900/100 with a river, seed 3: rounded after plain on one field = rounded fresh
+ok   flat 900/100 with a river, seed 3: reach 100 m after 150 m = fresh
+ok   flat 900/100 with a river, seed 3: later stage after first = fresh
+ok   flat 900/100 with a river, seed 3: other held nodes (another array) after one = fresh
+ok   flat 900/100 with a river, seed 3: an all-zero keep = no keep
+ok   flat 900/100 with a river, seed 3: span after rounded = span fresh
+ok   flat 900/100 with a river, seed 3: plain after span = plain fresh
+ok   flat 900/100 with a river, seed 3: span is not read with round
+ok   flat 900/100 with a river, seed 3: round after round+span = rounded fresh
+ok   flat 900/100 with a river, seed 3: no clear rings after clear rings = fresh
+ok   flat 900/100 with a river, seed 3: s3Slice twice, the same
+ok   flat 900/100 with a river, seed 3: every gate a vertex of the outline
+ok   picks: N = 0 draws 0 = 360 a pick
+ok   picks: N = 1 draws 360 = 360 a pick
+ok   picks: N = 3 draws 1080 = 360 a pick
+ok   picks: N = 7 draws 2520 = 360 a pick
+ok   picks: N = 12 draws 4320 = 360 a pick
+ok   picks: 7 is a prefix of 12
+ok   picks: the slice's picks are the stream's
+ok   picks: 28 candidates added beside a pick (7 of them won a pick themselves and are set aside): 0 changed another pick
+info picks: flat CITY 1-10, walled 220 -> 222 ha: 18 of 70 first-wall gates stand more than 3 degrees from every gate of the other
+ok   withGatesAt seed 1: the gates' own points give an equal slice
+ok   withGatesAt seed 1: each gate slid by an edge: one point in four places, its edge and index, bearings kept
+ok   withGatesAt seed 1: the set, T, the threshold, the routes and the plaza's destinations stay
+ok   withGatesAt seed 1: the given slice is not written
+ok   withGatesAt seed 1: on a node the lower edge — index 10, node at 11
+ok   withGatesAt seed 1: 58 cm beside its route is taken, 63 cm a typed failure — E_INVARIANT
+ok   withGatesAt seed 1: a short list refused by type
+ok   withGatesAt seed 2: the gates' own points give an equal slice
+ok   withGatesAt seed 2: each gate slid by an edge: one point in four places, its edge and index, bearings kept
+ok   withGatesAt seed 2: the set, T, the threshold, the routes and the plaza's destinations stay
+ok   withGatesAt seed 2: the given slice is not written
+ok   withGatesAt seed 2: on a node the lower edge — index 9, node at 10
+ok   withGatesAt seed 2: 58 cm beside its route is taken, 63 cm a typed failure — E_INVARIANT
+ok   withGatesAt seed 2: a short list refused by type
+ok   withGatesAt seed 3: the gates' own points give an equal slice
+ok   withGatesAt seed 3: each gate slid by an edge: one point in four places, its edge and index, bearings kept
+ok   withGatesAt seed 3: the set, T, the threshold, the routes and the plaza's destinations stay
+ok   withGatesAt seed 3: the given slice is not written
+ok   withGatesAt seed 3: on a node the lower edge — index 9, node at 10
+ok   withGatesAt seed 3: 58 cm beside its route is taken, 63 cm a typed failure — E_INVARIANT
+ok   withGatesAt seed 3: a short list refused by type
+ok   withGatesAt seed 4: the gates' own points give an equal slice
+ok   withGatesAt seed 4: each gate slid by an edge: one point in four places, its edge and index, bearings kept
+ok   withGatesAt seed 4: the set, T, the threshold, the routes and the plaza's destinations stay
+ok   withGatesAt seed 4: the given slice is not written
+ok   withGatesAt seed 4: on a node the lower edge — index 9, node at 10
+ok   withGatesAt seed 4: 58 cm beside its route is taken, 63 cm a typed failure — E_INVARIANT
+ok   withGatesAt seed 4: a short list refused by type
+ok   withGatesAt seed 5: the gates' own points give an equal slice
+ok   withGatesAt seed 5: each gate slid by an edge: one point in four places, its edge and index, bearings kept
+ok   withGatesAt seed 5: the set, T, the threshold, the routes and the plaza's destinations stay
+ok   withGatesAt seed 5: the given slice is not written
+ok   withGatesAt seed 5: on a node the lower edge — index 9, node at 10
+ok   withGatesAt seed 5: 58 cm beside its route is taken, 63 cm a typed failure — E_INVARIANT
+ok   withGatesAt seed 5: a short list refused by type
+ok   withGatesAt seed 6: the gates' own points give an equal slice
+ok   withGatesAt seed 6: each gate slid by an edge: one point in four places, its edge and index, bearings kept
+ok   withGatesAt seed 6: the set, T, the threshold, the routes and the plaza's destinations stay
+ok   withGatesAt seed 6: the given slice is not written
+ok   withGatesAt seed 6: on a node the lower edge — index 9, node at 10
+ok   withGatesAt seed 6: 58 cm beside its route is taken, 63 cm a typed failure — E_INVARIANT
+ok   withGatesAt seed 6: a short list refused by type
+ok   withGatesAt seed 7: the gates' own points give an equal slice
+ok   withGatesAt seed 7: each gate slid by an edge: one point in four places, its edge and index, bearings kept
+ok   withGatesAt seed 7: the set, T, the threshold, the routes and the plaza's destinations stay
+ok   withGatesAt seed 7: the given slice is not written
+ok   withGatesAt seed 7: on a node the lower edge — index 9, node at 10
+ok   withGatesAt seed 7: 58 cm beside its route is taken, 63 cm a typed failure — E_INVARIANT
+ok   withGatesAt seed 7: a short list refused by type
+ok   withGatesAt seed 8: the gates' own points give an equal slice
+ok   withGatesAt seed 8: each gate slid by an edge: one point in four places, its edge and index, bearings kept
+ok   withGatesAt seed 8: the set, T, the threshold, the routes and the plaza's destinations stay
+ok   withGatesAt seed 8: the given slice is not written
+ok   withGatesAt seed 8: on a node the lower edge — index 9, node at 10
+ok   withGatesAt seed 8: 58 cm beside its route is taken, 63 cm a typed failure — E_INVARIANT
+ok   withGatesAt seed 8: a short list refused by type
+ok   withGatesAt seed 9: the gates' own points give an equal slice
+ok   withGatesAt seed 9: each gate slid by an edge: one point in four places, its edge and index, bearings kept
+ok   withGatesAt seed 9: the set, T, the threshold, the routes and the plaza's destinations stay
+ok   withGatesAt seed 9: the given slice is not written
+ok   withGatesAt seed 9: on a node the lower edge — index 9, node at 10
+ok   withGatesAt seed 9: 58 cm beside its route is taken, 63 cm a typed failure — E_INVARIANT
+ok   withGatesAt seed 9: a short list refused by type
+ok   withGatesAt seed 10: the gates' own points give an equal slice
+ok   withGatesAt seed 10: each gate slid by an edge: one point in four places, its edge and index, bearings kept
+ok   withGatesAt seed 10: the set, T, the threshold, the routes and the plaza's destinations stay
+ok   withGatesAt seed 10: the given slice is not written
+ok   withGatesAt seed 10: on a node the lower edge — index 9, node at 10
+ok   withGatesAt seed 10: 58 cm beside its route is taken, 63 cm a typed failure — E_INVARIANT
+ok   withGatesAt seed 10: a short list refused by type
+ok   withGatesAt seed 11: the gates' own points give an equal slice
+ok   withGatesAt seed 11: each gate slid by an edge: one point in four places, its edge and index, bearings kept
+ok   withGatesAt seed 11: the set, T, the threshold, the routes and the plaza's destinations stay
+ok   withGatesAt seed 11: the given slice is not written
+ok   withGatesAt seed 11: on a node the lower edge — index 9, node at 10
+ok   withGatesAt seed 11: 58 cm beside its route is taken, 63 cm a typed failure — E_INVARIANT
+ok   withGatesAt seed 11: a short list refused by type
+ok   withGatesAt seed 12: the gates' own points give an equal slice
+ok   withGatesAt seed 12: each gate slid by an edge: one point in four places, its edge and index, bearings kept
+ok   withGatesAt seed 12: the set, T, the threshold, the routes and the plaza's destinations stay
+ok   withGatesAt seed 12: the given slice is not written
+ok   withGatesAt seed 12: on a node the lower edge — index 9, node at 10
+ok   withGatesAt seed 12: 58 cm beside its route is taken, 63 cm a typed failure — E_INVARIANT
+ok   withGatesAt seed 12: a short list refused by type
+info withGatesAt: 12 towns, 36 gates slid
+OWN PROBES: all ok

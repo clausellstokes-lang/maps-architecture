@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 823953517 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=823953517 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/levelset.test.ts (36 tests | 1 failed) 1332ms
+   ❯ the level set (C-0017) (36)
+     × seed 1: the slice's set holds other nodes than T's, and crosses each edge where the share passes the level 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/levelset.test.ts > the level set (C-0017) > seed 1: the slice's set holds other nodes than T's, and crosses each edge where the share passes the level
+AssertionError: expected 457.4216575653627 to be less than 0.51
+ ❯ test/siting/levelset.test.ts:112:72
+    110|         // Read by hand: linear between the two shares, held in [0.1, …
+    111|         const f = Math.min(0.9, Math.max(0.1, (line.share[u] - line.le…
+    112|         expect(Math.abs(p.x - (pts[u].x + f * (pts[v].x - pts[u].x))))…
+       |                                                                        ^
+    113|         expect(Math.abs(p.y - (pts[u].y + f * (pts[v].y - pts[u].y))))…
+    114|         if (Math.abs(f - 0.5) > 0.1) off += 1;
+ ❯ test/siting/levelset.test.ts:108:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (3)
+      Tests  1 failed | 34 passed (61)
+   Start at  09:42:03
+   Duration  36.75s (tests 89%, transform 8%, import 2%)
+

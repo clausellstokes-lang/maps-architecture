@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 724472193 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=724472193 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/span-water.test.ts (9 tests | 1 failed) 1468ms
+   ❯ an unwalled stage takes the water between its own banks and no other (C-0602) (9)
+     × the triangles near a ring kept clear stay, over water too 121ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > the triangles near a ring kept clear stay, over water too
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/siting/span-water.test.ts:152:62
+    150|     const ring = [P(c.x - 50, c.y - 30), P(c.x + 50, c.y - 30), P(c.x,…
+    151|     const set = levelSet(field, threshold.t, { spanReachCm: REACH, kee…
+    152|     for (const q of ring) expect(insideRing(set.outline, q)).toBe(true…
+       |                                                              ^
+    153|     for (const i of [near, ...L.adjacency.subarray(6 * near, 6 * near …
+    154|     expect(set.rings).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (9)
+   Start at  09:48:41
+   Duration  4.16s (transform 54%, tests 36%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.18s · 54% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

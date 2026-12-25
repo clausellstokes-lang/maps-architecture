@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1100538554 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1100538554 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/clear.test.ts (25 tests | 1 failed) 9077ms
+   ❯ a rounded selection holds the triangles near a ring kept clear (C-0602) (1)
+     × rings laid outside the rounded line, where the rounding alone takes the nodes away: held, the land asked still the threshold's 110ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > a rounded selection holds the triangles near a ring kept clear (C-0602) > rings laid outside the rounded line, where the rounding alone takes the nodes away: held, the land asked still the threshold's
+AssertionError: expected [ 2668, 2669, 2747, 2748, 2749 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   2668,
++   2669,
++   2747,
++   2748,
++   2749,
++ ]
+
+ ❯ test/siting/clear.test.ts:373:57
+    371|       if (want.some((i) => free.selected[i] !== 1)) bare += 1;
+    372|       const set = levelSet(field, t, { round, keepClear: [ring] });
+    373|       expect(want.filter((i) => set.selected[i] !== 1)).toEqual([]);
+       |                                                         ^
+    374|       expect(set.landCm2).toBe(s.threshold.landCm2);
+    375|       expect(set.rings).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 9 passed (25)
+   Start at  09:41:50
+   Duration  12.49s (tests 73%, transform 23%, import 3%)
+

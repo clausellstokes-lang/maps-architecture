@@ -1,0 +1,4 @@
+TREE SOURCES (m1 clean):
+slice filled 1; levelSet(field, t1, { keepClear: [plaza.ring], round: { reachCm: 15000, first: true } }).filled 1 (the same selection as the slice's: true); selectNodes(field, t1, [plaza.ring]).filled 0; rings 1; n 3
+MUTANT A13 (line 464 removed):
+slice filled 0; levelSet(field, t1, { keepClear: [plaza.ring], round: { reachCm: 15000, first: true } }).filled 0 (the same selection as the slice's: true); selectNodes(field, t1, [plaza.ring]).filled 0; rings 1; n 3

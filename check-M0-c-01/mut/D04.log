@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 385239615 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=385239615 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/span-water.test.ts (9 tests | 1 failed) 1778ms
+   ❯ an unwalled stage takes the water between its own banks and no other (C-0602) (9)
+     × water at T = 0, the enclosure's, stays: a stage held on one bank keeps the water it held 178ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > water at T = 0, the enclosure's, stays: a stage held on one bank keeps the water it held
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/siting/span-water.test.ts:143:50
+    141|     const wet = L.points.map((_, i) => i).filter((i) => L.water[i] ===…
+    142|     expect(wet.filter((i) => held[i]).length).toBeGreaterThan(20);
+    143|     for (const i of wet) expect(set.selected[i]).toBe(held[i] ? 1 : 0);
+       |                                                  ^
+    144|   });
+    145|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (9)
+   Start at  09:44:31
+   Duration  4.76s (transform 52%, tests 39%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.39s · 52% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

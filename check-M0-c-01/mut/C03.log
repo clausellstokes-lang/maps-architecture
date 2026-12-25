@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 565748535 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=565748535 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/moved-gates.test.ts (7 tests | 1 failed) 499ms
+   ❯ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     × each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was 491ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/moved-gates.test.ts > withGatesAt: a slice takes its gates' new places (C-0602) > each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was
+AssertionError: expected { ordinal: +0, …(4) } to deeply equal { ordinal: +0, …(4) }
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      "x": 36474,
+      "y": -67263,
+    },
+    "bearingCdeg": 17242,
+    "edge": [
+-     16919,
+-     16719,
++     17319,
++     17119,
+    ],
+    "ordinal": 0,
+    "routeIndex": 30,
+  }
+
+ ❯ test/siting/moved-gates.test.ts:50:26
+     48|       const r = s.routes[i];
+     49|       // The bearing and the ordinal are the route's; the edge is the …
+     50|       expect(m.gates[i]).toEqual({ ordinal: g.ordinal, at, edge: [r.no…
+       |                          ^
+     51|       expect(m.gateSites[i]).toEqual({ ...s.gateSites[i], at });
+     52|       expect(m.destinations.filter((d) => d.id === `gate:${String(g.or…
+ ❯ test/siting/moved-gates.test.ts:46:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (7)
+   Start at  09:48:15
+   Duration  3.50s (transform 73%, tests 15%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.44s · 73% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

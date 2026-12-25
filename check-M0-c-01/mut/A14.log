@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 642810952 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=642810952 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/stage-edge.test.ts (12 tests | 1 failed) 36393ms
+   ❯ a walled stage 1 stands on its rounded edge (C-0602) (12)
+     × rolling ground with a river, seed 1 at CITY: the same 21925ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > rolling ground with a river, seed 1 at CITY: the same
+AssertionError: expected 87.5535337355027 to be less than or equal to 60
+ ❯ expectRound test/siting/stage-edge.test.ts:16:33
+     14|   expect(set.rings).toBe(1);
+     15|   expect(ringIsSimple(set.outline)).toBe(true);
+     16|   expect(sharpest(set.outline)).toBeLessThanOrEqual(60);
+       |                                 ^
+     17|   expect(keepsClear(set.outline, [s.plaza.ring])).toBe(true);
+     18|   for (const q of s.plaza.ring) expect(insideRing(set.outline, q)).toB…
+ ❯ test/siting/stage-edge.test.ts:60:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (12)
+   Start at  09:42:52
+   Duration  40.52s (tests 90%, transform 8%, import 1%)
+

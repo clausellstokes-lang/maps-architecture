@@ -1,0 +1,84 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/proof.test.ts (3 tests) 6279ms
+   ✓ S5a's strips with the pond's stop withheld (N-16) (3)
+     ✓ handed every stop, the strips are laid and keep off the pond and the puddle 2647ms
+     ✓ the puddle's stop withheld: a setback edge crossing it between two dry vertices refuses the strips' batch, nothing written 1867ms
+     ✓ the pond's stop withheld: a setback vertex in the pond refuses the strips' batch, nothing written 1761ms
+ ❯ |layout| test/growth/s5ab/held.test.ts (7 tests | 2 failed) 70364ms
+   ❯ the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) (7)
+     × relief-60 default at the test size, seed 12 (Q88's class; seed 2 until M0-e-02 S2 moved its river): stage 2's boundary holds stage 1's wall (was nine points up to 5.4 m outside), the handed boundary clear of it 1874ms
+     × relief-60 default at CITY, seed 1 (Q88's CITY reading): stage 2's boundary holds stage 1's wall (was nine points up to 2.3 m outside), the handed boundary clear of it 10547ms
+     ✓ a boundary that already holds the wall before it is the plain one (the repair's trigger): RIVER 900 ha / 30 ha seed 2, its wall 6.6 m inside 1675ms
+     ✓ relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 12201ms
+     ✓ relief-60 default seed 84 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 11648ms
+     ✓ relief-60 default seed 156 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 18458ms
+     ✓ relief-60 default seed 162 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 13957ms
+ ✓ |layout| test/growth/s5ab/resettle.test.ts (5 tests) 2425ms
+   ✓ resettleT (5)
+     ✓ equals a full recompute over the extended road set, lowering exactly the nodes whose T falls (60 road sets) 2339ms
+ ✓ |layout| test/growth/s5ab/q173.test.ts (8 tests | 6 skipped) 106625ms
+   ✓ Q173: the boundary S5a hands the stage-2 trace is clean, and the trace commits with every gate of it at its point (8)
+     ✓ relief-60 default seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 38011ms
+     ✓ relief-3000 default seed 32 (was E_INVARIANT trace: gate gate:7 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 68611ms
+ ❯ |layout| test/growth/s5ab/held-unit.test.ts (1 test | 1 failed) 1358ms
+   ❯ the held enclosure keeps a node T cannot reach out of the held set (N-49; C-0475 (2)) (1)
+     × a dry interior node inside the standing wall, cut off from T, stays out of stage 2's selection, a water node there out of the held set, while the nodes beside them are held 1356ms
+ ✓ |layout| test/growth/s5ab/held-coarse.test.ts (5 tests) 723512ms
+   ✓ the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) (5)
+     ✓ relief-60 coarse seed 88: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 47001ms
+     ✓ relief-60 coarse seed 178: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 140549ms
+     ✓ relief-60 coarse seed 188: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 11954ms
+     ✓ relief-60 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 261827ms
+     ✓ relief-60 coarse seed 197: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 262178ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/held-unit.test.ts > the held enclosure keeps a node T cannot reach out of the held set (N-49; C-0475 (2)) > a dry interior node inside the standing wall, cut off from T, stays out of stage 2's selection, a water node there out of the held set, while the nodes beside them are held
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/growth/s5ab/held-unit.test.ts:68:22
+     66|     expect(candidates.filter((u) => u !== cut && u !== wet && sel[u] !…
+     67|     // The node T cannot reach is not: held at T = 0 it would have ent…
+     68|     expect(sel[cut]).toBe(0);
+       |                      ^
+     69|     // The wet node is not held — the union reads its own T, not 0 — w…
+     70|     const union = held.field.T;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default at the test size, seed 12 (Q88's class; seed 2 until M0-e-02 S2 moved its river): stage 2's boundary holds stage 1's wall (was nine points up to 5.4 m outside), the handed boundary clear of it
+Error: sitefix: a stage before S5 refused: S3 E_INVARIANT
+ ❯ deriveToS5 test/growth/s5ab/sitefix.ts:76:30
+
+ ❯ stage2 test/growth/s5ab/held.test.ts:32:17
+ ❯ test/growth/s5ab/held.test.ts:64:52
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default at CITY, seed 1 (Q88's CITY reading): stage 2's boundary holds stage 1's wall (was nine points up to 2.3 m outside), the handed boundary clear of it
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5ab/held.test.ts:66:74
+     64|       const { line, selection, state, plain, m } = stage2(bp, seed);
+     65|       // The plain boundary (over stage 1's selection alone) leaves po…
+     66|       expect(line.filter((p) => !insideOf(plain.set.outline, p)).lengt…
+       |                                                                          ^
+     67|       expect(m.ok).toBe(true);
+     68|       if (!m.ok) return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  3 failed | 20 passed | 6 skipped (29)
+   Start at  10:20:13
+   Duration  916.58s (tests 99%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/near10/chunk-006.json

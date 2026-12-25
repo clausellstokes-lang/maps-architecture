@@ -1,0 +1,188 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -809336461 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-809336461 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/stage-edge.test.ts (12 tests | 1 failed) 37949ms
+   ❯ a walled stage 1 stands on its rounded edge (C-0602) (12)
+     × the reach is the table's: 150 m as shipped, and another where a view gives another 151ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > the reach is the table's: 150 m as shipped, and another where a view gives another
+AssertionError: expected Uint8Array[ 0, 0, 0, 0, 0, 0, 0, …(7430) ] to deeply equal Uint8Array[ 0, 0, 0, 0, 0, 0, 0, …(7430) ]
+
+- Expected
++ Received
+
+@@ -2754,12 +2754,12 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   1,
++   0,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -2987,10 +2987,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -3066,11 +3067,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -3721,10 +3721,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -3781,11 +3782,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -4040,11 +4040,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -4120,10 +4119,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -4198,11 +4198,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -4263,11 +4263,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -4344,11 +4344,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -4358,10 +4357,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -4668,14 +4668,14 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   1,
+-   1,
++   0,
++   0,
+    0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+
+ ❯ test/siting/stage-edge.test.ts:79:36
+     77|     expect(s.levelSet.selected).toEqual(at(15_000));
+     78|     const wide = s3Slice(reachOf(60));
+     79|     expect(wide.levelSet.selected).toEqual(at(6_000));
+       |                                    ^
+     80|     expect(wide.levelSet.selected).not.toEqual(s.levelSet.selected);
+     81|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (12)
+   Start at  09:42:55
+   Duration  42.36s (tests 90%, transform 9%, import 1%)
+

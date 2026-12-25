@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1202579316 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1202579316 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/moved-gates.test.ts (7 tests | 1 failed) 1043ms
+   ❯ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     × beside the route the nearest edge is taken within 60 cm; farther off it refuses, by type and with no throw 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/moved-gates.test.ts > withGatesAt: a slice takes its gates' new places (C-0602) > beside the route the nearest edge is taken within 60 cm; farther off it refuses, by type and with no throw
+AssertionError: expected 62 to be 60 // Object.is equality
+
+- Expected
++ Received
+
+- 60
++ 62
+
+ ❯ test/siting/moved-gates.test.ts:90:31
+     88|
+     89|   it('beside the route the nearest edge is taken within 60 cm; farther…
+     90|     expect(GATE_OFF_ROUTE_CM).toBe(60);
+       |                               ^
+     91|     const s = sliceOf(7);
+     92|     const [g] = s.gates;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (7)
+   Start at  09:48:19
+   Duration  4.03s (transform 62%, tests 27%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.43s · 62% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

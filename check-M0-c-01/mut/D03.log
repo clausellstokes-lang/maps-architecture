@@ -1,0 +1,55 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -592796529 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-592796529 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/span-water.test.ts (9 tests | 1 failed) 616ms
+   ❯ an unwalled stage takes the water between its own banks and no other (C-0602) (9)
+     × a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 170ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside
+AssertionError: expected [ Array(136) ] to deeply equal [ Array(133) ]
+
+- Expected
++ Received
+
+@@ -119,14 +119,17 @@
+    9790,
+    9791,
+    9907,
+    9908,
+    9909,
++   9910,
+    10027,
+    10028,
++   10029,
+    10146,
+    10147,
++   10148,
+    10265,
+    10266,
+    10267,
+    10385,
+    10386,
+
+ ❯ test/siting/span-water.test.ts:71:41
+     69|       const spanned = wet.filter((i) => between(L, plain.selected, i));
+     70|       const want = spanned.filter((i) => halfChosen(L, plain.selected,…
+     71|       expect(wetNodes(L, set.selected)).toEqual(want);
+       |                                         ^
+     72|       expect(wet.length).toBeGreaterThan(spanned.length);
+     73|       if (width > 6_000) expect(spanned.length).toBeGreaterThan(want.l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (9)
+   Start at  09:48:37
+   Duration  3.28s (transform 68%, tests 19%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.16s · 68% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

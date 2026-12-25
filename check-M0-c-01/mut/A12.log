@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1082987950 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1082987950 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/one-selection.test.ts (2 tests | 1 failed) 90ms
+   ❯ the stage-1 selection's one derivation, read from the source (C-0523; N-s6c-1) (2)
+     × the reading finds each planted fault: a selection of its own at either reader, the rings under a condition, a renamed levelSet 31ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/one-selection.test.ts > the stage-1 selection's one derivation, read from the source (C-0523; N-s6c-1) > the reading finds each planted fault: a selection of its own at either reader, the rings under a condition, a renamed levelSet
+AssertionError: let set = stageOneSet(lattice, field, t, round, gates.map((g) => g.at));: expected [ Array(1) ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ planted test/siting/one-selection.test.ts:83:32
+     81| /** The source with one of its own phrases, which it holds exactly onc…
+     82| function planted(at: string, by: string): string {
+     83|   expect(SOURCE.split(at), at).toHaveLength(2);
+       |                                ^
+     84|   return SOURCE.replace(at, () => by);
+     85| }
+ ❯ test/siting/one-selection.test.ts:97:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 1 passed (2)
+   Start at  09:42:50
+   Duration  814ms (import 63%, transform 17%, tests 13%, setup 6%, worker 1%)
+

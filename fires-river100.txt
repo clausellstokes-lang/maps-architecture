@@ -1,0 +1,4 @@
+{"fam":"river100","seed":32,"n":3,"gates":3,"wet":[1],"other":[1],"rungs":"","bugs":[]}
+{"fam":"river100","seed":167,"n":3,"gates":3,"wet":[2],"other":[2],"rungs":"","bugs":[]}
+{"fam":"river100","seed":290,"n":3,"gates":3,"wet":[],"other":[0],"rungs":"reroute","bugs":[]}
+done

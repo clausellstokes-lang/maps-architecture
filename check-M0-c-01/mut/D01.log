@@ -1,0 +1,57 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1192733663 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1192733663 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/span-water.test.ts (9 tests | 1 failed) 354ms
+   ❯ an unwalled stage takes the water between its own banks and no other (C-0602) (9)
+     × a river 60 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 343ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > a river 60 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside
+AssertionError: expected [ 6302, 6303, 6422, 6423, 6424, …(80) ] to deeply equal [ 6302, 6422, 6423, 6424, 6543, …(77) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,8 @@
+  [
+    6302,
++   6303,
+    6422,
+    6423,
+    6424,
+    6543,
+    6544,
+@@ -77,8 +78,10 @@
+    10026,
+    10144,
+    10145,
+    10263,
+    10264,
++   10265,
+    10383,
++   10384,
+    10503,
+  ]
+
+ ❯ test/siting/span-water.test.ts:71:41
+     69|       const spanned = wet.filter((i) => between(L, plain.selected, i));
+     70|       const want = spanned.filter((i) => halfChosen(L, plain.selected,…
+     71|       expect(wetNodes(L, set.selected)).toEqual(want);
+       |                                         ^
+     72|       expect(wet.length).toBeGreaterThan(spanned.length);
+     73|       if (width > 6_000) expect(spanned.length).toBeGreaterThan(want.l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (9)
+   Start at  09:48:33
+   Duration  3.16s (transform 75%, import 12%, tests 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.28s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

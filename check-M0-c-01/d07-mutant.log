@@ -1,0 +1,13 @@
+25 of 40 level sets differ with the reach given beside round
+  river 60 m at x 150 m, 30 ha walled, seed 3: 6 nodes differ, filled 0 / 1, contour 144 / 154 vertices
+  river 100 m at x 150 m, 30 ha walled, seed 3: 2 nodes differ, filled 0 / 0, contour 144 / 144 vertices
+  river 100 m at x 150 m, 100 ha walled, seed 3: 1 nodes differ, filled 0 / 0, contour 272 / 274 vertices
+  river 200 m at x 150 m, 30 ha walled, seed 3: 2 nodes differ, filled 0 / 0, contour 146 / 146 vertices
+  river 200 m at x 150 m, 100 ha walled, seed 3: 11 nodes differ, filled 0 / 0, contour 314 / 318 vertices
+  river 100 m at x 200 m, 100 ha walled, seed 3: 4 nodes differ, filled 0 / 0, contour 276 / 276 vertices
+  river 60 m at x 100 m, 100 ha walled, seed 4: 2 nodes differ, filled 0 / 0, contour 260 / 260 vertices
+  river 60 m at x 150 m, 30 ha walled, seed 4: 22 nodes differ, filled 0 / 0, contour 146 / 146 vertices
+  river 100 m at x 150 m, 30 ha walled, seed 4: 2 nodes differ, filled 0 / 0, contour 144 / 144 vertices
+  river 100 m at x 150 m, 100 ha walled, seed 4: 1 nodes differ, filled 0 / 0, contour 274 / 276 vertices
+  river 200 m at x 150 m, 30 ha walled, seed 4: 2 nodes differ, filled 0 / 0, contour 144 / 144 vertices
+  river 200 m at x 150 m, 100 ha walled, seed 4: 5 nodes differ, filled 0 / 0, contour 316 / 318 vertices

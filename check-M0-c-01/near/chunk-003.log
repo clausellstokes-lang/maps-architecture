@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/span-water.test.ts (9 tests) 2632ms
+   ✓ an unwalled stage takes the water between its own banks and no other (C-0602) (9)
+     ✓ a river 60 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 591ms
+     ✓ a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 323ms
+     ✓ a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 372ms
+     ✓ a dry field is the same, byte for byte, with the reach given 475ms
+ ✓ |layout| test/siting/stage-edge.test.ts (12 tests) 34401ms
+   ✓ a walled stage 1 stands on its rounded edge (C-0602) (12)
+     ✓ flat, seed 1: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 579ms
+     ✓ flat, seed 7: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 302ms
+     ✓ a river, seed 1 at CITY: the same 4061ms
+     ✓ a river, seed 9 at CITY: the same 3369ms
+     ✓ a river, seed 23 at CITY: the same 3607ms
+     ✓ rolling ground with a river, seed 1 at CITY: the same 8670ms
+     ✓ rolling ground with a river, seed 2 at CITY: the same 8427ms
+     ✓ rolling ground with a river, seed 12 at CITY: the same 4823ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 608ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 434ms
+ ✓ |tables| test/cell/cell.test.ts (75 tests) 128ms
+ ✓ |tables| test/data/census.test.ts (5 tests) 10ms
+ ✓ |tables| test/data/golden.test.ts (14 tests) 7ms
+
+ Test Files  6 passed (6)
+      Tests  120 passed (120)
+   Start at  09:40:19
+   Duration  44.76s (tests 86%, transform 10%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/near/chunk-003.json

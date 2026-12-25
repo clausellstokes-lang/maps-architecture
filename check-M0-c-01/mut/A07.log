@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2143156112 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2143156112 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/clear.test.ts (25 tests | 1 failed) 6904ms
+   ❯ the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) (5)
+     × Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza 6891ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) > Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza
+AssertionError: expected 378886114.1556919 to be 373473455.3820392 // Object.is equality
+
+- Expected
++ Received
+
+- 373473455.3820392
++ 378886114.1556919
+
+ ❯ expectHeld test/siting/clear.test.ts:42:30
+     40|   expect(lacks(s, levelSet(s.field, s.threshold.t).selected)).toBe(own…
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+       |                              ^
+     43|   expect(againstPlaza(s)).toEqual(CLEAR);
+     44|   for (const q of s.plaza.ring) expect(insideRing(s.levelSet.outline, …
+ ❯ test/siting/clear.test.ts:61:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (3)
+      Tests  1 failed (25)
+   Start at  09:41:56
+   Duration  10.51s (tests 67%, transform 29%, import 4%)
+
+  Transform  |layout| transforming modules took 2.95s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
