@@ -1,0 +1,19 @@
+{
+ "id": "A2",
+ "file": "packages/layout/test/enceinte/exact-lines.test.ts",
+ "what": "LINE 1: mitred for round joins (the mirror of the call)",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 5,
+ "failed": 7,
+ "red": [
+  "exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall square: both lines, at both widths",
+  "exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall notch: both lines, at both widths",
+  "exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall sharp: both lines, at both widths",
+  "exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall waist: both lines, at both widths",
+  "exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall pocket: both lines, at both widths",
+  "exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall bay: both lines, at both widths",
+  "exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall city: both lines, at both widths"
+ ]
+}

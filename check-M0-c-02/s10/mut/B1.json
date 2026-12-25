@@ -1,0 +1,15 @@
+{
+ "id": "B1",
+ "file": "packages/layout/src/enceinte/strips.ts",
+ "what": "LINE 2: corridorRings without the option",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 107,
+ "failed": 3,
+ "red": [
+  "strips.test.ts > the strips (C-0033) seed 3: the strips end at each gate's corridor \u2014 none enters it, each reaches it",
+  "strips.test.ts > the strips (C-0033) seed 5: the strips end at each gate's corridor \u2014 none enters it, each reaches it",
+  "words.test.ts > every call of the enceinte asks for the exact engine (C-0650 line 2) a CITY town's S3 and its stage 2's wall: `buffer`, by the exact engine, from both of its places"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "D2",
+ "file": "packages/layout/src/enceinte/rungs.ts",
+ "what": "LINE 4: the merge before the test left out",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 109,
+ "failed": 1,
+ "red": [
+  "fwall.test.ts > the union's near points (C-0650) the union hands no side shorter than that on: two points 20 cm apart on its line, read as a self-touch before"
+ ]
+}

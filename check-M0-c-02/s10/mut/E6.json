@@ -1,0 +1,11 @@
+{
+ "id": "E6",
+ "file": "packages/layout/src/enceinte/trace.ts",
+ "what": "own: a lost pin read as `empty`",
+ "applied": true,
+ "restored": true,
+ "rc": 0,
+ "passed": 110,
+ "failed": 0,
+ "red": []
+}

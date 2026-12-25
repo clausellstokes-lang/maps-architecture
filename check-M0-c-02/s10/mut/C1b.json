@@ -1,0 +1,13 @@
+{
+ "id": "C1b",
+ "file": "packages/layout/src/enceinte/trace.ts",
+ "what": "LINE 3: the band held against the boundary argument",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 109,
+ "failed": 1,
+ "red": [
+  "laid.test.ts > traceBase takes a laid line as it is refused: a side past 40 m of the edge \u2014 measured from the edge handed over, never from the line"
+ ]
+}

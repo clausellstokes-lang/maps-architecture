@@ -1,0 +1,17 @@
+{
+ "id": "C3",
+ "file": "packages/layout/src/enceinte/commit.ts",
+ "what": "LINE 3: the reason of a fallback dropped (a refused batch)",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 105,
+ "failed": 5,
+ "red": [
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) flat 1: the strips refuse the course once, after their own part is written \u2014 the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told",
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) river 13: the strips refuse the course once, after their own part is written \u2014 the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told",
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) trace and strips are one batch, each form of the line a batch of its own; the slice given is not written",
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) the insertion's refusal of the laid line is the reason, its code and its text",
+  "words.test.ts > a refusal keeps its own words (C-0650 line 5) through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer"
+ ]
+}

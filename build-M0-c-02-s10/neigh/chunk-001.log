@@ -1,0 +1,225 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/backbone/route.test.ts (18 tests) 964ms
+ ❯ |layout| test/backbone/spines.test.ts (12 tests | 12 failed) 4266ms
+   ❯ the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) (4)
+     × 4078456246: S4 commits, every way one simple path, the spur's node not on the committed course 752ms
+     × 1104735897: S4 commits, every way one simple path, the spur's node not on the committed course 316ms
+     × 2787492733: S4 commits, every way one simple path, the spur's node not on the committed course 198ms
+     × 1625622056: S4 commits, every way one simple path, the spur's node not on the committed course 157ms
+   ❯ the gate end: a corridor node beyond the committed wall is dropped (Q52 A on EP-20's frame) (3)
+     × 1334794515: S4 commits, every way one simple path, each inward part's points inside the wall 345ms
+     × 3068986432: S4 commits, every way one simple path, each inward part's points inside the wall 364ms
+     × 3296267945: S4 commits, every way one simple path, each inward part's points inside the wall 358ms
+   ❯ the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) (5)
+     × small river 9: the join along the spike is refused, the part kept as given — no way on the wall, the part counted 418ms
+     × small river 1192931101: a join crossing the wall elsewhere is refused, the part kept as given and counted 408ms
+     × EP-20 3068986432: the outward way the insertion lays along the wall is read from the arena and counted 316ms
+     × small river 238: a way laid along the wall against its direction is counted from the arena 253ms
+     × EP-20 121: a way laid along the wall against its direction is counted from the arena 378ms
+ ❯ |layout| test/backbone/stage.test.ts (10 tests | 1 failed) 4835ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ declares id S4, the declared op form, F-ROUTE its ladder, the town its lineage unit, route.nodes among its laws 6ms
+     ✓ reads its input from the model record and refuses one without the slice, the commits or the façade 1ms
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 2874ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 1023ms
+   ❯ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     × counts each outward part that meets the wall off its gate, and each inward one 925ms
+   ✓ onGateSide's hold and its guard (c-03 S3, S4) (5)
+     ✓ drops the point beyond the wall and joins the gate to the first point inside when that join keeps clear 1ms
+     ✓ keeps the part as given when the join meets the wall elsewhere (a dent between the gate and the point) 0ms
+     ✓ keeps the part as given when the join passes a wall vertex within attractCm (the insertion would lay it on the wall) 0ms
+     ✓ keeps the part as given when the join's far end lies within attractCm of a wall side 0ms
+     ✓ cuts the join's crossing of the part's own course, or keeps the part as given where the loop holds a held point or the new join is not clear 2ms
+ ✓ |layout| test/backbone/simple.test.ts (1 test) 3712ms
+   ✓ no committed S4 way meets itself except at its ends (c-03 S5) (1)
+     ✓ at any seed of the small sites and frames; and S4 refuses none of them for a way that branches 3710ms
+ ✓ |layout| test/backbone/span.test.ts (4 tests) 4721ms
+   ✓ a route through a crossing site lays the span and the Bridge becomes built (C-0076) (4)
+     ✓ seed 1: the span through the two deck_end vertices, the Bridge built, the far site still a site 1980ms
+     ✓ seed 2: the span through the two deck_end vertices, the Bridge built, the far site still a site 1366ms
+     ✓ seed 3: the span through the two deck_end vertices, the Bridge built, the far site still a site 1217ms
+ ✓ |layout| test/backbone/smooth.test.ts (5 tests) 9ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) > 4078456246: S4 commits, every way one simple path, the spur's node not on the committed course
+ FAIL  |layout| test/backbone/spines.test.ts > the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) > 1104735897: S4 commits, every way one simple path, the spur's node not on the committed course
+ FAIL  |layout| test/backbone/spines.test.ts > the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) > 2787492733: S4 commits, every way one simple path, the spur's node not on the committed course
+ FAIL  |layout| test/backbone/spines.test.ts > the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) > 1625622056: S4 commits, every way one simple path, the spur's node not on the committed course
+AssertionError: a spur at an attach point: expected 0 to be greater than 0
+ ❯ test/backbone/spines.test.ts:87:57
+     85|       // whose next edge passes the attach point within attractCm — th…
+     86|       const spurs = t.s4.routes.filter((r) => r.part === 'inward' && r…
+     87|       expect(spurs.length, 'a spur at an attach point').toBeGreaterTha…
+       |                                                         ^
+     88|       for (const r of spurs) {
+     89|         const g = t.s4.graph.routes.find((x) => x.id === r.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end: a corridor node beyond the committed wall is dropped (Q52 A on EP-20's frame) > 1334794515: S4 commits, every way one simple path, each inward part's points inside the wall
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end: a corridor node beyond the committed wall is dropped (Q52 A on EP-20's frame) > 3068986432: S4 commits, every way one simple path, each inward part's points inside the wall
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end: a corridor node beyond the committed wall is dropped (Q52 A on EP-20's frame) > 3296267945: S4 commits, every way one simple path, each inward part's points inside the wall
+AssertionError: a corridor node beyond the wall: expected 0 to be greater than 0
+ ❯ test/backbone/spines.test.ts:112:64
+    110|         if (!insideRing(wall, p)) beyond.push(p);
+    111|       }
+    112|       expect(beyond.length, 'a corridor node beyond the wall').toBeGre…
+       |                                                                ^
+    113|       // Committed: no inward part holds such a node, and every inward…
+    114|       for (const r of t.s4.routes.filter((x) => x.part === 'inward')) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) > small river 9: the join along the spike is refused, the part kept as given — no way on the wall, the part counted
+AssertionError: expected [ '-3948,-2403', '-4573,-4197', …(2) ] to deeply equal [ '9693,-175', '12749,386', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "9693,-175",
+-   "12749,386",
+-   "13861,2083",
+-   "15278,2087",
++   "-3948,-2403",
++   "-4573,-4197",
++   "-7552,-4661",
++   "-8593,-4621",
+  ]
+
+ ❯ test/backbone/spines.test.ts:170:45
+    168|     expect([...alongWall(t)]).toEqual([]);
+    169|     // As given: the nodes beyond the wall next to the gate are kept, …
+    170|     expect(route(t, 'gate:1/in').slice(-4)).toEqual(['9693,-175', '127…
+       |                                             ^
+    171|     expect([...offGateParts(t)]).toEqual(['gate:1/in']);
+    172|     expect(t.s4.report.offGate).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) > small river 1192931101: a join crossing the wall elsewhere is refused, the part kept as given and counted
+AssertionError: expected [ '2210,-4428', '2875,-4179', …(2) ] to deeply equal [ '-7669,4665', '-9873,4587', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "-7669,4665",
+-   "-9873,4587",
+-   "-11202,6534",
+-   "-12082,7651",
++   "2210,-4428",
++   "2875,-4179",
++   "4054,-6302",
++   "4063,-6321",
+  ]
+
+ ❯ test/backbone/spines.test.ts:180:45
+    178|     simpleWays(t);
+    179|     expect([...alongWall(t)]).toEqual([]);
+    180|     expect(route(t, 'gate:0/in').slice(-4)).toEqual(['-7669,4665', '-9…
+       |                                             ^
+    181|     expect([...offGateParts(t)]).toEqual(['gate:0/in']);
+    182|     expect(t.s4.report.offGate).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) > EP-20 3068986432: the outward way the insertion lays along the wall is read from the arena and counted
+AssertionError: expected [] to deeply equal [ 'gate:0/out' ]
+
+- Expected
++ Received
+
+- [
+-   "gate:0/out",
+- ]
++ []
+
+ ❯ test/backbone/spines.test.ts:189:31
+    187|     expect(t.bugs).toEqual([]);
+    188|     simpleWays(t);
+    189|     expect([...alongWall(t)]).toEqual(['gate:0/out']);
+       |                               ^
+    190|     expect(t.s4.report.offGate).toBe(offGateParts(t).size);
+    191|     expect(t.s4.report.offGate).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) > small river 238: a way laid along the wall against its direction is counted from the arena
+AssertionError: expected [] to deeply equal [ 'gate:0/in' ]
+
+- Expected
++ Received
+
+- [
+-   "gate:0/in",
+- ]
++ []
+
+ ❯ test/backbone/spines.test.ts:208:33
+    206|       expect(t.bugs).toEqual([]);
+    207|       simpleWays(t);
+    208|       expect([...alongWall(t)]).toEqual([id]);
+       |                                 ^
+    209|       // Against its direction: every edge a way shares with the wall …
+    210|       const own = new Set(halfEdges(t, t.commit.enceinte.trace));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |layout| test/backbone/spines.test.ts > the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) > EP-20 121: a way laid along the wall against its direction is counted from the arena
+AssertionError: expected [] to deeply equal [ 'gate:5/in' ]
+
+- Expected
++ Received
+
+- [
+-   "gate:5/in",
+- ]
++ []
+
+ ❯ test/backbone/spines.test.ts:208:33
+    206|       expect(t.bugs).toEqual([]);
+    207|       simpleWays(t);
+    208|       expect([...alongWall(t)]).toEqual([id]);
+       |                                 ^
+    209|       // Against its direction: every edge a way shares with the wall …
+    210|       const own = new Set(halfEdges(t, t.commit.enceinte.trace));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |layout| test/backbone/stage.test.ts > routesFromSlice's off-gate count (C-0236 (9)) > counts each outward part that meets the wall off its gate, and each inward one
+AssertionError: expected [ 'gate:0/in', 'gate:1/in', …(1) ] to deeply equal [ 'gate:0/out', 'gate:1/out', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "gate:0/out",
+-   "gate:1/out",
+-   "gate:2/out",
++   "gate:0/in",
++   "gate:1/in",
++   "gate:2/in",
+  ]
+
+ ❯ test/backbone/stage.test.ts:116:83
+    114|     const ids = (part: 'in' | 'out'): string[] => c.value.gates.filter…
+    115|     expect(routesFromSlice(c.value.slice, c.value, rg).wallCrossings).…
+    116|     expect(routesFromSlice(slice, scaled(1.02), rg).wallCrossings.slic…
+       |                                                                                   ^
+    117|     expect(routesFromSlice(slice, scaled(0.98), rg).wallCrossings.slic…
+    118|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  13 failed | 37 passed (50)
+   Start at  11:24:26
+   Duration  26.46s (tests 73%, transform 14%, import 12%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-s10/neigh/chunk-001.json

@@ -1,0 +1,43 @@
+flat default 10 13 16 19
+flat default 21 3 6 9
+relief-3000 coarse 100 127 14 16
+relief-3000 coarse 168 18 189 199
+relief-3000 coarse 21 24 27 3
+relief-3000 coarse 31 34 37 4
+relief-3000 coarse 42 45 48 50
+relief-3000 coarse 53 56 59 69
+relief-3000 coarse 8 91 44 166
+relief-3000 default 100 127 14 16
+relief-3000 default 168 18 189 199
+relief-3000 default 21 24 27 3
+relief-3000 default 31 34 37 4
+relief-3000 default 42 45 48 50
+relief-3000 default 53 56 59 69
+relief-3000 default 8 91 44 166
+relief-3000 default 20 51
+relief-60 coarse 11 117 121 131
+relief-60 coarse 146 153 17 194
+relief-60 coarse 20 23 242 27
+relief-60 coarse 3 307 33 343
+relief-60 coarse 37 4 42 45
+relief-60 coarse 48 50 53 56
+relief-60 coarse 59 62 7 8
+relief-60 coarse 85 90 197 38
+relief-60 coarse 330 305 84
+relief-60 default 10 116 12 13
+relief-60 default 143 156 17 19
+relief-60 default 2 22 25 28
+relief-60 default 30 33 36 39
+relief-60 default 41 44 47 5
+relief-60 default 52 55 58 60
+relief-60 default 69 77 85 90
+relief-60 default 42 67 15 38
+relief-60 default 173 56
+river default 101 13 16 19
+river default 21 3 5 8
+river default 20
+river900 default 14
+riverN default 6
+smallriver default 11 14 17 2
+smallriver default 4 7 9 15
+smallriver default 6

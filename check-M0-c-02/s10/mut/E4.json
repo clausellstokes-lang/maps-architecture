@@ -1,0 +1,13 @@
+{
+ "id": "E4",
+ "file": "packages/layout/src/enceinte/trace.ts",
+ "what": "LINE 5: the simplify's refusal untold beside the rung",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 109,
+ "failed": 1,
+ "red": [
+  "words.test.ts > a refusal keeps its own words (C-0650 line 5) the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or beside the rung it ran in"
+ ]
+}

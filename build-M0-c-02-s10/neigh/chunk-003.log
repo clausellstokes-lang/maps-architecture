@@ -1,0 +1,949 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 2 failed) 100130ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 52174ms
+     ✓ the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 150ms
+     ✓ the S5b roads: ways after S4's, a T junction on a standing way, an end at the frame, rows in the arena 13ms
+     ✓ T is one field: stage 2 reads S3's field itself, stage 3 the field S5b re-settled, never a new one 2ms
+     × pins the junction each S5b road leaves on seed 2 7ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 5959ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 11679ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad stream 9014ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 5896ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 4171ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     ✓ N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 4884ms
+     ✓ a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 1) 3488ms
+     × a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (400 ha, seed 3) 2683ms
+ ❯ |layout| test/growth/s5ab/boundary.test.ts (16 tests | 1 failed) 1709ms
+   ❯ stageBoundary (7)
+     × stage 1 is S3's contour: its threshold, its selection, its contour 734ms
+     ✓ stage k ≥ 2: {T ≤ t_k} ∪ enclosure(k − 1) holds stages 1 … k's land within one cell and the enclosure 614ms
+     ✓ the union keeps the stages nested where T stands higher than t_k inside the previous enclosure (a moat's case) 27ms
+     ✓ the union field: T held at 0 on the enclosure, unchanged elsewhere; null is T itself 141ms
+     ✓ a stage on a frame its land cannot fill is capped (the shortfall reported); one that adds no land folds 120ms
+     ✓ refuses a stage out of range and a stage k ≥ 2 without its enclosure 1ms
+     ✓ withPins keeps the selection and puts each pin (a contour vertex) in the outline 61ms
+   ✓ boundaryCrossings (2)
+     ✓ counts each crossing once, in way order then along the way, with its side, half-edge and bearing 1ms
+     ✓ a way through an outline vertex counts once; a way that only touches it counts 1ms
+   ✓ crossingsThrough: c counts a crossing, not a graze (§4.4 S5b; N-9, C-0452 (9)) (2)
+     ✓ a way tangent to the outline at a vertex of its own, or touching a corner from outside, is no crossing 2ms
+     ✓ every crossing is kept: through a side, through an outline vertex, at a way vertex on a side, at a run's end 1ms
+   ✓ insertOnOutline (1)
+     ✓ puts each point in on its side, in order along it, without doubling a vertex 0ms
+   ✓ squareGates (4)
+     ✓ a way square to the side: the vertices within the reach replaced by the two points on its normal 2ms
+     ✓ an oblique way: the wall crosses it square, the points along its normal in the outline's direction 0ms
+     ✓ stops at another gate and keeps the outline where squaring would make it touch itself 1ms
+     ✓ keeps the outline where a squaring would make it touch itself as the trace reads a touch, though it stays simple (C-0475 (1)) 1ms
+ ❯ |layout| test/growth/s5ab/held.test.ts (7 tests | 2 failed) 95020ms
+   ❯ the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) (7)
+     ✓ relief-60 default at the test size, seed 12 (Q88's class; seed 2 until M0-e-02 S2 moved its river): stage 2's boundary holds stage 1's wall (was nine points up to 5.4 m outside), the handed boundary clear of it 3095ms
+     × relief-60 default at CITY, seed 1 (Q88's CITY reading): stage 2's boundary holds stage 1's wall (was nine points up to 2.3 m outside), the handed boundary clear of it 9855ms
+     × a boundary that already holds the wall before it is the plain one (the repair's trigger): RIVER 900 ha / 30 ha seed 2, its wall 6.6 m inside 1464ms
+     ✓ relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 18315ms
+     ✓ relief-60 default seed 84 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 17472ms
+     ✓ relief-60 default seed 156 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 28525ms
+     ✓ relief-60 default seed 162 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 16288ms
+ ✓ |layout| test/growth/s5ab/guards.test.ts (14 tests) 15ms
+ ❯ |layout| test/growth/s5ab/held-unit.test.ts (1 test | 1 failed) 963ms
+   ❯ the held enclosure keeps a node T cannot reach out of the held set (N-49; C-0475 (2)) (1)
+     × a dry interior node inside the standing wall, cut off from T, stays out of stage 2's selection, a water node there out of the held set, while the nodes beside them are held 962ms
+ ❯ |layout| test/growth/s5ab/held-coarse.test.ts (5 tests | 4 failed) 72639ms
+   ❯ the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) (5)
+     × relief-60 coarse seed 88: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 11656ms
+     × relief-60 coarse seed 178: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 9004ms
+     ✓ relief-60 coarse seed 188: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 14346ms
+     × relief-60 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 24173ms
+     × relief-60 coarse seed 197: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 13457ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/boundary.test.ts > stageBoundary > stage 1 is S3's contour: its threshold, its selection, its contour
+AssertionError: expected [ Array(46201) ] to deeply equal [ Array(46201) ]
+
+- Expected
++ Received
+
+@@ -16693,10 +16693,12 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -16890,14 +16892,12 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+-   0,
+-   0,
+-   0,
++   1,
++   1,
+    1,
+    1,
+    1,
+    1,
+    0,
+@@ -16916,10 +16916,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17091,23 +17092,20 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+-   0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+-   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17117,11 +17115,13 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
++   1,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17303,12 +17303,13 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+-   1,
++   0,
++   0,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17491,11 +17492,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -17506,10 +17506,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -17519,11 +17520,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17721,10 +17721,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17920,11 +17921,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -18889,11 +18889,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -18924,11 +18924,12 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
++   0,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -19124,11 +19125,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -19325,11 +19325,12 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
++   0,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -19486,11 +19487,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -19883,12 +19883,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -20082,10 +20081,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -20281,11 +20281,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -20531,11 +20530,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -20881,10 +20880,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -20933,11 +20933,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -21081,10 +21081,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -21279,12 +21280,12 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+-   0,
++   1,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -21479,11 +21480,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -21534,11 +21535,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -22334,11 +22334,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -23081,11 +23081,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -23281,10 +23280,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -23530,11 +23530,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -23929,11 +23929,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -24080,11 +24080,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -24129,10 +24129,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -24327,11 +24328,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -24527,11 +24527,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -25127,10 +25127,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -25327,11 +25328,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -25482,11 +25482,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -25529,10 +25528,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -25929,11 +25929,12 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -26083,11 +26084,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -27687,12 +27687,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -27887,13 +27885,13 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   1,
+-   1,
++   0,
++   0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -27919,10 +27917,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -28087,10 +28086,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -28116,11 +28116,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -28288,10 +28287,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -28898,13 +28898,13 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+-   1,
+-   1,
++   0,
++   0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -29089,11 +29089,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -29105,22 +29104,20 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+-   0,
+-   0,
+-   0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -29292,10 +29289,14 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
++   1,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -29312,10 +29313,11 @@
+    0,
+    1,
+    1,
+    1,
+    1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -29490,10 +29492,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -29507,15 +29510,12 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+-   0,
+-   0,
+-   0,
+-   0,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+
+ ❯ test/growth/s5ab/boundary.test.ts:39:33
+     37|     expect(b.threshold.t).toBe(s.threshold.t);
+     38|     expect(b.landCm2).toBe(s.threshold.landCm2);
+     39|     expect([...b.set.selected]).toEqual([...s.levelSet.selected]);
+       |                                 ^
+     40|     expect(b.set.contour).toEqual(s.levelSet.contour);
+     41|     expect(b.enclosureCm2).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > pins the junction each S5b road leaves on seed 2
+AssertionError: expected [ 'way:14 way:3 48864,-50217', …(6) ] to deeply equal [ 'way:14 way:13 -7422,77862', …(6) ]
+
+- Expected
++ Received
+
+  [
+-   "way:14 way:13 -7422,77862",
+-   "way:15 way:11 12015,-94144",
+-   "way:16 way:7 77028,49706",
+-   "way:17 way:13 -10717,95941",
+-   "way:18 way:1 84997,-41209",
+-   "way:19 way:15 -33425,-79288",
+-   "way:20 way:15 -10662,-85885",
++   "way:14 way:3 48864,-50217",
++   "way:15 way:9 9434,94037",
++   "way:16 way:7 -81815,-43308",
++   "way:17 way:14 -3888,-75932",
++   "way:18 way:5 82044,43450",
++   "way:19 way:18 56129,71878",
++   "way:20 way:15 -33732,75327",
+  ]
+
+ ❯ test/growth/s5ab/growth.test.ts:132:17
+    130|     const g = cityGrown(2);
+    131|     const got = g.growth.stages.flatMap((s) => s.roads.map((r) => `${r…
+    132|     expect(got).toEqual(FROM_SEED_2);
+       |                 ^
+    133|   });
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (400 ha, seed 3)
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "seed 3: stage 3: 0 primaries added for N_k 5 − c 4 (unserved [])",
++   "seed 3: stage 3: 1 destinations short on an uncapped stage",
+  ]
+
+ ❯ test/growth/s5ab/growth.test.ts:308:27
+    306|     const g = grow(flatFixture(3, { frameAreaHa: 400, walledHa: 30 }));
+    307|     // Every promise but the one this destination breaks by design: ea…
+    308|     expect(violations(g)).toEqual([`seed 3: stage 3: 0 primaries added…
+       |                           ^
+    309|     const s3 = g.growth.stages[2];
+    310|     expect(s3.unserved).toEqual([{ stage: 3, pick: 0, why: 'invalid', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) > relief-60 coarse seed 88: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) > relief-60 coarse seed 178: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) > relief-60 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) > relief-60 coarse seed 197: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+AssertionError: expected [ 'S5 E_SELF_INTERSECT' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "S5 E_SELF_INTERSECT",
++ ]
+
+ ❯ test/growth/s5ab/held-coarse.test.ts:14:22
+     12|     it(`relief-60 coarse seed ${String(seed)}: S5 commits (was E_SELF_…
+     13|       const d = deriveThroughS5(RELIEF_60, seed, 'coarse');
+     14|       expect(d.bugs).toEqual([]);
+       |                      ^
+     15|       expect(d.growth).toBeDefined();
+     16|       if (d.growth === undefined) return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |layout| test/growth/s5ab/held-unit.test.ts > the held enclosure keeps a node T cannot reach out of the held set (N-49; C-0475 (2)) > a dry interior node inside the standing wall, cut off from T, stays out of stage 2's selection, a water node there out of the held set, while the nodes beside them are held
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/growth/s5ab/held-unit.test.ts:68:22
+     66|     expect(candidates.filter((u) => u !== cut && u !== wet && sel[u] !…
+     67|     // The node T cannot reach is not: held at T = 0 it would have ent…
+     68|     expect(sel[cut]).toBe(0);
+       |                      ^
+     69|     // The wet node is not held — the union reads its own T, not 0 — w…
+     70|     const union = held.field.T;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default at CITY, seed 1 (Q88's CITY reading): stage 2's boundary holds stage 1's wall (was nine points up to 2.3 m outside), the handed boundary clear of it
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5ab/held.test.ts:66:74
+     64|       const { line, selection, state, plain, m } = stage2(bp, seed);
+     65|       // The plain boundary (over stage 1's selection alone) leaves po…
+     66|       expect(line.filter((p) => !insideOf(plain.set.outline, p)).lengt…
+       |                                                                          ^
+     67|       expect(m.ok).toBe(true);
+     68|       if (!m.ok) return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > a boundary that already holds the wall before it is the plain one (the repair's trigger): RIVER 900 ha / 30 ha seed 2, its wall 6.6 m inside
+AssertionError: expected [ { x: -17809, y: 16858 } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "x": -17809,
++     "y": 16858,
++   },
++ ]
+
+ ❯ test/growth/s5ab/held.test.ts:90:65
+     88|     const bp: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_B…
+     89|     const { line, plain, m } = stage2(bp, 2);
+     90|     expect(line.filter((p) => !insideOf(plain.set.outline, p))).toEqua…
+       |                                                                 ^
+     91|     expect(m.ok).toBe(true);
+     92|     if (!m.ok) return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+
+ Test Files  5 failed | 1 passed (6)
+      Tests  10 failed | 46 passed (56)
+   Start at  11:24:53
+   Duration  277.76s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-s10/neigh/chunk-003.json

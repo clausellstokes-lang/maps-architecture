@@ -1,0 +1,14 @@
+{
+ "id": "E7",
+ "file": "packages/layout/src/enceinte/rungs.ts",
+ "what": "LINE 5: unionOuter reads any refusal as `empty`",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 108,
+ "failed": 2,
+ "red": [
+  "words.test.ts > a refusal keeps its own words (C-0650 line 5) the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands",
+  "words.test.ts > a refusal keeps its own words (C-0650 line 5) an empty region, and it alone, is 'empty' under the rung"
+ ]
+}

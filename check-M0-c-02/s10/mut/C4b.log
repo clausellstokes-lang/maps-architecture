@@ -1,0 +1,261 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s10/m1
+
+ ❯ |layout| test/enceinte/laid.test.ts (32 tests | 12 failed) 31118ms
+   ✓ traceBase takes a laid line as it is (7)
+     ✓ point for point, sides of 8 m and corners among them; the report says that nothing else ran 204ms
+     ✓ refused: a line that touches itself, one through the core, one that leaves the core outside 14ms
+     ✓ refused: a gate whose two sides meet at less than 100 degrees; at 101 it stands, and the angle is the gate's alone 72ms
+     ✓ refused: a side past 40 m of the edge — measured from the edge handed over, never from the line 152ms
+     ✓ a side 0.8 m long at 39.95 m from the edge keeps the band: where the bound clears nothing the side is measured 76ms
+     ✓ refused: a side over water that is no crossing handed over; with its crossing the same line has its water gate 84ms
+     ✓ refused: a gate that is no point of the line (read back once the batch has committed: the caller's batch undoes it) 27ms
+   ❯ stage 1 on its course (`traceWithStrips`) (10)
+     ✓ flat 1: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 2562ms
+     ✓ flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 5739ms
+     ✓ river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 4123ms
+     ✓ river 13: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 9753ms
+     ✓ trace and strips are one batch, each form of the line a batch of its own; the slice given is not written 2546ms
+     ✓ a course whose gate its street does not cross, or whose gate stands off its route, is not taken 1192ms
+     ✓ a street that crosses the line off every gate is counted, once a place, and is no ground to fall back 507ms
+     ✓ the insertion's refusal of the laid line is the reason, its code and its text 666ms
+     × its numbers are walls.json's, its clearance the outer strip's width 55ms
+     ✓ on a cone the line leaves the edge for the ground above it and keeps the band, every gate on it 1262ms
+   ❯ the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) (12)
+     × seed 1: no vertex of the wall nearer to it than the outer strip's width 246ms
+     × seed 2: no vertex of the wall nearer to it than the outer strip's width 155ms
+     × seed 3: no vertex of the wall nearer to it than the outer strip's width 153ms
+     × seed 4: no vertex of the wall nearer to it than the outer strip's width 224ms
+     × seed 5: no vertex of the wall nearer to it than the outer strip's width 175ms
+     × seed 6: no vertex of the wall nearer to it than the outer strip's width 173ms
+     × seed 7: no vertex of the wall nearer to it than the outer strip's width 135ms
+     × seed 8: no vertex of the wall nearer to it than the outer strip's width 145ms
+     ✓ seed 9: no vertex of the wall nearer to it than the outer strip's width 170ms
+     × seed 10: no vertex of the wall nearer to it than the outer strip's width 171ms
+     × seed 11: no vertex of the wall nearer to it than the outer strip's width 183ms
+     × seed 3675333415: no vertex of the wall nearer to it than the outer strip's width 145ms
+   ✓ the parts (3)
+     ✓ partsOfBatch: a part's refusal, passed on, undoes every part; a declared batch inside is refused; reads and writes are the kernel's 6ms
+     ✓ streetCrossings: the passages from one side to the other, a corner met counted once, a touch not at all 0ms
+     ✓ streetAbout: 150 m each way at the least where the street is so long, the whole of it where it is not 0ms
+ ✓ |layout| test/enceinte/words.test.ts (7 tests) 21188ms
+   ✓ every call of the enceinte asks for the exact engine (C-0650 line 2) (2)
+     ✓ a CITY town's S3 and its stage 2's wall: `buffer`, by the exact engine, from both of its places 17084ms
+     ✓ the bent slot: `booleans`, by the exact engine 440ms
+   ✓ a refusal keeps its own words (C-0650 line 5) (5)
+     ✓ the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands 1231ms
+     ✓ the strips: the engine's refusal of either line comes out of S3 with its code and text 369ms
+     ✓ through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer 1181ms
+     ✓ the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or beside the rung it ran in 685ms
+ ✓ |layout| test/enceinte/strips.test.ts (17 tests) 13977ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 948ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 714ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 668ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 605ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 529ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 418ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 467ms
+   ✓ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 4700ms
+     ✓ seed 1: no line loose, 3 inner and 4 outer strips round three gates (742 m loose in 7 runs before round S8, 1 inner and 5 outer strips) 2666ms
+     ✓ seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 1816ms
+ ✓ |layout| test/enceinte/trace.test.ts (17 tests) 8081ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 2105ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 1673ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 568ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 579ms
+   ✓ the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3)) (2)
+     ✓ the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100° 397ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ commits the trace and its strips in S5a's one batch (§4.1's S5 row, k = 1; C-0650) after S3's 689ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 1229ms
+ ✓ |layout| test/enceinte/commit.test.ts (7 tests) 3709ms
+   ✓ S3's L1 batch (§4.1 S3: the map border, then the plaza as a barrier face) (4)
+     ✓ lays the border as one closed L1 chain on the frame rectangle carrying border on the Terrain entity, and adds no L0 edge 973ms
+   ✓ the slice's trace keeps out of the plaza (N-39, A08: `traceWithStrips` hands the S3 batch's plaza to the strategy) (1)
+     ✓ the plaza is the one reservation the strategy is handed, on the course and on the edge alike: one laid across the wall refuses both 777ms
+   ✓ the slice's commits report the trace's warnings, then the strips' (N-39, A07; C-0336) (1)
+     ✓ a way's vertex 10 cm off the wall draws the trace onto it: commitS3Slice's warnings begin with the trace's W_ATTRACTED there 1739ms
+ ✓ |layout| test/enceinte/fwall.test.ts (18 tests) 3440ms
+   ✓ F-WALL's trace rung (C-0085, C-0650) (7)
+     ✓ a bent slot 2 m wide, lawful as given, that the smoothing makes touch itself: the union holds it, the gates on it 394ms
+   ✓ the repairs the overlay refused, stored (C-0650 line 5; relief-60, relief-3000 and river towns at CITY) (9)
+     ✓ relief-3000-coarse-2-city.t2 (579 points): the exact union gives a line, and simplified it is lawful 340ms
+     ✓ relief-60-coarse-10-city.t2 (664 points): the exact union gives a line, and simplified it is lawful 430ms
+     ✓ relief-60-default-1-city.t2 (807 points): the exact union gives a line, and simplified it is lawful 526ms
+     ✓ river-default-1-city.t2 (641 points): the exact union gives a line, and simplified it is lawful 379ms
+ ✓ |layout| test/enceinte/exact-lines.test.ts (12 tests) 98ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > its numbers are walls.json's, its clearance the outer strip's width
+AssertionError: expected { edge: [ …(32) ], …(13) } to match object { bandCm: 4000, …(6) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -1,11 +1,11 @@
+  {
+    "bandCm": 4000,
+    "crossingSlideCm": 4000,
+    "departureWeight": 1,
+    "frame": {
+-     "clearanceCm": 1500,
++     "clearanceCm": 800,
+      "ring": [
+        {
+          "x": -100000,
+          "y": -100000,
+        },
+
+ ❯ test/enceinte/laid.test.ts:297:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 1: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected 813 to be greater than or equal to 1499
+ ❯ test/enceinte/laid.test.ts:336:36
+    334|       for (const q of closedChain(t.plat, WALL)) {
+    335|         expect(insideRing(frame, q)).toBe(true);
+    336|         expect(ringDist(q, frame)).toBeGreaterThanOrEqual(1500 - 1);
+       |                                    ^
+    337|       }
+    338|     }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 2: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected 804 to be greater than or equal to 1499
+ ❯ test/enceinte/laid.test.ts:336:36
+    334|       for (const q of closedChain(t.plat, WALL)) {
+    335|         expect(insideRing(frame, q)).toBe(true);
+    336|         expect(ringDist(q, frame)).toBeGreaterThanOrEqual(1500 - 1);
+       |                                    ^
+    337|       }
+    338|     }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 3: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected 801 to be greater than or equal to 1499
+ ❯ test/enceinte/laid.test.ts:336:36
+    334|       for (const q of closedChain(t.plat, WALL)) {
+    335|         expect(insideRing(frame, q)).toBe(true);
+    336|         expect(ringDist(q, frame)).toBeGreaterThanOrEqual(1500 - 1);
+       |                                    ^
+    337|       }
+    338|     }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 4: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected 1353 to be greater than or equal to 1499
+ ❯ test/enceinte/laid.test.ts:336:36
+    334|       for (const q of closedChain(t.plat, WALL)) {
+    335|         expect(insideRing(frame, q)).toBe(true);
+    336|         expect(ringDist(q, frame)).toBeGreaterThanOrEqual(1500 - 1);
+       |                                    ^
+    337|       }
+    338|     }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 5: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected 1120 to be greater than or equal to 1499
+ ❯ test/enceinte/laid.test.ts:336:36
+    334|       for (const q of closedChain(t.plat, WALL)) {
+    335|         expect(insideRing(frame, q)).toBe(true);
+    336|         expect(ringDist(q, frame)).toBeGreaterThanOrEqual(1500 - 1);
+       |                                    ^
+    337|       }
+    338|     }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 6: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected 1488 to be greater than or equal to 1499
+ ❯ test/enceinte/laid.test.ts:336:36
+    334|       for (const q of closedChain(t.plat, WALL)) {
+    335|         expect(insideRing(frame, q)).toBe(true);
+    336|         expect(ringDist(q, frame)).toBeGreaterThanOrEqual(1500 - 1);
+       |                                    ^
+    337|       }
+    338|     }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 7: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected 1123 to be greater than or equal to 1499
+ ❯ test/enceinte/laid.test.ts:336:36
+    334|       for (const q of closedChain(t.plat, WALL)) {
+    335|         expect(insideRing(frame, q)).toBe(true);
+    336|         expect(ringDist(q, frame)).toBeGreaterThanOrEqual(1500 - 1);
+       |                                    ^
+    337|       }
+    338|     }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 8: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected 802 to be greater than or equal to 1499
+ ❯ test/enceinte/laid.test.ts:336:36
+    334|       for (const q of closedChain(t.plat, WALL)) {
+    335|         expect(insideRing(frame, q)).toBe(true);
+    336|         expect(ringDist(q, frame)).toBeGreaterThanOrEqual(1500 - 1);
+       |                                    ^
+    337|       }
+    338|     }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 10: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected 1098 to be greater than or equal to 1499
+ ❯ test/enceinte/laid.test.ts:336:36
+    334|       for (const q of closedChain(t.plat, WALL)) {
+    335|         expect(insideRing(frame, q)).toBe(true);
+    336|         expect(ringDist(q, frame)).toBeGreaterThanOrEqual(1500 - 1);
+       |                                    ^
+    337|       }
+    338|     }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 11: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected 897 to be greater than or equal to 1499
+ ❯ test/enceinte/laid.test.ts:336:36
+    334|       for (const q of closedChain(t.plat, WALL)) {
+    335|         expect(insideRing(frame, q)).toBe(true);
+    336|         expect(ringDist(q, frame)).toBeGreaterThanOrEqual(1500 - 1);
+       |                                    ^
+    337|       }
+    338|     }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) > seed 3675333415: no vertex of the wall nearer to it than the outer strip's width
+AssertionError: expected 1046 to be greater than or equal to 1499
+ ❯ test/enceinte/laid.test.ts:336:36
+    334|       for (const q of closedChain(t.plat, WALL)) {
+    335|         expect(insideRing(frame, q)).toBe(true);
+    336|         expect(ringDist(q, frame)).toBeGreaterThanOrEqual(1500 - 1);
+       |                                    ^
+    337|       }
+    338|     }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  12 failed | 98 passed (110)
+   Start at  12:26:18
+   Duration  90.26s (tests 91%, transform 5%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s10/mut/C4b.vitest.json

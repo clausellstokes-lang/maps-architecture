@@ -1,0 +1,120 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s10/m1
+
+ ❯ |layout| test/enceinte/exact-lines.test.ts (12 tests | 7 failed) 91ms
+   ❯ the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall (9)
+     ✓ the widths are the era row's: 8 m inside, 15 m outside 2ms
+     × square: both lines, at both widths 12ms
+     × notch: both lines, at both widths 7ms
+     × sharp: both lines, at both widths 4ms
+     × waist: both lines, at both widths 3ms
+     × pocket: both lines, at both widths 3ms
+     × bay: both lines, at both widths 6ms
+     × city: both lines, at both widths 20ms
+     ✓ a pocket no wider than twice the strip is gone from the lines, one wider stands as a ring of its own beside the outer line 11ms
+   ✓ the checks see a planted fault (3)
+     ✓ a width 5 cm off 18ms
+     ✓ mitred corners for round ones 2ms
+     ✓ a pocket kept, and a line that crosses itself 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall > square: both lines, at both widths
+ FAIL  |layout| test/enceinte/exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall > waist: both lines, at both widths
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "outer 0: a point 331.4 cm off the width",
++ ]
+
+ ❯ test/enceinte/exact-lines.test.ts:82:37
+     80|         expect(l.inner.length).toBeGreaterThan(0);
+     81|         expect(l.outer.length).toBeGreaterThan(0);
+     82|         expect(faults(trace, w, l)).toEqual([]);
+       |                                     ^
+     83|       }
+     84|       expect([linesOf(trace, WIDTHS.inner).inner.length, linesOf(trace…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |layout| test/enceinte/exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall > notch: both lines, at both widths
+ FAIL  |layout| test/enceinte/exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall > pocket: both lines, at both widths
+ FAIL  |layout| test/enceinte/exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall > bay: both lines, at both widths
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "inner 0: a point 331.4 cm off the width",
++   "outer 0: a point 331.4 cm off the width",
++ ]
+
+ ❯ test/enceinte/exact-lines.test.ts:82:37
+     80|         expect(l.inner.length).toBeGreaterThan(0);
+     81|         expect(l.outer.length).toBeGreaterThan(0);
+     82|         expect(faults(trace, w, l)).toEqual([]);
+       |                                     ^
+     83|       }
+     84|       expect([linesOf(trace, WIDTHS.inner).inner.length, linesOf(trace…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |layout| test/enceinte/exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall > sharp: both lines, at both widths
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "outer 0: a point 514.5 cm off the width",
++ ]
+
+ ❯ test/enceinte/exact-lines.test.ts:82:37
+     80|         expect(l.inner.length).toBeGreaterThan(0);
+     81|         expect(l.outer.length).toBeGreaterThan(0);
+     82|         expect(faults(trace, w, l)).toEqual([]);
+       |                                     ^
+     83|       }
+     84|       expect([linesOf(trace, WIDTHS.inner).inner.length, linesOf(trace…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |layout| test/enceinte/exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall > city: both lines, at both widths
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "outer 0: a point 20.7 cm off the width",
++ ]
+
+ ❯ test/enceinte/exact-lines.test.ts:82:37
+     80|         expect(l.inner.length).toBeGreaterThan(0);
+     81|         expect(l.outer.length).toBeGreaterThan(0);
+     82|         expect(faults(trace, w, l)).toEqual([]);
+       |                                     ^
+     83|       }
+     84|       expect([linesOf(trace, WIDTHS.inner).inner.length, linesOf(trace…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 5 passed (12)
+   Start at  12:08:46
+   Duration  4.14s (transform 84%, import 13%, tests 2%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.31s · 84% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s10/mut/A2.vitest.json

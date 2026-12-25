@@ -1,0 +1,9 @@
+import { readFileSync } from 'node:fs';
+const R = '/home/user/maps-architecture/plat/packages/layout/';
+const L = await import(R+'src/index.ts') as any; const S = await import(R+'test/enceinte/support.ts') as any; const RU = await import(R+'src/enceinte/rungs.ts') as any;
+const cells=L.wallCells(L.siteContext(S.smallSite(1)));
+// hand case: chevron slot
+const dens=(c:any)=>{const o:any[]=[];for(let i=0;i<c.length;i++){const a=c[i],b=c[(i+1)%c.length];const inS=Math.abs(a[0])<2000&&Math.abs(b[0])<2000&&a[1]>15000;const n=inS?1:Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/1000));for(let t=0;t<n;t++)o.push(S.P(Math.round(a[0]+(b[0]-a[0])*t/n),Math.round(a[1]+(b[1]-a[1])*t/n)));}return o;};
+const slot=(half:number,amp:number,pitch:number)=>{ const c=(y:number)=>{ const u=((30000-y)/pitch)%2; return amp*(u<1?1-2*u:-1+2*(u-1)); }; const L0:number[][]=[],R0:number[][]=[]; for(let y=30000;y>=20000;y-=pitch) L0.push([Math.round(c(y)-half),y]); for(let y=30000;y>=20000;y-=100) R0.push([Math.round(c(y)+half),y]); return {L0,R0}; };
+for (const [h,a,p] of [[100,600,1000],[100,400,1000],[60,600,1000],[150,800,1000],[100,600,2000]]) { const {L0,R0}=slot(h,a,p); const top=[...R0,...L0.reverse()] as any; const sq=dens([[-30000,-30000],[30000,-30000],[30000,30000],...top,[-30000,30000]] as any,1000);
+ const f=sq.findIndex((q:any)=>q.x===-30000&&q.y===-30000); const site=S.smallSite(2); const {k}=S.kernelFor(site); L.commitOuterRing(site,k); const g=[{ordinal:0,at:S.P(-30000,0),bearingCdeg:0,kind:'main',forced:false}]; console.log(h,a,p,'given',RU.defectOf(sq,[]),S.area2(sq)>0); const r=L.traceBase(sq,g,[],site.terrain,{bodies:[],bridges:[]},{waterfront:'open',placement:'aroundAll'},L.siteContext(site),k); console.log(r.ok?JSON.stringify([r.value.traced.report.rungs,r.value.traced.report.departureCm,r.value.traced.line.length]):r.code+r.detail); }

@@ -1,0 +1,19 @@
+relief-60 default 201 202 203
+relief-60 default 204 205 206
+relief-60 default 207 208 209
+relief-60 default 210
+relief-60 coarse 201 202 203
+relief-60 coarse 204 205 206
+relief-60 coarse 207 208 209
+relief-60 coarse 210
+relief-3000 default 201 202 203
+relief-3000 default 204 205
+relief-3000 coarse 201 202 203
+relief-3000 coarse 204 205
+river default 31 32 33
+river default 34 35 36
+river default 37 38 39
+river default 40
+flat default 31 32 33
+flat default 34 35
+smallriver default 21 22

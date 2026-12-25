@@ -1,0 +1,242 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s10/m1
+
+ ❯ |layout| test/enceinte/laid.test.ts (32 tests | 6 failed) 30659ms
+   ✓ traceBase takes a laid line as it is (7)
+     ✓ point for point, sides of 8 m and corners among them; the report says that nothing else ran 203ms
+     ✓ refused: a line that touches itself, one through the core, one that leaves the core outside 14ms
+     ✓ refused: a gate whose two sides meet at less than 100 degrees; at 101 it stands, and the angle is the gate's alone 67ms
+     ✓ refused: a side past 40 m of the edge — measured from the edge handed over, never from the line 119ms
+     ✓ a side 0.8 m long at 39.95 m from the edge keeps the band: where the bound clears nothing the side is measured 81ms
+     ✓ refused: a side over water that is no crossing handed over; with its crossing the same line has its water gate 95ms
+     ✓ refused: a gate that is no point of the line (read back once the batch has committed: the caller's batch undoes it) 33ms
+   ❯ stage 1 on its course (`traceWithStrips`) (10)
+     × flat 1: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 2597ms
+     × flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 5993ms
+     × river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 3835ms
+     × river 13: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 9905ms
+     × trace and strips are one batch, each form of the line a batch of its own; the slice given is not written 692ms
+     ✓ a course whose gate its street does not cross, or whose gate stands off its route, is not taken 1368ms
+     ✓ a street that crosses the line off every gate is counted, once a place, and is no ground to fall back 610ms
+     ✓ the insertion's refusal of the laid line is the reason, its code and its text 598ms
+     ✓ its numbers are walls.json's, its clearance the outer strip's width 1546ms
+     × on a cone the line leaves the edge for the ground above it and keeps the band, every gate on it 711ms
+   ✓ the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) (12)
+     ✓ seed 1: no vertex of the wall nearer to it than the outer strip's width 201ms
+     ✓ seed 2: no vertex of the wall nearer to it than the outer strip's width 165ms
+     ✓ seed 3: no vertex of the wall nearer to it than the outer strip's width 180ms
+     ✓ seed 4: no vertex of the wall nearer to it than the outer strip's width 208ms
+     ✓ seed 5: no vertex of the wall nearer to it than the outer strip's width 175ms
+     ✓ seed 6: no vertex of the wall nearer to it than the outer strip's width 215ms
+     ✓ seed 7: no vertex of the wall nearer to it than the outer strip's width 164ms
+     ✓ seed 8: no vertex of the wall nearer to it than the outer strip's width 170ms
+     ✓ seed 9: no vertex of the wall nearer to it than the outer strip's width 178ms
+     ✓ seed 10: no vertex of the wall nearer to it than the outer strip's width 179ms
+     ✓ seed 11: no vertex of the wall nearer to it than the outer strip's width 176ms
+     ✓ seed 3675333415: no vertex of the wall nearer to it than the outer strip's width 168ms
+   ✓ the parts (3)
+     ✓ partsOfBatch: a part's refusal, passed on, undoes every part; a declared batch inside is refused; reads and writes are the kernel's 5ms
+     ✓ streetCrossings: the passages from one side to the other, a corner met counted once, a touch not at all 1ms
+     ✓ streetAbout: 150 m each way at the least where the street is so long, the whole of it where it is not 1ms
+ ✓ |layout| test/enceinte/words.test.ts (7 tests) 23290ms
+   ✓ every call of the enceinte asks for the exact engine (C-0650 line 2) (2)
+     ✓ a CITY town's S3 and its stage 2's wall: `buffer`, by the exact engine, from both of its places 19720ms
+     ✓ the bent slot: `booleans`, by the exact engine 380ms
+   ✓ a refusal keeps its own words (C-0650 line 5) (5)
+     ✓ the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands 956ms
+     ✓ the strips: the engine's refusal of either line comes out of S3 with its code and text 351ms
+     ✓ through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer 1137ms
+     ✓ the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or beside the rung it ran in 640ms
+ ✓ |layout| test/enceinte/strips.test.ts (17 tests) 14850ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1059ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 681ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 627ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 590ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 315ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 765ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 579ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 497ms
+   ✓ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 4794ms
+     ✓ seed 1: no line loose, 3 inner and 4 outer strips round three gates (742 m loose in 7 runs before round S8, 1 inner and 5 outer strips) 2801ms
+     ✓ seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 1925ms
+ ❯ |layout| test/enceinte/trace.test.ts (17 tests | 2 failed) 8905ms
+   ❯ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     × seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 2866ms
+     × seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 1826ms
+   ✓ §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) (1)
+     ✓ a trace that cannot keep the band is refused E_INVARIANT `band`, nothing committed: a boundary grazing a lake whose shore lies 100 m off it (the band measured from the boundary as given, not the water-spliced ring) 100ms
+   ✓ the departure measure (N-7): the exact largest distance, to a stated tolerance (1)
+     ✓ reads a side's farthest point between metre samples: never above the exact value, never more than DEPARTURE_TOL_CM below it 0ms
+   ✓ the barred rings proved again on the wall as committed (N-11, N-18: the in-commit edge proof; §4.4 *Water and the waterfront*) (2)
+     ✓ a way's vertex in the core 20 cm off the side: the wall routed through it lies over the core, so the batch is refused E_INVARIANT `water`, nothing written 86ms
+     ✓ without the way the same trace commits, its south side 10 cm off the core 80ms
+   ✓ the band measured from the boundary as given, never the ring after the water splice (C-0232 (3); N-9) (1)
+     ✓ on flat ground the trace keeps the chord and the report reads its departure from the boundary as given: 16 m and more 138ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 597ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 598ms
+     ✓ writes the minimal Enceinte and one main Gate per gate site, in order, not counting water gates (none here) 2ms
+   ✓ the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3)) (2)
+     ✓ the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100° 368ms
+     ✓ reads the smoothing passes and the simplify's minimum segment from walls.json (a changed cell changes the trace) 207ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ is registered as `base` and is the trace the commits run 0ms
+     ✓ refuses the waterfront policies and placements M1 builds, notBuilt('M1') 44ms
+     ✓ a gate site off its boundary is a caller's error (§4.4: every gate lies on the boundary it was picked on) 45ms
+     ✓ commits the trace and its strips in S5a's one batch (§4.1's S5 row, k = 1; C-0650) after S3's 643ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 1296ms
+ ✓ |layout| test/enceinte/commit.test.ts (7 tests) 3514ms
+   ✓ S3's L1 batch (§4.1 S3: the map border, then the plaza as a barrier face) (4)
+     ✓ lays the border as one closed L1 chain on the frame rectangle carrying border on the Terrain entity, and adds no L0 edge 895ms
+   ✓ the slice's trace keeps out of the plaza (N-39, A08: `traceWithStrips` hands the S3 batch's plaza to the strategy) (1)
+     ✓ the plaza is the one reservation the strategy is handed, on the course and on the edge alike: one laid across the wall refuses both 612ms
+   ✓ the slice's commits report the trace's warnings, then the strips' (N-39, A07; C-0336) (1)
+     ✓ a way's vertex 10 cm off the wall draws the trace onto it: commitS3Slice's warnings begin with the trace's W_ATTRACTED there 1805ms
+ ✓ |layout| test/enceinte/fwall.test.ts (18 tests) 3346ms
+   ✓ F-WALL's trace rung (C-0085, C-0650) (7)
+     ✓ a bent slot 2 m wide, lawful as given, that the smoothing makes touch itself: the union holds it, the gates on it 429ms
+   ✓ the repairs the overlay refused, stored (C-0650 line 5; relief-60, relief-3000 and river towns at CITY) (9)
+     ✓ relief-3000-coarse-2-city.t2 (579 points): the exact union gives a line, and simplified it is lawful 325ms
+     ✓ relief-60-coarse-10-city.t2 (664 points): the exact union gives a line, and simplified it is lawful 400ms
+     ✓ relief-60-default-1-city.t2 (807 points): the exact union gives a line, and simplified it is lawful 467ms
+     ✓ river-default-1-city.t2 (641 points): the exact union gives a line, and simplified it is lawful 354ms
+ ✓ |layout| test/enceinte/exact-lines.test.ts (12 tests) 118ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > flat 1: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street
+AssertionError: expected [ { x: 15559, y: -65973 } ] to deeply equal [ { x: 15054, y: -69036 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": 15054,
+-     "y": -69036,
++     "x": 15559,
++     "y": -65973,
+    },
+  ]
+
+ ❯ test/enceinte/laid.test.ts:185:75
+    183|         expect(t.slice.gateSites[i].at).toEqual(g.at);
+    184|         expect(t.slice.destinations.filter((d) => d.id === `gate:${Str…
+    185|         expect(verticesWith(t.plat, 'gate', `gate:${String(g.ordinal)}…
+       |                                                                           ^
+    186|         expect(wall.map(key)).toContain(key(g.at));
+    187|         // The ways of S4 end or pass at the gate's vertex on both sid…
+ ❯ test/enceinte/laid.test.ts:182:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > river 13: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told
+AssertionError: expected [ { ordinal: +0, …(4) }, …(6) ] to not deeply equal [ { ordinal: +0, …(4) }, …(6) ]
+
+Compared values have no visual difference.
+
+ ❯ test/enceinte/laid.test.ts:209:36
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street
+AssertionError: expected [ { x: -50855, y: -39043 } ] to deeply equal [ { x: -52200, y: -39339 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -52200,
+-     "y": -39339,
++     "x": -50855,
++     "y": -39043,
+    },
+  ]
+
+ ❯ test/enceinte/laid.test.ts:185:75
+    183|         expect(t.slice.gateSites[i].at).toEqual(g.at);
+    184|         expect(t.slice.destinations.filter((d) => d.id === `gate:${Str…
+    185|         expect(verticesWith(t.plat, 'gate', `gate:${String(g.ordinal)}…
+       |                                                                           ^
+    186|         expect(wall.map(key)).toContain(key(g.at));
+    187|         // The ways of S4 end or pass at the gate's vertex on both sid…
+ ❯ test/enceinte/laid.test.ts:182:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > trace and strips are one batch, each form of the line a batch of its own; the slice given is not written
+AssertionError: expected [ { ordinal: +0, …(4) }, …(2) ] to not deeply equal [ { ordinal: +0, …(4) }, …(2) ]
+
+Compared values have no visual difference.
+
+ ❯ test/enceinte/laid.test.ts:234:49
+    232|     expect(t.batches).toBe(1);
+    233|     expect(JSON.stringify([t.given.gates, t.given.gateSites, t.given.d…
+    234|     expect(t.r.ok && t.r.value.slice.gates).not.toEqual(t.given.gates);
+       |                                                 ^
+    235|     plant.strips = 1;
+    236|     const back = small();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > on a cone the line leaves the edge for the ground above it and keeps the band, every gate on it
+AssertionError: expected [ { x: 20459, y: -10553 } ] to deeply equal [ { x: 23291, y: -10837 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": 23291,
+-     "y": -10837,
++     "x": 20459,
++     "y": -10553,
+    },
+  ]
+
+ ❯ on test/enceinte/laid.test.ts:319:108
+    317|       const wall = closedChain(plat, WALL);
+    318|       expect(maxDeparture(wall, s.levelSet.outline, 25)).toBeLessThanO…
+    319|       for (const g of r.value.slice.gates) expect(verticesWith(plat, '…
+       |                                                                                                            ^
+    320|       return r.value.traced.line.reduce((m, q) => m + Math.hypot(q.x, …
+    321|     };
+ ❯ test/enceinte/laid.test.ts:322:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |layout| test/enceinte/trace.test.ts > §4.2 S3 (9)'s test on the CITY flat fixture > seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere
+ FAIL  |layout| test/enceinte/trace.test.ts > §4.2 S3 (9)'s test on the CITY flat fixture > seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/enceinte/trace.test.ts:23:68
+     21|       for (const g of c.slice.gates) {
+     22|         // Lattice equality: the gate's point is a vertex of the wall …
+     23|         expect(wall.some((q) => q.x === g.at.x && q.y === g.at.y)).toB…
+       |                                                                    ^
+     24|         expect(verticesWith(c.plat, 'gate', `gate:${String(g.ordinal)}…
+     25|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  8 failed | 102 passed (110)
+   Start at  12:18:45
+   Duration  93.65s (tests 91%, transform 5%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s10/mut/C2.vitest.json

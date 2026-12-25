@@ -1,0 +1,13 @@
+{
+ "id": "C16",
+ "file": "packages/layout/src/enceinte/trace.ts",
+ "what": "LINE 3: the short side at 39.95 m refused by the bound",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 109,
+ "failed": 1,
+ "red": [
+  "laid.test.ts > traceBase takes a laid line as it is a side 0.8 m long at 39.95 m from the edge keeps the band: where the bound clears nothing the side is measured"
+ ]
+}

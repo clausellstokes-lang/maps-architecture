@@ -1,0 +1,13 @@
+{
+ "id": "C5",
+ "file": "packages/layout/src/enceinte/trace.ts",
+ "what": "LINE 3: the laid gate's angle unread",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 109,
+ "failed": 1,
+ "red": [
+  "laid.test.ts > traceBase takes a laid line as it is refused: a gate whose two sides meet at less than 100 degrees; at 101 it stands, and the angle is the gate's alone"
+ ]
+}

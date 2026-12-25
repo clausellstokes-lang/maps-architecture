@@ -1,0 +1,7 @@
+const R = '/home/user/maps-architecture/plat/packages/layout/';
+const L = await import(R+'src/index.ts') as any; const { stageText, ok } = await import(R+'../kernel/src/index.ts') as any; const S = await import(R+'test/enceinte/support.ts') as any;
+const RB=L.RIVER_BLUEPRINT; const bp={...RB,size:{...RB.size,areaHa:900},walledHa:30,site:{relief:'hilly',primitives:[{kind:'hill',at:{x:0,y:0},radiusM:1200,heightM:3000}],river:RB.site.river??null},terrain:'base'};
+for (const seed of [1,3,13,2,4,5,6,7,8]) { const reg=L.createRegistry(); L.registerBase(reg); const pr=reg.products.get('base'); const kept=pr.stages.map((x:any)=>['S1','S2','S3'].includes(stageText(x.id))?x:Object.freeze({...x,run:()=>ok({})})); pr.stages.splice(0,pr.stages.length,...kept);
+ const o=L.run(reg,{...bp,seed},{kind:'all'},{arenas:()=>[L.baseArena(bp)]}); if(o.report.bugs.length){console.log(seed,JSON.stringify(o.report.bugs).slice(0,300));continue;} const c=o.model.data.get('s3.commit'), sl=o.model.data.get('s3.slice'); 
+ const enc=[{id:'enceinte:1',stage:1,gates:c.enceinte.gates}];
+ console.log(seed, JSON.stringify(c.strips.faces), 'loose', c.strips.loose.map((l:any)=>Math.round(l.lengthCm)), 'water', c.waterGates.length, c.traced.report.course.laid, c.traced.report.course.why, 'gates', sl.gates.length, Object.keys(S).filter(k=>/ntyped|covered/.test(k)).map(k=>{try{const r=S[k](o.model.kernel,enc,sl); return k+':'+JSON.stringify(r instanceof Map?[...r]:r).slice(0,200);}catch(e:any){return k+' '+String(e).slice(0,100);}}).join(' ; ')); }

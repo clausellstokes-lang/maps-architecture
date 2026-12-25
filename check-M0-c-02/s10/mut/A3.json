@@ -1,0 +1,14 @@
+{
+ "id": "A3",
+ "file": "packages/layout/test/enceinte/exact-lines.test.ts",
+ "what": "LINE 1: the pocket kept (the mirror of the call)",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 10,
+ "failed": 2,
+ "red": [
+  "exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall pocket: both lines, at both widths",
+  "exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall a pocket no wider than twice the strip is gone from the lines, one wider stands as a ring of its own beside the outer line"
+ ]
+}

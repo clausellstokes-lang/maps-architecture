@@ -1,0 +1,20 @@
+{
+ "id": "C2",
+ "file": "packages/layout/src/enceinte/commit.ts",
+ "what": "LINE 3: the slice returned with its old gates",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 102,
+ "failed": 8,
+ "red": [
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) flat 1: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street",
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) flat 1: the strips refuse the course once, after their own part is written \u2014 the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told",
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street",
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) river 13: the strips refuse the course once, after their own part is written \u2014 the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told",
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) trace and strips are one batch, each form of the line a batch of its own; the slice given is not written",
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) on a cone the line leaves the edge for the ground above it and keeps the band, every gate on it",
+  "trace.test.ts > \u00a74.2 S3 (9)'s test on the CITY flat fixture seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by \u2264 40 m everywhere",
+  "trace.test.ts > \u00a74.2 S3 (9)'s test on the CITY flat fixture seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by \u2264 40 m everywhere"
+ ]
+}

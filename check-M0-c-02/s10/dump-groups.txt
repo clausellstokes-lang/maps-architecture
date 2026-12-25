@@ -1,0 +1,5 @@
+relief-3000 default 56
+relief-60 default 67 42
+relief-60 coarse 153 242
+relief-60 coarse 203
+smallriver default 6

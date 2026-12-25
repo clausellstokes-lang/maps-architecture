@@ -1,0 +1,13 @@
+{
+ "id": "C6",
+ "file": "packages/layout/src/enceinte/trace.ts",
+ "what": "LINE 3: the laid line's self-touch and core unread",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 109,
+ "failed": 1,
+ "red": [
+  "laid.test.ts > traceBase takes a laid line as it is refused: a line that touches itself, one through the core, one that leaves the core outside"
+ ]
+}

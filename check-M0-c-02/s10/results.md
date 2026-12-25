@@ -1,0 +1,36 @@
+# check/M0-c-02-close-s10 — what is measured and read so far (2026-12-25, first seat; the successor fills the PENDING rows from sum.py)
+
+## Gates (tree; logs in gates/)
+- install --frozen-lockfile: rc 0 ("Already up to date"). CONFIRMED
+- lint: rc 0; probe-red: ten planted lines reported (`lint probe-red: tools/lint/fixtures/probe/zz-probe.ts:6 Math.pow ← plat/math-allowlist` … `:16 for…in ← plat/no-object-key-iteration`), `lint: probe-red ok`, `lint: 9 whole-tree checks`. CONFIRMED
+- build: rc 0 (the builder's N-96 said exit 2 on two foreign files; the seam session/wall-group-5 cured them). CONFIRMED
+- landed:verify -- flow-7 --item M0-c-02: `landed:verify flow-7 --item M0-c-02: ok (1 record)`; the record's lane is session/wall-group-5 (the seam re-landed it), 55 files, all under packages/layout/src/enceinte/ or test/enceinte/. CONFIRMED
+- scan: `scan: 120 hits (token 8, 3-gram 50, colour 0, file 0, list 62); 120 allowed, 0 unreviewed`. CONFIRMED (run again after the checker's own text is written)
+- the seven pin files in mirror m1 before any mutant: 7 files, 110 tests passed (base.log, base.rc 0). CONFIRMED
+- scan tests at 1000: PENDING scan1000.log / scan1000.rc
+- NEAR full strength (near.sh, PLAT_SITE_SEEDS unset = the PR size): PENDING near.log / near.rc (declared reds if met: corridor.test.ts seed 3980833922, base-reds.txt; s5seeds second walls, addendum (2a))
+- RELATED@1000: not run (addendum (4)).
+
+## The source, read whole (trace.ts, commit.ts, rungs.ts, types.ts, index.ts; strips.ts `lines`, `corridorRings`, the batch; pull.ts head)
+LINE 1 (tests only): exact-lines.test.ts holds the five hand traces (square, notch 10 m, 30 degrees, waist, CITY flat 1 fixture) and two pockets; both widths; simple, 3 cm, sides, pocket gone / ring of its own; three planted faults. PLAUSIBLE by reading; mutants A1-A3 decide.
+LINE 2: three engine calls left in enceinte/ (grep): rungs.ts:107 booleans, strips.ts:128 and :506 buffer, each `{ by: 'exact' }`; no second try. CONFIRMED (grep). words.test.ts counts them (FLAT 1's S3 + traceStep(2); bentSlot). Mutants B1, B2, D1 decide.
+LINE 3: `TraceOptions.laid` (LaidLine: line, edge, crossings); traceBase takes the line as it is (`crossed` = the line, keep = the crossings' ends), every check stays (unclear crossing, laidLine: self-touch/core/gate angle < minAngleCdeg, the band with sideDeparture where bandBreaches clears nothing, wet.firstOver, the batch's own proofs, the gate read-back, wallInPieces); ring0 is laid.edge. traceWithStrips: courseOf (layCourse on courseInputOf: edge = outline, streets = streetAbout 150 m, ways = routes whole, waters, core = plaza ring, height = heightAt, near = arenaVertices, frame = frameRing + outer strip width, courseCells), `lost` on roadOf (run to the frame, addendum (d)), withGatesAt, further crossings counted and no ground to fall back; form() = ONE k.tx with partsOfBatch; course refused -> course.laid false + why = code and text; then the plain trace on the given slice, then the slack try only for the plain trace; S3Commit.slice required and returned (the moved slice on the course, the given one on the way back). CourseReport on TraceReport.course; null on a direct call. PLAUSIBLE by reading; mutants C1-C21 and the census decide.
+ * stale comment (note, not a fail): commit.ts above `traceWithStrips` still says "The fifth argument was the pull's cost surface … stands until growth/boundary.ts stops handing `undefined` for it" — the seam took the parameter out (addendum (g)); the fifth argument is `plaza` now.
+LINE 4: no name of the deleted list left in packages/layout/src, packages/testkit/src, bench/src (grep; only test/growth/s5ab/second-try.test.ts, M0-c-04's and on seam-reds/N-96, still carries a `costField` of its own); index.ts exports none of them; WallRung.rung is 'union_simplify' alone; unionOuter = exact union + outerOf + placePins + thinned (TOUCH_CM = LATTICE.attractCm; a pin never dropped); the refusal's text is "F-WALL: the trace … after the union-simplify rung on the smoothed boundary (<why>); the later rungs are notBuilt('M1') (§5.2; C-0085)", pinned verbatim in words.test.ts and fwall.test.ts. CONFIRMED (grep) / mutants D1-D4 decide.
+LINE 5: trace.ts: a refusal of the union that is not E_DEGENERATE empty|fixed is returned with its code and detail; strips.ts `lines`: E_DEGENERATE empty -> 'collapsed', an empty side -> 'collapsed', anything else its own; simplifiedInBand returns the refusal's `code detail`, reported as simplify.refused or rungs[].simplifyRefused; the fourth place (C-0474) untouched. fwall.test.ts runs the nine stored repairs (fixtures/refused-repairs.jsonl; the builder left the three doubles of the twelve out, L-1180 says so). PLAUSIBLE; mutants E1-E9 decide.
+N-89 (addendum (e)): `lines` sorts by `inside(trace, ring[0])`; strips.test.ts 'a pocket outside the wall (C-0650)' pins it. Mutant F1 decides.
+API (J263 Q1): index.ts loses only names LINE 4 orders gone; partsOfBatch, courseInputOf, streetCrossings, streetAbout, courseCells are file exports, not index exports. PLAUSIBLE (no base tree on this machine to diff against; no git).
+No Math.atan2 / clock / random / probe switch of the prototype in enceinte/ (grep; lint rc 0). CONFIRMED
+Choices row C-0650 present; it names the tests that went by pointing at N-93's table (note: LINE 4 asked each named in the row). CLEAN-ROOM row L-1180 present; nothing it lists lies outside rule 1 and the brief's hand-over.
+walls.json trace: pointSpacingM 70, crossingSlideM 40, turnWeight 1, departureWeight 1, heightCapM 1, each with unit/provenance/calibratable (the session's seam).
+Seed lists: s3seeds gains relief-60 default 156, coarse 305, 197, 330; s5seeds gains relief-3000 307 (both), relief-60 coarse 305, 343, 307, 330, 197, default 156, the small river frame's 6 (reduced: it runs at the PR size).
+
+## The builder's store, read after the plan (waves/build-M0-c-02-s10/final, 403 records)
+0 refused; 5 fallbacks: relief-60 coarse 197 ("E_INVARIANT laid: a gate's angle … -37020,63901", held gate 0 far 88.55, gate 3 far 51.64), relief-3000 166 default and coarse ("laid: a gate's angle … -62864,20898", held gate 0 far 14.92), relief-3000 44 default and coarse ("the street of gate 5 does not cross the line at its own gate", held gate 5 far 16.39). Their truth: PENDING nudge/ (course0.gates: the angle at the gate on the course's own line, the nearest crossing of its road) and census/ (the same `why` re-derived).
+
+## An observer effect met while writing the driver (not this item's; for whoever probes S3)
+Calling `baseSite` + `s3Slice` a second time inside one run moves the town (flat 1: the gates stand elsewhere, turning 1.4413 against 1.4364): the streams are drawn again. The driver therefore either leaves S3 untouched (census/) or writes S3's body out and makes the slice once (nudge/); flat 1 gives the builder's record to the digit both ways (n 79, turning 1.4364274635628445).
+
+## Mutants, census, bars, nudge
+PENDING: run `python3 /home/user/maps-scratch/waves/check-M0-c-02/s10/sum.py > /home/user/maps-scratch/waves/check-M0-c-02/s10/results.txt` once chain.done stands.
+So far (12:14): A1, A2, A3, A4, A5, B1, C10, C11, C14, C15 RED; the control C20 GREEN; every file restored (sha equal to the tree's).

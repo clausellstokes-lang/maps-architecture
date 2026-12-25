@@ -1,0 +1,15 @@
+{
+ "id": "A5",
+ "file": "packages/layout/src/enceinte/strips.ts",
+ "what": "own: strips.ts `lines` 5 cm wide",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 107,
+ "failed": 3,
+ "red": [
+  "strips.test.ts > the strips (C-0033) seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace",
+  "strips.test.ts > the strips (C-0033) seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace",
+  "strips.test.ts > the strips (C-0033) reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line"
+ ]
+}

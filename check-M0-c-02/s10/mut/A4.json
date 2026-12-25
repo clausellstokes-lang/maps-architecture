@@ -1,0 +1,19 @@
+{
+ "id": "A4",
+ "file": "packages/layout/src/enceinte/strips.ts",
+ "what": "own: strips.ts `lines` mitred",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 103,
+ "failed": 7,
+ "red": [
+  "strips.test.ts > the strips (C-0033) seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace",
+  "strips.test.ts > the strips (C-0033) seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace",
+  "strips.test.ts > the strips (C-0033) reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line",
+  "strips.test.ts > the strips at the map border and from the arena alone a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor",
+  "strips.test.ts > the strips at the map border and from the arena alone a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border)",
+  "strips.test.ts > a pocket outside the wall (C-0650) wider than twice the strip it has a setback line of its own, on the outer side: the strip ends there and the pocket's middle is nobody's",
+  "words.test.ts > a refusal keeps its own words (C-0650 line 5) the strips: the engine's refusal of either line comes out of S3 with its code and text"
+ ]
+}

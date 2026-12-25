@@ -1,0 +1,13 @@
+{
+ "id": "E1",
+ "file": "packages/layout/src/enceinte/trace.ts",
+ "what": "LINE 5: any refusal of the union read as `empty`",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 109,
+ "failed": 1,
+ "red": [
+  "words.test.ts > a refusal keeps its own words (C-0650 line 5) the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "C17",
+ "file": "packages/layout/src/enceinte/commit.ts",
+ "what": "own: a street's crossing 6 m off still its gate's",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 109,
+ "failed": 1,
+ "red": [
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) a course whose gate its street does not cross, or whose gate stands off its route, is not taken"
+ ]
+}

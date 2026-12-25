@@ -1,0 +1,24 @@
+{
+ "id": "C4b",
+ "file": "packages/layout/src/enceinte/commit.ts",
+ "what": "own: the clearance the inner strip's width",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 98,
+ "failed": 12,
+ "red": [
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) its numbers are walls.json's, its clearance the outer strip's width",
+  "laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) seed 1: no vertex of the wall nearer to it than the outer strip's width",
+  "laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) seed 2: no vertex of the wall nearer to it than the outer strip's width",
+  "laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) seed 3: no vertex of the wall nearer to it than the outer strip's width",
+  "laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) seed 4: no vertex of the wall nearer to it than the outer strip's width",
+  "laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) seed 5: no vertex of the wall nearer to it than the outer strip's width",
+  "laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) seed 6: no vertex of the wall nearer to it than the outer strip's width",
+  "laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) seed 7: no vertex of the wall nearer to it than the outer strip's width",
+  "laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) seed 8: no vertex of the wall nearer to it than the outer strip's width",
+  "laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) seed 10: no vertex of the wall nearer to it than the outer strip's width",
+  "laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) seed 11: no vertex of the wall nearer to it than the outer strip's width",
+  "laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) seed 3675333415: no vertex of the wall nearer to it than the outer strip's width"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "C11",
+ "file": "packages/layout/src/enceinte/trace.ts",
+ "what": "LINE 3: traceBase writes no `laid` true",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 109,
+ "failed": 1,
+ "red": [
+  "laid.test.ts > traceBase takes a laid line as it is point for point, sides of 8 m and corners among them; the report says that nothing else ran"
+ ]
+}

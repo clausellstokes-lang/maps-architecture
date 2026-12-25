@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/strips.test.ts (17 tests) 14880ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1104ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 828ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 713ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 576ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 505ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 498ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 510ms
+   ✓ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 5146ms
+     ✓ seed 1: no line loose, 3 inner and 4 outer strips round three gates (742 m loose in 7 runs before round S8, 1 inner and 5 outer strips) 2707ms
+     ✓ seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 1846ms
+ ✓ |layout| test/enceinte/trace.test.ts (17 tests) 7672ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 2238ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 1717ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 592ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 465ms
+   ✓ the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3)) (2)
+     ✓ the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100° 365ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ commits the trace and its strips in S5a's one batch (§4.1's S5 row, k = 1; C-0650) after S3's 512ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 1093ms
+ ✓ |layout| test/enceinte/water.test.ts (17 tests) 5349ms
+   ✓ the water gate on a synthetic river (C-0087) (7)
+     ✓ seed 1: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 2746ms
+     ✓ seed 5: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 2093ms
+   ✓ a crossing whose chord would leave the water (C-0226 (7); §2.2 rule 7) (2)
+     ✓ through the strategy: the oblique crossing is routed along its banks to a clear chord and commits, each water gate one wall_gate edge (C-0324; was refused E_INVARIANT `water` under C-0300) 478ms
+ ✓ |layout| test/enceinte/words.test.ts (7 tests) 18592ms
+   ✓ every call of the enceinte asks for the exact engine (C-0650 line 2) (2)
+     ✓ a CITY town's S3 and its stage 2's wall: `buffer`, by the exact engine, from both of its places 15098ms
+     ✓ the bent slot: `booleans`, by the exact engine 402ms
+   ✓ a refusal keeps its own words (C-0650 line 5) (5)
+     ✓ the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands 1058ms
+     ✓ the strips: the engine's refusal of either line comes out of S3 with its code and text 332ms
+     ✓ through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer 969ms
+     ✓ the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or beside the rung it ran in 614ms
+ ✓ |layout| test/enceinte/ways.test.ts (9 tests) 358ms
+
+ Test Files  5 passed (5)
+      Tests  67 passed (67)
+   Start at  12:45:07
+   Duration  53.91s (tests 88%, transform 8%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s10/near/chunk-003.json

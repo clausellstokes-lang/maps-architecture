@@ -1,0 +1,14 @@
+{
+ "id": "C21",
+ "file": "packages/layout/src/enceinte/trace.ts",
+ "what": "LINE 3: the water splice run on a laid line",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 108,
+ "failed": 2,
+ "red": [
+  "laid.test.ts > traceBase takes a laid line as it is refused: a side over water that is no crossing handed over; with its crossing the same line has its water gate",
+  "laid.test.ts > traceBase takes a laid line as it is refused: a gate that is no point of the line (read back once the batch has committed: the caller's batch undoes it)"
+ ]
+}

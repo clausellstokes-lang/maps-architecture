@@ -1,0 +1,13 @@
+{
+ "id": "F1",
+ "file": "packages/layout/src/enceinte/strips.ts",
+ "what": "N-89: `lines` sorts its rings by winding",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 109,
+ "failed": 1,
+ "red": [
+  "strips.test.ts > a pocket outside the wall (C-0650) wider than twice the strip it has a setback line of its own, on the outer side: the strip ends there and the pocket's middle is nobody's"
+ ]
+}

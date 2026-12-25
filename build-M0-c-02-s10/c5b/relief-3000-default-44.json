@@ -1,0 +1,1 @@
+{"fam":"relief-3000","config":"default","seed":44,"refused":{},"bugs":[],"walls":[null,[],null],"course":{"laid":false,"why":"the street of gate 5 does not cross the line at its own gate","held":[{"at":"gate","index":5,"why":"far","turnCdeg":1639}],"furtherCrossings":3}}

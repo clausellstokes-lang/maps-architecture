@@ -1,0 +1,16 @@
+{
+ "id": "D3",
+ "file": "packages/layout/src/enceinte/trace.ts",
+ "what": "LINE 4: the refusal's text as it was",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 106,
+ "failed": 4,
+ "red": [
+  "commit.test.ts > the slice's trace keeps out of the plaza (N-39, A08: `traceWithStrips` hands the S3 batch's plaza to the strategy) the plaza is the one reservation the strategy is handed, on the course and on the edge alike: one laid across the wall refuses both",
+  "fwall.test.ts > F-WALL's trace rung (C-0085, C-0650) a trace crossing the core that the rung does not repair is refused, E_SELF_INTERSECT, nothing committed",
+  "fwall.test.ts > F-WALL's trace rung (C-0085, C-0650) a boundary as given that touches itself (a slot 20 cm wide, a gate on each of its walls) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim",
+  "words.test.ts > a refusal keeps its own words (C-0650 line 5) an empty region, and it alone, is 'empty' under the rung"
+ ]
+}

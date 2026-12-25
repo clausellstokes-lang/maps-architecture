@@ -1,0 +1,263 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s10/m1
+
+ ❯ |layout| test/enceinte/laid.test.ts (32 tests | 4 failed) 28799ms
+   ✓ traceBase takes a laid line as it is (7)
+     ✓ point for point, sides of 8 m and corners among them; the report says that nothing else ran 209ms
+     ✓ refused: a line that touches itself, one through the core, one that leaves the core outside 13ms
+     ✓ refused: a gate whose two sides meet at less than 100 degrees; at 101 it stands, and the angle is the gate's alone 82ms
+     ✓ refused: a side past 40 m of the edge — measured from the edge handed over, never from the line 116ms
+     ✓ a side 0.8 m long at 39.95 m from the edge keeps the band: where the bound clears nothing the side is measured 66ms
+     ✓ refused: a side over water that is no crossing handed over; with its crossing the same line has its water gate 135ms
+     ✓ refused: a gate that is no point of the line (read back once the batch has committed: the caller's batch undoes it) 38ms
+   ❯ stage 1 on its course (`traceWithStrips`) (10)
+     ✓ flat 1: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 2541ms
+     × flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 5294ms
+     ✓ river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 3933ms
+     × river 13: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 9025ms
+     × trace and strips are one batch, each form of the line a batch of its own; the slice given is not written 1081ms
+     ✓ a course whose gate its street does not cross, or whose gate stands off its route, is not taken 1206ms
+     ✓ a street that crosses the line off every gate is counted, once a place, and is no ground to fall back 465ms
+     × the insertion's refusal of the laid line is the reason, its code and its text 142ms
+     ✓ its numbers are walls.json's, its clearance the outer strip's width 1219ms
+     ✓ on a cone the line leaves the edge for the ground above it and keeps the band, every gate on it 1228ms
+   ✓ the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) (12)
+     ✓ seed 1: no vertex of the wall nearer to it than the outer strip's width 190ms
+     ✓ seed 2: no vertex of the wall nearer to it than the outer strip's width 138ms
+     ✓ seed 3: no vertex of the wall nearer to it than the outer strip's width 137ms
+     ✓ seed 4: no vertex of the wall nearer to it than the outer strip's width 149ms
+     ✓ seed 5: no vertex of the wall nearer to it than the outer strip's width 136ms
+     ✓ seed 6: no vertex of the wall nearer to it than the outer strip's width 156ms
+     ✓ seed 7: no vertex of the wall nearer to it than the outer strip's width 163ms
+     ✓ seed 8: no vertex of the wall nearer to it than the outer strip's width 175ms
+     ✓ seed 9: no vertex of the wall nearer to it than the outer strip's width 171ms
+     ✓ seed 10: no vertex of the wall nearer to it than the outer strip's width 201ms
+     ✓ seed 11: no vertex of the wall nearer to it than the outer strip's width 179ms
+     ✓ seed 3675333415: no vertex of the wall nearer to it than the outer strip's width 201ms
+   ✓ the parts (3)
+     ✓ partsOfBatch: a part's refusal, passed on, undoes every part; a declared batch inside is refused; reads and writes are the kernel's 5ms
+     ✓ streetCrossings: the passages from one side to the other, a corner met counted once, a touch not at all 1ms
+     ✓ streetAbout: 150 m each way at the least where the street is so long, the whole of it where it is not 0ms
+ ❯ |layout| test/enceinte/words.test.ts (7 tests | 1 failed) 20003ms
+   ✓ every call of the enceinte asks for the exact engine (C-0650 line 2) (2)
+     ✓ a CITY town's S3 and its stage 2's wall: `buffer`, by the exact engine, from both of its places 16983ms
+     ✓ the bent slot: `booleans`, by the exact engine 483ms
+   ❯ a refusal keeps its own words (C-0650 line 5) (5)
+     ✓ the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands 1133ms
+     ✓ an empty region, and it alone, is 'empty' under the rung 124ms
+     ✓ the strips: the engine's refusal of either line comes out of S3 with its code and text 436ms
+     × through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer 190ms
+     ✓ the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or beside the rung it ran in 651ms
+ ✓ |layout| test/enceinte/strips.test.ts (17 tests) 14228ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 974ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 781ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 804ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 604ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 494ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 436ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 518ms
+   ✓ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 4911ms
+     ✓ seed 1: no line loose, 3 inner and 4 outer strips round three gates (742 m loose in 7 runs before round S8, 1 inner and 5 outer strips) 2573ms
+     ✓ seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 1711ms
+ ✓ |layout| test/enceinte/trace.test.ts (17 tests) 8447ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 2173ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 1788ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 602ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 534ms
+   ✓ the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3)) (2)
+     ✓ the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100° 400ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ commits the trace and its strips in S5a's one batch (§4.1's S5 row, k = 1; C-0650) after S3's 683ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 1494ms
+ ✓ |layout| test/enceinte/commit.test.ts (7 tests) 3566ms
+   ✓ S3's L1 batch (§4.1 S3: the map border, then the plaza as a barrier face) (4)
+     ✓ lays the border as one closed L1 chain on the frame rectangle carrying border on the Terrain entity, and adds no L0 edge 873ms
+   ✓ the slice's trace keeps out of the plaza (N-39, A08: `traceWithStrips` hands the S3 batch's plaza to the strategy) (1)
+     ✓ the plaza is the one reservation the strategy is handed, on the course and on the edge alike: one laid across the wall refuses both 769ms
+   ✓ the slice's commits report the trace's warnings, then the strips' (N-39, A07; C-0336) (1)
+     ✓ a way's vertex 10 cm off the wall draws the trace onto it: commitS3Slice's warnings begin with the trace's W_ATTRACTED there 1707ms
+ ✓ |layout| test/enceinte/fwall.test.ts (18 tests) 3506ms
+   ✓ F-WALL's trace rung (C-0085, C-0650) (7)
+     ✓ a bent slot 2 m wide, lawful as given, that the smoothing makes touch itself: the union holds it, the gates on it 436ms
+   ✓ the repairs the overlay refused, stored (C-0650 line 5; relief-60, relief-3000 and river towns at CITY) (9)
+     ✓ relief-3000-coarse-2-city.t2 (579 points): the exact union gives a line, and simplified it is lawful 304ms
+     ✓ relief-60-coarse-10-city.t2 (664 points): the exact union gives a line, and simplified it is lawful 478ms
+     ✓ relief-60-default-1-city.t2 (807 points): the exact union gives a line, and simplified it is lawful 582ms
+     ✓ river-default-1-city.t2 (641 points): the exact union gives a line, and simplified it is lawful 391ms
+ ✓ |layout| test/enceinte/exact-lines.test.ts (12 tests) 114ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told
+Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): 15559,-65973
+ ❯ rethrown ../kernel/src/tx/tx.ts:617:10
+    615| function rethrown(t: OpenTx, form: 'declared' | 'callback' | 'dry', e:…
+    616|   const message = e instanceof Error ? e.message : String(e);
+    617|   return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t…
+       |          ^
+    618| }
+    619|
+ ❯ tx ../kernel/src/tx/tx.ts:575:11
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+ ❯ form src/enceinte/commit.ts:300:17
+ ❯ traceWithStrips src/enceinte/commit.ts:312:17
+ ❯ commitS3Slice src/enceinte/commit.ts:387:16
+ ❯ Object.run src/pipeline/base.ts:559:22
+ ❯ Module.run src/pipeline/runner.ts:394:21
+ ❯ derived test/enceinte/laid.test.ts:162:15
+ ❯ test/enceinte/laid.test.ts:204:20
+
+Caused by: RangeError: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): 15559,-65973
+ ❯ withGates src/enceinte/trace.ts:115:9
+ ❯ Object.traceBase [as trace] src/enceinte/trace.ts:193:18
+ ❯ wallOf src/enceinte/commit.ts:325:31
+ ❯ src/enceinte/commit.ts:300:53
+ ❯ ../kernel/src/facade/kernel.ts:351:98
+ ❯ within ../kernel/src/facade/kernel.ts:154:14
+ ❯ call ../kernel/src/facade/kernel.ts:351:82
+ ❯ run ../kernel/src/tx/tx.ts:647:15
+ ❯ tx ../kernel/src/tx/tx.ts:565:12
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > river 13: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told
+Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): -50855,-39043
+ ❯ rethrown ../kernel/src/tx/tx.ts:617:10
+    615| function rethrown(t: OpenTx, form: 'declared' | 'callback' | 'dry', e:…
+    616|   const message = e instanceof Error ? e.message : String(e);
+    617|   return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t…
+       |          ^
+    618| }
+    619|
+ ❯ tx ../kernel/src/tx/tx.ts:575:11
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+ ❯ form src/enceinte/commit.ts:300:17
+ ❯ traceWithStrips src/enceinte/commit.ts:312:17
+ ❯ commitS3Slice src/enceinte/commit.ts:387:16
+ ❯ Object.run src/pipeline/base.ts:559:22
+ ❯ Module.run src/pipeline/runner.ts:394:21
+ ❯ derived test/enceinte/laid.test.ts:162:15
+ ❯ test/enceinte/laid.test.ts:204:20
+
+Caused by: RangeError: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): -50855,-39043
+ ❯ withGates src/enceinte/trace.ts:115:9
+ ❯ Object.traceBase [as trace] src/enceinte/trace.ts:193:18
+ ❯ wallOf src/enceinte/commit.ts:325:31
+ ❯ src/enceinte/commit.ts:300:53
+ ❯ ../kernel/src/facade/kernel.ts:351:98
+ ❯ within ../kernel/src/facade/kernel.ts:154:14
+ ❯ call ../kernel/src/facade/kernel.ts:351:82
+ ❯ run ../kernel/src/tx/tx.ts:647:15
+ ❯ tx ../kernel/src/tx/tx.ts:565:12
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > trace and strips are one batch, each form of the line a batch of its own; the slice given is not written
+Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): -18488,-13197
+ ❯ rethrown ../kernel/src/tx/tx.ts:617:10
+    615| function rethrown(t: OpenTx, form: 'declared' | 'callback' | 'dry', e:…
+    616|   const message = e instanceof Error ? e.message : String(e);
+    617|   return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t…
+       |          ^
+    618| }
+    619|
+ ❯ tx ../kernel/src/tx/tx.ts:575:11
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+ ❯ Object.tx test/enceinte/laid.test.ts:223:70
+ ❯ form src/enceinte/commit.ts:300:17
+ ❯ traceWithStrips src/enceinte/commit.ts:312:17
+ ❯ Module.commitS3Slice src/enceinte/commit.ts:387:16
+ ❯ small test/enceinte/laid.test.ts:224:15
+ ❯ test/enceinte/laid.test.ts:236:18
+
+Caused by: RangeError: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): -18488,-13197
+ ❯ withGates src/enceinte/trace.ts:115:9
+ ❯ Object.traceBase [as trace] src/enceinte/trace.ts:193:18
+ ❯ wallOf src/enceinte/commit.ts:325:31
+ ❯ src/enceinte/commit.ts:300:53
+ ❯ ../kernel/src/facade/kernel.ts:351:98
+ ❯ within ../kernel/src/facade/kernel.ts:154:14
+ ❯ call ../kernel/src/facade/kernel.ts:351:82
+ ❯ run ../kernel/src/tx/tx.ts:647:15
+ ❯ tx ../kernel/src/tx/tx.ts:565:12
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > the insertion's refusal of the laid line is the reason, its code and its text
+Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): -18488,-13197
+ ❯ rethrown ../kernel/src/tx/tx.ts:617:10
+    615| function rethrown(t: OpenTx, form: 'declared' | 'callback' | 'dry', e:…
+    616|   const message = e instanceof Error ? e.message : String(e);
+    617|   return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t…
+       |          ^
+    618| }
+    619|
+ ❯ tx ../kernel/src/tx/tx.ts:575:11
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+ ❯ form src/enceinte/commit.ts:300:17
+ ❯ traceWithStrips src/enceinte/commit.ts:312:17
+ ❯ Module.commitS3Slice src/enceinte/commit.ts:387:16
+ ❯ test/enceinte/laid.test.ts:288:15
+
+Caused by: RangeError: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): -18488,-13197
+ ❯ withGates src/enceinte/trace.ts:115:9
+ ❯ Object.traceBase [as trace] src/enceinte/trace.ts:193:18
+ ❯ wallOf src/enceinte/commit.ts:325:31
+ ❯ src/enceinte/commit.ts:300:53
+ ❯ ../kernel/src/facade/kernel.ts:351:98
+ ❯ within ../kernel/src/facade/kernel.ts:154:14
+ ❯ call ../kernel/src/facade/kernel.ts:351:82
+ ❯ run ../kernel/src/tx/tx.ts:647:15
+ ❯ tx ../kernel/src/tx/tx.ts:565:12
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/enceinte/words.test.ts > a refusal keeps its own words (C-0650 line 5) > through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer
+Error: tx 5/L1/callback/fn: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): 19084,13091
+ ❯ rethrown ../kernel/src/tx/tx.ts:617:10
+    615| function rethrown(t: OpenTx, form: 'declared' | 'callback' | 'dry', e:…
+    616|   const message = e instanceof Error ? e.message : String(e);
+    617|   return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t…
+       |          ^
+    618| }
+    619|
+ ❯ tx ../kernel/src/tx/tx.ts:575:11
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+ ❯ form src/enceinte/commit.ts:300:17
+ ❯ traceWithStrips src/enceinte/commit.ts:312:17
+ ❯ Module.commitS3Slice src/enceinte/commit.ts:387:16
+ ❯ s3 test/enceinte/words.test.ts:90:15
+ ❯ test/enceinte/words.test.ts:149:18
+
+Caused by: RangeError: trace: a gate site lies off the boundary it was picked on (§4.4: every gate lies on its stage's boundary): 19084,13091
+ ❯ withGates src/enceinte/trace.ts:115:9
+ ❯ Object.traceBase [as trace] src/enceinte/trace.ts:193:18
+ ❯ wallOf src/enceinte/commit.ts:325:31
+ ❯ src/enceinte/commit.ts:300:53
+ ❯ ../kernel/src/facade/kernel.ts:351:98
+ ❯ within ../kernel/src/facade/kernel.ts:154:14
+ ❯ call ../kernel/src/facade/kernel.ts:351:82
+ ❯ run ../kernel/src/tx/tx.ts:647:15
+ ❯ tx ../kernel/src/tx/tx.ts:565:12
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  5 failed | 105 passed (110)
+   Start at  12:35:27
+   Duration  87.23s (tests 91%, transform 5%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s10/mut/C9.vitest.json

@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/laid.test.ts (32 tests) 34413ms
+   ✓ stage 1 on its course (`traceWithStrips`) (10)
+     ✓ flat 1: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 3032ms
+     ✓ flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 6576ms
+     ✓ river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 4133ms
+     ✓ river 13: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 9837ms
+     ✓ trace and strips are one batch, each form of the line a batch of its own; the slice given is not written 2661ms
+     ✓ a course whose gate its street does not cross, or whose gate stands off its route, is not taken 1210ms
+     ✓ a street that crosses the line off every gate is counted, once a place, and is no ground to fall back 588ms
+     ✓ the insertion's refusal of the laid line is the reason, its code and its text 647ms
+     ✓ its numbers are walls.json's, its clearance the outer strip's width 1442ms
+     ✓ on a cone the line leaves the edge for the ground above it and keeps the band, every gate on it 1171ms
+ ✓ |layout| test/enceinte/fwall.test.ts (18 tests) 3565ms
+   ✓ F-WALL's trace rung (C-0085, C-0650) (7)
+     ✓ a bent slot 2 m wide, lawful as given, that the smoothing makes touch itself: the union holds it, the gates on it 416ms
+   ✓ the repairs the overlay refused, stored (C-0650 line 5; relief-60, relief-3000 and river towns at CITY) (9)
+     ✓ relief-3000-coarse-2-city.t2 (579 points): the exact union gives a line, and simplified it is lawful 377ms
+     ✓ relief-60-coarse-10-city.t2 (664 points): the exact union gives a line, and simplified it is lawful 371ms
+     ✓ relief-60-default-1-city.t2 (807 points): the exact union gives a line, and simplified it is lawful 557ms
+     ✓ river-default-1-city.t2 (641 points): the exact union gives a line, and simplified it is lawful 420ms
+ ✓ |layout| test/enceinte/frame.test.ts (6 tests) 1161ms
+   ✓ the strips at the frame: a corridor cap on the border, and the frame refusal (2)
+     ✓ a frame-arc gate whose corridor's flat cap lies on the map border: every setback vertex inside the frame 767ms
+ ✓ |layout| test/enceinte/crossing.test.ts (16 tests) 978ms
+   ✓ the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) (2)
+     ✓ seed 242, stage 1: four crossings, each clear, no side of the ring over the water 447ms
+     ✓ seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear 381ms
+ ✓ |layout| test/enceinte/gatefloor.test.ts (4 tests) 14999ms
+   ✓ (c) property over the item's own seeds: no committed trace carries an angle under its gate's floor (C-0556) (2)
+     ✓ the small flat site, seeds 1 – 12, on its course and traced on its edge: every gate at or above its floor 9811ms
+     ✓ property: the smoothing with floors keeps every gate's floor, where the free smoothing breaks some (fast-check) 5090ms
+ ✓ |layout| test/enceinte/exact-lines.test.ts (12 tests) 146ms
+
+ Test Files  6 passed (6)
+      Tests  88 passed (88)
+   Start at  12:44:29
+   Duration  63.27s (tests 88%, transform 7%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s10/near/chunk-001.json

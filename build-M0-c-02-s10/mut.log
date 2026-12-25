@@ -1,0 +1,29 @@
+1 L2 strips lines without exact | 1 red | every call of the enceinte asks for the exact engine (C-0650 line 2) a CITY town's S3 and its stage 2's wall: `buffer`, by the exact engine, from both
+1 L2 corridors without exact | 1 red | every call of the enceinte asks for the exact engine (C-0650 line 2) a CITY town's S3 and its stage 2's wall: `buffer`, by the exact engine, from both
+1 L4 union on the overlay | 1 red | every call of the enceinte asks for the exact engine (C-0650 line 2) the bent slot: `booleans`, by the exact engine
+1 L4 merge left out | 1 red | the union's near points (C-0650) the union hands no side shorter than that on: two points 20 cm apart on its line, read as a self-touch before
+1 L4 union rung left out | 3 red | F-WALL's trace rung (C-0085, C-0650) a bent slot 2 m wide, lawful as given, that the smoothing makes touch itself: the union holds it, the gates on it
+1 L3 band against the line | 2 red | traceBase takes a laid line as it is point for point, sides of 8 m and corners among them; the report says that nothing else ran
+1 L3 band against the boundary argument | 1 red | traceBase takes a laid line as it is refused: a side past 40 m of the edge — measured from the edge handed over, never from the line
+1 L3 slice with its old gates | 6 red | stage 1 on its course (`traceWithStrips`) flat 1: the course holds; the slice handed back is the one every later stage reads, and each gate is passed 
+1 L3 reason dropped | 4 red | stage 1 on its course (`traceWithStrips`) flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on 
+1 L3 call without the frame | 13 red | stage 1 on its course (`traceWithStrips`) its numbers are walls.json's, its clearance the outer strip's width
+1 L3 gate angle unread | 1 red | traceBase takes a laid line as it is refused: a gate whose two sides meet at less than 100 degrees; at 101 it stands, and the angle is the gate's alon
+1 L3 self-touch and core unread | 1 red | traceBase takes a laid line as it is refused: a line that touches itself, one through the core, one that leaves the core outside
+1 L3 short side refused by the bound | 1 red | traceBase takes a laid line as it is a side 0.8 m long at 39.95 m from the edge keeps the band: where the bound clears nothing the side is measured
+1 L3 laid line smoothed | 4 red | traceBase takes a laid line as it is point for point, sides of 8 m and corners among them; the report says that nothing else ran
+1 L3 two batches | 21 red | stage 1 on its course (`traceWithStrips`) flat 1: the course holds; the slice handed back is the one every later stage reads, and each gate is passed 
+1 L3 refusal of a part swallowed | 2 red | stage 1 on its course (`traceWithStrips`) the insertion's refusal of the laid line is the reason, its code and its text
+1 L3 own crossing unasked | 1 red | stage 1 on its course (`traceWithStrips`) a course whose gate its street does not cross, or whose gate stands off its route, is not taken
+1 L3 crossings read on the route alone | 2 red | the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) seed 3: no vertex of the wall nearer to it than the out
+1 L3 course refused, slack tried on it | 4 red | stage 1 on its course (`traceWithStrips`) flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on 
+1 L3 fallback on the moved slice | 4 red | stage 1 on its course (`traceWithStrips`) flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on 
+1 L3 spacing inlined | 1 red | stage 1 on its course (`traceWithStrips`) its numbers are walls.json's, its clearance the outer strip's width
+1 L3 crossing of the course not taken | 3 red | traceBase takes a laid line as it is refused: a side over water that is no crossing handed over; with its crossing the same line has its water gate
+1 L5 union: any refusal is empty | 1 red | a refusal keeps its own words (C-0650 line 5) the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands
+1 L5 strips: any refusal is collapsed | 1 red | a refusal keeps its own words (C-0650 line 5) the strips: the engine's refusal of either line comes out of S3 with its code and text
+1 L5 strips: empty keeps empty | 1 red | a refusal keeps its own words (C-0650 line 5) the strips: the engine's refusal of either line comes out of S3 with its code and text
+1 L5 simplify refusal untold | 1 red | a refusal keeps its own words (C-0650 line 5) the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or besi
+1 L5 simplify refusal in the rung untold | 1 red | a refusal keeps its own words (C-0650 line 5) the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or besi
+1 L5 empty side let through | 1 red | a refusal keeps its own words (C-0650 line 5) the strips: the engine's refusal of either line comes out of S3 with its code and text
+1 pocket classed by winding | 1 red | a pocket outside the wall (C-0650) wider than twice the strip it has a setback line of its own, on the outer side: the strip ends there and the pocket

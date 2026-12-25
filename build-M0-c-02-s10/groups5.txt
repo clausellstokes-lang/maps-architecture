@@ -1,0 +1,17 @@
+river900 default 8 12 14
+river default 3 4 5
+relief-60 default 2 1 31
+relief-60 coarse 1 20 44
+relief-60 coarse 67 239
+riverN default 1 6
+relief-60 default 42 156
+relief-60 coarse 197 305 307
+relief-60 coarse 330 343
+relief-3000 default 307
+relief-3000 coarse 307
+smallriver default 1 2 3 4 5 6 7 8 9 10
+smallriver default 11 12 13 14 15 16 17 18 19 20
+relief-60 default 118
+relief-60 coarse 118
+relief-3000 default 32 81 188
+relief-3000 coarse 32 81 188

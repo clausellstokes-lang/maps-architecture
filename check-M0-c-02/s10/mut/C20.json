@@ -1,0 +1,11 @@
+{
+ "id": "C20",
+ "file": "packages/layout/src/enceinte/commit.ts",
+ "what": "control: a change that changes nothing (must be GREEN)",
+ "applied": true,
+ "restored": true,
+ "rc": 0,
+ "passed": 110,
+ "failed": 0,
+ "red": []
+}

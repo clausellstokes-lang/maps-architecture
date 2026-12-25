@@ -1,0 +1,18 @@
+{
+ "id": "C7",
+ "file": "packages/layout/src/enceinte/commit.ts",
+ "what": "LINE 3: trace and strips two batches",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 104,
+ "failed": 6,
+ "red": [
+  "commit.test.ts > the slice's commits report the trace's warnings, then the strips' (N-39, A07; C-0336) a way's vertex 10 cm off the wall draws the trace onto it: commitS3Slice's warnings begin with the trace's W_ATTRACTED there",
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) flat 1: the strips refuse the course once, after their own part is written \u2014 the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told",
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) river 13: the strips refuse the course once, after their own part is written \u2014 the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told",
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) trace and strips are one batch, each form of the line a batch of its own; the slice given is not written",
+  "trace.test.ts > the registered strategy and its staged branches (\u00a74.12; \u00a74b) commits the trace and its strips in S5a's one batch (\u00a74.1's S5 row, k = 1; C-0650) after S3's",
+  "words.test.ts > a refusal keeps its own words (C-0650 line 5) through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer"
+ ]
+}

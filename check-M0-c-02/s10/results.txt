@@ -1,0 +1,263 @@
+== 1. THE REFUSAL CENSUS (S3 untouched; census/)
+records 202: own 47 of 47, a third of the builder's 134 of 134, named 28 of 28
+missing records: []
+REFUSED / THREW / BUGS at S3: 0
+  nudge/ store (S3 written out): 46 records; refused/threw/bugs: []
+
+== 2. FALLBACKS (report.course.laid false)
+   relief-3000-coarse-166: why="E_INVARIANT laid: a gate's angle: the line's two sides at the gate -62864,20898 meet at less than 10000 centidegrees" held=[{'at': 'gate', 'index': 0, 'why': 'far', 'turnCdeg': 1492}] further=4 rungs=[] simplify={'before': 355, 'after': 138, 'skipped': False}
+      the course before the checks (nudge/relief-3000-coarse-166): {"n": 65, "held": [{"at": "gate", "index": 0, "why": "far", "turnCdeg": 1492}], "gates": [{"ordinal": 0, "onLine": true, "angle": 90.87903834888255, "crossings": 5, "nearestCrossingCm": 0.005994857017052106, "moved": 0, "at": {"x": -62864, "y": 20898}}, {"ordinal": 1, "onLine": true, "angle": 179.99602323117207, "crossings": 1, "nearestCrossingCm": 0.12353670890229221, "moved": 870.4941125590684, "at": {"x": 57914, "y": -26737}}, {"ordinal": 2, "onLine": true, "angle": 179.99838264180602, "crossings": 1, "nearestCrossingCm": 0.2140987786209141, "moved": 3356.92910261745, "at": {"x": -40964, "y": -50831}}, {"ordinal": 3, "onLine": true, "angle": 179.9957280871454, "crossings": 1, "nearestCrossingCm": 0.6109275602033659, "moved": 5946.82654867283, "at": {"x": 22292, "y": 60775}}, {"ordinal": 4, "onLine": true, "angle": 179.99976392115437, "crossings": 1, "nearestCrossingCm": 0.2651405779568503, "moved": 2270.064756785586, "at": {"x": 15744, "y": -65121}}, {"ordinal": 5, "onLine": true, "angle": 179.99978378314717, "crossings": 1, "nearestCrossingCm": 0.29308739853619814, "moved": 2419.1903604305307, "at": {"x": -65436, "y": -4277}}, {"ordinal": 6, "onLine": true, "angle": 179.99490210805925, "crossings": 1, "nearestCrossingCm": 0.06870793781623843, "moved": 4054.44755792944, "at": {"x": 63484, "y": 18712}}]}
+   relief-3000-coarse-44: why='the street of gate 5 does not cross the line at its own gate' held=[{'at': 'gate', 'index': 5, 'why': 'far', 'turnCdeg': 1639}] further=3 rungs=[] simplify={'before': 347, 'after': 136, 'skipped': False}
+      the course before the checks (nudge/relief-3000-coarse-44): {"n": 67, "held": [{"at": "gate", "index": 5, "why": "far", "turnCdeg": 1639}], "gates": [{"ordinal": 0, "onLine": true, "angle": 179.9990631699687, "crossings": 1, "nearestCrossingCm": 0.4751866068321886, "moved": 4498.017452167121, "at": {"x": 65749, "y": -10275}}, {"ordinal": 1, "onLine": true, "angle": 179.99586791968045, "crossings": 1, "nearestCrossingCm": 0.6853128841877515, "moved": 9108.858600285768, "at": {"x": -60423, "y": 16910}}, {"ordinal": 2, "onLine": true, "angle": 179.998139146871, "crossings": 1, "nearestCrossingCm": 0.414289780043045, "moved": 7890.0821288501165, "at": {"x": -14665, "y": -64805}}, {"ordinal": 3, "onLine": true, "angle": 179.99088639066085, "crossings": 1, "nearestCrossingCm": 1.0068191475702495, "moved": 8531.481758756798, "at": {"x": 17889, "y": 63014}}, {"ordinal": 4, "onLine": true, "angle": 179.99742950322462, "crossings": 1, "nearestCrossingCm": 0.2840299863831064, "moved": 1360.2117482215776, "at": {"x": 56722, "y": 32232}}, {"ordinal": 5, "onLine": true, "angle": 131.3086272556595, "crossings": 3, "nearestCrossingCm": 1005.3362126144847, "moved": 0, "at": {"x": -60154, "y": -25980}}, {"ordinal": 6, "onLine": true, "angle": 179.99981868410703, "crossings": 1, "nearestCrossingCm": 0.45763908531397934, "moved": 4035.1349419814946, "at": {"x": 30735, "y": -60606}}]}
+   relief-3000-default-166: why="E_INVARIANT laid: a gate's angle: the line's two sides at the gate -62864,20898 meet at less than 10000 centidegrees" held=[{'at': 'gate', 'index': 0, 'why': 'far', 'turnCdeg': 1492}] further=4 rungs=[] simplify={'before': 355, 'after': 138, 'skipped': False}
+      the course before the checks (nudge/relief-3000-default-166): {"n": 65, "held": [{"at": "gate", "index": 0, "why": "far", "turnCdeg": 1492}], "gates": [{"ordinal": 0, "onLine": true, "angle": 90.87903834888255, "crossings": 5, "nearestCrossingCm": 0.005994857017052106, "moved": 0, "at": {"x": -62864, "y": 20898}}, {"ordinal": 1, "onLine": true, "angle": 179.99602323117207, "crossings": 1, "nearestCrossingCm": 0.12353670890229221, "moved": 870.4941125590684, "at": {"x": 57914, "y": -26737}}, {"ordinal": 2, "onLine": true, "angle": 179.99838264180602, "crossings": 1, "nearestCrossingCm": 0.2140987786209141, "moved": 3356.92910261745, "at": {"x": -40964, "y": -50831}}, {"ordinal": 3, "onLine": true, "angle": 179.9957280871454, "crossings": 1, "nearestCrossingCm": 0.6109275602033659, "moved": 5946.82654867283, "at": {"x": 22292, "y": 60775}}, {"ordinal": 4, "onLine": true, "angle": 179.99976392115437, "crossings": 1, "nearestCrossingCm": 0.2651405779568503, "moved": 2270.064756785586, "at": {"x": 15744, "y": -65121}}, {"ordinal": 5, "onLine": true, "angle": 179.99978378314717, "crossings": 1, "nearestCrossingCm": 0.29308739853619814, "moved": 2419.1903604305307, "at": {"x": -65436, "y": -4277}}, {"ordinal": 6, "onLine": true, "angle": 179.99490210805925, "crossings": 1, "nearestCrossingCm": 0.06870793781623843, "moved": 4054.44755792944, "at": {"x": 63484, "y": 18712}}]}
+   relief-3000-default-44: why='the street of gate 5 does not cross the line at its own gate' held=[{'at': 'gate', 'index': 5, 'why': 'far', 'turnCdeg': 1639}] further=3 rungs=[] simplify={'before': 347, 'after': 136, 'skipped': False}
+      the course before the checks (nudge/relief-3000-default-44): {"n": 67, "held": [{"at": "gate", "index": 5, "why": "far", "turnCdeg": 1639}], "gates": [{"ordinal": 0, "onLine": true, "angle": 179.9990631699687, "crossings": 1, "nearestCrossingCm": 0.4751866068321886, "moved": 4498.017452167121, "at": {"x": 65749, "y": -10275}}, {"ordinal": 1, "onLine": true, "angle": 179.99586791968045, "crossings": 1, "nearestCrossingCm": 0.6853128841877515, "moved": 9108.858600285768, "at": {"x": -60423, "y": 16910}}, {"ordinal": 2, "onLine": true, "angle": 179.998139146871, "crossings": 1, "nearestCrossingCm": 0.414289780043045, "moved": 7890.0821288501165, "at": {"x": -14665, "y": -64805}}, {"ordinal": 3, "onLine": true, "angle": 179.99088639066085, "crossings": 1, "nearestCrossingCm": 1.0068191475702495, "moved": 8531.481758756798, "at": {"x": 17889, "y": 63014}}, {"ordinal": 4, "onLine": true, "angle": 179.99742950322462, "crossings": 1, "nearestCrossingCm": 0.2840299863831064, "moved": 1360.2117482215776, "at": {"x": 56722, "y": 32232}}, {"ordinal": 5, "onLine": true, "angle": 131.3086272556595, "crossings": 3, "nearestCrossingCm": 1005.3362126144847, "moved": 0, "at": {"x": -60154, "y": -25980}}, {"ordinal": 6, "onLine": true, "angle": 179.99981868410703, "crossings": 1, "nearestCrossingCm": 0.45763908531397934, "moved": 4035.1349419814946, "at": {"x": 30735, "y": -60606}}]}
+   relief-60-coarse-197: why="E_INVARIANT laid: a gate's angle: the line's two sides at the gate -37020,63901 meet at less than 10000 centidegrees" held=[{'at': 'gate', 'index': 0, 'why': 'far', 'turnCdeg': 8855}, {'at': 'gate', 'index': 3, 'why': 'far', 'turnCdeg': 5164}] further=0 rungs=[] simplify={'before': 115, 'after': 112, 'skipped': False}
+      the course before the checks (nudge/relief-60-coarse-197): {"n": 76, "held": [{"at": "gate", "index": 0, "why": "far", "turnCdeg": 8855}, {"at": "gate", "index": 3, "why": "far", "turnCdeg": 5164}], "gates": [{"ordinal": 0, "onLine": true, "angle": 91.45578461291791, "crossings": 1, "nearestCrossingCm": 0.30799561997487657, "moved": 0, "at": {"x": -37020, "y": 63901}}, {"ordinal": 1, "onLine": true, "angle": 179.99753577363413, "crossings": 1, "nearestCrossingCm": 0.07345158674065787, "moved": 2229.493664489765, "at": {"x": 32978, "y": -65264}}, {"ordinal": 2, "onLine": true, "angle": 179.99388083600257, "crossings": 1, "nearestCrossingCm": 0.017348697925383873, "moved": 3028.676278508484, "at": {"x": 62014, "y": 30009}}, {"ordinal": 3, "onLine": true, "angle": 128.77582911617026, "crossings": 1, "nearestCrossingCm": 0.10733611096132477, "moved": 0, "at": {"x": -47780, "y": -56774}}, {"ordinal": 4, "onLine": true, "angle": 179.99180120204733, "crossings": 1, "nearestCrossingCm": 0.07081239192048308, "moved": 4279.282650164628, "at": {"x": -62402, "y": 12907}}, {"ordinal": 5, "onLine": true, "angle": 179.9996390682897, "crossings": 1, "nearestCrossingCm": 0.2689456219483922, "moved": 3263.427645896259, "at": {"x": 22190, "y": 68424}}, {"ordinal": 6, "onLine": true, "angle": 179.99609941036604, "crossings": 1, "nearestCrossingCm": 0.13612694560467856, "moved": 2625.063237333531, "at": {"x": 65720, "y": -26062}}]}
+   course null on a committed town (must be none): []
+
+== 3. AGAINST THE BUILDER'S RECORDS (the sample: n, turning, report.course, simplify, rungs)
+   the same 155, different 0 (builder refused: [])
+
+== 4. THE BARS ON FIRST WALLS (census/, read on the committed chain)
+-- flat: 13 towns (13 on their course), 91 road gates, 0 not a vertex of the wall at their point: []
+   floor angle over t5: least 179.9 (flat-default-3 gate 6; the edge over 70 m there turns 28.9)
+   floor angle over t15: least 180.0 (flat-default-31 gate 1; the edge over 70 m there turns 23.9)
+   floor angle over t70: least 175.0 (flat-default-19 gate 0; the edge over 70 m there turns 28.7)
+   gates under 100 degrees at any arm: []
+   road gates outward over 10 degrees (70 m arms): 0 of 91
+   water gates: 0; not one edge: []; outward over 10 degrees: 0
+   corners over 60 degrees outward: 0 (inward over 60: [])
+   turning: median 1.38, most 1.46
+   streets through the wall off every gate, or not at their own gate: 0 towns
+   wall points within 12 m of a bank point (gates and banks apart): []
+   departure from the edge: most 3639.0 cm (flat-default-35); over 4000: []
+   nearest to the map's border: 179032 cm (flat-default-10); outside the frame: []; runs != 1: []; sides over 77 m: 0
+-- relief-3000: 35 towns (33 on their course), 245 road gates, 0 not a vertex of the wall at their point: []
+   floor angle over t5: least 163.6 (relief-3000-default-44 gate 3; the edge over 70 m there turns 18.5)
+   floor angle over t15: least 163.6 (relief-3000-default-44 gate 3; the edge over 70 m there turns 18.5)
+   floor angle over t70: least 160.7 (relief-3000-default-44 gate 3; the edge over 70 m there turns 18.5)
+   gates under 100 degrees at any arm: []
+   road gates outward over 10 degrees (70 m arms): 9 of 245
+      relief-3000-default-166 gate 2: 17.9; EDGE (the edge turns 16.4 there itself); laid=False; 0 cm from the edge
+      relief-3000-default-166 gate 3: 12.9; EDGE (the edge turns 12.3 there itself); laid=False; 0 cm from the edge
+      relief-3000-default-166 gate 4: 11.8; EDGE (the edge turns 11.1 there itself); laid=False; 0 cm from the edge
+      relief-3000-default-166 gate 5: 15.7; EDGE (the edge turns 14.7 there itself); laid=False; 0 cm from the edge
+      relief-3000-default-44 gate 0: 11.9; EDGE (the edge turns 11.1 there itself); laid=False; 0 cm from the edge
+      relief-3000-default-44 gate 1: 12.3; EDGE (the edge turns 11.4 there itself); laid=False; 0 cm from the edge
+      relief-3000-default-44 gate 2: 13.0; EDGE (the edge turns 12.4 there itself); laid=False; 0 cm from the edge
+      relief-3000-default-44 gate 3: 19.3; EDGE (the edge turns 18.5 there itself); laid=False; 0 cm from the edge
+      relief-3000-default-44 gate 6: 14.5; EDGE (the edge turns 13.7 there itself); laid=False; 0 cm from the edge
+   water gates: 0; not one edge: []; outward over 10 degrees: 0
+   corners over 60 degrees outward: 0 (inward over 60: [])
+   turning: median 1.01, most 1.09
+   streets through the wall off every gate, or not at their own gate: 2 towns
+      relief-3000-default-20: places 2 (the report counts 2) [{"ordinal": 1, "crossings": 3, "atGate": 1, "off": [{"x": -56347, "y": -33058}, {"x": -57535, "y": -30703}]}]
+      relief-3000-default-56: places 1 (the report counts 0) [{"ordinal": 4, "crossings": 2, "atGate": 1, "off": [{"x": -15271, "y": -65085}]}]
+   wall points within 12 m of a bank point (gates and banks apart): []
+   departure from the edge: most 2853.8 cm (relief-3000-default-53); over 4000: []
+   nearest to the map's border: 180652 cm (relief-3000-default-50); outside the frame: []; runs != 1: []; sides over 77 m: 0
+-- relief-3000 coarse: 33 towns (31 on their course), 231 road gates, 0 not a vertex of the wall at their point: []
+   floor angle over t5: least 163.6 (relief-3000-coarse-44 gate 3; the edge over 70 m there turns 18.5)
+   floor angle over t15: least 163.6 (relief-3000-coarse-44 gate 3; the edge over 70 m there turns 18.5)
+   floor angle over t70: least 160.7 (relief-3000-coarse-44 gate 3; the edge over 70 m there turns 18.5)
+   gates under 100 degrees at any arm: []
+   road gates outward over 10 degrees (70 m arms): 9 of 231
+      relief-3000-coarse-166 gate 2: 17.9; EDGE (the edge turns 16.4 there itself); laid=False; 0 cm from the edge
+      relief-3000-coarse-166 gate 3: 12.9; EDGE (the edge turns 12.3 there itself); laid=False; 0 cm from the edge
+      relief-3000-coarse-166 gate 4: 11.8; EDGE (the edge turns 11.1 there itself); laid=False; 0 cm from the edge
+      relief-3000-coarse-166 gate 5: 15.7; EDGE (the edge turns 14.7 there itself); laid=False; 0 cm from the edge
+      relief-3000-coarse-44 gate 0: 11.9; EDGE (the edge turns 11.1 there itself); laid=False; 0 cm from the edge
+      relief-3000-coarse-44 gate 1: 12.3; EDGE (the edge turns 11.4 there itself); laid=False; 0 cm from the edge
+      relief-3000-coarse-44 gate 2: 13.0; EDGE (the edge turns 12.4 there itself); laid=False; 0 cm from the edge
+      relief-3000-coarse-44 gate 3: 19.3; EDGE (the edge turns 18.5 there itself); laid=False; 0 cm from the edge
+      relief-3000-coarse-44 gate 6: 14.5; EDGE (the edge turns 13.7 there itself); laid=False; 0 cm from the edge
+   water gates: 0; not one edge: []; outward over 10 degrees: 0
+   corners over 60 degrees outward: 0 (inward over 60: [])
+   turning: median 1.01, most 1.09
+   streets through the wall off every gate, or not at their own gate: 1 towns
+      relief-3000-coarse-56: places 1 (the report counts 0) [{"ordinal": 4, "crossings": 2, "atGate": 1, "off": [{"x": -15271, "y": -65085}]}]
+   wall points within 12 m of a bank point (gates and banks apart): []
+   departure from the edge: most 2853.8 cm (relief-3000-coarse-53); over 4000: []
+   nearest to the map's border: 180652 cm (relief-3000-coarse-50); outside the frame: []; runs != 1: []; sides over 77 m: 0
+-- relief-60: 44 towns (44 on their course), 308 road gates, 0 not a vertex of the wall at their point: []
+   floor angle over t5: least 111.0 (relief-60-default-67 gate 3; the edge over 70 m there turns 34.2)
+   floor angle over t15: least 111.0 (relief-60-default-67 gate 3; the edge over 70 m there turns 34.2)
+   floor angle over t70: least 143.7 (relief-60-default-67 gate 3; the edge over 70 m there turns 34.2)
+   gates under 100 degrees at any arm: []
+   road gates outward over 10 degrees (70 m arms): 3 of 308
+      relief-60-default-15 gate 4: 12.1; EDGE (the edge turns 48.0 there itself); laid=True; 2139 cm from the edge
+      relief-60-default-38 gate 4: 19.3; EDGE (the edge turns 33.9 there itself); laid=True; 2425 cm from the edge
+      relief-60-default-42 gate 3: 31.1; COURSE? (the edge turns only 8.6); laid=True; 1620 cm from the edge
+   water gates: 24; not one edge: []; outward over 10 degrees: 2
+      relief-60-default-173 gate:w2: 12.1; COURSE? (the edge turns only -7.5); chord 32 m; laid=True
+      relief-60-default-38 gate:w1: 17.2; COURSE? (the edge turns only -1.2); chord 28 m; laid=True
+   corners over 60 degrees outward: 3 (inward over 60: [('relief-60-default-156', -142.8), ('relief-60-default-42', -70.6), ('relief-60-default-67', -69.0), ('relief-60-default-67', -65.0)])
+      relief-60-default-156 at (-41151, 42882): 73.5; edge over 10/35/70 m arms -1.9/-7.8/-8.5 -> COURSE? (the edge turns only -1.9); to a bank 2941 cm, to a gate 25166 cm; sides 6218 and 2941 cm; laid=True
+      relief-60-default-42 at (-14402, 57492): 74.7; edge over 10/35/70 m arms 0.0/-7.1/-3.5 -> COURSE? (the edge turns only 0.0); to a bank 0 cm, to a gate 3759 cm; sides 2987 and 3049 cm; laid=True
+      relief-60-default-67 at (-43755, -58271): 100.7; edge over 10/35/70 m arms 13.9/18.3/37.1 -> COURSE? (the edge turns only 37.1); to a bank 7856 cm, to a gate 4422 cm; sides 3632 and 3928 cm; laid=True
+   turning: median 1.51, most 2.72
+   streets through the wall off every gate, or not at their own gate: 0 towns
+   wall points within 12 m of a bank point (gates and banks apart): [('relief-60-default-47', 499, True)]
+   departure from the edge: most 3998.4 cm (relief-60-default-203); over 4000: []
+   nearest to the map's border: 170424 cm (relief-60-default-38); outside the frame: []; runs != 1: []; sides over 77 m: 2
+-- relief-60 coarse: 45 towns (44 on their course), 315 road gates, 0 not a vertex of the wall at their point: []
+   floor angle over t5: least 113.3 (relief-60-coarse-197 gate 0; the edge over 70 m there turns 65.4)
+   floor angle over t15: least 113.4 (relief-60-coarse-197 gate 0; the edge over 70 m there turns 65.4)
+   floor angle over t70: least 107.9 (relief-60-coarse-197 gate 0; the edge over 70 m there turns 65.4)
+   gates under 100 degrees at any arm: []
+   road gates outward over 10 degrees (70 m arms): 12 of 315
+      relief-60-coarse-197 gate 0: 72.1; EDGE (the edge turns 65.4 there itself); laid=False; 0 cm from the edge
+      relief-60-coarse-197 gate 1: 44.3; EDGE (the edge turns 32.5 there itself); laid=False; 0 cm from the edge
+      relief-60-coarse-197 gate 2: 28.4; EDGE (the edge turns 20.4 there itself); laid=False; 0 cm from the edge
+      relief-60-coarse-197 gate 3: 53.0; EDGE (the edge turns 46.6 there itself); laid=False; 0 cm from the edge
+      relief-60-coarse-197 gate 4: 50.0; EDGE (the edge turns 36.6 there itself); laid=False; 0 cm from the edge
+      relief-60-coarse-197 gate 5: 37.9; EDGE (the edge turns 26.9 there itself); laid=False; 0 cm from the edge
+      relief-60-coarse-197 gate 6: 29.3; EDGE (the edge turns 22.2 there itself); laid=False; 0 cm from the edge
+      relief-60-coarse-242 gate 1: 23.2; EDGE (the edge turns 12.7 there itself); laid=True; 236 cm from the edge
+      relief-60-coarse-242 gate 3: 15.0; EDGE (the edge turns 35.1 there itself); laid=True; 2394 cm from the edge
+      relief-60-coarse-330 gate 3: 61.9; EDGE (the edge turns 51.7 there itself); laid=True; 0 cm from the edge
+      relief-60-coarse-38 gate 6: 11.3; EDGE (the edge turns 31.7 there itself); laid=True; 1797 cm from the edge
+      relief-60-coarse-62 gate 1: 16.1; EDGE (the edge turns 33.0 there itself); laid=True; 2649 cm from the edge
+   water gates: 38; not one edge: []; outward over 10 degrees: 6
+      relief-60-coarse-20 gate:w1: 17.4; COURSE? (the edge turns only 2.1); chord 20 m; laid=True
+      relief-60-coarse-203 gate:w0: 17.3; COURSE? (the edge turns only -2.3); chord 99 m; laid=True
+      relief-60-coarse-330 gate:w2: 11.5; COURSE? (the edge turns only 9.0); chord 236 m; laid=True
+      relief-60-coarse-42 gate:w0: 10.5; COURSE? (the edge turns only -11.7); chord 27 m; laid=True
+      relief-60-coarse-42 gate:w1: 70.3; EDGE (the edge turns 17.7 there itself); chord 111 m; laid=True
+      relief-60-coarse-84 gate:w0: 12.0; COURSE? (the edge turns only -14.4); chord 29 m; laid=True
+   corners over 60 degrees outward: 7 (inward over 60: [('relief-60-coarse-307', -62.7), ('relief-60-coarse-42', -65.9), ('relief-60-coarse-84', -67.7)])
+      relief-60-coarse-153 at (-55432, 48287): 85.1; edge over 10/35/70 m arms 7.7/21.5/44.7 -> COURSE? (the edge turns only 44.7); to a bank 8173 cm, to a gate 5494 cm; sides 3112 and 4087 cm; laid=True
+      relief-60-coarse-197 at (-37020, 63901): 66.7; edge over 10/35/70 m arms 46.6/54.9/65.4 -> EDGE (the edge turns 65.4 there itself); to a bank 6392 cm, to a gate 0 cm; sides 707 and 1331 cm; laid=False
+      relief-60-coarse-242 at (-66246, -21918): 60.6; edge over 10/35/70 m arms 0.0/29.8/55.4 -> COURSE? (the edge turns only 55.4); to a bank 7192 cm, to a gate 5137 cm; sides 4426 and 7192 cm; laid=True
+      relief-60-coarse-330 at (52654, -52317): 62.2; edge over 10/35/70 m arms 24.6/34.7/51.7 -> COURSE? (the edge turns only 51.7); to a bank 12243 cm, to a gate 0 cm; sides 701 and 1516 cm; laid=True
+      relief-60-coarse-38 at (53031, -51686): 64.9; edge over 10/35/70 m arms 11.0/33.5/65.8 -> EDGE (the edge turns 65.8 there itself); to a bank 6480 cm, to a gate 5626 cm; sides 6480 and 4652 cm; laid=True
+      relief-60-coarse-42 at (18083, 66974): 73.8; edge over 10/35/70 m arms -0.0/-3.9/-0.3 -> COURSE? (the edge turns only -0.0); to a bank 0 cm, to a gate 37431 cm; sides 2687 and 3860 cm; laid=True
+      relief-60-coarse-84 at (305, 70048): 76.9; edge over 10/35/70 m arms -6.0/-8.8/-0.6 -> COURSE? (the edge turns only -0.6); to a bank 0 cm, to a gate 9361 cm; sides 4681 and 2572 cm; laid=True
+   turning: median 1.53, most 2.57
+   streets through the wall off every gate, or not at their own gate: 0 towns
+   wall points within 12 m of a bank point (gates and banks apart): [('relief-60-coarse-197', 511, False), ('relief-60-coarse-197', 888, False), ('relief-60-coarse-42', 57, True)]
+   departure from the edge: most 3869.0 cm (relief-60-coarse-203); over 4000: []
+   nearest to the map's border: 171366 cm (relief-60-coarse-38); outside the frame: []; runs != 1: []; sides over 77 m: 9
+-- river: 19 towns (19 on their course), 133 road gates, 0 not a vertex of the wall at their point: []
+   floor angle over t5: least 179.9 (river-default-39 gate 4; the edge over 70 m there turns 29.0)
+   floor angle over t15: least 180.0 (river-default-39 gate 4; the edge over 70 m there turns 29.0)
+   floor angle over t70: least 176.1 (river-default-20 gate 6; the edge over 70 m there turns 28.8)
+   gates under 100 degrees at any arm: []
+   road gates outward over 10 degrees (70 m arms): 0 of 133
+   water gates: 10; not one edge: []; outward over 10 degrees: 1
+      river-default-20 gate:w1: 25.3; EDGE (the edge turns 22.9 there itself); chord 21 m; laid=True
+   corners over 60 degrees outward: 0 (inward over 60: [])
+   turning: median 1.41, most 2.16
+   streets through the wall off every gate, or not at their own gate: 0 towns
+   wall points within 12 m of a bank point (gates and banks apart): []
+   departure from the edge: most 3763.3 cm (river-default-20); over 4000: []
+   nearest to the map's border: 178965 cm (river-default-101); outside the frame: []; runs != 1: []; sides over 77 m: 1
+-- river900: 1 towns (1 on their course), 3 road gates, 0 not a vertex of the wall at their point: []
+   floor angle over t5: least 180.0 (river900-default-14 gate 0; the edge over 70 m there turns 21.7)
+   floor angle over t15: least 180.0 (river900-default-14 gate 1; the edge over 70 m there turns 21.3)
+   floor angle over t70: least 179.0 (river900-default-14 gate 0; the edge over 70 m there turns 21.7)
+   gates under 100 degrees at any arm: []
+   road gates outward over 10 degrees (70 m arms): 0 of 3
+   water gates: 0; not one edge: []; outward over 10 degrees: 0
+   corners over 60 degrees outward: 0 (inward over 60: [])
+   turning: median 1.00, most 1.00
+   streets through the wall off every gate, or not at their own gate: 0 towns
+   wall points within 12 m of a bank point (gates and banks apart): []
+   departure from the edge: most 2626.3 cm (river900-default-14); over 4000: []
+   nearest to the map's border: 124625 cm (river900-default-14); outside the frame: []; runs != 1: []; sides over 77 m: 0
+-- riverN: 1 towns (1 on their course), 3 road gates, 0 not a vertex of the wall at their point: []
+   floor angle over t5: least 180.0 (riverN-default-6 gate 1; the edge over 70 m there turns 26.0)
+   floor angle over t15: least 180.0 (riverN-default-6 gate 1; the edge over 70 m there turns 26.0)
+   floor angle over t70: least 180.0 (riverN-default-6 gate 0; the edge over 70 m there turns 29.1)
+   gates under 100 degrees at any arm: []
+   road gates outward over 10 degrees (70 m arms): 0 of 3
+   water gates: 2; not one edge: []; outward over 10 degrees: 0
+   corners over 60 degrees outward: 0 (inward over 60: [])
+   turning: median 1.54, most 1.54
+   streets through the wall off every gate, or not at their own gate: 0 towns
+   wall points within 12 m of a bank point (gates and banks apart): []
+   departure from the edge: most 3749.7 cm (riverN-default-6); over 4000: []
+   nearest to the map's border: 119692 cm (riverN-default-6); outside the frame: []; runs != 1: []; sides over 77 m: 0
+-- smallriver: 11 towns (11 on their course), 22 road gates, 0 not a vertex of the wall at their point: []
+   floor angle over t5: least 179.9 (smallriver-default-4 gate 1; the edge over 70 m there turns 31.9)
+   floor angle over t15: least 174.1 (smallriver-default-6 gate 0; the edge over 70 m there turns 36.3)
+   floor angle over t70: least 161.4 (smallriver-default-6 gate 0; the edge over 70 m there turns 36.3)
+   gates under 100 degrees at any arm: []
+   road gates outward over 10 degrees (70 m arms): 2 of 22
+      smallriver-default-6 gate 0: 18.6; EDGE (the edge turns 36.3 there itself); laid=True; 78 cm from the edge
+      smallriver-default-9 gate 1: 13.6; EDGE (the edge turns 38.9 there itself); laid=True; 436 cm from the edge
+   water gates: 6; not one edge: []; outward over 10 degrees: 4
+      smallriver-default-6 gate:w0: 31.9; EDGE (the edge turns 39.8 there itself); chord 10 m; laid=True
+      smallriver-default-6 gate:w1: 15.3; EDGE (the edge turns 29.2 there itself); chord 10 m; laid=True
+      smallriver-default-9 gate:w0: 16.3; EDGE (the edge turns 35.0 there itself); chord 10 m; laid=True
+      smallriver-default-9 gate:w1: 27.6; EDGE (the edge turns 28.5 there itself); chord 10 m; laid=True
+   corners over 60 degrees outward: 4 (inward over 60: [])
+      smallriver-default-6 at (10833, -10151): 61.2; edge over 10/35/70 m arms 0.8/26.0/40.7 -> COURSE? (the edge turns only 40.7); to a bank 10580 cm, to a gate 9402 cm; sides 4701 and 4171 cm; laid=True
+      smallriver-default-6 at (-7657, -6788): 61.8; edge over 10/35/70 m arms 0.0/6.9/27.7 -> COURSE? (the edge turns only 27.7); to a bank 0 cm, to a gate 9780 cm; sides 1005 and 4081 cm; laid=True
+      smallriver-default-9 at (-7805, -6670): 68.5; edge over 10/35/70 m arms 0.0/10.3/27.7 -> COURSE? (the edge turns only 27.7); to a bank 0 cm, to a gate 2195 cm; sides 1004 and 4141 cm; laid=True
+      smallriver-default-9 at (-235, -10027): 71.5; edge over 10/35/70 m arms -0.0/16.2/35.0 -> COURSE? (the edge turns only 35.0); to a bank 0 cm, to a gate 9954 cm; sides 4140 and 1005 cm; laid=True
+   turning: median 1.00, most 1.53
+   streets through the wall off every gate, or not at their own gate: 0 towns
+   wall points within 12 m of a bank point (gates and banks apart): [('smallriver-default-22', 259, True), ('smallriver-default-6', 338, True), ('smallriver-default-9', 414, True)]
+   departure from the edge: most 3800.1 cm (smallriver-default-6); over 4000: []
+   nearest to the map's border: 12731 cm (smallriver-default-6); outside the frame: []; runs != 1: []; sides over 77 m: 0
+
+== 5. THE NUDGE (nudge/: every point of the edge moved 1 cm, three draws; both ways, sampled every 50 cm)
+-- flat: 5 towns; mean share beyond 35.6 cm 0.000 %; towns over 3 %: []; farthest place 0.03 m (flat-default-33); beyond 5 m: []; draws without a line: []
+-- relief-3000: 8 towns; mean share beyond 35.6 cm 0.764 %; towns over 3 %: [('relief-3000-default-51', 5.46)]; farthest place 1.27 m (relief-3000-default-51); beyond 5 m: []; draws without a line: []
+-- relief-3000 coarse: 2 towns; mean share beyond 35.6 cm 0.000 %; towns over 3 %: []; farthest place 0.14 m (relief-3000-coarse-166); beyond 5 m: []; draws without a line: []
+-- relief-60: 13 towns; mean share beyond 35.6 cm 1.612 %; towns over 3 %: [('relief-60-default-44', 8.84), ('relief-60-default-56', 10.3)]; farthest place 3.89 m (relief-60-default-56); beyond 5 m: []; draws without a line: []
+-- relief-60 coarse: 6 towns; mean share beyond 35.6 cm 0.000 %; towns over 3 %: []; farthest place 0.31 m (relief-60-coarse-202); beyond 5 m: []; draws without a line: []
+-- river: 10 towns; mean share beyond 35.6 cm 0.000 %; towns over 3 %: []; farthest place 0.20 m (river-default-32); beyond 5 m: []; draws without a line: []
+-- smallriver: 2 towns; mean share beyond 35.6 cm 12.022 %; towns over 3 %: [('smallriver-default-9', 24.04)]; farthest place 3.80 m (smallriver-default-9); beyond 5 m: []; draws without a line: []
+   pooled over 46 towns (mean of the towns' shares): 1.111 %
+   no nudge figure (no course, or an error): []
+   S3 written out against S3 untouched (the same town in both stores): 46 towns, 46 the same; different: []
+
+== 6. THE MUTANTS (mut/)
+   A1   RED      LINE 1: the width off by 5 cm (the mirror of the call) | 7 failed of 12 | restored True | exact-lines.test.ts | first red: exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall square: b
+   A2   RED      LINE 1: mitred for round joins (the mirror of the call) | 7 failed of 12 | restored True | exact-lines.test.ts | first red: exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall square: b
+   A3   RED      LINE 1: the pocket kept (the mirror of the call) | 2 failed of 12 | restored True | exact-lines.test.ts | first red: exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall pocket: b
+   A4   RED      own: strips.ts `lines` mitred | 7 failed of 110 | restored True | strips.test.ts,words.test.ts | first red: strips.test.ts > the strips (C-0033) seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace
+   A5   RED      own: strips.ts `lines` 5 cm wide | 3 failed of 110 | restored True | strips.test.ts | first red: strips.test.ts > the strips (C-0033) seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace
+   B1   RED      LINE 2: corridorRings without the option | 3 failed of 110 | restored True | strips.test.ts,words.test.ts | first red: strips.test.ts > the strips (C-0033) seed 3: the strips end at each gate's corridor — none enters it, each reaches it
+   B2   RED      LINE 2: `lines` without the option | 3 failed of 110 | restored True | strips.test.ts,words.test.ts | first red: strips.test.ts > the strips (C-0033) reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the l
+   C1   RED      LINE 3: the band held against the line itself | 4 failed of 110 | restored True | laid.test.ts,trace.test.ts | first red: laid.test.ts > traceBase takes a laid line as it is point for point, sides of 8 m and corners among them; the report says that nothing else ran
+   C1b  RED      LINE 3: the band held against the boundary argument | 1 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > traceBase takes a laid line as it is refused: a side past 40 m of the edge — measured from the edge handed over, never from the line
+   C2   RED      LINE 3: the slice returned with its old gates | 8 failed of 110 | restored True | laid.test.ts,trace.test.ts | first red: laid.test.ts > stage 1 on its course (`traceWithStrips`) flat 1: the course holds; the slice handed back is the one every later stage reads, and each 
+   C3   RED      LINE 3: the reason of a fallback dropped (a refused batch) | 5 failed of 110 | restored True | laid.test.ts,words.test.ts | first red: laid.test.ts > stage 1 on its course (`traceWithStrips`) flat 1: the strips refuse the course once, after their own part is written — the stage is the
+   C3b  RED      LINE 3: the reason of a fallback dropped (the street, the gate) | 1 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > stage 1 on its course (`traceWithStrips`) a course whose gate its street does not cross, or whose gate stands off its route, is not tak
+   C3c  RED      LINE 3: the reason of a fallback dropped (the course's own) | 2 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > stage 1 on its course (`traceWithStrips`) flat 1: the strips refuse the course once, after their own part is written — the stage is the
+   C4   RED      LINE 3: the call without `frame` | 13 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > stage 1 on its course (`traceWithStrips`) its numbers are walls.json's, its clearance the outer strip's width
+   C4b  RED      own: the clearance the inner strip's width | 12 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > stage 1 on its course (`traceWithStrips`) its numbers are walls.json's, its clearance the outer strip's width
+   C5   RED      LINE 3: the laid gate's angle unread | 1 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > traceBase takes a laid line as it is refused: a gate whose two sides meet at less than 100 degrees; at 101 it stands, and the angle is 
+   C6   RED      LINE 3: the laid line's self-touch and core unread | 1 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > traceBase takes a laid line as it is refused: a line that touches itself, one through the core, one that leaves the core outside
+   C6b  RED      LINE 3: the laid line's core unread | 1 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > traceBase takes a laid line as it is refused: a line that touches itself, one through the core, one that leaves the core outside
+   C7   RED      LINE 3: trace and strips two batches | 6 failed of 110 | restored True | commit.test.ts,laid.test.ts,trace.test.ts,words.test.ts | first red: commit.test.ts > the slice's commits report the trace's warnings, then the strips' (N-39, A07; C-0336) a way's vertex 10 cm off the wall draws the tra
+   C8   RED      LINE 3: a street off its own gate is no ground to fall back | 1 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > stage 1 on its course (`traceWithStrips`) a course whose gate its street does not cross, or whose gate stands off its route, is not tak
+   C9   RED      LINE 3: the way back on the moved slice | 5 failed of 110 | restored True | laid.test.ts,words.test.ts | first red: laid.test.ts > stage 1 on its course (`traceWithStrips`) flat 1: the strips refuse the course once, after their own part is written — the stage is the
+   C10  RED      LINE 3: the further crossings uncounted | 1 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > stage 1 on its course (`traceWithStrips`) a street that crosses the line off every gate is counted, once a place, and is no ground to f
+   C11  RED      LINE 3: traceBase writes no `laid` true | 1 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > traceBase takes a laid line as it is point for point, sides of 8 m and corners among them; the report says that nothing else ran
+   C14  RED      LINE 3: the wet sides unread before the commit on a laid line | 1 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > traceBase takes a laid line as it is refused: a side over water that is no crossing handed over; with its crossing the same line has it
+   C15  RED      LINE 3: the band unread before the commit on a laid line | 1 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > traceBase takes a laid line as it is refused: a side past 40 m of the edge — measured from the edge handed over, never from the line
+   C16  RED      LINE 3: the short side at 39.95 m refused by the bound | 1 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > traceBase takes a laid line as it is a side 0.8 m long at 39.95 m from the edge keeps the band: where the bound clears nothing the side
+   C17  RED      own: a street's crossing 6 m off still its gate's | 1 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > stage 1 on its course (`traceWithStrips`) a course whose gate its street does not cross, or whose gate stands off its route, is not tak
+   C19  RED      LINE 3: the report of a fallback dropped whole | 6 failed of 110 | restored True | laid.test.ts,words.test.ts | first red: laid.test.ts > stage 1 on its course (`traceWithStrips`) flat 1: the strips refuse the course once, after their own part is written — the stage is the
+   C20  GREEN    control: a change that changes nothing (must be GREEN) | 0 failed of 110 | restored True |  | first red: 
+   C21  RED      LINE 3: the water splice run on a laid line | 2 failed of 110 | restored True | laid.test.ts | first red: laid.test.ts > traceBase takes a laid line as it is refused: a side over water that is no crossing handed over; with its crossing the same line has it
+   D1   RED      LINE 4: the union without the exact engine | 2 failed of 110 | restored True | fwall.test.ts,words.test.ts | first red: fwall.test.ts > F-WALL's trace rung (C-0085, C-0650) a boundary as given that touches itself (a slot 20 cm wide, a gate on each of its walls) is the l
+   D2   RED      LINE 4: the merge before the test left out | 1 failed of 110 | restored True | fwall.test.ts | first red: fwall.test.ts > the union's near points (C-0650) the union hands no side shorter than that on: two points 20 cm apart on its line, read as a self-touc
+   D3   RED      LINE 4: the refusal's text as it was | 4 failed of 110 | restored True | commit.test.ts,fwall.test.ts,words.test.ts | first red: commit.test.ts > the slice's trace keeps out of the plaza (N-39, A08: `traceWithStrips` hands the S3 batch's plaza to the strategy) the plaza is the o
+   D4   RED      LINE 4: a gate or bank point merged away like any other | 1 failed of 110 | restored True | fwall.test.ts | first red: fwall.test.ts > the union's near points (C-0650) of two points nearer than the attraction distance the later goes; a pin never, the point before it gi
+   E1   RED      LINE 5: any refusal of the union read as `empty` | 1 failed of 110 | restored True | words.test.ts | first red: words.test.ts > a refusal keeps its own words (C-0650 line 5) the union: the engine's refusal comes out of S3 with its code and text; nothing of the w
+   E2   RED      LINE 5: any refusal of the strips' engine read as `collapsed` | 1 failed of 110 | restored True | words.test.ts | first red: words.test.ts > a refusal keeps its own words (C-0650 line 5) the strips: the engine's refusal of either line comes out of S3 with its code and text
+   E3   RED      LINE 5: the simplify's refusal untold beside `skipped` | 1 failed of 110 | restored True | words.test.ts | first red: words.test.ts > a refusal keeps its own words (C-0650 line 5) the simplify: refused, the line goes on as it was, the refusal's code and text beside `s
+   E4   RED      LINE 5: the simplify's refusal untold beside the rung | 1 failed of 110 | restored True | words.test.ts | first red: words.test.ts > a refusal keeps its own words (C-0650 line 5) the simplify: refused, the line goes on as it was, the refusal's code and text beside `s
+   E5   RED      LINE 5: one empty side let through | 1 failed of 110 | restored True | words.test.ts | first red: words.test.ts > a refusal keeps its own words (C-0650 line 5) the strips: the engine's refusal of either line comes out of S3 with its code and text
+   E6   GREEN    own: a lost pin read as `empty` | 0 failed of 110 | restored True |  | first red: 
+   E7   RED      LINE 5: unionOuter reads any refusal as `empty` | 2 failed of 110 | restored True | words.test.ts | first red: words.test.ts > a refusal keeps its own words (C-0650 line 5) the union: the engine's refusal comes out of S3 with its code and text; nothing of the w
+   E8   RED      LINE 5: the inner line's refusal read as `collapsed` | 1 failed of 110 | restored True | words.test.ts | first red: words.test.ts > a refusal keeps its own words (C-0650 line 5) the strips: the engine's refusal of either line comes out of S3 with its code and text
+   E9   RED      LINE 5: the outer line's refusal read as `collapsed` | 1 failed of 110 | restored True | words.test.ts | first red: words.test.ts > a refusal keeps its own words (C-0650 line 5) the strips: the engine's refusal of either line comes out of S3 with its code and text
+   F1   RED      N-89: `lines` sorts its rings by winding | 1 failed of 110 | restored True | strips.test.ts | first red: strips.test.ts > a pocket outside the wall (C-0650) wider than twice the strip it has a setback line of its own, on the outer side: the strip ends the

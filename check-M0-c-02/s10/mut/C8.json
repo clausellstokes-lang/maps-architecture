@@ -1,0 +1,13 @@
+{
+ "id": "C8",
+ "file": "packages/layout/src/enceinte/commit.ts",
+ "what": "LINE 3: a street off its own gate is no ground to fall back",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 109,
+ "failed": 1,
+ "red": [
+  "laid.test.ts > stage 1 on its course (`traceWithStrips`) a course whose gate its street does not cross, or whose gate stands off its route, is not taken"
+ ]
+}

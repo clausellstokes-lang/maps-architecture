@@ -1,0 +1,16 @@
+{
+ "id": "C1",
+ "file": "packages/layout/src/enceinte/trace.ts",
+ "what": "LINE 3: the band held against the line itself",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 106,
+ "failed": 4,
+ "red": [
+  "laid.test.ts > traceBase takes a laid line as it is point for point, sides of 8 m and corners among them; the report says that nothing else ran",
+  "laid.test.ts > traceBase takes a laid line as it is refused: a side past 40 m of the edge \u2014 measured from the edge handed over, never from the line",
+  "trace.test.ts > \u00a74.2 S3 (9)'s test on the CITY flat fixture seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by \u2264 40 m everywhere",
+  "trace.test.ts > \u00a74.2 S3 (9)'s test on the CITY flat fixture seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by \u2264 40 m everywhere"
+ ]
+}

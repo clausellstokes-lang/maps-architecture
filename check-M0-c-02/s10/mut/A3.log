@@ -1,0 +1,89 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s10/m1
+
+ ❯ |layout| test/enceinte/exact-lines.test.ts (12 tests | 2 failed) 138ms
+   ❯ the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall (9)
+     ✓ the widths are the era row's: 8 m inside, 15 m outside 2ms
+     ✓ square: both lines, at both widths 19ms
+     ✓ notch: both lines, at both widths 15ms
+     ✓ sharp: both lines, at both widths 8ms
+     ✓ waist: both lines, at both widths 14ms
+     × pocket: both lines, at both widths 14ms
+     ✓ bay: both lines, at both widths 7ms
+     ✓ city: both lines, at both widths 23ms
+     × a pocket no wider than twice the strip is gone from the lines, one wider stands as a ring of its own beside the outer line 6ms
+   ✓ the checks see a planted fault (3)
+     ✓ a width 5 cm off 25ms
+     ✓ mitred corners for round ones 1ms
+     ✓ a pocket kept, and a line that crosses itself 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall > pocket: both lines, at both widths
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "outer 1: a point 1400.0 cm off the width",
++ ]
+
+ ❯ test/enceinte/exact-lines.test.ts:82:37
+     80|         expect(l.inner.length).toBeGreaterThan(0);
+     81|         expect(l.outer.length).toBeGreaterThan(0);
+     82|         expect(faults(trace, w, l)).toEqual([]);
+       |                                     ^
+     83|       }
+     84|       expect([linesOf(trace, WIDTHS.inner).inner.length, linesOf(trace…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/exact-lines.test.ts > the exact setback lines (C-0650): every ring simple, every point within 3 cm of the width, on its own side of the wall > a pocket no wider than twice the strip is gone from the lines, one wider stands as a ring of its own beside the outer line
+AssertionError: expected [ { x: -1100, y: 13100 }, …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "x": -1100,
++     "y": 13100,
++   },
++   {
++     "x": 1100,
++     "y": 13100,
++   },
++   {
++     "x": 1100,
++     "y": 14900,
++   },
++   {
++     "x": -1100,
++     "y": 14900,
++   },
++ ]
+
+ ❯ test/enceinte/exact-lines.test.ts:91:80
+     89|     const inPocket = (q: Pt): boolean => Math.abs(q.x) < 1200 && q.y >…
+     90|     // 24 m by 20 m: gone at 15 m, a ring of its own at 8 m.
+     91|     expect(linesOf(TRACES.pocket, WIDTHS.outer).outer.flat().filter(in…
+       |                                                                                ^
+     92|     const small = linesOf(TRACES.pocket, WIDTHS.inner).outer;
+     93|     expect(small).toHaveLength(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)
+   Start at  12:08:51
+   Duration  3.85s (transform 82%, import 14%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.00s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s10/mut/A3.vitest.json

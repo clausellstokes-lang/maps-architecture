@@ -1,0 +1,13 @@
+{
+ "id": "C14",
+ "file": "packages/layout/src/enceinte/trace.ts",
+ "what": "LINE 3: the wet sides unread before the commit on a laid line",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 109,
+ "failed": 1,
+ "red": [
+  "laid.test.ts > traceBase takes a laid line as it is refused: a side over water that is no crossing handed over; with its crossing the same line has its water gate"
+ ]
+}

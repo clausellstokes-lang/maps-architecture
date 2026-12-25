@@ -1,0 +1,14 @@
+{
+ "id": "D1",
+ "file": "packages/layout/src/enceinte/rungs.ts",
+ "what": "LINE 4: the union without the exact engine",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 108,
+ "failed": 2,
+ "red": [
+  "fwall.test.ts > F-WALL's trace rung (C-0085, C-0650) a boundary as given that touches itself (a slot 20 cm wide, a gate on each of its walls) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim",
+  "words.test.ts > every call of the enceinte asks for the exact engine (C-0650 line 2) the bent slot: `booleans`, by the exact engine"
+ ]
+}

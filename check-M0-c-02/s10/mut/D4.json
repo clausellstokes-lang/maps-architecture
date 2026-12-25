@@ -1,0 +1,13 @@
+{
+ "id": "D4",
+ "file": "packages/layout/src/enceinte/rungs.ts",
+ "what": "LINE 4: a gate or bank point merged away like any other",
+ "applied": true,
+ "restored": true,
+ "rc": 1,
+ "passed": 109,
+ "failed": 1,
+ "red": [
+  "fwall.test.ts > the union's near points (C-0650) of two points nearer than the attraction distance the later goes; a pin never, the point before it gives way; the seam likewise"
+ ]
+}
