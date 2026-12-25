@@ -595,18 +595,13 @@ export function rewriteRows(t: OpenTx, w: Rewrite): boolean {
     if (!faceHome.has(k)) faceHome.set(k, homeOf(p, { kind: ITEM_FACE, level, slot: f }));
   };
   // A demoted edge is an edge of its new level: where that level holds no record beside it, its own children are
-  // materialised down to that level (§2.2 rule 2; C-0185 (3)) — the coarser record that holds it found now.
-  // Every coarser record holding the side is noted, finest first: the face pass may merge or free the finest (its
-  // successor is then the base), and where it freed it the next coarser one's successor is.
+  // materialised down to that level (§2.2 rule 2; C-0185 (3)). The record they hang from is found after the face pass
+  // (materialise); noted now, finest first, are the record that holds the side at the edge's old level and that record's
+  // ancestors (rule 2's parents), which the gathering of the own-child ancestors below leaves alone.
   const materialisePlan: MaterialisePlan[] = [];
   for (const [e, nl] of demoted) {
     for (const h of [2 * e, 2 * e + 1]) {
       if (recordLeftOf(t, nl, h) >= 0) continue;
-      // The side's ring at each level the edge leaves (finest first; the face pass re-walks them all), then the record
-      // holding it at the edge's old level and that record's ancestors (rule 2's parents), which no re-walk touches.
-      const probes: { level: Level; ring: HalfEdgeId[] }[] = [];
-      for (let m = nl - 1; m >= T.level[e]; m--) probes.push({ level: m as Level, ring: walkRing(p, m as Level, h) });
-      chargeTx(t, TX_FACES_WALKED, probes.length);
       const bases: { level: Level; f: FaceId }[] = [];
       const m0 = T.level[e] as Level;
       const f0 = recordLeftOf(t, m0, h);
@@ -622,15 +617,16 @@ export function rewriteRows(t: OpenTx, w: Rewrite): boolean {
           break;
         }
       }
-      materialisePlan.push({ h, level: nl, probes, bases });
+      materialisePlan.push({ h, level: nl, old: m0, bases });
     }
   }
   // The own-child ancestors of every saved record (rule 2, C-0185 (3)'s keep rule, C-0219): a record coarser than the
   // vanishing edges with no edge of its own level on its rings has no edge the rewrite deletes or demotes, so no side
   // gathers it — yet where the face pass frees its every child it is its parent's own child again and keeps no record.
   // Gathered now, before any write (its children by the index): each saved record's parent chain, finest first, up to
-  // L1, while the parent is an own child (a parent with an edge of its level keeps its record whatever). A coarser
-  // record a demoted edge's own children will hang from (a materialise base) is never a candidate.
+  // L1, while the parent is an own child: a parent with an edge of its level keeps its record whatever, and so does one
+  // with an edge this rewrite demotes to that level (hardening round S14). A coarser record a demoted edge's own children
+  // will hang from (a materialise base) is never a candidate.
   const ancestors: Map<FaceId, OldRecord>[] = LV.map(() => new Map());
   const based = new Set<string>();
   for (const plan of materialisePlan) for (const b of plan.bases) based.add(`${b.level}:${b.f}`);
@@ -646,7 +642,7 @@ export function rewriteRows(t: OpenTx, w: Rewrite): boolean {
       check(isFaceLive(p, up, q), `an L${l} record's parent is a live L${up} record`);
       const rings = faceWalk(p, up, q);
       chargeTx(t, TX_FACES_WALKED, rings.length);
-      if (rings.some((ring) => ring.some((h) => T.level[h >> 1] === up))) {
+      if (rings.some((ring) => ring.some((h) => (demoted.get(h >> 1) ?? T.level[h >> 1]) === up))) {
         ownLevelEdge.add(k);
         continue;
       }
@@ -707,7 +703,7 @@ export function rewriteRows(t: OpenTx, w: Rewrite): boolean {
   // ---- the faces the deleted and demoted edges no longer bound (C-0185 (3)) ----
   const pass = facePass(t, old, seeds, clear, holdsDemoted, ancestors);
   const faceWrites = pass.writes;
-  faceWrites.push(...materialise(t, materialisePlan, pass.successor, pass.coveredBy));
+  faceWrites.push(...materialise(t, materialisePlan, pass.coveredBy));
 
   // The on-run test's second reading (C-0223, C-0225), on the arena the deletions left and before any flag, level or
   // merge changes: a surviving same-level pair of a split vertex of its level lies on its run when the vertex is within
@@ -939,12 +935,11 @@ function facePass(
   clear: Five<ReadonlySet<FaceId>> | undefined,
   holdsDemoted: readonly ReadonlySet<FaceId>[],
   ancestors: readonly ReadonlyMap<FaceId, OldRecord>[],
-): { writes: FaceWrite[]; successor: Map<string, FaceId>; coveredBy: Map<HalfEdgeId, FaceId>[] } {
+): { writes: FaceWrite[]; coveredBy: Map<HalfEdgeId, FaceId>[] } {
   const p = t.plat;
   const T = p.halfEdges;
   const O = T.origin;
   const writes: FaceWrite[] = [];
-  const successor = new Map<string, FaceId>(); // `${level}:${old record}` → the record its region now has (−1: none)
   const coveredBy: Map<HalfEdgeId, FaceId>[] = LV.map(() => new Map()); // per level: a kept record's new rings → it
   const perLevel: NewFace[][] = LV.map(() => []);
   const dropped: OldRecord[][] = LV.map(() => []);
@@ -1083,7 +1078,6 @@ function facePass(
     // The own-child ancestors left with no child: freed, listed and tombstoned like any freed record (C-0219), in key order.
     for (const r of [...ancestors[l].values()].sort(keyCmp)) {
       if (survives[l].get(r.f) !== false) continue;
-      successor.set(`${l}:${r.f}`, -1);
       noteOwner(t, l, r.f);
       t.log.removedKeys.set(`${l}:${r.f}`, r.key);
       freeFace(p, l, r.f);
@@ -1091,7 +1085,6 @@ function facePass(
       writes.push({ level: l, f: r.f, keep: false });
     }
     for (const r of dropped[l]) {
-      successor.set(`${l}:${r.f}`, -1);
       noteOwner(t, l, r.f);
       t.log.removedKeys.set(`${l}:${r.f}`, r.key);
       freeFace(p, l, r.f);
@@ -1101,7 +1094,6 @@ function facePass(
     perLevel[l].forEach((f, fi) => {
       const sv = keeps[l][fi] ? survivorRec(l, fi) : null;
       for (const r of f.recs) {
-        successor.set(`${l}:${r.f}`, sv === null ? -1 : sv.f);
         noteOwner(t, l, r.f);
         if (sv !== null && r.f === sv.f) continue;
         if (sv !== null && l < 4) {
@@ -1133,7 +1125,7 @@ function facePass(
       writes.push({ level: l, f: sv.f, keep: true });
     });
   }
-  return { writes, successor, coveredBy };
+  return { writes, coveredBy };
 }
 
 /** Notes a face's owner (if any) among the entities whose faces changed. */
@@ -1146,139 +1138,212 @@ function noteOwner(t: OpenTx, level: Level, f: FaceId): void {
 
 // ---- materialising own children for a demoted edge ---------------------------------------------------------------------
 
-/** A demoted edge's side with no record at its new level: the coarser records holding it before the rewrite, finest first. */
+/** A demoted edge's side with no record at its new level. */
 interface MaterialisePlan {
   readonly h: HalfEdgeId;
   readonly level: Level;
-  /** The side's ring before the rewrite at each level from the new one's coarser neighbour down to the edge's old level. */
-  readonly probes: readonly { readonly level: Level; readonly ring: readonly HalfEdgeId[] }[];
-  /** The record holding the side at the edge's old level (read through its successor), then the records below it, finest first. */
+  /** The edge's old level: from it up to `level`, exclusive, the edge has left the level's view. */
+  readonly old: Level;
+  /** The record that held the side at the old level, then the records below it, finest first (rewriteRows' `based`). */
   readonly bases: readonly { readonly level: Level; readonly f: FaceId }[];
+}
+
+/** A cycle of a level's view as the containment test reads it: its half-edges, points and `area2`, and its box doubled. */
+interface Outline {
+  readonly ring: readonly HalfEdgeId[];
+  readonly points: readonly LatticePoint[];
+  readonly area: number;
+  readonly box2: Box;
+}
+
+function outlineOf(p: Plat, ring: readonly HalfEdgeId[]): Outline {
+  const points = pointsOf(p, ring);
+  const box2 = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
+  for (const q of points) {
+    box2.minX = Math.min(box2.minX, 2 * q.x);
+    box2.minY = Math.min(box2.minY, 2 * q.y);
+    box2.maxX = Math.max(box2.maxX, 2 * q.x);
+    box2.maxY = Math.max(box2.maxY, 2 * q.y);
+  }
+  return { ring, points, area: area2(points), box2 };
+}
+
+/**
+ * Does the outline go round the midpoint of h, an edge the outline does not run along? Exact, on doubled coordinates: no
+ * two edges of an arena meet but at a vertex, so the midpoint lies on none of the outline's.
+ */
+function goesRound(p: Plat, o: Outline, h: HalfEdgeId): boolean {
+  const O = p.halfEdges.origin;
+  const x2 = p.vertices.x[O[h]] + p.vertices.x[O[h ^ 1]];
+  const y2 = p.vertices.y[O[h]] + p.vertices.y[O[h ^ 1]];
+  if (x2 < o.box2.minX || y2 < o.box2.minY || x2 > o.box2.maxX || y2 > o.box2.maxY) return false;
+  return insideDoubledRing(o.points, x2, y2);
+}
+
+/** A record's face: its outer ring, then its holes. */
+interface Region {
+  readonly level: Level;
+  readonly f: FaceId;
+  readonly outlines: readonly Outline[];
+}
+
+/** Does the region hold the midpoint of h, an edge on none of its rings: inside the outer ring, inside no hole? */
+function regionHolds(p: Plat, r: Region, h: HalfEdgeId): boolean {
+  return r.outlines.every((o, i) => goesRound(p, o, h) === (i === 0));
 }
 
 /**
  * The records a demoted edge needs at its new level (§2.2 rule 2: a level's records inside a parent face exist once an
- * edge of that level is there). For each side with no record there: the base is the finest coarser record that held the
- * side, as the face pass left it (its successor where it merged; the next coarser one's where it was freed); the base's
- * own children are made down to the level above (once per base and level), then, at the new level, the face left of the
- * side — the cycle through it, or the base region's ring that holds it as a hole — a new record with the base's kind,
- * owner and stage, its parent the record one level up. A side some record already covers (the face pass's, or one made
- * for the other side) is skipped, so both sides, a dangling edge and a merged or freed coarser record are each served
- * once (C-0189 (1)). Written to the face tables only; returns the records for the caller's index writes.
+ * edge of that level is there). For each side with no record there: its HOLDER is the finest record coarser than the new
+ * level whose face holds the side; the holder's own children are made down to the level above, then, at the new level, the
+ * face left of the side — a new record with the holder's kind, owner and stage, its parent the record one level up. A side
+ * some record already covers (the face pass's, or one made for another side of its face) is skipped, so both sides, a
+ * dangling edge and a merged coarser record are each served once (C-0189 (1)). Written to the face tables only; returns
+ * the records for the caller's index writes.
+ *
+ * WHY CONTAINMENT (hardening round S14, Q230). At the levels an edge has left it lies on no ring, and where its whole
+ * component left with it — an island — nothing of the side's old ring is on a standing ring either: only where the edge
+ * LIES tells whose face it is in. Four statements carry the search, for a level m the edge has left (old ≤ m < new) and
+ * the face G of m's view, as the rewrite leaves it, that holds the edge:
+ *
+ * * the record of G, if it has one, is among the face pass's kept ones or the ones made here. G is a union of old faces
+ *   joined across edges that left m's view, this edge one of them; so each old face in it had such an edge on a ring, and
+ *   the pass gathered every record beside such an edge (`sideAt`). No record outside its re-walk can be G's;
+ * * at the old level G always has one: the edge was of that level, so each bounded face beside it had a record (rule 2),
+ *   and the face pass keeps one where an edge demoted past the level lies (`holdsDemoted`). So the search needs nothing
+ *   below the old level, and only a side in L0's unbounded outside finds no holder (no finer edge lies there, E_LEVEL);
+ * * where G has no record, G is the whole face of its parent: an edge of level m anywhere in the parent's face would be on
+ *   a ring of every face it is cut into, and rule 2 gives each of those a record. So an own child takes its parent's
+ *   rings, and every side the parent held goes to it;
+ * * at the new level, a face without a record has on its rings only coarser edges and sides demoted to that level now (an
+ *   edge that stood there before would have left a record). A ring of coarser edges alone is one of the parent's rings; a
+ *   demoted side in the parent's face is held by the parent. So the cycles through those (`cutOf`) hold every ring of
+ *   every face still to be made.
  */
-function materialise(t: OpenTx, plans: readonly MaterialisePlan[], successor: ReadonlyMap<string, FaceId>, coveredBy: readonly Map<HalfEdgeId, FaceId>[]): FaceWrite[] {
+function materialise(t: OpenTx, plans: readonly MaterialisePlan[], coveredBy: readonly Map<HalfEdgeId, FaceId>[]): FaceWrite[] {
   const p = t.plat;
-  const T = p.halfEdges;
-  const O = T.origin;
+  const O = p.halfEdges.origin;
   const out: FaceWrite[] = [];
-  // Per level: the half-edges on a materialised record's rings → it (as the face pass's coveredBy for its kept records).
-  const madeBy: Map<HalfEdgeId, FaceId>[] = LV.map(() => new Map());
-  const recordOn = (l: Level, g: HalfEdgeId): FaceId | undefined => coveredBy[l].get(g) ?? madeBy[l].get(g);
-  const ownChild = new Map<string, FaceId>(); // `${level}:${base level}:${base}` → the own child made at that level
-  // Coarser targets first, so a finer plan finds the records a coarser one made; then by the edge's ends and direction
+  // Per level: the half-edges on the rings of a record made at a demoted edge's new level (as the face pass's coveredBy).
+  const madeOn: Set<HalfEdgeId>[] = LV.map(() => new Set());
+  // Coarser targets first, so a finer side finds the records a coarser one made; then by the edge's ends and direction
   // (lattice positions, never a slot).
   const order = plans.slice().sort((a, b) => a.level - b.level
     || compareVertices(p, O[a.h & ~1], O[b.h & ~1]) || compareVertices(p, O[a.h | 1], O[b.h | 1]) || (a.h & 1) - (b.h & 1));
+
+  // The kept records of a level as regions: each one's rings walked, and charged, once a pass.
+  const kept: (readonly Region[] | undefined)[] = LV.map(() => undefined);
+  const keptAt = (level: Level): readonly Region[] => {
+    const regions = kept[level] ?? [...new Set(coveredBy[level].values())].map((f): Region => {
+      const rings = faceWalk(p, level, f);
+      chargeTx(t, TX_FACES_WALKED, rings.length);
+      return { level, f, outlines: rings.map((ring) => outlineOf(p, ring)) };
+    });
+    kept[level] = regions;
+    return regions;
+  };
+
+  // Each side's holder, found once; it moves only when a record is made inside the face that held the side.
+  type Holder = Pick<Region, 'level' | 'f'>;
+  const holderOf = new Map<MaterialisePlan, Holder>();
+  const heldBy = new Map<string, Set<MaterialisePlan>>(); // `${level}:${record}` → the sides it holds
+  const heldIn = (level: number, f: FaceId): MaterialisePlan[] => [...(heldBy.get(`${level}:${f}`) ?? [])];
+  const give = (plan: MaterialisePlan, to: Holder): void => {
+    const was = holderOf.get(plan);
+    if (was !== undefined) heldBy.get(`${was.level}:${was.f}`)?.delete(plan);
+    holderOf.set(plan, to);
+    const k = `${to.level}:${to.f}`;
+    const set = heldBy.get(k) ?? new Set();
+    heldBy.set(k, set.add(plan));
+  };
   for (const plan of order) {
-    // A side the face pass has since given a record (its region merged into one that has a record at the level) needs none.
-    if (!isHalfEdgeLive(p, plan.h) || T.level[plan.h >> 1] !== plan.level || recordOn(plan.level, plan.h) !== undefined) continue;
-    // The base: the finest level whose face holding the side now keeps a record — found on the re-walked rings the face
-    // pass kept (a region that merged into a recorded face, or a record that survived), else a record below the levels
-    // the edge left.
-    let from: Level = 0;
-    let base: FaceId = -1;
-    for (const pr of plan.probes) {
-      for (const g of pr.ring) {
-        if (!isHalfEdgeLive(p, g) || T.level[g >> 1] > pr.level) continue;
-        const rec = recordOn(pr.level, g);
-        if (rec !== undefined) {
-          from = pr.level;
-          base = rec;
-          break;
-        }
-      }
-      if (base >= 0) break;
-    }
-    if (base < 0) {
-      for (const c of plan.bases) {
-        const s = successor.get(`${c.level}:${c.f}`) ?? c.f;
-        if (s >= 0 && isFaceLive(p, c.level, s)) {
-          from = c.level;
-          base = s;
-          break;
-        }
-      }
-    }
-    if (base < 0) continue;
-    const Fb = p.faces[from];
-    const kind = Fb.kind[base];
-    const owner = Fb.owner[base];
-    const stage = Fb.stage[base];
-    const baseRings = [Fb.outer[base], ...faceHoles(p, from, base)];
-    let parent = base;
-    for (let m = from + 1; m < plan.level; m++) {
-      const lm = m as Level;
-      const k = `${lm}:${from}:${base}`;
-      const had = ownChild.get(k);
-      if (had !== undefined) {
-        parent = had;
-        continue;
-      }
-      const f = allocFace(p, lm, { outer: baseRings[0], kind, owner, stage, parent });
-      if (baseRings.length > 1) setFaceHoles(p, lm, f, baseRings.slice(1));
-      for (const b of baseRings) for (const g of walkRing(p, lm, b)) madeBy[lm].set(g, f);
-      t.log.faces[lm].created.push(f);
-      out.push({ level: lm, f, keep: true });
-      ownChild.set(k, f);
-      parent = f;
-    }
-    // At the new level: the cycles of the base's region with the edge in it, and the face holding the side.
-    const lv = plan.level;
-    const seen = new Set<HalfEdgeId>();
-    const cycles: HalfEdgeId[][] = [];
-    for (const h0 of [plan.h, ...baseRings]) {
-      if (seen.has(h0) || !isHalfEdgeLive(p, h0) || T.level[h0 >> 1] > lv) continue;
-      const c = walkRing(p, lv, h0);
-      for (const g of c) seen.add(g);
-      cycles.push(c);
+    let holder: Holder | undefined;
+    for (let m = plan.level - 1; m >= plan.old && holder === undefined; m--) holder = keptAt(m as Level).find((r) => regionHolds(p, r, plan.h));
+    if (holder !== undefined) give(plan, holder);
+    else check(plan.old === 0, `a side of an edge demoted from L${plan.old} to L${plan.level} lies in no record's face`);
+  }
+
+  // The faces of level lv a parent record's face is cut into, one level finer: the cycles there through its rings and
+  // through every side of that level it holds (which leave the parent's list), walked and charged once for the parent; with
+  // each cycle the outer ring of its face — itself, or the one a hole belongs to (none: undefined) — and with each outer
+  // ring its holes. The smallest cycle round a hole decides — an outer ring before the outline of its own component, of the
+  // same size: where that is an outer ring the hole is that face's; where it is another hole's outline the hole lies inside
+  // it, in a face that has its record, and is no hole of the face round both.
+  interface Cut {
+    readonly cycles: readonly Outline[];
+    readonly at: ReadonlyMap<HalfEdgeId, number>;
+    readonly outerOf: readonly (number | undefined)[];
+    readonly holesOf: readonly (readonly number[])[];
+  }
+  const cuts = new Map<string, Cut>();
+  const cutOf = (lv: Level, parent: FaceId, rings: readonly HalfEdgeId[]): Cut => {
+    const k = `${lv - 1}:${parent}`;
+    const had = cuts.get(k);
+    if (had !== undefined) return had;
+    const cycles: Outline[] = [];
+    const at = new Map<HalfEdgeId, number>();
+    const sides = heldIn(lv - 1, parent).filter((q) => q.level === lv);
+    for (const q of sides) heldBy.get(k)?.delete(q);
+    for (const h of [...sides.map((q) => q.h), ...rings]) {
+      if (at.has(h)) continue;
+      const ring = walkRing(p, lv, h);
+      for (const g of ring) at.set(g, cycles.length);
+      cycles.push(outlineOf(p, ring));
     }
     chargeTx(t, TX_FACES_WALKED, cycles.length);
-    const pts = cycles.map((c) => pointsOf(p, c));
-    const area = pts.map((x) => area2(x));
-    // cycles[0] runs through the side: an outer ring itself, or a hole of the smallest outer holding it.
-    let outer = -1;
-    if (area[0] > 0) outer = 0;
-    else {
-      const holeVertex = (i: number, o: number): VertexId | undefined => {
-        const on = new Set<VertexId>(cycles[o].map((h) => T.origin[h]));
-        return cycles[i].map((h) => T.origin[h]).find((x) => !on.has(x));
-      };
-      for (let o = 1; o < cycles.length; o++) {
-        if (area[o] <= 0 || (outer >= 0 && area[o] >= area[outer])) continue;
-        const v = holeVertex(0, o);
-        if (v !== undefined && insideDoubledRing(pts[o], 2 * p.vertices.x[v], 2 * p.vertices.y[v])) outer = o;
-      }
+    // Cycle o round cycle i: its box round i's, then the midpoint of an edge of i that o does not run along (none: i is the
+    // outline of the very ring o).
+    const round = (o: number, i: number): boolean => {
+      const a = cycles[i].box2;
+      const b = cycles[o].box2;
+      if (a.minX < b.minX || a.minY < b.minY || a.maxX > b.maxX || a.maxY > b.maxY) return false;
+      const g = cycles[i].ring.find((h) => at.get(h ^ 1) !== o);
+      return g !== undefined && goesRound(p, cycles[o], g);
+    };
+    const smaller = (a: Outline, b: Outline): boolean => Math.abs(a.area) < Math.abs(b.area) || (a.area === -b.area && a.area > 0);
+    const holesOf: number[][] = cycles.map(() => []);
+    const outerOf = cycles.map((c, i) => {
+      if (c.area > 0) return i;
+      let best: number | undefined;
+      for (let o = 0; o < cycles.length; o++) if (o !== i && (best === undefined || smaller(cycles[o], cycles[best])) && round(o, i)) best = o;
+      if (best === undefined || cycles[best].area <= 0) return undefined;
+      holesOf[best].push(i);
+      return best;
+    });
+    const cut: Cut = { cycles, at, outerOf, holesOf };
+    cuts.set(k, cut);
+    return cut;
+  };
+
+  for (const plan of order) {
+    const lv = plan.level;
+    if (coveredBy[lv].has(plan.h) || madeOn[lv].has(plan.h)) continue;
+    const holder = holderOf.get(plan);
+    if (holder === undefined) continue; // L0's outside: no level has a face there
+    const F = p.faces[holder.level];
+    const [kind, owner, stage] = [F.kind[holder.f], F.owner[holder.f], F.stage[holder.f]];
+    const rings = [F.outer[holder.f], ...faceHoles(p, holder.level, holder.f)];
+    const make = (level: Level, parent: FaceId, outer: HalfEdgeId, holes: readonly HalfEdgeId[]): FaceId => {
+      const f = allocFace(p, level, { outer, kind, owner, stage, parent });
+      if (holes.length > 0) setFaceHoles(p, level, f, holes);
+      t.log.faces[level].created.push(f);
+      out.push({ level, f, keep: true });
+      return f;
+    };
+    let parent = holder.f;
+    for (let m = holder.level + 1; m < lv; m++) {
+      const f = make(m as Level, parent, rings[0], rings.slice(1));
+      for (const q of heldIn(m - 1, parent)) give(q, { level: m as Level, f });
+      parent = f;
     }
-    if (outer < 0) continue;
-    const holes: number[] = [];
-    for (let i = 0; i < cycles.length; i++) {
-      if (i === outer || area[i] > 0) continue;
-      // A hole of this outer: the smallest outer among the cycles holding it is this one.
-      let best = -1;
-      for (let o = 0; o < cycles.length; o++) {
-        if (area[o] <= 0 || (best >= 0 && area[o] >= area[best])) continue;
-        const on = new Set<VertexId>(cycles[o].map((h) => T.origin[h]));
-        const v = cycles[i].map((h) => T.origin[h]).find((x) => !on.has(x));
-        if (v !== undefined && insideDoubledRing(pts[o], 2 * p.vertices.x[v], 2 * p.vertices.y[v])) best = o;
-      }
-      if (best === outer) holes.push(i);
-    }
-    if ([outer, ...holes].some((i) => cycles[i].some((g) => recordOn(lv, g) !== undefined))) continue;
-    const f = allocFace(p, lv, { outer: lowestHalf(p, cycles[outer]), kind, owner, stage, parent });
-    if (holes.length > 0) setFaceHoles(p, lv, f, holes.map((i) => lowestHalf(p, cycles[i])));
-    for (const i of [outer, ...holes]) for (const g of cycles[i]) madeBy[lv].set(g, f);
-    t.log.faces[lv].created.push(f);
-    out.push({ level: lv, f, keep: true });
+    const { cycles, at, outerOf, holesOf } = cutOf(lv, parent, rings);
+    const outer = outerOf[at.get(plan.h) as number];
+    check(outer !== undefined, `a side of an edge demoted to L${lv} lies in no face of the parent it was held by`);
+    const outlines = [outer, ...holesOf[outer]].map((i) => cycles[i]);
+    const [first, ...holes] = outlines.map((o) => lowestHalf(p, o.ring));
+    const made: Region = { level: lv, f: make(lv, parent, first, holes), outlines };
+    for (const o of outlines) for (const g of o.ring) madeOn[lv].add(g);
+    for (const q of heldIn(lv - 1, parent)) if (regionHolds(p, made, q.h)) give(q, made);
   }
   return out;
 }
