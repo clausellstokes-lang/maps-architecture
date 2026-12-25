@@ -1,0 +1,5 @@
+refusal	CITY	relief-3000	27	S6	S3 E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-250000, -250000) lies 314815 cm from the trace, beyond the strip's 1500 cm
+refusal	CITY	relief-3000c	27	S6	S3 E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-250000, -250000) lies 314815 cm from the trace, beyond the strip's 1500 cm
+refusal	CITY	relief-60	95	S6	S3 E_INVARIANT band: the trace departs from its boundary by more than 4000 cm on 2 side(s), first from -89038,7144 (§4.2 S3 (9); C-0232)
+refusal	CITY	relief-3000	96	S6	S4 E_DEGENERATE S4: the spines' batch was refused (E_DEGENERATE: insertChain (op 28): empty); on the lattice courses too: insertChain (op 28): empty
+refusal	CITY	relief-3000c	96	S6	S4 E_DEGENERATE S4: the spines' batch was refused (E_DEGENERATE: insertChain (op 28): empty); on the lattice courses too: insertChain (op 28): empty

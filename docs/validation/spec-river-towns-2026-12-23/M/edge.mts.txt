@@ -1,0 +1,23 @@
+// S1 to S3 (or on) of many towns under rounding variants: kind size from to out variants(comma) [upto]
+import { baseArena, createRegistry, registerBase, run, RIVER_BLUEPRINT } from '@plat/layout';
+import { stageText } from '@plat/kernel';
+import { appendFileSync } from 'node:fs';
+import { RELIEF_60, RELIEF_3000, riverOn, sized } from '../src/site/fixtures.ts';
+const [kind, size, from, to, out, vars, upto = '3'] = process.argv.slice(2);
+const G = globalThis as any;
+const base = sized((kind === 'river' ? RIVER_BLUEPRINT : riverOn(kind === 'relief-60' ? RELIEF_60 : RELIEF_3000)) as never, size as never);
+const xy = (r: any): any => r.map((p: any) => [p.x, p.y]);
+for (let seed = Number(from); seed <= Number(to); seed += 1) {
+  let s1: any = null;
+  let last: any = null;
+  for (const v of vars.split(',').map(Number)) {
+    if (v !== 0 && last !== null && last.v === 0 && false) continue;
+    G.__CURE = v; G.__CURED = []; G.__SLICE = undefined; const log: string[] = []; const ms: any = {};
+    const registry = createRegistry(); registerBase(registry); const stages = registry.products.get('base')?.stages ?? [];
+    stages.forEach((s: any, i) => { const id = stageText(s.id); if (Number(id.slice(1)) > Number(upto)) (stages as any)[i] = { ...s, inputsOf: () => null }; else (stages as any)[i] = { ...s, run: (inp: any, ctx: any) => { const t = Date.now(); const o = s.run(inp, ctx); ms[id] = Date.now() - t; if (!o.ok) log.push(`${id} ${o.code} ${String(o.detail).slice(0, 300)}`); return o; } }; });
+    let thrown = ''; try { run(registry, { ...base, seed } as never, { kind: 'all' }, { arenas: () => [baseArena(base as never)] }); } catch (e) { thrown = String((e as any)?.message).slice(0, 300); }
+    const sl = G.__SLICE; const L = sl?.levelSet;
+    const row = { kind, size, seed, v, log, thrown, ms, cured: G.__CURED, spacing: L?.field?.lattice?.spacingCm, landCm2: L?.landCm2, passes: L?.smoothPasses, outline: xy(L?.outline ?? []), gates: (sl?.gateSites ?? sl?.gates ?? []).map((g: any) => { const p = g.at ?? g.pos ?? g; return [p.x, p.y]; }), water: v === 0 ? (L?.field?.lattice?.costs?.water?.faces ?? []).map(xy) : undefined, core: v === 0 ? xy(L?.field?.lattice?.costs?.reservations?.[0]?.ring ?? []) : undefined };
+    appendFileSync(out, JSON.stringify(row) + '\n');
+  }
+}
