@@ -5,7 +5,7 @@
 // the same metric functions (metricVersion) as M0-b-04's"; "the report reproduces byte for byte (seeded)".
 import { describe, expect, it, vi } from 'vitest';
 import { H128, utf8Bytes } from '@plat/kernel';
-import { cutArrival85, cutCornerMid, cutFillet, cutLengths, metricById, type Baseline } from '@plat/testkit';
+import { cutArrival85, cutCornerMid, cutFillet, cutLengths, metricById, type Baseline, type NgFacesFile } from '@plat/testkit';
 import { FRAME_HALF_CM, signatureRow, signatureVersions } from '../../src/bentcut/index.js';
 import {
   ARRIVAL_MIN,
@@ -23,7 +23,6 @@ import {
   type NgOurCut,
   type NgRecord,
   type NgTask,
-  type NgFacesFile,
   type TChecks,
 } from '../../src/bentcut-ng/index.js';
 import { areaHistogram, baselinesText, got, lengthHistogram, MEM_ROOT, ngFace, ngFacesText, ngFile, PLANTED_CUTS, put, rect, resetMem, row, scalar, threeFaces } from './support.js';
@@ -48,8 +47,8 @@ async function entry(args: string[], runNg?: (t: NgTask) => NgRecord): Promise<{
 
 /** Reference cuts of which `share` of the bent ones are rounded: twenty bent and ten straight, PLANTED_CUTS' own ratio. */
 function recordedAt(share: number): typeof PLANTED_CUTS {
-  const bent = Array.from({ length: 20 }, (_, i) => ({ lengthCm: 4_000 + 10 * i, cornerT: 500, arrivalCdeg: 9_000, fillet: i < Math.round(share * 20) ? 1 : 0, bends: 1 }));
-  return [...bent, ...Array.from({ length: 10 }, (_, i) => ({ lengthCm: 3_000 + 10 * i, cornerT: -1, arrivalCdeg: 9_000, fillet: 0, bends: 0 }))];
+  const bent = Array.from({ length: 20 }, (_, i) => ({ lengthCm: 4_000 + 10 * i, cornerT: 500, arrivalCdeg: 9_000, fillet: (i < Math.round(share * 20) ? 1 : 0) as 0 | 1, bends: 1 }));
+  return [...bent, ...Array.from({ length: 10 }, (_, i) => ({ lengthCm: 3_000 + 10 * i, cornerT: -1, arrivalCdeg: 9_000, fillet: 0 as const, bends: 0 }))];
 }
 
 function planted(): Baseline[] {

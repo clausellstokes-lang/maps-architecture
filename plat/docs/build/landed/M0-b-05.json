@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-b-05",
-  "lane": "session/ng-bars-1",
-  "lanes": ["build/M0-b-05", "build/M0-b-05-fix1", "build/M0-b-05-fix-s1", "build/M0-b-05-fix-s2", "session/ng-bars-1"],
+  "lane": "session/ng-bars-2",
+  "lanes": ["build/M0-b-05", "build/M0-b-05-fix1", "build/M0-b-05-fix-s1", "build/M0-b-05-fix-s2", "session/ng-bars-1", "session/ng-bars-2"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T16:57:22.311Z",
+  "date": "2026-12-25T17:41:29.959Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/bench/src/bentcut-ng/ (the whole folder; index.ts created empty by the scaffold, C-0059, C-0117)", "plat/bench/test/bentcut-ng/"],
   "counts": { "created": 24, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -26,7 +26,7 @@
     { "path": "plat/bench/test/bentcut-ng/memfs.ts", "status": "created", "sha256": "31a0cf7eb27669185b7e9f7791d760e9df799b7d79c782f5ef19f4d7741e4fc4", "size": 3885 },
     { "path": "plat/bench/test/bentcut-ng/ngruns.test.ts", "status": "created", "sha256": "0a60697b92256c92691504b48aa24980b6b9c43d1877dee7d4646583acc66a1a", "size": 4674 },
     { "path": "plat/bench/test/bentcut-ng/phase-a.test.ts", "status": "created", "sha256": "aee75c2f7162f266a61346a5f6e6ee40fefad0d0def5b9aa10e4ed84ae14fb3a", "size": 19482 },
-    { "path": "plat/bench/test/bentcut-ng/phase-b.test.ts", "status": "created", "sha256": "661283c9c4d7f5bbcdd672f8db3d4a6a4b6944876940e6451f6e00d8ccef1a5f", "size": 26770 },
+    { "path": "plat/bench/test/bentcut-ng/phase-b.test.ts", "status": "created", "sha256": "1989ff0d2e3f5567ddb314a0a0860bbbd235f932b1d02e9dc083b1d6fdf26bcd", "size": 26788 },
     { "path": "plat/bench/test/bentcut-ng/pool-exit-probe.ts", "status": "created", "sha256": "e743a8691bffd6e41b2a49a72ba6321336e70b230d8abafb4d4a9222c882aa17", "size": 1070 },
     { "path": "plat/bench/test/bentcut-ng/pool-exit-worker.ts", "status": "created", "sha256": "fe6bcfe15b78210f4c09a2e650eeea5ae656b570e3d4298462e9e190ee8ec880", "size": 816 },
     { "path": "plat/bench/test/bentcut-ng/pool-probe.ts", "status": "created", "sha256": "1d75d1ff23689ed60fb3c28ceb1721f9994bcde1569c9ebed40d1a027cc4ad59", "size": 785 },
@@ -39,8 +39,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0295", "L-0302", "L-0669", "L-0754", "L-1010"],
-      "lines": ["8b66a17a71827b14", "ed76e8f1f063cc73", "53a048c331e3f48c", "15323e20ce172bd7", "023041c351a8cde0"],
+      "ids": ["L-0295", "L-0302", "L-0669", "L-0754", "L-1010", "L-1011"],
+      "lines": ["8b66a17a71827b14", "ed76e8f1f063cc73", "53a048c331e3f48c", "15323e20ce172bd7", "023041c351a8cde0", "7b0065fb986b3122"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
