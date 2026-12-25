@@ -76,6 +76,35 @@ The two that cross between 40 and 100 m do it on fortified bridges, one of them 
 
 The ruling is ledger row J896.
 
+## 5b. The trial
+
+The rule was built as a trial (probe/trial-form.diff, on wip/wall-joined-2) and run on whole towns, S1 to S5, beside today's form: 30 flat river towns and 10 of relief-60 whose centre was moved to 60 to 300 m from a bank, and 15 in M0's own place whose wall crosses water today, 2 of them of 6 ha. Lists, counts and tools are in probe/ (all2.txt, counts.txt, walls2-new.txt, share.txt).
+
+| | today | new |
+|---|---|---|
+| towns refused, of 55 | 3 (river 42, 76, 91) | 0 |
+| towns with a river that bounds them | – | 38 |
+| of these: bridge gate, and a road over it | – | 38 |
+| of these: a wall that meets that river | – | 0 |
+| last wall from the bank, middle of the medians (flat, relief-60, own place) | – | 32, 39, 41 m; never under 15 m |
+| land outside on the far bank, median share (same groups) | 36, 52, 20 % | 26, 22, 21 % |
+| length over width of the last wall, new over today, median | – | 1.30, 1.36, 0.90 |
+| ways of S4 not served | 79 | 35 |
+| metres of later main road at a wall's foot | 9 491 | 6 540 |
+
+- **Two walls (31 towns).** 20 share one line over 250 to 2 554 m; each meets the older wall at 57 to 121 degrees. Three towns drew the town between and had room for it: 151 to 194 m between the walls. Two lines closer than 150 m are left in one town of city size (relief-60 `coarse` 38: roads and water close every side) and in the two of 6 ha, where all of the outer line is near.
+- **The land between two walls** has, in every town of city size, a part at least 150 m wide of 17 ha or more, a gate in and a gate out.
+- **Gates.** By the river a wall asks for fewer (the quarter less of the design's shore rule). A later wall that shares its line lays one less of its own, for the older wall's gate on that stretch serves both. No wall is short of the number it asked for.
+- **How often the town between comes.** Of 600 towns in M0's own place 82 are bounded by a river, 54 of them have two walls and 17 get it: 31 %. With the centre near the bank it is 3 of 22.
+- **Quarters and houses (S6, S8)** were run on four towns of the new form (river 9 and 91, relief-60 12, relief-60 `coarse` 20): no refusal and no fault reported; 19 to 22 quarters.
+- **A cure that came out of it.** A land gate at the corner where the wall turns from the river left four towns with two close lines and got one refused. So no land gate stands within 100 m of the river front.
+
+The source for a town between an older and a later river wall is Cologne: the Roman wall stood back from the Rhine, with a market before it, until the wall was carried down to the bank before 950 (Militzer, p. 88, [link][koeln]). It shows that the form existed, not that it was usual. The third of the towns that draw it, the 150 m and the 100 m are our choices.
+
+**Not run or not known.** Houses and quarters on the other 51 towns; blocks without a road were not counted. The metres at a wall's foot fell less than in an earlier count over nine towns (2 825 to 1 298), and a part of what is left was not looked at one by one. The trial's speed says nothing about the code to come. The pictures in picture/ were drawn before the corner rule: river 20 shares 1 458 m now, not 1 542.
+
+**Found beside it, not cured here.** S4 gives up some roads inside the walls that cross a narrower river, in both forms. In an earlier run a wall's strip was refused where a wall reached the map's edge (river 13 at 110 m, a point 10 cm beyond the frame).
+
 ## 6. What the second readers changed
 
 - **Canterbury** is not a town with its wall over the water about 1400: a survey of 1401–02 shows both gaps open ([county history][cant]). **Lille** became unclear.
