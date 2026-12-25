@@ -15,3 +15,8 @@ They lie here so that a new container has them. They run from `/home/user/maps-s
 | `chk34.mjs` | runs the two round scripts with stand-in agents |
 | `gate7.py '<full-only cells of part 1>'` | writes the section of gate main7 into plat/docs/build/checks/session-gates.md (J885: after the pause) |
 | `j885.py` | the newest record script, as a pattern: every text is computed first, then row, queue, tables, hand-off and live.json are written |
+| `link3.py`, `link3b.py`, `link3-land.sh`, `link3a-land.sh` | the third link of the wall chain's arm A (builder's tree + the head + the check of the round before + a round of another item); `-` in place of a branch leaves that part out |
+| `lay_armb.py`, `armb-{land,commit,near}.sh`, `basereds.py` | arm B: its records, commit, near run, and the list of the base's own reds pushed to `wip/wall-group-b-reds` |
+| `cells2/{lay.py,go.sh,go2.sh}` | the newest pattern of a session seam; `cells2/where.mts <json> <line>` and `cand.mts '<text>' …` print the positions of listed runs in a text, so that a note is worded once |
+| `mk-gr.py <hash>`, `mk-gp.py`, `mk-gq.py` with `*-shell.json` | the launches of a closing check on a chain's link and of fresh rounds on a base branch of this seat's |
+| `j891.py` | the newest record script |
