@@ -1541,3 +1541,76 @@ with other rings.
     * KI: two roads of one stage may leave one vertex of a standing road (5 of 110 on flat 1 to 15; 3 of 111 on the base): C-0244 (6) bars a
       road from a junction that stands, and the first of the two is not standing yet. Two T junctions on one vertex, committed as
       two records. Suggested for M0-c-04 S11.
+
+## Closing check of hardening round S9 (lane `check/M0-c-04-close-s9`, 2026-12-25)
+
+Verdict FAIL on one line, TEST ONLY (`checks/M0-c-04-s9.md`): N-87. The rows after it are notes, none a blocker, each
+with its handling. The lane's evidence is in the verdict file's tables; its scratch
+(`/home/user/maps-scratch/waves/check-c04s9/`: the chain's logs and exit codes, `cen/analysis.txt`, `cen/out-probe/`,
+`mut/`) is not under `plat/`.
+
+87. **N-87 THE FAILING LINE, TEST ONLY — LINE 5: nothing pins that a gate's crossing is its OWN road's.**
+    `packages/layout/src/growth/mainRoads.ts` line 1313, `met.filter((x) => x.way === xs[i].way && d2(x.at, g) <= near2)`:
+    with `x.way === xs[i].way` taken out, all 24 files of `test/growth/s5ab` are green at full strength (14, 153 and 5
+    tests in three passes). Not equivalent: where another road crosses the line within 60 cm of a gate's point and nearer
+    than its own, the gate goes to the other road or the fall-back is missed. No town was found where it matters (twelve
+    towns with gates or junctions a metre apart give the same record), so the source stands. **The pin, tried in two
+    mirrors (green on the code, red on the mutant):** in `later-course.test.ts`, on the small flat site,
+    `plant.course = (c) => ({ ...c, gates: c.gates.map((g, i) => (i === 1 ? c.gates[0] : g)) })`, the two crossings on
+    different ways, and `report.course` matches `{ laid: false, why: 'the street of gate <first + 1> (<way>) does not
+    cross the line at its own gate' }` (the mutant answers 'two gates find the same crossing of their street with the
+    line'). Handling: the round's next fix seat, one case.
+88. **N-88 The builder's records and the final bytes differ in one count on four towns.** Of 153 towns compared, roads,
+    gates, walls, picks, re-draws, short and unserved are equal in all; `report.course.furtherCrossings` is 0 on the final
+    bytes where the builder's later record says 1 (relief-3000 17), 2 (relief-3000 29), 2 and 1 (relief-60 at the test
+    size 16 and 36). N-81 says the records are older than the count's last form; the 0 is right on each (N-89). A
+    finding by the check's order, no fault. Handling: none.
+89. **N-89 For the session (M0-c-02's course, or M0-c-04 S11): a later wall on its course can share a stretch with a
+    road.** Read vertex by vertex from the arena: relief-3000 29 (way:5 enters at gate:9, comes back to the wall 11 m on
+    and runs on its vertices for 11 m, inside before and after), 40 (way:14, five wall vertices, 19.5 m, inside before
+    and after, no gate within 30 m), 16 (way:3 along 13.6 m of the wall, outside before and after, its two gates 2 m apart
+    on the stretch), relief-60 64 (way:57, a road of this stage: through gate:14, then 10 m within 0.9 m of the wall's
+    outside and 16.6 m on its vertices), relief-60 at the test size 16 (way:6, 4.4 m) and 36 (way:6 on the wall for
+    21 m into gate:3, where it ends on way:1). None passes through the wall off a gate, so the report's count of 0 is
+    right; a measure that reads the side 20 cm from a meeting counts them, mine did at first. Six of 145 second walls
+    read (CITY and the test size). Suggested: a bar or a report line for 'a road along the wall', decided with the
+    course's own rounds.
+90. **N-90 The bars' exceptions on the checker's own towns, by town and cause.** SECOND WALLS: relief-60 `coarse` 17, an
+    outward corner of 67 degrees at (-69686, 55134), no water gate on the wall, the edge's sharpest turn 44 degrees: the
+    course's line turns there, 51 m before a gate it moved 46 m in along way:5, `held` empty — the course's, for
+    M0-c-02 (not one of S16's three by its description; to be read with them); `coarse` 16, a corner of 62 at a bank
+    point; river 34, water gate gate:w2 outward 12.5, `held` 'outward'; relief-3000 31, gate:9 (way:8) and gate:10
+    (way:13) 9.7 m apart, two older roads (Q299's kind). LATER ROADS: relief-3000 39 (stage 3) and 40 (stage 2) leave
+    one road more unserved than the base, `invalid` with `way` at every level (N-82's kind for 6 and 28; not read
+    candidate by candidate); relief-60 64 is 2 short on its last stage (N 15, 8 crossings, 5 picks). FIRST WALLS (the
+    base's, gate for gate): relief-60 62 a water gate outward 18.4, 48 and 57 over 3 % under my nudge (5.1, 15.1),
+    47 a point 5.1 m from a bank; `coarse` 13 gate:4 outward 11.1, 20 gate:w1 14.8; flat 7 3.3 % under the nudge;
+    relief-3000 13 and 33 one road each through the first wall off a gate; a first-wall gate with no way on relief-60
+    15, 62 and `coarse` 15 (62 read on the base too). Handling: the session's, with M0-c-02's rounds.
+91. **N-91 The rounded edge of a walled stage has outward corners over 60 degrees where it meets water.** Eight wet
+    towns of 193: relief-60 44 (114), 62 (78), `coarse` 88 (102, 80), 196 (69), 197 (65), 242 (66), river 239 (84, 68)
+    at CITY and relief-60 at the test size 13 (62); each corner has one to four water nodes within 40 m, and on the
+    seven at CITY the wall laid about the edge has no corner over 60 degrees. (The small river frame 1 and 4 have
+    corners of 90 and 77 with no water near: within 150 m of the frame, N-75's exception.) `checks.ts` line 67 asks
+    'its outline turns outward by … at one point' of every walled stage, and `violations` runs on the flat fixture
+    alone (the bar, `growth.test.ts`): on a wet town that line would be red as written. Handling: M4 or the round that
+    first runs `violations` on a wet fixture — the line excepts a point at the water, as the wall's own bar excepts a
+    river crossing.
+92. **N-92 Two readings of the text that tests do not hold.** (1) A wall that falls back from its course keeps in
+    `report.course.furtherCrossings` the count made on the course's line, which was not laid (relief-3000 11: 3, on a
+    wall traced on its edge that no road passes off a gate); `CourseReport`'s own text says 'the course's line', and
+    `later-course.test.ts` line 200 holds 0 for its made case alone. (2) A FOLDED stage returns before
+    `spawnPrimaries` and draws no block; LINE 4 speaks of each call. Handling: M4, a sentence in each place.
+93. **N-93 For the session: testkit's `edge/standing.test.ts` is red on three named seeds, on the base and on this
+    tree.** EP-05/S5d at 3370761151 and EP-01/S5b/zero-area at 4289703501 fail `tries > 1` on both trees
+    (PLAT_FUZZ_RUNS=10, seed 779804154); EP-04/S5b at 2606651115 fails the same line on the base and, on this tree,
+    the line before it, for the block's draws (N-78). The base's list of reds is of the four layout folders and does
+    not hold them. Handling: M0-x-06's, at the join.
+94. **N-94 Two promises are held only by a named town's numbers.** 'Pick i reads row i' (every pick made to read row 0):
+    `spawn.test.ts` stays green, `growth.test.ts` 'pins the junction each S5b road leaves on seed 2' is red. 'A re-draw
+    is measured against the roads laid in this stage' (the roads laid left out of the bearings): `later-roads.test.ts`
+    and 17 other files stay green, the bar alone is red (seed 33, 'way:19: 434 cdeg from way:18'). Stage 1's reach is
+    held by `growth.test.ts` 'the stages: walled core, walled rings, ribbon'. Handling: M4, a made case each in
+    `spawn.test.ts` and `later-roads.test.ts`. The builder's stated survivor (a re-draw taken without reading the
+    roads laid against the outline it turns) was run on the 66 census towns that take a re-draw: every record equal;
+    no case found that needs the guard.

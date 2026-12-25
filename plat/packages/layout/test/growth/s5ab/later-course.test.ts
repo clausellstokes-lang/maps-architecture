@@ -212,6 +212,16 @@ describe('where the course is not taken the stage is traced on its edge', () => 
     expect(seen.traces.map((t) => t.opts.laid !== undefined)).toEqual([false]);
   });
 
+  it("a gate put on another road's crossing: its own road's is asked for, by name (N-87)", { timeout: 120_000 }, () => {
+    plant.course = (c) => ({ ...c, gates: c.gates.map((g, i) => (i === 1 ? (c.gates[0] as LatticePoint) : g)) });
+    const state = small();
+    const first = state.nextGateOrdinal;
+    const xs = asked(state);
+    expect(xs[1].way).not.toBe(xs[0].way);
+    expect(traced(state).trace?.traced.report.course).toMatchObject({ laid: false, why: `the street of gate ${String(first + 1)} (${xs[1].way}) does not cross the line at its own gate` });
+    expect(seen.traces.map((x) => x.opts.laid !== undefined)).toEqual([false]);
+  });
+
   it('two gates of one road that find the same crossing, relief-3000 at CITY, seed 11: a gate each, on the edge', { timeout: 300_000 }, () => {
     const state = deriveToS5(RELIEF_3000, 11, 'default');
     expect(mainRoadsStep(state, 2, mainRoadStream(state.slice)).ok).toBe(true);

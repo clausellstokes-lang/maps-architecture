@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-04",
-  "lane": "session/wall-group-7",
-  "lanes": ["build/M0-c-04", "build/M0-c-04-fix1", "build/M0-c-04-fix-s1", "build/M0-c-04-fix-s2", "build/M0-c-04-fix-s3", "build/M0-c-04-consolidate-1", "build/M0-c-04-fix-s4", "build/M0-c-04-fix-s5", "build/M0-c-04-fix-s6", "session/c04s6-seams-1", "session/e02s2-seams-1", "build/M0-c-04-fix-s7", "session/wall-seams-1", "session/wall-group-3", "session/wall-group-5", "session/wall-group-6", "build/M0-c-04-fix-s9", "session/wall-group-7"],
+  "lane": "session/wall-group-11",
+  "lanes": ["build/M0-c-04", "build/M0-c-04-fix1", "build/M0-c-04-fix-s1", "build/M0-c-04-fix-s2", "build/M0-c-04-fix-s3", "build/M0-c-04-consolidate-1", "build/M0-c-04-fix-s4", "build/M0-c-04-fix-s5", "build/M0-c-04-fix-s6", "session/c04s6-seams-1", "session/e02s2-seams-1", "build/M0-c-04-fix-s7", "session/wall-seams-1", "session/wall-group-3", "session/wall-group-5", "session/wall-group-6", "build/M0-c-04-fix-s9", "session/wall-group-7", "session/wall-group-11"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T18:28:09.740Z",
+  "date": "2026-12-25T20:20:41.584Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/growth/boundary.ts", "plat/packages/layout/src/growth/mainRoads.ts", "plat/packages/layout/test/growth/s5ab/"],
   "counts": { "created": 30, "changed": 0, "unchanged": 0, "deleted": 0 },
@@ -25,7 +25,7 @@
     { "path": "plat/packages/layout/test/growth/s5ab/held-coarse.test.ts", "status": "created", "sha256": "d4549eb2488c924c5a2f936eda7320ad9d03a7e8d26bf606181b69e3d9bcb9b3", "size": 2512 },
     { "path": "plat/packages/layout/test/growth/s5ab/held-unit.test.ts", "status": "created", "sha256": "5358f28af9476850f491dadf68b73c2438f968c91418a8cf6304d2ef0aa7f5a7", "size": 6442 },
     { "path": "plat/packages/layout/test/growth/s5ab/held.test.ts", "status": "created", "sha256": "c3d99a97d8272c706747aab9d6a119dcdc0c064fa88152528c6c37434d809e31", "size": 8677 },
-    { "path": "plat/packages/layout/test/growth/s5ab/later-course.test.ts", "status": "created", "sha256": "eb47cecd2d8ae76956be8737638628276b19904df659a2602fd508812c1fee1a", "size": 15255 },
+    { "path": "plat/packages/layout/test/growth/s5ab/later-course.test.ts", "status": "created", "sha256": "51967164ad3dbd465140cca98774a7eed1d198e6dfa20bd45c23a66cf474403b", "size": 15906 },
     { "path": "plat/packages/layout/test/growth/s5ab/later-gates.test.ts", "status": "created", "sha256": "e00d712d44649442bf39939d454776916c02383ebddf7f4b63bbdf21455f394c", "size": 9185 },
     { "path": "plat/packages/layout/test/growth/s5ab/later-roads.test.ts", "status": "created", "sha256": "6b2bbea25eeda62f401213aa38bfd238dd3d9bb50d36d1b7fd8b40179a0f41b0", "size": 19362 },
     { "path": "plat/packages/layout/test/growth/s5ab/later-towns.test.ts", "status": "created", "sha256": "27c46dd27d5ea0f413abec7089c04790a90d2db0feca5f6ebea787bcced8ea7f", "size": 4668 },
@@ -44,8 +44,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0268", "L-0279", "L-0360", "L-0372", "L-0393", "L-0511", "L-0708", "L-0765", "L-0825", "L-0828", "L-0830", "L-0991", "L-0993", "L-1171", "L-1172", "L-1202", "L-1280", "L-1281"],
-      "lines": ["2ac99534690301d5", "0a0c8a897091427f", "b3d57b9ee1d2bd5e", "772b76bacce237e7", "0fc55083b62c9560", "e524726d2c84398c", "88ed84958201406d", "ac4acf44f1c43bb5", "d0f30881d850b9e5", "d6e5a37cc0ae0da9", "69d817c18ef83a77", "13fe1eb11485db26", "1671f93e79e3ec08", "0c5b900be91692f9", "52040bfbcb7a4eb9", "c671fca9c4fe86c0", "7241f5ee3e21c9fd", "971ee3cd211e17dc"],
+      "ids": ["L-0268", "L-0279", "L-0360", "L-0372", "L-0393", "L-0511", "L-0708", "L-0765", "L-0825", "L-0828", "L-0830", "L-0991", "L-0993", "L-1171", "L-1172", "L-1202", "L-1206", "L-1280", "L-1281"],
+      "lines": ["2ac99534690301d5", "0a0c8a897091427f", "b3d57b9ee1d2bd5e", "772b76bacce237e7", "0fc55083b62c9560", "e524726d2c84398c", "88ed84958201406d", "ac4acf44f1c43bb5", "d0f30881d850b9e5", "d6e5a37cc0ae0da9", "69d817c18ef83a77", "13fe1eb11485db26", "1671f93e79e3ec08", "0c5b900be91692f9", "52040bfbcb7a4eb9", "c671fca9c4fe86c0", "6095789e7095aca5", "7241f5ee3e21c9fd", "971ee3cd211e17dc"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
