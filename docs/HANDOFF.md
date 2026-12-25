@@ -16,7 +16,7 @@
 | GP | session_01FE9mEupstSaMprqQKWx4hV | `wip/child-b03s12` | M0-b-03 S12 (planned blocks written in one step; the commit rung; base 5c9f75da = the head + S11's build, fable; NEXT 16); lands with S11; 14:28Z: checked, one missing test and no fault; its further round (16) writes it |
 | GQ | session_01FE9mEvsWAK9xToyPuKtmZ2 | `wip/child-a08s7` | M0-a-08 S7 (one exact engine, the overlay deleted; base ce5126ca, fable; NEXT 8); lands with the one change |
 | GN | session_01FE9mEugQPch9fpHJGDnKXU | `wip/child-a05s21` | M0-a-05 S21, then S22 (two legs, two hand-backs; base wip/kernel-base @ 9fcbbf01, with S18 as built; fable; NEXT 25, 27) |
-| GW | session_01FE9mExMCadm3skYdWnCY1V | `wip/child-c04s9` | M0-c-04 S9 (entry 245, five lines), read from the text alone and built since 14:27Z on wip/wall-joined @ 60930ffb9, build only (NEXT 12) |
+| GW | session_01FE9mExMCadm3skYdWnCY1V | `wip/child-c04s9` | M0-c-04 S9 (entry 245) BUILT: 7d41009d89159bb085f3b5f179d510c97f027f1b, taken; its CLOSING CHECK runs in this session since 16:54Z (fable, NEXT 12, L-1282): missing tests alone go to child GX's round, a source fault is mended here |
 | GO | session_01FE9mEwYjakgofZimxbiSXJ | `wip/child-a07s5` | M0-a-07 S5 (entry 244, NEXT 6, handed back by itself), then M0-a-06 S13 (entry 242, NEXT 15) with M0-a-13 S4 (entry 243, NEXT 5), on wip/child-a05s21-build @ 9a167e5d (fable checks) |
 | GU | session_01FE9mEwk3yJcFENLsYN1PNU | `wip/child-c02s16` | M0-c-02 S16 (entry 241, four lines) built (de0cd5ce9, 16:13Z); since 16:15Z its closing check in the same session (fable; NEXT 17) |
 | G24 | session_01FE9mEtQ6bSaJqKqocB31C4 | `wip/gate-main8-p1of3` | gate main8, part 1 of 3, on 2f2502071 (landings 130 to 133 with their seams); pushes its summary at the end |

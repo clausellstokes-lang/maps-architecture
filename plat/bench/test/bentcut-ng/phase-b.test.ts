@@ -23,6 +23,7 @@ import {
   type NgOurCut,
   type NgRecord,
   type NgTask,
+  type NgFacesFile,
   type TChecks,
 } from '../../src/bentcut-ng/index.js';
 import { areaHistogram, baselinesText, got, lengthHistogram, MEM_ROOT, ngFace, ngFacesText, ngFile, PLANTED_CUTS, put, rect, resetMem, row, scalar, threeFaces } from './support.js';
@@ -43,6 +44,12 @@ async function entry(args: string[], runNg?: (t: NgTask) => NgRecord): Promise<{
   } finally {
     spy.mockRestore();
   }
+}
+
+/** Reference cuts of which `share` of the bent ones are rounded: twenty bent and ten straight, PLANTED_CUTS' own ratio. */
+function recordedAt(share: number): typeof PLANTED_CUTS {
+  const bent = Array.from({ length: 20 }, (_, i) => ({ lengthCm: 4_000 + 10 * i, cornerT: 500, arrivalCdeg: 9_000, fillet: i < Math.round(share * 20) ? 1 : 0, bends: 1 }));
+  return [...bent, ...Array.from({ length: 10 }, (_, i) => ({ lengthCm: 3_000 + 10 * i, cornerT: -1, arrivalCdeg: 9_000, fillet: 0, bends: 0 }))];
 }
 
 function planted(): Baseline[] {
@@ -167,6 +174,8 @@ describe('phase b on synthetic NG-shaped faces', () => {
       ...areaRows,
     ];
     put(mem, 'b/baselines.json', baselinesText(rows));
+    // the fillet is held to the recorded faces' own cuts (J895): planted at ours too
+    put(mem, 'b/ng-faces.json', ngFacesText(ngFile(faces.map((f) => ({ ...f, cuts: recordedAt(cutFillet(doc).get('all') ?? 0) })))));
     const two = await entry(args);
     expect(two.report?.failing).toEqual([]);
     expect(two.code).toBe(0);
@@ -276,8 +285,8 @@ describe('phase b\'s gate (judgeB on planted records)', () => {
   const flat = (bent: number) => flattenFold(ROW, { lo: 0.7, hi: 0.7, step: 0.1 }, [0.7], [[{ ...records()[0], cuts: [cut(1, 0, bent > 0, false, false), cut(1, 1, bent > 1, false, false), cut(1, 2, false, false, false)] }]], 0.7);
   const MET = flat(2);
 
-  function judge(o: { rows?: Baseline[]; records?: NgRecord[]; flatten?: ReturnType<typeof flattenFold> | null } = {}): NgComparisonReport {
-    return judgeB({ baselines: baselines(o.rows ?? rows()), rule: RULE_B, ng: NG, ngFile: NG_FILE, records: o.records ?? records(), seed: 1, seeds: 1, flatten: o.flatten === undefined ? MET : o.flatten });
+  function judge(o: { rows?: Baseline[]; records?: NgRecord[]; flatten?: ReturnType<typeof flattenFold> | null; ng?: NgFacesFile } = {}): NgComparisonReport {
+    return judgeB({ baselines: baselines(o.rows ?? rows()), rule: RULE_B, ng: o.ng ?? NG, ngFile: NG_FILE, records: o.records ?? records(), seed: 1, seeds: 1, flatten: o.flatten === undefined ? MET : o.flatten });
   }
 
   it('the planted run passes, and its gating clauses are exactly the ones C-0256 (4) names', () => {
@@ -313,10 +322,19 @@ describe('phase b\'s gate (judgeB on planted records)', () => {
     for (const id of ['cut.sigma/all', 'cut.sigma/template-street', 'cut.cornerMid/all', 'cut.arrival85/all', 'cut.fillet/plain']) expect([id, r.clauses.find((c) => c.id === id)?.gating]).toEqual([id, false]);
   });
 
-  it('the fillet share outside ± 0.05 of its row fails the run (inside passes)', () => {
-    expect(judge({ rows: rows({ fillet: FILLET + 0.06 }) }).failing).toEqual(['cut.fillet/all']);
-    expect(judge({ rows: rows({ fillet: FILLET - 0.06 }) }).failing).toEqual(['cut.fillet/all']);
-    expect(judge({ rows: rows({ fillet: FILLET + 0.04 }) }).pass).toBe(true);
+  it('the fillet share outside ± 0.05 of the recorded faces\' own cuts fails the run; the row, of every street, stands beside and decides nothing (J895)', () => {
+    expect(FILLET).toBe(0.5);
+    const at = (share: number, nested: typeof PLANTED_CUTS = []) =>
+      judge({ rows: rows({ fillet: 0.9 }), ng: ngFile([ngFace(1, [rect(9_000, 5_000)], 'street', recordedAt(share)), ngFace(2, [rect(9_000, 5_000), HOLE], 'street', nested, 2)]) });
+    for (const s of [0.45, 0.5, 0.55]) expect([s, at(s).pass]).toEqual([s, true]);
+    for (const s of [0.4, 0.6]) expect([s, at(s).failing]).toEqual([s, ['cut.fillet/all']]);
+    const c = at(0.55).clauses.find((x) => x.id === 'cut.fillet/all');
+    expect([c?.reference, c?.band?.lo, c?.band?.hi, c?.note]).toEqual([0.55, 0.55 - 0.05, 0.55 + 0.05, "fillet share within ± 0.05 of the reference's on the recorded faces (J857); the row, every street: 0.9"]);
+    // a cut stands in the record of every face around it, and counts once: the ten rounded ones again leave 0.5, not 20 of 30
+    expect(at(0.5, recordedAt(0.5).filter((x) => x.fillet === 1)).pass).toBe(true);
+    // no bent cut in the record: nothing to compare with, and the clause fails
+    const none = judge({ ng: ngFile([ngFace(1, [rect(9_000, 5_000)], 'street', []), ngFace(2, [rect(9_000, 5_000), HOLE], 'ring', [], 2)]) });
+    expect([none.failing, none.clauses.find((x) => x.id === 'cut.fillet/all')?.note]).toEqual([['cut.fillet/all'], 'no recorded cut with a fillet to compare with (fail-safe)']);
   });
 
   it('the corner clause: ≥ 0.80 of bent cuts within 0.10 of mid-course — 16 of 20 pass, 15 of 20 fail (F-2)', () => {

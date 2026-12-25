@@ -1,0 +1,10 @@
+import subprocess,datetime
+R='/home/user/maps-architecture'
+p=R+'/plat/CLEAN-ROOM.md'; s=open(p,encoding='utf-8').read(); assert '| L-1010 ' not in s
+row="| L-1010 | session/ng-bars-1 (the managing session; Claude Code) | 2026-12-25 | TWO BARS OF THE COMPARISON WITH THE REFERENCE, AS J895 (3) RULED (the measurement: docs/validation/s8-switch-2026-12-25/comparison.md). Phase b holds our share of rounded corners within 0.05 of the reference's over THE CUTS INSIDE ITS RECORDED FACES, each cut once although it stands in the record of every face around it (`recordedFilletShare`, `recordedFillet`); the row, which counts every street of the reference's maps, is said beside. Phase a reports the share of T junctions and the dead ends instead of failing on them until M1 (`M1_MEASURES`): the reference reads its streets between building outlines, ours are the true ways; a missing row still reads `fail`, without weight. Tests re-stated and three mutants of the two rules run, all red: `test/bentcut-ng/phase-b.test.ts`, `test/fusion-ng/{verdicts,phase-a}.test.ts` | plat/ (the two harnesses and their tests), the folder named; no source of another program | Records M0-b-05 and M0-c-07 re-landed under this lane; no cell and no baseline row is touched |"
+assert row.count(' | ')==5,row.count(' | ')
+L=s.split('\n'); i=[k for k,l in enumerate(L) if l.startswith('| L-1009 ')]; assert len(i)==1
+L.insert(i[0]+1,row); open(p,'w',encoding='utf-8').write('\n'.join(L))
+q=R+'/docs/lane-events.log'; t=open(q,encoding='utf-8').read(); assert t.endswith('\n')
+now=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M')
+open(q,'w',encoding='utf-8').write(t+now+" session/ng-bars-1 LANDED plat/bench/src/bentcut-ng/{index,verdicts}.ts plat/bench/src/fusion-ng/{index,stats}.ts plat/bench/test/bentcut-ng/phase-b.test.ts plat/bench/test/fusion-ng/{verdicts,phase-a}.test.ts (two bars of the comparison, J895) plat/CLEAN-ROOM.md (L-1010) plat/docs/build/landed/{M0-b-05,M0-c-07}.json\n"); print('laid')

@@ -759,9 +759,8 @@
    "session": "session_01FE9mExMCadm3skYdWnCY1V",
    "branch": "wip/child-c04s9",
    "created": "2026-12-25T13:28:43Z",
-   "round": "M0-c-04 S9 (entry 245, five lines), read from the text alone and built since 14:27Z on wip/wall-joined @ 60930ffb9, build only (NEXT 12)",
+   "round": "M0-c-04 S9 (entry 245) BUILT: 7d41009d89159bb085f3b5f179d510c97f027f1b, taken; its CLOSING CHECK runs in this session since 16:54Z (fable, NEXT 12, L-1282): missing tests alone go to child GX's round, a source fault is mended here",
    "lanes": [
-    "build/M0-c-04-fix-s9",
     "check/M0-c-04-close-s9"
    ]
   },

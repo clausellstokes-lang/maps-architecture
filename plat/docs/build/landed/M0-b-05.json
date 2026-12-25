@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-b-05",
-  "lane": "build/M0-b-05-fix-s2",
-  "lanes": ["build/M0-b-05", "build/M0-b-05-fix1", "build/M0-b-05-fix-s1", "build/M0-b-05-fix-s2"],
+  "lane": "session/ng-bars-1",
+  "lanes": ["build/M0-b-05", "build/M0-b-05-fix1", "build/M0-b-05-fix-s1", "build/M0-b-05-fix-s2", "session/ng-bars-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-10T01:48:59.986Z",
+  "date": "2026-12-25T16:57:22.311Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/bench/src/bentcut-ng/ (the whole folder; index.ts created empty by the scaffold, C-0059, C-0117)", "plat/bench/test/bentcut-ng/"],
   "counts": { "created": 24, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -13,12 +13,12 @@
     { "path": "plat/bench/src/bentcut-ng/cells.ts", "status": "created", "sha256": "b0575cae6fa46a2dd93c82cd18c540bb5ccebdceeb76fde170e901ffbdf1fa0d", "size": 8602 },
     { "path": "plat/bench/src/bentcut-ng/flatten.ts", "status": "created", "sha256": "34a8e32a2a3db0fcbfe6acc9d17eebf8bc8579c51efdd25525b0ea6da8767c87", "size": 7351 },
     { "path": "plat/bench/src/bentcut-ng/frame.ts", "status": "created", "sha256": "6b50a0f5e0610319f4e2305ff755421365509b86ee145d019e3b7f28e1a60718", "size": 3652 },
-    { "path": "plat/bench/src/bentcut-ng/index.ts", "status": "changed", "sha256": "6f21f64bd1ea861f5a2880e64c335a740026374d7b18e11d5d520c3b3b99ceed", "size": 35023 },
+    { "path": "plat/bench/src/bentcut-ng/index.ts", "status": "changed", "sha256": "7f829189c9e92e537557c58bab8d245a3873c3a365aa1b1a77d9fce363d2e6dc", "size": 35807 },
     { "path": "plat/bench/src/bentcut-ng/ngruns.ts", "status": "created", "sha256": "95a0f5638abbf13d9fb0edd77ad5bc60e22ef670bd38dd151c5450dbe1699ae0", "size": 9439 },
     { "path": "plat/bench/src/bentcut-ng/pool.ts", "status": "created", "sha256": "6f31494d13c2fa4e083e1e225e595569878a477a66d7c458f05a294579eef916", "size": 3514 },
     { "path": "plat/bench/src/bentcut-ng/report.ts", "status": "created", "sha256": "4725ab337b6f9966b434865518c7398002d58467dc1e0e735dfac5b167bc3c23", "size": 4809 },
     { "path": "plat/bench/src/bentcut-ng/tbars.ts", "status": "created", "sha256": "0c76ed54744f69e4babeeb05b6f4a563eb590592068102db4f9337f6a5406698", "size": 18155 },
-    { "path": "plat/bench/src/bentcut-ng/verdicts.ts", "status": "created", "sha256": "a4ea5360fa3ba90a6328279cfaa2fd0ca977363a1f9fc86113d08c0d2af9c74f", "size": 10543 },
+    { "path": "plat/bench/src/bentcut-ng/verdicts.ts", "status": "created", "sha256": "20ce0e24207b668814d869cdd88f11c5ee1420e4e91181cba13bd9990ca37d07", "size": 11549 },
     { "path": "plat/bench/src/bentcut-ng/worker.ts", "status": "created", "sha256": "9a10444f7d2487525aac2bd2b8931801c5efd5c9855b7b4ca93cc44ac8f54f39", "size": 384 },
     { "path": "plat/bench/test/bentcut-ng/cells.test.ts", "status": "created", "sha256": "363259288258e31928ce7871a1b3295e9dbe2d94c88f0f6d82a9711dd4b8d2b1", "size": 8365 },
     { "path": "plat/bench/test/bentcut-ng/entry.test.ts", "status": "created", "sha256": "ee1a40947815dbc8d8e349e66c543426b19f8da49adc1b6299833f089e4779a6", "size": 9758 },
@@ -26,7 +26,7 @@
     { "path": "plat/bench/test/bentcut-ng/memfs.ts", "status": "created", "sha256": "31a0cf7eb27669185b7e9f7791d760e9df799b7d79c782f5ef19f4d7741e4fc4", "size": 3885 },
     { "path": "plat/bench/test/bentcut-ng/ngruns.test.ts", "status": "created", "sha256": "0a60697b92256c92691504b48aa24980b6b9c43d1877dee7d4646583acc66a1a", "size": 4674 },
     { "path": "plat/bench/test/bentcut-ng/phase-a.test.ts", "status": "created", "sha256": "aee75c2f7162f266a61346a5f6e6ee40fefad0d0def5b9aa10e4ed84ae14fb3a", "size": 19482 },
-    { "path": "plat/bench/test/bentcut-ng/phase-b.test.ts", "status": "created", "sha256": "91e087daa7632128d77fefa20390082fae0e85fea0759253844fd925bc4c327a", "size": 24848 },
+    { "path": "plat/bench/test/bentcut-ng/phase-b.test.ts", "status": "created", "sha256": "661283c9c4d7f5bbcdd672f8db3d4a6a4b6944876940e6451f6e00d8ccef1a5f", "size": 26770 },
     { "path": "plat/bench/test/bentcut-ng/pool-exit-probe.ts", "status": "created", "sha256": "e743a8691bffd6e41b2a49a72ba6321336e70b230d8abafb4d4a9222c882aa17", "size": 1070 },
     { "path": "plat/bench/test/bentcut-ng/pool-exit-worker.ts", "status": "created", "sha256": "fe6bcfe15b78210f4c09a2e650eeea5ae656b570e3d4298462e9e190ee8ec880", "size": 816 },
     { "path": "plat/bench/test/bentcut-ng/pool-probe.ts", "status": "created", "sha256": "1d75d1ff23689ed60fb3c28ceb1721f9994bcde1569c9ebed40d1a027cc4ad59", "size": 785 },
@@ -39,9 +39,9 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0295", "L-0302", "L-0669", "L-0754"],
-      "lines": ["8b66a17a71827b14", "ed76e8f1f063cc73", "53a048c331e3f48c", "15323e20ce172bd7"],
-      "removed": []
+      "ids": ["L-0295", "L-0302", "L-0669", "L-0754", "L-1010"],
+      "lines": ["8b66a17a71827b14", "ed76e8f1f063cc73", "53a048c331e3f48c", "15323e20ce172bd7", "023041c351a8cde0"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
