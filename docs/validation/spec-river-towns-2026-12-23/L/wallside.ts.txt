@@ -1,0 +1,215 @@
+// Trial (subject L, Q314): lots along the outer face of the last wall, between the gates. Read from the stage's boundary as the gate roads
+// alone give it: the stretches of the wall's face it leaves bare, dry and level take 2 to 6 drawn patches; their nodes are the stage's
+// land before any other, and every patch is reached by a lane of its own along the outer edge of the clear ground, from the nearest
+// road that leaves the wall. A patch whose lane cannot be laid is not made.
+import type { LatticePoint, Stream } from '@plat/kernel';
+import { insideRing } from '../siting/geom.js';
+import type { Lattice } from '../siting/types.js';
+import type { StageBoundary } from './boundary.js';
+
+type XY = { readonly x: number; readonly y: number };
+export interface Lots {
+  /** 1 on the lattice nodes of the patches. */
+  readonly mask: Uint8Array;
+  readonly lanes: { readonly way: string; readonly points: LatticePoint[]; readonly bareCm: number }[];
+  readonly patches: { readonly from: number; readonly to: number; readonly depthCm: number; readonly nodes: number; readonly faceCm: number }[];
+  readonly chance: number;
+  readonly stretches: number;
+  readonly dropped: string[];
+  readonly bareCm: number;
+}
+const G = globalThis as { __LOTP0?: number; __LOTP1?: number; __LOTLEN?: number; __LOTSHARE?: number; __LOTD0?: number; __LOTD1?: number };
+const dist = (a: XY, b: XY): number => Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2);
+
+/** A closed ring by its arc. */
+function arcOf(ring: readonly XY[]): { L: number; cum: number[]; at: (s: number) => XY; near: (p: XY) => { s: number; d: number } } {
+  const n = ring.length;
+  const cum = [0];
+  for (let i = 0; i < n; i += 1) cum.push(cum[i] + dist(ring[i], ring[(i + 1) % n]));
+  const L = cum[n];
+  const at = (s0: number): XY => {
+    const s = ((s0 % L) + L) % L;
+    let lo = 0;
+    let hi = n;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] <= s) lo = m; else hi = m; }
+    const l = cum[lo + 1] - cum[lo];
+    const f = l > 0 ? (s - cum[lo]) / l : 0;
+    const [a, b] = [ring[lo], ring[(lo + 1) % n]];
+    return { x: a.x + f * (b.x - a.x), y: a.y + f * (b.y - a.y) };
+  };
+  const near = (p: XY): { s: number; d: number } => {
+    let best = Infinity;
+    let s = 0;
+    for (let i = 0; i < n; i += 1) {
+      const [a, b] = [ring[i], ring[(i + 1) % n]];
+      const l2 = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
+      const t = l2 > 0 ? Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / l2)) : 0;
+      const d = dist(p, { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) });
+      if (d < best) { best = d; s = cum[i] + t * Math.sqrt(l2); }
+    }
+    return { s, d: best };
+  };
+  return { L, cum, at, near };
+}
+
+/** The ring grown outward by d at every vertex (its corner's bisector), counter-clockwise in, the same count of points out. */
+function grown(ring: readonly XY[], d: number): XY[] {
+  const n = ring.length;
+  return ring.map((q, i) => {
+    const [a, b] = [ring[(i + n - 1) % n], ring[(i + 1) % n]];
+    const [u, v] = [dist(a, q), dist(q, b)];
+    const n1 = { x: (q.y - a.y) / u, y: -(q.x - a.x) / u };
+    const n2 = { x: (b.y - q.y) / v, y: -(b.x - q.x) / v };
+    const k = 1 + n1.x * n2.x + n1.y * n2.y;
+    return { x: q.x + (d * (n1.x + n2.x)) / k, y: q.y + (d * (n1.y + n2.y)) / k };
+  });
+}
+function meet(a: XY, b: XY, c: XY, d: XY): { t: number; u: number } | null {
+  const k = (b.x - a.x) * (d.y - c.y) - (b.y - a.y) * (d.x - c.x);
+  if (k === 0) return null;
+  const t = ((c.x - a.x) * (d.y - c.y) - (c.y - a.y) * (d.x - c.x)) / k;
+  const u = ((c.x - a.x) * (b.y - a.y) - (c.y - a.y) * (b.x - a.x)) / k;
+  return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? { t, u } : null;
+}
+
+/**
+ * The patches and lanes for a stage outside `wall` (the form of 25 December): the unit is the stretch of the wall between two neighbouring
+ * gates of standing roads. `boundary` is the stage's as the gate roads alone give it, `roads` the standing main roads' lines in their place's
+ * order, `stream` stands after the roads' own numbers: one number p for the town, then three a stretch (a patch or none; which gate, with
+ * the length; the depth), read by the stretch's place, 1 + 3 · 64 in all whatever is used.
+ */
+export function wallLots(lattice: Lattice, wall0: readonly XY[], boundary: StageBoundary, enclosure: Uint8Array, askedCm2: number, roads: readonly { way: string; points: readonly XY[] }[], waters: readonly (readonly XY[])[], stream: Stream): Lots | null {
+  const draw = Array.from({ length: 193 }, () => stream.float01());
+  const p0 = (G.__LOTP0 ?? 10) / 100;
+  const chance = p0 + ((G.__LOTP1 ?? 60) / 100 - p0) * draw[0];
+  const area = wall0.reduce((s, a, i) => { const b = wall0[(i + 1) % wall0.length]; return s + a.x * b.y - b.x * a.y; }, 0);
+  const wall = area > 0 ? wall0 : [...wall0].reverse();
+  const D = 1_660; // the lane's middle: the clear ground's 15 m from the wall's middle, half a lane of 3 m, and a hand's breadth
+  const W = arcOf(wall);
+  const face = grown(wall, D);
+  const onFace = (s: number): XY => {
+    const t = ((s % W.L) + W.L) % W.L;
+    let i = 0;
+    while (i + 1 < wall.length && W.cum[i + 1] <= t) i += 1;
+    const l = W.cum[i + 1] - W.cum[i];
+    const f = l > 0 ? (t - W.cum[i]) / l : 0;
+    const [a, b] = [face[i], face[(i + 1) % face.length]];
+    return { x: a.x + f * (b.x - a.x), y: a.y + f * (b.y - a.y) };
+  };
+  // Where the standing roads cross the face line: the lanes start there, and no patch lies within 60 m.
+  const cross: { s: number; way: string; at: XY }[] = [];
+  for (const r of roads) for (let i = 1; i < r.points.length; i += 1) for (let j = 0; j < face.length; j += 1) {
+    const x = meet(r.points[i - 1], r.points[i], face[j], face[(j + 1) % face.length]);
+    if (x !== null) cross.push({ s: W.cum[j] + x.u * (W.cum[j + 1] - W.cum[j]), way: r.way, at: { x: r.points[i - 1].x + x.t * (r.points[i].x - r.points[i - 1].x), y: r.points[i - 1].y + x.t * (r.points[i].y - r.points[i - 1].y) } });
+  }
+  cross.sort((a, b) => a.s - b.s);
+  if (cross.length === 0) return null;
+  const P = lattice.points;
+  const cell = new Map<string, number[]>();
+  const key = (x: number, y: number): string => `${String(Math.floor(x / 5000))},${String(Math.floor(y / 5000))}`;
+  for (let u = 0; u < P.length; u += 1) { const k = key(P[u].x, P[u].y); const c = cell.get(k); if (c === undefined) cell.set(k, [u]); else c.push(u); }
+  const nodeAt = (p: XY): number => {
+    let best = Infinity;
+    let at = -1;
+    for (let i = -1; i <= 1; i += 1) for (let j = -1; j <= 1; j += 1) for (const u of cell.get(key(p.x + i * 5000, p.y + j * 5000)) ?? []) { const d = dist(P[u], p); if (d < best) { best = d; at = u; } }
+    return at;
+  };
+  const sound = (p: XY): boolean => {
+    const u = nodeAt(p);
+    return u >= 0 && lattice.interior[u] === 1 && lattice.water[u] === 0 && lattice.slope[u] < 0.15 && !waters.some((w) => insideRing(w, p, true));
+  };
+  // The face by steps of 10 m: sound ground at the lane and behind it, and whether the roads' land already lies there.
+  const STEP = 1_000;
+  const outline = boundary.set.outline;
+  const back = (s: number, d: number): XY => { const f = onFace(s); const w = W.at(s); const l = dist(f, w); return { x: w.x + ((f.x - w.x) * (l + d)) / l, y: w.y + ((f.y - w.y) * (l + d)) / l }; };
+  const ground = (s: number): boolean => sound(onFace(s)) && sound(back(s, 1_500)) && sound(back(s, 3_000));
+  const taken = (s: number): boolean => insideRing(outline, back(s, 1_500), true);
+  // A road that crosses the face line twice close by counts once: its first crossing out of the wall.
+  const gates = cross.filter((q, i) => cross.findIndex((z) => z.way === q.way) === i);
+  const first = gates.reduce((m, q, i) => (roads.findIndex((r) => r.way === q.way) < roads.findIndex((r) => r.way === gates[m].way) ? i : m), 0);
+  const turn = [...gates.slice(first), ...gates.slice(0, first)];
+  const dropped: string[] = [];
+  let bareCm = 0;
+  let made: { from: number; to: number; depthCm: number; nodes: number; road: number; dir: 1 | -1; own: number[]; face: number }[] = [];
+  for (let g = 0; g < turn.length && g < 64; g += 1) {
+    const [a, b] = [turn[g], turn[(g + 1) % turn.length]];
+    const span = turn.length === 1 ? W.L : (((b.s - a.s) % W.L) + W.L) % W.L;
+    const [u1, u2, u3] = [draw[1 + 3 * g], draw[2 + 3 * g], draw[3 + 3 * g]];
+    const dir: 1 | -1 = u2 < 0.5 ? 1 : -1;
+    const from = dir === 1 ? a : b;
+    const at = (t: number): number => from.s + dir * t;
+    // Behind the finger's own face: the first bare place at least 30 m from the gate, the way there on sound ground.
+    let t0 = -1;
+    for (let t = STEP; t <= span - 3_000; t += STEP) {
+      if (!ground(at(t)) && t > 1_000) break;
+      if (t >= 3_000 && !taken(at(t))) { t0 = t; break; }
+    }
+    let t1 = t0;
+    if (t0 >= 0) while (t1 + STEP <= span - 3_000 && ground(at(t1 + STEP)) && !taken(at(t1 + STEP))) t1 += STEP;
+    const face1 = t0 < 0 ? 0 : t1 - t0;
+    bareCm += face1;
+    if (u1 >= chance) continue;
+    if (face1 < 6_000) { dropped.push(`stretch ${String(g)}: ${String(Math.round(face1 / 100))} m of free face`); continue; }
+    const len = Math.min(face1, 6_000 + (2 * u2 - (u2 < 0.5 ? 0 : 1)) * ((G.__LOTLEN ?? 400) * 100 - 6_000));
+    const depth = (G.__LOTD0 ?? 30) * 100 + u3 * ((G.__LOTD1 ?? 45) - (G.__LOTD0 ?? 30)) * 100;
+    // The nodes: beyond the enclosure, as far from the wall as the lane and one plot reach.
+    const own: number[] = [];
+    const has = new Set<number>();
+    for (let t = t0; t <= t0 + len; t += 500) for (let d = 500; d <= D + depth; d += 1_000) {
+      const q = back(at(t), d - D);
+      const u = nodeAt(q);
+      if (u < 0 || has.has(u) || enclosure[u] === 1 || lattice.water[u] === 1 || lattice.interior[u] !== 1 || W.near(P[u]).d > D + depth) continue;
+      has.add(u);
+      own.push(u);
+    }
+    if (own.length === 0) { dropped.push(`stretch ${String(g)}: no node`); continue; }
+    const [x, y] = [at(t0), at(t0 + len)];
+    made.push({ from: Math.min(x, y), to: Math.max(x, y), depthCm: depth, nodes: own.length, road: cross.indexOf(from), dir, own, face: face1 });
+  }
+  const cap = ((G.__LOTSHARE ?? 12) / 100) * askedCm2;
+  while (made.length > 0 && made.reduce((s, q) => s + q.nodes, 0) * lattice.cellAreaCm2 > cap) { made = made.slice(0, -1); dropped.push('over the cap'); }
+  const patches = made;
+  const mask = new Uint8Array(P.length);
+  for (const q of made) for (const u of q.own) mask[u] = 1;
+  const info = { chance, stretches: turn.length, dropped, bareCm };
+  if (patches.length === 0) return { mask, lanes: [], patches: [], ...info };
+  // One lane for each side of a road: as far as the farthest of its patches.
+  const lanes: Lots['lanes'][number][] = [];
+  cross.forEach((q, i) => {
+    for (const dir of [1, -1] as const) {
+      const mine = patches.filter((p) => p.road === i && p.dir === dir);
+      if (mine.length === 0) continue;
+      const reach = Math.max(...mine.map((p) => ((((dir === 1 ? p.to - q.s : q.s - p.from) % W.L) + W.L) % W.L)));
+      const stops = [reach];
+      for (let j = 0; j < wall.length; j += 1) { const l = (((dir === 1 ? W.cum[j] - q.s : q.s - W.cum[j]) % W.L) + W.L) % W.L; if (l > 800 && l < reach - 800) stops.push(l); }
+      stops.sort((x, y) => x - y);
+      // A road that runs along the face before it turns in: the lane leaves it by its shortest way, at the first face point 15 m clear of it.
+      const line = roads.find((r) => r.way === q.way)!.points;
+      const foot = (p: XY): { d: number; at: XY } => {
+        let best = { d: Infinity, at: p };
+        for (let i = 1; i < line.length; i += 1) {
+          const [a, b] = [line[i - 1], line[i]];
+          const ll = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
+          const t = ll === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / ll));
+          const z = { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) };
+          if (dist(z, p) < best.d) best = { d: dist(z, p), at: z };
+        }
+        return best;
+      };
+      let start: XY = q.at;
+      if (foot(onFace(q.s + dir * 1_500)).d < 1_000) {
+        for (let l = 1_500; l < reach - 1_500; l += 500) {
+          const p = onFace(q.s + dir * l);
+          const z = foot(p);
+          if (z.d < 1_500 && l < 6_000) continue;
+          start = z.at;
+          stops.splice(0, stops.length, l, ...stops.filter((o) => o > l + 800));
+          break;
+        }
+      }
+      const pts = [start, ...stops.map((l) => onFace(q.s + dir * l))].map((z) => ({ x: Math.round(z.x), y: Math.round(z.y) }) as LatticePoint);
+      lanes.push({ way: q.way, points: pts, bareCm: reach - mine.reduce((s, p) => s + p.to - p.from, 0) });
+    }
+  });
+  return { mask, lanes, patches: patches.map(({ from, to, depthCm, nodes, face: f }) => ({ from, to, depthCm, nodes, faceCm: f })), ...info };
+}

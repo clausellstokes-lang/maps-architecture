@@ -1,0 +1,37 @@
+towns 30 refused [] | no patch 3 of them K to the byte 0 | walls, gates, older roads as in K 3
+with patches 27 | part of the land outside 0.07 (0.02-0.11) | patches 3.00 (1.00-4.00) ha 3.25 (0.81-7.09) | patch length m 276 (64, 391) | share of the wall with houses before it: K 0.27 (0.18-0.43) now 0.36 (0.24-0.57)
+lanes 65 length m 327 572 bare of houses 70 330 refused [] | farthest house from its gate, change m -28 (-114, 4) | quarters outside under 1 ha 13 least 0.29
+dropped [(('relief-60', 4), ['stretch 6: 0 m of free face']), (('flat', 7), ['over the cap', 'over the cap', 'over the cap']), (('river', 7), ['over the cap', 'over the cap', 'over the cap']), (('relief-60', 7), ['over the cap', 'over the cap', 'over the cap']), (('flat', 10), ['stretch 6: 0 m of free face', 'over the cap']), (('river', 10), ['over the cap', 'over the cap']), (('relief-60', 10), ['stretch 5: 0 m of free face', 'over the cap'])]
+   ('flat', 3) part 0.017 patches 1 ha 1.52 wall with houses 0.43 -> 0.48
+   ('flat', 8) part 0.019 patches 1 ha 0.87 wall with houses 0.27 -> 0.29
+   ('relief-60', 8) part 0.02 patches 1 ha 0.92 wall with houses 0.3 -> 0.32
+   ('river', 8) part 0.022 patches 1 ha 0.97 wall with houses 0.27 -> 0.3
+   ('relief-60', 3) part 0.022 patches 1 ha 1.89 wall with houses 0.42 -> 0.48
+   ('river', 1) part 0.022 patches 1 ha 0.81 wall with houses 0.23 -> 0.25
+   ('river', 3) part 0.023 patches 1 ha 2.06 wall with houses 0.41 -> 0.48
+   ('flat', 1) part 0.036 patches 1 ha 1.3 wall with houses 0.2 -> 0.24
+   ('flat', 5) part 0.037 patches 3 ha 3.25 wall with houses 0.37 -> 0.46
+   ('river', 5) part 0.039 patches 3 ha 3.46 wall with houses 0.41 -> 0.5
+   ('relief-60', 5) part 0.04 patches 3 ha 3.52 wall with houses 0.39 -> 0.47
+   ('relief-60', 1) part 0.046 patches 1 ha 1.68 wall with houses 0.2 -> 0.25
+   ('relief-60', 4) part 0.047 patches 2 ha 2.49 wall with houses 0.24 -> 0.32
+   ('relief-60', 9) part 0.065 patches 3 ha 3.36 wall with houses 0.21 -> 0.31
+   ('flat', 7) part 0.067 patches 2 ha 2.38 wall with houses 0.2 -> 0.27
+   ('river', 9) part 0.068 patches 3 ha 3.52 wall with houses 0.23 -> 0.33
+   ('flat', 4) part 0.076 patches 3 ha 4.01 wall with houses 0.27 -> 0.4
+   ('river', 7) part 0.076 patches 2 ha 2.71 wall with houses 0.18 -> 0.25
+   ('relief-60', 7) part 0.076 patches 2 ha 2.71 wall with houses 0.18 -> 0.25
+   ('flat', 9) part 0.08 patches 3 ha 4.11 wall with houses 0.2 -> 0.32
+   ('relief-60', 6) part 0.086 patches 4 ha 6.55 wall with houses 0.36 -> 0.55
+   ('river', 6) part 0.089 patches 4 ha 6.82 wall with houses 0.34 -> 0.52
+   ('river', 4) part 0.089 patches 3 ha 4.71 wall with houses 0.19 -> 0.36
+   ('flat', 6) part 0.091 patches 4 ha 6.93 wall with houses 0.39 -> 0.57
+   ('flat', 10) part 0.111 patches 4 ha 6.93 wall with houses 0.3 -> 0.51
+   ('relief-60', 10) part 0.113 patches 4 ha 7.04 wall with houses 0.27 -> 0.48
+   ('river', 10) part 0.114 patches 4 ha 7.09 wall with houses 0.28 -> 0.47
+net changed by the skew fix [('flat', 4), ('river', 4), ('relief-60', 4), ('river', 5), ('relief-60', 7), ('flat', 10), ('river', 10), ('relief-60', 10), ('relief-60', 9)] S8 net same as final {('flat', 1): False, ('river', 8): False, ('river', 2): False, ('flat', 3): False, ('relief-60', 7): False, ('relief-60', 3): False}
+('river', 2) S5 same True districts 25 25 different 3
+('relief-60', 2) S5 same True districts 24 24 different 6
+('flat', 2) S5 same True districts 26 26 different 3
+
+[exited with code 0]
