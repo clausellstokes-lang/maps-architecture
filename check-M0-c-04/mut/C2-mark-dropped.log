@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2027562603 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2027562603 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5cd/ribbon.test.ts (2 tests | 1 failed) 3603ms
+   ❯ S5d's top-up reads the field its stage was laid by, and keeps what the boundary says of itself (2)
+     × a ribbon: its own field; the grown boundary is a ribbon's 3590ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/ribbon.test.ts > S5d's top-up reads the field its stage was laid by, and keeps what the boundary says of itself > a ribbon: its own field; the grown boundary is a ribbon's
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ test/growth/s5cd/ribbon.test.ts:37:31
+     35|       expect(asked[0]).toBe(ribbon ? b.source : state.field);
+     36|       for (const grown of [r.value.boundary, state.stages[k - 1].bound…
+     37|         expect(grown?.ribbon).toBe(ribbon ? true : undefined);
+       |                               ^
+     38|         expect(grown !== null && 'ribbon' in grown).toBe(ribbon);
+     39|         expect(grown?.landCm2).toBeGreaterThan(b.landCm2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (2)
+   Start at  21:40:15
+   Duration  7.17s (tests 52%, transform 40%, import 8%)
+
+  Transform  |layout| transforming modules took 2.80s · 40% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,3 @@
+road on this bank {"asked":20,"chosen":20.03,"inOutline":20.03,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+road over the bridge {"asked":20,"chosen":20.08,"inOutline":20.08,"farChosen":11.58,"farInOutline":11.58,"rings":1,"folded":false}
+bridge 250 m from the gate along the quay {"asked":6,"chosen":6.06,"inOutline":6.06,"farChosen":2.87,"farInOutline":2.87,"rings":1,"folded":false} {"asked":20,"chosen":20.03,"inOutline":20.03,"farChosen":13.91,"farInOutline":13.91,"rings":1,"folded":false}

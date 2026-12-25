@@ -1,0 +1,7 @@
+relief60 2 false 0 touches itself 
+relief60 48 true 1 null way:6 has a gate
+relief60 51 true 1 null way:6 has a gate
+relief60 63 true 1 null way:6 has a gate
+relief60 67 true 2 null way:3 has a gate
+relief60 79 true 1 null way:6 has a gate
+done

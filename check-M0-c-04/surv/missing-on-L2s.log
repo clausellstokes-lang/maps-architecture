@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m3/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1537719150 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1537719150 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/zz-later-fork.test.ts (12 tests | 1 failed | 11 skipped) 25619ms
+   ❯ a later road that doubles back is laid again, its gate kept (2)
+     × relief-3000 CITY 2, the last stage: a road that parts out in the open is laid again too, whole, and comes less near itself 25614ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/zz-later-fork.test.ts > a later road that doubles back is laid again, its gate kept > relief-3000 CITY 2, the last stage: a road that parts out in the open is laid again too, whole, and comes less near itself
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/growth/s5ab/zz-later-fork.test.ts:407:107
+    405|       const forked = m.value.roads.filter((r) => r.forked);
+    406|       // Each course was handed to `calmCourse` from its first node on…
+    407|       for (const r of forked) expect(calm.asked.some((q) => q.after ==…
+       |                                                                                                           ^
+    408|       const bends = forked.map((r) => bendsOf(r.nodes.map((v) => state…
+    409|       return { forked, measure: bends.reduce((s, b) => s + b.nearCm + …
+ ❯ test/growth/s5ab/zz-later-fork.test.ts:395:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  23:09:06
+   Duration  29.09s (tests 88%, transform 9%, import 2%)
+

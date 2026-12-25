@@ -1,0 +1,23 @@
+
+  it('relief-3000 CITY 2, the last stage: a road that parts out in the open is laid again too, whole, and comes less near itself', { timeout: 300_000 }, () => {
+    const [laid, first] = [true, false].map((on) => {
+      const state = deriveToS5(RELIEF_3000, 2, 'default');
+      const stream = mainRoadStream(state.slice);
+      for (const r of [mainRoadsStep(state, 2, stream), traceStep(state, 2)]) expect(r.ok).toBe(true);
+      // The second wall stands as the town has it; the switch is thrown for the last stage's roads alone.
+      calm.on = on;
+      calm.asked = [];
+      const m = mainRoadsStep(state, 3, stream);
+      if (!m.ok) throw new Error(`later-fork.test: ${m.code} ${m.detail}`);
+      const near = state.slice.site.tables.table('ways').num('primary', 'separationM') * 100;
+      const forked = m.value.roads.filter((r) => r.forked);
+      // Each course was handed to `calmCourse` from its first node on, no neighbour held at either end.
+      for (const r of forked) expect(calm.asked.some((q) => q.after === -1 && q.nodes[0] === r.nodes[0])).toBe(true);
+      const bends = forked.map((r) => bendsOf(r.nodes.map((v) => state.slice.lattice.points[v]), near));
+      return { forked, measure: bends.reduce((s, b) => s + b.nearCm + 10_000 * b.turnBacks, 0) };
+    });
+    expect(laid.forked.length).toBeGreaterThan(0);
+    expect(laid.forked.map((r) => r.nodes)).not.toEqual(first.forked.map((r) => r.nodes));
+    expect(laid.measure).toBeLessThan(first.measure);
+  });
+});

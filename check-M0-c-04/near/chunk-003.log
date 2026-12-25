@@ -1,0 +1,81 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/span.test.ts (15 tests) 19156ms
+   ✓ S5a: a stage boundary crossing a bridge's span (N-54 (3)) (15)
+     ✓ the gate is the bridgehead on the stage's side, the span stays one edge between its deck ends 2284ms
+     ✓ a refused trace leaves the arena as it found it: no gate split, the span whole, the version unchanged 1211ms
+     ✓ a boundary crossing the span twice (no single deck end on the stage's side) is refused, nothing written 753ms
+     ✓ a finger of the boundary across the span with neither deck end inside is refused, named verbatim, nothing written (carried: the trace beneath a deck is M3a's) 714ms
+     ✓ a crossing in the water off every span is refused, nothing written 823ms
+     ✓ a trace whose wall crosses a span over the water is refused in its own batch by the chord proof, nothing written 942ms
+     ✓ a trace whose wall would put a vertex on a span is refused in its own batch by the span proof, nothing written (the pond withheld: a caller's miss) 948ms
+     ✓ an outline crossing the dry approach edge 3 m before the bridgehead: the gate split at the crossing, the strips off the pond, the span whole 1495ms
+     ✓ an outline crossing the way 20 m before the bridge: the strips end at the banks, none in the pond 1295ms
+     ✓ the trace makes one callback batch and the strips one, after the gate plan; nothing else is opened 1492ms
+     ✓ two gates at one bridgehead are refused, named, nothing written 966ms
+     ✓ a crossing 20 cm from the far deck end gates at that deck end (the vertex snap first), the span whole 1469ms
+     ✓ a crossing 40 cm from a way vertex takes that vertex as its gate; nothing split beside it 1261ms
+     ✓ a stage-3 trace over the water after stage 2's water gates commits with the lowest free ones, gate:w2 and gate:w3 2167ms
+     ✓ strips that would break a span are refused in their own batch, no setback line written (a line over the deck planted beside theirs) 1327ms
+ ✓ |layout| test/growth/s5ab/ribbon.test.ts (25 tests) 163748ms
+   ✓ the land along one gate road on even ground (5)
+     ✓ is a wedge along it, 4.6 to 5.2 times as long as half its width at a = 4, and nothing lies along the wall beyond it 961ms
+     ✓ is half a hexagon round the gate at a = 1: no more than 1.3 times as long as half its width 678ms
+     ✓ two gate roads 200 m apart share one ribbon 324ms
+     ✓ where no road leaves the town there is no land, and the stage folds 324ms
+   ✓ a gate road that takes a bridge right behind its gate (7)
+     ✓ over a river of 20 m the land follows it to the far bank, in one ring 1322ms
+     ✓ over a river of 40 m the land follows it to the far bank, in one ring 1355ms
+     ✓ over a river of 80 m the land follows it to the far bank, in one ring 1381ms
+     ✓ over a river of 150 m the land follows it to the far bank, in one ring 1320ms
+     ✓ over a river of 250 m the land follows it to the far bank, in one ring 1372ms
+     ✓ the same bridge with the road on this bank leaves the far bank empty 631ms
+     ✓ a road that runs 250 m along the quay to its bridge has most of its land over there, and the rest on the quay 381ms
+   ✓ the last stage of flat towns (5)
+     ✓ CITY 1, its own walls and 30 ha outside: nine tenths of that land within 100 m of a main road 18839ms
+     ✓ CITY 7, its own walls and 30 ha outside: nine tenths of that land within 100 m of a main road 14204ms
+     ✓ CITY 101, its own walls and 30 ha outside: nine tenths of that land within 100 m of a main road 12044ms
+     ✓ with one wall it is the second stage, along the gate roads as well, and its boundary says so with other pins too 3424ms
+     ✓ where no wall stands before it the stage grows over T, its count and its crossings read on its own edge 3998ms
+   ✓ how many main roads a ribbon gets (§4.4 S5b) (8)
+     ✓ is read off the edge before it: the same count and the same crossings at a = 4 and a = 1.3, whose outlines are not the same 34324ms
+     ✓ flat CITY 1 with its side streets: the crossings are the last wall's main gates 20645ms
+     ✓ flat CITY 2 with its side streets: the crossings are the last wall's main gates 6189ms
+     ✓ flat CITY 3 with its side streets: the crossings are the last wall's main gates 17755ms
+     ✓ flat CITY 4 with its side streets: the crossings are the last wall's main gates 5973ms
+     ✓ a street and its road beyond the gate that meet on that edge itself are one crossing 1206ms
+     ✓ two walls: the trace of the second and S3's first field are not touched by the ribbon 14784ms
+ ✓ |layout| test/growth/s5ab/second-try.test.ts (5 tests) 8366ms
+   ✓ a later stage's second try (C-0567) (5)
+     ✓ the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 2052ms
+     ✓ nothing beside the wall: the strategy runs once 1812ms
+     ✓ a trace refused for another reason is not tried again 999ms
+     ✓ the second try refused too: the first refusal is the answer 1184ms
+     ✓ a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 2315ms
+ ✓ |layout| test/growth/s5ab/resettle.test.ts (5 tests) 3268ms
+   ✓ resettleT (5)
+     ✓ equals a full recompute over the extended road set, lowering exactly the nodes whose T falls (60 road sets) 3168ms
+ ✓ |layout| test/growth/s5ab/q173.test.ts (8 tests) 260144ms
+   ✓ Q173: the boundary S5a hands the stage-2 trace is clean, and the trace commits with every gate of it at its point (8)
+     ✓ relief-60 default seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 17270ms
+     ✓ relief-3000 default seed 32 (was E_INVARIANT trace: gate gate:7 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 36554ms
+     ✓ relief-3000 default seed 81 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 52030ms
+     ✓ relief-3000 default seed 188 (was E_INVARIANT trace: gate gate:9 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 30934ms
+     ✓ relief-60 coarse seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 14335ms
+     ✓ relief-3000 coarse seed 32 (was E_INVARIANT trace: gate gate:7 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 31117ms
+     ✓ relief-3000 coarse seed 81 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 46812ms
+     ✓ relief-3000 coarse seed 188 (was E_INVARIANT trace: gate gate:9 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 31081ms
+ ✓ |layout| test/growth/s5ab/site.test.ts (4 tests) 129948ms
+   ✓ the gate squares that folded against each other: the seeds commit S5 (relief-3000, CITY; C-0475 (1)) (4)
+     ✓ relief-3000 default seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 52837ms
+     ✓ relief-3000 default seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 16335ms
+     ✓ relief-3000 coarse seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 45672ms
+     ✓ relief-3000 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 15100ms
+
+ Test Files  6 passed (6)
+      Tests  62 passed (62)
+   Start at  21:46:39
+   Duration  594.77s (tests 98%, import 1%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/near/chunk-003.json

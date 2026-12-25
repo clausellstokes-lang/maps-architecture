@@ -1,0 +1,31 @@
+relief3000 2
+relief3000 5
+relief3000 8
+relief3000 11
+relief3000 14
+relief3000 2 rings=drawn
+relief3000 5 rings=drawn
+relief3000 8 rings=drawn
+relief3000 11 rings=drawn
+relief3000 14 rings=drawn
+relief3000 21 rings=drawn
+relief3000 22
+relief60 2
+relief60 5
+relief60 8
+relief60 2 rings=drawn
+relief60 5 rings=drawn
+relief60 8 rings=drawn
+relief60 11 rings=drawn
+relief60 14 rings=drawn
+river 2
+river 5
+river 8
+river 11
+flat 2
+flat 5
+flat 8
+flat 11
+relief60 2 test=1
+relief60 5 test=1
+relief60 8 test=1

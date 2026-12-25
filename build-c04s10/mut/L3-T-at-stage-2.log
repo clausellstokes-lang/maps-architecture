@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -799408209 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-799408209 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/ribbon.test.ts (24 tests | 1 failed | 23 skipped) 7569ms
+   ❯ the last stage of flat towns (5)
+     × with one wall it is the second stage, along the gate roads as well, and its boundary says so with other pins too 7524ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/ribbon.test.ts > the last stage of flat towns > with one wall it is the second stage, along the gate roads as well, and its boundary says so with other pins too
+AssertionError: expected [ 2, undefined, undefined ] to deeply equal [ 2, true, true ]
+
+- Expected
++ Received
+
+  [
+    2,
+-   true,
+-   true,
++   undefined,
++   undefined,
+  ]
+
+ ❯ test/growth/s5ab/ribbon.test.ts:214:69
+    212|     const [, b] = state.stages.map((s) => s.boundary);
+    213|     if (b === null) throw new Error('ribbon.test: no second stage');
+    214|     expect([state.stages.length, b.ribbon, withPins(b, []).ribbon]).to…
+       |                                                                     ^
+    215|     expect(besideRoads(state)).toBeGreaterThanOrEqual(0.9);
+    216|     // Its field is its own: T stands as S4's roads and this stage's m…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 skipped (24)
+   Start at  19:50:31
+   Duration  13.18s (tests 58%, transform 35%, import 7%)
+
+  Transform  |layout| transforming modules took 4.49s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

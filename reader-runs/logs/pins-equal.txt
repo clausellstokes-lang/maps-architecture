@@ -1,0 +1,4 @@
+flat:1 equal near 100 m 0.988 drawn 0.840 weights 1 = absent true fall 0.5997 4:15.3 1:8.1 2:5.6 5:3.4 3:1.7 0:1.6 7:0.0 6:0.0 picks 8239 2455 16321 26140 21168 asked 36.4 T 
+flat:3 equal near 100 m 0.803 drawn 0.694 weights 1 = absent true fall 0.5606 3:37.0 0:27.2 2:10.6 1:6.5 7:3.4 6:1.9 5:0.6 4:0.0 picks 19059 8192 13091 24679 asked 87.6 T 
+flat:7 equal near 100 m 0.927 drawn 0.810 weights 1 = absent true fall 0.5308 2:15.7 0:6.4 3:4.6 1:4.2 5:0.8 7:0.0 4:0.0 6:0.0 picks 32521 1780 26864 22421 asked 35.4 T 
+flat:101 equal near 100 m 0.957 drawn 0.890 weights 1 = absent true fall 0.6621 4:10.1 2:13.9 3:8.4 0:3.0 1:4.1 7:1.1 5:0.6 6:0.0 picks 999 7062 18565 12808 28420 asked 44.3 T 

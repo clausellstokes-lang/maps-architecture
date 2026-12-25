@@ -1,0 +1,19 @@
+== weights on the start values
+4 roads 30 ha turned 0 16.24 9.63 4.01 0.16 of 16.0 8.0 4.0 2.0
+4 roads 30 ha turned 7 15.75 9.80 4.28 0.16 of 16.0 8.0 4.0 2.0
+4 roads 60 ha turned 0 28.36 18.29 10.93 2.49 of 32.0 16.0 8.0 4.0
+4 roads 60 ha turned 7 27.77 18.51 10.93 2.81 of 32.0 16.0 8.0 4.0
+flat:3 equal near 100 m 0.803 drawn 0.697 weights 1 = absent true fall 0.5606 3:29.3 0:29.8 2:14.2 1:10.4 7:4.0 6:0.2 5:0.0 4:0.0 picks 19059 8192 13091 24679 asked 87.6 T 
+== number by rank (by place among those that leave)
+flat:3 equal near 100 m 0.803 drawn 0.694 weights 1 = absent true fall 0.5606 3:37.0 0:27.2 2:10.6 1:6.5 7:3.4 6:1.9 5:0.6 4:0.0 picks 19059 8192 13091 24679 asked 87.6 T 
+river:9 equal near 100 m 0.938 drawn 0.851 weights 1 = absent true fall 0.5036 3:10.8 1:16.2 0:16.3 2:3.9 7:1.3 4:0.0 5:0.0 6:0.0 picks 23162 33517 2210 6936 11123 asked 51.4 T 
+== the picks' stream
+1
+flat:3 equal near 100 m 0.803 drawn 0.632 weights 1 = absent true fall 0.4246 2:39.5 1:27.0 3:10.9 0:5.5 5:0.9 6:0.0 7:0.0 4:0.0 picks 19059 7839 13382 24944 asked 87.6 T 
+== unmutated
+flat:3 equal near 100 m 0.803 drawn 0.694 weights 1 = absent true fall 0.5606 3:37.0 0:27.2 2:10.6 1:6.5 7:3.4 6:1.9 5:0.6 4:0.0 picks 19059 8192 13091 24679 asked 87.6 T 
+     × a ribbon's own, and T for any other stage 4005ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |layout| test/growth/s5cd/ribbon.test.ts > S5d's top-up reads the field its stage was laid by > a ribbon's own, and T for any other stage
+AssertionError: expected false to be true // Object.is equality
+      Tests  1 failed (1)

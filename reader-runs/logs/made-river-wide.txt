@@ -1,0 +1,24 @@
+quay 25 m river 20 m ask 70 {"asked":70,"chosen":70.42,"inOutline":70.42,"farChosen":64.09,"farInOutline":64.09,"rings":1,"folded":false}
+quay 25 m river 20 m ask 120 {"asked":120,"chosen":120.59,"inOutline":120.59,"farChosen":108.42,"farInOutline":108.42,"rings":1,"folded":false}
+wall at the bank river 20 m ask 70 {"asked":70,"chosen":70.04,"inOutline":70.04,"farChosen":70.04,"farInOutline":70.04,"rings":1,"folded":false}
+wall at the bank river 20 m ask 120 {"asked":120,"chosen":120,"inOutline":120,"farChosen":120,"farInOutline":120,"rings":1,"folded":false}
+quay 25 m river 40 m ask 70 {"asked":70,"chosen":70.04,"inOutline":70.04,"farChosen":63.71,"farInOutline":63.71,"rings":1,"folded":false}
+quay 25 m river 40 m ask 120 {"asked":120,"chosen":120.05,"inOutline":120.05,"farChosen":107.87,"farInOutline":107.87,"rings":1,"folded":false}
+wall at the bank river 40 m ask 70 {"asked":70,"chosen":70.04,"inOutline":70.04,"farChosen":70.04,"farInOutline":70.04,"rings":1,"folded":false}
+wall at the bank river 40 m ask 120 {"asked":120,"chosen":120,"inOutline":120,"farChosen":120,"farInOutline":120,"rings":1,"folded":false}
+quay 25 m river 80 m ask 70 {"asked":70,"chosen":70.09,"inOutline":70.09,"farChosen":63,"farInOutline":63,"rings":1,"folded":false}
+quay 25 m river 80 m ask 120 {"asked":120,"chosen":120.11,"inOutline":120.11,"farChosen":106.85,"farInOutline":106.85,"rings":1,"folded":false}
+wall at the bank river 80 m ask 70 {"asked":70,"chosen":70.04,"inOutline":70.04,"farChosen":70.04,"farInOutline":70.04,"rings":1,"folded":false}
+wall at the bank river 80 m ask 120 {"asked":120,"chosen":120.05,"inOutline":120.05,"farChosen":120.05,"farInOutline":120.05,"rings":1,"folded":false}
+quay 25 m river 150 m ask 70 {"asked":70,"chosen":69.99,"inOutline":69.99,"farChosen":62.68,"farInOutline":62.68,"rings":1,"folded":false}
+quay 25 m river 150 m ask 120 {"asked":120,"chosen":121.14,"inOutline":121.14,"farChosen":107.44,"farInOutline":107.44,"rings":1,"folded":false}
+wall at the bank river 150 m ask 70 {"asked":70,"chosen":70.04,"inOutline":70.04,"farChosen":70.04,"farInOutline":70.04,"rings":1,"folded":false}
+wall at the bank river 150 m ask 120 {"asked":120,"chosen":120,"inOutline":120,"farChosen":120,"farInOutline":120,"rings":1,"folded":false}
+quay 25 m river 250 m ask 70 {"asked":70,"chosen":69.99,"inOutline":69.99,"farChosen":61.6,"farInOutline":61.6,"rings":1,"folded":false}
+quay 25 m river 250 m ask 120 {"asked":120,"chosen":120.05,"inOutline":120.05,"farChosen":104.73,"farInOutline":104.73,"rings":1,"folded":false}
+wall at the bank river 250 m ask 70 {"asked":70,"chosen":70.04,"inOutline":70.04,"farChosen":70.04,"farInOutline":70.04,"rings":1,"folded":false}
+wall at the bank river 250 m ask 120 {"asked":120,"chosen":120,"inOutline":120,"farChosen":120,"farInOutline":120,"rings":1,"folded":false}
+quay 25 m river 320 m ask 70 {"asked":70,"chosen":70.04,"inOutline":60.57,"farChosen":60.57,"farInOutline":60.57,"rings":2,"folded":false}
+quay 25 m river 320 m ask 120 {"asked":120,"chosen":120,"inOutline":102.84,"farChosen":102.84,"farInOutline":102.84,"rings":2,"folded":false}
+wall at the bank river 320 m ask 70 {"asked":70,"chosen":70.04,"inOutline":70.04,"farChosen":70.04,"farInOutline":70.04,"rings":2,"folded":false}
+wall at the bank river 320 m ask 120 {"asked":120,"chosen":120.05,"inOutline":120.05,"farChosen":120.05,"farInOutline":120.05,"rings":2,"folded":false}

@@ -1,0 +1,3 @@
+echo $$ > /home/user/maps-scratch/waves/build-c04s10/chain.pid
+PLAT_FUZZ_RUNS=10 PLAT_FUZZ_SEED=779804154 bash /home/user/maps-architecture/tools/session/near.sh /home/user/maps-architecture/plat /home/user/maps-scratch/waves/build-c04s10/six 3 packages/layout/test/siting packages/layout/test/enceinte packages/layout/test/backbone packages/layout/test/growth packages/layout/test/districts packages/layout/test/pipeline > /home/user/maps-scratch/waves/build-c04s10/six.log 2>&1; echo $? > /home/user/maps-scratch/waves/build-c04s10/six.rc
+touch /home/user/maps-scratch/waves/build-c04s10/chain.done

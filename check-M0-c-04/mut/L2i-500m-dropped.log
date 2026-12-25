@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -60763033 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-60763033 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-fork.test.ts (11 tests | 1 failed) 26517ms
+   ❯ the last roads of flat towns (3)
+     × CITY 1 to 4: they part from standing roads, with one wall or two, 500 m or more from the frame, and none runs within 80 m outside the wall 15343ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-fork.test.ts > the last roads of flat towns > CITY 1 to 4: they part from standing roads, with one wall or two, 500 m or more from the frame, and none runs within 80 m outside the wall
+AssertionError: expected 49635 to be greater than or equal to 50000
+ ❯ test/growth/s5ab/later-fork.test.ts:296:66
+    294|       for (const r of st.roads.filter((x) => x.forked)) {
+    295|         const { x, y } = r.from.at;
+    296|         expect(Math.min(x - minX, maxX - x, y - minY, maxY - y)).toBeG…
+       |                                                                  ^
+    297|         expect(beyond.get(keyOf(r.from.at))).toBeGreaterThanOrEqual(6_…
+    298|         expect(alongWall(r.points, lastWall(g), 6_000)).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (11)
+   Start at  22:00:53
+   Duration  31.17s (tests 86%, transform 12%, import 3%)
+

@@ -1,0 +1,57 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/districts/grow.test.ts (23 tests) 502ms
+ ✓ |layout| test/backbone/stage.test.ts (12 tests) 5199ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 2312ms
+   ✓ S4's gate list (§2.7; c-03 S6, Q275) (1)
+     ✓ hands on every gate of S3's commit: the main ones with their way and junction, then the others as S3 wrote them, in its order 973ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 1073ms
+   ✓ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     ✓ counts each outward part that meets the wall off its gate, and each inward one 827ms
+ ✓ |layout| test/backbone/water.test.ts (7 tests) 3906ms
+   ✓ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     ✓ seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1068ms
+     ✓ seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 971ms
+   ✓ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     ✓ seed 2: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 952ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 886ms
+ ❯ |layout| test/districts/integration.test.ts (4 tests | 1 failed) 58265ms
+   ✓ S6 on the real S3 slice and S4 (flat CITY fixture, S5c stand-in grid) (3)
+     ✓ every land face held; reservation and strip faces keep their owners; the market at the plaza; gate wards at their gates behind the wall 7662ms
+     ✓ S8 cuts S6’s districts as they are (District, Seam, lineage); its child faces keep their district 7679ms
+     ✓ containment through parent: every L2 face corridorUnion lays over a district descends from that district’s L1 faces 897ms
+   ❯ S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2) (1)
+     × river at seed 2 (900 ha, 30 ha walled): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed 42025ms
+ ✓ |layout| test/districts/collinear.test.ts (4 tests) 11461ms
+   ✓ the perimeter is invariant under collinear splitting (N-56 (2); Q21) (3)
+     ✓ seed 1165799859: the outline with its collinear vertices (31 → 42 points, simple, CCW) gives the clean outline’s perimeter byte for byte — the committed one 995ms
+     ✓ the 100 count-law seeds: perimeter(ring) === perimeter(collinear(ring)), the kind’s midpoints and drawn runs; the 100 perimeters unchanged by the round 10432ms
+ ✓ |layout| test/districts/bars.test.ts (1 test) 20114ms
+   ✓ the district bars at 100 seeds (§16 M0 (e)) (1)
+     ✓ containment 100 %, the count law within ± 1, the gate wards smaller than the town on ≥ 90 % of seeds 20112ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/integration.test.ts > S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2) > river at seed 2 (900 ha, 30 ha walled): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed
+AssertionError: expected 0 to be greater than 0
+ ❯ test/districts/integration.test.ts:152:29
+    150|     const classOf = new Map(ways.map((w) => [w.id, w.class]));
+    151|     const arterial = bridges.filter((b) => b.state === 'built' && b.wa…
+    152|     expect(arterial.length).toBeGreaterThan(0);
+       |                             ^
+    153|     expect(heads).toEqual(arterial.flatMap((b) => [`${b.id}/end:0`, `$…
+    154|     // the class the bridge must carry is the edge test's, read from t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 50 passed (51)
+   Start at  20:32:49
+   Duration  106.46s (tests 94%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-c04s10/six/chunk-002.json

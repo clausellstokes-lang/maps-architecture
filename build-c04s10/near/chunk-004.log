@@ -1,0 +1,246 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/siting/clear.test.ts (25 tests | 15 failed) 19915ms
+   ❯ the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) (5)
+     × Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza 5444ms
+     × the item's small flat frame (30 ha, 6 ha walled), seeds 81 and 118: T's own contour cuts a plaza corner; the boundary keeps it clear 129ms
+     ✓ every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land 4083ms
+     ✓ keepsClear: the ring strictly inside, no side of the outline within the attraction distance (26 cm) of a side of it 0ms
+     ✓ the outline's smoothing is not kept where it would cut into a ring kept clear (the corner's Chaikin cut over the plaza) 1ms
+   ✓ the clearing's contract at the interface (C-0496 (2); round S5's pins of the s4 check's F1 / F2) (4)
+     ✓ a ring inside one upward lattice triangle selects exactly its three vertices (F1: the (i, e, ne) triangles visited) 241ms
+     ✓ a ring inside one downward lattice triangle selects exactly its three vertices (F1: the (i, ne, nw) triangles visited) 70ms
+     ✓ a ring just inside 27 cm (26 cm + the snap) of a triangle's side selects that triangle; just beyond it does not (F2: the side gap) 130ms
+     ✓ a 2 cm sliver ring across four cells selects every triangle it crosses whole, those with no vertex of either inside the other included (F2) 179ms
+   ✓ a rounded selection holds the triangles near a ring kept clear (C-0602) (1)
+     ✓ rings laid outside the rounded line, where the rounding alone takes the nodes away: held, the land asked still the threshold's 770ms
+   ❯ the clearing on the registered family's slices (C-0496; round S5's pins of the s4 check's F1 / F2) (4)
+     × the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none 4381ms
+     ✓ the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none 3444ms
+     ✓ the small river frame's seed 103: T's own set holds every node near the plaza, and the rounding alone would drop one: the slice holds it 682ms
+     × the item's small flat frame (30 ha, 6 ha walled), seed 19818: T's selection at t₁ lacks exactly two nodes near the plaza, the slice's none (F2) 26ms
+   ❯ the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) (11)
+     × seed 324: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear 39ms
+     × seed 1484: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear 32ms
+     × seed 1603: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear 28ms
+     × seed 1635: T's own contour and outline meet the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear 24ms
+     × seed 1785: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear 21ms
+     × seed 1902: T's own contour meets the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear 30ms
+     × seed 2126: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear 23ms
+     × seed 2402: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear 34ms
+     × seed 2466: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear 29ms
+     × seed 2689: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear 50ms
+     × seed 2931: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear 17ms
+ ✓ |layout| test/growth/s5ab/spawn.test.ts (10 tests) 1495ms
+   ✓ mainRoadCount (1)
+     ✓ walled: the land law on the land inside the enceinte; unwalled: one per 450 m of boundary at CITY 1306ms
+ ✓ |layout| test/growth/s5ab/ways.test.ts (1 test) 3127ms
+   ✓ the S5 caller hands the arena's Way records to the stage's strips (Q132; N-61 (1); C-0474) (1)
+     ✓ stage 2's outer strip beside the lane's stretch stops at the lane's corridor (6 m out), beside the street's at the street's (2 m out) 3122ms
+ ✓ |layout| test/growth/s5ab/stage1.test.ts (3 tests) 23593ms
+   ✓ S5a, k = 1 (3)
+     ✓ commits S3's trace byte for byte: every level digest equal to commitS3Slice's arena 6566ms
+     ✓ with a river band given: the same arena, the same water gates and strips, the same warnings 15700ms
+     ✓ S5 starts from stage 1 as S3 and S4 left it: S3's boundary over S3's field, its trace, S4's network, T of the roads that stand, no S5b 1323ms
+ ✓ |layout| test/siting/apart.test.ts (5 tests) 146801ms
+   ✓ no two gates at most 100 m apart (§4.2 S3 (7); C-0603) (3)
+     ✓ a made valley that two routes leave by: two gates well apart, or one gate and a drop 1853ms
+     ✓ over random small sites, flat and tilted, no two gates of a slice stand at most 100 m apart 8731ms
+   ✓ where no two gates stand so near the rule moves nothing (C-0603) (2)
+     ✓ flat CITY 1 to 20: byte-identical with the cell at 0 and at 100 13625ms
+     ✓ river CITY 1 to 20: the same 122586ms
+ ✓ |layout| test/growth/s5cd/ribbon.test.ts (2 tests) 8947ms
+   ✓ S5d's top-up reads the field its stage was laid by, and keeps what the boundary says of itself (2)
+     ✓ a ribbon: its own field; the grown boundary is a ribbon's 5164ms
+     ✓ any other unwalled stage: T; no ribbon 3781ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) > Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza
+AssertionError: expected { inside: +0, clear: true, …(2) } to match object { clear: false }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "clear": false,
++   "clear": true,
+  }
+
+ ❯ test/siting/clear.test.ts:60:80
+     58|     expect(s.lattice.reservedNodes.some((i) => s.lattice.water[i] === …
+     59|     // T's own set lacks one of the nodes: the one between the plaza's…
+     60|     expect(againstPlaza({ ...s, levelSet: levelSet(s.field, s.threshol…
+       |                                                                                ^
+     61|     expectHeld(s, 1);
+     62|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) > the item's small flat frame (30 ha, 6 ha walled), seeds 81 and 118: T's own contour cuts a plaza corner; the boundary keeps it clear
+AssertionError: expected 4 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 4
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the registered family's slices (C-0496; round S5's pins of the s4 check's F1 / F2) > the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none
+AssertionError: expected 5 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 5
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:392:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the registered family's slices (C-0496; round S5's pins of the s4 check's F1 / F2) > the item's small flat frame (30 ha, 6 ha walled), seed 19818: T's selection at t₁ lacks exactly two nodes near the plaza, the slice's none (F2)
+AssertionError: expected 10 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 10
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:404:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 324: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 1635: T's own contour and outline meet the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 1785: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 2126: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 2466: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 2931: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+AssertionError: expected 0 to be greater than 0
+ ❯ test/siting/clear.test.ts:431:32
+    429|       const field = solvedField(s);
+    430|       const before = againstPlaza({ ...s, levelSet: levelSet(field, s.…
+    431|       expect(before.contourIn).toBeGreaterThan(0);
+       |                                ^
+    432|       if (outlineToo) expect(before).toMatchObject({ clear: false });
+    433|       if (outlineToo) expect(before.inside).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 1484: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 2689: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+AssertionError: expected 5 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 5
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:434:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 1603: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+AssertionError: expected 8 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 8
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:434:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 1902: T's own contour meets the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear
+AssertionError: expected 6 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 6
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:434:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 2402: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+AssertionError: expected 7 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 7
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:434:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  15 failed | 31 passed (46)
+   Start at  20:20:50
+   Duration  211.60s (tests 97%, transform 2%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-c04s10/near/chunk-004.json

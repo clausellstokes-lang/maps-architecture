@@ -1,0 +1,279 @@
+flat 1
+river 1
+relief60 1 rings=drawn
+relief3000 1 rings=drawn
+relief3000 1
+flat 2
+river 2
+relief60 2 rings=drawn
+relief3000 2 rings=drawn
+relief3000 2
+flat 3
+river 3
+relief60 3 rings=drawn
+relief3000 3 rings=drawn
+relief3000 3
+flat 4
+river 4
+relief60 4 rings=drawn
+relief3000 4 rings=drawn
+relief3000 4
+flat 5
+river 5
+relief60 5 rings=drawn
+relief3000 5 rings=drawn
+relief3000 5
+flat 6
+river 6
+relief60 6 rings=drawn
+relief3000 6 rings=drawn
+relief3000 6
+flat 7
+river 7
+relief60 7 rings=drawn
+relief3000 7 rings=drawn
+relief3000 7
+flat 8
+river 8
+relief60 8 rings=drawn
+relief3000 8 rings=drawn
+relief3000 8
+flat 9
+river 9
+relief60 9 rings=drawn
+relief3000 9 rings=drawn
+relief3000 9
+flat 10
+river 10
+relief60 10 rings=drawn
+relief3000 10 rings=drawn
+relief3000 10
+flat 11
+river 11
+relief60 11 rings=drawn
+relief3000 11 rings=drawn
+relief3000 11
+flat 12
+river 12
+relief60 12 rings=drawn
+relief3000 12 rings=drawn
+relief3000 12
+flat 13
+river 13
+relief60 13 rings=drawn
+relief3000 13 rings=drawn
+relief3000 13
+flat 14
+river 14
+relief60 14 rings=drawn
+relief3000 14 rings=drawn
+relief3000 14
+flat 15
+river 15
+relief60 15 rings=drawn
+relief3000 15 rings=drawn
+relief3000 15
+relief60 1 test=1
+relief60 2 test=1
+relief60 3 test=1
+relief60 4 test=1
+relief60 5 test=1
+relief60 6 test=1
+relief60 7 test=1
+relief60 8 test=1
+relief60 9 test=1
+relief60 10 test=1
+relief60 11 test=1
+relief60 12 test=1
+relief60 13 test=1
+relief60 14 test=1
+relief60 15 test=1
+relief60 16 test=1
+relief60 17 test=1
+relief60 18 test=1
+relief60 19 test=1
+relief60 20 test=1
+relief60 21 test=1
+relief60 22 test=1
+relief60 23 test=1
+relief60 24 test=1
+relief60 25 test=1
+relief60 26 test=1
+relief60 27 test=1
+relief60 28 test=1
+relief60 29 test=1
+relief60 30 test=1
+relief60 31 test=1
+relief60 32 test=1
+relief60 33 test=1
+relief60 34 test=1
+relief60 35 test=1
+relief60 36 test=1
+relief60 37 test=1
+relief60 38 test=1
+relief60 39 test=1
+relief60 40 test=1
+flat 1 area=240
+flat 1 area=300
+flat 1 area=400
+river 1 area=240
+river 1 area=300
+river 1 area=400
+flat 2 area=240
+flat 2 area=300
+flat 2 area=400
+river 2 area=240
+river 2 area=300
+river 2 area=400
+flat 3 area=240
+flat 3 area=300
+flat 3 area=400
+river 3 area=240
+river 3 area=300
+river 3 area=400
+flat 4 area=240
+flat 4 area=300
+flat 4 area=400
+river 4 area=240
+river 4 area=300
+river 4 area=400
+flat 5 area=240
+flat 5 area=300
+flat 5 area=400
+river 5 area=240
+river 5 area=300
+river 5 area=400
+flat 6 area=240
+flat 6 area=300
+flat 6 area=400
+river 6 area=240
+river 6 area=300
+river 6 area=400
+flat 7 area=240
+flat 7 area=300
+flat 7 area=400
+river 7 area=240
+river 7 area=300
+river 7 area=400
+flat 8 area=240
+flat 8 area=300
+flat 8 area=400
+river 8 area=240
+river 8 area=300
+river 8 area=400
+flat 9 area=240
+flat 9 area=300
+flat 9 area=400
+river 9 area=240
+river 9 area=300
+river 9 area=400
+flat 10 area=240
+flat 10 area=300
+flat 10 area=400
+river 10 area=240
+river 10 area=300
+river 10 area=400
+flat 16
+river 16
+relief60 16 rings=drawn
+flat 17
+river 17
+relief60 17 rings=drawn
+flat 18
+river 18
+relief60 18 rings=drawn
+flat 19
+river 19
+relief60 19 rings=drawn
+flat 20
+river 20
+relief60 20 rings=drawn
+flat 21
+river 21
+relief60 21 rings=drawn
+flat 22
+river 22
+relief60 22 rings=drawn
+flat 23
+river 23
+relief60 23 rings=drawn
+flat 24
+river 24
+relief60 24 rings=drawn
+flat 25
+river 25
+relief60 25 rings=drawn
+flat 26
+river 26
+relief60 26 rings=drawn
+flat 27
+river 27
+relief60 27 rings=drawn
+flat 28
+river 28
+relief60 28 rings=drawn
+flat 29
+river 29
+relief60 29 rings=drawn
+flat 30
+river 30
+relief60 30 rings=drawn
+flat 11 area=240
+flat 11 area=300
+flat 11 area=400
+flat 12 area=240
+flat 12 area=300
+flat 12 area=400
+flat 13 area=240
+flat 13 area=300
+flat 13 area=400
+flat 14 area=240
+flat 14 area=300
+flat 14 area=400
+flat 15 area=240
+flat 15 area=300
+flat 15 area=400
+flat 16 area=240
+flat 16 area=300
+flat 16 area=400
+flat 17 area=240
+flat 17 area=300
+flat 17 area=400
+flat 18 area=240
+flat 18 area=300
+flat 18 area=400
+flat 19 area=240
+flat 19 area=300
+flat 19 area=400
+flat 20 area=240
+flat 20 area=300
+flat 20 area=400
+relief60 42 rings=drawn
+relief60 64 rings=drawn
+relief60 156 rings=drawn
+relief60 1 rings=drawn coarse=1
+relief60 20 rings=drawn coarse=1
+relief60 88 rings=drawn coarse=1
+relief60 196 rings=drawn coarse=1
+relief60 197 rings=drawn coarse=1
+relief60 242 rings=drawn coarse=1
+relief3000 100 rings=drawn coarse=1
+relief3000 14 rings=drawn coarse=1
+relief3000 79 rings=drawn coarse=1
+flat 101
+river 101
+flat 202
+river 202
+flat 303
+river 303
+river 413
+relief60 1
+relief60 2
+relief60 3
+relief60 4
+relief60 5
+relief60 6
+relief60 7
+relief60 8
+relief60 9
+relief60 10

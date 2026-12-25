@@ -1,0 +1,40 @@
+flat 41
+flat 43
+flat 47
+flat 52
+flat 58
+flat 63
+flat 77
+flat 90
+river 41
+river 44
+river 49
+river 53
+river 57
+river 66
+relief60 41 rings=drawn
+relief60 45 rings=drawn
+relief60 52 rings=drawn
+relief60 60 rings=drawn
+relief60 47
+relief60 55
+relief60 61 test=1
+relief60 64 test=1
+relief60 67 test=1
+relief60 70 test=1
+relief60 73 test=1
+relief60 76 test=1
+relief60 79 test=1
+relief60 82 test=1
+relief3000 21 rings=drawn
+relief3000 22
+flat 31 area=240
+flat 34 area=240
+river 21 area=240
+flat 31 area=300
+flat 35 area=300
+river 22 area=300
+flat 31 area=400
+flat 36 area=400
+river 23 area=400
+river 24 area=400

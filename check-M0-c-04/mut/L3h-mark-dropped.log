@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 981106221 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=981106221 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/ribbon.test.ts (25 tests | 1 failed) 23386ms
+   ❯ the last stage of flat towns (5)
+     × CITY 1, its own walls and 30 ha outside: nine tenths of that land within 100 m of a main road 15001ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/ribbon.test.ts > the last stage of flat towns > CITY 1, its own walls and 30 ha outside: nine tenths of that land within 100 m of a main road
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ test/growth/s5ab/ribbon.test.ts:205:53
+    203|       const rings = drawRings(site.townKey, site.rungProfile.stageRows…
+    204|       const state = town(seed, { rings: { ...rings, outside: 0.12 } });
+    205|       expect(state.stages.at(-1)?.boundary?.ribbon).toBe(true);
+       |                                                     ^
+    206|       expect(besideRoads(state)).toBeGreaterThanOrEqual(0.9);
+    207|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (25)
+   Start at  22:27:59
+   Duration  26.59s (tests 88%, transform 10%, import 2%)
+

@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m3/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 878374283 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=878374283 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5cd/zz-city2.test.ts (17 tests | 2 failed | 8 skipped) 73994ms
+   ❯ S5 on the flat fixture (11)
+     × seed 2 {}: streets in their stage, no wall crossed, records = arena 6003ms
+     × seed 4 {}: streets in their stage, no wall crossed, records = arena 4910ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/zz-city2.test.ts > S5 on the flat fixture > seed 2 {}: streets in their stage, no wall crossed, records = arena
+ FAIL  |layout| test/growth/s5cd/zz-city2.test.ts > S5 on the flat fixture > seed 4 {}: streets in their stage, no wall crossed, records = arena
+AssertionError: expected [ 1, 2 ] to deeply equal [ 1, 2, 3 ]
+
+- Expected
++ Received
+
+  [
+    1,
+    2,
+-   3,
+  ]
+
+ ❯ test/growth/s5cd/zz-city2.test.ts:32:44
+     30|       const g = fixtureGrown(seed, fx);
+     31|       const st = g.run.state;
+     32|       expect(g.run.growth.map((r) => r.k)).toEqual([1, 2, 3]);
+       |                                            ^
+     33|       expect(g.run.prune.map((r) => r.k)).toEqual([1, 2, 3]);
+     34|       expect(g.run.capacity.map((r) => r.k)).toEqual([1, 2, 3]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed | 8 skipped (17)
+   Start at  22:56:47
+   Duration  77.87s (tests 95%, transform 4%, import 1%)
+

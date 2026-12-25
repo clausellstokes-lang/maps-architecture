@@ -1,0 +1,80 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/reader/plat
+
+ ✓ |layout| test/districts/perimeter.test.ts (31 tests) 37406ms
+   ✓ the perimeter: the boundary offset outward by 50 m and rounded (§4.5) (6)
+     ✓ equals §3.4’s buffer of the closed ring united with the boundary (the synthetic towns’ last boundaries) 2813ms
+   ✓ the perimeter is the Minkowski sum on sharp reflex corners (C-0245 (1); the first check’s B-1) (6)
+     ✓ ribbon-finger seed 7 and notched-star seed 9: the mitred curve, folds cut, is simple yet no sum — the check refuses it, the perimeter holds the land 1507ms
+     ✓ on generated notched stars and ribbon fingers, point by point: the land and every point within 50 m inside, none beyond it 14070ms
+     ✓ agrees with §3.4’s buffer form on them: the two regions differ by at most a 10 cm strip along the perimeter 12109ms
+   ✓ the overlay’s ring is held to simplicity before the sum check (note 15) (1)
+     ✓ an overlay handing back a ring that retraces an edge is never returned: the buffer rung stands, or with its ring retraced too the perimeter is refused E_INVARIANT 878ms
+   ✓ the buffer rung: where the overlay of the full convolution fails, §3.4’s buffer form stands, checked (Q133; C-0458) (5)
+     ✓ the overlay refused (Q133 A): the buffer’s ring of the boundary united with it stands — the sum by its check, the reference form’s region 923ms
+     ✓ the buffer’s ring is held to the sum check too: a buffer 2 m short is refused, the overlay’s text with the buffer rung’s appended (pinned verbatim) 307ms
+     ✓ a boundary pinched at a vertex it visits twice into counter-clockwise lobes (x-06’s self-touching plant) takes the rung, read as the lobes’ union; an antenna or a clockwise lobe keeps the overlay’s refusal 412ms
+   ✓ the sum check’s halving is bounded: a piece budget per ring edge, a typed refusal when it is spent (Q141 / N-s4-2; C-0471) (3)
+     ✓ the ridge ring lies in the overlay’s shell (its bottom sampled each metre); split every 50 m it passes; as one edge its halving spends the budget and the check does not pass it 662ms
+     ✓ settlementPerimeter refuses the ridge ring E_WORK_LIMIT on the overlay and on the buffer rung, the texts pinned verbatim; the split ring stands on the overlay 1534ms
+     ✓ where both rungs refuse, the overlay’s code leads and the detail carries both: one unproven, the other no sum, either way round (N-s5c-5) 1017ms
+ ✓ |layout| test/districts/stage.test.ts (29 tests) 11661ms
+   ✓ containment 100 % by construction (§4.5; §5.3) (2)
+     ✓ every land point inside the perimeter lies on a district’s face, every point outside on the hinterland’s 2492ms
+   ✓ the edge test and the patch test (§4.5) (4)
+     ✓ every patch the grower held passed the patch test: area within the band’s top, compactness ≥ 0.5, no hole 536ms
+   ✓ F-WORK (C-0085), the edges of the input, determinism, the Stage (5)
+     ✓ a low grower.turns limit ends the grower by the leftover rule with work_cut; containment still 100 % 1003ms
+   ✓ S6’s hand-over, read from its output (N-c1b-3, N-c1c-1, note 4) (4)
+     ✓ the arena key defaults to the ground arena: S6 with `key` omitted equals the keyed run, by runS6 and by the Stage 469ms
+     ✓ each district’s family reaches the quarter tree: one family for every kind gives the tree of no family penalty, not the shipped one 456ms
+     ✓ the run’s tables carry S6’s own table: an `s6` whose edge test starts at secondary stops growth at every grid street 362ms
+   ✓ an outside region cut off from the frame is the hinterland’s (C-0245 (2); note 9) (1)
+     ✓ a primary ring road between the perimeter and the frame: every face it encloses outside the perimeter takes the hinterland’s id 508ms
+   ✓ a bare runS6 signs the perimeter’s buffer rung on its result (Q143 / N-s4c-3; the session’s ruling R11; C-0471) (3)
+     ✓ the bare result’s warnings are the batch’s own, entry for entry, followed by the one sign (N-s5c-3) 3757ms
+     ✓ on the buffer rung the bare result carries W_PERIMETER_BUFFER once; on the overlay it carries none 497ms
+     ✓ the Stage writes it to the stage’s report, once, and leaves its result’s warnings the batch’s (the runner counts those as §3.1’s kernel warnings) 421ms
+ ✓ |layout| test/districts/q217.test.ts (33 tests) 82983ms
+   ✓ the bars on real towns (M0-c-04’s three stages, two enceintes; §16 M0 (e)) (3)
+     ✓ growthRun seed 1: |L − N_d| ≤ 1, the wards’ median below the town’s, no face unowned 37399ms
+     ✓ growthRun seed 2: |L − N_d| ≤ 1, the wards’ median below the town’s, no face unowned 6290ms
+     ✓ growthRun seed 3: |L − N_d| ≤ 1, the wards’ median below the town’s, no face unowned 36257ms
+   ✓ a scrap at the stage: its strip owns it, no seam names it, S8 cuts nothing in it (3)
+     ✓ the strip of its own side, else the one across the wall line; counted with its faces, those across the wall apart; `unowned` 0 and containment 100 % 603ms
+     ✓ S8 on every district: none refused, lanes and blocks laid, and neither in the scrap 1629ms
+ ❯ |layout| test/districts/q133.test.ts (8 tests | 1 failed) 89480ms
+   ✓ Q133 and Q122’s S6 class: the captured perimeter inputs stand on their rungs (C-0458) (7)
+     ✓ the fixture holds the thirteen runs, each with the refusal it met before round S4 3ms
+     ✓ B1 (integrated 195, relief-60 172): the overlay’s correct ring now passes the sum check — the overlay rung 11993ms
+     ✓ A on the site spike (relief-60 183 in both configurations, relief-3000 77): the refused overlay is made in one exact pass — the overlay rung 4099ms
+     ✓ A and B2 on the long run (751: A’s bridge over collapsed segments, the overlay rung; 253: B2’s 9° spike, the buffer rung) 22102ms
+     ✓ x-06’s self-touching plant (3009257304, unlawful input: two counter-clockwise lobes meeting at one vertex): the buffer rung stands, the lobes’ union offset 1425ms
+     ✓ every captured input names the rung it stands on: B2 and the unlawful plant on the buffer rung, the rest on the overlay’s 0ms
+     ✓ the remaining captured inputs of the long run stand on the rung the fixture names 28368ms
+   ❯ Q133: the long run’s eight seeds derive through S6 and commit (the base pipeline, S8 dropped) (1)
+     × seeds 73 195 243 253 310 476 751 999: no bug, S6's districts hold every coarse face inside a simple perimeter; the buffer rung reported where it stood 21485ms
+ ✓ |layout| test/districts/seeds.test.ts (4 tests) 136ms
+ ✓ |layout| test/districts/quarters.test.ts (6 tests) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/q133.test.ts > Q133: the long run’s eight seeds derive through S6 and commit (the base pipeline, S8 dropped) > seeds 73 195 243 253 310 476 751 999: no bug, S6's districts hold every coarse face inside a simple perimeter; the buffer rung reported where it stood
+AssertionError: seed 73: 19: expected 3 to be less than or equal to 1
+ ❯ test/districts/q133.test.ts:118:116
+    116|       if (s6 === undefined) continue;
+    117|       // the count law on the integrated run (Q217): N_d ± 1
+    118|       expect(Math.abs(s6.districts.length - s6.report.nd), `seed ${Str…
+       |                                                                                                                    ^
+    119|       expect(s6.report.unowned, `seed ${String(seed)}`).toBe(0);
+    120|       expect(s6.report.landHa, `seed ${String(seed)}`).toBeGreaterThan…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 110 passed (111)
+   Start at  17:24:59
+   Duration  231.75s (tests 96%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/reader-runs/near/chunk-001.json

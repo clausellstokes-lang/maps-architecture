@@ -1,0 +1,14 @@
+one road a 4 ha 5 length 425 half width 87 ratio 4.91 nodes behind x 360 m: 0 {"asked":5,"chosen":5.03,"inOutline":5.03,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+one road a 4 ha 15 length 750 half width 152 ratio 4.95 nodes behind x 360 m: 0 {"asked":15,"chosen":15.05,"inOutline":15.05,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+one road a 4 ha 30 length 1075 half width 217 ratio 4.97 nodes behind x 360 m: 2 {"asked":30,"chosen":30.04,"inOutline":30.04,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+one road a 1.3 ha 5 length 225 half width 130 ratio 1.73 nodes behind x 360 m: 0 {"asked":5,"chosen":5.03,"inOutline":5.03,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+one road a 1.3 ha 15 length 375 half width 238 ratio 1.57 nodes behind x 360 m: 4 {"asked":15,"chosen":14.99,"inOutline":14.99,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+one road a 1.3 ha 30 length 525 half width 346 ratio 1.52 nodes behind x 360 m: 36 {"asked":30,"chosen":31.23,"inOutline":31.23,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+one road a 1 ha 5 length 175 half width 152 ratio 1.15 nodes behind x 360 m: 0 {"asked":5,"chosen":5.03,"inOutline":5.03,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+one road a 1 ha 15 length 325 half width 260 ratio 1.25 nodes behind x 360 m: 8 {"asked":15,"chosen":15.32,"inOutline":15.32,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+one road a 1 ha 30 length 425 half width 368 ratio 1.15 nodes behind x 360 m: 46 {"asked":30,"chosen":30.37,"inOutline":30.37,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+two roads 200 m apart, ha 3 cells [ 31, 27 ] {"asked":3,"chosen":3.14,"inOutline":3.14,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+two roads 200 m apart, ha 8 cells [ 82, 75 ] {"asked":8,"chosen":8.5,"inOutline":8.5,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+two roads 200 m apart, ha 15 cells [ 140, 137 ] {"asked":15,"chosen":14.99,"inOutline":14.99,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+two roads 200 m apart, ha 30 cells [ 272, 283 ] {"asked":30,"chosen":30.04,"inOutline":30.04,"farChosen":0,"farInOutline":0,"rings":1,"folded":false}
+no road leaves {"asked":10,"chosen":0,"inOutline":0,"farChosen":0,"farInOutline":0,"rings":1,"folded":true}

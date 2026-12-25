@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 912138633 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=912138633 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-fork.test.ts (8 tests | 1 failed | 6 skipped) 4841ms
+   ❯ a town with one main road (2)
+     × and one pick 90 degrees away: the road parts from it at 50 to 100 degrees, straight for the frame, and does not circle the wall 2038ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-fork.test.ts > a town with one main road > and one pick 90 degrees away: the road parts from it at 50 to 100 degrees, straight for the frame, and does not circle the wall
+AssertionError: expected { x: 46704, y: 62220 } to deeply equal { x: -2363, y: 30494 }
+
+- Expected
++ Received
+
+  {
+-   "x": -2363,
+-   "y": 30494,
++   "x": 46704,
++   "y": 62220,
+  }
+
+ ❯ test/growth/s5ab/later-fork.test.ts:200:26
+    198|     expect(road.forked).toBe(true);
+    199|     // It does not go through its pick, which is no vertex of the edge…
+    200|     expect(road.pick.at).toEqual(st.picks[0].at);
+       |                          ^
+    201|     expect(road.points).not.toContainEqual(road.pick.at);
+    202|     const b = st.boundary;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 6 skipped (8)
+   Start at  19:46:04
+   Duration  9.41s (tests 52%, transform 33%, import 14%)
+
+  Transform  |layout| transforming modules took 3.07s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

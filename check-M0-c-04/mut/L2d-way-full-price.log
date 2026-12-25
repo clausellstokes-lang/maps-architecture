@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2094553486 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2094553486 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-fork.test.ts (11 tests | 1 failed) 6200ms
+   ❯ the ground beside a road (1)
+     × two roads of one stage from one road, to the north-east 12 degrees apart, do not run side by side: the second leaves farther on 2708ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-fork.test.ts > the ground beside a road > two roads of one stage from one road, to the north-east 12 degrees apart, do not run side by side: the second leaves farther on
+AssertionError: expected 10000 to be greater than or equal to 12500
+ ❯ test/growth/s5ab/later-fork.test.ts:236:48
+    234|     const [first, second, ...rest] = step(state).roads;
+    235|     expect([first.forked, second.forked, rest]).toEqual([true, true, […
+    236|     expect(second.from.at.x - first.from.at.x).toBeGreaterThanOrEqual(…
+       |                                                ^
+    237|     const near = second.points.filter((p) => ringDist(p, [...first.poi…
+    238|     expect(near).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (11)
+   Start at  21:59:54
+   Duration  10.49s (tests 60%, transform 32%, import 8%)
+
+  Transform  |layout| transforming modules took 3.30s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

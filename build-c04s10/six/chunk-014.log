@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5cd/legality.test.ts (40 tests) 44ms
+ ❯ |layout| test/growth/s5cd/prune.test.ts (6 tests | 1 failed) 31798ms
+   ❯ the prune and trim on the CITY town (frame 900 ha) (5)
+     ✓ seed 1: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 8629ms
+     × seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 8034ms
+     ✓ seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 7726ms
+     ✓ over the three seeds the trim and the prune both ran 0ms
+     ✓ an arterial handed to the trim as a provisional street is never trimmed 7399ms
+   ✓ a junction the prune re-arms keeps its arms in key order (1)
+     ✓ a short dangling secondary pruned from a junction of three arms leaves its two others sorted by compareKeys (`way:10` before `way:7`) 6ms
+ ✓ |layout| test/growth/s5cd/locator.test.ts (8 tests) 47451ms
+   ✓ faceLocator equals pointLocate on the CITY fixture (2)
+     ✓ for every cell and its three neighbour points 43991ms
+     ✓ every vertex of level 1 or coarser lies on an edge of level 1 or coarser 3219ms
+ ✓ |layout| test/growth/s5cd/heading.test.ts (9 tests) 120ms
+ ✓ |layout| test/growth/s5cd/reach.test.ts (1 test) 7546ms
+   ✓ S5d's top-up lays the edge with its stage's reach over water (1)
+     ✓ hands on the reach the stage's boundary carries, and none where it carries none 7544ms
+ ✓ |layout| test/growth/s5cd/ribbon.test.ts (2 tests) 7353ms
+   ✓ S5d's top-up reads the field its stage was laid by, and keeps what the boundary says of itself (2)
+     ✓ a ribbon: its own field; the grown boundary is a ribbon's 4110ms
+     ✓ any other unwalled stage: T; no ribbon 3240ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/prune.test.ts > the prune and trim on the CITY town (frame 900 ha) > seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries
+AssertionError: expected 4.549907567808802 to be less than 2
+ ❯ test/growth/s5cd/prune.test.ts:101:21
+     99|           let d = Infinity;
+    100|           for (let i = 0; i < outline.length; i += 1) d = Math.min(d, …
+    101|           expect(d).toBeLessThan(2);
+       |                     ^
+    102|           for (const q of st.points.slice(0, -1)) expect(insideRing(ou…
+    103|           const line = wayLines(state.kernel, [t.way], GROUND)[0];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 65 passed (66)
+   Start at  21:10:15
+   Duration  102.57s (tests 93%, transform 4%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-c04s10/six/chunk-014.json

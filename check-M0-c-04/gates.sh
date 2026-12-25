@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+export PATH=/root/.local/bin:/opt/node24/bin:$PATH
+D=/home/user/maps-scratch/waves/check-M0-c-04
+cd /home/user/maps-architecture/plat || exit 2
+corepack pnpm install --frozen-lockfile > $D/gates/install.log 2>&1; echo $? > $D/gates/install.rc
+corepack pnpm lint > $D/gates/lint.log 2>&1; echo $? > $D/gates/lint.rc
+corepack pnpm build > $D/gates/build.log 2>&1; echo $? > $D/gates/build.rc
+corepack pnpm scan > $D/gates/scan.log 2>&1; echo $? > $D/gates/scan.rc
+corepack pnpm landed:verify -- flow-7 --item M0-c-04 > $D/gates/verify.log 2>&1; echo $? > $D/gates/verify.rc
+touch $D/gates/done

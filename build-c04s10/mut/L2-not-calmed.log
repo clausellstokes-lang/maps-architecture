@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s10/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1501409719 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1501409719 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-fork.test.ts (8 tests | 1 failed | 7 skipped) 17883ms
+   ❯ a later road that doubles back is laid again, its gate kept (1)
+     × relief-3000 CITY 1, the second wall's first road: less of it near itself, the same last steps before the gate 17861ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-fork.test.ts > a later road that doubles back is laid again, its gate kept > relief-3000 CITY 1, the second wall's first road: less of it near itself, the same last steps before the gate
+AssertionError: expected [ 26317, 26117, 25918, 25718, …(103) ] to not deeply equal [ 26317, 26117, 25918, 25718, …(103) ]
+
+Compared values have no visual difference.
+
+ ❯ test/growth/s5ab/later-fork.test.ts:327:33
+    325|     expect(laid.steps).toEqual(first.steps);
+    326|     expect(laid.steps.slice(2)).toEqual([laid.road.pick.edge[0], laid.…
+    327|     expect(laid.road.nodes).not.toEqual(first.road.nodes);
+       |                                 ^
+    328|     // The four nodes on either side of the edge keep their places in …
+    329|     const at = laid.road.nodes.indexOf(laid.road.pick.edge[0]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  19:45:41
+   Duration  22.25s (tests 81%, transform 13%, import 5%)
+

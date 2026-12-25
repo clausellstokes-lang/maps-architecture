@@ -1,0 +1,586 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/siting/course.test.ts (25 tests | 10 failed) 13353ms
+   ❯ a street on a made slope (C-0603) (10)
+     × 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not 662ms
+     × 60 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not 689ms
+     ✓ on a plane a street winds in bends and does not wriggle: 60 degrees or more no oftener than twice its turn-backs and once every 100 m 1140ms
+     × on ground of 100 and 200 % the legs part too 319ms
+     ✓ what no price parts is counted by gate, and refuses nothing 368ms
+     ✓ a course whose first leg outside turns back at the gate's edge gets one that does not 537ms
+     ✓ a road laid again goes round the stage, though straight through it would be shorter 433ms
+     ✓ the streets are laid in the gates' order, whatever the order of the picks 617ms
+     ✓ beside a river no street takes a crossing it did not have 653ms
+     × on tilted CITY ground, a road re-routed outside among them, the same holds 571ms
+   ✓ a course that needs nothing stands as it is, but for its way through the gate (C-0603, C-0604) (2)
+     ✓ flat towns: every route as solved but within four steps of its gate, nothing searched, nothing near 1143ms
+     ✓ a road runs straight through its gate: where it goes the way of the gate's edge again within four steps, it does so first 811ms
+   ❯ a course keeps off the boundary (C-0604) (3)
+     × flat CITY 2, 6, 13, 32 and 33: beyond the fifth node from its gate no course has a node beside the boundary, though one of each town had as solved 713ms
+     ✓ the road outside is made straight through the gate, beside the boundary or not: the small river towns 400 and 690 build (S3) 744ms
+     × flat CITY 50 and 53: the street inside is not made straight along the wall 1480ms
+   ✓ the search over directions and the choice (src/siting/course.ts; C-0603) (5)
+     ✓ sixty degrees are free, 90 cost half the price and 120 the price, more is never taken: no course is cheaper by an exhaustive search over the same states 758ms
+     ✓ a street that already stands costs 0.7: the bound allows for it, and the course is the least-cost one 1065ms
+     ✓ the directions the course arrives and leaves with count as turns of it 3ms
+     ✓ a course that visits a node twice is no candidate: the next price is tried, and the best simple one kept, else the one given 184ms
+     ✓ at the limit there is no course, the given one stands, and the states settled are counted 36ms
+   ❯ streets that meet, part and meet again are counted (C-0603) (2)
+     ✓ pairs whose shared nodes make two runs or more 1ms
+     × the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among them 1ms
+   ❯ the courses as recorded (round S11) (3)
+     × the cone at 30 %, seed 2 5ms
+     × the cone at 30 %, seed 7 163ms
+     × the cone at 60 %, seed 6 246ms
+ ❯ |layout| test/siting/clear.test.ts (25 tests | 15 failed) 16933ms
+   ❯ the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) (5)
+     × Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza 4364ms
+     × the item's small flat frame (30 ha, 6 ha walled), seeds 81 and 118: T's own contour cuts a plaza corner; the boundary keeps it clear 112ms
+     ✓ every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land 3918ms
+     ✓ keepsClear: the ring strictly inside, no side of the outline within the attraction distance (26 cm) of a side of it 0ms
+     ✓ the outline's smoothing is not kept where it would cut into a ring kept clear (the corner's Chaikin cut over the plaza) 0ms
+   ✓ the clearing's contract at the interface (C-0496 (2); round S5's pins of the s4 check's F1 / F2) (4)
+     ✓ a ring inside one upward lattice triangle selects exactly its three vertices (F1: the (i, e, ne) triangles visited) 159ms
+     ✓ a ring inside one downward lattice triangle selects exactly its three vertices (F1: the (i, ne, nw) triangles visited) 48ms
+     ✓ a ring just inside 27 cm (26 cm + the snap) of a triangle's side selects that triangle; just beyond it does not (F2: the side gap) 116ms
+     ✓ a 2 cm sliver ring across four cells selects every triangle it crosses whole, those with no vertex of either inside the other included (F2) 133ms
+   ✓ a rounded selection holds the triangles near a ring kept clear (C-0602) (1)
+     ✓ rings laid outside the rounded line, where the rounding alone takes the nodes away: held, the land asked still the threshold's 681ms
+   ❯ the clearing on the registered family's slices (C-0496; round S5's pins of the s4 check's F1 / F2) (4)
+     × the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none 3632ms
+     ✓ the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none 2950ms
+     ✓ the small river frame's seed 103: T's own set holds every node near the plaza, and the rounding alone would drop one: the slice holds it 541ms
+     × the item's small flat frame (30 ha, 6 ha walled), seed 19818: T's selection at t₁ lacks exactly two nodes near the plaza, the slice's none (F2) 20ms
+   ❯ the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) (11)
+     × seed 324: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear 20ms
+     × seed 1484: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear 25ms
+     × seed 1603: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear 24ms
+     × seed 1635: T's own contour and outline meet the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear 16ms
+     × seed 1785: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear 18ms
+     × seed 1902: T's own contour meets the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear 32ms
+     × seed 2126: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear 20ms
+     × seed 2402: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear 34ms
+     × seed 2466: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear 17ms
+     × seed 2689: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear 25ms
+     × seed 2931: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear 17ms
+ ❯ |layout| test/siting/decks.test.ts (9 tests | 9 failed) 7499ms
+   ❯ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (8)
+     × the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 597ms
+     × the small river frame at seed 27 (M0-c-03 N-c1c-3) 284ms
+     × the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 2108ms
+     × the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 227ms
+     × the small river frame at seed 765046355 (Q52 D) 359ms
+     × the small river frame at seed 914597522 (Q52 D) 390ms
+     × the small river frame at seed 3484178840 (Q52 D) 154ms
+     × the 900 ha river frame at seed 290: gate 1 stands in the river as (5) solves its route 3175ms
+   ❯ F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6)) (1)
+     × smallSite(3), river at x 200–240 m, deck at y 0, four picks given: one deck re-solve of gate 3, one re-draw, T the field of the standing routes, no second re-draw 203ms
+ ✓ |layout| test/siting/apart.test.ts (5 tests) 130313ms
+   ✓ no two gates at most 100 m apart (§4.2 S3 (7); C-0603) (3)
+     ✓ a made valley that two routes leave by: two gates well apart, or one gate and a drop 1493ms
+     ✓ over random small sites, flat and tilted, no two gates of a slice stand at most 100 m apart 8774ms
+   ✓ where no two gates stand so near the rule moves nothing (C-0603) (2)
+     ✓ flat CITY 1 to 20: byte-identical with the cell at 0 and at 100 11864ms
+     ✓ river CITY 1 to 20: the same 108174ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 1008ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at 137.5 ha, and the slice draws as many as its own land asks 903ms
+ ✓ |layout| test/siting/field.test.ts (8 tests) 483ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 34 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) > Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza
+AssertionError: expected { inside: +0, clear: true, …(2) } to match object { clear: false }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "clear": false,
++   "clear": true,
+  }
+
+ ❯ test/siting/clear.test.ts:60:80
+     58|     expect(s.lattice.reservedNodes.some((i) => s.lattice.water[i] === …
+     59|     // T's own set lacks one of the nodes: the one between the plaza's…
+     60|     expect(againstPlaza({ ...s, levelSet: levelSet(s.field, s.threshol…
+       |                                                                                ^
+     61|     expectHeld(s, 1);
+     62|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/34]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) > the item's small flat frame (30 ha, 6 ha walled), seeds 81 and 118: T's own contour cuts a plaza corner; the boundary keeps it clear
+AssertionError: expected 4 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 4
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:69:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/34]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the registered family's slices (C-0496; round S5's pins of the s4 check's F1 / F2) > the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none
+AssertionError: expected 5 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 5
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:392:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/34]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the registered family's slices (C-0496; round S5's pins of the s4 check's F1 / F2) > the item's small flat frame (30 ha, 6 ha walled), seed 19818: T's selection at t₁ lacks exactly two nodes near the plaza, the slice's none (F2)
+AssertionError: expected 10 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 10
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:404:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/34]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 324: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 1635: T's own contour and outline meet the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 1785: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 2126: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 2466: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 2931: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+AssertionError: expected 0 to be greater than 0
+ ❯ test/siting/clear.test.ts:431:32
+    429|       const field = solvedField(s);
+    430|       const before = againstPlaza({ ...s, levelSet: levelSet(field, s.…
+    431|       expect(before.contourIn).toBeGreaterThan(0);
+       |                                ^
+    432|       if (outlineToo) expect(before).toMatchObject({ clear: false });
+    433|       if (outlineToo) expect(before.inside).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/34]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 1484: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 2689: T's own contour meets the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+AssertionError: expected 5 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 5
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:434:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/34]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 1603: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+AssertionError: expected 8 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 8
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:434:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/34]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 1902: T's own contour meets the plaza and its set lacks two nodes near it; the slice's boundary keeps it clear
+AssertionError: expected 6 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 6
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:434:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/34]⎯
+
+ FAIL  |layout| test/siting/clear.test.ts > the clearing on the small flat frame's fixed seeds (round S6's pins of N-s4c-3; 30 ha, 6 ha walled) > seed 2402: T's own contour and outline meet the plaza and its set lacks one node near it; the slice's boundary keeps it clear
+AssertionError: expected 7 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 7
+
+ ❯ expectHeld test/siting/clear.test.ts:40:70
+     38| /** The clearing's promise on a slice: T's own set lacks `own` nodes o…
+     39| function expectHeld(s: S3Slice, own: number): void {
+     40|   expect(lacks(s, levelSet(solvedField(s), s.threshold.t).selected)).t…
+       |                                                                      ^
+     41|   expect(lacks(s, s.levelSet.selected)).toBe(0);
+     42|   expect(s.levelSet.landCm2).toBe(s.threshold.landCm2);
+ ❯ test/siting/clear.test.ts:434:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/34]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not
+AssertionError: expected 27 to be greater than 30
+ ❯ test/siting/course.test.ts:159:46
+    157|         s.routes.forEach((r, i) => {
+    158|           const was = s.solvedRoutes[i].nodes;
+    159|           expect(bends(l, was).backs.length).toBeGreaterThan(30);
+       |                                              ^
+    160|           expect(bends(l, r.nodes).backs.length).toBeLessThanOrEqual(2…
+    161|         });
+ ❯ test/siting/course.test.ts:157:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/34]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > 60 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not
+AssertionError: expected [ +0, +0, 5161 ] to deeply equal [ +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+    0,
+    0,
+-   0,
++   5161,
+  ]
+
+ ❯ test/siting/course.test.ts:154:33
+    152|         lawful(s);
+    153|         expect(Math.max(...s.solvedRoutes.map((r) => bends(l, r.nodes)…
+    154|         expect(s.report.nearCm).toEqual(s.gates.map(() => 0));
+       |                                 ^
+    155|         // Longer legs, not a street straight up the hill: the town's …
+    156|         if (grade === 0.3) expect(Math.max(...s.routes.map((r) => stee…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/34]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > on ground of 100 and 200 % the legs part too
+AssertionError: expected [ 129056, 85467 ] to deeply equal [ +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
+-   0,
+-   0,
++   129056,
++   85467,
+  ]
+
+ ❯ test/siting/course.test.ts:185:31
+    183|       const s = on(grade, seed);
+    184|       lawful(s);
+    185|       expect(s.report.nearCm).toEqual([0, 0, 0]);
+       |                               ^
+    186|     }
+    187|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/34]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > on tilted CITY ground, a road re-routed outside among them, the same holds
+AssertionError: expected [] to deeply equal [ 'reroute' ]
+
+- Expected
++ Received
+
+- [
+-   "reroute",
+- ]
++ []
+
+ ❯ test/siting/course.test.ts:258:51
+    256|   it('on tilted CITY ground, a road re-routed outside among them, the …
+    257|     const s = s3Slice(tilted(flatFixture(9, { tables: EVEN }), 0.2, 0.…
+    258|     expect(s.report.gateRungs.map((r) => r.rung)).toEqual(['reroute']);
+       |                                                   ^
+    259|     expect(s.routes.filter((r, i) => r.nodes.join() !== s.solvedRoutes…
+    260|     lawful(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/34]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a course keeps off the boundary (C-0604) > flat CITY 2, 6, 13, 32 and 33: beyond the fifth node from its gate no course has a node beside the boundary, though one of each town had as solved
+AssertionError: expected 0 to be greater than 2
+ ❯ test/siting/course.test.ts:328:82
+    326|       const s = s3Slice(flatFixture(seed));
+    327|       const far = (nodes: readonly number[], at: number): number => [.…
+    328|       expect(s.solvedRoutes.reduce((a, r) => a + far(r.nodes, leaves(s…
+       |                                                                                  ^
+    329|       s.gates.forEach((g, i) => expect(far(s.routes[i].nodes, g.routeI…
+    330|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/34]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a course keeps off the boundary (C-0604) > flat CITY 50 and 53: the street inside is not made straight along the wall
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/siting/course.test.ts:347:69
+    345|       const [u, v] = [nodes[g.routeIndex], nodes[g.routeIndex - 1]];
+    346|       // Straight on from the gate the next node would stand beside th…
+    347|       expect(beside(s, s.lattice.adjacency[6 * u + ((d + 3) % 6)])).to…
+       |                                                                     ^
+    348|       expect(beside(s, v)).toBe(false);
+    349|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/34]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > streets that meet, part and meet again are counted (C-0603) > the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among them
+AssertionError: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ test/siting/course.test.ts:488:32
+    486|     const s = on(0.3, 3);
+    487|     expect(s.report.meetAgain).toBe(meetAgain(s.routes));
+    488|     expect(s.report.meetAgain).toBe(3);
+       |                                ^
+    489|     expect(s3Slice(smallSite(1, { tables: EVEN })).report.meetAgain).t…
+    490|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/34]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 30 %, seed 2
+AssertionError: expected '942ffb861477a69a' to be 'b97d73e814379b79' // Object.is equality
+
+Expected: "b97d73e814379b79"
+Received: "942ffb861477a69a"
+
+ ❯ test/siting/course.test.ts:497:41
+    495|   for (const [grade, seed, digest] of [[0.3, 2, 'b97d73e814379b79'], […
+    496|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    497|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    498|     });
+    499|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/34]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 30 %, seed 7
+AssertionError: expected 'd8007f27e7dc9428' to be 'c26681de23437517' // Object.is equality
+
+Expected: "c26681de23437517"
+Received: "d8007f27e7dc9428"
+
+ ❯ test/siting/course.test.ts:497:41
+    495|   for (const [grade, seed, digest] of [[0.3, 2, 'b97d73e814379b79'], […
+    496|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    497|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    498|     });
+    499|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/34]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 60 %, seed 6
+AssertionError: expected '62db440e3c99c7f2' to be 'dad8020af1ef4b3f' // Object.is equality
+
+Expected: "dad8020af1ef4b3f"
+Received: "62db440e3c99c7f2"
+
+ ❯ test/siting/course.test.ts:497:41
+    495|   for (const [grade, seed, digest] of [[0.3, 2, 'b97d73e814379b79'], […
+    496|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    497|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    498|     });
+    499|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/34]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C)
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 914597522 (Q52 D)
+AssertionError: expected [ +0 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   0,
++ ]
+
+ ❯ test/siting/decks.test.ts:72:102
+     70|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     71|       const edges = gatesOnBoundary(solved, slice.threshold.t, slice.l…
+     72|       expect(slice.gates.filter((g, i) => g.edge.join() !== edges[i]?.…
+       |                                                                                                      ^
+     73|       // T is the field of the routes as (5) solved them, the re-solve…
+     74|       expect(slice.solvedRoutes.map((r) => r.nodes)).toEqual(solved.ma…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/34]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 27 (M0-c-03 N-c1c-3)
+AssertionError: expected '5d82f71b4021ecb5' to be '4b6a270a5622fa55' // Object.is equality
+
+Expected: "4b6a270a5622fa55"
+Received: "5d82f71b4021ecb5"
+
+ ❯ test/siting/decks.test.ts:76:31
+     74|       expect(slice.solvedRoutes.map((r) => r.nodes)).toEqual(solved.ma…
+     75|       expect(Buffer.from(slice.field.T.buffer).equals(Buffer.from(fiel…
+     76|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     77|     });
+     78|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/34]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2)
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 765046355 (Q52 D)
+AssertionError: expected [ +0, 1 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   0,
++   1,
++ ]
+
+ ❯ test/siting/decks.test.ts:72:102
+     70|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     71|       const edges = gatesOnBoundary(solved, slice.threshold.t, slice.l…
+     72|       expect(slice.gates.filter((g, i) => g.edge.join() !== edges[i]?.…
+       |                                                                                                      ^
+     73|       // T is the field of the routes as (5) solved them, the re-solve…
+     74|       expect(slice.solvedRoutes.map((r) => r.nodes)).toEqual(solved.ma…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/34]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water)
+AssertionError: expected 'f0025e8a4314ef32' to be '05cfb37dc0756b84' // Object.is equality
+
+Expected: "05cfb37dc0756b84"
+Received: "f0025e8a4314ef32"
+
+ ❯ test/siting/decks.test.ts:76:31
+     74|       expect(slice.solvedRoutes.map((r) => r.nodes)).toEqual(solved.ma…
+     75|       expect(Buffer.from(slice.field.T.buffer).equals(Buffer.from(fiel…
+     76|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     77|     });
+     78|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/34]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 3484178840 (Q52 D)
+AssertionError: expected '035bfe81932ec68f' to be '6a76a6c1420adb98' // Object.is equality
+
+Expected: "6a76a6c1420adb98"
+Received: "035bfe81932ec68f"
+
+ ❯ test/siting/decks.test.ts:76:31
+     74|       expect(slice.solvedRoutes.map((r) => r.nodes)).toEqual(solved.ma…
+     75|       expect(Buffer.from(slice.field.T.buffer).equals(Buffer.from(fiel…
+     76|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     77|     });
+     78|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/34]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the 900 ha river frame at seed 290: gate 1 stands in the river as (5) solves its route
+AssertionError: expected [] to deeply equal [ 1 ]
+
+- Expected
++ Received
+
+- [
+-   1,
+- ]
++ []
+
+ ❯ test/siting/decks.test.ts:70:143
+     68|       // Does the rule act here? (5)'s own routes, solved again, again…
+     69|       const solved = gateRoutes(plazaTree(L), slice.picks, { nodeLimit…
+     70|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+       |                                                                                                                                               ^
+     71|       const edges = gatesOnBoundary(solved, slice.threshold.t, slice.l…
+     72|       expect(slice.gates.filter((g, i) => g.edge.join() !== edges[i]?.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/34]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6)) > smallSite(3), river at x 200–240 m, deck at y 0, four picks given: one deck re-solve of gate 3, one re-draw, T the field of the standing routes, no second re-draw
+AssertionError: expected 4718.137874204186 to be greater than 10000
+ ❯ test/siting/decks.test.ts:111:76
+    109|     const set1 = levelSet(f1, t1, { keepClear: [s.plaza.ring], round: …
+    110|     const g1 = gatesOnBoundary(first, t1, set1);
+    111|     g1.forEach((g, i) => g1.slice(0, i).forEach((h) => expect(apart(g,…
+       |                                                                            ^
+    112|     const g3 = g1[3];
+    113|     expect(g3 !== null && inWater(L, g3.at)).toBe(true);
+ ❯ test/siting/decks.test.ts:111:41
+ ❯ test/siting/decks.test.ts:111:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/34]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  34 failed | 49 passed (83)
+   Start at  21:12:06
+   Duration  178.54s (tests 95%, import 2%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-c04s10/six/chunk-018.json

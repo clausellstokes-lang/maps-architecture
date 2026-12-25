@@ -1,0 +1,219 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/siting/picks.test.ts (15 tests | 6 failed) 4166ms
+   ❯ nested picks (§4.2 S3 (4)) (11)
+     ✓ a smaller N is a prefix of a larger one on the same contour and stream 97ms
+     × holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 1405ms
+     ✓ picks lie on the pick contour (inside ends of its crossed edges), distinct, with their ordinals in order 1ms
+     ✓ spreads the picks: every later pick takes (near) the largest angular gap left, the jitter at most 900 cdeg 3ms
+     × draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are 1ms
+     × a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there 30ms
+     ✓ bearingDraws: one number a degree, the first draw north, whole centidegrees up to 35 999 0ms
+     × a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick 81ms
+     ✓ a requested bearing pulls its pick toward it 1ms
+     ✓ never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-0604) 1462ms
+     ✓ N = 0 picks nothing; a non-integer N is refused 1ms
+   ❯ §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) (2)
+     ✓ a pick reached only across a deck that enters the selection from outside is unserved, never routed across it 372ms
+     × a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only 344ms
+   ❯ picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) (2)
+     ✓ seed 21, river at x 100–140 m, deck at y 200 m: no pick or gate on water, every route served, N gates 207ms
+     × seed 3, river at x 200–240 m, deck at y 0 m: no pick or gate on water, every route served, N gates 143ms
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 2 failed) 4957ms
+   ✓ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     ✓ a pick at 30, 45 and 60 degrees ends within 3 degrees of its own bearing, by the least-cost way to that rim node 203ms
+     ✓ two picks 20 degrees apart end 20 degrees apart 10ms
+     ✓ a ridge across the radius: a metre at most 2.5 times as dear is climbed, a dearer one keeps the cheapest way out 215ms
+     ✓ under 500 m of open ground a direction means nothing: a pick 400 m from the frame's side leaves by that side 35ms
+     ✓ the radius is seen from the nucleus the caller names, in the deck rule too 33ms
+     ✓ a slice whose nucleus stands off the frame's centre sends its roads along that nucleus's radii 140ms
+     ✓ a requested bearing is served as before: no radius 1ms
+     ✓ every search is charged; the one along the radius, cut at the limit, leaves the first course and refuses nothing 96ms
+     ✓ flat CITY 1 to 10: at most 12 of 70 outer courses within 5 degrees of one of the four axes (an even spread has 7.8) 4203ms
+   ❯ a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) (2)
+     × its one target is the rim node it had, by the least-cost way outside the stage 8ms
+     × where no way leads there it goes to the nearest of all rim nodes 5ms
+ ✓ |layout| test/siting/one-selection.test.ts (2 tests) 271ms
+ ❯ |layout| test/siting/moved-gates.test.ts (7 tests | 1 failed) 6019ms
+   ❯ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     ✓ each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was 1193ms
+     ✓ the gates' own points give a slice equal to the one given 1791ms
+     ✓ gates that moved off a shore too: their own points give the same slice 368ms
+     ✓ on a node of the route the point stands on two edges: the lower index is taken 1ms
+     ✓ beside the route the nearest edge is taken within 60 cm; farther off it refuses, by type and with no throw 2ms
+     × a list of another length than the gates is refused 10ms
+     ✓ small sites, each gate slid by up to 40 m either way: as many gates, each on its route at the point given 2647ms
+ ✓ |layout| test/siting/rings.test.ts (8 tests) 5494ms
+   ✓ the walls of a town by the option (3)
+     ✓ without it the walls are drawn; two walls and a growth of 1.6 give the split of the CITY row 588ms
+   ✓ the walls drawn by the town's key (5)
+     ✓ is the town's own whatever its size and its frame, and the run's as the bare fixture's 4326ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 4319ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1692ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 1042ms
+     ✓ seed 7: the slice's plaza is at the nucleus and its vertices are the attach points 845ms
+     ✓ seed 20251005: the slice's plaza is at the nucleus and its vertices are the attach points 634ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/moved-gates.test.ts > withGatesAt: a slice takes its gates' new places (C-0602) > a list of another length than the gates is refused
+AssertionError: expected { Object (ok, code, ...) } to deeply equal { Object (ok, code, ...) }
+
+- Expected
++ Received
+
+  {
+    "code": "E_INVARIANT",
+-   "detail": "withGatesAt: 5 points for 7 gates",
++   "detail": "withGatesAt: 5 points for 6 gates",
+    "ok": false,
+  }
+
+ ❯ test/siting/moved-gates.test.ts:111:36
+    109|     const points = s.gates.map((g) => g.at);
+    110|     for (const list of [points.slice(1), [...points, points[0]], []]) {
+    111|       expect(withGatesAt(s, list)).toEqual({ ok: false, code: 'E_INVAR…
+       |                                    ^
+    112|     }
+    113|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+@@ -7,13 +7,13 @@
+      "forced": false,
+      "node": 18887,
+      "ordinal": 0,
+      "ranked": [
+        18887,
+-       18888,
+        19717,
+        17897,
++       26728,
+      ],
+    },
+    {
+      "at": {
+        "x": 53380,
+
+ ❯ test/siting/picks.test.ts:64:33
+     62|     const s = sliceOf(1);
+     63|     const three = gatePicks(s.pickSet, 3, s.site.stream(CONCERNS['gate…
+     64|     expect(s.picks.slice(0, 3)).toEqual(three);
+       |                                 ^
+     65|   });
+     66|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are
+AssertionError: expected 11 to be less than 11
+ ❯ test/siting/picks.test.ts:99:40
+     97|   it('draws 360 uniforms a pick, one per whole degree of bearing, howe…
+     98|     const few: LevelSet = { ...CONTOUR, contourEdges: CONTOUR.contourE…
+     99|     expect(pickCandidates(few).length).toBeLessThan(pickCandidates(CON…
+       |                                        ^
+    100|     for (const contour of [CONTOUR, few]) {
+    101|       const s1 = streamFromKey([5, 6, 7, 8]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there
+AssertionError: expected 41 to be greater than 60
+ ❯ test/siting/picks.test.ts:125:26
+    123|       degrees.add(degreeOf(p.node));
+    124|     }
+    125|     expect(degrees.size).toBeGreaterThan(60);
+       |                          ^
+    126|   });
+    127|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick
+AssertionError: expected 12 to be greater than 20
+ ❯ test/siting/picks.test.ts:153:19
+    151|       expect(again.map((p) => p.node)).toEqual(picks.map((p) => p.node…
+    152|     }
+    153|     expect(tried).toBeGreaterThan(20);
+       |                   ^
+    154|   });
+    155|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) > a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only
+AssertionError: expected { x: 15060, y: -29512 } to deeply equal { x: 24203, y: 6546 }
+
+- Expected
++ Received
+
+  {
+-   "x": 24203,
+-   "y": 6546,
++   "x": 15060,
++   "y": -29512,
+  }
+
+ ❯ test/siting/picks.test.ts:220:19
+    218|     expect(s.solvedRoutes).toEqual(solved);
+    219|     const g = s.gates.find((q) => q.ordinal === 1);
+    220|     expect(g?.at).toEqual(P(24_203, 6_546));
+       |                   ^
+    221|     if (g === undefined) return;
+    222|     expect(meetsWater(L, L.points[g.edge[0]], L.points[g.edge[1]])).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) > seed 3, river at x 200–240 m, deck at y 0 m: no pick or gate on water, every route served, N gates
+AssertionError: expected 0 to be greater than 0
+ ❯ test/siting/picks.test.ts:251:27
+    249|       let wetSelected = 0;
+    250|       for (let i = 0; i < L.points.length; i += 1) if (L.water[i] === …
+    251|       expect(wetSelected).toBeGreaterThan(0);
+       |                           ^
+    252|       expect(contour.contourEdges.some(([u]) => L.water[u] === 1)).toB…
+    253|       // The candidates are exactly the land inside ends of the contou…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) > its one target is the rim node it had, by the least-cost way outside the stage
+AssertionError: expected 0 to be greater than 0
+ ❯ test/siting/radius.test.ts:205:23
+    203|   it('its one target is the rim node it had, by the least-cost way out…
+    204|     const re = s.report.gateRungs.filter((r) => r.rung === 'reroute');
+    205|     expect(re.length).toBeGreaterThan(0);
+       |                       ^
+    206|     for (const r of re) expect(r.to).toBe(r.from);
+    207|     // The nearest of all rim nodes, outside the stage, is another one…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) > where no way leads there it goes to the nearest of all rim nodes
+TypeError: Cannot read properties of undefined (reading 'ordinal')
+ ❯ test/siting/radius.test.ts:198:59
+    196|   const rerouted = (s: S3Slice): { route: GateRoute; gate: number } =>…
+    197|     const [rung] = s.report.gateRungs.filter((r) => r.rung === 'rerout…
+    198|     const i = s.gates.findIndex((g) => g.ordinal === rung.ordinal);
+       |                                                           ^
+    199|     return { route: s.solvedRoutes[i], gate: s.gates[i].routeIndex };
+    200|   };
+ ❯ rerouted test/siting/radius.test.ts:198:23
+ ❯ test/siting/radius.test.ts:219:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  9 failed | 42 passed (51)
+   Start at  20:24:22
+   Duration  35.80s (tests 72%, import 14%, transform 13%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-c04s10/near/chunk-007.json

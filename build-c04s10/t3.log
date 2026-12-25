@@ -1,0 +1,6808 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1459270046 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1459270046 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-fork.test.ts (7 tests | 4 failed) 119005ms
+   ❯ the search from priced starts (`forkCourse`) (2)
+     × finds the least of price and way over twelve directions, with ground beside a road three times as dear 32ms
+   ❯ a town with one main road (2)
+     × that offers one vertex out in the open, nearest to two lattice nodes: the first of two roads leaves there, the second does not 1863ms
+     × and one pick 90 degrees away: the road parts from it at 50 to 100 degrees, straight for the frame, and does not circle the wall 1466ms
+   ❯ the last roads of flat towns (2)
+     × CITY 1 to 4: each parts from a standing road, one wall or two, 500 m or more from the frame, and none runs within 80 m outside the wall 23841ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-fork.test.ts > the search from priced starts (`forkCourse`) > finds the least of price and way over twelve directions, with ground beside a road three times as dear
+Error: later-fork.test: no course
+ ❯ test/growth/s5ab/later-fork.test.ts:55:34
+     53|       const to = at((0.5 + 0.13 * c) % 1);
+     54|       const { course, labelled } = forkCourse(lattice, starts, to, ste…
+     55|       if (course === null) throw new Error('later-fork.test: no course…
+       |                                  ^
+     56|       const from = starts.find((s) => s.node === course.nodes[0]);
+     57|       expect(from).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-fork.test.ts > a town with one main road > that offers one vertex out in the open, nearest to two lattice nodes: the first of two roads leaves there, the second does not
+AssertionError: expected [ +0, +0, +0 ] to deeply equal [ 2, +0, 2 ]
+
+- Expected
++ Received
+
+  [
+-   2,
+    0,
+-   2,
++   0,
++   0,
+  ]
+
+ ❯ test/growth/s5ab/later-fork.test.ts:173:64
+    171|     expect(L.points.filter((p) => dist(p, only) <= L.spacingCm).length…
+    172|     const st = step(state);
+    173|     expect([st.count.n, st.crossings.length, st.picks.length]).toEqual…
+       |                                                                ^
+    174|     expect(st.roads[0]).toMatchObject({ forked: true, from: { way: 'wa…
+    175|     expect(st.roads.filter((r) => keyOf(r.from.at) === keyOf(only)).le…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-fork.test.ts > a town with one main road > and one pick 90 degrees away: the road parts from it at 50 to 100 degrees, straight for the frame, and does not circle the wall
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/growth/s5ab/later-fork.test.ts:188:29
+    186|     });
+    187|     const st = step(state);
+    188|     expect(st.picks.length).toBe(1);
+       |                             ^
+    189|     expect(Math.min(st.picks[0].bearingCdeg, 36_000 - st.picks[0].bear…
+    190|     const [road] = st.roads;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-fork.test.ts > the last roads of flat towns > CITY 1 to 4: each parts from a standing road, one wall or two, 500 m or more from the frame, and none runs within 80 m outside the wall
+AssertionError: expected [ [], [ { way: { …(10) }, …(8) } ] ] to deeply equal [ [], [] ]
+
+- Expected
++ Received
+
+  [
+    [],
+-   [],
++   [
++     {
++       "end": "junction:31",
++       "forked": false,
++       "from": {
++         "at": {
++           "x": 79115,
++           "y": 98236,
++         },
++         "junction": "junction:30",
++         "way": "way:1",
++       },
++       "level": 0,
++       "nodes": [
++         32332,
++         32132,
++         32131,
++         31931,
++         31730,
++         31529,
++         31328,
++         31327,
++         31127,
++         30926,
++         30925,
++         30724,
++         30523,
++         30322,
++         30122,
++         29922,
++         29722,
++         29522,
++         29322,
++         29121,
++         29120,
++         28919,
++         28719,
++         28718,
++         28518,
++         28517,
++         28317,
++         28117,
++         27917,
++         27716,
++         27715,
++         27514,
++         27513,
++         27713,
++         27914,
++         28113,
++         28312,
++         28511,
++         28711,
++         28910,
++         29110,
++         29310,
++         29509,
++         29709,
++         29908,
++         30108,
++         30307,
++         30507,
++         30707,
++         30908,
++         31109,
++         31309,
++         31509,
++         31710,
++         31911,
++         32111,
++         32311,
++         32512,
++         32712,
++         32913,
++         33114,
++         33315,
++         33516,
++         33717,
++         33917,
++         34118,
++         34318,
++         34518,
++         34719,
++         34919,
++         35120,
++         35321,
++         35521,
++         35721,
++         35921,
++         36121,
++         36321,
++         36522,
++         36723,
++         36923,
++         37124,
++         37324,
++         37523,
++         37723,
++         37922,
++         38121,
++         38320,
++         38519,
++         38718,
++         38917,
++         39116,
++         39316,
++         39516,
++         39717,
++         39918,
++         40119,
++         40320,
++         40520,
++         40720,
++         40921,
++         41121,
++         41322,
++         41523,
++         41723,
++         41923,
++         42123,
++         42323,
++         42523,
++         42724,
++         42924,
++         43124,
++         43325,
++         43326,
++         43526,
++         43726,
++         43727,
++         43928,
++         43929,
++         44129,
++         44329,
++         44330,
++         44331,
++         44531,
++         44732,
++         44733,
++         44933,
++         44934,
++         45135,
++         45136,
++         45337,
++         45338,
++         45539,
++         45540,
++         45740,
++         45741,
++         45742,
++         45743,
++       ],
++       "pick": {
++         "alternatives": [
++           {
++             "at": {
++               "x": 26292,
++               "y": 49704,
++             },
++             "bearingCdeg": 2788,
++             "edge": [
++               27512,
++               27713,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 27402,
++               "y": 47764,
++             },
++             "bearingCdeg": 2984,
++             "edge": [
++               27313,
++               27513,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 70091,
++               "y": -52379,
++             },
++             "bearingCdeg": 12677,
++             "edge": [
++               18331,
++               18332,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 70091,
++               "y": -52379,
++             },
++             "bearingCdeg": 12677,
++             "edge": [
++               18531,
++               18332,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -129406,
++               "y": 68190,
++             },
++             "bearingCdeg": 29779,
++             "edge": [
++               29250,
++               29449,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -17334,
++               "y": 74027,
++             },
++             "bearingCdeg": 34682,
++             "edge": [
++               29694,
++               29893,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -27749,
++               "y": 73206,
++             },
++             "bearingCdeg": 33924,
++             "edge": [
++               29690,
++               29889,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -84871,
++               "y": 43359,
++             },
++             "bearingCdeg": 29706,
++             "edge": [
++               27070,
++               27069,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 70033,
++               "y": -47964,
++             },
++             "bearingCdeg": 12441,
++             "edge": [
++               18730,
++               18731,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 70033,
++               "y": -47964,
++             },
++             "bearingCdeg": 12441,
++             "edge": [
++               18930,
++               18731,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 41851,
++               "y": -163151,
++             },
++             "bearingCdeg": 16561,
++             "edge": [
++               8115,
++               7916,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 23511,
++               "y": -93451,
++             },
++             "bearingCdeg": 16588,
++             "edge": [
++               14712,
++               14512,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 27006,
++               "y": -103230,
++             },
++             "bearingCdeg": 16534,
++             "edge": [
++               13713,
++               13514,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 72548,
++               "y": -43606,
++             },
++             "bearingCdeg": 12101,
++             "edge": [
++               19131,
++               19132,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 42982,
++               "y": -161468,
++             },
++             "bearingCdeg": 16509,
++             "edge": [
++               8316,
++               8116,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -128218,
++               "y": 70536,
++             },
++             "bearingCdeg": 29882,
++             "edge": [
++               29450,
++               29649,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -22618,
++               "y": 73247,
++             },
++             "bearingCdeg": 34284,
++             "edge": [
++               29692,
++               29891,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 46904,
++               "y": -158820,
++             },
++             "bearingCdeg": 16355,
++             "edge": [
++               8518,
++               8318,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -83544,
++               "y": 45420,
++             },
++             "bearingCdeg": 29853,
++             "edge": [
++               27070,
++               27269,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -83544,
++               "y": 45420,
++             },
++             "bearingCdeg": 29853,
++             "edge": [
++               27270,
++               27269,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 23460,
++               "y": 49554,
++             },
++             "bearingCdeg": 2533,
++             "edge": [
++               27511,
++               27712,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -112930,
++               "y": 57370,
++             },
++             "bearingCdeg": 29693,
++             "edge": [
++               28257,
++               28456,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -132847,
++               "y": 67365,
++             },
++             "bearingCdeg": 29689,
++             "edge": [
++               29249,
++               29248,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 27543,
++               "y": -91005,
++             },
++             "bearingCdeg": 16316,
++             "edge": [
++               14914,
++               14714,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -25412,
++               "y": 73839,
++             },
++             "bearingCdeg": 34101,
++             "edge": [
++               29691,
++               29890,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 30225,
++               "y": 48014,
++             },
++             "bearingCdeg": 3219,
++             "edge": [
++               27314,
++               27514,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -125497,
++               "y": 70360,
++             },
++             "bearingCdeg": 29928,
++             "edge": [
++               29451,
++               29650,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 34352,
++               "y": -167511,
++             },
++             "bearingCdeg": 16841,
++             "edge": [
++               7713,
++               7513,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -15100,
++               "y": 73962,
++             },
++             "bearingCdeg": 34846,
++             "edge": [
++               29695,
++               29894,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 18930,
++               "y": -93412,
++             },
++             "bearingCdeg": 16854,
++             "edge": [
++               14710,
++               14510,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 30732,
++               "y": -154663,
++             },
++             "bearingCdeg": 16876,
++             "edge": [
++               8912,
++               8712,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 68870,
++               "y": -53800,
++             },
++             "bearingCdeg": 12800,
++             "edge": [
++               18331,
++               18131,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -20221,
++               "y": 73272,
++             },
++             "bearingCdeg": 34457,
++             "edge": [
++               29693,
++               29892,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 39396,
++               "y": -163522,
++             },
++             "bearingCdeg": 16645,
++             "edge": [
++               8114,
++               7915,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 38097,
++               "y": -165668,
++             },
++             "bearingCdeg": 16705,
++             "edge": [
++               7914,
++               7715,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -82457,
++               "y": 47783,
++             },
++             "bearingCdeg": 30009,
++             "edge": [
++               27270,
++               27469,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 21047,
++               "y": -92715,
++             },
++             "bearingCdeg": 16721,
++             "edge": [
++               14711,
++               14511,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 71647,
++               "y": -45327,
++             },
++             "bearingCdeg": 12232,
++             "edge": [
++               18930,
++               18931,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 71647,
++               "y": -45327,
++             },
++             "bearingCdeg": 12232,
++             "edge": [
++               19131,
++               18931,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 67481,
++               "y": -56706,
++             },
++             "bearingCdeg": 13004,
++             "edge": [
++               17929,
++               17930,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 67481,
++               "y": -56706,
++             },
++             "bearingCdeg": 13004,
++             "edge": [
++               18130,
++               17930,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 35836,
++               "y": -165255,
++             },
++             "bearingCdeg": 16776,
++             "edge": [
++               7913,
++               7714,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -30324,
++               "y": 73834,
++             },
++             "bearingCdeg": 33767,
++             "edge": [
++               29689,
++               29888,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -79737,
++               "y": 47575,
++             },
++             "bearingCdeg": 30082,
++             "edge": [
++               27471,
++               27470,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 24839,
++               "y": -91318,
++             },
++             "bearingCdeg": 16478,
++             "edge": [
++               14913,
++               14713,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -139350,
++               "y": 63888,
++             },
++             "bearingCdeg": 29463,
++             "edge": [
++               28845,
++               29045,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 45228,
++               "y": -161220,
++             },
++             "bearingCdeg": 16433,
++             "edge": [
++               8317,
++               8117,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 33082,
++               "y": -170203,
++             },
++             "bearingCdeg": 16900,
++             "edge": [
++               7512,
++               7312,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 73833,
++               "y": -40705,
++             },
++             "bearingCdeg": 11887,
++             "edge": [
++               19331,
++               19332,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 73833,
++               "y": -40705,
++             },
++             "bearingCdeg": 11887,
++             "edge": [
++               19532,
++               19332,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 36802,
++               "y": -120004,
++             },
++             "bearingCdeg": 16295,
++             "edge": [
++               12116,
++               11916,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 48260,
++               "y": -156963,
++             },
++             "bearingCdeg": 16291,
++             "edge": [
++               8719,
++               8519,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 28039,
++               "y": -150620,
++             },
++             "bearingCdeg": 16945,
++             "edge": [
++               9312,
++               9111,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -75120,
++               "y": 52160,
++             },
++             "bearingCdeg": 30477,
++             "edge": [
++               27673,
++               27873,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -75120,
++               "y": 52160,
++             },
++             "bearingCdeg": 30477,
++             "edge": [
++               27874,
++               27873,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 50705,
++               "y": -156832,
++             },
++             "bearingCdeg": 16208,
++             "edge": [
++               8720,
++               8520,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 33640,
++               "y": 45216,
++             },
++             "bearingCdeg": 3665,
++             "edge": [
++               27116,
++               27316,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 22442,
++               "y": 51505,
++             },
++             "bearingCdeg": 2354,
++             "edge": [
++               27711,
++               27912,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 43126,
++               "y": 57407,
++             },
++             "bearingCdeg": 3692,
++             "edge": [
++               28319,
++               28519,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 39381,
++               "y": 55275,
++             },
++             "bearingCdeg": 3547,
++             "edge": [
++               28118,
++               28318,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -32705,
++               "y": 73406,
++             },
++             "bearingCdeg": 33599,
++             "edge": [
++               29688,
++               29887,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 31078,
++               "y": 45804,
++             },
++             "bearingCdeg": 3416,
++             "edge": [
++               27115,
++               27315,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -76623,
++               "y": 49952,
++             },
++             "bearingCdeg": 30310,
++             "edge": [
++               27472,
++               27672,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -76623,
++               "y": 49952,
++             },
++             "bearingCdeg": 30310,
++             "edge": [
++               27673,
++               27672,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 21669,
++               "y": 54256,
++             },
++             "bearingCdeg": 2177,
++             "edge": [
++               27911,
++               28111,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -135471,
++               "y": 65906,
++             },
++             "bearingCdeg": 29594,
++             "edge": [
++               29047,
++               29247,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 29612,
++               "y": -91095,
++             },
++             "bearingCdeg": 16199,
++             "edge": [
++               14915,
++               14715,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -106736,
++               "y": 51117,
++             },
++             "bearingCdeg": 29559,
++             "edge": [
++               27660,
++               27860,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -138063,
++               "y": 66124,
++             },
++             "bearingCdeg": 29559,
++             "edge": [
++               29046,
++               29246,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -86706,
++               "y": 40998,
++             },
++             "bearingCdeg": 29531,
++             "edge": [
++               26669,
++               26868,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -86706,
++               "y": 40998,
++             },
++             "bearingCdeg": 29531,
++             "edge": [
++               26869,
++               26868,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -138674,
++               "y": 65142,
++             },
++             "bearingCdeg": 29516,
++             "edge": [
++               29046,
++               29045,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 29364,
++               "y": -169777,
++             },
++             "bearingCdeg": 17019,
++             "edge": [
++               7511,
++               7310,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 28019,
++               "y": -163277,
++             },
++             "bearingCdeg": 17026,
++             "edge": [
++               8110,
++               7910,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 24392,
++               "y": -143889,
++             },
++             "bearingCdeg": 17038,
++             "edge": [
++               9910,
++               9710,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -73733,
++               "y": 53833,
++             },
++             "bearingCdeg": 30613,
++             "edge": [
++               27874,
++               28073,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -140491,
++               "y": 61611,
++             },
++             "bearingCdeg": 29368,
++             "edge": [
++               28645,
++               28844,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -12412,
++               "y": 73363,
++             },
++             "bearingCdeg": 35040,
++             "edge": [
++               29695,
++               29895,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 27435,
++               "y": -173022,
++             },
++             "bearingCdeg": 17099,
++             "edge": [
++               7309,
++               7110,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -90163,
++               "y": 39330,
++             },
++             "bearingCdeg": 29357,
++             "edge": [
++               26468,
++               26667,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -90163,
++               "y": 39330,
++             },
++             "bearingCdeg": 29357,
++             "edge": [
++               26668,
++               26667,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -141107,
++               "y": 60695,
++             },
++             "bearingCdeg": 29327,
++             "edge": [
++               28645,
++               28644,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -11522,
++               "y": 71409,
++             },
++             "bearingCdeg": 35083,
++             "edge": [
++               29496,
++               29696,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -11522,
++               "y": 71409,
++             },
++             "bearingCdeg": 35083,
++             "edge": [
++               29497,
++               29696,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -33075,
++               "y": -100871,
++             },
++             "bearingCdeg": 19815,
++             "edge": [
++               13889,
++               13689,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 21689,
++               "y": -142085,
++             },
++             "bearingCdeg": 17132,
++             "edge": [
++               10109,
++               9909,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 25475,
++               "y": -174127,
++             },
++             "bearingCdeg": 17168,
++             "edge": [
++               7109,
++               6910,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 80102,
++               "y": -2119,
++             },
++             "bearingCdeg": 9152,
++             "edge": [
++               22937,
++               22938,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -30780,
++               "y": -100848,
++             },
++             "bearingCdeg": 19697,
++             "edge": [
++               13890,
++               13690,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -139909,
++               "y": 62670,
++             },
++             "bearingCdeg": 29413,
++             "edge": [
++               28845,
++               28844,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 49121,
++               "y": -142022,
++             },
++             "bearingCdeg": 16092,
++             "edge": [
++               10120,
++               9920,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 75227,
++               "y": -39160,
++             },
++             "bearingCdeg": 11750,
++             "edge": [
++               19532,
++               19533,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 75227,
++               "y": -39160,
++             },
++             "bearingCdeg": 11750,
++             "edge": [
++               19733,
++               19533,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 18820,
++               "y": 54370,
++             },
++             "bearingCdeg": 1909,
++             "edge": [
++               27910,
++               28110,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 46801,
++               "y": -133213,
++             },
++             "bearingCdeg": 16064,
++             "edge": [
++               10919,
++               10720,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -80509,
++               "y": -83235,
++             },
++             "bearingCdeg": 22405,
++             "edge": [
++               15470,
++               15270,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -64187,
++               "y": 128780,
++             },
++             "bearingCdeg": 33351,
++             "edge": [
++               34877,
++               35077,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -35190,
++               "y": 73832,
++             },
++             "bearingCdeg": 33452,
++             "edge": [
++               29687,
++               29886,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 32687,
++               "y": -90969,
++             },
++             "bearingCdeg": 16024,
++             "edge": [
++               14916,
++               14716,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -62093,
++               "y": 128864,
++             },
++             "bearingCdeg": 33427,
++             "edge": [
++               34878,
++               35078,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 48071,
++               "y": 61891,
++             },
++             "bearingCdeg": 3784,
++             "edge": [
++               28720,
++               28920,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -115018,
++               "y": -2527,
++             },
++             "bearingCdeg": 26874,
++             "edge": [
++               22860,
++               22859,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -148547,
++               "y": 56625,
++             },
++             "bearingCdeg": 29087,
++             "edge": [
++               28243,
++               28242,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -37462,
++               "y": 73820,
++             },
++             "bearingCdeg": 33309,
++             "edge": [
++               29686,
++               29885,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 30413,
++               "y": -169972,
++             },
++             "bearingCdeg": 16986,
++             "edge": [
++               7511,
++               7311,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 66385,
++               "y": -63136,
++             },
++             "bearingCdeg": 13356,
++             "edge": [
++               17529,
++               17330,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 34617,
++               "y": 43361,
++             },
++             "bearingCdeg": 3860,
++             "edge": [
++               26916,
++               27117,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 54664,
++               "y": 68277,
++             },
++             "bearingCdeg": 3868,
++             "edge": [
++               29323,
++               29523,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 69371,
++               "y": 85720,
++             },
++             "bearingCdeg": 3898,
++             "edge": [
++               30928,
++               31129,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 46637,
++               "y": -107274,
++             },
++             "bearingCdeg": 15650,
++             "edge": [
++               13321,
++               13121,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -135935,
++               "y": -56375,
++             },
++             "bearingCdeg": 24748,
++             "edge": [
++               17849,
++               17848,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 13253,
++               "y": -133407,
++             },
++             "bearingCdeg": 17433,
++             "edge": [
++               10906,
++               10706,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -36846,
++               "y": -98342,
++             },
++             "bearingCdeg": 20054,
++             "edge": [
++               14087,
++               13887,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 19635,
++               "y": 63838,
++             },
++             "bearingCdeg": 1710,
++             "edge": [
++               28908,
++               29109,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 12088,
++               "y": -133519,
++             },
++             "bearingCdeg": 17483,
++             "edge": [
++               10905,
++               10706,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -59341,
++               "y": 128903,
++             },
++             "bearingCdeg": 33528,
++             "edge": [
++               34879,
++               35079,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -76008,
++               "y": -83118,
++             },
++             "bearingCdeg": 22244,
++             "edge": [
++               15472,
++               15272,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -71536,
++               "y": 60868,
++             },
++             "bearingCdeg": 31039,
++             "edge": [
++               28673,
++               28672,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -137482,
++               "y": -58421,
++             },
++             "bearingCdeg": 24698,
++             "edge": [
++               17649,
++               17648,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 65136,
++               "y": 28238,
++             },
++             "bearingCdeg": 6656,
++             "edge": [
++               25729,
++               25730,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 76250,
++               "y": -110,
++             },
++             "bearingCdeg": 9008,
++             "edge": [
++               23135,
++               23136,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -70244,
++               "y": 56168,
++             },
++             "bearingCdeg": 30865,
++             "edge": [
++               28075,
++               28274,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -70244,
++               "y": 56168,
++             },
++             "bearingCdeg": 30865,
++             "edge": [
++               28275,
++               28274,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 19346,
++               "y": 68122,
++             },
++             "bearingCdeg": 1585,
++             "edge": [
++               29309,
++               29509,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -65660,
++               "y": 113481,
++             },
++             "bearingCdeg": 32995,
++             "edge": [
++               33477,
++               33677,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -42653,
++               "y": 73437,
++             },
++             "bearingCdeg": 32985,
++             "edge": [
++               29684,
++               29883,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 71885,
++               "y": 76817,
++             },
++             "bearingCdeg": 4310,
++             "edge": [
++               30128,
++               30328,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 65880,
++               "y": 34634,
++             },
++             "bearingCdeg": 6227,
++             "edge": [
++               26330,
++               26331,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 85095,
++               "y": -6528,
++             },
++             "bearingCdeg": 9439,
++             "edge": [
++               22539,
++               22540,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 9634,
++               "y": -130896,
++             },
++             "bearingCdeg": 17579,
++             "edge": [
++               11105,
++               10904,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 94796,
++               "y": -41353,
++             },
++             "bearingCdeg": 11357,
++             "edge": [
++               19340,
++               19341,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -29158,
++               "y": -103108,
++             },
++             "bearingCdeg": 19579,
++             "edge": [
++               13691,
++               13491,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -26991,
++               "y": -107060,
++             },
++             "bearingCdeg": 19415,
++             "edge": [
++               13292,
++               13091,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 89536,
++               "y": -42580,
++             },
++             "bearingCdeg": 11543,
++             "edge": [
++               19338,
++               19139,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -141220,
++               "y": -69175,
++             },
++             "bearingCdeg": 24390,
++             "edge": [
++               16647,
++               16646,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 66081,
++               "y": 30104,
++             },
++             "bearingCdeg": 6551,
++             "edge": [
++               25929,
++               25930,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 91926,
++               "y": -42479,
++             },
++             "bearingCdeg": 11480,
++             "edge": [
++               19339,
++               19140,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 99221,
++               "y": -42372,
++             },
++             "bearingCdeg": 11312,
++             "edge": [
++               19342,
++               19143,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -140437,
++               "y": -67078,
++             },
++             "bearingCdeg": 24447,
++             "edge": [
++               16847,
++               16846,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 71922,
++               "y": 72638,
++             },
++             "bearingCdeg": 4472,
++             "edge": [
++               29729,
++               29929,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -106556,
++               "y": -8540,
++             },
++             "bearingCdeg": 26542,
++             "edge": [
++               22263,
++               22262,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -28395,
++               "y": -104787,
++             },
++             "bearingCdeg": 19516,
++             "edge": [
++               13492,
++               13291,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -8284,
++               "y": 74784,
++             },
++             "bearingCdeg": 35368,
++             "edge": [
++               29897,
++               30096,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 15825,
++               "y": -135690,
++             },
++             "bearingCdeg": 17335,
++             "edge": [
++               10707,
++               10508,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -39123,
++               "y": -93871,
++             },
++             "bearingCdeg": 20263,
++             "edge": [
++               14487,
++               14286,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 24432,
++               "y": -174260,
++             },
++             "bearingCdeg": 17202,
++             "edge": [
++               7109,
++               6909,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 136923,
++               "y": -158963,
++             },
++             "bearingCdeg": 13926,
++             "edge": [
++               8554,
++               8354,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 52002,
++               "y": -154528,
++             },
++             "bearingCdeg": 16140,
++             "edge": [
++               8920,
++               8721,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 94511,
++               "y": -42471,
++             },
++             "bearingCdeg": 11420,
++             "edge": [
++               19340,
++               19141,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 23606,
++               "y": -174837,
++             },
++             "bearingCdeg": 17231,
++             "edge": [
++               7108,
++               6909,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -67099,
++               "y": 111452,
++             },
++             "bearingCdeg": 32895,
++             "edge": [
++               33276,
++               33476,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -139968,
++               "y": -71319,
++             },
++             "bearingCdeg": 24300,
++             "edge": [
++               16447,
++               16446,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 81114,
++               "y": -4376,
++             },
++             "bearingCdeg": 9309,
++             "edge": [
++               22738,
++               22739,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 18455,
++               "y": -137478,
++             },
++             "bearingCdeg": 17235,
++             "edge": [
++               10509,
++               10308,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -71649,
++               "y": 63975,
++             },
++             "bearingCdeg": 31176,
++             "edge": [
++               28872,
++               29072,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 50726,
++               "y": -148337,
++             },
++             "bearingCdeg": 16112,
++             "edge": [
++               9520,
++               9321,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 19502,
++               "y": 59475,
++             },
++             "bearingCdeg": 1815,
++             "edge": [
++               28509,
++               28709,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -44735,
++               "y": 73917,
++             },
++             "bearingCdeg": 32882,
++             "edge": [
++               29683,
++               29882,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 67949,
++               "y": -60502,
++             },
++             "bearingCdeg": 13168,
++             "edge": [
++               17730,
++               17530,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 135656,
++               "y": -161367,
++             },
++             "bearingCdeg": 13995,
++             "edge": [
++               8353,
++               8153,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -68418,
++               "y": 131950,
++             },
++             "bearingCdeg": 33259,
++             "edge": [
++               35076,
++               35276,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 67499,
++               "y": 37047,
++             },
++             "bearingCdeg": 6124,
++             "edge": [
++               26530,
++               26531,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 35139,
++               "y": -95588,
++             },
++             "bearingCdeg": 15982,
++             "edge": [
++               14516,
++               14316,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 65739,
++               "y": 31196,
++             },
++             "bearingCdeg": 6461,
++             "edge": [
++               25929,
++               26130,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -90802,
++               "y": -79032,
++             },
++             "bearingCdeg": 22896,
++             "edge": [
++               15866,
++               15666,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 16801,
++               "y": -135516,
++             },
++             "bearingCdeg": 17293,
++             "edge": [
++               10708,
++               10508,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -34370,
++               "y": -98353,
++             },
++             "bearingCdeg": 19926,
++             "edge": [
++               14088,
++               13888,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 64824,
++               "y": -73273,
++             },
++             "bearingCdeg": 13850,
++             "edge": [
++               16528,
++               16328,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -34841,
++               "y": -78126,
++             },
++             "bearingCdeg": 20403,
++             "edge": [
++               16089,
++               15888,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -65915,
++               "y": 117860,
++             },
++             "bearingCdeg": 33078,
++             "edge": [
++               33877,
++               34077,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -78350,
++               "y": -83218,
++             },
++             "bearingCdeg": 22327,
++             "edge": [
++               15471,
++               15271,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 66443,
++               "y": 81374,
++             },
++             "bearingCdeg": 3923,
++             "edge": [
++               30526,
++               30727,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -71487,
++               "y": 54013,
++             },
++             "bearingCdeg": 30707,
++             "edge": [
++               27875,
++               28074,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -73944,
++               "y": 131665,
++             },
++             "bearingCdeg": 33068,
++             "edge": [
++               35074,
++               35274,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 66554,
++               "y": 1943,
++             },
++             "bearingCdeg": 8833,
++             "edge": [
++               23331,
++               23332,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 137967,
++               "y": -156965,
++             },
++             "bearingCdeg": 13869,
++             "edge": [
++               8755,
++               8555,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 76982,
++               "y": 93901,
++             },
++             "bearingCdeg": 3935,
++             "edge": [
++               31732,
++               31933,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -136082,
++               "y": -60628,
++             },
++             "bearingCdeg": 24599,
++             "edge": [
++               17449,
++               17448,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 58080,
++               "y": 70469,
++             },
++             "bearingCdeg": 3950,
++             "edge": [
++               29524,
++               29724,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 66260,
++               "y": -76114,
++             },
++             "bearingCdeg": 13896,
++             "edge": [
++               16128,
++               16129,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -134906,
++               "y": -53999,
++             },
++             "bearingCdeg": 24819,
++             "edge": [
++               18050,
++               18049,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 66444,
++               "y": 26297,
++             },
++             "bearingCdeg": 6841,
++             "edge": [
++               25529,
++               25530,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 4126,
++               "y": -128937,
++             },
++             "bearingCdeg": 17817,
++             "edge": [
++               11303,
++               11103,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 80177,
++               "y": -40182,
++             },
++             "bearingCdeg": 11662,
++             "edge": [
++               19535,
++               19335,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 8368,
++               "y": -130814,
++             },
++             "bearingCdeg": 17634,
++             "edge": [
++               11104,
++               10904,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 18186,
++               "y": 70305,
++             },
++             "bearingCdeg": 1450,
++             "edge": [
++               29508,
++               29708,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 63725,
++               "y": 21645,
++             },
++             "bearingCdeg": 7124,
++             "edge": [
++               25129,
++               25130,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -161659,
++               "y": 45655,
++             },
++             "bearingCdeg": 28577,
++             "edge": [
++               27239,
++               27238,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 40271,
++               "y": -100532,
++             },
++             "bearingCdeg": 15817,
++             "edge": [
++               13918,
++               13719,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 141869,
++               "y": -48787,
++             },
++             "bearingCdeg": 10898,
++             "edge": [
++               18759,
++               18560,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -137552,
++               "y": -62775,
++             },
++             "bearingCdeg": 24547,
++             "edge": [
++               17249,
++               17248,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -120083,
++               "y": 6508,
++             },
++             "bearingCdeg": 27310,
++             "edge": [
++               23658,
++               23657,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -132356,
++               "y": 36738,
++             },
++             "bearingCdeg": 28551,
++             "edge": [
++               26451,
++               26450,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -133708,
++               "y": -52011,
++             },
++             "bearingCdeg": 24874,
++             "edge": [
++               18251,
++               18250,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -9140,
++               "y": 71482,
++             },
++             "bearingCdeg": 35271,
++             "edge": [
++               29497,
++               29697,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -9140,
++               "y": 71482,
++             },
++             "bearingCdeg": 35271,
++             "edge": [
++               29498,
++               29697,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 2978,
++               "y": -128911,
++             },
++             "bearingCdeg": 17868,
++             "edge": [
++               11303,
++               11102,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 141240,
++               "y": -47620,
++             },
++             "bearingCdeg": 10863,
++             "edge": [
++               18759,
++               18760,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 17069,
++               "y": 72828,
++             },
++             "bearingCdeg": 1319,
++             "edge": [
++               29707,
++               29907,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 58646,
++               "y": 19332,
++             },
++             "bearingCdeg": 7176,
++             "edge": [
++               24927,
++               24928,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 86804,
++               "y": -42398,
++             },
++             "bearingCdeg": 11603,
++             "edge": [
++               19337,
++               19138,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -24386,
++               "y": -107277,
++             },
++             "bearingCdeg": 19281,
++             "edge": [
++               13293,
++               13092,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -146820,
++               "y": 59489,
++             },
++             "bearingCdeg": 29206,
++             "edge": [
++               28443,
++               28642,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -90910,
++               "y": 36779,
++             },
++             "bearingCdeg": 29203,
++             "edge": [
++               26468,
++               26467,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 66470,
++               "y": 39059,
++             },
++             "bearingCdeg": 5956,
++             "edge": [
++               26729,
++               26730,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -4611,
++               "y": 89687,
++             },
++             "bearingCdeg": 35706,
++             "edge": [
++               31299,
++               31499,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -116161,
++               "y": 160,
++             },
++             "bearingCdeg": 27008,
++             "edge": [
++               23059,
++               23058,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 65403,
++               "y": 4083,
++             },
++             "bearingCdeg": 8643,
++             "edge": [
++               23530,
++               23531,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 73038,
++               "y": 83462,
++             },
++             "bearingCdeg": 4119,
++             "edge": [
++               30729,
++               30930,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -156980,
++               "y": 50885,
++             },
++             "bearingCdeg": 28796,
++             "edge": [
++               27640,
++               27840,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -70544,
++               "y": -83685,
++             },
++             "bearingCdeg": 22013,
++             "edge": [
++               15474,
++               15274,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 67478,
++               "y": 40968,
++             },
++             "bearingCdeg": 5874,
++             "edge": [
++               26929,
++               26930,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -5754,
++               "y": 83014,
++             },
++             "bearingCdeg": 35603,
++             "edge": [
++               30698,
++               30898,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 95136,
++               "y": -15527,
++             },
++             "bearingCdeg": 9927,
++             "edge": [
++               21743,
++               21744,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -147419,
++               "y": 58423,
++             },
++             "bearingCdeg": 29162,
++             "edge": [
++               28443,
++               28442,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -136530,
++               "y": 43572,
++             },
++             "bearingCdeg": 28770,
++             "edge": [
++               27049,
++               27048,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -112223,
++               "y": -6483,
++             },
++             "bearingCdeg": 26669,
++             "edge": [
++               22461,
++               22460,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -74317,
++               "y": 77109,
++             },
++             "bearingCdeg": 31606,
++             "edge": [
++               30070,
++               30269,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 110718,
++               "y": -44476,
++             },
++             "bearingCdeg": 11189,
++             "edge": [
++               19147,
++               18947,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -64195,
++               "y": -85605,
++             },
++             "bearingCdeg": 21687,
++             "edge": [
++               15277,
++               15077,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -157251,
++               "y": 49733,
++             },
++             "bearingCdeg": 28755,
++             "edge": [
++               27640,
++               27639,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -21095,
++               "y": -109448,
++             },
++             "bearingCdeg": 19091,
++             "edge": [
++               13094,
++               12894,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -23308,
++               "y": -109165,
++             },
++             "bearingCdeg": 19205,
++             "edge": [
++               13093,
++               12893,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -5422,
++               "y": 88043,
++             },
++             "bearingCdeg": 35648,
++             "edge": [
++               31099,
++               31298,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 70699,
++               "y": 79122,
++             },
++             "bearingCdeg": 4178,
++             "edge": [
++               30327,
++               30528,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -148155,
++               "y": 57645,
++             },
++             "bearingCdeg": 29126,
++             "edge": [
++               28243,
++               28442,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -36607,
++               "y": -85630,
++             },
++             "bearingCdeg": 20315,
++             "edge": [
++               15288,
++               15088,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -135007,
++               "y": -49906,
++             },
++             "bearingCdeg": 24971,
++             "edge": [
++               18450,
++               18449,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 87818,
++               "y": -10917,
++             },
++             "bearingCdeg": 9709,
++             "edge": [
++               22140,
++               22141,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 98972,
++               "y": -17436,
++             },
++             "bearingCdeg": 9999,
++             "edge": [
++               21544,
++               21545,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -113756,
++               "y": -4264,
++             },
++             "bearingCdeg": 26785,
++             "edge": [
++               22661,
++               22660,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -71562,
++               "y": 58654,
++             },
++             "bearingCdeg": 30934,
++             "edge": [
++               28474,
++               28473,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 37193,
++               "y": 42993,
++             },
++             "bearingCdeg": 4086,
++             "edge": [
++               26917,
++               27118,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -3096,
++               "y": 92116,
++             },
++             "bearingCdeg": 35808,
++             "edge": [
++               31500,
++               31700,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 15422,
++               "y": 79264,
++             },
++             "bearingCdeg": 1101,
++             "edge": [
++               30305,
++               30506,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -69453,
++               "y": -85580,
++             },
++             "bearingCdeg": 21906,
++             "edge": [
++               15275,
++               15075,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 66275,
++               "y": -71352,
++             },
++             "bearingCdeg": 13711,
++             "edge": [
++               16729,
++               16529,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 308,
++               "y": 106857,
++             },
++             "bearingCdeg": 17,
++             "edge": [
++               32902,
++               33102,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -68204,
++               "y": 100340,
++             },
++             "bearingCdeg": 32579,
++             "edge": [
++               32274,
++               32474,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -16836,
++               "y": -116055,
++             },
++             "bearingCdeg": 18825,
++             "edge": [
++               12495,
++               12295,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -84468,
++               "y": -80935,
++             },
++             "bearingCdeg": 22622,
++             "edge": [
++               15669,
++               15468,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -93796,
++               "y": -15407,
++             },
++             "bearingCdeg": 26067,
++             "edge": [
++               21669,
++               21668,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -124607,
++               "y": -72179,
++             },
++             "bearingCdeg": 23992,
++             "edge": [
++               16453,
++               16252,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 768,
++               "y": 103011,
++             },
++             "bearingCdeg": 43,
++             "edge": [
++               32502,
++               32701,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 14754,
++               "y": 85473,
++             },
++             "bearingCdeg": 979,
++             "edge": [
++               30906,
++               31107,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -62267,
++               "y": -85690,
++             },
++             "bearingCdeg": 21600,
++             "edge": [
++               15278,
++               15078,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 65017,
++               "y": 32214,
++             },
++             "bearingCdeg": 6364,
++             "edge": [
++               26129,
++               26130,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 86815,
++               "y": -94443,
++             },
++             "bearingCdeg": 13741,
++             "edge": [
++               14537,
++               14337,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -96493,
++               "y": -10448,
++             },
++             "bearingCdeg": 26382,
++             "edge": [
++               22068,
++               22067,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -81762,
++               "y": -81042,
++             },
++             "bearingCdeg": 22525,
++             "edge": [
++               15670,
++               15469,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -132331,
++               "y": -45444,
++             },
++             "bearingCdeg": 25105,
++             "edge": [
++               18850,
++               18849,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -152503,
++               "y": 54006,
++             },
++             "bearingCdeg": 28950,
++             "edge": [
++               28042,
++               28041,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 62515,
++               "y": 8601,
++             },
++             "bearingCdeg": 8217,
++             "edge": [
++               23930,
++               23931,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 130301,
++               "y": -169769,
++             },
++             "bearingCdeg": 14249,
++             "edge": [
++               7551,
++               7351,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 17909,
++               "y": 128500,
++             },
++             "bearingCdeg": 793,
++             "edge": [
++               34910,
++               35110,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 63912,
++               "y": 6178,
++             },
++             "bearingCdeg": 8448,
++             "edge": [
++               23730,
++               23731,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 22586,
++               "y": 134677,
++             },
++             "bearingCdeg": 952,
++             "edge": [
++               35312,
++               35512,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -64426,
++               "y": 120220,
++             },
++             "bearingCdeg": 33181,
++             "edge": [
++               34078,
++               34277,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -39608,
++               "y": 73766,
++             },
++             "bearingCdeg": 33177,
++             "edge": [
++               29685,
++               29884,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -101433,
++               "y": -17448,
++             },
++             "bearingCdeg": 26024,
++             "edge": [
++               21465,
++               21464,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 71932,
++               "y": 68014,
++             },
++             "bearingCdeg": 4660,
++             "edge": [
++               29330,
++               29530,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 15573,
++               "y": 113848,
++             },
++             "bearingCdeg": 779,
++             "edge": [
++               33509,
++               33710,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 1582,
++               "y": 109375,
++             },
++             "bearingCdeg": 83,
++             "edge": [
++               33103,
++               33303,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 65975,
++               "y": -66719,
++             },
++             "bearingCdeg": 13532,
++             "edge": [
++               17129,
++               16929,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -91432,
++               "y": -77875,
++             },
++             "bearingCdeg": 22958,
++             "edge": [
++               15866,
++               15865,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -133823,
++               "y": -47412,
++             },
++             "bearingCdeg": 25049,
++             "edge": [
++               18650,
++               18649,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -91979,
++               "y": -77124,
++             },
++             "bearingCdeg": 23002,
++             "edge": [
++               16066,
++               15865,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -1742,
++               "y": 94182,
++             },
++             "bearingCdeg": 35894,
++             "edge": [
++               31701,
++               31901,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -70855,
++               "y": 130731,
++             },
++             "bearingCdeg": 33154,
++             "edge": [
++               35075,
++               35275,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 139419,
++               "y": -154539,
++             },
++             "bearingCdeg": 13794,
++             "edge": [
++               8955,
++               8756,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -122484,
++               "y": 11026,
++             },
++             "bearingCdeg": 27514,
++             "edge": [
++               24057,
++               24056,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -22143,
++               "y": -109191,
++             },
++             "bearingCdeg": 19146,
++             "edge": [
++               13093,
++               12894,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 20468,
++               "y": 126933,
++             },
++             "bearingCdeg": 916,
++             "edge": [
++               34711,
++               34911,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -7028,
++               "y": 76818,
++             },
++             "bearingCdeg": 35477,
++             "edge": [
++               30097,
++               30296,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 14211,
++               "y": 107463,
++             },
++             "bearingCdeg": 753,
++             "edge": [
++               32907,
++               33108,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 14437,
++               "y": 89869,
++             },
++             "bearingCdeg": 913,
++             "edge": [
++               31306,
++               31507,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -87071,
++               "y": -81318,
++             },
++             "bearingCdeg": 22696,
++             "edge": [
++               15668,
++               15467,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -116341,
++               "y": -69487,
++             },
++             "bearingCdeg": 23915,
++             "edge": [
++               16657,
++               16656,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 134422,
++               "y": -163654,
++             },
++             "bearingCdeg": 14060,
++             "edge": [
++               8152,
++               7953,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -66758,
++               "y": -85414,
++             },
++             "bearingCdeg": 21801,
++             "edge": [
++               15276,
++               15076,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -147679,
++               "y": -88581,
++             },
++             "bearingCdeg": 23904,
++             "edge": [
++               14845,
++               14844,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 16089,
++               "y": 127883,
++             },
++             "bearingCdeg": 717,
++             "edge": [
++               34709,
++               34909,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -143504,
++               "y": -77769,
++             },
++             "bearingCdeg": 24155,
++             "edge": [
++               15845,
++               15844,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -118844,
++               "y": 8617,
++             },
++             "bearingCdeg": 27415,
++             "edge": [
++               23859,
++               23858,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -153639,
++               "y": 52049,
++             },
++             "bearingCdeg": 28872,
++             "edge": [
++               27842,
++               27841,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 69214,
++               "y": -128695,
++             },
++             "bearingCdeg": 15173,
++             "edge": [
++               11329,
++               11129,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -118664,
++               "y": -34835,
++             },
++             "bearingCdeg": 25364,
++             "edge": [
++               19857,
++               19856,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 79473,
++               "y": -133341,
++             },
++             "bearingCdeg": 14920,
++             "edge": [
++               10932,
++               10733,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -94091,
++               "y": -77034,
++             },
++             "bearingCdeg": 23069,
++             "edge": [
++               16065,
++               15864,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -38238,
++               "y": -96185,
++             },
++             "bearingCdeg": 20168,
++             "edge": [
++               14287,
++               14086,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 127797,
++               "y": -136520,
++             },
++             "bearingCdeg": 13689,
++             "edge": [
++               10552,
++               10553,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 133258,
++               "y": -165717,
++             },
++             "bearingCdeg": 14120,
++             "edge": [
++               7952,
++               7753,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -145095,
++               "y": -79767,
++             },
++             "bearingCdeg": 24120,
++             "edge": [
++               15645,
++               15644,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 68669,
++               "y": 43198,
++             },
++             "bearingCdeg": 5783,
++             "edge": [
++               27130,
++               27131,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -94804,
++               "y": -12591,
++             },
++             "bearingCdeg": 26243,
++             "edge": [
++               21868,
++               21867,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -117352,
++               "y": -32403,
++             },
++             "bearingCdeg": 25456,
++             "edge": [
++               20058,
++               20057,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -73004,
++               "y": -83488,
++             },
++             "bearingCdeg": 22117,
++             "edge": [
++               15473,
++               15273,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -36307,
++               "y": -75779,
++             },
++             "bearingCdeg": 20560,
++             "edge": [
++               16288,
++               16088,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -3271,
++               "y": -124215,
++             },
++             "bearingCdeg": 18151,
++             "edge": [
++               11699,
++               11500,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -135220,
++               "y": 41129,
++             },
++             "bearingCdeg": 28692,
++             "edge": [
++               26849,
++               26848,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 53198,
++               "y": -113878,
++             },
++             "bearingCdeg": 15496,
++             "edge": [
++               12723,
++               12523,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -123707,
++               "y": 17389,
++             },
++             "bearingCdeg": 27800,
++             "edge": [
++               24656,
++               24655,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -60346,
++               "y": -87410,
++             },
++             "bearingCdeg": 21462,
++             "edge": [
++               15079,
++               14879,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 100657,
++               "y": -144226,
++             },
++             "bearingCdeg": 14509,
++             "edge": [
++               9940,
++               9741,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -158814,
++               "y": 47921,
++             },
++             "bearingCdeg": 28679,
++             "edge": [
++               27439,
++               27438,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -106195,
++               "y": -21455,
++             },
++             "bearingCdeg": 25858,
++             "edge": [
++               21062,
++               21061,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 99925,
++               "y": -41234,
++             },
++             "bearingCdeg": 11242,
++             "edge": [
++               19342,
++               19343,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 59270,
++               "y": -120380,
++             },
++             "bearingCdeg": 15379,
++             "edge": [
++               12125,
++               11925,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 131850,
++               "y": -167751,
++             },
++             "bearingCdeg": 14183,
++             "edge": [
++               7752,
++               7552,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -141037,
++               "y": -73417,
++             },
++             "bearingCdeg": 24250,
++             "edge": [
++               16246,
++               16245,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -163938,
++               "y": 43370,
++             },
++             "bearingCdeg": 28482,
++             "edge": [
++               27038,
++               27037,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 125245,
++               "y": -181570,
++             },
++             "bearingCdeg": 14540,
++             "edge": [
++               6550,
++               6350,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -4270,
++               "y": -124303,
++             },
++             "bearingCdeg": 18197,
++             "edge": [
++               11699,
++               11499,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 13151,
++               "y": 109100,
++             },
++             "bearingCdeg": 687,
++             "edge": [
++               33107,
++               33308,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -117415,
++               "y": 2260,
++             },
++             "bearingCdeg": 27110,
++             "edge": [
++               23259,
++               23258,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -11805,
++               "y": -120420,
++             },
++             "bearingCdeg": 18560,
++             "edge": [
++               12097,
++               11896,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -131272,
++               "y": 34456,
++             },
++             "bearingCdeg": 28471,
++             "edge": [
++               26252,
++               26251,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 6800,
++               "y": -130975,
++             },
++             "bearingCdeg": 17703,
++             "edge": [
++               11104,
++               10903,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -71872,
++               "y": 85404,
++             },
++             "bearingCdeg": 31992,
++             "edge": [
++               30872,
++               31072,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 98421,
++               "y": -143835,
++             },
++             "bearingCdeg": 14562,
++             "edge": [
++               9939,
++               9740,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -133356,
++               "y": 38818,
++             },
++             "bearingCdeg": 28623,
++             "edge": [
++               26650,
++               26649,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -116167,
++               "y": -30394,
++             },
++             "bearingCdeg": 25534,
++             "edge": [
++               20259,
++               20258,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 68587,
++               "y": 47520,
++             },
++             "bearingCdeg": 5528,
++             "edge": [
++               27529,
++               27530,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -142527,
++               "y": -75473,
++             },
++             "bearingCdeg": 24210,
++             "edge": [
++               16046,
++               16045,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 66753,
++               "y": 38039,
++             },
++             "bearingCdeg": 6032,
++             "edge": [
++               26530,
++               26730,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 68158,
++               "y": 44368,
++             },
++             "bearingCdeg": 5694,
++             "edge": [
++               27130,
++               27330,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -124818,
++               "y": 19266,
++             },
++             "bearingCdeg": 27877,
++             "edge": [
++               24855,
++               24854,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 118076,
++               "y": -174310,
++             },
++             "bearingCdeg": 14589,
++             "edge": [
++               7146,
++               6947,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 15751,
++               "y": 83366,
++             },
++             "bearingCdeg": 1070,
++             "edge": [
++               30706,
++               30907,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -95627,
++               "y": -74795,
++             },
++             "bearingCdeg": 23197,
++             "edge": [
++               16264,
++               16064,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 120671,
++               "y": -178672,
++             },
++             "bearingCdeg": 14597,
++             "edge": [
++               6748,
++               6549,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 14196,
++               "y": 127827,
++             },
++             "bearingCdeg": 634,
++             "edge": [
++               34709,
++               34908,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 61259,
++               "y": 11109,
++             },
++             "bearingCdeg": 7972,
++             "edge": [
++               24129,
++               24130,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -10561,
++               "y": -120058,
++             },
++             "bearingCdeg": 18503,
++             "edge": [
++               12097,
++               11897,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 5495,
++               "y": -128865,
++             },
++             "bearingCdeg": 17756,
++             "edge": [
++               11304,
++               11103,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -129959,
++               "y": 32500,
++             },
++             "bearingCdeg": 28404,
++             "edge": [
++               26052,
++               26051,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 13158,
++               "y": 122299,
++             },
++             "bearingCdeg": 614,
++             "edge": [
++               34308,
++               34508,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 107286,
++               "y": -23784,
++             },
++             "bearingCdeg": 10250,
++             "edge": [
++               20947,
++               20948,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -118785,
++               "y": 4059,
++             },
++             "bearingCdeg": 27196,
++             "edge": [
++               23458,
++               23457,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 86088,
++               "y": -8654,
++             },
++             "bearingCdeg": 9574,
++             "edge": [
++               22339,
++               22340,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -68234,
++               "y": 109040,
++             },
++             "bearingCdeg": 32796,
++             "edge": [
++               33075,
++               33275,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -168613,
++               "y": 40744,
++             },
++             "bearingCdeg": 28358,
++             "edge": [
++               26836,
++               26835,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 87072,
++               "y": -137714,
++             },
++             "bearingCdeg": 14770,
++             "edge": [
++               10536,
++               10336,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 70014,
++               "y": 58648,
++             },
++             "bearingCdeg": 5005,
++             "edge": [
++               28529,
++               28530,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 129510,
++               "y": -172062,
++             },
++             "bearingCdeg": 14303,
++             "edge": [
++               7350,
++               7151,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -5577,
++               "y": -122051,
++             },
++             "bearingCdeg": 18262,
++             "edge": [
++               11899,
++               11698,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -126086,
++               "y": 21890,
++             },
++             "bearingCdeg": 27985,
++             "edge": [
++               25054,
++               25053,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 68060,
++               "y": 48347,
++             },
++             "bearingCdeg": 5461,
++             "edge": [
++               27529,
++               27730,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -55888,
++               "y": -83228,
++             },
++             "bearingCdeg": 21388,
++             "edge": [
++               15480,
++               15280,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 14600,
++               "y": 93847,
++             },
++             "bearingCdeg": 884,
++             "edge": [
++               31707,
++               31908,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -2066,
++               "y": -124331,
++             },
++             "bearingCdeg": 18095,
++             "edge": [
++               11700,
++               11500,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -13271,
++               "y": -117795,
++             },
++             "bearingCdeg": 18643,
++             "edge": [
++               12297,
++               12096,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -128918,
++               "y": 30380,
++             },
++             "bearingCdeg": 28326,
++             "edge": [
++               25852,
++               25851,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 65208,
++               "y": 23877,
++             },
++             "bearingCdeg": 6989,
++             "edge": [
++               25329,
++               25330,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 6892,
++               "y": 113407,
++             },
++             "bearingCdeg": 348,
++             "edge": [
++               33506,
++               33706,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -69428,
++               "y": 98894,
++             },
++             "bearingCdeg": 32493,
++             "edge": [
++               32074,
++               32273,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -133444,
++               "y": -43140,
++             },
++             "bearingCdeg": 25208,
++             "edge": [
++               19050,
++               19049,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 124928,
++               "y": -185929,
++             },
++             "bearingCdeg": 14610,
++             "edge": [
++               6149,
++               5950,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -127629,
++               "y": -41122,
++             },
++             "bearingCdeg": 25214,
++             "edge": [
++               19252,
++               19251,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 120688,
++               "y": -44489,
++             },
++             "bearingCdeg": 11024,
++             "edge": [
++               19151,
++               18951,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -121042,
++               "y": -38873,
++             },
++             "bearingCdeg": 25220,
++             "edge": [
++               19455,
++               19454,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -73089,
++               "y": 78996,
++             },
++             "bearingCdeg": 31722,
++             "edge": [
++               30270,
++               30470,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 94794,
++               "y": -141874,
++             },
++             "bearingCdeg": 14625,
++             "edge": [
++               10138,
++               9938,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 90600,
++               "y": -139937,
++             },
++             "bearingCdeg": 14708,
++             "edge": [
++               10337,
++               10137,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 126813,
++               "y": -46547,
++             },
++             "bearingCdeg": 11016,
++             "edge": [
++               18953,
++               18754,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 19417,
++               "y": 131172,
++             },
++             "bearingCdeg": 842,
++             "edge": [
++               35111,
++               35311,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 133177,
++               "y": -48737,
++             },
++             "bearingCdeg": 11010,
++             "edge": [
++               18756,
++               18557,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 127888,
++               "y": -174309,
++             },
++             "bearingCdeg": 14373,
++             "edge": [
++               7150,
++               6951,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -68194,
++               "y": 105008,
++             },
++             "bearingCdeg": 32700,
++             "edge": [
++               32674,
++               32874,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 14217,
++               "y": 98639,
++             },
++             "bearingCdeg": 820,
++             "edge": [
++               32107,
++               32307,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -45269,
++               "y": -69213,
++             },
++             "bearingCdeg": 21319,
++             "edge": [
++               16885,
++               16685,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -19250,
++               "y": -111349,
++             },
++             "bearingCdeg": 18981,
++             "edge": [
++               12895,
++               12694,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -109736,
++               "y": -71535,
++             },
++             "bearingCdeg": 23690,
++             "edge": [
++               16459,
++               16458,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -71991,
++               "y": 89564,
++             },
++             "bearingCdeg": 32121,
++             "edge": [
++               31272,
++               31472,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 1901,
++               "y": -126814,
++             },
++             "bearingCdeg": 17914,
++             "edge": [
++               11502,
++               11302,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -98013,
++               "y": -74786,
++             },
++             "bearingCdeg": 23266,
++             "edge": [
++               16263,
++               16063,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -120033,
++               "y": -36882,
++             },
++             "bearingCdeg": 25292,
++             "edge": [
++               19656,
++               19655,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -73069,
++               "y": 70228,
++             },
++             "bearingCdeg": 31386,
++             "edge": [
++               29472,
++               29671,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -109385,
++               "y": -72435,
++             },
++             "bearingCdeg": 23649,
++             "edge": [
++               16459,
++               16258,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -104694,
++               "y": -72447,
++             },
++             "bearingCdeg": 23532,
++             "edge": [
++               16461,
++               16260,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 83059,
++               "y": -135152,
++             },
++             "bearingCdeg": 14843,
++             "edge": [
++               10734,
++               10535,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 65443,
++               "y": -126655,
++             },
++             "bearingCdeg": 15267,
++             "edge": [
++               11527,
++               11328,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -18039,
++               "y": -113831,
++             },
++             "bearingCdeg": 18900,
++             "edge": [
++               12695,
++               12494,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -151170,
++               "y": -95313,
++             },
++             "bearingCdeg": 23777,
++             "edge": [
++               14242,
++               14241,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -102484,
++               "y": -19539,
++             },
++             "bearingCdeg": 25921,
++             "edge": [
++               21264,
++               21263,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -107004,
++               "y": -72696,
++             },
++             "bearingCdeg": 23581,
++             "edge": [
++               16460,
++               16259,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 64629,
++               "y": 19233,
++             },
++             "bearingCdeg": 7343,
++             "edge": [
++               24930,
++               24931,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -590,
++               "y": 100559,
++             },
++             "bearingCdeg": 35966,
++             "edge": [
++               32301,
++               32501,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -103034,
++               "y": -74361,
++             },
++             "bearingCdeg": 23418,
++             "edge": [
++               16261,
++               16061,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -150371,
++               "y": -96256,
++             },
++             "bearingCdeg": 23738,
++             "edge": [
++               14242,
++               14041,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -110340,
++               "y": -70721,
++             },
++             "bearingCdeg": 23734,
++             "edge": [
++               16659,
++               16458,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -15887,
++               "y": -115891,
++             },
++             "bearingCdeg": 18781,
++             "edge": [
++               12495,
++               12296,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -100801,
++               "y": -74358,
++             },
++             "bearingCdeg": 23358,
++             "edge": [
++               16262,
++               16062,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 59757,
++               "y": 17154,
++             },
++             "bearingCdeg": 7398,
++             "edge": [
++               24728,
++               24729,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 93746,
++               "y": -13432,
++             },
++             "bearingCdeg": 9815,
++             "edge": [
++               21942,
++               21943,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -114973,
++               "y": -27943,
++             },
++             "bearingCdeg": 25634,
++             "edge": [
++               20459,
++               20458,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -70777,
++               "y": 96494,
++             },
++             "bearingCdeg": 32374,
++             "edge": [
++               31874,
++               32073,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -103953,
++               "y": -73440,
++             },
++             "bearingCdeg": 23476,
++             "edge": [
++               16261,
++               16260,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -14815,
++               "y": -115864,
++             },
++             "bearingCdeg": 18729,
++             "edge": [
++               12496,
++               12296,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -150049,
++               "y": -91240,
++             },
++             "bearingCdeg": 23870,
++             "edge": [
++               14644,
++               14643,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 70418,
++               "y": 61451,
++             },
++             "bearingCdeg": 4889,
++             "edge": [
++               28729,
++               28929,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -115817,
++               "y": -70515,
++             },
++             "bearingCdeg": 23866,
++             "edge": [
++               16657,
++               16456,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 71445,
++               "y": 65241,
++             },
++             "bearingCdeg": 4760,
++             "edge": [
++               29129,
++               29130,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -125429,
++               "y": -70368,
++             },
++             "bearingCdeg": 24071,
++             "edge": [
++               16653,
++               16452,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -40229,
++               "y": -73532,
++             },
++             "bearingCdeg": 20868,
++             "edge": [
++               16487,
++               16286,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -111181,
++               "y": -26030,
++             },
++             "bearingCdeg": 25682,
++             "edge": [
++               20660,
++               20659,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -146091,
++               "y": -82495,
++             },
++             "bearingCdeg": 24055,
++             "edge": [
++               15444,
++               15443,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -40875,
++               "y": -71519,
++             },
++             "bearingCdeg": 20975,
++             "edge": [
++               16687,
++               16486,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": -113395,
++               "y": -70142,
++             },
++             "bearingCdeg": 23826,
++             "edge": [
++               16658,
++               16457,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 104154,
++               "y": -21812,
++             },
++             "bearingCdeg": 10183,
++             "edge": [
++               21145,
++               21146,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -119489,
++               "y": -67799,
++             },
++             "bearingCdeg": 24043,
++             "edge": [
++               16855,
++               16655,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -144664,
++               "y": -89723,
++             },
++             "bearingCdeg": 23819,
++             "edge": [
++               14846,
++               14645,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -125015,
++               "y": -71258,
++             },
++             "bearingCdeg": 24032,
++             "edge": [
++               16453,
++               16452,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -150122,
++               "y": -93435,
++             },
++             "bearingCdeg": 23810,
++             "edge": [
++               14443,
++               14442,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -130694,
++               "y": -74619,
++             },
++             "bearingCdeg": 24028,
++             "edge": [
++               16250,
++               16050,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 72896,
++               "y": -131231,
++             },
++             "bearingCdeg": 15095,
++             "edge": [
++               11130,
++               10930,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 133582,
++               "y": -43185,
++             },
++             "bearingCdeg": 10792,
++             "edge": [
++               19156,
++               19157,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -145425,
++               "y": -83359,
++             },
++             "bearingCdeg": 24018,
++             "edge": [
++               15444,
++               15244,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -72221,
++               "y": 88676,
++             },
++             "bearingCdeg": 32084,
++             "edge": [
++               31272,
++               31271,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 102713,
++               "y": -19822,
++             },
++             "bearingCdeg": 10092,
++             "edge": [
++               21345,
++               21346,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 110613,
++               "y": -152574,
++             },
++             "bearingCdeg": 14406,
++             "edge": [
++               9144,
++               8944,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 130000,
++               "y": -40951,
++             },
++             "bearingCdeg": 10748,
++             "edge": [
++               19354,
++               19355,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 113001,
++               "y": -156874,
++             },
++             "bearingCdeg": 14423,
++             "edge": [
++               8745,
++               8545,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 126954,
++               "y": -176357,
++             },
++             "bearingCdeg": 14425,
++             "edge": [
++               6950,
++               6751,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -121424,
++               "y": 12784,
++             },
++             "bearingCdeg": 27601,
++             "edge": [
++               24257,
++               24256,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 128964,
++               "y": -39115,
++             },
++             "bearingCdeg": 10687,
++             "edge": [
++               19554,
++               19555,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 104597,
++               "y": -146095,
++             },
++             "bearingCdeg": 14440,
++             "edge": [
++               9742,
++               9542,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -39151,
++               "y": -75781,
++             },
++             "bearingCdeg": 20732,
++             "edge": [
++               16287,
++               16087,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 9442,
++               "y": 118007,
++             },
++             "bearingCdeg": 457,
++             "edge": [
++               33907,
++               34107,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 76605,
++               "y": -133143,
++             },
++             "bearingCdeg": 15009,
++             "edge": [
++               10931,
++               10732,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -127725,
++               "y": 28003,
++             },
++             "bearingCdeg": 28237,
++             "edge": [
++               25653,
++               25652,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -128407,
++               "y": 26016,
++             },
++             "bearingCdeg": 28145,
++             "edge": [
++               25452,
++               25451,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 125809,
++               "y": -178537,
++             },
++             "bearingCdeg": 14483,
++             "edge": [
++               6750,
++               6551,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 125167,
++               "y": -36586,
++             },
++             "bearingCdeg": 10629,
++             "edge": [
++               19753,
++               19754,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -71850,
++               "y": 94032,
++             },
++             "bearingCdeg": 32262,
++             "edge": [
++               31673,
++               31873,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 123746,
++               "y": -34917,
++             },
++             "bearingCdeg": 10576,
++             "edge": [
++               19953,
++               19954,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -122436,
++               "y": 14859,
++             },
++             "bearingCdeg": 27692,
++             "edge": [
++               24456,
++               24455,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -73125,
++               "y": 83429,
++             },
++             "bearingCdeg": 31877,
++             "edge": [
++               30671,
++               30871,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 4454,
++               "y": 111595,
++             },
++             "bearingCdeg": 229,
++             "edge": [
++               33304,
++               33505,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 70907,
++               "y": 60618,
++             },
++             "bearingCdeg": 4947,
++             "edge": [
++               28729,
++               28730,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 119912,
++               "y": -32335,
++             },
++             "bearingCdeg": 10509,
++             "edge": [
++               20152,
++               20153,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 108836,
++               "y": -25525,
++             },
++             "bearingCdeg": 10320,
++             "edge": [
++               20747,
++               20748,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -127838,
++               "y": 23973,
++             },
++             "bearingCdeg": 28062,
++             "edge": [
++               25253,
++               25252,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 5684,
++               "y": 111264,
++             },
++             "bearingCdeg": 292,
++             "edge": [
++               33305,
++               33505,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 61446,
++               "y": 15109,
++             },
++             "bearingCdeg": 7619,
++             "edge": [
++               24528,
++               24529,
++             ],
++             "outside": true,
++           },
++           {
++             "at": {
++               "x": 116057,
++               "y": -30351,
++             },
++             "bearingCdeg": 10466,
++             "edge": [
++               20351,
++               20352,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -8064,
++               "y": -122329,
++             },
++             "bearingCdeg": 18377,
++             "edge": [
++               11898,
++               11697,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 112697,
++               "y": -28290,
++             },
++             "bearingCdeg": 10409,
++             "edge": [
++               20549,
++               20550,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": -9641,
++               "y": -119828,
++             },
++             "bearingCdeg": 18460,
++             "edge": [
++               12098,
++               11897,
++             ],
++             "outside": false,
++           },
++         ],
++         "at": {
++           "x": 26292,
++           "y": 49704,
++         },
++         "bearingCdeg": 2788,
++         "edge": [
++           27512,
++           27713,
++         ],
++         "ordinal": 3,
++         "outside": true,
++         "ranked": [
++           27512,
++           27313,
++           18331,
++           18531,
++         ],
++       },
++       "points": [
++         {
++           "x": 79115,
++           "y": 98236,
++         },
++         {
++           "x": 77295,
++           "y": 97965,
++         },
++         {
++           "x": 76299,
++           "y": 97704,
++         },
++         {
++           "x": 75520,
++           "y": 97364,
++         },
++         {
++           "x": 74757,
++           "y": 96913,
++         },
++         {
++           "x": 74008,
++           "y": 96352,
++         },
++         {
++           "x": 73269,
++           "y": 95644,
++         },
++         {
++           "x": 72542,
++           "y": 94790,
++         },
++         {
++           "x": 71825,
++           "y": 93788,
++         },
++         {
++           "x": 71118,
++           "y": 92640,
++         },
++         {
++           "x": 70348,
++           "y": 91635,
++         },
++         {
++           "x": 69513,
++           "y": 90773,
++         },
++         {
++           "x": 68614,
++           "y": 90054,
++         },
++         {
++           "x": 67651,
++           "y": 89478,
++         },
++         {
++           "x": 66754,
++           "y": 88806,
++         },
++         {
++           "x": 65923,
++           "y": 88037,
++         },
++         {
++           "x": 65158,
++           "y": 87171,
++         },
++         {
++           "x": 64459,
++           "y": 86208,
++         },
++         {
++           "x": 63752,
++           "y": 85337,
++         },
++         {
++           "x": 63035,
++           "y": 84558,
++         },
++         {
++           "x": 62310,
++           "y": 83872,
++         },
++         {
++           "x": 61576,
++           "y": 83278,
++         },
++         {
++           "x": 60908,
++           "y": 82709,
++         },
++         {
++           "x": 60305,
++           "y": 82164,
++         },
++         {
++           "x": 59769,
++           "y": 81645,
++         },
++         {
++           "x": 59298,
++           "y": 81150,
++         },
++         {
++           "x": 58807,
++           "y": 80512,
++         },
++         {
++           "x": 58296,
++           "y": 79733,
++         },
++         {
++           "x": 57766,
++           "y": 78811,
++         },
++         {
++           "x": 57217,
++           "y": 77747,
++         },
++         {
++           "x": 56748,
++           "y": 76792,
++         },
++         {
++           "x": 56360,
++           "y": 75946,
++         },
++         {
++           "x": 56052,
++           "y": 75209,
++         },
++         {
++           "x": 55826,
++           "y": 74580,
++         },
++         {
++           "x": 55555,
++           "y": 73987,
++         },
++         {
++           "x": 55241,
++           "y": 73430,
++         },
++         {
++           "x": 54883,
++           "y": 72908,
++         },
++         {
++           "x": 54482,
++           "y": 72421,
++         },
++         {
++           "x": 53922,
++           "y": 71653,
++         },
++         {
++           "x": 53204,
++           "y": 70604,
++         },
++         {
++           "x": 52328,
++           "y": 69275,
++         },
++         {
++           "x": 51293,
++           "y": 67665,
++         },
++         {
++           "x": 50203,
++           "y": 66170,
++         },
++         {
++           "x": 49055,
++           "y": 64789,
++         },
++         {
++           "x": 47851,
++           "y": 63522,
++         },
++         {
++           "x": 46591,
++           "y": 62370,
++         },
++         {
++           "x": 45416,
++           "y": 61393,
++         },
++         {
++           "x": 44327,
++           "y": 60591,
++         },
++         {
++           "x": 43325,
++           "y": 59963,
++         },
++         {
++           "x": 42408,
++           "y": 59511,
++         },
++         {
++           "x": 41513,
++           "y": 59031,
++         },
++         {
++           "x": 40642,
++           "y": 58525,
++         },
++         {
++           "x": 39793,
++           "y": 57991,
++         },
++         {
++           "x": 38968,
++           "y": 57430,
++         },
++         {
++           "x": 38271,
++           "y": 56873,
++         },
++         {
++           "x": 37705,
++           "y": 56320,
++         },
++         {
++           "x": 37300,
++           "y": 55772,
++         },
++         {
++           "x": 36960,
++           "y": 55226,
++         },
++         {
++           "x": 36667,
++           "y": 54668,
++         },
++         {
++           "x": 36387,
++           "y": 54099,
++         },
++         {
++           "x": 36121,
++           "y": 53517,
++         },
++         {
++           "x": 35830,
++           "y": 52910,
++         },
++         {
++           "x": 35459,
++           "y": 52277,
++         },
++         {
++           "x": 34890,
++           "y": 51581,
++         },
++         {
++           "x": 33941,
++           "y": 50635,
++         },
++         {
++           "x": 31946,
++           "y": 48841,
++         },
++         {
++           "x": 30225,
++           "y": 48014,
++         },
++         {
++           "x": 27402,
++           "y": 47764,
++         },
++         {
++           "x": 26292,
++           "y": 49704,
++         },
++         {
++           "x": 27068,
++           "y": 51977,
++         },
++         {
++           "x": 25887,
++           "y": 54041,
++         },
++         {
++           "x": 25190,
++           "y": 56009,
++         },
++         {
++           "x": 24108,
++           "y": 58424,
++         },
++         {
++           "x": 23423,
++           "y": 61964,
++         },
++         {
++           "x": 22964,
++           "y": 63811,
++         },
++         {
++           "x": 22501,
++           "y": 65145,
++         },
++         {
++           "x": 21958,
++           "y": 66359,
++         },
++         {
++           "x": 21337,
++           "y": 67454,
++         },
++         {
++           "x": 20854,
++           "y": 68556,
++         },
++         {
++           "x": 20510,
++           "y": 69667,
++         },
++         {
++           "x": 20305,
++           "y": 70787,
++         },
++         {
++           "x": 20240,
++           "y": 71915,
++         },
++         {
++           "x": 20246,
++           "y": 72911,
++         },
++         {
++           "x": 20325,
++           "y": 73774,
++         },
++         {
++           "x": 20477,
++           "y": 74506,
++         },
++         {
++           "x": 20499,
++           "y": 75264,
++         },
++         {
++           "x": 20446,
++           "y": 76081,
++         },
++         {
++           "x": 20217,
++           "y": 77037,
++         },
++         {
++           "x": 19715,
++           "y": 78209,
++         },
++         {
++           "x": 18834,
++           "y": 79678,
++         },
++         {
++           "x": 18332,
++           "y": 80847,
++         },
++         {
++           "x": 18157,
++           "y": 81757,
++         },
++         {
++           "x": 18128,
++           "y": 82553,
++         },
++         {
++           "x": 18224,
++           "y": 83258,
++         },
++         {
++           "x": 18382,
++           "y": 83918,
++         },
++         {
++           "x": 18625,
++           "y": 84531,
++         },
++         {
++           "x": 18910,
++           "y": 85140,
++         },
++         {
++           "x": 19212,
++           "y": 85757,
++         },
++         {
++           "x": 19470,
++           "y": 86490,
++         },
++         {
++           "x": 19685,
++           "y": 87339,
++         },
++         {
++           "x": 19856,
++           "y": 88305,
++         },
++         {
++           "x": 19985,
++           "y": 89388,
++         },
++         {
++           "x": 20252,
++           "y": 90466,
++         },
++         {
++           "x": 20658,
++           "y": 91539,
++         },
++         {
++           "x": 21203,
++           "y": 92608,
++         },
++         {
++           "x": 21888,
++           "y": 93673,
++         },
++         {
++           "x": 22533,
++           "y": 94743,
++         },
++         {
++           "x": 23141,
++           "y": 95819,
++         },
++         {
++           "x": 23710,
++           "y": 96901,
++         },
++         {
++           "x": 24240,
++           "y": 97989,
++         },
++         {
++           "x": 24736,
++           "y": 98931,
++         },
++         {
++           "x": 25197,
++           "y": 99728,
++         },
++         {
++           "x": 25623,
++           "y": 100379,
++         },
++         {
++           "x": 26014,
++           "y": 100885,
++         },
++         {
++           "x": 26377,
++           "y": 101406,
++         },
++         {
++           "x": 26712,
++           "y": 101943,
++         },
++         {
++           "x": 27019,
++           "y": 102495,
++         },
++         {
++           "x": 27299,
++           "y": 103063,
++         },
++         {
++           "x": 27579,
++           "y": 103651,
++         },
++         {
++           "x": 27861,
++           "y": 104261,
++         },
++         {
++           "x": 28144,
++           "y": 104892,
++         },
++         {
++           "x": 28427,
++           "y": 105543,
++         },
++         {
++           "x": 28796,
++           "y": 106265,
++         },
++         {
++           "x": 29250,
++           "y": 107056,
++         },
++         {
++           "x": 29789,
++           "y": 107917,
++         },
++         {
++           "x": 30412,
++           "y": 108848,
++         },
++         {
++           "x": 31018,
++           "y": 109832,
++         },
++         {
++           "x": 31604,
++           "y": 110868,
++         },
++         {
++           "x": 32173,
++           "y": 111958,
++         },
++         {
++           "x": 32722,
++           "y": 113101,
++         },
++         {
++           "x": 33278,
++           "y": 114219,
++         },
++         {
++           "x": 33838,
++           "y": 115313,
++         },
++         {
++           "x": 34405,
++           "y": 116381,
++         },
++         {
++           "x": 34976,
++           "y": 117426,
++         },
++         {
++           "x": 35606,
++           "y": 118465,
++         },
++         {
++           "x": 36292,
++           "y": 119500,
++         },
++         {
++           "x": 37037,
++           "y": 120530,
++         },
++         {
++           "x": 37838,
++           "y": 121555,
++         },
++         {
++           "x": 38580,
++           "y": 122600,
++         },
++         {
++           "x": 39262,
++           "y": 123667,
++         },
++         {
++           "x": 39883,
++           "y": 124754,
++         },
++         {
++           "x": 40445,
++           "y": 125863,
++         },
++         {
++           "x": 40935,
++           "y": 126844,
++         },
++         {
++           "x": 41355,
++           "y": 127697,
++         },
++         {
++           "x": 41703,
++           "y": 128424,
++         },
++         {
++           "x": 41981,
++           "y": 129023,
++         },
++         {
++           "x": 42332,
++           "y": 129734,
++         },
++         {
++           "x": 42757,
++           "y": 130558,
++         },
++         {
++           "x": 43257,
++           "y": 131495,
++         },
++         {
++           "x": 43830,
++           "y": 132544,
++         },
++         {
++           "x": 44456,
++           "y": 133602,
++         },
++         {
++           "x": 45136,
++           "y": 134668,
++         },
++         {
++           "x": 45870,
++           "y": 135742,
++         },
++         {
++           "x": 46657,
++           "y": 136824,
++         },
++         {
++           "x": 47404,
++           "y": 137915,
++         },
++         {
++           "x": 48111,
++           "y": 139013,
++         },
++         {
++           "x": 48777,
++           "y": 140120,
++         },
++         {
++           "x": 49402,
++           "y": 141235,
++         },
++         {
++           "x": 49978,
++           "y": 142337,
++         },
++         {
++           "x": 50503,
++           "y": 143427,
++         },
++         {
++           "x": 50978,
++           "y": 144504,
++         },
++         {
++           "x": 51403,
++           "y": 145568,
++         },
++         {
++           "x": 51823,
++           "y": 146509,
++         },
++         {
++           "x": 52238,
++           "y": 147325,
++         },
++         {
++           "x": 52649,
++           "y": 148017,
++         },
++         {
++           "x": 53054,
++           "y": 148586,
++         },
++         {
++           "x": 53513,
++           "y": 149266,
++         },
++         {
++           "x": 54025,
++           "y": 150058,
++         },
++         {
++           "x": 54589,
++           "y": 150963,
++         },
++         {
++           "x": 55007,
++           "y": 152120,
++         },
++         {
++           "x": 55246,
++           "y": 153404,
++         },
++         {
++           "x": 55119,
++           "y": 154945,
++         },
++         {
++           "x": 54414,
++           "y": 156893,
++         },
++         {
++           "x": 53268,
++           "y": 159153,
++         },
++         {
++           "x": 52149,
++           "y": 161217,
++         },
++         {
++           "x": 51058,
++           "y": 163086,
++         },
++         {
++           "x": 49994,
++           "y": 164759,
++         },
++         {
++           "x": 48957,
++           "y": 166237,
++         },
++         {
++           "x": 48038,
++           "y": 167637,
++         },
++         {
++           "x": 47237,
++           "y": 168960,
++         },
++         {
++           "x": 46554,
++           "y": 170204,
++         },
++         {
++           "x": 45989,
++           "y": 171371,
++         },
++         {
++           "x": 45417,
++           "y": 172537,
++         },
++         {
++           "x": 44839,
++           "y": 173702,
++         },
++         {
++           "x": 44255,
++           "y": 174866,
++         },
++         {
++           "x": 43664,
++           "y": 176029,
++         },
++         {
++           "x": 43360,
++           "y": 177181,
++         },
++         {
++           "x": 43342,
++           "y": 178323,
++         },
++         {
++           "x": 43610,
++           "y": 179454,
++         },
++         {
++           "x": 44164,
++           "y": 180574,
++         },
++         {
++           "x": 44757,
++           "y": 181638,
++         },
++         {
++           "x": 45388,
++           "y": 182644,
++         },
++         {
++           "x": 46057,
++           "y": 183593,
++         },
++         {
++           "x": 46765,
++           "y": 184486,
++         },
++         {
++           "x": 47383,
++           "y": 185315,
++         },
++         {
++           "x": 47912,
++           "y": 186083,
++         },
++         {
++           "x": 48351,
++           "y": 186787,
++         },
++         {
++           "x": 48702,
++           "y": 187430,
++         },
++         {
++           "x": 49087,
++           "y": 188167,
++         },
++         {
++           "x": 49507,
++           "y": 189000,
++         },
++         {
++           "x": 49962,
++           "y": 189927,
++         },
++         {
++           "x": 50451,
++           "y": 190950,
++         },
++         {
++           "x": 50913,
++           "y": 191863,
++         },
++         {
++           "x": 51347,
++           "y": 192666,
++         },
++         {
++           "x": 51753,
++           "y": 193359,
++         },
++         {
++           "x": 52132,
++           "y": 193942,
++         },
++         {
++           "x": 52658,
++           "y": 194783,
++         },
++         {
++           "x": 53331,
++           "y": 195882,
++         },
++         {
++           "x": 54152,
++           "y": 197238,
++         },
++         {
++           "x": 55121,
++           "y": 198851,
++         },
++         {
++           "x": 56091,
++           "y": 200470,
++         },
++         {
++           "x": 57062,
++           "y": 202093,
++         },
++         {
++           "x": 58034,
++           "y": 203720,
++         },
++         {
++           "x": 59008,
++           "y": 205352,
++         },
++         {
++           "x": 59919,
++           "y": 206970,
++         },
++         {
++           "x": 60769,
++           "y": 208574,
++         },
++         {
++           "x": 61557,
++           "y": 210164,
++         },
++         {
++           "x": 62284,
++           "y": 211740,
++         },
++         {
++           "x": 63028,
++           "y": 213185,
++         },
++         {
++           "x": 63791,
++           "y": 214500,
++         },
++         {
++           "x": 64572,
++           "y": 215684,
++         },
++         {
++           "x": 65371,
++           "y": 216738,
++         },
++         {
++           "x": 66167,
++           "y": 217700,
++         },
++         {
++           "x": 66961,
++           "y": 218572,
++         },
++         {
++           "x": 67753,
++           "y": 219352,
++         },
++         {
++           "x": 68542,
++           "y": 220041,
++         },
++         {
++           "x": 69359,
++           "y": 220677,
++         },
++         {
++           "x": 70203,
++           "y": 221259,
++         },
++         {
++           "x": 71074,
++           "y": 221788,
++         },
++         {
++           "x": 71972,
++           "y": 222264,
++         },
++         {
++           "x": 72909,
++           "y": 222788,
++         },
++         {
++           "x": 73884,
++           "y": 223361,
++         },
++         {
++           "x": 74898,
++           "y": 223983,
++         },
++         {
++           "x": 75949,
++           "y": 224653,
++         },
++         {
++           "x": 76918,
++           "y": 225402,
++         },
++         {
++           "x": 77803,
++           "y": 226230,
++         },
++         {
++           "x": 78604,
++           "y": 227136,
++         },
++         {
++           "x": 79323,
++           "y": 228120,
++         },
++         {
++           "x": 80144,
++           "y": 228874,
++         },
++         {
++           "x": 81068,
++           "y": 229397,
++         },
++         {
++           "x": 82095,
++           "y": 229689,
++         },
++         {
++           "x": 83226,
++           "y": 229750,
++         },
++         {
++           "x": 84228,
++           "y": 230024,
++         },
++         {
++           "x": 85103,
++           "y": 230511,
++         },
++         {
++           "x": 85850,
++           "y": 231212,
++         },
++         {
++           "x": 86469,
++           "y": 232126,
++         },
++         {
++           "x": 87093,
++           "y": 232787,
++         },
++         {
++           "x": 87722,
++           "y": 233268,
++         },
++         {
++           "x": 88354,
++           "y": 233596,
++         },
++         {
++           "x": 88988,
++           "y": 233858,
++         },
++         {
++           "x": 89704,
++           "y": 234100,
++         },
++         {
++           "x": 90498,
++           "y": 234441,
++         },
++         {
++           "x": 91372,
++           "y": 234879,
++         },
++         {
++           "x": 92324,
++           "y": 235416,
++         },
++         {
++           "x": 93334,
++           "y": 236067,
++         },
++         {
++           "x": 94402,
++           "y": 236833,
++         },
++         {
++           "x": 95526,
++           "y": 237713,
++         },
++         {
++           "x": 96709,
++           "y": 238708,
++         },
++         {
++           "x": 97762,
++           "y": 239473,
++         },
++         {
++           "x": 98646,
++           "y": 239938,
++         },
++         {
++           "x": 99449,
++           "y": 240259,
++         },
++         {
++           "x": 100097,
++           "y": 240439,
++         },
++         {
++           "x": 100667,
++           "y": 240676,
++         },
++         {
++           "x": 101187,
++           "y": 240976,
++         },
++         {
++           "x": 101667,
++           "y": 241344,
++         },
++         {
++           "x": 102128,
++           "y": 241802,
++         },
++         {
++           "x": 102814,
++           "y": 242331,
++         },
++         {
++           "x": 103690,
++           "y": 242868,
++         },
++         {
++           "x": 104966,
++           "y": 243421,
++         },
++         {
++           "x": 106546,
++           "y": 243988,
++         },
++         {
++           "x": 108023,
++           "y": 244426,
++         },
++         {
++           "x": 109396,
++           "y": 244737,
++         },
++         {
++           "x": 110666,
++           "y": 244921,
++         },
++         {
++           "x": 111560,
++           "y": 245279,
++         },
++         {
++           "x": 112362,
++           "y": 245755,
++         },
++         {
++           "x": 113035,
++           "y": 246402,
++         },
++         {
++           "x": 113580,
++           "y": 247221,
++         },
++         {
++           "x": 113580,
++           "y": 250000,
++         },
++       ],
++       "stage": 2,
++       "way": {
++         "class": "primary",
++         "epoch": 0,
++         "from": {
++           "id": "junction:30",
++           "kind": "junction",
++         },
++         "growthStage": 2,
++         "id": "way:20",
++         "lifecycle": {
++           "existence": "generated",
++           "flags": {
++             "assigned": false,
++             "edited": false,
++             "locked": false,
++             "pinned": false,
++           },
++           "since": {
++             "epoch": 0,
++             "seq": 0,
++           },
++         },
++         "provisional": false,
++         "spine": {
++           "entity": "way:20",
++           "role": "way",
++         },
++         "to": {
++           "bearingCdeg": 2355,
++           "kind": "bearing",
++         },
++         "width": 800,
++       },
++     },
++   ],
+  ]
+
+ ❯ test/growth/s5ab/later-fork.test.ts:228:64
+    226|       const { minX, maxX, minY, maxY } = g.slice.lattice.frame;
+    227|       expect(st.roads.length).toBeGreaterThanOrEqual(4);
+    228|       expect([st.unserved, st.roads.filter((r) => !r.forked)]).toEqual…
+       |                                                                ^
+    229|       const beyond = alongFromEdge(g, st.k);
+    230|       for (const r of st.roads) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  19:06:30
+   Duration  123.41s (tests 97%, transform 3%, import 1%)
+

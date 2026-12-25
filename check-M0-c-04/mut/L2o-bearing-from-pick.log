@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -268763680 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-268763680 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-fork.test.ts (11 tests | 1 failed) 4552ms
+   ❯ a town with one main road (2)
+     × and one pick 90 degrees away: the road parts from it at 50 to 100 degrees, straight for the frame, and does not circle the wall 2020ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-fork.test.ts > a town with one main road > and one pick 90 degrees away: the road parts from it at 50 to 100 degrees, straight for the frame, and does not circle the wall
+AssertionError: expected { kind: 'bearing', bearingCdeg: 35553 } to deeply equal { kind: 'bearing', bearingCdeg: 32856 }
+
+- Expected
++ Received
+
+  {
+-   "bearingCdeg": 32856,
++   "bearingCdeg": 35553,
+    "kind": "bearing",
+  }
+
+ ❯ test/growth/s5ab/later-fork.test.ts:213:25
+    211|     expect(b.set.outline).not.toContainEqual(road.pick.at);
+    212|     const [from, end] = [road.points[0], road.points[road.points.lengt…
+    213|     expect(road.way.to).toEqual({ kind: 'bearing', bearingCdeg: (Math.…
+       |                         ^
+    214|     expect(alongWall(road.points, state.stages[0].wall ?? [], 0)).toBe…
+    215|     const i = line.findIndex((p) => keyOf(p) === keyOf(from));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (11)
+   Start at  22:02:08
+   Duration  8.52s (tests 54%, transform 35%, import 10%)
+
+  Transform  |layout| transforming modules took 2.96s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

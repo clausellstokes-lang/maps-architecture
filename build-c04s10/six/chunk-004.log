@@ -1,0 +1,91 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/districts/stage.test.ts (29 tests) 11797ms
+   ✓ containment 100 % by construction (§4.5; §5.3) (2)
+     ✓ every land point inside the perimeter lies on a district’s face, every point outside on the hinterland’s 2276ms
+   ✓ the edge test and the patch test (§4.5) (4)
+     ✓ every patch the grower held passed the patch test: area within the band’s top, compactness ≥ 0.5, no hole 602ms
+   ✓ F-WORK (C-0085), the edges of the input, determinism, the Stage (5)
+     ✓ a low grower.turns limit ends the grower by the leftover rule with work_cut; containment still 100 % 898ms
+     ✓ the Stage: id S6, callback form, district.seed and district.type, the town its lineage unit; inputsOf checks its record 332ms
+   ✓ S6’s hand-over, read from its output (N-c1b-3, N-c1c-1, note 4) (4)
+     ✓ the arena key defaults to the ground arena: S6 with `key` omitted equals the keyed run, by runS6 and by the Stage 532ms
+     ✓ each district’s family reaches the quarter tree: one family for every kind gives the tree of no family penalty, not the shipped one 619ms
+     ✓ the run’s tables carry S6’s own table: an `s6` whose edge test starts at secondary stops growth at every grid street 356ms
+   ✓ an outside region cut off from the frame is the hinterland’s (C-0245 (2); note 9) (1)
+     ✓ a primary ring road between the perimeter and the frame: every face it encloses outside the perimeter takes the hinterland’s id 451ms
+   ✓ a bare runS6 signs the perimeter’s buffer rung on its result (Q143 / N-s4c-3; the session’s ruling R11; C-0471) (3)
+     ✓ the bare result’s warnings are the batch’s own, entry for entry, followed by the one sign (N-s5c-3) 3936ms
+     ✓ on the buffer rung the bare result carries W_PERIMETER_BUFFER once; on the overlay it carries none 496ms
+ ❯ |layout| test/districts/walls.test.ts (4 tests | 1 failed) 93163ms
+   ❯ gate wards on two enceintes (C-0257; the g13 integration check’s B-1) (4)
+     × every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported 61773ms
+     ✓ two runs of one seed on two enceintes are identical (districts, typing, the report) 30997ms
+     ✓ the one-call form that cannot tell two enceintes apart, or a gate whose enceinte has no line, is refused 5ms
+     ✓ extramural (the typing’s relation): exactly the districts lying outside every wall line 386ms
+ ✓ |layout| test/enceinte/bandslack.test.ts (8 tests) 19600ms
+   ✓ the band under the insertion (C-0567) (4)
+     ✓ a way 20 cm beyond a side 39.9 m from its boundary: refused with the tag, committed with the slack, no side past the band 3533ms
+     ✓ the slack is the line's alone, the proof holds the whole band: a way moves the slack's own line past the smaller band and it commits 5768ms
+   ✓ stage 1's second try (`traceWithStrips`; C-0567) (4)
+     ✓ the round town with the way beside its wall commits, in two batches: the trace refused, then the trace again with its strips 4246ms
+     ✓ without the way: one batch, the line that of the trace alone 4154ms
+     ✓ the second try refused too: the first refusal is the answer 1772ms
+ ❯ |layout| test/enceinte/banks.test.ts (8 tests | 1 failed) 17762ms
+   ✓ a river as wide as the band: the course and the plain line both commit (3)
+     ✓ river-190-2: the wall stands on the town's bank, over 40 m from the edge 5425ms
+     ✓ river-239-1: the wall stands on the town's bank, over 40 m from the edge 2831ms
+     ✓ river-413-1: the wall stands on the town's bank, over 40 m from the edge 1796ms
+   ✓ a made river 60 m wide, the edge in it 45 m from the town's bank for 200 m (2)
+     ✓ laid on the bank, by the course and by the plain line 2200ms
+     ✓ the band is 40 m from the bank as it is from the edge: a wall 39 m inland commits, one 41 m inland is refused 1967ms
+   ✓ a headland 120 m wide and 50 m deep, the edge in the water 5 m off its shore (1)
+     ✓ a line round it commits; one straight across its neck is refused, for the chord of the stretch stands for nothing 180ms
+   ✓ F-WALL's rung reads the same rule (1)
+     ✓ a boundary with a slot in one side and a lake 100 m deep across another: the union is taken, and goes round the lake 571ms
+   ❯ through S1 to S3: commit.ts hands the course's stretches on (1)
+     × relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest 2788ms
+ ✓ |layout| test/districts/seeds.test.ts (4 tests) 117ms
+ ✓ |layout| test/districts/typing.test.ts (9 tests) 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/walls.test.ts > gate wards on two enceintes (C-0257; the g13 integration check’s B-1) > every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/districts/walls.test.ts:103:34
+    101|         // behind its own wall and outside every inner enceinte: every…
+    102|         expect([...regionsOfOwner(t, ward.id)]).toEqual([own]);
+    103|         expect(ward.growthStage).toBe(t.growth.stages.filter((st) => s…
+       |                                  ^
+    104|         wardsOf[own] += 1;
+    105|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > through S1 to S3: commit.ts hands the course's stretches on > relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest
+AssertionError: expected 3192.8854337877983 to be greater than 4000
+ ❯ test/enceinte/banks.test.ts:123:34
+    121|     const { traced: t } = out.model.data.get('s3.commit') as S3Commit;
+    122|     expect(t.report.course).toMatchObject({ laid: true, why: null });
+    123|     expect(t.report.departureCm).toBeGreaterThan(4000);
+       |                                  ^
+    124|     expect(t.report.departureCm).toBeLessThan(4060);
+    125|     expect(t.line).toHaveLength(32);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 60 passed (62)
+   Start at  20:41:44
+   Duration  153.35s (tests 93%, import 4%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-c04s10/six/chunk-004.json
