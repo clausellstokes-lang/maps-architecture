@@ -14,6 +14,7 @@ for f in sorted(glob.glob(folder + '/*.json')):
 old = {}
 for l in open(base, encoding='utf-8'):
     p = l.rstrip('\n').split(' | ')
+    if p[0] in ('N', 'W', '='): p = p[1:]   # a list this script wrote
     if l[0] != '#' and len(p) >= 3: old[p[0], ' | '.join(p[1:-2]).strip()] = p[-2][:220]
 print('# ' + head)
 print(f'# {ok} passed, {len(rows)} failed; mark N: not on the list before it, W: there with other words, =: the same')

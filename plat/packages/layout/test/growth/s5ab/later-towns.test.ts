@@ -4,12 +4,12 @@
 import { describe, expect, it } from 'vitest';
 import { FLAT_BLUEPRINT, mainRoadsStep, mainRoadStream, RIVER_BLUEPRINT, traceStep, type BaseBlueprint, type GrowthState } from '../../../src/index.js';
 import { gapOf } from './checks.js';
-import { deriveToS5, insideOf, RELIEF_3000, RELIEF_60, roundBreaks } from './sitefix.js';
+import { deriveToS5, insideOf, letOver, RELIEF_3000, RELIEF_60, roundBreaks } from './sitefix.js';
 import { ringDist, verticesWith } from './support.js';
 
-/** S5a and S5b of the stages 2 … `last`; a refusal throws. */
-function grown(bp: BaseBlueprint, seed: number, config: 'default' | 'coarse' = 'default', last = 3): GrowthState {
-  const state = deriveToS5(bp, seed, config);
+/** S5a and S5b of the stages 2 … `last`, from the state S4 leaves or what `from` makes of it; a refusal throws. */
+function grown(bp: BaseBlueprint, seed: number, config: 'default' | 'coarse' = 'default', last = 3, from = (g: GrowthState): GrowthState => g): GrowthState {
+  const state = from(deriveToS5(bp, seed, config));
   const stream = mainRoadStream(state.slice);
   for (let k = 2; k <= last; k += 1) {
     for (const r of [mainRoadsStep(state, k, stream), traceStep(state, k)]) if (!r.ok) throw new Error(`later-towns.test: stage ${String(k)}: ${r.code} ${r.detail}`);
@@ -41,8 +41,8 @@ describe('later stages of whole towns (M0-c-04 S9)', () => {
     expect(Math.max(...edge.map((p) => (insideOf(wall, p) ? 0 : ringDist(p, wall))))).toBeLessThanOrEqual(20_000);
   });
 
-  it('river CITY 16 with two walls, the second 1.6 times the first: eight gates (one was lost to a place only a bridge led on from)', { timeout: 300_000 }, () => {
-    const g = grown({ ...RIVER_BLUEPRINT, rings: TWO_WALLS }, 16, 'default', 2);
+  it('river CITY 16 with two walls, the second 1.6 times the first and let over the river: eight gates (one was lost to a place only a bridge led on from)', { timeout: 300_000 }, () => {
+    const g = grown({ ...RIVER_BLUEPRINT, rings: TWO_WALLS }, 16, 'default', 2, letOver);
     expect(g.stages[1].unserved).toEqual([]);
     expect(gatesOf(g).count).toBe(8);
   });

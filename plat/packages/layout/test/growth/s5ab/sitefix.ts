@@ -28,6 +28,12 @@ export const RELIEF_3000: BaseBlueprint = {
   rings: { walls: 2, growth: 1.6 },
 };
 
+/** The fixture with a limit no river of its own is as wide as: its walls cross any that leaves them a real piece of land beyond (Q339). */
+export function crossing(bp: BaseBlueprint): BaseBlueprint {
+  if (bp.rings === undefined || bp.rings === 'drawn') throw new Error('sitefix: the walls are to be given');
+  return { ...bp, rings: { ...bp.rings, riverLimitM: 1_000 } };
+}
+
 /** A fixture at the site harness's test size: M0-x-04's 900 ha frame with 30 ha walled (C-0264 (10); C-0271 (3)). */
 export function testSized(bp: BaseBlueprint): BaseBlueprint {
   return { ...bp, size: { ...bp.size, areaHa: 900 }, walledHa: 30 };
@@ -79,6 +85,11 @@ export function deriveToS5(fixture: BaseBlueprint, seed: number, config: 'defaul
   if (bugs.length > 0) throw new Error(`sitefix: a stage before S5 refused: ${bugs.join('; ')}`);
   const data = out.model.data;
   return growthStart({ slice: data.get('s3.slice') as S3Slice, commit: data.get('s3.commit') as S3Commit, s4: data.get('s4') as S4Output, kernel: out.model.kernel, water: data.get('water') as WaterSet });
+}
+
+/** The state with its later walls let over the river that stops the town's: what S5 does where a river bounds the first wall alone (Q339). */
+export function letOver(state: GrowthState): GrowthState {
+  return { ...state, slice: { ...state.slice, bankLater: null } };
 }
 
 /** Does `q` lie inside `ring` (even-odd)? */
