@@ -17,7 +17,8 @@
 //   two unit directions, as the Y → T rule's line) at 75°–105°, independent of the arms' order (C-0239);
 // * the chains are validated before the batch — none meets another but at a shared end, none meets the water but a
 //   span at its deck ends, the plaza but at its attach end, the wall but at its gate end, and each lies on its side of
-//   the wall, and none crosses itself (c-03 S5) — and a chain that fails falls back to its simplified course, then to its lattice course (reported
+//   the wall, and none meets itself (c-03 S5), a pass within `attractCm` being a meeting there and between two chains
+//   (c-03 S6) — and a chain that fails falls back to its simplified course, then to its lattice course (reported
 //   `unsmoothed`); a batch the kernel refuses is re-run once on every chain's lattice course, else refused;
 // * the water rule is never given up (§2.2 rule 7, C-0076; C-0250): a course that still meets the water off a deck end
 //   after the fallbacks falls to its lattice course, and a lattice course that does is refused (`E_INVARIANT`), never
@@ -34,7 +35,7 @@ import { TOUCH_CM } from '../enceinte/plane.js';
 import { generated } from '../enceinte/water.js';
 import { distToSegment, insideRing, segmentsMeet } from '../siting/geom.js';
 import { classGeometryCm, classify, classRank } from './classify.js';
-import { arterialGraph, chainPoints, crossingOf, foldParallel, pointKey, withoutCrossings } from './graph.js';
+import { arterialGraph, chainPoints, coursesMeet, crossingOf, foldParallel, pointKey, withoutCrossings } from './graph.js';
 import { angleBetweenCdeg, armsAt, junctionRules, THROUGH_MIN_CDEG } from './junctions.js';
 import { finishChain, simplifyChain, type Simplified } from './smooth.js';
 import type { ArterialGraph, Chain, ChainClass, JunctionRule, Network, RouteClass, RoutePoint, S4Report, S4Result, S4Route } from './types.js';
@@ -68,7 +69,7 @@ export interface CommitRoutesOptions {
   readonly wall?: readonly LatticePoint[];
   /** The water set's bridges: the ones a committed span uses become `built`. */
   readonly bridges?: readonly Bridge[];
-  /** The main gates: each takes its outward way and its junction. */
+  /** The gates of S3's commit: a main gate takes its outward way and its junction, any other is handed on as it is. */
   readonly gates?: readonly Gate[];
   /** A work limit for the batch in place of the laws' (a test's override). */
   readonly workLimit?: number;
@@ -113,8 +114,9 @@ function box(pts: readonly { x: number; y: number }[]): [number, number, number,
   return [x0, y0, x1, y1];
 }
 
-function boxesMeet(a: readonly number[], b: readonly number[]): boolean {
-  return !(a[2] < b[0] || b[2] < a[0] || a[3] < b[1] || b[3] < a[1]);
+/** Do two boxes come within `reach` of each other? */
+function boxesMeet(a: readonly number[], b: readonly number[], reach: number): boolean {
+  return !(a[2] + reach < b[0] || b[2] + reach < a[0] || a[3] + reach < b[1] || b[3] + reach < a[1]);
 }
 
 /** Does the segment ab meet the side s anywhere but at `end` (an endpoint of ab lying on s, the other off its line)? */
@@ -131,32 +133,6 @@ function meetsOff(a: LatticePoint, b: LatticePoint, s: Seg, ends: readonly Latti
     if (distToSegment(other, c, d) >= 1) return false;
   }
   return true;
-}
-
-/** Do two chains' polylines meet anywhere but at a shared end (where they may not overlap)? */
-function chainsMeet(p: readonly LatticePoint[], q: readonly LatticePoint[]): boolean {
-  const shared: LatticePoint[] = [];
-  for (const e of [p[0], p[p.length - 1]]) for (const f of [q[0], q[q.length - 1]]) if (e.x === f.x && e.y === f.y) shared.push(e);
-  for (let i = 0; i + 1 < p.length; i += 1) {
-    for (let j = 0; j + 1 < q.length; j += 1) {
-      const a = p[i];
-      const b = p[i + 1];
-      const c = q[j];
-      const d = q[j + 1];
-      if (!segmentsMeet(a, b, c, d)) continue;
-      let atShared = false;
-      for (const e of shared) {
-        const onAB = (a.x === e.x && a.y === e.y) || (b.x === e.x && b.y === e.y);
-        const onCD = (c.x === e.x && c.y === e.y) || (d.x === e.x && d.y === e.y);
-        if (!onAB || !onCD) continue;
-        const u = a.x === e.x && a.y === e.y ? b : a;
-        const v = c.x === e.x && c.y === e.y ? d : c;
-        if (angleBetweenCdeg({ x: u.x - e.x, y: u.y - e.y }, { x: v.x - e.x, y: v.y - e.y }) > 1) atShared = true;
-      }
-      if (!atShared) return true;
-    }
-  }
-  return false;
 }
 
 /** The validation context: the obstacle sides and each chain's allowed ends and side of the wall. */
@@ -301,10 +277,11 @@ function junctionKind(g: ArterialGraph, polys: readonly Simplified[], v: number,
  * attach point's lattice neighbour lying beyond it, the next edge passing the attach point within a few cm): the point
  * is dropped and the course runs straight along the segment it folded onto, until none is left. Pinned points are never
  * dropped, nor a point whose two neighbours' segment would meet one of `avoid`'s sides (the plaza's, the wall's, the
- * water's) but at its own ends. Where the course then crosses itself — a shortcut over a stretch reaching into the
+ * water's) but at its own ends. Where the course then meets itself — a shortcut over a stretch reaching into the
  * spur's sliver, or the part as given (its segment from the attach point, or its stub to the frame, laid off the
- * lattice) — it is cut there under the same guard (`withoutCrossings`, c-03 S5); where that cannot be, and where there is
- * neither spur nor crossing, the part is returned as it is.
+ * lattice) — it is cut there under the same guard (`withoutCrossings`, c-03 S5), and so where two points of it, not next to
+ * each other, stand within √2 · `attractCm`: a junction between the two would make them points of two chains (c-03 S6).
+ * Where that cannot be, and where there is neither spur nor crossing, the part is returned as it is.
  */
 function withoutSpurs(r: S4Route, avoid: readonly Seg[]): S4Route {
   const pts = r.points;
@@ -324,7 +301,11 @@ function withoutSpurs(r: S4Route, avoid: readonly Seg[]): S4Route {
     if (cut === -1) break;
     keep[cut] = false;
   }
-  const points = withoutCrossings(pts.filter((_p, i) => keep[i]), (a, b) => !avoid.some((side) => meetsOff(a.at, b.at, side, [a.at, b.at])));
+  const left = pts.filter((_p, i) => keep[i]);
+  const clear = (a: RoutePoint, b: RoutePoint): boolean => !avoid.some((side) => meetsOff(a.at, b.at, side, [a.at, b.at]));
+  // Another street may end at or cross any point of it, so each is read as the end of a chain (c-03 S6) — but where that asks
+  // for a cut the guard forbids, the part is cut as one chain would need it.
+  const points = withoutCrossings(left, clear, [], new Set(left)) ?? withoutCrossings(left, clear);
   if (points === null || points.length === pts.length) return r;
   return { ...r, points, spans: r.spans.map((s) => ({ at: points.indexOf(pts[s.at]), bridge: s.bridge })) };
 }
@@ -375,7 +356,7 @@ export function commitRoutes(routes: readonly S4Route[], k: Kernel, opts: Commit
     for (const o of g.chains) {
       if (o.index === c.index) continue;
       const b = box(raw[o.index]);
-      if (boxesMeet([near[0] - 5000, near[1] - 5000, near[2] + 5000, near[3] + 5000], b)) others.push(asRing(raw[o.index]));
+      if (boxesMeet(near, b, 5000)) others.push(asRing(raw[o.index]));
     }
     return simplifyChain(raw[c.index], held[c.index], { minSegmentCm: opts.spacingCm, obstacles: [...fixedObstacles, ...others] });
   });
@@ -418,41 +399,6 @@ export function commitRoutes(routes: readonly S4Route[], k: Kernel, opts: Commit
   for (const c of g.chains) {
     while (level[c.index] < 2 && !chainKeeps(g, c, course(c.index), rules, sideOf[c.index])) level[c.index] += 1;
   }
-  const boxes = g.chains.map((c) => box(course(c.index)));
-  for (let round = 0; round < 3; round += 1) {
-    let changed = false;
-    for (let i = 0; i < g.chains.length; i += 1) {
-      // Its own course first (c-03 S5): corner cutting, the curvature limit and a bent arm each may lay a chain across a
-      // held point or a bend of itself; its lattice course is a stretch of a simple route part.
-      if (level[i] < 2 && crossingOf(course(i)) !== null) {
-        level[i] += 1;
-        boxes[i] = box(course(i));
-        changed = true;
-      }
-      for (let j = i + 1; j < g.chains.length; j += 1) {
-        if (!boxesMeet(boxes[i], boxes[j])) continue;
-        if (!chainsMeet(course(i), course(j))) continue;
-        for (const x of [i, j]) {
-          if (level[x] < 2) {
-            level[x] += 1;
-            boxes[x] = box(course(x));
-            changed = true;
-          }
-        }
-      }
-    }
-    if (!changed) break;
-  }
-  // The water rule on the courses as they stand (C-0250): down to the lattice course, then refused, never committed.
-  for (const c of g.chains) {
-    while (overWater(g, c, course(c.index), rules)) {
-      if (level[c.index] === 2) return err('E_INVARIANT', waterRefusal(g, c));
-      level[c.index] += 1;
-    }
-  }
-  let unsmoothed = 0;
-  for (const l of level) if (l > 0) unsmoothed += 1;
-
   // Ways, in destination order: each route part claims the chains no earlier part claimed.
   const owner = new Array<number>(g.chains.length).fill(-1);
   const wayChains: { chain: number; forward: boolean }[][] = [];
@@ -483,6 +429,42 @@ export function commitRoutes(routes: readonly S4Route[], k: Kernel, opts: Commit
     wayChains.push([{ chain: c.index, forward: true }]);
     wayRoute.push(c.routes[0] ?? 0);
   }
+  const boxes = g.chains.map((c) => box(course(c.index)));
+  for (let round = 0; round < 3; round += 1) {
+    let changed = false;
+    for (let i = 0; i < g.chains.length; i += 1) {
+      // Its own course first (c-03 S5): corner cutting, the curvature limit and a bent arm each may lay a chain across a
+      // held point or a bend of itself, or beside it within `attractCm` (c-03 S6: the batch would be refused, and every
+      // chain of the town laid on its lattice course); its lattice course is a stretch of a simple route part.
+      if (level[i] < 2 && crossingOf(course(i)) !== null) {
+        level[i] += 1;
+        boxes[i] = box(course(i));
+        changed = true;
+      }
+      for (let j = i + 1; j < g.chains.length; j += 1) {
+        if (!boxesMeet(boxes[i], boxes[j], 2 * TOUCH_CM)) continue;
+        if (!coursesMeet(course(i), course(j), owner[i] === owner[j])) continue;
+        for (const x of [i, j]) {
+          if (level[x] < 2) {
+            level[x] += 1;
+            boxes[x] = box(course(x));
+            changed = true;
+          }
+        }
+      }
+    }
+    if (!changed) break;
+  }
+  // The water rule on the courses as they stand (C-0250): down to the lattice course, then refused, never committed.
+  for (const c of g.chains) {
+    while (overWater(g, c, course(c.index), rules)) {
+      if (level[c.index] === 2) return err('E_INVARIANT', waterRefusal(g, c));
+      level[c.index] += 1;
+    }
+  }
+  let unsmoothed = 0;
+  for (const l of level) if (l > 0) unsmoothed += 1;
+
   const wayIds = wayChains.map((_w, i) => `way:${String(i)}`);
 
   // Junctions: every chain end, numbered by its point.
@@ -660,7 +642,7 @@ export function commitRoutes(routes: readonly S4Route[], k: Kernel, opts: Commit
     }
   }
 
-  // The bridges a span uses become built; the gates take their outward way and junction.
+  // The bridges a span uses become built; the main gates take their outward way and junction (a water gate has neither).
   const spanWay = new Map<Id, Id>();
   g.chains.forEach((c) => {
     if (c.span !== null && !spanWay.has(c.span)) spanWay.set(c.span, wayIds[owner[c.index]]);
