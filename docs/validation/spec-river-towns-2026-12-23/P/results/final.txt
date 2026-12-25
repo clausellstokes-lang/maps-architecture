@@ -1,0 +1,56 @@
+out/F0.jsonl streets astray (m) []
+out/F1.jsonl streets astray (m) [('river', 9, 23)]
+out/F2.jsonl streets astray (m) [('relief-60', 5, 39), ('flat', 7, 22), ('river', 9, 23)]
+towns 30 refused [] | walls, gates, bare gates, districts inside as with rows [30, 30, 30, 29]
+fingers within 100 m of a main road 0.55 (0.43-0.72) | land outside ha 135 (106-176) | farthest from its gate m 1206 (993-1213)
+rows within 100 m of a main road 0.55 (0.43-0.72) | land outside ha 135 (106-176) | farthest from its gate m 1206 (993-1213)
+clusters within 100 m of a main road 0.57 (0.46-0.71) | land outside ha 135 (105-176) | farthest from its gate m 1285 (1198-1392)
+clusters a town 8 (5-8) part of the land outside 0.08 (0.05-0.12) with rows 0.10 (0.06-0.17) size ha 1.30 (0.42-4.51) on lanes 84 of 219 crossed 10 rings []
+out/F0.jsonl 30 refused []
+   {'land': '135 (106-176)', 'short': '218 (215-220)', 'suburb': '1206 (993-1213)', 'far': '1206 (993-1213)', 'near': '0.55 (0.43-0.72)', 'out': '10 (8-13)', 'big': '24 (18-32)', 'streets': '174 (108-223)', 's5': '6.0 (2.6-10.3)', 's8': '0.0 (0.0-0.0)', 'cl': '0.0 (0.0-0.0)', 'rows': '0.0 (0.0-0.0)', 'inn': '16 (15-17)'}
+out/F2.jsonl 30 refused []
+   {'land': '135 (105-176)', 'short': '-2 (-5--0)', 'suburb': '1206 (946-1215)', 'far': '1285 (1198-1392)', 'near': '0.57 (0.46-0.71)', 'out': '18 (14-22)', 'big': '23 (16-29)', 'streets': '171 (115-215)', 's5': '7.0 (3.7-10.9)', 's8': '0.0 (0.0-0.0)', 'cl': '8.1 (4.6-11.5)', 'rows': '2.1 (0.0-6.8)', 'inn': '16 (15-17)'}
+== blocks at 25
+b {'n': 10, 'b': 14061, 'big': 5, 'bigha': 3.9, 'noroad': 0, 'uncut': 0, 'uncutha': 0.0, 'ref': 0, 'worst': (9890, 'relief-60 5')} minutes a town 1.8
+flat 10 stop 7091 road 1.6 at (-64, 484) inside wall 328.2 thin 22.3 [] near lane start 685.1
+flat 10 stop 7275 road 5.0 at (1470, 1250) outside wall 729.1 thin 27.6 [('leftover', 1.72, 2)] near lane start 712.5
+flat 3 stop 7377 road 1.8 at (-309, -615) inside wall 280.9 thin 32.4 [] near lane start 1162.6
+relief-60 7 stop 7451 road 1.6 at (-468, -233) inside wall 126.6 thin 37.0 [] near lane start 457.1
+relief-60 5 stop 9890 road 1.5 at (545, -1600) outside wall 646.0 thin 32.7 [('leftover', 1.6, 2)] near lane start 629.4
+relief-60 3 road 212 42 left 0.67/d0.56/o0.59 right 1.00/d1.00/o1.00 sides 3
+relief-60 5 fork 102 38 left 0.56/d0.40/o0.44 right 0.56/d0.40/o0.44 sides 3
+relief-60 5 gate 138 40 left 1.00/d1.00/o1.00 right 0.78/d0.57/o0.57 sides 3
+relief-60 5 fork 69 41 left 0.52/d0.39/o0.00 right 0.52/d0.39/o0.00 sides 3
+river 2 road 141 34 left 0.62/d0.51/o0.51 right 1.00/d0.92/o0.92 sides 3
+clusters land covered by blocks 0.896
+out/C25.jsonl 10 refused []
+   {'land': '76 (75-78)', 'short': '-3 (-5--2)', 'suburb': '1034 (930-1211)', 'far': '1210 (930-1327)', 'near': '0.67 (0.60-0.74)', 'out': '12 (11-14)', 'big': '17 (13-22)', 'streets': '97 (85-104)', 's5': '4.3 (2.9-6.4)', 's8': '100.0 (89.7-114.0)', 'cl': '7.9 (5.4-12.5)', 'rows': '2.4 (0.0-7.6)', 'inn': '16 (15-17)'}
+== blocks at 45
+b {'n': 10, 'b': 20108, 'big': 17, 'bigha': 14.5, 'noroad': 0, 'uncut': 1, 'uncutha': 0.2, 'ref': 0, 'worst': (12160, 'flat 3')} minutes a town 2.6
+flat 10 stop 7091 road 1.6 at (-68, 485) inside wall 328.2 thin 22.3 [] near lane start 344.8
+flat 10 stop 7702 road 1.5 at (306, -1573) outside wall 693.9 thin 26.0 [('leftover', 1.87, 2)] near lane start 728.2
+flat 3 stop 10268 road 1.5 at (-1, 619) outside wall 15.0 thin 29.4 [('leftover', 4.57, 7)] near lane start 1.5
+flat 3 stop 12160 road 0.0 at (-1297, -1165) outside wall 419.4 thin 36.6 [] near lane start 1963.7
+river 4 stop 8011 road 0.0 at (58, 1332) outside wall 453.8 thin 35.1 [] near lane start 437.2
+river 4 stop 8570 road 1.5 at (750, 738) outside wall 292.9 thin 27.8 [('leftover', 1.56, 2)] near lane start 530.0
+river 8 stop 8504 road 1.5 at (-1856, -479) outside wall 1053.5 thin 34.5 [('leftover', 3.88, 6)] near lane start None
+river 1 stop 7860 road 1.5 at (-714, -22) inside wall 8.0 thin 33.7 [] near lane start None
+relief-60 7 stop 7429 road 1.6 at (-469, -233) inside wall 126.7 thin 36.9 [] near lane start 415.6
+relief-60 7 stop 8264 road 1.5 at (2360, 848) outside wall 1189.3 thin 28.3 [('leftover', 3.3, 4)] near lane start 1172.
+relief-60 7 stop 8296 road 1.5 at (-84, -603) outside wall 15.0 thin 34.1 [] near lane start 1.5
+relief-60 3 stop 7987 road 1.5 at (1206, -397) outside wall 541.1 thin 27.1 [('leftover', 1.89, 2)] near lane start 1274
+relief-60 3 stop 7753 road 0.0 at (-191, 1001) outside wall 333.9 thin 26.2 [('leftover', 1.52, 2)] near lane start 317.
+relief-60 5 stop 9891 road 0.0 at (1361, -1373) outside wall 918.2 thin 32.7 [('leftover', 1.6, 2)] near lane start 962.
+river 2 stop 8979 road 1.5 at (1868, -856) outside wall 1208.3 thin 30.6 [] near lane start None
+river 2 stop 8960 road 1.5 at (2060, -679) outside wall 1336.3 thin 33.3 [('leftover', 3.29, 4)] near lane start None
+river 2 stop 7687 road 1.5 at (2010, -680) outside wall 1292.6 thin 27.8 [('leftover', 3.29, 4)] near lane start None
+relief-60 3 gate 215 42 left 0.81/d0.69/o0.69 right 0.74/d0.61/o0.61 sides 3
+relief-60 3 road 212 42 left 0.67/d0.56/o0.59 right 1.00/d1.00/o1.00 sides 3
+relief-60 5 gate 138 40 left 1.00/d1.00/o1.00 right 0.78/d0.57/o0.57 sides 3
+relief-60 5 fork 237 41 left 0.77/d0.55/o0.24 right 0.77/d0.55/o0.24 sides 3
+relief-60 5 wedge 280 37 left 0.78/d0.64/o0.64 right 1.00/d1.00/o1.00 sides 3
+clusters land covered by blocks 0.911
+out/C45.jsonl 10 refused []
+   {'land': '182 (179-185)', 'short': '-2 (-5-1)', 'suburb': '1207 (1191-1213)', 'far': '1305 (1204-1433)', 'near': '0.52 (0.41-0.60)', 'out': '18 (16-22)', 'big': '24 (22-29)', 'streets': '206 (188-227)', 's5': '5.8 (3.5-7.7)', 's8': '144.8 (125.2-156.6)', 'cl': '7.7 (5.0-8.6)', 'rows': '0.9 (0.0-3.4)', 'inn': '16 (15-17)'}
+
+[exited with code 0]

@@ -1,0 +1,19 @@
+{
+ "id": "M0-c-04",
+ "tag": "s20",
+ "scan": "packages/layout/test/growth",
+ "rows": "on ruling J897 (1) of 2026-12-25 and queue rows Q339 and Q314 (part of THE ONE CHANGE of J848). A seat may open, in docs/validation/walls-at-rivers-2026-12-25/, README.md, round-c04-s14.json and design-sentences.json, and nothing else there.",
+ "this": "HELD: a draft of this seat, bound when M0-c-01 S18, M0-c-04 S14 and S16 (the river's rounds) stand on one tree with M0-c-04 S10, M0-e-04 S8 and M0-c-04 S15 (what stands outside the last wall). WHAT THIS ROUND IS: the places where the two meet and which neither could build alone. Its owns are packages/layout/src/growth/mainRoads.ts, boundary.ts and packages/layout/test/growth/s5ab/. A DECLARED SHIFT of the last, unwalled stage of every town whose last wall is bounded by a river.",
+ "lines": [
+  {
+   "line": "LINE 1 — THE FIELD OF THE LAND OUTSIDE IS READ ON THE RIVER ROUND'S LATTICE.",
+   "evidence": "M0-c-04 S14 LINE 3 makes the unwalled stage's own lattice: the quay between the last wall and the river is no land, and no edge crosses a deck wider than 300 m. M0-c-04 S10's `ribbonField` was built beside it on the plain lattice.",
+   "required_change": "`ribbonField`, and with it the weights, the reaches, the rows' and the clusters' question whether ground is good, read S14's lattice of the stage. PINS, which S14 could not hold alone: the far bank's land lies within 1.2 times the asked land's half width of a standing road; no row of plots and no cluster on the quay; a made deck of 310 m: no land beyond it and the report says so, of 290 m: land; a town with no bounding river byte-identical. MUTANTS: the field on the plain lattice; the rows on the plain lattice alone."
+  },
+  {
+   "line": "LINE 2 — THE BRIDGE'S ROAD STANDS AMONG THE FIRST TWO THAT SHARE THE LAND OUTSIDE.",
+   "evidence": "J897 (1). The study knows something of the far bank for 25 of 43 towns walled on one side, and 23 of these had an open suburb or a small walled town there. With the drawn order alone river CITY 33 (centre moved, 70 m) had 0.0 of 35.6 ha across the river, for its bridge's road drew a late place and stood bare.",
+   "required_change": "In the rank of the roads that leave the last wall (M0-c-04 S15 LINE 1, THE RANK), for a slice with a bridge gate: after the order is drawn and before the roads under `outsideLeastHa` fall out, the bridge's road, where it stands later than the second, changes places with the second (not where M0-c-04 S14's LINE 3 bars it from the far bank, its crossing wider than 300 m). Where it is first or second nothing moves. No draw is added and no number of another road's changes. PINS: a made town with five roads whose bridge's road draws the fourth place: the order is 1, 4, 3, 2, 5 of the drawn one; the bridge's road drawn first stays first; a town with no bridge gate byte-identical; river CITY 33 as above: at least 2 ha on the far bank (the trial 3.8 of 35.6; river 20: 8.3 of 38.8). MUTANTS: the exchange after the roads have fallen out (a bare bridge stays bare); moved to the first place; the roads between moved up by one."
+  }
+ ]
+}
