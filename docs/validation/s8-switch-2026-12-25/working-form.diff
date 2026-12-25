@@ -412,24 +412,64 @@ index ce7425eb..518d7958 100644
  export { absorbSliver, FACE_KIND_RESIDUE, mergeFaces } from './merge.js';
  export { radialSplit, ringBand } from './fan.js';
 diff --git a/plat/packages/layout/src/fields/cuts.ts b/plat/packages/layout/src/fields/cuts.ts
-index e193b95f..f4aabbd4 100644
+index e193b95f..82afbced 100644
 --- a/plat/packages/layout/src/fields/cuts.ts
 +++ b/plat/packages/layout/src/fields/cuts.ts
-@@ -10,8 +10,9 @@
+@@ -10,9 +10,10 @@
  // plateau), no cut can split it: the cut moves to the nearest index where the sorted values step (the nearer below on a
  // tie), the cuts stay ascending, and the miss is reported in cells (`errorCells`) — never hidden. With no land cell the
  // default cuts of bands.json stand (`from: 'default'`).
 +import { ratio } from '@plat/kernel';
  import { bandOf, defaultBandCuts } from '@plat/tables';
 -import type { FieldBands } from '@plat/model';
+-import type { CutResult, FieldName } from './types.js';
 +import type { FieldBands, Id } from '@plat/model';
- import type { CutResult, FieldName } from './types.js';
++import type { CutResult, FieldName, ScalarField } from './types.js';
  
  /** The middle band (§4.5): the band where the shares' cumulative sum first passes one half. */
-@@ -114,3 +115,21 @@ export function holdBand(value: number, held: string, fb: FieldBands): string {
+ export function middleOf(bands: readonly string[], shares: readonly number[]): string {
+@@ -114,3 +115,59 @@ export function holdBand(value: number, held: string, fb: FieldBands): string {
    if (value >= lo && value <= hi) return held;
    return bandOf(value, fb);
  }
++
++/**
++ * A district's pass-1 value of a field (C-0264 (6)): the mean of its coarse faces' stored values weighted by their
++ * cells; the plain mean of its faces' values when none holds a cell centre. A district that owns no face of the field
++ * has no value: a RangeError (the base's S8 refuses such an input `E_INVARIANT` before it reads a value, C-0443 (3)) —
++ * never the field's value at some other point.
++ */
++export function districtValue(field: Pick<ScalarField, 'field' | 'faces'>, district: Id): number {
++  let cells = 0;
++  let sum = 0;
++  let n = 0;
++  let plain = 0;
++  for (const fv of field.faces) {
++    if (fv.owner !== district) continue;
++    cells += fv.cells;
++    sum += fv.value * fv.cells;
++    n += 1;
++    plain += fv.value;
++  }
++  if (cells > 0) {
++    const r = ratio(sum, cells, 'count');
++    if (r.ok) return r.value;
++  }
++  const r = ratio(plain, n, 'count');
++  if (!r.ok) throw new RangeError(`districtValue: the district ${district} owns no face of the ${field.field} field (C-0443 (3))`);
++  return r.value;
++}
++
++/**
++ * The town's quarters as its cuts were taken (`FieldBands.order`), in the order the districts are handed in (S6's, by lineage). A
++ * district that owns no face of the field has no value and no place: S8 refuses such a town before it reads one (C-0443 (3)).
++ */
++export function quartersInOrder(field: Pick<ScalarField, 'field' | 'faces'>, districts: readonly { readonly id: Id }[]): NonNullable<FieldBands['order']> {
++  return districts.flatMap((d) => {
++    const own = field.faces.filter((f) => f.owner === d.id);
++    return own.length === 0 ? [] : [{ district: d.id, mean: districtValue(field, d.id), land: own.reduce((n, f) => n + f.cells, 0) }];
++  });
++}
 +
 +/**
 + * A quarter's place in its town's order (§4.5): the share of the quarters' land that is poorer than it, in [0, 1]. Another quarter's
@@ -448,6 +488,30 @@ index e193b95f..f4aabbd4 100644
 +  const p = ratio(poorer, all, 'count');
 +  return p.ok ? Math.max(0, Math.min(1, p.value)) : 0.5;
 +}
+diff --git a/plat/packages/layout/src/fields/pass1.ts b/plat/packages/layout/src/fields/pass1.ts
+index 82f234bc..0748e64d 100644
+--- a/plat/packages/layout/src/fields/pass1.ts
++++ b/plat/packages/layout/src/fields/pass1.ts
+@@ -28,7 +28,7 @@ import { coveringGrid, terrainSampler, type SiteResources } from '@plat/site';
+ import { loadWorkLimits, workLimitOf, type Table, type TableView, type WorkLimitsTable } from '@plat/tables';
+ import { PI } from '../siting/geom.js';
+ import { blur3, boxFor, type BoxSpec } from './blur.js';
+-import { cutPoints, fieldBands } from './cuts.js';
++import { cutPoints, fieldBands, quartersInOrder } from './cuts.js';
+ import { distanceTransform, type DistanceField } from './edt.js';
+ import { cellOf, cx, cy, fieldGrid, fillRings, invCell, markArea, markPath, markPoint } from './grid.js';
+ import { fieldsCells, fieldsOwnTable, isDistanceClass, type FieldCells, type FieldsCells, type TermCells } from './table.js';
+@@ -546,7 +546,9 @@ export function fieldsPass1(site: FieldSite, districts: FieldDistricts, tables:
+       return { key: f.key, owner: f.owner, cells: counts[fi], value };
+     });
+     const cut: CutResult = cutPoints(values, cells.shares, land);
+-    const bands: FieldBands = fieldBands(fc.field, cut, cells.bands, cells.shares, cells.hysteresis, opts.epoch ?? 0);
++    const cutBands: FieldBands = fieldBands(fc.field, cut, cells.bands, cells.shares, cells.hysteresis, opts.epoch ?? 0);
++    // the quarters' order stands beside the cuts it was taken with (§4.5)
++    const bands: FieldBands = fc.field === 'prosperity' ? { ...cutBands, order: quartersInOrder({ field: fc.field, faces }, districts.districts) } : cutBands;
+     // the oracle's per-term rasters, computed on first read (each term weighted and smoothed alone)
+     const cache = new Map<DriverTerm, Float64Array>();
+     const termRaster = (t: TermCells): Float64Array => {
 diff --git a/plat/packages/layout/src/infill/bentCutFabric.ts b/plat/packages/layout/src/infill/bentCutFabric.ts
 index 47428155..8b18d657 100644
 --- a/plat/packages/layout/src/infill/bentCutFabric.ts
@@ -1192,14 +1256,14 @@ index bb406f13..c8bf0378 100644
      ],
      workLimits: laws(wl),
 diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
-index d44cf730..b656eb46 100644
+index d44cf730..b0b86bc4 100644
 --- a/plat/packages/layout/src/pipeline/base.ts
 +++ b/plat/packages/layout/src/pipeline/base.ts
 @@ -36,6 +36,7 @@ import { s6Table } from '../districts/table.js';
  import type { S6Output, WallLine } from '../districts/types.js';
  import { commitS3Slice, type S3Commit } from '../enceinte/commit.js';
  import { baseEnceinte, ENCEINTE_STRATEGY_ID } from '../enceinte/trace.js';
-+import { placeInOrder } from '../fields/cuts.js';
++import { districtValue, placeInOrder } from '../fields/cuts.js';
  import { fieldDriverSources, fieldFaces } from '../fields/sources.js';
  import { fieldsPass1, type FieldsPass1 } from '../fields/pass1.js';
  import { fieldsOwnTable } from '../fields/table.js';
@@ -1222,20 +1286,41 @@ index d44cf730..b656eb46 100644
  }
  
  // ---- the batch watch -----------------------------------------------------------------------------------------------------
-@@ -869,7 +871,11 @@ function stageS6(opts: BaseOptions): PipelineStage<S6In | null, Record<string, u
-       const stream = ctx.stream(concern, TOWN_ROOT, ctx.streamOpts(concern, TOWN_ROOT));
-       const fields = fieldsPass1({ frame: p.frame, rung: site.rung, terrain: input.terrain, resources: input.resources ?? null, sources }, { districts: s6.districts, faces: fieldFaces(p) }, ctx.tables, stream);
-       if (!fields.ok) return refused(fields);
--      const f = fields.value;
-+      const pass = fields.value;
-+      // The quarters' order stands beside the cuts it was taken with (§4.5).
-+      const cellsOf = (id: Id): number => pass.prosperity.faces.reduce((n, fv) => n + (fv.owner === id ? fv.cells : 0), 0);
-+      const order = districtWithoutValue(s6.districts, pass) !== null ? undefined : s6.districts.map((d) => ({ district: d.id, mean: districtValue(pass.prosperity, d.id), land: cellsOf(d.id) }));
-+      const f: FieldsPass1 = order === undefined ? pass : { ...pass, prosperity: { ...pass.prosperity, bands: { ...pass.prosperity.bands, order } } };
-       return ok(
-         { s6, districts: s6.districts, seams: s6.seams, quarters: s6.quarters, typing: s6.typing, fields: f, fieldBands: [f.prosperity.bands, f.density.bands, f.greenery.bands] },
-         [...r.warnings, ...fields.warnings],
-@@ -943,6 +949,8 @@ export function baseS8Input(input: S8In, kernel: Kernel, ctx: Pick<PipelineConte
+@@ -887,32 +889,7 @@ interface S8In {
+   readonly fields: FieldsPass1;
+ }
+ 
+-/**
+- * A district's pass-1 value of a field (C-0264 (6)): the mean of its coarse faces' stored values weighted by their
+- * cells; the plain mean of its faces' values when none holds a cell centre. A district that owns no face of the field
+- * has no value: a RangeError (the base's S8 refuses such an input `E_INVARIANT` before it reads a value, C-0443 (3)) —
+- * never the field's value at some other point.
+- */
+-export function districtValue(field: ScalarField, district: Id): number {
+-  let cells = 0;
+-  let sum = 0;
+-  let n = 0;
+-  let plain = 0;
+-  for (const fv of field.faces) {
+-    if (fv.owner !== district) continue;
+-    cells += fv.cells;
+-    sum += fv.value * fv.cells;
+-    n += 1;
+-    plain += fv.value;
+-  }
+-  if (cells > 0) {
+-    const r = ratio(sum, cells, 'count');
+-    if (r.ok) return r.value;
+-  }
+-  const r = ratio(plain, n, 'count');
+-  if (!r.ok) throw new RangeError(`districtValue: the district ${district} owns no face of the ${field.field} field (C-0443 (3))`);
+-  return r.value;
+-}
++export { districtValue };
+ 
+ /**
+  * The first district S6 wrote that owns no face of pass 1's prosperity or density field, with that field's name, or
+@@ -943,6 +920,8 @@ export function baseS8Input(input: S8In, kernel: Kernel, ctx: Pick<PipelineConte
    const site = input.slice.site;
    const regimes = site.tables.table('regimes');
    const reroll = ctx.streamOpts(CONCERNS['cut.stop'], TOWN_ROOT).reroll;
@@ -1244,7 +1329,7 @@ index d44cf730..b656eb46 100644
    const districts: S8District[] = input.s6.districts.map((d: District) => {
      const lineage = input.s6.lineages.get(d.id);
      if (lineage === undefined) throw new Error(`S8: S6 gave the district ${d.id} no lineage`);
-@@ -951,7 +959,7 @@ export function baseS8Input(input: S8In, kernel: Kernel, ctx: Pick<PipelineConte
+@@ -951,7 +930,7 @@ export function baseS8Input(input: S8In, kernel: Kernel, ctx: Pick<PipelineConte
        district: d,
        lineage,
        reroll,
@@ -1311,7 +1396,7 @@ index 8a4b0461..09f208c2 100644
        "straightCross2": {"value": 0.99, "unit": "ratio", "provenance": "ref:MFCG 12710731 square test (code), P5", "calibratable": false},
        "continuationCdeg": {"value": 600, "unit": "cdeg", "provenance": "architecture 2026-09-25", "calibratable": false},
 diff --git a/plat/packages/tables/data/granularity.json b/plat/packages/tables/data/granularity.json
-index b2fdc3b8..d41828ed 100644
+index b2fdc3b8..e6608743 100644
 --- a/plat/packages/tables/data/granularity.json
 +++ b/plat/packages/tables/data/granularity.json
 @@ -1,29 +1,29 @@
@@ -1338,14 +1423,14 @@ index b2fdc3b8..d41828ed 100644
      "prosperous": {
        "frontageM": {"value": [9, 14], "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": true},
 -      "depthM": {"value": [25, 40], "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": true},
-+      "depthM": {"value": [30.5, 56], "unit": "m", "provenance": "M-1 2026-10-04", "calibratable": true},
++      "depthM": {"value": [30.5, 48.5], "unit": "m", "provenance": "M-1 2026-10-04", "calibratable": true},
        "joinMax": {"value": 3, "unit": "count", "provenance": "architecture 2026-09-25", "calibratable": true},
        "vacancyShare": {"value": 0.08, "unit": "share", "provenance": "architecture 2026-09-25", "calibratable": true}
      },
      "rich": {
        "frontageM": {"value": [14, 25], "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": true},
 -      "depthM": {"value": [30, 60], "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": true},
-+      "depthM": {"value": [36.5, 84], "unit": "m", "provenance": "M-1 2026-10-04", "calibratable": true},
++      "depthM": {"value": [36.5, 66.5], "unit": "m", "provenance": "M-1 2026-10-04", "calibratable": true},
        "joinMax": {"value": 5, "unit": "count", "provenance": "architecture 2026-09-25", "calibratable": true},
        "vacancyShare": {"value": 0.05, "unit": "share", "provenance": "architecture 2026-09-25", "calibratable": true}
      }

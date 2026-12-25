@@ -1,5 +1,5 @@
 # The switch to the new block cutter and its cells (child GV): HALF DONE
 
-STILL OPEN: the last towns, the sweep of the depth rows' upper ends, 40 paired towns, the red list, fusion-ng phase a, both fresh readers.
-The two round files are first drafts: M0-s-02 S2 has no file yet, because the ends of its deep rows wait for the sweep.
-`working-form.diff` applies on da4a5653 and still holds one line of the probe (`PROBE_ARENA` in stage.ts), which goes before the hand-back.
+DONE: the working form; 33 whole cities; the sweep of the depth rows' upper ends (48.5 and 66.5 m); the text of M0-s-02 S2, read by a fresh reader and its nine edits folded in.
+STILL OPEN: comparison.md (cited by M0-s-02 S2; fusion-ng phase a runs), reds.md, towns.tsv, the paired towns, the 8 s bar on a quiet machine, the fresh reader of M0-b-03 S13.
+`working-form.diff` applies on da4a5653 and still holds the probe switch `PROBE_ARENA` in stage.ts, which goes before the hand-back.
