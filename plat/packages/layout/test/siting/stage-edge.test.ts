@@ -4,9 +4,9 @@
 // (support.ts): every 5 m along the ring, with arms of 25 m.
 import { parseTable, TABLE_IDS, tableView } from '@plat/tables';
 import { describe, expect, it } from 'vitest';
-import { gatesOnBoundary, insideRing, levelSet, RIVER_BLUEPRINT, ringIsSimple, s3Slice, s6Table, type S3Slice, type Site } from '../../src/index.js';
+import { gatesOnBoundary, insideRing, levelSet, RIVER_BLUEPRINT, ringIsSimple, s3Slice, s6Table, selectNodes, type S3Slice, type Site } from '../../src/index.js';
 import { crossingPoint, keepsClear } from '../../src/siting/levelset.js';
-import { RELIEF_60, derived, sharpest, SEEDS, sliceOf, smallSite, vertexIndex } from './support.js';
+import { EVEN, P, RELIEF_60, derived, sharpest, SEEDS, sliceOf, smallSite, solvedField, vertexIndex } from './support.js';
 
 /** The outline is one simple ring with no outward corner over 60 degrees, the plaza inside it and clear. */
 function expectRound(s: S3Slice): void {
@@ -69,15 +69,23 @@ describe("a walled stage 1 stands on its rounded edge (C-0602)", () => {
     expect(walls.num('trace', 'edgeReachM')).toBe(150);
     const cell = (value: number, unit: string): unknown => ({ value, unit, provenance: 'own', calibratable: false });
     const reachOf = (reachM: number): Site => {
-      const patched = parseTable('walls', { table: 'walls', version: 1, section: '§4.8', rows: { trace: { edgeReachM: cell(reachM, 'm') }, gateLaw: { intercept: cell(1, 'count'), coefficient: cell(0.47, 'ratio'), apartM: cell(100, 'm') } } });
+      const patched = parseTable('walls', { table: 'walls', version: 1, section: '§4.8', rows: { trace: { edgeReachM: cell(reachM, 'm') }, gateLaw: { intercept: cell(1, 'count'), coefficient: cell(0.47, 'ratio'), apartM: cell(100, 'm'), joinM: cell(60, 'm') } } });
       return smallSite(3, { tables: { ...shipped, table: (id: string) => (id === 'walls' ? patched : shipped.table(id as never)) } as never });
     };
     const s = s3Slice(smallSite(3));
-    const at = (reachCm: number) => levelSet(s.field, s.threshold.t, { keepClear: [s.plaza.ring], round: { reachCm, first: true } }).selected;
+    const at = (reachCm: number) => levelSet(solvedField(s), s.threshold.t, { keepClear: [s.plaza.ring], round: { reachCm, first: true } }).selected;
     expect(s.levelSet.selected).toEqual(at(15_000));
     const wide = s3Slice(reachOf(60));
     expect(wide.levelSet.selected).toEqual(at(6_000));
     expect(wide.levelSet.selected).not.toEqual(s.levelSet.selected);
+  });
+
+  it("the pockets it counts are the rounding's own, on a town where the set before it has another number of them", () => {
+    // The check of round S9's town (its F1), on level ground with no land on it: a lake 200 m square inside the town.
+    const lake = [P(15_000, -10_000), P(35_000, -10_000), P(35_000, 10_000), P(15_000, 10_000)];
+    const s = s3Slice(smallSite(5, { frameAreaHa: 900, walledHa: 100, water: { faces: [lake], decks: [] }, tables: EVEN }), { requestedN: 3 });
+    expect(s.levelSet.filled).toBe(1);
+    expect(selectNodes(solvedField(s), s.threshold.t, [s.plaza.ring]).filled).toBe(0);
   });
 
   it("an unwalled stage 1 is not rounded: its edge is T's own, the crossings the edges' midpoints", () => {

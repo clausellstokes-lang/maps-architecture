@@ -11,7 +11,7 @@
 import { describe, expect, it } from 'vitest';
 import { approachUsable, buildLattice, classGeometryCm, crossingsOf, insideTurningCircles, routeGraph, routeLadder, siteCosts, solve, type Lattice, type RouteClass, type RouteRung } from '../../src/index.js';
 import { distToSegment, segmentMeetsRing } from '../../src/siting/geom.js';
-import { nearest, P, riverRing, smallSite, T } from './support.js';
+import { LEVEL, nearest, P, riverRing, smallSite, T } from './support.js';
 
 const radius = (c: RouteClass): number => classGeometryCm(T, c).minRadiusCm;
 const BAND = T.table('terrain').num('crossing', 'searchBandM') * 100;
@@ -186,7 +186,7 @@ describe("F-ROUTE's another crossing site within the band (§5.2; C-0085; C-0236
     // A second river at x −520 m with a square site far beyond the tilted site's band; the course crosses both.
     const west = riverRing(-54000, -50000, -120000, 120000);
     const GOOD = { id: 'bridge:3', a: P(-54000, -15000), b: P(-50000, -15000) };
-    const site = smallSite(1, { faces: [west, WIDE], decks: [GOOD, TILTED, SQUARE] });
+    const site = smallSite(1, { faces: [west, WIDE], decks: [GOOD, TILTED, SQUARE] }, LEVEL);
     const lattice = buildLattice(site, siteCosts(site));
     const rg = routeGraph(lattice);
     const from = nearest(lattice.points, P(-80000, -15000));
@@ -234,7 +234,7 @@ describe("F-ROUTE's band, read per crossing (C-0297, c-03 S3)", () => {
   };
 
   it("two rivers, both crossings failing their approach: each is given up for the usable site within its own band (note 14)", () => {
-    const site = smallSite(1, { faces: [WEST, WIDE], decks: [TILTED_W, SQUARE_W, TILTED, SQUARE] });
+    const site = smallSite(1, { faces: [WEST, WIDE], decks: [TILTED_W, SQUARE_W, TILTED, SQUARE] }, LEVEL);
     const lattice = buildLattice(site, siteCosts(site));
     // The second river's usable site lies within its own crossing's band and far beyond the first's.
     expect(apart(TILTED, SQUARE)).toBeLessThanOrEqual(BAND);

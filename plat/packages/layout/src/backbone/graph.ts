@@ -6,7 +6,10 @@
 // * a junction is a node of degree ≠ 2 or a pinned node; two junctions closer than `ways.json` `graph/junctionMergeM`
 //   merge into one, nearest pairs first: into the pinned one where one is pinned, else into the one of higher degree
 //   (ties: the lower, then leftmost point); two pinned junctions, or a gate and any junction, are kept apart and
-//   reported (a gate carries exactly its road out and its street in, §4.3 *Routes*);
+//   reported (a gate carries its road out and its street in alone, §4.3 *Routes*);
+// * but a junction less than `GATE_FORK_CM` from a gate IS the gate (c-03 S7): the way between the two would land on one
+//   vertex and the batch be refused. It is merged into the gate, which keeps its place, its pin and its id. The roads that
+//   met at the fork then part at the gate: it may carry more than two ways, and a way may run through it to the next gate;
 // * the routes are rewritten through the merge (a merged point becomes its keeper, a repeated point closes a loop that
 //   is cut out) and the graph rebuilt from them, so every chain is a run of whole route edges; a parallel fold's splice
 //   is cut the same way (c-03 S3);
@@ -89,13 +92,17 @@ function union(routes: readonly S4Route[]): { nodes: GraphNode[]; edges: GraphEd
   return { nodes, edges };
 }
 
+/** A junction nearer to a gate than this (cm) is the gate (see the header). */
+const GATE_FORK_CM = 100;
+
 function isJunction(n: GraphNode): boolean {
   return n.pin !== null || n.edges.length !== 2;
 }
 
 /**
  * The junction merge (see the header): which node each node is merged into (itself when kept), the merges made and the
- * pairs kept apart. The nodes of `alone` take part in no merge; a pair with one of them is kept apart as `crossing`.
+ * pairs kept apart. The nodes of `alone` take part in no merge; a pair with one of them is kept apart as `crossing`, or as
+ * `gate` where it is a gate's.
  */
 function mergePlan(nodes: readonly GraphNode[], mergeCm: number, alone: ReadonlySet<number>): { rep: Int32Array; merges: JunctionMerge[]; keptApart: JunctionKeptApart[] } {
   const rep = new Int32Array(nodes.length);
@@ -131,6 +138,13 @@ function mergePlan(nodes: readonly GraphNode[], mergeCm: number, alone: Readonly
     const b = nodes[rj];
     const dist = Math.sqrt(d2);
     if (a.pin === 'gate' || b.pin === 'gate') {
+      // A fork this near is the gate; not a second pin, nor a node whose merge would lay a route across itself.
+      if (dist < GATE_FORK_CM && (a.pin === null || b.pin === null) && !alone.has(i) && !alone.has(j)) {
+        const [gate, fork] = a.pin === 'gate' ? [ri, rj] : [rj, ri];
+        rep[fork] = gate;
+        merges.push({ kept: nodes[gate].at, merged: nodes[fork].at, distanceCm: dist });
+        continue;
+      }
       keptApart.push({ a: nodes[i].at, b: nodes[j].at, distanceCm: dist, why: 'gate' });
       continue;
     }

@@ -94,8 +94,9 @@ export interface JunctionMerge {
 }
 
 /**
- * Two junctions within the merge distance that were not merged: both pinned, or one a gate (C-0236 (3)), or a merge that
- * would lay a route across itself where the crossing cannot be cut (c-03 S6).
+ * Two junctions within the merge distance that were not merged: both pinned, or one a gate (C-0236 (3); less than 1 m from
+ * it an unpinned junction is merged into the gate, c-03 S7), or a merge that would lay a route across itself where the
+ * crossing cannot be cut (c-03 S6; with a gate, `gate`).
  */
 export interface JunctionKeptApart {
   readonly a: LatticePoint;
@@ -160,6 +161,11 @@ export interface RouteRung {
   /** False for a rung that did not hold (the next one runs); extra_bridge is `notBuilt` at M0 (M1). */
   readonly held: boolean;
   readonly why?: string;
+  /**
+   * An outward course that no rung brought to its own end (c-03 S7): the rung was taken on the way to the rim node nearest to
+   * that end that the ground alone reaches (`bank`), or to any rim node (`rim`). Absent: on the way to its own end.
+   */
+  readonly target?: 'bank' | 'rim';
 }
 
 /** S4's report (§5.4's rows it fills). */

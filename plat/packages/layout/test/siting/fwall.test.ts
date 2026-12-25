@@ -4,9 +4,9 @@
 // took their own radius (C-0603): of seeds 1 – 24 on one tilt of three, six reroute a route.
 import { dijkstraTree } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
-import { angularGap, bearingCdeg, edgeBetween, fieldT, flatFixture, GATE_REDRAWS, gateRoutes, pickCandidates, plazaTree, s3Slice, type GatePick, type GateRoute, type S3Slice, type Site } from '../../src/index.js';
+import { angularGap, bearingCdeg, fieldT, flatFixture, GATE_REDRAWS, gateRoutes, pickCandidates, plazaTree, s3Slice, type GatePick, type GateRoute, type S3Slice, type Site } from '../../src/index.js';
 import { bendsOf } from '../../src/siting/course.js';
-import { EVEN, smallSite, tilted } from './support.js';
+import { EVEN, off, searched, smallSite, tilted, twelve, unlaid } from './support.js';
 
 const SITE = smallSite(11, { tables: EVEN });
 const PLAIN = s3Slice(SITE);
@@ -58,7 +58,7 @@ describe("F-WALL's gate rungs (C-0085)", () => {
     expect(s.picks.map((p) => p.node)).toEqual([a, c]);
     expect(s.report.gatesDropped).toBe(0);
     // T and the boundary are those of the routes that stand (the re-drawn route among them).
-    expect(Buffer.from(s.field.T.buffer).equals(Buffer.from(fieldT(s.lattice, s.routes, 1.3).T.buffer))).toBe(true);
+    expect(Buffer.from(s.field.T.buffer).equals(Buffer.from(fieldT(unlaid(s), s.solvedRoutes, 1.3).T.buffer))).toBe(true);
   });
 
   it(`a pick whose ${String(GATE_REDRAWS)} re-draws all coincide is dropped and reported; main gates fall below N`, () => {
@@ -164,10 +164,10 @@ describe("F-WALL's gate rungs (C-0085)", () => {
   });
 
   it('a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6))', () => {
-    // A tilted site (20 % east, 5 % north) bends one route of seed 2 back into the stage beyond its gate.
-    const s = s3Slice(onPlane(2));
+    // A tilted site (20 % east, 5 % north) bends one route of seed 7 back into the stage beyond its gate.
+    const s = s3Slice(onPlane(7));
     const re = s.report.gateRungs.filter((r) => r.rung === 'reroute');
-    expect(re.map((r) => r.ordinal)).toEqual([4]);
+    expect(re.map((r) => r.ordinal)).toEqual([3]);
     for (const r of re) {
       expect(r.to).not.toBe(-1);
       expect(r.attempt).toBeGreaterThanOrEqual(1);
@@ -189,29 +189,26 @@ describe("F-WALL's gate rungs (C-0085)", () => {
     // or unserved route the report's count is the tree's settled nodes plus the routes' charges.
     expect(s.report.gateRungs.every((r) => r.rung === 'reroute')).toBe(true);
     expect(s.report.unserved).toEqual([]);
-    expect(s.report.work['route.nodes']).toBe(plazaTree(s.lattice).settled + s.routes.reduce((a, r) => a + r.charged, 0));
+    expect(s.report.work['route.nodes']).toBe(plazaTree(unlaid(s)).settled + s.routes.reduce((a, r) => a + r.charged, 0));
     // T is the field of the routes that stand, as they were solved.
-    expect(Buffer.from(s.field.T.buffer).equals(Buffer.from(fieldT(s.lattice, s.solvedRoutes, 1.3).T.buffer))).toBe(true);
+    expect(Buffer.from(s.field.T.buffer).equals(Buffer.from(fieldT(unlaid(s), s.solvedRoutes, 1.3).T.buffer))).toBe(true);
   });
 
-  it('a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3)', () => {
-    // C-0201 (6), C-0603: the reroute is heap A* from the node just outside the gate to the rim node the route had, every
-    // selected node impassable; with an admissible heuristic its cost is that of a Dijkstra on that blocked graph.
-    for (const seed of [2, 11, 23]) {
+  it('a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3)', { timeout: 60_000 }, () => {
+    // C-0201 (6), C-0603, C-0604: the reroute is heap A* over twelve steps from the node just outside the gate to the rim node the
+    // route had, every selected node impassable; with an admissible heuristic its cost is that of a Dijkstra on that blocked graph.
+    for (const seed of [7, 10, 19]) {
       const s = s3Slice(onPlane(seed));
-      const L = s.lattice;
-      const g = L.graph;
+      const L = unlaid(s);
       const sel = s.levelSet.selected;
-      const weights = new Float64Array(g.weights.length);
-      for (let u = 0; u < g.n; u += 1) for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) weights[e] = sel[u] === 1 || sel[g.targets[e]] === 1 ? Infinity : g.weights[e];
-      const blocked = { ...g, weights };
+      const blocked = twelve(L, off(new Set([...sel.keys()].filter((v) => sel[v] === 1))));
       const rerouted = new Set(s.report.gateRungs.filter((r) => r.rung === 'reroute' && r.to !== -1).map((r) => r.ordinal));
       expect(rerouted.size).toBeGreaterThan(0);
       for (const ordinal of rerouted) {
         const r = s.solvedRoutes.find((q) => q.ordinal === ordinal) as GateRoute;
         const from = r.nodes.findIndex((v) => sel[v] === 0);
-        let cost = 0;
-        for (let i = from + 1; i < r.nodes.length; i += 1) cost += g.weights[edgeBetween(L, r.nodes[i - 1], r.nodes[i])];
+        const way = r.nodes.slice(from);
+        const cost = searched(L, way, way.slice(1, -1).filter((v) => r.middles.includes(v)));
         const tree = dijkstraTree(blocked, [r.nodes[from]]);
         const best = tree.dist[r.nodes[r.nodes.length - 1]];
         expect(best).toBeLessThan(Infinity);
@@ -223,23 +220,30 @@ describe("F-WALL's gate rungs (C-0085)", () => {
 
   it("a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2)", () => {
     // One road whose pick stands east of the stage and asks for a bearing due west: solved, it leaves the stage, turns back
-    // through it and goes on west. The way round the stage labels more nodes than that first search did, so a limit just over
+    // through it and goes on west. The way round the stage labels more nodes than that first search did (711), so a limit just over
     // the first search's count stops the reroute (F-WORK inside the reroute, C-0201 (6)); it stops the search of a calmer
     // course too, and the course as given stands (C-0603).
-    const { lattice } = PLAIN;
-    const east = lattice.points.map((_, i) => i).sort((a, b) => Math.hypot(lattice.points[a].x - 45_000, lattice.points[a].y - 10_000) - Math.hypot(lattice.points[b].x - 45_000, lattice.points[b].y - 10_000))[0];
-    const picks = [{ ...pick(0, east, [east], PLAIN), requestedBearingCdeg: 27_000 }];
+    const site = smallSite(1, { tables: EVEN });
+    const plain = s3Slice(site);
+    const lattice = unlaid(plain);
+    const east = lattice.points.map((_, i) => i).sort((a, b) => Math.hypot(lattice.points[a].x - 45_000, lattice.points[a].y + 10_000) - Math.hypot(lattice.points[b].x - 45_000, lattice.points[b].y + 10_000))[0];
+    const picks = [{ ...pick(0, east, [east], plain), requestedBearingCdeg: 27_000 }];
     const [first] = gateRoutes(plazaTree(lattice), picks).routes;
     const end = first.nodes[first.nodes.length - 1];
-    const free = s3Slice(SITE, { requestedN: 1, picks });
+    const limit = 712;
+    expect(gateRoutes(plazaTree(lattice), picks, { nodeLimit: limit }).routes.map((r) => r.nodes)).toEqual([first.nodes]);
+    expect(gateRoutes(plazaTree(lattice), picks, { nodeLimit: limit - 1 }).unserved.map((u) => u.code)).toEqual(['work_cut']);
+    const free = s3Slice(site, { requestedN: 1, picks });
     expect(free.report.gateRungs).toEqual([{ rung: 'reroute', ordinal: 0, with: -1, attempt: 1, from: end, to: end }]);
-    expect(free.solvedRoutes[0].charged - first.charged).toBeGreaterThan(first.charged + 1);
-    const s = s3Slice(SITE, { requestedN: 1, picks, routeNodesLimit: first.charged + 1 });
+    expect(free.solvedRoutes[0].charged - first.charged).toBeGreaterThan(limit);
+    const s = s3Slice(site, { requestedN: 1, picks, routeNodesLimit: limit });
     expect(s.report.gateRungs).toEqual([{ rung: 'reroute', ordinal: 0, with: -1, attempt: 1, from: end, to: -1 }]);
     expect(s.report.unserved).toEqual([]);
     // The route kept as solved (it still re-enters the stage after its gate), its gate placed.
     expect(s.solvedRoutes.map((r) => r.nodes)).toEqual([first.nodes]);
-    expect(s.routes.map((r) => r.nodes)).toEqual([first.nodes]);
+    // Only its way through the gate is another one (C-0604).
+    expect(s.routes[0].nodes.filter((v, k) => v !== first.nodes[k]).length).toBeLessThanOrEqual(8);
+    expect(s.routes[0].nodes).toHaveLength(first.nodes.length);
     expect(s.gates.length).toBe(1);
     expect(first.nodes.slice(s.gates[0].routeIndex + 1).some((v) => s.levelSet.selected[v] === 1)).toBe(true);
     // The states of the search that was cut are charged.

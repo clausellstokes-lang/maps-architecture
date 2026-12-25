@@ -5,7 +5,8 @@
 // the crossing cut (c-03 S5; Q187 (b)): a course a splice or a merge makes cross itself between two of its points is cut
 // at the crossing where the loop holds no pin and no held point and the new join meets nothing it may not, else the
 // fold is not taken, the merge not made. And c-03 S6's (Q274): no cut of a loop loses a pin or a held point, a pass
-// within `attractCm` is a crossing, a merge not made for one is reported, a route no merge moves is left as given.
+// within `attractCm` is a crossing, a merge not made for one is reported, a route no merge moves is left as given. And
+// c-03 S7's: a fork less than 1 m from a gate is the gate.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { arterialGraph, foldParallel, type RoutePoint, type S4Route } from '../../src/index.js';
@@ -65,7 +66,7 @@ describe('the arterial graph (§4.3; C-0236 (3))', () => {
     expect(arterialGraph([a7, b, c7], MERGE).merges).toHaveLength(1);
   });
 
-  it('merges a junction into a pinned one, keeps two pinned ones apart, and never merges into a gate', () => {
+  it('merges a junction into a pinned one, keeps two pinned ones apart, and does not merge one 6 m off into a gate', () => {
     // An attach point (pinned, degree 1) 5 m from the split node (degree 3): merged into the attach point.
     const a = route('a', 0, [pin(0, 0), [500, 0], [1500, 1000], pin(2500, 2000, 'gate', 'gate:a')]);
     const b = route('b', 1, [pin(0, 0), [500, 0], [1500, -1000], pin(2500, -2000, 'gate', 'gate:b')]);
@@ -83,6 +84,63 @@ describe('the arterial graph (§4.3; C-0236 (3))', () => {
     const ge = arterialGraph([e, f], MERGE);
     expect(ge.keptApart.map((k) => k.why)).toEqual(['gate']);
     expect(ge.merges).toEqual([]);
+  });
+
+  it('merges a fork less than 1 m from a gate into the gate, in either order of the routes: the gate keeps its place, its pin and its id (c-03 S7)', () => {
+    const xs = (p: readonly RoutePoint[]): number[][] => p.map((q) => [q.at.x, q.at.y]);
+    const both = (x: number): S4Route[] => [
+      route('0', 0, [pin(0, 0), [10000, 0], [17500, 0], [x, 0], pin(20000, 0, 'gate', 'gate:0')]),
+      route('1', 1, [pin(0, 0), [10000, 0], [17500, 0], [x, 0], [19000, 3000], [18000, 6000], pin(20000, 9000, 'gate', 'gate:1')]),
+    ];
+    for (const swap of [false, true]) {
+      const near = both(19_901);
+      const g = arterialGraph(swap ? near.reverse() : near, MERGE);
+      expect(g.merges).toEqual([{ kept: P(20000, 0), merged: P(19901, 0), distanceCm: 99 }]);
+      expect(g.keptApart).toEqual([]);
+      const at = g.nodes.filter((n) => n.at.x === 20000 && n.at.y === 0);
+      expect(at.map((n) => [n.pin, n.pinId, n.edges.length])).toEqual([['gate', 'gate:0', 2]]);
+      expect(xs(g.routes.find((r) => r.id === '0')?.points ?? [])).toEqual([[0, 0], [10000, 0], [17500, 0], [20000, 0]]);
+      expect(xs(g.routes.find((r) => r.id === '1')?.points ?? [])).toEqual([[0, 0], [10000, 0], [17500, 0], [20000, 0], [19000, 3000], [18000, 6000], [20000, 9000]]);
+      // At 1 m the pair is kept apart, as at 6 m.
+      const far = both(19_900);
+      const h = arterialGraph(swap ? far.reverse() : far, MERGE);
+      expect(h.merges).toEqual([]);
+      expect(h.keptApart.map((k) => [k.distanceCm, k.why])).toEqual([[100, 'gate']]);
+    }
+  });
+
+  it("reads the pair's own distance, whatever either was merged into before (c-03 S7)", () => {
+    // The two forks 42 cm apart merge first, into the one of four arms, 110 cm from the gate; the other's own pair with the gate, 85 cm, brings both onto it.
+    const routes = [
+      route('a', 0, [pin(9000, 0), [110, 0], [110, 3000], pin(110, 9000, 'gate', 'gate:a')]),
+      route('b', 1, [pin(9000, 0), [110, 0], [110, -3000], pin(110, -9000, 'gate', 'gate:b')]),
+      route('c', 2, [pin(-9000, 3000), [-3000, 3000], [80, 30], [110, 0], [110, 3000], pin(110, 9000, 'gate', 'gate:a')]),
+      route('d', 3, [pin(-9000, 6000), [-3000, 6000], [80, 30], [110, 0], [110, 3000], pin(110, 9000, 'gate', 'gate:a')]),
+      route('e', 4, [pin(0, -3000), pin(0, 0, 'gate', 'gate:e')]),
+    ];
+    const g = arterialGraph(routes, MERGE);
+    expect(g.merges.map((m) => [m.kept, m.merged, Math.round(m.distanceCm)])).toEqual([[P(110, 0), P(80, 30), 42], [P(0, 0), P(110, 0), 85]]);
+    expect(g.keptApart).toEqual([]);
+    // Two gates, a gate and any other pin: kept apart, though a fork merged into the pin first.
+    const twin = arterialGraph([route('p', 0, [pin(0, 0), pin(9000, 0, 'gate', 'gate:p')]), route('q', 1, [pin(0, 9000), pin(9027, 0, 'gate', 'gate:q')])], MERGE);
+    expect(twin.merges).toEqual([]);
+    expect(twin.keptApart).toEqual([{ a: P(9000, 0), b: P(9027, 0), distanceCm: 27, why: 'gate' }]);
+    const deck = arterialGraph([
+      route('p', 0, [pin(0, 0), pin(6000, 0, 'deck_end', 'bridge:0'), [6000, 40], [6000, 3000], pin(6000, 9000, 'gate', 'gate:p')]),
+      route('q', 1, [pin(9000, 5000), [6000, 40], pin(5950, 60, 'gate', 'gate:q')]),
+    ], MERGE);
+    expect(deck.merges.map((m) => [m.kept, m.merged])).toEqual([[P(6000, 0), P(6000, 40)]]);
+    expect(deck.keptApart.map((k) => k.why)).toEqual(['gate', 'gate']);
+  });
+
+  it('keeps a gate and a fork that near apart where the merge would lay a route across itself, and returns (c-03 S7)', () => {
+    // The road out comes back past its own gate: onto it, the loop would hold the held point.
+    const out = route('out', 0, [pin(0, 0, 'gate', 'gate:0'), { at: P(3000, 0), held: true }, [3000, 3000], [0, 27], [-3000, 3000], pin(-9000, 9000, 'frame')], 'outward', 'through');
+    const late = route('late', 1, [pin(0, 9000, 'gate', 'gate:1'), [0, 27]], 'outward', 'through');
+    const g = arterialGraph([out, late], MERGE);
+    expect(g.merges).toEqual([]);
+    expect(g.keptApart).toEqual([{ a: P(0, 0), b: P(0, 27), distanceCm: 27, why: 'gate' }]);
+    expect(g.routes).toEqual([out, late]);
   });
 
   it('cuts out a loop a merge makes in a route', () => {
