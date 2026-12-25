@@ -20,7 +20,6 @@
 | GI | session_01FE9mEwKLw4Mur7CMDnQEfJ | `wip/child-kernel-reader` | READER, done @ d1543517 (docs/validation/read-a05-rounds-2026-12-23/): M0-a-05 S21 and S22, M0-a-06 S13 with M0-a-13 S4, and the order of M0-a-07 S5 |
 | GJ | session_01FE9mEtSRV4kgnWYY121hxC | `wip/child-c01s15` | M0-c-01 S15, called S10 in the chain (a road leaves along its own radius, a street that doubles back is laid again): second link of the wall chain (BUILDONLY; base wip/wall-group @ f526b721); before it M0-c-01 S9, built @ 59ccc3c5 |
 | GK | session_01FE9mEwZTF7z647qP7ANztF | `wip/child-c03s6` | M0-c-03 S6 (Q274, Q275: the first wall's water gates keep their records at S4; a street that passes itself or comes back to a held point; six lines; bound J879 @ da7db6ea, this seat's own branch; checker fable; a further round is s8) |
-| GL | session_01FE9mEtpoeLqgJQVU8HyoZc | `wip/child-c01s9-check` | closing check of M0-c-01 S9 (CHECKONLY; base wip/wall-group @ f526b721; checker fable; a further round is s14) |
 | GP | session_01FE9mEupstSaMprqQKWx4hV | `wip/child-b03s12` | M0-b-03 S12 (planned blocks written in one step; the commit rung; base 5c9f75da = the head + S11's build, fable; NEXT 16); lands with S11 |
 | GM | session_01FE9mEwesBsc4KAznwnHrfT | `wip/child-c02s10` | M0-c-02 S10, BUILDONLY (the walls' switch; arm B of the wall chain, base ce5126ca; NEXT 15) |
 | GQ | session_01FE9mEvsWAK9xToyPuKtmZ2 | `wip/child-a08s7` | M0-a-08 S7 (one exact engine, the overlay deleted; base ce5126ca, fable; NEXT 8); lands with the one change |

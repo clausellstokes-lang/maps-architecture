@@ -665,7 +665,8 @@
     "check/M0-c-01-close-s9",
     "build/M0-c-01-fix-s14",
     "check/M0-c-01-close-s14"
-   ]
+   ],
+   "state": "done: the check of M0-c-01 S9 handed back 10:42Z (32835418): FAIL for want of two tests alone (F1, F2), built in M0-c-01 S11 LINE 4 (J890); its notes, row L-1150 and verdict join arm A at the next link"
   },
   {
    "letter": "GP",
