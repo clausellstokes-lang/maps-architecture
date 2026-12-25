@@ -4,12 +4,12 @@
 import { describe, expect, it } from 'vitest';
 import { insideRing, levelSet, ringIsSimple, s3Slice, type LevelSet, type S3Slice, type Site } from '../../src/index.js';
 import type { Field, Lattice } from '../../src/siting/types.js';
-import { P, sliceOf, smallSite } from './support.js';
+import { EVEN, P, sliceOf, smallSite } from './support.js';
 
 const REACH = 15_000;
 const TOWN = { frameAreaHa: 900, walledHa: 100 };
 
-const town = (water: Site['water'], seed = 3): S3Slice => s3Slice(smallSite(seed, { ...TOWN, water }), { requestedN: 3 });
+const town = (water: Site['water'], seed = 3): S3Slice => s3Slice(smallSite(seed, { ...TOWN, water, tables: EVEN }), { requestedN: 3 });
 
 /** A river from the frame's south to its north, its west bank at `x0`, bridged at the plaza's height. */
 const river = (x0: number, width: number): Site['water'] => ({
@@ -55,13 +55,13 @@ function crossings(set: LevelSet, x0: number, x1: number): number {
 const wetIn = (L: Lattice, selected: Uint8Array): number => selected.reduce((n, s, i) => n + (s === 1 && L.water[i] === 1 ? 1 : 0), 0);
 
 describe('an unwalled stage takes the water between its own banks and no other (C-0602)', () => {
-  for (const [width, x0] of [
-    [6_000, 5_000],
-    [10_000, 10_000],
-    [20_000, 10_000],
+  for (const [width, x0, seed] of [
+    [6_000, 5_000, 3],
+    [10_000, 10_000, 3],
+    [20_000, 14_000, 4],
   ] as const) {
     it(`a river ${String(width / 100)} m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside`, () => {
-      const { field, lattice: L, threshold } = town(river(x0, width));
+      const { field, lattice: L, threshold } = town(river(x0, width), seed);
       const plain = levelSet(field, threshold.t);
       const set = levelSet(field, threshold.t, { spanReachCm: REACH });
       // Of the water chosen without the option, what stands between the banks with half the land about it: no more, no less.

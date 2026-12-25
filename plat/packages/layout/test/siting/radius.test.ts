@@ -5,10 +5,10 @@ import { astar } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
 import { angularGap, bearingCdeg, flatFixture, gateRoutes, plazaTree, s3Slice, type GatePick, type GateRoute, type Lattice, type S3Slice } from '../../src/index.js';
 import { RADIUS_DEARER, RADIUS_ROOM_CM, rerouteOutside, resolveOffDecks, rimAtBearing } from '../../src/siting/routes.js';
-import { EVEN, P, smallSite, tilted } from './support.js';
+import { EVEN, off, P, priced, searched, smallSite, tilted, twelve, unlaid } from './support.js';
 
 const S = s3Slice(smallSite(1, { tables: EVEN }));
-const L = S.lattice;
+const L = unlaid(S);
 const TREE = plazaTree(L);
 
 /** The node nearest the point `cm` from (0, 0) at `degrees`, and the pick there. */
@@ -30,19 +30,21 @@ const seenFrom = (p: GatePick, c = P(0, 0)): number => bearingCdeg(p.at.x - c.x,
 const RIM = L.points.map((_, i) => i).filter((i) => L.rim[i] === 1);
 const far = (l: Lattice, u: number, v: number): number => Math.hypot(l.points[u].x - l.points[v].x, l.points[u].y - l.points[v].y);
 const endOf = (r: GateRoute): number => r.nodes[r.nodes.length - 1];
-/** The cheapest way from a node to any of `to`, by the kernel's search with no heuristic. */
+/** The cheapest way from a node to any of `to` over the twelve steps (C-0604), by the kernel's search with no heuristic. */
 function cheapest(l: Lattice, from: number, to: readonly number[]): { nodes: number[]; cost: number } {
-  const out = astar(l.graph, from, to);
+  const out = astar(twelve(l), from, to);
   if (!out.ok) throw new Error(out.detail);
   return out.value;
 }
+/** What a route's part beyond its pick cost as it was searched. */
+function beyond(l: Lattice, r: GateRoute): number {
+  const part = r.nodes.slice(r.pickAt);
+  return searched(l, part, part.slice(1, -1).filter((v) => r.middles.includes(v)));
+}
 /** The lattice with every edge whose two ends lie where `inside` says `times` as dear. */
 function dearer(times: number, inside: (x: number, y: number) => boolean): Lattice {
-  const g = L.graph;
   const held = L.points.map((p) => inside(p.x, p.y));
-  const weights = Float64Array.from(g.weights);
-  for (let u = 0; u < g.n; u += 1) for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) if (held[u] && held[g.targets[e]]) weights[e] *= times;
-  return { ...L, graph: { ...g, weights } };
+  return priced(L, (u, v) => (held[u] && held[v] ? times : 1));
 }
 
 describe('a road leaves along its own radius (§4.2 S3 (4); C-0603)', () => {
@@ -56,7 +58,7 @@ describe('a road leaves along its own radius (§4.2 S3 (4); C-0603)', () => {
       expect(r.bearingCdeg).toBe(bearingCdeg(L.points[end].x - pick.at.x, L.points[end].y - pick.at.y));
       // The cheapest way to the rim leaves by the nearest side instead.
       expect(angularGap(bearingCdeg(L.points[end].x - pick.at.x, L.points[end].y - pick.at.y) % 9_000, 0)).toBeGreaterThan(500);
-      expect(r.cost - TREE.dist[pick.node]).toBeCloseTo(cheapest(L, pick.node, [end]).cost, 3);
+      expect(beyond(L, r)).toBeCloseTo(cheapest(L, pick.node, [end]).cost, 3);
     }
   });
 
@@ -88,7 +90,7 @@ describe('a road leaves along its own radius (§4.2 S3 (4); C-0603)', () => {
       }
       const [r] = gateRoutes(tree, [pick]).routes;
       expect(endOf(r)).toBe(climbs ? ahead : firstEnd);
-      expect(r.cost - tree.dist[pick.node]).toBeCloseTo(climbs ? radius : first.cost, 3);
+      expect(beyond(ridge, r)).toBeCloseTo(climbs ? radius : first.cost, 3);
       const end = ridge.points[endOf(r)];
       expect(r.bearingCdeg).toBe(bearingCdeg(end.x - x, end.y - y));
     }
@@ -101,7 +103,7 @@ describe('a road leaves along its own radius (§4.2 S3 (4); C-0603)', () => {
     const first = cheapest(L, pick.node, RIM);
     expect(far(L, pick.node, first.nodes[first.nodes.length - 1])).toBeLessThan(RADIUS_ROOM_CM);
     expect(L.points[endOf(r)].y).toBeGreaterThan(97_000);
-    expect(r.cost - TREE.dist[pick.node]).toBeCloseTo(first.cost, 3);
+    expect(beyond(L, r)).toBeCloseTo(first.cost, 3);
     expect(angularGap(r.bearingCdeg, seenFrom(pick))).toBeGreaterThan(1_500);
     // At its own bearing on a pick farther in, the radius is taken.
     const farther = pickAt(26, 40_000);
@@ -140,19 +142,25 @@ describe('a road leaves along its own radius (§4.2 S3 (4); C-0603)', () => {
     expect(endOf(r)).toBe(rimAtBearing(L, pick.at.x, pick.at.y, 10_000));
   });
 
-  it('both searches are charged; the second one, cut at the limit, leaves the first course and refuses nothing', () => {
+  it('every search is charged; the one along the radius, cut at the limit, leaves the first course and refuses nothing', () => {
     const pick = pickAt(45, 40_000);
     const ridge = dearer(2, (x, y) => x > pick.at.x + 3_000 && y > pick.at.y + 3_000);
     const tree = plazaTree(ridge);
-    // The nodes each search labels, by this test's own two heuristics.
+    // The nodes each search labels, by this test's own heuristics.
     let labels = 0;
+    const graph = twelve(ridge);
+    const perCm = Math.min(ridge.minCostPerCm, ridge.long?.minCostPerCm ?? Infinity);
+    astar(graph, ridge.attachNodes[0], [pick.node], (v) => {
+      labels += 1;
+      return perCm * far(ridge, v, pick.node);
+    });
     const { minX, maxX, minY, maxY } = L.frame;
     const toRim = (v: number): number => {
       labels += 1;
       const p = L.points[v];
-      return L.minCostPerCm * Math.max(0, Math.min(p.x - minX, maxX - p.x, p.y - minY, maxY - p.y) - L.rimInsetCm);
+      return perCm * Math.max(0, Math.min(p.x - minX, maxX - p.x, p.y - minY, maxY - p.y) - L.rimInsetCm);
     };
-    astar(ridge.graph, pick.node, RIM, toRim);
+    astar(graph, pick.node, RIM, toRim);
     const first = labels;
     const whole = gateRoutes(tree, [pick]);
     const second = whole.charged - first;
@@ -190,7 +198,7 @@ describe('a road re-routed outside keeps its end (§4.2 S3 (7); C-0603)', () => 
     const i = s.gates.findIndex((g) => g.ordinal === rung.ordinal);
     return { route: s.solvedRoutes[i], gate: s.gates[i].routeIndex };
   };
-  const s = s3Slice(tilted(flatFixture(11, { tables: EVEN }), 0.2, 0.05));
+  const s = s3Slice(tilted(flatFixture(9, { tables: EVEN }), 0.2, 0.05));
 
   it('its one target is the rim node it had, by the least-cost way outside the stage', () => {
     const re = s.report.gateRungs.filter((r) => r.rung === 'reroute');
@@ -200,24 +208,19 @@ describe('a road re-routed outside keeps its end (§4.2 S3 (7); C-0603)', () => 
     const { route } = rerouted(s);
     const k = s.solvedRoutes.findIndex((r) => r.ordinal === route.ordinal);
     const out = s.solvedRoutes[k].nodes.findIndex((v) => s.levelSet.selected[v] === 0);
-    const g = s.lattice.graph;
-    const weights = Float64Array.from(g.weights);
+    const l = unlaid(s);
     const sel = s.levelSet.selected;
-    for (let u = 0; u < g.n; u += 1) for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) if (sel[u] === 1 || sel[g.targets[e]] === 1) weights[e] = Infinity;
-    const rim = s.lattice.points.map((_, i) => i).filter((i) => s.lattice.rim[i] === 1);
-    const nearest = cheapest({ ...s.lattice, graph: { ...g, weights } }, route.nodes[out], rim).nodes;
-    expect(nearest[nearest.length - 1]).not.toBe(endOf(route));
+    const rim = l.points.map((_, i) => i).filter((i) => l.rim[i] === 1);
+    const nearest = astar(twelve(l, off(new Set([...sel.keys()].filter((v) => sel[v] === 1)))), route.nodes[out], rim);
+    expect(nearest.ok && nearest.value.nodes[nearest.value.nodes.length - 1] !== endOf(route)).toBe(true);
   });
 
   it('where no way leads there it goes to the nearest of all rim nodes', () => {
     const { route } = rerouted(s);
-    const l = s.lattice;
-    const g = l.graph;
+    const l = unlaid(s);
     const gate = route.nodes.findIndex((v) => s.levelSet.selected[v] === 0) - 1;
     const end = endOf(route);
-    const weights = Float64Array.from(g.weights);
-    for (let u = 0; u < g.n; u += 1) for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) if (u === end || g.targets[e] === end) weights[e] = Infinity;
-    const shut = { ...l, graph: { ...g, weights } };
+    const shut = priced(l, off(new Set([end])));
     const at = l.points[route.nodes[gate]];
     const open = rerouteOutside(l, route, gate, s.levelSet.selected, at);
     expect(open === null ? -1 : endOf(open.route)).toBe(end);

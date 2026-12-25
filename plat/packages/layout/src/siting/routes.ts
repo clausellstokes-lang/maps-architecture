@@ -1,19 +1,21 @@
 // The gate routes, solved and not committed (§4.2 S3 (5); M0-c-01): for every pick, the route from its plaza's attach
-// point through the pick to the frame at its bearing — the plaza-rooted Dijkstra tree to the pick (one tree, rooted at
-// every attach node, which S4 reuses for its own plaza-anchored routes, §4.3), heap A* beyond it to the frame's rim
-// nodes with S4's cost function (§4.3). A pick with no requested bearing leaves by the cheapest way out of all the rim's, and,
+// point through the pick to the frame at its bearing — the least-cost way in from any attach node, heap A* beyond the pick to
+// the frame's rim nodes, both over twelve directions with S4's cost function (§4.3; wide.ts, C-0604). The plaza-rooted Dijkstra
+// tree (one tree, rooted at every attach node, over the lattice's six) says which picks the plaza reaches, and is the way in where
+// the lattice has no long steps or that search is cut at its limit. A pick with no requested bearing leaves by the cheapest way out of all the rim's, and,
 // where that way ends `RADIUS_ROOM_CM` or more from the pick, on along its own radius instead (`alongRadius`, C-0603): the
 // frame is a square, so the cheapest way alone sends every road due north, east, south or west. The route's bearing is the
 // direction from the pick to the rim node it ends at, or the requested one. route.nodes is charged (§5.1 (5),
 // C-0085): the tree's settled nodes (`PlazaTree.settled`) and every node each A* labels (`charged`); a route whose first search
-// reaches the counter's limit takes F-ROUTE's `unserved` rung, reported `work_cut` with the count, as does a route with no
-// path (`unserved`); the search along the radius refuses nothing.
+// beyond the pick reaches the counter's limit takes F-ROUTE's `unserved` rung, reported `work_cut` with the count, as does a route
+// with no path (`unserved`); the search for the way in and the one along the radius refuse nothing.
 // A route is a simple path (S4 commits it as one way, §4.3): when the least-cost outward path steps back onto the
 // inward part (an A → pick → A spur), the A* beyond the pick is solved again with the inward nodes before the pick
 // impassable, so the route still runs through the pick; with no such path the route is `unserved` (C-0249).
-import { astar, dijkstraTree, dmath, type LatticePoint } from '@plat/kernel';
+import { dijkstraTree, dmath, type LatticePoint } from '@plat/kernel';
 import { bearingCdeg, PI, type XY } from './geom.js';
 import { meetsWater } from './lattice.js';
+import { costAlong, distance, leastCourse, leastPerCm, shutAt, type Course } from './wide.js';
 import type { GatePick, GateRoute, Lattice, PlazaTree, UnservedRoute } from './types.js';
 
 /** The plaza-rooted Dijkstra tree over the lattice from every attach node of the plaza (§4.2 S3 (5)). */
@@ -46,16 +48,6 @@ export class WorkLimitReached extends Error {
   constructor(readonly count: number) {
     super('route.nodes reached');
   }
-}
-
-/** The lattice's graph with every edge at a node marked in `blocked` impassable (weight Infinity). */
-function blockedGraph(lattice: Lattice, blocked: Uint8Array): Lattice['graph'] {
-  const g = lattice.graph;
-  const weights = new Float64Array(g.weights.length);
-  for (let u = 0; u < g.n; u += 1) {
-    for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) weights[e] = blocked[u] === 1 || blocked[g.targets[e]] === 1 ? Infinity : g.weights[e];
-  }
-  return { ...g, weights };
 }
 
 /** True when the outward path (from the pick) steps on a node of the inward part other than the pick. */
@@ -112,29 +104,52 @@ interface OutwardSearch {
 }
 
 /**
- * The outward A*'s heuristic: `minCostPerCm` × the straight distance from the node to `target` (the rim node at a
+ * The outward A*'s heuristic: `leastPerCm` × the straight distance from the node to `target` (the rim node at a
  * requested bearing), or with no target to the rim band (the distance to the frame less `rimInsetCm`, never below 0).
  * Every call counts one labelled node; at `limit` it throws WorkLimitReached with the count (F-WORK).
  */
 function outwardHeuristic(lattice: Lattice, target: XY | null, limit: number): OutwardSearch {
+  const perCm = leastPerCm(lattice);
   const search: OutwardSearch = {
     count: 0,
     h: (v: number): number => {
       search.count += 1;
       if (search.count >= limit) throw new WorkLimitReached(search.count);
       const p = lattice.points[v];
-      if (target !== null) return lattice.minCostPerCm * Math.sqrt((p.x - target.x) * (p.x - target.x) + (p.y - target.y) * (p.y - target.y));
-      return lattice.minCostPerCm * Math.max(0, toFrame(lattice, p.x, p.y) - lattice.rimInsetCm);
+      if (target !== null) return perCm * distance(p, target);
+      return perCm * Math.max(0, toFrame(lattice, p.x, p.y) - lattice.rimInsetCm);
     },
   };
   return search;
 }
 
-/** The straight distance between two lattice nodes (cm). */
-function straight(lattice: Lattice, u: number, v: number): number {
-  const p = lattice.points[u];
-  const q = lattice.points[v];
-  return Math.sqrt((q.x - p.x) * (q.x - p.x) + (q.y - p.y) * (q.y - p.y));
+/** The nodes of `nodes` but its last, marked: the inward part a road beyond its pick may not step back on. */
+function marked(lattice: Lattice, nodes: readonly number[]): Uint8Array {
+  const out = new Uint8Array(lattice.points.length);
+  for (let k = 0; k < nodes.length - 1; k += 1) out[nodes[k]] = 1;
+  return out;
+}
+
+/**
+ * The way in to `pick` from any of `roots` (§4.2 S3 (5)): the least-cost one over all steps; the tree's own where the lattice has no
+ * long steps or the search is cut at `limit`. `charged`: the nodes the search labelled.
+ */
+function wayIn(tree: PlazaTree, roots: readonly number[], pick: number, limit: number): { nodes: readonly number[]; middles: readonly number[]; charged: number } {
+  const { lattice, prev } = tree;
+  let charged = 0;
+  if (lattice.long !== undefined) {
+    const search = outwardHeuristic(lattice, lattice.points[pick], limit);
+    try {
+      const course = leastCourse(lattice, roots, [pick], search.h);
+      if (course !== null) return { nodes: course.nodes, middles: course.middles, charged: search.count };
+    } catch (e) {
+      if (!(e instanceof WorkLimitReached)) throw e;
+    }
+    charged = search.count;
+  }
+  const nodes: number[] = [];
+  for (let v = pick; v !== -1; v = prev[v]) nodes.push(v);
+  return { nodes: nodes.reverse(), middles: [], charged };
 }
 
 /**
@@ -144,29 +159,27 @@ function straight(lattice: Lattice, u: number, v: number): number {
  * where it costs more than `RADIUS_DEARER` times as much as `first` for each metre of straight distance. `charged`: the nodes
  * its search labelled.
  */
-function alongRadius(lattice: Lattice, inward: readonly number[], first: { nodes: readonly number[]; cost: number }, centre: XY, limit: number): { way: { nodes: number[]; cost: number } | null; charged: number } {
+function alongRadius(lattice: Lattice, inward: readonly number[], first: Course, centre: XY, limit: number): { way: Course | null; charged: number } {
   const pick = inward[inward.length - 1];
-  const room = straight(lattice, pick, first.nodes[first.nodes.length - 1]);
-  if (room < RADIUS_ROOM_CM) return { way: null, charged: 0 };
   const p = lattice.points[pick];
+  const room = distance(p, lattice.points[first.nodes[first.nodes.length - 1]]);
+  if (room < RADIUS_ROOM_CM) return { way: null, charged: 0 };
   const end = rimAtBearing(lattice, p.x, p.y, bearingCdeg(p.x - centre.x, p.y - centre.y));
-  const blocked = new Uint8Array(lattice.points.length);
-  for (let k = 0; k < inward.length - 1; k += 1) blocked[inward[k]] = 1;
   const search = outwardHeuristic(lattice, lattice.points[end], limit);
   let out;
   try {
-    out = astar(blockedGraph(lattice, blocked), pick, [end], search.h);
+    out = leastCourse(lattice, [pick], [end], search.h, shutAt(marked(lattice, inward)));
   } catch (e) {
     if (e instanceof WorkLimitReached) return { way: null, charged: e.count };
     throw e;
   }
-  if (!out.ok || out.value.cost * room > RADIUS_DEARER * first.cost * straight(lattice, pick, end)) return { way: null, charged: search.count };
-  return { way: out.value, charged: search.count };
+  if (out === null || out.cost * room > RADIUS_DEARER * first.cost * distance(p, lattice.points[end])) return { way: null, charged: search.count };
+  return { way: out, charged: search.count };
 }
 
 /**
- * §4.2 S3 (5)'s gate routes for `picks` over the plaza-rooted `tree`: each the tree path from its attach node to the
- * pick, then heap A* beyond the pick to the frame, on along the pick's radius where it asks for no bearing (`alongRadius`).
+ * §4.2 S3 (5)'s gate routes for `picks` over the plaza-rooted `tree`: each the way in from its attach node to the pick
+ * (`wayIn`), then heap A* beyond the pick to the frame, on along the pick's radius where it asks for no bearing (`alongRadius`).
  * Returns the solved routes in pick order and the unserved ones.
  */
 export function gateRoutes(tree: PlazaTree, picks: readonly GatePick[], opts: RouteOptions = {}): { routes: GateRoute[]; unserved: UnservedRoute[]; charged: number } {
@@ -182,11 +195,10 @@ export function gateRoutes(tree: PlazaTree, picks: readonly GatePick[], opts: Ro
       unserved.push({ ordinal: pick.ordinal, code: 'unserved', count: 0, limit });
       continue;
     }
-    // The tree path, attach node → pick.
-    const inward: number[] = [];
-    for (let v = pick.node; v !== -1; v = tree.prev[v]) inward.push(v);
-    inward.reverse();
+    const inside = wayIn(tree, roots, pick.node, limit);
+    const inward = inside.nodes;
     const attachIndex = roots.indexOf(inward[0]);
+    charged += inside.charged;
     // Heap A* beyond the pick to the frame (to the rim node at the requested bearing when there is one).
     const req = pick.requestedBearingCdeg;
     const p0 = lattice.points[pick.node];
@@ -194,14 +206,10 @@ export function gateRoutes(tree: PlazaTree, picks: readonly GatePick[], opts: Ro
     const search = outwardHeuristic(lattice, req === undefined ? null : lattice.points[targets[0]], limit);
     let out;
     try {
-      out = astar(lattice.graph, pick.node, targets, search.h);
+      out = leastCourse(lattice, [pick.node], targets, search.h);
       // A spur at the pick (the outward path stepping back onto the inward part): solved again with the inward nodes
       // before the pick impassable, so the joined route is a simple path through the pick (C-0249).
-      if (out.ok && revisits(inward, out.value.nodes)) {
-        const blocked = new Uint8Array(lattice.points.length);
-        for (let k = 0; k < inward.length - 1; k += 1) blocked[inward[k]] = 1;
-        out = astar(blockedGraph(lattice, blocked), pick.node, targets, search.h);
-      }
+      if (out !== null && revisits(inward, out.nodes)) out = leastCourse(lattice, [pick.node], targets, search.h, shutAt(marked(lattice, inward)));
     } catch (e) {
       if (e instanceof WorkLimitReached) {
         charged += e.count;
@@ -211,13 +219,13 @@ export function gateRoutes(tree: PlazaTree, picks: readonly GatePick[], opts: Ro
       throw e;
     }
     charged += search.count;
-    if (!out.ok) {
+    if (out === null) {
       unserved.push({ ordinal: pick.ordinal, code: 'unserved', count: search.count, limit });
       continue;
     }
-    const radius = req === undefined ? alongRadius(lattice, inward, out.value, opts.centre ?? { x: 0, y: 0 }, limit) : { way: null, charged: 0 };
+    const radius = req === undefined ? alongRadius(lattice, inward, out, opts.centre ?? { x: 0, y: 0 }, limit) : { way: null, charged: 0 };
     charged += radius.charged;
-    const { nodes: outward, cost } = radius.way ?? out.value;
+    const { nodes: outward, middles } = radius.way ?? out;
     const end = lattice.points[outward[outward.length - 1]];
     const bearing = req ?? bearingCdeg(end.x - p0.x, end.y - p0.y);
     const nodes = inward.concat(outward.slice(1));
@@ -226,10 +234,11 @@ export function gateRoutes(tree: PlazaTree, picks: readonly GatePick[], opts: Ro
       attach: lattice.costs.reservations[opts.reservation ?? 0].attach[attachIndex],
       attachIndex,
       nodes,
+      middles: [...inside.middles, ...middles],
       pickAt: inward.length - 1,
       bearingCdeg: bearing,
-      cost: tree.dist[pick.node] + cost,
-      charged: search.count + radius.charged,
+      cost: costAlong(lattice, nodes),
+      charged: inside.charged + search.count + radius.charged,
     });
   }
   return { routes, unserved, charged };
@@ -250,33 +259,28 @@ export function rerouteOutside(
   gateAt: { x: number; y: number },
   limit = Infinity,
 ): { route: GateRoute; charged: number } | null {
-  const g = lattice.graph;
   const from = route.nodes[gateIndex + 1];
   const own = route.nodes[route.nodes.length - 1];
-  const outside = blockedGraph(lattice, selected);
+  const outside = shutAt(selected);
   const toOwn = outwardHeuristic(lattice, lattice.points[own], limit);
   const toAny = outwardHeuristic(lattice, null, limit);
   let out;
   try {
-    out = astar(outside, from, [own], toOwn.h);
-    if (!out.ok) out = astar(outside, from, rimNodes(lattice), toAny.h);
+    out = leastCourse(lattice, [from], [own], toOwn.h, outside);
+    if (out === null) out = leastCourse(lattice, [from], rimNodes(lattice), toAny.h, outside);
   } catch (e) {
     if (e instanceof WorkLimitReached) return null;
     throw e;
   }
-  if (!out.ok) return null;
+  if (out === null) return null;
   const charged = toOwn.count + toAny.count;
-  const outward = out.value.nodes;
+  const outward = out.nodes;
   const end = lattice.points[outward[outward.length - 1]];
   const nodes = route.nodes.slice(0, gateIndex + 1).concat(outward);
-  let cost = 0;
-  for (let k = 1; k < nodes.length; k += 1) {
-    const u = nodes[k - 1];
-    const v = nodes[k];
-    for (let d = 0; d < 6; d += 1) if (lattice.adjacency[6 * u + d] === v) cost += g.weights[lattice.slot[6 * u + d]];
-  }
+  const kept = new Set(route.nodes.slice(0, gateIndex + 1));
+  const middles = [...route.middles.filter((v) => kept.has(v)), ...out.middles];
   return {
-    route: { ...route, nodes, pickAt: Math.min(route.pickAt, gateIndex), bearingCdeg: bearingCdeg(end.x - gateAt.x, end.y - gateAt.y), cost, charged: route.charged + charged },
+    route: { ...route, nodes, middles, pickAt: Math.min(route.pickAt, gateIndex), bearingCdeg: bearingCdeg(end.x - gateAt.x, end.y - gateAt.y), cost: costAlong(lattice, nodes), charged: route.charged + charged },
     charged,
   };
 }
@@ -289,7 +293,7 @@ export function rerouteOutside(
  * nodes charged with the A*'s, route.nodes, C-0201 (6)); a pick the re-solve cannot serve is `unserved` (F-ROUTE,
  * §5.2), or `work_cut` at `limit`. C-0397. The edges of `shut` are excluded too, in both directions: those on which a
  * gate of this route found no point clear of a shore, dry edges the deck rule alone would leave open (C-0601). `centre` is the
- * nucleus, as `gateRoutes` takes it.
+ * nucleus, as `gateRoutes` takes it. The re-solve keeps the lattice's six directions (C-0604).
  */
 export function resolveOffDecks(lattice: Lattice, pick: GatePick, selected: Uint8Array, limit = Infinity, shut: readonly (readonly [number, number])[] = [], centre?: LatticePoint): { routes: GateRoute[]; unserved: UnservedRoute[]; charged: number } {
   const g = lattice.graph;
@@ -301,7 +305,7 @@ export function resolveOffDecks(lattice: Lattice, pick: GatePick, selected: Uint
       if (shut.some(([a, b]) => (a === u && b === v) || (a === v && b === u))) weights[e] = Infinity;
     }
   }
-  const tree = plazaTree({ ...lattice, graph: { ...g, weights } });
+  const tree = plazaTree({ ...lattice, long: undefined, graph: { ...g, weights } });
   const solved = gateRoutes(tree, [pick], centre === undefined ? { nodeLimit: limit } : { nodeLimit: limit, centre });
   return { routes: solved.routes, unserved: solved.unserved, charged: tree.settled + solved.charged };
 }
