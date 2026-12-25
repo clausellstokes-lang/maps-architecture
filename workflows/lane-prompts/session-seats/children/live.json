@@ -428,7 +428,8 @@
    "created": "2026-12-23T00:45:18Z",
    "round": "subject P: loose groups of houses outside the wall, the cap on a suburb's reach, the share outside (Q342, Q343, J897): final text 18:43Z (605b4c6c0); now the groups' look and the fold into round-c04-s15.json, then a fresh reader",
    "lanes": [],
-   "silent_minutes": 90
+   "silent_minutes": 90,
+   "state": "done: subject P handed over (wip/child-river-towns @ 0e97cff25); M0-c-04 S15 bound from it as entry 250"
   },
   {
    "letter": "FT",
@@ -850,10 +851,11 @@
    "session": "session_01FE9mEwfh3cGEy9BCizq1kV",
    "branch": "wip/child-c04s10",
    "created": "2026-12-25T16:43:13Z",
-   "round": "M0-c-04 S10 (entry 248, four lines, NEXT 17) on wip/wall-joined-2 @ ccc53f284 since 18:31Z, BUILDONLY (its closing check runs elsewhere); then M0-e-04 S8 (entry 249, NEXT 10), then M0-c-04 S15",
+   "round": "M0-c-04 S10 (entry 248), then M0-e-04 S8 (entry 249), then M0-c-04 S15 (entry 250, on a base the managing seat names); BUILDONLY each, one message a build",
    "lanes": [
     "build/M0-c-04-fix-s10",
-    "build/M0-e-04-fix-s8"
+    "build/M0-e-04-fix-s8",
+    "build/M0-c-04-fix-s15"
    ]
   },
   {
