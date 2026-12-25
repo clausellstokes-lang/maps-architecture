@@ -182,7 +182,15 @@ export interface FabricFaults {
    * fault: the run is the same either way (Q70's NO-SHIFT), which a test holds on a run that takes a lane out again.
    */
   readonly wholeLiveMint?: boolean;
+  /**
+   * Read in place of the kernel's `kerb` at its three calls (`Run.kerbFace`, the needle floor, `kerbSeeds`): the plan-first
+   * form (plan/ladder.ts) is held against this ladder on the exact edge, which is the reader a test hands in here.
+   */
+  readonly kerbRead?: KerbRead;
 }
+
+/** A reader of a face's kerb, as the kernel's `kerb` is one. */
+export type KerbRead = typeof kerb;
 
 /** §14's FabricStrategy (C-0237 (1): `seam` is C-0046's minimal Seam records, `sc` a StageContext's report sink). */
 export interface FabricStrategy {
@@ -688,7 +696,7 @@ class Run {
   /** The face as the planner reads it: its kerb's largest component (with its holes) and the spines bounding it. */
   kerbFace(face: FaceId): { kf: KerbFace; rings1: LatticePoint[][]; spineIds: Id[]; empty: boolean } | { error: string } {
     const rings1 = canonicalRings(faceRings(this.p, 1, face));
-    const kr = kerb(this.o, face, spineWidthsOf(this.ctx.widths));
+    const kr = (this.faults.kerbRead ?? kerb)(this.o, face, spineWidthsOf(this.ctx.widths));
     if (!kr.ok) return { error: `${kr.code} ${kr.detail}` };
     const picked = kerbComponent(kr.value);
     if (picked === null || rings1.length === 0) return { kf: { rings: [], spines: [] }, rings1, spineIds: [], empty: true };
@@ -753,10 +761,10 @@ function withHoles(rings: readonly (readonly LatticePoint[])[], outer: readonly 
  *     the block (`FaceView.kf.rings`, the kerb AT THE CUT): `partSeeds`, one in every part of the block on the child's
  *     side of the spine.
  * Empty when the kerb has no area, cannot be read, or (with `parent`) holds no component inside it: the child then
- * records no seed — never a wrong one (N-45 (a)).
+ * records no seed — never a wrong one (N-45 (a)). `read` is the kerb's reader, the kernel's but for a test's.
  */
-export function kerbSeeds(o: Overlay, face: FaceId, widths: ReadonlyMap<Id, number>, parent?: readonly (readonly LatticePoint[])[]): LatticePoint[] {
-  const kr = kerb(o, face, spineWidthsOf(widths));
+export function kerbSeeds(o: Overlay, face: FaceId, widths: ReadonlyMap<Id, number>, parent?: readonly (readonly LatticePoint[])[], read: KerbRead = kerb): LatticePoint[] {
+  const kr = read(o, face, spineWidthsOf(widths));
   if (!kr.ok) return [];
   if (parent !== undefined) return partSeeds(kr.value, parent);
   const picked = kerbComponent(kr.value);
@@ -981,7 +989,7 @@ function tryCandidate(run: Run, fv: FaceView, cand: Candidate, cell: number, fac
   if (!failed && !slit) {
     for (const c of children) {
       if (!needleSuspect(canonicalRings(faceRings(run.p, 1, c)), cand.chain, width / 2 + run.widestHalfCm + 2 * LATTICE.attractCm)) continue;
-      const kc = kerb(run.o, c, spineWidthsOf(run.ctx.widths));
+      const kc = (run.faults.kerbRead ?? kerb)(run.o, c, spineWidthsOf(run.ctx.widths));
       run.needleReads += 1;
       const unread = !kc.ok || run.faults.needleReadFailsAt === run.needleReads;
       if (!unread && needleTips(kc.value, cand.chain, width / 2 + 2 * LATTICE.attractCm, run.floor.minAngleCdeg, run.needleArmCm).length === 0) continue;
@@ -1290,7 +1298,7 @@ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces
         // the block as the stop kerb reads it. A child with no such component records none — never a wrong seed
         // (N-45 (a)).
         seeds.length = 0;
-        for (const c of t.children) seeds.push(...kerbSeeds(run.o, c, run.ctx.widths, run.faults.noParentPart === true ? FAR_PART : kerbRings));
+        for (const c of t.children) seeds.push(...kerbSeeds(run.o, c, run.ctx.widths, run.faults.noParentPart === true ? FAR_PART : kerbRings, run.faults.kerbRead));
       }
     }
     if (!cut) {
