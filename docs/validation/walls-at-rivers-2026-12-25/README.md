@@ -2,6 +2,8 @@
 
 **The question** (the owner's, 25 December): in most cases a wall did not cross a river but was bounded by it, though not as a fixed rule; what stands beyond is simply more town outside the wall. True?
 
+**Beside it:** [shared-walls.md](shared-walls.md), where an older and a later wall of one town meet the same river (checked town by town, with what must not be said).
+
 **The answer in seven lines**
 
 1. Yes, for a real river. Of 73 towns with one at their wall, 62 stopped the wall at the bank. Of 27 on a river known to be wider than about 100 m, none carried it across.

@@ -47,7 +47,9 @@ M0-c-01 S6 and M0-c-05 S6 as the pattern (python3: the `rounds` list; read both 
   closing check met' (two cases); Q295 — packages/kernel/test/arr/bands/derived.test.ts, 'straight lanes on B-FUZZ's chord networks'
   (seed 40507, full strength; M0-a-09 S23); Q332 — the same folder's ladderfuzz.test.ts, 'main ladder at seed
   20261112' at full strength alone (M0-a-05 S22 LINE 4); on a tree with c9993a748 or wip/kernel-base but without 2f2502071 also ladder.test.ts ×3,
-  ladderfuzz.test.ts ×2 and derived.test.ts at seed 279049297 (old counts); Q229 — three tests that stand at vitest's 5 000 ms default on a slow container, base and tree
+  ladderfuzz.test.ts ×2 and derived.test.ts at seed 279049297 (old counts); on a tree with c9993a748 also packages/kernel/test/arr/booleans-buffers/buffer.test.ts
+  'Q211: the chain the scratch overlay finds no route on …' (it expects a refusal S18 cured), Q346 — packages/testkit/test/kernel/arr-booleans-buffers/agreement-buffer.test.ts at
+  PLAT_FUZZ_SEED=1798215468 with 1 000 runs, and Q329 — kernel/test/arr/bands/bfuzz.test.ts at PLAT_FUZZ_SEED=3; Q229 — three tests that stand at vitest's 5 000 ms default on a slow container, base and tree
   alike: packages/kernel/test/facade/stubs.test.ts 'every notBuilt … is a refused row's site …', packages/layout/test/growth/s5cd/growth.test.ts 'on a bent arterial at growthArea's spacing …' and
   packages/layout/test/siting/lattice.test.ts 'on flat ground away from the plaza each edge costs its length …' (the session's batch 3 and M0-c-05 S9).
 

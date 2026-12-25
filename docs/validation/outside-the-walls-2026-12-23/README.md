@@ -2,6 +2,8 @@
 
 **The question.** The program draws a walled town and then puts a fixed part of it outside the last wall: 12 % for a city, 10 % for a town. In the trial towns this land lies in strips along every road that leaves a gate, and all strips look much alike. Should buildings grow beyond the walls? Should they gather at the gates? How much, how far, and how evenly?
 
+**Beside it:** [loose-groups.md](loose-groups.md), what stood outside in groups of its own, away from the suburbs (checked place by place, with what must not be said).
+
 **The answer in seven lines**
 
 1. Yes. A wall was often not the end of a town, and the houses outside mostly followed the roads from the gates.
