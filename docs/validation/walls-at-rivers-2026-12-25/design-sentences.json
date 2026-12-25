@@ -1,0 +1,44 @@
+[
+ {
+  "id": "GY-1",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "Where the river crosses the boundary, **water gates** are added (not counted in N).",
+  "new": "**The river (J896).** A town has one limit, `riverLimitM` = 15 + 25 · u² m (`gateLaw.riverLimitM`, u the town's own\n   uniform; the study is docs/validation/walls-at-rivers-2026-12-25). A river's width is the span of its crossing\n   site the plaza tree reaches first, and it counts as one river by that width; a river nothing leads over counts as\n   wider than any limit. A river at least so wide **bounds** every walled stage: the stage's land lies on the centre's\n   bank, the same hectares grown along the water, and a strip of quay stays before the wall ((6)). Where the pick contour\n   runs along bounding rivers for at least `gate.waterfrontShare` of its length, `N_land` takes the waterfront reduction\n   as for a shore. No pick falls on that front but one, the first: the **bridge's**, at the nearest crossing site in\n   reach whose approaches a road can keep; its route is laid whole, over the deck, to the frame on the far bank. The other\n   routes keep to the centre's bank and off the quay. With no such site there is no gate there, and N stays the reduced\n   count. A stage of a town on both banks is walled on one of them only (a second walled part: M2b).\n   Where a narrower river crosses the boundary, **water gates** are added (not counted in N).",
+  "why": "S3 (4): the limit, the bounding river, the reduction, the bridge gate"
+ },
+ {
+  "id": "GY-3",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "and a river takes water gates, not this reduction. **Closed arcs",
+  "new": "and a river takes this reduction only where it bounds the town (*The river*, below), else water gates. **Closed arcs",
+  "why": "S3 (4): the reduction holds for a bounding river"
+ },
+ {
+  "id": "GY-5",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "`T ≤ t_1,i` hold its land `A_1,i` (exact to one cell), and the **stage-1 boundary** is that contour, Chaikin-smoothed and\n   resampled.",
+  "new": "`T ≤ t_1,i` hold its land `A_1,i` (exact to one cell), and the **stage-1 boundary** is that contour, Chaikin-smoothed and\n   resampled. **At a bounding river ((4))** a walled stage reads a twin of `T` over the same lattice with every edge over\n   that river closed, the far bank and a strip of quay no land; its boundary runs along the bank at the quay's width:\n   twice the outer wall strip for the last walled stage, and for an earlier one as much more as two walls' strips take\n   twice over, so that the next wall finds its line between. Ground the plaza needs is never quay. `T` itself keeps its\n   decks: the unwalled stages read it.",
+  "why": "S3 (6): the walled field and the quay"
+ },
+ {
+  "id": "GY-6",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "outside the previous wall — and the boundary is that region's outer contour, Chaikin-smoothed and resampled.",
+  "new": "outside the previous wall — and the boundary is that region's outer contour, Chaikin-smoothed and resampled.\nA walled stage of a town with a bounding river takes it from the twin of `T` of §4.2 S3 (6), with the roads as they stand\nand the stage's own quay; its gates take the reduction of §4.2 S3 (4) by its own front, and none is picked there: the bridge's\nroad crosses the boundary and has its gate. The unwalled stage after a wall takes no land on the quay between that wall\nand the river; over the bridge it takes the far bank along the bridge's road, by that road's rank like any other.",
+  "why": "S5a Boundary: later walls on one bank, the far bank land outside the wall"
+ },
+ {
+  "id": "GY-7",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "in this order: the first says one ring or two, the second how much the enclosed land grew between them, the third what share of the whole stands outside the last; none reads the size.",
+  "new": "in this order: the first says one ring or two, the second how much the enclosed land grew between them, the third what share of the whole stands outside the last, the fourth how wide the water is that ends a ring; none reads the size.",
+  "why": "the row of stages.rings; 'old' is the text of the chain's tree, where M0-c-04 S10's seam has laid the third number"
+ },
+ {
+  "id": "GY-8",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "distance to a crossing site (river towns sit at fords and bridges),",
+  "new": "distance to a crossing site (river towns sit at fords and bridges; the centre stands far enough from a river that bounds\n   the town ((4)) for the plaza, the walls' strips and the quay: 100 m at the least),",
+  "why": "S3 (1): the centre at a bounding river"
+ }
+]
