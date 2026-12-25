@@ -225,18 +225,12 @@ export function violations(g: Grown): string[] {
         const onWay = x.way === null ? [] : (wayEdges.get(x.way) ?? []);
         if (!onWay.some(([a, q]) => (a.x === p.x && a.y === p.y) || (q.x === p.x && q.y === p.y))) say(`${x.id}: not a vertex of its way ${String(x.way)}`);
       });
-      // Read against the wall as committed: the insertion may move it by a hand's breadth off the line it was handed.
-      const off = new Set<string>();
-      const wallNow = wallEdges.get(tr.enceinte.id) ?? [];
-      for (const [, edges] of wayEdges) {
-        const atGates = withShared(edges, wallNow, gatePts.filter((q) => q !== null));
-        for (const m of wayMeetings(edges, closedRing(wallNow))) {
-          if (atGates.some((q) => Math.hypot(q.x - m.at.x, q.y - m.at.y) < 1)) continue;
-          const at = `(${String(Math.round(m.at.x))}, ${String(Math.round(m.at.y))})`;
-          if (byCourse && m.crossing) off.add(at);
-          else say(`stage ${String(st.k)}: a way meets the wall off its gates at ${at}`);
-        }
-      }
+      // Read against the wall as committed: the insertion may move it by a hand's breadth off the line it was handed. A road
+      // that touches the wall and passes nowhere is no crossing; off a laid wall it is none of the trace's either.
+      const wallNow = closedRing(wallEdges.get(tr.enceinte.id) ?? []);
+      const gatesNow = gatePts.filter((q) => q !== null);
+      const off = passesOffGates([...wayEdges.values()], wallNow, gatesNow);
+      if (!byCourse) for (const at of off) say(`stage ${String(st.k)}: a way passes the wall off its gates at ${at}`);
       if (byCourse && off.size !== course.furtherCrossings) say(`stage ${String(st.k)}: ways cross the wall off its gates at ${[...off].join(' ')}, the course's report counts ${String(course.furtherCrossings)}`);
       // The trace encloses the previous one and never crosses it.
       if (prevWall.some((q) => !insideRing(line, q))) say(`stage ${String(st.k)}: the previous wall is not inside the trace`);
@@ -278,13 +272,57 @@ export function closedRing(edges: readonly [Pt, Pt][]): Pt[] {
   return ring;
 }
 
-/** The gates, and every vertex a way and the wall share beside one: a way may run a few metres along the wall into its gate. */
-export function withShared(way: readonly [Pt, Pt][], wall: readonly [Pt, Pt][], gates: readonly Pt[]): Pt[] {
+/** A way's edges in order, one path from each loose end (or round, where it has none). */
+function pathsOf(edges: readonly [Pt, Pt][]): Pt[][] {
   const key = (p: Pt): string => `${String(p.x)},${String(p.y)}`;
-  const sides = new Set(wall.flatMap(([a, b]) => [`${key(a)} ${key(b)}`, `${key(b)} ${key(a)}`]));
-  const shared = way.filter(([a, b]) => sides.has(`${key(a)} ${key(b)}`));
-  const out = [...gates];
-  for (const p of out) for (const [a, b] of shared) for (const [q, o] of [[a, b], [b, a]]) if (key(q) === key(p) && !out.some((x) => key(x) === key(o))) out.push(o);
+  const beside = new Map<string, { to: Pt; e: number }[]>();
+  edges.forEach(([a, b], e) => {
+    for (const [p, q] of [[a, b], [b, a]]) beside.set(key(p), [...(beside.get(key(p)) ?? []), { to: q, e }]);
+  });
+  const used = new Set<number>();
+  const from = [...edges.flat().filter((p) => beside.get(key(p))?.length === 1), ...edges.flat()];
+  const out: Pt[][] = [];
+  for (const p of from) {
+    const path = [p];
+    for (let next = beside.get(key(p))?.find((x) => !used.has(x.e)); next !== undefined; next = beside.get(key(path[path.length - 1]))?.find((x) => !used.has(x.e))) {
+      used.add(next.e);
+      path.push(next.to);
+    }
+    if (path.length > 1) out.push(path);
+  }
+  return out;
+}
+
+/**
+ * The places where the ways pass from one side of a closed ring to the other with no gate on them, each once, written here:
+ * a way is cut where it meets the ring, each piece is inside, outside or on the ring's line, and between two pieces on
+ * different sides lies one passage, a point or a stretch along the ring.
+ */
+export function passesOffGates(ways: readonly (readonly [Pt, Pt][])[], ring: readonly Pt[], gates: readonly Pt[]): Set<string> {
+  const out = new Set<string>();
+  for (const path of ways.flatMap(pathsOf)) {
+    let side: boolean | null = null;
+    let place: Pt[] = [];
+    path.slice(1).forEach((b, i) => {
+      const a = path[i];
+      const l = Math.hypot(b.x - a.x, b.y - a.y);
+      const cuts = [a, ...meetings([[a, b]], ring), b].sort((p, q) => Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(q.x - a.x, q.y - a.y));
+      cuts.slice(1).forEach((q, j) => {
+        const p = cuts[j];
+        if (l === 0 || Math.hypot(q.x - p.x, q.y - p.y) < 1) return;
+        const mid = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+        if (ringDist(mid, ring) < 0.5) {
+          place.push(p, q);
+          return;
+        }
+        const now = insideRing(ring, mid);
+        place.push(p);
+        if (side !== null && now !== side && !place.some((x) => gates.some((g) => Math.hypot(g.x - x.x, g.y - x.y) < 1.5))) out.add(`(${String(Math.round(place[0].x))}, ${String(Math.round(place[0].y))})`);
+        side = now;
+        place = [];
+      });
+    });
+  }
   return out;
 }
 

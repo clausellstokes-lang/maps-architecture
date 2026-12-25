@@ -697,7 +697,7 @@ interface Routing {
   readonly innerReach: Uint8Array;
   /** 1 on the outside nodes that reach the frame without crossing a way. */
   readonly outerReach: Uint8Array;
-  /** 1 on the outside nodes a junction candidate outside the boundary reaches over outside nodes, crossing no way (unwalled stages). */
+  /** 1 on the outside nodes a junction candidate outside the boundary reaches over outside nodes, crossing no way; read for an unwalled stage alone. */
   readonly outsideReach: Uint8Array;
 }
 
@@ -730,7 +730,7 @@ function reach(lattice: Lattice, weights: Float64Array, mask: Uint8Array, from: 
  * none) — a destination is approachable when its outside node reaches the frame and its inside node is reached from a
  * junction, or, in an unwalled stage, its outside node from a junction outside the boundary, over outside nodes alone.
  */
-function routing(state: GrowthState, boundary: StageBoundary, lines: readonly WayLine[], walled: boolean): Routing {
+function routing(state: GrowthState, boundary: StageBoundary, lines: readonly WayLine[]): Routing {
   const lattice = state.slice.lattice;
   const mask = ringMask(state, boundary);
   const outside = new Uint8Array(mask.length);
@@ -767,7 +767,7 @@ function routing(state: GrowthState, boundary: StageBoundary, lines: readonly Wa
         for (let dx = -1; dx <= 1; dx += 1) {
           for (const n of grid.buckets.get((cy + dy) * grid.cols + (cx + dx)) ?? []) {
             if (inside && mask[n] === 1) offer(sourceOf, n, i);
-            if (!inside && !walled && outside[n] === 1) offer(outsideSourceOf, n, i);
+            if (!inside && outside[n] === 1) offer(outsideSourceOf, n, i);
           }
         }
       }
@@ -1203,7 +1203,7 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
   const c0 = crossingsThrough(b0.set.outline, lines, centre);
   rec.crossings = c0;
   rec.count = mainRoadCount(site, k, b0);
-  const ctx = routing(state, b0, lines, walled);
+  const ctx = routing(state, b0, lines);
   const lat = state.slice.lattice;
   const edgeOpen = (u: number, v: number): boolean => {
     for (let d = 0; d < 6; d += 1) if (lat.adjacency[6 * u + d] === v) return lat.slot[6 * u + d] !== -1 && ctx.weights[lat.slot[6 * u + d]] < Infinity;
@@ -1239,10 +1239,44 @@ interface StageCourse {
   readonly report: CourseReport;
 }
 
-/** How many places the roads cross a wall's line at, farther than `nearCm` from every gate. Roads share their junctions: a place counts once. */
+/**
+ * How many places the roads pass through a wall's line at, farther than `nearCm` from every gate (`streetCrossings`). Where a
+ * road's vertices run along the wall — the insertion lays two lines within its reach of each other on one edge — the whole
+ * stretch is one place, passed where the road leaves it on the other side, and at a gate where one stands on it. Roads
+ * share their junctions: a place counts once.
+ */
 function crossingsOffGates(lines: readonly WayLine[], wall: readonly XY[], gates: readonly XY[], nearCm: number): number {
-  const off = lines.flatMap((l) => l.runs.flatMap((r) => streetCrossings(r.points, wall))).filter((q) => gates.every((g) => d2(q, g) > nearCm * nearCm));
-  return new Set(off.map((q) => `${String(Math.round(q.x))},${String(Math.round(q.y))}`)).size;
+  const at = new Map(wall.map((q, i) => [`${String(q.x)},${String(q.y)}`, i]));
+  const along = (a: XY, b: XY): boolean => {
+    const i = at.get(`${String(a.x)},${String(a.y)}`);
+    const j = at.get(`${String(b.x)},${String(b.y)}`);
+    return i !== undefined && j !== undefined && [1, wall.length - 1].includes(Math.abs(i - j));
+  };
+  /** The side of the wall a road is on `TOUCH_CM` from p towards q (their halfway point where that is nearer). */
+  const side = (p: XY, q: XY): boolean => {
+    const t = Math.min(0.5, quot(TOUCH_CM, Math.max(1, Math.sqrt(d2(p, q))), 'length', 'side of the wall'));
+    return insideRing(wall, { x: p.x + t * (q.x - p.x), y: p.y + t * (q.y - p.y) });
+  };
+  const passed = new Set<string>();
+  const pass = (places: readonly XY[]): void => {
+    if (places.every((q) => gates.every((g) => d2(q, g) > nearCm * nearCm))) passed.add(`${String(Math.round(places[0].x))},${String(Math.round(places[0].y))}`);
+  };
+  const free = (part: readonly LatticePoint[]): void => {
+    if (part.length > 1) for (const q of streetCrossings(part, wall)) pass([q]);
+  };
+  for (const { points } of lines.flatMap((l) => l.runs)) {
+    // The road's parts off the wall, each with its ends on it, and the stretches along the wall between them.
+    let start = 0;
+    for (let i = 0, j = 0; i < points.length; i = j + 1) {
+      for (j = i; j + 1 < points.length && along(points[j], points[j + 1]); ) j += 1;
+      if (j === i) continue;
+      free(points.slice(start, i + 1));
+      if (i > 0 && j + 1 < points.length && side(points[i], points[i - 1]) !== side(points[j], points[j + 1])) pass(points.slice(i, j + 1));
+      start = j;
+    }
+    free(points.slice(start));
+  }
+  return passed.size;
 }
 
 /**

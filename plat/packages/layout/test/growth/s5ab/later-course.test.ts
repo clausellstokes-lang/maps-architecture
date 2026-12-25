@@ -10,17 +10,20 @@ import { flatFixture, growthStart, mainRoadsStep, mainRoadStream, traceStep, typ
 import { boundaryCrossings, wayLines } from '../../../src/growth/boundary.js';
 import type { Course } from '../../../src/enceinte/course.js';
 import type { TraceOptions } from '../../../src/enceinte/types.js';
-import { closedRing, wayMeetings, withShared } from './checks.js';
+import { closedRing, passesOffGates } from './checks.js';
 import { deriveToS5, RELIEF_3000, RELIEF_60, testSized } from './sitefix.js';
 import { baseRun, GROUND, ringDist, roleEdges, verticesWith } from './support.js';
 
-/** What stage 2 meets: the course real, off, or changed; a refusal of the strips or of the trace of a laid line. */
-const plant: { course: 'real' | 'off' | ((c: Course) => Course); laid: 'strips' | 'trace' | null } = { course: 'real', laid: null };
+const TAG = '[band: moved by the insertion]';
+
+/** What stage 2 meets: the course real, off, or changed; a refusal of the strips or of the trace of a laid line; its first plain trace moved past the band. */
+const plant: { course: 'real' | 'off' | ((c: Course) => Course); laid: 'strips' | 'trace' | null; moved: boolean } = { course: 'real', laid: null, moved: false };
 /** What stage 2's calls were: the courses given, and each trace's boundary and options. */
 const seen: { courses: Course[]; edges: (readonly LatticePoint[])[]; traces: { boundary: readonly LatticePoint[]; opts: TraceOptions }[] } = { courses: [], edges: [], traces: [] };
 afterEach(() => {
   plant.course = 'real';
   plant.laid = null;
+  plant.moved = false;
   seen.courses = [];
   seen.edges = [];
   seen.traces = [];
@@ -48,6 +51,7 @@ vi.mock('../../../src/enceinte/trace.js', async (importOriginal) => {
     const opts = a[8] ?? {};
     if (opts.stage === 2) seen.traces.push({ boundary: a[0], opts });
     const r = real.baseEnceinte.trace(...a);
+    if (opts.stage === 2 && plant.moved && opts.bandSlackCm === undefined) return err('E_INVARIANT', `planted ${TAG}`);
     return opts.stage === 2 && opts.laid !== undefined && plant.laid === 'trace' ? err('E_INVARIANT', 'planted: the trace of the laid line') : r;
   };
   return { ...real, baseEnceinte: Object.freeze({ trace }) };
@@ -63,7 +67,6 @@ vi.mock('../../../src/enceinte/strips.js', async (importOriginal) => {
   };
 });
 
-const TAG = '[band: moved by the insertion]';
 const at = (q: { x: number; y: number }): string => `${String(q.x)},${String(q.y)}`;
 
 /** The small flat site as stage 2's trace begins; `wrap` may stand before its kernel. */
@@ -119,8 +122,7 @@ function onItsCourse(state: GrowthState, xs: ReturnType<typeof asked>, first: nu
   expect(new Set(laid?.line.map(at))).toEqual(new Set(moved.map(at)));
   expect(tr.traced.report.departureCm).toBeGreaterThan(0);
   // Every crossing of a standing road with the wall off its gates is in the report, whether that road has a gate or not.
-  const wall = roleEdges(plat, 'wall').get('enceinte:2') ?? [];
-  const off = new Set([...ways.values()].flatMap((es) => wayMeetings(es, closedRing(wall)).filter((m) => m.crossing && !withShared(es, wall, gates.flat()).some((g) => Math.hypot(g.x - m.at.x, g.y - m.at.y) < 1))).map((m) => at({ x: Math.round(m.at.x), y: Math.round(m.at.y) })));
+  const off = passesOffGates([...ways.values()], closedRing(roleEdges(plat, 'wall').get('enceinte:2') ?? []), gates.flat());
   expect(tr.traced.report.course?.furtherCrossings).toBe(off.size);
 }
 
@@ -144,7 +146,11 @@ describe('a later wall is laid by its course (§4.4 S5a *Trace*)', () => {
 
   for (const [name, bp, seed, further] of [
     ['relief-60 at the test size, seed 17: one road crosses the laid wall once more off its gate, counted and no gate', testSized(RELIEF_60), 17, 1],
+    ['relief-3000 at CITY, seed 12: the road that crosses it once more has no gate on this wall', RELIEF_3000, 12, 1],
+    ['relief-60 at the test size, seed 36: a road that crosses the line as handed on, and the wall as the insertion laid it nowhere', testSized(RELIEF_60), 36, 0],
+    ['relief-60 at the test size, seed 37: a road that ends along the wall passes it nowhere', testSized(RELIEF_60), 37, 0],
     ['relief-3000 at CITY, seed 1: a road runs 2.8 m along the wall into its gate, and is not counted', RELIEF_3000, 1, 0],
+    ['relief-3000 at CITY, seed 29: a road the insertion laid along the wall for 11 m passes it nowhere', RELIEF_3000, 29, 0],
   ] as const) {
     it(name, { timeout: 300_000 }, () => {
       const state = deriveToS5(bp, seed, 'default');
@@ -235,6 +241,11 @@ describe('where the course is not taken the stage is traced on its edge', () => 
       const t = traceStep(state, 2);
       return { t, slacks: seen.traces.map((x) => x.opts.bandSlackCm), batches: n };
     };
+    // The strategy's own refusal, its wall written: the batch undoes it, and the second try is laid on the arena as it was.
+    plant.moved = true;
+    const own = run([]);
+    expect([own.t.ok, own.slacks, own.batches]).toEqual([true, [undefined, 74], 2]);
+    plant.moved = false;
     const once = run([null]);
     expect([once.t.ok, once.slacks, once.batches]).toEqual([true, [undefined], 1]);
     const again = run([`first ${TAG}`, null]);

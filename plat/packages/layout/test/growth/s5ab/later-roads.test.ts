@@ -6,10 +6,10 @@
 // measured when it is taken. A place from which only a bridge leads to the frame is none. The search is replaced by itself
 // with a switch, by which a case makes a course fail.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { LatticePoint } from '@plat/kernel';
+import { STAGES, type KernelTx, type LatticePoint, type StageId } from '@plat/kernel';
 import { flatFixture, growthStart, mainRoadsStep, mainRoadStream, stageBoundary, traceStep, type GrowthStage, type GrowthState } from '../../../src/index.js';
 import { gapOf, wayMeetings } from './checks.js';
-import { baseRun, insideRing, regimesWith, roleEdges } from './support.js';
+import { baseRun, GROUND, insideRing, P, regimesWith, roleEdges } from './support.js';
 
 /** The searches S5b made, by pick, what for and its target; `fail` makes one find nothing. */
 interface Search {
@@ -145,6 +145,22 @@ describe('a walled stage owes its gates (§4.4 S5b; the floor a preference, 100 
     expect(st.unserved).toEqual([{ stage: 2, pick: 1, why: 'twin' }]);
   });
 
+  it('a road into the stage starts from a standing road inside the edge: one that runs 12 m outside it serves no gate', { timeout: 120_000 }, () => {
+    // The one standing road follows the edge in the north; a road from there through the ring would cross the edge twice.
+    const { stage } = contourOf(2);
+    const state = begins(2);
+    const c = state.slice.site.centre;
+    const edge = stage.boundary?.set.outline ?? [];
+    const beside = edge.filter((p) => p.y - c.y > 0.8 * dist(p, c)).map((p) => P(Math.round(p.x + ((p.x - c.x) * 1_200) / dist(p, c)), Math.round(p.y + ((p.y - c.y) * 1_200) / dist(p, c)))).sort((a, b) => a.x - b.x);
+    expect(beside.length).toBeGreaterThan(5);
+    const spec: KernelTx = { key: GROUND, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: STAGES.S5 as StageId }, stage: STAGES.S5 as StageId, rederivesFrom: STAGES.S5 as StageId, workLimit: 1_000_000 };
+    const laid = state.kernel.tx(spec, (o) => state.kernel.geom.insertChain(o, beside, [{ role: 'way', entity: 'way:900' }], 'mandatory', {}));
+    expect(laid.ok ? 'ok' : `${laid.code} ${laid.detail}`).toBe('ok');
+    state.ways = [{ ...state.ways[0], id: 'way:900' }];
+    const st = step(state, 2);
+    expect([st.crossings, st.picks, st.unserved, st.short]).toEqual([[], [], [], st.count.n]);
+  });
+
   it('no road of a walled stage starts outside it: with its ring shut there is no pick', { timeout: 120_000 }, () => {
     const { contour } = contourOf(2);
     const state = begins(2);
@@ -190,6 +206,27 @@ describe('an unwalled stage keeps the floor (§4.4 S5b)', () => {
     }
     // No such place is a pin of the outline: the boundary is the one picked on.
     expect(b.set.outline).toEqual(stageBoundary(b.source, 3, state.slice.site.land, { enclosure: state.enclosure, spanReachCm: 15_000 }).set.outline);
+  });
+
+  it('a road that stays outside comes to its place by another way than it leaves: with one passage there it is unserved, not laid over itself', { timeout: 120_000 }, () => {
+    const { contour, stage } = contourOf(3);
+    const state = begins(3);
+    const { lattice } = state.slice;
+    const { weights, offsets, targets } = lattice.graph;
+    // The one place left, the stage's own pick, its ring shut; from its outside node a passage one node wide, four long.
+    const [u, v] = stage.picks[0].edge;
+    const d = [0, 1, 2, 3, 4, 5].find((q) => lattice.adjacency[6 * u + q] === v) ?? 0;
+    const passage = [v];
+    while (passage.length < 5) passage.push(lattice.adjacency[6 * passage[passage.length - 1] + d]);
+    const kept = new Map<number, number>();
+    for (let i = 0; i + 1 < passage.length; i += 1) for (const [a, b] of [[passage[i], passage[i + 1]], [passage[i + 1], passage[i]]]) for (let e = offsets[a]; e < offsets[a + 1]; e += 1) if (targets[e] === b) kept.set(e, weights[e]);
+    closeAll(state, contour, () => false);
+    for (const e of edgesAt(state, new Set(passage.slice(0, -1)))) weights[e] = Infinity;
+    for (const [e, w] of kept) weights[e] = w;
+    const st = step(state, 3);
+    expect(st.picks.map((p) => [p.outside, p.edge])).toEqual([[true, [u, v]]]);
+    expect(st.unserved).toEqual([{ stage: 3, pick: 0, why: 'inner' }]);
+    expect(st.roads).toEqual([]);
   });
 
   it('a re-draw is measured against the picks still to be laid, as against the crossings and the roads laid', { timeout: 240_000 }, () => {
