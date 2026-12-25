@@ -49,7 +49,11 @@ for (const seed of seeds) {
     const laneKm = inf.report.districts.flatMap((d: any) => d.laneLengths).reduce((s: number, l: any) => s + l.lengthCm, 0) / 1e5;
     const inner: Record<string, number> = {}; for (const b of blocks) if (b.depthClass === 'deep') inner[b.interior] = (inner[b.interior] ?? 0) + 1;
     const thin = inf.blockFaces.map((b: any, i: number) => (b.kerb.length < 3 ? null : [L.localThickness([b.kerb]).thicknessCm / 100, area[i]])).filter((x: any) => x !== null) as [number, number][];
-    const rec: any = {
+    const turns = (l: any[]): number[] => { const o: number[] = []; for (let i = 1; i + 1 < l.length; i += 1) { const u = Math.atan2(l[i].y - l[i - 1].y, l[i].x - l[i - 1].x), v = Math.atan2(l[i + 1].y - l[i].y, l[i + 1].x - l[i].x); let d = Math.abs(v - u); if (d > Math.PI) d = 2 * Math.PI - d; if (d > Math.PI / 60) o.push((d * 180) / Math.PI); } return o; };
+    const laneIds = new Set(lanes.map((w: any) => w.id)); const form2: Record<string, number> = { straight: 0, sharp: 0, curved: 0, streetSharp: 0 };
+    for (const w of doc.ways as any[]) { const t = turns(w.line); if (laneIds.has(w.id.split('#')[0])) form2[t.length === 0 ? 'straight' : t.length === 1 ? 'sharp' : 'curved'] += 1; form2.streetSharp += t.filter((x) => x > 20).length; }
+    const outline = { points: inf.blockFaces.reduce((n: number, b: any) => n + b.kerb.length, 0), turning: inf.blockFaces.reduce((n: number, b: any) => n + (b.kerb.length < 3 ? 0 : turns([...b.kerb, b.kerb[0], b.kerb[1]]).length), 0) };
+    const rec: any = { form2, outline, small6: area.filter((q: number) => q > 0 && q < 600).length, small4: area.filter((q: number) => q > 0 && q < 400).length,
       thin: [6, 8, 10, 12, 14].map((t) => [t, thin.filter(([w]) => w < t).length, Math.round(thin.filter(([w]) => w < t).reduce((s, x) => s + x[1], 0))]),
       kind: kindAt, seed, form, s8: +((ins.stamps.get('S8') ?? 0) / 1000).toFixed(2), ms: Object.fromEntries([...ins.stamps].map(([k, v]) => [k, Math.round(v)])), root: [...(model.stageRoots?.get('S8') ?? [])].join('.'), rootS6: [...(model.stageRoots?.get('S6') ?? model.stageRoots?.get('S5') ?? [])].join('.'),
       districts: inf.report.districts.length, blocks: blocks.length, ha: +(land / 1e4).toFixed(2), perHa: +(blocks.length / (land / 1e4)).toFixed(3), median: Math.round(med(area)), p99: Math.round(area.slice().sort((a: number, b: number) => a - b)[Math.floor(area.length * 0.99)] ?? 0), max: Math.round(Math.max(0, ...area)),

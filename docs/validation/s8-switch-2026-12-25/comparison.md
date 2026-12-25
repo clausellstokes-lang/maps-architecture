@@ -55,3 +55,25 @@ Over all 33 cities at the final cells (towns.tsv): 1.38 % of the blocks, 4.93 % 
 | relief-60 coarse 100 | 5.1 % | 13 | rich 57 %, prosperous 28 % | 7 | 9 | 76 | 9 | 0 |
 | relief-60 3 | 5.0 % | 13 | rich 80 %, prosperous 13 % | 13 | 20 | 67 | 0 | 0 |
 On relief-3000 1 and 3 about half is long strips, in quarters of every band, which the upper ends of two bands do not reach; elsewhere most is compact blocks, on flat and 60 m towns chiefly of the rich quarters.
+
+## Against the old ladder on the same cells (J827): nothing is lost to the faster method
+40 paired towns at the test size (flat, river, relief-60, fusion, seeds 1 to 10), the same input to the root of S6; the 95 % range from drawing the towns again.
+| row | old ladder | switched | change | range |
+|---|---|---|---|---|
+| blocks; lanes that are no alleys | 4 884; 4 414 | 4 913; 4 416 | +0.6 %; 0.0 % | -1.3 to +2.5; -2.1 to +2.3 |
+| lane length, km | 317.2 | 332.9 | +4.9 % | +3.1 to +6.8 |
+| **sharp bends, all streets** (the row that decides) | 2 024 | 2 023 | 0.0 % | -4.6 to +5.0 |
+| curved lanes; lanes with one sharp bend | 1 022; 1 772 | 1 041; 1 753 | +1.9 %; -1.1 % | -4.4 to +8.4; -7.0 to +5.3 |
+| turning points on the blocks' outlines | 67 219 | 81 747 | +21.6 % | +19.8 to +23.5 |
+| blocks under 600; under 400 m2 | 183; 114 | 181; 110 | -1.1 %; -3.5 % | -14 to +14; -14 to +7 |
+| back lanes and alleys together | 243 | 694 | x 2.9 | the ruled alley (Q270) |
+| courts and rear plots together | 4 254 | 3 851 | -9.5 % | -11.7 to -7.2: 451 more blocks have an alley instead |
+| back lanes alone | 122 | 94 | -23 % | those that fell to an alley |
+| four-armed junctions | 112 | 187 | +67 % | alleys that meet; the share over ten cities is 0.040, inside its band |
+| land in uncut courts, ha | 36.7 | 31.1 | -15 % | -38 to +22 |
+| refused; commit rung; five arms or more; beyond S9's bound | 0 | 0 | | |
+| S8, s (both beside other runs) | 199 | 32 | -84 % | |
+The two rows below -2 % that are no chance (courts with rear plots; back lanes alone) are the ruled alley's doing, which the old ladder does not have, and not the method's.
+
+## The time
+One city at a time, a fresh process each, nothing else running, source mode, trial tree, 3 runs: fusion 3 4.4 to 4.5 s, flat (integrated) 4 5.0 to 5.1 s, relief-3000 98 (the slowest) 6.0 s. BAR 8 s: met. The 33 cities beside two other runs: 5.0 to 7.4 s.

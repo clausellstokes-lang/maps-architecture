@@ -1157,7 +1157,7 @@ index 9f0ccc7b..0ad6ca2e 100644
    const floor = Math.max(wMin, LATTICE.minEdgeCm);
    const sharp = (u: number | null, why: FilletPlan['sharpBecause'], chordCm = floor): FilletPlan => ({ cosDelta, pSharp, u, filleted: false, arc: [], sharpBecause: why, chordCm });
 diff --git a/plat/packages/layout/src/infill/stage.ts b/plat/packages/layout/src/infill/stage.ts
-index bb406f13..c8bf0378 100644
+index bb406f13..96a4efe4 100644
 --- a/plat/packages/layout/src/infill/stage.ts
 +++ b/plat/packages/layout/src/infill/stage.ts
 @@ -13,7 +13,8 @@ import { compareKeys, STAGES, err, ok, type Hash128, type Invariant, type Kernel
@@ -1165,23 +1165,21 @@ index bb406f13..c8bf0378 100644
  import { GROUND_KEY } from '@plat/site';
  import { loadTable, loadWorkLimits, rungProfile, type PresetId, type Row, type Table, type WorkLimitsTable } from '@plat/tables';
 -import { BLOCK_FLOOR_ROW, BentCutFabric, BENT_CUT, S8_COUNTERS, type BlockFaces, type DistrictContext, type FabricFaults, type DistrictReport, type FabricStrategy, type PartitionResult } from './bentCutFabric.js';
-+import { BLOCK_FLOOR_ROW, BENT_CUT, BentCutFabric, S8_COUNTERS, type AskedDistrict, type BlockFaces, type DistrictContext, type FabricFaults, type DistrictReport, type FabricStrategy, type PartitionResult, type SharedRecords } from './bentCutFabric.js';
++import { BLOCK_FLOOR_ROW, BENT_CUT, S8_COUNTERS, type AskedDistrict, type BlockFaces, type DistrictContext, type FabricFaults, type DistrictReport, type FabricStrategy, type PartitionResult, type SharedRecords } from './bentCutFabric.js';
 +import { PlannedFabric } from './plan/fabric.js';
  import { granularityBands, type GranularityBands } from './granularityBands.js';
  import { cutCells } from './planner.js';
  import { portalInvariant, type PortalProblem } from './portals.js';
-@@ -72,8 +73,9 @@ export interface S8Output {
-   readonly infill: { readonly junctions: Junction[]; readonly seams: Seam[]; readonly blockFaces: BlockFaces[]; readonly report: S8Report; readonly live: LiveEntry[] };
+@@ -73,7 +74,7 @@ export interface S8Output {
  }
  
-+const PROBE_ARENA = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env['PROBE_ARENA'] === '1';
  /** The default fabric registry: the base's `bent-cut` (§4.6 *The strategy slot*). */
 -export const BASE_FABRICS: ReadonlyMap<string, FabricStrategy> = new Map([[BENT_CUT, BentCutFabric]]);
-+export const BASE_FABRICS: ReadonlyMap<string, FabricStrategy> = new Map([[BENT_CUT, PROBE_ARENA ? BentCutFabric : PlannedFabric]]);
++export const BASE_FABRICS: ReadonlyMap<string, FabricStrategy> = new Map([[BENT_CUT, PlannedFabric]]);
  
  /**
   * S8 (§4.6): every district in lineage order through its registered fabric's `partition`; the seams carry each
-@@ -85,7 +87,7 @@ export function runS8(input: S8Input, ctx: StageContext): KernelResult<S8Output>
+@@ -85,7 +86,7 @@ export function runS8(input: S8Input, ctx: StageContext): KernelResult<S8Output>
    const profile = rungProfile(input.rung);
    const live: LiveEntry[] = (input.live ?? []).slice();
    const ways = new Map<Id, Way>(input.ways.map((w) => [w.id, w]));
@@ -1190,7 +1188,7 @@ index bb406f13..c8bf0378 100644
    const order = input.districts.slice().sort((a, b) => compareLineage(a.lineage, b.lineage) || compareKeys(a.district.id, b.district.id));
    const lanes: Way[] = [];
    const blocks: Block[] = [];
-@@ -95,42 +97,59 @@ export function runS8(input: S8Input, ctx: StageContext): KernelResult<S8Output>
+@@ -95,42 +96,59 @@ export function runS8(input: S8Input, ctx: StageContext): KernelResult<S8Output>
    /** Each lane's district (the seam-portal row asks a portal only of its district's seams, C-0298). */
    const laneDistrict = new Map<Id, Id>();
    const refused: { district: Id; code: string; detail: string }[] = [];
@@ -1274,7 +1272,7 @@ index bb406f13..c8bf0378 100644
        lanes.push(w);
        laneDistrict.set(w.id, d.district.id);
      }
-@@ -139,6 +158,7 @@ export function runS8(input: S8Input, ctx: StageContext): KernelResult<S8Output>
+@@ -139,6 +157,7 @@ export function runS8(input: S8Input, ctx: StageContext): KernelResult<S8Output>
      blockFaces.push(...v.blockFaces);
      reports.push(v.report);
    }
@@ -1282,7 +1280,7 @@ index bb406f13..c8bf0378 100644
    // The stage's end: the L1 partitions rebuilt once (§3.3's rebuild moment (1)).
    input.kernel.index.rebuildAtStageEnd(key);
    // The stage-end hard row (§5.3's and §13.2's seam-portal row; C-0298): evaluated once over the committed seams and the
-@@ -208,7 +228,7 @@ export function s8Stage(opts: { workLimits?: WorkLimitsTable } = {}): Stage<S8In
+@@ -208,7 +227,7 @@ export function s8Stage(opts: { workLimits?: WorkLimitsTable } = {}): Stage<S8In
      streamKeys: ['cut.stop', 'cut.t', 'cut.arc', 'cut.width', 'cut.interior'] as string[],
      invariants: [BLOCK_FLOOR_ROW, SEAM_PORTAL_ROW],
      ladder: [
