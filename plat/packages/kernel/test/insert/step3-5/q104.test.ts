@@ -238,15 +238,15 @@ describe('Q104\'s residual, sub-classes A and B (notBuilt #4, C-0456; REPORTED):
 
   // Q58's partner (seed 20261011 draw 1 524, 0-based): kerb(F)'s dry-run lays a part from (3 044, 3 977) on way:0's
   // centreline, 22.5 cm below the frame y = 4 000 — the same class at the kerb's read (UNLAID_DEEP, insertChain's 'no
-  // route'): no seat on F's boundary within the bound of that point.
-  it('Q58\'s partner, seed 20261011 draw 1 524: no seat on F = 1\'s boundary within the bound of (3 044, 3 977) — kerb(F) refused UNLAID_DEEP, nothing written', () => {
+  // route'): no seat on F's boundary within the bound of that point. Refused through round S16; round S18's gate route
+  // lays the part in bound, off F's boundary, and the kerb reads.
+  it('Q58\'s partner, seed 20261011 draw 1 524: no seat on F = 1\'s boundary within the bound of (3 044, 3 977) — kerb(F), refused UNLAID_DEEP before round S18, reads its bands; the arena as it was', () => {
     const n = network(chords([[10_550, 7964, 3, [75, 14], 'square'], [9525, 7966, 595, [580, 270], 'square'], [14_872, 8030, 26, [549, 567], 'square']]));
     expect(seatsNear(n.p, 1, { x: 3044, y: 3977 })).toEqual({ seats: [], vertices: [] });
     const ws = widthsOf(n.table);
     const b0 = state(n.p);
     const k = readIn(n.p, 1, (o) => readKerb(o, 1, ws));
-    expect(k.ok).toBe(false);
-    if (!k.ok) expect(k.detail).toBe(UNLAID_DEEP);
+    expect(k.ok, k.ok ? '' : `${k.code} ${k.detail}`).toBe(true);
     expect(state(n.p)).toBe(b0);
   });
 
