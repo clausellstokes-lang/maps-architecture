@@ -36,4 +36,22 @@ The same input, thirty whole cities (flat 1 to 6, river 1 to 6, relief-60 2 to 9
 | 49, 67.5 (30 cities) | 1.42 % | 5.03 % | 4.11 | 2 099 | 2 214 | 0.044, 0.043 |
 | **48.5, 66.5 (30 cities)** | **1.37 %** | **4.87 %** | 4.12 | 2 096 | 2 218 | 0.043 (one seed) |
 TAKEN: 48.5 and 66.5 m, the first pair tried that is at or under 5 %. The areas come nearer to the reference with every step down, so nothing is paid for it.
-Above 5 % at 49 and 67.5 m stand eleven cities, highest relief-3000 1 (9.3 %) and 7 (7.7 %). What is left lies half in rich quarters, a quarter in prosperous ones.
+Over all 33 cities at the final cells (towns.tsv): 1.38 % of the blocks, 4.93 % of the land.
+
+**The cities above 5 % by themselves.** By band as the sweep has it. By shape, in % of the land in large blocks: LONG, over three times as long as wide (strips along a wall, a shore or a road); BENT, under 0.7 of its box (a cut-off corner, a ring piece); COMPACT, a deep block of its band; COURT, no cut stood; UNCUT, Q305.
+| city | share | blocks | bands | long | bent | compact | court | uncut |
+|---|---|---|---|---|---|---|---|---|
+| relief-3000 1 | 9.3 % | 22 | comfortable 39 %, rich 31 %, modest 18 %, prosperous 12 % | 46 | 8 | 42 | 5 | 0 |
+| relief-3000 7 | 7.6 % | 20 | prosperous 43 %, comfortable 34 %, modest 19 % | 30 | 4 | 56 | 9 | 0 |
+| relief-3000 16 | 7.1 % | 17 | comfortable 31 %, prosperous 28 %, modest 24 %, rich 16 % | 23 | 5 | 59 | 13 | 0 |
+| relief-3000 coarse 100 | 7.0 % | 18 | not split by band | 19 | 20 | 50 | 0 | 10 |
+| relief-3000 26 | 6.9 % | 18 | rich 64 %, comfortable 20 %, modest 12 % | 6 | 11 | 78 | 6 | 0 |
+| relief-3000 coarse 49 | 6.7 % | 14 | not split by band | 18 | 0 | 46 | 5 | 31 |
+| relief-60 coarse 39 | 6.5 % | 17 | rich 65 %, prosperous 24 % | 17 | 23 | 60 | 0 | 0 |
+| relief-3000 3 | 6.3 % | 14 | prosperous 62 %, modest 21 %, comfortable 18 % | 51 | 5 | 44 | 0 | 0 |
+| flat 4 | 6.2 % | 16 | rich 66 %, comfortable 17 %, prosperous 16 % | 17 | 40 | 43 | 0 | 0 |
+| relief-60 9 | 5.6 % | 14 | rich 40 %, prosperous 39 %, comfortable 21 % | 12 | 17 | 63 | 9 | 0 |
+| flat 5 | 5.3 % | 14 | rich 60 %, prosperous 28 %, modest 12 % | 12 | 13 | 75 | 0 | 0 |
+| relief-60 coarse 100 | 5.1 % | 13 | rich 57 %, prosperous 28 % | 7 | 9 | 76 | 9 | 0 |
+| relief-60 3 | 5.0 % | 13 | rich 80 %, prosperous 13 % | 13 | 20 | 67 | 0 | 0 |
+On relief-3000 1 and 3 about half is long strips, in quarters of every band, which the upper ends of two bands do not reach; elsewhere most is compact blocks, on flat and 60 m towns chiefly of the rich quarters.

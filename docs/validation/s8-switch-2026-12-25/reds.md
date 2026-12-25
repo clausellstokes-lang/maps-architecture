@@ -38,3 +38,13 @@ How it was sorted: a red test of layout and testkit was run a second time with t
 | bench fusion-ng/planted | 1 | A | plants S8's refusal by a fault of the old ladder; a refused hood needs both forms refused |
 | bench plan-first/town-* | 13 a file, 4 files | A | the watcher stands between the old ladder and the facade |
 | bench plan-first/{ladder-*, written-*, switched} | 0 | - | green |
+| layout pipeline/base/table | 4 | B | the registry holds `PlannedFabric`; three hand-made S8 inputs have no `bands.order` |
+| testkit edge/repins | 1 | B | the text of a pinned EP-01 cell at S8: other rungs are taken at the new depths |
+| model schema, digest/leaf | 2, 1 | B | the field `order` in the list, the snapshot and the FieldBands leaves |
+
+**Red, and not of this change** (all 420 test files of tables, layout, testkit and bench, with kernel num, facade and faces/source and the whole of model): the reference-machine tests of bench calibrate, host and timing (J176; 13); bench site/summary's canary (declared); layout growth/s5cd/trim, two cases (Q296, declared); testkit runner/constructive (the bundle was not built in the working tree).
+NOT RUN: the kernel's other folders (no source of theirs is touched), any test at full strength.
+
+## The one fault found by a test
+testkit ladders/chain: `S8: the town has no order of its quarters`. The working form wrote the order in base.ts; the testkit's chain and bench/src/site/compose.ts have S6 steps of their own. It is written in `fieldsPass1` now (LINE 5 (b)), and the test is green.
+Found by reading, not by a test, and now lines or pins of S13: bentcut-ng judged the old ladder (LINE 6); `order` was missing from `SCHEMA_ORDER`, so no digest saw it (LINE 5); a lost seed was not told to the sink (LINE 3).
