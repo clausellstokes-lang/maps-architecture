@@ -37,7 +37,7 @@ interface Case {
   readonly face: number | null;
   readonly input: readonly Chord[] | readonly WideWay[];
 }
-const RUNGS = JSON.parse(readFileSync(new URL('./s22-rungs.json', import.meta.url), 'utf8')) as { readonly second: readonly Case[]; readonly refused: readonly { readonly family: string; readonly index: number; readonly op: string; readonly input: readonly Chord[] }[] };
+const RUNGS = JSON.parse(readFileSync(new URL('./s22-rungs.json', import.meta.url), 'utf8')) as { readonly second: readonly Case[]; readonly unswitched: readonly { readonly family: string; readonly index: number; readonly ops: readonly string[]; readonly input: readonly Chord[] }[] };
 const built = (c: { family: string; input: unknown }) => (): Net => (c.family === 'main' ? network(c.input as Chord[]) : wideNetwork(c.input as WideWay[]));
 
 /** closing.test.ts's 'seed 20261011 draw 1109' (the B-CLOSE network). */
@@ -229,7 +229,7 @@ describe('LINE 4 (iv), (v): the switch is one arena\'s; absent, one run', () => 
     expect(ladderLog(c.p)).toMatchObject({ reads: [0, 0, 0], ops: [0, 0, 0], exactReads: 0, lays: 0, operations: 2, runs: 2, mostRuns: 1 });
   });
 
-  it('(v) absent: one run an operation, refused ones included, no exact read and no lay — the fixtures, the corpus, the run\'s refused networks', { timeout: HARD }, () => {
+  it('(v) absent: one run an operation, refused ones included, no exact read and no lay — the fixtures, the corpus, the networks the construction refuses in the run', { timeout: HARD }, () => {
     let refused = 0;
     let operations = 0;
     const look = (p: Plat, run: () => void, at: string): void => {
@@ -255,9 +255,10 @@ describe('LINE 4 (iv), (v): the switch is one arena\'s; absent, one run', () => 
     }, at);
     fc.assert(fc.property(fc.array(chordArb, { minLength: 1, maxLength: 3 }), (chords) => net(network(chords), JSON.stringify(chords))), { numRuns: NETS });
     const before = refused;
-    for (const c of RUNGS.refused) net(built(c)(), `${c.family} ${String(c.index)}`);
-    // each of the run's refused networks refuses an operation unswitched too
-    expect(refused - before).toBeGreaterThanOrEqual(new Set(RUNGS.refused.map((c) => `${c.family} ${String(c.index)}`)).size);
+    expect(RUNGS.unswitched.length).toBeGreaterThan(0);
+    for (const c of RUNGS.unswitched) net(built(c)(), `${c.family} ${String(c.index)}`);
+    // each of them refuses an operation here too
+    expect(refused - before).toBeGreaterThanOrEqual(RUNGS.unswitched.length);
     expect(operations).toBeGreaterThan(NETS);
   });
 });
