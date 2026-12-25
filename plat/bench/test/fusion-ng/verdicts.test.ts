@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { H128, utf8Bytes } from '@plat/kernel';
 import { metricById, type Baseline, type MetricBlock, type MetricDoc, type MetricWay } from '@plat/testkit';
 import { foldReport, JUNCTION, type FusionGateReport, type SeedRecord } from '../../src/fusion/index.js';
-import { failingOf, gateA, JUNCTION_CLAUSES, judgeA, MFCG_GATING, NOTE_MFCG_PRESET, PHASE_A_METRICS } from '../../src/fusion-ng/index.js';
+import { failingOf, gateA, JUNCTION_CLAUSES, judgeA, M1_MEASURES, MFCG_GATING, NOTE_M1_MEASURE, NOTE_MFCG_PRESET, PHASE_A_METRICS } from '../../src/fusion-ng/index.js';
 import { goodRecord } from '../fusion/support.js';
 import { descriptive, row, scalar } from './support.js';
 
@@ -107,7 +107,11 @@ describe('phase a: the verdicts on planted rows', () => {
     expect(v('junction.angles/all/median')).toBe('pass');
     expect(v('junction.angles/all/p5')).toBe('pass');
     expect(v('junction.share4/all')).toBe('pass');
-    expect(v('sgd.tShare/all')).toBe('pass');
+    // the street rows are reported at M0, in band or out of it, and gate from M1 on (J895)
+    expect(v('sgd.tShare/all')).toBe('reported');
+    expect(byId(j.clauses, 'sgd.tShare/all').note).toBe(`${NOTE_M1_MEASURE}; in band`);
+    const off = byId(judge([row('sgd.tShare', 'all', 'MFCG', scalar(ours.tShare * 5))]).clauses, 'sgd.tShare/all');
+    expect([off.verdict, off.gating, off.note]).toEqual(['reported', false, `${NOTE_M1_MEASURE}; out of band`]);
     expect(v('sgd.deadEnds/all')).toBe('reported');
     expect(v('blockc.perHa/all')).toBe('fail');
     expect(v('block.courtShare/all@NG')).toBe('notApplicable');
@@ -137,25 +141,27 @@ describe('phase a: the verdicts on planted rows', () => {
     for (const id of JUNCTION_CLAUSES) expect(byId(j.clauses, id).verdict, id).toBe('missingBaseline');
     expect(byId(j.clauses, 'bldg.r4.120/all').verdict).toBe('missingBaseline');
     const failing = j.clauses.filter((c) => c.gating && c.verdict !== 'pass').map((c) => c.id);
-    expect(failing.sort()).toEqual([...JUNCTION_CLAUSES, 'sgd.tShare/all', 'sgd.deadEnds/all', 'blockc.perHa/all', 'block.courtShare/all@NG'].sort());
+    expect(failing.sort()).toEqual([...JUNCTION_CLAUSES, 'blockc.perHa/all', 'block.courtShare/all@NG'].sort());
   });
 
   it('a TARGET row with values.n 0 on a gating cell reads reported and fails the run — only a descriptive row\'s reported holds (C-0116; the M0-c-07 notes\' row 1)', () => {
-    const target = row('sgd.tShare', 'all', 'MFCG', { n: 0, seeds: 0 });
+    const target = row('blockc.perHa', 'all', 'MFCG', { n: 0, seeds: 0 });
     const j = judge([target]);
-    const c = byId(j.clauses, 'sgd.tShare/all');
+    const c = byId(j.clauses, 'blockc.perHa/all');
     expect([c.verdict, c.role, c.gating]).toEqual(['reported', 'target', true]);
     expect(c.note).toBe('values.n 0: not measured by the reference (C-0116)');
     // the run's failing list (compare's `failing`; `pass` is its emptiness) names the cell
-    expect(failingOf(j.clauses)).toContain('sgd.tShare/all');
+    expect(failingOf(j.clauses)).toContain('blockc.perHa/all');
     // the same cell on a descriptive row holds: it is the role, not the verdict word, that lets `reported` pass
-    const d = judge([descriptive('sgd.tShare', 'all', 'MFCG')]);
-    expect([byId(d.clauses, 'sgd.tShare/all').verdict, byId(d.clauses, 'sgd.tShare/all').role]).toEqual(['reported', 'descriptive']);
-    expect(failingOf(d.clauses)).not.toContain('sgd.tShare/all');
+    const d = judge([descriptive('blockc.perHa', 'all', 'MFCG')]);
+    expect([byId(d.clauses, 'blockc.perHa/all').verdict, byId(d.clauses, 'blockc.perHa/all').role]).toEqual(['reported', 'descriptive']);
+    expect(failingOf(d.clauses)).not.toContain('blockc.perHa/all');
   });
 
-  it('which clauses gate is C-0072\'s list: the junction row, T / Y share, intramural dead ends, blocks per ha, and the deep-interior NG cell', () => {
+  it('which clauses gate is C-0072\'s list as J895 left it: the junction row, blocks per ha and the deep-interior NG cell; T / Y share and dead ends from M1 on', () => {
     const j = judge([]);
+    expect([[...MFCG_GATING], [...M1_MEASURES]]).toEqual([['blockc.perHa'], ['sgd.tShare', 'sgd.deadEnds']]);
+    for (const m of M1_MEASURES) expect([m, gateA(m, 'all', 'MFCG')]).toEqual([m, false]);
     expect(j.clauses.filter((c) => c.gating).map((c) => c.id)).toEqual([...JUNCTION_CLAUSES, ...MFCG_GATING.map((m) => `${m}/all`), 'block.courtShare/all@NG']);
     expect(gateA('bldg.r4.60', 'all', 'MFCG')).toBe(false);
     expect(gateA('bldg.wallAlign.share15', 'all/b0_40', 'MFCG')).toBe(false);

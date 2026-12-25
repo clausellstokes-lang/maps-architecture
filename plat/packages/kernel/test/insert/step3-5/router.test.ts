@@ -25,8 +25,9 @@ import type { Level } from '../../../src/types/index.js';
 import type { ArenaSpec } from '../step1-2/support.js';
 import { capPer1e4, countedRefusal, FUZZ_PARAMS, MEASURED_COUNT, MEASURED_PER_1E4, poissonCap, refusalCap } from './caps.js';
 import { FIDELITY_CM, fidelityProblems } from './fidelity.js';
-import { noSeat, noSeatS, seatsOf } from './noseat.js';
+import { noSeat, seatsOf } from './noseat.js';
 import { allProblems, contentPrint, dissolvableProblems, edgeRows, framed, indexed, ins, liveEdges, pt, segDist, TIMEOUT, tx, wideArena } from './support.js';
+import { walkProblems } from './walk.js';
 
 // ---- the fixtures and helpers the readings share --------------------------------------------------------------------
 
@@ -341,6 +342,29 @@ describe('LINE 2 E (round S16): pass 5\'s step-2 landings in turn — nearest fi
       expect(d2(pt(1055, 2052), pt(1100, 2012))).toBe(d2(pt(1145, 2052), pt(1100, 2012)));
       const { ctx, pick } = fifthCtx(p, k);
       const l = land(ctx, pt(1100, 2012), -1, null, null);
+      expect(l.ok).toBe(true);
+      if (!l.ok) return;
+      expect(pick.count).toBe(3);
+      expect(at(p, l.value.vertex)).toEqual(xy);
+    });
+  }
+});
+
+// Round S18 (LINE 7 (a), N-s16c-2: mutant E-TIES-Y, the list's y key alone descending, survived the pair above, which
+// shares y). The same arena turned a quarter — (x, y) → (y, x) — so V1 (2 052, 1 055) and V2 (2 052, 1 145) stand at one
+// distance from the chain point (2 012, 1 100) and differ in y alone: V1 first.
+describe('LINE 7 (a) (round S18): a tie at one distance and different y — y ascending decides (E-TIES-Y)', () => {
+  const want: [number, [number, number]][] = [[0, [2025, 1100]], [1, [2052, 1055]], [2, [2052, 1145]]];
+  for (const [k, xy] of want) {
+    it(`landing ${k} of the list: (${xy[0]}, ${xy[1]})`, () => {
+      const p = indexed({
+        vertices: [[0, 0, 0], [4000, 0, 0], [4000, 4000, 0], [0, 4000, 0], [2000, 1000, 0], [2000, 1200, 0], [1960, 1400, 0], [2052, 1055, 0], [2052, 1145, 0], [2400, 1055, 0], [2400, 1145, 0]],
+        edges: [[0, 1, 0], [1, 2, 0], [2, 3, 0], [3, 0, 0], [4, 5, 0], [4, 6, 0], [7, 9, 0], [8, 10, 0]],
+      }).plat;
+      expect(allProblems(p)).toEqual([]);
+      expect(d2(pt(2052, 1055), pt(2012, 1100))).toBe(d2(pt(2052, 1145), pt(2012, 1100)));
+      const { ctx, pick } = fifthCtx(p, k);
+      const l = land(ctx, pt(2012, 1100), -1, null, null);
       expect(l.ok).toBe(true);
       if (!l.ok) return;
       expect(pick.count).toBe(3);
@@ -895,17 +919,20 @@ describe('N-44 (1): an invariant failure inside insertChain is a typed refusal, 
   // the edge (978, 900)–(978, 1 100), not joined to it. A chain whose end lands on the edge (1 000, 1 000)–(3 000, 1 000)
   // by a split at (2 000, 1 000) makes (1 000, 1 000) a neighbour of a new vertex, so the op's final clearance check,
   // round everything it wrote, reads the old breach: the S1 – S3 op threw there (as N-43 A's s160 did on the arena s157
-  // had broken); now it refuses E_INVARIANT and writes nothing.
+  // had broken); now it refuses E_INVARIANT and writes nothing. Four more edges, 41 – 51 cm apart on both sides and with
+  // the same breach at their ends, leave the chain no other landing within the bound (round S18: the gate route lands an
+  // end wherever one stands), so the breach is what every pass meets.
   it('the final clearance check: a breach round the chain\'s writes refuses the op E_INVARIANT with the check\'s message', () => {
-    const b = indexed(square([[1000, 1000, 0], [3000, 1000, 0], [978, 900, 0], [978, 1100, 0]], [[4, 5, 0], [6, 7, 0]]));
+    const rows = [910, 951, 1000, 1049, 1090];
+    const b = indexed(square([...rows.flatMap((y): [number, number, Level][] => [[1000, y, 0], [3000, y, 0]]), [978, 700, 0], [978, 1300, 0]], [...rows.map((_, i): [number, number, Level] => [4 + 2 * i, 5 + 2 * i, 0]), [14, 15, 0]]));
     const p = b.plat;
     expect(allProblems(p).some((s) => s.includes('(1000, 1000)'))).toBe(true);
     const before = contentPrint(p);
-    const r = ins(tx(p, 0), [[2000, 2000], [2000, 1010]], [{ role: 'way', entity: 'way:x' }]);
+    const r = ins(tx(p, 0), [[2500, 1010], [2000, 1010]], [{ role: 'way', entity: 'way:x' }]);
     expect(r.ok).toBe(false);
     if (r.ok) return;
     expect(r.code).toBe('E_INVARIANT');
-    expect(r.detail).toMatch(/^insert: the vertex \(1000, 1000\) stands within minEdge of the edge \(978, (900|1100)\)–\(978, (900|1100)\)$/);
+    expect(r.detail).toMatch(/^insert: the vertex \(1000, 1000\) stands within minEdge of the edge \(978, (700|1300)\)–\(978, (700|1300)\)$/);
     expect(contentPrint(p)).toBe(before);
   });
 
@@ -1314,23 +1341,38 @@ const ROUTER_SET = (JSON.parse(readFileSync(new URL('./register/s15-routerset.js
 
 // Round S15 (LINES 3 – 5; J697 (4)): the router's set — CITY 73, 243, 310, 751, 999; relief-60 183 in both
 // configurations; relief-3000 77; the flat outlines 3, 8, 9, 10, 11, 16 at 180 m — each input's overlay union captured
-// as the base inserts it (register/s15-routerset.json, its source names the probe). The fifth pass does not commit any of
-// them: each refused chain stays refused with the base's exact detail, writing nothing — pinned refused and REPORTED to
-// the session (the notes' 'Hardening round S15'), never carried; e-04's buffer rung carries every one of them.
-describe('S15: the router\'s set (register/s15-routerset.json) — each overlay chain the base refused stays refused with the base\'s exact detail, writing nothing (J697 (4): REPORTED)', () => {
+// as the base inserts it (register/s15-routerset.json, its source names the probe). S14's fifth pass committed none of
+// them. Round S18's gate route commits seven (GATED: 310, 751, flat 3, 8, 10, 11, 16), each judged whole; the seven others
+// stay refused with the base's exact detail, writing nothing: 999 and relief-60 183 ×2 provably unroutable (the band
+// certificate, certificate.test.ts), 73, 243, relief-3000 77 and flat 9 open.
+const GATED: ReadonlySet<string> = new Set(['integrated-310', 'integrated-751', 'flat-3', 'flat-8', 'flat-10', 'flat-11', 'flat-16']);
+describe('S15: the router\'s set (register/s15-routerset.json) — the seven inputs round S18\'s gate route commits, judged; the seven others refused with the base\'s exact detail, writing nothing', () => {
   it('the register holds the set: 73, 243, 310, 751, 999, relief-60 183 ×2, relief-3000 77, the six flat outlines', () => {
     expect(ROUTER_SET.map((c) => c.id)).toEqual(['integrated-73', 'integrated-243', 'integrated-310', 'integrated-751', 'integrated-999', 'site-relief-60-default-183', 'site-relief-60-coarse-183', 'site-relief-3000-default-77', 'flat-3', 'flat-8', 'flat-9', 'flat-10', 'flat-11', 'flat-16']);
   });
   for (const c of ROUTER_SET) {
-    it(`${c.id} (${c.run}): class ${c.class}, refused as on the base`, () => {
+    it(`${c.id} (${c.run}): class ${c.class}, ${GATED.has(c.id) ? 'committed by the gate route' : 'refused as on the base'}`, () => {
       const p = wideArena(c.gridCellCm);
       const t = tx(p, 0);
       expect(ins(t, c.frame, [{ role: 'invisible', entity: 'arr:frame' }], 'mandatory', { closed: true }).ok).toBe(true);
       c.segments.forEach((seg, i) => {
         const before = contentPrint(p);
+        // The residual certificate of round S15 (noseat.ts, test-side): noSeat at the input segment's two points — FALSE on
+        // every case (each has a seat, a free spot or a vertex within the bound). Its segment form, noSeatS, read TRUE on
+        // integrated-751 and flat-16, both of which route (the end lands on the near side of the run "every in-bound route
+        // must cross"): withdrawn in round S18, the band certificate in its place (certificate.ts).
+        if (i === c.segments.length - 1) for (const q of seg) expect(noSeat(p, 0, { x: q[0], y: q[1] }), `${c.id} noSeat at (${q[0]}, ${q[1]})`).toBe(false);
         const r = ins(t, seg, [{ role: 'invisible', entity: `arr:s${i}` }]);
         if (i < c.segments.length - 1) {
           if (!r.ok) expect(`${r.code} ${r.detail}`).toBe('E_DEGENERATE empty');
+          return;
+        }
+        if (GATED.has(c.id)) {
+          expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+          if (!r.ok) return;
+          expect(fidelityProblems(p, 0, 'mandatory', seg, {}, r.value.placed, `arr:s${i}`)).toEqual([]);
+          expect(walkProblems(p, 0, 'mandatory', seg, {}, r.value.placed, `arr:s${i}`)).toEqual([]);
+          expect(dissolvableProblems(p)).toEqual([]);
           return;
         }
         expect(r.ok).toBe(false);
@@ -1338,12 +1380,6 @@ describe('S15: the router\'s set (register/s15-routerset.json) — each overlay 
         expect(`${r.code} ${r.detail}`).toBe(c.refused);
         expect(r.detail).toContain(`class ${c.class} (notBuilt #2, M4)`);
         expect(contentPrint(p)).toBe(before);
-        // The residual certificates (noseat.ts, test-side): noSeat at the input segment's two points — FALSE on every
-        // case (each has a seat, a free spot or a vertex within the bound); noSeatS of the input segment — TRUE on
-        // integrated-751 (S) and flat-16 (E) only (one / three crossed runs, each spanning the bound region, no seat on
-        // them within it, no route vertex within it), FALSE elsewhere (round S15's measure, LINES 2 – 3).
-        for (const q of seg) expect(noSeat(p, 0, { x: q[0], y: q[1] }), `${c.id} noSeat at (${q[0]}, ${q[1]})`).toBe(false);
-        expect(noSeatS(p, 0, { x: seg[0][0], y: seg[0][1] }, { x: seg[1][0], y: seg[1][1] }), `${c.id} noSeatS`).toBe(NOSEAT_S.has(c.id));
       });
       expect(allProblems(p)).toEqual([]);
     }, TIMEOUT);
@@ -1358,14 +1394,35 @@ describe('S15: the router\'s set (register/s15-routerset.json) — each overlay 
     expect(seatsOf(p, 0, { x: 2000, y: 2010 }, 2 * FIDELITY_SQ).seats.length).toBeGreaterThan(s.seats.length);
   });
 });
-/** Round S15's measure: the router-set cases noSeatS certifies (LINE 3's certificate; the notes' 'Hardening round S15'). */
-const NOSEAT_S: ReadonlySet<string> = new Set(['integrated-751', 'flat-16']);
 
-describe('N-44 (4): S5\'s residual register (register/s5-register.json) — one case per remaining cause class, each refused E_INVARIANT, writing nothing', () => {
+/** Is the last chain of a replayed case, committed by round S18's gate route, a simple walk with no dissolvable vertex left (`replay` judges the bound and the arena)? */
+function judgeGated(c: FuzzCase, p: Plat, r: ReturnType<typeof ins>, role = 'way'): void {
+  expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+  if (!r.ok) return;
+  const k = c.log[c.log.length - 1];
+  expect(dissolvableProblems(p)).toEqual([]);
+  expect(walkProblems(p, k.level, k.cls, k.points, { closed: k.closed, ...(k.pinned === undefined ? {} : { pinned: k.pinned }) }, r.value.placed, k.entity), role).toEqual([]);
+}
+
+/** The cases of S5's and S6's residual registers round S18's gate route commits (seed/family/case); every other stays refused. */
+const GATED_RESIDUAL: ReadonlySet<string> = new Set(['51961/random/6288', '-33166/random/3615', '5309/random/7977', '5501/constructive/4581', '5701/mandatory/4115']);
+/** … and those with a point farther than the bound outside every L0 face, refused E_LEVEL since round S18 (LINE 2). */
+const OUTSIDE_RESIDUAL: ReadonlySet<string> = new Set(['-41231/mandatory/5762', '-6007/random/2007']);
+
+describe('N-44 (4): S5\'s residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route', () => {
   for (const c of RESIDUAL) {
     it(`${c.class}: ${c.family}${c.seed === undefined ? '' : ` seed ${c.seed} case ${c.case}`} — ${c.detail.slice(0, 60)}…`, () => {
       if (c.log !== undefined) {
-        const { r } = replay({ seed: c.seed ?? '', family: c.family, case: c.case ?? 0, log: c.log });
+        const k = { seed: c.seed ?? '', family: c.family, case: c.case ?? 0, log: c.log };
+        const { p, r } = replay(k);
+        if (GATED_RESIDUAL.has(`${k.seed}/${k.family}/${k.case}`)) {
+          judgeGated(k, p, r);
+          return;
+        }
+        if (OUTSIDE_RESIDUAL.has(`${k.seed}/${k.family}/${k.case}`)) {
+          expect(r.ok ? 'ok' : r.code).toBe('E_LEVEL');
+          return;
+        }
         expect(r.ok).toBe(false);
         if (r.ok) return;
         expect(r.code).toBe('E_INVARIANT');
@@ -1456,13 +1513,22 @@ describe('F2: optional chains S5 refused E_BELOW_MIN_EDGE for the bound now comm
   }
 });
 
-describe('N-44 (4): S6\'s register of the optional N-43 class (register/s6-register.json) — each refused E_BELOW_MIN_EDGE for the bound, cleanly, and counted', () => {
+describe('N-44 (4): S6\'s register of the optional N-43 class (register/s6-register.json) — each refused E_BELOW_MIN_EDGE for the bound, cleanly, and counted, or since round S18 committed by the gate route', () => {
   for (const c of REGISTER) {
     it(`${c.family} seed ${c.seed} case ${c.case}: ${(c.detail ?? '').slice(0, 70)}…`, () => {
       const { p, r, before } = replay(c, 'way');
+      expect(c.log[c.log.length - 1].cls).toBe('optional');
+      if (GATED_RESIDUAL.has(`${c.seed}/${c.family}/${c.case}`)) {
+        judgeGated(c, p, r);
+        return;
+      }
+      if (OUTSIDE_RESIDUAL.has(`${c.seed}/${c.family}/${c.case}`)) {
+        expect(r.ok ? 'ok' : r.code).toBe('E_LEVEL');
+        expect(contentPrint(p)).toBe(before);
+        return;
+      }
       expect(r.ok).toBe(false);
       if (r.ok) return;
-      expect(c.log[c.log.length - 1].cls).toBe('optional');
       expect([r.code, r.detail]).toEqual([c.code, c.detail]);
       expect(countedRefusal(r.code, r.detail)).toBe(true);
       expect(contentPrint(p)).toBe(before);
@@ -1529,27 +1595,29 @@ describe('N-44 (3) as J207 / J208 apply it, N-46 (3) – (4) (caps.ts, C-0217, C
     expect(poissonCap(10)).toBe(21);
   });
 
-  it('N-46 (4)\'s cap per 10⁴ is the measured rate plus 3 · √count on the 31 seeds (S14\'s measure, C-0527; S9\'s, C-0423, and S12\'s, C-0456, before it): 4.27 (random), 1.90 (constructive), 2.22 (mandatory-only), 0.13 (fidelity)', () => {
+  it('N-46 (4)\'s cap per 10⁴ is the measured rate plus 3 · √count on the 31 seeds (S18\'s measure, C-0579; S14\'s, C-0527, before it): 2.84 (random), 0.99 (constructive), 1.33 (mandatory-only), 0 (fidelity)', () => {
     const fams = ['random', 'constructive', 'mandatory', 'fidelity'] as const;
-    expect(fams.map((f) => Math.round(capPer1e4(f) * 100) / 100)).toEqual([4.27, 1.9, 2.22, 0.13]);
+    expect(fams.map((f) => Math.round(capPer1e4(f) * 100) / 100)).toEqual([2.84, 0.99, 1.33, 0]);
     for (const f of fams) expect(MEASURED_PER_1E4[f]).toBe(MEASURED_COUNT[f] / 31);
   });
 
-  it('the caps at the PR size are 12 (random), 7 (constructive), 8 (mandatory-only) and 2 (the fidelity property), each above the most any of the 31 measured seeds refused (8, 3, 4, 1); 3, 2, 3 and 1 at 10³; 492, 234, 269 and 25 nightly (round S14\'s measure, C-0527)', () => {
+  it('the caps at the PR size are 9 (random), 5 (constructive), 6 (mandatory-only) and 1 (the fidelity property), each above the most any of the 31 measured seeds refused (6, 2, 3, 0); 3, 2, 2 and 1 at 10³; 337, 131, 170 and 1 nightly (round S18\'s measure, C-0579)', () => {
     const fams = ['random', 'constructive', 'mandatory', 'fidelity'] as const;
-    expect(fams.map((f) => refusalCap(f, 10_000))).toEqual([12, 7, 8, 2]);
-    expect(fams.map((f) => refusalCap(f, 1_000))).toEqual([3, 2, 3, 1]);
-    expect(fams.map((f) => refusalCap(f, 1_000_000))).toEqual([492, 234, 269, 25]);
-    const most = [8, 3, 4, 1];
+    expect(fams.map((f) => refusalCap(f, 10_000))).toEqual([9, 5, 6, 1]);
+    expect(fams.map((f) => refusalCap(f, 1_000))).toEqual([3, 2, 2, 1]);
+    expect(fams.map((f) => refusalCap(f, 1_000_000))).toEqual([337, 131, 170, 1]);
+    const most = [6, 2, 3, 0];
     // J207's ratchet: S9's counts never rise over S6's (C-0221: 107, 46, 49, 3), nor S12's over S9's (C-0423: 103, 45,
     // 49, 3; C-0456 lowered the constructive family's).
     // Round S14's ratchet (C-0527): the fifth pass lowered seven cells, none rose — 103 → 102, 43 → 40, 49 → 48, 3 → 1.
-    expect(fams.map((f) => MEASURED_COUNT[f])).toEqual([102, 40, 48, 1]);
+    // Round S18's (C-0579): the gate route and E_LEVEL's place lowered every family, no cell rose — 64, 18, 26, 0.
+    expect(fams.map((f) => MEASURED_COUNT[f])).toEqual([64, 18, 26, 0]);
+    fams.forEach((f, i) => expect(MEASURED_COUNT[f]).toBeLessThanOrEqual([102, 40, 48, 1][i]));
     fams.forEach((f, i) => expect(MEASURED_COUNT[f]).toBeLessThanOrEqual([103, 43, 49, 3][i]));
     fams.forEach((f, i) => expect(MEASURED_COUNT[f]).toBeLessThanOrEqual([107, 46, 49, 3][i]));
     fams.forEach((f, i) => expect(MEASURED_COUNT[f]).toBeLessThanOrEqual([103, 45, 49, 3][i]));
     fams.forEach((f, i) => expect(refusalCap(f, 10_000)).toBeGreaterThan(most[i]));
-    // The target stays 1 per 10⁴ (KI-1): every measured mean is above it, none is below 0.
-    for (const f of fams) expect(MEASURED_PER_1E4[f]).toBeGreaterThan(0);
+    // The target of N-44 (3), 1 per 10⁴: met by every family but the random one.
+    expect(fams.filter((f) => MEASURED_PER_1E4[f] > 1)).toEqual(['random']);
   });
 });

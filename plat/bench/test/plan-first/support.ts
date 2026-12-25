@@ -11,7 +11,10 @@
 import { compareKeys, faceRings, faceWalk, outgoing, resolve, rowKey, rowsOn, STAGES, type FaceId, type Id, type Kernel, type LatticePoint, type Plat } from '@plat/kernel';
 import { chainRuns, cutCells, portalGap, portalSeamAt, spinePortals, spineWidthsOf, vertexAt, wayWidthCm, type GrowthState, type PartitionResult, type PipelineContext, type PipelineStage } from '@plat/layout';
 import type { Portal, Seam, Way } from '@plat/model';
+import { exactRegionOfRecord } from '../../../packages/kernel/src/arr/exactPlain.js';
 import { readFace } from '../../../packages/kernel/src/arr/kerb.js';
+import { closeNecks } from '../../../packages/kernel/src/arr/necks.js';
+import { loadSubdivision, proveSubdivision } from '../../../packages/kernel/src/faces/loadSubdivision.js';
 import * as net from '../../../packages/kernel/src/faces/net.js';
 import { ACROSS_TIP, judge, OFF_RINGS, OUTSIDE_JOIN, SHORT_END } from '../../../packages/kernel/src/faces/netLand.js';
 import type { PlanParts } from '../../../packages/layout/src/infill/plan/parts.js';
@@ -20,8 +23,11 @@ import { derive, GROUND, type RunKind } from '../../src/fusion/runs.js';
 import { TEST_SIZE } from '../fusion/support.js';
 import { ringsText, seen, type CutSeen, type EndSeen } from './spy.js';
 
-export const PARTS: PlanParts = { ...net, judge };
-/** The four rare cuts the net refuses and the map makes (M0-a-07 S3; queue row Q284), by their details. */
+export const PARTS: PlanParts = { ...net, judge, proveSubdivision, loadSubdivision, exactRegionOfRecord, closeNecks };
+/**
+ * The rare cuts the net refuses and the map makes (M0-a-07 S3; queue row Q284), by their details. Since M0-a-07 S4 two are left,
+ * OFF_RINGS and ACROSS_TIP; none of the four may be met on a town of the pins (towns.ts), and one that is met is told by its name.
+ */
 const NAMED: ReadonlyMap<string, string> = new Map([[OFF_RINGS, 'OFF_RINGS'], [ACROSS_TIP, 'ACROSS_TIP'], [SHORT_END, 'SHORT_END'], [OUTSIDE_JOIN, 'OUTSIDE_JOIN']]);
 const CELLS = cutCells();
 /** The gap's reach at a portal, against a lane of the usual top width: any one width holds the two readings equal. */

@@ -1,0 +1,42 @@
+// S8 again and again on one town's input, the depth rows changed: node ... sweep.mts <kind> <seeds> <out>
+import * as L from '@plat/layout';
+import { obb } from '@plat/kernel';
+import { bandOf, defaultBandCuts, loadTable, parseTable, rungProfile, TABLE_SOURCES } from '@plat/tables';
+import { appendFileSync } from 'node:fs';
+import { attachLevelDigests, hasLevelDigests } from '../../../packages/kernel/src/index.ts';
+import { restoreSavepoint, takeSavepoint } from '../../../packages/kernel/src/tx/savepoint.ts';
+import { coarseRiverStrategy } from '../../src/site/compose.ts';
+import { RELIEF_60, RELIEF_3000, riverOn } from '../../src/site/fixtures.ts';
+import { newInstruments, runRegistry } from '../../src/fusion/runs.ts';
+const [kind, seedsText, out] = process.argv.slice(2);
+const seeds = seedsText.split(',').flatMap((s) => { const [a, b] = s.split('-').map(Number); return b === undefined ? [a] : Array.from({ length: b - a + 1 }, (_, i) => a + i); });
+const table = (edit: Record<string, [number, number]>): any => { const raw = JSON.parse(JSON.stringify(TABLE_SOURCES.get('granularity'))); for (const [b, v] of Object.entries(edit)) raw.rows[b].depthM.value = v; return parseTable('granularity', raw); };
+const V: Record<string, Record<string, [number, number]>> = JSON.parse(process.env.VARIANTS ?? '{"ship":{},"p50r70":{"prosperous":[30.5,50],"rich":[36.5,70]},"p46r60":{"prosperous":[30.5,46],"rich":[36.5,60]},"m38p46r60":{"modest":[22,38],"prosperous":[30.5,46],"rich":[36.5,60]},"old":{"poor":[12,20],"modest":[18,30],"prosperous":[25,40],"rich":[30,60]}}');
+const m2 = (r: any[]): number => Math.abs(r.reduce((s, a, i) => { const b = r[(i + 1) % r.length]; return s + a.x * b.y - b.x * a.y; }, 0)) / 20000;
+const q = (a: number[], p: number): number => { const s = a.slice().sort((x, y) => x - y); return s.length === 0 ? 0 : s[Math.min(s.length - 1, Math.floor(s.length * p))]; };
+const plain = L.PlannedFabric;
+for (const seed of seeds) {
+  const bp: any = { ...(kind === 'river' ? L.RIVER_BLUEPRINT : kind === 'flat' ? L.FLAT_BLUEPRINT : { ...riverOn((kind.startsWith('relief-60') ? RELIEF_60 : RELIEF_3000) as never), ...(kind.endsWith('c') ? { river: 'coarse' } : {}) }), seed };
+  (L.BASE_FABRICS as Map<string, any>).set('bent-cut', { ...plain, partitionAll(asked: any[], shared: any, sc: any, k: any) {
+    const p = k.plat(asked[0].ctx.key); const profile = rungProfile(asked[0].ctx.rung);
+    for (const [name, edit] of Object.entries(V)) {
+      const image = takeSavepoint(p); const t = table(edit);
+      const sh = { ways: new Map(shared.ways), widths: shared.widths, live: shared.live.slice(), seams: shared.seams.map((s: any) => ({ ...s, portals: s.portals.slice() })) };
+      const had = new Set(shared.widths.keys());
+      const t0 = performance.now();
+      const res: Map<string, any> = plain.partitionAll!(asked.map((a) => ({ ...a, ctx: { ...a.ctx, bands: L.granularityBands(a.ctx.prosperity, profile, { table: t }) } })), sh as never, { report: undefined } as never, k) as never;
+      const ms = performance.now() - t0;
+      const by: Record<string, number[][]> = {}; let lanes = 0; let deep = 0; let refused = 0;
+      for (const a of asked) { const r = res.get(a.district); if (!r.ok) { refused += 1; continue; } const band = bandOf(a.ctx.prosperity, defaultBandCuts()); for (const l of r.value.report.laneLengths) lanes += l.lengthCm / 1e5; for (const b of r.value.blocks) if (b.depthClass === 'deep') deep += 1; for (const b of r.value.blockFaces) if (b.kerb.length >= 3) { const o: any = obb(b.kerb); (by[band] ??= []).push([m2(b.kerb), o.ok ? o.value.minorCm / 100 : 0, a.ctx.walled ? 1 : 0]); } }
+      const all = Object.values(by).flat(); const ha = all.reduce((s, x) => s + x[0], 0) / 1e4; const w = all.filter((x) => x[2] === 1);
+      const row = (xs: number[][]): any => { const A = xs.map((x) => x[0]); const land = A.reduce((s, a) => s + a, 0); const big = A.filter((a) => a > 7000); return { n: xs.length, ha: +(land / 1e4).toFixed(1), perHa: +(xs.length / (land / 1e4)).toFixed(2), med: Math.round(q(A, 0.5)), p99: Math.round(q(A, 0.99)), minor: +q(xs.map((x) => x[1]), 0.5).toFixed(1), big: big.length, bigShare: +(big.length / xs.length).toFixed(4), bigLand: +(big.reduce((s, a) => s + a, 0) / land).toFixed(4) }; };
+      const rec = { kind, seed, name, s: +(ms / 1000).toFixed(1), lanes: +lanes.toFixed(1), deep, refused, all: row(all), walled: row(w), by: Object.fromEntries(Object.entries(by).map(([b, xs]) => [b, row(xs)])) };
+      appendFileSync(out, JSON.stringify(rec) + '\n'); console.log(kind, seed, name, rec.s, 'lanes', rec.lanes, JSON.stringify(rec.all));
+      restoreSavepoint(image); if (hasLevelDigests(p)) attachLevelDigests(p);
+      for (const w2 of [...shared.widths.keys()]) if (!had.has(w2)) shared.widths.delete(w2);
+    }
+    return new Map(asked.map((a) => [a.district, { ok: false, code: 'E_INVARIANT', detail: 'swept' }]));
+  } });
+  const reg = runRegistry('integrated', newInstruments(), {}); if (kind.endsWith('c')) reg.river.set('coarse', coarseRiverStrategy({} as never));
+  try { L.run(reg, bp, { kind: 'all' }, { arenas: () => [L.baseArena(bp)] }); } catch (e) { console.log(kind, seed, 'after', String(e).slice(0, 200)); }
+}

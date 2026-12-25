@@ -1,0 +1,86 @@
+diff --git a/plat/bench/src/bentcut-ng/index.ts b/plat/bench/src/bentcut-ng/index.ts
+index 8a9772de..001b43be 100644
+--- a/plat/bench/src/bentcut-ng/index.ts
++++ b/plat/bench/src/bentcut-ng/index.ts
+@@ -65,7 +65,7 @@ import { frameCuts, parseFrameRule, ruleText, sigmaUnder, type FrameRule } from
+ import { runNgTask, type NgRecord, type NgTask } from './ngruns.js';
+ import { runNgTasks } from './pool.js';
+ import { summaryOf, type InputFile, type NgComparisonReport, type NgRecordedSummary, type OursSummary, type WrittenTable } from './report.js';
+-import { absoluteClause, ARRIVAL_MIN, CORNER_MIN, holds, judgedReport, oursOf, reportClauses, type Clause } from './verdicts.js';
++import { absoluteClause, ARRIVAL_MIN, CORNER_MIN, holds, judgedReport, oursOf, recordedFillet, reportClauses, type Clause } from './verdicts.js';
+ 
+ export { CellWriteRefusal, compactJson, readCellsFile, sameShape, tableText, writeCells, CELLS_SCHEMA, type CellChange, type CellEdit, type CellsFile, type RawTable } from './cells.js';
+ export { MAX_RULE_ATTEMPTS, frameCuts, parseFrameRule, ruleText, sigmaUnder, type FrameRule, type RuleCut } from './frame.js';
+@@ -391,6 +391,15 @@ export function ngMetricCuts(faces: readonly NgFace[]): MetricCut[] {
+   return out;
+ }
+ 
++/**
++ * The reference's fillet share over the cuts inside its recorded faces, EACH CUT ONCE: the faces are nested, and a cut stands in the record
++ * of every face around it (807 records of 239 one-bend cuts, 111 of them rounded). A cut is known by its template and its four measures.
++ */
++export function recordedFilletShare(file: NgFacesFile): number | null {
++  const cuts = new Map(file.faces.flatMap((f) => f.cuts.filter((c) => c.bends === 1).map((c) => [`${f.template} ${String(c.lengthCm)} ${String(c.cornerT)} ${String(c.arrivalCdeg)}`, c.fillet === 1] as const)));
++  return cuts.size === 0 ? null : [...cuts.values()].filter((x) => x).length / cuts.size;
++}
++
+ /** NG's own shares on its faces by the same metric functions (reported beside ours). */
+ export function ngRecordedOf(file: NgFacesFile): NgRecordedSummary {
+   const cuts = ngMetricCuts(file.faces);
+@@ -459,7 +468,7 @@ export function judgeB(input: { baselines: BaselinesInput; rule: FrameRule; ng:
+   const notReplayed = ran.filter((r) => !r.replayed).length;
+   const missed = records.reduce((a, r) => a + r.missed, 0);
+   const clauses: Clause[] = [runClause(records.length, setupRefused, s8Refused, all.length, true), replayClause(ran.length, notReplayed, missed, all.length)];
+-  clauses.push(...reportClauses(parity, ours, baselines.rows, gate));
++  clauses.push(...reportClauses(parity, ours, baselines.rows, gate).map((c) => (c.id === 'cut.fillet/all' ? recordedFillet(c, recordedFilletShare(ng)) : c)));
+   for (const k of sigmaKeys) if (!ours.entries.some((e) => e.metric === 'cut.sigma' && e.key === k && e.notApplicable === undefined)) clauses.push(missingKey('cut.sigma', k));
+   const sum = oursSummary(records.length, setupRefused, s8Refused, notReplayed, missed, all, rule);
+   const beside = (m: string): Clause | undefined => clauses.find((c) => c.metric === m && c.key === 'all');
+diff --git a/plat/bench/src/bentcut-ng/verdicts.ts b/plat/bench/src/bentcut-ng/verdicts.ts
+index fbd8b8ad..13e050a7 100644
+--- a/plat/bench/src/bentcut-ng/verdicts.ts
++++ b/plat/bench/src/bentcut-ng/verdicts.ts
+@@ -153,6 +153,18 @@ export function reportClauses(report: ParityReport, ours: ParityOurs, rows: read
+   return report.rows.map((r, i) => clauseOf(r, ours.entries[i].key, gate(r.metric, ours.entries[i].key), rows));
+ }
+ 
++/**
++ * Phase b's fillet clause: our share within ± 0.05 of the reference's OVER THE CUTS INSIDE THE RECORDED FACES, the set our cuts are
++ * made on (111 of 239, 0.464), not of the row's, which counts every street of its maps (0.538; J857). The row stays in the note.
++ */
++export function recordedFillet(c: Clause, recorded: number | null): Clause {
++  if (c.ours === null || (c.verdict !== 'pass' && c.verdict !== 'fail')) return c;
++  if (recorded === null) return { ...c, verdict: 'fail', note: 'no recorded cut with a fillet to compare with (fail-safe)' };
++  const [lo, hi] = [recorded - FILLET_TOL, recorded + FILLET_TOL];
++  const row = c.reference === null ? '' : `; the row, every street: ${String(c.reference)}`;
++  return { ...c, verdict: c.ours >= lo - 1e-12 && c.ours <= hi + 1e-12 ? 'pass' : 'fail', reference: recorded, band: { lo, hi }, note: `fillet share within ± 0.05 of the reference's on the recorded faces (J857)${row}` };
++}
++
+ /** An absolute clause on ours (C-0073): pass when the share is at least the bound; notApplicable on no cut. */
+ export function absoluteClause(id: string, metric: string, share: number | null, n: number, bound: number, beside: Clause | undefined): Clause {
+   const ok = share !== null && n > 0;
+diff --git a/plat/bench/src/fusion-ng/stats.ts b/plat/bench/src/fusion-ng/stats.ts
+index 0b1e0600..5edfc19b 100644
+--- a/plat/bench/src/fusion-ng/stats.ts
++++ b/plat/bench/src/fusion-ng/stats.ts
+@@ -50,7 +50,11 @@ export const PHASE_A_METRICS = Object.freeze([
+ export const JUNCTION_CLAUSES = Object.freeze(['junction.angles/all/median', 'junction.angles/all/p5', 'junction.share4/all']);
+ 
+ /** The MFCG rows that gate at M0 (C-0072). */
+-export const MFCG_GATING = Object.freeze(['sgd.tShare', 'sgd.deadEnds', 'blockc.perHa']);
++export const MFCG_GATING = Object.freeze(['blockc.perHa']);
++
++/** The street rows reported at M0 and gated from M1 on (Q272): the reference reads a street graph made of building outlines, ours are the true ways. */
++export const M1_MEASURES = Object.freeze(['sgd.tShare', 'sgd.deadEnds']);
++export const NOTE_M1_MEASURE = 'reported at M0: the reference reads the street graph between building outlines, ours the true ways; it gates at M1';
+ 
+ /** The note of the deep-interior row's MFCG cell under the default preset (§4.6). */
+ export const NOTE_MFCG_PRESET = "the MFCG parity preset's cell (§4.6: the MFCG preset reads MFCG's own row; presets arrive at M1): reported beside under the default preset";
+@@ -116,6 +120,7 @@ export function oursA(docs: readonly MetricDoc[], meta: { date: string; from: nu
+  * cell reported; any other verdict (its ⟨M-1⟩ row missing, a duplicate) stands, the cell never gating.
+  */
+ function presetCell(c: Clause): Clause {
++  if ((M1_MEASURES as readonly string[]).includes(c.metric)) return c.verdict === 'pass' || c.verdict === 'fail' ? { ...c, verdict: 'reported', note: c.note === undefined ? NOTE_M1_MEASURE : `${NOTE_M1_MEASURE}; ${c.note}` } : c;
+   if (c.metric !== 'block.courtShare' || !c.id.endsWith('@MFCG')) return c;
+   if ((c.verdict !== 'pass' && c.verdict !== 'fail') || c.baselineIds.length !== 1) return { ...c, note: c.note === undefined ? NOTE_MFCG_PRESET : `${c.note}; ${NOTE_MFCG_PRESET}` };
+   return { ...c, verdict: 'reported', note: `${NOTE_MFCG_PRESET}; ${c.verdict === 'pass' ? 'in band' : 'out of band'}` };

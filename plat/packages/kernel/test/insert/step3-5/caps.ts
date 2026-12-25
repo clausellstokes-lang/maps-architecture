@@ -14,34 +14,28 @@
 // raising one is the session's call, never a seat's.
 //
 // The table (per property per seed, 10⁴ cases each; 'a+b' = a E_INVARIANT + b optional E_BELOW_MIN_EDGE 'N-43'),
-// lowered by the hardening round S9 (C-0423; J207's ratchet) to its own measure — the same 31 seeds at the PR size on
-// the round's final sources (the retrace cut, the own-run landing, the strict route's second reading); no count rose,
-// seed by seed and property by property — and its constructive row by round S12 (C-0456; the ratchet again: 6907
-// 0+2 → 0+1, 7507 2 → 1 on the round's final sources, every other cell of the four rows equal):
+// lowered by the hardening round S18 (C-0579; J207's ratchet) to its own measure — the same 31 seeds at the PR size on
+// the round's final sources (the gate route in the fifth pass; E_LEVEL in place of the bound's refusal for a point outside
+// every L0 face, an uncounted code). No cell rose, seed by seed and property by property:
 //
 //   seeds         5101 −5203 5309 −5407 5501 −5623 5701 −5801 5903 −6007 6101 −6203 6301 −6421 6521 −6607 6703 −6803
 //                 6907 −7001 7103 −7207 7307 −7411 7507 −7603 7703 −7817 7901 −8009 8101
-//   random        2+4 2+1 4+3 3+1 2+1 3 0 1+1 1+1 2+2 2+1 2+3 1+2 1 1 2+2 3+1 4 1+4 2+3 3+1 1+1 1+1 4+1 0+3 1 0+1 1
-//                 0+2 0+4 4+4                                                     → 54 + 48 = 102 in 31 seeds, max 8
-//   constructive  3 2+1 2 1 1+1 0 1+1 2 1+1 1 0 2 2+1 0+1 1 1 2 0+1 0+1 1 0 1+1 0 0+1 1 0+1 0+1 2 0 0+1 0
-//                                                                                 → 27 + 13 = 40, max 3
-//   mandatory     3 0 2 1 2 2 1+1 0 2 1 4 2 2+1 3 1 1 0 0 1 2 1 4 1 2 0 0 1 2 0 3 2  → 46 + 2 = 48, max 4
-//   fidelity      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0    → 1, max 1
+//   random        2+4 0+1 2+1 1+1 1+1 2 0 1+1 1+1 1+1 0 1+2 1+1 1 0 0+2 1 4 1+3 2+3 3+1 1+1 1+1 2+1 0 1 0+1 0
+//                 0+1 0+4 1+1                                                     → 31 + 33 = 64 in 31 seeds, max 6
+//   constructive  2 2 2 0 1 0 1 2 1 0 0 1 2 0 1 0 1 0 0 1 0 0 0 0 0 0 0 1 0 0 0      → 18, max 2
+//   mandatory     1 0 1 1 0 2 1 0 1 1 2 0 1+1 1 1 1 0 0 0 1 0 3 1 0 0 0 1 2 0 2 1    → 25 + 1 = 26, max 3
+//   fidelity      0 in every seed                                                 → 0
 //
-// Lowered by the hardening round S14 (C-0527; J207's ratchet) to its own measure — the same 31 seeds (and 20261013,
-// equal: 0+2 / 0+1 / 2 / 0) at the PR size on the round's final sources (the fifth pass: notBuilt #2's classes E, S, D, W,
-// P, V read in an in-bound pass after the watch / back / null sequence): seven cells fell, none rose — random 6907 2+4 →
-// 1+4 (class S); constructive 5309 3 → 2 (E), −6203 3 → 2 (D), −8009 1+1 → 0+1 (D); mandatory −5203 1 → 0 (D);
-// fidelity 5903 2 → 0 (V, D). S12's table, before it: random 55 + 48 = 103, constructive 30 + 13 = 43, mandatory
-// 47 + 2 = 49, fidelity 3 (max 8, 3, 4, 2).
+// (and 20261013: 0+2 / 0 / 2 / 0). The band certificate (certificate.ts) proves 35 of the 108 — random 11, constructive 12,
+// mandatory 12: no lawful route exists —; 73 are open. The caps read the sum of both.
 //
-// (S6's measure on the same seeds, C-0221, before this round: random 58 + 49 = 107, max 9 — 5309 5+3, −6803 4+1, −7603
-// 2, 8101 5+4 —; constructive 31 + 15 = 46 — 6907 0+3 —; mandatory 47 + 2 = 49; fidelity 3. The S5 closing check's
-// measure: random 58 + 96, constructive 31 + 51, mandatory-only 47 + 6, fidelity 3.) Rate / cap per 10⁴ (S14's
-// measure): random 3.29 / 4.27, constructive 1.29 / 1.90, mandatory-only 1.55 / 2.22, fidelity 0.03 / 0.13. At the PR
-// size the caps are 12, 7, 8 and 2; at 10³ 3, 2, 3 and 1; at the nightly 10⁶ 492, 234, 269 and 25 (S12's: 12, 8, 8, 3;
-// 4, 3, 3, 1; 496, 247, 274, 44). Every refusal these count names its
-// class in its detail ('class S' … 'class C', each '(notBuilt #2, M4)': KI-1's residual, C-0423).
+// The measures before it, on the same seeds (random, constructive, mandatory-only, fidelity): S14 (C-0527) 54 + 48 = 102,
+// 27 + 13 = 40, 46 + 2 = 48, 1 (max 8, 3, 4, 1); S12 (C-0456) 103, 43, 49, 3; S9 (C-0423) 103, 45, 49, 3; S6 (C-0221) 107,
+// 46, 49, 3; the S5 closing check 58 + 96, 31 + 51, 47 + 6, 3. Rate / cap per 10⁴ (S18's measure): random 2.06 / 2.84,
+// constructive 0.58 / 0.99, mandatory-only 0.84 / 1.33, fidelity 0 / 0. At the PR size the caps are 9, 5, 6 and 1; at 10³ 3,
+// 2, 2 and 1; at the nightly 10⁶ 337, 131, 170 and 1 (S14's: 12, 7, 8, 2; 3, 2, 3, 1; 492, 234, 269, 25): a family measured
+// at 0 keeps `poissonCap`'s floor of 1 at every size. Every refusal these count names its class in its detail ('class S' …
+// 'class C', each '(notBuilt #2, M4)': the class's name, J697).
 
 import { createHash } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
@@ -60,7 +54,12 @@ export function refusalClassOf(detail: string): string {
 export class ClassTally {
   readonly byClass = new Map<string, number>();
   readonly unclassed: string[] = [];
-  add(detail: string): void {
+  /** The refusals the band certificate proves (no lawful route exists, certificate.ts), and the rest (round S18, LINE 3). */
+  certified = 0;
+  open = 0;
+  add(detail: string, certified: boolean): void {
+    if (certified) this.certified += 1;
+    else this.open += 1;
     const k = refusalClassOf(detail);
     this.byClass.set(k, (this.byClass.get(k) ?? 0) + 1);
     if (k === 'unclassed') this.unclassed.push(detail);
@@ -77,12 +76,13 @@ export class ClassTally {
  * The counts a run of a capped property gives (the spec note N-15: a passing run prints nothing): when PLAT_FUZZ_COUNTS
  * names a file, one JSON line per property — its name, the seed (PLAT_FUZZ_SEED), the run size, the E_INVARIANT and the
  * optional N-43 refusals, their sum and the cap, and (round S14, LINE 5 (i)) the counted refusals by class with every
- * unclassed one's detail listed — so a re-measure reads real counts. Nothing written otherwise.
+ * unclassed one's detail listed, and (round S18, LINE 3) how many of them the band certificate proves and how many are
+ * open — the cap and the ratchet read their sum — so a re-measure reads real counts. Nothing written otherwise.
  */
 export function recordCounts(property: string, runs: number, invariant: number, optional: number, cap: number, classes?: ClassTally): void {
   const file = process.env.PLAT_FUZZ_COUNTS;
   if (file === undefined || file === '') return;
-  const byClass = classes === undefined ? {} : { classes: classes.toJSON(), unclassed: classes.unclassed };
+  const byClass = classes === undefined ? {} : { classes: classes.toJSON(), unclassed: classes.unclassed, certified: classes.certified, open: classes.open };
   appendFileSync(file, `${JSON.stringify({ property, seed: process.env.PLAT_FUZZ_SEED ?? null, runs, invariant, optional, counted: invariant + optional, cap, ...byClass })}\n`);
 }
 
@@ -97,6 +97,8 @@ export function recordCounts(property: string, runs: number, invariant: number, 
  */
 export class CaseLog {
   private readonly file = process.env.PLAT_FUZZ_CASELOG ?? '';
+  private readonly certificates = process.env.PLAT_FUZZ_CERTIFICATES ?? '';
+  private readonly refusals: string[] = [];
   private property: string | null = null;
   private caseNo = -1;
   private chain = 0;
@@ -126,9 +128,19 @@ export class CaseLog {
     this.lines.push([process.env.PLAT_FUZZ_SEED ?? '-', this.property, this.caseNo, this.chain, code, cls, h, detail.replace(/[\t\n]/g, ' ')].join('\t'));
     this.chain += 1;
   }
+  /**
+   * One counted refusal with its band certificate (round S18, LINE 3): with PLAT_FUZZ_CERTIFICATES naming a file, one line
+   * — seed, property, case, entity, class, code, detail, 'open' or 'certified: …' (certifyChain.ts `cutText`).
+   */
+  refused(entity: string, code: string, detail: string, certificate: string): void {
+    if (this.certificates === '' || this.property === null) return;
+    this.refusals.push([process.env.PLAT_FUZZ_SEED ?? '-', this.property, this.caseNo, entity, refusalClassOf(detail), code, detail, certificate].map((v) => String(v).replace(/[\t\n]/g, ' ')).join('\t'));
+  }
   /** Appends the property's lines (called in a `finally`, so a failing property's lines are kept too). */
   end(): void {
     if (this.on && this.lines.length > 0) appendFileSync(this.file, `${this.lines.join('\n')}\n`);
+    if (this.refusals.length > 0) appendFileSync(this.certificates, `${this.refusals.join('\n')}\n`);
+    this.refusals.length = 0;
     this.lines.length = 0;
     this.property = null;
   }
@@ -145,16 +157,16 @@ export function countedRefusal(code: string, detail: string): boolean {
   return code === 'E_INVARIANT' || (code === 'E_BELOW_MIN_EDGE' && detail.includes('(N-43)'));
 }
 
-/** The refusals N-43 B's bound caused (N-46 (3)) per 10⁴ cases, per property: the table's sums over its 31 seeds (S9, C-0423; constructive S12, C-0456; all four S14, C-0527). */
+/** The refusals N-43 B's bound caused (N-46 (3)) per 10⁴ cases, per property: the table's sums over its 31 seeds (S18, C-0579). */
 export const MEASURED_PER_1E4 = {
-  random: 102 / 31,
-  constructive: 40 / 31,
-  mandatory: 48 / 31,
-  fidelity: 1 / 31,
+  random: 64 / 31,
+  constructive: 18 / 31,
+  mandatory: 26 / 31,
+  fidelity: 0 / 31,
 } as const;
 
 /** The 31-seed counts behind MEASURED_PER_1E4 (N-46 (4)'s 3 · √count reads them). */
-export const MEASURED_COUNT = { random: 102, constructive: 40, mandatory: 48, fidelity: 1 } as const;
+export const MEASURED_COUNT = { random: 64, constructive: 18, mandatory: 26, fidelity: 0 } as const;
 
 /** N-46 (4)'s cap per family, per 10⁴ cases: the measured rate plus 3 · √count on the 31-seed total — the ratchet's baseline. */
 export function capPer1e4(family: keyof typeof MEASURED_COUNT): number {

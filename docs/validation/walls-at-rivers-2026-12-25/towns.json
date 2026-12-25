@@ -1,0 +1,2162 @@
+[
+ {
+  "town": "Dublin",
+  "list": "first",
+  "river": "Liffey",
+  "widthM": "about 45-50 today; wider in the Middle Ages",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "end towers (Isolde's Tower at the north-east corner, standing in the river); no closing of the river recorded",
+  "farBank": "open suburb",
+  "when": "c.1100 wall; extended to the river c.1260",
+  "secondReader": [],
+  "urls": [
+   "https://excavations.ie/?p=11447",
+   "https://excavations.ie/report/2002/Dublin/0007845/",
+   "https://heritageireland.ie/assets/uploads/2021/07/Be-a-medieval-detective.pdf"
+  ]
+ },
+ {
+  "town": "Waterford",
+  "list": "first",
+  "river": "Suir",
+  "widthM": "about 200-250",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "nothing recorded",
+  "farBank": "nothing known",
+  "when": "open in 1377; quay wall by 1477-8",
+  "secondReader": [],
+  "urls": [
+   "https://www.archaeology.ie/app/uploads/2025/05/County_Waterford__City_Urban_Archaeology_Survey-1989-1.pdf"
+  ]
+ },
+ {
+  "town": "Northampton",
+  "list": "first",
+  "river": "Nene",
+  "widthM": "unknown",
+  "cls": "one bank",
+  "riverSide": "partly walled",
+  "closedBy": "nothing recorded; the wall's north-west corner stood on the river",
+  "farBank": "open suburb",
+  "when": "13th-14th c., repairs 1378 and 1400",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://www.british-history.ac.uk/node/57424",
+   "https://her.northamptonshire.gov.uk/Monument/MNN8779"
+  ]
+ },
+ {
+  "town": "Cambridge",
+  "list": "first",
+  "river": "Cam",
+  "widthM": "about 15-25",
+  "cls": "one bank",
+  "riverSide": "open to the river",
+  "closedBy": "nothing recorded; the ditch simply opened into the river at both ends",
+  "farBank": "open suburb",
+  "when": "ditch and gates of 1267, never a wall",
+  "secondReader": [],
+  "urls": [
+   "https://capturingcambridge.org/centre/pembroke-street/kings-ditch/",
+   "https://www.british-history.ac.uk/node/57774"
+  ]
+ },
+ {
+  "town": "Oxford",
+  "list": "first",
+  "river": "Thames (Isis), with the Cherwell",
+  "widthM": "about 30-45",
+  "cls": "set back",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "fields or a few houses",
+  "when": "13th c. wall",
+  "secondReader": [],
+  "urls": [
+   "https://www.oxoniensia.org/volumes/2009/poore.pdf",
+   "https://oxfordhistory.org.uk/city_wall/10_south_gate.html"
+  ]
+ },
+ {
+  "town": "Winchester",
+  "list": "first",
+  "river": "Itchen",
+  "widthM": "about 8-12",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "nothing recorded; bridge just outside Eastgate",
+  "farBank": "open suburb",
+  "when": "Roman line, repaired in the 13th-14th c.",
+  "secondReader": [],
+  "urls": [
+   "https://www.british-history.ac.uk/node/35125",
+   "https://gatehouse-gazetteer.info/English%20sites/1304.html"
+  ]
+ },
+ {
+  "town": "Warwick",
+  "list": "first",
+  "river": "Avon",
+  "widthM": "about 30",
+  "cls": "one bank",
+  "riverSide": "partly walled",
+  "closedBy": "nothing recorded; the castle on its cliff filled the river side",
+  "farBank": "open suburb",
+  "when": "14th c. circuit (murage 1305, 1315)",
+  "secondReader": [],
+  "urls": [
+   "https://www.british-history.ac.uk/node/9425",
+   "https://discoveringbritain.org/activities/west-midlands/walks/warwick.html"
+  ]
+ },
+ {
+  "town": "York",
+  "list": "first",
+  "river": "Ouse",
+  "widthM": "about 45-50",
+  "cls": "both banks, own walls",
+  "riverSide": "partly walled",
+  "closedBy": "chains or booms between end towers (Lendal to Barker Tower, Davy Tower to Skeldergate)",
+  "farBank": "walled part of the town",
+  "when": "13th-14th c.; chain keepers recorded late 14th-early 15th c.",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://www.british-history.ac.uk/node/29493",
+   "https://her.york.gov.uk/city-walls-history-medieval",
+   "https://www.british-history.ac.uk/node/105368"
+  ]
+ },
+ {
+  "town": "Gloucester",
+  "list": "first",
+  "river": "Severn (old eastern channel)",
+  "widthM": "unknown; three channels",
+  "cls": "one bank",
+  "riverSide": "partly walled",
+  "closedBy": "fortified bridge: the west gate on Westgate Bridge",
+  "farBank": "open suburb",
+  "when": "13th c.",
+  "secondReader": [],
+  "urls": [
+   "https://www.british-history.ac.uk/node/35363",
+   "https://www.british-history.ac.uk/node/35388"
+  ]
+ },
+ {
+  "town": "Southampton",
+  "list": "first",
+  "river": "Test estuary",
+  "widthM": "unknown (wide tidal water)",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "nothing recorded",
+  "farBank": "does not apply",
+  "when": "west and south sides walled after 1338, done c.1380",
+  "secondReader": [],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Southampton_town_walls"
+  ]
+ },
+ {
+  "town": "Hereford",
+  "list": "first",
+  "river": "Wye",
+  "widthM": "about 50-60",
+  "cls": "one bank",
+  "riverSide": "partly walled",
+  "closedBy": "fortified bridge: gatehouse at the far end of Wye Bridge",
+  "farBank": "suburb with its own defences",
+  "when": "stone wall 13th c.; bridge 1490",
+  "secondReader": [],
+  "urls": [
+   "https://htt.herefordshire.gov.uk/media/1105/cw_gaz_part_1_consult.pdf",
+   "https://en.wikipedia.org/wiki/Wye_Bridge,_Hereford"
+  ]
+ },
+ {
+  "town": "Ludlow",
+  "list": "first",
+  "river": "Teme",
+  "widthM": "about 30",
+  "cls": "set back",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply; a gate on Ludford Bridge is not checked here",
+  "farBank": "fields or a few houses",
+  "when": "1233 to c.1304",
+  "secondReader": [],
+  "urls": [
+   "https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-435-1/dissemination/pdf/PDF_REPORTS_TEXT/SHROPSHIRE/LUDLOW_REPORT.pdf",
+   "https://gatehouse-gazetteer.info/English%20sites/3140.html"
+  ]
+ },
+ {
+  "town": "Bristol",
+  "list": "first",
+  "river": "Avon",
+  "widthM": "about 60-70",
+  "cls": "both banks, own walls",
+  "riverSide": "partly walled",
+  "closedBy": "end towers (Tower Harratz on the bank); no chain found",
+  "farBank": "walled part of the town",
+  "when": "Portwall 1232 to mid 13th c.",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-1124-1/dissemination/pdf/preconst1-295999_1.pdf",
+   "https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-490-1/dissemination/pdf/borderar1-142862_1.pdf",
+   "https://gatehouse-gazetteer.info/English%20sites/82.html",
+   "https://en.wikipedia.org/wiki/Temple_Quay"
+  ]
+ },
+ {
+  "town": "Lincoln",
+  "list": "first",
+  "river": "Witham and Brayford Pool",
+  "widthM": "about 15-25; the pool far wider",
+  "cls": "one bank",
+  "riverSide": "open to the river",
+  "closedBy": "end tower (Lucy Tower at Brayford)",
+  "farBank": "suburb with its own defences",
+  "when": "13th c. extensions",
+  "secondReader": [],
+  "urls": [
+   "https://gatehouse-gazetteer.info/English%20sites/1837.html",
+   "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0003581500008234"
+  ]
+ },
+ {
+  "town": "Canterbury",
+  "list": "first",
+  "river": "Stour",
+  "widthM": "about 8-10 per branch",
+  "cls": "both banks, own walls",
+  "riverSide": "unknown",
+  "closedBy": "end towers on both sides of the river (1390s)",
+  "farBank": "walled part of the town",
+  "when": "gap still open c.1402; closed later (date not found)",
+  "secondReader": [
+   "confirmed in part"
+  ],
+  "urls": [
+   "https://www.british-history.ac.uk/node/54814",
+   "https://heritage.kent.gov.uk/Monument/MKE93147",
+   "https://www.gatehouse-gazetteer.info/English%20sites/1599.html"
+  ]
+ },
+ {
+  "town": "Bruges",
+  "list": "first",
+  "river": "Reie",
+  "widthM": "unknown; canalised, narrow",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "end towers at the Minnewater with a wooden bridge between (1398, 1401); water-gate building (Dampoort) at the exit",
+  "farBank": "walled part of the town",
+  "when": "second circuit 1297; towers 1398-1401",
+  "secondReader": [],
+  "urls": [
+   "https://www.brugge.be/sites/default/files/2024-02/Beheerplan%20Vesten%20-%20erfgoedbeheerplan%20Begijnenvest.pdf",
+   "https://brusselstimes.com/199025/hidden-belgium-the-last-relic-of-dampoort-city-gate"
+  ]
+ },
+ {
+  "town": "Brussels",
+  "list": "first",
+  "river": "Senne",
+  "widthM": "unknown; a small river in two arms",
+  "cls": "both banks, wall over the water",
+  "riverSide": "does not apply",
+  "closedBy": "arches (double arch, first wall); fortified sluices Grote Spuy and Petite Ecluse at the inlets; gate building at Laeken at the outlet (second wall)",
+  "farBank": "walled part of the town",
+  "when": "first wall 13th c.; second 14th c.",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://patrimoine.brussels/liens/publications-numeriques/versions-pdf/chemins-de-ronde/la-premiere-enceinte-livret-guide",
+   "https://patrimoine.brussels/liens/publications-numeriques/versions-pdf/chemins-de-ronde/la-deuxieme-enceinte-livret-guide",
+   "https://patrimoine.brussels/liens/publications-numeriques/versions-pdf/bvah/la-premiere-enceinte-de-bruxelles"
+  ]
+ },
+ {
+  "town": "Ghent",
+  "list": "first",
+  "river": "Leie and Schelde",
+  "widthM": "about 20-35",
+  "cls": "unclear",
+  "riverSide": "partly walled",
+  "closedBy": "weir: fortified sluices (Braamgat on the upper Schelde, Kuipgat on the Leie, Grote Spei on the lower Schelde)",
+  "farBank": "walled part of the town",
+  "when": "13th-14th c.",
+  "secondReader": [],
+  "urls": [
+   "https://inventaris.onroerenderfgoed.be/themas/13961"
+  ]
+ },
+ {
+  "town": "'s-Hertogenbosch",
+  "list": "first",
+  "river": "Dommel and Aa, joining as the Dieze",
+  "widthM": "unknown",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "arches with sluices ('hekels') at the inlets; a gate called Boompoort at the harbour end",
+  "farBank": "does not apply",
+  "when": "13th c. wall; large circuit c.1318-1352",
+  "secondReader": [],
+  "urls": [
+   "https://dbnl.org/tekst/sten009monu02_01/sten009monu02_01_0085.php"
+  ]
+ },
+ {
+  "town": "Leuven",
+  "list": "first",
+  "river": "Dijle",
+  "widthM": "unknown; a small swift river",
+  "cls": "both banks, wall over the water",
+  "riverSide": "does not apply",
+  "closedBy": "water-gate building with arches and sluices (Grote Spui, 1365); two towers joined by a stone bridge on the first wall",
+  "farBank": "walled part of the town",
+  "when": "first wall 12th-13th c.; second from c.1356",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://besluiten.onroerenderfgoed.be/besluiten/3355/bestanden/8889",
+   "https://www.dbnl.org/tekst/boon124gesc01_01/boon124gesc01_01_0068.php",
+   "https://dontthinktoomuch.com/?p=10919",
+   "https://wegenenverkeer.be/sites/default/files/uploads/documenten/persbericht%20archeologisch%20onderzoek%20Bodartsite%20aug%202024.pdf"
+  ]
+ },
+ {
+  "town": "Maastricht",
+  "list": "first",
+  "river": "Maas (Meuse)",
+  "widthM": "about 120-160 (bridge 160 long)",
+  "cls": "both banks, own walls",
+  "riverSide": "wall along the bank",
+  "closedBy": "end towers at the water (Maaspunttoren in Wyck, Jekertoren); nothing recorded across the river",
+  "farBank": "walled part of the town",
+  "when": "second circuit from 1294 to c.1400; Wyck wall 14th c.",
+  "secondReader": [],
+  "urls": [
+   "https://dbnl.org/tekst/sten009monu08_01/sten009monu08_01_0090.php",
+   "https://en.wikipedia.org/wiki/Sint_Servaasbrug"
+  ]
+ },
+ {
+  "town": "Middelburg",
+  "list": "first",
+  "river": "Arne (tidal creek, used as harbour)",
+  "widthM": "unknown",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "water-gate building (Dampoort, soon after 1350)",
+  "farBank": "nothing known",
+  "when": "circuit of c.1266-1301; harbour gate after 1350",
+  "secondReader": [],
+  "urls": [
+   "https://dbnl.org/tekst/sten009monu09_01/sten009monu09_01_0061.php"
+  ]
+ },
+ {
+  "town": "Ypres",
+  "list": "first",
+  "river": "Ieperlee",
+  "widthM": "unknown (now covered over)",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "water-gate building beside a land gate",
+  "farBank": "walled part of the town",
+  "when": "stone 'Burgundian' wall from 1386-88 to c.1414",
+  "secondReader": [],
+  "urls": [
+   "https://oar.onroerenderfgoed.be/publicaties/ROEV/4240/ROEV4240-001.pdf"
+  ]
+ },
+ {
+  "town": "London",
+  "list": "second",
+  "river": "Thames",
+  "widthM": "282 (length of the medieval bridge)",
+  "cls": "one bank",
+  "riverSide": "open to the river",
+  "closedBy": "fortified bridge (stone gate and drawbridge tower); river itself not closed",
+  "farBank": "open suburb",
+  "when": "about 1400",
+  "secondReader": [],
+  "urls": [
+   "https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-4072-1/dissemination/pdf/LAMAS_Vol50_17-22_MedievalLondonBridgeAndRoleInDefenceOfTheRealm.pdf",
+   "https://en.wikipedia.org/wiki/London_Bridge"
+  ]
+ },
+ {
+  "town": "Norwich",
+  "list": "second",
+  "river": "Wensum",
+  "widthM": "about 20-30",
+  "cls": "both banks, own walls",
+  "riverSide": "open to the river",
+  "closedBy": "chain between two boom towers downstream; end towers upstream; Bishop's Bridge gatehouse; Cow Tower (1398-9)",
+  "farBank": "walled part of the town",
+  "when": "1297 to 1340s",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://www.norwich.gov.uk/norwich-city-walls-survey",
+   "https://en.wikipedia.org/wiki/Norwich_city_walls",
+   "https://www.english-heritage.org.uk/visit/places/cow-tower-norwich/history/"
+  ]
+ },
+ {
+  "town": "Liege",
+  "list": "second",
+  "river": "Meuse",
+  "widthM": "about 100-150",
+  "cls": "both banks, own walls",
+  "riverSide": "wall along the bank",
+  "closedBy": "chain between end towers (undated)",
+  "farBank": "walled part of the town",
+  "when": "13th c. circuit",
+  "secondReader": [
+   "confirmed in part"
+  ],
+  "urls": [
+   "https://lesmuseesdeliege.be/wp-content/uploads/2023/01/Liege-au-Moyen-Age.pdf",
+   "https://fr.wikivoyage.org/wiki/Outremeuse",
+   "https://oar.onroerenderfgoed.be/publicaties/ARBE/82/ARBE082-001.pdf",
+   "https://fr.wikipedia.org/wiki/Enceinte_de_Li%C3%A8ge"
+  ]
+ },
+ {
+  "town": "Tournai",
+  "list": "second",
+  "river": "Scheldt (Escaut)",
+  "widthM": "about 20-35",
+  "cls": "both banks, wall over the water",
+  "riverSide": "does not apply",
+  "closedBy": "water-gate building: three arches between two towers, with portcullises (Pont des Trous); a second water gate at the other end",
+  "farBank": "walled part of the town",
+  "when": "towers 1281 and 1304, arches c.1330",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://www.rtbf.be/article/le-pont-des-trous-a-tournai-l-origine-de-son-nom-n-est-pas-celle-que-vous-croyez-11761158",
+   "https://en.visittournai.be/impressive/pont-des-trous-tournai/",
+   "https://fr.wikipedia.org/wiki/Pont_des_Trous"
+  ]
+ },
+ {
+  "town": "Drogheda",
+  "list": "extra",
+  "river": "Boyne",
+  "widthM": "about 50-60",
+  "cls": "both banks, own walls",
+  "riverSide": "partly walled",
+  "closedBy": "chain and booms between towers facing each other; bridge with a gate",
+  "farBank": "walled part of the town",
+  "when": "13th-14th c.; two towns united 1412",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://www.archaeology.ie/app/uploads/2025/05/County_Louth_Urban_Archaeology_Survey_1985-1.pdf",
+   "https://excavations.ie/?p=48178"
+  ]
+ },
+ {
+  "town": "Kilkenny",
+  "list": "extra",
+  "river": "Nore",
+  "widthM": "about 30-45",
+  "cls": "both banks, own walls",
+  "riverSide": "open to the river",
+  "closedBy": "nothing recorded",
+  "farBank": "walled part of the town",
+  "when": "Hightown c.1240-; far bank wall first recorded early 16th c.",
+  "secondReader": [
+   "could not be settled"
+  ],
+  "urls": [
+   "https://www.hmdb.org/m.asp?m=136916",
+   "https://excavations.ie/?p=12340",
+   "https://excavations.ie/report/1998/Kilkenny/0003528/"
+  ]
+ },
+ {
+  "town": "Newcastle upon Tyne",
+  "list": "extra",
+  "river": "Tyne",
+  "widthM": "about 100-150",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "nothing recorded; gate on the bridge",
+  "farBank": "open suburb",
+  "when": "quay wall late 14th or early 15th c.",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://sitelines.newcastle.gov.uk/SMR/1566",
+   "https://en.wikipedia.org/wiki/Newcastle_town_wall"
+  ]
+ },
+ {
+  "town": "Shrewsbury",
+  "list": "extra",
+  "river": "Severn",
+  "widthM": "about 40-50",
+  "cls": "loop or island",
+  "riverSide": "partly walled",
+  "closedBy": "fortified bridges",
+  "farBank": "open suburb",
+  "when": "1220 to c.1242, riverside piece later in the 13th c.",
+  "secondReader": [],
+  "urls": [
+   "https://gatehouse-gazetteer.info/English%20sites/3189.html",
+   "https://shrewsburylocalhistory.org.uk/?p=480"
+  ]
+ },
+ {
+  "town": "Zutphen",
+  "list": "extra",
+  "river": "IJssel",
+  "widthM": "unknown",
+  "cls": "one bank",
+  "riverSide": "unknown",
+  "closedBy": "nothing recorded on the IJssel",
+  "farBank": "nothing known",
+  "when": "early 14th c., raised c.1400",
+  "secondReader": [
+   "confirmed in part"
+  ],
+  "urls": [
+   "https://dbnl.org/tekst/sten009monu05_01/sten009monu05_01_0239.php",
+   "https://stadswandelinggildezutphen.nl/wp-content/uploads/2020/07/Vestingstad-Zutphen-juli2020.pdf"
+  ]
+ },
+ {
+  "town": "Amersfoort",
+  "list": "extra",
+  "river": "Eem",
+  "widthM": "about 10-15",
+  "cls": "both banks, wall over the water",
+  "riverSide": "does not apply",
+  "closedBy": "water-gate building: Koppelpoort (gate worked by a treadmill) at the outlet, Monnikendam arch at the inlet",
+  "farBank": "walled part of the town",
+  "when": "c.1400, circuit 1380-1450",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://www.dbnl.org/tekst/sten009monu01_01/sten009monu01_01_0011.php",
+   "https://nl.wikipedia.org/wiki/Koppelpoort"
+  ]
+ },
+ {
+  "town": "Arles",
+  "list": "first",
+  "river": "Rhône (main arm)",
+  "widthM": "about 150",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "open suburb",
+  "when": "circuit enlarged late 12th c.; the surviving river remains are 16th c.",
+  "secondReader": [],
+  "urls": [
+   "https://pop.culture.gouv.fr/notice/merimee/PA00081186",
+   "https://fr.wikipedia.org/wiki/Arles",
+   "https://fr.wikipedia.org/wiki/Trinquetaille"
+  ]
+ },
+ {
+  "town": "Avignon",
+  "list": "first",
+  "river": "Rhône",
+  "widthM": "150-250",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "1357-1373",
+  "secondReader": [],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Walls_of_Avignon",
+   "https://fr.wikipedia.org/wiki/Remparts_d%27Avignon"
+  ]
+ },
+ {
+  "town": "Chartres",
+  "list": "first",
+  "river": "Eure (three narrow arms)",
+  "widthM": "about 10-15 each arm",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "nothing recorded",
+  "farBank": "walled part of the town",
+  "when": "from 1181; 3.7 km circuit",
+  "secondReader": [],
+  "urls": [
+   "https://journals.openedition.org/cem/14214",
+   "https://www.chartres.fr/fileadmin/user_upload/urbanisme/enquete-publique/Extension_SPR/CHR_SPR_RAPPORT_3.pdf"
+  ]
+ },
+ {
+  "town": "Dijon",
+  "list": "first",
+  "river": "Suzon",
+  "widthM": "8 inside the town; two vaults of 3 at the wall",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "water-gate building",
+  "farBank": "does not apply",
+  "when": "water gate probably 14th c.; altered 1522",
+  "secondReader": [],
+  "urls": [
+   "https://journals.openedition.org/archeomed/12503"
+  ]
+ },
+ {
+  "town": "Haguenau",
+  "list": "first",
+  "river": "Moder",
+  "widthM": "about 10-15",
+  "cls": "both banks, wall over the water",
+  "riverSide": "does not apply",
+  "closedBy": "water-gate building",
+  "farBank": "walled part of the town",
+  "when": "second circuit, 13th c.; third before 1328",
+  "secondReader": [],
+  "urls": [
+   "https://books.openedition.org/artehis/12841",
+   "https://books.openedition.org/artehis/12733"
+  ]
+ },
+ {
+  "town": "Lille",
+  "list": "first",
+  "river": "Deûle (middle course and branches)",
+  "widthM": "unknown",
+  "cls": "unclear",
+  "riverSide": "does not apply",
+  "closedBy": "nothing recorded",
+  "farBank": "walled part of the town",
+  "when": "early 14th c. circuit",
+  "secondReader": [
+   "confirmed in part"
+  ],
+  "urls": [
+   "https://vpah-hauts-de-france.fr/wp-content/uploads/2019/04/parcours-leau-a-lille.pdf",
+   "https://fr.wikipedia.org/wiki/De%C3%BBle_%C3%A0_Lille",
+   "https://fr.wikipedia.org/wiki/Avenue_du_Peuple-Belge"
+  ]
+ },
+ {
+  "town": "Metz",
+  "list": "first",
+  "river": "Moselle (inner arm)",
+  "widthM": "about 79 (length of the Moyen-Pont)",
+  "cls": "both banks, wall over the water",
+  "riverSide": "wall along the bank",
+  "closedBy": "arches with grilles",
+  "farBank": "walled part of the town",
+  "when": "13th c. circuit; grilled bridges 1360-1385",
+  "secondReader": [
+   "confirmed",
+   "confirmed in part"
+  ],
+  "urls": [
+   "https://docnum.univ-lorraine.fr/public/DDOC_T_2017_0230_DIDIOT_vol_1A.pdf",
+   "https://books.openedition.org/edul/6752?lang=en",
+   "https://melodi.univ-lorraine.fr/s/projet-cite-de-metz/item/1426"
+  ]
+ },
+ {
+  "town": "Mirecourt",
+  "list": "first",
+  "river": "Madon",
+  "widthM": "about 20-25",
+  "cls": "one bank",
+  "riverSide": "unknown",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "wall named 1234; enlarged in the 14th c.",
+  "secondReader": [],
+  "urls": [
+   "https://books.openedition.org/artehis/12754"
+  ]
+ },
+ {
+  "town": "Montpellier",
+  "list": "first",
+  "river": "Lez",
+  "widthM": "unknown",
+  "cls": "set back",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "does not apply",
+  "when": "medieval circuit of about 45 ha",
+  "secondReader": [],
+  "urls": [
+   "https://books.openedition.org/pufr/6377"
+  ]
+ },
+ {
+  "town": "Narbonne",
+  "list": "first",
+  "river": "Aude (the robine, now a canal)",
+  "widthM": "about 20",
+  "cls": "both banks, wall over the water",
+  "riverSide": "partly walled",
+  "closedBy": "fortified bridge",
+  "farBank": "walled part of the town",
+  "when": "mid 14th c.; earlier two separate walled towns",
+  "secondReader": [
+   "could not be settled"
+  ],
+  "urls": [
+   "https://books.openedition.org/pupvd/1554",
+   "https://books.openedition.org/pupvd/1549"
+  ]
+ },
+ {
+  "town": "Paris",
+  "list": "first",
+  "river": "Seine",
+  "widthM": "100-200, with islands",
+  "cls": "both banks, own walls",
+  "riverSide": "partly walled",
+  "closedBy": "chain, boats, piles, end towers",
+  "farBank": "walled part of the town",
+  "when": "walls 1190-1215 and from the 1350s; chains 14th c.",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://archive.org/stream/dissertationsarc00bonn/dissertationsarc00bonn_djvu.txt",
+   "https://fr.wikipedia.org/wiki/Enceinte_de_Charles_V",
+   "https://fr.wikipedia.org/wiki/Enceinte_de_Philippe_Auguste",
+   "https://en.wikipedia.org/wiki/Wall_of_Philip_II_Augustus"
+  ]
+ },
+ {
+  "town": "Poitiers",
+  "list": "first",
+  "river": "Clain, with the Boivre on the west",
+  "widthM": "Clain about 20-30",
+  "cls": "loop or island",
+  "riverSide": "partly walled",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "12th c. circuit, 6.5 km, repaired in the 14th c.",
+  "secondReader": [
+   "confirmed in part"
+  ],
+  "urls": [
+   "https://www.poitiers.fr/sites/default/files/2023-09/parcours_alienor_daquitaine_poitiers.pdf",
+   "https://journals.openedition.org/archeomed/10168"
+  ]
+ },
+ {
+  "town": "Strasbourg",
+  "list": "first",
+  "river": "Ill (several arms)",
+  "widthM": "unknown",
+  "cls": "both banks, wall over the water",
+  "riverSide": "wall along the bank",
+  "closedBy": "fortified bridge",
+  "farBank": "walled part of the town",
+  "when": "Ponts Couverts 13th c.; Krutenau walled 1387-1441",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://books.openedition.org/artehis/12841",
+   "https://www.strasbourg.eu/lieu/-/entity/id/685994/ponts-couverts",
+   "https://int.strasbourg.eu/free-city-germanic-holy-roman-empire",
+   "https://5elieu.strasbourg.eu/app/uploads/2026/05/Livret-Parcours-Fortifications_vdef_web.pdf"
+  ]
+ },
+ {
+  "town": "Tours",
+  "list": "first",
+  "river": "Loire",
+  "widthM": "300-400",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "1354-1368",
+  "secondReader": [],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Medieval_enclosure_at_Tours",
+   "https://fr.wikipedia.org/wiki/Fortifications_de_Tours"
+  ]
+ },
+ {
+  "town": "Troyes",
+  "list": "first",
+  "river": "Seine (arms and dug canals)",
+  "widthM": "unknown",
+  "cls": "both banks, wall over the water",
+  "riverSide": "unknown",
+  "closedBy": "water gates with grilles, flanked by towers",
+  "farBank": "nothing known",
+  "when": "walls extended from the 12th c.",
+  "secondReader": [
+   "corrected"
+  ],
+  "urls": [
+   "https://fr.vikidia.org/wiki/Troyes",
+   "https://books.openedition.org/edul/1672?lang=en"
+  ]
+ },
+ {
+  "town": "Reims",
+  "list": "first",
+  "river": "Vesle",
+  "widthM": "about 10-20",
+  "cls": "one bank",
+  "riverSide": "unknown",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "mid 14th c. (in use from 1347)",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://books.openedition.org/pufr/7697",
+   "https://fr.wikipedia.org/wiki/Remparts_de_Reims",
+   "https://fr.wikipedia.org/wiki/Histoire_de_Reims"
+  ]
+ },
+ {
+  "town": "Rodez",
+  "list": "first",
+  "river": "Aveyron",
+  "widthM": "unknown",
+  "cls": "set back",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "does not apply",
+  "when": "one wall begun 1350, finished after 1419",
+  "secondReader": [],
+  "urls": [
+   "https://books.openedition.org/pufr/6387"
+  ]
+ },
+ {
+  "town": "Rouen",
+  "list": "second",
+  "river": "Seine",
+  "widthM": "150-250",
+  "cls": "one bank",
+  "riverSide": "unknown",
+  "closedBy": "does not apply",
+  "farBank": "open suburb",
+  "when": "state of the 1418-19 siege",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://apra.asso.fr/APRA/Articles/30-pontsDeRouen.pdf",
+   "https://history.blog.gov.uk/2018/03/24/henry-vs-norman-conquest-on-record-600-years-on/",
+   "https://books.openedition.org/psorbonne/133993?lang=en"
+  ]
+ },
+ {
+  "town": "Toulouse",
+  "list": "second",
+  "river": "Garonne",
+  "widthM": "150-250",
+  "cls": "both banks, own walls",
+  "riverSide": "unknown",
+  "closedBy": "nothing recorded",
+  "farBank": "walled part of the town",
+  "when": "Saint-Cyprien wall 14th c., rebuilt about 1430",
+  "secondReader": [],
+  "urls": [
+   "https://pop.culture.gouv.fr/notice/merimee/PA00094633",
+   "https://metropole.toulouse.fr/sites/toulouse-fr/files/2022-07/balades_patrimoniales_3_0.pdf"
+  ]
+ },
+ {
+  "town": "Bordeaux",
+  "list": "second",
+  "river": "Garonne",
+  "widthM": "400-500",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "third circuit, 14th c.; Porte Cailhau 1490s",
+  "secondReader": [],
+  "urls": [
+   "https://www.societe-archeologique-bordeaux.fr/images/stories/PDF/Revue2003/La_Mar_Migeon.pdf",
+   "https://fr.wikipedia.org/wiki/Remparts_et_portes_de_ville_de_Bordeaux"
+  ]
+ },
+ {
+  "town": "Orleans",
+  "list": "second",
+  "river": "Loire",
+  "widthM": "about 331 (bridge length)",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "suburb with its own defences",
+  "when": "circuit before and after the 1480s extension",
+  "secondReader": [],
+  "urls": [
+   "https://www.orleans-metropole.fr/fileadmin/orleans/MEDIA/kiosque/ville_art_histoire/vdh_enceintes_urbaines.pdf",
+   "https://www.orleans-metropole.fr/fileadmin/orleans/MEDIA/kiosque/ville_art_histoire/vdh_orleans-et-la-Loire.pdf",
+   "https://journals.openedition.org/archeomed/2781"
+  ]
+ },
+ {
+  "town": "Lyon",
+  "list": "second",
+  "river": "Saône",
+  "widthM": "about 100",
+  "cls": "both banks, own walls",
+  "riverSide": "unknown",
+  "closedBy": "chain, boats, end towers",
+  "farBank": "walled part of the town",
+  "when": "end of the 14th c.; chain in a study of the 1465 state",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://tpsalomonreinach.mom.fr/files/original/ff7688cc6c9549f88be893187320f0fc5e246ae5.pdf",
+   "https://fr.wikipedia.org/wiki/Histoire_de_Lyon",
+   "https://journals.openedition.org/adlfi/93309",
+   "https://books.openedition.org/pur/125643?lang=en"
+  ]
+ },
+ {
+  "town": "Angers",
+  "list": "second",
+  "river": "Maine",
+  "widthM": "about 100",
+  "cls": "both banks, own walls",
+  "riverSide": "unknown",
+  "closedBy": "chain, piles, end towers",
+  "farBank": "walled part of the town",
+  "when": "walls 1230s; river works mid 15th c.",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://pop.culture.gouv.fr/notice/merimee/IA49007091",
+   "https://halshs.archives-ouvertes.fr/tel-00551376v1/file/These_Benjamin_Lefevre_2010_texte.pdf",
+   "https://archives.angers.fr/fileadmin/plugin/tx_dcddownloads/la_Maine_sauvage__canalisee__active__plaisir.pdf"
+  ]
+ },
+ {
+  "town": "Arras",
+  "list": "second",
+  "river": "Crinchon",
+  "widthM": "unknown",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "nothing recorded",
+  "farBank": "does not apply",
+  "when": "two separate walled towns until the 18th c.",
+  "secondReader": [],
+  "urls": [
+   "https://sites-vauban.org/sites/default/files/sites-vauban/Arras-2.pdf"
+  ]
+ },
+ {
+  "town": "Cahors",
+  "list": "extra",
+  "river": "Lot",
+  "widthM": "unknown",
+  "cls": "loop or island",
+  "riverSide": "unknown",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "14th c.",
+  "secondReader": [],
+  "urls": [
+   "https://pop.culture.gouv.fr/notice/merimee/PA00095029"
+  ]
+ },
+ {
+  "town": "Bayonne",
+  "list": "extra",
+  "river": "Nive",
+  "widthM": "unknown",
+  "cls": "both banks, own walls",
+  "riverSide": "unknown",
+  "closedBy": "boom, end towers",
+  "farBank": "walled part of the town",
+  "when": "about 1300 to mid 14th c.",
+  "secondReader": [
+   "could not be settled"
+  ],
+  "urls": [
+   "https://bayonne.fr/fileadmin/medias/Publications/Patrimoine_-_VAH/FOCUS_remparts.pdf",
+   "https://www.pop.culture.gouv.fr/notice/merimee/PA00084345"
+  ]
+ },
+ {
+  "town": "Meaux",
+  "list": "extra",
+  "river": "Marne",
+  "widthM": "unknown",
+  "cls": "both banks, own walls",
+  "riverSide": "unknown",
+  "closedBy": "nothing recorded",
+  "farBank": "walled part of the town",
+  "when": "Marché fortified in the 1230s; Ville walls enlarged in the late Middle Ages",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://pop.culture.gouv.fr/notice/merimee/IA77000651",
+   "https://en.wikipedia.org/wiki/Siege_of_Meaux"
+  ]
+ },
+ {
+  "town": "Vic-sur-Seille",
+  "list": "extra",
+  "river": "Seille",
+  "widthM": "unknown",
+  "cls": "both banks, own walls",
+  "riverSide": "unknown",
+  "closedBy": "piles, end towers",
+  "farBank": "walled part of the town",
+  "when": "medieval circuit; pile barriers on a 17th c. plan",
+  "secondReader": [],
+  "urls": [
+   "https://books.openedition.org/artehis/12841",
+   "https://books.openedition.org/artehis/12832"
+  ]
+ },
+ {
+  "town": "Wissembourg",
+  "list": "extra",
+  "river": "Lauter",
+  "widthM": "under 15",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "arches with grilles",
+  "farBank": "does not apply",
+  "when": "medieval circuit; exact date not read",
+  "secondReader": [],
+  "urls": [
+   "https://books.openedition.org/artehis/12841"
+  ]
+ },
+ {
+  "town": "Amiens",
+  "list": "extra",
+  "river": "Somme (several arms)",
+  "widthM": "unknown",
+  "cls": "both banks, wall over the water",
+  "riverSide": "unknown",
+  "closedBy": "nothing recorded",
+  "farBank": "walled part of the town",
+  "when": "end of the 12th c.",
+  "secondReader": [
+   "confirmed in part"
+  ],
+  "urls": [
+   "https://www.amiens.fr/content/download/8629/143026/file/Arche%CC%81ologie+en+Picardie+-+Citadelle.pdf",
+   "https://una-editions.fr/les-46-ponts-de-la-ville-d-amiens/"
+  ]
+ },
+ {
+  "town": "Aachen",
+  "list": "first",
+  "river": "small streams (Johannisbach, Pau, Paunell)",
+  "widthM": "unknown",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "nothing recorded",
+  "farBank": "does not apply",
+  "when": "outer ring, 13th-14th c.",
+  "secondReader": [],
+  "urls": [
+   "https://www.burgenwelt.org/deutschland/aachen_sm/burgenwelt_aachen_deutschland.pdf"
+  ]
+ },
+ {
+  "town": "Basel",
+  "list": "first",
+  "river": "Rhine",
+  "widthM": "about 170-200 (from an 1825 survey in old feet: 556 low water, 670 high)",
+  "cls": "both banks, own walls",
+  "riverSide": "wall along the bank",
+  "closedBy": "nothing recorded; one bridge (c. 1225) joined the two",
+  "farBank": "walled part of the town",
+  "when": "Kleinbasel wall c. 1270, river side closed 14th c.; outer Grossbasel wall 1361/62 on",
+  "secondReader": [
+   "could not be settled"
+  ],
+  "urls": [
+   "https://de.wikipedia.org/wiki/Basler_Stadtmauer",
+   "https://www.burgenwelt.org/schweiz/basel_sm/burgenwelt-basel_sm-schweiz.pdf"
+  ]
+ },
+ {
+  "town": "Cologne",
+  "list": "first",
+  "river": "Rhine",
+  "widthM": "about 350-400",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "end towers; at the south end an arch out to a pier standing in the river",
+  "farBank": "open suburb",
+  "when": "ring begun 1180, stood to 1881",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://de.wikipedia.org/wiki/Bayenturm",
+   "https://de.wikipedia.org/wiki/K%C3%B6ln-Deutz",
+   "https://www.kuladig.de/Objektansicht/Drucken/KLD-344041",
+   "https://www.rcin.org.pl//Content/22247/PDF/WA308_34825_PIII348_STADTMAUER-IM-LAUFE_I.pdf"
+  ]
+ },
+ {
+  "town": "Elblag",
+  "list": "first",
+  "river": "Elblag river",
+  "widthM": "about 40-60",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "nothing recorded",
+  "farBank": "open suburb",
+  "when": "c. 1400",
+  "secondReader": [],
+  "urls": [
+   "https://medievalheritage.eu/en/main-page/heritage/poland/elblag-city-defensive-walls/"
+  ]
+ },
+ {
+  "town": "Frankfurt am Main",
+  "list": "first",
+  "river": "Main",
+  "widthM": "about 170-265 (clear openings 172 m, whole length 265 m, of an earlier bridge)",
+  "cls": "both banks, own walls",
+  "riverSide": "wall along the bank",
+  "closedBy": "end towers on the banks downstream (Mainzer Turm, Ulrichstein); bridge towers; no chain found",
+  "farBank": "walled part of the town",
+  "when": "ring of 1333 on",
+  "secondReader": [
+   "confirmed in part"
+  ],
+  "urls": [
+   "https://de.wikipedia.org/wiki/Alte_Br%C3%BCcke_(Frankfurt_am_Main)",
+   "https://de.wikipedia.org/wiki/Frankfurter_Stadtbefestigung",
+   "https://en.wikipedia.org/wiki/Fortifications_of_Frankfurt",
+   "https://digital.ub.uni-paderborn.de/download/pdf/7840502.pdf"
+  ]
+ },
+ {
+  "town": "Krakow",
+  "list": "first",
+  "river": "Vistula",
+  "widthM": "unknown",
+  "cls": "set back",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "fields or a few houses",
+  "when": "c. 1400",
+  "secondReader": [],
+  "urls": [
+   "https://medievalheritage.eu/en/main-page/heritage/poland/krakow-old-town-defensive-walls/"
+  ]
+ },
+ {
+  "town": "Munich",
+  "list": "first",
+  "river": "Isar",
+  "widthM": "unknown",
+  "cls": "set back",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "second ring, 14th c.; double wall 15th c.",
+  "secondReader": [],
+  "urls": [
+   "https://stadt.muenchen.de/dam/jcr%3A5194f3d8-26b5-46cf-965c-293212ba64f7/booklet_befestigte_stadt.pdf"
+  ]
+ },
+ {
+  "town": "Noerdlingen",
+  "list": "first",
+  "river": "Eger (small)",
+  "widthM": "about 5-10",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "openings in the wall, each guarded by a tower (Oberer and Unterer Wasserturm)",
+  "farBank": "does not apply",
+  "when": "ring of 1327 on; lower water tower 15th c.",
+  "secondReader": [],
+  "urls": [
+   "https://one-million-places.com/wp-content/uploads/2020/deutschland/noerdlingen-stadtplan.pdf"
+  ]
+ },
+ {
+  "town": "Nuremberg",
+  "list": "first",
+  "river": "Pegnitz (two arms round islands)",
+  "widthM": "about 20-40 in all",
+  "cls": "both banks, wall over the water",
+  "riverSide": "unknown",
+  "closedBy": "arches with hanging grilles; later a building over the river (Fronveste, 1489/94) and towers",
+  "farBank": "walled part of the town",
+  "when": "joined 1320-1325; last ring by c. 1400-1452",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://de.wikipedia.org/wiki/Stadtmauer_(N%C3%BCrnberg)",
+   "https://nuernberg.de/imperia/md/umweltamt/dokumente/masterplan_freiraum/begleitbroschuere_fuehrung_2023.pdf",
+   "https://de.wikipedia.org/wiki/Fronveste_(N%C3%BCrnberg)",
+   "https://burgenwelt.org/deutschland/nuern_sm_by_n/Burgenwelt-N%C3%BCrnbergsm-Deutschland.pdf"
+  ]
+ },
+ {
+  "town": "Presov",
+  "list": "first",
+  "river": "Torysa",
+  "widthM": "about 15-20",
+  "cls": "set back",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "after 1418 extension, 48.9 ha",
+  "secondReader": [],
+  "urls": [
+   "https://medievalheritage.eu/en/main-page/heritage/slovakia/presov-city-defensive-walls/"
+  ]
+ },
+ {
+  "town": "Regensburg",
+  "list": "first",
+  "river": "Danube",
+  "widthM": "about 100-180 with arms",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "end towers or corner works; fortified bridge with towers; no chain found",
+  "farBank": "suburb with its own defences",
+  "when": "third ring c. 1300; Danube wall from 1320",
+  "secondReader": [
+   "could not be settled"
+  ],
+  "urls": [
+   "https://de.wikipedia.org/wiki/Stadtbefestigung_Regensburg",
+   "https://de.wikipedia.org/wiki/Stadtamhof",
+   "https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_362000.pdf",
+   "https://journals.ub.uni-heidelberg.de/index.php/mitt-dgamn/article/view/77862/71798"
+  ]
+ },
+ {
+  "town": "Ulm",
+  "list": "first",
+  "river": "Danube",
+  "widthM": "about 60-80",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "nothing recorded",
+  "farBank": "nothing known",
+  "when": "ring from 1316; river wall c. 1480",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://tourismus.ulm.de/web/en/ulm-und-neu-ulm/historisches/stadtmauer.php",
+   "https://journals.wlb-stuttgart.de/index.php/sh/article/download/18765/18790/36518"
+  ]
+ },
+ {
+  "town": "Wroclaw",
+  "list": "first",
+  "river": "Oder",
+  "widthM": "about 50-100 beside the town (arms round islands)",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "nothing recorded",
+  "farBank": "suburb with its own defences",
+  "when": "c. 1400",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://medievalheritage.eu/en/main-page/heritage/poland/wroclaw-city-defensive-walls/",
+   "https://wa.pwr.edu.pl/download/fYOnoqGi9ZQzw1fyc4ZGw7Az98ekBHag0zMw0tUQZ8GgYzZSQHIVkbaRl7LgwIOGE3fyI-FgcNJjI7JTcgKSwj,l8UQpCekNCaxFuDkVvSERKBFQJV3A3V1xBTj4GVQcMHysETBow/tomasz_kastek_doktorat_tom_i.pdf"
+  ]
+ },
+ {
+  "town": "Zlotoryja",
+  "list": "first",
+  "river": "Kaczawa",
+  "widthM": "about 10-15",
+  "cls": "set back",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "14th-15th c., 20 ha",
+  "secondReader": [],
+  "urls": [
+   "https://medievalheritage.eu/en/main-page/heritage/poland/zlotoryja-city-defensive-walls/"
+  ]
+ },
+ {
+  "town": "Prague",
+  "list": "first",
+  "river": "Vltava",
+  "widthM": "about 170-300",
+  "cls": "both banks, own walls",
+  "riverSide": "partly walled",
+  "closedBy": "nothing recorded; bridge with gate towers",
+  "farBank": "walled part of the town",
+  "when": "c. 1400",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/New_Town,_Prague",
+   "https://cs.wikipedia.org/wiki/Opevn%C4%9Bn%C3%AD_Prahy",
+   "https://www.staletapraha.cz/pdfs/pha/2022/02/05.pdf",
+   "https://www.pruzkumypamatek.cz/pdfs/prp/2006/01/04.pdf",
+   "https://en.valka.cz/topic/view/120329/"
+  ]
+ },
+ {
+  "town": "Goerlitz",
+  "list": "first",
+  "river": "Lusatian Neisse",
+  "widthM": "about 40-50",
+  "cls": "one bank",
+  "riverSide": "unknown",
+  "closedBy": "fortified bridge: gate tower at the west end, outer gate standing in the water",
+  "farBank": "fields or a few houses",
+  "when": "gate tower first named 1315, rebuilt 1415",
+  "secondReader": [
+   "could not be settled"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Neisse_Tower_(G%C3%B6rlitz)",
+   "https://sachsen.museum-digital.de/pdf/object/24170.pdf?lang=de"
+  ]
+ },
+ {
+  "town": "Brno",
+  "list": "first",
+  "river": "Svratka and Svitava",
+  "widthM": "unknown",
+  "cls": "set back",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "14th c., 36 ha",
+  "secondReader": [],
+  "urls": [
+   "https://www.bam.brno.cz/en/path/5-centre-1918-1945"
+  ]
+ },
+ {
+  "town": "Luebeck",
+  "list": "second",
+  "river": "Trave (west), Wakenitz (east)",
+  "widthM": "about 60-100 (Trave)",
+  "cls": "loop or island",
+  "riverSide": "wall along the bank",
+  "closedBy": "nothing recorded",
+  "farBank": "nothing known",
+  "when": "brick wall from c. 1217, c. 1400",
+  "secondReader": [],
+  "urls": [
+   "https://de.wikipedia.org/wiki/L%C3%BCbecker_Stadtbefestigung",
+   "https://burgenwelt.org/deutschland/luebeck_sm_sh/burgenwelt-luebecksm-deutschland.pdf"
+  ]
+ },
+ {
+  "town": "Magdeburg",
+  "list": "second",
+  "river": "Elbe",
+  "widthM": "about 100-200",
+  "cls": "one bank",
+  "riverSide": "partly walled",
+  "closedBy": "nothing recorded",
+  "farBank": "nothing known",
+  "when": "1430/31 and later 15th c.",
+  "secondReader": [
+   "confirmed in part"
+  ],
+  "urls": [
+   "https://de.wikipedia.org/wiki/F%C3%BCrstenwall",
+   "https://www.magdeburg.de/media/custom/698_5610_1.PDF"
+  ]
+ },
+ {
+  "town": "Erfurt",
+  "list": "second",
+  "river": "Gera, in several arms",
+  "widthM": "about 5-15 each arm",
+  "cls": "both banks, wall over the water",
+  "riverSide": "does not apply",
+  "closedBy": "nothing recorded for the Middle Ages; a sluice (Schutzturmschleuse) is named at the main inlet",
+  "farBank": "walled part of the town",
+  "when": "outer ring, 14th-15th c.",
+  "secondReader": [],
+  "urls": [
+   "https://entwaesserungsbetrieb.erfurt.de/mam/eb/publikationen/erfurter_flutgraben.pdf",
+   "https://de.wikipedia.org/wiki/Erfurter_Stadtbefestigung"
+  ]
+ },
+ {
+  "town": "Vienna",
+  "list": "second",
+  "river": "Danube arm (today's Danube Canal)",
+  "widthM": "about 50 (today's canal)",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "nothing recorded",
+  "farBank": "nothing known",
+  "when": "ring c. 1200, in use to 1500s",
+  "secondReader": [],
+  "urls": [
+   "https://www.geschichtewiki.wien.gv.at/Stadtmauer"
+  ]
+ },
+ {
+  "town": "Gdansk",
+  "list": "second",
+  "river": "Motlawa",
+  "widthM": "about 50-60",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "nothing recorded for the river itself; street ends closed by water gates",
+  "farBank": "open suburb",
+  "when": "late 14th-15th c.",
+  "secondReader": [],
+  "urls": [
+   "https://medievalheritage.eu/en/main-page/heritage/poland/gdansk-city-defensive-walls/"
+  ]
+ },
+ {
+  "town": "Torun",
+  "list": "second",
+  "river": "Vistula",
+  "widthM": "about 400-600",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "nothing recorded",
+  "farBank": "nothing known",
+  "when": "c. 1400",
+  "secondReader": [],
+  "urls": [
+   "https://medievalheritage.eu/en/main-page/heritage/poland/torun-city-defensive-walls/"
+  ]
+ },
+ {
+  "town": "Mainz",
+  "list": "second",
+  "river": "Rhine",
+  "widthM": "about 400-600",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "nothing recorded",
+  "farBank": "fields or a few houses",
+  "when": "13th c. rebuild after the 1163 demolition",
+  "secondReader": [],
+  "urls": [
+   "https://de.wikipedia.org/wiki/Mainzer_Stadtmauer",
+   "https://de.wikipedia.org/wiki/Mainz-Kastel"
+  ]
+ },
+ {
+  "town": "Wuerzburg",
+  "list": "second",
+  "river": "Main",
+  "widthM": "about 80-120",
+  "cls": "both banks, own walls",
+  "riverSide": "wall along the bank",
+  "closedBy": "end towers on the bank (Schneidturm, Hirtenturm); bridge with inner and outer gates; no chain found",
+  "farBank": "walled part of the town",
+  "when": "13th-15th c.",
+  "secondReader": [],
+  "urls": [
+   "https://www.wuerzburgwiki.de/wiki/Stadtbefestigung",
+   "https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_663000.pdf"
+  ]
+ },
+ {
+  "town": "Braunschweig",
+  "list": "second",
+  "river": "Oker, in several arms",
+  "widthM": "about 10-25 each arm",
+  "cls": "loop or island",
+  "riverSide": "unknown",
+  "closedBy": "nothing recorded for the Middle Ages; a water gate stood where one ditch entered",
+  "farBank": "does not apply",
+  "when": "13th c. ring, c. 1400",
+  "secondReader": [
+   "confirmed in part"
+  ],
+  "urls": [
+   "https://www.braunschweig.de/politik_verwaltung/ob/textarchiv/textarchiv-2024/742_Stadtmauer_051124.pdf",
+   "https://de.wikipedia.org/wiki/Geschichte_der_Oker_in_Braunschweig",
+   "https://de.wikipedia.org/wiki/Braunschweiger_Stadtbefestigung"
+  ]
+ },
+ {
+  "town": "Bremen",
+  "list": "second",
+  "river": "Weser",
+  "widthM": "about 100-200",
+  "cls": "one bank",
+  "riverSide": "partly walled",
+  "closedBy": "nothing recorded",
+  "farBank": "nothing known",
+  "when": "15th c.",
+  "secondReader": [],
+  "urls": [
+   "https://de.wikipedia.org/wiki/Bremer_Stadtmauer"
+  ]
+ },
+ {
+  "town": "Amberg",
+  "list": "extra",
+  "river": "Vils",
+  "widthM": "up to 46 (length of the gate building over it)",
+  "cls": "both banks, wall over the water",
+  "riverSide": "unknown",
+  "closedBy": "water-gate building on arches (Stadtbrille)",
+  "farBank": "walled part of the town",
+  "when": "first named 1454; later rebuilt",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://www.hmdb.org/m.asp?m=275709",
+   "https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_361000.pdf",
+   "https://burgenwelt.org/deutschland/amberg_sm/Burgenwelt-Amberg_SM-Deutschland.pdf"
+  ]
+ },
+ {
+  "town": "Lucerne",
+  "list": "extra",
+  "river": "Reuss",
+  "widthM": "about 50-100",
+  "cls": "both banks, wall over the water",
+  "riverSide": "unknown",
+  "closedBy": "fortified wooden bridges above and below the town, with a tower in the water",
+  "farBank": "walled part of the town",
+  "when": "Kapellbruecke c. 1365, Spreuerbruecke c. 1400",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://www.burgenwelt.org/schweiz/luzern_sm/burgenwelt-luzern_sm-schweiz.pdf",
+   "https://www.luzern.com/de/poi/kapellbruecke",
+   "https://hls-dhs-dss.ch/de/articles/000624/"
+  ]
+ },
+ {
+  "town": "Zurich",
+  "list": "extra",
+  "river": "Limmat",
+  "widthM": "about 50-80",
+  "cls": "both banks, own walls",
+  "riverSide": "unknown",
+  "closedBy": "tower standing in the river (Wellenberg); a water gate towards the lake, probably mid-15th c.",
+  "farBank": "walled part of the town",
+  "when": "ring after 1218",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://www.burgenwelt.org/schweiz/zuerich_sm/burgenwelt-zuerich_sm-schweiz.pdf",
+   "https://hls-dhs-dss.ch/de/articles/000171/2015-01-25/",
+   "https://dewiki.de/Lexikon/Stadtbefestigung_Zürich"
+  ]
+ },
+ {
+  "town": "Berlin and Coelln",
+  "list": "extra",
+  "river": "Spree",
+  "widthM": "about 40-60",
+  "cls": "both banks, own walls",
+  "riverSide": "unknown",
+  "closedBy": "piles with a narrow gap, shut at night by a floating tree trunk (Oberbaum)",
+  "farBank": "walled part of the town",
+  "when": "late 13th-15th c.; date of the pile barrier not given",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://www.berlin.de/kunst-und-kultur-mitte/geschichte/erinnerungskultur/berlin-mitte-codes/artikel.1295512.php",
+   "https://www.berlin.de/landesdenkmalamt/archaeologie/bodendenkmale/berliner-bodendenkmale/stadtmauer-653184.php",
+   "https://dewiki.de/Lexikon/Berliner_Stadtmauer"
+  ]
+ },
+ {
+  "town": "Kazimierz (by Krakow)",
+  "list": "extra",
+  "river": "Vistula arms",
+  "widthM": "unknown",
+  "cls": "loop or island",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "14th c., 45 ha",
+  "secondReader": [],
+  "urls": [
+   "https://medievalheritage.eu/en/main-page/heritage/poland/krakow-kazimierz-defensive-walls/"
+  ]
+ },
+ {
+  "town": "Arezzo",
+  "list": "first",
+  "river": "Castro (stream)",
+  "widthM": "unknown",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "arches with grilles: the stream passed under a gate tower (Porta Buia); a grille itself is not recorded",
+  "farBank": "does not apply",
+  "when": "wall of about 1317 onwards, Porta Buia 1321",
+  "secondReader": [],
+  "urls": [
+   "https://www.lanazione.it/arezzo/cronaca/il-mistero-di-porta-buia-2a8eff19",
+   "https://www.treccani.it/enciclopedia/arezzo_(Enciclopedia-dell'-Arte-Medievale)/"
+  ]
+ },
+ {
+  "town": "Barcelona",
+  "list": "first",
+  "river": "none at the wall; Riera d'en Malla (seasonal stream)",
+  "widthM": "unknown",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "nothing recorded",
+  "farBank": "does not apply",
+  "when": "walls 1285 to the 15th century",
+  "secondReader": [],
+  "urls": [
+   "https://www.enciclopedia.cat/lart-gotic-a-catalunya/les-muralles-de-barcelona",
+   "https://www.treccani.it/enciclopedia/barcellona_(Enciclopedia-dell'-Arte-Medievale)/"
+  ]
+ },
+ {
+  "town": "Bologna",
+  "list": "first",
+  "river": "Aposa torrent, Reno canal, Savena canal",
+  "widthM": "unknown",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "arches with grilles: sluice-type grille at the Aposa, grille house (Grada) at the Reno canal",
+  "farBank": "does not apply",
+  "when": "third circuit, brick, complete about 1390",
+  "secondReader": [],
+  "urls": [
+   "https://www.bolognawelcome.com/it/luoghi/archeologia-industriale/serraglio-dellaposa",
+   "https://hpc-forge.cineca.it/files/visit_chiusa/public/comune_bologna/Acque_nascoste_ITA-WEB.pdf"
+  ]
+ },
+ {
+  "town": "Florence",
+  "list": "first",
+  "river": "Arno",
+  "widthM": "198 to 204 (about 1330)",
+  "cls": "both banks, own walls",
+  "riverSide": "partly walled",
+  "closedBy": "end towers; no chain found; mill weirs in the river, one beside the upstream tower",
+  "farBank": "walled part of the town",
+  "when": "circuit 1284 to 1333",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "http://www.carnesecchi.eu/Villani.htm",
+   "https://flore.unifi.it/bitstream/2158/1181970/1/Fortificazioni%20di%20Firenze%20permanenza%20e%20trasformazioni.pdf",
+   "https://flore.unifi.it/bitstream/2158/1357065/1/frati.pdf"
+  ]
+ },
+ {
+  "town": "Genoa",
+  "list": "first",
+  "river": "none at the medieval wall",
+  "widthM": "does not apply",
+  "cls": "no river",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "does not apply",
+  "when": "walls of 1155 and the 14th century",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://it.wikipedia.org/wiki/Mura_di_Genova",
+   "https://memoriedigitaliliguri.it/Docs/Biblioteca_Digitale/SB/396b22c37e8bbc6c44c30828fc127900/Estratti/17c99f8374dc55d13bec93988083ab36.pdf"
+  ]
+ },
+ {
+  "town": "Milan",
+  "list": "first",
+  "river": "none; brooks led into the moat",
+  "widthM": "moat at least 18",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "does not apply",
+  "when": "circuit of the later 12th century, in use to 1400",
+  "secondReader": [
+   "confirmed in part"
+  ],
+  "urls": [
+   "https://www.treccani.it/enciclopedia/milano_(Enciclopedia-dell'-Arte-Medievale)/",
+   "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-BAT9-0020-0002/c/httpwww_bg_utp_edu_plartjwld12fantoni.pdf"
+  ]
+ },
+ {
+  "town": "Padua",
+  "list": "first",
+  "river": "Bacchiglione",
+  "widthM": "unknown",
+  "cls": "both banks, own walls",
+  "riverSide": "partly walled",
+  "closedBy": "chain, hung from the Catena tower where the river entered",
+  "farBank": "walled part of the town",
+  "when": "Carrara outer wall, later 14th century",
+  "secondReader": [
+   "could not be settled"
+  ],
+  "urls": [
+   "https://www.muradipadova.it/83-le-muraglie-vecchie-di-padova",
+   "https://www.treccani.it/enciclopedia/padova_(Enciclopedia-Italiana)/",
+   "https://research.unipd.it/retrieve/e14fb26e-a433-3de1-e053-1705fe0ac030/castello.pdf"
+  ]
+ },
+ {
+  "town": "Piacenza",
+  "list": "first",
+  "river": "Po",
+  "widthM": "unknown",
+  "cls": "set back",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "commune and Visconti walls, to about 1400",
+  "secondReader": [],
+  "urls": [
+   "https://www.treccani.it/enciclopedia/piacenza_(Enciclopedia-dell'-Arte-Medievale)/",
+   "https://bbcc.regione.emilia-romagna.it/samira/api/print/card/224811"
+  ]
+ },
+ {
+  "town": "Pisa",
+  "list": "first",
+  "river": "Arno",
+  "widthM": "about 70 to 90 (from the present middle bridge)",
+  "cls": "both banks, wall over the water",
+  "riverSide": "partly walled",
+  "closedBy": "fortified bridge at the downstream wall ends, one arch wide for boats; a second bridge upstream",
+  "farBank": "walled part of the town",
+  "when": "north 1155 to 1161, south complete 1186, west bridge by late 13th century",
+  "secondReader": [
+   "confirmed in part"
+  ],
+  "urls": [
+   "https://it.wikipedia.org/wiki/Mura_di_Pisa",
+   "https://it.wikipedia.org/wiki/Cittadella_(Pisa)",
+   "https://www.turismo.pisa.it/en/place/cittadella-bridge",
+   "https://www.treccani.it/enciclopedia/pisa_(Enciclopedia-dell'-Arte-Medievale)/",
+   "https://amsdottorato.unibo.it/4618/1/berretta_michele_tesi.pdf"
+  ]
+ },
+ {
+  "town": "Pistoia",
+  "list": "first",
+  "river": "Brana (stream)",
+  "widthM": "unknown",
+  "cls": "stream only",
+  "riverSide": "does not apply",
+  "closedBy": "nothing recorded",
+  "farBank": "does not apply",
+  "when": "wall of the 12th century; third circuit 14th century",
+  "secondReader": [],
+  "urls": [
+   "https://amsdottorato.unibo.it/id/eprint/5968/1/leporatti_silvia_tesi.pdf"
+  ]
+ },
+ {
+  "town": "Rhodes",
+  "list": "first",
+  "river": "none",
+  "widthM": "does not apply",
+  "cls": "no river",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "does not apply",
+  "when": "Knights' walls, 14th to 15th century",
+  "secondReader": [],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Fortifications_of_Rhodes",
+   "https://www.treccani.it/enciclopedia/rodi_(Enciclopedia-dell'-Arte-Medievale)/"
+  ]
+ },
+ {
+  "town": "Valencia",
+  "list": "first",
+  "river": "Turia",
+  "widthM": "unknown",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "wall from 1356, river front reinforced from 1400",
+  "secondReader": [],
+  "urls": [
+   "https://www.valencia.es/documents/20142/629631/1.22bis+MURALLA+BAJOMEDIEVAL_firmado.pdf/135cddf6-8aaf-caef-7046-30f73a724d04"
+  ]
+ },
+ {
+  "town": "Vercelli",
+  "list": "first",
+  "river": "Sesia",
+  "widthM": "unknown",
+  "cls": "unclear",
+  "riverSide": "unknown",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "13th-century walls",
+  "secondReader": [],
+  "urls": [
+   "https://www.treccani.it/enciclopedia/vercelli_(Enciclopedia-dell'-Arte-Medievale)/"
+  ]
+ },
+ {
+  "town": "Seville",
+  "list": "second",
+  "river": "Guadalquivir",
+  "widthM": "unknown",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "chain at the Torre del Oro in 1248 by tradition; disputed; boat bridge upstream",
+  "farBank": "suburb with its own defences",
+  "when": "Almohad wall, 12th to 13th century, kept to 1500",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Torre_del_Oro",
+   "https://en.wikipedia.org/wiki/Castle_of_San_Jorge",
+   "https://www.treccani.it/enciclopedia/siviglia_(Enciclopedia-dell'-Arte-Medievale)/",
+   "https://es.wikipedia.org/wiki/Murallas_de_Sevilla"
+  ]
+ },
+ {
+  "town": "Cordoba",
+  "list": "second",
+  "river": "Guadalquivir",
+  "widthM": "about 250 (Roman bridge 247 long)",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "suburb with its own defences",
+  "when": "Muslim wall; western extension 1369 to 1385",
+  "secondReader": [],
+  "urls": [
+   "https://www.notascordobesas.com/2012/05/la-muralla-del-rio-su-paseo-y-sus.html",
+   "https://es.wikipedia.org/wiki/Torre_de_la_Calahorra"
+  ]
+ },
+ {
+  "town": "Toledo",
+  "list": "second",
+  "river": "Tagus (Tajo)",
+  "widthM": "83 or less (length of the Alcantara bridge)",
+  "cls": "loop or island",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "from the 9th century, kept to 1500",
+  "secondReader": [],
+  "urls": [
+   "https://monumentalnet.org/monumento.php?r=TO-CAS-026",
+   "https://tulaytula.com/el-rio-tajo-las-murallas-de-toledo-y-la-torre-de-alfarach/",
+   "https://es.wikipedia.org/wiki/Puente_de_Alc%C3%A1ntara_(Toledo)"
+  ]
+ },
+ {
+  "town": "Zaragoza",
+  "list": "second",
+  "river": "Ebro",
+  "widthM": "about 200 (stone bridge of 1440 is 225 long)",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "open suburb",
+  "when": "15th century",
+  "secondReader": [],
+  "urls": [
+   "https://ifc.dpz.es/recursos/publicaciones/09/23/23gimenez.pdf",
+   "https://www.zaragoza.es/sede/portal/archivo/privilegio-memoria/ciudad-crece",
+   "https://es.wikipedia.org/wiki/Puente_de_Piedra_(Zaragoza)"
+  ]
+ },
+ {
+  "town": "Lisbon",
+  "list": "second",
+  "river": "Tagus estuary",
+  "widthM": "kilometres wide; exact width not looked up",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "does not apply",
+  "when": "river wall 1294; wall of 1373 to 1375",
+  "secondReader": [],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Walls_of_Lisbon",
+   "https://www.treccani.it/enciclopedia/lisbona_(Enciclopedia-dell'-Arte-Medievale)/"
+  ]
+ },
+ {
+  "town": "Verona",
+  "list": "second",
+  "river": "Adige",
+  "widthM": "unknown",
+  "cls": "both banks, own walls",
+  "riverSide": "partly walled",
+  "closedBy": "chain upstream and downstream, held by towers; one tower stood in the river",
+  "farBank": "walled part of the town",
+  "when": "Scaliger circuit, 1321 to 1325 and after; chains still used after 1405",
+  "secondReader": [],
+  "urls": [
+   "https://thesis.unipd.it/retrieve/149ecc34-412d-4404-851d-bc12dd1dc021/Benedusi_Alberto.pdf",
+   "https://it.wikipedia.org/wiki/Torre_della_Catena_(Verona)"
+  ]
+ },
+ {
+  "town": "Rome",
+  "list": "second",
+  "river": "Tiber",
+  "widthM": "unknown",
+  "cls": "both banks, own walls",
+  "riverSide": "partly walled",
+  "closedBy": "chain between two towers below the town, 9th century; state about 1400 unknown",
+  "farBank": "walled part of the town",
+  "when": "late Roman walls, Leonine wall 848 to 852, all in use to 1500",
+  "secondReader": [],
+  "urls": [
+   "https://en.wikisource.org/wiki/Page:Decline_and_Fall_of_the_Roman_Empire_vol_6_(1897).djvu/61",
+   "https://en.wikipedia.org/wiki/Aurelian_Walls",
+   "https://en.wikipedia.org/wiki/Leonine_City"
+  ]
+ },
+ {
+  "town": "Cremona",
+  "list": "second",
+  "river": "Po",
+  "widthM": "about 1000 (1930s)",
+  "cls": "set back",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "commune walls, kept to 1500",
+  "secondReader": [],
+  "urls": [
+   "https://cremonasera.it/cronaca/i-resti-delle-vecchie-mura-nel-tratto-sud-tra-via-cadore-e-via-giordano-a-diverse-quote-un-tutt-uno-con-il-sistema-di-difesa-del-fiume",
+   "https://www.istitutocastelli-lombardia.org/cremona-e-il-suo-sistema-fortificato/",
+   "https://www.treccani.it/enciclopedia/cremona_(Enciclopedia-dell'-Arte-Medievale)/"
+  ]
+ },
+ {
+  "town": "Pavia",
+  "list": "second",
+  "river": "Ticino",
+  "widthM": "about 200 (present bridge 216 long)",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "open suburb",
+  "when": "third circuit, before 1198; bridge 1351 to 1354",
+  "secondReader": [],
+  "urls": [
+   "https://it.wikipedia.org/wiki/Mura_di_Pavia",
+   "https://it.wikipedia.org/wiki/Ponte_Coperto_(Pavia)",
+   "https://www.treccani.it/enciclopedia/pavia_(Enciclopedia-dell'-Arte-Medievale)/"
+  ]
+ },
+ {
+  "town": "Ferrara",
+  "list": "second",
+  "river": "Po di Ferrara (now Volano)",
+  "widthM": "unknown",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "open suburb",
+  "when": "about 1385; river front moved south from 1401",
+  "secondReader": [],
+  "urls": [
+   "https://www.museoferrara.it/view/s/6c2e92c6622448f1a444cf4d3dcbe488",
+   "https://www.treccani.it/enciclopedia/ferrara_(Enciclopedia-dell'-Arte-Medievale)/"
+  ]
+ },
+ {
+  "town": "Parma",
+  "list": "second",
+  "river": "Parma (torrent)",
+  "widthM": "unknown",
+  "cls": "both banks, own walls",
+  "riverSide": "unknown",
+  "closedBy": "nothing recorded at the wall ends; the three inner bridges had towers with portcullises",
+  "farBank": "walled part of the town",
+  "when": "left bank walled 1178, later enlarged; bridge towers 14th century",
+  "secondReader": [],
+  "urls": [
+   "https://www.treccani.it/enciclopedia/parma_(Enciclopedia-dell'-Arte-Medievale)/",
+   "https://it.wikipedia.org/wiki/Architetture_militari_di_Parma",
+   "https://books.openedition.org/psorbonne/3269"
+  ]
+ },
+ {
+  "town": "Lucca",
+  "list": "second",
+  "river": "Serchio",
+  "widthM": "unknown",
+  "cls": "set back",
+  "riverSide": "does not apply",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "second medieval circuit, 13th century",
+  "secondReader": [],
+  "urls": [
+   "https://www.treccani.it/enciclopedia/lucca_(Enciclopedia-dell'-Arte-Medievale)/"
+  ]
+ },
+ {
+  "town": "Burgos",
+  "list": "second",
+  "river": "Arlanzon",
+  "widthM": "unknown",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "open suburb",
+  "when": "wall from 1276 to the early 15th century",
+  "secondReader": [],
+  "urls": [
+   "https://es.hispanopedia.com/wiki/Muralla_de_Burgos",
+   "https://www.treccani.it/enciclopedia/burgos_(Enciclopedia-dell'-Arte-Medievale)/"
+  ]
+ },
+ {
+  "town": "Girona",
+  "list": "extra",
+  "river": "Onyar",
+  "widthM": "unknown",
+  "cls": "both banks, own walls",
+  "riverSide": "partly walled",
+  "closedBy": "fortified bridges and end towers",
+  "farBank": "walled part of the town",
+  "when": "east side 1362 to 1386, west side finished mid 15th century",
+  "secondReader": [
+   "confirmed"
+  ],
+  "urls": [
+   "https://www.enciclopedia.cat/lart-gotic-a-catalunya/les-muralles-de-girona",
+   "https://cdn.girona.cat/sgdap/sgdapdocs/ConfAMGi_2015_Ribas_Feliu.pdf"
+  ]
+ },
+ {
+  "town": "Palma (Mallorca)",
+  "list": "extra",
+  "river": "Sa Riera (torrent)",
+  "widthM": "unknown",
+  "cls": "both banks, wall over the water",
+  "riverSide": "unknown",
+  "closedBy": "arches with grilles: an arch in the wall, blocked with timbers in 1403",
+  "farBank": "walled part of the town",
+  "when": "flood of 1403",
+  "secondReader": [
+   "could not be settled"
+  ],
+  "urls": [
+   "https://mallorcaglobalmag.es/el-diluvio-que-asolo-palma-en-1403/",
+   "https://www.mallorcamagazin.com/nachrichten/gesellschaft/2013/12/20/39053/durch-die-mitte.html"
+  ]
+ },
+ {
+  "town": "Granada",
+  "list": "extra",
+  "river": "Darro (small river)",
+  "widthM": "unknown",
+  "cls": "both banks, wall over the water",
+  "riverSide": "unknown",
+  "closedBy": "arches with grilles: one great arch with slots for sluice boards (Puerta de los Tableros)",
+  "farBank": "walled part of the town",
+  "when": "11th century, standing in the Nasrid period",
+  "secondReader": [
+   "could not be settled"
+  ],
+  "urls": [
+   "https://www.alhambra.info/blog/el-antes-y-el-despues-de-la-puerta-de-los-tableros/",
+   "https://www.alhambra-patronato.es/ria/bitstream/handle/10514/5901/15%20C.A.2%281966%29pp.139-140.pdf?sequence=1"
+  ]
+ },
+ {
+  "town": "Prato",
+  "list": "extra",
+  "river": "Bisenzio",
+  "widthM": "unknown",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "third circuit from 1332 to after 1382",
+  "secondReader": [],
+  "urls": [
+   "https://www.visittuscany.com/it/attrazioni/cerchia-muraria-prato/",
+   "https://www.visittuscany.com/en/attractions/piazza-mercatale-prato/"
+  ]
+ },
+ {
+  "town": "Tortosa",
+  "list": "extra",
+  "river": "Ebro",
+  "widthM": "unknown",
+  "cls": "one bank",
+  "riverSide": "unknown",
+  "closedBy": "end towers on one bank only (Temple tower south, Rec tower north); boat bridge between",
+  "farBank": "nothing known",
+  "when": "new wall mid 14th to 15th century",
+  "secondReader": [],
+  "urls": [
+   "https://www.enciclopedia.cat/lart-gotic-a-catalunya/la-ciutat-de-tortosa"
+  ]
+ },
+ {
+  "town": "Porto",
+  "list": "extra",
+  "river": "Douro",
+  "widthM": "unknown",
+  "cls": "one bank",
+  "riverSide": "wall along the bank",
+  "closedBy": "does not apply",
+  "farBank": "nothing known",
+  "when": "1336 to 1376",
+  "secondReader": [],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Fernandine_Walls_of_Porto"
+  ]
+ }
+]

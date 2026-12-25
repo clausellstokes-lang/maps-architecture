@@ -55,7 +55,7 @@ export { GATE_TABLES, gateArgs, gateCensus, gateRerun, reportShape, tablesLoaded
 export { FRAME_MARGIN, GROUND, hoodSeed, hoodStage, placedOutline, runHood, type HoodBlock, type HoodRecord, type HoodTask, type XYcm } from './hoods.js';
 export { gateB, HOOD_SPACING_CM, hoodCensus, hoodDocs, judgeHoods, ngAreasBeside, oursB, PHASE_B_METRICS, runClause } from './hoodstats.js';
 export { RUN_ITEMS, SUMMARY_FILES, summaryOf, type FusionStatisticsReport, type GateRerun, type JunctionShift, type Recalibration, type RefusalCensusReport, type RefusalClass, type RunSize } from './report.js';
-export { courtBeside, gateA, JUNCTION_CLAUSES, judgeA, junctionShift, MFCG_GATING, NOTE_MFCG_PRESET, oursA, PHASE_A_METRICS, seedRun, statsDoc } from './stats.js';
+export { courtBeside, gateA, JUNCTION_CLAUSES, judgeA, junctionShift, M1_MEASURES, MFCG_GATING, NOTE_M1_MEASURE, NOTE_MFCG_PRESET, oursA, PHASE_A_METRICS, seedRun, statsDoc } from './stats.js';
 export { INTERIOR_TABLES, interiorProblem, interiorShares, NO_MISS, readConstants, recalibrate, RECALIBRATION_TABLES, SHARE_CELLS, SHARE_SUM_TOL, type Constants, type TableWrite } from './tables.js';
 
 /** plat/ (this file is bench/src/fusion-ng/index.ts). */

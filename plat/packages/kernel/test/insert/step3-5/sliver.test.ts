@@ -151,6 +151,40 @@ describe('the premise of a region materialised from a coarser record is checked 
     expect(chainJournal(t).faces[1].created).toEqual([]);
     expect(chainJournal(t).faces[2].created).toEqual([]);
   });
+
+  /**
+   * `recordUnder`'s own reach (round S18, LINE 7 (d); N-s16c-6, mutant MK-2: that box alone at 1 cm): the same lost
+   * eastern record, the L2 edge now an antenna from (4 000, 1 000) whose tip (2 003, 1 000) stands 3 cm short of the
+   * western record's route x = 2 000. The box round the new edge meets that record only within `WALK_REACH_CM` of it, and
+   * the re-walk refuses as above; at 1 cm it is missed and a phantom L1 record is materialised from the frame face.
+   */
+  it('the record under the coarser face stands 3 cm past the new edge: E_INVARIANT, the text pinned, nothing written (MK-2)', () => {
+    const b = indexed({
+      vertices: [
+        [0, 0, 0], [4000, 0, 0], [4000, 4000, 0], [0, 4000, 0],
+        [2000, 0, 1], [2000, 4000, 1], [2003, 1000, 2], [4000, 1000, 2],
+      ],
+      edges: [
+        [0, 4, 0], [4, 1, 0], [1, 7, 0], [7, 2, 0], [2, 5, 0], [5, 3, 0], [3, 0, 0],
+        [4, 5, 1],
+      ],
+    });
+    const p = b.plat;
+    const l1 = facesAt(p, 1 as Level);
+    expect(l1).toHaveLength(2);
+    const F1 = p.faces[1];
+    const west = l1.find((f) => faceWalk(p, 1, f)[0].some((g) => p.vertices.x[p.halfEdges.origin[g]] === 0)) as number;
+    const east = l1.find((f) => f !== west) as number;
+    F1.outer[east] = F1.outer[west];
+    const h = linkEdge(p, vertexAtPoint(p, 2003, 1000), vertexAtPoint(p, 4000, 1000), 2);
+    indexAdd(p, { kind: ITEM_EDGE, level: 2, slot: h >> 1 });
+    const before = contentPrint(p);
+    const t = insertTx(p, 2);
+    const r = rewalk(t, { pairs: [h >> 1] });
+    expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe(`E_INVARIANT insert: the L1 record ${String(west)} lies under the L0 face 0 that a region of the L2 batch would be materialised from (§2.2 rule 2)`);
+    expect(contentPrint(p)).toBe(before);
+    expect(chainJournal(t).materialised).toEqual([]);
+  });
 });
 
 // N-s8-3 (the hardening round S9): the reach of the midpoint fallback (`holderAt`, a cycle of new edges alone). A
