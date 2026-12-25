@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/levelset.test.ts (36 tests) 4993ms
+   ✓ the level set (C-0017) (36)
+     ✓ seed 1, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 1173ms
+     ✓ seed 7, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 901ms
+     ✓ seed 20251005, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 1007ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 4554ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1634ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 1166ms
+     ✓ seed 7: the slice's plaza is at the nucleus and its vertices are the attach points 869ms
+     ✓ seed 20251005: the slice's plaza is at the nucleus and its vertices are the attach points 776ms
+ ✓ |layout| test/siting/picks.test.ts (15 tests) 3276ms
+   ✓ nested picks (§4.2 S3 (4)) (11)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 913ms
+     ✓ never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-0604) 1533ms
+ ✓ |layout| test/siting/moved-gates.test.ts (7 tests) 5526ms
+   ✓ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     ✓ each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was 950ms
+     ✓ the gates' own points give a slice equal to the one given 1497ms
+     ✓ small sites, each gate slid by up to 40 m either way: as many gates, each on its route at the point given 2830ms
+ ✓ |layout| test/siting/radius.test.ts (11 tests) 4443ms
+   ✓ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     ✓ flat CITY 1 to 10: at most 12 of 70 outer courses within 5 degrees of one of the four axes (an even spread has 7.8) 3343ms
+ ✓ |layout| test/siting/one-selection.test.ts (2 tests) 188ms
+
+ Test Files  6 passed (6)
+      Tests  79 passed (79)
+   Start at  21:24:38
+   Duration  32.71s (tests 72%, import 15%, transform 12%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-03-s9/neigh10/chunk-012.json

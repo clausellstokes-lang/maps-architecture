@@ -1,0 +1,44 @@
+{
+  "table": "walls",
+  "version": 1,
+  "section": "§4.8",
+  "rows": {
+    "strip": {
+      "thicknessRangeM": {"value": [2, 3], "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false},
+      "innerSetbackRangeM": {"value": [6, 10], "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false},
+      "outerSetbackGlacisRangeM": {"value": [10, 20], "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false}
+    },
+    "era.default": {
+      "thicknessM": {"value": 2, "unit": "m", "provenance": "own", "calibratable": false, "note": "M0-s-02 pick inside the strip ranges, giving C-0033 lines of 8 m and 15 m (C-0158, lane build/M0-s-02)"},
+      "innerSetbackM": {"value": 7, "unit": "m", "provenance": "own", "calibratable": false, "note": "M0-s-02 pick inside the strip ranges, giving C-0033 lines of 8 m and 15 m (C-0158, lane build/M0-s-02)"},
+      "outerSetbackGlacisM": {"value": 14, "unit": "m", "provenance": "own", "calibratable": false, "note": "M0-s-02 pick inside the strip ranges, giving C-0033 lines of 8 m and 15 m (C-0158, lane build/M0-s-02)"},
+      "intervallum": {"value": "none", "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false}
+    },
+    "trace": {
+      "searchBandM": {"value": 40, "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false},
+      "smoothPasses": {"value": 3, "unit": "count", "provenance": "ref:MFCG 12710731 three pinned smoothing passes (code), P12", "calibratable": false},
+      "simplifyMinSegmentM": {"value": 20, "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false},
+      "simplifyMinAngleCdeg": {"value": 10000, "unit": "cdeg", "provenance": "architecture 2026-09-25", "calibratable": false},
+      "barrierReachM": {"value": 150, "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false},
+      "edgeReachM": {"value": 150, "unit": "m", "provenance": "own", "calibratable": false, "note": "the reach within which a node of a walled stage counts the chosen land around it, measured on 76 cities (docs/validation/spec-river-towns-2026-12-23, 2026-12-23)"},
+      "pointSpacingM": {"value": 70, "unit": "m", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"},
+      "crossingSlideM": {"value": 40, "unit": "m", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"},
+      "turnWeight": {"value": 1, "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"},
+      "departureWeight": {"value": 1, "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"},
+      "heightCapM": {"value": 1, "unit": "m", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"}
+    },
+    "gateLaw": {
+      "intercept": {"value": 1, "unit": "count", "provenance": "ref:MFCG gate law", "calibratable": false},
+      "coefficient": {"value": 0.47, "unit": "ratio", "provenance": "ref:MFCG gate law", "calibratable": false},
+      "waterfrontShare": {"value": 0.1, "unit": "share", "provenance": "own", "calibratable": true},
+      "outsideFall": {"value": [0.4, 0.75], "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the land outside along one gate road against the next larger one's, one number a town in this range; read from old towns whose houses were counted gate by gate (docs/validation/outside-the-walls-2026-12-23/)"},
+      "outsideLeastHa": {"value": 1, "unit": "ha", "provenance": "own", "calibratable": false, "note": "a gate road whose part of the land outside would be under this has none; read from old towns whose houses were counted gate by gate (docs/validation/outside-the-walls-2026-12-23/)"},
+      "lotsChance": {"value": [0.1, 0.6], "unit": "share", "provenance": "own", "calibratable": false, "note": "the chance that a stretch of the last wall between two gates has a row of plots before it, one number a town in this range; tried on thirty towns (docs/validation/spec-river-towns-2026-12-23/L)"},
+      "lotsLengthM": {"value": [60, 400], "unit": "m", "provenance": "own", "calibratable": false, "note": "how long such a row runs along the wall, one number a row in this range; tried on thirty towns (docs/validation/spec-river-towns-2026-12-23/L)"},
+      "lotsDepthM": {"value": [30, 45], "unit": "m", "provenance": "own", "calibratable": false, "note": "how deep it is, one number a row in this range; tried on thirty towns (docs/validation/spec-river-towns-2026-12-23/L)"},
+      "lotsShare": {"value": 0.12, "unit": "share", "provenance": "own", "calibratable": false, "note": "bound on these rows' summed area over that stage's asked land; tried on thirty towns (docs/validation/spec-river-towns-2026-12-23/L)"},
+      "apartM": {"value": 100, "unit": "m", "provenance": "own", "calibratable": false, "note": "the least distance between a wall's gates, measured on 151 towns (docs/validation/spec-river-towns-2026-12-23/H, 2026-12-23)"},
+      "joinM": {"value": 60, "unit": "m", "provenance": "own", "calibratable": false, "note": "nearer than this two country roads go on as one, measured on 151 towns (docs/validation/spec-river-towns-2026-12-23/H, 2026-12-23)"}
+    }
+  }
+}

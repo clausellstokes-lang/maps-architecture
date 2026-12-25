@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m3
+
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 27203ms
+   ❯ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (8)
+     × rimByGround: the lower index on a tie, the start itself where it is the only one, -1 where the ground reaches none 57ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > rimByGround: the lower index on a tie, the start itself where it is the only one, -1 where the ground reaches none
+AssertionError: expected 4 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 4
+
+ ❯ test/backbone/outward.test.ts:326:76
+    324|     const twin = P(2 * mid.x - lattice.points[a].x, 2 * mid.y - lattic…
+    325|     const even = { ...rg, lattice: { ...lattice, points: lattice.point…
+    326|     for (const from of [a, b]) expect(rimByGround(even, from, inner, a…
+       |                                                                            ^
+    327|     const only = new Uint8Array(lattice.graph.n);
+    328|     only[a] = 1;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (23)
+   Start at  19:17:15
+   Duration  31.45s (tests 87%, transform 11%, import 2%)
+
+
+[mut] L2-h: the higher index on a tie; rc=1; 33s; restored=True

@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m2
+
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 25496ms
+   ❯ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (8)
+     × own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so 954ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+AssertionError: expected [ { route: 'gate:0/out', …(5) }, …(2) ] to deeply equal [ { route: 'gate:0/out', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -16,9 +16,9 @@
+    {
+      "from": "bridge:0",
+      "held": true,
+      "route": "gate:0/out",
+      "rung": "another_site",
+-     "target": "bank",
++     "target": "rim",
+      "to": null,
+    },
+  ]
+
+ ❯ test/backbone/outward.test.ts:173:63
+    171|     for (const g of given) {
+    172|       const id = `gate:${String(g.ordinal)}/out`;
+    173|       expect(r.s4.report.rungs.filter((x) => x.route === id)).toEqual([
+       |                                                               ^
+    174|         { route: id, rung: 'another_site', from: SITE.id, to: null, he…
+    175|         { route: id, rung: 'extra_bridge', held: false, why: 'notBuilt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (23)
+   Start at  19:10:12
+   Duration  29.54s (tests 87%, transform 11%, import 2%)
+
+
+[mut] L4-m: a wet node before a dry one; rc=1; 30s; restored=True

@@ -1,0 +1,122 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1276561322 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1276561322 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/backbone.test.ts (34 tests | 7 failed) 36107ms
+   ❯ S4 on the CITY flat fixture (§4.3; §16 M0 (c)) (33)
+     × seed 1: junctions — none closer than 8 m unmerged, every crossing angle at least 30° (§4.3 *Junction rules*) 67ms
+     × seed 2: through-roads run to the frame's edge with their bearings (§4.3 *Result*) 7ms
+     × seed 2: §13.2 — no two spines run closer than their class separation for more than one step length 3036ms
+     × seed 2: junctions — none closer than 8 m unmerged, every crossing angle at least 30° (§4.3 *Junction rules*) 11ms
+     × seed 5: through-roads run to the frame's edge with their bearings (§4.3 *Result*) 9ms
+     × seed 5: §13.2 — no two spines run closer than their class separation for more than one step length 3024ms
+     × seed 5: junctions — none closer than 8 m unmerged, every crossing angle at least 30° (§4.3 *Junction rules*) 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/backbone.test.ts > S4 on the CITY flat fixture (§4.3; §16 M0 (c)) > seed 1: junctions — none closer than 8 m unmerged, every crossing angle at least 30° (§4.3 *Junction rules*)
+AssertionError: expected { T: 2 } to deeply equal { T: 2, Y: 1 }
+
+- Expected
++ Received
+
+  {
+    "T": 2,
+-   "Y": 1,
+  }
+
+ ❯ test/backbone/backbone.test.ts:322:37
+    320|       }
+    321|       // Seed 1 has both kinds (two T, one Y), so the rule is held bot…
+    322|       if (seed === 1) expect(kinds).toEqual({ T: 2, Y: 1 });
+       |                                     ^
+    323|       // The no-through-line case is met, so the guard (Y below 150°, …
+    324|       if (NO_THROUGH_SEEDS.has(seed)) expect(noThrough, 'three-arm jun…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |layout| test/backbone/backbone.test.ts > S4 on the CITY flat fixture (§4.3; §16 M0 (c)) > seed 2: through-roads run to the frame's edge with their bearings (§4.3 *Result*)
+AssertionError: way:11's end against its route's: expected 44632.50184562814 to be less than or equal to 5000
+ ❯ test/backbone/backbone.test.ts:239:95
+    237|         expect(bearingGap(w.to.bearingCdeg, compassCdeg(end.x - g.at.x…
+    238|         const own = run.slice.lattice.points[run.slice.routes.find((q)…
+    239|         expect(Math.hypot(end.x - own.x, end.y - own.y), `${w.id}'s en…
+       |                                                                                               ^
+    240|       }
+    241|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |layout| test/backbone/backbone.test.ts > S4 on the CITY flat fixture (§4.3; §16 M0 (c)) > seed 2: §13.2 — no two spines run closer than their class separation for more than one step length
+AssertionError: expected 3273.8040419408576 to be less than or equal to 2500
+ ❯ test/backbone/backbone.test.ts:247:57
+    245|       const cls = new Map(run.s4.network.ways.map((w) => [w.id, w.clas…
+    246|       const sep = (a: string, b: string): number => Math.max(WAYS.num(…
+    247|       expect(worstParallelRun(wayEdges(run.plat), sep)).toBeLessThanOr…
+       |                                                         ^
+    248|     });
+    249|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |layout| test/backbone/backbone.test.ts > S4 on the CITY flat fixture (§4.3; §16 M0 (c)) > seed 2: junctions — none closer than 8 m unmerged, every crossing angle at least 30° (§4.3 *Junction rules*)
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/backbone/backbone.test.ts:292:26
+    290|         for (let i = 0; i < sorted.length; i += 1) expect(angleDeg(sor…
+    291|       }
+    292|       expect(junctions3).toBe(run.s4.network.junctions.filter((j) => […
+       |                          ^
+    293|       // Each three-arm junction's kind from its committed arms (C-023…
+    294|       // through line — the widest pair, at least 150° apart, along th…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |layout| test/backbone/backbone.test.ts > S4 on the CITY flat fixture (§4.3; §16 M0 (c)) > seed 5: through-roads run to the frame's edge with their bearings (§4.3 *Result*)
+AssertionError: way:7's end against its route's: expected 29410.852571797368 to be less than or equal to 5000
+ ❯ test/backbone/backbone.test.ts:239:95
+    237|         expect(bearingGap(w.to.bearingCdeg, compassCdeg(end.x - g.at.x…
+    238|         const own = run.slice.lattice.points[run.slice.routes.find((q)…
+    239|         expect(Math.hypot(end.x - own.x, end.y - own.y), `${w.id}'s en…
+       |                                                                                               ^
+    240|       }
+    241|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |layout| test/backbone/backbone.test.ts > S4 on the CITY flat fixture (§4.3; §16 M0 (c)) > seed 5: §13.2 — no two spines run closer than their class separation for more than one step length
+AssertionError: expected 2926.8378247567543 to be less than or equal to 2500
+ ❯ test/backbone/backbone.test.ts:247:57
+    245|       const cls = new Map(run.s4.network.ways.map((w) => [w.id, w.clas…
+    246|       const sep = (a: string, b: string): number => Math.max(WAYS.num(…
+    247|       expect(worstParallelRun(wayEdges(run.plat), sep)).toBeLessThanOr…
+       |                                                         ^
+    248|     });
+    249|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |layout| test/backbone/backbone.test.ts > S4 on the CITY flat fixture (§4.3; §16 M0 (c)) > seed 5: junctions — none closer than 8 m unmerged, every crossing angle at least 30° (§4.3 *Junction rules*)
+AssertionError: three-arm junctions with no through pair: expected 0 to be greater than 0
+ ❯ test/backbone/backbone.test.ts:324:101
+    322|       if (seed === 1) expect(kinds).toEqual({ T: 2, Y: 1 });
+    323|       // The no-through-line case is met, so the guard (Y below 150°, …
+    324|       if (NO_THROUGH_SEEDS.has(seed)) expect(noThrough, 'three-arm jun…
+       |                                                                                                     ^
+    325|     });
+    326|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  7 failed | 45 passed (52)
+   Start at  15:46:59
+   Duration  44.80s (tests 86%, transform 11%, import 3%)
+

@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m1
+
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 27701ms
+   ❯ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (8)
+     × own end on this bank, round the river: the new course ends there 1465ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > own end on this bank, round the river: the new course ends there
+AssertionError: expected 117743.82552813544 to be less than 5000
+ ❯ test/backbone/outward.test.ts:160:92
+    158|       const end = row?.nodes.at(-1) ?? -1;
+    159|       expect(rim[end]).toBe(1);
+    160|       expect(Math.hypot(points[end].x - points[g.own].x, points[end].y…
+       |                                                                                            ^
+    161|       expect(outOf(r, g.ordinal).spans).toEqual([]);
+    162|       expect(r.slice.lattice.points[g.own].y).toBeLessThan(-95_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (23)
+   Start at  19:03:53
+   Duration  32.64s (tests 85%, transform 12%, import 2%)
+
+
+[mut] L2-a: all rim nodes first; rc=1; 34s; restored=True

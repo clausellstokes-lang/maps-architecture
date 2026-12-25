@@ -1,0 +1,16 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "session-runs",
+  "lane": "session/runs-1",
+  "lanes": ["session/runs-1"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-22T23:31:39.732Z",
+  "ownsSource": "declared",
+  "owns": ["plat/docs/build/checks/session-runs.md"],
+  "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/docs/build/checks/session-runs.md", "status": "created", "sha256": "29b65236ba9d44552c8dcb35dd7e2670b90ba31346c243c98f45065b966143a3", "size": 2386 }
+  ],
+  "appends": []
+}

@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m2
+
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 12038ms
+   ❯ a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) (7)
+     × straight on across water, dry to the nearest side: it ends at that side (LINE 4) 1162ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > straight on across water, dry to the nearest side: it ends at that side (LINE 4)
+AssertionError: expected 0 to be greater than 40
+ ❯ test/backbone/outward.test.ts:103:31
+    101|     const on = dry.points[dry.points.length - 1].at;
+    102|     const y = Math.round((dry.node.y + on.y) / 2);
+    103|     expect(on.y - dry.node.y).toBeGreaterThan(40);
+       |                               ^
+    104|     const wet = eastRoad(200, [[P(x1 - 105, y - 5), P(x1 - 95, y - 5),…
+    105|     expect(wet.unserved).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (23)
+   Start at  19:03:31
+   Duration  17.22s (tests 71%, transform 25%, import 4%)
+
+
+[mut] L4-b: the foot first; rc=1; 18s; restored=True

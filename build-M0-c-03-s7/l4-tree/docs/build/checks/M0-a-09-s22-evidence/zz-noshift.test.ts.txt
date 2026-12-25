@@ -1,0 +1,62 @@
+// LINE 7 (1), (2) (a scratch probe, copied beside corpus.ts into a copy of the base mirror and into the tree's snapshot): every
+// served read and every committed arena of the corpus, hashed one line a case into PLAT_NOSHIFT_OUT; the two files compared.
+import { createHash } from 'node:crypto';
+import { writeFileSync } from 'node:fs';
+import fc from 'fast-check';
+import { it } from 'vitest';
+import type { FaceId, Plat } from '../../../src/arena/index.js';
+import { bandClosings, bandUnion } from '../../../src/arr/bandUnion.js';
+import { corridorUnion } from '../../../src/arr/corridorUnion.js';
+import { kerb, kerbCensus, readKerb, type SpineWidths } from '../../../src/arr/kerb.js';
+import { encodeArena } from '../../../src/io/index.js';
+import { tx } from '../../../src/tx/index.js';
+import { bits } from '../../tx/support.js';
+import { chordArb, corpusNet, cutArb, FIXTURES, liveL1, wayArb } from './corpus.js';
+import { AT_S9, buildContact, buildDeadEnd, buildSmoke, contactFixtures, deadEndFixtures, firstBand, network, readIn, smokeFaces, spec, wideNetwork, widthsOf } from './support.js';
+
+const lines: string[] = [];
+const text = (v: unknown): string => JSON.stringify(v, (_k, x: unknown) => (x instanceof Map ? [...(x as Map<unknown, unknown>).entries()] : x));
+const sha = (s: string): string => createHash('sha256').update(s).digest('hex').slice(0, 24);
+const bytes = (p: Plat): string => sha(encodeArena(p).map((c) => Buffer.from(c.bytes).toString('base64')).join('\n'));
+let reads = 0;
+let commits = 0;
+function reading(at: string, p: Plat, faces: readonly FaceId[], ws: SpineWidths): void {
+  readIn(p, 1, (o) => {
+    for (const f of faces) {
+      const k = kerb(o, f, ws);
+      const c1 = text(kerbCensus(p));
+      const r = readKerb(o, f, ws);
+      const c2 = text(kerbCensus(p));
+      const b = readKerb(o, f, ws, undefined, false);
+      lines.push(`${at} face ${String(f)} READ ${sha([text(k), c1, text(r), c2, text(b), text(kerbCensus(p))].join('\n'))} ${k.ok ? 'ok' : `${k.code} ${k.detail.slice(0, 60)}`}`);
+      reads += 3;
+    }
+  });
+  lines.push(`${at} BITS ${sha(bits(p))}`);
+}
+function committing(at: string, p: Plat, faces: readonly FaceId[], ws: SpineWidths, band: ReturnType<typeof firstBand>): void {
+  const r = tx(p, spec(2, AT_S9), (o) => corridorUnion(o, faces, ws));
+  lines.push(`${at} CORRIDOR ${sha(text(r.ok ? [r.value.value, r.warnings, r.value] : r))} ${r.ok ? 'ok' : `${r.code} ${r.detail.slice(0, 80)}`} closings ${sha(text(bandClosings(p)))} arena ${bytes(p)} bits ${sha(bits(p))}`);
+  commits += 1;
+  if (band.length === 0) return;
+  const b = tx(p, spec(3, AT_S9), (o) => bandUnion(o, band, faces, 'band', 'band:1'));
+  lines.push(`${at} BAND ${sha(text(b.ok ? [b.value.value, b.warnings, b.value] : b))} ${b.ok ? 'ok' : `${b.code} ${b.detail.slice(0, 80)}`} closings ${sha(text(bandClosings(p)))} arena ${bytes(p)} bits ${sha(bits(p))}`);
+  commits += 1;
+}
+it('no shift: the served reads and the committed arenas', { timeout: 3_600_000 }, () => {
+  const seed = 20_261_222;
+  for (const [n, build] of Object.entries(FIXTURES)) {
+    const b = build();
+    reading(`fixture ${n}`, b.p, liveL1(b.p), b.ws);
+    committing(`fixture ${n}`, b.p, liveL1(b.p), b.ws, []);
+  }
+  for (const fx of contactFixtures()) { const c = buildContact(fx); reading(`contact ${String(fx.seed)}`, c.p, [c.face], c.widths); committing(`contact ${String(fx.seed)}`, c.p, [c.face], c.widths, []); }
+  for (const fx of deadEndFixtures()) { const c = buildDeadEnd(fx); reading(`dead end ${String(fx.face)}`, c.p, [c.face], c.widths); committing(`dead end ${String(fx.face)}`, c.p, [c.face], c.widths, []); }
+  for (const [n, fx] of smokeFaces()) { const c = buildSmoke(fx); reading(`smoke ${n}`, c.p, [c.face], c.widths); committing(`smoke ${n}`, c.p, [c.face], c.widths, []); }
+  const cuts = fc.sample(fc.tuple(fc.array(chordArb, { minLength: 1, maxLength: 3 }), fc.array(cutArb, { minLength: 3, maxLength: 3 })), { seed, numRuns: 100 });
+  cuts.forEach(([ch, cu], i) => { const b = corpusNet(ch, cu); reading(`cut network ${String(i)}`, b.p, liveL1(b.p), b.ws); committing(`cut network ${String(i)}`, b.p, liveL1(b.p), b.ws, []); });
+  fc.sample(fc.array(chordArb, { minLength: 1, maxLength: 3 }), { seed: 20_261_112, numRuns: 2000 }).forEach((c, i) => { const n = network(c); const ws = widthsOf(n.table); reading(`network ${String(i)}`, n.p, n.faces, ws); committing(`network ${String(i)}`, n.p, n.faces, ws, firstBand(n.table)); });
+  fc.sample(fc.array(wayArb, { minLength: 1, maxLength: 3 }), { seed: 20_261_112, numRuns: 1000 }).forEach((c, i) => { const n = wideNetwork(c); const ws = widthsOf(n.table); reading(`wide ${String(i)}`, n.p, n.faces, ws); committing(`wide ${String(i)}`, n.p, n.faces, ws, firstBand(n.table)); });
+  writeFileSync(process.env.PLAT_NOSHIFT_OUT as string, `${lines.join('\n')}\n`);
+  console.info(`NOSHIFT ${String(lines.length)} lines, ${String(reads)} reads, ${String(commits)} commits, sha ${sha(lines.join('\n'))}`);
+});

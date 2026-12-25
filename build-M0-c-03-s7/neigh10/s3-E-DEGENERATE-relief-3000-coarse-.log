@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/s3seeds.test.ts (6 tests | 5 skipped) 77758ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (6)
+     ✓ E_DEGENERATE — relief-3000 coarse (25 seeds) (1)
+       ✓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed 77754ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 5 skipped (6)
+   Start at  16:14:03
+   Duration  82.23s (tests 95%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-03-s7/neigh10/s3-E-DEGENERATE-relief-3000-coarse-.json

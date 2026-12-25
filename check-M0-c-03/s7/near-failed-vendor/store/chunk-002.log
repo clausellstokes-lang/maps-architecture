@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m0
+
+ ❯ |layout| test/backbone/stage.test.ts (0 test)
+ ❯ |layout| test/backbone/water.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/stage.test.ts [ packages/layout/test/backbone/stage.test.ts ]
+ FAIL  |layout| test/backbone/water.test.ts [ packages/layout/test/backbone/water.test.ts ]
+Error: Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../kernel/src/adapters/simplex-noise.ts:8:1
+      6| // is made: its permutation table is drawn once, in the constructor, f…
+      7| // arithmetic is + − × and Math.floor on doubles, the same on every IE…
+      8| import { createNoise2D } from 'simplex-noise';
+       | ^
+      9| import type { Stream } from '../rng/index.js';
+     10|
+ ❯ ../kernel/src/noise/index.ts:14:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  no tests
+   Start at  18:59:38
+   Duration  3.64s (setup 53%, transform 38%, worker 9%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-03/s7/near/chunk-002.json

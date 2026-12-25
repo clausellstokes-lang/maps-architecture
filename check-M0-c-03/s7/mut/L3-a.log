@@ -1,0 +1,53 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m3
+
+ ❯ |layout| test/backbone/graph.test.ts (32 tests | 1 failed) 40ms
+   ❯ the arterial graph (§4.3; C-0236 (3)) (8)
+     × merges a fork less than 1 m from a gate into the gate, in either order of the routes: the gate keeps its place, its pin and its id (c-03 S7) 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/graph.test.ts > the arterial graph (§4.3; C-0236 (3)) > merges a fork less than 1 m from a gate into the gate, in either order of the routes: the gate keeps its place, its pin and its id (c-03 S7)
+AssertionError: expected [ { kept: { x: 19901, y: +0 }, …(2) } ] to deeply equal [ { kept: { x: 20000, y: +0 }, …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "distanceCm": 99,
+      "kept": {
+-       "x": 20000,
++       "x": 19901,
+        "y": 0,
+      },
+      "merged": {
+-       "x": 19901,
++       "x": 20000,
+        "y": 0,
+      },
+    },
+  ]
+
+ ❯ test/backbone/graph.test.ts:98:24
+     96|       const near = both(19_901);
+     97|       const g = arterialGraph(swap ? near.reverse() : near, MERGE);
+     98|       expect(g.merges).toEqual([{ kept: P(20000, 0), merged: P(19901, …
+       |                        ^
+     99|       expect(g.keptApart).toEqual([]);
+    100|       const at = g.nodes.filter((n) => n.at.x === 20000 && n.at.y === …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 3 passed (32)
+   Start at  19:11:00
+   Duration  4.42s (transform 84%, import 14%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 3.55s · 84% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+[mut] L3-a: the gate merged into the fork; rc=1; 5s; restored=True

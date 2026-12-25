@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 689085259 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=689085259 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/commit.test.ts (25 tests | 1 failed) 2962ms
+   ❯ streets that part less than 1 m from a gate part at the gate (c-03 S7; Q318) (2)
+     × the part of gate:0 first: one merge into the gate, no chain under 1 m, the batch commits 31ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/commit.test.ts > streets that part less than 1 m from a gate part at the gate (c-03 S7; Q318) > the part of gate:0 first: one merge into the gate, no chain under 1 m, the batch commits
+AssertionError: expected [ { kept: { x: 19973, y: +0 }, …(2) } ] to deeply equal [ { kept: { x: 20000, y: +0 }, …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "distanceCm": 27,
+      "kept": {
+-       "x": 20000,
++       "x": 19973,
+        "y": 0,
+      },
+      "merged": {
+-       "x": 19973,
++       "x": 20000,
+        "y": 0,
+      },
+    },
+  ]
+
+ ❯ test/backbone/commit.test.ts:490:37
+    488|       expect(r.ok, r.ok ? '' : r.detail).toBe(true);
+    489|       if (!r.ok) return;
+    490|       expect(r.value.report.merges).toEqual([{ kept: P(20_000, 0), mer…
+       |                                     ^
+    491|       for (const c of r.value.graph.chains) expect(c.lengthCm).toBeGre…
+    492|       // Every way one open path; the way to gate:1 leaves from gate:0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 23 passed (25)
+   Start at  15:54:05
+   Duration  8.76s (transform 55%, tests 35%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.70s · 55% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

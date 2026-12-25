@@ -1,0 +1,1302 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 5 failed) 77666ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     × every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 10474ms
+     ✓ the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 114ms
+     ✓ the S5b roads: ways after S4's, a T junction on a standing way, an end at the frame, rows in the arena 8804ms
+     ✓ T is one field: stage 2 reads S3's field itself, stage 3 the field S5b re-settled, never a new one 11580ms
+     × pins the junction each S5b road leaves on seed 2 3ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 5240ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 9172ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad stream 8590ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 4569ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 5659ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     × N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 4473ms
+     × a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 1) 6359ms
+     × a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (400 ha, seed 3) 2621ms
+ ❯ |layout| test/growth/s5ab/boundary.test.ts (16 tests | 1 failed) 2891ms
+   ❯ stageBoundary (7)
+     × stage 1 is S3's contour: its threshold, its selection, its contour 1321ms
+     ✓ stage k ≥ 2: {T ≤ t_k} ∪ enclosure(k − 1) holds stages 1 … k's land within one cell and the enclosure 1152ms
+     ✓ the union keeps the stages nested where T stands higher than t_k inside the previous enclosure (a moat's case) 25ms
+     ✓ the union field: T held at 0 on the enclosure, unchanged elsewhere; null is T itself 176ms
+     ✓ a stage on a frame its land cannot fill is capped (the shortfall reported); one that adds no land folds 154ms
+     ✓ refuses a stage out of range and a stage k ≥ 2 without its enclosure 1ms
+     ✓ withPins keeps the selection and puts each pin (a contour vertex) in the outline 53ms
+   ✓ boundaryCrossings (2)
+     ✓ counts each crossing once, in way order then along the way, with its side, half-edge and bearing 1ms
+     ✓ a way through an outline vertex counts once; a way that only touches it counts 1ms
+   ✓ crossingsThrough: c counts a crossing, not a graze (§4.4 S5b; N-9, C-0452 (9)) (2)
+     ✓ a way tangent to the outline at a vertex of its own, or touching a corner from outside, is no crossing 1ms
+     ✓ every crossing is kept: through a side, through an outline vertex, at a way vertex on a side, at a run's end 1ms
+   ✓ insertOnOutline (1)
+     ✓ puts each point in on its side, in order along it, without doubling a vertex 0ms
+   ✓ squareGates (4)
+     ✓ a way square to the side: the vertices within the reach replaced by the two points on its normal 1ms
+     ✓ an oblique way: the wall crosses it square, the points along its normal in the outline's direction 0ms
+     ✓ stops at another gate and keeps the outline where squaring would make it touch itself 0ms
+     ✓ keeps the outline where a squaring would make it touch itself as the trace reads a touch, though it stays simple (C-0475 (1)) 0ms
+ ✓ |layout| test/growth/s5ab/guards.test.ts (14 tests) 15ms
+ ✓ |layout| test/growth/s5ab/held-coarse.test.ts (5 tests) 830114ms
+   ✓ the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) (5)
+     ✓ relief-60 coarse seed 88: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 203175ms
+     ✓ relief-60 coarse seed 178: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 25419ms
+     ✓ relief-60 coarse seed 188: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 21628ms
+     ✓ relief-60 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 425459ms
+     ✓ relief-60 coarse seed 197: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 154428ms
+stdout | test/growth/s5ab/bar-5.test.ts > the S5a / S5b bar on CITY seeds 81 – 100 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+81: 3.847 km/km², gates on primaries 1 of 15
+82: 3.933 km/km², gates on primaries 1 of 15
+83: 3.980 km/km², gates on primaries 1 of 15
+84: 3.941 km/km², gates on primaries 1 of 15
+85: 3.896 km/km², gates on primaries 1 of 15
+86: 3.814 km/km², gates on primaries 1 of 15
+87: 3.924 km/km², gates on primaries 1 of 15
+88: 3.945 km/km², gates on primaries 1 of 15
+89: 3.874 km/km², gates on primaries 1 of 15
+90: 3.836 km/km², gates on primaries 1 of 15
+91: 3.892 km/km², gates on primaries 1 of 15
+92: 3.764 km/km², gates on primaries 1 of 15
+93: 3.975 km/km², gates on primaries 1 of 15
+94: 3.854 km/km², gates on primaries 1 of 15
+95: 3.935 km/km², gates on primaries 1 of 15
+96: 3.928 km/km², gates on primaries 1 of 15
+97: 3.876 km/km², gates on primaries 1 of 15
+98: 4.154 km/km², gates on primaries 1 of 15
+99: 4.023 km/km², gates on primaries 1 of 15
+100: 3.994 km/km², gates on primaries 1 of 15
+
+ ❯ |layout| test/growth/s5ab/bar-5.test.ts (1 test | 1 failed) 222704ms
+   ❯ the S5a / S5b bar on CITY seeds 81 – 100 (1)
+     × nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 222703ms
+stdout | test/growth/s5ab/bar-4.test.ts > the S5a / S5b bar on CITY seeds 61 – 80 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+61: 3.976 km/km², gates on primaries 1 of 15
+62: 3.545 km/km², gates on primaries 1 of 15
+63: 3.774 km/km², gates on primaries 1 of 15
+64: 3.965 km/km², gates on primaries 1 of 15
+65: 3.482 km/km², gates on primaries 1 of 15
+66: 3.932 km/km², gates on primaries 1 of 15
+67: 3.830 km/km², gates on primaries 1 of 15
+68: 4.101 km/km², gates on primaries 1 of 15
+69: 3.686 km/km², gates on primaries 1 of 15
+70: 3.793 km/km², gates on primaries 1 of 15
+71: 3.828 km/km², gates on primaries 1 of 15
+72: 4.010 km/km², gates on primaries 1 of 15
+73: 3.622 km/km², gates on primaries 1 of 15
+74: 3.777 km/km², gates on primaries 1 of 15
+75: 3.817 km/km², gates on primaries 1 of 15
+76: 3.607 km/km², gates on primaries 1 of 15
+77: 3.818 km/km², gates on primaries 1 of 15
+78: 3.648 km/km², gates on primaries 1 of 15
+79: 3.904 km/km², gates on primaries 1 of 15
+80: 3.831 km/km², gates on primaries 1 of 15
+
+ ❯ |layout| test/growth/s5ab/bar-4.test.ts (1 test | 1 failed) 221317ms
+   ❯ the S5a / S5b bar on CITY seeds 61 – 80 (1)
+     × nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 221315ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/bar-4.test.ts > the S5a / S5b bar on CITY seeds 61 – 80 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+AssertionError: §13.2 S5b statistics (descriptive):
+61: 3.976 km/km², gates on primaries 1 of 15
+62: 3.545 km/km², gates on primaries 1 of 15
+63: 3.774 km/km², gates on primaries 1 of 15
+64: 3.965 km/km², gates on primaries 1 of 15
+65: 3.482 km/km², gates on primaries 1 of 15
+66: 3.932 km/km², gates on primaries 1 of 15
+67: 3.830 km/km², gates on primaries 1 of 15
+68: 4.101 km/km², gates on primaries 1 of 15
+69: 3.686 km/km², gates on primaries 1 of 15
+70: 3.793 km/km², gates on primaries 1 of 15
+71: 3.828 km/km², gates on primaries 1 of 15
+72: 4.010 km/km², gates on primaries 1 of 15
+73: 3.622 km/km², gates on primaries 1 of 15
+74: 3.777 km/km², gates on primaries 1 of 15
+75: 3.817 km/km², gates on primaries 1 of 15
+76: 3.607 km/km², gates on primaries 1 of 15
+77: 3.818 km/km², gates on primaries 1 of 15
+78: 3.648 km/km², gates on primaries 1 of 15
+79: 3.904 km/km², gates on primaries 1 of 15
+80: 3.831 km/km², gates on primaries 1 of 15: expected [ …(62) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 61: stage 2: T as it stood differs from a full recompute at 25900 nodes",
++   "seed 61: stage 3: T as it stood differs from a full recompute at 24840 nodes",
++   "seed 61: the final T differs from a full recompute at 20823 nodes",
++   "seed 62: stage 2: T as it stood differs from a full recompute at 22731 nodes",
++   "seed 62: stage 3: T as it stood differs from a full recompute at 22731 nodes",
++   "seed 62: the final T differs from a full recompute at 22782 nodes",
++   "seed 63: stage 2: T as it stood differs from a full recompute at 27765 nodes",
++   "seed 63: stage 3: T as it stood differs from a full recompute at 25488 nodes",
++   "seed 63: the final T differs from a full recompute at 23930 nodes",
++   "seed 64: stage 2: T as it stood differs from a full recompute at 15618 nodes",
++   "seed 64: stage 3: T as it stood differs from a full recompute at 15243 nodes",
++   "seed 64: the final T differs from a full recompute at 14406 nodes",
++   "seed 65: stage 2: T as it stood differs from a full recompute at 36930 nodes",
++   "seed 65: stage 3: T as it stood differs from a full recompute at 33909 nodes",
++   "seed 65: stage 3: 6 primaries added for N_k 15 − c 8 (unserved [{\"stage\":3,\"pick\":0,\"why\":\"invalid\",\"faults\":[\"way\",\"way\",\"way\",\"way\"]}])",
++   "seed 65: the final T differs from a full recompute at 29299 nodes",
++   "seed 66: stage 2: T as it stood differs from a full recompute at 18299 nodes",
++   "seed 66: stage 3: T as it stood differs from a full recompute at 17809 nodes",
++   "seed 66: the final T differs from a full recompute at 17520 nodes",
++   "seed 67: stage 2: T as it stood differs from a full recompute at 16504 nodes",
++   "seed 67: stage 3: T as it stood differs from a full recompute at 16421 nodes",
++   "seed 67: the final T differs from a full recompute at 14075 nodes",
++   "seed 68: stage 2: T as it stood differs from a full recompute at 17457 nodes",
++   "seed 68: stage 3: T as it stood differs from a full recompute at 16958 nodes",
++   "seed 68: the final T differs from a full recompute at 17877 nodes",
++   "seed 69: stage 2: T as it stood differs from a full recompute at 33318 nodes",
++   "seed 69: stage 3: T as it stood differs from a full recompute at 33096 nodes",
++   "seed 69: the final T differs from a full recompute at 33342 nodes",
++   "seed 70: stage 2: T as it stood differs from a full recompute at 29010 nodes",
++   "seed 70: stage 3: T as it stood differs from a full recompute at 28924 nodes",
++   "seed 70: the final T differs from a full recompute at 25775 nodes",
++   "seed 71: stage 2: T as it stood differs from a full recompute at 16006 nodes",
++   "seed 71: stage 3: T as it stood differs from a full recompute at 16006 nodes",
++   "seed 71: the final T differs from a full recompute at 14002 nodes",
++   "seed 72: stage 2: T as it stood differs from a full recompute at 36477 nodes",
++   "seed 72: stage 3: T as it stood differs from a full recompute at 35403 nodes",
++   "seed 72: the final T differs from a full recompute at 34097 nodes",
++   "seed 73: stage 2: T as it stood differs from a full recompute at 17232 nodes",
++   "seed 73: stage 3: T as it stood differs from a full recompute at 15727 nodes",
++   "seed 73: the final T differs from a full recompute at 15139 nodes",
++   "seed 74: stage 2: T as it stood differs from a full recompute at 30245 nodes",
++   "seed 74: stage 3: T as it stood differs from a full recompute at 30151 nodes",
++   "seed 74: the final T differs from a full recompute at 25400 nodes",
++   "seed 75: stage 2: T as it stood differs from a full recompute at 26680 nodes",
++   "seed 75: stage 3: T as it stood differs from a full recompute at 26354 nodes",
++   "seed 75: the final T differs from a full recompute at 25937 nodes",
++   "seed 76: stage 2: T as it stood differs from a full recompute at 22919 nodes",
++   "seed 76: stage 3: T as it stood differs from a full recompute at 22908 nodes",
++   "seed 76: stage 3: 6 primaries added for N_k 15 − c 8 (unserved [{\"stage\":3,\"pick\":4,\"why\":\"invalid\",\"faults\":[\"way\",\"way\",\"way\",\"way\"]}])",
++   "seed 76: the final T differs from a full recompute at 23050 nodes",
++   "seed 77: stage 2: T as it stood differs from a full recompute at 16282 nodes",
++   "seed 77: stage 3: T as it stood differs from a full recompute at 16171 nodes",
++   "seed 77: the final T differs from a full recompute at 15376 nodes",
++   "seed 78: stage 2: T as it stood differs from a full recompute at 20970 nodes",
++   "seed 78: stage 3: T as it stood differs from a full recompute at 20970 nodes",
++   "seed 78: the final T differs from a full recompute at 17963 nodes",
++   "seed 79: stage 2: T as it stood differs from a full recompute at 15486 nodes",
++   "seed 79: stage 3: T as it stood differs from a full recompute at 15516 nodes",
++   "seed 79: the final T differs from a full recompute at 15596 nodes",
++   "seed 80: stage 2: T as it stood differs from a full recompute at 24862 nodes",
++   "seed 80: stage 3: T as it stood differs from a full recompute at 24745 nodes",
++   "seed 80: the final T differs from a full recompute at 21949 nodes",
++ ]
+
+ ❯ test/growth/s5ab/bar.ts:55:25
+     53|       console.log(text);
+     54|       writeBarRows(process.env.PLAT_S5B_ROWS, rows);
+     55|       expect(bad, text).toEqual([]);
+       |                         ^
+     56|     });
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/bar-5.test.ts > the S5a / S5b bar on CITY seeds 81 – 100 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+AssertionError: §13.2 S5b statistics (descriptive):
+81: 3.847 km/km², gates on primaries 1 of 15
+82: 3.933 km/km², gates on primaries 1 of 15
+83: 3.980 km/km², gates on primaries 1 of 15
+84: 3.941 km/km², gates on primaries 1 of 15
+85: 3.896 km/km², gates on primaries 1 of 15
+86: 3.814 km/km², gates on primaries 1 of 15
+87: 3.924 km/km², gates on primaries 1 of 15
+88: 3.945 km/km², gates on primaries 1 of 15
+89: 3.874 km/km², gates on primaries 1 of 15
+90: 3.836 km/km², gates on primaries 1 of 15
+91: 3.892 km/km², gates on primaries 1 of 15
+92: 3.764 km/km², gates on primaries 1 of 15
+93: 3.975 km/km², gates on primaries 1 of 15
+94: 3.854 km/km², gates on primaries 1 of 15
+95: 3.935 km/km², gates on primaries 1 of 15
+96: 3.928 km/km², gates on primaries 1 of 15
+97: 3.876 km/km², gates on primaries 1 of 15
+98: 4.154 km/km², gates on primaries 1 of 15
+99: 4.023 km/km², gates on primaries 1 of 15
+100: 3.994 km/km², gates on primaries 1 of 15: expected [ …(64) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 81: stage 2: T as it stood differs from a full recompute at 21108 nodes",
++   "seed 81: stage 3: T as it stood differs from a full recompute at 21125 nodes",
++   "seed 81: stage 3: 6 primaries added for N_k 15 − c 8 (unserved [{\"stage\":3,\"pick\":6,\"why\":\"outer\"}])",
++   "seed 81: the final T differs from a full recompute at 20146 nodes",
++   "seed 82: stage 2: T as it stood differs from a full recompute at 26390 nodes",
++   "seed 82: stage 3: T as it stood differs from a full recompute at 25300 nodes",
++   "seed 82: the final T differs from a full recompute at 21370 nodes",
++   "seed 83: stage 2: T as it stood differs from a full recompute at 21931 nodes",
++   "seed 83: stage 3: T as it stood differs from a full recompute at 20538 nodes",
++   "seed 83: the final T differs from a full recompute at 16087 nodes",
++   "seed 84: stage 2: T as it stood differs from a full recompute at 14691 nodes",
++   "seed 84: stage 3: T as it stood differs from a full recompute at 14691 nodes",
++   "seed 84: the final T differs from a full recompute at 14725 nodes",
++   "seed 85: stage 2: T as it stood differs from a full recompute at 9008 nodes",
++   "seed 85: stage 3: T as it stood differs from a full recompute at 9008 nodes",
++   "seed 85: the final T differs from a full recompute at 7158 nodes",
++   "seed 86: stage 2: T as it stood differs from a full recompute at 23232 nodes",
++   "seed 86: stage 3: T as it stood differs from a full recompute at 23148 nodes",
++   "seed 86: the final T differs from a full recompute at 22541 nodes",
++   "seed 87: stage 2: T as it stood differs from a full recompute at 29685 nodes",
++   "seed 87: stage 3: T as it stood differs from a full recompute at 29620 nodes",
++   "seed 87: the final T differs from a full recompute at 29472 nodes",
++   "seed 88: stage 2: T as it stood differs from a full recompute at 20667 nodes",
++   "seed 88: stage 3: T as it stood differs from a full recompute at 20752 nodes",
++   "seed 88: the final T differs from a full recompute at 19340 nodes",
++   "seed 89: stage 2: T as it stood differs from a full recompute at 9029 nodes",
++   "seed 89: stage 3: T as it stood differs from a full recompute at 9029 nodes",
++   "seed 89: the final T differs from a full recompute at 8773 nodes",
++   "seed 90: stage 2: T as it stood differs from a full recompute at 17890 nodes",
++   "seed 90: stage 3: T as it stood differs from a full recompute at 17563 nodes",
++   "seed 90: the final T differs from a full recompute at 17593 nodes",
++   "seed 91: stage 2: T as it stood differs from a full recompute at 9132 nodes",
++   "seed 91: stage 3: T as it stood differs from a full recompute at 9132 nodes",
++   "seed 91: the final T differs from a full recompute at 6909 nodes",
++   "seed 92: stage 2: T as it stood differs from a full recompute at 19156 nodes",
++   "seed 92: stage 3: T as it stood differs from a full recompute at 18929 nodes",
++   "seed 92: stage 3: the length N_k read, 692369.5818595284 cm, is not the boundary's 652918.3732793977 cm",
++   "seed 92: stage 3: 6 primaries added for N_k 15 − c 8 (unserved [{\"stage\":3,\"pick\":5,\"why\":\"invalid\",\"faults\":[\"way\",\"way\",\"way\",\"way\"]}])",
++   "seed 92: the final T differs from a full recompute at 15136 nodes",
++   "seed 93: stage 2: T as it stood differs from a full recompute at 25604 nodes",
++   "seed 93: stage 3: T as it stood differs from a full recompute at 25697 nodes",
++   "seed 93: the final T differs from a full recompute at 23762 nodes",
++   "seed 94: stage 2: T as it stood differs from a full recompute at 14078 nodes",
++   "seed 94: stage 3: T as it stood differs from a full recompute at 14078 nodes",
++   "seed 94: the final T differs from a full recompute at 11938 nodes",
++   "seed 95: stage 2: T as it stood differs from a full recompute at 16949 nodes",
++   "seed 95: stage 3: T as it stood differs from a full recompute at 16949 nodes",
++   "seed 95: the final T differs from a full recompute at 16211 nodes",
++   "seed 96: stage 2: T as it stood differs from a full recompute at 17215 nodes",
++   "seed 96: stage 3: T as it stood differs from a full recompute at 16086 nodes",
++   "seed 96: the final T differs from a full recompute at 15693 nodes",
++   "seed 97: stage 2: T as it stood differs from a full recompute at 12817 nodes",
++   "seed 97: stage 3: T as it stood differs from a full recompute at 12779 nodes",
++   "seed 97: the final T differs from a full recompute at 14184 nodes",
++   "seed 98: stage 2: T as it stood differs from a full recompute at 17541 nodes",
++   "seed 98: stage 3: T as it stood differs from a full recompute at 17424 nodes",
++   "seed 98: the final T differs from a full recompute at 16420 nodes",
++   "seed 99: stage 2: T as it stood differs from a full recompute at 19346 nodes",
++   "seed 99: stage 3: T as it stood differs from a full recompute at 18067 nodes",
++   "seed 99: the final T differs from a full recompute at 16926 nodes",
++   "seed 100: stage 2: T as it stood differs from a full recompute at 15993 nodes",
++   "seed 100: stage 3: T as it stood differs from a full recompute at 15934 nodes",
++   "seed 100: stage 3: 6 primaries added for N_k 15 − c 8 (unserved [{\"stage\":3,\"pick\":6,\"why\":\"invalid\",\"faults\":[\"way\",\"way\",\"way\",\"way\"]}])",
++   "seed 100: the final T differs from a full recompute at 10448 nodes",
++ ]
+
+ ❯ test/growth/s5ab/bar.ts:55:25
+     53|       console.log(text);
+     54|       writeBarRows(process.env.PLAT_S5B_ROWS, rows);
+     55|       expect(bad, text).toEqual([]);
+       |                         ^
+     56|     });
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/boundary.test.ts > stageBoundary > stage 1 is S3's contour: its threshold, its selection, its contour
+AssertionError: expected [ Array(46201) ] to deeply equal [ Array(46201) ]
+
+- Expected
++ Received
+
+@@ -17300,10 +17300,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17488,26 +17489,24 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    0,
+    0,
+    0,
+-   1,
+-   1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+-   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17679,20 +17678,20 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    1,
+    1,
+    1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -17704,10 +17703,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -17878,12 +17878,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+-   0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -18108,10 +18107,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -18479,10 +18479,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -18511,11 +18512,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -19917,11 +19917,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -20119,10 +20118,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -20478,11 +20478,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -20521,10 +20520,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -20879,12 +20879,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -20923,10 +20922,12 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -21080,10 +21081,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -21122,12 +21124,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -21279,12 +21279,12 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   1,
++   0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -21324,11 +21324,12 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
++   0,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -21478,11 +21479,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -21524,12 +21525,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+-   1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -21877,12 +21877,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -22077,10 +22076,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -22732,11 +22732,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -22873,11 +22872,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -22933,11 +22931,12 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -23074,11 +23073,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -23133,13 +23131,13 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+-   0,
+-   0,
++   1,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -23275,10 +23273,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -23333,13 +23332,13 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+-   0,
+-   0,
++   1,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -23474,10 +23473,12 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -23673,12 +23674,12 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+-   0,
++   1,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -23874,11 +23875,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -24277,10 +24277,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -24329,11 +24330,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -24529,10 +24529,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -24727,12 +24728,12 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+-   1,
++   0,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -24926,12 +24927,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+-   1,
++   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -25081,12 +25081,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -25281,12 +25280,12 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+-   1,
++   0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -25483,11 +25482,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -25683,10 +25682,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -25728,11 +25728,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -25884,10 +25883,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -26329,11 +26329,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -26884,11 +26884,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -26929,10 +26928,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -27086,11 +27086,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -27287,11 +27286,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -27488,10 +27487,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -27530,11 +27530,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -27731,10 +27730,11 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -27892,10 +27892,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -28129,11 +28130,10 @@
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -28297,10 +28297,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -28497,11 +28498,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
++   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -28898,11 +28899,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -28922,15 +28922,16 @@
+    1,
+    1,
+    1,
+    1,
+    1,
++   0,
+    1,
+    1,
+    1,
+-   0,
+    0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -29100,12 +29101,10 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+-   1,
+    1,
+    1,
+    1,
+    1,
+    1,
+@@ -29120,10 +29119,11 @@
+    1,
+    1,
+    1,
+    0,
+    0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -29503,20 +29503,16 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+-   1,
+-   0,
+-   0,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -29705,14 +29701,17 @@
+    0,
+    0,
+    0,
+    0,
+    0,
+-   1,
+    0,
+    0,
+    0,
++   1,
++   1,
++   1,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+@@ -29906,10 +29905,11 @@
+    0,
+    0,
+    0,
+    0,
+    0,
++   1,
+    0,
+    0,
+    0,
+    0,
+    0,
+
+ ❯ test/growth/s5ab/boundary.test.ts:39:33
+     37|     expect(b.threshold.t).toBe(s.threshold.t);
+     38|     expect(b.landCm2).toBe(s.threshold.landCm2);
+     39|     expect([...b.set.selected]).toEqual([...s.levelSet.selected]);
+       |                                 ^
+     40|     expect(b.set.contour).toEqual(s.levelSet.contour);
+     41|     expect(b.enclosureCm2).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T)
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1: stage 2: T as it stood differs from a full recompute at 17388 nodes",
++   "seed 1: stage 3: T as it stood differs from a full recompute at 17209 nodes",
++   "seed 1: the final T differs from a full recompute at 16136 nodes",
++ ]
+
+ ❯ test/growth/s5ab/growth.test.ts:26:71
+     24| describe('S5a / S5b on the CITY fixture', () => {
+     25|   it('every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on t…
+     26|     for (const seed of [1, 2, 3]) expect(violations(cityGrown(seed))).…
+       |                                                                       ^
+     27|   });
+     28|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > pins the junction each S5b road leaves on seed 2
+AssertionError: expected [ 'way:14 way:7 -53423,-50782', …(7) ] to deeply equal [ 'way:14 way:13 -7422,77862', …(6) ]
+
+- Expected
++ Received
+
+  [
+-   "way:14 way:13 -7422,77862",
+-   "way:15 way:11 12015,-94144",
+-   "way:16 way:7 77028,49706",
+-   "way:17 way:13 -10717,95941",
+-   "way:18 way:1 84997,-41209",
+-   "way:19 way:15 -33425,-79288",
+-   "way:20 way:15 -10662,-85885",
++   "way:14 way:7 -53423,-50782",
++   "way:15 way:14 -12581,-91031",
++   "way:16 way:15 -44426,-77146",
++   "way:17 way:14 -11571,-93099",
++   "way:18 way:7 -81639,-52317",
++   "way:19 way:7 -80369,-52246",
++   "way:20 way:13 80099,-16048",
++   "way:21 way:17 8834,-95327",
+  ]
+
+ ❯ test/growth/s5ab/growth.test.ts:132:17
+    130|     const g = cityGrown(2);
+    131|     const got = g.growth.stages.flatMap((s) => s.roads.map((r) => `${r…
+    132|     expect(got).toEqual(FROM_SEED_2);
+       |                 ^
+    133|   });
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1)
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1: stage 2: T as it stood differs from a full recompute at 9051 nodes",
++   "seed 1: stage 3: T as it stood differs from a full recompute at 9051 nodes",
++   "seed 1: the final T differs from a full recompute at 8256 nodes",
++ ]
+
+ ❯ test/growth/s5ab/growth.test.ts:285:27
+    283|   it('N_k ≤ c: a walled stage whose arterials already cross it as ofte…
+    284|     const g = grow(flatFixture(1, { frameAreaHa: 900, walledHa: 90 }));
+    285|     expect(violations(g)).toEqual([]);
+       |                           ^
+    286|     const s2 = g.growth.stages[1];
+    287|     expect(s2.walled).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 1)
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1: stage 2: T as it stood differs from a full recompute at 251 nodes",
++   "seed 1: stage 3: T as it stood differs from a full recompute at 251 nodes",
++   "seed 1: the final T differs from a full recompute at 251 nodes",
++ ]
+
+ ❯ test/growth/s5ab/growth.test.ts:295:27
+    293|   it('a capped stage that still adds land runs S5b and reports the des…
+    294|     const g = grow(flatFixture(1, { frameAreaHa: 240 }));
+    295|     expect(violations(g)).toEqual([]);
+       |                           ^
+    296|     const s3 = g.growth.stages[2];
+    297|     expect(s3.boundary?.capped).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (400 ha, seed 3)
+AssertionError: expected [ …(3) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "seed 3: stage 3: 0 primaries added for N_k 5 − c 4 (unserved [])",
++   "seed 3: stage 2: T as it stood differs from a full recompute at 600 nodes",
++   "seed 3: stage 3: T as it stood differs from a full recompute at 600 nodes",
++   "seed 3: the final T differs from a full recompute at 600 nodes",
+  ]
+
+ ❯ test/growth/s5ab/growth.test.ts:308:27
+    306|     const g = grow(flatFixture(3, { frameAreaHa: 400, walledHa: 30 }));
+    307|     // Every promise but the one this destination breaks by design: ea…
+    308|     expect(violations(g)).toEqual([`seed 3: stage 3: 0 primaries added…
+       |                           ^
+    309|     const s3 = g.growth.stages[2];
+    310|     expect(s3.unserved).toEqual([{ stage: 3, pick: 0, why: 'invalid', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  4 failed | 2 passed (6)
+      Tests  8 failed | 42 passed (50)
+   Start at  16:16:33
+   Duration  1362.53s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-03-s7/neigh10/chunk-003.json

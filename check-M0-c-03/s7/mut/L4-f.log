@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m2
+
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 36641ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (8)
+     × toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins
+AssertionError: expected 1 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 1
+
+ ❯ test/backbone/outward.test.ts:401:67
+    399|     expect(cutOf([P(97_500, 20_000), P(100_000, 22_500), P(92_500, 25_…
+    400|     // The gate beside the frame: its corridor of four nodes stays.
+    401|     expect(cutOf(turning(97_500, 30).slice(20), (i) => i === 30)).toBe…
+       |                                                                   ^
+    402|     expect(cutOf(turning(100_000, 30).slice(20), () => true)).toBe(WAY…
+    403|     // Never at the rim, two nodes beside the frame: as it is. The oth…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (23)
+   Start at  19:05:37
+   Duration  41.18s (tests 89%, transform 9%, import 2%)
+
+
+[mut] L4-f: toEdge without keep; rc=1; 42s; restored=True

@@ -1,0 +1,26 @@
+D1 the ray point however far RED 1 Ends: straight on where that is at most two lattice steps away, then the foot on the nearest side; an edge nearly along the frame gives the foot alone
+D2 the foot first RED 1 ess than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > straight on across water, dry to the nearest side: it ends at that side (LINE 4)
+D3 the dry question asked of the first place alone RED 1 ess than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > straight on across water, dry to the nearest side: it ends at that side (LINE 4)
+D4 toEdge without the run beside RED 1 e leaves the map there (c-03 S7, LINE 4) > toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins
+D5 toEdge without the first rim node RED 1 e leaves the map there (c-03 S7, LINE 4) > toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins
+D6 toEdge without keep RED 1 e leaves the map there (c-03 S7, LINE 4) > toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins
+D7 the record outward uncut RED 1 a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > a cut that would fall in the middle of a bridge moves on to its far bank
+D8 dry ignored in rimByGround RED 1 (c-03 S7, LINE 4) > rimByGround: a node with dry ground before the frame goes before a nearer one without; of equals the nearest, then the lower index
+D9 the bank node by distance alone when both kinds are there (not asked at the call) SURVIVED 0 
+D10 a dry one never displaced by a nearer dry one RED 1 rame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+D11 a wet nearer one displaces a dry one RED 1 t the frame (c-03 S7, LINE 2) > water before the frame at that rim node: the nearest one with dry ground there, and the road ends on the edge (LINE 4)
+D12 the bound at eight nodes inclusive RED 1 e leaves the map there (c-03 S7, LINE 4) > toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins
+D13 the run beside the frame though the rim comes earlier RED 1 e leaves the map there (c-03 S7, LINE 4) > toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins
+D14 beside within one step RED 1 e leaves the map there (c-03 S7, LINE 4) > toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins
+D15 the course not cut at all (LINES 1 to 3 as landed) RED 1 a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > a cut that would fall in the middle of a bridge moves on to its far bank
+D16 a cut on a bridge stays there RED 1 a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > a cut that would fall in the middle of a bridge moves on to its far bank
+D17 a node on the frame gets its own place again RED 1 rameEnds: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays
+D18 no foot at all RED 1 ess than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > straight on across water, dry to the nearest side: it ends at that side (LINE 4)
+A2b the frame point pushed as a second point RED 1  > a made route: 63 cm inside and 9 cm beyond it ends on the line, with no point more; 2 m inside it gets the extra point; on the line it is unchanged
+A3b the water rule dropped RED 1 han 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > across water it ends at its node, 63 cm short of the line as 2 m short of it (C-0250)
+A4b the bound at 1 m inclusive RED 1 rameEnds: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays
+A5b no foot for a node beyond the line RED 1 rameEnds: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays
+B1b all rim nodes first RED 1 d.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > own end on this bank, round the river: the new course ends there
+B12b the higher index of a tie RED 1 nd at the frame (c-03 S7, LINE 2) > rimByGround: the lower index on a tie, the start itself where it is the only one, -1 where the ground reaches none
+B13b nearest to the start, not to the own end RED 1 rame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+sweep done

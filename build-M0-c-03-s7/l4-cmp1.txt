@@ -1,0 +1,116 @@
+old 1493 before 101 tree 1493
+before differs from the earlier leg: 0 []
+OLD
+refused [('smallriver', 242)]
+  ALL {'towns': 1493, 'unserved': 39, 'unsmoothed': 228, 'offGate': 263, 'merges': 69, 'keptCrossing': 0, 'ends': 4078, 'notOnBorder': 136, 'short': 82, 'refused': 1}
+  flat {'towns': 70, 'unserved': 0, 'unsmoothed': 5, 'offGate': 3, 'merges': 27, 'keptCrossing': 0, 'ends': 490}
+  flat240 {'towns': 30, 'unserved': 0, 'unsmoothed': 0, 'offGate': 3, 'merges': 16, 'keptCrossing': 0, 'ends': 210}
+  relief3000 {'towns': 15, 'unserved': 0, 'unsmoothed': 83, 'offGate': 82, 'merges': 0, 'keptCrossing': 0, 'ends': 102, 'notOnBorder': 7, 'short': 7}
+  relief60 {'towns': 15, 'unserved': 4, 'unsmoothed': 8, 'offGate': 12, 'merges': 2, 'keptCrossing': 0, 'ends': 104, 'notOnBorder': 4, 'short': 4}
+  relief60t {'towns': 40, 'unserved': 3, 'unsmoothed': 1, 'offGate': 2, 'merges': 3, 'keptCrossing': 0, 'ends': 119, 'notOnBorder': 8, 'short': 7}
+  river {'towns': 23, 'unserved': 5, 'unsmoothed': 5, 'offGate': 8, 'merges': 3, 'keptCrossing': 0, 'ends': 160, 'notOnBorder': 10, 'short': 7}
+  rivert {'towns': 300, 'unserved': 11, 'unsmoothed': 31, 'offGate': 37, 'merges': 18, 'keptCrossing': 0, 'ends': 898, 'notOnBorder': 37, 'short': 21}
+  smallriver {'towns': 1000, 'unserved': 16, 'unsmoothed': 95, 'offGate': 116, 'merges': 0, 'keptCrossing': 0, 'ends': 1995, 'notOnBorder': 70, 'short': 36, 'refused': 1}
+BEFORE
+refused []
+  ALL {'towns': 101, 'unserved': 2, 'unsmoothed': 5, 'offGate': 9, 'merges': 0, 'keptCrossing': 0, 'ends': 202, 'longest': 10761, 'lastMax': 5919, 'notOnBorder': 7, 'short': 5}
+  smallriver {'towns': 101, 'unserved': 2, 'unsmoothed': 5, 'offGate': 9, 'merges': 0, 'keptCrossing': 0, 'ends': 202, 'longest': 10761, 'lastMax': 5919, 'notOnBorder': 7, 'short': 5}
+TREE
+refused [('smallriver', 242)]
+  ALL {'towns': 1493, 'unserved': 39, 'unsmoothed': 226, 'offGate': 263, 'merges': 69, 'keptCrossing': 0, 'ends': 4078, 'longest': 34212, 'lastMax': 4988, 'along150m': 36, 'notOnBorder': 85, 'short': 25, 'refused': 1}
+  flat {'towns': 70, 'unserved': 0, 'unsmoothed': 3, 'offGate': 3, 'merges': 27, 'keptCrossing': 0, 'ends': 490, 'longest': 26834, 'lastMax': 4988, 'along150m': 7}
+  flat240 {'towns': 30, 'unserved': 0, 'unsmoothed': 0, 'offGate': 3, 'merges': 16, 'keptCrossing': 0, 'ends': 210, 'longest': 9159, 'lastMax': 4890}
+  relief3000 {'towns': 15, 'unserved': 0, 'unsmoothed': 83, 'offGate': 82, 'merges': 0, 'keptCrossing': 0, 'ends': 102, 'along150m': 14, 'longest': 20031, 'lastMax': 4945}
+  relief60 {'towns': 15, 'unserved': 4, 'unsmoothed': 8, 'offGate': 12, 'merges': 2, 'keptCrossing': 0, 'ends': 104, 'longest': 30677, 'lastMax': 4891, 'notOnBorder': 3, 'along150m': 3}
+  relief60t {'towns': 40, 'unserved': 3, 'unsmoothed': 1, 'offGate': 2, 'merges': 3, 'keptCrossing': 0, 'ends': 119, 'longest': 16548, 'lastMax': 4978, 'along150m': 1, 'notOnBorder': 2}
+  river {'towns': 23, 'unserved': 5, 'unsmoothed': 5, 'offGate': 8, 'merges': 3, 'keptCrossing': 0, 'ends': 160, 'longest': 31769, 'lastMax': 4978, 'along150m': 2, 'notOnBorder': 3}
+  rivert {'towns': 300, 'unserved': 11, 'unsmoothed': 31, 'offGate': 37, 'merges': 18, 'keptCrossing': 0, 'ends': 898, 'longest': 34212, 'lastMax': 4988, 'notOnBorder': 20, 'short': 3, 'along150m': 9}
+  smallriver {'towns': 1000, 'unserved': 16, 'unsmoothed': 95, 'offGate': 116, 'merges': 0, 'keptCrossing': 0, 'ends': 1995, 'longest': 14068, 'lastMax': 4953, 'notOnBorder': 57, 'short': 22, 'refused': 1}
+S3 differs []
+Counter({('smallriver', 'same'): 982, ('rivert', 'moved'): 212, ('rivert', 'same'): 88, ('flat', 'moved'): 66, ('relief60t', 'moved'): 31, ('flat240', 'same'): 25, ('river', 'moved'): 23, ('smallriver', 'moved'): 18, ('relief60', 'moved'): 13, ('relief3000', 'moved'): 10, ('relief60t', 'same'): 9, ('relief3000', 'same'): 5, ('flat240', 'moved'): 5, ('flat', 'same'): 4, ('relief60', 'same'): 2}) 378
+SHORT ('relief60', 1) gate:2/out inset 0 was short 1262 water 0
+SHORT ('relief60', 1) gate:4/out inset 0 was short 667 water 0
+SHORT ('relief60', 1) gate:6/out inset 0 was short 1262 water 0
+SHORT ('relief60t', 17) gate:2/out inset 0 was short 0 water 0
+SHORT ('relief60t', 32) gate:2/out inset 0 was short 1071 water 0
+SHORT ('river', 13) gate:1/out inset 0 was short 0 water 0
+SHORT ('river', 13) gate:2/out inset 0 was short 2739 water 0
+SHORT ('river', 21) gate:0/out inset 0 was short 0 water 0
+SHORT ('rivert', 30) gate:2/out inset 2934 was short 2934 water 0
+SHORT ('rivert', 44) gate:0/out inset 0 was short 0 water 0
+SHORT ('rivert', 67) gate:1/out inset 0 was short 0 water 0
+SHORT ('rivert', 69) gate:2/out inset 0 was short 0 water 0
+SHORT ('rivert', 79) gate:0/out inset 0 was short 0 water 0
+SHORT ('rivert', 116) gate:0/out inset 0 was short 0 water 0
+SHORT ('rivert', 118) gate:2/out inset 0 was short 1351 water 0
+SHORT ('rivert', 147) gate:1/out inset 0 was short 0 water 0
+SHORT ('rivert', 193) gate:1/out inset 0 was short 0 water 0
+SHORT ('rivert', 205) gate:0/out inset 0 was short 0 water 0
+SHORT ('rivert', 216) gate:1/out inset 0 was short 0 water 0
+SHORT ('rivert', 223) gate:1/out inset 0 was short 0 water 0
+SHORT ('rivert', 229) gate:1/out inset 0 was short 0 water 0
+SHORT ('rivert', 232) gate:0/out inset 327 was short 327 water 0
+SHORT ('rivert', 239) gate:1/out inset 0 was short 0 water 0
+SHORT ('rivert', 252) gate:0/out inset 0 was short 0 water 0
+SHORT ('rivert', 262) gate:1/out inset 0 was short 0 water 0
+SHORT ('rivert', 278) gate:0/out inset 0 was short 0 water 0
+SHORT ('rivert', 294) gate:1/out inset 1501 was short 1501 water 0
+SHORT ('rivert', 297) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 22) gate:0/out inset 0 was short 1482 water 0
+SHORT ('smallriver', 40) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 68) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 73) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 87) gate:1/out inset 1099 was short 1099 water 0
+SHORT ('smallriver', 128) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 170) gate:1/out inset 2406 was short 2406 water 0
+SHORT ('smallriver', 184) gate:0/out inset 2850 was short 2850 water 0
+SHORT ('smallriver', 185) gate:0/out inset 2764 was short 2764 water 0
+SHORT ('smallriver', 189) gate:0/out inset 2218 was short 2218 water 0
+SHORT ('smallriver', 220) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 227) gate:0/out inset 2553 was short 2553 water 0
+SHORT ('smallriver', 229) gate:1/out inset 2532 was short 2532 water 0
+SHORT ('smallriver', 267) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 279) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 301) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 313) gate:1/out inset 727 was short 727 water 0
+SHORT ('smallriver', 317) gate:0/out inset 2027 was short 2027 water 0
+SHORT ('smallriver', 320) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 327) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 333) gate:1/out inset 1472 was short 1472 water 0
+SHORT ('smallriver', 377) gate:1/out inset 2382 was short 2382 water 0
+SHORT ('smallriver', 394) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 405) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 427) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 434) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 469) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 478) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 488) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 494) gate:0/out inset 2352 was short 2352 water 0
+SHORT ('smallriver', 505) gate:1/out inset 2592 was short 2592 water 0
+SHORT ('smallriver', 515) gate:0/out inset 1799 was short 1799 water 0
+SHORT ('smallriver', 528) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 597) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 646) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 649) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 698) gate:0/out inset 1243 was short 1243 water 0
+SHORT ('smallriver', 716) gate:1/out inset 1267 was short 1267 water 0
+SHORT ('smallriver', 720) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 730) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 765) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 767) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 769) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 774) gate:0/out inset 2656 was short 2656 water 0
+SHORT ('smallriver', 819) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 825) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 833) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 839) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 843) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 871) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 875) gate:0/out inset 1311 was short 1311 water 0
+SHORT ('smallriver', 905) gate:0/out inset 1090 was short 1090 water 0
+SHORT ('smallriver', 925) gate:0/out inset 0 was short 0 water 0
+SHORT ('smallriver', 928) gate:1/out inset 0 was short 0 water 0
+SHORT ('smallriver', 954) gate:1/out inset 1511 was short 1511 water 0
+SHORT ('smallriver', 959) gate:1/out inset 2612 was short 2612 water 0
+SHORT ('smallriver', 979) gate:0/out inset 2327 was short 2327 water 0
+towns with more unsmoothed 0

@@ -1,0 +1,65 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s7/plat
+
+ ❯ |layout| test/backbone/water.test.ts (7 tests | 3 failed) 6831ms
+   ❯ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     × seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 2237ms
+     × seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1615ms
+   ❯ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     × seed 1: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 1516ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ simpleCourse cuts each loop at its first repeated node, keeping both ends 1ms
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 1426ms
+   ✓ the commit never lays a course across water off a deck (C-0250; integration g12 B-2) (2)
+     ✓ a lattice course through a water face is refused (E_INVARIANT), and nothing is committed 12ms
+     ✓ a route over two decks makes one way per deck, each built bridge named by its own way (§2.4 Way.bridge) 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/water.test.ts > a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) > seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river
+AssertionError: expected -17159 to be less than -95000
+ ❯ test/backbone/water.test.ts:58:24
+     56|       expect(end.pin).toBe('frame');
+     57|       expect(end.at.x).toBeGreaterThan(-98_000);
+     58|       expect(end.at.x).toBeLessThan(-95_000);
+       |                        ^
+     59|       expect(west.to.kind).toBe('bearing');
+     60|       // Its end is a lattice node (no stub was laid past it).
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/backbone/water.test.ts > a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) > seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river
+AssertionError: expected -41777 to be less than -95000
+ ❯ test/backbone/water.test.ts:58:24
+     56|       expect(end.pin).toBe('frame');
+     57|       expect(end.at.x).toBeGreaterThan(-98_000);
+     58|       expect(end.at.x).toBeLessThan(-95_000);
+       |                        ^
+     59|       expect(west.to.kind).toBe('bearing');
+     60|       // Its end is a lattice node (no stub was laid past it).
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/backbone/water.test.ts > F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) > seed 1: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path
+AssertionError: expected 33873 to be greater than 36000
+ ❯ test/backbone/water.test.ts:104:58
+    102|     // The given route crossed the U's east arm at the site: the pocke…
+    103|     expect(insideRing(U, run.slice.lattice.points[r.nodes[outFrom]])).…
+    104|     expect(run.slice.lattice.points[r.nodes[outFrom]].x).toBeGreaterTh…
+       |                                                          ^
+    105|     const out = run.s4.routes.find((q) => q.id === id);
+    106|     expect(out).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  15:35:15
+   Duration  11.71s (tests 59%, transform 35%, import 5%)
+
+  Transform  |layout| transforming modules took 4.06s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-03-s7/near-base/chunk-002.json

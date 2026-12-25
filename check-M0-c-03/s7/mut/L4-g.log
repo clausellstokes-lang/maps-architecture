@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m2
+
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 39744ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (8)
+     × a cut that would fall in the middle of a bridge moves on to its far bank 1066ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > a cut that would fall in the middle of a bridge moves on to its far bank
+AssertionError: expected 3200 to be 3920 // Object.is equality
+
+- Expected
++ Received
+
+- 3920
++ 3200
+
+ ❯ test/backbone/outward.test.ts:463:74
+    461|     const id = `gate:${String(g.ordinal)}/out`;
+    462|     expect(r.unserved).toEqual([]);
+    463|     expect(r.outward.find((x) => x.ordinal === g.ordinal)?.nodes.at(-1…
+       |                                                                          ^
+    464|     const part = r.routes.find((q) => q.id === id);
+    465|     expect(part?.spans.map((x) => x.bridge)).toEqual([deck.id]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (23)
+   Start at  19:06:20
+   Duration  44.40s (tests 90%, transform 9%, import 1%)
+
+
+[mut] L4-g: the record outward uncut; rc=1; 46s; restored=True

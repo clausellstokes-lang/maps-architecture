@@ -1,0 +1,67 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/stage-edge.test.ts (13 tests) 57187ms
+   ✓ a walled stage 1 stands on its rounded edge (C-0602) (13)
+     ✓ flat, seed 1: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 1028ms
+     ✓ flat, seed 7: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 834ms
+     ✓ flat, seed 20251005: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 839ms
+     ✓ a river, seed 1 at CITY: the same 5354ms
+     ✓ a river, seed 9 at CITY: the same 5323ms
+     ✓ a river, seed 23 at CITY: the same 9376ms
+     ✓ rolling ground with a river, seed 1 at CITY: the same 16486ms
+     ✓ rolling ground with a river, seed 2 at CITY: the same 8510ms
+     ✓ rolling ground with a river, seed 12 at CITY: the same 8481ms
+     ✓ the reach is the table's: 150 m as shipped, and another where a view gives another 535ms
+ ✓ |layout| test/siting/rounded.test.ts (28 tests) 55501ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (5)
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 638ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1259ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 2104ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 4626ms
+   ✓ a bank the rounding takes itself: the water between two banks of the result is the town's (C-0604) (4)
+     ✓ a river 60 m wide along the edge, both banks chosen: no water between two banks of the result is left out 5001ms
+     ✓ it holds always: random land on random rivers, straight or bent, and the land stays the nearest to what is asked 13046ms
+     ✓ without water, and where the first pass leaves no such node, the values are the first pass's 332ms
+     ✓ relief-60 at CITY, seed 95: S3 commits, and no two sides of the edge fold onto one another 27922ms
+ ✓ |layout| test/siting/shore.test.ts (38 tests) 25793ms
+   ✓ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) (8)
+     ✓ gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 2289ms
+     ✓ gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1264ms
+     ✓ gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1094ms
+     ✓ gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 7863ms
+     ✓ every gate of the site beside a pond of its own: each moves, and the outline holds them all 1354ms
+   ✓ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0601) (2)
+     ✓ small site 3, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 1594ms
+   ✓ an edge that hugs the shore from end to end is shut and the route solved again (C-0601) (2)
+     ✓ small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it 796ms
+     ✓ every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved 658ms
+   ✓ every gate of a small site with a random pond beside a gate (C-0601) (1)
+     ✓ stands clear of the shore, strictly between the nodes of its own edge, at one point in every record 6312ms
+ ✓ |layout| test/siting/selection.test.ts (13 tests) 19728ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (11)
+     ✓ with another reach, other nodes held (by the array handed in) and a later stage between 577ms
+     ✓ with an unwalled stage's reach over water between, on a town with a river 512ms
+     ✓ beside the rounding the reach over water changes nothing, on a town where the two rules differ 385ms
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 5026ms
+   ✓ no source of the package writes what a kept selection stands on (2)
+     ✓ no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 7082ms
+     ✓ it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 5042ms
+ ✓ |layout| test/siting/rings.test.ts (7 tests) 5435ms
+   ✓ the walls drawn by the town's key (4)
+     ✓ is the town's own whatever its size and its frame, and the run's as the bare fixture's 5065ms
+ ✓ |layout| test/siting/span-water.test.ts (9 tests) 3101ms
+   ✓ an unwalled stage takes the water between its own banks and no other (C-0602) (9)
+     ✓ a river 60 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 502ms
+     ✓ a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 309ms
+     ✓ a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 350ms
+     ✓ a dry field is the same, byte for byte, with the reach given 939ms
+
+ Test Files  6 passed (6)
+      Tests  108 passed (108)
+   Start at  21:25:12
+   Duration  175.91s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-03-s9/neigh10/chunk-013.json

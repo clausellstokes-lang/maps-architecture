@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1321829078 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1321829078 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/outward.test.ts (22 tests | 1 failed) 13378ms
+   ❯ a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) (7)
+     × straight on across water, dry to the nearest side: it ends at that side (LINE 4) 2333ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > straight on across water, dry to the nearest side: it ends at that side (LINE 4)
+AssertionError: expected [ { at: { x: 98043, y: 1176 } }, …(1) ] to deeply equal [ { at: { x: 99800, y: 3176 } }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 99800,
+-       "y": 3176,
++       "x": 98043,
++       "y": 1176,
+      },
+    },
+    {
+      "at": {
+-       "x": 100000,
++       "x": 99800,
+        "y": 3176,
+      },
+      "pin": "frame",
+    },
+  ]
+
+ ❯ test/backbone/outward.test.ts:106:34
+    104|     const wet = eastRoad(200, [[P(x1 - 105, y - 5), P(x1 - 95, y - 5),…
+    105|     expect(wet.unserved).toEqual([]);
+    106|     expect(wet.points.slice(-2)).toEqual([{ at: dry.node }, { at: P(x1…
+       |                                  ^
+    107|   });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (22)
+   Start at  17:58:03
+   Duration  17.61s (tests 77%, transform 19%, import 4%)
+

@@ -1,0 +1,31 @@
+A1 node place kept RED 1  > a made route: 63 cm inside and 9 cm beyond it ends on the line, with no point more; 2 m inside it gets the extra point; on the line it is unchanged
+A2 the frame point pushed as a second point RED 1  > a made route: 63 cm inside and 9 cm beyond it ends on the line, with no point more; 2 m inside it gets the extra point; on the line it is unchanged
+A3 the water rule dropped RED 1 han 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > across water it ends at its node, 63 cm short of the line as 2 m short of it (C-0250)
+A4 the bound at 1 m taken as inclusive RED 1 frameEnd: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays
+A5 no foot for a node beyond the line RED 1 frameEnd: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays
+A6 one axis enough RED 1 frameEnd: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays
+B1 all rim nodes first (the base) RED 1 d.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > own end on this bank, round the river: the new course ends there
+B2 the nearest rim node, not asked whether it is reached RED 1 rame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+B3 decks open in that question RED 1 rame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+B4 the recorded nodes S3s RED 1 rame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+B5 the record without the node inside the edge RED 1 own end at the frame (c-03 S7, LINE 2) > a route kept as given is unchanged, and the record holds its own nodes for it, the last inside the edge first
+B6 decks open in the search for the bank SURVIVED 0 
+B7 the target not said RED 1 rame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+B8 no third target RED 1  > no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder
+B9 unserved left in the record of a served road RED 1 rame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+B10 a cut search goes on to the next target RED 1  > no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder
+B11 the mask not read RED 1 S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > to that rim node the course stays dry, though bridges it could use would shorten it
+B12 the higher index of a tie RED 1 S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > to that rim node the course stays dry, though bridges it could use would shorten it
+B13 nearest to the start, not to the own end RED 1 rame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+B14 closed edges open in the question RED 1 rame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+C1 the gate merged into the fork RED 1  less than 1 m from a gate part at the gate (c-03 S7; Q318) > the part of gate:0 first: one merge into the gate, no chain under 1 m, the batch commits
+C2 two pins merged RED 1  test/backbone/graph.test.ts > the arterial graph (§4.3; C-0236 (3)) > reads the pair's own distance, whatever either was merged into before (c-03 S7)
+C3 the bound at 8 m RED 1 > the arterial graph (§4.3; C-0236 (3)) > merges a junction into a pinned one, keeps two pinned ones apart, and does not merge one 6 m off into a gate
+C4 a merge not recorded RED 1 36 (3)) > merges a fork less than 1 m from a gate into the gate, in either order of the routes: the gate keeps its place, its pin and its id (c-03 S7)
+C5 alone left out (never returns) RED 124 
+C6 the bound inclusive RED 1 36 (3)) > merges a fork less than 1 m from a gate into the gate, in either order of the routes: the gate keeps its place, its pin and its id (c-03 S7)
+C7 no merge at all (the base) RED 1 36 (3)) > merges a fork less than 1 m from a gate into the gate, in either order of the routes: the gate keeps its place, its pin and its id (c-03 S7)
+C8 the merged node is the pair own, not its root SURVIVED 0 
+C9 only one of the pair asked of alone (j) RED 124 
+C10 the distance of the roots, not the pair RED 1  test/backbone/graph.test.ts > the arterial graph (§4.3; C-0236 (3)) > reads the pair's own distance, whatever either was merged into before (c-03 S7)
+sweep done

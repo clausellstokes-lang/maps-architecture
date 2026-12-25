@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m2
+
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 37876ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (8)
+     × toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins
+AssertionError: expected 19 to be 21 // Object.is equality
+
+- Expected
++ Received
+
+- 21
++ 19
+
+ ❯ test/backbone/outward.test.ts:391:56
+    389|   it('toEdge: a course ends at its first rim node, or where a run of m…
+    390|     // It touches the rim (node 20) and goes on for five nodes; then f…
+    391|     expect(cutOf(turning(100_000, 5), (i) => i >= 20)).toBe(21);
+       |                                                        ^
+    392|     expect(cutOf(turning(100_000, 30), (i) => i >= 20)).toBe(19);
+    393|     // Thirty nodes 25 m inside, the rim at the last alone.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (23)
+   Start at  19:12:48
+   Duration  42.29s (tests 90%, transform 9%, import 1%)
+
+
+[mut] L4-q: eight nodes beside the frame are cut; rc=1; 43s; restored=True

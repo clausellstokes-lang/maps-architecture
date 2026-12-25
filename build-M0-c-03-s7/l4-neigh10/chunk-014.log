@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/wide.test.ts (10 tests) 144377ms
+   ✓ the long steps of a lattice (C-0604) (3)
+     ✓ one between every two neighbouring directions whose four short edges are open and take no deck, at the cost of its own straight segment 626ms
+   ✓ a course at 30 degrees to an axis is straight (C-0604) (3)
+     ✓ the deck rule's re-solve keeps the six directions: no middle node in its course 347ms
+   ✓ the lattice the roads lie on (C-0604) (4)
+     ✓ a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small 5152ms
+     ✓ flat CITY 1 to 20: the slice's lattice sound, no two roads across one another but at a node, the axes no longer seen 21235ms
+     ✓ river CITY 1 to 20: the same lattice and no road across another 116661ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 1342ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 1083ms
+
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  18:50:20
+   Duration  150.93s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-03-s7/l4-neigh10/chunk-014.json

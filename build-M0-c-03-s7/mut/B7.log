@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 434817756 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=434817756 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/outward.test.ts (12 tests | 1 failed) 28748ms
+   ❯ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (6)
+     × own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so 1249ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+AssertionError: expected [ { route: 'gate:0/out', …(5) }, …(2) ] to deeply equal [ { route: 'gate:0/out', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -16,9 +16,8 @@
+    {
+      "from": "bridge:0",
+      "held": true,
+      "route": "gate:0/out",
+      "rung": "another_site",
+-     "target": "bank",
+      "to": null,
+    },
+  ]
+
+ ❯ test/backbone/outward.test.ts:147:63
+    145|     for (const g of given) {
+    146|       const id = `gate:${String(g.ordinal)}/out`;
+    147|       expect(r.s4.report.rungs.filter((x) => x.route === id)).toEqual([
+       |                                                               ^
+    148|         { route: id, rung: 'another_site', from: SITE.id, to: null, he…
+    149|         { route: id, rung: 'extra_bridge', held: false, why: 'notBuilt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (12)
+   Start at  15:49:19
+   Duration  35.45s (tests 82%, transform 16%, import 2%)
+

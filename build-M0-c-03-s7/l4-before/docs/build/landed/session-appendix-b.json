@@ -1,0 +1,23 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "session-appendix-b",
+  "lane": "session/a08s6-seam-1",
+  "lanes": ["session/appendix-b-1", "session/a06s10-seams-1", "session/a08s6-seam-1"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-23T07:08:51.527Z",
+  "ownsSource": "declared",
+  "owns": ["plat/packages/kernel/API.md"],
+  "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/packages/kernel/API.md", "status": "created", "sha256": "cd48e9fbe7461402b6adab205f3de4781ad085f4e6701af7c35e1f4721d2b195", "size": 89570 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0890", "L-0915", "L-0972"],
+      "lines": ["7405a25a3fc2e09d", "d3c3a20c6d2ab3ed", "2907f0318dee4549"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    }
+  ]
+}

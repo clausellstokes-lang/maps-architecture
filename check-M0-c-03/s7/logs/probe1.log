@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m3
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:10:55
+   Duration  4.55s (transform 78%, import 13%, tests 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.42s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

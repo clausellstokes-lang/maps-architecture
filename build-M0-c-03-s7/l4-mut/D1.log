@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -457704151 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-457704151 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/outward.test.ts (22 tests | 1 failed) 35428ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (8)
+     × frameEnds: straight on where that is at most two lattice steps away, then the foot on the nearest side; an edge nearly along the frame gives the foot alone 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > frameEnds: straight on where that is at most two lattice steps away, then the foot on the nearest side; an edge nearly along the frame gives the foot alone
+AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal [ { at: { x: 10000, y: 5000 }, …(1) } ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,15 @@
+  [
+    {
+      "at": {
++       "x": 9999,
++       "y": 10000,
++     },
++     "beyond": true,
++   },
++   {
++     "at": {
+        "x": 10000,
+        "y": 5000,
+      },
+      "beyond": false,
+    },
+
+ ❯ test/backbone/outward.test.ts:341:66
+    339|   it('frameEnds: straight on where that is at most two lattice steps a…
+    340|     // The ray of this last edge meets the north side 50.004 m on: ove…
+    341|     expect(frameEnds(P(9900, 2000), P(9937, 5000), FRAME, STEP)).toEqu…
+       |                                                                  ^
+    342|     expect(frameEnds(P(9900, 2000), P(9937, 5000), FRAME, 2600)).toEqu…
+    343|     // A slant edge 40 m from the frame, 44.7 m along its ray.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (22)
+   Start at  17:57:04
+   Duration  40.05s (tests 89%, transform 10%, import 2%)
+

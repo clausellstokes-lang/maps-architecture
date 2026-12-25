@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1055934202 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1055934202 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/outward.test.ts (12 tests | 1 failed) 30062ms
+   ❯ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (6)
+     × no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder 1648ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder
+AssertionError: expected [ { route: 'gate:1/out', …(5) }, …(2) ] to deeply equal [ { route: 'gate:1/out', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -12,13 +12,11 @@
+      "route": "gate:1/out",
+      "rung": "extra_bridge",
+      "why": "notBuilt(M1)",
+    },
+    {
+-     "from": "bridge:0",
+      "held": true,
+      "route": "gate:1/out",
+-     "rung": "another_site",
+-     "target": "rim",
+-     "to": "bridge:1",
++     "rung": "unserved",
++     "why": "no path",
+    },
+  ]
+
+ ❯ test/backbone/outward.test.ts:210:51
+    208|     const id = `gate:${String(g.ordinal)}/out`;
+    209|     const r = routesFromSlice(made, c.value, rg);
+    210|     expect(r.rungs.filter((x) => x.route === id)).toEqual([
+       |                                                   ^
+    211|       { route: id, rung: 'another_site', from: SLANT.id, to: null, hel…
+    212|       { route: id, rung: 'extra_bridge', held: false, why: 'notBuilt(M…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (12)
+   Start at  15:49:56
+   Duration  35.81s (tests 85%, transform 13%, import 2%)
+

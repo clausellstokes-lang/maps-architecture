@@ -1,0 +1,4 @@
+D9 the bank node by distance alone when both kinds are there (not asked at the call) RED 1 t the frame (c-03 S7, LINE 2) > water before the frame at that rim node: the nearest one with dry ground there, and the road ends on the edge (LINE 4)
+D10 a dry one never displaced by a nearer dry one RED 1 rame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+D11 a wet nearer one displaces a dry one RED 1 (c-03 S7, LINE 4) > rimByGround: a node with dry ground before the frame goes before a nearer one without; of equals the nearest, then the lower index
+sweep done

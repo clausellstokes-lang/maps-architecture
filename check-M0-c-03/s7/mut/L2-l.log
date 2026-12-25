@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m3
+
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 26353ms
+   ❯ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (8)
+     × no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder 1024ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder
+AssertionError: expected [ [ 'work_cut', undefined ], …(2) ] to deeply equal [ [ 'work_cut', undefined ], …(1) ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,13 @@
+    [
+      "work_cut",
+      undefined,
+    ],
+    [
++     "work_cut",
++     undefined,
++   ],
++   [
+      "unserved",
+      "work_cut",
+    ],
+  ]
+
+ ❯ test/backbone/outward.test.ts:300:81
+    298|     // Cut at route.nodes: one work_cut and `unserved`, no second targ…
+    299|     const cut = routesFromSlice(made, commit, rg, { routeNodesLimit: 5…
+    300|     expect(cut.rungs.filter((x) => x.route === id).map((x) => [x.rung,…
+       |                                                                                 ^
+    301|     expect(cut.unserved).toContain(id);
+    302|     expect(cut.outward.map((x) => x.ordinal)).not.toContain(ordinal);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (23)
+   Start at  19:19:16
+   Duration  30.27s (tests 87%, transform 11%, import 2%)
+
+
+[mut] L2-l: a search cut at route.nodes goes on to the next target; rc=1; 31s; restored=True

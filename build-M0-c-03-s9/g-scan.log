@@ -1,0 +1,7 @@
+
+> plat-workspace@0.0.0 scan /home/user/maps-architecture/plat
+> tsx --conditions=plat-source scripts/bench.mjs scan
+
+scan: 2881 files (whole text 25, sources 1511, JSON strings 128, bytes only 1217); normalisationVersion 1
+scan: 120 hits (token 8, 3-gram 50, colour 0, file 0, list 62); 120 allowed, 0 unreviewed
+scan: report /tmp/plat-bench/scan-report.json (19400 bytes)

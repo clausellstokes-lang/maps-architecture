@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/core/runner.test.ts (52 tests) 597ms
+ ✓ |layout| test/pipeline/core/rows.test.ts (13 tests) 196ms
+ ✓ |layout| test/pipeline/core/order.test.ts (13 tests) 87ms
+ ✓ |layout| test/pipeline/core/registry.test.ts (12 tests) 27ms
+ ✓ |layout| test/siting/apart.test.ts (5 tests) 161380ms
+   ✓ no two gates at most 100 m apart (§4.2 S3 (7); C-0603) (3)
+     ✓ a made valley that two routes leave by: two gates well apart, or one gate and a drop 1797ms
+     ✓ over random small sites, flat and tilted, no two gates of a slice stand at most 100 m apart 9013ms
+   ✓ where no two gates stand so near the rule moves nothing (C-0603) (2)
+     ✓ flat CITY 1 to 20: byte-identical with the cell at 0 and at 100 12771ms
+     ✓ river CITY 1 to 20: the same 137793ms
+ ✓ |layout| test/pipeline/core/rows-base.test.ts (2 tests) 13927ms
+   ✓ the base table declares no row without an evaluator (Q32 walker) (2)
+     ✓ on the flat fixture every declared stage-end row of every base stage is reported at its end, and the guard refuses nothing 13917ms
+
+ Test Files  6 passed (6)
+      Tests  97 passed (97)
+   Start at  21:21:32
+   Duration  184.68s (tests 96%, transform 2%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-03-s9/neigh10/chunk-009.json

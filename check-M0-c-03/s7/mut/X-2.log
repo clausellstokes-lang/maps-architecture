@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m0
+
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  20:28:00
+   Duration  123.84s (tests 97%, transform 3%)
+
+
+[mut] X-2: a row of outward for a course given up for water; rc=0; 125s; restored=True

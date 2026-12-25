@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -223841494 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-223841494 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/graph.test.ts (32 tests | 1 failed) 42ms
+   ❯ the arterial graph (§4.3; C-0236 (3)) (8)
+     × merges a junction into a pinned one, keeps two pinned ones apart, and does not merge one 6 m off into a gate 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/graph.test.ts > the arterial graph (§4.3; C-0236 (3)) > merges a junction into a pinned one, keeps two pinned ones apart, and does not merge one 6 m off into a gate
+AssertionError: expected [] to deeply equal [ 'gate' ]
+
+- Expected
++ Received
+
+- [
+-   "gate",
+- ]
++ []
+
+ ❯ test/backbone/graph.test.ts:85:44
+     83|     const f = route('f', 1, [pin(0, 0), [2000, 0], [3000, 0], [3000, 2…
+     84|     const ge = arterialGraph([e, f], MERGE);
+     85|     expect(ge.keptApart.map((k) => k.why)).toEqual(['gate']);
+       |                                            ^
+     86|     expect(ge.merges).toEqual([]);
+     87|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 2 passed (32)
+   Start at  15:54:26
+   Duration  6.08s (transform 85%, import 13%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 4.96s · 85% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

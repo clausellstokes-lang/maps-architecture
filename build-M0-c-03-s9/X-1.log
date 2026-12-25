@@ -1,0 +1,97 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s9/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1803578161 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1803578161 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > frameEnds: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays 5ms
+ ✓ |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > a made route: 63 cm inside and 9 cm beyond it ends on the line, with no point more; 2 m inside it gets the extra point; on the line it is unchanged 5320ms
+ ✓ |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > across water it ends at its node, 63 cm short of the line as 2 m short of it (C-0250) 4335ms
+ ✓ |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > straight on across water, dry to the nearest side: it ends at that side (LINE 4) 1640ms
+ × |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > dry straight on, across water to the nearest side: it ends at the point straight on, as with no water (LINE 4) 1835ms
+   → expected [ { at: { x: 98043, y: 1176 } }, …(1) ] to deeply equal [ { at: { x: 99800, y: 3176 } }, …(1) ]
+ ✓ |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > a road out given up for water has no row in the record `outward`; the other gates keep theirs 2019ms
+ ✓ |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > flat CITY 1: each road out reaches the map border 4173ms
+ ✓ |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > flat CITY 2: each road out reaches the map border 3432ms
+ ✓ |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > flat CITY 3: each road out reaches the map border 3923ms
+ ✓ |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > own end on this bank, round the river: the new course ends there 977ms
+ ✓ |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so 868ms
+ ✓ |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > water before the frame at that rim node: the nearest one with dry ground there, and the road ends on the edge (LINE 4) 939ms
+ ✓ |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > a route kept as given is unchanged, and the record holds its own nodes for it, the last inside the edge first 855ms
+ ✓ |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > to that rim node the course stays dry, though a bridge it could use would shorten it 1497ms
+ ✓ |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder 1111ms
+ ✓ |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > rimByGround: the lower index on a tie, the start itself where it is the only one, -1 where the ground reaches none 33ms
+ ✓ |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > river CITY 9: no outward course ends within 5 degrees of west; the one solved again goes down along the river 6378ms
+ ✓ |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > frameEnds: straight on where that is at most two lattice steps away, then the foot on the nearest side; an edge nearly along the frame gives the foot alone 1ms
+ ✓ |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins 1ms
+ ✓ |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > rimByGround: a node with dry ground before the frame goes before a nearer one without; of equals the nearest, then the lower index 39ms
+ ✓ |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > a cut that would fall in the middle of a bridge moves on to its far bank 1125ms
+ ✓ |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > flat CITY 61: no last piece of a road out is longer than 60 m (4 097 m on the way of gate:1 before) 3939ms
+ × |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > river CITY 10: every road out ends on the map border, one of them straight on where the nearest side is across water 4102ms
+   → river 10 gate:5/out at -250000,-243354: expected false to be true // Object.is equality
+ ✓ |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > flat CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge 15415ms
+ ✓ |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > river CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge 21318ms
+ ✓ |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > relief-60 CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge 34865ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > dry straight on, across water to the nearest side: it ends at the point straight on, as with no water (LINE 4)
+AssertionError: expected [ { at: { x: 98043, y: 1176 } }, …(1) ] to deeply equal [ { at: { x: 99800, y: 3176 } }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 99800,
+-       "y": 3176,
++       "x": 98043,
++       "y": 1176,
+      },
+    },
+    {
+      "at": {
+-       "x": 100000,
+-       "y": 3404,
++       "x": 99800,
++       "y": 3176,
+      },
+      "pin": "frame",
+    },
+  ]
+
+ ❯ test/backbone/outward.test.ts:129:34
+    127|     const wet = eastRoad(200, [pool], 2000);
+    128|     expect(wet.unserved).toEqual([]);
+    129|     expect(wet.points.slice(-2)).toEqual([{ at: dry.node }, { at: on, …
+       |                                  ^
+    130|     expect(wet.points).toEqual(dry.points);
+    131|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > river CITY 10: every road out ends on the map border, one of them straight on where the nearest side is across water
+AssertionError: river 10 gate:5/out at -250000,-243354: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ readEnds test/backbone/outward.test.ts:539:142
+    537|         const places = frameEnds(before, end, slice.site.frameRing, sl…
+    538|         expect(places.length, id).toBeGreaterThan(0);
+    539|         for (const e of places) expect(slice.lattice.costs.water.faces…
+       |                                                                                                                                              ^
+    540|       }
+    541|       expect(Math.hypot(end.x - before.x, end.y - before.y), id).toBeL…
+ ❯ test/backbone/outward.test.ts:560:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 24 passed (26)
+   Start at  20:45:30
+   Duration  125.15s (tests 96%, transform 3%)
+

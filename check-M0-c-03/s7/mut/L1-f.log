@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m1
+
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 21ms
+   ❯ a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) (7)
+     × frameEnds: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > frameEnds: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays
+AssertionError: expected [ { at: { x: 10000, y: 5000 }, …(1) } ] to deeply equal [ { at: { x: 10000, y: 5000 }, …(1) } ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    {
+      "at": {
+        "x": 10000,
+        "y": 5000,
+      },
+-     "beyond": true,
++     "beyond": false,
+    },
+  ]
+
+ ❯ test/backbone/outward.test.ts:30:39
+     28|     expect(ends(from, P(9937, 5000))).toEqual([{ at: P(10_000, 5000), …
+     29|     expect(ends(from, P(9901, 5000))).toEqual([{ at: P(10_000, 5000), …
+     30|     expect(ends(from, P(9900, 5000))).toEqual([{ at: P(10_000, 5000), …
+       |                                       ^
+     31|     expect(ends(from, P(10_000, 5000))).toEqual([]);
+     32|     expect(ends(from, P(10_009, 5000))).toEqual([{ at: P(10_000, 5000)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (23)
+   Start at  19:03:41
+   Duration  4.94s (transform 85%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.03s · 85% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+[mut] L1-f: the bound at 1 m inclusive; rc=1; 6s; restored=True

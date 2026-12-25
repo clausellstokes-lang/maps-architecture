@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m1
+
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 29156ms
+   ❯ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (8)
+     × to that rim node the course stays dry, though a bridge it could use would shorten it 1316ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > to that rim node the course stays dry, though a bridge it could use would shorten it
+AssertionError: expected [ { before: 17, after: 19, …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "after": 19,
++     "before": 17,
++     "deck": {
++       "a": {
++         "x": 44000,
++         "y": -44000,
++       },
++       "b": {
++         "x": 46000,
++         "y": -44000,
++       },
++       "id": "bridge:1",
++     },
++     "entry": {
++       "x": 44000,
++       "y": -44000,
++     },
++     "exit": {
++       "x": 46000,
++       "y": -44000,
++     },
++   },
++ ]
+
+ ❯ test/backbone/outward.test.ts:269:41
+    267|     const nodes = r.outward.find((x) => x.ordinal === ordinal)?.nodes …
+    268|     const { points } = made.lattice;
+    269|     expect(crossingsOf(rg, [...nodes])).toEqual([]);
+       |                                         ^
+    270|     expect(points[nodes.at(-1) ?? -1].x).toBeGreaterThan(95_000);
+    271|     // Over the arm's bridge, which such a road can turn onto, the way…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (23)
+   Start at  19:06:04
+   Duration  33.73s (tests 87%, transform 11%, import 2%)
+
+
+[mut] L2-e: the way to the bank's node with decks open; rc=1; 35s; restored=True

@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/backbone/water.test.ts (7 tests) 5180ms
+   ✓ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     ✓ seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1822ms
+     ✓ seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1145ms
+   ✓ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     ✓ seed 2: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 1016ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 1157ms
+ ✓ |layout| test/backbone/outward.test.ts (13 tests) 32586ms
+   ✓ a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) (6)
+     ✓ a made route: 63 cm inside and 9 cm beyond it ends on the line, with no point more; 2 m inside it gets the extra point; on the line it is unchanged 5391ms
+     ✓ across water it ends at its node, 63 cm short of the line as 2 m short of it (C-0250) 4753ms
+     ✓ flat CITY 1: each road out reaches the map border 3998ms
+     ✓ flat CITY 2: each road out reaches the map border 4002ms
+     ✓ flat CITY 3: each road out reaches the map border 3631ms
+   ✓ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (7)
+     ✓ own end on this bank, round the river: the new course ends there 973ms
+     ✓ own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so 866ms
+     ✓ a route kept as given is unchanged, and the record holds its own nodes for it, the last inside the edge first 805ms
+     ✓ to that rim node the course stays dry, though a bridge it could use would shorten it 1120ms
+     ✓ no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder 1077ms
+     ✓ river CITY 9: no outward course ends within 5 degrees of west; the one solved again goes down along the river 5919ms
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  16:15:29
+   Duration  42.50s (tests 90%, transform 8%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-03-s7/near-again.json

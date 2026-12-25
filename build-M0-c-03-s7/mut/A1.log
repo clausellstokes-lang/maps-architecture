@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2057989322 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2057989322 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/outward.test.ts (12 tests | 1 failed) 3436ms
+   ❯ a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) (6)
+     × a made route: 63 cm inside and 9 cm beyond it ends on the line, with no point more; 2 m inside it gets the extra point; on the line it is unchanged 3409ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > a made route: 63 cm inside and 9 cm beyond it ends on the line, with no point more; 2 m inside it gets the extra point; on the line it is unchanged
+AssertionError: 63: expected { at: { x: 99937, y: 1176 }, …(1) } to deeply equal { at: { x: 100000, y: 1176 }, …(1) }
+
+- Expected
++ Received
+
+  {
+    "at": {
+-     "x": 100000,
++     "x": 99937,
+      "y": 1176,
+    },
+    "pin": "frame",
+  }
+
+ ❯ test/backbone/outward.test.ts:69:46
+     67|     for (const short of [63, 99, -9]) {
+     68|       const r = eastRoad(short);
+     69|       expect(r.points.at(-1), String(short)).toEqual({ at: on.node, pi…
+       |                                              ^
+     70|       expect(r.points.at(-2)?.at, String(short)).toEqual(r.before);
+     71|       expect(r.points, String(short)).toEqual(on.points);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (12)
+   Start at  15:44:39
+   Duration  8.97s (transform 51%, tests 40%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.42s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

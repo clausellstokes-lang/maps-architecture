@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2089645619 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2089645619 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 25ms
+   ❯ a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) (7)
+     × frameEnds: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > frameEnds: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays
+AssertionError: expected [ { at: { x: 10000, y: 5000 }, …(1) } ] to deeply equal [ { at: { x: 10000, y: 5000 }, …(1) } ]
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    {
+      "at": {
+        "x": 10000,
+        "y": 5000,
+      },
+-     "beyond": true,
++     "beyond": false,
+    },
+  ]
+
+ ❯ test/backbone/outward.test.ts:30:39
+     28|     expect(ends(from, P(9937, 5000))).toEqual([{ at: P(10_000, 5000), …
+     29|     expect(ends(from, P(9901, 5000))).toEqual([{ at: P(10_000, 5000), …
+     30|     expect(ends(from, P(9900, 5000))).toEqual([{ at: P(10_000, 5000), …
+       |                                       ^
+     31|     expect(ends(from, P(10_000, 5000))).toEqual([]);
+     32|     expect(ends(from, P(10_009, 5000))).toEqual([{ at: P(10_000, 5000)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (23)
+   Start at  18:10:31
+   Duration  4.95s (transform 86%, import 13%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 4.09s · 86% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

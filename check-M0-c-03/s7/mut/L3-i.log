@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m3
+
+ ❯ |layout| test/backbone/graph.test.ts (32 tests | 1 failed) 27ms
+   ❯ the arterial graph (§4.3; C-0236 (3)) (8)
+     × keeps a gate and a fork that near apart where the merge would lay a route across itself, and returns (c-03 S7) 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/graph.test.ts > the arterial graph (§4.3; C-0236 (3)) > keeps a gate and a fork that near apart where the merge would lay a route across itself, and returns (c-03 S7)
+AssertionError: expected [ { a: { x: +0, y: +0 }, …(3) } ] to deeply equal [ { a: { x: +0, y: +0 }, …(3) } ]
+
+- Expected
++ Received
+
+@@ -7,8 +7,8 @@
+      "b": {
+        "x": 0,
+        "y": 27,
+      },
+      "distanceCm": 27,
+-     "why": "gate",
++     "why": "crossing",
+    },
+  ]
+
+ ❯ test/backbone/graph.test.ts:142:25
+    140|     const g = arterialGraph([out, late], MERGE);
+    141|     expect(g.merges).toEqual([]);
+    142|     expect(g.keptApart).toEqual([{ a: P(0, 0), b: P(0, 27), distanceCm…
+       |                         ^
+    143|     expect(g.routes).toEqual([out, late]);
+    144|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 5 passed (32)
+   Start at  19:11:33
+   Duration  4.55s (transform 84%, import 14%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 3.68s · 84% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+[mut] L3-i: a gate's pair with a node of alone reported as crossing; rc=1; 6s; restored=True

@@ -1,0 +1,59 @@
+{
+  "table": "ways",
+  "version": 1,
+  "section": "§4.3",
+  "rows": {
+    "through": {
+      "widthM.TOWN": {"value": [8, 12], "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "widthM.CITY": {"value": [10, 14], "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "widthM.METROPOLIS": {"value": [12, 16], "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "minRadiusM": {"value": 60, "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "separationM": {"value": 60, "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "bridgeAllowed": {"value": false, "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false}
+    },
+    "primary": {
+      "widthM.TOWN": {"value": [6, 10], "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "widthM.CITY": {"value": [8, 12], "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "widthM.METROPOLIS": {"value": [10, 14], "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "minRadiusM": {"value": 40, "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "separationM": {"value": 40, "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "bridgeAllowed": {"value": false, "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false}
+    },
+    "secondary": {
+      "widthM.TOWN": {"value": [5, 7], "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "widthM.CITY": {"value": [6, 8], "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "widthM.METROPOLIS": {"value": [6, 9], "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "minRadiusM": {"value": 25, "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "separationM": {"value": 30, "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "bridgeAllowed": {"value": true, "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false}
+    },
+    "lane": {
+      "widthM.TOWN": {"value": [3, 5], "unit": "m", "provenance": "ref:NG 1.2.2 width law (code), P8", "calibratable": false},
+      "widthM.CITY": {"value": [3, 5], "unit": "m", "provenance": "ref:NG 1.2.2 width law (code), P8", "calibratable": false},
+      "widthM.METROPOLIS": {"value": [3, 5], "unit": "m", "provenance": "ref:NG 1.2.2 width law (code), P8", "calibratable": false},
+      "minRadiusM": {"value": 12, "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "separationM": {"value": 15, "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "bridgeAllowed": {"value": true, "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false}
+    },
+    "alley": {
+      "widthM.TOWN": {"value": [2, 3], "unit": "m", "provenance": "ref:NG 1.2.2 width law (code), P8", "calibratable": false},
+      "widthM.CITY": {"value": [2, 3], "unit": "m", "provenance": "ref:NG 1.2.2 width law (code), P8", "calibratable": false},
+      "widthM.METROPOLIS": {"value": [2, 3], "unit": "m", "provenance": "ref:NG 1.2.2 width law (code), P8", "calibratable": false},
+      "minRadiusM": {"value": 6, "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "separationM": {"value": 8, "unit": "m", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "bridgeAllowed": {"value": false, "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false}
+    },
+    "graph": {
+      "junctionMergeM": {"value": 8, "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false},
+      "minCrossingCdeg": {"value": 3000, "unit": "cdeg", "provenance": "architecture 2026-09-25", "calibratable": false},
+      "deckNormalTolCdeg": {"value": 1000, "unit": "cdeg", "provenance": "architecture 2026-09-25", "calibratable": false},
+      "chaikinPasses": {"value": 2, "unit": "count", "provenance": "architecture 2026-09-25", "calibratable": false},
+      "kSlope": {"value": 100, "unit": "ratio", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
+      "grainAcross": {"value": 1, "unit": "ratio", "provenance": "own", "calibratable": true, "note": "how much dearer a way across the older field lines is than one along them, within [0, 1]: 1 + k sin² of the angle to the furlong is convex in the direction up to k = 1; above it a road across the furlongs is cheaper as a zigzag (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"},
+      "grainFurlongM": {"value": 250, "unit": "m", "provenance": "own", "calibratable": false, "note": "the size of a furlong, the ground of one direction (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"},
+      "grainTurnM": {"value": 3600, "unit": "m", "provenance": "own", "calibratable": false, "note": "the reach over which the furlongs' direction turns (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"},
+      "groundVary": {"value": 0.3, "unit": "ratio", "provenance": "own", "calibratable": true, "note": "how far good and poor building ground part, the exponent's half swing (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"},
+      "groundVaryM": {"value": 1500, "unit": "m", "provenance": "own", "calibratable": false, "note": "the reach over which the ground's quality changes (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"}
+    }
+  }
+}

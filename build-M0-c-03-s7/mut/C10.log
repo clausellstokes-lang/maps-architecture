@@ -1,0 +1,55 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1728822087 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1728822087 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/graph.test.ts (32 tests | 1 failed) 30ms
+   ❯ the arterial graph (§4.3; C-0236 (3)) (8)
+     × reads the pair's own distance, whatever either was merged into before (c-03 S7) 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/graph.test.ts > the arterial graph (§4.3; C-0236 (3)) > reads the pair's own distance, whatever either was merged into before (c-03 S7)
+AssertionError: expected [ [ { x: 110, y: +0 }, …(2) ] ] to deeply equal [ [ { x: 110, y: +0 }, …(2) ], …(1) ]
+
+- Expected
++ Received
+
+@@ -8,17 +8,6 @@
+        "x": 80,
+        "y": 30,
+      },
+      42,
+    ],
+-   [
+-     {
+-       "x": 0,
+-       "y": 0,
+-     },
+-     {
+-       "x": 110,
+-       "y": 0,
+-     },
+-     85,
+-   ],
+  ]
+
+ ❯ test/backbone/graph.test.ts:122:79
+    120|     ];
+    121|     const g = arterialGraph(routes, MERGE);
+    122|     expect(g.merges.map((m) => [m.kept, m.merged, Math.round(m.distanc…
+       |                                                                               ^
+    123|     expect(g.keptApart).toEqual([]);
+    124|     // Two gates, a gate and any other pin: kept apart, though a fork …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 4 passed (32)
+   Start at  16:04:57
+   Duration  4.67s (transform 83%, import 15%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 3.75s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

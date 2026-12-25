@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m2
+
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 35282ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (8)
+     × frameEnds: straight on where that is at most two lattice steps away, then the foot on the nearest side; an edge nearly along the frame gives the foot alone 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > frameEnds: straight on where that is at most two lattice steps away, then the foot on the nearest side; an edge nearly along the frame gives the foot alone
+AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal [ { at: { x: 10000, y: 5000 }, …(1) } ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,15 @@
+  [
+    {
+      "at": {
++       "x": 9999,
++       "y": 10000,
++     },
++     "beyond": true,
++   },
++   {
++     "at": {
+        "x": 10000,
+        "y": 5000,
+      },
+      "beyond": false,
+    },
+
+ ❯ test/backbone/outward.test.ts:366:66
+    364|   it('frameEnds: straight on where that is at most two lattice steps a…
+    365|     // The ray of this last edge meets the north side 50.004 m on: ove…
+    366|     expect(frameEnds(P(9900, 2000), P(9937, 5000), FRAME, STEP)).toEqu…
+       |                                                                  ^
+    367|     expect(frameEnds(P(9900, 2000), P(9937, 5000), FRAME, 2600)).toEqu…
+    368|     // A slant edge 40 m from the frame, 44.7 m along its ray.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (23)
+   Start at  19:10:43
+   Duration  39.74s (tests 89%, transform 9%, import 2%)
+
+
+[mut] L4-n: three lattice steps straight on; rc=1; 41s; restored=True

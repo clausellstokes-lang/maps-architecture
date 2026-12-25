@@ -1,0 +1,46 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "M0-e-06",
+  "lane": "build/M0-e-06-fix-s5",
+  "lanes": ["build/M0-e-06", "build/M0-e-06-fix1", "build/M0-e-06-fix-s1", "build/M0-e-06-fix-s2", "build/M0-e-06-fix-s3", "session/e06-anchor-1", "build/M0-e-06-fix-s4", "build/M0-e-06-fix-s5"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-22T17:37:53.369Z",
+  "ownsSource": "docs/build/M0-work.json",
+  "owns": ["plat/bench/src/site/", "plat/bench/test/site/", "plat/docs/build/summaries/M0-e-06.json"],
+  "counts": { "created": 17, "changed": 1, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/bench/src/site/anchor.ts", "status": "created", "sha256": "31425926165f419d1b0ce7daee274acdc7cfdae97a09b6c5bd77dae63089430d", "size": 8029 },
+    { "path": "plat/bench/src/site/compose.ts", "status": "created", "sha256": "4d066d753126cbbaa9a86c5f1f7ca8bd54ba432943693864f84126e4aae12337", "size": 15840 },
+    { "path": "plat/bench/src/site/fixtures.ts", "status": "created", "sha256": "e63992d57012541dabc943116d15fa5f39f44bb4d3cfc98987c2e928472cfb38", "size": 3020 },
+    { "path": "plat/bench/src/site/index.ts", "status": "changed", "sha256": "be53d505074f28dca1b89e94197d3e8232b3660c30738320ff909bdf88c52b2e", "size": 13231 },
+    { "path": "plat/bench/src/site/pool.ts", "status": "created", "sha256": "fe698d8b630cb867825136ff367c71658649611568d629bf8b2c908e8ef9e02e", "size": 3602 },
+    { "path": "plat/bench/src/site/receipts.ts", "status": "created", "sha256": "cb87b85592eaca99a041a420053443d5b7154921ade553385b33ca2455535c14", "size": 47491 },
+    { "path": "plat/bench/src/site/report.ts", "status": "created", "sha256": "fcb76bef9564bd0a6a5767bfcbfba540d4a89e765318d73d032dd727b9191449", "size": 28013 },
+    { "path": "plat/bench/src/site/timing.ts", "status": "created", "sha256": "bc81ab7079d6b91e20628f3c0a2d1a031459563f4598f6e037eb2f0405ff3149", "size": 8713 },
+    { "path": "plat/bench/src/site/worker.ts", "status": "created", "sha256": "b57c62ffc17bade2fd178b39a2e132b6fa38cd62e9e8d5bd38e83545a642a0f5", "size": 405 },
+    { "path": "plat/bench/test/site/compose.test.ts", "status": "created", "sha256": "7171c3a2add32e21f1247ec875f5f8cfb22765310ea2aa8dd7835b76ecae12fb", "size": 20037 },
+    { "path": "plat/bench/test/site/entry.test.ts", "status": "created", "sha256": "f4041e6312206b8a2529ddf66d0697786890859ef2aa2860810667138ef56b98", "size": 10428 },
+    { "path": "plat/bench/test/site/fold.test.ts", "status": "created", "sha256": "f46b0c0f8e07a71fa017549d9b1febf75b753efff8ef921614f6e764888a9dff", "size": 41968 },
+    { "path": "plat/bench/test/site/hand.test.ts", "status": "created", "sha256": "cc01991523a113186143d211ff9455cd6abcfe470dde5f8944c07be7bf5ff94f", "size": 15214 },
+    { "path": "plat/bench/test/site/planted.ts", "status": "created", "sha256": "520f9d09879c241fa10974f43dfda50807191f5bc2abe80c94a40586b3f16cb2", "size": 2952 },
+    { "path": "plat/bench/test/site/spike.test.ts", "status": "created", "sha256": "8dbb622a55fa221ace69e08a379304a76b4ffc3f14e633a195cc866bf1d4488a", "size": 37449 },
+    { "path": "plat/bench/test/site/summary.test.ts", "status": "created", "sha256": "dbb0e9e5e5c205adcd69db1adef8f6fa3a8ff3a4a28cf6d67f270744f888a332", "size": 17709 },
+    { "path": "plat/bench/test/site/timing.test.ts", "status": "created", "sha256": "6e8446426606f3b697350408067362e300fb7df1cfbe563bb39a8ef467399c9c", "size": 3702 },
+    { "path": "plat/docs/build/summaries/M0-e-06.json", "status": "created", "sha256": "fe78d51420ee96f3cc9806ba70497aa829a27cc0edea9f86482566597ea55af0", "size": 138666 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0334", "L-0340", "L-0369", "L-0697", "L-0710", "L-0812", "L-0870"],
+      "lines": ["59f895c03f9be4c4", "9526a16dde8b0c88", "96aa9bb0e6b30ef2", "467397cb86d520da", "8c0e3ffeab19dfb2", "a2dd99e63449fbaf", "9a7dd0b54d741764"],
+      "removed": []
+    },
+    {
+      "file": "plat/docs/build/choices.md",
+      "ids": ["C-0271", "C-0275", "C-0291", "C-0447", "C-0453", "C-0494", "C-0519"],
+      "lines": ["3beaee8c152efd0a", "bde7776016f4f104", "a7fe1677ba8ac9a0", "eb225b0e83fcb5bf", "d9da861b2c1261c1", "24be564b442ffecb", "80f67457894fe607"],
+      "removed": []
+    }
+  ]
+}

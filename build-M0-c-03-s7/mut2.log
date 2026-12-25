@@ -1,0 +1,10 @@
+A7 the new last segment not asked RED 1 han 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > across water it ends at its node, 63 cm short of the line as 2 m short of it (C-0250)
+B6 decks open in the search for the bank SURVIVED 0 
+B10 a cut search goes on to the next target RED 1  > no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder
+B11 the mask not read RED 1 nd at the frame (c-03 S7, LINE 2) > rimByGround: the lower index on a tie, the start itself where it is the only one, -1 where the ground reaches none
+B12 the higher index of a tie RED 1 nd at the frame (c-03 S7, LINE 2) > rimByGround: the lower index on a tie, the start itself where it is the only one, -1 where the ground reaches none
+B13 nearest to the start, not to the own end RED 1 rame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+B14 closed edges open in the question RED 1 rame (c-03 S7, LINE 2) > own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so
+C8 the merged node is the pair own, not its root RED 1  test/backbone/graph.test.ts > the arterial graph (§4.3; C-0236 (3)) > reads the pair's own distance, whatever either was merged into before (c-03 S7)
+C10 the distance of the roots, not the pair RED 1  test/backbone/graph.test.ts > the arterial graph (§4.3; C-0236 (3)) > reads the pair's own distance, whatever either was merged into before (c-03 S7)
+sweep done

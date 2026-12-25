@@ -1,0 +1,29 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "build-M0-a-11-notes",
+  "lane": "build/M0-a-11-fix-s9",
+  "lanes": ["build/M0-a-11-consolidate-1", "build/M0-a-11-fix-s3", "build/M0-a-11-fix-s4", "build/M0-a-11-fix-s5", "build/M0-a-11-fix-s6", "build/M0-a-11-fix-s7", "build/M0-a-11-fix-s8", "build/M0-a-11-fix-s9"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-23T07:43:39.774Z",
+  "ownsSource": "declared",
+  "owns": ["plat/docs/build/checks/M0-a-11-notes.md"],
+  "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/docs/build/checks/M0-a-11-notes.md", "status": "created", "sha256": "25bffc6222adbd7c8b3d676a30c7194fa66773a5cc6feeee12c119ca564e6719", "size": 149941 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0521", "L-0564", "L-0566", "L-0567", "L-0809", "L-0826", "L-0866", "L-0867", "L-0978", "L-0979"],
+      "lines": ["bdb4e714ed89b340", "4d8eaa648591ee45", "a00c23ddc38bffea", "b35ce8613bbf25ed", "a28dca5822f69adf", "caeef61b6660efd3", "208b377b3322c833", "800e7a96fdf615c3", "20fb1a65f95d1e50", "4ca0639436316c2c"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    },
+    {
+      "file": "plat/docs/build/choices.md",
+      "ids": ["C-0359", "C-0377", "C-0378", "C-0379", "C-0493", "C-0500", "C-0518", "C-0571"],
+      "lines": ["837c3dc79bf4293f", "c472ba712b59bc65", "1cb39a02b7d6da30", "5c1c6a11281fef9b", "2d020efb63eb751d", "295bee375d183cd6", "7546e2cdfc0921ae", "60fc712ce7c5b502"],
+      "removed": []
+    }
+  ]
+}

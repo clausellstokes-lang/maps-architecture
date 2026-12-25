@@ -1,0 +1,56 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "M0-a-08",
+  "lane": "session/a08s6-seam-1",
+  "lanes": ["build/M0-a-08", "build/M0-a-08-fix1", "build/M0-a-08-fix-s1", "build/M0-a-08-fix-s2", "build/M0-a-08-fix-s3", "build/M0-a-08-consolidate-1", "build/M0-a-08-fix-s4", "build/M0-a-08-fix-s5", "build/M0-a-08-fix-s6", "session/a08s6-seam-1"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-23T07:08:46.921Z",
+  "ownsSource": "docs/build/M0-work.json",
+  "owns": ["plat/packages/kernel/src/arr/winding.ts", "plat/packages/kernel/src/arr/booleans.ts", "plat/packages/kernel/src/arr/buffer.ts", "plat/packages/kernel/src/arr/offsetFace.ts", "plat/packages/kernel/src/arr/insetRing.ts", "plat/packages/kernel/src/arr/onePass.ts", "plat/packages/kernel/test/arr/booleans-buffers/", "plat/packages/testkit/test/kernel/arr-booleans-buffers/ (the §3.7 (i) oracle-agreement tests: they import @plat/testkit — M0-k-03's oracles, M0-k-01's arbitraries, M0-k-02's cases — which only the testkit test project sees; C-0122)", "plat/packages/kernel/src/arr/index.ts (the re-export lines of this item's five files; created empty by the scaffold, C-0013; handed over to M0-a-09, which appends its four lines — C-0122, in C-0095's form)"],
+  "counts": { "created": 28, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/packages/kernel/src/arr/booleans.ts", "status": "created", "sha256": "68899925fd5ba1cfb875a856a6555badc56fda971cda344e217074ac6dda1125", "size": 3293 },
+    { "path": "plat/packages/kernel/src/arr/buffer.ts", "status": "created", "sha256": "471e74412a5b7dffb15597ce7207031c25389accf6643aa2606ee08ebefd191b", "size": 20269 },
+    { "path": "plat/packages/kernel/src/arr/insetRing.ts", "status": "created", "sha256": "cbc8e743a24026b7dbedd35780049f16cf5d2c12141166c6d251032ab41ea8c5", "size": 8813 },
+    { "path": "plat/packages/kernel/src/arr/offsetFace.ts", "status": "created", "sha256": "2b2cf8332844c0ff9cb738b2b629dc55b3bbeb9100bdfea486a87877f66ec1ab", "size": 5915 },
+    { "path": "plat/packages/kernel/src/arr/onePass.ts", "status": "created", "sha256": "6c2ca9f4fac901fcde8ca0b3bcf97fc86370371e82eb1927f31fc626961606bc", "size": 21439 },
+    { "path": "plat/packages/kernel/src/arr/winding.ts", "status": "created", "sha256": "8b1c94b3acd29979fa3358c2bcb566a75b4dfbddaaa9a05d2a0b5999fb10a578", "size": 35492 },
+    { "path": "plat/packages/kernel/test/arr/booleans-buffers/booleans.test.ts", "status": "created", "sha256": "25841aaeb92a61084118cc3a5fcb919da5e456f0f17a143ed57e261a9a17cfc6", "size": 37717 },
+    { "path": "plat/packages/kernel/test/arr/booleans-buffers/buffer.test.ts", "status": "created", "sha256": "d420f6b40fccac1cd7278224467fc7f38c2259ab025881903e6185ea6e4311ff", "size": 21121 },
+    { "path": "plat/packages/kernel/test/arr/booleans-buffers/fixtures/relief60-183.json", "status": "created", "sha256": "bfbab0bba4ed991fb22f93b3476a5185e8188468068cea10a821706deb401e20", "size": 50401 },
+    { "path": "plat/packages/kernel/test/arr/booleans-buffers/growth.test.ts", "status": "created", "sha256": "54b62cfc8c44a18152bac784882aedffab0d62416f445ddc4ece494f0a4489a0", "size": 7078 },
+    { "path": "plat/packages/kernel/test/arr/booleans-buffers/inset-bisection.test.ts", "status": "created", "sha256": "82882cb4e7ed3fc59d992bf3b88801c5d8c6fbcd0137587df510ea6bb58b4fa3", "size": 3934 },
+    { "path": "plat/packages/kernel/test/arr/booleans-buffers/offset-inset.test.ts", "status": "created", "sha256": "9d10e6460c6304336375f43f1549bdd4279870efe9bdd37a6cacc70f0a7701f8", "size": 18439 },
+    { "path": "plat/packages/kernel/test/arr/booleans-buffers/onepass.test.ts", "status": "created", "sha256": "a365d671d801748a35e964b915f04d2998c9a6966f8cd27962e68a857abed849", "size": 22564 },
+    { "path": "plat/packages/kernel/test/arr/booleans-buffers/second-try.test.ts", "status": "created", "sha256": "b062e16c96498cac0980ff3f02e1f2b16c8971fbfa41c664cffb828f284fcc1c", "size": 13606 },
+    { "path": "plat/packages/kernel/test/arr/booleans-buffers/support.ts", "status": "created", "sha256": "e33df6adf600a4169ddb223fabf37a66261792c34b89de340ba15832dc4f92fc", "size": 8426 },
+    { "path": "plat/packages/testkit/test/kernel/arr-booleans-buffers/agreement-booleans.test.ts", "status": "created", "sha256": "6e6cbf0965b773f0c07b4f2603c199bb784018ea7eac50ce877638c4da8f3005", "size": 2745 },
+    { "path": "plat/packages/testkit/test/kernel/arr-booleans-buffers/agreement-buffer.test.ts", "status": "created", "sha256": "0235dd403f8cb275c83307f51c263f895383521eee7e9436422999175317c93a", "size": 2499 },
+    { "path": "plat/packages/testkit/test/kernel/arr-booleans-buffers/agreement-faces.test.ts", "status": "created", "sha256": "ff892f289565db8b4e88f5be82c7fd93e83da4c864b8a8e190237a8f8814dcd6", "size": 2341 },
+    { "path": "plat/packages/testkit/test/kernel/arr-booleans-buffers/callers.test.ts", "status": "created", "sha256": "8acefb7bdac51dd0bc500e7617034dbc5ebdfffb848d9796825c98bf1d39bac8", "size": 3121 },
+    { "path": "plat/packages/testkit/test/kernel/arr-booleans-buffers/exact.test.ts", "status": "created", "sha256": "a3a815ca31384c7081e136c5a1f8c7323b4ae8169971048a2ebdede735092dad", "size": 8163 },
+    { "path": "plat/packages/testkit/test/kernel/arr-booleans-buffers/fixtures/necks.json", "status": "created", "sha256": "792c53f71d5327f3ca8fa712e188b611281b80dece9cafea1332f53466ab21b8", "size": 4239 },
+    { "path": "plat/packages/testkit/test/kernel/arr-booleans-buffers/fixtures/shard-803-buffer.json", "status": "created", "sha256": "26feef47787da4f1503f52cb7f8de4864f81a0d131c776f3e3424aac1d1307cc", "size": 4851 },
+    { "path": "plat/packages/testkit/test/kernel/arr-booleans-buffers/guard.test.ts", "status": "created", "sha256": "5ebb9ad123b8fd1eb609a8ace4406ffb9c88f81aefcd481c5bdf8aa81376d845", "size": 1996 },
+    { "path": "plat/packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts", "status": "created", "sha256": "f9355ffff908fa6f4fcb74350e93c76a48df7b82d0fae7a5d9f6b7e4d21e845a", "size": 45447 },
+    { "path": "plat/packages/testkit/test/kernel/arr-booleans-buffers/pins.test.ts", "status": "created", "sha256": "3752dac1db7979f91c2a744b9f7d027251f81c04bdd21d4dbf4b3776f28eec06", "size": 7870 },
+    { "path": "plat/packages/testkit/test/kernel/arr-booleans-buffers/register.json", "status": "created", "sha256": "af2315f2578e78bbcb234f5bbff1e2b822f543ae10a715838d7945e1da6a46e3", "size": 134647 },
+    { "path": "plat/packages/testkit/test/kernel/arr-booleans-buffers/register.test.ts", "status": "created", "sha256": "77cc626deaf97d6ad2299e1dca731975e2025b95eb42f876f5e9bd91a346546a", "size": 7176 },
+    { "path": "plat/packages/testkit/test/kernel/arr-booleans-buffers/support.ts", "status": "created", "sha256": "a9f19ce15a13e4ff79f69304593354892b669c4d6214283ddebe3fcea49d06f4", "size": 79653 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0153", "L-0162", "L-0181", "L-0183", "L-0189", "L-0257", "L-0317", "L-0373", "L-0458", "L-0562", "L-0720", "L-0970", "L-0972", "P-0036"],
+      "lines": ["9b69ac7552cb5c9c", "b4d45d2f7348e6dc", "2047d0a4d7462f56", "284ca1a12910a10e", "e118ffb8e010de45", "a5d40dc6cd21fe3a", "78489bb4858d1c06", "43afdc08791e380b", "0f0f26757cf4d3dd", "dbb0db9199f76ae4", "4a5a45692957fe64", "ff092c2ee603f81c", "2907f0318dee4549", "1e1384776dc02415"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    },
+    {
+      "file": "plat/docs/build/choices.md",
+      "ids": ["C-0196", "C-0198", "C-0206", "C-0208", "C-0211", "C-0231", "C-0261", "C-0293", "C-0331", "C-0376", "C-0459", "C-0568"],
+      "lines": ["a536ce286cbcd5bb", "b07ef3544998ec6a", "83226f5f0267e649", "21d039a1a6e3b0fc", "a29bf85aca34b2a2", "4a5267c76d9e03ff", "85b289d954e573d4", "0237ce6e9025e51d", "e8359972fe7e3284", "6d684321893fda74", "7aae7cd853baf6ff", "87402baea08f9071"],
+      "removed": []
+    }
+  ]
+}

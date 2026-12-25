@@ -1,0 +1,15 @@
+near rc=1: 14 of 14 files, 0 tests passed, 0 failed, seed 697821214, strength full
+  red: packages/layout/test/backbone/backbone.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+  red: packages/layout/test/backbone/classify.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+  red: packages/layout/test/backbone/commit.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+  red: packages/layout/test/backbone/frame.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+  red: packages/layout/test/backbone/graph.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+  red: packages/layout/test/backbone/junctions.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+  red: packages/layout/test/backbone/outward.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+  red: packages/layout/test/backbone/route.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+  red: packages/layout/test/backbone/simple.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+  red: packages/layout/test/backbone/smooth.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+  red: packages/layout/test/backbone/span.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+  red: packages/layout/test/backbone/spines.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+  red: packages/layout/test/backbone/stage.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+  red: packages/layout/test/backbone/water.test.ts > (the file itself) Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.

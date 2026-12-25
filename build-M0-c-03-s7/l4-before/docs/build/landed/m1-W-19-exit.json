@@ -1,0 +1,21 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "m1-W-19-exit",
+  "lane": "m1/W-19-exit",
+  "lanes": ["m1/W-19-exit"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-22T17:58:27.702Z",
+  "ownsSource": "declared",
+  "owns": [],
+  "counts": { "created": 0, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0877"],
+      "lines": ["a417c3c5188772cf"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+
+> plat-workspace@0.0.0 landed /home/user/maps-architecture/plat
+> node tools/landed/landed.mjs -- M0-c-03 --lane build/M0-c-03-fix-s7 --wave flow-7 --touched plat/packages/layout/test/backbone/outward.test.ts
+
+landed note: snapshot flow-7 names no wave of docs/build/M0-work.json; ownership resolved with every wave open: a handed-over path is its latest owner's that has a landed record of flow-7 (this landing counts), else its earliest owner's (N-24)
+landed note: 1787 changed path(s) since flow-7 claimed by no owns of M0-c-03 (another seat's — or yours outside your owns, which fails your check): plat/README.md, plat/THIRD-PARTY-NOTICES.txt, plat/bench/manifest.json, plat/bench/src/baselines-check/index.ts, plat/bench/src/bentcut-ng/cells.ts, plat/bench/src/bentcut-ng/flatten.ts, plat/bench/src/bentcut-ng/frame.ts, plat/bench/src/bentcut-ng/index.ts, plat/bench/src/bentcut-ng/ngruns.ts, plat/bench/src/bentcut-ng/pool.ts, plat/bench/src/bentcut-ng/report.ts, plat/bench/src/bentcut-ng/tbars.ts, …
+landed M0-c-03 (lane build/M0-c-03-fix-s7, against flow-7): 24 created, 1 changed, 0 unchanged, 0 deleted; appends: CLEAN-ROOM.md L-0252, L-0256, L-0260, L-0284, L-0384, L-0396, L-0485, L-0613, L-0615, L-0935, L-0953, L-0993, L-1108, L-1109, L-1200; docs/build/choices.md C-0236, C-0239, C-0250, C-0297, C-0304, C-0343, C-0403, C-0404, C-0554, C-0605, C-0606, C-0670 → plat/docs/build/landed/M0-c-03.json
+
+> plat-workspace@0.0.0 landed /home/user/maps-architecture/plat
+> node tools/landed/landed.mjs -- build-M0-c-03-notes --lane build/M0-c-03-fix-s7 --wave flow-7 --owns plat/docs/build/checks/M0-c-03-notes.md
+
+landed note: 1811 changed path(s) since flow-7 claimed by no owns of build-M0-c-03-notes (another seat's — or yours outside your owns, which fails your check): plat/README.md, plat/THIRD-PARTY-NOTICES.txt, plat/bench/manifest.json, plat/bench/src/baselines-check/index.ts, plat/bench/src/bentcut-ng/cells.ts, plat/bench/src/bentcut-ng/flatten.ts, plat/bench/src/bentcut-ng/frame.ts, plat/bench/src/bentcut-ng/index.ts, plat/bench/src/bentcut-ng/ngruns.ts, plat/bench/src/bentcut-ng/pool.ts, plat/bench/src/bentcut-ng/report.ts, plat/bench/src/bentcut-ng/tbars.ts, …
+landed build-M0-c-03-notes (lane build/M0-c-03-fix-s7, against flow-7): 1 created, 0 changed, 0 unchanged, 0 deleted; appends: CLEAN-ROOM.md L-0485, L-0613, L-0615, L-0935, L-1108, L-1109, L-1200; docs/build/choices.md C-0343, C-0403, C-0404, C-0554, C-0605, C-0606, C-0670 → plat/docs/build/landed/build-M0-c-03-notes.json

@@ -1,0 +1,11 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m0
+
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  20:16:06
+   Duration  116.64s (tests 96%, transform 3%)
+
+
+[mut] X-1: straight on taken only where the foot is dry too; rc=0; 118s; restored=True

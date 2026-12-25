@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m3
+
+ ❯ |layout| test/backbone/graph.test.ts (32 tests | 1 failed) 23ms
+   ❯ the arterial graph (§4.3; C-0236 (3)) (8)
+     × reads the pair's own distance, whatever either was merged into before (c-03 S7) 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/graph.test.ts > the arterial graph (§4.3; C-0236 (3)) > reads the pair's own distance, whatever either was merged into before (c-03 S7)
+AssertionError: expected [ { kept: { x: 9000, y: +0 }, …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "distanceCm": 27,
++     "kept": {
++       "x": 9000,
++       "y": 0,
++     },
++     "merged": {
++       "x": 9027,
++       "y": 0,
++     },
++   },
++ ]
+
+ ❯ test/backbone/graph.test.ts:126:25
+    124|     // Two gates, a gate and any other pin: kept apart, though a fork …
+    125|     const twin = arterialGraph([route('p', 0, [pin(0, 0), pin(9000, 0,…
+    126|     expect(twin.merges).toEqual([]);
+       |                         ^
+    127|     expect(twin.keptApart).toEqual([{ a: P(9000, 0), b: P(9027, 0), di…
+    128|     const deck = arterialGraph([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 4 passed (32)
+   Start at  19:11:06
+   Duration  4.20s (transform 84%, import 14%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 3.38s · 84% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+[mut] L3-b: two pins merged; rc=1; 5s; restored=True

@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m0
+
+ ❯ |layout| test/backbone/graph.test.ts (0 test)
+ ❯ |layout| test/backbone/commit.test.ts (0 test)
+ ❯ |layout| test/backbone/backbone.test.ts (0 test)
+ ❯ |layout| test/backbone/frame.test.ts (0 test)
+ ❯ |layout| test/backbone/classify.test.ts (0 test)
+ ❯ |layout| test/backbone/junctions.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/backbone.test.ts [ packages/layout/test/backbone/backbone.test.ts ]
+ FAIL  |layout| test/backbone/classify.test.ts [ packages/layout/test/backbone/classify.test.ts ]
+ FAIL  |layout| test/backbone/commit.test.ts [ packages/layout/test/backbone/commit.test.ts ]
+ FAIL  |layout| test/backbone/frame.test.ts [ packages/layout/test/backbone/frame.test.ts ]
+ FAIL  |layout| test/backbone/graph.test.ts [ packages/layout/test/backbone/graph.test.ts ]
+ FAIL  |layout| test/backbone/junctions.test.ts [ packages/layout/test/backbone/junctions.test.ts ]
+Error: Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../kernel/src/adapters/simplex-noise.ts:8:1
+      6| // is made: its permutation table is drawn once, in the constructor, f…
+      7| // arithmetic is + − × and Math.floor on doubles, the same on every IE…
+      8| import { createNoise2D } from 'simplex-noise';
+       | ^
+      9| import type { Stream } from '../rng/index.js';
+     10|
+ ❯ ../kernel/src/noise/index.ts:14:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+
+ Test Files  6 failed (6)
+      Tests  no tests
+   Start at  18:59:38
+   Duration  5.69s (setup 73%, transform 16%, worker 11%)
+
+    Isolate  6 workers spawned · ~121ms startup each (spawn + environment, per file)
+             at least ~605ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-03/s7/near/chunk-000.json

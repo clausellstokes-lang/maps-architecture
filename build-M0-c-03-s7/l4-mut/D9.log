@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 295428937 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=295428937 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 24522ms
+   ❯ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (8)
+     × water before the frame at that rim node: the nearest one with dry ground there, and the road ends on the edge (LINE 4) 880ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > water before the frame at that rim node: the nearest one with dry ground there, and the road ends on the edge (LINE 4)
+AssertionError: expected 1601 not to be 1601 // Object.is equality
+ ❯ test/backbone/outward.test.ts:214:30
+    212|       expect(out.rungs.filter((q) => q.route === id && q.held).map((q)…
+    213|       const row = out.outward.find((q) => q.ordinal === g.ordinal)?.no…
+    214|       expect(row.at(-1)).not.toBe(n);
+       |                              ^
+    215|       expect(lattice.rim[row.at(-1) ?? -1]).toBe(1);
+    216|       expect([x0, x1]).toContain(out.routes.find((q) => q.id === id)?.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (23)
+   Start at  18:13:29
+   Duration  28.55s (tests 86%, transform 11%, import 2%)
+

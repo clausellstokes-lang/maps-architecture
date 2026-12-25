@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m1
+
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 24ms
+   ❯ a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) (7)
+     × frameEnds: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) > frameEnds: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays
+AssertionError: expected [] to deeply equal [ { at: { x: 10000, y: 5000 }, …(1) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "at": {
+-       "x": 10000,
+-       "y": 5000,
+-     },
+-     "beyond": false,
+-   },
+- ]
++ []
+
+ ❯ test/backbone/outward.test.ts:32:41
+     30|     expect(ends(from, P(9900, 5000))).toEqual([{ at: P(10_000, 5000), …
+     31|     expect(ends(from, P(10_000, 5000))).toEqual([]);
+     32|     expect(ends(from, P(10_009, 5000))).toEqual([{ at: P(10_000, 5000)…
+       |                                         ^
+     33|     // Beyond the line and turned along it or back over it: the foot, …
+     34|     expect(ends(P(10_009, 3000), P(10_009, 5000))).toEqual([{ at: P(10…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (23)
+   Start at  19:03:34
+   Duration  5.25s (transform 84%, import 14%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.18s · 84% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+[mut] L1-e: no foot for a node beyond the line; rc=1; 6s; restored=True

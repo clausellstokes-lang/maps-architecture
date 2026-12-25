@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -743103339 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-743103339 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/outward.test.ts (22 tests | 1 failed) 34370ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (8)
+     × toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins
+AssertionError: expected 26 to be 21 // Object.is equality
+
+- Expected
++ Received
+
+- 21
++ 26
+
+ ❯ test/backbone/outward.test.ts:366:56
+    364|   it('toEdge: a course ends at its first rim node, or where a run of m…
+    365|     // It touches the rim (node 20) and goes on for five nodes; then f…
+    366|     expect(cutOf(turning(100_000, 5), (i) => i >= 20)).toBe(21);
+       |                                                        ^
+    367|     expect(cutOf(turning(100_000, 30), (i) => i >= 20)).toBe(19);
+    368|     // Thirty nodes 25 m inside, the rim at the last alone.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (22)
+   Start at  17:59:05
+   Duration  38.71s (tests 89%, transform 9%, import 2%)
+

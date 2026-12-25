@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s7/m3
+
+ ❯ |layout| test/backbone/outward.test.ts (23 tests | 1 failed) 24430ms
+   ❯ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (8)
+     × a route kept as given is unchanged, and the record holds its own nodes for it, the last inside the edge first 888ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > a route kept as given is unchanged, and the record holds its own nodes for it, the last inside the edge first
+AssertionError: expected [ 2680, 2600, 2520, 2440, 2361, …(29) ] to deeply equal [ 2760, 2680, 2600, 2520, 2440, …(30) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,6 @@
+  [
+-   2760,
+    2680,
+    2600,
+    2520,
+    2440,
+    2361,
+
+ ❯ test/backbone/outward.test.ts:228:26
+    226|       const nodes = r.slice.routes.find((q) => q.ordinal === g.ordinal…
+    227|       const row = r.s4.outward.find((x) => x.ordinal === g.ordinal);
+    228|       expect(row?.nodes).toEqual(nodes.slice(g.routeIndex));
+       |                          ^
+    229|       expect(r.slice.levelSet.selected[row?.nodes[0] ?? -1]).toBe(1);
+    230|       expect(r.slice.levelSet.selected[row?.nodes[1] ?? -1]).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (23)
+   Start at  19:17:47
+   Duration  28.55s (tests 86%, transform 12%, import 2%)
+
+
+[mut] L2-i: the record without the node inside the edge; rc=1; 29s; restored=True
