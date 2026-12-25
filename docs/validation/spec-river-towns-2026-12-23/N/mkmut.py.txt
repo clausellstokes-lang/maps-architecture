@@ -1,0 +1,33 @@
+# Writes the mutants of the working form beside it, course-m01.ts and so on.
+E='/home/user/wt-eh1/plat/packages/layout/src/enceinte/'
+s=open(E+'course-clean.ts').read()
+M={
+'m01':('not put again',[("line = putAgain(next);","line = next;")]),
+'m02':('the middle taken beside a gate',[("    if (a.gate === b.gate) return half;\n","    if (gap > 0) return half;\n")]),
+'m03':('farther from the other stop, nearer the gate',[("return a.gate ? off : gap - off;","return a.gate ? gap - off : off;")]),
+'m04':('a gate stays in its own part: only the side it stood in is read',[("const c = putGate(street, bends.map((q) => q.at), true);","const k0 = bends.slice(1, -1).filter((q) => reach(q) <= reach(p)).length;\n        const c0 = putGate(street, [bends[k0].at, bends[k0 + 1].at], true);\n        const c = c0 === null ? null : { side: k0, u: c0.u };")]),
+'m05':('only the gate next to the set point put again',[("const c = putGate(street, bends.map((q) => q.at), true);","const at0 = run.indexOf(p); const next2 = run[at0 + 1] ?? ring[i]; const by = [run[at0 - 1], next2].some((q) => q?.added === true);\n        const c = by ? putGate(street, bends.map((q) => q.at), true) : null;\n        if (!by) { gates[street] = p.at; }")]),
+'m06':('an entry stays though the gate was placed after all',[("      unplaced.delete(index);\n","")]),
+'m07':('the entries written before the laws\' repair',[("  const cutAt = (a: Stop","  const early = new Map(unplaced);\n  const cutAt = (a: Stop"),("  // The gates that no straight side took, in the ring's order.\n","  unplaced.clear(); for (const [k, v] of early) unplaced.set(k, v);\n")]),
+'m08':('missed read before the repair, the entries after it',[("  const cutAt = (a: Stop","  const early = [...unplaced.keys()];\n  const cutAt = (a: Stop"),("  for (const index of missed) {\n    const { at: old","  for (const index of early) {\n    const { at: old")]),
+'m09':('the gates in the list\'s order on a side',[("        on.sort((x, y) => x.off - y.off);\n","")]),
+'m10':('a gate put again keeps its place along the edge',[("const s = c === null ? p.s : a.s + c.u * roundOf(bends[side + 1].s - a.s, length);","const s = p.s;")]),
+'m11':('no 24 m kept from the other stop',[("gap - GATE_BANK_CM)","gap)")]),
+'m12':('the entries in the streets\' order',[("  const missed = slots.flatMap(({ anchor }) => (anchor?.kind === 'gate' && unplaced.has(anchor.index) ? [anchor.index] : []));","  const missed = [...unplaced.keys()].sort((x, y) => x - y);")]),
+'m13':('put again once, after the last round',[("    line = putAgain(next);\n  }\n","    line = next;\n  }\n  line = putAgain(line);\n")]),
+'m15':('the band asked of a gate put again',[("(again || g.within","(g.within")]),
+'m17':('a point set between two gates',[("if (a.gate && b.gate && stops.some((p) => !p.gate)) {","if (a.gate && b.gate && stops.length < 0) {")]),
+'m18':('beyond the gates on one side only',[("const beyond = [from, to].filter(","const beyond = [from].filter(")]),
+'m19':('beyond the gates however short the stretch',[("stretch(j) >= 2 * GATE_BANK_CM","stretch(j) >= HALVING_MIN_CM")]),
+'m20':('the line begins at another stop though no gate was put again',[("return any ? out : stops;","return out;")]),
+'m16':('a gate that no side takes keeps its last place, with its entry',[("    gates[index] = old;\n","    if (!again) gates[index] = old;\n")]),
+'m14':('the first lawful cut taken, not the nearest',[("if (d >= far || waters","if (best !== null || waters")]),
+}
+import json
+for k,(t,e) in M.items():
+    x=s
+    for a,b in e:
+        assert x.count(a)==1,(k,x.count(a),a)
+        x=x.replace(a,b)
+    open(E+f'course-{k}.ts','w').write(x)
+json.dump({k:v[0] for k,v in M.items()},open('mutants.json','w'),indent=1)

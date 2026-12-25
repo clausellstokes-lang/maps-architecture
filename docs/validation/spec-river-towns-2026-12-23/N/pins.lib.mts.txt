@@ -1,0 +1,32 @@
+import { readFileSync } from 'node:fs';
+export type Pt={x:number;y:number};
+export const D='/home/user/wt-eh1/plat/packages/layout/';
+export const mod=async(n:string)=>(await import(`${D}src/enceinte/${n==='real'?'course':'zz-'+n}.ts`)) as any;
+const H0=(await import(`${D}src/enceinte/course.ts`)) as any;
+export const P=(x:number,y:number):Pt=>({x:Math.round(x),y:Math.round(y)});
+export const base=(edge:Pt[],streets:any[],more:any={})=>{const banks=(more.waters??[]).flatMap((w:any)=>[w.ring,...(w.holes??[])].flat());return{edge,streets,ways:streets.map((s)=>s.line),waters:[],core:[],height:()=>0,bandCm:4000,near:(b:any)=>banks.filter((q:Pt)=>q.x>=b.minX&&q.x<=b.maxX&&q.y>=b.minY&&q.y<=b.maxY),pointSpacingCm:7000,crossingSlideCm:4000,turnWeight:1,departureWeight:1,heightCapM:1,...more};};
+export const storedF=(f:string)=>{const {terrain,nearPts,edge,streets,ways,waters,core,bandCm}=JSON.parse(readFileSync(f,'utf8'));return base(edge,streets,{ways,waters,core,bandCm,height:H0.heightAt(terrain),...(nearPts?{near:(b:any)=>nearPts.filter((q:Pt)=>q.x>=b.minX&&q.x<=b.maxX&&q.y>=b.minY&&q.y<=b.maxY)}:{})});};
+export const W=(n:string)=>storedF(`/home/user/maps-scratch/gatecorner/walls/${n}.json`);
+export const E=(n:string)=>storedF(`${D}test/enceinte/fixtures/edge-${n}.json`);
+const DEG=Math.PI/180;
+export const square=(H:number,R:number,start=0)=>{const q0=[[1,1],[-1,1],[-1,-1],[1,-1]].flatMap(([x,y],q)=>Array.from({length:13},(_,i)=>{const a=((q+i/12)*Math.PI)/2;return P(100*(x*(H-R)+R*Math.cos(a)),100*(y*(H-R)+R*Math.sin(a)));}));return [...q0.slice(start),...q0.slice(0,start)];};
+export const st=(H:number,y:number,w:number,out=150)=>({at:P(100*H,100*y),line:[P(100*(H-150*Math.cos(w*DEG)),100*(y-150*Math.sin(w*DEG))),P(100*(H+out*Math.cos(w*DEG)),100*(y+out*Math.sin(w*DEG)))]});
+export const west=(H:number)=>({at:P(-100*H,0),line:[P(-100*(H-150),0),P(-100*(H+150),0)]});
+export const made:Record<string,(s?:number)=>any>={
+ TWO:(s=0)=>base(square(430,60,s),[st(430,390,-25),st(430,360,-20),west(430)],{waters:[{body:'w',ring:[P(34500,0),P(34500,120000),P(31500,120000),P(31500,0)]}],crossingSlideCm:0}),
+ BETWEEN:(s=0)=>base(square(470,10,s),[st(470,455,50),st(470,450,20),west(470)],{crossingSlideCm:0}),
+ THREE:(s=0)=>base(square(430,20,s),[st(430,410,35,20),st(430,385,-15),st(430,345,-35),west(430)],{crossingSlideCm:0}),
+ SHORT:(s=0)=>base(square(430,60,s),[st(430,405,5),st(430,380,40),west(430)]),
+ ORDER:(s=0)=>base(square(400,120,s),[{at:P(40000,0),line:[P(46000,0),P(60000,0)]},{at:P(-40000,0),line:[P(-46000,0),P(-60000,0)]}]),
+ HAIRPIN:(s=0)=>base(square(400,120,s),[{at:P(40000,8000),line:[P(25000,3000),P(45000,3000),P(45000,8000),P(30000,8000)]},west(400)]),
+};
+export const gap=(a:Pt,b:Pt)=>Math.hypot(b.x-a.x,b.y-a.y);
+const same=(a:Pt,b:Pt)=>a.x===b.x&&a.y===b.y;
+export const turn=(a:Pt,b:Pt,c:Pt,d:Pt)=>{const ux=b.x-a.x,uy=b.y-a.y,vx=d.x-c.x,vy=d.y-c.y;return Math.atan2(ux*vy-uy*vx,ux*vx+uy*vy)/DEG;};
+export const along=(l:Pt[],i:number,t:number,arm:number,way:1|-1):Pt=>{const n=l.length;let from={x:l[i].x+t*(l[(i+1)%n].x-l[i].x),y:l[i].y+t*(l[(i+1)%n].y-l[i].y)};let k=way===1?(i+1)%n:i;if(way===-1&&t===0)k=(i+n-1)%n;let need=arm;for(;;){const to=l[k];const d=gap(from,to);if(d>=need&&d>0)return{x:from.x+(to.x-from.x)*need/d,y:from.y+(to.y-from.y)*need/d};need-=d;from=to;k=(k+way+n)%n;}};
+export const turnAt=(l:Pt[],i:number,t:number,arm:number)=>{const n=l.length;const at={x:l[i].x+t*(l[(i+1)%n].x-l[i].x),y:l[i].y+t*(l[(i+1)%n].y-l[i].y)};return turn(along(l,i,t,arm,-1),at,at,along(l,i,t,arm,1));};
+export const nearest=(p:Pt,l:Pt[])=>{let b={d:Infinity,i:0,t:0};l.forEach((a,i)=>{const c=l[(i+1)%l.length];const dx=c.x-a.x,dy=c.y-a.y,q=dx*dx+dy*dy;const t=q===0?0:Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/q));const d=Math.hypot(a.x+t*dx-p.x,a.y+t*dy-p.y);if(d<b.d)b={d,i,t};});return b;};
+export const straight=(c:any)=>{const bad:string[]=[];const n=c.line.length;const isG=(p:Pt)=>c.gates.some((g:Pt)=>same(g,p));c.gates.forEach((g:Pt,k:number)=>{const i=c.line.findIndex((p:Pt)=>same(p,g));if(i<0){bad.push(`${k} off`);return;}let a=i,b=i;do a=(a+n-1)%n;while(isG(c.line[a]));do b=(b+1)%n;while(isG(c.line[b]));const A=c.line[a],B=c.line[b];const d=Math.abs((B.x-A.x)*(g.y-A.y)-(B.y-A.y)*(g.x-A.x))/gap(A,B);const told=c.held.some((h:any)=>h.at==='gate'&&h.index===k&&(h.why==='missed'||h.why==='far'));if((d<=3)===told)bad.push(`gate${k} ${d.toFixed(1)}cm ${told?'told':'untold'} t5=${turnAt(c.line,i,0,500).toFixed(1)}`);});return bad;};
+export const sharp=(c:any,edge:Pt[],over=60)=>c.line.flatMap((p:Pt,i:number)=>{const n=c.line.length;const t=turn(c.line[(i+n-1)%n],p,p,c.line[(i+1)%n]);if(Math.abs(t)<=over)return[];const g=Math.min(...c.gates.map((q:Pt)=>gap(p,q)));const e=nearest(p,edge);const et=turnAt(edge,e.i,e.t,7000);return g<=10000&&Math.abs(et)<60?[`${t.toFixed(1)}@${p.x},${p.y} gate ${(g/100).toFixed(1)}m edge ${et.toFixed(1)}`]:[];});
+export const nearCorner=(c:any)=>Math.min(...c.line.filter((p:Pt)=>!c.gates.some((g:Pt)=>same(g,p))).map((p:Pt)=>Math.min(...c.gates.map((g:Pt)=>gap(p,g)))));
+export const ccw=(l:Pt[])=>l;

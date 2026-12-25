@@ -12,6 +12,9 @@
 // A laid line that fails a check is refused with a text that begins `laid:` or with the check's own, and its caller traces
 // the stage on its edge instead; one check is the laid line's alone: no gate's two sides meet at under 100° (`laid: a
 // gate's angle`; the other line holds its gates' floors as it is made).
+// Where the boundary runs in a water and comes back to the bank it left, the trace follows that bank, and the stretch of
+// bank stands for the boundary in the band (C-0700; `crossWater`'s `shores`, or the laid line's): a side keeps the band when
+// the whole of it lies within 40 m of the boundary or the whole of it within 40 m of one such stretch.
 // §4.2 S3 (9)'s band (40 m from the boundary as given, never the ring after the water splice) is held on every side by
 // the smoothing and the simplify and proved before the commit and again on the line the insertion placed; a trace not
 // proved within it is refused E_INVARIANT `band`, never committed (C-0232); where it is the insertion that moved a side
@@ -33,7 +36,7 @@ import { err, simplify, STAGES, type Cm, type Kernel, type KernelResult, type Ke
 import type { Enceinte, Gate, GateSite, Id, Reservation, Terrain, WaterSet } from '@plat/model';
 import { classifyArcs } from './closure.js';
 import type { CourseInput } from './course.js';
-import { bandBreaches, bandLimit, ccw, departure, distToRing, footOn, lat, openRing, sideDeparture, sideHolds, TOUCH_CM } from './plane.js';
+import { bandBreaches, bandLimit, ccw, departure, distToRing, footOn, lat, openRing, sideDeparture, sideHolds, thereAndBack, TOUCH_CM } from './plane.js';
 import { cosFloorOf, keepsFloor, pinFloors, smoothPinned } from './pull.js';
 import { defectOf, placePins, rungVerdict, unionOuter } from './rungs.js';
 import type { EnceinteContext, EnceinteStrategy, TraceOptions, TracePolicy, Traced, TraceReport, WallRung, WaterGate, XY } from './types.js';
@@ -191,7 +194,9 @@ export function traceBase(
   // the points kept are the crossings' ends.
   const crossed = laid === undefined
     ? crossWater(withGates(ring0, gateSites), gatePins, waters, arenaVertices(k, arena), { ring: ring0, bandCm: band })
-    : { ring: [...laid.line], crossings: [...laid.crossings], keep: new Set(laid.crossings.flatMap((c) => [key(c.entry), key(c.exit)])) };
+    : { ring: [...laid.line], crossings: [...laid.crossings], keep: new Set(laid.crossings.flatMap((c) => [key(c.entry), key(c.exit)])), shores: laid.shores };
+  // The stretches of bank that stand for the boundary in the band, each as a closed ring (C-0700).
+  const banks = crossed.shores.map(thereAndBack);
   // A water gate's wet side is its chord between its two bank pins, laid as one edge (§2.2 rule 7; N-54 (1), strict):
   // a crossing with no clear chord is refused here, nothing written (C-0300).
   const unclear = crossed.crossings.find((c) => !c.clear);
@@ -212,14 +217,14 @@ export function traceBase(
 
   // (2) The line: the laid one as it is, or the boundary smoothed, repaired and simplified. The band is held against the
   // boundary as given (`ring0`), never the ring after the water splice (C-0232 (3)).
-  const made = laid === undefined ? smoothedLine(ring, pins, gatePins, core, ring0, band, cells, barred, wet) : laidLine(ring, gatePins, core, cells);
+  const made = laid === undefined ? smoothedLine(ring, pins, gatePins, core, ring0, crossed.shores, band, cells, barred, wet) : laidLine(ring, gatePins, core, cells);
   if (!made.ok) return err(made.code, made.detail);
   const { line, smoothPasses, simplify: simplified, rungs } = made.value;
   // §4.2 S3 (9)'s band, proved on every side of the line before it is committed (C-0232 (2)): a trace that leaves it is
   // refused, never committed (the course, or the smoothing and the simplify, hold it; this is the last word).
   const limit = bandLimit(proofBand);
   // A side the bound does not clear is measured: the bound adds 5 cm, and a short side at 39.95 m keeps the band.
-  const over = bandBreaches(line, ring0, limit).filter((i) => sideDeparture(line[i], line[i + 1 === line.length ? 0 : i + 1], ring0, limit) > limit);
+  const over = bandBreaches(line, ring0, limit).filter((i) => [ring0, ...banks].every((r) => sideDeparture(line[i], line[i + 1 === line.length ? 0 : i + 1], r, limit) > limit));
   if (over.length > 0) {
     return { ok: false, code: 'E_INVARIANT', detail: `band: the trace departs from its boundary by more than ${String(proofBand)} cm on ${String(over.length)} side(s), first from ${key(line[over[0]])} (§4.2 S3 (9); C-0232)` };
   }
@@ -280,8 +285,8 @@ export function traceBase(
     const run = wallRun.view === 'edges' && wallRun.runs.length === 1 ? wallRun.runs[0].map((h) => ({ x: pl.vertices.x[pl.halfEdges.origin[h]], y: pl.vertices.y[pl.halfEdges.origin[h]] })) : [];
     const placed = run.length >= 3 ? run : ins.value.placed.map((v) => ({ x: pl.vertices.x[v], y: pl.vertices.y[v] }));
     const outAt = run.length >= 3
-      ? placed.findIndex((q, i) => sideDeparture(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, proofBand) > proofBand)
-      : placed.findIndex((q, i) => !sideHolds(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, proofBand));
+      ? placed.findIndex((q, i) => sideDeparture(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, proofBand) > proofBand && banks.every((r) => sideDeparture(q, placed[i + 1 === placed.length ? 0 : i + 1], r, proofBand) > proofBand))
+      : placed.findIndex((q, i) => ![ring0, ...banks].some((r) => sideHolds(q, placed[i + 1 === placed.length ? 0 : i + 1], r, proofBand)));
     if (outAt >= 0) return err('E_INVARIANT', `band: the inserted trace departs from its boundary by more than ${String(proofBand)} cm from ${key(placed[outAt])} (§4.2 S3 (9); C-0232) [${BAND_MOVED_TAG}]`);
     for (const w of wgs) {
       const banks = w.banks as [VertexRef, VertexRef];
@@ -367,7 +372,7 @@ function laidLine(line: readonly LatticePoint[], gatePins: ReadonlySet<string>, 
  * Each gate holds its floor (C-0556; Q173): the line crosses each arterial as the boundary did. A trace the rung does not
  * repair is refused, the later rungs' class (M1, C-0085); a refusal of the rung's engine keeps its own words.
  */
-function smoothedLine(ring: readonly LatticePoint[], pins: ReadonlySet<string>, gatePins: ReadonlySet<string>, core: readonly LatticePoint[][], ring0: readonly LatticePoint[], band: number, cells: WallCells, barred: readonly Polygon[], wet: ReturnType<typeof wetSides>): KernelResult<MadeLine> {
+function smoothedLine(ring: readonly LatticePoint[], pins: ReadonlySet<string>, gatePins: ReadonlySet<string>, core: readonly LatticePoint[][], ring0: readonly LatticePoint[], shores: readonly (readonly XY[])[], band: number, cells: WallCells, barred: readonly Polygon[], wet: ReturnType<typeof wetSides>): KernelResult<MadeLine> {
   const floors = pinFloors(ring, pinMask(ring, gatePins), cells.minAngleCdeg);
   const floorAt = new Map<string, number>();
   ring.forEach((q, i) => {
@@ -375,6 +380,7 @@ function smoothedLine(ring: readonly LatticePoint[], pins: ReadonlySet<string>, 
   });
   let line: LatticePoint[] = openRing(smoothPinned(ring, pinMask(ring, pins), cells.smoothPasses, ring0, band, barred, wet, floors));
   const rungs: WallRung[] = [];
+  const banks = shores.map(thereAndBack);
   const defect = defectOf(line, core);
   if (defect !== null) {
     // A line whose angle at a gate is under the gate's floor does not hold either (C-0556): it crosses that arterial at a
@@ -392,10 +398,10 @@ function smoothedLine(ring: readonly LatticePoint[], pins: ReadonlySet<string>, 
     let refused: string | null = null;
     let cand: LatticePoint[] = line;
     if (un.ok) {
-      const simple = simplifiedInBand(un.value, ring0, band, cells, barred, pins, floorAt);
+      const simple = simplifiedInBand(un.value, ring0, band, cells, barred, pins, floorAt, banks);
       refused = simple.refused;
       cand = simple.line ?? un.value;
-      why = rungVerdict(cand, ring0, band, core, wet) ?? (breaksFloor(cand) ? 'pin_lost' : null);
+      why = rungVerdict(cand, ring0, band, core, wet, shores) ?? (breaksFloor(cand) ? 'pin_lost' : null);
     } else {
       why = un.detail === 'fixed' ? 'pin_lost' : 'empty';
     }
@@ -408,7 +414,7 @@ function smoothedLine(ring: readonly LatticePoint[], pins: ReadonlySet<string>, 
   // The topology-preserving simplify: the water and the reservations its obstacles, the pins kept, and held within the
   // band (C-0226 (4)); its result unused only when it still shows a defect.
   const before = line.length;
-  const simple = simplifiedInBand(line, ring0, band, cells, barred, pins, floorAt);
+  const simple = simplifiedInBand(line, ring0, band, cells, barred, pins, floorAt, banks);
   const used = simple.line !== null && defectOf(simple.line, core) === null && wet.firstOver(simple.line) < 0 ? simple.line : null;
   line = used ?? line;
   return {
@@ -432,8 +438,11 @@ export function simplifyInBand(line: readonly LatticePoint[], ring: readonly XY[
   return simplifiedInBand(line, ring, band, cells, barred, pins, floors).line;
 }
 
-/** `simplifyInBand` with the kernel's refusal, its code and text, where that is why there is no line (C-0650). */
-function simplifiedInBand(line: readonly LatticePoint[], ring: readonly XY[], band: number, cells: WallCells, barred: readonly Polygon[], pins: ReadonlySet<string>, floors?: ReadonlyMap<string, number>): { readonly line: LatticePoint[] | null; readonly refused: string | null } {
+/**
+ * `simplifyInBand` with the kernel's refusal, its code and text, where that is why there is no line (C-0650); `banks` the
+ * closed rings of the banks that stand for the boundary: a side proved to keep the band of one of them holds (C-0700).
+ */
+function simplifiedInBand(line: readonly LatticePoint[], ring: readonly XY[], band: number, cells: WallCells, barred: readonly Polygon[], pins: ReadonlySet<string>, floors?: ReadonlyMap<string, number>, banks: readonly (readonly XY[])[] = []): { readonly line: LatticePoint[] | null; readonly refused: string | null } {
   const none = { line: null, refused: null };
   const held = new Set(pins);
   const limit = bandLimit(band);
@@ -448,7 +457,7 @@ function simplifiedInBand(line: readonly LatticePoint[], ring: readonly XY[], ba
     for (let i = 0; i < out.length && worst < 0; i += 1) {
       const a = out[i];
       const b = out[i + 1 === out.length ? 0 : i + 1];
-      if (sideHolds(a, b, ring, limit)) continue;
+      if (sideHolds(a, b, ring, limit) || banks.some((r) => sideHolds(a, b, r, limit))) continue;
       // The removed vertices between a and b: pin the farthest from the side ab.
       const to = at[i + 1 === out.length ? 0 : i + 1];
       let worstD = -1;

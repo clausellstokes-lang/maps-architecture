@@ -1,0 +1,80 @@
+course RED
+   W67: gates 3 bent and not told, or told and straight
+   W156: gates 4 bent and not told, or told and straight
+   W153: gates 6 bent and not told, or told and straight
+   W233: out of the band
+   W242: gates 4 bent and not told, or told and straight
+   two: gates 1 bent and not told, or told and straight
+   between: gates 0,1 bent and not told, or told and straight
+   three: gates 0,1,2 bent and not told, or told and straight
+   short: gates 0,1 bent and not told, or told and straight
+course-clean green
+course-all green
+course-m01 RED
+   W67: gates 3 bent and not told, or told and straight
+   W156: gates 4 bent and not told, or told and straight
+   W153: gates 6 bent and not told, or told and straight
+   W233: out of the band
+   W242: gates 4 bent and not told, or told and straight
+   two: gates 1 bent and not told, or told and straight
+   between: gates 0,1 bent and not told, or told and straight
+   three: gates 0,1,2 bent and not told, or told and straight
+   short: gates 0,1 bent and not told, or told and straight
+course-m02 RED
+   W67: told "gate3:outward:17.2" for ""
+   W233: told "gate5:outward:66.1" for "gate5:outward:41.4"
+   W242: points 77 for 79
+   two: told "gate0:outward:34.7" for "gate0:outward:40.1"
+   between: told "gate0:outward:11.7 gate1:outward:19.3" for "gate0:outward:12.3 gate1:outward:20.9"
+   three: told "gate0:outward:17.2 gate1:outward:23.8" for "gate0:outward:17.9 gate1:outward:23.2"
+   short: told "gate0:outward:37.9" for "gate0:outward:36.2"
+course-m03 RED
+   W67: told "gate3:outward:27.8" for ""
+   W233: told "gate5:outward:37.9" for "gate5:outward:41.4"
+   W242: points 76 for 79
+   two: told "gate0:outward:37.6" for "gate0:outward:40.1"
+   between: told "gate0:outward:76.5 gate1:outward:76.9" for "gate0:outward:12.3 gate1:outward:20.9"
+   three: told "gate0:outward:75.8 gate1:outward:38.8" for "gate0:outward:17.9 gate1:outward:23.2"
+   short: told "gate0:outward:47.9 gate1:outward:20.8" for "gate0:outward:36.2"
+course-m04 RED
+   W233: touches itself
+course-m05 RED
+   two: told "gate0:missed:51.3" for "gate0:outward:40.1"
+   three: gates 0 bent and not told, or told and straight
+course-m06 RED
+   two: gates 0 bent and not told, or told and straight
+course-m07 RED
+   two: gates 0 bent and not told, or told and straight
+course-m09 RED
+   two: touches itself
+course-m10 RED
+   W233: told "gate5:outward:30.6" for "gate5:outward:41.4"
+   short: told "gate0:outward:34.2" for "gate0:outward:36.2"
+course-m11 RED
+   W233: told "gate5:outward:22.4" for "gate5:outward:41.4"
+   W242: corners ["64.2"] for []
+   between: told "gate0:outward:11.0 gate1:outward:19.9" for "gate0:outward:12.3 gate1:outward:20.9"
+   three: told "gate2:outward:24.8" for "gate0:outward:17.9 gate1:outward:23.2"
+   short: out of the band
+course-m12 RED
+   order: not the bytes of today
+course-m13 RED
+   W233: told "gate5:outward:78.5" for "gate5:outward:41.4"
+   W242: points 76 for 79
+   between: told "gate0:outward:86.1 gate1:outward:82.2" for "gate0:outward:12.3 gate1:outward:20.9"
+   three: told "gate1:outward:14.2" for "gate0:outward:17.9 gate1:outward:23.2"
+   short: told "gate0:outward:57.6 gate1:outward:34.3" for "gate0:outward:36.2"
+course-m14 RED
+   hairpin: not the bytes of today
+course-m15 RED
+   W233: told "gate5:far:82.5" for "gate5:outward:41.4"
+course-m17 RED
+   between: told "gate0:outward:87.2 gate1:outward:88.2" for "gate0:outward:12.3 gate1:outward:20.9"
+   three: told "gate0:outward:42.6 gate1:outward:51.0" for "gate0:outward:17.9 gate1:outward:23.2"
+   short: told "gate0:outward:45.1 gate1:outward:42.4" for "gate0:outward:36.2"
+course-m18 RED
+   between: told "gate0:outward:28.9 gate1:outward:19.2" for "gate0:outward:12.3 gate1:outward:20.9"
+   three: told "gate1:outward:12.4 gate2:outward:10.6" for "gate0:outward:17.9 gate1:outward:23.2"
+   short: told "gate0:outward:31.7 gate1:outward:21.1" for "gate0:outward:36.2"
+course-m19 RED
+   short: told "gate0:outward:33.1" for "gate0:outward:36.2"
