@@ -467,20 +467,21 @@ function runStraight(out: LatticePoint[], walk: BankWalk, other: XY, pins: Reado
  * Returns the new ring, the crossings in boundary order and the keys of every point the trace must keep (the bank
  * points, the shore points a routed crossing walks and any boundary point kept in the water). Without a band the land sides
  * beside a settled bank are not looked at and nothing is routed or cut back: `waterGates` alone calls so, and it reads a
- * trace that is committed already.
+ * trace that is committed already. `shores` is each graze's stretch of bank, in boundary order (C-0700): the points from
+ * where the boundary meets the bank to where it leaves it. A crossing gives none, neither its chord nor a walk along a bank.
  */
-export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], near?: VerticesIn, band?: BankRouteBand): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string> } {
+export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], near?: VerticesIn, band?: BankRouteBand): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string>; shores: LatticePoint[][] } {
   // The crossings to be routed whatever their chord (C-0567), named by their first cut; each round adds one or more.
   const along = new Set<number>();
   for (;;) {
     const r = crossOnce(ring, pins, waters, near ?? ringVertices(waters), band, along);
-    if (r.again.length === 0) return { ring: r.ring, crossings: r.crossings, keep: r.keep };
+    if (r.again.length === 0) return { ring: r.ring, crossings: r.crossings, keep: r.keep, shores: r.shores };
     for (const i of r.again) along.add(i);
   }
 }
 
 /** One round of `crossWater`: `along` the crossings (by their cut) routed whatever their chord; `again` those it asks to add. */
-function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], src: VerticesIn, band: BankRouteBand | undefined, along: ReadonlySet<number>): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string>; again: readonly number[] } {
+function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], src: VerticesIn, band: BankRouteBand | undefined, along: ReadonlySet<number>): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string>; shores: LatticePoint[][]; again: readonly number[] } {
   const n = ring.length;
   const keep = new Set<string>();
   const cuts: { s: number; t: number; w: number; j: number; u: number }[] = [];
@@ -494,7 +495,7 @@ function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, wat
       }
     });
   }
-  if (cuts.length === 0) return { ring: [...ring], crossings: [], keep, again: [] };
+  if (cuts.length === 0) return { ring: [...ring], crossings: [], keep, shores: [], again: [] };
   cuts.sort((p, q) => p.s - q.s || p.t - q.t || p.w - q.w || p.j - q.j);
   const pointAt = (c: { s: number; t: number }): XY => {
     const a = ring[c.s];
@@ -507,6 +508,7 @@ function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, wat
   };
   const out: LatticePoint[] = [];
   const crossings: WaterCrossing[] = [];
+  const shores: LatticePoint[][] = [];
   const ringOf: WaterRing[] = [];
   // Per crossing: the cut it starts at, and the two walks of a routed one (null otherwise).
   const cutOf: number[] = [];
@@ -569,6 +571,7 @@ function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, wat
         }
         push(end);
         keep.add(`${String(end.x)},${String(end.y)}`);
+        shores.push([entry, ...arc.vertices, end]);
         continue;
       }
     }
@@ -648,10 +651,10 @@ function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, wat
       again.push(cutOf[i]);
       settled[i] = { ...crossings[i], clear: false };
     });
-    if (again.some((i) => !along.has(i))) return { ring: placed, crossings: settled, keep, again };
-    if (again.length > 0) return { ring: swapped(out, crossings, settled), crossings: settled, keep: keptOf(keep, crossings, settled), again: [] };
+    if (again.some((i) => !along.has(i))) return { ring: placed, crossings: settled, keep, shores, again };
+    if (again.length > 0) return { ring: swapped(out, crossings, settled), crossings: settled, keep: keptOf(keep, crossings, settled), shores, again: [] };
   }
-  return { ring: placed, crossings: settled, keep: keptOf(keep, crossings, settled), again: [] };
+  return { ring: placed, crossings: settled, keep: keptOf(keep, crossings, settled), shores, again: [] };
 }
 
 /** Where each bank the settling moved stands now, by the key of its place before. */

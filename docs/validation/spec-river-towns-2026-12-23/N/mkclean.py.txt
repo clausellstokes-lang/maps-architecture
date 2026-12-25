@@ -1,0 +1,173 @@
+p='/home/user/wt-eh1/plat/packages/layout/src/enceinte/course-clean.ts'
+s=open(p).read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a)
+    s=s.replace(a,b)
+r("""// * A gate is no corner. It takes no part in the shape and is put afterwards where its street cuts the straight side
+//   between its two neighbours.
+""","""// * A gate is no corner. It takes no part in the shape and is put afterwards where its street cuts the straight side
+//   between its two neighbours, and again when the laws have set a point between them.
+""")
+r("""interface Stop {
+  readonly at: LatticePoint;
+  readonly s: number;
+  readonly gate: boolean;
+}""","""interface Stop {
+  readonly at: LatticePoint;
+  readonly s: number;
+  readonly gate: boolean;
+  /** At a gate: its street's index. */
+  readonly street?: number;
+  /** Set in by the laws' repair: no stop of the shape. */
+  readonly added?: boolean;
+}""")
+a=s.index("  const gateOf = (i: number, index: number): LatticePoint => {")
+b=s.index("  let line: Stop[] = [];\n  slots.forEach")
+s=s[:a]+"""  /** Why a gate stands at its old place and on no straight side, by its street; read when the laws are kept. */
+  const unplaced = new Map<number, 'missed' | 'far'>();
+  /**
+   * Puts the gate of a street where the street cuts the straight sides between `stops`, nearest its old place. Gives the
+   * side it stands on and its share of it; null where it keeps its old place, `unplaced` saying why. `again`: the band is
+   * not asked of it, for its sides are read against the band after it and answer for it.
+   */
+  const putGate = (index: number, stops: readonly LatticePoint[], again: boolean): { side: number; u: number } | null => {
+    const { at: old, line } = streets[index];
+    let best: { p: XY; side: number; u: number } | null = null;
+    let far = Infinity;
+    for (let side = 0; side + 1 < stops.length; side += 1) {
+      for (let j = 0; j + 1 < line.length; j += 1) {
+        const x = crossParams(line[j], line[j + 1], stops[side], stops[side + 1]);
+        if (x === null || x.u < 0.02 || x.u > 0.98) continue;
+        const p = between(line[j], line[j + 1], x.t);
+        const d = dist(p, old);
+        if (d >= far || waters.some((w) => inside(w.ring, p) || distToRing(p, w.ring) < GATE_CLEAR_CM)) continue;
+        far = d;
+        best = { p, side, u: x.u };
+      }
+    }
+    if (best !== null && far <= GATE_REACH_BANDS * bandCm && (again || g.within(best.p, limit))) {
+      gates[index] = lat(best.p);
+      unplaced.delete(index);
+      return best;
+    }
+    gates[index] = old;
+    unplaced.set(index, best === null ? 'missed' : 'far');
+    return null;
+  };
+"""+s[b:]
+r("  const missed: number[] = [];\n","")
+r("""      gates[anchor.index] = gateOf(i, anchor.index);
+      line.push({ at: gates[anchor.index], s, gate: true });
+""","""      const a = seen(beside(i, -1), -1);
+      const b = seen(beside(i, 1), 1);
+      putGate(anchor.index, a === null || b === null ? [] : [a, b], false);
+      line.push({ at: gates[anchor.index], s, gate: true, street: anchor.index });
+""")
+r("""  // A side that breaks a law is halved at the middle of its stretch of the edge. By length, not at the edge's farthest
+  // vertex: of two corners equally far a centimetre would choose.
+""","""  // A side that breaks a law takes a point of the edge: the middle of its stretch. By length, not the edge's farthest
+  // vertex: of two corners equally far a centimetre would choose. Between a gate and a stop that is none the point stands
+  // farther from the gate, where a point beside a gate would: 1.1 spacings off, 24 m short of the other stop.
+  const cutAt = (a: Stop, b: Stop, gap: number): number => {
+    const half = gap * 0.5;
+    if (a.gate === b.gate) return half;
+    const off = Math.max(half, Math.min(GATE_SPACING * spacing, gap - GATE_BANK_CM));
+    return a.gate ? off : gap - off;
+  };
+  /**
+   * The gates put again wherever a point was set in between two stops of the shape with a gate between them: every gate
+   * there on the straight sides that now run from the one stop to the other, and in the sides' order.
+   */
+  const putAgain = (stops: Stop[]): Stop[] => {
+    const own = (p: Stop): boolean => !p.gate && p.added !== true;
+    const first = stops.findIndex(own);
+    if (first < 0) return stops;
+    let any = false;
+    const ring = [...stops.slice(first), ...stops.slice(0, first), stops[first]];
+    const out: Stop[] = [];
+    let from = 0;
+    for (let i = 1; i < ring.length; i += 1) {
+      if (!own(ring[i])) continue;
+      const run = ring.slice(from, i);
+      const bends = [...run.filter((p) => !p.gate), ring[i]];
+      from = i;
+      if (bends.length === 2 || !run.some((p) => p.gate)) {
+        out.push(...run);
+        continue;
+      }
+      any = true;
+      const reach = (p: Stop): number => roundOf(p.s - bends[0].s, length);
+      const put = run.filter((p) => p.gate).map((p) => {
+        const street = p.street as number;
+        const c = putGate(street, bends.map((q) => q.at), true);
+        // A gate at its old place keeps its place along the edge, and the side that lies there.
+        const side = c?.side ?? bends.slice(1, -1).filter((q) => reach(q) <= reach(p)).length;
+        const a = bends[side];
+        const s = c === null ? p.s : a.s + c.u * roundOf(bends[side + 1].s - a.s, length);
+        return { side, off: dist(gates[street], a.at), stop: { ...p, at: gates[street], s } };
+      });
+      bends.slice(0, -1).forEach((a, side) => {
+        const on = put.filter((q) => q.side === side);
+        const places = on.map((q) => q.stop.s).sort((x, y) => roundOf(x - a.s, length) - roundOf(y - a.s, length));
+        on.sort((x, y) => x.off - y.off);
+        out.push(a, ...on.map((q, j) => ({ ...q.stop, s: places[j] })));
+      });
+    }
+    // Where no gate was put again the line is given back as it came, its first stop with it.
+    return any ? out : stops;
+  };
+""")
+r("""  for (let round = 0; round < HALVING_ROUNDS; round += 1) {
+    const next = line.flatMap((a, i) => {
+      const b = line[i + 1 === line.length ? 0 : i + 1];
+      const gap = roundOf(b.s - a.s, length);
+      if (isChord(a.at, b.at) || gap < HALVING_MIN_CM || (g.inBand(a.at, b.at) && !water.over(a.at, b.at) && !cutsCore(a.at, b.at))) return [a];
+""","""  /** The sides, each named by its first stop's place in the line, that take a point in this round. */
+  const cutSides = (stops: readonly Stop[]): Set<number> => {
+    const n = stops.length;
+    const next = (i: number): number => (i + 1 === n ? 0 : i + 1);
+    const stretch = (i: number): number => roundOf(stops[next(i)].s - stops[i].s, length);
+    const cut = new Set<number>();
+    stops.forEach((a, i) => {
+      const b = stops[next(i)];
+      if (isChord(a.at, b.at) || stretch(i) < HALVING_MIN_CM || (g.inBand(a.at, b.at) && !water.over(a.at, b.at) && !cutsCore(a.at, b.at))) return;
+      // Between two gates a point would be a corner beside both: the straight side is cut beyond them instead, before the
+      // first gate and after the last, as long as such a point stands 24 m from the gate.
+      if (a.gate && b.gate && stops.some((p) => !p.gate)) {
+        let from = i;
+        while (stops[from].gate) from = from === 0 ? n - 1 : from - 1;
+        let to = next(i);
+        while (stops[next(to)].gate) to = next(to);
+        const beyond = [from, to].filter((j) => stretch(j) >= 2 * GATE_BANK_CM);
+        for (const j of beyond) cut.add(j);
+        if (beyond.length > 0) return;
+      }
+      cut.add(i);
+    });
+    return cut;
+  };
+  for (let round = 0; round < HALVING_ROUNDS; round += 1) {
+    const cut = cutSides(line);
+    const next = line.flatMap((a, i) => {
+      if (!cut.has(i)) return [a];
+      const b = line[i + 1 === line.length ? 0 : i + 1];
+      const gap = roundOf(b.s - a.s, length);
+""")
+r("""      const s = a.s + gap * 0.5;
+      return [a, { at: lat(loop.at(s)), s, gate: false }];
+    });
+    if (next.length === line.length) break;
+    line = next;
+  }
+""","""      const s = a.s + cutAt(a, b, gap);
+      return [a, { at: lat(loop.at(s)), s, gate: false, added: true }];
+    });
+    if (next.length === line.length) break;
+    line = putAgain(next);
+  }
+  // The gates that no straight side took, in the ring's order.
+  const missed = slots.flatMap(({ anchor }) => (anchor?.kind === 'gate' && unplaced.has(anchor.index) ? [anchor.index] : []));
+  for (const index of missed) held.push({ at: 'gate', index, why: unplaced.get(index) as 'missed' | 'far' });
+""")
+open(p,'w').write(s)

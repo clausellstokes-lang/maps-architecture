@@ -38,12 +38,12 @@ const OWN = { ok: false, code: 'E_WORK_LIMIT', detail: 'planted: the engine' } a
 const EMPTY = { ok: false, code: 'E_DEGENERATE', detail: 'empty' } as const;
 const callsOf = (op: Op): unknown[] => seen.filter((c) => c.op === op).map((c) => c.by);
 
-/** `traceBase` on a hand boundary (gates on three sides). */
-function edge(boundary: LatticePoint[]) {
+/** `traceBase` on a hand boundary (gates on three sides, and at the points of `more`). */
+function edge(boundary: LatticePoint[], more: readonly LatticePoint[] = []) {
   const site = smallSite(2);
   const { plat, k } = kernelFor(site);
   expect(commitOuterRing(site, k).ok).toBe(true);
-  const gates: GateSite[] = [[-30000, 0], [30000, 0], [0, -30000]].map(([x, y], ordinal) => ({ ordinal, at: P(x, y), bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false }));
+  const gates: GateSite[] = [P(-30000, 0), P(30000, 0), P(0, -30000), ...more].map((at, ordinal) => ({ ordinal, at, bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false }));
   return { plat, r: traceBase(boundary, gates, [], site.terrain, NO_WATER, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k) };
 }
 
@@ -111,15 +111,17 @@ describe('a refusal keeps its own words (C-0650 line 5)', () => {
     expect(e.r).toMatchObject({ ok: false, code: 'E_SELF_INTERSECT', detail: "F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (empty); the later rungs are notBuilt('M1') (§5.2; C-0085)" });
   });
 
+  it('a union whose outer line leaves a gate out is \'pin_lost\', not \'empty\' (N-102)', () => {
+    // The gate stands at the slot's end: where the slot's two walls cross, that end is a hole of the region.
+    const at = P(700, 20000);
+    const line = bentSlot();
+    expect(line).toContainEqual(at);
+    const e = edge(line, [at]);
+    expect(e.r).toMatchObject({ ok: false, code: 'E_SELF_INTERSECT', detail: "F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (pin_lost); the later rungs are notBuilt('M1') (§5.2; C-0085)" });
+  });
+
   it('the strips: the engine\'s refusal of either line comes out of S3 with its code and text', () => {
-    // Both forms of the stage meet it: the course's strips (reported) and the traced line's.
-    const corridors = s3Slice(smallSite(2)).gates.length;
     for (const nth of [0, 1]) {
-      const plan = (): void => {
-        for (let i = 0; i < corridors + nth; i += 1) planted.push({ op: 'buffer', answer: null as never });
-        planted.push({ op: 'buffer', answer: OWN });
-      };
-      void plan;
       const site = smallSite(2);
       const { k } = kernelFor(site);
       expect(commitOuterRing(site, k).ok).toBe(true);

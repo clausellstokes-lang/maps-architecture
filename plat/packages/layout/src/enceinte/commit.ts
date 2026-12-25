@@ -278,7 +278,7 @@ function courseOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet): S
   if (lost >= 0) return not(`the street of gate ${String(slice.gates[lost].ordinal)} does not cross the line at its own gate`);
   const moved = withGatesAt(slice, c.gates);
   if (!moved.ok) return not(`${moved.code} ${moved.detail}`);
-  return { laid: { slice: moved.value, line: { line: c.line, edge: input.edge, crossings: c.crossings } }, report: { laid: true, why: null, held: c.held, furtherCrossings: further } };
+  return { laid: { slice: moved.value, line: { line: c.line, edge: input.edge, crossings: c.crossings, shores: c.shores } }, report: { laid: true, why: null, held: c.held, furtherCrossings: further } };
 }
 
 /** What `traceWithStrips` gives: `slice` the one its wall was laid with, the gates where they stand. */
@@ -291,9 +291,7 @@ type Stage1Wall = Pick<S3Commit, 'enceinte' | 'gates' | 'waterGates' | 'traced' 
  * no course lies or its batch is refused, the trace on the slice's outline with the gates where they were; (3) that trace
  * once more with a slack, where the insertion alone moved it past its band (C-0567); the course has no such second try,
  * for the slack reaches only steps a laid line skips. The report says which form stands and why the course does not. The
- * refusal given back is the second form's. The fifth argument was the pull's cost surface: it is read no more, and stands
- * until growth/boundary.ts stops handing `undefined` for it. The warnings are the batch's, one entry a code, the trace's
- * first.
+ * refusal given back is the second form's. The warnings are the batch's, one entry a code, the trace's first.
  */
 export function traceWithStrips(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet, plaza: Reservation): KernelResult<Stage1Wall> {
   const form = (s: S3Slice, extra: TraceOptions): KernelResult<Stage1Wall> => {

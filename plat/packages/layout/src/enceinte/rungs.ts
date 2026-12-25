@@ -11,7 +11,7 @@
 // what it closed were loops the pull had tied); the later rungs (open chains anchored on a barrier, arterial diversion,
 // posterns, the setback cut) are M1's and the raised-way rung M3a's (C-0085), so a trace the rung does not repair is refused.
 import { booleans, err, type KernelResult, type LatticePoint, type Ring } from '@plat/kernel';
-import { area2, bandBreaches, bandLimit, ccw, crossesCore, d2, footOn, inside, lat, openRing, selfTouches, TOUCH_CM } from './plane.js';
+import { area2, bandBreaches, bandLimit, ccw, crossesCore, d2, footOn, inside, lat, openRing, selfTouches, sideHolds, thereAndBack, TOUCH_CM } from './plane.js';
 import type { XY } from './types.js';
 import type { WetSides } from './wet.js';
 
@@ -25,13 +25,16 @@ export function defectOf(line: readonly XY[], core: readonly (readonly XY[])[]):
 /**
  * Does a rung's trace hold? Null when it is simple, encloses and does not cross the core, has no side over a barred ring
  * but a water gate's course over its water (`wet`, when given; N-54 (1)) and every side is proved to keep the band of
- * the boundary `ring` (§4.2 S3 (9)'s 40 m; `bandBreaches`, C-0232 (2)); else what fails, in that order (C-0226 (6)).
+ * the boundary `ring` (§4.2 S3 (9)'s 40 m; `bandBreaches`, C-0232 (2)) or of one of the stretches of bank that stand for
+ * it (`shores`, C-0700); else what fails, in that order (C-0226 (6)).
  */
-export function rungVerdict(cand: readonly XY[], ring: readonly XY[], bandCm: number, core: readonly (readonly XY[])[], wet?: WetSides): 'self_touch' | 'core' | 'water' | 'band' | null {
+export function rungVerdict(cand: readonly XY[], ring: readonly XY[], bandCm: number, core: readonly (readonly XY[])[], wet?: WetSides, shores: readonly (readonly XY[])[] = []): 'self_touch' | 'core' | 'water' | 'band' | null {
   const d = defectOf(cand, core);
   if (d !== null) return d;
   if (wet !== undefined && wet.firstOver(cand) >= 0) return 'water';
-  return bandBreaches(cand, ring, bandLimit(bandCm)).length > 0 ? 'band' : null;
+  const limit = bandLimit(bandCm);
+  const banks = shores.map(thereAndBack);
+  return bandBreaches(cand, ring, limit).some((i) => !banks.some((b) => sideHolds(cand[i], cand[i + 1 === cand.length ? 0 : i + 1], b, limit))) ? 'band' : null;
 }
 
 /** The ring of `rings` that stands for the trace: the counter-clockwise one holding the core's first point, else the largest. */

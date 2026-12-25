@@ -1,5 +1,5 @@
 // M0-c-02, the course of a wall (§4.4 S5a *Trace* (2), (3); C-0645; hardening round S9): `layCourse` and `heightAt` of
-// src/enceinte/course.ts. Hand rings pin each rule by its figure; ten stored CITY edges (`fixtures/edge-*.json`: the
+// src/enceinte/course.ts; the laws' repair is in repair.test.ts, what both files share in courses.ts. Hand rings pin each rule by its figure; ten stored CITY edges (`fixtures/edge-*.json`: the
 // input of one laying each) pin the steadiness, the counts, the reasons and three places of the wall. Five of them hold
 // the ground as a grid of 20 m cells; five hold the town's own ground (8 m cells, only within 140 m of the edge, 0 beyond)
 // and its arena's vertices near the edge.
@@ -8,182 +8,15 @@
 // moves by more than 30 cm (60 on relief-60 `coarse` 242). A solver stopped early, or one whose whole cost counts a term
 // twice, moves it by half a metre to many metres. Every figure a hand case is held to was measured on the prototype the
 // round names.
-import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { LatticePoint } from '@plat/kernel';
 import { heightAt, layCourse, type Course, type CourseInput, type HeightGrid } from '../../src/enceinte/course.js';
-import { distToRing } from '../../src/enceinte/plane.js';
-import { P } from './support.js';
+import { distToRing, sideDeparture } from '../../src/enceinte/plane.js';
+import { along, apart, DEG, FOUR, gap, indexOf, input, isCrossing, laid, longestSide, nudged, onRay, outwardTurn, point, RING, ringOf, river, same, shapeOf, sidesOf, stored, STORED, street, TAU, type Pt, type Stored } from './courses.js';
+import { depthOf, P, segDist } from './support.js';
 
 // A laying is half a second of work and several times that on a loaded machine: no case stands at the default limit.
 vi.setConfig({ testTimeout: 120_000 });
-
-type Pt = { x: number; y: number };
-const TAU = 2 * Math.PI;
-const DEG = Math.PI / 180;
-const gap = (a: Pt, b: Pt): number => Math.hypot(b.x - a.x, b.y - a.y);
-const same = (a: Pt, b: Pt): boolean => a.x === b.x && a.y === b.y;
-const point = (x: number, y: number): LatticePoint => P(Math.round(x), Math.round(y));
-
-/** A ring of radius r (cm) in n points, counter-clockwise from the east, each `out(angle)` farther out. */
-const ringOf = (r: number, n: number, out: (a: number) => number = () => 0): LatticePoint[] =>
-  Array.from({ length: n }, (_, i) => {
-    const a = (TAU * i) / n;
-    return point((r + out(a)) * Math.cos(a), (r + out(a)) * Math.sin(a));
-  });
-
-/** The place `edge` is met by the ray from the origin at angle a. */
-function onRay(edge: readonly Pt[], a: number): LatticePoint {
-  const c = Math.cos(a);
-  const s = Math.sin(a);
-  for (let i = 0; i < edge.length; i += 1) {
-    const p = edge[i];
-    const q = edge[(i + 1) % edge.length];
-    const u = p.y * c - p.x * s;
-    const v = q.y * c - q.x * s;
-    if (u * v > 0 || u === v) continue;
-    const t = u / (u - v);
-    const x = p.x + t * (q.x - p.x);
-    const y = p.y + t * (q.y - p.y);
-    if (x * c + y * s > 0) return point(x, y);
-  }
-  throw new Error('course.test: the ray meets no side');
-}
-
-/** A straight street through the edge along the ray at angle a, 150 m to either side of it. */
-function street(edge: readonly Pt[], a: number): CourseInput['streets'][number] {
-  const at = onRay(edge, a);
-  const r = Math.hypot(at.x, at.y);
-  return { at, line: [point((r - 15000) * Math.cos(a), (r - 15000) * Math.sin(a)), point((r + 15000) * Math.cos(a), (r + 15000) * Math.sin(a))] };
-}
-
-/** An input on level ground without water, its streets along the rays `gates`; the five numbers as the round measured them. */
-function input(edge: readonly LatticePoint[], gates: readonly number[], more: Partial<CourseInput> = {}): CourseInput {
-  const streets = more.streets ?? gates.map((a) => street(edge, a));
-  const banks = (more.waters ?? []).flatMap((w) => [w.ring, ...(w.holes ?? [])].flat());
-  return {
-    edge,
-    streets,
-    ways: streets.map((s) => s.line),
-    waters: [],
-    core: [],
-    height: () => 0,
-    bandCm: 4000,
-    near: (b) => banks.filter((q) => q.x >= b.minX && q.x <= b.maxX && q.y >= b.minY && q.y <= b.maxY),
-    pointSpacingCm: 7000,
-    crossingSlideCm: 4000,
-    turnWeight: 1,
-    departureWeight: 1,
-    heightCapM: 1,
-    ...more,
-  };
-}
-
-function laid(c: CourseInput): Course {
-  const r = layCourse(c);
-  if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
-  return r;
-}
-
-/** The point `arm` cm along the closed line from its vertex i, forward (1) or back (−1). */
-function along(line: readonly Pt[], i: number, arm: number, way: 1 | -1): Pt {
-  const n = line.length;
-  let need = arm;
-  let j = i;
-  for (;;) {
-    const k = (j + way + n) % n;
-    const l = gap(line[j], line[k]);
-    if (l >= need) return { x: line[j].x + ((line[k].x - line[j].x) * need) / l, y: line[j].y + ((line[k].y - line[j].y) * need) / l };
-    need -= l;
-    j = k;
-  }
-}
-
-const indexOf = (line: readonly Pt[], p: Pt): number => {
-  const i = line.findIndex((q) => same(p, q));
-  if (i < 0) throw new Error('course.test: the point is not on the line');
-  return i;
-};
-
-/** The outward turn (degrees) from the 70 m before vertex a of the line to the 70 m after vertex b. */
-function outwardTurn(line: readonly Pt[], a: Pt, b: Pt = a): number {
-  const i = indexOf(line, a);
-  const j = indexOf(line, b);
-  const p = along(line, i, 7000, -1);
-  const q = along(line, j, 7000, 1);
-  const ux = a.x - p.x;
-  const uy = a.y - p.y;
-  const vx = q.x - b.x;
-  const vy = q.y - b.y;
-  return Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy) / DEG;
-}
-
-const sidesOf = (line: readonly Pt[]): [Pt, Pt][] => line.map((p, i) => [p, line[(i + 1) % line.length]]);
-const isCrossing = (c: Course, a: Pt, b: Pt): boolean => c.crossings.some((x) => same(x.entry, a) && same(x.exit, b));
-const longestSide = (c: Course): number => Math.max(...sidesOf(c.line).filter(([a, b]) => !isCrossing(c, a, b)).map(([a, b]) => gap(a, b)));
-const shapeOf = (c: Course): LatticePoint[] => c.line.filter((p) => !c.gates.some((g) => same(g, p)));
-
-/** The largest distance of a place of one closed line, read every 50 cm, from the other, both ways (cm). */
-function apart(a: readonly Pt[], b: readonly Pt[]): number {
-  const far = (l: readonly Pt[], m: readonly Pt[]): number => {
-    let worst = 0;
-    for (const [p, q] of sidesOf(l)) {
-      const n = Math.max(1, Math.floor(gap(p, q) / 50));
-      for (let s = 0; s < n; s += 1) {
-        const t = (s + 0.5) / n;
-        worst = Math.max(worst, distToRing({ x: p.x + t * (q.x - p.x), y: p.y + t * (q.y - p.y) }, m));
-      }
-    }
-    return worst;
-  };
-  return Math.max(far(a, b), far(b, a));
-}
-
-/** The banks of a straight river 30 m wide along y, its middle at x. */
-const river = (x: number, halfWidth = 1500): CourseInput['waters'][number] => {
-  const bank = (at: number): LatticePoint[] => Array.from({ length: 41 }, (_, i) => point(at, -120000 + 6000 * i));
-  return { body: 'w', ring: [...bank(x + halfWidth), ...bank(x - halfWidth).reverse()] };
-};
-
-const RING = ringOf(60000, 180);
-const FOUR = [0.3, 1.9, 3.4, 5.0];
-
-const STORED = [
-  'flat-1-wall1',
-  'relief-3000-7-wall1',
-  'relief-3000-8-wall1',
-  'relief-60-1-wall2',
-  'relief-60-5-wall2',
-  'relief-60-42-wall2',
-  'relief-60-156-wall2',
-  'relief-60-coarse-197-wall1',
-  'relief-60-coarse-242-wall1',
-  'river-9-wall2',
-] as const;
-type Stored = (typeof STORED)[number];
-
-interface StoredEdge extends Pick<CourseInput, 'streets' | 'ways' | 'waters' | 'core' | 'bandCm'> {
-  readonly edge: LatticePoint[];
-  readonly terrain: HeightGrid;
-  readonly nearPts?: Pt[];
-}
-
-/** A stored edge's input; without vertices of its own the arena's near a crossing are the water rings'. */
-function stored(name: Stored): CourseInput {
-  const { terrain, nearPts, edge, streets, ways, waters, core, bandCm } = JSON.parse(readFileSync(new URL(`./fixtures/edge-${name}.json`, import.meta.url), 'utf8')) as StoredEdge;
-  const near = nearPts === undefined ? {} : { near: ((b) => nearPts.filter((q) => q.x >= b.minX && q.x <= b.maxX && q.y >= b.minY && q.y <= b.maxY)) satisfies CourseInput['near'] };
-  return input(edge, [], { streets, ways, waters, core, bandCm, height: heightAt(terrain), ...near });
-}
-
-/** The edge with every point moved by −1, 0 or 1 cm in x and in y, draw q of eight. */
-function nudged(edge: readonly LatticePoint[], q: number): LatticePoint[] {
-  let h = q * 7919;
-  const draw = (): number => {
-    h = (h * 1103515245 + 12345) % 2147483648;
-    return ((h >> 16) % 3) - 1;
-  };
-  return edge.map((p) => P(p.x + draw(), p.y + draw()));
-}
 
 describe('the shape on hand rings', () => {
   it('P1: on level ground the points keep their places on the edge, and no side is over 77 m', () => {
@@ -372,6 +205,30 @@ describe('the shape on hand rings', () => {
     expect(c.held).toEqual([]);
   });
 
+  it('two ways that cross a side less than a metre apart are one crossing: the side is not moved for them (N-109)', () => {
+    // A way leaves the street 60 cm outside the straight side and crosses the side 60 cm from it. Counted as two, the side
+    // moves 62 cm out, beyond the place where they part.
+    const i = input(RING, [0, 3]);
+    const c = laid({ ...i, ways: [...i.ways, [P(59400, 0), P(49340, 10000)]] });
+    expect(c.gates[0]).toEqual(P(59340, 0));
+    expect(c.line[(indexOf(c.line, c.gates[0]) + 1) % c.line.length]).toEqual(P(59340, 7669));
+  });
+
+  it('a point the ground draws inward stops 2 m short of the core (N-111)', () => {
+    // The ground rises inward by 30 %, the core so many metres inside the edge.
+    for (const depth of [400, 600, 900]) {
+      const core = ringOf(60000 - depth, 180);
+      for (const pointSpacingCm of [3000, 7000]) {
+        const c = laid(input(RING, [], { core: [core], pointSpacingCm, height: (p) => 0.003 * (60000 - Math.hypot(p.x, p.y)) }));
+        const moved = c.line.filter((p) => distToRing(p, RING) > 5);
+        expect(moved.length).toBeGreaterThan(40);
+        const least = Math.min(...moved.map((p) => distToRing(p, core)));
+        expect(least, `${String(depth)} cm, ${String(pointSpacingCm)} cm`).toBeGreaterThanOrEqual(199);
+        expect(least).toBeLessThan(201);
+      }
+    }
+  });
+
   it('gates at one place, alone on the ring, leave the whole ring to its points', () => {
     const c = laid(input(RING, [1, 1]));
     expect(c.gates[0]).toEqual(c.gates[1]);
@@ -461,6 +318,9 @@ describe('the stored CITY edges', () => {
     const moved = ref.gates.map((g, i) => gap(g, c.streets[i].at));
     const i = moved.indexOf(Math.max(...moved));
     expect(Math.abs(moved[i] - 9400)).toBeLessThanOrEqual(100);
+    // N-110: a cut in the first or last 2 % of the side is no place for a gate. Taken all the same in the first laying it
+    // centres the second a hair off, and this point stands at x 646.47.
+    expect(ref.line).toContainEqual(P(64648, 10812));
     const { line } = c.streets[i];
     expect(distToRing(ref.gates[i], [...line, ...line.slice(1, -1).reverse()])).toBeLessThanOrEqual(1);
   });
@@ -513,8 +373,8 @@ describe('P10: why there is no course, and what is left as it was', () => {
     expect(Math.min(...c.line.filter((p) => p.x > 0 && Math.abs(p.y) <= 2000).map((p) => p.x))).toBeGreaterThanOrEqual(62200);
   });
 
-  it('over water: a river that ends 16 m outside the edge, where the map ends', () => {
-    // `crossWater` follows its shore round its end, beyond the border; within the frame no dry side is left.
+  it('a river that ends 16 m outside the edge, where the map ends, is passed round its end', () => {
+    // No straight side is dry there: the wall takes the shore's own corners (C-0700).
     const half = 17300;
     const across = (x: number): number => 1250 - x * (750 / half);
     const xs = Array.from({ length: 21 }, (_, i) => -half + (2 * half * i) / 20);
@@ -527,7 +387,21 @@ describe('P10: why there is no course, and what is left as it was', () => {
       }),
     );
     const frame = { ring: [P(-half, -half), P(half, -half), P(half, half), P(-half, half)], clearanceCm: 1500 };
-    expect(layCourse(input(edge, [], { waters: [w], frame }))).toEqual({ why: 'over water' });
+    const c = laid(input(edge, [], { waters: [w], frame }));
+    for (const [a, b] of sidesOf(c.line)) if (!isCrossing(c, a, b)) expect(depthOf(a, b, w.ring)).toBeLessThanOrEqual(3);
+    // Round its end, where the shore stands for the edge: every side within 40 m of the one or of the other.
+    const lines = [edge, ...c.shores.map((s) => [...s, ...s.slice(1, -1).reverse()])];
+    for (const [a, b] of sidesOf(c.line)) expect(Math.min(...lines.map((l) => sideDeparture(a, b, l)))).toBeLessThanOrEqual(4000);
+    for (const [i, p] of c.line.entries()) for (const [j, [a, b]] of sidesOf(c.line).entries()) if (j !== i && (j + 1) % c.line.length !== i) expect(segDist(p, a, b)).toBeGreaterThan(26);
+  });
+
+  it('over water: a gate that keeps its place in a pond across the edge', () => {
+    // The pond reaches 38 m inside the edge, and the gate's street begins 38 m beyond the pond.
+    const ring = ringOf(6000, 75).map((p) => P(p.x + 62200, p.y));
+    const streets = [{ at: P(60000, 0), line: [P(72000, 0), P(87000, 0)] }];
+    expect(layCourse(input(RING, [], { waters: [{ body: 'w', ring }], streets }))).toEqual({ why: 'over water' });
+    // Without the street the wall goes round it.
+    expect(laid(input(RING, [], { waters: [{ body: 'w', ring }] })).crossings).toEqual([]);
   });
 
   it('out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid', () => {
