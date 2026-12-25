@@ -1,0 +1,26 @@
+"""python3 mk-go.py <full hash of wip/child-a05s21-build> <full hash of my branch with entries 242 to 244> -> go-create.json, the launch of child GO:
+M0-a-07 S5, then M0-a-06 S13, then M0-a-13 S4, on M0-a-05 S21 as its build seat left it (J880 (4), J893)"""
+import json,sys,copy
+B,M=sys.argv[1:3]; assert len(B)==40==len(M)
+g=copy.deepcopy(json.load(open('/home/user/maps-scratch/gn-create.json',encoding='utf-8')))
+g['title']="Maps child GO: M0-a-07 S5, then M0-a-06 S13 with M0-a-13 S4 (a loaded plan keeps its lines' own points; a removal straightens only what nobody owns)"
+g['prompt']=f"""You are child GO of the Maps programme's managing session. Your whole binding prompt is the file /home/user/maps-architecture/workflows/lane-prompts/session-seats/children/launch-fresh.md in your clone of the branch claude/youthful-rubin-nvkvm0 (if the file is missing, fetch that branch and read it with git show). Read it WHOLE first, then do exactly what it says with these values:
+
+PARENT = session_01FE9mEvMuSm9X13Ukybgpbt
+LETTER = GO
+NEW = wip/child-a07s5
+LEGS (three rounds of three items on one tree, in this order):
+  leg 1: ID = M0-a-07, TAG = s5, CHECKER = fable, NEXT = 6; landed by itself
+  leg 2: ID = M0-a-06, TAG = s13, CHECKER = fable, NEXT = 15; file-disjoint from leg 1: launch it when leg 1's BUILD stands, whatever its check says
+  leg 3: ID = M0-a-13, TAG = s4, CHECKER = fable, NEXT = 5; it DEPENDS on leg 2's build and is landed together with leg 2
+
+TWO HAND-BACKS: leg 1 as soon as it has passed (push its final snapshot to wip/child-a07s5 AND, once, to wip/child-a07s5-leg1), then legs 2 and 3 together. You do not wait for my landing of leg 1.
+
+ONE DIFFERENCE FROM THE FILE, and it rules over it wherever the file says "the design branch": THE BASE of these rounds is the branch wip/child-a05s21-build at commit {B}: my branch, plus M0-a-05 S18 and S21 as their build seats left them. S21's closing check runs in child GN's session beside you; if it changes a file under packages/kernel/, I send you the change and the build seat takes it in at its next stop. Step 1 is therefore: `git -C /home/user/maps-architecture fetch origin wip/child-a05s21-build claude/youthful-rubin-nvkvm0 && git -C /home/user/maps-architecture checkout -q -B main {B}`. YOUR ENTRIES are 242 (M0-a-06 S13), 243 (M0-a-13 S4) and 244 (M0-a-07 S5) of the specs.json of my branch at commit {M}: lay two paths from it over the base, and nothing else: `git -C /home/user/maps-architecture checkout {M} -- workflows/lane-prompts/session-fix-cloud/specs.json docs/validation/read-a05-rounds-2026-12-23`. Render each with its TAG and echo the six lane keys before you launch: build/M0-a-07-fix-s5, check/M0-a-07-close-s5, build/M0-a-06-fix-s13, check/M0-a-06-close-s13, build/M0-a-13-fix-s4, check/M0-a-13-close-s4. There is no OLD and no STATE.
+
+ABOUT THE ITEMS. (1) Where an entry says "it needs on the head", it means: on your base. All of it stands there (M0-a-07 S4, M0-a-06 S10, S11, S14, M0-a-05 S21 with the wider write); where S21's build differs from what an entry says of it, the tree's form stands and the difference is reported. (2) M0-a-05 S21 borrowed four test files (test/faces/netRecord.test.ts, loadSubdivision.fuzz.test.ts, test/tx/shape.test.ts, removals.test.ts): leg 1 takes back its own two, as its entry says; leg 2 its own two. (3) Child GN builds M0-a-05 S22 beside you, inside packages/kernel/src/insert/ and test/insert/ alone: touch neither. (4) The tried diffs of docs/validation/read-a05-rounds-2026-12-23/ that the entries name were made before S21 was built for good: they are sketches. (5) LEDGER IDS, and this stands in the addendum to the briefs, not here alone: leg 1's rows are L-1270 on in CLEAN-ROOM.md and C-0740 on in choices.md, legs 2 and 3 take L-1260 to L-1269 and C-0730 to C-0739, whatever 'the next free' would be.
+
+A CLOSING CHECK THAT FAILS ON A MISSING TEST ALONE (the source right, a mutant of the checker's own alive): leg 1 opens no further round for it, for M0-a-07's next round takes the pin; hand back and say so. In legs 2 and 3 the further round is run as usual.
+
+FOR THE SEATS, as your entries already say: they may open the files under docs/validation/ that the entries name, and disclose them in their CLEAN-ROOM rows; it is evidence and prototype, never the product's code. The content scan over plat/ (`corepack pnpm scan` in plat/) must end with 0 unreviewed hits; a hit of the round's own text is reworded. The near tests are run with tools/session/near.sh. The whole lint runs on every patch that touches packages/kernel (its rule on town nouns). THE ALLOWANCE of the account is the scarce good, not the hours: no agent that can be spared, no second opinion the brief does not ask for. From the first minute keep two loops running detached: the snapshot loop of your file, and `tools/session/push_runs.sh child-a07s5` (the results of long runs). A CONTAINER SLEEPS WHEN ITS SESSION IS IDLE, and detached runs sleep with it: a long run is a background task your session tracks (the round script's waiter does that). After a restart of the container look first whether both loops still run."""
+json.dump(g,open('/home/user/maps-scratch/go-create.json','w',encoding='utf-8'),ensure_ascii=False,indent=1); print('ok',len(g['prompt']))

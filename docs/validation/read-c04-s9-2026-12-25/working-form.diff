@@ -1,0 +1,775 @@
+diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
+index f7225476..a45afe1a 100644
+--- a/plat/packages/layout/src/growth/boundary.ts
++++ b/plat/packages/layout/src/growth/boundary.ts
+@@ -52,11 +52,11 @@ import { commitS3Batch, PLAZA_ID, siteContext, traceWithStrips, type S3Batch, ty
+ import { crossParams, distToRing, lat, selfTouches, TOUCH_CM, unitOf } from '../enceinte/plane.js';
+ import { layStrips, stripWidths, traceLine, wayThrough } from '../enceinte/strips.js';
+ import { BAND_SLACK_CM, bandMoved, baseEnceinte, l1Spec } from '../enceinte/trace.js';
+-import type { StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
++import type { LaidLine, StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
+ import { GROUND, waterRings, type WaterRing } from '../enceinte/water.js';
+ import { stageThreshold, type WaterPull } from '../siting/field.js';
+ import { area2Of, bearingCdeg, distToSegment2, HA_CM2, insideRing, perimeterOf, quot, ringIsSimple } from '../siting/geom.js';
+-import { levelSet } from '../siting/levelset.js';
++import { levelSet, type LevelSetOptions } from '../siting/levelset.js';
+ import type { Field, LevelSet, S3Slice, Threshold } from '../siting/types.js';
+ 
+ /** One hectare in cm²: siting's constant, public here through the growth barrel. */
+@@ -94,6 +94,10 @@ export interface StageBoundaryOptions {
+   readonly enclosure?: Uint8Array | null;
+   /** Contour vertices the outline keeps (S5b's destinations, S3's gates). */
+   readonly pins?: readonly LatticePoint[];
++  /** A walled stage's rounding reach (cm): the set is rounded, the enclosure held whatever its share. */
++  readonly roundReachCm?: number;
++  /** An unwalled stage's reach over water (cm; k >= 2). Not read with `roundReachCm`. */
++  readonly spanReachCm?: number;
+ }
+ 
+ /** A stage's boundary (§4.4 S5a *Boundary*). */
+@@ -119,6 +123,16 @@ export interface StageBoundary {
+   readonly shortfallCm2: number;
+   /** A capped stage that adds no land: folded into the last stage that holds land, its quota with it (reported). */
+   readonly folded: boolean;
++  /** The reach the set was rounded with, the enclosure it held (by identity), and the reach over water it was taken with. */
++  readonly roundReachCm?: number;
++  readonly held?: Uint8Array | null;
++  readonly spanReachCm?: number;
++}
++
++/** What `levelSet` is asked beside the threshold and the pins. */
++function askedOf(b: Pick<StageBoundary, 'k' | 'roundReachCm' | 'held' | 'spanReachCm'>): Pick<LevelSetOptions, 'round' | 'spanReachCm'> {
++  if (b.roundReachCm !== undefined) return { round: { reachCm: b.roundReachCm, keep: b.held ?? null, first: b.k === 1 } };
++  return b.spanReachCm === undefined ? {} : { spanReachCm: b.spanReachCm };
+ }
+ 
+ /**
+@@ -133,7 +147,11 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
+   for (let j = 0; j < k; j += 1) asked += quotas.stagesHa[j] * HA_CM2;
+   const field = unionField(T, k >= 2 ? enclosure : null);
+   const threshold = stageThreshold(field, asked);
+-  const set = levelSet(field, threshold.t, opts.pins === undefined ? {} : { pins: opts.pins });
++  const reach = {
++    ...(opts.roundReachCm === undefined ? {} : { roundReachCm: opts.roundReachCm, held: k >= 2 ? enclosure : null }),
++    ...(opts.spanReachCm === undefined || opts.roundReachCm !== undefined || k < 2 ? {} : { spanReachCm: opts.spanReachCm }),
++  };
++  const set = levelSet(field, threshold.t, { ...askedOf({ k, ...reach }), ...(opts.pins === undefined ? {} : { pins: opts.pins }) });
+   const enclosureCm2 = enclosure === null || k === 1 ? 0 : landOf(T, enclosure);
+   const added = threshold.landCm2 - enclosureCm2;
+   return {
+@@ -149,12 +167,13 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
+     capped: threshold.capped,
+     shortfallCm2: threshold.shortfallCm2,
+     folded: k >= 2 && threshold.capped && added <= 0,
++    ...reach,
+   };
+ }
+ 
+ /** The outline of a stage boundary with more contour vertices kept (the selection unchanged). */
+ export function withPins(b: StageBoundary, pins: readonly LatticePoint[]): StageBoundary {
+-  return { ...b, set: levelSet(b.field, b.threshold.t, { pins }) };
++  return { ...b, set: levelSet(b.field, b.threshold.t, { ...askedOf(b), pins }) };
+ }
+ 
+ /** The re-settled field and the nodes the new roads lowered. */
+@@ -478,6 +497,12 @@ export interface StageTraceOptions {
+    * stop at each gate's corridor"). Absent: none, the strips as before (the widest given stop's half-width).
+    */
+   readonly ways?: readonly Pick<Way, 'id' | 'width'>[];
++  /** The gate plan made before (`gatePlanOf`), where the kernel handed on is a part of an open batch; absent: made here. */
++  readonly plan?: GatePlan;
++  /** The outline is a course's line: its gates' points (crossing order), the edge its band is held against, its water crossings. */
++  readonly course?: { readonly gates: readonly LatticePoint[] } & Pick<LaidLine, 'edge' | 'crossings'>;
++  /** One try with this slack and no second (the second try is a batch of its own at the caller's). */
++  readonly slackCm?: number;
+ }
+ 
+ /** What `traceStage` laid: the trace, its gates with their ways, and the gate vertices it split onto the ways. */
+@@ -516,21 +541,20 @@ export function traceStage(
+   // inside the trace's batch, which refuses if they land anywhere else. The strategy reads the gate points before its
+   // batch opens, and only the kernel's split places them (§3.6), so the plan is a batch of its own (C-0452 (10)).
+   const wet = waterRings(water, kernel, arena);
+-  let plan: GatePlan | null = null;
+-  const probe = kernel.tx(l1Spec(arena, STAGES.S5), (o) => {
+-    const r = placeGateVertices(kernel, arena, o, crossings, outline, wet);
+-    if (!r.ok) return r;
+-    plan = r.value;
+-    return err('E_INVARIANT', 'S5a: the gate plan (a batch always rejected)');
+-  });
+-  if (plan === null) return err(probe.ok ? 'E_INVARIANT' : probe.code, `S5a: the gate vertices could not be put on their ways: ${probe.ok ? 'the plan was not made' : probe.detail}`);
+-  const planned: GatePlan = plan;
++  const made = opts.plan === undefined ? gatePlanOf(kernel, arena, water, crossings, outline) : ok(opts.plan);
++  if (!made.ok) return err(made.code, made.detail);
++  const planned: GatePlan = made.value;
+   const placed = planned.placed;
+   const along = planned.along;
+   // The outline with the gate vertices in it, each crossed square to its way over the outer strip's width on both sides
+   // (the outline's vertices within that reach replaced), so the wall meets the way at its gate and nowhere beside it.
+   const reach = stripWidths(site.tables.table('walls').row('era.default')).outer;
+-  const inserted = squareGates(
++  const course = opts.course;
++  const vertexOf = (q: LatticePoint): LatticePoint => {
++    const i = course === undefined ? -1 : course.gates.findIndex((g) => g.x === q.x && g.y === q.y);
++    return i < 0 ? q : placed[i];
++  };
++  const inserted = course !== undefined ? outline.map(vertexOf) : squareGates(
+     insertOnOutline(
+       outline,
+       crossings.map((c, i) => ({ at: placed[i], side: c.side, u: c.u })),
+@@ -575,14 +599,16 @@ export function traceStage(
+       enceinteId: opts.enceinteId ?? `enceinte:${String(k)}`,
+       core: [previousLine],
+       batchStage: STAGES.S5,
++      ...(course === undefined ? {} : { laid: { line: boundary, edge: course.edge, crossings: course.crossings } }),
+       ...slack,
+     },
+   );
+   // A trace the insertion moved past its band is made once more, that much inside it, through a seam of its own; where the
+   // second is refused too, the first refusal stands (C-0567).
+   let host = arm();
+-  let traced = trace(host, {});
+-  if (bandMoved(traced)) {
++  let traced = trace(host, opts.slackCm === undefined ? {} : { bandSlackCm: opts.slackCm });
++  // Inside an open batch a refused try undoes nothing: the caller makes the second in a batch of its own.
++  if (opts.plan === undefined && bandMoved(traced)) {
+     const seam = arm();
+     const second = trace(seam, { bandSlackCm: BAND_SLACK_CM });
+     if (second.ok) {
+@@ -619,8 +645,22 @@ export function traceStage(
+   return ok({ enceinte: t.enceinte, gates, waterGates: t.waterGates, traced: t, strips: strips.value, gateWays, boundary }, [...traced.warnings, ...strips.warnings]);
+ }
+ 
++/** The gate plan, made in a batch that is always rejected: on the kernel itself, never on a part of an open batch. */
++export function gatePlanOf(kernel: Kernel, arena: PlatKey, water: WaterSet, crossings: readonly BoundaryCrossing[], outline: readonly LatticePoint[]): KernelResult<GatePlan> {
++  const wet = waterRings(water, kernel, arena);
++  let plan: GatePlan | null = null;
++  const probe = kernel.tx(l1Spec(arena, STAGES.S5), (o) => {
++    const r = placeGateVertices(kernel, arena, o, crossings, outline, wet);
++    if (!r.ok) return r;
++    plan = r.value;
++    return err('E_INVARIANT', 'S5a: the gate plan (a batch always rejected)');
++  });
++  if (plan === null) return err(probe.ok ? 'E_INVARIANT' : probe.code, `S5a: the gate vertices could not be put on their ways: ${probe.ok ? 'the plan was not made' : probe.detail}`);
++  return ok(plan);
++}
++
+ /** Where each crossing's gate vertex stands on its way: its point, the way's direction there, and the bridge it heads. */
+-interface GatePlan {
++export interface GatePlan {
+   readonly placed: readonly LatticePoint[];
+   readonly along: readonly XY[];
+   /** Per crossing: the bridge whose span it crossed (its gate that span's deck end on the stage's side), else null. */
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index 8530ca75..08f5c8bd 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -41,13 +41,15 @@ import { routeGraph, routeLadder, type RouteGraph } from '../backbone/route.js';
+ import { finishChain, simplifyChain } from '../backbone/smooth.js';
+ import { heightsOf, type S4Output } from '../backbone/stage.js';
+ import type { RouteRung } from '../backbone/types.js';
+-import { WAY_SPAN_NODES, type S3Commit } from '../enceinte/commit.js';
+-import { crossesCore, distToRing, TOUCH_CM, unitOf } from '../enceinte/plane.js';
++import { OWN_CROSSING_CM, partsOfBatch, streetAbout, streetCrossings, WAY_SPAN_NODES, type S3Commit } from '../enceinte/commit.js';
++import { heightAt, layCourse } from '../enceinte/course.js';
++import { BAND_SLACK_CM, bandMoved, courseCells, l1Spec } from '../enceinte/trace.js';
++import { distToRing, TOUCH_CM, unitOf } from '../enceinte/plane.js';
+ import { stripWidths, toFrame } from '../enceinte/strips.js';
+-import type { EnceinteEnv, XY } from '../enceinte/types.js';
+-import { generated, GROUND } from '../enceinte/water.js';
++import type { CourseReport, EnceinteEnv, XY } from '../enceinte/types.js';
++import { arenaVertices, generated, GROUND, waterRings } from '../enceinte/water.js';
+ import type { WaterPull } from '../siting/field.js';
+-import { PICK_JITTER, PICK_RANKED, PICK_SLOPE_WEIGHT, gateCount } from '../siting/gates.js';
++import { bearingDraws, PICK_JITTER, PICK_RANKED, PICK_SLOPE_WEIGHT, gateCount } from '../siting/gates.js';
+ import { boxOf } from '../siting/lattice.js';
+ import { rimAtBearing } from '../siting/routes.js';
+ import { GATE_REDRAWS } from '../siting/slice.js';
+@@ -56,6 +58,7 @@ import type { Field, Lattice, S3Slice } from '../siting/types.js';
+ import {
+   boundaryCrossings,
+   crossingsThrough,
++  gatePlanOf,
+   HA_CM2,
+   landOf,
+   outlineMeasures,
+@@ -66,6 +69,7 @@ import {
+   withPins,
+   type BoundaryCrossing,
+   type StageBoundary,
++  type StageTraceOptions,
+   type StageTraceResult,
+   type WayLine,
+ } from './boundary.js';
+@@ -113,7 +117,9 @@ export interface MainRoadPick {
+   /** The candidate edges' inside nodes in score order, the pick first. */
+   readonly ranked: readonly number[];
+   /** The best `ALTERNATIVES` candidates in score order (the pick first): S5b's re-draws read them. */
+-  readonly alternatives: readonly { readonly at: LatticePoint; readonly edge: readonly [number, number]; readonly bearingCdeg: number }[];
++  readonly alternatives: readonly { readonly at: LatticePoint; readonly edge: readonly [number, number]; readonly bearingCdeg: number; readonly outside: boolean }[];
++  /** A road of the second kind: it leaves a standing road outside the edge, `at` the outside node's point (no contour vertex). */
++  readonly outside: boolean;
+ }
+ 
+ /** spawnPrimaries' options. */
+@@ -126,8 +132,18 @@ export interface SpawnOptions {
+   readonly outerMask?: Uint8Array;
+   /** Is the lattice edge from the inside node to the outside node open (no way crosses it)? Default: every edge. */
+   readonly edgeOpen?: (u: number, v: number) => boolean;
++  /** Per node, 1 on the outside nodes a standing road's vertex outside the edge reaches over outside nodes (unwalled stages). */
++  readonly fromOutside?: Uint8Array;
++  /** Half the even spacing: `bind` no pick inside it, `prefer` the candidates inside it ranked last; absent: not read. */
++  readonly floor?: 'bind' | 'prefer';
+ }
+ 
++/** The rows of draws a call of `spawnPrimaries` takes whatever it needs. */
++export const DRAW_ROWS = 32;
++
++/** Does a bearing stand at least half the even spacing of n roads from every bearing of `from`? */
++const clearOfAll = (bearing: number, from: readonly number[], n: number): boolean => from.every((b) => angularGap(b, bearing) * n >= 18_000);
++
+ /** The candidates a pick keeps in score order for S5b's re-draws (those an earlier road of the batch blocks are passed). */
+ export const ALTERNATIVES = 16;
+ 
+@@ -143,18 +159,19 @@ export const RADIAL_COS = 0.8191520442889918;
+  */
+ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: readonly Pick<BoundaryCrossing, 'bearingCdeg'>[], stream: Stream, opts: SpawnOptions = {}): MainRoadPick[] {
+   if (!(Number.isInteger(n) && n >= 0)) throw new RangeError(`spawnPrimaries: N_k is a whole number ≥ 0, got ${String(n)}`);
++  const rows = Array.from({ length: DRAW_ROWS }, () => bearingDraws(stream));
+   const want = n - crossings.length;
+   if (want <= 0) return [];
+   const set = boundary.set;
+   const lattice = set.field.lattice;
+   const centre = opts.centre ?? { x: 0, y: 0 };
+   const seen = new Set<number>();
+-  const cands: { u: number; v: number; at: LatticePoint; bearing: number }[] = [];
++  const cands: { u: number; v: number; at: LatticePoint; bearing: number; outside: boolean }[] = [];
+   set.contourEdges.forEach(([u, v], i) => {
+     if (lattice.interior[u] !== 1 || lattice.water[u] !== 0) return;
+-    if (opts.mask !== undefined && opts.mask[u] !== 1) return;
+     if (opts.outerMask !== undefined && opts.outerMask[v] !== 1) return;
+-    if (opts.edgeOpen !== undefined && !opts.edgeOpen(u, v)) return;
++    const inner = (opts.mask === undefined || opts.mask[u] === 1) && (opts.edgeOpen === undefined || opts.edgeOpen(u, v));
++    if (!inner && opts.fromOutside?.[v] !== 1) return;
+     // The road leaves along its edge: an edge within RADIAL_COS of the outward radial direction (the hexagonal lattice
+     // has one within 30° of every direction), never one running along the boundary (C-0244).
+     const ex = lattice.points[v].x - lattice.points[u].x;
+@@ -166,17 +183,18 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
+     const key = u * lattice.points.length + v;
+     if (seen.has(key)) return;
+     seen.add(key);
+-    const at = set.contour[i];
+-    cands.push({ u, v, at, bearing: bearingCdeg(at.x - centre.x, at.y - centre.y) });
++    const at = inner ? set.contour[i] : lattice.points[v];
++    cands.push({ u, v, at, bearing: bearingCdeg(at.x - centre.x, at.y - centre.y), outside: !inner });
+   });
+   cands.sort((a, b) => a.u - b.u || a.v - b.v);
+   const taken: number[] = crossings.map((c) => c.bearingCdeg);
+   const picks: MainRoadPick[] = [];
+   const used = new Set<number>();
+   for (let k = 0; k < want; k += 1) {
+-    const scored: { c: number; score: number }[] = [];
++    const draw = k < DRAW_ROWS ? rows[k] : bearingDraws(stream);
++    const scored: { c: number; score: number; near: number }[] = [];
+     for (let c = 0; c < cands.length; c += 1) {
+-      const u = stream.float01();
++      const u = draw(cands[c].bearing);
+       let gap = 1;
+       if (taken.length > 0) {
+         let g = 18_000;
+@@ -184,22 +202,25 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
+         gap = g / 18_000;
+       }
+       let score = gap + PICK_JITTER * u - PICK_SLOPE_WEIGHT * lattice.slope[cands[c].u];
+-      if (used.has(c)) score = -Infinity;
+-      scored.push({ c, score });
++      const near = opts.floor === undefined || clearOfAll(cands[c].bearing, taken, n) ? 0 : 1;
++      if (used.has(c) || (near === 1 && opts.floor === 'bind')) score = -Infinity;
++      scored.push({ c, score, near: score === -Infinity ? 2 : near });
+     }
+-    scored.sort((a, b) => b.score - a.score || cands[a.c].u - cands[b.c].u || cands[a.c].v - cands[b.c].v);
++    scored.sort((a, b) => a.near - b.near || b.score - a.score || cands[a.c].u - cands[b.c].u || cands[a.c].v - cands[b.c].v);
+     if (scored.length === 0 || scored[0].score === -Infinity) break;
+     const best = cands[scored[0].c];
+     used.add(scored[0].c);
+     taken.push(best.bearing);
+-    const top = scored.filter((s) => s.score > -Infinity).map((s) => cands[s.c]);
++    // A re-draw is measured when it is taken (`courses`): the list keeps what the floor bars now, after the rest.
++    const top = scored.filter((s) => !used.has(s.c) || s.c === scored[0].c).map((s) => cands[s.c]);
+     picks.push({
+       ordinal: k,
+       at: best.at,
+       edge: [best.u, best.v],
+       bearingCdeg: best.bearing,
+       ranked: top.slice(0, PICK_RANKED).map((c) => c.u),
+-      alternatives: top.slice(0, ALTERNATIVES).map((c) => ({ at: c.at, edge: [c.u, c.v] as const, bearingCdeg: c.bearing })),
++      alternatives: top.map((c) => ({ at: c.at, edge: [c.u, c.v] as const, bearingCdeg: c.bearing, outside: c.outside })),
++      outside: best.outside,
+     });
+   }
+   return picks;
+@@ -227,7 +248,7 @@ export interface MainRoad {
+ export interface Unserved {
+   readonly stage: number;
+   readonly pick: number;
+-  readonly why: 'no_source' | 'inner' | 'outer' | 'invalid';
++  readonly why: 'no_source' | 'inner' | 'outer' | 'invalid' | 'twin';
+   /** For `invalid`: each level's fault (smoothed, simplified, lattice). */
+   readonly faults?: readonly RoadFault[];
+ }
+@@ -497,7 +518,7 @@ export type RoadFault = 'start' | 'self' | 'obstacle' | 'way' | 'outline';
+  * segment only), no earlier road of the batch at all, and crosses the stage's outline exactly once, at its destination
+  * (a walled stage's; `outline` null: no outline test). File-level, for its unit fixtures (C-0452 (3)).
+  */
+-export function roadFault(pts: readonly LatticePoint[], start: LatticePoint, dest: LatticePoint, obstacles: readonly Seg[], ways: readonly Seg[], outline: readonly XY[] | null): RoadFault | null {
++export function roadFault(pts: readonly LatticePoint[], start: LatticePoint, dest: LatticePoint, obstacles: readonly Seg[], ways: readonly Seg[], outline: readonly XY[] | null, atMostOnce = false): RoadFault | null {
+   if (pts.length < 2 || !same(pts[0], start)) return 'start';
+   // The road is simple: no two of its segments meet but adjacent ones at their shared point.
+   for (let i = 0; i + 1 < pts.length; i += 1) {
+@@ -541,6 +562,7 @@ export function roadFault(pts: readonly LatticePoint[], start: LatticePoint, des
+   if (outline === null) return null;
+   const lines: WayLine[] = [{ way: '', runs: [{ points: pts, halfEdges: pts.slice(1).map(() => 0) }] }];
+   const xs = boundaryCrossings(outline, lines, { x: 0, y: 0 });
++  if (atMostOnce) return xs.length <= 1 ? null : 'outline';
+   return xs.length === 1 && xs[0].at.x === dest.x && xs[0].at.y === dest.y ? null : 'outline';
+ }
+ 
+@@ -555,10 +577,10 @@ function onSeg(p: XY, s: Seg): boolean {
+  * keeps them is taken, its level 0 (smoothed), 1 (simplified) or 2 (a lattice course), else none, with each level's
+  * fault — the destination left out, reported `invalid`. File-level, for its unit fixtures (C-0452 (3)).
+  */
+-export function smoothestLawful(levels: readonly (readonly LatticePoint[])[], start: LatticePoint, dest: LatticePoint, obstacles: readonly Seg[], ways: readonly Seg[], outline: readonly XY[] | null): { points: readonly LatticePoint[] | null; level: 0 | 1 | 2; faults: RoadFault[] } {
++export function smoothestLawful(levels: readonly (readonly LatticePoint[])[], start: LatticePoint, dest: LatticePoint, obstacles: readonly Seg[], ways: readonly Seg[], outline: readonly XY[] | null, atMostOnce = false): { points: readonly LatticePoint[] | null; level: 0 | 1 | 2; faults: RoadFault[] } {
+   const faults: RoadFault[] = [];
+   for (let l = 0; l < levels.length; l += 1) {
+-    const fault = roadFault(levels[l], start, dest, obstacles, ways, outline);
++    const fault = roadFault(levels[l], start, dest, obstacles, ways, outline, atMostOnce);
+     if (fault === null) return { points: levels[l], level: Math.min(l, 2) as 0 | 1 | 2, faults };
+     faults.push(fault);
+   }
+@@ -642,6 +664,9 @@ interface Routing {
+   readonly innerReach: Uint8Array;
+   /** 1 on the outside nodes that reach the frame without crossing a way. */
+   readonly outerReach: Uint8Array;
++  /** The outside nodes beside a standing road's vertex outside the edge, each its candidate (unwalled stages), and what they reach. */
++  readonly outsideSourceOf: Map<number, number>;
++  readonly fromOutside: Uint8Array;
+ }
+ 
+ /** The nodes reachable from `from` over finite edges between nodes of `mask`. */
+@@ -672,7 +697,7 @@ function reach(lattice: Lattice, weights: Float64Array, mask: Uint8Array, from:
+  * edge across a standing way impassable, and what reaches what without crossing a way — a destination is approachable
+  * when its inside node is reached from a junction and its outside node reaches the frame.
+  */
+-function routing(state: GrowthState, boundary: StageBoundary, lines: readonly WayLine[]): Routing {
++function routing(state: GrowthState, boundary: StageBoundary, lines: readonly WayLine[], walled: boolean): Routing {
+   const lattice = state.slice.lattice;
+   const mask = ringMask(state, boundary);
+   const outside = new Uint8Array(mask.length);
+@@ -692,30 +717,36 @@ function routing(state: GrowthState, boundary: StageBoundary, lines: readonly Wa
+   // The ring nodes within one spacing of a candidate (on either side of its way) are the searches' sources; a node
+   // keeps its nearest candidate (ties: the earlier).
+   const grid0 = nodeGrid(lattice);
+-  const addSources = (from: number): void => {
++  const outsideSourceOf = new Map<number, number>();
++  const addTo = (into: Map<number, number>, within: Uint8Array, from: number, takes: (c: XY) => boolean): void => {
+     const s = lattice.spacingCm;
+     for (let i = from; i < cand.length; i += 1) {
+       const c = cand[i].at;
++      if (!takes(c)) continue;
+       const [cx, cy] = grid0.cellOf(c.x, c.y);
+       for (let dy = -1; dy <= 1; dy += 1) {
+         for (let dx = -1; dx <= 1; dx += 1) {
+           for (const n of grid0.buckets.get((cy + dy) * grid0.cols + (cx + dx)) ?? []) {
+-            if (mask[n] !== 1) continue;
++            if (within[n] !== 1) continue;
+             const q = lattice.points[n];
+             const d = (q.x - c.x) * (q.x - c.x) + (q.y - c.y) * (q.y - c.y);
+             if (d > s * s) continue;
+-            const had = sourceOf.get(n);
++            const had = into.get(n);
+             if (had === undefined) {
+-              sourceOf.set(n, i);
++              into.set(n, i);
+               continue;
+             }
+             const h = cand[had].at;
+-            if (d < (q.x - h.x) * (q.x - h.x) + (q.y - h.y) * (q.y - h.y)) sourceOf.set(n, i);
++            if (d < (q.x - h.x) * (q.x - h.x) + (q.y - h.y) * (q.y - h.y)) into.set(n, i);
+           }
+         }
+       }
+     }
+   };
++  const addSources = (from: number): void => {
++    addTo(sourceOf, mask, from, () => true);
++    if (!walled) addTo(outsideSourceOf, outside, from, (c) => !insideRing(boundary.set.outline, c, true));
++  };
+   addSources(0);
+   const standing: Seg[] = lines.flatMap((l) => l.runs.flatMap((r) => segsOf(r.points, false)));
+   const grid = grid0;
+@@ -724,9 +755,12 @@ function routing(state: GrowthState, boundary: StageBoundary, lines: readonly Wa
+   const rg: RouteGraph = { ...state.rg, lattice: { ...lattice, graph: { ...lattice.graph, weights } } };
+   const rims: number[] = [];
+   for (let i = 0; i < lattice.points.length; i += 1) if (lattice.rim[i] === 1) rims.push(i);
+-  const innerReach = reach(lattice, weights, mask, [...sourceOf.keys()].sort((a, b) => a - b));
+-  const outerReach = reach(lattice, weights, outside, rims);
+-  return { mask, outside, cand, sourceOf, addSources, weights, rg, grid, standing, rims, innerReach, outerReach };
++  // These roads take no deck: what a node reaches is read without the edges that run along one.
++  const dry = weights.map((w, e) => (state.rg.deckOf[e] === -1 ? w : Infinity));
++  const innerReach = reach(lattice, dry, mask, [...sourceOf.keys()].sort((a, b) => a - b));
++  const outerReach = reach(lattice, dry, outside, rims);
++  const fromOutside = reach(lattice, dry, outside, [...outsideSourceOf.keys()].sort((a, b) => a - b));
++  return { mask, outside, cand, sourceOf, addSources, weights, rg, grid, standing, rims, innerReach, outerReach, outsideSourceOf, fromOutside };
+ }
+ 
+ /**
+@@ -747,6 +781,8 @@ function courses(
+   ctx: Routing,
+   unserved: Unserved[],
+   outlineOf: (pins: readonly LatticePoint[]) => readonly XY[],
++  n: number,
++  crossings: readonly BoundaryCrossing[],
+ ): { courses: Course[]; pins: LatticePoint[] } {
+   const slice = state.slice;
+   const site = slice.site;
+@@ -797,26 +833,38 @@ function courses(
+   /** One candidate's course, or why it has none. */
+   const attempt = (pick: MainRoadPick, outline: readonly XY[] | null): Course | Omit<Unserved, 'stage' | 'pick'> => {
+     const name = `s5b:${String(k)}/${String(pick.ordinal)}`;
+-    const sources = [...sourceOf.keys()].sort((a, b) => a - b);
++    const from0 = pick.outside ? ctx.outsideSourceOf : sourceOf;
++    const sources = [...from0.keys()].sort((a, b) => a - b);
+     if (sources.length === 0) return { why: 'no_source' };
+     const [u, v] = pick.edge;
+     // A walled stage's road reaches its gate square to the boundary: its last `APPROACH_NODES` steps run straight in
+     // from the destination's inside node, each the most inward open neighbour in the ring (C-0244), so the wall,
+     // which departs from the boundary by up to its band, crosses the road once, at its gate.
+     const approach = walled ? approachOf(u, pick.at) : [u];
++    const outsideLeft = pick.outside ? Uint8Array.from(outside) : outside;
+     const innerMask = approach.length > 1 ? Uint8Array.from(mask) : mask;
+     for (let i = 0; i + 1 < approach.length; i += 1) innerMask[approach[i]] = 0;
+-    const found = routeLadder(rg, sources, [approach[approach.length - 1]], { class: 'primary', radiusCm: radius, searchBandCm: band, route: `${name}/in`, mask: innerMask, nodeLimit: limit, excludedDecks }, state.report.rungs, work);
+-    if (!found.ok || found.value === null) return { why: 'inner' };
+-    const inner = { value: { nodes: [...found.value.nodes, ...approach.slice(0, -1).reverse()] } };
+     // Outward at the radial bearing, else to the nearest frame (S3 (5)'s least-cost outward direction).
+     const ladder = (targets: number[], tag: string): ReturnType<typeof routeLadder> => routeLadder(rg, [v], targets, { class: 'primary', radiusCm: radius, searchBandCm: band, route: `${name}/${tag}`, mask: outside, nodeLimit: limit, excludedDecks }, state.report.rungs, work);
+-    let outer = ladder([rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg)], 'out');
+-    if (outer.ok && outer.value === null) outer = ladder(rims, 'out-frame');
++    const outward = (): ReturnType<typeof routeLadder> => {
++      const o = ladder([rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg)], 'out');
++      return o.ok && o.value === null ? ladder(rims, 'out-frame') : o;
++    };
++    // The second kind: the way to the frame first, then the way to the outside node off it, so that the road is simple.
++    let early: ReturnType<typeof routeLadder> | null = null;
++    if (pick.outside) {
++      early = outward();
++      if (!early.ok || early.value === null) return { why: 'outer' };
++      for (const x of early.value.nodes) if (x !== v) outsideLeft[x] = 0;
++    }
++    const found = pick.outside ? routeLadder(rg, sources.filter((x) => outsideLeft[x] === 1), [v], { class: 'primary', radiusCm: radius, searchBandCm: band, route: `${name}/in`, mask: outsideLeft, nodeLimit: limit, excludedDecks }, state.report.rungs, work) : routeLadder(rg, sources, [approach[approach.length - 1]], { class: 'primary', radiusCm: radius, searchBandCm: band, route: `${name}/in`, mask: innerMask, nodeLimit: limit, excludedDecks }, state.report.rungs, work);
++    if (!found.ok || found.value === null) return { why: 'inner' };
++    const inner = { value: { nodes: [...found.value.nodes, ...approach.slice(0, -1).reverse()] } };
++    const outer = early ?? outward();
+     if (!outer.ok || outer.value === null) return { why: 'outer' };
+     const inNodes = inner.value.nodes;
+     const outNodes = outer.value.nodes;
+-    const from = cand[sourceOf.get(inNodes[0]) as number];
++    const from = cand[from0.get(inNodes[0]) as number];
+     // The polyline: the way vertex in place of the course's first node (the node beside it), the rest of the inner
+     // course, the destination, the outer course, the frame.
+     const line: LatticePoint[] = [from.at];
+@@ -853,49 +901,71 @@ function courses(
+     // short one beside the way).
+     const lat1 = inNodes.length > 1 && !same(from.at, pts[inNodes[0]]) ? [lat0[0], pts[inNodes[0]], ...lat0.slice(1)] : lat0;
+     const ways = [...standing, ...out.flatMap((x) => segsOf(x.points, false))];
+-    const chosen = smoothestLawful([fin.points, sm.points, lat0, lat1], from.at, pick.at, obstacles, ways, outline);
++    const chosen = smoothestLawful([fin.points, sm.points, lat0, lat1], from.at, pick.at, obstacles, ways, outline, !walled);
+     if (chosen.points === null) return { why: 'invalid', faults: chosen.faults };
+-    return { pick, nodes: [...inNodes, ...outNodes], points: chosen.points.slice(), level: chosen.level, from, wayId: `way:${String(wayN + out.length)}`, redraw: 0 };
++    return { pick, nodes: [...inNodes, ...(pick.outside ? outNodes.slice(1) : outNodes)], points: chosen.points.slice(), level: chosen.level, from, wayId: `way:${String(wayN + out.length)}`, redraw: 0 };
+   };
+-  const pins: LatticePoint[] = picks.map((p) => p.at);
++  const pins: LatticePoint[] = picks.filter((p) => !p.outside).map((p) => p.at);
++  const apartCm = site.tables.table('walls').num('gateLaw', 'apartM') * 100;
+   const edgeOpenNow = (u: number, v: number): boolean => {
+     for (let d = 0; d < 6; d += 1) if (lattice.adjacency[6 * u + d] === v) return lattice.slot[6 * u + d] !== -1 && weights[lattice.slot[6 * u + d]] < Infinity;
+     return false;
+   };
+-  for (const pick of picks) {
+-    // F-ROUTE's `unserved` for a destination only after its re-draws: the next candidates in score order, ≤ GATE_REDRAWS
+-    // routed (as §4.2 S3 (7) re-draws a gate pick; C-0244), each on the boundary with its point kept as an outline vertex.
+-    // A candidate whose edge an earlier road of the batch now crosses is passed over without counting as a re-draw.
++  picks.forEach((pick, pi) => {
++    // The pick itself, then the ranked list whole: each re-draw measured when it is taken (the floor against every crossing,
++    // every road laid and every pick still to be laid) and four lattice steps from every candidate of this pick that failed.
++    // A walled stage goes on inside the floor when the re-draws outside it are used up. A candidate whose edge an earlier road
++    // crosses, or that stands beside a gate, is passed over without counting as a re-draw.
++    const others = [...crossings.map((c) => c.bearingCdeg), ...out.map((x) => x.pick.bearingCdeg), ...picks.slice(pi + 1).map((p) => p.bearingCdeg)];
++    const failed: XY[] = [];
+     let miss: Omit<Unserved, 'stage' | 'pick'> | null = null;
+-    let tries = 0;
+-    for (let a = 0; a < pick.alternatives.length && tries <= GATE_REDRAWS; a += 1) {
+-      const alt = pick.alternatives[a];
+-      if (a > 0 && out.some((x) => x.pick.edge[0] === alt.edge[0] && x.pick.edge[1] === alt.edge[1])) continue;
+-      if (!edgeOpenNow(alt.edge[0], alt.edge[1])) {
+-        miss = { why: 'invalid', faults: ['way'] };
+-        continue;
+-      }
+-      tries += 1;
+-      const tried: MainRoadPick = a === 0 ? pick : { ...pick, at: alt.at, edge: alt.edge, bearingCdeg: alt.bearingCdeg };
+-      const outline = !walled ? null : a === 0 ? boundary.set.outline : outlineOf([...pins, alt.at]);
+-      const r = attempt(tried, outline);
+-      if ('why' in r) {
+-        miss = r;
+-        continue;
++    let closed = false;
++    let twin = false;
++    let served = false;
++    const tried = new Set<number>();
++    for (const inside of walled ? [false, true] : [false]) {
++      let tries = 0;
++      for (let a = 0; a < pick.alternatives.length && !served && tries < (inside ? GATE_REDRAWS : GATE_REDRAWS + 1); a += 1) {
++        const alt = pick.alternatives[a];
++        if (tried.has(a)) continue;
++        if (a > 0) {
++          if (clearOfAll(alt.bearingCdeg, others, n) === inside) continue;
++          if (out.some((x) => x.pick.edge[0] === alt.edge[0] && x.pick.edge[1] === alt.edge[1])) continue;
++          if (failed.some((f) => (f.x - alt.at.x) * (f.x - alt.at.x) + (f.y - alt.at.y) * (f.y - alt.at.y) < 16 * lattice.spacingCm * lattice.spacingCm)) continue;
++        }
++        if (walled && [...crossings.map((c) => c.at), ...out.map((x) => x.pick.at)].some((q) => (q.x - alt.at.x) * (q.x - alt.at.x) + (q.y - alt.at.y) * (q.y - alt.at.y) <= apartCm * apartCm)) {
++          twin = true;
++          continue;
++        }
++        if (!alt.outside && !edgeOpenNow(alt.edge[0], alt.edge[1])) {
++          closed = true;
++          continue;
++        }
++        tries += 1;
++        tried.add(a);
++        const now: MainRoadPick = a === 0 ? pick : { ...pick, at: alt.at, edge: alt.edge, bearingCdeg: alt.bearingCdeg, outside: alt.outside };
++        const outline = a === 0 || alt.outside ? boundary.set.outline : outlineOf([...pins, alt.at]);
++        const r = attempt(now, outline);
++        if ('why' in r) {
++          miss ??= r;
++          failed.push(alt.at);
++          continue;
++        }
++        if (a > 0 && !alt.outside) pins.push(alt.at);
++        const course: Course = { ...r, redraw: a };
++        out.push(course);
++        blockEdges(weights, lattice, grid, segsOf(course.points, false));
++        // The road stands for the later picks: its vertices (but its two junctions) are candidate junctions.
++        const at = cand.length;
++        for (let i = 1; i + 1 < course.points.length; i += 1) if (clearOf(course.points[i])) cand.push({ way: course.wayId, at: course.points[i] });
++        addSources(at);
++        served = true;
+       }
+-      if (a > 0) pins.push(alt.at);
+-      const course: Course = { ...r, redraw: a };
+-      out.push(course);
+-      blockEdges(weights, lattice, grid, segsOf(course.points, false));
+-      // The road stands for the later picks: its vertices (but its two junctions) are candidate junctions.
+-      const at = cand.length;
+-      for (let i = 1; i + 1 < course.points.length; i += 1) if (clearOf(course.points[i])) cand.push({ way: course.wayId, at: course.points[i] });
+-      addSources(at);
+-      miss = null;
+-      break;
++      if (served) break;
+     }
+-    if (miss !== null) unserved.push({ stage: k, pick: pick.ordinal, ...miss });
+-  }
++    if (served) return;
++    unserved.push({ stage: k, pick: pick.ordinal, ...(miss ?? (twin ? { why: 'twin' as const } : { why: 'invalid' as const, ...(closed ? { faults: ['way' as const] } : {}) })) });
++  });
+   state.report.work['route.nodes'] += work.n;
+   return { courses: out, pins };
+ }
+@@ -1022,7 +1092,7 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
+   const T = state.field.T;
+   let held: Uint8Array | null = null;
+   for (let u = 0; u < sel.length; u += 1) {
+-    if (sel[u] === 1 || lattice.interior[u] !== 1 || lattice.water[u] !== 0 || !(T[u] < Infinity)) continue;
++    if (sel[u] === 1 || lattice.interior[u] !== 1 || (lattice.water[u] === 0 && !(T[u] < Infinity))) continue;
+     if (clearOf(lattice.points[u])) continue;
+     held ??= sel.slice();
+     held[u] = 1;
+@@ -1042,11 +1112,10 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
+  */
+ function heldBoundary(state: GrowthState, k: number, walled: boolean): StageBoundary {
+   const land = state.slice.site.land;
+-  const plain = stageBoundary(state.field, k, land, { enclosure: state.enclosure });
+-  const wall = walled ? lastWall(state) : null;
+-  if (wall === null || state.enclosure === null || !crossesCore(plain.set.outline, [wall])) return plain;
++  const reachCm = state.slice.site.tables.table('walls').num('trace', 'edgeReachM') * 100;
++  if (!walled) return stageBoundary(state.field, k, land, { enclosure: state.enclosure, spanReachCm: reachCm });
+   const held = heldEnclosure(state);
+-  const b = stageBoundary(state.field, k, land, { enclosure: held });
++  const b = stageBoundary(state.field, k, land, { enclosure: held, roundReachCm: reachCm });
+   if (held === state.enclosure) return b;
+   const enclosureCm2 = landOf(state.field, state.enclosure);
+   const addedCm2 = b.landCm2 - enclosureCm2;
+@@ -1096,22 +1165,23 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
+   const c0 = crossingsThrough(b0.set.outline, lines, centre);
+   rec.crossings = c0;
+   rec.count = mainRoadCount(site, k, b0);
+-  const ctx = routing(state, b0, lines);
++  const ctx = routing(state, b0, lines, walled);
+   const lat = state.slice.lattice;
+   const edgeOpen = (u: number, v: number): boolean => {
+     for (let d = 0; d < 6; d += 1) if (lat.adjacency[6 * u + d] === v) return lat.slot[6 * u + d] !== -1 && ctx.weights[lat.slot[6 * u + d]] < Infinity;
+     return false;
+   };
+-  const picks = spawnPrimaries(b0, rec.count.n, c0, stream, { centre, mask: ctx.innerReach, outerMask: ctx.outerReach, edgeOpen });
++  const picks = spawnPrimaries(b0, rec.count.n, c0, stream, { centre, mask: ctx.innerReach, outerMask: ctx.outerReach, edgeOpen, floor: walled ? 'prefer' : 'bind', ...(walled ? {} : { fromOutside: ctx.fromOutside }) });
+   rec.picks = picks;
+   rec.short = Math.max(0, rec.count.n - c0.length) - picks.length;
+   // The boundary with the destinations kept as outline vertices (the selection unchanged).
+-  const b1 = picks.length === 0 ? b0 : withPins(b0, picks.map((p) => p.at));
++  const pinned = picks.filter((p) => !p.outside).map((p) => p.at);
++  const b1 = pinned.length === 0 ? b0 : withPins(b0, pinned);
+   rec.boundary = b1;
+-  const routed = courses(state, k, b1, walled, picks, ctx, rec.unserved, (pins) => withPins(b0, pins).set.outline);
++  const routed = courses(state, k, b1, walled, picks, ctx, rec.unserved, (pins) => withPins(b0, pins).set.outline, rec.count.n, c0);
+   const cs = routed.courses;
+   // A re-drawn destination is kept as an outline vertex too (the selection unchanged).
+-  if (routed.pins.length > picks.length) rec.boundary = withPins(b0, routed.pins);
++  if (routed.pins.length > pinned.length) rec.boundary = withPins(b0, routed.pins);
+   rec.redraws = cs.filter((c) => c.redraw > 0).length;
+   const committed = commitRoads(state, k, cs);
+   if (!committed.ok) return err(committed.code, committed.detail);
+@@ -1143,7 +1213,7 @@ export function traceStep(state: GrowthState, k: number): KernelResult<GrowthSta
+     if (prev === null) return err('E_INVARIANT', `S5a: stage ${String(k)} is walled with no earlier enceinte standing`);
+     // The stage's water gates take the lowest gate:w<i> no earlier enceinte holds (C-0324 (3)): no count is handed on.
+     // The strips read every arena way they meet at its own local width from its Way record (Q132; C-0474).
+-    const t = traceStage(k, b.set.outline, xs, state.slice, state.plaza, prev, state.kernel, { key: state.key, water: state.water, firstOrdinal: state.nextGateOrdinal, ways: state.ways });
++    const t = laidOrTraced(state, k, b.set.outline, lines, xs, prev);
+     if (!t.ok) return err(t.code, t.detail);
+     rec.trace = t.value;
+     rec.gates = t.value.gates.slice();
+@@ -1155,6 +1225,67 @@ export function traceStep(state: GrowthState, k: number): KernelResult<GrowthSta
+   return ok(rec);
+ }
+ 
++/**
++ * A later wall (see `traceStep`): the line `layCourse` lays, its gates where the line crosses their roads; where that is
++ * not taken, for whatever reason, the trace on the edge. Each form is one batch, trace and strips together.
++ */
++function laidOrTraced(state: GrowthState, k: number, edge: readonly LatticePoint[], lines: readonly WayLine[], xs: readonly BoundaryCrossing[], prev: readonly LatticePoint[]): KernelResult<StageTraceResult> {
++  const { kernel, key, water, slice } = state;
++  const site = slice.site;
++  const base = { key, water, firstOrdinal: state.nextGateOrdinal, ways: state.ways };
++  const form = (outline: readonly LatticePoint[], at: readonly BoundaryCrossing[], extra: Pick<StageTraceOptions, 'plan' | 'course' | 'slackCm'>): KernelResult<StageTraceResult> => {
++    const r = kernel.tx(l1Spec(key, STAGES.S5), (o) => traceStage(k, outline, at, slice, state.plaza, prev, partsOfBatch(kernel, o), { ...base, ...extra }));
++    return r.ok ? ok(r.value.value as StageTraceResult, r.warnings) : err(r.code, r.detail);
++  };
++  const told = (r: KernelResult<StageTraceResult>, course: CourseReport): KernelResult<StageTraceResult> =>
++    r.ok ? { ...r, value: { ...r.value, traced: { ...r.value.traced, report: { ...r.value.traced.report, course } } } } : r;
++  let report: CourseReport = { laid: false, why: null, held: [], furtherCrossings: 0 };
++  const roads = lines.flatMap((l) => l.runs.map((r) => r.points));
++  const c = layCourse({
++    edge,
++    streets: xs.map((x) => {
++      const run = lines.find((l) => l.way === x.way)?.runs.find((r) => r.halfEdges.includes(x.halfEdge));
++      return { at: x.at, line: run === undefined ? [x.at] : streetAbout(run.points, run.halfEdges.indexOf(x.halfEdge), x.at) };
++    }),
++    ways: roads,
++    waters: waterRings(water, kernel, key),
++    core: [slice.plaza.ring, prev],
++    height: heightAt(site.terrain),
++    near: arenaVertices(kernel, key),
++    frame: { ring: site.frameRing, clearanceCm: stripWidths(site.tables.table('walls').row('era.default')).outer },
++    ...courseCells(site),
++  });
++  if ('why' in c) report = { ...report, why: c.why };
++  else {
++    const all = boundaryCrossings(c.line, lines, site.centre);
++    const near2 = OWN_CROSSING_CM * OWN_CROSSING_CM;
++    const d2 = (a: XY, b: XY): number => (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y);
++    const own = c.gates.map((g, i) => all.filter((x) => x.way === xs[i].way && d2(x.at, g) <= near2).sort((a, b) => d2(a.at, g) - d2(b.at, g))[0] as BoundaryCrossing | undefined);
++    const further = new Set(roads.flatMap((r) => streetCrossings(r, c.line)).filter((q) => c.gates.every((g) => d2(q, g) > near2)).map((q) => `${String(Math.round(q.x))},${String(Math.round(q.y))}`)).size;
++    report = { ...report, held: c.held, furtherCrossings: further };
++    const lost = own.findIndex((x) => x === undefined);
++    if (lost >= 0) report = { ...report, why: `the street of gate ${String(state.nextGateOrdinal + lost)} (${xs[lost].way}) does not cross the line at its own gate` };
++    else if (new Set(own).size < own.length) report = { ...report, why: 'two gates find one crossing of their street with the line' };
++    else {
++      const at = own as BoundaryCrossing[];
++      const plan = gatePlanOf(kernel, key, water, at, c.line);
++      const off = plan.ok ? plan.value.placed.findIndex((q, i) => d2(q, c.gates[i]) > near2) : -1;
++      if (!plan.ok) report = { ...report, why: `${plan.code} ${plan.detail}` };
++      else if (off >= 0) report = { ...report, why: `the vertex of gate ${String(state.nextGateOrdinal + off)} lies ${String(Math.round(Math.sqrt(d2(plan.value.placed[off], c.gates[off]))))} cm from the course's point` };
++      else {
++        const r = form(c.line, at, { plan: plan.value, course: { gates: c.gates, edge, crossings: c.crossings } });
++        if (r.ok) return told(r, { ...report, laid: true });
++        report = { ...report, why: `${r.code} ${r.detail}` };
++      }
++    }
++  }
++  const plan = gatePlanOf(kernel, key, water, xs, edge);
++  if (!plan.ok) return err(plan.code, plan.detail);
++  const first = form(edge, xs, { plan: plan.value });
++  const second = bandMoved(first) ? form(edge, xs, { plan: plan.value, slackCm: BAND_SLACK_CM }) : first;
++  return told(second.ok ? second : first, report);
++}
++
+ /** S5a and S5b for every stage k = 1 … K in order (no S5c / S5d: M0-c-05's run between them). */
+ export function runS5ab(input: GrowthInput, stream?: Stream): KernelResult<GrowthState> {
+   const state = growthStart(input);
+diff --git a/plat/packages/layout/test/growth/s5ab/second-try.test.ts b/plat/packages/layout/test/growth/s5ab/second-try.test.ts
+index 6ebdae77..02f27aa9 100644
+--- a/plat/packages/layout/test/growth/s5ab/second-try.test.ts
++++ b/plat/packages/layout/test/growth/s5ab/second-try.test.ts
+@@ -10,20 +10,18 @@ import { commitOuterRing, commitS3Slice, flatFixture, s3Slice } from '../../../s
+ import { boundaryCrossings, traceStage, wayLines } from '../../../src/growth/boundary.js';
+ import { GROUND, kernelFor, P } from './support.js';
+ 
+-/** A cost of the ground a wall is pulled down: the pull is gone since M0-c-02 S10; M0-c-04 S9 states these cases without it. */
+-type CostField = (q: LatticePoint) => number;
+-
+ /**
+- * What the mocked strategy opens before its own trace, through the kernel it is handed (a batch of its own, or nothing), and the
+- * cost surface it hands on for stage 2's trace: `traceStage` takes none of its own.
++ * What the mocked strategy opens before its own trace, through the kernel it is handed (a batch of its own, or nothing), and
++ * whether it hands the trace a line of its own (its option `laid`): the ring of radius `DEEP` and the gate, the slack farther in.
+  */
+-const extra: { calls: number; open: ((k: Kernel) => void) | null; field: CostField | null } = { calls: 0, open: null, field: null };
++const extra: { calls: number; open: ((k: Kernel) => void) | null; own: boolean } = { calls: 0, open: null, own: false };
+ 
+ vi.mock('../../../src/enceinte/trace.js', async (importOriginal) => {
+   const real = await importOriginal<typeof import('../../../src/enceinte/trace.js')>();
+   const trace: typeof real.baseEnceinte.trace = (...a) => {
+     extra.calls += 1;
+-    const r = real.baseEnceinte.trace(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], extra.field === null ? a[8] : { ...a[8], costField: extra.field } as (typeof a)[8]);
++    const edge = a[0] as readonly LatticePoint[];
++    const r = real.baseEnceinte.trace(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], extra.own ? { ...a[8], laid: { line: ownLine(a[1][0].at, a[8]?.bandSlackCm ?? 0), edge, crossings: [] } } : a[8]);
+     if (r.ok) extra.open?.(a[7]);
+     return r;
+   };
+@@ -34,7 +32,15 @@ const L1_S4: KernelTx = { key: GROUND, level: 1, ops: [], expect: [], onFail: 'r
+ const TAG = /\[band: moved by the insertion\]$/;
+ const R = 50000;
+ const CIRCLE = Array.from({ length: 150 }, (_u, i) => P(Math.round(R * Math.cos((2 * Math.PI * (i + 0.5)) / 150)), Math.round(R * Math.sin((2 * Math.PI * (i + 0.5)) / 150))));
+-const inward: CostField = (q) => Math.hypot(q.x, q.y) / 100;
++/** A line of 30 sides `R` less 40.04 m plus `slack` from the centre at its sides' middles, going out to the gate. */
++function ownLine(gate: LatticePoint, slack: number): LatticePoint[] {
++  const r = (R - 4004 + slack) / Math.cos(Math.PI / 30);
++  const out = Array.from({ length: 30 }, (_u, i) => P(Math.round(r * Math.cos((2 * Math.PI * (i + 0.5)) / 30)), Math.round(r * Math.sin((2 * Math.PI * (i + 0.5)) / 30))));
++  const at = Math.atan2(gate.y, gate.x);
++  const i = out.findIndex((p, j) => { const q = out[(j + 1) % 30]; const x = p.x * gate.y - p.y * gate.x; const y = q.x * gate.y - q.y * gate.x; return x >= 0 && y < 0 && Math.cos(Math.atan2(p.y, p.x) - at) > 0; });
++  // A laid line's gate keeps 100 degrees: no point of the ring stands within 100 m of it.
++  return [...out.slice(0, i + 1), gate, ...out.slice(i + 1)].filter((p) => p === gate || Math.hypot(p.x - gate.x, p.y - gate.y) > 10000);
++}
+ 
+ /** Stage 2's trace on the round boundary with `ways` laid beside the road, through a kernel whose `n`-th batch may be refused. */
+ function lay(ways: readonly (readonly LatticePoint[])[], plant?: { n: number; detail: string }): { r: ReturnType<typeof traceStage>; plat: Plat; batches: number } {
+@@ -56,9 +62,9 @@ function lay(ways: readonly (readonly LatticePoint[])[], plant?: { n: number; de
+     return plant !== undefined && plant.n === n ? err('E_INVARIANT', plant.detail) : k.tx(spec, fn);
+   }) as Kernel['tx'];
+   extra.calls = 0;
+-  extra.field = inward;
++  extra.own = true;
+   const r = traceStage(2, CIRCLE, xs, slice, c.value.plaza, c.value.traced.line, Object.freeze({ ...k, tx }) as Kernel, { firstOrdinal: 100 });
+-  extra.field = null;
++  extra.own = false;
+   return { r, plat, batches: n };
+ }
+ 
