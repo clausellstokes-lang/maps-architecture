@@ -1,0 +1,92 @@
+[
+ {
+  "place": "this",
+  "old": "plat/bench/test/plan-first/, as M0-b-03 S10 left them.",
+  "new": "plat/bench/test/plan-first/, as M0-b-03 S11 left them.",
+  "why": "The files this round builds on (plan/ladder.ts, plan/groups.ts, bench/test/plan-first/fabric.ts, same.ts, switched.test.ts) are S11's; S10 had none of them."
+ },
+ {
+  "place": "this",
+  "old": "It DEPENDS on M0-b-03 S11 and M0-a-07 S4 (the loader and the net as that round leaves them).",
+  "new": "It DEPENDS on M0-b-03 S11 and on M0-a-07 S4, which is on the head (a98ee63b). It does NOT wait for M0-a-07 S5: that round gives the loader the `shape` rows, and a lane has none (it is a way of its own and meets another line only at its two ends), so the two writers agree with that round and without it.",
+  "why": "S5's row is written only where an entity lies on exactly two edges of a split vertex (round-a07-s5.json line 1, round-a05-s21.json line 1); a lane has one edge at each end. The two rounds share no file."
+ },
+ {
+  "place": "this",
+  "old": "plan/parts.ts declares one type, `PlanParts`,",
+  "new": "plan/parts.ts declares one type, `PlanParts`, to which this round adds `proveSubdivision` and `loadSubdivision` (kernel/src/faces/loadSubdivision.ts) and with it to the two test folders' `PARTS` (packages/layout/test/infill/plan/support.ts, bench/test/plan-first/support.ts),",
+  "why": "PlanParts as typed now (plan/parts.ts:14-22) holds recordOf but neither of these two, and line 2's pin hands a `proveSubdivision` in through it."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "a planned district written by `insertChain` and `splitThrough` in one batch (the oracle's writer), or by `loadSubdivision` from `recordOf` (the served one), the two level digests equal, and `S8Output` made of the plan:",
+  "new": "a planned district written by `loadSubdivision` from `recordOf` (the served writer; the record's `vertexRows` are, at each end of a lane, the junction's row where the end is `fresh` and the portal's where it has one; a plan without a lane writes nothing, for `recordOf` asserts a cut), its level digest equal to that of the oracle's writer (`insertChain` and `splitThrough` in one batch: `writePlan` of plat/bench/test/plan-first/fabric.ts, which stays a test's), with `AS_THE_ARENA` at each district's turn and with `AT_THE_SWITCH` in groups; and, made of the plan, the `PartitionResult` of which `runS8` makes its `S8Output` (`resultOf` in fabric.ts is the pattern):",
+  "why": "writePlan and resultOf already stand in fabric.ts. recordOf throws on a net without a cut (net.ts:751), and 1 of 7 districts of fusion 1 and 15 of 26 of fusion river 2 have no lane. S8Output is runS8's own assembly (stage.ts, end of runS8). Without the second setting no test would load the form S13 serves."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "the live list, every id through `mint`.",
+  "new": "the live list; the widths, the live list and the report sink's warnings handed on as `partition` does once its batch stands; every id as the plan has it (its `minted`), none made anew.",
+  "why": "S11's plan has given every id already (ladder.ts, class Alive); minting again would rename. partition enters live and sends warningList to the sink after the commit (bentCutFabric.ts:1760-1766), and nobody was asked to do that for a plan."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "deep-equal to the arena ladder's output on S11 line 1's towns under that line's settings, the arguments of S11 lines 1 (the count of a face), 3, 4 (Q290), 5, 6 and 7 OFF.",
+  "new": "deep-equal to the arena ladder's `S8Output` (the model's `lanes`, `blocks` and `infill`, its `live` among them: same.ts compares the districts' results and the root alone) on S11 line 1's towns under that line's settings: the arena's side `arenaFabric` (`faults.kerbRead`); the plan's side at each district's turn in lineage order, not in groups, by `planDistrict` with `AS_THE_ARENA` (`necks`, `ownCount`, `cutOnLeft`, `byTree`, `allLand` and `settled` false, `spines: todaysSpines`) and no `entry` handed in. The one difference is the list `land` of a block face, which the arena's record does not have: it must be empty, and is left out of the comparison.",
+  "why": "Real names from ladder.ts (PlanHow, AS_THE_ARENA, planDistrict's last argument). A bare deep-equal is red on right code, because every planned block face carries `land: []`. Probed on fusion 1, integrated 1 and integrated river 2: equal in all three keys once `land` is left out."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "With M0-a-07 S4 on the tree (Q283, Q284) the allowance of S10's town files for districts that stop at a named cut (`stopped.length`, a fiftieth) goes to 0.",
+  "new": "The allowance in plat/bench/test/plan-first/towns.ts for districts that stop at a named cut (`all.stopped.length`, a fiftieth) goes to 0: M0-a-07 S4 cured the slips (Q283), `SHORT_END` and `OUTSIDE_JOIN`. `OFF_RINGS` and `ACROSS_TIP` the net still refuses (Q284, open); none was met on these towns (0 of 819 districts, row S10-7 of M0-b-03-notes.md), so one that is met is reported by its name and district, never allowed for.",
+  "why": "The old sentence says S4 cured all of Q284; the queue row leaves OFF_RINGS and ACROSS_TIP open (J882). The number rests on the measurement at plat/docs/build/checks/M0-b-03-notes.md:716."
+ },
+ {
+  "place": "lines[1].required_change",
+  "old": "every face in one block, and the lane a fault belongs to named where it can be).",
+  "new": "every face answered for, and the lane a fault belongs to named where it can be). EVERY FACE ANSWERED FOR: a plan does not say which faces a block has, so ladder.ts writes down, as it ends each face, the block it is (a spine's halves: their block) or that it has no land of its own; every face of `town.net.faces` is named, and once only where `counts.further.cut` is 0. 'Every face in one block' would refuse lawful plans under `allLand`: a child face that holds land recorded before belongs to two blocks, and one whose land is all recorded or under the bound to none. THE LANE IS READ OFF THE TEXT, against the record as it was handed over: the proof names an edge by its two points, and the edge's row set is the lane (one set a cut, in the lanes' order); for a piece of a standing edge, and for the commit's row, it is the lane that ends on one of the points named. `recordOf` is called once a plan, and that one record is proved, loaded with the group and loaded alone.",
+  "why": "ladder.ts:837-838 ends a face without a block where all its land is recorded, and DistrictPlan has no list of faces; seeds cannot stand in, since an `empty` block has none (met on fusion river 2). The refusal texts name points, never a lane (loadSubdivision.ts `fault`, tx.ts:534, 546). Called twice, `recordOf` altered once would give `commit` 0 in the group of three."
+ },
+ {
+  "place": "lines[1].required_change",
+  "old": "the lane barred, the district planned again, at most 8 times, each use counted as `commit` in the plan's own report (today's `RungUse.rung` has no such name and is a standing file's: S13 adds it); then the district is cut by today's form.",
+  "new": "the lane barred, the district planned again on a fresh copy (`readDistrict`; `planDistrict` asserts one without lanes) with the `entry` read as the stage began, at most 8 times, so that the ninth refusal ends it; each plan made again is counted as `commit` beside the plan, in `Planned` (groups.ts), for a district cut by today's form has no plan, and today's `RungUse.rung` has no such name and is a standing file's (S13 adds it); then the district is cut by today's form. THE BAR LIST is new in ladder.ts: one more argument, empty in line 1, that holds the barred lanes' chains (`PlannedLane.chain`), never their ids, for the lane laid in a barred one's place takes the same id under both forms of the keys; a candidate on it is charged to `cut.candidates` like any other and refused `barred`.",
+  "why": "S11's ladder has no bar list (PlanHow, PlanInput). Probed on squares and rectangles: over ten plans in turn the first lane kept one and the same id every time. ladder.ts:1045 asserts the fresh copy. DistrictReport has no field for the count; the prototype plans again 8 times, that is nine refusals (proto/stage.ts `handle`)."
+ },
+ {
+  "place": "lines[1].required_change",
+  "old": "A group whose batch is refused is written district by district.",
+  "new": "A group is written in one batch, and a group whose batch is refused is written district by district: groups.ts changes for it, for `planInGroups` hands `PlanStage.write` one plan at a time today and goes on past a refused one.",
+  "why": "groups.ts:33 and :79 write one plan a call. Loading whole groups in one batch was probed on five towns (groups of up to 5 written districts): roots, lanes, blocks and infill equal to the district-by-district insertChain writer."
+ },
+ {
+  "place": "lines[1].required_change",
+  "old": "and where the lane cannot be read off the two vertices it names, today's form at once.",
+  "new": "and where no lane ends on a point it names, today's form at once.",
+  "why": "The row names one vertex and one edge by its two ends, not two vertices (plat/packages/kernel/src/tx/tx.ts:534, 546)."
+ },
+ {
+  "place": "lines[1].required_change",
+  "old": "of a neighbour that is no landing (an edge of 25 to 26 cm at a landing is lawful since M0-a-07 S4) once (expected: `commit` 1, the district written);",
+  "new": "of a new point that one edge of the record joins to it, neither of the two a landing (an edge of 25 to 26 cm at a landing is lawful since M0-a-07 S4), once (expected: `commit` 1, the district written, its lanes those of a plan made with that one chain barred, and not one of them on that chain);",
+  "why": "With a later lane's landing between the two points the proof says `meet` and names an edge that may be another lane's; joined by one edge it said `attract` and named the right lane in 51 of 51 cases. With the bare `commit` 1 the mutant 'the bar list not handed on' stays green, because the second record is good anyway."
+ },
+ {
+  "place": "lines[1].required_change",
+  "old": "(M0-a-07 S4 line 5 has the hand case);",
+  "new": "(M0-a-07 S4 line 5 has the hand case, packages/kernel/test/faces/proveSubdivision.test.ts, 'refused at the commit, bent (24 cm) or not'; here a second way 27 cm outside a street of the district, and a `recordOf` that moves a lane's end on that street 3 cm towards it, once; expected as before, `commit` 1);",
+  "why": "The pin had no expected value. Tried on such a hand district: the proof passes, the commit refuses with `clearance: the vertex (6674, -3) stands within minEdge of the edge (500, -27)–(11500, -27)`, the digest is unchanged, and the vertex named is the lane's end."
+ },
+ {
+  "place": "lines[1].required_change",
+  "old": "naming the plan's first lane each time (expected: `commit` 8, then today's form);",
+  "new": "naming an edge of the plan's first lane each time (expected: `commit` 8, the nine first lanes on nine different chains, then today's form); one that refuses with no edge named (expected: `commit` 0, today's form at once);",
+  "why": "Without a bar list the same lane would be refused nine times and `commit` would still be 8, so the count alone cannot kill that mutant. Forty runs on a 120 m square (twenty draws, both key forms) gave nine different first lanes each time. The rule 'no lane named' had no pin."
+ },
+ {
+  "place": "lines[1].required_change",
+  "old": "TODAY'S FORM is today's whole: count keys, the served `kerb`, a court after a refused spine; the report names the district.",
+  "new": "TODAY'S FORM is today's whole: `BentCutFabric.partition`, reached through a member of `PlanStage` (it wants the `District` record and the stage's context, and `PlanJob` has neither) and handed the district's context without `faults`: count keys, the served `kerb`, a court after a refused spine. No standing file changes for it. It writes its own batch and enters the widths and the live list itself, so they are not entered a second time; its blocks have no list `land` and are not read again at the stage's end; the report names the district.",
+  "why": "Called so in a probe on a hand district, with S11's own `inputOf` as the context, after a refused batch: 18 blocks, 20 lanes. PlanJob is {district, lineage} (groups.ts:20-23); partition enters widths and live itself (bentCutFabric.ts:1748-1767)."
+ }
+]

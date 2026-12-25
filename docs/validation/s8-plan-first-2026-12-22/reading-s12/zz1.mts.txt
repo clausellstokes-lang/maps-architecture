@@ -1,0 +1,44 @@
+import { err, ok, STAGES, recomputeLevelDigest, type KernelResult } from '@plat/kernel';
+import { loadSubdivision, proveSubdivision } from '../../../packages/kernel/src/faces/loadSubdivision.js';
+import { recordOf } from '../../../packages/kernel/src/faces/net.js';
+import { AS_THE_ARENA, AT_THE_SWITCH, planDistrict, type DistrictPlan } from '../../../packages/layout/src/infill/plan/ladder.js';
+import { readDistrict } from '../../../packages/layout/src/infill/plan/town.js';
+import { insidePart } from '../../../packages/layout/src/infill/plan/edge.js';
+import { ringPoints } from '../../../packages/layout/src/infill/plan/edge.js';
+import { BentCutFabric } from '@plat/layout';
+import { derived, planFabric, arenaFabric, writePlan, resultOf } from './fabric.js';
+import { PARTS } from './support.js';
+import { TEST_SIZE } from '../fusion/support.js';
+const S8 = STAGES.S8 as never;
+export const rowsFor = (plan: DistrictPlan) => plan.lanes.flatMap((l) => l.on.ends.flatMap((end, e) => [
+  ...(end.fresh ? [{ v: end.vertex, row: { role: 'junction' as const, entity: l.junctions[e] } }] : []),
+  ...(l.portals[e] === null ? [] : [{ v: end.vertex, row: { role: 'portal' as const, entity: l.portals[e] as string } }])]));
+export function load(k: any, plan: DistrictPlan, key: any): KernelResult<unknown> {
+  if (plan.lanes.length === 0) return ok(null);
+  const rec = recordOf(plan.town.net, rowsFor(plan) as never);
+  const pr = proveSubdivision(rec); if (!pr.ok) return err(pr.code, 'PROOF ' + pr.detail);
+  return k.tx({ key, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'district', id: plan.town.district }, stage: S8, rederivesFrom: S8, workLimit: Number.MAX_SAFE_INTEGER }, (o: any) => loadSubdivision(o, rec));
+}
+const loaded = (how: any, stat: any, extra = {}) => Object.freeze({ ...BentCutFabric, partition: ((d: any, seam: any, ctx: any, _sc: any, k: any) => {
+  const town = readDistrict(k.plat(ctx.key), ctx.key, d.id, ctx.widths, seam, PARTS);
+  const plan = planDistrict(town, { ...ctx, ...extra }, PARTS, how);
+  stat.d += 1; if (plan.lanes.length === 0) stat.nolane += 1;
+  const nf = plan.town.net.faces.length;
+  const c = new Array(nf).fill(0);
+  for (const b of plan.blockFaces) { const s = new Set<number>(); for (const q of [...b.seeds, ...b.land.map((x) => x.seed)]) for (let f = 0; f < nf; f += 1) if (insidePart(ringPoints(plan.town, PARTS, f), q)) s.add(f); for (const f of s) c[f] += 1; if (b.seeds.length === 0) stat.seedless += 1; }
+  stat.f0 += c.filter((n) => n === 0).length; stat.f2 += c.filter((n) => n > 1).length; stat.faces += nf; stat.blocks += plan.blocks.length; stat.further += plan.counts.further.cut + plan.counts.further.stopped; stat.under += plan.counts.further.under;
+  stat.lanes.push(plan.lanes.length); stat.bent += plan.lanes.filter((l) => l.on.cut.vertices.length >= 4).length; stat.bent3 += plan.lanes.filter((l) => l.on.cut.vertices.length === 3).length;
+  const w = load(k, plan, ctx.key);
+  if (!w.ok) { stat.refused.push(`${d.id} ${w.code} ${w.detail}`); return err(w.code as never, w.detail); }
+  for (const l of plan.lanes) ctx.widths.set(l.id, l.widthCm); ctx.live.push(...plan.minted);
+  return ok(resultOf(plan, seam, ctx.epoch));
+}) as never });
+for (const [kind, seed, river] of [['fusion', 1, false], ['fusion', 2, true], ['fusion', 3, false], ['integrated', 1, false], ['integrated', 2, true], ['integrated', 3, false]] as const) {
+  const size = { ...TEST_SIZE, river };
+  for (const [name, how] of [['arena', AS_THE_ARENA], ['switch', AT_THE_SWITCH]] as const) {
+    const st = { d: 0, nolane: 0, faces: 0, blocks: 0, f0: 0, f2: 0, seedless: 0, further: 0, under: 0, bent: 0, bent3: 0, lanes: [] as number[], refused: [] as string[] };
+    const a = derived(kind, seed, size, planFabric(how));
+    const b = derived(kind, seed, size, loaded(how, st) as never);
+    console.log(kind, seed, river, name, 'roots equal', a.root === b.root, JSON.stringify(st));
+  }
+}
