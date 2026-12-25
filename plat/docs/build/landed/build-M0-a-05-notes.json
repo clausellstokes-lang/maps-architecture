@@ -1,29 +1,31 @@
 {
   "schema": "plat-landed-record/1",
   "item": "build-M0-a-05-notes",
-  "lane": "build/M0-a-05-fix-s16",
-  "lanes": ["build/M0-a-05-consolidate-1", "build/M0-a-05-fix-s8", "build/M0-a-05-fix-s9", "build/M0-a-05-fix-s13", "build/M0-a-05-fix-s14", "build/M0-a-05-fix-s15", "build/M0-a-05-fix-s16"],
+  "lane": "build/M0-a-05-fix-s18",
+  "lanes": ["build/M0-a-05-consolidate-1", "build/M0-a-05-fix-s8", "build/M0-a-05-fix-s9", "build/M0-a-05-fix-s13", "build/M0-a-05-fix-s14", "build/M0-a-05-fix-s15", "build/M0-a-05-fix-s16", "build/M0-a-05-fix-s18"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-22T20:05:16.374Z",
+  "date": "2026-12-25T12:37:33.884Z",
   "ownsSource": "declared",
-  "owns": ["plat/docs/build/checks/M0-a-05-notes.md", "plat/docs/build/checks/M0-a-05-s16-evidence/residual-cases.tsv"],
-  "counts": { "created": 1, "changed": 1, "unchanged": 0, "deleted": 0 },
+  "owns": ["plat/docs/build/checks/M0-a-05-notes.md", "plat/docs/build/checks/M0-a-05-s16-evidence/residual-cases.tsv", "plat/docs/build/checks/M0-a-05-s18-evidence/residual-cases.tsv", "plat/docs/build/checks/M0-a-05-s18-evidence/moved-cases.tsv"],
+  "counts": { "created": 3, "changed": 1, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-a-05-notes.md", "status": "changed", "sha256": "f528458b2557c5609b49744e9dbe36ff098bdb5386f2f38fae7830b75d786991", "size": 274487 },
-    { "path": "plat/docs/build/checks/M0-a-05-s16-evidence/residual-cases.tsv", "status": "created", "sha256": "56969110a86719f3072443f40bb53b25dc9cf0e65becd3ad590d629e57474792", "size": 97737 }
+    { "path": "plat/docs/build/checks/M0-a-05-notes.md", "status": "changed", "sha256": "7b582aba86a6467ab607e1978b71871f23707b75727f2a33aaa796c3b518f0b8", "size": 297799 },
+    { "path": "plat/docs/build/checks/M0-a-05-s16-evidence/residual-cases.tsv", "status": "created", "sha256": "56969110a86719f3072443f40bb53b25dc9cf0e65becd3ad590d629e57474792", "size": 97737 },
+    { "path": "plat/docs/build/checks/M0-a-05-s18-evidence/moved-cases.tsv", "status": "created", "sha256": "d30f6f5c15fb35569eb109c8f0c9363c761b3fc31207d6ae9a5c52e990b9285c", "size": 16298 },
+    { "path": "plat/docs/build/checks/M0-a-05-s18-evidence/residual-cases.tsv", "status": "created", "sha256": "d6fd4731f83fc75de9252ff108b1465c0ed59aa788cc71d1174caf96d884b51d", "size": 43281 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0450", "L-0501", "L-0651", "L-0716", "L-0895", "L-0897", "L-0899", "L-0900", "L-0901"],
-      "lines": ["8ddc4dbbeabcd50e", "b146a4cbf6b5542c", "3998a4b4ec8d7d5c", "1f126343d37f51d7", "4c851b6ca6e94a03", "7e5be33e22e3a074", "58c20718363c3ee6", "a1408ec08b34e8c5", "4f5aadbe6f6360a1"],
+      "ids": ["L-0450", "L-0501", "L-0651", "L-0716", "L-0895", "L-0897", "L-0899", "L-0900", "L-0901", "L-1240"],
+      "lines": ["8ddc4dbbeabcd50e", "b146a4cbf6b5542c", "3998a4b4ec8d7d5c", "1f126343d37f51d7", "4c851b6ca6e94a03", "7e5be33e22e3a074", "58c20718363c3ee6", "a1408ec08b34e8c5", "4f5aadbe6f6360a1", "b1db81409af22477"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0328", "C-0349", "C-0423", "C-0455", "C-0457", "C-0527", "C-0528", "C-0529"],
-      "lines": ["b868955a9500540f", "d3ab1d0a4a079db6", "f3fb925409ba674e", "6f42e4cb4f9d8632", "b71456852ddf29fe", "103661bf17a7331c", "eec6638a9dda05b6", "2eccec2d5656f2e5"],
+      "ids": ["C-0328", "C-0349", "C-0423", "C-0455", "C-0457", "C-0527", "C-0528", "C-0529", "C-0710"],
+      "lines": ["b868955a9500540f", "d3ab1d0a4a079db6", "f3fb925409ba674e", "6f42e4cb4f9d8632", "b71456852ddf29fe", "103661bf17a7331c", "eec6638a9dda05b6", "2eccec2d5656f2e5", "e8cb33492942ba67"],
       "removed": []
     }
   ]
