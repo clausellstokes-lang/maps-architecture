@@ -1,0 +1,13 @@
+import { baseArena, createRegistry, registerBase, run, RIVER_BLUEPRINT, FLAT_BLUEPRINT } from '@plat/layout';
+import { stageText } from '@plat/kernel'; import { appendFileSync } from 'node:fs'; import { RELIEF_60, riverOn } from '../src/site/fixtures.ts';
+const [kind, seeds, out] = process.argv.slice(2);
+for (const seed of seeds.split(',').map(Number)) {
+  const base: any = { ...(kind === 'river' ? RIVER_BLUEPRINT : kind === 'flat' ? FLAT_BLUEPRINT : riverOn(RELIEF_60)), rings: 'drawn', seed };
+  const registry = createRegistry(); registerBase(registry); const stages: any = registry.products.get('base')?.stages ?? []; const log: string[] = []; const ms: any = {}; const KEY = { layer: 'ground', part: 0 };
+  stages.forEach((s: any, i: number) => { const id = stageText(s.id); stages[i] = Number(id.slice(1)) > 5 ? { ...s, inputsOf: () => null } : { ...s, run: (a: any, c: any) => { const t = Date.now(); const o = s.run(a, c); ms[id] = Date.now() - t; if (!o.ok) log.push(`${id} ${o.code} ${String(o.detail).slice(0, 160)}`); return o; } }; });
+  let model: any; let thrown = ''; try { ({ model } = run(registry, base, { kind: 'all' }, { arenas: () => [baseArena(base)] }) as any); } catch (e) { thrown = String((e as any)?.message).slice(0, 200); }
+  const g = model?.data.get('s5.growth'); const p = model?.kernel.plat(KEY); const pt = (v: number) => [p.vertices.x[v], p.vertices.y[v]];
+  const net = (g?.ways ?? []).map((w: any) => { const r = model.kernel.resolve(w.spine, KEY); if (r.view !== 'edges') return { c: w.class, s: w.growthStage, pts: [] }; const h = r.runs.flat(); return { c: w.class, s: w.growthStage, pts: h.length === 0 ? [] : [...h.map((x: number) => pt(p.halfEdges.origin[x])), pt(p.halfEdges.origin[h[h.length - 1] ^ 1])] }; });
+  const st = (g?.stages ?? []).map((s: any) => ({ k: s.k, outline: s.boundary?.set.outline.map((q: any) => [q.x, q.y]) ?? null })); const w = (g?.stages ?? []).map((s: any) => s.wall).filter(Boolean);
+  appendFileSync(out, JSON.stringify({ kind, seed, log, thrown, ms, net, stages: st, walls: w.length ? w.map((r: any) => ({ ring: r.map((q: any) => [q.x, q.y]) })) : [], ha: g?.slice?.site?.land?.stagesHa }) + '\n');
+}

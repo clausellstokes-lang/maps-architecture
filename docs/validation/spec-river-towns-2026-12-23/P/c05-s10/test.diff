@@ -1,0 +1,22 @@
+diff --git a/plat/packages/layout/test/growth/s5cd/legality.test.ts b/plat/packages/layout/test/growth/s5cd/legality.test.ts
+index c2ffa645..8b07443a 100644
+--- a/plat/packages/layout/test/growth/s5cd/legality.test.ts
++++ b/plat/packages/layout/test/growth/s5cd/legality.test.ts
+@@ -560,3 +560,17 @@ describe('an unwalled stage’s boundary', () => {
+     expect(v.to).toEqual(P(3_000, 0));
+   });
+ });
++
++describe('a step from within a centimetre of an unwalled stage’s boundary', () => {
++  // A counter-clockwise ring has its land on the left of each side: this side runs north, so the land lies west of it.
++  const edge: Feature = { a: P(0, -50_000), b: P(1, 50_000), kind: 'boundary' };
++  it('outward it is refused, inward and off the edge it stands as before', () => {
++    expect(legal(step(0), ctxOf([edge], ribbon)).verdict).toBe('reject');
++    expect(legal(step(Math.PI), ctxOf([edge], ribbon)).verdict).toBe('accept');
++    // 0.9 cm inside, as a step's end may come to stand on an oblique side.
++    const near: Feature = { a: P(0, -100), b: P(1, 100), kind: 'boundary' };
++    expect(legal(step(0, { at: P(0, 0) }), ctxOf([near], ribbon)).verdict).toBe('reject');
++    const off = legal(step(0, { at: P(-2_000, 0) }), ctxOf([edge], ribbon));
++    expect(off).toMatchObject({ verdict: 'accept', provisional: true, ends: 'boundary' });
++  });
++});

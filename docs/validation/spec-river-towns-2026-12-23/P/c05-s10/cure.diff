@@ -1,0 +1,14 @@
+diff --git a/plat/packages/layout/src/growth/legality.ts b/plat/packages/layout/src/growth/legality.ts
+index 2f9fed89..2b7fc629 100644
+--- a/plat/packages/layout/src/growth/legality.ts
++++ b/plat/packages/layout/src/growth/legality.ts
+@@ -595,6 +595,9 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+   const hits: { t: number; i: number }[] = [];
+   for (const i of ctx.index.near(Math.min(at.x, q.x) - 1, Math.min(at.y, q.y) - 1, Math.max(at.x, q.x) + 1, Math.max(at.y, q.y) + 1)) {
+     const f = F[i];
++    // A step that starts within a centimetre of the stage's boundary and leaves its land is no step: `ignored` passes that boundary
++    // over, and outside it nothing would stop the street or its branches. The ring runs counter-clockwise: outside is on the right.
++    if (f.kind === 'boundary' && footOn(at, f.a, f.b).d2 < 1 && (f.b.x - f.a.x) * seg.y - (f.b.y - f.a.y) * seg.x < 0) return reject('angle', deflected, f);
+     if (ignored(f, c)) continue;
+     const x = crossParams(at, q, f.a, f.b);
+     if (x === null || x.t * Math.sqrt(seg.x * seg.x + seg.y * seg.y) < 1) continue;
