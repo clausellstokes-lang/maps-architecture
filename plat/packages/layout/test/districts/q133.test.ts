@@ -6,9 +6,9 @@
 // sliver past its tolerance (B2). Pinned two ways: the eight seeds derived through S6 on the base pipeline (S8 dropped;
 // about 26 s a seed, most of it S1 – S5 and the buffer rung), and the captured perimeter inputs of all thirteen runs
 // (`fixtures/q133-inputs.json`: S5's last boundary and the frame as S6 received them) through settlementPerimeter, each
-// on its rung. Since M0-a-08 S6 (C-0568) an overlay that refuses E_INVARIANT is made once more in one exact pass, so class A
-// stands on the overlay rung; the buffer rung is left to B2 and to the unlawful plant. M0-x-06's self-touching plant at seed 3009257304 is unlawful input (S5's boundary pinched at one vertex
-// into two counter-clockwise lobes): repaired, read as the lobes' union, on the buffer rung.
+// on its rung. Since M0-a-08 S7 the kernel cuts every region exactly, so all of them stand on the overlay rung (the union of
+// boundary and convolution) and the buffer rung is out of reach for them. M0-x-06's self-touching plant at seed 3009257304
+// is unlawful input (S5's boundary pinched at one vertex into two counter-clockwise lobes): repaired, read as the lobes' union.
 import { readFileSync } from 'node:fs';
 import { STAGES, type LatticePoint } from '@plat/kernel';
 import type { Seed } from '@plat/model';
@@ -71,19 +71,19 @@ describe('Q133 and Q122’s S6 class: the captured perimeter inputs stand on the
     for (const id of ['site-relief-60-default-183', 'site-relief-60-coarse-183', 'site-relief-3000-default-77']) expect(perimeterOf(input(id)).rung, id).toBe('overlay');
   });
 
-  it('A and B2 on the long run (751: A’s bridge over collapsed segments, the overlay rung; 253: B2’s 9° spike, the buffer rung)', { timeout: 300_000 }, () => {
+  it('A and B2 on the long run (751: A’s bridge over collapsed segments; 253: B2’s 9° spike, which the exact union does not have): the overlay rung', { timeout: 300_000 }, () => {
     expect(perimeterOf(input('integrated-751')).rung).toBe('overlay');
-    expect(perimeterOf(input('integrated-253')).rung).toBe('buffer');
+    expect(perimeterOf(input('integrated-253')).rung).toBe('overlay');
   });
 
-  it('x-06’s self-touching plant (3009257304, unlawful input: two counter-clockwise lobes meeting at one vertex): the buffer rung stands, the lobes’ union offset', { timeout: 120_000 }, () => {
+  it('x-06’s self-touching plant (3009257304, unlawful input: two counter-clockwise lobes meeting at one vertex): the overlay rung stands, the lobes’ union offset', { timeout: 120_000 }, () => {
     const i = input('edge-3009257304');
     expect(simpleCcw(pts(i.boundary))).toBe(false);
-    expect(perimeterOf(i).rung).toBe('buffer');
+    expect(perimeterOf(i).rung).toBe('overlay');
   });
 
-  it('every captured input names the rung it stands on: B2 and the unlawful plant on the buffer rung, the rest on the overlay’s', () => {
-    for (const i of INPUTS) expect(i.rung, i.id).toBe(i.class === 'B2' || i.class === 'unlawful' ? 'buffer' : 'overlay');
+  it('every captured input names the overlay rung', () => {
+    for (const i of INPUTS) expect(i.rung, i.id).toBe('overlay');
   });
 
   it('the remaining captured inputs of the long run stand on the rung the fixture names', { timeout: 300_000 }, () => {
@@ -123,7 +123,7 @@ describe('Q133: the long run’s eight seeds derive through S6 and commit (the b
       expect(w === 0 || w === 1, `seed ${String(seed)}`).toBe(true);
       if (w === 1) buffered.push(seed);
     }
-    // class A's seeds left the buffer rung with M0-a-08 S6 (on the tree of round S4 it held every seed but 195)
-    expect(buffered).toEqual([253, 476]);
+    // the regions are cut exactly since M0-a-08 S7 (class A's seeds left the buffer rung with its S6, 253 and 476 with this)
+    expect(buffered).toEqual([]);
   });
 });

@@ -7,7 +7,7 @@
 import fc from 'fast-check';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { faceRings, faceWalk, isVertexLive, outgoing, pointLocate, type FaceId, type KernelResult, type LatticePoint, type Plat } from '@plat/kernel';
-import { childrenTileParent, fuzzPrimitive, fuzzTouchMergedRelaxed, loadOracles, runFuzz, runnerFramedAround, runnerKernelOn, runnerSpec, type FuzzPlant, type FuzzPrimitive, type FuzzReport } from '@plat/testkit';
+import { childrenTileParent, fuzzJudgeRegion, fuzzPrimitive, loadOracles, runFuzz, runnerFramedAround, runnerKernelOn, runnerSpec, type FuzzPlant, type FuzzPrimitive, type FuzzReport } from '@plat/testkit';
 import { lp } from './support.js';
 
 beforeAll(async () => {
@@ -316,20 +316,22 @@ describe('LIR inside the face: its edges, not only its corners (N-9)', () => {
   });
 });
 
-describe("the oracle comparison's touch-merged relaxation (C-0206 (8); C-0227 (2)) is bounded", () => {
-  const T = (x: number) => [lp(x, 0), lp(x + 100, 0), lp(x + 50, 80)];
-  const verdict = (failures: string[], split: 'unattracted' | 'attracted' = 'unattracted') =>
-    ({ split, pass: false, refused: false, engine: 'clipper2', faces: { ours: 2, oracle: 1 }, symDiffCm2: 0, crossCheckCm2: 0, crossChecked: true, perimeterCm: 0, boundCm2: 0, failures }) as never;
-  it('a faces-only failure passes only when the touch-merged counts agree', () => {
-    // ours: two triangles touching at (100, 0); the oracle: one region — equal once touching faces count as one
-    expect((fuzzTouchMergedRelaxed(verdict(['faces']), [T(0), T(100)], [T(0)]) as { pass: boolean }).pass).toBe(true);
-    // ours: two separate triangles; the oracle: one — unequal touch-merged counts: still failing
-    const v = fuzzTouchMergedRelaxed(verdict(['faces']), [T(0), T(300)], [T(0)]) as { pass: boolean; failures: string[] };
-    expect([v.pass, v.failures]).toEqual([false, ['faces']]);
+describe('the region judge (regionJudge.ts; M0-a-08’s hardening round S7): a face count is excused, an area or a face never', () => {
+  const T = (x: number): LatticePoint[] => [lp(x, 0), lp(x + 1000, 0), lp(x + 500, 800)];
+  type Judged = ReturnType<typeof fuzzJudgeRegion>;
+  const judge = (ours: LatticePoint[][], theirs: LatticePoint[][], perimeterCm = 12_000): Judged => fuzzJudgeRegion(ours, { ok: true, engine: 'clipper2', rings: theirs, perimeterCm });
+  // two triangles touching at (1000, 0), and one ring round both, a neck 4 cm high at the touch
+  const joined = [lp(0, 0), lp(2000, 0), lp(1500, 800), lp(1000, 4), lp(500, 800)];
+  it('faces that touch at a point pass as one; apart by more than a cell they are a neck, told and not failed', () => {
+    expect(judge([T(0), T(1000)], [T(0), T(1000)])).toMatchObject({ count: 'plain', verdict: { pass: true } });
+    expect(judge([T(0), T(1000)], [joined])).toMatchObject({ count: 'touch', part: null, verdict: { pass: true, failures: [], faces: { ours: 1, oracle: 1 } } });
+    const apart = T(1000).map((q) => lp(q.x + 3, q.y));
+    expect(judge([T(0), apart], [joined.map((q) => (q.x > 1000 ? lp(q.x + 3, q.y) : q))])).toMatchObject({ count: 'neck', verdict: { pass: true, faces: { ours: 2, oracle: 1 } } });
   });
-  it('another failure beside faces, an attracted split, or no oracle rings: never relaxed', () => {
-    expect((fuzzTouchMergedRelaxed(verdict(['faces', 'area']), [T(0), T(100)], [T(0)]) as { pass: boolean }).pass).toBe(false);
-    expect((fuzzTouchMergedRelaxed(verdict(['faces'], 'attracted'), [T(0), T(100)], [T(0)]) as { pass: boolean }).pass).toBe(false);
-    expect((fuzzTouchMergedRelaxed(verdict(['faces']), [T(0)], null) as { pass: boolean }).pass).toBe(false);
+  it('a face lost or an area past the bound fails, whatever the counts; an oracle’s refusal judges nothing', () => {
+    // the area alone lets the lost triangle through under a long perimeter: the face rule does not
+    expect(judge([T(0)], [T(0), T(3000)], 1_000_000)).toMatchObject({ count: null, part: { side: 'oracle' }, verdict: { pass: false, refused: false, failures: ['faces', 'face'] } });
+    expect(judge([T(0)], [T(0), T(3000)], 1_000)).toMatchObject({ count: null, verdict: { pass: false, failures: ['faces', 'area'] } });
+    expect(fuzzJudgeRegion([T(0)], { ok: false, engine: 'clipper2', error: 'planted', refused: true })).toMatchObject({ count: null, verdict: { pass: false, refused: true } });
   });
 });

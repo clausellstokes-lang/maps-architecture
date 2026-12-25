@@ -1,22 +1,22 @@
 {
   "schema": "plat-landed-record/1",
   "item": "check-M0-a-08-notes",
-  "lane": "check/M0-a-08-close-s6",
-  "lanes": ["check/M0-a-08-close-r1", "check/M0-a-08-close-s1", "check/M0-a-08-close-s2", "check/M0-a-08-close-s3", "check/M0-a-08-consolidate-close-1", "check/M0-a-08-close-s4", "check/M0-a-08-close-s5", "check/M0-a-08-close-s6"],
+  "lane": "check/M0-a-08-close-s8",
+  "lanes": ["check/M0-a-08-close-r1", "check/M0-a-08-close-s1", "check/M0-a-08-close-s2", "check/M0-a-08-close-s3", "check/M0-a-08-consolidate-close-1", "check/M0-a-08-close-s4", "check/M0-a-08-close-s5", "check/M0-a-08-close-s6", "check/M0-a-08-close-s7", "check/M0-a-08-close-s8"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T06:51:14.322Z",
+  "date": "2026-12-25T18:47:08.161Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-a-08-notes.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-a-08-notes.md", "status": "created", "sha256": "6a1af1f0da7518f6624879122c521fd0e01a2b436ef7070e58c1b6f47af03f14", "size": 87267 }
+    { "path": "plat/docs/build/checks/M0-a-08-notes.md", "status": "created", "sha256": "af68c9ad38f4b4d33f6f5da51c8b5e9e84292d873e6d3afd9b3f4cbe224a8976", "size": 125090 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0190", "L-0266", "L-0320", "L-0391", "L-0477", "L-0563", "L-0721", "L-0971"],
-      "lines": ["f9d9d4c1b93a0900", "a845a4d901899e0e", "4c8259d2408cc6fb", "7b20599f40249c50", "b23a89bc5c7637f8", "c3d7fbd609fdca9d", "884a8cc014fc728c", "d1d392a3b95830d2"],
+      "ids": ["L-0190", "L-0266", "L-0320", "L-0391", "L-0477", "L-0563", "L-0721", "L-0971", "L-1191", "L-1193"],
+      "lines": ["f9d9d4c1b93a0900", "a845a4d901899e0e", "4c8259d2408cc6fb", "7b20599f40249c50", "b23a89bc5c7637f8", "c3d7fbd609fdca9d", "884a8cc014fc728c", "d1d392a3b95830d2", "32797a64cab1a868", "5c83d4bfbd290b1d"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     }
   ]

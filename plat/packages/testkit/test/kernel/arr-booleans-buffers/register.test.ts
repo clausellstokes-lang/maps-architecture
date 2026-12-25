@@ -1,18 +1,13 @@
 // M0-a-08's refusal register (N-44 (4); N-46 (5); C-0231) and the PENDING-S3 lines it clears (N-43, N-44:
 // "M0-a-08's PENDING-S3 lines clear when line A no longer throws and line B either commits within the bound or is
-// refused within the cap"). Each registered case is an operation and its whole input, run through the same judge as the
-// agreement runs, and each list says what its rows do NOW:
-//  - `refused`: refused, with a typed refusal (never a throw) that replays on insertChain alone (`classifyRefusal`). Empty
-//    since hardening round S6: where the scratch overlay refuses, the exact pass gives the region, so no lawful input is
-//    refused (J264). The list and its rule stay for a case that would be;
-//  - `committed`: a result, judged against both oracles and passing — rings, or a judged `empty`; the row's `outcome` says
-//    which. The 73 rows of the round's measure at the PR size, every one refused when it was taken (its note keeps the
-//    refusal as it read then);
-//  - `pending`: the repros the PENDING-S3 lines were classified on. They stay here, and all of them commit; each note says
-//    so.
-// A RED HERE MEANS A ROW IS IN THE WRONG LIST, and says which way it went. A `refused` row that now commits is moved, whole
-// and with its outcome, to `committed`; a `committed` or `pending` row that is refused again is a defect (J264), never a
-// row to move back. A row is never dropped: the total is asserted.
+// refused within the cap"). Each registered case is an operation and its whole input, which the scratch overlay refused
+// when it was taken; since that overlay went (hardening round S7) every row is a plain case, run through the same judge as
+// the agreement runs, that must agree with both oracles. The lists say where the rows came from:
+//  - `committed`: the 73 rows of the round's measure at the PR size (each note keeps the refusal as it read then), with the
+//    `outcome` — rings, or a judged `empty`;
+//  - `pending`: the repros the PENDING-S3 lines were classified on;
+//  - `refused`: rows refused now. None, and none may be: a refusal of a lawful input is a defect (J264).
+// A row is never dropped: the total is asserted.
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadOracles } from '../../../src/oracles/index.js';
@@ -41,7 +36,7 @@ interface Committed extends Registered {
   outcome: 'rings' | 'empty';
 }
 
-/** One case's run and its replay take seconds on a loaded machine (the slowest seen: 6 s); a hang still fails. */
+/** One case takes seconds on a loaded machine; a hang still fails. */
 const CASE_TIMEOUT = 120_000;
 
 // `oracleHang` holds H-offsetFace-6101, the case on which polygon-clipping (an oracle) did not terminate (C-0231). It is
@@ -76,25 +71,21 @@ function rerun(c: Registered): { h: Harness; gave: string } {
   return { h, gave: r === null ? 'no face' : r.ok ? 'rings' : r.code === 'E_DEGENERATE' ? r.detail : r.code };
 }
 
-/** Refused as insertChain's, or committed — by the overlay or by a second try — and passing against both oracles. */
-function cleanOutcome(c: Registered, h: Harness): 'refused' | 'committed' {
-  const t = h.engineRefusals;
-  expect(t.secondTries.own, `${c.id}: an overlay refused by a fault of the arrangement's own — ${t.ownCases.join(' | ')}`).toBe(0);
-  expect(t.setup, `${c.id}: the case's own face refused`).toBe(0);
-  if (t.reached === 1) return 'refused';
-  expect(t.reached).toBe(0);
+/** Judged against both oracles and passing: nothing failed, nothing invalid, one draw. */
+function passes(c: Registered, h: Harness): void {
+  expect(h.setup, `${c.id}: the case's own face refused`).toEqual({});
   expect(h.failures, c.id).toEqual([]);
   expect(h.invalid, c.id).toEqual([]);
+  expect(h.necks, c.id).toMatchObject({ clipper2: { cases: 0 }, 'polygon-clipping': { cases: 0 } });
   const line = h.report.line(c.op);
   expect(line.draws, `${c.id}: judged against the oracles`).toBe(1);
-  expect(line.unattractedPass + line.attractedPass).toBe(1);
-  return 'committed';
+  expect(line.unattractedPass).toBe(1);
 }
 
 /** A row that commits: its judge's word, and its own on what came out. */
 function commits(c: Committed): void {
   const { h, gave } = rerun(c);
-  expect(cleanOutcome(c, h), `${c.id}: ${h.engineRefusals.reachedCases.join(' | ')}`).toBe('committed');
+  passes(c, h);
   expect(gave, c.id).toBe(c.outcome);
 }
 
@@ -106,12 +97,13 @@ describe('the PENDING-S3 lines (N-43 A and B; N-44): every repro commits within 
   }
 });
 
-describe('the refusal register (N-44 (4)): each row is in the list that says what its case does', () => {
+describe('the refusal register (N-44 (4)): every row commits and agrees', () => {
   it('holds every row it ever held, each once: 73 of the measure, 9 pending, 1 that hung an oracle', () => {
     const all = [...REGISTER.refused, ...REGISTER.committed, ...REGISTER.pending, ...REGISTER.oracleHang];
     expect(all).toHaveLength(83);
     expect(new Set(all.map((c) => c.id)).size).toBe(83);
-    expect(REGISTER.refused.length + REGISTER.committed.length).toBe(73);
+    expect(REGISTER.refused).toEqual([]);
+    expect(REGISTER.committed).toHaveLength(73);
     expect([REGISTER.pending.length, REGISTER.oracleHang.length]).toEqual([9, 1]);
   });
 
@@ -119,22 +111,14 @@ describe('the refusal register (N-44 (4)): each row is in the list that says wha
     for (const op of ['buffer', 'offsetFace']) expect(REGISTER.committed.some((c) => c.op === op), op).toBe(true);
   });
 
-  it('a planted refusal on a committed row is no commit', () => {
+  it('a planted failure on a committed row is no pass, nor is a harness that judged nothing', () => {
     const c = REGISTER.committed[0];
     const h = newHarness();
-    h.engineRefusals.reached = 1;
-    expect(cleanOutcome(c, h)).toBe('refused');
-    h.engineRefusals.secondTries.own = 1;
-    expect(() => cleanOutcome(c, h)).toThrow(/a fault of the arrangement's own/);
-    // and a harness that judged nothing is none either
-    expect(() => cleanOutcome(c, newHarness())).toThrow(/judged against the oracles/);
+    h.failures.push('planted');
+    expect(() => passes(c, h)).toThrow(/planted/);
+    expect(() => passes(c, newHarness())).toThrow(/judged against the oracles/);
   });
 
-  for (const c of REGISTER.refused) {
-    it(`${c.id} (${c.op}) is refused: ${c.note}`, { timeout: CASE_TIMEOUT }, () => {
-      expect(cleanOutcome(c, rerun(c).h), `${c.id} commits: move it to \`committed\``).toBe('refused');
-    });
-  }
   for (const c of REGISTER.committed) {
     it(`${c.id} (${c.op}) commits, ${c.outcome}: ${c.note}`, { timeout: CASE_TIMEOUT }, () => {
       commits(c);

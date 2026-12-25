@@ -5,13 +5,12 @@
 // result: the whole-arena sweep (`checkCI`: every hard §3.10 row, the Euler characteristic) after every writer, remove ∘
 // insert ≡ id, the split's integer area2 tiling and merge ∘ split, the skeleton validator and no roof line outside, OBB
 // containing the hull, LIR inside the face, the inset's monotone emptying, and the oracle comparison (M0-k-03) for
-// booleans, buffers and tileRings, split by attraction (§3.7). Readings: C-0227.
+// booleans, buffers and tileRings (regionJudge.ts; §3.7's strict side, nothing being attracted). Readings: C-0227.
 import fc from 'fast-check';
 import {
   area2,
   area2Big,
   buffer,
-  canonicalFaceRings,
   delaunay,
   encodeArena,
   decodeArena,
@@ -23,7 +22,6 @@ import {
   orient,
   regularFit,
   removeEdges,
-  ringEdgeParts,
   sampleBoundary,
   sideRuns,
   simplify,
@@ -54,10 +52,11 @@ import {
 } from '@plat/kernel';
 import { arb } from '../fuzz/index.js';
 import type { FuzzField } from '../fuzz/field.js';
-import { compareSplit, oracleBoolean, oracleBuffer, ORACLE_ENGINES, type OracleEngine, type Verdict } from '../oracles/index.js';
+import { oracleBoolean, oracleBuffer, ORACLE_ENGINES, type OracleEngine } from '../oracles/index.js';
 import { clipper2Loaded } from '../oracles/clipper2.js';
 import { isLatticeRing, ringProblems } from '../oracles/rings.js';
 import { arenaPrint, determinismPoint, fixtureSpec, permutationCompare, runTwiceCompare, type DeterminismSequence } from '../determinism/index.js';
+import { judgeRegion, regionProblems } from './regionJudge.js';
 import { area2Exact, boxOf, ciProblems, cross, framedAround, inRegionApprox, inRing, interiorPoint, kernelOn, lpt, RANGE, RUNNER_KEY, spec } from './support.js';
 import type { BugEntry, WorkUnit } from './types.js';
 
@@ -209,45 +208,18 @@ function topology(p: Plat): string {
 }
 
 /**
- * A ring set's problems as an output (simple, non-degenerate, no edge below minEdge, lattice points). `secondTry` says
- * by a replay of the case whether the result is a second try's — the exact pass's, where the scratch overlay refuses
- * E_INVARIANT (M0-a-08's hardening round S6). Such a result is exact within the hot pixel, and for it alone an edge
- * under minEdge is lawful; asked only of a result that holds one. A committed overlay's stays a problem.
+ * A ring set's problems as an output (simple, non-degenerate, lattice points). An edge under minEdge is one only where the
+ * rings were `inserted` (`kerb`'s): minEdge is insertChain's, and the arrangement's regions are cut exactly (§3.7).
  */
-function outputProblems(rings: readonly (readonly LatticePoint[])[], secondTry?: () => boolean): string[] {
+function outputProblems(rings: readonly (readonly LatticePoint[])[], inserted = false): string[] {
   if (!rings.every((r) => isLatticeRing(r))) return ['a ring point off the lattice'];
-  const problems = ringProblems(rings.map((r) => r.slice()));
-  if (secondTry === undefined || !problems.includes(SHORT_EDGE) || !secondTry()) return problems;
-  return problems.filter((x) => x !== SHORT_EDGE);
+  const own = rings.map((r) => r.slice());
+  return inserted ? ringProblems(own) : regionProblems(own);
 }
 
-/** `ringProblems`' line on an edge under minEdge (M0-k-03). */
-const SHORT_EDGE = 'edge below minEdge';
-
-/** Did the scratch overlay, run alone (`by: 'overlay'`), refuse for the want of a region it could lay (E_INVARIANT)? */
-const refusedAlone = (alone: KernelResult<LatticePoint[][]>): boolean => !alone.ok && alone.code === 'E_INVARIANT';
-
-/**
- * Is offsetFace's result `ours` a second try's? Its one overlay is `booleans`' difference of the face's rings and every
- * edge's parts (C-0196 (3)), and the largest take seconds — a second run of one beside the operation's own would spend
- * the hard timeout —, so what settles the case without it goes first: a second try carries no warning and is the exact
- * pass's answer to the byte; and an overlay that commits a segment under minEdge has folded it away and says so
- * (W_ATTRACTED), so where the operands hold such a segment a result without a warning is no committed overlay's.
- */
-function offsetSecondTry(p: Plat, face: FaceId, d: readonly number[], ours: Extract<KernelResult<LatticePoint[][]>, { ok: true }>): boolean {
-  if (ours.warnings.length > 0) return false;
-  const rings = canonicalFaceRings(insertTx(p, 1), face);
-  const parts = ringEdgeParts(rings, d);
-  if (!parts.ok) return false;
-  const exact = booleans('difference', rings, parts.value, 'nonzero', { by: 'exact' });
-  if (!exact.ok || JSON.stringify(exact.value) !== JSON.stringify(ours.value)) return false;
-  const short = (r: readonly LatticePoint[]): boolean =>
-    r.some((a, i) => {
-      const b = r[(i + 1) % r.length];
-      const [dx, dy] = [b.x - a.x, b.y - a.y];
-      return dx * dx + dy * dy < LATTICE.minEdgeCm * LATTICE.minEdgeCm;
-    });
-  return rings.some(short) || parts.value.some(short) || refusedAlone(booleans('difference', rings, parts.value, 'nonzero', { by: 'overlay' }));
+/** A region operation's refusal: typed, but E_INVARIANT — one of the region engine's own checks failed, a defect and never the input's. */
+function regionRefused(r: Extract<KernelResult<unknown>, { ok: false }>): OpOutcome {
+  return { code: r.code, problems: r.code === 'E_INVARIANT' ? [`the region engine's own check failed: ${r.detail}`] : [], warnings: [] };
 }
 
 // ---- input families ------------------------------------------------------------------------------------------------
@@ -588,18 +560,14 @@ const offsetFacePrimitive: Primitive<ArenaFaceInput> = {
   family: 'bfuzz/offsetFace',
   arbitrary: () => fc.record({ face: simpleRingArb(SMALL).map(ccw), d: fc.array(fc.integer({ min: 0, max: 3000 }), { minLength: 64, maxLength: 64 }) }),
   run(input, ctx) {
-    let secondTry = (_ours: Extract<KernelResult<LatticePoint[][]>, { ok: true }>): boolean => false;
     const { r: r0, region } = faceService(input, 'way', (k, face) => {
-      const p = k.plat(RUNNER_KEY);
-      const n = faceRings(p, 1, face).reduce((s, ring) => s + ring.length, 0);
-      const d = Array.from({ length: n }, (_, i) => input.d[i % input.d.length]);
-      secondTry = (ours) => offsetSecondTry(p, face, d, ours);
-      return k.geom.offsetFace(face, d);
+      const n = faceRings(k.plat(RUNNER_KEY), 1, face).reduce((s, ring) => s + ring.length, 0);
+      return k.geom.offsetFace(face, Array.from({ length: n }, (_, i) => input.d[i % input.d.length]));
     });
     if (r0 === null) return skip();
     const r = planted(ctx, 'offsetFace', r0);
-    if (!r.ok) return { code: r.code, problems: [], warnings: [] }; // a typed refusal (§3.11; N-43's fidelity refusal among them)
-    return { code: 'ok', problems: [...outputProblems(r.value, () => secondTry(r)), ...insideProblems(r.value, region, 'offset(−d)')], warnings: r.warnings };
+    if (!r.ok) return regionRefused(r); // §3.11
+    return { code: 'ok', problems: [...outputProblems(r.value), ...insideProblems(r.value, region, 'offset(−d)')], warnings: r.warnings };
   },
 };
 
@@ -623,7 +591,7 @@ const insetRingPrimitive: Primitive<ArenaFaceInput> = {
         const problems = r.code === 'E_DEGENERATE' && r2 !== null && r2.ok && d2 > d1 ? [`insetRing(${String(d1)}) collapsed but insetRing(${String(d2)}) did not`] : [];
         return { code: r.code, problems, warnings: [] };
       }
-      return { code: r.code, problems: [], warnings: [] };
+      return regionRefused(r);
     }
     const problems = outputProblems(r.value);
     if (d1 > 0) problems.push(...insideProblems(r.value, region, 'the inset'));
@@ -647,7 +615,7 @@ const kerbPrimitive: Primitive<ArenaFaceInput> = {
     if (r0 === null) return skip();
     const r = planted(ctx, 'kerb', r0);
     if (!r.ok) return { code: r.code, problems: [], warnings: [] };
-    return { code: 'ok', problems: [...outputProblems(r.value), ...insideProblems(r.value, region, 'the kerb')], warnings: r.warnings };
+    return { code: 'ok', problems: [...outputProblems(r.value, true), ...insideProblems(r.value, region, 'the kerb')], warnings: r.warnings };
   },
 };
 
@@ -1052,42 +1020,24 @@ const sideRunsPrimitive: Primitive<LatticePoint[]> = {
 
 // ---- the arrangement, against the oracles (M0-k-03) ----------------------------------------------------------------
 
-/** Our result judged against every oracle (§3.7: each oracle); the case's split, or `refused` when none could judge. */
-function judged(ours: KernelResult<LatticePoint[][]>, oracle: (e: OracleEngine) => ReturnType<typeof oracleBoolean>): { problems: string[]; split: 'attracted' | 'unattracted' | 'refused' } {
-  const warnings = ours.ok ? ours.warnings : 'warnings' in ours && Array.isArray((ours as { warnings?: unknown }).warnings) ? ((ours as { warnings: Warning[] }).warnings) : [];
-  const verdicts: Verdict[] = ORACLE_ENGINES.map((e) => {
-    const or = oracle(e);
-    return touchMergedRelaxed(compareSplit(ours, or, warnings), ours.ok ? ours.value : [], or.ok ? or.rings : null);
-  });
+/**
+ * Our result judged against every oracle by the one region judge (regionJudge.ts): the area, the face rule, the face count
+ * in its order. A neck — a count no step settles — is a note by its oracle, `neck <engine>`: at most `neckCap` a run
+ * (primitives.test.ts). The case's split says whether an oracle could judge it: nothing is attracted.
+ */
+function judged(ours: KernelResult<LatticePoint[][]>, oracle: (e: OracleEngine) => ReturnType<typeof oracleBoolean>): { problems: string[]; notes: string[]; split: 'unattracted' | 'refused' } {
   const problems: string[] = [];
+  const notes: string[] = [];
   let judgedAny = false;
-  for (const v of verdicts) {
+  for (const e of ORACLE_ENGINES) {
+    const { verdict: v, count, part } = judgeRegion(ours, oracle(e));
     if (v.refused) continue;
     judgedAny = true;
-    if (!v.pass) problems.push(`${v.engine}: ${v.split} ${v.failures.join(', ')} (Δ ${v.symDiffCm2.toFixed(1)} cm², bound ${v.boundCm2.toFixed(1)})`);
+    if (count === 'neck') notes.push(`neck ${e}`);
+    const at = part === null ? '' : `, ${part.side} by ${part.outsideCm2.toFixed(1)} cm² of ${part.boundCm2.toFixed(1)}`;
+    if (!v.pass) problems.push(`${e}: ${v.failures.join(', ')} (Δ ${v.symDiffCm2.toFixed(1)} cm², bound ${v.boundCm2.toFixed(1)}${at})`);
   }
-  return { problems, split: judgedAny ? verdicts[0].split : 'refused' };
-}
-
-/**
- * An unattracted verdict failing on the face count alone passes when the counts are equal once faces touching at a
- * point are counted as one on both sides (M0-a-08's reading, C-0206 (8); C-0227 (2)) — our engine splits a region
- * pinched at a vertex in two. Any other verdict (another failure beside `faces`, an attracted or refused split, no oracle
- * rings, unequal touch-merged counts) is returned as it is.
- */
-export function touchMergedRelaxed(v: Verdict, mine: readonly (readonly LatticePoint[])[], oracleRings: readonly (readonly LatticePoint[])[] | null): Verdict {
-  if (oracleRings === null || v.split !== 'unattracted' || v.failures.length !== 1 || v.failures[0] !== 'faces') return v;
-  return touchMergedFaces(mine) === touchMergedFaces(oracleRings) ? { ...v, pass: true, failures: [] } : v;
-}
-
-/** The face count with faces that touch at a point counted as one (outer rings by their exact signed area, holes apart). */
-export function touchMergedFaces(rings: readonly (readonly LatticePoint[])[]): number {
-  const faces = rings.filter((r) => area2Exact(r) > 0n);
-  const parent = faces.map((_, i) => i);
-  const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));
-  const keys = faces.map((r) => new Set(r.map((q) => `${String(q.x)},${String(q.y)}`)));
-  for (let i = 0; i < faces.length; i++) for (let j = i + 1; j < faces.length; j++) if ([...keys[i]].some((k) => keys[j].has(k))) parent[find(i)] = find(j);
-  return new Set(faces.map((_, i) => find(i))).size;
+  return { problems, notes, split: judgedAny ? 'unattracted' : 'refused' };
 }
 
 function needOracles(): void {
@@ -1115,10 +1065,9 @@ const booleansPrimitive: Primitive<{ a: LatticePoint[]; b: LatticePoint[]; op: '
   run(input) {
     needOracles();
     const ours = booleans(input.op, [input.a], [input.b], input.fill);
-    if (!ours.ok && !(ours.code === 'E_DEGENERATE' && ours.detail === 'empty')) return { code: ours.code, problems: [], warnings: [] }; // a typed refusal (N-43's fidelity refusal among them)
+    if (!ours.ok && !(ours.code === 'E_DEGENERATE' && ours.detail === 'empty')) return regionRefused(ours);
     const j = judged(ours, (e) => oracleBoolean(input.op, [input.a], [input.b], input.fill, e));
-    const secondTry = () => refusedAlone(booleans(input.op, [input.a], [input.b], input.fill, { by: 'overlay' }));
-    return { code: ours.ok ? 'ok' : ours.code, problems: [...(ours.ok ? outputProblems(ours.value, secondTry) : []), ...j.problems], warnings: ours.ok ? ours.warnings : [], split: j.split };
+    return { code: ours.ok ? 'ok' : ours.code, problems: [...(ours.ok ? outputProblems(ours.value) : []), ...j.problems], warnings: ours.ok ? ours.warnings : [], notes: j.notes, split: j.split };
   },
 };
 
@@ -1154,10 +1103,9 @@ const bufferPrimitive: Primitive<{ chains: LatticePoint[][]; w: number; joins: '
   run(input, ctx) {
     needOracles();
     const ours = (ctx.plant?.buffer ?? buffer)(input.chains, input.w, input.joins, input.ends);
-    if (!ours.ok && !(ours.code === 'E_DEGENERATE' && ours.detail === 'empty')) return { code: ours.code, problems: [], warnings: [] }; // a typed refusal (N-43's fidelity refusal among them)
+    if (!ours.ok && !(ours.code === 'E_DEGENERATE' && ours.detail === 'empty')) return regionRefused(ours);
     const j = judged(ours, (e) => oracleBuffer(input.chains, input.w, input.joins, input.ends, e));
-    const secondTry = () => refusedAlone(buffer(input.chains, input.w, input.joins, input.ends, { by: 'overlay' }));
-    return { code: ours.ok ? 'ok' : ours.code, problems: [...(ours.ok ? outputProblems(ours.value, secondTry) : []), ...j.problems], warnings: ours.ok ? ours.warnings : [], split: j.split };
+    return { code: ours.ok ? 'ok' : ours.code, problems: [...(ours.ok ? outputProblems(ours.value) : []), ...j.problems], warnings: ours.ok ? ours.warnings : [], notes: j.notes, split: j.split };
   },
 };
 
@@ -1173,17 +1121,19 @@ const tileRingsPrimitive: Primitive<{ rings: LatticePoint[][] }> = {
   run(input, ctx) {
     needOracles();
     const ours = planted(ctx, 'tileRings', tileRings(input.rings));
-    if (!ours.ok) return { code: ours.code, problems: [], warnings: [] }; // a typed refusal: the overlap answer, or N-43's
+    if (!ours.ok) return regionRefused(ours); // the overlap answer
     const problems: string[] = [];
-    let split: 'attracted' | 'unattracted' | 'refused' = 'refused';
+    const notes: string[] = [];
+    let split: 'unattracted' | 'refused' = 'refused';
     ours.value.forEach((pieces, i) => {
       problems.push(...outputProblems(pieces).map((x) => `ring ${String(i)}: ${x}`));
       const earlier = input.rings.slice(0, i);
-      const j = judged({ ok: true, value: pieces, warnings: ours.warnings }, (e) => (earlier.length === 0 ? oracleBoolean('union', [input.rings[i]], [], 'nonzero', e) : oracleBoolean('difference', [input.rings[i]], earlier, 'nonzero', e)));
+      const j = judged({ ok: true, value: pieces, warnings: [] }, (e) => (earlier.length === 0 ? oracleBoolean('union', [input.rings[i]], [], 'nonzero', e) : oracleBoolean('difference', [input.rings[i]], earlier, 'nonzero', e)));
       problems.push(...j.problems.map((x) => `ring ${String(i)}: ${x}`));
+      notes.push(...j.notes);
       if (j.split !== 'refused') split = j.split;
     });
-    return { code: 'ok', problems, warnings: ours.warnings, split };
+    return { code: 'ok', problems, warnings: ours.warnings, notes: [...new Set(notes)], split };
   },
 };
 

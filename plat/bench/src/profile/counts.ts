@@ -7,7 +7,7 @@ import { lineColumnOf, lineStarts, SourceMap } from './sourcemap.js';
 import type { Coverage, Sources } from './types.js';
 
 /** R7's named functions (counts.mjs's --fns default): the dry-runs, the insertion, the index's queries, the box tests. */
-export const COUNT_FNS: readonly string[] = 'splitFace,connectHole,ladderOn,kerb,readKerb,readOn,censusRead,restagedRead,dryRun,dryClose,dryInsert,dryRegion,insertTx,insertChain,rewalk,reparent,query,collect,gridCandidates,boxesMeet,orient2d,faceWalk,takeSavepoint,restoreSavepoint,opSave,rollback,createPlat,buildOverlay,overlayRegion,mint,mintOne,relevant,planCut,judge,tryCandidate,makeBlock,pointLocate,labelPoint,clipWindow'.split(',');
+export const COUNT_FNS: readonly string[] = 'splitFace,connectHole,ladderOn,kerb,readKerb,readOn,censusRead,restagedRead,dryRun,dryClose,dryInsert,dryRegion,insertTx,insertChain,rewalk,reparent,query,collect,gridCandidates,boxesMeet,orient2d,faceWalk,takeSavepoint,restoreSavepoint,opSave,rollback,createPlat,mint,mintOne,relevant,planCut,judge,tryCandidate,makeBlock,pointLocate,labelPoint,clipWindow'.split(',');
 
 export interface CountRow {
   readonly name: string;

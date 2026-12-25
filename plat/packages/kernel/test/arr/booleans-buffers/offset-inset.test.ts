@@ -22,19 +22,9 @@ function areaOutside(x: readonly Ring[], y: readonly Ring[]): number {
   return d.ok ? areaOf(d.value) : 0;
 }
 
-const MOVES = ['W_ATTRACTED', 'W_STRETCH_SHARED', 'W_WEDGE_ROUTED', 'W_PLACED'];
-
-/** Did the result report a move (§3.7's split)? A refusal's warnings count too. */
-function moved(r: { ok: boolean; warnings?: readonly { code: string; count: number }[] }): boolean {
-  return (r.warnings ?? []).some((w) => MOVES.includes(w.code) && w.count > 0);
-}
-
-/** The outward offset of a ring set by d: the set united with a round buffer of its rings (§3.7 *Insets*), and whether it moved anything. */
-function outward(x: readonly Ring[], d: number): { rings: Ring[]; moved: boolean } {
-  const chains = x.map((r) => [...r, r[0]]);
-  const b = buffer(chains, d, 'round', 'round');
-  const u = booleans('union', x, b.ok ? b.value : [], 'nonzero');
-  return { rings: rings(u), moved: moved(b) || moved(u) };
+/** The outward offset of a ring set by d: the set united with a round buffer of its rings (§3.7 *Insets*). */
+function outward(x: readonly Ring[], d: number): Ring[] {
+  return rings(booleans('union', x, rings(buffer(x.map((r) => [...r, r[0]]), d, 'round', 'round')), 'nonzero'));
 }
 
 const L_FACE = R([0, 0], [3000, 0], [3000, 1000], [1000, 1000], [1000, 3000], [0, 3000]);
@@ -233,15 +223,23 @@ describe('insetRing (§3.7 Insets; §13.1 further limits)', () => {
     expect(insetRing(tx, face, c.lastCm + 1).ok).toBe(false);
   });
 
-  it('an inset the half-planes leave thinner than attraction keeps is collapsed, carrying the move (C-0196 (5))', () => {
-    // a 1 m wide rectangle inset by 45 cm leaves a 10 cm strip in doubles, which attraction folds to nothing
-    const { tx, face } = arenaFace([rect(0, 0, 1000, 100)]);
-    const r = insetRing(tx, face, 45);
-    expect(r).toMatchObject({ ok: false, code: 'E_DEGENERATE', detail: 'collapsed' });
-    const c = r as InsetCollapsed;
-    expect(c.warnings.some((w) => MOVES.includes(w.code) && w.count > 0)).toBe(true);
-    expect(c.lastCm).toBeLessThan(45);
-    expect(insetRing(tx, face, c.lastCm)).toMatchObject({ ok: true, value: c.partial });
+  it('an inset thinner than the attraction distance is a ring, and lastCm the last distance that keeps an area (hardening round S7)', () => {
+    // a 1 m wide rectangle inset by 45 cm leaves a strip 10 cm wide, a 20 m × 10 m one a strip of 2 cm at 499 cm
+    const thin = arenaFace([rect(0, 0, 1000, 100)]);
+    expect(insetRing(thin.tx, thin.face, 45)).toEqual({ ok: true, value: [rect(45, 45, 955, 55)], warnings: [] });
+    const { tx, face } = arenaFace([rect(0, 0, 2000, 1000)]);
+    for (let d = 486; d <= 499; d += 1) expect(insetRing(tx, face, d), String(d)).toEqual({ ok: true, value: [rect(d, d, 2000 - d, 1000 - d)], warnings: [] });
+    for (const d of [500, 501, 600, 100_000]) {
+      const r = insetRing(tx, face, d) as InsetCollapsed;
+      expect(r, String(d)).toEqual({ ok: false, code: 'E_DEGENERATE', detail: 'collapsed', partial: [rect(499, 499, 1501, 501)], lastCm: 499, warnings: [] });
+    }
+  });
+
+  it('an outward inset past the lattice is E_OUT_OF_RANGE; a distance that is no number the caller’s error, for offsetFace too', () => {
+    const { tx, face } = arenaFace([rect(0, 0, 1000, 600)]);
+    expect(insetRing(tx, face, -8_388_000)).toMatchObject({ ok: false, code: 'E_OUT_OF_RANGE' });
+    expect(() => insetRing(tx, face, Number.NaN)).toThrow(RangeError);
+    expect(() => offsetFace(tx, face, [100, Number.NaN, 100, 100])).toThrow(RangeError);
   });
 
   it('a whole number of centimetres only', () => {
@@ -300,7 +298,7 @@ describe('§13.1 properties', () => {
     );
   });
 
-  it('offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm; within perimeter × √2 · attractCm where a step moved a feature, §3.7 — the perimeter of both sets)', { timeout: TIMEOUT }, () => {
+  it('offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm — the perimeter of both sets)', { timeout: TIMEOUT }, () => {
     const face = fc.oneof(
       convexFace,
       fc.record({ w: fc.integer({ min: 1500, max: 8000 }), h: fc.integer({ min: 1500, max: 8000 }), a: fc.integer({ min: 500, max: 1400 }), b: fc.integer({ min: 500, max: 1400 }) }).map(({ w, h, a, b }) =>
@@ -314,10 +312,9 @@ describe('§13.1 properties', () => {
         const inner = offsetFace(tx, f, new Array<number>(n).fill(d));
         if (!inner.ok) return inner.code === 'E_DEGENERATE';
         const back = outward(inner.value, d);
-        const slack = moved(inner) || back.moved ? Math.SQRT2 * 26 : 1;
         // §3.7's perimeter: the summed boundary length of both sets compared — the original and the round trip, whose
-        // outward step carries a move of the inward one round the longer, rounded boundary (C-0198)
-        return areaOutside(back.rings, [ring]) <= (perimeterOf([ring]) + perimeterOf(back.rings)) * slack;
+        // boundary is the longer, rounded one (C-0198)
+        return areaOutside(back, [ring]) <= perimeterOf([ring]) + perimeterOf(back);
       }),
       { numRuns: 40 },
     );

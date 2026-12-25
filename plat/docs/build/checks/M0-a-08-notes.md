@@ -759,3 +759,327 @@ declared). New findings, none a blocker; each a row for the hardening pass (M4) 
 | N-s6c-5 | **No tree from before the round stood on this machine for the closing lane.** Seats run no git, and the author's base copy was gone. 'A region the overlay gives today is byte-identical' is therefore held by the door probe (the default result equals `by: 'overlay'`'s to the byte in 11 748 cases whose overlay commits or is `empty`), by reading (`overlayOnly` is the overlay's whole path and the second try wraps it), and by the byte pins that predate the round, green in NEAR and RELATED. The census BEFORE is this round's overlay with the second try switched off. | keep a base mirror under `waves/` for a round that claims byte identity | the session |
 | N-s6c-6 | **The setup tally's line has no pin (own mutant H8 survives).** `tallyRefusal` with `ended: 'setup'` counted as `reached` leaves `harness.test.ts` green, 43 of 43: the pin plants the count on the harness and holds `verdict`'s side (the form H8b is red). No known input runs the line: `setup` is 0 in every counts line of this check (seed 8611, 1186406395, the own draws at 1 000 and 10 000), and five rings made to provoke it all gave a face. Where it were run, the mutant turns the verdict red with the case; it hides nothing. | one planted case through `faceOf` with a module mock of `insertChain` that refuses E_INVARIANT: `setup` 1, `reached` 0, the verdict green | M4 |
 | N-s6c-7 | **`offsetFace`, B-FUZZ index 8752 at 10 000, passes the runner's wall-clock limit of 10 s before and after the round.** `runFuzz('offsetFace', 10000)` reports one `hang` ('no result within the hard timeout of 10000 ms') at that index with the second try on and with it off, three runs side by side on this machine. It is the scratch overlay that is slow there, not the exact pass. A timing on this machine is informative only (never a gate here). | goes with the overlay; until then the session may list the index beside the runner's limit | the round that replaces the overlay |
+
+## Hardening round S7 — the builder (lane `build/M0-a-08-fix-s7`, 2026-12-25): row-by-row outcome
+
+The session's round S7 for this item (J237 (2), J238, J264, J567, J848, J854, J887 (6)): the switch. It closes queue row Q260, the
+overlay half of Q83 and Q133 (B2, the walk's wrong labels) and Q222's remainder, and with them notes N-s6c-3, N-s6c-4, N-s6c-6 and
+N-s6c-7. Choices row C-0660; CLEAN-ROOM row L-1190. It is built and checked like any round and DOES NOT LAND BY ITSELF. Built on
+the tree with M0-e-03 S7, M0-c-01 S7 and S9, M0-c-02 S8 and S9; the base's plat/ was copied before the first edit
+(`/home/user/maps-scratch/waves/base-M0-a-08-s7/plat`), and every 'before' below was measured on that copy.
+
+| line | outcome | pins; mutants |
+|---|---|---|
+| 1, the switch | **fixed + pinned**; a DECLARED SHIFT | `kernel/test/arr/booleans-buffers/regions.test.ts` (one call an operation, the parts whole, no insertion; the result is `cutRegion`'s to the byte; the three texts through every operation; one real input of each caller, `fixtures/callers.json`), `booleans`, `buffer`, `offset-inset.test.ts` (NaN, a fraction, 2²³; thin regions; `lastCm` 499). L1-* |
+| 2, the deletion | **done + pinned**; no shift | `one-engine.test.ts` (no source names a deleted piece or an engine), `num/api-surface.test.ts` with API.md. L2-* |
+| 3, kerb.ts's arrangement | **done + pinned**; no shift | `bands/exactread.test.ts`, `derived.test.ts` '(d)', `exactPlain.test.ts`, `onepass.test.ts` 'piecesCross'. L3-* |
+| 4, `tileRings` | **fixed + pinned**; its results move, no map does | `bands/tileRings.test.ts`, testkit `arr-bands/harness.test.ts`, `attracted-input.test.ts`. L4-* |
+| 5, the tests read one engine | **done + pinned**; tests only | testkit `src/invariants/regionJudge.ts` (new), `arr-booleans-buffers/harness.test.ts`, `runner/planted`, `judges`, `primitives.test.ts`. L5-* |
+
+**The lint's allowlist, by loan.** `tools/lint/kernel-boundary.allow.json` is M0-d-07's. Its row for the strings of
+`arr/tileRings.ts` (noun "tile", max 2) was for the throw's text of `tileRings`' own tracer, which went with LINE 4, so the lint
+exited 1 on it: *the row arr/tileRings.ts string "tile" matches nothing: remove it*. The managing session lent that ONE row by its
+note of 2026-12-25 10:54Z at the end of the round's brief; it is out, every other row stands, and `corepack pnpm lint` exits 0.
+The file lands under the round's scope lane with M0-d-07's record.
+
+### The shift (LINE 1 (g))
+
+S1 to S6 of the bench's fixtures relief-60 and relief-3000, seeds 1 to 40, derived on both trees:
+
+| | CITY, before → after | test size, before → after |
+|---|---|---|
+| towns refused | 0 → 0 | 1 → 1 (relief-60 23, S5, by the same words) |
+| E_INVARIANT of the engine | 0 of 2 265 calls | 0 of 1 484 calls |
+| the water's line | moved in 15 towns, 1 cm at most | moved in 7 towns, 36 cm at most (relief-3000 23) |
+| picks, gates or first boundary more than 5 m away | none | relief-60 23 (one gate, 22 m) |
+| warnings of the stage reports | 2 towns differ | 2 towns differ |
+| water bodies dropped | 0 → 0 | 0 → 0 |
+| first stage that moves | S3 in all 80 | S1 in 2, S3 in 78 |
+
+- *relief-3000 26 at the test size is laid* (Q239, by M0-c-02 S8), on the base as on this tree.
+- *The refusal of relief-60 23 at the test size*: "S5a's strips: a setback vertex of enceinte:2 (-16936, 34821) lies in
+  water:river:0", on both trees. OUR OWN INTERMEDIATE, upstream (M0-c-04, M0-c-02); not this round's.
+- *The warnings.* CITY: relief-60 9 loses `W_PERIMETER_BUFFER` (its perimeter stands on the overlay rung now), relief-3000 5
+  gains one `W_SETBACK_LOOSE`. Test size: relief-3000 27 gains one, relief-3000 30 loses one. A strip told as loose is reported,
+  not refused; which strip is loose follows the wall's line, which the session reads on the joint tree.
+- *A body thinner than attraction*: no town has one. `slowRings` ran for two bodies in all 160 derivations, and no body was
+  dropped on either tree. That few reach it is M0-e-03 S7's doing, which is also why the water moves less than the evidence said.
+- *Time*, informative only: the engine took 57 s of the 80 CITY towns, the check that no two pieces cross 10.7 % of that.
+
+**The check's share of the engine** (`piecesCross`, LINE 3 (b)), by family: booleans 1.4 %, buffers 4.8 %, an offset's difference
+6.0 %, 40 tiles 5.5 %, the union of a ring of 400 points with one of 3 000 28 %. Under a third everywhere measured.
+
+**X(F) and its key** are byte-identical, base against tree, over 6 072 readings (3 036 faces, both contact flags): M0-a-09's
+fixtures, 400 chord networks with three cuts each, and every L1 face of eight bench towns. 5 356 of them hold a part.
+
+### What the entry left open, and what was chosen
+
+- *The order of the face counts is a list of counts, not of verdicts.* Before, a case judged again on the oracle's snap-rounded
+  rings had to pass the AREA there too. Now the area and the face rule are read once, against the oracle's rings as given, and
+  the five steps compare counts alone, in the order the entry states. The old pin of a re-judged area went with it.
+- *A face's own measure is taken only where it can matter*: a part is never larger than the whole difference, so a face whose
+  bound holds that needs no measure.
+- *The two sides' holes.* A hole goes to the smallest outer ring that holds most of its edges' middles.
+- *In the B-FUZZ runner* a neck is a note (`neck <engine>`), held to `neckCap` in `primitives.test.ts`; a refusal E_INVARIANT
+  of a region operation is an invalid output there, for it is the engine's own defect. On the constructive set a neck is a
+  disagreement: a drawn case has none.
+- *`piecesTile`* (constructive.ts) holds the areas to the perimeter × 1 cm, where it allowed √2 · `attractCm`.
+- *`exactKerb`* (vertexcontact.test.ts, `scratchKerb` before) is the exact region; both cases of J264 hold the staged read within
+  an overlay's move of it on EVERY face now, not only on the three the overlay refused.
+- *A hole after rounding is read on the input rings, rounded together* (`snapRoundTogether`, `judgeTileResult`; LINE 4's "as drawn
+  or snap-rounded"). The seat's first judge rounded the ORACLE'S PIECE with `snapRoundRings`, which puts neighbouring pixels in one
+  (C-0196 (7), made for the overlay). A strip 1 cm wide closes there whole; the engine pinches it off and a hole is left. Found
+  when the seat read why B-FUZZ refuses more tilings than before: in 10 000 cases of the runner's family that rule condemned 2 right
+  refusals and 3 right pieces. Now the rings are rounded together, no pixels clustered, each pixel `snap`'s own cell, and then cut by the
+  oracle. Over 140 000 cases of both families (319 655 answers) engine and oracles say the same but once, where clipper2 alone
+  writes two touching pieces as a ring with a hole: so a laid piece is wrong only where every oracle that answers has the hole.
+  `snapRoundRings` and the five steps of the face count are as the entry states them.
+- *`emptyResult()`* takes no argument: there is no warning to hand it.
+
+### The tests that went (LINES 1, 2 and 5)
+
+| test | what it guarded | where that is guarded now |
+|---|---|---|
+| `second-try.test.ts` | who is asked, when, and with what refusal | nothing is chosen; its plain results (the exact difference, the offset, the inset, E_OUT_OF_RANGE, relief-60 183) stand in `regions.test.ts` and `booleans.test.ts` |
+| `growth.test.ts` | `bridgeGaps` re-reading the vertex table after it grew (C-0293) | no arena, no table: nothing needs it |
+| `inset-bisection.test.ts` | a refused trial never lowers `lastCm` (KI-7) | a trial cannot be refused for want of a route; an engine refusal inside a trial is passed on: `regions.test.ts` 'each, through every operation' |
+| `booleans.test.ts` 'the winding labels' | the labels of nested squares | `onepass.test.ts` 'a hole, a face inside it and one beside …' (windings 1 to 4) |
+| `booleans.test.ts` 'the overlay's shortest path …' | ties decided by lattice point | no path is searched; the order of the input: `onepass.test.ts` 'the operands' order …' |
+| `booleans.test.ts` 'the overlay's stages …' | `orientSegments`, `glueWalks`, `balanceFlow`, `bridgeGaps`, `traceKept` | the stages are gone; a boundary that does not close is the engine's second text: `regions.test.ts` |
+| `booleans.test.ts` 'an empty result attraction made carries the move' | an empty result's warnings | no result carries one; the same two inputs are rings now: 'a region thinner than the attraction distance is a ring' |
+| `booleans.test.ts`, two cases of the RQ1 ring | the net and labels of a retraced spur | the router's side is M0-a-05's `router.test.ts`; the ring's region stays, within the strict bound |
+| `buffer.test.ts` 'a part the first union level …' | a lone part passing the insertion rules | no level, no insertion: the 3 cm buffer is a ring, pinned in its place |
+| `exact.test.ts` | the exact pass on the agreement's cases | it IS the agreement: `agreement-*.test.ts`; `strayHoles` and 'no warning' are in the judge |
+| `callers.test.ts` | the six words of rungs.ts | the words are gone: `one-engine.test.ts` |
+| `harness.test.ts`: the replays, the second tries, W_PLACED and far stretches | the split by attraction, the classes of a refusal | nothing is attracted and nothing replayed; a refusal is a failure with its case |
+
+**The necks** (fixtures/necks.json, plain cases now): the last step settles the two of difference and the union against the oracles
+they name; the xor is a neck, against polygon-clipping alone.
+
+### The runs
+
+- *NEAR at full strength* (seed 43299472, 74 files): 1 171 passed, 6 red, all six the declared reds of Q152 (`closing` twice, `dryrun`,
+  `hardening-s15`, `restage` twice; M0-a-09's). The trio: 10 000 cases an operation, no failure, no neck. The judge of `tileRings`
+  was mended after it (above): its three files again at full strength, 10 000 cases at seed 4242, green.
+- *The scan tests at 1000*: 14 files, 280 passed.
+- *B-FUZZ, 10 000 an operation, base → tree* (invalid 0 and crashes 0 everywhere, on both):
+
+| operation | laid | E_DEGENERATE | hangs |
+|---|---|---|---|
+| booleans | 7 186 → 7 891 | 2 814 → 2 109 | 0 → 0 |
+| buffer | 8 624 → 9 884 | 1 376 → 116 | 0 → 0 |
+| offsetFace | 3 071 → 3 074 | 5 461 → 5 459 | 1 → 0 |
+| insetRing | 3 331 → 3 358 | 789 → 762 (E_NON_CONVEX 4 424 → 4 424) | 0 → 0 |
+| tileRings | 8 869 → 8 528 | 1 131 → 1 472 | 0 → 0 |
+| kerb | 8 526 → 8 526 | E_INVARIANT 3 → 3 | 1 → 1 (draw 275) |
+
+  *`tileRings` refuses more, rightly.* In 10 000 draws at seed 20261225, 322 are refused on the tree alone: 317 have the hole in both
+  oracles' piece as drawn (1.5 cm² to 6 m², 174 cm² in the middle), which attraction had drawn shut; in the other five the rounding of
+  a strip 1 or 2 cm wide leaves it. 5 are refused on the base alone. *`kerb`'s three refusals and its one hang are the base's own*,
+  draw for draw; they are its commit engine's, M0-a-09's, and no operation of this item is in them.
+- *The census (J264)*: the trio at 1 000 on seeds 8611, 4021, 1186406395, 11 and 12. Tree: 34 689 cases, no refusal of ours, no
+  failure, no invalid result, no neck; 9 cases without a measure for polygon-clipping's own refusal. Base, same seeds: no failure;
+  75 results were its second try's, a door that no longer exists.
+- *RELATED@1000* (seed 20261225; 41 parts, and s3seeds and s5seeds by cell): 484 files, 6 409 passed, 100 red. The same files run on
+  the base (layout, site, bench/site, bench/fusion, and every other file red on the tree): 87 of the 100 are red there too, 82 with
+  the same printed difference to the letter, 5 with another value of a town that had moved before this round. 13 are red on the tree
+  alone; each is red again alone at one worker. Three are red on the base alone: q133's eight seeds (re-stated by the loan) and two
+  cases of `enceinte/strips.test.ts` (the strips' widths; seed 3's gate corridors), which hold again. No red is a load flake.
+
+### The declared reds, for the session to re-record on the joint tree
+
+Red on the tree alone. In none of them is a town or a body refused that the base lays; none throws and no hard row fails.
+
+| test | held | now |
+|---|---|---|
+| `layout/test/enceinte/fwall.test.ts` 'a 60 m notch …' | reoffset holds | reoffset `held: false`, `self_touch`; union_simplify holds (named by the entry) |
+| the same, 'a boundary as given that touches itself (a slot 20 cm wide …)' | refused, notBuilt('M1') | laid (named by the entry) |
+| `testkit/test/ladders/rungs-river.test.ts` 'wall/reoffset — a 60 m notch …' | `F-WALL reoffset` 1 | `F-WALL union_simplify` 1: the first row's notch, read by the ladder's coverage |
+| `layout/test/growth/s5ab/later-gates.test.ts` 'R4, R5 …' | digest 340eb388d0e1c5be, three times | b18156ebde0cb1f6, three times; the case's faces, loose strips and corridor ends hold |
+| `site/test/water/hardening-s7.test.ts` 'the slice of town 411 …' | the jog's mend; 39 points | no mend needed; 41 points, 45 cm apart at most, 1 980 m² on both |
+| the same, 'the slice of town 980 …' | 42 points, 1 861 m² | 42 points, 22 cm apart at most, 1 857 m²; mended as before |
+| the same, 'a ring refused for another cause never enters the rung …' | refused, `rings meet` | refused, `near-touch` |
+| the same, 'a river entering at a slope of 0.0125 …' | the clip 20 735 m² | 20 854 m²; 99.75 % of it kept, as on the base |
+| `site/test/water/mouths.test.ts` 'valley, river from 200°, default cells, seed 1' | the mouth drawn onto the shore | no mend needed; mouth 645 → 650 cm |
+| the same, 'basin, river from 0°, default cells, seed 1' | the same | no mend needed; mouth 343 → 267 cm |
+| the same, 'basin, river from 0°, default cells, seed 2' | the same | no mend needed; mouth 743 → 737 cm |
+| the same, 'eastward, river from 320°, coarse cells, seed 3' | the same, a part of 16 m² dropped | no mend needed; mouth 130 → 136 cm, the part 17 m² |
+| the same, 'a tributary that already stood … keeps every byte' | digest d5ac166a47fd, 48 points | 51bf817e144c, 48 points; mouth 0 → 373 cm |
+
+- *The nine of site/test/water are M0-e-03 S7's pins of its mend rungs*, and the headers of both files say that an exact engine may
+  make them idle. A red case stops at its first failing line, so the rest was read by hand on both trees (`reds/site.mts` in the lane's
+  scratch): S1 commits each of the eight inputs it is run on, all three bodies stand in the five of `mouths`, nothing is dropped,
+  nothing retried, the kernel's hard rows hold, and the inlet of the entering river holds the edge by three pieces as before.
+- *The refused loop river* is 50 cm wide, so its own two banks stand under the 60 cm that the proofs ask for. The base refused it on a
+  broken ring: 167 m² in four pieces, where the course times its width is 195 m². The engine gives 194.9 m², one ring with its hole. The
+  refusal is the same (`refused`), its cause is now the true one. It is refused before as after, by M0-e-03's proof, not by a
+  region operation.
+- *What goes past the entry's words.* The entry calls a red declared where it holds "a count, a length or a digest of a derived
+  town" under layout/test, site/test or bench/test. Six of the nine hold a text (the mend, or the cause), and `rungs-river.test.ts`
+  stands under testkit/test. They are listed as declared because they are the same change read by other words; whether they are is the
+  session's to say.
+
+Red on both trees with another value (none is this round's to re-record): `bench/test/fusion/hausdorff.test.ts` the exact share of
+integrated seed 1, 0.9333 → 0.9358 (0.95 asked); `bench/test/site/summary.test.ts` the canary, d952cad8 → e0772f85 (J772 (7));
+`growth/s5cd/capacity.test.ts` 4 721 902 471.9 → 4 721 902 764.4; `testkit/test/ladders/plain.test.ts` the plain town's list of rungs
+loses 'S8 F-CUT d' beside the 'S4/S5b F-ROUTE unserved' that the base has lost; `ladders/rungs-s8.test.ts` 'cut/antenna', {} →
+'S8 F-CUT a@attempt>=1' 1. `growth/s5cd/trim.test.ts`, which the entry expected to move, is red on both trees with the same values.
+The other 79 have one value on both trees: 40 stand in `/home/user/maps-scratch/base-reds.txt`, 6 are Q152's, and 33 stand in neither
+list: `growth/s5cd/rim.test.ts` 4, bench's `determinism/pair` 1, `fusion/derive` 2 and `fusion/hausdorff` 2, testkit's `edge/repins` 1 and
+`edge/standing` 3, `ladders/coverage` 1, `rungs-growth` 8 and `rungs-route` 4, `layout/districts/collinear-chain` 3 and
+`layout/growth-s5cd/intermediates` 4. They are the base's, by its own run at the same seed.
+
+### Mutants
+
+58 in the lane's mirror (a `cp -a` copy, isolated; each file restored from the tree and compared; `--bail=1`, PLAT_FUZZ_RUNS=300,
+seed 20261225), every one red. The overlay's four ran twice, the second time without the scan of the sources, so that the result kills
+them and not the name.
+
+| mutant | killed by |
+|---|---|
+| L1-overlay-booleans | `one-engine.test.ts` 'no source of packages/*/src or bench/src holds a deleted name or names an engine' |
+| L1-overlay-buffer | `one-engine.test.ts` 'no source of packages/*/src or bench/src holds a deleted name or names an engine' |
+| L1-overlay-offsetFace | `one-engine.test.ts` 'no source of packages/*/src or bench/src holds a deleted name or names an engine' |
+| L1-overlay-insetRing | `one-engine.test.ts` 'no source of packages/*/src or bench/src holds a deleted name or names an engine' |
+| L1-parts-in-groups | `regions.test.ts` 'booleans, buffer, offsetFace, insetRing and tileRings: the operands whole' |
+| L1-warning-invented | `regions.test.ts` 'nothing is drawn together: a strip of 10 cm stays in a difference, and the setbacks are the drawn ones' |
+| L1-warning-in-empty | `regions.test.ts` 'booleans, every operation under both fill rules' |
+| L1-option-still-read | `regions.test.ts` 'no engine is chosen: four parameters each, and one more given is not read' |
+| L1-range-check-gone | `onepass.test.ts` 'coordinates at the lattice’s edge: two triangles over the whole lattice, every vertex the exact one' |
+| L1-text-left-out-cycle | `regions.test.ts` 'the three texts, verbatim' |
+| L1-text-left-out-boundary | `regions.test.ts` 'the three texts, verbatim' |
+| L1-text-left-out-cross | `regions.test.ts` 'the three texts, verbatim' |
+| L1-any-throw-swallowed | `regions.test.ts` 'any other throw propagates: a reader’s, whatever it says but a listed text' |
+| L2-export-left | `one-engine.test.ts` 'no source of packages/*/src or bench/src holds a deleted name or names an engine' |
+| L2-name-left-in-counts | `one-engine.test.ts` 'the names COUNT_FNS lists for the profile hold none of them' |
+| L2-engine-named-at-a-call | `one-engine.test.ts` 'no source of packages/*/src or bench/src holds a deleted name or names an engine' |
+| L3-parts-winding-for-rings | `exactPlain.test.ts` 'THE PIN: 300 random faces, point for point' |
+| L3-parts-not-summed | `exactPlain.test.ts` 'THE PIN: 300 random faces, point for point' |
+| L3-verbatim-dropped | `exactPlain.test.ts` 'THE PIN: 300 random faces, point for point' |
+| L3-check-never-run | `regions.test.ts` 'each, through every operation' |
+| L3-check-sees-nothing | `onepass.test.ts` 'a crossing inside both is one, whichever way each runs, a vertical piece among them; it stands wherever the sw' |
+| L3-check-counts-a-touch | `onepass.test.ts` 'agrees with every pair tried in turn, on random pieces' |
+| L3-cycle-bound-one-short | `onepass.test.ts` 'two crossings in one cell: a sliver’s two sides cross an edge a quarter of a centimetre apart' |
+| L3-cycle-bound-one-short-2nd | `onepass.test.ts` 'two crossings in one cell: a sliver’s two sides cross an edge a quarter of a centimetre apart' |
+| L3-refusal-untyped | `exactread.test.ts` '(v) R-14: the engine refuses, two pieces crossing — exactRegion throws its text; the read refuses typed, never' |
+| L4-boundary-for-thirdEdge | `tileRings.test.ts` 'a ring the earlier rings cut in two has two pieces, each simple and counter-clockwise; the joints share their ' |
+| L4-last-ring-for-first | `tileRings.test.ts` 'a ring the earlier rings cover has no piece' |
+| L4-hole-laid | `tileRings.test.ts` 'an earlier ring wholly inside a later one: E_DEGENERATE overlap, naming the later ring and a vertex of the hol' |
+| L4-round-the-piece (the refusal read on the piece as drawn alone) | `harness.test.ts` 'THE ROUNDING IS READ ON THE RINGS TOGETHER, …' |
+| L4-laid-on-raw-rings | `harness.test.ts` 'THE ROUNDING IS READ ON THE RINGS TOGETHER, …' |
+| L4-round-clustered | `harness.test.ts` 'THE ROUNDING IS READ ON THE RINGS TOGETHER, …' |
+| L4-closed-cells, L4-closed-cells-high | `harness.test.ts` 'a pixel is the cell `snap` rounds to its centre: …' |
+| L4-one-oracle-condemns | `harness.test.ts` 'laid where one oracle alone writes two touching pieces as a ring with a hole: right' |
+| L4-laid-unread | `attracted-input.test.ts` 'a refusal planted where the case is laid is kept as a failure, …' |
+| L4-refusal-never-judged | `harness.test.ts` 'refused where the oracle’s piece has no hole: a failure — ring 1 apart from ring 0,' |
+| L5-face-factor-doubled | `harness.test.ts` 'THE FACE RULE: a face lost in a large result fails though its area is far inside the whole result’s bound, on ' |
+| L5-face-rule-gone | `harness.test.ts` 'THE FACE RULE: a face lost in a large result fails though its area is far inside the whole result’s bound, on ' |
+| L5-face-rule-ours-only | `harness.test.ts` 'THE FACE RULE: a face lost in a large result fails though its area is far inside the whole result’s bound, on ' |
+| L5-snapped-shard-left-out | `harness.test.ts` 'necks.json: the last step settles the two of difference and the union; the xor is a neck, against polygon-clip' |
+| L5-shard-left-out | `harness.test.ts` 'a strip 2 cm wide lost is a shard and passes, one 4 cm wide does not; the counts then agree with the shards le' |
+| L5-touch-left-out | `harness.test.ts` 'a count apart where the faces touch at a point is settled there; two faces apart against one are a neck, count' |
+| L5-neck-uncounted | `harness.test.ts` 'a count apart where the faces touch at a point is settled there; two faces apart against one are a neck, count' |
+| L5-neck-cap-doubled | `harness.test.ts` 'A NECK: counted and printed with its input at any seed; one above the cap fails the run' |
+| L5-refusal-swallowed | `harness.test.ts` 'a refusal that is no lawful answer is a failure with its case: E_INVARIANT, the engine’s own check, first of a' |
+| L5-refusal-swallowed-in-runner | `planted.test.ts` 'E_INVARIANT from a region operation is the engine’s own defect, an invalid output; a' |
+| L5-stray-hole-unseen | `harness.test.ts` 'a warning, a hole in no outer ring and a crossing are invalid; an edge under minEdge is not' |
+| L5-warning-unseen | `harness.test.ts` 'a warning, a hole in no outer ring and a crossing are invalid; an edge under minEdge is not' |
+| L5-setup-a-failure | `harness.test.ts` 'the setup’s refusal — insertChain would not lay the case’s face — is counted as the setup’s, and is no failure' |
+| L5-part-refusal-a-pass | `harness.test.ts` 'a part the oracle’s engine will not measure is a refused measure, counted as one' |
+| L5-minEdge-lifted-for-kerb | `planted.test.ts` 'a short edge planted in kerb’s result is caught; in offsetFace’s it is lawful' |
+| L5-minEdge-kept-for-regions | `planted.test.ts` 'negative controls: nothing planted, nothing counted' |
+| L5-minEdge-kept-in-harness | `harness.test.ts` 'a warning, a hole in no outer ring and a crossing are invalid; an edge under minEdge is not' |
+| R-L1-overlay-booleans | `regions.test.ts` 'booleans, buffer, offsetFace, insetRing and tileRings: the operands whole' |
+| R-L1-overlay-buffer | `regions.test.ts` 'booleans, buffer, offsetFace, insetRing and tileRings: the operands whole' |
+| R-L1-overlay-offsetFace | `regions.test.ts` 'booleans, buffer, offsetFace, insetRing and tileRings: the operands whole' |
+| R-L1-overlay-insetRing | `regions.test.ts` 'booleans, buffer, offsetFace, insetRing and tileRings: the operands whole' |
+| R-L2-export-left | `api-surface.test.ts` 'the barrel's runtime names are the union of Appendix B's values (and the names exported after it), exactly' |
+
+### For the session
+
+1. **M0-d-07's record**: the one allowlist row above is out by the loan; that record is the session's to land.
+2. **A seam to M0-c-02**: `rungsOn` (enceinte/trace.ts) writes any refusal of `reoffset` or `unionOuter` down as 'empty', and
+   `lines` (enceinte/strips.ts) as 'collapsed'. An E_INVARIANT of the engine, a defect now, would not be seen there. Counted in the
+   engine itself over the 160 derivations: 0.
+3. **A seam to M0-e-04**: no lawful input reaches the buffer rung of `perimeter.ts` any more, so `settlementPerimeterByBuffer`'s
+   rung, `bufferRing` and `W_PERIMETER_BUFFER` are dead but for the planted kernel of stage.test.ts.
+4. **The loans' files** belong to other items' records; none of those records was landed again (N-s6c-2). They are listed in the
+   choices row and in this lane's LANDED line.
+5. **A seam to M0-e-03**: in the five towns of `mouths.test.ts` and in the slice of town 411 the mend rungs are idle now. Their pins on rings
+   given by hand are green and still hold the rungs; the pins through a river need other inputs or go, with the re-recording.
+6. docs/ARCHITECTURE.md §3.4, §3.7, §13.1 and this item's entry in M0-work.json still speak of the overlay and of `opts.by`, as the
+   entry says they will until the one change.
+
+## Hardening round S7 — the closing checker (lane `check/M0-a-08-close-s7`, 2026-12-25): N-s7c-1 – N-s7c-7
+
+The closing check of round S7 (verdict FAIL on ONE line, `checks/M0-a-08-s7.md` §1a): LINE 5 (a)'s rule on necks has no
+pin in the B-FUZZ runner (`judged`, the `tileRings` primitive) nor in arr-bands' judge (`judgePieces`, `verdict`) — own
+mutants F14, G03, G01, G02 survive, none equivalent; a planted neck does reach both counts on the unmutated tree, so the fix
+is tests only. Everything else is confirmed with this lane's own evidence: LINES 1 to 4 and the rest of LINE 5; 57 own
+mutants, 52 red; the gates; NEAR at full strength (Q152's six red); the scan tests; RELATED at 1 000 (101 red: 88 the
+base's by its own run at the same seed, 13 on the tree alone, the 13 that C-0646 (8) declares); the census (never rising
+for the item's four); the 80 towns at both sizes on both trees (none newly refused, E_INVARIANT 0 of 3 769 calls). New
+findings beside the failing line, none a blocker; each a row for the hardening pass (M4) unless it belongs earlier.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s7c-1 | **The loans' files stand in no record of the round.** `landed:verify -- flow-7 --item` is `ok (1 record)` for M0-a-08 and FAIL 'the tree no longer matches … (changed since)' for M0-a-09 (17 files: arr/index.ts, kerb.ts, tileRings.ts, ten files of test/arr/bands, four of testkit's arr-bands), M0-c-02 (enceinte/rungs.ts), M0-k-04 (testkit src/invariants constructive, index, primitives; runner judges, planted, primitives.test.ts) and M0-d-07 (kernel-boundary.allow.json), on the loan files alone. The new `testkit/src/invariants/regionJudge.ts` stands under M0-k-04's folder. The author says so ('For the session' 1 and 4). | the session attributes the loans at the landing of the one change, as the brief says it will | the session |
+| N-s7c-2 | **`tileRings` refuses `overlap` on input that has no hole as drawn, where rounding the rings together leaves one.** The runner's family at 10 000: 6 such cases on the tree (the base refused 10 others of that kind, laid now). This lane's own draws, 60 009 cases at three seeds: 43 (39 of them among rings of a radius of 12 cm, 3 of 3 m, 1 of 90 m); the hole is a sliver of 0.5 to 18.5 cm², in two cases it lies wholly inside the piece as drawn, and once the ring refused is ring 0, whose own notch the rounding closes. LINE 4 calls such a refusal right ('as drawn or snap-rounded') and the judge agrees; every laid piece of the probe is right at 3 762 884 points. Input kind: LAWFUL as drawn. `tileRings` has no caller in the product yet. Inputs: `s7/census/tiles-10000.json` (`snappedOnlyInputs`), `s7/probes/out2/p4class-{11,12,13}.json` under `/home/user/maps-scratch/waves/check-M0-a-08/`. | the seed clip's item decides when it calls `tileRings`: MAKE-IT-SUCCEED (a hole under the rounding's reach is filled, the piece laid) or a refusal the caller answers by the ring order; until then the finding stands with its inputs | M1 (the seed clip), the session's ruling |
+| N-s7c-3 | **Two wordings.** tileRings.ts's header quotes §3.4 twice with the word 'overlay' ('the faces of one overlay of the storey's rings', 'the overlay placed on its sides'): the design's word for the arrangement, and the header's own sentences speak of one exact pass; LINE 2 (a) asks that the headers speak of no overlay. booleans.test.ts keeps two titles that speak of 'the scratch frame' and of a run that 'is bridged' (C-0196 (1)) on tests that now pin plain results. | re-word with §3.4's text at the one change; the two titles at the next touch of the file | the session (the design's text); M4 |
+| N-s7c-4 | **Seven of the 13 declared reds stand outside LINE 1 (h)'s words.** Six of site/test/water hold a text (the mend's name in four cases of mouths.test.ts and in the slice of town 411, the cause of the planted loop river's refusal, `rings meet` → `near-touch`), and testkit's ladders/rungs-river.test.ts stands under testkit/test (the notch of fwall.test.ts read through the ladder). Read on the mirror: no town or body is refused that the base lays, nothing throws, the assertions before each failing one hold. The loop river is refused before and after, by M0-e-03's proof; that its title says such a ring 'never enters the rung' while its cause is now one the rung answers is M0-e-03's to re-read. | the session says whether these are the same declared shift and re-records them on the joint tree; M0-e-03 re-reads the loop river's case | the session, with the one change |
+| N-s7c-5 | **The run's kernel warning tallies move in every town.** `report.kernel.warnings` (W_ATTRACTED, W_STRETCH_SHARED, W_ACUTE_CORNER) differs base against tree in 80 of 80 towns at both sizes, by a few per cent (the regions handed to the insertion differ by their rounding), and widely in relief-60 23 at the test size alone, the town refused at S5 on both trees. The stage reports' own warnings differ in two towns a size, as C-0646 (8) states. | information for the reading on the joint tree; no handling here | the session |
+| N-s7c-6 | **constructive.ts's clause 'a neck is none a drawn case may' has no pin (own mutant F19 survives).** `oracleAgreement` fails a drawn buffer case whose count is a neck; with the line removed runner/constructive.test.ts is green, 154 of 154. No drawn case holds a neck. The clause is the author's own tightening (notes, 'what was chosen'); without it the case would pass as LINE 5 (a)'s cap of one neck a run allows, so the survivor breaks no promise of the line. | one planted drawn case with a neck, red; or the clause and its comment go. The fix round of the failing line may take it along | M4, or the fix round |
+| N-s7c-7 | **The round's ledger ids stand outside its block.** The managing session gave this round L-1190 on and C-0660 on; the build seat, not told, wrote C-0646 and L-1172. No defect of the build (the brief's note (4)). This lane's CLEAN-ROOM row is L-1191; L-1190 is left for the builder's row. | a further build round renumbers C-0646 → C-0660 and L-1172 → L-1190 in the round's own text and records | the fix round |
+
+## Hardening round S7, fix round S8 (lane `build/M0-a-08-fix-s8`, 2026-12-25)
+
+The fix round on the one failing line of the closing check (`checks/M0-a-08-s7.md` §1a): the neck's count and its cap had no pin in the
+B-FUZZ runner nor in arr-bands' judge. Choices row C-0661; CLEAN-ROOM row L-1192. **Tests only**: the tree differs from the one the check
+passed in three test files, all by loan, and in this round's texts.
+
+| line | outcome | pins |
+|---|---|---|
+| LINE 5 (a) (i), the runner | **pinned** | `runner/primitives.test.ts` 'a neck is noted once a case and oracle, by its oracle, and fails no case …': `buffer`, `tileRings` with a neck in each of its two rings, and `booleans` on the xor of necks.json with nothing planted. 'A RUN ONE NECK ABOVE THE CAP IS RED …': at 40 inputs (cap 1) and at 1 001 (cap 2), each oracle by itself. The assertion shown red is the one the run of every primitive makes (`necksWithinCap`) |
+| LINE 5 (a) (ii), arr-bands | **pinned** | `arr-bands/harness.test.ts` 'arr-bands judge of a region: A NECK …': counted by its oracle and printed with its input; a run at the cap passes `verdict`, one above fails, at 10 cases (cap 1) and at 1 001 (cap 2), for either oracle |
+| N-s7c-6, constructive.ts's clause | **pinned**; the clause stays | `runner/constructive.test.ts` 'oracle-agreement fails a drawn case whose face count is a neck …' |
+| N-s7c-7, the ledger ids | **done** | C-0646 → C-0660, L-1172 → L-1190 in the round's rows, its notes section and its records. The closing checker's section above, its verdict file and its row L-1191 are its own text and still say C-0646 and L-1172: read C-0660 and L-1190 |
+
+**The mutants**, in the lane's mirror (a `cp -a` copy, isolated; each file restored from the tree and compared; `--bail=1`,
+PLAT_FUZZ_RUNS=300, seed 20261225; the control on the restored mirror 259 of 259), all 13 red:
+
+| mutant | killed by |
+|---|---|
+| F14 (`judged`: the note gone) | primitives.test.ts 'a neck is noted once a case and oracle …' (`buffer`) |
+| G03 (the `tileRings` primitive: its notes gone) | the same (`tileRings`) |
+| G01 (`judgePieces`: the count + 0) | arr-bands harness.test.ts 'counted once a case with its oracle and printed with its input …' |
+| G02 (`verdict`: the cap's assertion gone) | the same file, 'a run at the cap passes the verdict, one neck above it fails …' |
+| F19 (constructive.ts: the clause gone) | constructive.test.ts 'oracle-agreement fails a drawn case whose face count is a neck …' |
+| N1, the runner notes every neck under one engine; N2, `tileRings` notes a neck once a ring | primitives.test.ts 'a neck is noted once a case and oracle …' |
+| N3, arr-bands' cap doubled; N4, one engine alone held to it | arr-bands harness.test.ts 'a run at the cap passes the verdict …' |
+| N5, arr-bands counts every neck under one engine; N8, a neck not printed | the same file, 'counted once a case with its oracle …' |
+| N6, `necksWithinCap` holds nothing; N7, it holds one engine alone | primitives.test.ts 'A RUN ONE NECK ABOVE THE CAP IS RED …' |
+
+**The runs.** NEAR at full strength, seed 119833071, 24 of 24 files, 549 passed, 0 failed. The trio's 10 000 cases an operation at this new seed: no failure, no refusal of ours, no neck.
+The scan tests (J812) at 1 000: 15 files, 314 passed. RELATED@1000 has no file to run over: no source file under packages/*/src or bench/src changed, no
+file imports the three that did, and the check's run stands for the rest. The refusal census is the closing check's for the same
+reason (never rising for the item's four). install --frozen-lockfile, lint with its probe-red check, build and scan: exit 0.
+
+**The records.** `M0-a-08` and `build-M0-a-08-notes` were landed twice in a row: once under lane `build/M0-a-08-fix-s7`, so that they
+claim that lane's two rows under their new ids, then under this lane. `check-M0-a-08-notes` names this shared file as the closing
+checker left it; the next closing check lands it again.
+
+**For the session.**
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s8-1 | **The bench's fuzz-bar prints a run's necks and holds them to nothing.** `bench/src/fuzz-bar/index.ts` runs the same primitives at 10⁴ and more, prints `notes` and decides its bar on crashes, hangs, invalid outputs and bugs. LINE 5 (a) names the judge's callers, and this entry is none of them; its file is M0-k-04's. None of the runs of this item has met a neck there so far (0 in 10 000 an operation). | M0-k-04's next round adds `fuzzNeckCap` to the bar's decision, with a planted report above it | the session's ruling |
+| N-s8-2 | **The item's record no longer lists round S7's five deleted files.** `landed.mjs` carries a deletion on within one lane and drops it at the next lane's landing, where it takes the earlier round for committed; round S7 is not. They are gone from the tree: `packages/kernel/test/arr/booleans-buffers/` growth, inset-bisection and second-try.test.ts, `packages/testkit/test/kernel/arr-booleans-buffers/` callers and exact.test.ts. | the commit of the round stages the five deletions by name (they stand in this lane's LANDED line too) | the session, at the landing |
+
+## Hardening round S7, fix round S8 — the closing checker (lane `check/M0-a-08-close-s8`, 2026-12-25)
+
+Verdict PASS (`checks/M0-a-08-s8.md`): F14, G03, G01, G02 and F19 are red, and eight further mutants of this lane; NEAR at full strength
+549 of 549, the scan tests 314 of 314; no source file changed since the last check. N-s8-1 and N-s8-2 above stand for the session.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s8c-1 | **One more loan file stands in no record of the round.** `landed:verify -- flow-7 --item M0-k-04` now names `packages/testkit/test/runner/constructive.test.ts` too (N-s7c-6's pin), beside the files of N-s7c-1. | attributed with the other loans at the landing of the one change | the session |

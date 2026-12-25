@@ -32,7 +32,7 @@ import { bandClosings, bandUnion, type Closing, type BandResult } from '../../..
 import { tileRings } from '../../../src/arr/tileRings.js';
 import { area2, closingsBeyond, commit, firstBand, healthy, nestingProblems, network, P, readIn, ringsOf, simpleRing, spec, splitsBeyondReach, spursOf, state, tilesExactly, wideNetwork, widthsOf, AT_S9, type Chord, type WideWay } from './support.js';
 import { tx } from '../../../src/tx/index.js';
-import { causeOf, classify, replayCommit, replayKerb, replayTile, type RefusalClass, type Replay } from './replay.js';
+import { causeOf, classify, replayCommit, replayKerb, type RefusalClass, type Replay } from './replay.js';
 import { TIMEOUT } from '../../insert/step3-5/support.js';
 
 const RUNS = fc.readConfigureGlobal().numRuns ?? 10_000;
@@ -267,7 +267,7 @@ describe('B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases ea
     // (3)'s cap is the registered family's above, never widened, and this family's count is reported, not gated
   });
 
-  it('tileRings on random ring lists: 0 crashes, every piece simple and counter-clockwise, or the overlap refusal', { timeout: HARD }, () => {
+  it('tileRings on random ring lists: every piece simple and counter-clockwise, or the overlap answer; no other refusal', { timeout: HARD }, () => {
     const ringArb: fc.Arbitrary<LatticePoint[]> = fc.oneof(
       fc.tuple(fc.integer({ min: 0, max: 5000 }), fc.integer({ min: 0, max: 5000 }), fc.integer({ min: 30, max: 4000 }), fc.integer({ min: 30, max: 4000 })).map(([x, y, w, h]) => [P(x, y), P(x + w, y), P(x + w, y + h), P(x, y + h)]),
       fc.tuple(fc.integer({ min: 0, max: 8000 }), fc.integer({ min: 0, max: 8000 }), fc.integer({ min: 0, max: 8000 }), fc.integer({ min: 0, max: 8000 }), fc.integer({ min: 0, max: 8000 }), fc.integer({ min: 0, max: 8000 })).map(([a, b, c, d, e, f]) => {
@@ -277,7 +277,6 @@ describe('B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases ea
       fc.tuple(fc.integer({ min: 1000, max: 7000 }), fc.integer({ min: 1000, max: 7000 }), fc.integer({ min: 100, max: 3000 }), fc.integer({ min: 100, max: 3000 }), fc.integer({ min: -1000, max: 1000 })).map(([cx, cy, w, h, s]) => [P(cx - w, cy - h + s), P(cx + w, cy - h - s), P(cx + w - s, cy + h), P(cx - w + s, cy + h)]),
     );
     let overlap = 0;
-    const refusals = tally();
     fc.assert(
       fc.property(fc.array(ringArb, { minLength: 1, maxLength: 4 }), (rings) => {
         const r = tileRings(rings);
@@ -287,10 +286,7 @@ describe('B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases ea
             overlap += 1;
             return;
           }
-          const cls = classify(r, replayTile(rings));
-          refusals[cls] += 1;
-          registerLine('tileRings', cls, r.code, r.detail, rings);
-          return;
+          throw new Error(`tileRings refused ${r.code} ${r.detail} — ${JSON.stringify(rings)}`);
         }
         expect(r.value.length).toBe(rings.length);
         for (const pieces of r.value) {
@@ -302,7 +298,6 @@ describe('B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases ea
       }),
       { numRuns: RUNS },
     );
-    console.info(`B-FUZZ tileRings: ${String(RUNS)} cases, ${String(overlap)} overlap results; refusals ${JSON.stringify(refusals)} (insertChain's counted against its measured cap; own capped at ${String(OWN_CAP)})`);
-    expect(refusals.own).toBeLessThanOrEqual(OWN_CAP);
+    console.info(`B-FUZZ tileRings: ${String(RUNS)} cases, ${String(overlap)} overlap results`);
   });
 });

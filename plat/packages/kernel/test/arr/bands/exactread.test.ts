@@ -8,14 +8,25 @@
 //   (iii) DESIGN-10: on a face with one reaching vertex-only spine and no edge spine, its spine map holds that spine — so the
 //         engine lays the face instead of skipping it;
 //   (iv)  its splits are splitsOn over X on a fresh readFace, on faces re-read after a T was added from the other side;
-//   (v)   R-14: with one rounded crossing withheld from the hot pixels (a test-only parameter) exactRegion throws its
-//         planarity check and the read REFUSES, E_INVARIANT with that message verbatim; EXACT_REFUSALS is pinned whole and is
-//         every `exactRegion:` check of the source; a throw that is no listed check (a widths callback's) propagates.
+//   (v)   R-14: where the one region engine refuses (a mock of onePass.ts's `cutRegion` that returns E_INVARIANT with one of
+//         its texts) exactRegion throws that text and the read REFUSES, E_INVARIANT with it verbatim; ENGINE_REFUSALS is
+//         pinned whole and is every `check` of the engine's source; a throw that is no listed check (a widths callback's)
+//         propagates. That the check sees a planted crossing is onepass.test.ts's (`piecesCross`).
 import { readFileSync } from 'node:fs';
 import fc from 'fast-check';
 import { describe, expect, it, vi } from 'vitest';
 
 const counts = vi.hoisted(() => ({ insertChain: 0, opSave: 0, mark: 0, undoTo: 0 }));
+/** The refusal `cutRegion` gives instead of its region, when set. */
+const engine = vi.hoisted(() => ({ refuse: null as { code: 'E_INVARIANT' | 'E_OUT_OF_RANGE'; detail: string } | null }));
+
+vi.mock('../../../src/arr/onePass.js', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../../src/arr/onePass.js')>();
+  return {
+    ...real,
+    cutRegion: (...a: Parameters<typeof real.cutRegion>): ReturnType<typeof real.cutRegion> => (engine.refuse === null ? real.cutRegion(...a) : { ok: false, ...engine.refuse }),
+  };
+});
 
 vi.mock('../../../src/insert/insertChain.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/insert/insertChain.js')>();
@@ -35,7 +46,8 @@ vi.mock('../../../src/tx/frames.js', async (importOriginal) => {
 });
 
 import type { FaceId } from '../../../src/arena/index.js';
-import { EXACT_REFUSALS, exactKeyContentOfRead, exactRead, exactRegion, exactRegionOfKey, kerbCensus, readFace, readKerb, splitsOn, type Spine } from '../../../src/arr/kerb.js';
+import { ENGINE_REFUSALS } from '../../../src/arr/onePass.js';
+import { exactKeyContentOfRead, exactRead, exactRegion, exactRegionOfKey, kerbCensus, readFace, readKerb, splitsOn, type Spine } from '../../../src/arr/kerb.js';
 import { bits } from '../../tx/support.js';
 import { type Built, chordArb, corpusNet, cutArb, faceAtXY, FIXTURES, HARD, laneIn, liveL1, NETS, ownAll, tableWidths, wayIn } from './corpus.js';
 import { framed, network, P, readIn, state, widthsOf } from './support.js';
@@ -142,53 +154,35 @@ describe('LINE 2: the exact read — X with its spine map and splits, writing no
     expect(after.ok && after.value.region).toEqual([[P(0, 2200), P(4000, 2200), P(4000, 4000), P(0, 4000)]]);
   });
 
-  it('(v) R-14: a rounded crossing withheld from the hot pixels — exactRegion throws its planarity check; the read refuses typed, never throws', () => {
+  it('(v) R-14: the engine refuses, two pieces crossing — exactRegion throws its text; the read refuses typed, never throws', () => {
     const n = network([{ a: 500, b: 8500, hw: 60, knots: null, ends: 'round' }, { a: 4300, b: 11_900, hw: 120, knots: null, ends: 'round' }]);
     const b: Built = { p: n.p, ws: widthsOf(n.table) };
-    let refused = 0;
-    for (const f of liveL1(b.p)) {
-      const g = readFace(b.p, f, b.ws);
-      const c = exactKeyContentOfRead(g, true);
-      if (!c.ok) throw new Error('test: the key refused');
-      const parts = c.value.spines.flatMap((s) => s.parts);
-      const inputs = new Set([...c.value.rings, ...parts].flat().map((q) => `${String(q.x)},${String(q.y)}`));
-      // a vertex of X that is no input vertex is a rounded crossing; withheld, the pieces through it still cross properly but
-      // where the arrangement routes them apart through a neighbouring pixel (then the region is traced without it)
-      const crossings = exactRegionOfKey(c.value).flat().filter((q) => !inputs.has(`${String(q.x)},${String(q.y)}`));
-      const message = 'exactRegion: two rounded pieces still cross after the snap-rounding pass';
-      for (const crossing of crossings) {
-        const read = (): ReturnType<typeof exactRead> => readIn(b.p, 1, (o) => exactRead(o, f, b.ws, undefined, true, crossing));
-        let threw: string | null = null;
-        try {
-          exactRegion(c.value.rings, parts, crossing);
-        } catch (e) {
-          threw = (e as Error).message;
-        }
-        if (threw === null) {
-          expect(read().ok).toBe(true);
-          continue;
-        }
-        expect(threw).toBe(`tx: ${message}`);
-        expect(read()).toMatchObject({ ok: false, code: 'E_INVARIANT', detail: message });
-        refused += 1;
-      }
+    const f = liveL1(b.p)[0];
+    const c = exactKeyContentOfRead(readFace(b.p, f, b.ws), true);
+    if (!c.ok) throw new Error('test: the key refused');
+    const parts = c.value.spines.flatMap((s) => s.parts);
+    expect(parts.length).toBeGreaterThan(0);
+    for (const detail of ENGINE_REFUSALS) {
+      engine.refuse = { code: 'E_INVARIANT', detail };
+      expect(() => exactRegion(c.value.rings, parts), detail).toThrow(`tx: ${detail}`);
+      expect(readIn(b.p, 1, (o) => exactRead(o, f, b.ws)), detail).toEqual({ ok: false, code: 'E_INVARIANT', detail });
     }
-    expect(refused).toBe(10);
+    // a refusal that is no text of the engine's own is a programming error here, for no lattice ring leaves the lattice
+    engine.refuse = { code: 'E_OUT_OF_RANGE', detail: 'x' };
+    expect(() => readIn(b.p, 1, (o) => exactRead(o, f, b.ws))).toThrow('tx: x');
+    engine.refuse = null;
+    expect(readIn(b.p, 1, (o) => exactRead(o, f, b.ws)).ok).toBe(true);
   });
 
-  it('(v) EXACT_REFUSALS verbatim, and every `exactRegion:` check of the source; a throw that is no listed check propagates', () => {
-    expect(EXACT_REFUSALS).toEqual([
-      'exactRegion: a crossing with a zero denominator',
-      'exactRegion: a rounded crossing outside the lattice',
-      'exactRegion: a face cycle that does not close',
-      'exactRegion: the kept boundary does not close',
-      'exactRegion: two rounded pieces cross at no vertex (a crossing rounded to a hot pixel it does not pass)',
-      'exactRegion: two rounded pieces still cross after the snap-rounding pass',
-    ]);
-    const src = readFileSync(new URL('../../../src/arr/kerb.ts', import.meta.url), 'utf8');
-    const checks = [...src.matchAll(/check\([^;]*?'(exactRegion: [^']*)'\)/g)].map((m) => m[1]);
-    expect(checks.length).toBe(7);
-    expect(new Set(checks)).toEqual(new Set(EXACT_REFUSALS));
+  it('(v) ENGINE_REFUSALS verbatim, and every `check` of the engine’s source names one of them; a throw that is no listed check propagates', () => {
+    const texts = ['cutRegion: a face cycle that does not close', 'cutRegion: the kept boundary does not close', 'cutRegion: two pieces cross at no vertex'];
+    expect(ENGINE_REFUSALS).toEqual(texts);
+    const src = readFileSync(new URL('../../../src/arr/onePass.ts', import.meta.url), 'utf8');
+    const named = new Map([...src.matchAll(/^const (\w+) = '(cutRegion: [^']*)';$/gm)].map((m) => [m[1], m[2]]));
+    const checks = [...src.matchAll(/ check\(.*, (\w+)\);$/gm)].map((m) => named.get(m[1]));
+    // the pieces before the walks; a cycle's bound in both walks of the cycles, a boundary's after both of its steps
+    expect(checks.sort()).toEqual([texts[0], texts[0], texts[1], texts[1], texts[2]]);
+    expect([...src.matchAll(/ check\(/g)]).toHaveLength(5);
     const b = FIXTURES.reach();
     expect(() => readIn(b.p, 1, (o) => exactRead(o, liveL1(b.p)[0], () => {
       throw new Error('planted: widths threw');

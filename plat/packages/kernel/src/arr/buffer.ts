@@ -7,13 +7,12 @@
 // square at twice the half-width from the vertex where they would meet farther (the miter limit); a `flat` end stops
 // the strip at its end point. Where the half-width varies … the segment's strip is the trapezoid between them." The
 // parts are built in doubles — directions through `ratio()`, angles through `dmath` — each part's points snapped to the
-// lattice by `snap`'s rounding, every part counter-clockwise, and united on the scratch arrangement (`winding.ts`) under
+// lattice by `snap`'s rounding, every part counter-clockwise, and all of them united in one exact pass (onePass.ts) under
 // the non-zero rule.
 //
-// WHAT A RESULT IS (hardening round S6): a set of lattice rings, exact within the hot pixel. Where the overlays gave it,
-// it obeys the insertion rules like every other chain; where one of them refused, the WHOLE union is the exact pass's
-// (onePass.ts), IT MAY HOLD AN EDGE SHORTER THAN `minEdge`, and it carries no warning. What enters an arena goes through
-// `insertChain`, which alone holds attraction, placement, `minEdge` and clearance.
+// WHAT A RESULT IS: a set of lattice rings, exact within the hot pixel. IT MAY HOLD AN EDGE SHORTER THAN `minEdge`, and a
+// buffer thinner than the attraction distance is a ring like any other; it carries no warning, nothing being attracted.
+// What enters an arena goes through `insertChain`, which alone holds attraction, placement, `minEdge` and clearance.
 //
 // The construction's readings (C-0196 (2)): a chain is open — its first and last points are its ends even when they
 // coincide; consecutive repeated points are dropped (the first one's half-width kept), and a chain left with fewer than
@@ -25,12 +24,12 @@
 // chord keeps a sagitta of at most 2 cm. Half-widths are one non-negative number, or one per input point of the chains
 // in order (§3.4: "per input point of these transient chains"); anything else is the caller's error (a RangeError).
 import { dmath } from '../dmath/index.js';
-import { area2, orient2d, ratio, snap, ok, type KernelResult, type Warning } from '../num/index.js';
-import { foldWarnings } from '../insert/classes.js';
+import { area2, orient2d, ratio, snap, ok, type KernelResult } from '../num/index.js';
 import type { Cm, LatticePoint } from '../types/index.js';
 import { offLattice, PI, unitOf, type XY } from '../geom/common.js';
 import { divScaled } from '../num/exact.js';
-import { emptyResult, exactRegion, overlayRegion, regionBy, type RegionBy, type Ring } from './winding.js';
+import { regionOf } from './onePass.js';
+import { emptyResult, type Ring } from './winding.js';
 
 /** §3.4's joins. */
 export type JoinKind = 'round' | 'square' | 'miter';
@@ -273,7 +272,7 @@ export function bufferParts(
  * at every vertex, the two edges' discs. Where the vertex's two distances are equal and neither edge is shorter than
  * that distance, the two strips already cover the disc but for the sector on the outer side of the turn, so that sector
  * alone is added — the round join of `buffer`, anchored on the strips' own corners, so neighbouring parts meet at
- * identical lattice points and the overlay attracts nothing there; elsewhere each edge's round end cap is added at the
+ * identical lattice points; elsewhere each edge's round end cap is added at the
  * vertex. `perEdge` lists one distance per edge, ring after ring, edge i from vertex i to vertex i + 1.
  */
 export function ringEdgeParts(rings: readonly (readonly LatticePoint[])[], perEdge: readonly number[]): KernelResult<Ring[]> {
@@ -336,75 +335,17 @@ export function ringEdgeParts(rings: readonly (readonly LatticePoint[])[], perEd
 
 /**
  * §3.4's `buffer`: the union of §3.7's strips, joins and ends of the chains, as rings (outer counter-clockwise, holes
- * clockwise); a buffer with nothing in it — no chain of two distinct points with a positive half-width — is
- * E_DEGENERATE `empty` (§3.11), carrying the overlay's warnings.
- *
- * `opts.by` names the engine, and is TRANSITIONAL: it goes when the overlay goes. `overlay`: the tree of scratch
- * overlays, a refusal of any of them the result. `repair`, the meaning of an absent option: the tree, and where an
- * overlay of it refuses E_INVARIANT the whole union by one exact pass over all the parts. `exact`: that pass alone. Any
- * other value is the caller's error (a RangeError).
+ * clockwise), every part cut in one call of the engine; a buffer with nothing in it — no chain of two distinct points with
+ * a positive half-width — is E_DEGENERATE `empty` (§3.11).
  */
 export function buffer(
   chains: readonly (readonly LatticePoint[])[],
   halfWidthCm: Cm | number | readonly (Cm | number)[],
   joins: JoinKind,
   ends: EndKind,
-  opts?: { readonly by?: 'overlay' | 'repair' | 'exact' },
 ): KernelResult<Ring[]> {
-  const by = regionBy('buffer', opts?.by);
   const parts = bufferParts(chains, halfWidthCm, joins, ends);
   if (!parts.ok) return parts;
-  const r = unionParts(parts.value, by);
-  if (!r.ok) return r;
-  if (r.value.length === 0) return emptyResult(r.warnings);
-  return ok(r.value, r.warnings);
-}
-
-/** How many ring sets one overlay of `unionParts` unites. */
-export const UNION_FAN_IN = 8;
-
-/**
- * The union of counter-clockwise parts under the non-zero rule, on the scratch arrangement, as a tree of overlays
- * (C-0196 (6)): the parts in input order are taken UNION_FAN_IN at a time, each group united on its own overlay, and
- * the groups' results — simple rings, outer counter-clockwise and holes clockwise, so winding 1 inside and 0 outside —
- * united the same way, level after level, until one ring set is left. Union is associative and the non-zero rule adds
- * winding numbers, so the region is the one overlay of every part would give; each overlay sees only the vertices
- * that survived the groups below it — a stroke's strips overlap their neighbours almost everywhere — so the
- * arrangement inserts far fewer segments. `bufferParts` lists a chain's parts in chain order (start end, then each
- * vertex's join before the strip leaving it, then the far end), so a group is a run of neighbouring parts. The warnings
- * of every overlay are folded by code. The grouping is fixed by the input order alone.
- *
- * Where ANY overlay of the tree refuses E_INVARIANT, `repair` gives the WHOLE union by one exact pass over all the parts
- * — never the refused group alone: the levels above would attract what the pass cut exactly, so a result is either the
- * overlays' or exact (hardening round S6). An exact union carries none of the warnings the overlays before it reported.
- */
-export function unionParts(parts: readonly Ring[], by: RegionBy = 'repair'): KernelResult<Ring[]> {
-  const union = (w: readonly number[]): boolean => w[0] !== 0;
-  if (by === 'exact') return exactRegion([parts], union);
-  const warnings: Warning[] = [];
-  let level: Ring[][] = parts.map((p) => [p]);
-  // every part enters an overlay at the first level — a raw part never reaches the result without the insertion rules;
-  // above it a lone group's result, already an overlay's, passes up unchanged
-  for (let depth = 0; ; depth += 1) {
-    const next: Ring[][] = [];
-    for (let i = 0; i < level.length; i += UNION_FAN_IN) {
-      const group = level.slice(i, i + UNION_FAN_IN);
-      if (group.length === 1 && level.length > 1 && depth > 0) {
-        next.push(group[0]);
-        continue;
-      }
-      const rings: Ring[] = [];
-      for (const g of group) for (const r of g) rings.push(r);
-      const r = overlayRegion([rings], union, 'overlay');
-      if (!r.ok) {
-        if (r.code === 'E_INVARIANT' && by === 'repair') return exactRegion([parts], union);
-        foldWarnings(warnings, (r as { warnings?: Warning[] }).warnings ?? []);
-        return { ...r, warnings } as KernelResult<Ring[]>;
-      }
-      foldWarnings(warnings, r.warnings);
-      if (r.value.length > 0) next.push(r.value);
-    }
-    if (next.length <= 1) return ok(next.length === 0 ? [] : next[0], warnings);
-    level = next;
-  }
+  const r = regionOf([parts.value], (w) => w[0] !== 0);
+  return r.ok && r.value.length === 0 ? emptyResult() : r;
 }

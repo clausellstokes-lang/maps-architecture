@@ -1,22 +1,22 @@
-// M0-a-08's pinned agreement cases (§3.7 (i); C-0202 (5), C-0206): inputs that once broke the split agreement, judged
+// M0-a-08's pinned agreement cases (§3.7 (i); C-0202 (5), C-0206): inputs that once broke the agreement, judged
 // against both oracles through the same judge as the fuzzed runs, so each stays fixed whatever the run's seed draws.
 // * the offsetFace face of N-38's README (C-0202 (5): "the README offsetFace pin … is M0-a-08's to hold"): without §3.6
-//   step 4's wedge cap a strip side is wedge-routed through a sliver corner 11 km away (|Δ| 62.7 × 10⁶ cm² against a
-//   bound of 5.27 × 10⁶); with it, an attracted pass against both oracles with no wedge route;
+//   step 4's wedge cap a strip side was wedge-routed through a sliver corner 11 km away (|Δ| 62.7 × 10⁶ cm²); no segment
+//   is routed since hardening round S7;
 // * the xor whose hole touches its outline inside an outline edge (C-0206 (1)): the face count compared 3 to 2
 //   at |Δ| 0 while the touch point was no vertex of the outline;
 // * the seven-chain ring of M0-a-05's router repro (N-37, N-41 (3)), whose seventh segment walks a retraced spur: its
 //   region under either fill rule against both oracles;
 // * the gate run's union of a holed quadrilateral and its translate, where b's vertex lies 0.48 cm inside a's edge
-//   (C-0206 (8)): our engine routes a's edge through that vertex (a move inside the hot pixel), so the two faces touch
-//   there, while the oracle's exact union joins them through a sliver 0.5 cm wide that its snap rounding keeps — equal
-//   once faces touching at a point count as one;
+//   (C-0206 (8)): our engine leads a's edge through that vertex (a move inside the hot pixel); the
+//   scratch overlay's two faces touched there and were one by the touch step alone, the exact cut's count is the oracles'
+//   as it stands (hardening round S7);
 // * the gate run's outward inset of a face at the lattice's edge (C-0206 (9)): E_OUT_OF_RANGE, settled because the
 //   exact answer leaves the lattice;
 // * the regular octagon inset outward by 2 866 cm (C-0261): our answer is the exact mitred inset
 //   rounded once (every vertex its nearest lattice point), but the unscaled oracle construction rounded twice and put
 //   clipper2's vertices 0.6 cm off, all outward — |Δ| 23 328 against the unattracted bound 22 843.7 on a correct answer.
-import { faceEdges, insetRing, offsetFace, type Cm, type LatticePoint } from '@plat/kernel';
+import { faceEdges, insetRing, type Cm, type LatticePoint } from '@plat/kernel';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compareSplit, loadOracles } from '../../../src/oracles/index.js';
 import { arenaFace, judgeBoolean, judgeInset, judgeOffset, newHarness, oracleInset, ringsOfEdges, warningsOf, type Harness } from './support.js';
@@ -34,24 +34,17 @@ function clean(h: Harness, op: string, n: number): void {
   expect(h.refusalsCounted).toBe(0);
   const line = h.report.line(op);
   expect(line.draws).toBe(n);
-  expect(line.unattractedPass + line.attractedPass).toBe(n);
+  expect(line.unattractedPass).toBe(n);
 }
 
 describe('pinned agreement cases (§3.7 (i))', () => {
-  it('N-38’s README offsetFace face: an attracted pass against both oracles, no wedge route (C-0202 (5))', () => {
+  it('N-38’s README offsetFace face: a pass against both oracles (C-0202 (5))', () => {
     const h = newHarness();
     const rings = [P([[-18327, 3439], [-19626, 11462], [-4459, 10754], [-8250, 22632], [-21510, 20011], [-27735, 22460], [-25092, 15177], [-24231, 13419], [-25846, 9356], [-22453, 11000]])];
     // the README's distances follow faceEdges' order; one case, its distances given whole (cycled over the ten edges)
     judgeOffset(h, { rings, dists: [1825, 26, 1825, 26, 1825, 26, 1825, 26, 1825, 26], source: 'pin/n38-readme' });
     clean(h, 'offsetFace', 1);
-    expect(h.report.line('offsetFace').attracted).toBe(1);
-    const af = arenaFace(rings);
-    expect(af).not.toBeNull();
-    if (af === null) return;
-    const d = faceEdges(af.tx, af.face).map((_, i) => [1825, 26][i % 2]);
-    const ours = offsetFace(af.tx, af.face, d);
-    expect(ours.ok).toBe(true);
-    expect(warningsOf(ours).filter((w) => w.code === 'W_WEDGE_ROUTED')).toEqual([]);
+    expect(h.report.line('offsetFace').unattracted).toBe(1);
   });
 
   it('the xor whose hole touches its outline inside an edge: equal face counts and no area apart (C-0206 (1))', () => {
@@ -71,11 +64,10 @@ describe('pinned agreement cases (§3.7 (i))', () => {
     const ring = P([[-48863, 44833], [-48080, 46354], [-48522, 45607], [-48031, 46325], [-48468, 45739], [-47267, 47616], [-48140, 46382]]);
     for (const fill of ['nonzero', 'evenodd'] as const) judgeBoolean(h, { op: 'union', fill, a: [ring], b: [], source: 'pin/n41-spur' });
     clean(h, 'union', 2);
-    expect(h.report.line('union').attracted).toBe(2);
-    expect(h.placed.cases).toBe(2);
+    expect(h.report.line('union').unattracted).toBe(2);
   });
 
-  it('the union whose faces touch after snapping: equal once faces touching at a point count as one (C-0206 (8))', () => {
+  it('the union through a sliver 0.5 cm wide: equal face counts as they stand (C-0206 (8))', () => {
     const h = newHarness();
     const a = [
       P([[28747, 48699], [26991, 48908], [27122, 46646], [29459, 46403]]),
@@ -88,10 +80,10 @@ describe('pinned agreement cases (§3.7 (i))', () => {
     judgeBoolean(h, { op: 'union', fill: 'nonzero', a, b, source: 'pin/gate-union-touch' });
     clean(h, 'union', 1);
     expect(h.report.line('union').unattracted).toBe(1);
-    expect(h.snapRounded['clipper2/touch']).toBe(1);
+    expect(h.counted).toEqual({});
   });
 
-  it('the octagon inset outward by 2 866 cm: an unattracted pass against both oracles, the oracle built in a scaled frame (C-0261)', () => {
+  it('the octagon inset outward by 2 866 cm: a pass against both oracles, the oracle built in a scaled frame (C-0261)', () => {
     const ring = P([[-14207, 9163], [-13985, 9255], [-13893, 9477], [-13985, 9699], [-14207, 9791], [-14429, 9699], [-14521, 9477], [-14429, 9255]]);
     const h = newHarness();
     judgeInset(h, { rings: [ring], dists: [-2866], source: 'pin/s2-octagon' });

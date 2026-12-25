@@ -358,8 +358,9 @@ The project adopted a rule (its spec note N-44) for every operation:
    the kernel exposes no runtime refusal counter.** Callers should count `ok: false` results themselves. The measured
    residual rates are **UNVERIFIED** in this document (they live in the project's check records, not in source).
 
-Operations built on `insertChain` (booleans, buffer, offsetFace, insetRing, kerb, bands, face splits) inherit its
-refusals: the arrangement engine inserts every operand segment through `insertChain` on a scratch arena.
+Operations built on `insertChain` (kerb, bands, face splits) inherit its refusals. The region operations (booleans, buffer,
+offsetFace, insetRing, tileRings) insert nothing: they refuse only what §7.5 lists, and `E_INVARIANT` there is a defect of
+the kernel (one of the region engine's own checks failed), never the input's.
 
 ---
 
@@ -644,26 +645,21 @@ built; the façade types `claimSubFace` with the ring form only (`RingClaim`, `f
 
 ### 7.5 Booleans, buffers, offsets, insets
 
-These run on a private **scratch arrangement**: every operand segment is inserted through `insertChain` on a
-throw-away one-level arena, faces are labelled by winding number, and the kept region is traced. Such a ring obeys
-the insertion rules (attraction, `minEdge`, clearance). Where that arena refuses (`E_INVARIANT`), the operation is made once
-more in one exact pass over the segments, without an arena (`arr/onePass.ts`, C-0568): its rings are exact within the hot
-pixel, may hold an edge shorter than `minEdge`, and carry no warning. What enters an arena goes through `insertChain`, which
-alone holds those rules. Outer rings are counter-clockwise, holes clockwise, each
-started at its lowest-leftmost vertex. `Ring = Polygon` = `PointCm[]`, closing vertex not repeated
-(`arr/winding.ts:48`).
+These cut a region in **one exact pass** over the operands' segments (`arr/onePass.ts`), with no arena and no insertion:
+every crossing is rounded once to its nearest lattice point, every side is labelled by winding number, and the kept
+region is traced. A result is a set of lattice rings, exact within the hot pixel (1 cm). It **may hold an edge shorter
+than `minEdge`**, a region thinner than the attraction distance is a ring like any other, and it carries no warning
+(`warnings` is always `[]`). What enters an arena goes through `insertChain`, which alone holds attraction, placement,
+`minEdge` and clearance. Outer rings are counter-clockwise, holes clockwise, each started at its lowest-leftmost vertex.
+`Ring = Polygon` = `PointCm[]`, closing vertex not repeated (`arr/winding.ts:12`).
 
 ```ts
 export type BooleanOp = 'union' | 'intersection' | 'difference' | 'xor';                   // <!-- src/arr/booleans.ts:18 -->
 export type FillRule = 'nonzero' | 'evenodd';                                               // <!-- src/arr/booleans.ts:21 -->
-export function booleans(op: BooleanOp, a: readonly Ring[], b: readonly Ring[], fill: FillRule, opts?: { readonly by?: 'overlay' | 'repair' | 'exact' }): KernelResult<Ring[]> {   // <!-- src/arr/booleans.ts:49 -->
+export function booleans(op: BooleanOp, a: readonly Ring[], b: readonly Ring[], fill: FillRule): KernelResult<Ring[]> {   // <!-- src/arr/booleans.ts:43 -->
 ```
-`opts.by` names the engine: `'overlay'` the scratch arena, its refusal the result; `'repair'`, the absent option, the arena and
-the exact pass where it refuses; `'exact'` the pass alone; any other value is a `RangeError`. The option goes when the scratch
-arena goes.
-
-Refusals: `E_DEGENERATE` `empty` (an empty result; the refusal carries the overlay's warnings, type `EmptyResult`,
-`arr/winding.ts:767`), `E_OUT_OF_RANGE`. Pure: needs no arena or transaction.
+Refusals: `E_DEGENERATE` `empty` (an empty result; type `EmptyResult`, `arr/winding.ts:85`), `E_OUT_OF_RANGE`.
+Pure: needs no arena or transaction.
 
 ```ts
 // (run)
@@ -675,30 +671,28 @@ booleans('intersection', [sq(0, 0, 100)], [sq(500, 500, 100)], 'nonzero');
 ```
 
 ```ts
-export type JoinKind = 'round' | 'square' | 'miter';                                        // <!-- src/arr/buffer.ts:36 -->
-export type EndKind = 'round' | 'square' | 'flat';                                          // <!-- src/arr/buffer.ts:39 -->
-export function buffer(                                                                     // <!-- src/arr/buffer.ts:347 -->
+export type JoinKind = 'round' | 'square' | 'miter';                                        // <!-- src/arr/buffer.ts:35 -->
+export type EndKind = 'round' | 'square' | 'flat';                                          // <!-- src/arr/buffer.ts:38 -->
+export function buffer(                                                                     // <!-- src/arr/buffer.ts:341 -->
   chains: readonly (readonly LatticePoint[])[],
   halfWidthCm: Cm | number | readonly (Cm | number)[],
   joins: JoinKind,
   ends: EndKind,
-  opts?: { readonly by?: 'overlay' | 'repair' | 'exact' },
 ): KernelResult<Ring[]> {
 ```
-The union of per-segment strips and per-vertex joins (`opts.by` as for `booleans`; in `'repair'` a refusal of any overlay of the
-union gives the whole union by the exact pass). Round joins/ends use chords of at most 2 cm sagitta
+The union of per-segment strips and per-vertex joins, all of them cut in one call. Round joins/ends use chords of at most 2 cm sagitta
 (`SAGITTA_CM`). Half-width is one non-negative number or one per input point; anything else is a `RangeError`.
 Refusals: `E_DEGENERATE` `empty`, `E_OUT_OF_RANGE`. Pure. **(run)**
 `buffer([[P(0,0), P(1000,0)]], 100, 'round', 'flat')` → one 4-point ring. Helpers: `bufferParts`, `ringEdgeParts`,
-`arcSteps`, `maxArcStep`, `UNION_FAN_IN`.
+`arcSteps`, `maxArcStep`.
 
 ```ts
 // façade forms (bind the open transaction)
 readonly offsetFace: (face: FaceId, perEdgeCm: readonly (Cm | number)[]) => KernelResult<Ring[]>;   // <!-- src/facade/types.ts:92 -->
 readonly insetRing: (face: FaceId, dCm: Cm | number) => KernelResult<Ring[]>;                       // <!-- src/facade/types.ts:93 -->
 // module forms
-export function offsetFace(tx: InsertTx, face: FaceId, perEdgeCm: readonly (Cm | number)[]): KernelResult<Ring[]> {   // <!-- src/arr/offsetFace.ts:88 -->
-export function insetRing(tx: InsertTx, face: FaceId, dCm: Cm | number): KernelResult<Ring[]> {                       // <!-- src/arr/insetRing.ts:120 -->
+export function offsetFace(tx: InsertTx, face: FaceId, perEdgeCm: readonly (Cm | number)[]): KernelResult<Ring[]> {   // <!-- src/arr/offsetFace.ts:83 -->
+export function insetRing(tx: InsertTx, face: FaceId, dCm: Cm | number): KernelResult<Ring[]> {                       // <!-- src/arr/insetRing.ts:132 -->
 ```
 - `offsetFace` — the face minus the union of each edge's round-ended buffer by its own distance; works on concave
   faces with holes. Edge order is `faceEdges`' (outer ring from its lowest-leftmost vertex counter-clockwise, then each
@@ -706,19 +700,19 @@ export function insetRing(tx: InsertTx, face: FaceId, dCm: Cm | number): KernelR
   `empty`.
 - `insetRing` — a uniform inset of a **convex** face by half-plane clipping; `dCm = 0` returns the face's ring,
   negative insets outward. Refusals: `E_NON_CONVEX`, `E_DEGENERATE` `collapsed` (type `InsetCollapsed`,
-  `arr/insetRing.ts:30`: carries `lastCm`, the largest whole distance whose inset is non-empty, and that inset as
-  `partial`). A non-integer `dCm` is a `RangeError`.
+  `arr/insetRing.ts:36`: carries `lastCm`, the largest whole distance whose inset is non-empty, and that inset as
+  `partial`), `E_OUT_OF_RANGE` for an outward inset that leaves the lattice. A non-integer `dCm` is a `RangeError`.
 - Both are **services that read the open transaction**: through the façade they must be called inside `kernel.tx`
   (outside, they throw `…reads the open transaction's arena and is called only inside one`).
 
 ```ts
-export function tileRings(rings: readonly (readonly LatticePoint[])[]): KernelResult<Ring[][]> {   // <!-- src/arr/tileRings.ts:133 -->
+export function tileRings(rings: readonly (readonly LatticePoint[])[]): KernelResult<Ring[][]> {   // <!-- src/arr/tileRings.ts:46 -->
 ```
-Per input ring, its pieces not covered by earlier rings (counter-clockwise); `[]` for no rings. Refusals:
+Per input ring, its pieces not covered by earlier rings (counter-clockwise), cut by the same pass; two pieces that share a
+side share it vertex for vertex; `[]` for no rings. Refusals:
 `E_DEGENERATE` `overlap` (a piece with a hole; type `TileOverlap` with `ring` and `at`), `E_OUT_OF_RANGE`. Pure.
 
-Lower-level arrangement access: `buildOverlay`, `windingLabels`, `ScratchOverlay`, `WindingLabels`
-(`arr/winding.ts`), `canonicalFaceRings`, `faceEdges` (`arr/offsetFace.ts`).
+Lower-level arrangement access: `canonicalFaceRings`, `faceEdges` (`arr/offsetFace.ts`).
 
 ### 7.6 Bands: kerb, corridor, band union
 
@@ -997,7 +991,7 @@ A staged branch throws `notBuilt('<milestone>'): …` when reached. `isNotBuilt(
 - The transaction's before-image is O(arena) (`tx/tx.ts` comment, C-0185 (1)).
 - Queries combine static packed partitions with a dynamic grid; a partition is rebuilt when its grid overflow
   exceeds max(256, ¼ of its static size) (`overflowThreshold`, `index/spatial.ts:350`).
-- Buffers unite parts in groups of `UNION_FAN_IN` = 8 per overlay, level by level.
+- A region operation cuts all its operands' segments in one call; a buffer's parts are one operand.
 - `decodeArena` is "O(E log d) but for the lookups' hashing" (`io/decode.ts` comment).
 - Budgets are operation counts (`workLimit`); `skeleton`'s event limit is at least 4·(n + r) + 64.
 - No measured timing is claimed here.
@@ -1051,8 +1045,8 @@ The principal names `src/index.ts` re-exports, by module folder (types in *itali
 - **faces**: `connectHole`, `splitFace`, *CutOpts*, `absorbSliver`, `FACE_KIND_RESIDUE`, `mergeFaces`,
   `radialSplit`, `ringBand`, `claimSubFace`, `isPinned`, `pinVertices`, *ScoreRaster*, *SubFaceClaim*, the `op…`
   constructors.
-- **arr**: `buildOverlay`, `windingLabels`, `booleans`, `arcSteps`, `buffer`, `bufferParts`, `maxArcStep`,
-  `ringEdgeParts`, `SAGITTA_CM`, `UNION_FAN_IN`, `canonicalFaceRings`, `faceEdges`, `offsetFace`, `insetRing`,
+- **arr**: `booleans`, `arcSteps`, `buffer`, `bufferParts`, `maxArcStep`,
+  `ringEdgeParts`, `SAGITTA_CM`, `canonicalFaceRings`, `faceEdges`, `offsetFace`, `insetRing`,
   `kerb`, `corridorUnion`, `opCorridorUnion`, `bandUnion`, `opBandUnion`, `tileRings`, and their types.
 - **geom**: `hull`, `obb`, `lir`, `lirAxes`, `LIR_LEVELS`, `LIR_MARGIN`, `regularFit`, `runTangent`, `sideRuns`,
   `faceRings`, `sampleBoundary`, `faceNeighbours`, `hexLattice`, curves, `BinaryHeap`, path search.
@@ -1070,7 +1064,8 @@ The principal names `src/index.ts` re-exports, by module folder (types in *itali
 ## Appendix B. Complete export inventory
 
 Generated on 2026-10-07 from the TypeScript compiler's view of `src/index.ts` and brought up to date on 2026-12-22 with
-the stage image in `tx` (673 names: 422 values, which the compiled `dist/index.js` exports exactly, and 251 types).
+the stage image in `tx`, and on 2026-12-25 without the scratch overlay's five in `arr` (668 names: 419 values, which the
+compiled `dist/index.js` exports exactly, and 249 types).
 Grouped by the module folder whose `index.ts` re-exports the name, in `src/index.ts`'s order; values in `code`, types in
 *italics*. `test/num/api-surface.test.ts` compares this list with the exports name for name.
 
@@ -1084,7 +1079,7 @@ Grouped by the module folder whose `index.ts` re-exports the name, in `src/index
 - **insert** (34 values, 28 types): `CHAIN_CLASSES`, `CLASS_OUTCOMES`, `INSERT_ATTRACT_QUERIES`, `INSERT_CROSSINGS`, `INSERT_PLACEMENT_CANDIDATES`, `INSERT_POINTS`, `MAX_PASSES`, `TX_FACES_WALKED`, `addWarning`, `allocateAnchor`, `applyAttraction`, `applySplitPlan`, `attractRun`, `attractStretch`, `attractVertex`, `chainCorner`, `chainJournal`, `charge`, `classOutcome`, `classRefusal`, `decimate`, `exactCrossings`, `insertChain`, `insertTx`, `placePoint`, `planAttraction`, `planSplitThrough`, `promote`, `resolveCrossings`, `rewalk`, `simpleRuns`, `snapRound`, `splitThrough`, `wedgeBound`, *Attraction*, *AttractionPlan*, *ChainClass*, *ChainCorner*, *ChainCtx*, *ChainInsert*, *ChainJournal*, *ChainRun*, *ClassOutcome*, *ClassReason*, *Crossing*, *DecimateOpts*, *Decimated*, *ExactCrossing*, *FaceDelta*, *FirstCrossing*, *InsertChainOpts*, *InsertJournal*, *InsertTx*, *Knot*, *Landing*, *Placement*, *PlannedRow*, *RunVertex*, *SplitPlan*, *StretchObstacle*, *Touched*, *WorkCharged*.
 - **tx** (30 values, 26 types): `JOIN_TOLERANCE_CM`, `LINEAR_PARTS`, `OP_KINDS`, `canonicalOrder`, `clearFiner`, `cutKnot`, `joinProfiles`, `kernelOp`, `knotLines`, `opClearFiner`, `opInsertChain`, `opRemoveEdges`, `opRetypeEdges`, `opSetOwner`, `opSplitThrough`, `removeEdges`, `renumberKnots`, `resolveStretch`, `restoreGeneration`, `restoreSavepoint`, `retypeEdges`, `routeLines`, `runsOfPairs`, `sameValue`, `sampleChain`, `sampleProfile`, `setOwner`, `takeSavepoint`, `touchedFaces`, `tx`, *AnyProfile*, *BatchScope*, *ClassFloor*, *CommitRecord*, *Committed*, *Conflict*, *DirtySet*, *ExpectView*, *KernelOp*, *KernelTx*, *KnotLine*, *LevelDirt*, *OnFail*, *OpKind*, *Overlay*, *ProfileKnot*, *ProfileOut*, *ProfileValue*, *RemoveResult*, *RetypeResult*, *RouteLine*, *Savepoint*, *Span*, *TransientKeyShape*, *TxEnv*, *TxKey*.
 - **faces** (18 values, 3 types): `FACE_KIND_RESIDUE`, `absorbSliver`, `claimSubFace`, `connectHole`, `isPinned`, `mergeFaces`, `opAbsorbSliver`, `opClaimSubFace`, `opConnectHole`, `opMergeFaces`, `opPinVertices`, `opRadialSplit`, `opRingBand`, `opSplitFace`, `pinVertices`, `radialSplit`, `ringBand`, `splitFace`, *CutOpts*, *ScoreRaster*, *SubFaceClaim*.
-- **arr** (20 values, 16 types): `SAGITTA_CM`, `UNION_FAN_IN`, `arcSteps`, `bandUnion`, `booleans`, `buffer`, `bufferParts`, `buildOverlay`, `canonicalFaceRings`, `corridorUnion`, `faceEdges`, `insetRing`, `kerb`, `maxArcStep`, `offsetFace`, `opBandUnion`, `opCorridorUnion`, `ringEdgeParts`, `tileRings`, `windingLabels`, *BandChain*, *BandResult*, *BooleanOp*, *EmptyResult*, *EndKind*, *FaceEdge*, *FillRule*, *InsetCollapsed*, *JoinKind*, *Ring*, *ScratchOverlay*, *SpineEnd*, *SpineWidth*, *SpineWidths*, *TileOverlap*, *WindingLabels*.
+- **arr** (17 values, 14 types): `SAGITTA_CM`, `arcSteps`, `bandUnion`, `booleans`, `buffer`, `bufferParts`, `canonicalFaceRings`, `corridorUnion`, `faceEdges`, `insetRing`, `kerb`, `maxArcStep`, `offsetFace`, `opBandUnion`, `opCorridorUnion`, `ringEdgeParts`, `tileRings`, *BandChain*, *BandResult*, *BooleanOp*, *EmptyResult*, *EndKind*, *FaceEdge*, *FillRule*, *InsetCollapsed*, *JoinKind*, *Ring*, *SpineEnd*, *SpineWidth*, *SpineWidths*, *TileOverlap*.
 - **geom** (23 values, 13 types): `BinaryHeap`, `LIR_LEVELS`, `LIR_MARGIN`, `astar`, `catmullRom`, `chaikin`, `dijkstra`, `dijkstraTree`, `faceNeighbours`, `faceRings`, `fillet`, `graphFromEdges`, `hexLattice`, `hull`, `laplacianPinned`, `lir`, `lirAxes`, `obb`, `regularFit`, `runTangent`, `sampleBoundary`, `sampleCubics`, `sideRuns`, *CostRaster*, *Cubic*, *FaceNeighbours*, *FaceRings*, *Fillet*, *HexLattice*, *Lir*, *Obb*, *RegularFit*, *Run*, *SearchGraph*, *SearchPath*, *SideRunOptions*.
 - **skeleton** (9 values, 19 types): `COALESCE_CM`, `DOWNGRADE_OF`, `NEAR_RECT_AREA_SHARE`, `NEAR_RECT_CORNER_CM`, `convexNearRectangle`, `exactRoof`, `skeleton`, `skeletonEventLimit`, `validateSkeleton`, *ContractRefusal*, *DowngradePath*, *ExactRoof*, *ExactRoofResult*, *NearRectangle*, *NearRectangleFail*, *RoofForm*, *RoofWing*, *Skeleton*, *SkeletonArc*, *SkeletonDowngrade*, *SkeletonEdge*, *SkeletonFailure*, *SkeletonGraph*, *SkeletonNode*, *SkeletonOptions*, *SkeletonUse*, *SkeletonVerdict*, *ValidatorCheck*.
 - **medial** (13 values, 5 types): `MEDIAL_CROSS_SLACK_CM`, `MEDIAL_MERGE_CM`, `MEDIAL_PRUNE_RATIO`, `MEDIAL_REFINE_CAP`, `MEDIAL_REFINE_FLOOR_CM`, `MEDIAL_REFINE_MARGIN_CM`, `MEDIAL_STEP_CM`, `MEDIAL_TOUCH_CM`, `circumcentres`, `delaunay`, `medialAxis`, `nextHalfEdge`, `voronoiEdges`, *Delaunay*, *MedialArc*, *MedialAxis*, *MedialNode*, *VoronoiEdge*.

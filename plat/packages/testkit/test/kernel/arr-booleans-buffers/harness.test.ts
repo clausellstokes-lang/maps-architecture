@@ -1,59 +1,63 @@
-// M0-a-08's judge and verdict pinned where the agreement runs cannot fail on them (the spec notes N-39, N-40, N-41 (2);
-// C-0150; C-0206): a refused verdict is classified by the step that refused — the oracle's own answer on the case's
-// operands, the measurement of |ours Δ oracle| through that oracle's xor, or the cross-check through the other's — and
-// an own-operand refusal is excluded from C-0150's 0.1 % allowance only when every oracle that answered still judges the
-// case and our result passes the hard ring checks; cases every oracle refused on its own operands are capped at 1 % of
-// their family; the far-stretch measure is the farthest vertex of ours from the oracle's boundary. The oracle answers
-// here are planted (a refused result; a measuring xor made to refuse through a mock of M0-k-03's `symDiffArea`), so
-// each rule meets the input that reaches it. The agreement runs' seed, size and cap per size, and the seed every
-// verdict line, message and logged refusal carries (L18's test half; Q97), are pinned in the last describe but one: what
-// binds at every seed and what on the family's own draw alone (Q212), and the rules for a second try's result (hardening
-// round S6), have a describe each.
+// M0-a-08's judge and verdict pinned where the agreement runs cannot fail on them (the spec notes N-39, N-40; C-0150;
+// C-0206; hardening round S7): a refused verdict is classified by the step that refused — the oracle's own answer on the
+// case's operands, the measurement of |ours Δ oracle| or of a face's part through that oracle, or the cross-check through the
+// other's — and an own-operand refusal is excluded from C-0150's 0.1 % allowance only when every oracle that answered still
+// judges the case and our result passes the hard ring checks; cases every oracle refused on its own operands are capped at
+// 1 % of their family. The oracle answers here are planted (a refused result; a measuring xor made to refuse through a mock
+// of M0-k-03's `symDiffArea`), so each rule meets the input that reaches it. Then the region judge's rules
+// (testkit/src/invariants/regionJudge.ts): the face rule, the order of the face counts, the necks and their cap, on planted
+// results and on results of the family's own draws; what no oracle is needed to see; the setup's refusals; what binds at
+// every seed and what on the family's own draw alone (Q212); and the agreement runs' seed, size and cap per size, with the
+// seed every verdict line, message and logged refusal carries (L18's test half; Q97).
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import fc from 'fast-check';
-import { faceEdges, insetRing, type Cm, type KernelResult, type LatticePoint } from '@plat/kernel';
+import { booleans, faceEdges, insetRing, type Cm, type KernelResult, type LatticePoint } from '@plat/kernel';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { compareSplit, loadOracles, OracleRefusal, type OracleEngine, type OracleResult } from '../../../src/oracles/index.js';
+import { compareSplit, loadOracles, oracleBoolean, OracleRefusal, type OracleEngine, type OracleResult } from '../../../src/oracles/index.js';
 import { perimeterOf } from '../../../src/oracles/rings.js';
 import { replaySeed } from '../../../src/oracles/refusal.js';
 import { seedFamily } from '../../../src/fuzz/index.js';
+import { facesOf, judgeRegion, largeFaceCount, neckCap, touchMergedFaceCount } from '../../../src/invariants/regionJudge.js';
 import {
   agreementParams,
   agreementRefusalCap,
   arenaFace,
-  classifyRefusal,
-  engineOf,
-  farthestVertexCm,
+  booleanCaseArb,
   INSET_FRAME_CM,
   insetFrameExponent,
   insetLeavesLattice,
-  insetOutline,
   judge,
+  judgeBoolean,
   judgeBuffer,
   judgeInset,
-  largeFaceCount,
+  judgeOffset,
   newHarness,
   oracleInset,
   oracleOffset,
   ownDraw,
-  replayOverlay,
+  ownProblems,
   replayTag,
   ringsOfEdges,
   RUNS,
   runAgreement,
-  separateRefusal,
-  touchMergedFaceCount,
+  strayHoles,
   verdict,
   warningsOf,
+  type BooleanCase,
   type BufferCase,
   type Harness,
-  type OverlayReplay,
 } from './support.js';
 
-/** Which engine's measuring xor refuses (null: none) — the planted measurement refusal. */
-const plant: { measureRefuses: OracleEngine | null } = { measureRefuses: null };
+/** Which engine's measuring xor refuses (null: none), and what the test's insertions refuse with (null: nothing). */
+const plant: { measureRefuses: OracleEngine | null; insertion: KernelResult<never> | null } = { measureRefuses: null, insertion: null };
+
+/** The refusal the test's own insertion of a face meets (null: none). */
+vi.mock('@plat/kernel', async (importOriginal) => {
+  const real = await importOriginal<typeof import('@plat/kernel')>();
+  return { ...real, insertChain: (...a: Parameters<typeof real.insertChain>) => plant.insertion ?? real.insertChain(...a) };
+});
 
 vi.mock('../../../src/oracles/oracles.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/oracles/oracles.js')>();
@@ -72,6 +76,8 @@ const SQUARE = [pt(0, 0), pt(1000, 0), pt(1000, 1000), pt(0, 1000)];
 const BOWTIE = [pt(0, 0), pt(1000, 1000), pt(1000, 0), pt(0, 1000)];
 
 const sq = (x: number, y: number, s: number): LatticePoint[] => [pt(x, y), pt(x + s, y), pt(x + s, y + s), pt(x, y + s)];
+/** A ring set's area (cm²), its holes taken off. */
+const areaOf = (rings: readonly (readonly LatticePoint[])[]): number => rings.reduce((s, r) => s + r.reduce((a, p, i) => a + p.x * r[(i + 1) % r.length].y - r[(i + 1) % r.length].x * p.y, 0), 0) / 2;
 const answer = (e: OracleEngine): OracleResult => ({ ok: true, engine: e, rings: [SQUARE.slice()], perimeterCm: 2 * perimeterOf([SQUARE]) });
 const refuse = (e: OracleEngine): OracleResult => ({ ok: false, engine: e, error: `${e}: planted refusal on its own operands`, refused: true });
 
@@ -92,12 +98,13 @@ function withGlobalSeed<T>(seed: number, fn: () => T): T {
 
 afterEach(() => {
   plant.measureRefuses = null;
+  plant.insertion = null;
 });
 
 describe('refusals classified by step and bounded (N-39 as amended by N-40)', () => {
   it('an own-operand refusal is excluded when the other oracle still judges the case and ours is valid', () => {
     const h = newHarness();
-    judge(h, 'op', 'fam', [SQUARE], (e) => (e === 'clipper2' ? refuse(e) : answer(e)), [], () => 'case');
+    judge(h, 'op', 'fam', [SQUARE], (e) => (e === 'clipper2' ? refuse(e) : answer(e)), () => 'case');
     expect(h.refusalSteps).toEqual({ 'clipper2/own': 1 });
     expect(h.refusalsExcluded).toBe(1);
     expect(h.refusalsCounted).toBe(0);
@@ -112,7 +119,7 @@ describe('refusals classified by step and bounded (N-39 as amended by N-40)', ()
     const union = (e: OracleEngine): OracleResult => ({ ok: true, engine: e, rings: [SQUARE.slice(), tri.slice()], perimeterCm: 2 * perimeterOf([SQUARE, tri]) });
     expect(compareSplit([SQUARE, SQUARE, tri], union('clipper2'), [])).toMatchObject({ split: 'unattracted', pass: true });
     const h = newHarness();
-    judge(h, 'op', 'fam', [SQUARE, SQUARE, tri], union, [], () => 'case');
+    judge(h, 'op', 'fam', [SQUARE, SQUARE, tri], union, () => 'case');
     expect(h.report.line('op')).toMatchObject({ draws: 1, unattracted: 1, unattractedPass: 1 });
     expect(h.invalid).toEqual(['op [fam]: invalid: crossing edges — case']);
     expect(h.failures).toEqual([]);
@@ -125,7 +132,7 @@ describe('refusals classified by step and bounded (N-39 as amended by N-40)', ()
 
   it('it counts against the allowance when ours fails the hard ring checks', () => {
     const h = newHarness();
-    judge(h, 'op', 'fam', [BOWTIE], (e) => (e === 'polygon-clipping' ? refuse(e) : answer(e)), [], () => 'case');
+    judge(h, 'op', 'fam', [BOWTIE], (e) => (e === 'polygon-clipping' ? refuse(e) : answer(e)), () => 'case');
     expect(h.refusalSteps).toEqual({ 'polygon-clipping/own': 1 });
     expect(h.refusalsCounted).toBe(1);
     expect(h.refusalsExcluded).toBe(0);
@@ -135,7 +142,7 @@ describe('refusals classified by step and bounded (N-39 as amended by N-40)', ()
   it('it counts when the oracle that answered cannot judge the case (its measurement refused)', () => {
     const h = newHarness();
     plant.measureRefuses = 'polygon-clipping';
-    judge(h, 'op', 'fam', [SQUARE], (e) => (e === 'clipper2' ? refuse(e) : answer(e)), [], () => 'case');
+    judge(h, 'op', 'fam', [SQUARE], (e) => (e === 'clipper2' ? refuse(e) : answer(e)), () => 'case');
     expect(h.refusalSteps).toEqual({ 'clipper2/own': 1, 'polygon-clipping/measure': 1 });
     expect(h.refusalsCounted).toBe(2);
     expect(h.refusalsExcluded).toBe(0);
@@ -145,7 +152,7 @@ describe('refusals classified by step and bounded (N-39 as amended by N-40)', ()
   it('a refusal of the measuring xor is `measure` against its own oracle and `cross-check` against the other; both count', () => {
     const h = newHarness();
     plant.measureRefuses = 'clipper2';
-    judge(h, 'op', 'fam', [SQUARE], answer, [], () => 'case');
+    judge(h, 'op', 'fam', [SQUARE], answer, () => 'case');
     // clipper2's verdict refuses on its own xor (measure); polygon-clipping's on the cross-check through clipper2
     expect(h.refusalSteps).toEqual({ 'clipper2/measure': 1, 'polygon-clipping/cross-check': 1 });
     expect(h.refusalsCounted).toBe(2);
@@ -154,8 +161,8 @@ describe('refusals classified by step and bounded (N-39 as amended by N-40)', ()
 
   it('a case every oracle refused on its own operands is tallied per family (and excluded, ours valid)', () => {
     const h = newHarness();
-    judge(h, 'op', 'fam', [SQUARE], refuse, [], () => 'case');
-    judge(h, 'op', 'other', [SQUARE], answer, [], () => 'case');
+    judge(h, 'op', 'fam', [SQUARE], refuse, () => 'case');
+    judge(h, 'op', 'other', [SQUARE], answer, () => 'case');
     expect(h.allOwnRefused).toEqual({ fam: 1 });
     expect(h.refusalsExcluded).toBe(2);
     expect(h.refusalsCounted).toBe(0);
@@ -199,58 +206,6 @@ describe('the verdict’s refusal and tally bounds', () => {
     expect(run(10, 500)).toThrow(/expected 1 to be greater than or equal to 1000/);
     expect(run(11, 0)).toThrow(/expected 11 to be less than or equal to 10/);
   });
-
-  it('a W_PLACED or far-stretch case that failed fails the verdict', () => {
-    expect(() => {
-      verdict(empty((h) => { h.placed.cases = 1; h.placed.failed = 1; }), 'op', 0);
-    }).toThrow();
-    expect(() => {
-      verdict(empty((h) => { h.stretchFar.cases = 1; h.stretchFar.failed = 1; }), 'op', 0);
-    }).toThrow();
-    expect(() => {
-      verdict(empty((h) => { h.placed.cases = 3; h.stretchFar.cases = 2; }), 'op', 0);
-    }).not.toThrow();
-  });
-});
-
-describe('the W_PLACED and far-stretch tallies (N-40, N-41 (2))', () => {
-  const pushed = [pt(0, 0), pt(1000, 0), pt(1050, 1050), pt(0, 1000)];
-  it('a W_PLACED case is tallied, and failed when a verdict fails', () => {
-    const h = newHarness();
-    judge(h, 'op', 'fam', [SQUARE], answer, [{ code: 'W_PLACED', count: 1 }], () => 'case');
-    judge(h, 'op', 'fam', [SQUARE], answer, [{ code: 'W_ATTRACTED', count: 2 }], () => 'case');
-    expect(h.placed).toMatchObject({ cases: 1, failed: 0 });
-    // ours 3 × 10⁶ cm² off the oracle's square: beyond the attracted bound (perimeter 8 000 cm × 36.8 cm ≈ 294 000 cm²)
-    judge(h, 'op', 'fam', [[pt(0, 0), pt(2000, 0), pt(2000, 2000), pt(0, 2000)]], answer, [{ code: 'W_PLACED', count: 1 }], () => 'case');
-    expect(h.placed).toMatchObject({ cases: 2, failed: 1 });
-  });
-
-  it('a W_STRETCH_SHARED case is tallied when a vertex of ours lies beyond √2 · attractCm of the oracle’s boundary', () => {
-    const h = newHarness();
-    // 50·√2 ≈ 70.7 cm out: tallied; the area (≈ 50 000 cm²) within the attracted bound, so it passes
-    judge(h, 'op', 'fam', [pushed], answer, [{ code: 'W_STRETCH_SHARED', count: 1 }], () => 'case');
-    // 20·√2 ≈ 28.3 cm out: within √2 · attractCm (36.8 cm), not tallied
-    judge(h, 'op', 'fam', [[pt(0, 0), pt(1000, 0), pt(1020, 1020), pt(0, 1000)]], answer, [{ code: 'W_STRETCH_SHARED', count: 1 }], () => 'case');
-    // far, but no shared stretch reported: not tallied
-    judge(h, 'op', 'fam', [pushed], answer, [{ code: 'W_ATTRACTED', count: 1 }], () => 'case');
-    expect(h.stretchFar.cases).toBe(1);
-    expect(h.stretchFar.failed).toBe(0);
-    expect(h.stretchFar.maxCm).toBeCloseTo(50 * Math.SQRT2, 9);
-    expect(h.failures).toEqual([]);
-  });
-});
-
-describe('the far-stretch measure (N-41 (2))', () => {
-  it('is the farthest vertex of ours from the oracle’s boundary', () => {
-    expect(farthestVertexCm([SQUARE], [SQUARE])).toBe(0);
-    // one vertex pushed 50 cm out past the corner (1000, 1000): 50·√2 from it
-    const pushed = [pt(0, 0), pt(1000, 0), pt(1050, 1050), pt(0, 1000)];
-    expect(farthestVertexCm([pushed], [SQUARE])).toBeCloseTo(50 * Math.SQRT2, 9);
-    // a vertex 40 cm inside an edge's middle
-    expect(farthestVertexCm([[pt(0, 0), pt(1000, 0), pt(500, 40)]], [SQUARE])).toBeCloseTo(40, 9);
-    expect(farthestVertexCm([SQUARE], [])).toBe(Infinity);
-    expect(farthestVertexCm([], [SQUARE])).toBe(0);
-  });
 });
 
 describe('faces touching at a point counted as one (C-0206 (8))', () => {
@@ -265,29 +220,7 @@ describe('faces touching at a point counted as one (C-0206 (8))', () => {
     expect(touchMergedFaceCount([sq(0, 0, 1000), [pt(500, 1501), pt(1500, 501), pt(2000, 2000)]])).toBe(2);
   });
 
-  it('the snap-rounded re-judge excuses the face count alone, never an area its snapped rings take past the bound (C-0196 (7))', () => {
-    // ours: two squares touching at a corner; the oracle: the same squares joined by a neck whose corners stand 2.6 cm
-    // from the touch point (the two triangles outside ours: 6.76 cm²). With the bound planted at 8 cm² the first verdict
-    // fails on the face count alone; snap-rounded, the neck's corners round to 3 cm (9 cm²), so the re-judged verdict
-    // fails on the area too — and stays a failure, though the touch-merged counts agree (1 and 1)
-    const joined = (e: OracleEngine): OracleResult => ({
-      ok: true,
-      engine: e,
-      rings: [[pt(0, 0), pt(1000, 0), pt(1000, 997.4), pt(1002.6, 1000), pt(2000, 1000), pt(2000, 2000), pt(1000, 2000), pt(1000, 1002.6), pt(997.4, 1000), pt(0, 1000)]],
-      perimeterCm: 8,
-    });
-    const touching = [sq(0, 0, 1000), sq(1000, 1000, 1000)];
-    const first = compareSplit(touching, joined('clipper2'), []);
-    expect(first.failures).toEqual(['faces']);
-    const h = newHarness();
-    judge(h, 'op', 'fam', touching, joined, [], () => 'case');
-    expect(h.snapRounded).toEqual({ clipper2: 1, 'polygon-clipping': 1 });
-    expect(h.failures).toHaveLength(1);
-    expect(h.failures[0]).toMatch(/: faces, area \(faces 2\/1, \|Δ\| 9\.0 ≤ 8\.0\?\)/);
-    expect(h.report.line('op')).toMatchObject({ draws: 1, unattractedPass: 0 });
-  });
-
-  it('excuses an unattracted face-count mismatch only when the touch-merged counts agree', () => {
+  it('a count apart where the faces touch at a point is settled there; two faces apart against one are a neck, counted with its input', () => {
     const touching = [sq(0, 0, 1000), sq(1000, 1000, 1000)];
     const joined: OracleResult[] = (['clipper2', 'polygon-clipping'] as const).map((e) => ({
       ok: true,
@@ -297,13 +230,12 @@ describe('faces touching at a point counted as one (C-0206 (8))', () => {
       perimeterCm: 16_000,
     }));
     const h = newHarness();
-    judge(h, 'op', 'fam', touching, (e) => joined[e === 'clipper2' ? 0 : 1], [], () => 'case');
+    judge(h, 'op', 'fam', touching, (e) => joined[e === 'clipper2' ? 0 : 1], () => 'case');
     expect(h.failures).toEqual([]);
-    expect(h.snapRounded).toMatchObject({ 'clipper2/touch': 1, 'polygon-clipping/touch': 1 });
-    // two faces apart against one: not excused
+    expect(h.counted).toEqual({ 'clipper2/touch': 1, 'polygon-clipping/touch': 1 });
     const h2 = newHarness();
-    judge(h2, 'op', 'fam', [sq(0, 0, 1000), sq(1002, 1002, 1000)], (e) => joined[e === 'clipper2' ? 0 : 1], [], () => 'case');
-    expect(h2.failures).toHaveLength(1);
+    judge(h2, 'op', 'fam', [sq(0, 0, 1000), sq(1002, 1002, 1000)], (e) => joined[e === 'clipper2' ? 0 : 1], () => 'case');
+    expect(h2).toMatchObject({ failures: [], counted: {}, necks: { clipper2: { cases: 1, kept: ['op [fam] vs clipper2: 2 faces against 1 — case'] }, 'polygon-clipping': { cases: 1 } } });
   });
 });
 
@@ -420,108 +352,88 @@ describe('an outward inset that leaves the lattice (C-0206 (9))', () => {
   });
 });
 
-describe('our engine’s refusals, out of the oracle comparison and classed by replay (N-44 (3), N-46 (5); C-0231)', () => {
-  const noRoute = { code: 'E_INVARIANT', detail: 'insert: no route from (0, 0) to (10, 0) keeps clearance (§3.10) within the fidelity bound (N-43)' };
-  const refused = (r: { code: string; detail: string }): KernelResult<LatticePoint[][]> => ({ ok: false, code: r.code as 'E_INVARIANT', detail: r.detail });
-  const replayed = (r: { code: string; detail: string }, chain = [pt(0, 0), pt(10, 0)]): OverlayReplay => ({ ...r, chain, closed: false });
-
-  it('a refusal insertChain alone meets again (same code and detail, a chain of distinct points) is insertChain’s', () => {
-    expect(classifyRefusal(noRoute, replayed(noRoute))).toBe('insertChain');
-    expect(classifyRefusal(noRoute, null)).toBe('own');
-    expect(classifyRefusal(noRoute, replayed({ ...noRoute, detail: `${noRoute.detail} ` }))).toBe('own');
-    expect(classifyRefusal(noRoute, replayed({ ...noRoute, code: 'E_BELOW_MIN_EDGE' }))).toBe('own');
-    expect(classifyRefusal(noRoute, replayed(noRoute, [pt(0, 0), pt(0, 0)]))).toBe('own');
-  });
-
-  it('takes out E_INVARIANT and E_BELOW_MIN_EDGE refusals that reached the caller, each with its case; a commit and any other refusal go to the judge', () => {
+describe('our engine’s own faults, no oracle needed (hardening round S7)', () => {
+  it('a refusal that is no lawful answer is a failure with its case: E_INVARIANT, the engine’s own check, first of all', () => {
+    for (const [code, detail] of [['E_INVARIANT', 'cutRegion: two pieces cross at no vertex'], ['E_BELOW_MIN_EDGE', 'x'], ['E_OUT_OF_RANGE', 'x'], ['E_DEGENERATE', 'collapsed']] as const) {
+      const h = newHarness();
+      judge(h, 'op', 'fam', { ok: false, code, detail }, answer, () => 'case');
+      expect(h.failures, code).toHaveLength(1);
+      expect(h.failures[0], code).toContain(`ours: ${code} ${detail}`);
+    }
+    // `empty` reads as no rings: right where the oracle's region is empty too, a lost face where it is not
     const h = newHarness();
-    let replays = 0;
-    const rp = (r: OverlayReplay | null) => (): OverlayReplay | null => {
-      replays += 1;
-      return r;
-    };
-    expect(separateRefusal(h, 'buffer', 'fam', refused(noRoute), rp(replayed(noRoute)), { case: 1 })).toBe(true);
-    expect(separateRefusal(h, 'buffer', 'fam', refused({ code: 'E_INVARIANT', detail: 'winding' }), rp(null), { case: 2 })).toBe(true);
-    expect(separateRefusal(h, 'buffer', 'fam', refused({ code: 'E_BELOW_MIN_EDGE', detail: 'x (N-43)' }), rp(replayed({ code: 'E_BELOW_MIN_EDGE', detail: 'x (N-43)' })), {})).toBe(true);
-    expect(replays).toBe(3);
-    // a committed result — even one far from the oracle — and an empty or out-of-range refusal are the judge's
-    expect(separateRefusal(h, 'buffer', 'fam', { ok: true, value: [SQUARE], warnings: [] }, rp(null), {})).toBe(false);
-    expect(separateRefusal(h, 'buffer', 'fam', refused({ code: 'E_DEGENERATE', detail: 'empty' }), rp(null), {})).toBe(false);
-    expect(separateRefusal(h, 'buffer', 'fam', refused({ code: 'E_OUT_OF_RANGE', detail: 'buffer' }), rp(null), {})).toBe(false);
-    expect(replays).toBe(3);
-    expect(h.engineRefusals).toMatchObject({ reached: 3, setup: 0, secondTries: { insertChain: 0, own: 0 }, byCode: { 'reached/E_INVARIANT': 2, 'reached/E_BELOW_MIN_EDGE': 1 } });
-    expect(h.engineRefusals.reachedCases).toEqual([`buffer [fam]: E_INVARIANT '${noRoute.detail}' — {"case":1}`, `buffer [fam]: E_INVARIANT 'winding' — {"case":2}`, "buffer [fam]: E_BELOW_MIN_EDGE 'x (N-43)' — {}"]);
-    expect(h.report.line('buffer').draws).toBe(0);
+    const none: KernelResult<LatticePoint[][]> = { ok: false, code: 'E_DEGENERATE', detail: 'empty' };
+    judge(h, 'op', 'fam', none, (e) => ({ ok: true, engine: e, rings: [], perimeterCm: 8_000 }), () => 'case');
     expect(h.failures).toEqual([]);
-  });
-
-  it('a committed result that disagrees with the oracle stays a failure', () => {
-    const h = newHarness();
-    const ours: KernelResult<LatticePoint[][]> = { ok: true, value: [[pt(0, 0), pt(2000, 0), pt(2000, 2000), pt(0, 2000)]], warnings: [] };
-    if (!separateRefusal(h, 'op', 'fam', ours, () => null, {})) judge(h, 'op', 'fam', ours, answer, [], () => 'case');
+    judge(h, 'op', 'fam', none, answer, () => 'case');
     expect(h.failures).toHaveLength(1);
-    expect(h.engineRefusals.reached).toBe(0);
   });
 
-  it('the replay on insertChain alone commits a plain overlay and meets nothing (null)', () => {
-    expect(replayOverlay([[SQUARE], [[pt(500, 500), pt(1500, 500), pt(1500, 1500), pt(500, 1500)]]])).toBeNull();
-    expect(replayOverlay([[]])).toBeNull();
+  it('a warning, a hole in no outer ring and a crossing are invalid; an edge under minEdge is not', () => {
+    const warned: KernelResult<LatticePoint[][]> = { ok: true, value: [SQUARE], warnings: [{ code: 'W_ATTRACTED', count: 1 }] };
+    expect(ownProblems(warned)).toEqual(['a warning where nothing is attracted']);
+    expect(ownProblems({ ok: false, code: 'E_DEGENERATE', detail: 'empty', warnings: [{ code: 'W_ATTRACTED', count: 1 }] } as KernelResult<LatticePoint[][]>)).toEqual(['a warning where nothing is attracted']);
+    expect(ownProblems([sq(0, 0, 1000), sq(200, 200, 50).reverse()])).toEqual([]);
+    expect([strayHoles([sq(0, 0, 100), sq(20, 20, 50).reverse()]), strayHoles([sq(0, 0, 100), sq(200, 20, 50).reverse()])]).toEqual([0, 1]);
+    expect(ownProblems([sq(0, 0, 1000), sq(2000, 200, 50).reverse()])).toEqual(['invalid: a hole in no outer ring']);
+    expect(ownProblems([BOWTIE])).toEqual(['invalid: crossing edges', 'invalid: degenerate ring']);
+    // a corner cut 10 cm across
+    const h = newHarness();
+    judge(h, 'op', 'fam', [[pt(0, 0), pt(990, 0), pt(1000, 5), pt(1000, 1000), pt(0, 1000)]], answer, () => 'case');
+    expect([h.invalid, h.failures]).toEqual([[], []]);
+    judge(h, 'op', 'fam', warned, answer, () => 'case');
+    expect(h.invalid).toEqual(['op [fam]: a warning where nothing is attracted — case']);
+  });
+
+  it('the setup’s refusal — insertChain would not lay the case’s face — is counted as the setup’s, and is no failure', () => {
+    plant.insertion = { ok: false, code: 'E_INVARIANT', detail: 'planted' };
+    const h = newHarness(7);
+    expect(judgeOffset(h, { rings: [SQUARE], dists: [100], source: 'fam' })).toBeNull();
+    expect(h).toMatchObject({ setup: { E_INVARIANT: 1 }, settled: {}, failures: [], invalid: [] });
+    expect(h.report.line('offsetFace').draws).toBe(0);
+    // another refusal of the insertion settles the case: the draw is no face
+    plant.insertion = { ok: false, code: 'E_DEGENERATE', detail: 'empty' };
+    expect(judgeOffset(h, { rings: [SQUARE], dists: [100], source: 'fam' })).toBeNull();
+    expect(h).toMatchObject({ setup: { E_INVARIANT: 1 }, settled: { 'arena refused the face': 1 } });
+    plant.insertion = null;
+    expect(judgeOffset(h, { rings: [SQUARE], dists: [100], source: 'fam' })).toMatchObject({ ok: true });
   });
 });
 
-describe('a second try’s result: told by the overlay alone, counted by class, judged by its own rules (hardening round S6)', () => {
-  const noRoute = { code: 'E_INVARIANT', detail: 'insert: no route from (0, 0) to (10, 0) keeps clearance (§3.10) within the fidelity bound (N-43)' };
-  const refused = (r: { code: string; detail: string }): KernelResult<LatticePoint[][]> => ({ ok: false, code: r.code as 'E_INVARIANT', detail: r.detail });
-  const met = (r: { code: string; detail: string }): OverlayReplay => ({ ...r, chain: [pt(0, 0), pt(10, 0)], closed: false });
-
-  it('is one only where the overlay alone refuses E_INVARIANT; its class is the replay’s, a refusal of the arrangement’s own named with its case', () => {
-    const h = newHarness();
-    const plain: KernelResult<LatticePoint[][]> = { ok: true, value: [SQUARE], warnings: [] };
-    let replays = 0;
-    const rp = (r: OverlayReplay | null) => (): OverlayReplay | null => {
-      replays += 1;
-      return r;
-    };
-    expect(engineOf(h, 'buffer', 'fam', plain, () => ({ ok: true, value: [SQUARE], warnings: [] }), rp(met(noRoute)), {})).toBe('overlay');
-    expect(engineOf(h, 'buffer', 'fam', plain, () => refused({ code: 'E_DEGENERATE', detail: 'empty' }), rp(met(noRoute)), {})).toBe('overlay');
-    expect(engineOf(h, 'offsetFace', 'fam', plain, () => null, rp(met(noRoute)), {})).toBe('overlay');
-    // a result with a warning is a committed overlay's (an empty one's refusal carries it too): the overlay is not run again
-    const again = (): never => {
-      throw new Error('run again');
-    };
-    expect(engineOf(h, 'buffer', 'fam', { ...plain, warnings: [{ code: 'W_ATTRACTED', count: 1 }] }, again, rp(null), {})).toBe('overlay');
-    expect(engineOf(h, 'buffer', 'fam', { ok: false, code: 'E_DEGENERATE', detail: 'empty', warnings: [{ code: 'W_ATTRACTED', count: 1 }] } as KernelResult<LatticePoint[][]>, again, rp(null), {})).toBe('overlay');
-    expect(replays).toBe(0);
-    expect(h.engineRefusals.secondTries).toEqual({ insertChain: 0, own: 0 });
-    expect(engineOf(h, 'buffer', 'fam', plain, () => refused(noRoute), rp(met(noRoute)), { case: 1 })).toBe('second');
-    expect(h.engineRefusals.secondTries).toEqual({ insertChain: 1, own: 0 });
-    // a fault of the arrangement's own: no replay on insertChain alone meets it, or it meets another
-    expect(engineOf(h, 'buffer', 'fam', plain, () => refused({ code: 'E_INVARIANT', detail: 'winding' }), rp(null), { case: 2 })).toBe('second');
-    expect(engineOf(h, 'union', 'fam', plain, () => refused({ code: 'E_INVARIANT', detail: 'winding' }), rp(met(noRoute)), { case: 3 })).toBe('second');
-    expect(h.engineRefusals).toMatchObject({ reached: 0, secondTries: { insertChain: 1, own: 2 }, byCode: { 'second/insertChain/E_INVARIANT': 1, 'second/own/E_INVARIANT': 2 } });
-    expect(h.engineRefusals.ownCases).toEqual([`buffer [fam]: E_INVARIANT 'winding' — {"case":2}`, `union [fam]: E_INVARIANT 'winding' — {"case":3}`]);
-  });
-
-  it('may hold an edge under minEdge; a committed overlay may not', () => {
-    // a corner cut 10 cm across: every other ring check holds
-    const cut = [pt(0, 0), pt(990, 0), pt(1000, 5), pt(1000, 1000), pt(0, 1000)];
-    const h = newHarness();
-    judge(h, 'op', 'fam', [cut], answer, [], () => 'case');
-    expect(h.invalid).toEqual(['op [fam]: invalid: edge below minEdge — case']);
-    for (const by of ['second', 'exact'] as const) {
-      const g = newHarness();
-      judge(g, 'op', 'fam', [cut], answer, [], () => 'case', by);
-      expect([g.invalid, g.failures, g.shardMisses], by).toEqual([[], [], []]);
-      // every other fault of a ring set stays one
-      judge(g, 'op', 'fam', [BOWTIE], answer, [], () => 'case', by);
-      expect(g.invalid, by).toEqual(['op [fam]: invalid: crossing edges, invalid: degenerate ring — case']);
-    }
-  });
-
-  // a shard: 1 000 cm by 2, so 2 000 cm² against √2 × 2 004 cm² — what the rounding of both sides can close; and a face
-  // of 1 000 cm by 3, 3 000 cm² against √2 × 2 006 cm², which it cannot
+describe('the region judge (regionJudge.ts; hardening round S7)', () => {
+  /** A strip 10 m long and w cm wide beside the square; its √2 cm × perimeter is 2 838 cm² and more, so 2 cm wide it is a shard. */
   const strip = (w: number): LatticePoint[] => [pt(3000, 0), pt(4000, 0), pt(4000, w), pt(3000, w)];
-  const withStrip = (w: number) => (e: OracleEngine): OracleResult => ({ ok: true, engine: e, rings: [SQUARE.slice(), strip(w)], perimeterCm: 6_000 });
+  const against = (rings: LatticePoint[][], perimeterCm = 1_000_000) => (e: OracleEngine): OracleResult => ({ ok: true, engine: e, rings: rings.map((r) => r.slice()), perimeterCm });
+  const judged = (ours: LatticePoint[][], theirs: LatticePoint[][], perimeterCm?: number): Harness => {
+    const h = newHarness();
+    judge(h, 'op', 'fam', ours, against(theirs, perimeterCm), () => 'case');
+    return h;
+  };
+
+  it('THE FACE RULE: a face lost in a large result fails though its area is far inside the whole result’s bound, on either side', () => {
+    // 1 000 m of perimeter allow 100 m² apart: a strip 4 cm wide is 0.4 m², a dropped face of 30 m² is 0.3 of the bound
+    const large = sq(5000, 5000, 548);
+    for (const lost of [strip(4), large]) {
+      const h = judged([SQUARE], [SQUARE, lost]);
+      expect(h.failures).toHaveLength(1);
+      expect(h.failures[0]).toMatch(/^op \[fam\] vs clipper2: faces, face \(faces 1\/2, .*, a face of the oracle’s \d+\.\d ≤ \d+\.\d\?\) — case$/);
+      expect(judged([SQUARE, lost], [SQUARE]).failures[0]).toContain('a face of ours');
+    }
+    // the same with a hole filled: a face too large where the other's hole is
+    expect(judged([sq(0, 0, 3000)], [sq(0, 0, 3000), sq(1000, 1000, 548).reverse()]).failures[0]).toContain('a face of ours');
+  });
+
+  it('a strip 2 cm wide lost is a shard and passes, one 4 cm wide does not; the counts then agree with the shards left out', () => {
+    expect(judged([SQUARE], [SQUARE, strip(2)])).toMatchObject({ failures: [], counted: { 'clipper2/shard': 1, 'polygon-clipping/shard': 1 }, necks: { clipper2: { cases: 0 } } });
+    expect(judged([SQUARE], [SQUARE, strip(4)]).failures).toHaveLength(1);
+  });
+
+  it('a square grown by 2 cm on every side fails, by the face rule alone where the perimeter is long; moved 2 cm along one side it is within it', () => {
+    // 2 cm round 40 m are 8 016 cm² against √2 × 4 016 cm²
+    expect(judged([sq(-2, -2, 1004)], [SQUARE]).failures[0]).toMatch(/vs clipper2: face \(/);
+    expect(judged([sq(-2, -2, 1004)], [SQUARE], 8_000).failures[0]).toMatch(/vs clipper2: area \(/);
+    expect(judged([[pt(0, 0), pt(1002, 0), pt(1002, 1000), pt(0, 1000)]], [SQUARE]).failures).toEqual([]);
+  });
 
   it('the shard rule’s count leaves out the faces of area ≤ √2 cm × their perimeter, holes counted in both', () => {
     expect(largeFaceCount([])).toBe(0);
@@ -533,49 +445,92 @@ describe('a second try’s result: told by the overlay alone, counted by class, 
     expect(largeFaceCount([sq(0, 0, 1000), sq(3, 3, 994).reverse()])).toBe(1);
   });
 
-  it('a face count that differs by a shard passes for a second try alone; one that differs by a face passes for none', () => {
-    const run = (by: 'overlay' | 'second' | 'exact', w: number): Harness => {
-      const h = newHarness();
-      judge(h, 'op', 'fam', [SQUARE], withStrip(w), [], () => 'case', by);
-      return h;
-    };
-    expect(run('overlay', 2).failures).toHaveLength(1);
-    expect(run('second', 2)).toMatchObject({ failures: [], snapRounded: { 'clipper2/shard': 1, 'polygon-clipping/shard': 1 } });
-    expect(run('exact', 2)).toMatchObject({ failures: [], shardMisses: [] });
-    expect(run('second', 3).failures).toHaveLength(1);
-    expect(run('exact', 3)).toMatchObject({ failures: [], shardMisses: [{ engine: 'clipper2', ours: 1, oracle: 2, input: 'case' }, { engine: 'polygon-clipping', ours: 1, oracle: 2, input: 'case' }] });
-    // an area past the strict bound is a failure whatever gave the result
-    const far = newHarness();
-    judge(far, 'op', 'fam', [sq(0, 0, 1010)], answer, [], () => 'case', 'second');
-    expect(far.failures).toHaveLength(1);
+  it('a hole goes to the smallest outer ring that holds it: a face in a hole is a face of its own', () => {
+    const rings = [sq(0, 0, 1000), sq(100, 100, 800).reverse(), sq(200, 200, 600), sq(300, 300, 400).reverse(), sq(2000, 0, 100)];
+    expect(facesOf(rings)).toEqual([[rings[0], rings[1]], [rings[2], rings[3]], [rings[4]]]);
+    // the hole touches its outer ring at a vertex inside an edge
+    const touching = [sq(0, 0, 1000), [pt(500, 0), pt(300, 400), pt(700, 400)]];
+    expect(facesOf(touching)).toEqual([touching]);
   });
 
-  it('buffer, seed 11, case 803: a second try whose face count differs from both oracles’ by a shard of 17 cm² (30 rings to 29)', { timeout: 120_000 }, () => {
+  it('a part the oracle’s engine will not measure is a refused measure, counted as one', () => {
+    const refusing = (): number => {
+      throw new OracleRefusal('clipper2', 'planted refusal of the difference');
+    };
+    const r = judgeRegion([SQUARE], against([SQUARE, strip(4)])('clipper2'), { outside: refusing });
+    expect(r).toMatchObject({ partRefused: true, count: null, verdict: { pass: false, refused: true, failures: [expect.stringMatching(/^refused: .*planted refusal of the difference/)] } });
+  });
+
+  it('A NECK: counted and printed with its input at any seed; one above the cap fails the run', () => {
+    // two squares 2 cm apart against one ring round both: every face within the rule, no step settles the count
+    const theirs = [pt(0, 0), pt(1000, 0), pt(1000, 499), pt(1002, 499), pt(1002, 0), pt(2002, 0), pt(2002, 1000), pt(1002, 1000), pt(1002, 501), pt(1000, 501), pt(1000, 1000), pt(0, 1000)];
+    const ours = [SQUARE, sq(1002, 0, 1000)];
+    const h = judged(ours, [theirs]);
+    expect(h).toMatchObject({ failures: [], counted: {}, necks: { clipper2: { cases: 1, kept: ['op [fam] vs clipper2: 2 faces against 1 — case'] } } });
+    expect([1, 999, 1_000, 1_001, 10_000].map(neckCap)).toEqual([1, 1, 1, 2, 10]);
+    const run = (necks: number, runs: number, seed: number | null): (() => void) => () => {
+      const g = newHarness(seed);
+      for (let i = 0; i < necks; i += 1) judge(g, 'op', 'fam', ours, against([theirs]), () => `case ${String(i)}`);
+      for (let i = necks; i < runs / 10; i += 1) judge(g, 'op', 'fam', [SQUARE], answer, () => 'plain');
+      g.settled.planted = runs - Math.max(necks, Math.ceil(runs / 10));
+      verdict(g, 'op', runs);
+    };
+    for (const seed of [null, 1595]) {
+      expect(run(1, 100, seed)).not.toThrow();
+      expect(run(2, 100, seed)).toThrow(/necks against clipper2: op \[fam\] vs clipper2: 2 faces against 1 — case 0 \| .*case 1: expected 2 to be less than or equal to 1/);
+    }
+  });
+
+  it('necks.json: the last step settles the two of difference and the union; the xor is a neck, against polygon-clipping alone', () => {
+    const NECKS = (JSON.parse(readFileSync(new URL('./fixtures/necks.json', import.meta.url), 'utf8')) as { necks: { name: string; engines: OracleEngine[]; input: BooleanCase }[] }).necks;
+    expect(NECKS.map((c) => c.input.op).sort()).toEqual(['difference', 'difference', 'union', 'xor']);
+    for (const c of NECKS) {
+      const h = newHarness();
+      judgeBoolean(h, { ...c.input, source: 'fixture' });
+      expect([h.failures, h.invalid], c.name).toEqual([[], []]);
+      const necks = (['clipper2', 'polygon-clipping'] as const).filter((e) => h.necks[e].cases > 0);
+      if (c.input.op === 'xor') expect(necks, c.name).toEqual(['polygon-clipping']);
+      else {
+        expect(necks, c.name).toEqual([]);
+        for (const e of c.engines) expect(h.counted[`${e}/snapped-shard`], `${c.name} ${e}`).toBe(1);
+      }
+    }
+  });
+
+  it('buffer, seed 11, case 803: a face count that differs from both oracles’ by a shard of 17 cm² (30 rings to 29)', { timeout: 120_000 }, () => {
     const c = JSON.parse(readFileSync(new URL('./fixtures/shard-803-buffer.json', import.meta.url), 'utf8')) as { input: BufferCase };
     const h = newHarness();
     const ours = judgeBuffer(h, c.input);
     expect(ours.ok && ours.value.length).toBe(30);
-    expect(h.engineRefusals).toMatchObject({ reached: 0, secondTries: { insertChain: 1, own: 0 } });
     expect([h.failures, h.invalid]).toEqual([[], []]);
-    expect(Object.keys(h.snapRounded).some((k) => k.endsWith('/shard'))).toBe(true);
+    expect(Object.keys(h.counted).some((k) => k.endsWith('/shard'))).toBe(true);
     expect(h.report.line('buffer')).toMatchObject({ draws: 1, unattractedPass: 1 });
   });
 
-  it('insetRing’s overlay is replayed on its outline: §3.7’s half-planes, inward and outward', () => {
-    expect(insetOutline(SQUARE, 100)).toEqual(sq(100, 100, 800));
-    expect([...insetOutline(SQUARE, -100)!].sort((p, q) => p.x - q.x || p.y - q.y)).toEqual([pt(-100, -100), pt(-100, 1100), pt(1100, -100), pt(1100, 1100)]);
-    expect(insetOutline(SQUARE, 500)).toEqual([]);
-    expect(insetOutline([pt(8388000, 0), pt(8388600, 0), pt(8388600, 600), pt(8388000, 600)], -100)).toBeNull();
-    // the outline is the one insetRing gives where nothing attracts: an octagon, 1 to 200 cm in
-    const ring = [pt(-14207, 9163), pt(-13985, 9255), pt(-13893, 9477), pt(-13985, 9699), pt(-14207, 9791), pt(-14429, 9699), pt(-14521, 9477), pt(-14429, 9255)];
-    const af = arenaFace([ring]);
-    if (af === null) throw new Error('no face');
-    for (const d of [1, 50, 137, 200, -300]) {
-      const r = insetRing(af.tx, af.face, d);
-      const mine = insetOutline(ring, d)!;
-      expect(r.ok && r.value.length, String(d)).toBe(1);
-      if (r.ok) expect(new Set(mine.map((p) => `${String(p.x)},${String(p.y)}`)), String(d)).toEqual(new Set(r.value[0].map((p) => `${String(p.x)},${String(p.y)}`)));
+  it('planted faults on the families’ draws at another seed than their own: a result’s smallest large face dropped fails, a shard dropped does not', { timeout: 300_000 }, () => {
+    let [dropped, shards] = [0, 0];
+    for (const op of ['union', 'xor'] as const) {
+      fc.assert(
+        fc.property(booleanCaseArb(op), (c) => {
+          const ours = booleans(op, c.a, c.b, c.fill);
+          if (!ours.ok || ours.value.length < 2) return;
+          const faces = facesOf(ours.value).map((f) => ({ f, large: largeFaceCount(f) === 1, area: areaOf(f) }));
+          const face = faces.filter((x) => x.large).sort((x, y) => x.area - y.area)[0];
+          for (const lost of [face, faces.find((x) => !x.large)]) {
+            if (lost === undefined) continue;
+            const h = newHarness();
+            judge(h, op, c.source, ours.value.filter((r) => !lost.f.includes(r)), (e) => oracleBoolean(op, c.a, c.b, c.fill, e), () => 'case');
+            if (Object.keys(h.refusalSteps).length > 0) continue;
+            if (lost.large) dropped += 1;
+            else shards += 1;
+            expect(h.failures.length > 0, `${op}: a ${lost.large ? 'face' : 'shard'} of ${lost.area.toFixed(0)} cm² dropped from ${JSON.stringify(c)}`).toBe(lost.large);
+          }
+        }),
+        { numRuns: 300, seed: 20_261_225 },
+      );
     }
+    expect(dropped).toBeGreaterThan(100);
+    expect(shards).toBeGreaterThan(50);
   });
 });
 
@@ -607,32 +562,20 @@ describe('what binds at every seed, and what on the family’s own draw alone (Q
     for (const seed of [OWN, OTHER, null]) expect(run(seed, () => undefined).thrown).toBe('');
   });
 
-  it('one refusal that reached a caller fails at every seed, its case in the message', () => {
+  it('one refusal of our engine fails at every seed, its case in the message', () => {
     for (const seed of [OWN, OTHER, null]) {
-      const got = run(seed, (h) => separateRefusal(h, 'buffer', 'fam', { ok: false, code: 'E_INVARIANT', detail: 'insert: no route' }, () => null, { case: 7 }), 99);
-      expect(got.thrown).toMatch(/our engine's refusals that reached a caller: buffer \[fam\]: E_INVARIANT 'insert: no route' — \{"case":7\}: expected 1 to be \+?0/);
-    }
-  });
-
-  it('one second try of the class own fails at every seed, its case in the message; insertChain’s are counted and pass', () => {
-    const planted = (detail: string, replay: OverlayReplay | null) => (h: Harness): void => {
-      engineOf(h, 'buffer', 'fam', { ok: true, value: [SQUARE], warnings: [] }, () => ({ ok: false, code: 'E_INVARIANT', detail }), () => replay, { case: 8 });
-    };
-    for (const seed of [OWN, OTHER, null]) {
-      expect(run(seed, planted('winding', null)).thrown).toMatch(/overlays refused by a fault of the arrangement's own, answered by a second try: buffer \[fam\]: E_INVARIANT 'winding' — \{"case":8\}: expected 1 to be \+?0/);
-      const theirs = run(seed, planted('no route', { code: 'E_INVARIANT', detail: 'no route', chain: [pt(0, 0), pt(9, 0)], closed: false }));
-      expect(theirs.thrown).toBe('');
-      expect(theirs.line).toContain("second tries insertChain's 1, own 0");
+      const got = run(seed, (h) => judge(h, 'buffer', 'fam', { ok: false, code: 'E_INVARIANT', detail: 'cutRegion: x' }, answer, () => 'case 7'), 99);
+      expect(got.thrown).toMatch(/: failures: expected \[ …\(1\) \]|: failures: expected \[ Array\(1\) \]|ours: E_INVARIANT cutRegion: x/);
     }
   });
 
   it('the face services’ setup refusals are reported apart and never asserted, and the accounting holds them', () => {
     const setup = (h: Harness): void => {
-      h.engineRefusals.setup = 3;
+      h.setup.E_INVARIANT = 3;
     };
     const got = run(OWN, setup, 97);
     expect(got.thrown).toBe('');
-    expect(got.line).toContain("refusals that reached a caller 0, second tries insertChain's 0, own 0; setup refusals 3 (not asserted: the test's own insertion)");
+    expect(got.line).toContain("setup refusals {\"E_INVARIANT\":3} (not asserted: the test's own insertion)");
     // left out of the accounting, the sum misses them
     expect(run(OWN, setup, 100).thrown).toMatch(/every case accounted for: expected 103 to be 100/);
   });
@@ -725,7 +668,7 @@ describe('the agreement runs replay from their seed and cap refusals per size (L
     const h = newHarness(1595);
     // clipper2 refuses on its own operands and polygon-clipping's measuring xor refuses: two counted refusals, one case
     plant.measureRefuses = 'polygon-clipping';
-    judge(h, 'op', 'fam', [SQUARE], (e) => (e === 'clipper2' ? refuse(e) : answer(e)), [], () => 'case');
+    judge(h, 'op', 'fam', [SQUARE], (e) => (e === 'clipper2' ? refuse(e) : answer(e)), () => 'case');
     expect(h.refusalsCounted).toBe(2);
     const lines: string[] = [];
     const spy = vi.spyOn(console, 'info').mockImplementation((m: string) => {
@@ -740,21 +683,20 @@ describe('the agreement runs replay from their seed and cap refusals per size (L
       spy.mockRestore();
     }
     expect(lines).toEqual([
-      'arr/op: seed 1595 — 1 cases — drawn 0 (unattracted 0, share 0.000; attracted 0, share 0.000); passed 0 + 0; refusals {"clipper2":1,"polygon-clipping":1} by step {"clipper2/own":1,"polygon-clipping/measure":1} (counted 2 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 1; settled {}; W_PLACED cases 0 (failed 0); stretch beyond √2·attractCm 0 (failed 0, farthest 0.0 cm); snap-rounded {}; sources {"fam":1}; guard 1; our engine: refusals that reached a caller 0, second tries insertChain\'s 0, own 0; setup refusals 0 (not asserted: the test\'s own insertion) {} (seed 1595; replay with PLAT_FUZZ_SEED=1595)',
+'arr/op: seed 1595 — 1 cases — drawn 0, passed 0; refusals {"clipper2":1,"polygon-clipping":1} by step {"clipper2/own":1,"polygon-clipping/measure":1} (counted 2 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 1; settled {}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {"fam":1}; guard 1; setup refusals {} (not asserted: the test\'s own insertion) (seed 1595; replay with PLAT_FUZZ_SEED=1595)',
     ]);
     expect(replayTag(null)).toBe('seed none (an unseeded harness)');
   });
 
-  it('a refused case logged for the register carries the harness’s seed (PLAT_REFUSALS_OUT)', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'a08-s5-'));
+  it('a setup refusal logged for a register carries the harness’s seed (PLAT_REFUSALS_OUT)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'a08-s7-'));
     const file = join(dir, 'refused.jsonl');
     vi.stubEnv('PLAT_REFUSALS_OUT', file);
+    plant.insertion = { ok: false, code: 'E_INVARIANT', detail: 'planted' };
     try {
-      const noRoute = { ok: false, code: 'E_INVARIANT', detail: 'insert: no route from (0, 0) to (10, 0) keeps clearance (§3.10) within the fidelity bound (N-43)' } as KernelResult<LatticePoint[][]>;
-      expect(separateRefusal(newHarness(1595), 'buffer', 'fam', noRoute, () => null, { case: 1 })).toBe(true);
-      const logged = readFileSync(file, 'utf8').trim().split('\n').map((l) => JSON.parse(l) as { seed: string | null; op: string; cls: string });
-      expect(logged).toHaveLength(1);
-      expect(logged[0]).toMatchObject({ op: 'buffer', cls: 'own', ended: 'reached', seed: '1595' });
+      judgeOffset(newHarness(1595), { rings: [SQUARE], dists: [100], source: 'fam' });
+      const logged = readFileSync(file, 'utf8').trim().split('\n').map((l) => JSON.parse(l) as unknown);
+      expect(logged).toEqual([{ op: 'offsetFace', source: 'fam', code: 'E_INVARIANT', detail: 'planted', seed: '1595', input: { rings: [SQUARE], dists: [100], source: 'fam' } }]);
     } finally {
       vi.unstubAllEnvs();
       rmSync(dir, { recursive: true, force: true });

@@ -1,9 +1,10 @@
 // The one exact pass (§3.7 *Decision*; §3.2 (1), (3), (8); Hobby's snap rounding; Guibas and Marimont's hot pixels).
-// M0-a-08, hardening round S6 (Q222, Q133's sub-class A).
+// M0-a-08, hardening rounds S6 (Q222, Q133's sub-class A) and S7 (Q260, Q83, Q133).
 //
-// `cutRegion` gives the region the operands' winding numbers select as lattice rings, with no arena, no attraction and
-// no insertion: every input segment is cut in one pass on integers. winding.ts's `overlayRegion` calls it where the
-// scratch overlay finds no lawful route for a segment (the second try), and alone where the caller names it.
+// THE ONE REGION ENGINE. `cutRegion` gives the region the operands' winding numbers select as lattice rings, with no
+// arena, no attraction and no insertion: every input segment is cut in one pass on integers. `booleans`, `buffer`,
+// `offsetFace` and `insetRing` read it through `regionOf` (one reader, one ring set), `tileRings` with one reader a ring,
+// and kerb.ts's `exactRegion` with the reader 'inside the rings and inside no part'.
 //
 // WHAT A RESULT IS. A set of lattice rings — outer rings counter-clockwise, holes clockwise, each simple, no two of them
 // crossing or sharing an edge — that is exact within the hot pixel: every boundary point stands within one unit cell of
@@ -32,14 +33,29 @@
 // and its cell owns the side too. So S meets h's cell between h₁'s and h₂'s, and would have been led through h. Two
 // pieces along one line therefore share a whole piece or at most an end; that two pieces never cross elsewhere is the
 // snap-rounding theorem (each crossing of two segments has its hot cell, and a segment moves within the cells only).
+//
+// THE CHECKS, in every build (hardening round S7). The theorem is checked, not trusted: `piecesCross` reads the pieces
+// before any walk, for a trace of pieces that cross gives a wrong region without a word. The two walks are bounded: a
+// face's cycle takes at most one step a piece, for the two sides of a piece have different windings (a piece no operand
+// winds along is dropped), and a boundary walk, the turns round its vertices counted, at most four steps a half-edge.
+// A check that fails is a defect of this engine, never the input's: `cutRegion` returns it E_INVARIANT with the check's
+// text (`ENGINE_REFUSALS`) and never throws it.
 import { distinctRing, halfPlaneOf } from '../num/exact.js';
 import { area2, err, ok, orient2d, ratio, type KernelResult } from '../num/index.js';
 import { offLattice } from '../geom/common.js';
+import { check } from '../tx/state.js';
 import type { Cm, LatticePoint } from '../types/index.js';
 import { canonicalRing, compareRings, dropStraight, simpleLoops, type Ring } from './winding.js';
 
 /** Reads one side's winding numbers, one per operand: is it in the region? The unbounded outside (all 0) never is. */
-export type WindingReader = (w: readonly number[]) => boolean;
+export type WindingReader = (w: ArrayLike<number>) => boolean;
+
+const CYCLE_OPEN = 'cutRegion: a face cycle that does not close';
+const BOUNDARY_OPEN = 'cutRegion: the kept boundary does not close';
+const PIECES_CROSS = 'cutRegion: two pieces cross at no vertex';
+
+/** The engine's own checks, verbatim: the detail of its E_INVARIANT (the module comment). */
+export const ENGINE_REFUSALS: readonly string[] = Object.freeze([CYCLE_OPEN, BOUNDARY_OPEN, PIECES_CROSS]);
 
 /**
  * Which straight-through vertices stay: `boundary` — those where the kept boundary meets itself, so every ring through
@@ -271,14 +287,54 @@ function cut(operands: readonly (readonly (readonly LatticePoint[])[])[]): Cut {
   return { k, x, y, from: Int32Array.from(from), to: Int32Array.from(to), net: Int32Array.from(net) };
 }
 
+/**
+ * Do two pieces cross properly — at a point inside both? None does, by the snap-rounding theorem (the module comment). A
+ * touch and a shared end are no crossing. The pieces stand by their lower vertex and the vertices by x, so a sweep over x
+ * keeps the pieces the next one can still meet. Exported for its test.
+ */
+export function piecesCross(c: Pick<Cut, 'x' | 'y' | 'from' | 'to'>): boolean {
+  const { x, y, from, to } = c;
+  const open = new Int32Array(from.length);
+  let kept = 0;
+  for (let e = 0; e < from.length; e += 1) {
+    const a = from[e];
+    const b = to[e];
+    const ax = x[a];
+    const ay = y[a];
+    const bx = x[b];
+    const by = y[b];
+    const lo = ay < by ? ay : by;
+    const hi = ay < by ? by : ay;
+    let n = 0;
+    for (let i = 0; i < kept; i += 1) {
+      const t = open[i];
+      const d = to[t];
+      if (x[d] <= ax) continue; // it ends where e begins or before
+      open[n] = t;
+      n += 1;
+      const cy = y[from[t]];
+      const dy = y[d];
+      if ((cy <= lo && dy <= lo) || (cy >= hi && dy >= hi)) continue;
+      const o1 = orient2d(ax, ay, bx, by, x[from[t]], cy);
+      const o2 = orient2d(ax, ay, bx, by, x[d], dy);
+      if (!((o1 > 0 && o2 < 0) || (o1 < 0 && o2 > 0))) continue;
+      const o3 = orient2d(x[from[t]], cy, x[d], dy, ax, ay);
+      const o4 = orient2d(x[from[t]], cy, x[d], dy, bx, by);
+      if ((o3 > 0 && o4 < 0) || (o3 < 0 && o4 > 0)) return true;
+    }
+    open[n] = e;
+    kept = n + 1;
+  }
+  return false;
+}
+
 /** The cut's cycles: half-edge 2e runs from → to along piece e and 2e + 1 back; each has one cycle on its left. */
 interface Cycles {
   /** Per half-edge: the next one round the side on its left. */
   readonly next: Int32Array;
   readonly cycleOf: Int32Array;
-  /** Per cycle c and operand j at c · k + j: the winding number of the side it bounds. */
-  readonly winding: Int32Array;
-  readonly count: number;
+  /** Per cycle: the winding numbers of the side it bounds, one per operand. */
+  readonly sides: readonly Int32Array[];
   /** Per vertex: how many pieces meet there. */
   readonly degree: Int32Array;
 }
@@ -322,7 +378,10 @@ function cyclesOf(c: Cut): Cycles {
   for (let h0 = 0; h0 < half; h0 += 1) {
     if (cycleOf[h0] >= 0) continue;
     let h = h0;
+    let steps = 0;
     do {
+      steps += 1;
+      check(steps <= pieces, CYCLE_OPEN);
       cycleOf[h] = firstOf.length;
       h = next[h];
     } while (h !== h0);
@@ -360,7 +419,10 @@ function cyclesOf(c: Cut): Cycles {
       const f = queue[q];
       const h0 = firstOf[f];
       let h = h0;
+      let steps = 0;
       do {
+        steps += 1;
+        check(steps <= pieces, CYCLE_OPEN);
         seen[origin(h)] = 1;
         const g = cycleOf[h ^ 1];
         if (known[g] === 0) {
@@ -373,16 +435,15 @@ function cyclesOf(c: Cut): Cycles {
       } while (h !== h0);
     }
   }
-  return { next, cycleOf, winding, count, degree };
+  return { next, cycleOf, sides: firstOf.map((_, f) => winding.subarray(f * k, (f + 1) * k)), degree };
 }
 
 /** Step (f) for one reader: the boundary of the sides it keeps, as rings. */
 function ringsKept(c: Cut, cy: Cycles, keep: WindingReader, straight: StraightRule): Ring[] {
-  const { k, x, y, from, to } = c;
-  const { next, cycleOf, winding, count, degree } = cy;
+  const { x, y, from, to } = c;
+  const { next, cycleOf, sides, degree } = cy;
   const half = cycleOf.length;
-  const kept = new Uint8Array(count);
-  for (let f = 0; f < count; f += 1) if (keep(Array.from(winding.subarray(f * k, (f + 1) * k)))) kept[f] = 1;
+  const kept = Uint8Array.from(sides, (w) => (keep(w) ? 1 : 0));
   const boundary = (h: number): boolean => kept[cycleOf[h]] === 1 && kept[cycleOf[h ^ 1]] === 0;
   const origin = (h: number): number => ((h & 1) === 0 ? from[h >> 1] : to[h >> 1]);
   const leaving = new Int32Array(x.length);
@@ -394,12 +455,19 @@ function ringsKept(c: Cut, cy: Cycles, keep: WindingReader, straight: StraightRu
     if (seen[h0] === 1 || !boundary(h0)) continue;
     const walk: number[] = [];
     let h = h0;
+    let steps = 0;
     do {
+      steps += 1;
       seen[h] = 1;
       walk.push(origin(h));
       // round the head through the kept sides to the next piece with an unkept one beyond it: the piece h arrived on is one
       let g = next[h];
-      while (!boundary(g)) g = next[g ^ 1];
+      while (!boundary(g)) {
+        steps += 1;
+        check(steps <= 4 * half, BOUNDARY_OPEN);
+        g = next[g ^ 1];
+      }
+      check(steps <= 4 * half, BOUNDARY_OPEN);
       h = g;
     } while (h !== h0);
     for (const loop of simpleLoops(walk)) {
@@ -420,8 +488,9 @@ function ringsKept(c: Cut, cy: Cycles, keep: WindingReader, straight: StraightRu
 /**
  * The regions `keeps` select from the operands (each a ring list, any ring: self-crossing, touching, run out and back), one
  * ring set per reader (the module comment). One operand or many, one reader or many: several readers of one call get what
- * one call each would give. An empty region is an empty set. The one refusal is E_OUT_OF_RANGE, for a coordinate off the
- * lattice (§3.2 (1), (7)), the first in input order as the overlay names it.
+ * one call each would give. An empty region is an empty set. The refusals are E_OUT_OF_RANGE, for a coordinate off the
+ * lattice (§3.2 (1), (7)), the first in input order, and E_INVARIANT, a defect of this engine: one of its own checks
+ * failed (`ENGINE_REFUSALS`, the detail). Any other throw — a reader's, a programming error's — propagates.
  */
 export function cutRegion(operands: readonly (readonly (readonly LatticePoint[])[])[], keeps: readonly WindingReader[], straight: StraightRule = 'boundary'): KernelResult<Ring[][]> {
   for (const rings of operands) {
@@ -430,7 +499,20 @@ export function cutRegion(operands: readonly (readonly (readonly LatticePoint[])
       if (bad !== null) return err(bad.code, bad.detail);
     }
   }
-  const c = cut(operands);
-  const cy = cyclesOf(c);
-  return ok(keeps.map((keep) => ringsKept(c, cy, keep, straight)), []);
+  try {
+    const c = cut(operands);
+    check(!piecesCross(c), PIECES_CROSS);
+    const cy = cyclesOf(c);
+    return ok(keeps.map((keep) => ringsKept(c, cy, keep, straight)), []);
+  } catch (e) {
+    const failed = ENGINE_REFUSALS.find((text) => e instanceof Error && e.message === `tx: ${text}`);
+    if (failed === undefined) throw e;
+    return err('E_INVARIANT', failed);
+  }
+}
+
+/** The region one reader selects from the operands (`cutRegion`): the one door of the region operations, no warning ever. */
+export function regionOf(operands: readonly (readonly (readonly LatticePoint[])[])[], keep: WindingReader): KernelResult<Ring[]> {
+  const r = cutRegion(operands, [keep]);
+  return r.ok ? ok(r.value[0], []) : err(r.code, r.detail);
 }

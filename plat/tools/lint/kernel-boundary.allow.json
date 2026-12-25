@@ -268,14 +268,6 @@
    "reason": "§3.4 tileRings: the seed clip (rings tiling the plane) — \"tile\" as the geometric verb"
   },
   {
-   "file": "arr/tileRings.ts",
-   "kind": "string",
-   "noun": "tile",
-   "max": 2,
-   "class": "a-geometry",
-   "reason": "§3.4 tileRings: the seed clip (rings tiling the plane) — \"tile\" as the geometric verb"
-  },
-  {
    "file": "digest/levelDigest.ts",
    "kind": "ident",
    "noun": "lane",

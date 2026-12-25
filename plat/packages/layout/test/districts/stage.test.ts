@@ -640,27 +640,33 @@ describe('the test helper’s view registers S6’s own table (Q99, RL8; M0-e-04
 
 describe('a bare runS6 signs the perimeter’s buffer rung on its result (Q143 / N-s4c-3; the session’s ruling R11; C-0471)', () => {
   // the C (whose fast rings fail, so the overlay is asked) inside a 1 km frame of one coarse face, on a kernel whose
-  // overlay union is refused as the router refuses Q133's interior fold: the perimeter stands on the buffer rung
+  // overlay union is refused — planted: no lawful input of the kernel's exact union is (M0-a-08 S7) —: the perimeter stands
+  // on the buffer rung
   const C = [P(20_000, 20_000), P(80_000, 20_000), P(80_000, 45_500), P(70_000, 45_500), P(70_000, 30_000), P(30_000, 30_000), P(30_000, 70_000), P(70_000, 70_000), P(70_000, 54_500), P(80_000, 54_500), P(80_000, 80_000), P(20_000, 80_000)];
   const FRAME = [P(0, 0), P(100_000, 0), P(100_000, 100_000), P(0, 100_000)];
-  const inputOn = (refuse: boolean): S6Input => {
-    const a = gridArena(1, 1, 1000, () => 'secondary');
+  type K = S6Input['kernel'];
+  /** The kernel, its first union of regions refused: the overlay rung, so the buffer rung answers. */
+  const refusingFirst = (k: K): K => {
     let unions = 0;
     const geom = {
-      ...a.k.geom,
-      booleans: (...args: Parameters<typeof a.k.geom.booleans>) => {
-        if (refuse && args[0] === 'union') {
+      ...k.geom,
+      booleans: (...args: Parameters<typeof k.geom.booleans>) => {
+        if (args[0] === 'union') {
           unions += 1;
-          if (unions === 1) return { ok: false as const, code: 'E_INVARIANT' as const, detail: 'insert: no route from (1, 2) to (3, 4) keeps clearance (§3.10) within the fidelity bound (N-43)' };
+          if (unions === 1) return { ok: false as const, code: 'E_INVARIANT' as const, detail: 'planted' };
         }
-        return a.k.geom.booleans(...args);
+        return k.geom.booleans(...args);
       },
     };
-    return { kernel: { ...a.k, geom } as typeof a.k, key: GROUND, seedKey: [1, 2, 3, 4], rung: 'CITY', boundary: C, frame: FRAME, ways: a.ways, features: [] };
+    return { ...k, geom } as K;
+  };
+  const inputOn = (refuse: boolean): S6Input => {
+    const a = gridArena(1, 1, 1000, () => 'secondary');
+    return { kernel: refuse ? refusingFirst(a.k) : a.k, key: GROUND, seedKey: [1, 2, 3, 4], rung: 'CITY', boundary: C, frame: FRAME, ways: a.ways, features: [] };
   };
   const codes = (r: ReturnType<typeof runS6>): string[] => (r.ok ? r.warnings.map((w) => `${w.code} ${String(w.count)}`) : []);
 
-  // an input whose batch warns of itself (W_STRETCH_SHARED): the smallest of q133's captured buffer-rung inputs, its
+  // an input whose batch warns of itself (W_STRETCH_SHARED) on that rung: the smallest of q133's captured inputs, its
   // boundary and frame as S6 received them, on an arena of one coarse face
   const captured = (): S6Input => {
     const all = (JSON.parse(readFileSync(new URL('./fixtures/q133-inputs.json', import.meta.url), 'utf8')) as { inputs: { id: string; frame: [number, number][]; boundary: [number, number][] }[] }).inputs;
@@ -672,7 +678,7 @@ describe('a bare runS6 signs the perimeter’s buffer rung on its result (Q143 /
     const k = kernel();
     layChain(k, [P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)], [{ role: 'margin', entity: 'terrain:t' }], { closed: true, level: 0, stage: STAGES.S1 });
     layChain(k, frame, [{ role: 'border', entity: 'terrain:t' }], { closed: true, stage: STAGES.S3 });
-    return { kernel: k, key: GROUND, seedKey: [1, 2, 3, 4], rung: 'CITY', boundary, frame, ways: [], features: [] };
+    return { kernel: refusingFirst(k), key: GROUND, seedKey: [1, 2, 3, 4], rung: 'CITY', boundary, frame, ways: [], features: [] };
   };
 
   it('the bare result’s warnings are the batch’s own, entry for entry, followed by the one sign (N-s5c-3)', { timeout: 120_000 }, () => {

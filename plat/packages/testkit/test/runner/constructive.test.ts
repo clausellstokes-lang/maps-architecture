@@ -162,6 +162,24 @@ describe('negative controls: the judge fails what is not the stated outcome', ()
     expect(!v.ok && v.reason).toMatch(/lands-on-target/);
   });
 
+  it('oracle-agreement fails a drawn case whose face count is a neck, which a run may hold and a drawn case may not', () => {
+    // a straight strip, 40 m by 10 m, and the result the judge reads cut in two 3 cm apart: the area and the face rule hold
+    const c = constructiveCase('further/buffer-flat-ends') as ConstructiveCase;
+    const g = input(c, 0);
+    const strip = { ...g, chains: { ...g.chains, chain: [lp(0, 0), lp(4000, 0)] }, params: { ...g.params, halfWidthCm: 500 } };
+    const cut = (r: ConstructiveStepOutcome): ConstructiveStepOutcome => {
+      if (r.kind !== 'ok') return r;
+      const [ring] = r.value as LatticePoint[][];
+      const [xs, ys] = [ring.map((q) => q.x), ring.map((q) => q.y)];
+      const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+      const box = (a: number, b: number): LatticePoint[] => [lp(a, y0), lp(b, y0), lp(b, y1), lp(a, y1)];
+      return { ...r, value: [box(x0, x0 + 2000), box(x0 + 2003, x1)] };
+    };
+    expect(constructiveKernelJudge(c, strip, 60_000, { step: (_op, _i, run) => run() })).toMatchObject({ ok: true });
+    const v = constructiveKernelJudge(c, strip, 60_000, { step: (_op, _i, run) => cut(run()) });
+    expect(!v.ok && v.reason).toBe('oracle-agreement: clipper2: 2 faces against 1');
+  });
+
   it("lands-on-target fails where a vertex stands at the target but the incoming chain's end does not (it ends 1 m short)", () => {
     const c = constructiveCase('move/vertex-near-endpoint') as ConstructiveCase;
     const g = input(c, 0);

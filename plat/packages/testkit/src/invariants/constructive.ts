@@ -73,8 +73,9 @@ import {
 import { runConstructive, type ConstructiveJudge, type ConstructiveReport } from '../constructive/set.js';
 import type { ConstructiveCase, ConstructiveInput, ConstructiveStep, ConstructiveVerdict } from '../constructive/types.js';
 import { arenaPrint, renumberSlots } from '../determinism/index.js';
-import { compareSplit, oracleBoolean, oracleBuffer, ORACLE_ENGINES } from '../oracles/index.js';
-import { ringProblems } from '../oracles/rings.js';
+import { oracleBoolean, oracleBuffer, ORACLE_ENGINES } from '../oracles/index.js';
+import { perimeterOf } from '../oracles/rings.js';
+import { judgeRegion, regionProblems } from './regionJudge.js';
 import { guarded, HANG_TIMEOUT_MS } from './guard.js';
 import { childrenTileParent, roofOutside } from './primitives.js';
 import { area2Exact, boxOf, ciProblems, cross, FRAME_ENTITY, inRegionApprox, inRing, interiorPoint, kernelOn, layFrame, lpt, onSegment, RANGE, rowProblems, spec, type Pt } from './support.js';
@@ -1639,7 +1640,7 @@ function queryEqualsRebuild(s: Scene): string | null {
   return null;
 }
 
-/** §3.7's comparison of a buffer case with each oracle, split by attraction. */
+/** §3.7's comparison of a buffer case with each oracle (regionJudge.ts); a neck, which a run may hold, is none a drawn case may. */
 function oracleAgreement(s: Scene, last: Step): string | null {
   const g = s.g;
   const st = g.steps[g.steps.length - 1];
@@ -1648,8 +1649,9 @@ function oracleAgreement(s: Scene, last: Step): string | null {
   const ours = last.kind === 'ok' ? { ok: true as const, value: last.value as LatticePoint[][], warnings: [...last.warnings] } : (last.kind === 'refused' ? (last.refusal as KernelResult<LatticePoint[][]>) : null);
   if (ours === null) return 'threw';
   for (const e of ORACLE_ENGINES) {
-    const v = compareSplit(ours, oracleBuffer(chains, num(g, a.halfWidthCm), a.joins as 'round', a.ends as 'round', e), ours.ok ? ours.warnings : []);
-    if (!v.pass && !v.refused) return `${e}: ${v.split} ${v.failures.join(', ')}`;
+    const { verdict: v, count } = judgeRegion(ours, oracleBuffer(chains, num(g, a.halfWidthCm), a.joins as 'round', a.ends as 'round', e));
+    if (!v.pass && !v.refused) return `${e}: ${v.failures.join(', ')}`;
+    if (count === 'neck') return `${e}: ${String(v.faces.ours)} faces against ${String(v.faces.oracle)}`;
   }
   return null;
 }
@@ -1675,7 +1677,7 @@ function piecesTile(s: Scene, pieces: LatticePoint[][][]): string | null {
   const rings = order.map((n) => g.rings[n]);
   for (let i = 0; i < pieces.length; i++) {
     if (want !== undefined && pieces[i].length !== want[i]) return `ring ${String(i)} gave ${String(pieces[i].length)} pieces, ${String(want[i])} drawn`;
-    const bad = ringProblems(pieces[i]);
+    const bad = regionProblems(pieces[i]);
     if (bad.length > 0) return `ring ${String(i)}: ${bad[0]}`;
     for (const r of pieces[i]) if (area2Exact(r) <= 0n) return `a piece of ring ${String(i)} is not counter-clockwise`;
     const ours = pieces[i].reduce((t, r) => t + Number(area2Exact(r)), 0) / 2;
@@ -1683,8 +1685,7 @@ function piecesTile(s: Scene, pieces: LatticePoint[][][]): string | null {
     const o = earlier.length === 0 ? oracleBoolean('union', [rings[i]], [], 'nonzero', 'clipper2') : oracleBoolean('difference', [rings[i]], earlier, 'nonzero', 'clipper2');
     if (o.ok) {
       const area = o.rings.reduce((t, r) => t + Number(area2Exact(r)), 0) / 2;
-      const per = rings[i].reduce((t, q, k) => t + Math.hypot(rings[i][(k + 1) % rings[i].length].x - q.x, rings[i][(k + 1) % rings[i].length].y - q.y), 0);
-      if (Math.abs(ours - area) > per * Math.SQRT2 * LATTICE.attractCm) return `ring ${String(i)}'s pieces hold ${ours.toFixed(0)} cm², the oracle ${area.toFixed(0)} cm²`;
+      if (Math.abs(ours - area) > perimeterOf(rings.slice(0, i + 1))) return `ring ${String(i)}'s pieces hold ${ours.toFixed(0)} cm², the oracle ${area.toFixed(0)} cm²`;
     }
   }
   // Every crossing vertex a vertex of both rings' pieces: a piece vertex on another ring's piece side is a vertex there.
