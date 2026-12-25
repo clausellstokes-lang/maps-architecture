@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |tables| test/workLimits/table.test.ts (40 tests) 181ms
+ ✓ |tables| test/loader/loader.test.ts (44 tests) 21ms
+ ✓ |tables| test/workLimits/law.test.ts (13 tests) 307ms
+ ✓ |tables| test/workLimits/report.test.ts (5 tests) 231ms
+ ✓ |tables| test/scaffold/smoke.test.ts (3 tests) 15ms
+
+ Test Files  5 passed (5)
+      Tests  105 passed (105)
+   Start at  11:19:44
+   Duration  3.73s (transform 44%, import 29%, tests 23%, setup 4%)
+
+    Isolate  5 workers spawned · ~74ms startup each (spawn + environment, per file)
+             at least ~295ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/near/chunk-005.json

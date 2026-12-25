@@ -1,0 +1,67 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/fwall.test.ts (12 tests | 1 failed) 732ms
+   ❯ F-WALL's gate rungs (C-0085) (12)
+     × every place is offered once: the far fourth first, then the second and the third in rank order, then the drop 119ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > every place is offered once: the far fourth first, then the second and the third in rank order, then the drop
+AssertionError: expected [] to deeply equal [ { rung: 'redraw', …(5) }, …(3) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "attempt": 1,
+-     "from": 2995,
+-     "ordinal": 1,
+-     "rung": "redraw",
+-     "to": 4030,
+-     "with": 0,
+-   },
+-   {
+-     "attempt": 2,
+-     "from": 4030,
+-     "ordinal": 1,
+-     "rung": "redraw",
+-     "to": 2914,
+-     "with": 0,
+-   },
+-   {
+-     "attempt": 3,
+-     "from": 2914,
+-     "ordinal": 1,
+-     "rung": "redraw",
+-     "to": 2996,
+-     "with": 0,
+-   },
+-   {
+-     "attempt": 0,
+-     "from": 2996,
+-     "ordinal": 1,
+-     "rung": "drop",
+-     "to": -1,
+-     "with": 0,
+-   },
+- ]
++ []
+
+ ❯ test/siting/fwall.test.ts:122:34
+    120|       const asked = (ordinal: number, ranked: number[]): GatePick => (…
+    121|       const s = s3Slice(site, { requestedN: 2, picks: [asked(0, [a]), …
+    122|       expect(s.report.gateRungs).toEqual([
+       |                                  ^
+    123|         { rung: 'redraw', ordinal: 1, with: 0, attempt: 1, from: a, to…
+    124|         { rung: 'redraw', ordinal: 1, with: 0, attempt: 2, from: far, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (11)
+      Tests  1 failed | 88 passed (95)
+   Start at  11:39:22
+   Duration  230.44s (tests 97%, transform 2%, import 1%)
+

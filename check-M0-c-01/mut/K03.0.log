@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 6527ms
+   ❯ the search over directions and the choice (src/siting/course.ts; C-0603) (5)
+     × a street that already stands costs 0.7: the bound allows for it, and the course is the least-cost one 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the search over directions and the choice (src/siting/course.ts; C-0603) > a street that already stands costs 0.7: the bound allows for it, and the course is the least-cost one
+AssertionError: expected 53433.10071432296 to be close to 52939.778946122744, received difference is 493.32176820021414, but expected 0.0005
+ ❯ test/siting/course.test.ts:282:72
+    280|       if (!least.ok) throw new Error(least.detail);
+    281|       const { nodes } = turnCourse(flat, { weight: (e) => flatWeights[…
+    282|       expect(nodes === null ? NaN : sum(nodes, (e) => flatWeights[e]))…
+       |                                                                        ^
+    283|     }
+    284|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (7)
+      Tests  1 failed | 12 passed (21)
+   Start at  11:44:51
+   Duration  12.00s (tests 56%, transform 38%, import 7%)
+
+  Transform  |layout| transforming modules took 4.42s · 38% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

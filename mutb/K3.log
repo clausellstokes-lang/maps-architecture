@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1393319741 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1393319741 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (20 tests | 1 failed) 4874ms
+   ❯ the search over directions and the choice (src/siting/course.ts; C-0603) (5)
+     × a street that already stands costs 0.7: the bound allows for it, and the course is the least-cost one 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the search over directions and the choice (src/siting/course.ts; C-0603) > a street that already stands costs 0.7: the bound allows for it, and the course is the least-cost one
+AssertionError: expected 53433.10071432296 to be close to 52939.778946122744, received difference is 493.32176820021414, but expected 0.0005
+ ❯ test/siting/course.test.ts:269:72
+    267|       if (!least.ok) throw new Error(least.detail);
+    268|       const { nodes } = turnCourse(flat, { weight: (e) => flatWeights[…
+    269|       expect(nodes === null ? NaN : sum(nodes, (e) => flatWeights[e]))…
+       |                                                                        ^
+    270|     }
+    271|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (20)
+   Start at  10:34:33
+   Duration  8.51s (tests 58%, transform 34%, import 7%)
+
+  Transform  |layout| transforming modules took 2.86s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

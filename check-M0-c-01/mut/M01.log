@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/apart.test.ts (5 tests | 1 failed) 423ms
+   ❯ no two gates at most 100 m apart (§4.2 S3 (7); C-0603) (3)
+     × a made valley that two routes leave by: two gates well apart, or one gate and a drop 416ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/apart.test.ts > no two gates at most 100 m apart (§4.2 S3 (7); C-0603) > a made valley that two routes leave by: two gates well apart, or one gate and a drop
+AssertionError: expected [ +0, 1 ] to deeply equal [ +0 ]
+
+- Expected
++ Received
+
+  [
+    0,
++   1,
+  ]
+
+ ❯ test/siting/apart.test.ts:44:47
+     42|       // Every place of the later pick leads into the valley: it is of…
+     43|       const one = s3Slice(valley(), { requestedN: 2, picks });
+     44|       expect(one.gates.map((g) => g.ordinal)).toEqual([0]);
+       |                                               ^
+     45|       expect(one.report.gateRungs.map((r) => [r.rung, r.ordinal, r.to]…
+     46|       expect(one.report.gatesDropped).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 1 passed (5)
+   Start at  11:24:44
+   Duration  3.00s (transform 72%, tests 15%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.08s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

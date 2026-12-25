@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/fwall.test.ts (12 tests | 1 failed) 2251ms
+   ❯ F-WALL's gate rungs (C-0085) (12)
+     × a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 769ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6))
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/siting/fwall.test.ts:194:112
+    192|     expect(s.report.work['route.nodes']).toBe(plazaTree(s.lattice).set…
+    193|     // T is the field of the routes that stand, as they were solved.
+    194|     expect(Buffer.from(s.field.T.buffer).equals(Buffer.from(fieldT(s.l…
+       |                                                                                                                ^
+    195|   });
+    196|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (7)
+      Tests  1 failed | 9 passed (12)
+   Start at  11:44:24
+   Duration  7.37s (transform 56%, tests 31%, import 12%)
+
+  Transform  |layout| transforming modules took 4.00s · 56% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

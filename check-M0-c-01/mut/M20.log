@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 54ms
+   ❯ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     × the radius is seen from the nucleus the caller names, in the deck rule too 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > the radius is seen from the nucleus the caller names, in the deck rule too
+AssertionError: expected 4551 to be less than or equal to 300
+ ❯ test/siting/radius.test.ts:119:102
+    117|       expect(angularGap(own, seenFrom(pick))).toBeGreaterThan(1_000);
+    118|       expect(angularGap(gateRoutes(TREE, [pick], { centre: c }).routes…
+    119|       expect(angularGap(resolveOffDecks(L, pick, none, Infinity, [], c…
+       |                                                                                                      ^
+    120|     }
+    121|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 4 passed (11)
+   Start at  11:30:38
+   Duration  5.53s (transform 69%, import 29%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.70s · 69% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

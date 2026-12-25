@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 2861ms
+   ❯ a street on a made slope (C-0603) (10)
+     × where the first price leaves legs near, the dearer ones part them, and the best of all is kept 501ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > where the first price leaves legs near, the dearer ones part them, and the best of all is kept
+AssertionError: expected [ +0, +0, 10552 ] to deeply equal [ +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+    0,
+    0,
+-   0,
++   10552,
+  ]
+
+ ❯ test/siting/course.test.ts:153:31
+    151|       const s = on(grade, seed);
+    152|       lawful(s);
+    153|       expect(s.report.nearCm).toEqual([0, 0, 0]);
+       |                               ^
+    154|     }
+    155|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (7)
+      Tests  1 failed | 3 passed (21)
+   Start at  11:45:20
+   Duration  7.81s (transform 52%, tests 38%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.99s · 52% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

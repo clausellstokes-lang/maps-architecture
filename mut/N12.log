@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 597407167 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=597407167 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 89ms
+   ❯ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     × a slice whose nucleus stands off the frame's centre sends its roads along that nucleus's radii 40ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > a slice whose nucleus stands off the frame's centre sends its roads along that nucleus's radii
+AssertionError: expected 1339 to be less than or equal to 300
+ ❯ test/siting/radius.test.ts:132:92
+    130|       const end = s.lattice.points[endOf(r)];
+    131|       if (Math.hypot(end.x - p.at.x, end.y - p.at.y) < RADIUS_ROOM_CM)…
+    132|       expect(angularGap(r.bearingCdeg, bearingCdeg(p.at.x - centre.x, …
+       |                                                                                            ^
+    133|     }
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 5 passed (11)
+   Start at  10:15:50
+   Duration  4.89s (transform 68%, import 29%, tests 2%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.20s · 68% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1520714013 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1520714013 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 45ms
+   ❯ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     × the radius is seen from the nucleus the caller names, in the deck rule too 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > the radius is seen from the nucleus the caller names, in the deck rule too
+AssertionError: expected 4551 to be less than or equal to 300
+ ❯ test/siting/radius.test.ts:119:102
+    117|       expect(angularGap(own, seenFrom(pick))).toBeGreaterThan(1_000);
+    118|       expect(angularGap(gateRoutes(TREE, [pick], { centre: c }).routes…
+    119|       expect(angularGap(resolveOffDecks(L, pick, none, Infinity, [], c…
+       |                                                                                                      ^
+    120|     }
+    121|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 4 passed (11)
+   Start at  10:15:56
+   Duration  4.64s (transform 66%, import 32%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.95s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

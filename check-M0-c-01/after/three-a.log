@@ -1,0 +1,78 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/backbone/backbone.test.ts (34 tests | 3 failed) 24023ms
+   ❯ S4 on the CITY flat fixture (§4.3; §16 M0 (c)) (33)
+     × seed 1: junctions — none closer than 8 m unmerged, every crossing angle at least 30° (§4.3 *Junction rules*) 30ms
+     × seed 2: through-roads run to the frame's edge with their bearings (§4.3 *Result*) 6ms
+     × seed 5: §13.2 — no two spines run closer than their class separation for more than one step length 1725ms
+ ❯ |layout| test/growth/s5cd/seeds.test.ts (3 tests | 1 failed) 17882ms
+   ❯ Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect (3)
+     × seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 4842ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/backbone.test.ts > S4 on the CITY flat fixture (§4.3; §16 M0 (c)) > seed 1: junctions — none closer than 8 m unmerged, every crossing angle at least 30° (§4.3 *Junction rules*)
+AssertionError: expected { T: 1, Y: 1 } to deeply equal { T: 2, Y: 1 }
+
+- Expected
++ Received
+
+  {
+-   "T": 2,
++   "T": 1,
+    "Y": 1,
+  }
+
+ ❯ test/backbone/backbone.test.ts:320:37
+    318|       }
+    319|       // Seed 1 has both kinds (two T, one Y), so the rule is held bot…
+    320|       if (seed === 1) expect(kinds).toEqual({ T: 2, Y: 1 });
+       |                                     ^
+    321|       // The no-through-line case is met, so the guard (Y below 150°, …
+    322|       if (NO_THROUGH_SEEDS.has(seed)) expect(noThrough, 'three-arm jun…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/backbone/backbone.test.ts > S4 on the CITY flat fixture (§4.3; §16 M0 (c)) > seed 2: through-roads run to the frame's edge with their bearings (§4.3 *Result*)
+AssertionError: way:11 ends on the border: expected undefined to be defined
+ ❯ test/backbone/backbone.test.ts:230:51
+    228|         const pl = wayLine(ways.get(w.id) ?? []);
+    229|         const end = [pl[0], pl[pl.length - 1]].find((p) => border.has(…
+    230|         expect(end, `${w.id} ends on the border`).toBeDefined();
+       |                                                   ^
+    231|         // Its bearing (C-0236 (18)): the compass bearing from its gat…
+    232|         // of the gate's own S3 bearing (the through-road runs on alon…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/backbone/backbone.test.ts > S4 on the CITY flat fixture (§4.3; §16 M0 (c)) > seed 5: §13.2 — no two spines run closer than their class separation for more than one step length
+AssertionError: expected 3597.671369005154 to be less than or equal to 2500
+ ❯ test/backbone/backbone.test.ts:245:57
+    243|       const cls = new Map(run.s4.network.ways.map((w) => [w.id, w.clas…
+    244|       const sep = (a: string, b: string): number => Math.max(WAYS.num(…
+    245|       expect(worstParallelRun(wayEdges(run.plat), sep)).toBeLessThanOr…
+       |                                                         ^
+    246|     });
+    247|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5cd/seeds.test.ts > Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect > seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing
+AssertionError: expected 3399.4612808502466 to be less than 3300
+ ❯ test/growth/s5cd/seeds.test.ts:183:32
+    181|       expect(two.windowsCm).toEqual([]);
+    182|       expect(three.clearanceCm).toBe(3_300);
+    183|       expect(three.maxClearCm).toBeLessThan(three.clearanceCm);
+       |                                ^
+    184|       expect(three.windowsCm).toEqual([]);
+    185|       // The frame is the cause: the same seed on Q150's boundary fram…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 33 passed (37)
+   Start at  11:59:48
+   Duration  47.56s (tests 89%, transform 9%, import 2%)
+

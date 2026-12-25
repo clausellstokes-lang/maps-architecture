@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 35ms
+   ❯ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     × under 500 m of open ground a direction means nothing: a pick 400 m from the frame's side leaves by that side 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > under 500 m of open ground a direction means nothing: a pick 400 m from the frame's side leaves by that side
+AssertionError: expected 47642.90722920393 to be close to 44055.45087127657, received difference is 3587.45635792736, but expected 0.0005
+ ❯ test/siting/radius.test.ts:104:43
+    102|     expect(far(L, pick.node, first.nodes[first.nodes.length - 1])).toB…
+    103|     expect(L.points[endOf(r)].y).toBeGreaterThan(97_000);
+    104|     expect(r.cost - TREE.dist[pick.node]).toBeCloseTo(first.cost, 3);
+       |                                           ^
+    105|     expect(angularGap(r.bearingCdeg, seenFrom(pick))).toBeGreaterThan(…
+    106|     // At its own bearing on a pick farther in, the radius is taken.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (11)
+      Tests  1 failed | 61 passed (69)
+   Start at  11:26:48
+   Duration  12.04s (tests 58%, import 22%, transform 18%, setup 1%)
+

@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5cd/legality.test.ts (40 tests) 44ms
+ ✓ |layout| test/growth/s5cd/growth.test.ts (22 tests) 5660ms
+   ✓ S5c on a walled hand case (9)
+     ✓ every junction it made has its arms ≥ 30° apart (the 30° rule) 379ms
+     ✓ both sides of the arterial grow streets: the seeds alternate sides along it (C-0254 (3)), walled and ribbon 468ms
+     ✓ at growthArea’s own spacing — seeds half a seed spacing apart, the sides alternating — every seed’s street grows, on both sides (C-0260 (1)) 1587ms
+     ✓ walled, at growthArea’s spacing and at 0.9 of it, no street leaving the arterial dead-ends after one or two steps: every later step reads the far side of the way its street left (C-0263 (1)) 656ms
+     ✓ on a bent arterial at growthArea’s spacing — 8° (walled) and 6° (ribbon) per seed spacing, short segments — every seed’s street grows, on its own side (C-0262 (1)) 1816ms
+ ✓ |layout| test/growth/s5cd/city.test.ts (11 tests) 37465ms
+   ✓ S5 on the flat fixture (5)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 4004ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 3163ms
+     ✓ seed 1 {}: streets in their stage, no wall crossed, records = arena 9817ms
+     ✓ is deterministic: two runs give the same records and the same level digests 6124ms
+   ✓ the seeds (C-0254 (3)) (4)
+     ✓ lie on the arterials inside stage 1’s wall, half a seed spacing apart along each, their sides alternating, clear of the bands 982ms
+     ✓ each seed’s side follows its position along its run — left at an even n, right at an odd one — never the count of seeds kept (C-0260 (2)) 6294ms
+     ✓ seed 2 {}: S5c's streets leave their arterials on both sides 7069ms
+ ✓ |layout| test/growth/s5cd/locator.test.ts (8 tests) 29883ms
+   ✓ faceLocator equals pointLocate on the CITY fixture (2)
+     ✓ for every cell and its three neighbour points 26748ms
+     ✓ every vertex of level 1 or coarser lies on an edge of level 1 or coarser 2931ms
+ ✓ |layout| test/growth/s5cd/heading.test.ts (9 tests) 93ms
+ ✓ |layout| test/growth/s5cd/draws.test.ts (15 tests) 202700ms
+   ✓ Q150: the growth stage draws at every seed of the site fixture from the sweep's boundary frame (1 100 ha, 50 ha walled) (12)
+     ✓ seed 1: S5c seeds stage 1 and draws from the growth stage's own streams 15558ms
+     ✓ seed 2: S5c seeds stage 1 and draws from the growth stage's own streams 17343ms
+     ✓ seed 3: S5c seeds stage 1 and draws from the growth stage's own streams 17793ms
+     ✓ seed 4: S5c seeds stage 1 and draws from the growth stage's own streams 16273ms
+     ✓ seed 5: S5c seeds stage 1 and draws from the growth stage's own streams 15321ms
+     ✓ seed 6: S5c seeds stage 1 and draws from the growth stage's own streams 16834ms
+     ✓ seed 7: S5c seeds stage 1 and draws from the growth stage's own streams 17721ms
+     ✓ seed 8: S5c seeds stage 1 and draws from the growth stage's own streams 12581ms
+     ✓ seed 9: S5c seeds stage 1 and draws from the growth stage's own streams 15282ms
+     ✓ seed 10: S5c seeds stage 1 and draws from the growth stage's own streams 15783ms
+     ✓ seed 11: S5c seeds stage 1 and draws from the growth stage's own streams 15453ms
+     ✓ seed 12: S5c seeds stage 1 and draws from the growth stage's own streams 4009ms
+   ✓ Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for (3)
+     ✓ seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 5403ms
+     ✓ seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 11525ms
+     ✓ seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 5815ms
+
+ Test Files  6 passed (6)
+      Tests  105 passed (105)
+   Start at  10:37:43
+   Duration  283.82s (tests 97%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s15/near10/chunk-008.json

@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1798384159 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1798384159 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (20 tests | 1 failed) 5504ms
+   ❯ the search over directions and the choice (src/siting/course.ts; C-0603) (5)
+     × a course that visits a node twice is no candidate: the next price is tried, and the best simple one kept, else the one given 151ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the search over directions and the choice (src/siting/course.ts; C-0603) > a course that visits a node twice is no candidate: the next price is tried, and the best simple one kept, else the one given
+AssertionError: expected 14 to be 15 // Object.is equality
+
+- Expected
++ Received
+
+- 15
++ 14
+
+ ❯ test/siting/course.test.ts:306:40
+    304|       }
+    305|       const kept = calmCourse(l, weight, part, { nearCm: NEAR_CM, befo…
+    306|       expect(new Set(kept.nodes).size).toBe(kept.nodes.length);
+       |                                        ^
+    307|       // Where every price gives such a course, the one given stands, …
+    308|       if (loops === 3) expect(kept.nodes).toEqual(part);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (20)
+   Start at  10:34:23
+   Duration  9.00s (tests 62%, transform 31%, import 7%)
+
+  Transform  |layout| transforming modules took 2.73s · 31% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 6397ms
+   ❯ streets that meet, part and meet again are counted (C-0603) (2)
+     × the slice reports them, of its routes as laid 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > streets that meet, part and meet again are counted (C-0603) > the slice reports them, of its routes as laid
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/siting/course.test.ts:356:32
+    354|     const s = on(0.3, 4);
+    355|     expect(s.report.meetAgain).toBe(meetAgain(s.routes));
+    356|     expect(s.report.meetAgain).toBe(1);
+       |                                ^
+    357|     expect(on(0.3, 2).report.meetAgain).toBe(0);
+    358|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (7)
+      Tests  1 failed | 17 passed (21)
+   Start at  11:46:07
+   Duration  10.30s (tests 63%, transform 30%, import 6%)
+
+  Transform  |layout| transforming modules took 3.05s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

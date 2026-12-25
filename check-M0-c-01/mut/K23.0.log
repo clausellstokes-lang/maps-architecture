@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 6904ms
+   ❯ the courses as recorded (round S15) (3)
+     × the cone at 30 %, seed 2 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S15) > the cone at 30 %, seed 2
+AssertionError: expected '6b3118cb7951d51d' to be '48ca295d88476ef0' // Object.is equality
+
+Expected: "48ca295d88476ef0"
+Received: "6b3118cb7951d51d"
+
+ ❯ test/siting/course.test.ts:365:41
+    363|   for (const [grade, seed, digest] of [[0.3, 2, '48ca295d88476ef0'], […
+    364|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    365|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    366|     });
+    367|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (7)
+      Tests  1 failed | 18 passed (21)
+   Start at  11:47:55
+   Duration  12.46s (tests 57%, transform 37%, import 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.46s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

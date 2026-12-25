@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 197ms
+   ❯ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     × a requested bearing is served as before: no radius 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > a requested bearing is served as before: no radius
+AssertionError: expected 7353 to be 4312 // Object.is equality
+
+- Expected
++ Received
+
+- 4312
++ 7353
+
+ ❯ test/siting/radius.test.ts:140:22
+    138|     const [r] = gateRoutes(TREE, [pick]).routes;
+    139|     expect(r.bearingCdeg).toBe(10_000);
+    140|     expect(endOf(r)).toBe(rimAtBearing(L, pick.at.x, pick.at.y, 10_000…
+       |                      ^
+    141|   });
+    142|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 6 passed (11)
+   Start at  11:30:12
+   Duration  5.94s (transform 66%, import 29%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.81s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -150081306 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-150081306 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (20 tests | 1 failed) 5373ms
+   ❯ the search over directions and the choice (src/siting/course.ts; C-0603) (5)
+     × the directions the course arrives and leaves with count as turns of it 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the search over directions and the choice (src/siting/course.ts; C-0603) > the directions the course arrives and leaves with count as turns of it
+AssertionError: expected +0 not to be +0 // Object.is equality
+ ❯ test/siting/course.test.ts:280:46
+    278|     const to = row[6];
+    279|     const at = (fromDir: number): number[] => turnCourse(L, { weight: …
+    280|     expect(direction(L, from, at(3)[1])).not.toBe(0);
+       |                                              ^
+    281|     expect(direction(L, from, at(0)[1])).not.toBe(3);
+    282|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (3)
+      Tests  1 failed | 12 passed (20)
+   Start at  10:29:08
+   Duration  8.57s (tests 64%, transform 30%, import 6%)
+
+  Transform  |layout| transforming modules took 2.50s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,127 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 6636ms
+   ❯ a course that needs nothing stands as it is (C-0603) (1)
+     × flat towns: every route as solved, nothing searched, nothing near 677ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a course that needs nothing stands as it is (C-0603) > flat towns: every route as solved, nothing searched, nothing near
+AssertionError: expected [ { ordinal: +0, …(7) }, …(6) ] to deeply equal [ { ordinal: +0, …(7) }, …(6) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+        "x": 3106,
+        "y": -2578,
+      },
+      "attachIndex": 3,
+      "bearingCdeg": 14994,
+-     "charged": 6488,
++     "charged": 31181,
+      "cost": 286424.8246450443,
+      "nodes": [
+        22910,
+        22710,
+        22511,
+@@ -133,11 +133,11 @@
+        "x": -1461,
+        "y": 4162,
+      },
+      "attachIndex": 0,
+      "bearingCdeg": 33224,
+-     "charged": 6806,
++     "charged": 31502,
+      "cost": 281838.38268587436,
+      "nodes": [
+        23507,
+        23706,
+        23905,
+@@ -261,11 +261,11 @@
+        "x": 3512,
+        "y": 2536,
+      },
+      "attachIndex": 4,
+      "bearingCdeg": 6027,
+-     "charged": 5258,
++     "charged": 39981,
+      "cost": 306818.784762384,
+      "nodes": [
+        23310,
+        23311,
+        23511,
+@@ -406,11 +406,11 @@
+        "x": -4074,
+        "y": 23,
+      },
+      "attachIndex": 1,
+      "bearingCdeg": 24508,
+-     "charged": 5058,
++     "charged": 37009,
+      "cost": 294748.5573557238,
+      "nodes": [
+        23107,
+        23106,
+        23105,
+@@ -545,11 +545,11 @@
+        "x": -1207,
+        "y": -3808,
+      },
+      "attachIndex": 2,
+      "bearingCdeg": 19804,
+-     "charged": 8218,
++     "charged": 33896,
+      "cost": 272354.49841476436,
+      "nodes": [
+        22707,
+        22508,
+        22308,
+@@ -673,11 +673,11 @@
+        "x": 3106,
+        "y": -2578,
+      },
+      "attachIndex": 3,
+      "bearingCdeg": 10552,
+-     "charged": 3780,
++     "charged": 29774,
+      "cost": 273549.6030595702,
+      "nodes": [
+        22910,
+        22911,
+        22912,
+@@ -802,11 +802,11 @@
+        "x": -1461,
+        "y": 4162,
+      },
+      "attachIndex": 0,
+      "bearingCdeg": 1713,
+-     "charged": 7930,
++     "charged": 33816,
+      "cost": 272561.4737092436,
+      "nodes": [
+        23507,
+        23707,
+        23907,
+
+ ❯ test/siting/course.test.ts:235:24
+    233|   it('flat towns: every route as solved, nothing searched, nothing nea…
+    234|     for (const s of [s3Slice(flatFixture(1, { tables: EVEN })), ...[1,…
+    235|       expect(s.routes).toEqual(s.solvedRoutes);
+       |                        ^
+    236|       expect(s.report.nearCm).toEqual(s.gates.map(() => 0));
+    237|       expect(s.report.work['route.nodes']).toBe(plazaTree(s.lattice).s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (7)
+      Tests  1 failed | 10 passed (21)
+   Start at  11:47:24
+   Duration  10.97s (tests 61%, transform 32%, import 6%)
+
+  Transform  |layout| transforming modules took 3.43s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

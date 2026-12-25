@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 754099188 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=754099188 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 39ms
+   ❯ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     × under 500 m of open ground a direction means nothing: a pick 400 m from the frame's side leaves by that side 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > under 500 m of open ground a direction means nothing: a pick 400 m from the frame's side leaves by that side
+AssertionError: expected 47642.90722920393 to be close to 44055.45087127657, received difference is 3587.45635792736, but expected 0.0005
+ ❯ test/siting/radius.test.ts:104:43
+    102|     expect(far(L, pick.node, first.nodes[first.nodes.length - 1])).toB…
+    103|     expect(L.points[endOf(r)].y).toBeGreaterThan(97_000);
+    104|     expect(r.cost - TREE.dist[pick.node]).toBeCloseTo(first.cost, 3);
+       |                                           ^
+    105|     expect(angularGap(r.bearingCdeg, seenFrom(pick))).toBeGreaterThan(…
+    106|     // At its own bearing on a pick farther in, the radius is taken.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 15 passed (23)
+   Start at  10:15:20
+   Duration  9.13s (tests 39%, transform 37%, import 23%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.32s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

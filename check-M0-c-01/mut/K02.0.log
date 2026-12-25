@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 7396ms
+   ❯ the search over directions and the choice (src/siting/course.ts; C-0603) (5)
+     × a course that visits a node twice is no candidate: the next price is tried, and the best simple one kept, else the one given 162ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the search over directions and the choice (src/siting/course.ts; C-0603) > a course that visits a node twice is no candidate: the next price is tried, and the best simple one kept, else the one given
+AssertionError: expected 14 to be 15 // Object.is equality
+
+- Expected
++ Received
+
+- 15
++ 14
+
+ ❯ test/siting/course.test.ts:319:40
+    317|       }
+    318|       const kept = calmCourse(l, weight, part, { nearCm: NEAR_CM, befo…
+    319|       expect(new Set(kept.nodes).size).toBe(kept.nodes.length);
+       |                                        ^
+    320|       // Where every price gives such a course, the one given stands, …
+    321|       if (loops === 3) expect(kept.nodes).toEqual(part);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (7)
+      Tests  1 failed | 26 passed (33)
+   Start at  11:44:32
+   Duration  17.66s (tests 66%, transform 24%, import 9%)
+

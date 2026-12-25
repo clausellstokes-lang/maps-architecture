@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/fwall.test.ts (12 tests | 1 failed) 575ms
+   ❯ F-WALL's gate rungs (C-0085) (12)
+     × well apart is half the even spacing of the gates asked, 180 degrees ÷ n, from every gate that stands 208ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > well apart is half the even spacing of the gates asked, 180 degrees ÷ n, from every gate that stands
+AssertionError: expected [ 2923, 4210 ] to deeply equal [ 4210 ]
+
+- Expected
++ Received
+
+  [
++   2923,
+    4210,
+  ]
+
+ ❯ test/siting/fwall.test.ts:105:63
+    103|     expect(to(2, [], [a, near, wide])).toEqual([wide]);
+    104|     // Beside a third gate, though far from the twin, is not well apar…
+    105|     expect(to(4, [candidateAt(PLAIN, 180)], [a, wide, near])).toEqual(…
+       |                                                               ^
+    106|   });
+    107|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (11)
+      Tests  1 failed | 98 passed (106)
+   Start at  11:32:01
+   Duration  225.45s (tests 95%, transform 2%, import 2%)
+

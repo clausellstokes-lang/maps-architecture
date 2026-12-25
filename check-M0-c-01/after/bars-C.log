@@ -1,0 +1,25 @@
+C cone 25 % seed 20: gates 3, laid again 3, near m 0 -> 0, turn-backs 150 -> 0, steepest edge 0.211 -> 0.249 (x1.18), 60-degree turns at most x0.82 of the bound, T of the laid routes differs true, meet 1, rungs 
+C cone 45 % seed 20: gates 3, laid again 3, near m 48 -> 0, turn-backs 147 -> 0, steepest edge 0.402 -> 0.450 (x1.12), 60-degree turns at most x0.98 of the bound, T of the laid routes differs true, meet 1, rungs 
+C plane 20/12 % seed 20: gates 3, laid again 1, near m 0 -> 0, turn-backs 1 -> 0, steepest edge 0.186 -> 0.201 (x1.08), 60-degree turns at most x0.64 of the bound, T of the laid routes differs true, meet 0, rungs 
+C cone 25 % seed 21: gates 3, laid again 3, near m 0 -> 0, turn-backs 149 -> 0, steepest edge 0.214 -> 0.249 (x1.16), 60-degree turns at most x0.77 of the bound, T of the laid routes differs true, meet 0, rungs 
+C cone 45 % seed 21: gates 3, laid again 3, near m 0 -> 0, turn-backs 141 -> 0, steepest edge 0.375 -> 0.450 (x1.20), 60-degree turns at most x1.12 of the bound, T of the laid routes differs true, meet 0, rungs 
+C plane 20/12 % seed 21: gates 3, laid again 1, near m 0 -> 0, turn-backs 3 -> 0, steepest edge 0.210 -> 0.210 (x1.00), 60-degree turns at most x1.01 of the bound, T of the laid routes differs true, meet 1, rungs 
+C cone 25 % seed 22: gates 3, laid again 3, near m 0 -> 0, turn-backs 169 -> 0, steepest edge 0.194 -> 0.250 (x1.29), 60-degree turns at most x1.03 of the bound, T of the laid routes differs true, meet 1, rungs 
+C cone 45 % seed 22: gates 3, laid again 3, near m 100 -> 0, turn-backs 181 -> 1, steepest edge 0.344 -> 0.449 (x1.31), 60-degree turns at most x1.11 of the bound, T of the laid routes differs true, meet 0, rungs 
+C plane 20/12 % seed 22: gates 3, laid again 1, near m 0 -> 0, turn-backs 1 -> 0, steepest edge 0.217 -> 0.217 (x1.00), 60-degree turns at most x1.59 of the bound, T of the laid routes differs true, meet 0, rungs 
+C cone 25 % seed 23: gates 3, laid again 3, near m 55 -> 0, turn-backs 128 -> 0, steepest edge 0.226 -> 0.250 (x1.11), 60-degree turns at most x1.13 of the bound, T of the laid routes differs true, meet 0, rungs 
+C cone 45 % seed 23: gates 3, laid again 3, near m 285 -> 0, turn-backs 123 -> 1, steepest edge 0.360 -> 0.442 (x1.23), 60-degree turns at most x0.98 of the bound, T of the laid routes differs true, meet 0, rungs 
+C plane 20/12 % seed 23: gates 3, laid again 2, near m 0 -> 0, turn-backs 3 -> 0, steepest edge 0.197 -> 0.210 (x1.07), 60-degree turns at most x1.30 of the bound, T of the laid routes differs true, meet 1, rungs 
+C cone 25 % seed 24: gates 3, laid again 3, near m 0 -> 0, turn-backs 132 -> 0, steepest edge 0.235 -> 0.250 (x1.06), 60-degree turns at most x1.20 of the bound, T of the laid routes differs true, meet 1, rungs 
+C cone 45 % seed 24: gates 3, laid again 3, near m 0 -> 0, turn-backs 165 -> 0, steepest edge 0.367 -> 0.446 (x1.21), 60-degree turns at most x1.02 of the bound, T of the laid routes differs true, meet 0, rungs 
+C plane 20/12 % seed 24: gates 3, laid again 0, near m 0 -> 0, turn-backs 0 -> 0, steepest edge 0.213 -> 0.213 (x1.00), 60-degree turns at most x1.65 of the bound, T of the laid routes differs false, meet 0, rungs 
+C cone 25 % seed 25: gates 3, laid again 3, near m 0 -> 0, turn-backs 132 -> 0, steepest edge 0.204 -> 0.250 (x1.22), 60-degree turns at most x0.92 of the bound, T of the laid routes differs true, meet 0, rungs 
+C cone 45 % seed 25: gates 3, laid again 3, near m 220 -> 0, turn-backs 144 -> 1, steepest edge 0.332 -> 0.445 (x1.34), 60-degree turns at most x1.08 of the bound, T of the laid routes differs true, meet 0, rungs 
+C plane 20/12 % seed 25: gates 3, laid again 3, near m 0 -> 0, turn-backs 7 -> 0, steepest edge 0.207 -> 0.207 (x1.00), 60-degree turns at most x2.34 of the bound, T of the laid routes differs true, meet 0, rungs 
+C cone 25 % seed 26: gates 3, laid again 3, near m 0 -> 0, turn-backs 161 -> 0, steepest edge 0.237 -> 0.250 (x1.05), 60-degree turns at most x1.07 of the bound, T of the laid routes differs true, meet 0, rungs 
+C cone 45 % seed 26: gates 3, laid again 3, near m 48 -> 0, turn-backs 118 -> 0, steepest edge 0.359 -> 0.449 (x1.25), 60-degree turns at most x1.24 of the bound, T of the laid routes differs true, meet 0, rungs 
+C plane 20/12 % seed 26: gates 3, laid again 1, near m 0 -> 0, turn-backs 1 -> 0, steepest edge 0.196 -> 0.224 (x1.14), 60-degree turns at most x0.55 of the bound, T of the laid routes differs true, meet 0, rungs 
+C cone 25 % seed 27: gates 3, laid again 3, near m 0 -> 0, turn-backs 146 -> 0, steepest edge 0.211 -> 0.250 (x1.18), 60-degree turns at most x1.18 of the bound, T of the laid routes differs true, meet 1, rungs 
+C cone 45 % seed 27: gates 3, laid again 3, near m 47 -> 0, turn-backs 167 -> 0, steepest edge 0.378 -> 0.446 (x1.18), 60-degree turns at most x1.49 of the bound, T of the laid routes differs true, meet 1, rungs 
+C plane 20/12 % seed 27: gates 3, laid again 1, near m 0 -> 0, turn-backs 1 -> 0, steepest edge 0.185 -> 0.219 (x1.19), 60-degree turns at most x0.72 of the bound, T of the laid routes differs true, meet 0, rungs 
+C: 24 towns, 0 faulty

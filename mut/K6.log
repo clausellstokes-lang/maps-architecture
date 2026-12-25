@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1209988743 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1209988743 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (20 tests | 1 failed) 2638ms
+   ❯ a street on a made slope (C-0603) (9)
+     × what no price parts is counted by gate, and refuses nothing 156ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > what no price parts is counted by gate, and refuses nothing
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/siting/course.test.ts:160:50
+    158|     const s = on(1, 6);
+    159|     lawful(s);
+    160|     expect(s.report.nearCm.some((cm) => cm > 0)).toBe(true);
+       |                                                  ^
+    161|     expect(s.report.unserved).toEqual([]);
+    162|     expect(s.gates).toHaveLength(s.n);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (3)
+      Tests  1 failed | 4 passed (20)
+   Start at  10:27:06
+   Duration  5.74s (tests 47%, transform 43%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.38s · 43% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

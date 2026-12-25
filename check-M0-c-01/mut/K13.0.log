@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 1443ms
+   ❯ a street on a made slope (C-0603) (10)
+     × 60 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not 708ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > 60 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not
+AssertionError: expected 44 to be less than or equal to 2
+ ❯ test/siting/course.test.ts:127:50
+    125|           const was = s.solvedRoutes[i].nodes;
+    126|           expect(bends(l, was).backs.length).toBeGreaterThan(30);
+    127|           expect(bends(l, r.nodes).backs.length).toBeLessThanOrEqual(2…
+       |                                                  ^
+    128|         });
+    129|       }
+ ❯ test/siting/course.test.ts:124:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (7)
+      Tests  1 failed | 1 passed (21)
+   Start at  11:46:18
+   Duration  5.36s (transform 59%, tests 28%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.04s · 59% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

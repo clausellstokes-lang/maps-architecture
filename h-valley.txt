@@ -1,0 +1,40 @@
+1 2000 far 49542 2 -> 49542 2 redraw1/0:2
+1 2000 near 1879 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+1 4000 far 4707 2 -> 51848 2 redraw1/0:2
+1 4000 near 4707 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+2 2000 far 48922 2 -> 48922 2 redraw1/0:2
+2 2000 near 2690 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+2 4000 far 7002 2 -> 52521 2 redraw1/0:2
+2 4000 near 7002 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+3 2000 far 4749 2 -> 48277 2 redraw1/0:2
+3 2000 near 4749 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+3 4000 far 7484 2 -> 50840 2 redraw1/0:2
+3 4000 near 7484 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+4 2000 far 49232 2 -> 49232 2 redraw1/0:2
+4 2000 near Infinity 1 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+4 4000 far 7742 2 -> 51017 2 redraw1/0:2
+4 4000 near 7742 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+5 2000 far 49854 2 -> 49854 2 redraw1/0:2
+5 2000 near 2364 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+5 4000 far 4238 2 -> 52330 2 redraw1/0:2
+5 4000 near 4238 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+6 2000 far 48509 2 -> 48509 2 redraw1/0:2
+6 2000 near 276 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+6 4000 far 8711 2 -> 50100 2 redraw1/0:2
+6 4000 near 8711 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+7 2000 far 49280 2 -> 49280 2 redraw1/0:2
+7 2000 near 2538 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+7 4000 far 8463 2 -> 52384 2 redraw1/0:2
+7 4000 near 8463 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+8 2000 far 47768 2 -> 47768 2 redraw1/0:2
+8 2000 near 692 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+8 4000 far 4563 2 -> 50255 2 redraw1/0:2
+8 4000 near 4563 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+9 2000 far 47242 2 -> 47242 2 redraw1/0:2
+9 2000 near 679 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+9 4000 far 8624 2 -> 50049 2 redraw1/0:2
+9 4000 near 8624 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+10 2000 far 1975 2 -> 49597 2 redraw1/0:2
+10 2000 near 1975 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1
+10 4000 far 8484 2 -> 52371 2 redraw1/0:2
+10 4000 near 8484 2 -> Infinity 1 redraw1/0:0 redraw1/0:1 drop1/0:-1

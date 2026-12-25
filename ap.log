@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -946635743 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-946635743 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/apart.test.ts (5 tests | 1 failed) 23713ms
+   ❯ where no two gates stand so near the rule moves nothing (C-0603) (2)
+     × river CITY 1 to 20: the same 5269ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/apart.test.ts > where no two gates stand so near the rule moves nothing (C-0603) > river CITY 1 to 20: the same
+AssertionError: expected '7d14726154c2718d' to be 'a28677bab294844e' // Object.is equality
+
+Expected: "a28677bab294844e"
+Received: "7d14726154c2718d"
+
+ ❯ same test/siting/apart.test.ts:75:44
+     73|     const at0 = s3Slice(site(true));
+     74|     if (least(at0) <= 10_000) return false;
+     75|     expect(digestOf(s3Slice(site(false)))).toBe(digestOf(at0));
+       |                                            ^
+     76|     return true;
+     77|   }
+ ❯ test/siting/apart.test.ts:91:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  09:56:11
+   Duration  27.60s (tests 87%, transform 11%, import 2%)
+

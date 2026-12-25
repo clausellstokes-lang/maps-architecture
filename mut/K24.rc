@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/course.test.ts > streets that meet, part and meet again are counted (C-0603) > pairs whose shared nodes make two runs or more

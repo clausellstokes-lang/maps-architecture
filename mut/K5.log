@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -465848523 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-465848523 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (20 tests | 1 failed) 2409ms
+   ❯ a street on a made slope (C-0603) (9)
+     × where the first price leaves legs near, the dearer ones part them, and the best of all is kept 414ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > where the first price leaves legs near, the dearer ones part them, and the best of all is kept
+AssertionError: expected [ +0, +0, 10552 ] to deeply equal [ +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+    0,
+    0,
+-   0,
++   10552,
+  ]
+
+ ❯ test/siting/course.test.ts:153:31
+    151|       const s = on(grade, seed);
+    152|       lawful(s);
+    153|       expect(s.report.nearCm).toEqual([0, 0, 0]);
+       |                               ^
+    154|     }
+    155|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (3)
+      Tests  1 failed | 3 passed (20)
+   Start at  10:27:00
+   Duration  5.63s (transform 45%, tests 44%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.47s · 45% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

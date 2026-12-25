@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 17ms
+   ❯ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     × a pick at 30, 45 and 60 degrees ends within 3 degrees of its own bearing, by the least-cost way to that rim node 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > a pick at 30, 45 and 60 degrees ends within 3 degrees of its own bearing, by the least-cost way to that rim node
+AssertionError: expected 3316 to be less than or equal to 300
+ ❯ test/siting/radius.test.ts:53:57
+     51|       const pick = pickAt(degrees, 40_000);
+     52|       const [r] = gateRoutes(TREE, [pick]).routes;
+     53|       expect(angularGap(r.bearingCdeg, seenFrom(pick))).toBeLessThanOr…
+       |                                                         ^
+     54|       const end = endOf(r);
+     55|       expect(end).toBe(rimAtBearing(L, pick.at.x, pick.at.y, seenFrom(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed (11)
+   Start at  11:30:31
+   Duration  5.47s (transform 67%, import 32%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.56s · 67% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

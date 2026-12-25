@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 415ms
+   ❯ a street on a made slope (C-0603) (10)
+     × 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not 395ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not
+AssertionError: expected 752591.1577464903 to be close to 855693.3475170158, received difference is 103102.18977052544, but expected 0.005
+ ❯ test/siting/course.test.ts:91:20
+     89|     expect(r.bearingCdeg).toBe(was.bearingCdeg);
+     90|     // Its cost is the lattice's own along it, its pick's place where …
+     91|     expect(r.cost).toBeCloseTo(costOf(l, r.nodes), 2);
+       |                    ^
+     92|     const pick = (s.picks.find((p) => p.ordinal === r.ordinal) as Gate…
+     93|     if (r.nodes.join() !== was.nodes.join()) expect(r.pickAt).toBe(r.n…
+ ❯ lawful test/siting/course.test.ts:80:11
+ ❯ test/siting/course.test.ts:119:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (7)
+      Tests  1 failed (21)
+   Start at  11:46:45
+   Duration  5.32s (transform 78%, import 13%, tests 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.97s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > two routes at one point: the later pick is re-drawn from its next candidate, and both then stand as gates

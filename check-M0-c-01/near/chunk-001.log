@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/gates.test.ts (25 tests) 1638ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (13)
+     ✓ seed 1: N gates, each on the level set where its route first leaves the stage, none shared 319ms
+   ✓ destinations and gate sites (§4.2 S3 (13), C-0032) (2)
+     ✓ is deterministic: the same seed gives the same slice, byte for byte 307ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 21893ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 680ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: under a tenth of the vertex reads that every side takes 20804ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 2955ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 1382ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 754ms
+ ✓ |layout| test/siting/fwall.test.ts (12 tests) 2524ms
+   ✓ F-WALL's gate rungs (C-0085) (12)
+     ✓ every place is offered once: the far fourth first, then the second and the third in rank order, then the drop 349ms
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 423ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3) 1116ms
+ ✓ |layout| test/siting/levelset.test.ts (36 tests) 2164ms
+   ✓ the level set (C-0017) (36)
+     ✓ seed 1, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 501ms
+     ✓ seed 7, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 318ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 250ms
+
+ Test Files  6 passed (6)
+      Tests  105 passed (105)
+   Start at  11:19:03
+   Duration  36.90s (tests 87%, import 7%, transform 6%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/near/chunk-001.json

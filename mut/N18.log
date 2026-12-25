@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -312861498 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-312861498 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 210ms
+   ❯ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     × both searches are charged; the second one, cut at the limit, leaves the first course and refuses nothing 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > both searches are charged; the second one, cut at the limit, leaves the first course and refuses nothing
+Error: route.nodes reached
+ ❯ h src/siting/routes.ts:124:40
+    122|     h: (v: number): number => {
+    123|       search.count += 1;
+    124|       if (search.count >= limit) throw new WorkLimitReached(search.cou…
+       |                                        ^
+    125|       const p = lattice.points[v];
+    126|       if (target !== null) return lattice.minCostPerCm * Math.sqrt((p.…
+ ❯ hOf ../kernel/src/geom/path.ts:157:15
+ ❯ relax ../kernel/src/geom/path.ts:174:25
+ ❯ Object.expand ../kernel/src/geom/path.ts:71:51
+ ❯ run ../kernel/src/geom/path.ts:182:8
+ ❯ search ../kernel/src/geom/path.ts:206:13
+ ❯ astar ../kernel/src/geom/path.ts:250:39
+ ❯ alongRadius src/siting/routes.ts:158:11
+ ❯ gateRoutes src/siting/routes.ts:218:40
+ ❯ test/siting/radius.test.ts:161:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 19 passed (23)
+   Start at  10:20:25
+   Duration  8.33s (tests 43%, transform 32%, import 24%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.59s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

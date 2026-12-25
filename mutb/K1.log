@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 522414813 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=522414813 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 353ms
+   ❯ a street on a made slope (C-0603) (10)
+     × 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not 342ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ lawful test/siting/course.test.ts:104:73
+    102|   // T, the threshold, the gates' points and edges and the outline are…
+    103|   const T = fieldT(l, s.solvedRoutes, stageA(s.site));
+    104|   expect(Buffer.from(T.T.buffer).equals(Buffer.from(s.field.T.buffer))…
+       |                                                                         ^
+    105|   const round = { reachCm: 15_000, first: true };
+    106|   const set = levelSet(T, s.threshold.t, { keepClear: [s.plaza.ring], …
+ ❯ test/siting/course.test.ts:119:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (21)
+   Start at  10:49:38
+   Duration  3.56s (transform 72%, import 16%, tests 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.48s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

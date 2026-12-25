@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/picks.test.ts (14 tests) 895ms
+   ✓ nested picks (§4.2 S3 (4)) (10)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 371ms
+ ✓ |layout| test/siting/radius.test.ts (11 tests) 2169ms
+   ✓ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     ✓ flat CITY 1 to 10: at most 12 of 70 outer courses within 5 degrees of one of the four axes (an even spread has 7.8) 2020ms
+ ✓ |layout| test/siting/one-selection.test.ts (2 tests) 170ms
+ ✓ |layout| test/siting/moved-gates.test.ts (7 tests) 1772ms
+   ✓ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     ✓ each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was 430ms
+     ✓ the gates' own points give a slice equal to the one given 487ms
+     ✓ small sites, each gate slid by up to 40 m either way: as many gates, each on its route at the point given 752ms
+ ✓ |layout| test/siting/rings.test.ts (7 tests) 3548ms
+   ✓ the walls drawn by the town's key (4)
+     ✓ is the town's own whatever its size and its frame, and the run's as the bare fixture's 3291ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 2024ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1133ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 354ms
+
+ Test Files  6 passed (6)
+      Tests  49 passed (49)
+   Start at  11:19:03
+   Duration  16.14s (tests 68%, import 17%, transform 14%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/near/chunk-002.json

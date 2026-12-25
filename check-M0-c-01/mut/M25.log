@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 4344ms
+   ❯ a street on a made slope (C-0603) (10)
+     × beside a river no street takes a crossing it did not have 140ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > beside a river no street takes a crossing it did not have
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/siting/course.test.ts:85:88
+     83|     // It crosses the edge once, at its gate, on the lattice edge it h…
+     84|     expect(leaves(s, r)).toBe(g.routeIndex);
+     85|     expect(r.nodes.slice(g.routeIndex + 1).every((v) => s.levelSet.sel…
+       |                                                                                        ^
+     86|     expect([r.nodes[g.routeIndex], r.nodes[g.routeIndex + 1]]).toEqual…
+     87|     expect(new Set(r.nodes).size).toBe(r.nodes.length);
+ ❯ lawful test/siting/course.test.ts:80:11
+ ❯ test/siting/course.test.ts:217:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (11)
+      Tests  1 failed | 82 passed (95)
+   Start at  11:35:48
+   Duration  213.46s (tests 97%, transform 2%, import 2%)
+

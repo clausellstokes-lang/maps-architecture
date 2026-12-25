@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1780083208 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1780083208 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (20 tests | 1 failed) 5348ms
+   ❯ the courses as recorded (round S15) (3)
+     × the cone at 30 %, seed 2 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S15) > the cone at 30 %, seed 2
+AssertionError: expected 'd059b5beecfcbf12' to be '48ca295d88476ef0' // Object.is equality
+
+Expected: "48ca295d88476ef0"
+Received: "d059b5beecfcbf12"
+
+ ❯ test/siting/course.test.ts:352:41
+    350|   for (const [grade, seed, digest] of [[0.3, 2, '48ca295d88476ef0'], […
+    351|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    352|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    353|     });
+    354|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (20)
+   Start at  10:35:10
+   Duration  8.51s (tests 64%, transform 29%, import 6%)
+
+  Transform  |layout| transforming modules took 2.47s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

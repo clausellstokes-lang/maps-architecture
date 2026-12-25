@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 4422ms
+   ❯ a street on a made slope (C-0603) (10)
+     × beside a river no street takes a crossing it did not have 271ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > beside a river no street takes a crossing it did not have
+AssertionError: expected [ '3408,3409', '3409,3410' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "3408,3409",
++   "3409,3410",
++ ]
+
+ ❯ test/siting/course.test.ts:100:53
+     98|     const wet = (nodes: readonly number[]): string[] => nodes.slice(1)…
+     99|     const had = new Set(wet(was.nodes));
+    100|     expect(wet(r.nodes).filter((e) => !had.has(e))).toEqual([]);
+       |                                                     ^
+    101|   });
+    102|   // T, the threshold, the gates' points and edges and the outline are…
+ ❯ lawful test/siting/course.test.ts:80:11
+ ❯ test/siting/course.test.ts:217:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (7)
+      Tests  1 failed | 8 passed (21)
+   Start at  11:45:51
+   Duration  9.12s (tests 50%, transform 41%, import 8%)
+
+  Transform  |layout| transforming modules took 3.67s · 41% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

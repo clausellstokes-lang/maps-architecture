@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/apart.test.ts (0 test)
+ ❯ |layout| test/siting/course.test.ts (0 test)
+ ❯ |layout| test/siting/decks.test.ts (0 test)
+ ❯ |layout| test/siting/fwall.test.ts (0 test)
+ ❯ |layout| test/siting/gates.test.ts (0 test)
+ ❯ |layout| test/siting/moved-gates.test.ts (0 test)
+ ❯ |layout| test/siting/picks.test.ts (0 test)
+ ❯ |layout| test/siting/radius.test.ts (0 test)
+ ❯ |layout| test/siting/shore.test.ts (0 test)
+ ❯ |layout| test/siting/stage-edge.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 10 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/apart.test.ts [ packages/layout/test/siting/apart.test.ts ]
+ FAIL  |layout| test/siting/course.test.ts [ packages/layout/test/siting/course.test.ts ]
+ FAIL  |layout| test/siting/decks.test.ts [ packages/layout/test/siting/decks.test.ts ]
+ FAIL  |layout| test/siting/fwall.test.ts [ packages/layout/test/siting/fwall.test.ts ]
+ FAIL  |layout| test/siting/gates.test.ts [ packages/layout/test/siting/gates.test.ts ]
+ FAIL  |layout| test/siting/moved-gates.test.ts [ packages/layout/test/siting/moved-gates.test.ts ]
+ FAIL  |layout| test/siting/picks.test.ts [ packages/layout/test/siting/picks.test.ts ]
+ FAIL  |layout| test/siting/radius.test.ts [ packages/layout/test/siting/radius.test.ts ]
+ FAIL  |layout| test/siting/shore.test.ts [ packages/layout/test/siting/shore.test.ts ]
+ FAIL  |layout| test/siting/stage-edge.test.ts [ packages/layout/test/siting/stage-edge.test.ts ]
+Error: Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../kernel/src/adapters/simplex-noise.ts:8:1
+      6| // is made: its permutation table is drawn once, in the constructor, f…
+      7| // arithmetic is + − × and Math.floor on doubles, the same on every IE…
+      8| import { createNoise2D } from 'simplex-noise';
+       | ^
+      9| import type { Stream } from '../rng/index.js';
+     10|
+ ❯ ../kernel/src/noise/index.ts:14:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+
+ Test Files  10 failed | 1 passed (11)
+      Tests  2 passed (2)
+   Start at  11:23:39
+   Duration  4.01s (import 35%, setup 32%, tests 20%, transform 9%, worker 4%)
+
+    Isolate  11 workers spawned · ~65ms startup each (spawn + environment, per file)
+             at least ~652ms faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 138ms
+   ❯ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     × a slice whose nucleus stands off the frame's centre sends its roads along that nucleus's radii 66ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > a slice whose nucleus stands off the frame's centre sends its roads along that nucleus's radii
+AssertionError: expected 1339 to be less than or equal to 300
+ ❯ test/siting/radius.test.ts:132:92
+    130|       const end = s.lattice.points[endOf(r)];
+    131|       if (Math.hypot(end.x - p.at.x, end.y - p.at.y) < RADIUS_ROOM_CM)…
+    132|       expect(angularGap(r.bearingCdeg, bearingCdeg(p.at.x - centre.x, …
+       |                                                                                            ^
+    133|     }
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (11)
+      Tests  1 failed | 100 passed (106)
+   Start at  11:37:43
+   Duration  226.74s (tests 96%, import 2%, transform 2%)
+

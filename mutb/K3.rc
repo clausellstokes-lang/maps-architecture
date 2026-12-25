@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/course.test.ts > the search over directions and the choice (src/siting/course.ts; C-0603) > a street that already stands costs 0.7: the bound allows for it, and the course is the least-cost one

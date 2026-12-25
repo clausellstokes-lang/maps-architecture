@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 1999ms
+   ❯ a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) (2)
+     × its one target is the rim node it had, by the least-cost way outside the stage 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) > its one target is the rim node it had, by the least-cost way outside the stage
+AssertionError: expected 130 to be 135 // Object.is equality
+
+- Expected
++ Received
+
+- 135
++ 130
+
+ ❯ test/siting/radius.test.ts:198:38
+    196|     const re = s.report.gateRungs.filter((r) => r.rung === 'reroute');
+    197|     expect(re.length).toBeGreaterThan(0);
+    198|     for (const r of re) expect(r.to).toBe(r.from);
+       |                                      ^
+    199|     // The nearest of all rim nodes, outside the stage, is another one…
+    200|     const { route } = rerouted(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 9 passed (11)
+   Start at  11:27:08
+   Duration  4.99s (tests 41%, transform 39%, import 20%, setup 1%)
+

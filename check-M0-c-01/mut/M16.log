@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 125ms
+   ❯ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     × both searches are charged; the second one, cut at the limit, leaves the first course and refuses nothing 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > both searches are charged; the second one, cut at the limit, leaves the first course and refuses nothing
+AssertionError: expected 3784 to be 272 // Object.is equality
+
+- Expected
++ Received
+
+- 272
++ 3784
+
+ ❯ test/siting/radius.test.ts:159:37
+    157|     const whole = gateRoutes(tree, [pick]);
+    158|     const second = whole.charged - first;
+    159|     expect(whole.routes[0].charged).toBe(whole.charged);
+       |                                     ^
+    160|     expect(second).toBeGreaterThan(first);
+    161|     const cut = gateRoutes(tree, [pick], { nodeLimit: second });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 7 passed (11)
+   Start at  11:30:19
+   Duration  5.29s (transform 66%, import 31%, tests 2%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.34s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

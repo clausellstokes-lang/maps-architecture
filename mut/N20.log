@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s15/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2133132031 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2133132031 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/fwall.test.ts (12 tests | 1 failed) 690ms
+   ❯ F-WALL's gate rungs (C-0085) (12)
+     × every place is offered once: the far fourth first, then the second and the third in rank order, then the drop 158ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > every place is offered once: the far fourth first, then the second and the third in rank order, then the drop
+AssertionError: expected [ { rung: 'redraw', …(5) }, …(3) ] to deeply equal [ { rung: 'redraw', …(5) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -10,24 +10,24 @@
+    {
+      "attempt": 2,
+      "from": 4030,
+      "ordinal": 1,
+      "rung": "redraw",
+-     "to": 2914,
++     "to": 4030,
+      "with": 0,
+    },
+    {
+      "attempt": 3,
+-     "from": 2914,
++     "from": 4030,
+      "ordinal": 1,
+      "rung": "redraw",
+-     "to": 2996,
++     "to": 4030,
+      "with": 0,
+    },
+    {
+      "attempt": 0,
+-     "from": 2996,
++     "from": 4030,
+      "ordinal": 1,
+      "rung": "drop",
+      "to": -1,
+      "with": 0,
+    },
+
+ ❯ test/siting/fwall.test.ts:122:34
+    120|       const asked = (ordinal: number, ranked: number[]): GatePick => (…
+    121|       const s = s3Slice(site, { requestedN: 2, picks: [asked(0, [a]), …
+    122|       expect(s.report.gateRungs).toEqual([
+       |                                  ^
+    123|         { rung: 'redraw', ordinal: 1, with: 0, attempt: 1, from: a, to…
+    124|         { rung: 'redraw', ordinal: 1, with: 0, attempt: 2, from: far, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 16 passed (23)
+   Start at  10:20:41
+   Duration  8.38s (tests 41%, transform 33%, import 25%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.70s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,1 @@
+{"family":"relief60t","seed":12,"until":"S5","bugs":["S3 E_INVARIANT"],"details":["S3 E_INVARIANT water: the trace's side -19772,-401 → -18902,-7221 lies over water or a reservation and is no water gate's course (§4.4 *Water and the waterfront*; N-54 (1))"],"ms":1149}

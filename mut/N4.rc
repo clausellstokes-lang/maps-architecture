@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a re-draw takes the first candidate well apart from the other gates, wherever it stands in the list

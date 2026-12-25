@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 3193ms
+   ❯ a street on a made slope (C-0603) (10)
+     × a course whose first leg outside turns back at the gate's edge gets one that does not 129ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > a course whose first leg outside turns back at the gate's edge gets one that does not
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/siting/course.test.ts:177:55
+    175|         if (bends(s.lattice, was.nodes).backs.includes(at + 1)) sharp …
+    176|         const backs = bends(s.lattice, r.nodes).backs;
+    177|         expect(backs.includes(s.gates[i].routeIndex)).toBe(false);
+       |                                                       ^
+    178|         expect(backs.includes(s.gates[i].routeIndex + 1)).toBe(false);
+    179|       });
+ ❯ test/siting/course.test.ts:172:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (7)
+      Tests  1 failed | 5 passed (21)
+   Start at  11:45:11
+   Duration  8.00s (transform 49%, tests 41%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.82s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

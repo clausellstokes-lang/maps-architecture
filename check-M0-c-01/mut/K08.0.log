@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 3967ms
+   ❯ a street on a made slope (C-0603) (10)
+     × a road laid again goes round the stage, though straight through it would be shorter 505ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > a road laid again goes round the stage, though straight through it would be shorter
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/siting/course.test.ts:85:88
+     83|     // It crosses the edge once, at its gate, on the lattice edge it h…
+     84|     expect(leaves(s, r)).toBe(g.routeIndex);
+     85|     expect(r.nodes.slice(g.routeIndex + 1).every((v) => s.levelSet.sel…
+       |                                                                                        ^
+     86|     expect([r.nodes[g.routeIndex], r.nodes[g.routeIndex + 1]]).toEqual…
+     87|     expect(new Set(r.nodes).size).toBe(r.nodes.length);
+ ❯ lawful test/siting/course.test.ts:80:11
+ ❯ test/siting/course.test.ts:194:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (7)
+      Tests  1 failed | 6 passed (21)
+   Start at  11:45:41
+   Duration  8.08s (tests 50%, transform 40%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.19s · 40% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,55 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/decks.test.ts (9 tests) 12130ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (8)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 1016ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 526ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 1558ms
+     ✓ the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 407ms
+     ✓ the small river frame at seed 765046355 (Q52 D) 448ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 3363ms
+     ✓ the small river frame at seed 3484178840 (Q52 D) 334ms
+     ✓ the river at CITY, seed 62: gates 1 and 5 stand in the river as (5) solves their routes 4168ms
+   ✓ F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6)) (1)
+     ✓ smallSite(3), river at x 200–240 m, deck at y 0, four picks given: one deck re-solve of gate 3, one re-draw, T the field of the standing routes, no second re-draw 304ms
+ ✓ |layout| test/siting/apart.test.ts (5 tests) 108202ms
+   ✓ no two gates at most 100 m apart (§4.2 S3 (7); C-0603) (3)
+     ✓ a made valley that two routes leave by: two gates well apart, or one gate and a drop 1400ms
+     ✓ over random small sites, flat and tilted, no two gates of a slice stand at most 100 m apart 6618ms
+   ✓ where no two gates stand so near the rule moves nothing (C-0603) (2)
+     ✓ flat CITY 1 to 20: byte-identical with the cell at 0 and at 100 9769ms
+     ✓ river CITY 1 to 20: the same 90409ms
+ ✓ |layout| test/siting/clear.test.ts (25 tests) 27088ms
+   ✓ the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) (5)
+     ✓ Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza 5872ms
+     ✓ every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land 1613ms
+   ✓ a rounded selection holds the triangles near a ring kept clear (C-0602) (1)
+     ✓ rings laid outside the rounded line, where the rounding alone takes the nodes away: held, the land asked still the threshold's 589ms
+   ✓ the clearing on the registered family's slices (C-0496; round S5's pins of the s4 check's F1 / F2) (4)
+     ✓ the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none 4332ms
+     ✓ the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none 2289ms
+     ✓ the small river frame's seed 103: T's own set holds every node near the plaza, and the rounding alone would drop one: the slice holds it 11840ms
+ ✓ |layout| test/siting/course.test.ts (21 tests) 5823ms
+   ✓ a street on a made slope (C-0603) (10)
+     ✓ 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not 470ms
+     ✓ 60 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not 817ms
+     ✓ on a plane a street winds in bends and does not wriggle: 60 degrees no more often than twice its turn-backs and once every 100 m 645ms
+     ✓ where the first price leaves legs near, the dearer ones part them, and the best of all is kept 519ms
+     ✓ a course whose first leg outside turns back at the gate's edge gets one that does not 333ms
+     ✓ a road laid again goes round the stage, though straight through it would be shorter 419ms
+     ✓ the streets are laid in the gates' order, whatever the order of the picks 301ms
+     ✓ on tilted CITY ground, a road re-routed outside among them, the same holds 717ms
+   ✓ a course that needs nothing stands as it is (C-0603) (1)
+     ✓ flat towns: every route as solved, nothing searched, nothing near 647ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 596ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 508ms
+ ✓ |layout| test/siting/field.test.ts (8 tests) 412ms
+
+ Test Files  6 passed (6)
+      Tests  79 passed (79)
+   Start at  10:48:20
+   Duration  162.14s (tests 96%, transform 2%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s15/gates/near/chunk-000.json

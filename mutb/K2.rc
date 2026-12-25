@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/course.test.ts > the search over directions and the choice (src/siting/course.ts; C-0603) > a course that visits a node twice is no candidate: the next price is tried, and the best simple one kept, else the one given

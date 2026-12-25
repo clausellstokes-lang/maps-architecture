@@ -1,0 +1,235 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/enceinte/trace.test.ts (22 tests | 1 failed) 15068ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 3170ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 2594ms
+   ✓ §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) (3)
+     ✓ small seed 6, the outward field: the committed wall departs from the boundary by ≤ 40 m everywhere, every gate on it exactly 922ms
+     ✓ small seed 6, the inward field: the committed wall departs from the boundary by ≤ 40 m everywhere, every gate on it exactly 601ms
+     ✓ a trace that cannot keep the band is refused E_INVARIANT `band`, nothing committed: a boundary grazing a lake whose shore lies 100 m off it (the band measured from the boundary as given, not the water-spliced ring) 111ms
+   ✓ the departure measure (N-7): the exact largest distance, to a stated tolerance (1)
+     ✓ reads a side's farthest point between metre samples: never above the exact value, never more than DEPARTURE_TOL_CM below it 0ms
+   ✓ the band proved again inside the batch, on the wall as committed (C-0232 (2); N-8) (2)
+     ✓ a way's vertex 25 cm beyond that chord's farthest point, 40.18 m from the boundary: the insertion routes the wall through it (§3.6 step 3) and the batch is refused E_INVARIANT `band`, nothing written 572ms
+     ✓ without the way the same trace commits, its chord across the bay 39.93 m out at most (the line the batch was given keeps the band) 658ms
+   ✓ the barred rings proved again on the wall as committed (N-11, N-18: the in-commit edge proof; §4.4 *Water and the waterfront*) (2)
+     ✓ a way's vertex in the core 20 cm off the side: the wall routed through it lies over the core, so the batch is refused E_INVARIANT `water`, nothing written 100ms
+     ✓ without the way the same trace commits, its south side 10 cm off the core 77ms
+   ✓ the band measured from the boundary as given, never the ring after the water splice (C-0232 (3); N-9) (2)
+     ✓ on flat ground the trace keeps the chord and the report reads its departure from the boundary as given: 16 m and more 134ms
+     ✓ under an outward field the smoothing holds the band of the boundary as given: the line and its departure pinned 392ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 813ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 808ms
+     ✓ writes the minimal Enceinte and one main Gate per gate site, in order, not counting water gates (none here) 1ms
+   ❯ pull, smooth and simplify on the flat fixture (§4.4 S5a (2), (3)) (2)
+     × the pull is the identity but for the pins on flat ground; 3 pinned smoothing passes; the simplify leaves no free vertex below 20 m or 100° 5ms
+     ✓ reads the smoothing passes and the simplify's minimum segment from walls.json (a changed cell changes the trace) 1440ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ is registered as `base` and is the trace the commits run 1ms
+     ✓ refuses the waterfront policies and placements M1 builds, notBuilt('M1') 48ms
+     ✓ a gate site off its boundary is a caller's error (§4.4: every gate lies on the boundary it was picked on) 42ms
+     ✓ commits the trace in S5a's batch (§4.1's S5 row, k = 1) after S3's 838ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 1731ms
+ ❯ |layout| test/enceinte/water.test.ts (18 tests | 3 failed) 9028ms
+   ❯ the water gate on a synthetic river (C-0087) (8)
+     ✓ seed 1: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 3566ms
+     × seed 1: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water 10ms
+     ✓ seed 1: the strips end at the banks — no strip face lies in the water 8ms
+     × seed 4: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 1824ms
+     × seed 4: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water 2ms
+     ✓ seed 4: the strips end at the banks — no strip face lies in the water 7ms
+     ✓ the pull keeps each water crossing where the boundary crosses: under a field pulling the vertices about the crossings out, the bank points stay on the shores 2988ms
+     ✓ waterGates(trace, water, k) reads the water through the façade: one gate per crossing, in trace order 4ms
+   ✓ crossings and grazes (C-0226 (7)) (3)
+     ✓ a boundary crossing the river bank to bank makes one crossing per passage, its bank points on the two banks, the chord across 1ms
+     ✓ a boundary dipping into the water and back to the same bank is a graze: no gate, the trace follows the shore 1ms
+     ✓ a main gate standing in the water keeps the boundary's own course between the banks (no chord across it) 0ms
+   ✓ the chord in the water, tested exactly (N-10): no ring side crossed, the islands among them (3)
+     ✓ a land spit 5 cm wide across the chord between two of its nine-tenths samples: the chord is not taken 4ms
+     ✓ an island under the chord, above the course: the chord crosses the hole's ring and is not taken; the same river without the island takes it 1ms
+     ✓ waterRings reads a water face's holes (its islands) through the façade 6ms
+   ✓ a crossing whose chord would leave the water (C-0226 (7); §2.2 rule 7) (2)
+     ✓ crossWater: the oblique crossing takes no chord and keeps the boundary's own course between its banks; the square crossing takes the chord 1ms
+     ✓ through the strategy: the oblique crossing is routed along its banks to a clear chord and commits, each water gate one wall_gate edge (C-0324; was refused E_INVARIANT `water` under C-0300) 602ms
+   ✓ the generated lifecycle stamp is @plat/model's one builder (Q87, c-02's copy; m-01 S1's L30) (2)
+     ✓ generated(epoch) deep-equals generatedLifecycle(epoch) at epoch 0 and a later epoch, a fresh object per call 1ms
+     ✓ an unlawful epoch is refused as the builder refuses it (the same RangeError) 1ms
+ ❯ |layout| test/enceinte/strips.test.ts (13 tests | 4 failed) 6453ms
+   ❯ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1457ms
+     × seed 3: the strips end at each gate's corridor — none enters it, each reaches it 27ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1022ms
+     × seed 5: the strips end at each gate's corridor — none enters it, each reaches it 22ms
+     ✓ the setback lines are L1 chains carrying the structural setback role on the enceinte; a strip cannot be merged away 12ms
+     × reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 1ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 748ms
+   ❯ the strips at the map border and from the arena alone (3)
+     × a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 633ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 762ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 875ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 796ms
+   ✓ the wall is a barrier (§4.6): kerb(F) beside the wall stops at the strip (2)
+     ✓ the town face's kerb meets no strip and keeps the inner setback distance from the wall outside the gates' corridors 54ms
+     ✓ a synthetic L1 lane planned through the strip is refused by the barrier; one inside the town is admitted 35ms
+stdout | test/growth/s5ab/bar-2.test.ts > the S5a / S5b bar on CITY seeds 21 – 40 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+21: 4.053 km/km², gates on primaries 1 of 15
+22: 4.154 km/km², gates on primaries 1 of 15
+23: 3.785 km/km², gates on primaries 1 of 15
+24: 4.101 km/km², gates on primaries 1 of 15
+25: 4.008 km/km², gates on primaries 1 of 15
+26: 3.909 km/km², gates on primaries 1 of 15
+27: 3.999 km/km², gates on primaries 1 of 15
+28: 3.952 km/km², gates on primaries 1 of 15
+29: 4.019 km/km², gates on primaries 1 of 15
+30: 4.218 km/km², gates on primaries 1 of 15
+31: 4.121 km/km², gates on primaries 1 of 15
+32: 4.197 km/km², gates on primaries 1 of 15
+33: 4.171 km/km², gates on primaries 1 of 15
+34: 4.111 km/km², gates on primaries 1 of 15
+35: 4.125 km/km², gates on primaries 1 of 15
+36: 4.148 km/km², gates on primaries 1 of 15
+37: 3.996 km/km², gates on primaries 1 of 15
+38: 4.094 km/km², gates on primaries 1 of 15
+39: 3.855 km/km², gates on primaries 1 of 15
+40: 4.006 km/km², gates on primaries 1 of 15
+
+ ✓ |layout| test/growth/s5ab/bar-2.test.ts (1 test) 152604ms
+   ✓ the S5a / S5b bar on CITY seeds 21 – 40 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 152601ms
+stdout | test/growth/s5ab/bar-1.test.ts > the S5a / S5b bar on CITY seeds 1 – 20 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+1: 3.983 km/km², gates on primaries 1 of 15
+2: 4.028 km/km², gates on primaries 1 of 15
+3: 3.985 km/km², gates on primaries 1 of 15
+4: 4.050 km/km², gates on primaries 1 of 15
+5: 3.990 km/km², gates on primaries 1 of 15
+6: 4.005 km/km², gates on primaries 1 of 15
+7: 4.122 km/km², gates on primaries 1 of 15
+8: 4.228 km/km², gates on primaries 1 of 15
+9: 4.200 km/km², gates on primaries 1 of 15
+10: 3.952 km/km², gates on primaries 1 of 15
+11: 4.028 km/km², gates on primaries 1 of 15
+12: 3.950 km/km², gates on primaries 1 of 15
+13: 4.166 km/km², gates on primaries 1 of 15
+14: 3.991 km/km², gates on primaries 1 of 15
+15: 4.167 km/km², gates on primaries 1 of 15
+16: 4.173 km/km², gates on primaries 1 of 15
+17: 4.186 km/km², gates on primaries 1 of 15
+18: 3.979 km/km², gates on primaries 1 of 15
+19: 4.025 km/km², gates on primaries 1 of 15
+20: 4.011 km/km², gates on primaries 1 of 15
+
+ ✓ |layout| test/growth/s5ab/bar-1.test.ts (1 test) 157128ms
+   ✓ the S5a / S5b bar on CITY seeds 1 – 20 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 157126ms
+ ✓ |layout| test/enceinte/ways.test.ts (6 tests) 950ms
+   ✓ an arena way with no gate whose run ends inside a strip's band (Q131; N-52; the registered hand record) (3)
+     ✓ outer, 20 m on the outer side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not 353ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > the strips (C-0033) > seed 3: the strips end at each gate's corridor — none enters it, each reaches it
+AssertionError: expected 689.3586764899807 to be greater than or equal to 690
+ ❯ test/enceinte/strips.test.ts:90:23
+     88|             const d = pathDist(q, way.path);
+     89|             // No strip vertex inside the corridor (2 cm for the latti…
+     90|             expect(d).toBeGreaterThanOrEqual(way.h - 10);
+       |                       ^
+     91|             nearest = Math.min(nearest, d);
+     92|           }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > the strips (C-0033) > seed 5: the strips end at each gate's corridor — none enters it, each reaches it
+AssertionError: expected 687.0328636829873 to be greater than or equal to 690
+ ❯ test/enceinte/strips.test.ts:90:23
+     88|             const d = pathDist(q, way.path);
+     89|             // No strip vertex inside the corridor (2 cm for the latti…
+     90|             expect(d).toBeGreaterThanOrEqual(way.h - 10);
+       |                       ^
+     91|             nearest = Math.min(nearest, d);
+     92|           }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > the strips (C-0033) > reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line
+AssertionError: expected 1464.0972584001643 to be greater than or equal to 1485
+ ❯ test/enceinte/strips.test.ts:162:31
+    160|     expect(Math.min(...di)).toBeGreaterThanOrEqual(785);
+    161|     expect(Math.max(...di)).toBeLessThanOrEqual(815);
+    162|     expect(Math.min(...dout)).toBeGreaterThanOrEqual(1485);
+       |                               ^
+    163|     expect(Math.max(...dout)).toBeLessThanOrEqual(1515);
+    164|     // The inner setback 9 m and the band 3 m: the inner line at 1.5 +…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > the strips at the map border and from the arena alone > a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor
+AssertionError: expected 0 to be greater than 0
+ ❯ test/enceinte/strips.test.ts:205:29
+    203|     const half = c.site.frame.widthCm / 2;
+    204|     const onBorder = edgesWith(c.plat, 'setback').filter((e) => [e.a, …
+    205|     expect(onBorder.length).toBeGreaterThan(0);
+       |                             ^
+    206|     // No outer strip takes a way's corridor: no strip vertex inside i…
+    207|     const strips = ownedFaces(c, 'wall_strip:1-outer');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |layout| test/enceinte/trace.test.ts > pull, smooth and simplify on the flat fixture (§4.4 S5a (2), (3)) > the pull is the identity but for the pins on flat ground; 3 pinned smoothing passes; the simplify leaves no free vertex below 20 m or 100°
+AssertionError: expected 98 to be less than 98
+ ❯ test/enceinte/trace.test.ts:298:32
+    296|     expect(rep.smoothPasses).toBe(3);
+    297|     expect(rep.simplify.skipped).toBe(false);
+    298|     expect(rep.simplify.after).toBeLessThan(rep.simplify.before);
+       |                                ^
+    299|     expect(rep.rungs).toEqual([]);
+    300|     expect(rep.closure).toBe('ring');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |layout| test/enceinte/water.test.ts > the water gate on a synthetic river (C-0087) > seed 1: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water
+ FAIL  |layout| test/enceinte/water.test.ts > the water gate on a synthetic river (C-0087) > seed 4: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/enceinte/water.test.ts:92:23
+     90|       for (const e of across) {
+     91|         const gates = e.rows.filter((r) => r.role === 'wall_gate');
+     92|         expect(gates).toHaveLength(1);
+       |                       ^
+     93|       }
+     94|       for (const g of c.commit.waterGates) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |layout| test/enceinte/water.test.ts > the water gate on a synthetic river (C-0087) > seed 4: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged
+AssertionError: expected 0 to be greater than or equal to 1
+ ❯ test/enceinte/water.test.ts:51:25
+     49|       const wg = c.commit.waterGates;
+     50|       const crossings = bankToBank(c.slice.levelSet.outline);
+     51|       expect(crossings).toBeGreaterThanOrEqual(1);
+       |                         ^
+     52|       expect(wg).toHaveLength(crossings);
+     53|       // N unchanged: the main gates are the gate sites, one each; the…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  8 failed | 53 passed (61)
+   Start at  10:17:53
+   Duration  347.92s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s15/near10/chunk-004.json

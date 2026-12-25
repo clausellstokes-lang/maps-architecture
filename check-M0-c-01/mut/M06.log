@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/fwall.test.ts (12 tests | 1 failed) 1486ms
+   ❯ F-WALL's gate rungs (C-0085) (12)
+     × a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 584ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6))
+AssertionError: expected [] to deeply equal [ 4 ]
+
+- Expected
++ Received
+
+- [
+-   4,
+- ]
++ []
+
+ ❯ test/siting/fwall.test.ts:170:38
+    168|     const s = s3Slice(onPlane(2));
+    169|     const re = s.report.gateRungs.filter((r) => r.rung === 'reroute');
+    170|     expect(re.map((r) => r.ordinal)).toEqual([4]);
+       |                                      ^
+    171|     for (const r of re) {
+    172|       expect(r.to).not.toBe(-1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 9 passed (12)
+   Start at  11:26:39
+   Duration  3.74s (transform 44%, tests 41%, import 14%, setup 1%)
+

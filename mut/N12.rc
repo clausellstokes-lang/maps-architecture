@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > a slice whose nucleus stands off the frame's centre sends its roads along that nucleus's radii

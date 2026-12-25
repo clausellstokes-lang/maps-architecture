@@ -1,0 +1,149 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/fwall.test.ts (12 tests | 1 failed) 3693ms
+   ❯ F-WALL's gate rungs (C-0085) (12)
+     × a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 128ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2)
+AssertionError: expected [ [ 3804, 3805, 3806, 3807, …(72) ] ] to deeply equal [ [ 3804, 3805, 3806, 3807, …(73) ] ]
+
+- Expected
++ Received
+
+@@ -10,64 +10,63 @@
+      3891,
+      3892,
+      3972,
+      3973,
+      3974,
+-     3975,
+-     3976,
+-     4056,
+-     4057,
+-     4058,
+-     4059,
+-     4060,
+-     4140,
+-     4139,
+-     4138,
+-     4137,
+-     4136,
++     4054,
+      4135,
+-     4134,
+-     4133,
+-     4132,
+-     4131,
+-     4130,
+-     4129,
+-     4128,
+-     4127,
+-     4126,
+-     4125,
+-     4124,
+-     4123,
+-     4122,
+-     4121,
+-     4120,
+-     4119,
+-     4118,
+-     4117,
+-     4116,
+-     4115,
+-     4114,
+-     4113,
+-     4112,
+-     4111,
+-     4110,
+-     4109,
+-     4108,
+-     4107,
+-     4106,
+-     4105,
+-     4104,
+-     4103,
+-     4102,
+-     4101,
+-     4100,
+-     4099,
+-     4098,
+-     4097,
+-     4096,
+-     4095,
+-     4094,
++     4215,
++     4294,
++     4373,
++     4452,
++     4532,
++     4612,
++     4611,
++     4690,
++     4689,
++     4769,
++     4848,
++     4847,
++     4846,
++     4845,
++     4844,
++     4843,
++     4842,
++     4841,
++     4840,
++     4839,
++     4838,
++     4837,
++     4836,
++     4835,
++     4755,
++     4754,
++     4673,
++     4672,
++     4671,
++     4670,
++     4669,
++     4668,
++     4588,
++     4587,
++     4506,
++     4505,
++     4504,
++     4503,
++     4502,
++     4501,
++     4420,
++     4340,
++     4339,
++     4259,
++     4258,
++     4257,
++     4256,
++     4176,
++     4175,
++     4174,
++     4173,
+      4093,
+      4092,
+      4091,
+      4090,
+      4089,
+
+ ❯ test/siting/fwall.test.ts:242:42
+    240|     // The route kept as solved (it still re-enters the stage after it…
+    241|     expect(s.solvedRoutes.map((r) => r.nodes)).toEqual([first.nodes]);
+    242|     expect(s.routes.map((r) => r.nodes)).toEqual([first.nodes]);
+       |                                          ^
+    243|     expect(s.gates.length).toBe(1);
+    244|     expect(first.nodes.slice(s.gates[0].routeIndex + 1).some((v) => s.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (7)
+      Tests  1 failed | 32 passed (33)
+   Start at  11:46:52
+   Duration  16.39s (tests 66%, transform 25%, import 9%)
+

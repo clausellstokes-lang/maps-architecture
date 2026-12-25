@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/fwall.test.ts (12 tests | 1 failed) 1063ms
+   ❯ F-WALL's gate rungs (C-0085) (12)
+     × GATE_REDRAWS itself caps the re-draws: a pick ranking more coinciding candidates is dropped after 3 136ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > GATE_REDRAWS itself caps the re-draws: a pick ranking more coinciding candidates is dropped after 3
+AssertionError: expected [ [ 'redraw', 1, 2925 ], …(4) ] to deeply equal [ [ 'redraw', 1, 2925 ], …(3) ]
+
+- Expected
++ Received
+
+@@ -13,10 +13,15 @@
+      "redraw",
+      3,
+      2925,
+    ],
+    [
++     "redraw",
++     4,
++     2925,
++   ],
++   [
+      "drop",
+      0,
+      -1,
+    ],
+  ]
+
+ ❯ test/siting/fwall.test.ts:137:70
+    135|     const a = PLAIN.picks[0].node;
+    136|     const s = s3Slice(SITE, { requestedN: 2, picks: [pick(0, a, [a], P…
+    137|     expect(s.report.gateRungs.map((r) => [r.rung, r.attempt, r.to])).t…
+       |                                                                      ^
+    138|       ['redraw', 1, a],
+    139|       ['redraw', 2, a],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (11)
+      Tests  1 failed | 89 passed (95)
+   Start at  11:34:09
+   Duration  213.75s (tests 96%, transform 2%, import 2%)
+

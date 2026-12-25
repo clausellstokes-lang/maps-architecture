@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 23ms
+   ❯ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     × a ridge across the radius: a metre at most 2.5 times as dear is climbed, a dearer one keeps the cheapest way out 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > a ridge across the radius: a metre at most 2.5 times as dear is climbed, a dearer one keeps the cheapest way out
+AssertionError: expected 4712 to be 7353 // Object.is equality
+
+- Expected
++ Received
+
+- 7353
++ 4712
+
+ ❯ test/siting/radius.test.ts:90:24
+     88|       }
+     89|       const [r] = gateRoutes(tree, [pick]).routes;
+     90|       expect(endOf(r)).toBe(climbs ? ahead : firstEnd);
+       |                        ^
+     91|       expect(r.cost - tree.dist[pick.node]).toBeCloseTo(climbs ? radiu…
+     92|       const end = ridge.points[endOf(r)];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 2 passed (11)
+   Start at  11:27:01
+   Duration  3.30s (transform 66%, import 33%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.09s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

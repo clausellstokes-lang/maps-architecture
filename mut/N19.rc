@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/radius.test.ts > a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) > where no way leads there it goes to the nearest of all rim nodes

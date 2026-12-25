@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/course.test.ts > the search over directions and the choice (src/siting/course.ts; C-0603) > at the limit there is no course, the given one stands, and the states settled are counted

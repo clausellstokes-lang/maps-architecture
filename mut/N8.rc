@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > under 500 m of open ground a direction means nothing: a pick 400 m from the frame's side leaves by that side

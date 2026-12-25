@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/radius.test.ts > a road leaves along its own radius (§4.2 S3 (4); C-0603) > the radius is seen from the nucleus the caller names, in the deck rule too

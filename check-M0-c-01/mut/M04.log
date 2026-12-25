@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/fwall.test.ts (12 tests | 1 failed) 339ms
+   ❯ F-WALL's gate rungs (C-0085) (12)
+     × a re-draw takes the first candidate well apart from the other gates, wherever it stands in the list 78ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a re-draw takes the first candidate well apart from the other gates, wherever it stands in the list
+AssertionError: expected [ { rung: 'redraw', …(5) }, …(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,17 @@
+    {
+      "attempt": 1,
+      "from": 2925,
+      "ordinal": 1,
+      "rung": "redraw",
++     "to": 2925,
++     "with": 0,
++   },
++   {
++     "attempt": 2,
++     "from": 2925,
++     "ordinal": 1,
++     "rung": "redraw",
+      "to": 4517,
+      "with": 0,
+    },
+  ]
+
+ ❯ test/siting/fwall.test.ts:88:32
+     86|     expect(new Set([a, c, d]).size).toBe(3);
+     87|     const s = s3Slice(SITE, { requestedN: 2, picks: [pick(0, a, [a], P…
+     88|     expect(s.report.gateRungs).toEqual([{ rung: 'redraw', ordinal: 1, …
+       |                                ^
+     89|     expect(s.picks.map((p) => p.node)).toEqual([a, c]);
+     90|     expect(s.gates.length).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 3 passed (12)
+   Start at  11:26:31
+   Duration  2.84s (transform 69%, import 18%, tests 12%, setup 1%)
+

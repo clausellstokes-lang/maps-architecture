@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 433ms
+   ❯ a street on a made slope (C-0603) (10)
+     × 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not 426ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not
+AssertionError: expected [ +0, +0, 5182 ] to deeply equal [ +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+    0,
+    0,
+-   0,
++   5182,
+  ]
+
+ ❯ test/siting/course.test.ts:121:33
+    119|         lawful(s);
+    120|         expect(Math.max(...s.solvedRoutes.map((r) => bends(l, r.nodes)…
+    121|         expect(s.report.nearCm).toEqual(s.gates.map(() => 0));
+       |                                 ^
+    122|         // Longer legs, not a street straight up the hill: the town's …
+    123|         if (grade === 0.3) expect(Math.max(...s.routes.map((r) => stee…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (7)
+      Tests  1 failed (21)
+   Start at  11:46:01
+   Duration  4.79s (transform 75%, import 15%, tests 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.47s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

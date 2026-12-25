@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/course.test.ts (21 tests | 1 failed) 5260ms
+   ❯ a street on a made slope (C-0603) (10)
+     × on tilted CITY ground, a road re-routed outside among them, the same holds 826ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > on tilted CITY ground, a road re-routed outside among them, the same holds
+AssertionError: expected 341010 to be 481348 // Object.is equality
+
+- Expected
++ Received
+
+- 481348
++ 341010
+
+ ❯ test/siting/course.test.ts:227:42
+    225|     lawful(s);
+    226|     // route.nodes: the tree, then every search of every route, those …
+    227|     expect(s.report.work['route.nodes']).toBe(plazaTree(s.lattice).set…
+       |                                          ^
+    228|     expect(s.routes.reduce((a, r) => a + r.charged, 0)).toBeGreaterTha…
+    229|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (7)
+      Tests  1 failed | 9 passed (21)
+   Start at  11:47:36
+   Duration  9.31s (tests 57%, transform 35%, import 7%)
+
+  Transform  |layout| transforming modules took 3.18s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

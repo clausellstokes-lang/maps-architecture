@@ -1,0 +1,71 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 2 failed) 76205ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     × pins the junction each S5b road leaves on seed 2 9ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     × a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (400 ha, seed 3) 2096ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > pins the junction each S5b road leaves on seed 2
+AssertionError: expected [ 'way:14 way:7 -56408,-49654', …(6) ] to deeply equal [ 'way:14 way:13 -7422,77862', …(6) ]
+
+- Expected
++ Received
+
+  [
+-   "way:14 way:13 -7422,77862",
+-   "way:15 way:11 12015,-94144",
+-   "way:16 way:7 77028,49706",
+-   "way:17 way:13 -10717,95941",
+-   "way:18 way:1 84997,-41209",
+-   "way:19 way:15 -33425,-79288",
+-   "way:20 way:15 -10662,-85885",
++   "way:14 way:7 -56408,-49654",
++   "way:15 way:13 -100989,-187",
++   "way:16 way:14 -3888,-75932",
++   "way:17 way:7 -74625,-61309",
++   "way:18 way:1 -61909,77432",
++   "way:19 way:11 101402,-4414",
++   "way:20 way:3 63923,-74750",
+  ]
+
+ ❯ test/growth/s5ab/growth.test.ts:132:17
+    130|     const g = cityGrown(2);
+    131|     const got = g.growth.stages.flatMap((s) => s.roads.map((r) => `${r…
+    132|     expect(got).toEqual(FROM_SEED_2);
+       |                 ^
+    133|   });
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (400 ha, seed 3)
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "seed 3: stage 3: 0 primaries added for N_k 5 − c 4 (unserved [])",
++   "seed 3: stage 3: 1 destinations short on an uncapped stage",
+  ]
+
+ ❯ test/growth/s5ab/growth.test.ts:308:27
+    306|     const g = grow(flatFixture(3, { frameAreaHa: 400, walledHa: 30 }));
+    307|     // Every promise but the one this destination breaks by design: ea…
+    308|     expect(violations(g)).toEqual([`seed 3: stage 3: 0 primaries added…
+       |                           ^
+    309|     const s3 = g.growth.stages[2];
+    310|     expect(s3.unserved).toEqual([{ stage: 3, pick: 0, why: 'invalid', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  11:59:48
+   Duration  80.94s (tests 94%, transform 5%, import 1%)
+

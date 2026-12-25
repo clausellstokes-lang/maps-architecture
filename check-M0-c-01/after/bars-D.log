@@ -1,0 +1,7 @@
+D cone 30 % seed 2: gates 3, laid again 3, near m 52 -> 0, turn-backs 153 -> 0, steepest edge 0.253 -> 0.300 (x1.19), 60-degree turns at most x1.18 of the bound, T of the laid routes differs true, meet 0, rungs 
+D cone 30 % seed 10: gates 3, laid again 3, near m 53 -> 0, turn-backs 128 -> 0, steepest edge 0.280 -> 0.295 (x1.06), 60-degree turns at most x0.96 of the bound, T of the laid routes differs true, meet 0, rungs 
+D cone 30 % seed 1: gates 3, laid again 3, near m 0 -> 0, turn-backs 139 -> 0, steepest edge 0.265 -> 0.295 (x1.11), 60-degree turns at most x1.05 of the bound, T of the laid routes differs true, meet 0, rungs 
+D cone 60 % seed 1: gates 3, laid again 3, near m 203 -> 0, turn-backs 149 -> 0, steepest edge 0.446 -> 0.598 (x1.34), 60-degree turns at most x1.05 of the bound, T of the laid routes differs true, meet 1, rungs 
+D plane north 30 % seed 1: gates 3, laid again 1, near m 0 -> 0, turn-backs 5 -> 0, steepest edge 0.223 -> 0.267 (x1.20), 60-degree turns at most x0.29 of the bound, T of the laid routes differs true, meet 0, rungs 
+D flat seed 1: gates 3, laid again 0, near m 0 -> 0, turn-backs 0 -> 0, steepest edge 0.000 -> 0.000 (x0.00), 60-degree turns at most x2.71 of the bound, T of the laid routes differs false, meet 0, rungs 
+D: 6 towns, 0 faulty
