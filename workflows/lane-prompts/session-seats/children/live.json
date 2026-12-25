@@ -201,7 +201,7 @@
    "session": "session_01FE9mEtNsRPqemtUcj6TeeC",
    "branch": "wip/child-a05s18",
    "created": "2026-12-22T16:18:11Z",
-   "round": "M0-a-05 S18, the router's residual, seven lines (bound J842 @ 822cfd93); beside it the study of the 91 open cases (M0-a-05 S24) on wip/child-a05residual",
+   "round": "M0-a-05 S18, the router's residual, seven lines (bound J842 @ 822cfd93); beside it the study of the 91 open cases (M0-a-05 S24) on wip/child-a05residual; 2026-12-25 13:27Z: its check seat alone goes on over the finished runs (J893 (6))",
    "lanes": [
     "build/M0-a-05-fix-s18",
     "check/M0-a-05-close-s18"
@@ -428,7 +428,7 @@
    "round": "subject M: the towns the hunt finds without a map (Q316, Q317, Q318; class 1): a line for M0-c-01 S11 first",
    "lanes": [],
    "silent_minutes": 90,
-   "state": "rests: subject M handed back in three parts (d0bfac89d), filed"
+   "state": "done: subject M filed, S16 bound; archived (wip/child-river-towns @ d0bfac89d)"
   },
   {
    "letter": "FT",
@@ -592,7 +592,8 @@
    "lanes": [
     "build/M0-c-02-fix-s9",
     "check/M0-c-02-close-s9"
-   ]
+   ],
+   "state": "done: M0-c-02 S9 PASS (188592a63), joined on wip/wall-group-b @ f5983c637, lands with the one change, archived"
   },
   {
    "letter": "GG",
@@ -726,7 +727,8 @@
     "check/M0-c-02-close-s10",
     "build/M0-c-02-fix-s15",
     "check/M0-c-02-close-s15"
-   ]
+   ],
+   "state": "done: M0-c-02 S10 checked (FAIL on one line of source = LINE 3 of S16; d939596c0), joined on wip/wall-group-b @ f5983c637, archived"
   },
   {
    "letter": "GN",
@@ -749,6 +751,17 @@
    "round": "spec child: M0-b-03 S13 (the switch to the new block cutter) and M0-s-02 S2 (its cells) made final on the parts as built; docs/validation/s8-switch-2026-12-25/",
    "lanes": [
     "spec/s8-switch"
+   ]
+  },
+  {
+   "letter": "GW",
+   "session": "session_01FE9mExMCadm3skYdWnCY1V",
+   "branch": "wip/child-c04s9",
+   "created": "2026-12-25T13:28:43Z",
+   "round": "M0-c-04 S9 (later walls by the course, rounded edges, later main roads' picks; five lines): first a fresh reading in its own container, then the build (BUILDONLY, NEXT 12) on wip/wall-joined @ 60930ffb9",
+   "lanes": [
+    "build/M0-c-04-fix-s9",
+    "check/M0-c-04-close-s9"
    ]
   }
  ],
