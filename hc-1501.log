@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-01-s11/hunt
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 479336882 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=479336882 draws the same cases (Q96, C-0057)
+HUNT
+1603 contourIn 2 own 1 inside 2 clear false
+1635 contourIn 2 own 2 inside 1 clear false
+1785 contourIn 1 own 1 inside 0 clear true
+1809 contourIn 1 own 1 inside 0 clear true
+1902 contourIn 1 own 2 inside 0 clear true
+1912 contourIn 2 own 1 inside 2 clear false
+1940 contourIn 1 own 1 inside 0 clear true
+2126 contourIn 2 own 1 inside 2 clear false
+2196 contourIn 2 own 2 inside 0 clear false
+2337 contourIn 1 own 1 inside 0 clear true
+2393 contourIn 2 own 1 inside 0 clear true
+2402 contourIn 2 own 1 inside 3 clear false
+2466 contourIn 1 own 1 inside 0 clear true
+2509 contourIn 1 own 1 inside 0 clear true
+2689 contourIn 1 own 1 inside 0 clear true
+2931 contourIn 1 own 1 inside 0 clear true
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 25 skipped (26)
+   Start at  12:21:17
+   Duration  36.09s (tests 81%, transform 17%, import 2%)
+

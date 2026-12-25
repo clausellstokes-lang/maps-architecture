@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/course.test.ts (25 tests | 1 failed) 11598ms
+   ❯ a course keeps off the boundary (C-0604) (3)
+     × flat CITY 2, 6, 13, 32 and 33: beyond the fifth node from its gate no course has a node beside the boundary, though one of each town had as solved 1729ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a course keeps off the boundary (C-0604) > flat CITY 2, 6, 13, 32 and 33: beyond the fifth node from its gate no course has a node beside the boundary, though one of each town had as solved
+AssertionError: expected 6 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 6
+
+ ❯ test/siting/course.test.ts:329:78
+    327|       const far = (nodes: readonly number[], at: number): number => [.…
+    328|       expect(s.solvedRoutes.reduce((a, r) => a + far(r.nodes, leaves(s…
+    329|       s.gates.forEach((g, i) => expect(far(s.routes[i].nodes, g.routeI…
+       |                                                                              ^
+    330|     }
+    331|   });
+ ❯ test/siting/course.test.ts:329:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (25)
+   Start at  16:55:03
+   Duration  14.96s (tests 78%, transform 18%, import 4%)
+

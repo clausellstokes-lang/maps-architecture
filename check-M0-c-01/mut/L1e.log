@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/land.test.ts (12 tests | 1 failed) 27576ms
+   ❯ what the land does to a town (C-0604) (3)
+     × flat CITY 1 to 30, the rings drawn: at most 6 of the 170 outer roads end more than 20 degrees off their gate, no side of a first wall stands bare 23002ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/land.test.ts > what the land does to a town (C-0604) > flat CITY 1 to 30, the rings drawn: at most 6 of the 170 outer roads end more than 20 degrees off their gate, no side of a first wall stands bare
+AssertionError: expected 165 to be 170 // Object.is equality
+
+- Expected
++ Received
+
+- 170
++ 165
+
+ ❯ test/siting/land.test.ts:240:19
+    238|       if (Math.max(...at.map((b, i) => (i + 1 < at.length ? at[i + 1] …
+    239|     }
+    240|     expect(roads).toBe(170);
+       |                   ^
+    241|     expect(astray).toBeLessThanOrEqual(6);
+    242|     // One town has a sector of 183 degrees without a gate: its second…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (12)
+   Start at  16:53:37
+   Duration  30.85s (tests 90%, transform 9%, import 1%)
+

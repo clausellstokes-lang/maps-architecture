@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m3
+
+
+ Test Files  26 passed (26)
+      Tests  366 passed (366)
+   Start at  16:59:16
+   Duration  770.04s (tests 97%, import 2%, transform 1%)
+

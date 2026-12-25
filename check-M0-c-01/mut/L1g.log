@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m3
+
+ ❯ |layout| test/siting/land.test.ts (12 tests | 1 failed) 118ms
+   ❯ the land's factor (C-0604) (3)
+     × every edge of the lattice costs `edgeCost` times it, and so does every long step, by a second reading of the rule 107ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/land.test.ts > the land's factor (C-0604) > every edge of the lattice costs `edgeCost` times it, and so does every long step, by a second reading of the rule
+AssertionError: expected 0.2699972289066108 to be less than 1e-9
+ ❯ test/siting/land.test.ts:94:44
+     92|             const [a, b] = [L.points[u], L.points[v]];
+     93|             const want = edgeCost(costs, a, b, 0, 0, L.spacingCm) * ow…
+     94|             expect(Math.abs(w / want - 1)).toBeLessThan(1e-9);
+       |                                            ^
+     95|           }
+     96|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (12)
+   Start at  16:55:24
+   Duration  3.30s (transform 81%, import 14%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.55s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m3
+
+ ❯ |layout| test/siting/join.test.ts (15 tests | 1 failed) 115ms
+   ❯ outside: a road that meets another twice parts from it once (2)
+     × it takes the earlier one's way between the first and the last node they share, and may part from it after 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/join.test.ts > outside: a road that meets another twice parts from it once > it takes the earlier one's way between the first and the last node they share, and may part from it after
+AssertionError: expected [ 23254, 23255, 23056, 23057, …(84) ] to deeply equal [ 23254, 23055, 23056, 23057, …(84) ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    23254,
+-   23055,
++   23255,
+    23056,
+    23057,
+    23058,
+    23059,
+    23060,
+
+ ❯ test/siting/join.test.ts:142:27
+    140|     const own = b.slice(b.findIndex((v) => town[v] === 0), b.indexOf(s…
+    141|     expect(own.length).toBeLessThan(4);
+    142|     expect(outer(second)).toEqual([...own, ...a.slice(a.indexOf(shared…
+       |                           ^
+    143|     expect(second.gate.edge).toEqual([b[b.findIndex((v) => town[v] ===…
+    144|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (15)
+   Start at  16:55:58
+   Duration  3.73s (transform 76%, import 20%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.69s · 76% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

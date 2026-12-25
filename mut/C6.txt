@@ -1,0 +1,1 @@
+C6 RED 1 red, 10 green | it takes the earlier one's way between the first and the last node they share, and may par

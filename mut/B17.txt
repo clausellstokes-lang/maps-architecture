@@ -1,0 +1,1 @@
+B17 RED 3 red, 9 green | two routes at one point: the later pick is re-drawn from its next candidate, and both then ;; a rerouted outward stretch is least-cost outside the stage: its cost is the selection-bloc ;; a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the rout

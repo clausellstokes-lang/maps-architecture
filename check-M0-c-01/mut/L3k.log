@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/join.test.ts (15 tests | 1 failed) 113ms
+   ❯ in the land: two roads that come together are one from there to the frame (5)
+     × a join that would come to a node twice is not taken 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/join.test.ts > in the land: two roads that come together are one from there to the frame > a join that would come to a node twice is not taken
+RangeError: course: nodes 24051 and 23057 are not lattice neighbours
+ ❯ stepEdge src/siting/wide.ts:84:23
+     82|   const d = directionOf(lattice, u, v);
+     83|   const e = d === -1 ? -1 : lattice.slot[6 * u + d];
+     84|   if (e === -1) throw new RangeError(`course: nodes ${String(u)} and $…
+       |                       ^
+     85|   return e;
+     86| }
+ ❯ costAlong src/siting/wide.ts:91:75
+ ❯ joinCourses src/siting/join.ts:138:174
+ ❯ join test/siting/join.test.ts:41:15
+ ❯ test/siting/join.test.ts:224:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (15)
+   Start at  16:54:19
+   Duration  3.22s (transform 76%, import 19%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.33s · 76% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,2 @@
+one() { cd $1; sed -i 's/length: 80/length: 40/' packages/layout/test/enceinte/wide.test.ts; corepack pnpm exec vitest run --maxWorkers=1 --reporter=json --outputFile=/home/user/maps-scratch/waves/build-M0-c-01-s11/t/st-$2.json packages/layout/test/enceinte/wide.test.ts -t 'seed [0-9]+: ' > /home/user/maps-scratch/waves/build-M0-c-01-s11/t/st-$2.log 2>&1; echo $? > /home/user/maps-scratch/waves/build-M0-c-01-s11/t/st-$2.rc; }
+one /home/user/maps-scratch/waves/build-M0-c-01-s11/base base & one /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s11/plat2 tree & wait

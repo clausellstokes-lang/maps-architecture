@@ -1,0 +1,1 @@
+A6 RED 1 red, 9 green | both strengths 0: no stream is opened, every edge costs `edgeCost` alone, and the slice is

@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/land.test.ts (12 tests | 1 failed) 1741ms
+   ❯ the land's factor (C-0604) (3)
+     × T, the pick contour and the threshold read the same weights as the routes 798ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/land.test.ts > the land's factor (C-0604) > T, the pick contour and the threshold read the same weights as the routes
+AssertionError: expected 113267.68285998609 to be less than 0.24452629718360386
+ ❯ test/siting/land.test.ts:132:60
+    130|     const T = dijkstraTree({ ...L.graph, weights }, fieldSources(L)).d…
+    131|     T.forEach((t, i) => {
+    132|       if (t < Infinity) expect(Math.abs(s.field.T[i] - t)).toBeLessTha…
+       |                                                            ^
+    133|     });
+    134|     expect(s.pickSet.field.T).toEqual(dijkstraTree(L.graph, fieldSourc…
+ ❯ test/siting/land.test.ts:131:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (12)
+   Start at  16:53:37
+   Duration  5.00s (transform 54%, tests 36%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.62s · 54% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

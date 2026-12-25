@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/land.test.ts (12 tests | 1 failed) 333ms
+   ❯ the land's factor (C-0604) (3)
+     × every edge of the lattice costs `edgeCost` times it, and so does every long step, by a second reading of the rule 323ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/land.test.ts > the land's factor (C-0604) > every edge of the lattice costs `edgeCost` times it, and so does every long step, by a second reading of the rule
+AssertionError: expected 1 to be 0.6464992062013755 // Object.is equality
+
+- Expected
++ Received
+
+- 0.6464992062013755
++ 1
+
+ ❯ test/siting/land.test.ts:99:30
+     97|       }
+     98|       for (let e = 0; e < L.length.length; e += 1) least = Math.min(le…
+     99|       expect(L.minCostPerCm).toBe(least);
+       |                              ^
+    100|     }
+    101|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 26 passed (38)
+   Start at  16:54:09
+   Duration  149.24s (tests 97%, transform 2%, import 1%)
+

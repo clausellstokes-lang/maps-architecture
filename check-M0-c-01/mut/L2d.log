@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/wide.test.ts (10 tests | 1 failed) 492ms
+   ❯ the long steps of a lattice (C-0604) (3)
+     × one between every two neighbouring directions whose four short edges are open and take no deck, at the cost of its own straight segment 476ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the long steps of a lattice (C-0604) > one between every two neighbouring directions whose four short edges are open and take no deck, at the cost of its own straight segment
+AssertionError: expected 966 to be -1 // Object.is equality
+
+- Expected
++ Received
+
+- -1
++ 966
+
+ ❯ test/siting/wide.test.ts:52:30
+     50|           const q = 6 * u + d;
+     51|           counts[open && dry ? 1 : 0] += 1;
+     52|           expect(long.to[q]).toBe(open && dry ? z : -1);
+       |                              ^
+     53|           if (!open || !dry) {
+     54|             expect(long.weight[q]).toBe(Infinity);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed (10)
+   Start at  16:53:55
+   Duration  3.57s (transform 72%, tests 14%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.47s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

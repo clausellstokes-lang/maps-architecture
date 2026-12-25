@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/join.test.ts (15 tests | 1 failed) 43ms
+   ❯ inside: two streets that have met are one to the plaza (4)
+     × beside another within six nodes of its own gate it goes on; on a common node it joins there too 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/join.test.ts > inside: two streets that have met are one to the plaza > beside another within six nodes of its own gate it goes on; on a common node it joins there too
+AssertionError: expected 23042 to be 23441 // Object.is equality
+
+- Expected
++ Received
+
+- 23441
++ 23042
+
+ ❯ test/siting/join.test.ts:113:30
+    111|     expect(near.some((v) => a.includes(v) && town[v] === 1)).toBe(fals…
+    112|     const [, second] = join([a, toRim(near, 1)], town, { joinCm: 0 });
+    113|     expect(inner(second)[0]).toBe(start);
+       |                              ^
+    114|   });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (15)
+   Start at  16:54:15
+   Duration  3.17s (transform 77%, import 20%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.33s · 77% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

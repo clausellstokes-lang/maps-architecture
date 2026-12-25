@@ -1,0 +1,44 @@
+280a281,323
+> 
+> describe('checker: beside two earlier streets at one node (close-s11)', () => {
+>   it('a street that comes in between two earlier ones, beside both at its first meeting node, takes the way of the lower ordinal', () => {
+>     const town = within(500);
+>     // a: east 12 along row 0, then away south-east; b: two rows above, east 12, then away north-east; c: the row between, due east.
+>     const a = toRim(walk(HUB, [0, 12], [5, 3]), 5);
+>     const b = toRim(walk(L.adjacency[6 * L.adjacency[6 * HUB + 2] + 1], [0, 12], [1, 3]), 1);
+>     const c = toRim(walk(L.adjacency[6 * HUB + 1], [0, 30]), 0);
+>     const besides = (v: number, q: readonly number[]): boolean => [0, 1, 2, 3, 4, 5].some((d) => q.includes(L.adjacency[6 * v + d]));
+>     // The premise: walked in from its gate, the first node of c beside either stands beside both, six nodes or more from the gate.
+>     const k = c.findIndex((v) => town[v] === 0) - 1;
+>     const first = [...c.keys()].filter((i) => i <= k && (besides(c[i], a) || besides(c[i], b))).pop() as number;
+>     expect(besides(c[first], a) && besides(c[first], b)).toBe(true);
+>     expect(k - first).toBeGreaterThanOrEqual(6);
+>     expect(c.some((v) => a.includes(v) || b.includes(v))).toBe(false);
+>     const [one, two, three] = join([a, b, c], town);
+>     expect(one.nodes).toEqual(a);
+>     expect(two.nodes).toEqual(b);
+>     expect(three.route.attachIndex).toBe(0);
+>     expect(three.nodes[0]).toBe(HUB);
+>     expect(three.nodes.slice(-(c.length - first))).toEqual(c.slice(first));
+>     for (const order of [[2, 1, 0], [1, 2, 0]]) expect(join([a, b, c], town, { order })[2].nodes).toEqual(three.nodes);
+>   });
+> });
+> 
+> describe('checker: in the land the node between stands outside the edge (close-s11)', () => {
+>   it('two roads two rows apart with a tongue of the town between them are one only beyond the tongue, and neither comes back inside', () => {
+>     // The town: 500 m about the hub and a tongue one node wide along the row between the two roads, out to 825 m.
+>     const town = within(500);
+>     const tongue = walk(L.adjacency[6 * HUB + 1], [0, 32]).slice(15);
+>     for (const v of tongue) town[v] = 1;
+>     const a = toRim(walk(HUB, [0, 40]), 0);
+>     const c = toRim(walk(L.adjacency[6 * L.adjacency[6 * HUB + 2] + 1], [0, 40]), 0);
+>     const [first, second] = join([a, c], town);
+>     expect(first.nodes).toEqual(a);
+>     // It joins, by a node between that is not the town's, and ends as the first does.
+>     expect(second.nodes).not.toEqual(c);
+>     expect(second.nodes[second.nodes.length - 1]).toBe(a[a.length - 1]);
+>     expect(second.nodes.slice(second.gate.routeIndex + 1).some((v) => town[v] === 1)).toBe(false);
+>     const own = second.nodes.filter((v) => c.includes(v));
+>     expect(L.points[own[own.length - 1]].x).toBeGreaterThan(L.points[tongue[tongue.length - 1]].x - 2_500);
+>   });
+> });

@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-01-s11/hunt
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 773889600 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=773889600 draws the same cases (Q96, C-0057)
+HUNT
+seed 1 deckY -10000 x0 22447 gate 0 crossing 22427,-10904 at 22419,-10906 back 28
+seed 1 deckY 0 x0 22296 gate 0 crossing 22276,-157 at 22268,-158 back 28
+seed 1 deckY 10000 x0 21706 gate 0 crossing 21686,8306 at 21678,8306 back 28
+seed 1 deckY 10000 x0 22968 gate 0 crossing 22948,8248 at 22940,8248 back 28
+seed 2 deckY 0 x0 24471 gate 0 crossing 24451,3 at 24443,1 back 28
+seed 2 deckY 0 x0 25610 gate 0 crossing 25590,163 at 25582,164 back 28
+seed 2 deckY 10000 x0 22961 gate 0 crossing 22941,8410 at 22933,8408 back 28
+seed 2 deckY 10000 x0 24461 gate 0 crossing 24441,10576 at 24433,10575 back 28
+seed 2 deckY 10000 x0 24337 gate 0 crossing 24317,10564 at 24309,10563 back 28
+seed 3 deckY -10000 x0 20447 gate 1 crossing 20427,-10759 at 20419,-10760 back 28
+seed 3 deckY -10000 x0 23165 gate 2 crossing 23145,-8690 at 23137,-8689 back 28
+seed 3 deckY 5000 x0 23500 gate 2 crossing 23480,6510 at 23472,6510 back 28
+seed 3 deckY 5000 x0 25047 gate 2 crossing 25027,6657 at 25019,6656 back 28
+seed 3 deckY 10000 x0 22512 gate 2 crossing 22492,10857 at 22484,10856 back 28
+seed 4 deckY -10000 x0 21747 gate 1 crossing 21727,-10433 at 21719,-10433 back 28
+seed 4 deckY -10000 x0 22892 gate 1 crossing 22872,-8502 at 22864,-8502 back 28
+seed 4 deckY 0 x0 22393 gate 1 crossing 22373,137 at 22365,137 back 28
+seed 4 deckY 0 x0 24244 gate 1 crossing 24224,254 at 24216,253 back 28
+seed 4 deckY 5000 x0 24132 gate 1 crossing 24112,4445 at 24104,4445 back 28
+seed 5 deckY -10000 x0 20996 gate 1 crossing 20976,-11130 at 20968,-11129 back 28
+seed 5 deckY -10000 x0 22233 gate 1 crossing 22213,-8377 at 22205,-8378 back 28
+seed 5 deckY -10000 x0 23948 gate 1 crossing 23928,-8397 at 23920,-8397 back 28
+seed 5 deckY -10000 x0 24983 gate 1 crossing 24963,-8453 at 24955,-8453 back 28
+seed 5 deckY 0 x0 25734 gate 1 crossing 25714,-194 at 25706,-195 back 28
+seed 5 deckY 10000 x0 22897 gate 1 crossing 22877,10685 at 22869,10688 back 28
+seed 5 deckY 10000 x0 24094 gate 1 crossing 24074,10421 at 24066,10421 back 28
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:05:25
+   Duration  58.79s (tests 91%, transform 7%, import 1%)
+

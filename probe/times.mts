@@ -1,0 +1,6 @@
+// times.mts <plat> : S3 and S5 ms a town over the site fixtures, one JSON line each
+const [plat, ...seeds] = process.argv.slice(2);
+const L: any = await import(`${plat}/packages/layout/src/index.ts`); const K: any = await import(`${plat}/packages/kernel/src/index.ts`);
+const river = L.RIVER_BLUEPRINT; const relief60 = { ...river, site: { relief: 'rolling', river: river.site.river ?? null }, terrain: 'base' }; const relief3000 = { ...river, site: { relief: 'hilly', primitives: [{ kind: 'hill', at: { x: 0, y: 0 }, radiusM: 1200, heightM: 3000 }], river: river.site.river ?? null }, terrain: 'base' };
+const F: any = { flat: L.FLAT_BLUEPRINT, river, relief60, relief3000 };
+for (const f of Object.keys(F)) for (const seed of seeds.map(Number)) { const reg = L.createRegistry(); L.registerBase(reg); const p = reg.products.get('base'); const ms: any = {}; const st = p.stages.map((s: any) => { const n = K.stageText(s.id); return Object.freeze({ ...s, run: ['S1', 'S3', 'S4', 'S5'].includes(n) ? (...a: any[]) => { const t = performance.now(); const q = s.run(...a); ms[n] = Math.round(performance.now() - t); return q; } : () => K.ok({}) }); }); p.stages.splice(0, p.stages.length, ...st); L.run(reg, { ...F[f], seed }, { kind: 'all' }, { arenas: () => [L.baseArena(F[f])] }); console.log(JSON.stringify({ f, seed, ...ms })); }

@@ -1,0 +1,1 @@
+A5b RED 4 red, 6 green | every edge of the lattice costs `edgeCost` times it, and so does every long step, by a sec ;; T, the pick contour and the threshold read the same weights as the routes ;; one stream, 'site.land', opened once: three uniforms a furlong, then one a corner of each 

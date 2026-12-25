@@ -1,0 +1,193 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/rounded.test.ts (28 tests) 68538ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (5)
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 709ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1621ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 2557ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 6569ms
+   ✓ a bank the rounding takes itself: the water between two banks of the result is the town's (C-0604) (4)
+     ✓ a river 60 m wide along the edge, both banks chosen: no water between two banks of the result is left out 6008ms
+     ✓ it holds always: random land on random rivers, straight or bent, and the land stays the nearest to what is asked 17268ms
+     ✓ without water, and where the first pass leaves no such node, the values are the first pass's 364ms
+     ✓ relief-60 at CITY, seed 95: S3 commits, and no two sides of the edge fold onto one another 32610ms
+ ❯ |layout| test/siting/shore.test.ts (38 tests | 6 failed) 30096ms
+   ✓ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) (8)
+     ✓ gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 2857ms
+     ✓ gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1569ms
+     ✓ gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1449ms
+     ✓ gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 7828ms
+     ✓ every gate of the site beside a pond of its own: each moves, and the outline holds them all 1880ms
+     ✓ a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands 303ms
+     ✓ a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it 114ms
+     ✓ the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge 375ms
+   ✓ the step of a gate along its edge (gates.ts `clearPoint`; C-0601) (2)
+     ✓ a gate 10 cm short of either node, the nearest clear point of its line past that node: the point given lies between the two, and none is given where none does 10ms
+     ✓ a pond whose corner stands abeam of the gate: of two clear points equally far the one towards the inside node 1ms
+   ✓ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0601) (2)
+     ✓ small site 3, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 1477ms
+     ✓ small site 3, gate 1: with clear points on that side alone, none holds and the route leaves by another edge 413ms
+   ✓ an edge that hugs the shore from end to end is shut and the route solved again (C-0601) (2)
+     ✓ small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it 1114ms
+     ✓ every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved 825ms
+   ✓ every gate of a small site with a random pond beside a gate (C-0601) (1)
+     ✓ stands clear of the shore, strictly between the nodes of its own edge, at one point in every record 7867ms
+   ❯ a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) (23)
+     ✓ small site 1 180ms
+     × small site 2 128ms
+     ✓ small site 3 240ms
+     × small site 7 136ms
+     × small site 11 205ms
+     × small site 13 152ms
+     ✓ the capped site 4 84ms
+     ✓ small flat frame 81 15ms
+     ✓ small flat frame 136 9ms
+     ✓ small flat frame 1229 16ms
+     ✓ small flat frame 1484 10ms
+     ✓ small flat frame 1902 11ms
+     ✓ small flat frame 2402 10ms
+     ✓ small flat frame 2466 9ms
+     ✓ small flat frame 2643 9ms
+     ✓ small flat frame 3529 11ms
+     ✓ small flat frame 3716 13ms
+     ✓ small flat frame 19818 12ms
+     × river site 3 139ms
+     ✓ river site 4 151ms
+     ✓ river site 21, deck at 0 157ms
+     ✓ river site 21, deck at 200 m 107ms
+     × river site 25 179ms
+ ✓ |layout| test/siting/selection.test.ts (13 tests) 27498ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (11)
+     ✓ with a rounding at the same threshold between, and none between two roundings: neither hands out the other 346ms
+     ✓ with another reach, other nodes held (by the array handed in) and a later stage between 877ms
+     ✓ with an unwalled stage's reach over water between, on a town with a river 870ms
+     ✓ beside the rounding the reach over water changes nothing, on a town where the two rules differ 659ms
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 6488ms
+   ✓ no source of the package writes what a kept selection stands on (2)
+     ✓ no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 10142ms
+     ✓ it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 6892ms
+ ✓ |layout| test/siting/rings.test.ts (7 tests) 8524ms
+   ✓ the walls drawn by the town's key (4)
+     ✓ is the town's own whatever its size and its frame, and the run's as the bare fixture's 7939ms
+ ✓ |layout| test/siting/span-water.test.ts (9 tests) 5345ms
+   ✓ an unwalled stage takes the water between its own banks and no other (C-0602) (9)
+     ✓ a river 60 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 1049ms
+     ✓ a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 664ms
+     ✓ a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 415ms
+     ✓ a lake 200 m wide inside the town leaves one ring, whether the reach spans it or not 343ms
+     ✓ the triangles near a ring kept clear stay, over water too 556ms
+     ✓ a dry field is the same, byte for byte, with the reach given 1661ms
+ ✓ |layout| test/siting/radius.test.ts (11 tests) 5918ms
+   ✓ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     ✓ flat CITY 1 to 10: at most 12 of 70 outer courses within 5 degrees of one of the four axes (an even spread has 7.8) 4468ms
+   ✓ a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) (2)
+     ✓ its one target is the rim node it had, by the least-cost way outside the stage 382ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small site 2
+AssertionError: expected '78dfdef8920b9122' to be '552387894e5be903' // Object.is equality
+
+Expected: "552387894e5be903"
+Received: "78dfdef8920b9122"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small site 7
+AssertionError: expected '6d6cd00cbdede741' to be 'c66db64a202c86dc' // Object.is equality
+
+Expected: "c66db64a202c86dc"
+Received: "6d6cd00cbdede741"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small site 11
+AssertionError: expected 'b631cdad7bd24b9a' to be '5ea659b34ea87cbd' // Object.is equality
+
+Expected: "5ea659b34ea87cbd"
+Received: "b631cdad7bd24b9a"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small site 13
+AssertionError: expected 'a651ffe8689fda76' to be '3c20a21f54f44444' // Object.is equality
+
+Expected: "3c20a21f54f44444"
+Received: "a651ffe8689fda76"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > river site 3
+AssertionError: expected 'a6eb73c62ed0a599' to be '8fbc8298508597f4' // Object.is equality
+
+Expected: "8fbc8298508597f4"
+Received: "a6eb73c62ed0a599"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > river site 25
+AssertionError: expected 'a6d4d03056e902d5' to be '1f731ed7f1f9e0ac' // Object.is equality
+
+Expected: "1f731ed7f1f9e0ac"
+Received: "a6d4d03056e902d5"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  6 failed | 100 passed (106)
+   Start at  14:20:21
+   Duration  161.84s (tests 91%, transform 5%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s11/near3/chunk-003.json

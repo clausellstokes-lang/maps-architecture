@@ -1,0 +1,1 @@
+D=/home/user/maps-scratch/waves/build-M0-c-01-s11; cd $D/hunt; HA=$1 HB=$2 corepack pnpm exec vitest run --maxWorkers=1 packages/layout/test/siting/zz-hunt.test.ts -t 'zz hunt' > $D/hc-$1.log 2>&1; touch $D/hc-$1.done

@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/shore.test.ts (38 tests | 1 failed) 10107ms
+   ❯ the step of a gate along its edge (gates.ts `clearPoint`; C-0601) (2)
+     × a pond whose corner stands abeam of the gate: of two clear points equally far the one towards the inside node 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the step of a gate along its edge (gates.ts `clearPoint`; C-0601) > a pond whose corner stands abeam of the gate: of two clear points equally far the one towards the inside node
+AssertionError: expected { x: 1223, y: +0 } to deeply equal { x: 1177, y: +0 }
+
+- Expected
++ Received
+
+  {
+-   "x": 1177,
++   "x": 1223,
+    "y": 0,
+  }
+
+ ❯ test/siting/shore.test.ts:222:51
+    220|       const s = Array.from({ length: 300 }, (_, k) => k + 1).find((k) …
+    221|       expect(ringDist(P(x - s, a.y), l.costs.water.faces[0])).toBeGrea…
+    222|       expect(clearPoint(l, gate([u, v], x), any)).toEqual(P(x - s, a.y…
+       |                                                   ^
+    223|       expect(clearPoint(l, gate([v, u], x), any)).toEqual(P(x + s, a.y…
+    224|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (38)
+   Start at  16:54:23
+   Duration  13.20s (tests 77%, transform 19%, import 4%)
+

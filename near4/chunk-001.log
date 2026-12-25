@@ -1,0 +1,117 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 77818ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 3423ms
+     ✓ the river band with its deck, at both penalties; the band wholly north of the nucleus 479ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ a reservation inside the frame beside water, its attach nodes with it 1822ms
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 835ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: under a tenth of the vertex reads that every side takes 70716ms
+ ❯ |layout| test/siting/gates.test.ts (25 tests | 3 failed) 30121ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (13)
+     ✓ seed 1: N gates, each on the level set where its route first leaves the stage, none shared 1474ms
+     ✓ seed 1: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁} 815ms
+     ✓ seed 1: roads leaving the walled stage = N — each route leaves the selection once and never re-enters 5ms
+     ✓ seed 7: N gates, each on the level set where its route first leaves the stage, none shared 1828ms
+     ✓ seed 7: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁} 1036ms
+     ✓ seed 7: roads leaving the walled stage = N — each route leaves the selection once and never re-enters 1ms
+     ✓ seed 20251005: N gates, each on the level set where its route first leaves the stage, none shared 1468ms
+     ✓ seed 20251005: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁} 578ms
+     ✓ seed 20251005: roads leaving the walled stage = N — each route leaves the selection once and never re-enters 10ms
+     ✓ takes the first exit when a route leaves, re-enters and leaves again 1ms
+     ✓ a requested bearing routes the pick to the frame at that bearing (§4.2 S3 (4), (5)) 473ms
+     ✓ a requested bearing is measured from the pick: the route ends at the frame on the pick's ray, not the centre's 344ms
+     ✓ gatesOnBoundary refuses a level set at another t, and gives null for a route that never leaves 1ms
+   ❯ gate routes (§4.2 S3 (5)) (10)
+     ✓ seed 1: each route starts at a plaza attach point (a plaza vertex) and its attach node 0ms
+     × seed 1: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps 5684ms
+     ✓ seed 7: each route starts at a plaza attach point (a plaza vertex) and its attach node 1ms
+     × seed 7: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps 5368ms
+     ✓ seed 20251005: each route starts at a plaza attach point (a plaza vertex) and its attach node 0ms
+     × seed 20251005: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps 5868ms
+     ✓ a spur at the pick (C-0249) (2)
+       ✓ a pick whose least-cost way to its rim node doubles back is routed through the pick as a simple path 1074ms
+       ✓ a pick whose only way out is back along its tree path takes the unserved rung (detect and refuse) 83ms
+     ✓ charges route.nodes: the tree's settled nodes plus each A*'s labelled nodes, under the law's limit 1178ms
+     ✓ F-WORK (C-0085): a route whose search reaches route.nodes' limit takes F-ROUTE's unserved rung, reported work_cut with the count 1475ms
+   ✓ destinations and gate sites (§4.2 S3 (13), C-0032) (2)
+     ✓ types the plaza attach points and each gate with its bearing 1ms
+     ✓ is deterministic: the same seed gives the same slice, byte for byte 1320ms
+ ❯ |layout| test/siting/fwall.test.ts (12 tests | 1 failed) 14876ms
+   ❯ F-WALL's gate rungs (C-0085) (12)
+     ✓ the plain fixture reaches no gate rung 10ms
+     ✓ two routes at one point: the later pick is re-drawn from its next candidate, and both then stand as gates 659ms
+     ✓ a pick whose 3 re-draws all coincide is dropped and reported; main gates fall below N 445ms
+     ✓ a re-draw takes the first candidate well apart from the other gates, wherever it stands in the list 245ms
+     ✓ well apart is half the even spacing of the gates asked, 180 degrees ÷ n, from every gate that stands 647ms
+     ✓ every place is offered once: the far fourth first, then the second and the third in rank order, then the drop 1394ms
+     ✓ GATE_REDRAWS itself caps the re-draws: a pick ranking more coinciding candidates is dropped after 3 240ms
+     ✓ a pick with fewer ranked candidates than the cap is dropped once they run out 165ms
+     ✓ the earlier pick keeps its gate: only the later is re-drawn (the third coinciding with the first) 186ms
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 2114ms
+     × a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3) 8195ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 543ms
+ ✓ |layout| test/siting/land.test.ts (12 tests) 57325ms
+   ✓ the land's factor (C-0604) (3)
+     ✓ every edge of the lattice costs `edgeCost` times it, and so does every long step, by a second reading of the rule 2348ms
+     ✓ T, the pick contour and the threshold read the same weights as the routes 1988ms
+   ✓ what the draw hangs on (C-0604) (5)
+     ✓ one stream, 'site.land', opened once: three uniforms a furlong, then one a corner of each noise, by the frame alone 3536ms
+     ✓ one more town stage, one more pick or another walled area leaves the land as it is 1148ms
+     ✓ both strengths 0: no stream is opened, every edge costs `edgeCost` alone, and the slice is that of the sources without the land 1408ms
+   ✓ the grain is no stronger than 1 (C-0604) (1)
+     ✓ on ground of one furlong direction a course straight across the grain stays straight, within 1 m over 1 km; at 1.5 it is a zigzag 346ms
+   ✓ what the land does to a town (C-0604) (3)
+     ✓ flat CITY 1 to 30, the rings drawn: at most 6 of the 170 outer roads end more than 20 degrees off their gate, no side of a first wall stands bare 43498ms
+     ✓ flat CITY 1 to 20: the median length over width of the edge of all the walled land is at least 1.2 2297ms
+     ✓ the picks keep their own stream: their draws are those of a town without the land 696ms
+ ✓ |layout| test/siting/join.test.ts (15 tests) 188479ms
+   ✓ in the land: two roads that come together are one from there to the frame (5)
+     ✓ a pair with water between the two is not joined, a deck over it or not 1520ms
+   ✓ the courses of whole towns (C-0604) (4)
+     ✓ flat CITY 1 to 10 and small sites: no two streets meet, part and meet again, inside or outside; the middle nodes go with the joined way 29505ms
+     ✓ relief-3000 at CITY, seed 1: no such pair inside 70975ms
+     ✓ relief-3000 at CITY, seed 2: no such pair inside 39173ms
+     ✓ relief-3000 at CITY, seed 3: no such pair inside 47044ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 340ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3)
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/siting/fwall.test.ts:197:3
+    195|   });
+    196|
+    197|   it('a rerouted outward stretch is least-cost outside the stage: its …
+       |   ^
+    198|     // C-0201 (6), C-0603, C-0604: the reroute is heap A* over twelve …
+    199|     // route had, every selected node impassable; with an admissible h…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/siting/gates.test.ts > gate routes (§4.2 S3 (5)) > seed 1: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps
+ FAIL  |layout| test/siting/gates.test.ts > gate routes (§4.2 S3 (5)) > seed 7: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps
+ FAIL  |layout| test/siting/gates.test.ts > gate routes (§4.2 S3 (5)) > seed 20251005: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/siting/gates.test.ts:178:5
+    176|     });
+    177|
+    178|     it(`seed ${String(seed)}: the inward part is the least-cost way fr…
+       |     ^
+    179|       const s = sliceOf(seed);
+    180|       const L = unlaid(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  4 failed | 76 passed (80)
+   Start at  15:16:05
+   Duration  389.47s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s11/near4/chunk-001.json

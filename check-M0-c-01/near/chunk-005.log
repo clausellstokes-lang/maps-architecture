@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |tables| test/data/tables.test.ts (34 tests) 67ms
+ ✓ |tables| test/loader/loader.test.ts (44 tests) 59ms
+ ✓ |tables| test/loader/bands.test.ts (15 tests) 91ms
+ ✓ |tables| test/loader/ladder.test.ts (24 tests) 35ms
+ ✓ |tables| test/workLimits/law.test.ts (13 tests) 359ms
+ ✓ |tables| test/scaffold/smoke.test.ts (3 tests) 30ms
+
+ Test Files  6 passed (6)
+      Tests  133 passed (133)
+   Start at  16:50:14
+   Duration  5.41s (transform 45%, import 37%, tests 14%, setup 4%, worker 1%)
+
+  Transform  |tables| transforming modules took 2.07s · 45% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/near/chunk-005.json

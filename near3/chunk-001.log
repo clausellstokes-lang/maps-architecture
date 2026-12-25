@@ -1,0 +1,65 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 42331ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 1911ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ a reservation inside the frame beside water, its attach nodes with it 1289ms
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 338ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: under a tenth of the vertex reads that every side takes 38441ms
+ ✓ |layout| test/siting/gates.test.ts (25 tests) 19325ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (13)
+     ✓ seed 1: N gates, each on the level set where its route first leaves the stage, none shared 1044ms
+     ✓ seed 1: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁} 404ms
+     ✓ seed 7: N gates, each on the level set where its route first leaves the stage, none shared 899ms
+     ✓ seed 7: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁} 408ms
+     ✓ seed 20251005: N gates, each on the level set where its route first leaves the stage, none shared 779ms
+     ✓ seed 20251005: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁} 474ms
+   ✓ gate routes (§4.2 S3 (5)) (10)
+     ✓ seed 1: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps 3495ms
+     ✓ seed 7: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps 3896ms
+     ✓ seed 20251005: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps 3978ms
+     ✓ a spur at the pick (C-0249) (2)
+       ✓ a pick whose least-cost way to its rim node doubles back is routed through the pick as a simple path 725ms
+     ✓ charges route.nodes: the tree's settled nodes plus each A*'s labelled nodes, under the law's limit 934ms
+     ✓ F-WORK (C-0085): a route whose search reaches route.nodes' limit takes F-ROUTE's unserved rung, reported work_cut with the count 959ms
+   ✓ destinations and gate sites (§4.2 S3 (13), C-0032) (2)
+     ✓ is deterministic: the same seed gives the same slice, byte for byte 727ms
+ ✓ |layout| test/siting/fwall.test.ts (12 tests) 8396ms
+   ✓ F-WALL's gate rungs (C-0085) (12)
+     ✓ two routes at one point: the later pick is re-drawn from its next candidate, and both then stand as gates 450ms
+     ✓ well apart is half the even spacing of the gates asked, 180 degrees ÷ n, from every gate that stands 323ms
+     ✓ every place is offered once: the far fourth first, then the second and the third in rank order, then the drop 780ms
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 1470ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3) 4271ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 307ms
+ ✓ |layout| test/siting/land.test.ts (12 tests) 37771ms
+   ✓ the land's factor (C-0604) (3)
+     ✓ every edge of the lattice costs `edgeCost` times it, and so does every long step, by a second reading of the rule 1472ms
+     ✓ T, the pick contour and the threshold read the same weights as the routes 1280ms
+   ✓ what the draw hangs on (C-0604) (5)
+     ✓ one stream, 'site.land', opened once: three uniforms a furlong, then one a corner of each noise, by the frame alone 2476ms
+     ✓ one more town stage, one more pick or another walled area leaves the land as it is 765ms
+     ✓ both strengths 0: no stream is opened, every edge costs `edgeCost` alone, and the slice is that of the sources without the land 990ms
+   ✓ what the land does to a town (C-0604) (3)
+     ✓ flat CITY 1 to 30, the rings drawn: at most 6 of the 170 outer roads end more than 20 degrees off their gate, no side of a first wall stands bare 28707ms
+     ✓ flat CITY 1 to 20: the median length over width of the edge of all the walled land is at least 1.2 1262ms
+     ✓ the picks keep their own stream: their draws are those of a town without the land 485ms
+ ✓ |layout| test/siting/join.test.ts (15 tests) 211318ms
+   ✓ in the land: two roads that come together are one from there to the frame (5)
+     ✓ a pair with water between the two is not joined, a deck over it or not 764ms
+   ✓ the courses of whole towns (C-0604) (4)
+     ✓ flat CITY 1 to 10 and small sites: no two streets meet, part and meet again, inside or outside; the middle nodes go with the joined way 17699ms
+     ✓ relief-3000 at CITY, seed 1: no such pair inside 73154ms
+     ✓ relief-3000 at CITY, seed 2: no such pair inside 56280ms
+     ✓ relief-3000 at CITY, seed 3: no such pair inside 63173ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 434ms
+
+ Test Files  6 passed (6)
+      Tests  80 passed (80)
+   Start at  14:19:35
+   Duration  331.60s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s11/near3/chunk-001.json

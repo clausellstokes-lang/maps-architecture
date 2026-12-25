@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/picks.test.ts (15 tests | 1 failed) 1391ms
+   ❯ nested picks (§4.2 S3 (4)) (11)
+     × never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-0604) 518ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-0604)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/siting/picks.test.ts:175:65
+    173|       // The premise: a node inside the plaza on the contour, land by …
+    174|       expect(pickSet.contourEdges.some(([u]) => plaza.has(u) && lattic…
+    175|       expect(pickCandidates(pickSet).some((u) => plaza.has(u))).toBe(f…
+       |                                                                 ^
+    176|       expect(slice.report.unserved).toEqual([]);
+    177|       expect(slice.gates).toHaveLength(slice.n);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (15)
+   Start at  16:52:21
+   Duration  4.22s (transform 52%, tests 34%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.14s · 52% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

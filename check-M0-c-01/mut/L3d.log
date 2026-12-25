@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/join.test.ts (15 tests | 1 failed) 24ms
+   ❯ inside: two streets that have met are one to the plaza (4)
+     × a pair that crosses twice inside is one from the first meeting on its way in, its attach point the earlier one's 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/join.test.ts > inside: two streets that have met are one to the plaza > a pair that crosses twice inside is one from the first meeting on its way in, its attach point the earlier one's
+AssertionError: expected [ 1, { x: 1, y: +0 } ] to deeply equal [ +0, { x: +0, y: +0 } ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    {
+-     "x": 0,
++     "x": 1,
+      "y": 0,
+    },
+  ]
+
+ ❯ test/siting/join.test.ts:78:61
+     76|     expect(second.nodes.slice(0, last + 1)).toEqual(a.slice(0, last + …
+     77|     expect(b.indexOf(second.nodes[last])).toBe(lastOn(b));
+     78|     expect([second.route.attachIndex, second.route.attach]).toEqual([0…
+       |                                                             ^
+     79|     expect(first.route.attachIndex).toBe(0);
+     80|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (15)
+   Start at  16:57:06
+   Duration  3.32s (transform 76%, import 22%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 2.43s · 76% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

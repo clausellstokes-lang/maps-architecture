@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 7645ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 486ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 526ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 3021ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1328ms
+   ✓ the segment distance (geom.ts distToSegment, distToSegment2) (2)
+     ✓ equals √ of the squared form bit for bit on the folder's fixtures: every lattice point against the deck and the plaza's sides 1224ms
+ ✓ |layout| test/siting/moved-gates.test.ts (7 tests) 7214ms
+   ✓ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     ✓ each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was 1527ms
+     ✓ the gates' own points give a slice equal to the one given 2350ms
+     ✓ gates that moved off a shore too: their own points give the same slice 346ms
+     ✓ small sites, each gate slid by up to 40 m either way: as many gates, each on its route at the point given 2974ms
+ ✓ |layout| test/siting/levelset.test.ts (36 tests) 6861ms
+   ✓ the level set (C-0017) (36)
+     ✓ seed 1, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 2014ms
+     ✓ seed 1: T's own set is the interior nodes with T ≤ t₁, its crossings edge midpoints, its outline smoothed twice 451ms
+     ✓ seed 7, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 1080ms
+     ✓ seed 20251005, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 1190ms
+     ✓ spans a river: the water the selection reaches from its banks is selected, never counted as land, and the boundary crosses the river (C-0201 (8)) 320ms
+ ✓ |layout| test/siting/picks.test.ts (15 tests) 4636ms
+   ✓ nested picks (§4.2 S3 (4)) (11)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 1180ms
+     ✓ never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-0604) 2363ms
+   ✓ §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) (2)
+     ✓ a pick reached only across a deck that enters the selection from outside is unserved, never routed across it 334ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 4792ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1813ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 1198ms
+     ✓ seed 7: the slice's plaza is at the nucleus and its vertices are the attach points 805ms
+     ✓ seed 20251005: the slice's plaza is at the nucleus and its vertices are the attach points 848ms
+ ✓ |layout| test/siting/one-selection.test.ts (2 tests) 320ms
+
+ Test Files  6 passed (6)
+      Tests  84 passed (84)
+   Start at  13:19:49
+   Duration  42.65s (tests 76%, transform 12%, import 12%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s11/near/chunk-002.json

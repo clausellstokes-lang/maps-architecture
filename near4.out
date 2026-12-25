@@ -1,0 +1,6 @@
+near rc=1: 38 of 38 files, 648 tests passed, 5 failed, seed 804886497, strength full
+  red: packages/layout/test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3)
+  red: packages/layout/test/siting/gates.test.ts > gate routes (§4.2 S3 (5)) seed 1: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps
+  red: packages/layout/test/siting/gates.test.ts > gate routes (§4.2 S3 (5)) seed 7: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps
+  red: packages/layout/test/siting/gates.test.ts > gate routes (§4.2 S3 (5)) seed 20251005: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps
+  red: packages/layout/test/siting/moved-gates.test.ts > withGatesAt: a slice takes its gates' new places (C-0602) small sites, each gate slid by up to 40 m either way: as many gates, each on its route at the point given

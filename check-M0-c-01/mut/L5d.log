@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/rounded.test.ts (28 tests | 1 failed) 9624ms
+   ❯ a bank the rounding takes itself: the water between two banks of the result is the town's (C-0604) (4)
+     × a river 60 m wide along the edge, both banks chosen: no water between two banks of the result is left out 811ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/rounded.test.ts > a bank the rounding takes itself: the water between two banks of the result is the town's (C-0604) > a river 60 m wide along the edge, both banks chosen: no water between two banks of the result is left out
+AssertionError: expected 6.751730238287452e-7 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 6.751730238287452e-7
+
+ ❯ test/siting/rounded.test.ts:565:48
+    563|     expect(Math.abs(landOf(L, r.selected) - want)).toBeLessThanOrEqual…
+    564|     for (let i = 0; i < first.length; i += 1) {
+    565|       if (L.water[i] === 0) expect(r.share[i]).toBe(first[i]);
+       |                                                ^
+    566|       else if (L.interior[i] === 1) expect([first[i], landShare(fieldO…
+    567|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 24 passed (28)
+   Start at  16:54:50
+   Duration  12.92s (tests 75%, transform 20%, import 4%)
+

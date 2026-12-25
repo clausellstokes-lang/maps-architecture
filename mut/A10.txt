@@ -1,0 +1,1 @@
+A10 RED 2 red, 8 green | every edge of the lattice costs `edgeCost` times it, and so does every long step, by a sec ;; on ground of one furlong direction a course straight across the grain stays straight, with

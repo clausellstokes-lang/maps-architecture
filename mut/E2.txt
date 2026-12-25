@@ -1,0 +1,1 @@
+E2 RED 2 red, 2 green | a river 60 m wide along the edge, both banks chosen: no water between two banks of the res ;; it holds always: random land on random rivers, straight or bent, and the land stays the ne

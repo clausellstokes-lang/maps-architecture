@@ -1,0 +1,78 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5cd/legality.test.ts (40 tests) 109ms
+ ✓ |layout| test/growth/s5cd/growth.test.ts (22 tests) 10331ms
+   ✓ S5c on a walled hand case (9)
+     ✓ every junction it made has its arms ≥ 30° apart (the 30° rule) 688ms
+     ✓ both sides of the arterial grow streets: the seeds alternate sides along it (C-0254 (3)), walled and ribbon 797ms
+     ✓ at growthArea’s own spacing — seeds half a seed spacing apart, the sides alternating — every seed’s street grows, on both sides (C-0260 (1)) 3260ms
+     ✓ walled, at growthArea’s spacing and at 0.9 of it, no street leaving the arterial dead-ends after one or two steps: every later step reads the far side of the way its street left (C-0263 (1)) 1162ms
+     ✓ on a bent arterial at growthArea’s spacing — 8° (walled) and 6° (ribbon) per seed spacing, short segments — every seed’s street grows, on its own side (C-0262 (1)) 3135ms
+ ✓ |layout| test/growth/s5cd/city.test.ts (11 tests) 57325ms
+   ✓ S5 on the flat fixture (5)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 7139ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 5043ms
+     ✓ seed 1 {}: streets in their stage, no wall crossed, records = arena 12560ms
+     ✓ is deterministic: two runs give the same records and the same level digests 10104ms
+   ✓ the seeds (C-0254 (3)) (4)
+     ✓ lie on the arterials inside stage 1’s wall, half a seed spacing apart along each, their sides alternating, clear of the bands 2031ms
+     ✓ each seed’s side follows its position along its run — left at an even n, right at an odd one — never the count of seeds kept (C-0260 (2)) 10500ms
+     ✓ seed 2 {}: S5c's streets leave their arterials on both sides 9927ms
+ ✓ |layout| test/growth/s5cd/locator.test.ts (8 tests) 45522ms
+   ✓ faceLocator equals pointLocate on the CITY fixture (2)
+     ✓ for every cell and its three neighbour points 39906ms
+     ✓ every vertex of level 1 or coarser lies on an edge of level 1 or coarser 5225ms
+ ✓ |layout| test/growth/s5cd/heading.test.ts (9 tests) 241ms
+ ❯ |layout| test/growth/s5cd/draws.test.ts (15 tests | 2 failed) 281905ms
+   ❯ Q150: the growth stage draws at every seed of the site fixture from the sweep's boundary frame (1 100 ha, 50 ha walled) (12)
+     ✓ seed 1: S5c seeds stage 1 and draws from the growth stage's own streams 28870ms
+     × seed 2: S5c seeds stage 1 and draws from the growth stage's own streams 36804ms
+     ✓ seed 3: S5c seeds stage 1 and draws from the growth stage's own streams 26811ms
+     ✓ seed 4: S5c seeds stage 1 and draws from the growth stage's own streams 24707ms
+     ✓ seed 5: S5c seeds stage 1 and draws from the growth stage's own streams 25095ms
+     ✓ seed 6: S5c seeds stage 1 and draws from the growth stage's own streams 17250ms
+     ✓ seed 7: S5c seeds stage 1 and draws from the growth stage's own streams 16821ms
+     ✓ seed 8: S5c seeds stage 1 and draws from the growth stage's own streams 15319ms
+     ✓ seed 9: S5c seeds stage 1 and draws from the growth stage's own streams 18735ms
+     ✓ seed 10: S5c seeds stage 1 and draws from the growth stage's own streams 25891ms
+     ✓ seed 11: S5c seeds stage 1 and draws from the growth stage's own streams 19945ms
+     ✓ seed 12: S5c seeds stage 1 and draws from the growth stage's own streams 6784ms
+   ❯ Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for (3)
+     ✓ seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 2404ms
+     × seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 15116ms
+     ✓ seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 1346ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/draws.test.ts > Q150: the growth stage draws at every seed of the site fixture from the sweep's boundary frame (1 100 ha, 50 ha walled) > seed 2: S5c seeds stage 1 and draws from the growth stage's own streams
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5cd/draws.test.ts:29:26
+     27|       expect(g.length).toBe(3);
+     28|       // Stage 1 (the dense core, 31.25 ha) holds seeds and makes prop…
+     29|       expect(g[0].seeds).toBeGreaterThan(0);
+       |                          ^
+     30|       expect(g[0].proposalsMade).toBeGreaterThan(0);
+     31|       expect(t.draws).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5cd/draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for > seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's)
+AssertionError: expected 'a7e188ec89b5399d288fbecf3936a421' not to be 'a7e188ec89b5399d288fbecf3936a421' // Object.is equality
+ ❯ test/growth/s5cd/draws.test.ts:53:26
+     51|       const r = throughS5(sized(RIVER_BLUEPRINT, TEST_FRAME.areaHa, TE…
+     52|       expect(r.draws).toBe(0);
+     53|       expect(r.root).not.toBe(t.root);
+       |                          ^
+     54|     });
+     55|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 103 passed (105)
+   Start at  13:45:23
+   Duration  408.32s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s11/near10/chunk-008.json

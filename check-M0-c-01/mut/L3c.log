@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/join.test.ts (15 tests | 1 failed) 27ms
+   ❯ inside: two streets that have met are one to the plaza (4)
+     × a pair that crosses twice inside is one from the first meeting on its way in, its attach point the earlier one's 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/join.test.ts > inside: two streets that have met are one to the plaza > a pair that crosses twice inside is one from the first meeting on its way in, its attach point the earlier one's
+AssertionError: expected [ Array(3) ] to have a length of 1 but got 3
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ test/siting/join.test.ts:72:47
+     70|     const [first, second] = join([a, b], town);
+     71|     expect(first.nodes).toEqual(a);
+     72|     expect(runs(inner(second), inner(first))).toHaveLength(1);
+       |                                               ^
+     73|     // From the outermost node they share it is the first one's way, b…
+     74|     const lastOn = (nodes: readonly number[]): number => nodes.reduce(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (15)
+   Start at  16:54:10
+   Duration  3.56s (transform 80%, import 18%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 2.75s · 80% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

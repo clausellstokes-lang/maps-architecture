@@ -1,0 +1,1 @@
+B3 RED 1 red, 7 green | one between every two neighbouring directions whose four short edges are open and take no 

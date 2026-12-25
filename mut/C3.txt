@@ -1,0 +1,1 @@
+C3 RED 2 red, 9 green | a pair that crosses twice inside is one from the first meeting on its way in, its attach p ;; a pair that runs on neighbouring rows for 300 m is one from there; one that comes within a

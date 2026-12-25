@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/join-checker.test.ts (17 tests | 1 failed) 172831ms
+   ❯ checker: in the land the node between stands outside the edge (close-s11) (1)
+     × two roads two rows apart with a tongue of the town between them are one only beyond the tongue, and neither comes back inside 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/join-checker.test.ts > checker: in the land the node between stands outside the edge (close-s11) > two roads two rows apart with a tongue of the town between them are one only beyond the tongue, and neither comes back inside
+AssertionError: expected [ 23461, 23266, 23067 ] to have a length of 1 but got 3
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ test/siting/join-checker.test.ts:48:89
+     46|     expect(new Set(route.nodes).size).toBe(route.nodes.length);
+     47|     for (let k = 1; k < route.nodes.length; k += 1) expect(l.adjacency…
+     48|     expect(route.nodes.filter((v, k) => k > 0 && town[v] !== town[rout…
+       |                                                                                         ^
+     49|     expect([route.nodes[gate.routeIndex], route.nodes[gate.routeIndex …
+     50|     expect(gate).toEqual({ ...gates[r.ordinal], routeIndex: gate.route…
+ ❯ join test/siting/join-checker.test.ts:42:17
+ ❯ test/siting/join-checker.test.ts:314:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  18:02:46
+   Duration  176.28s (tests 98%, transform 1%)
+

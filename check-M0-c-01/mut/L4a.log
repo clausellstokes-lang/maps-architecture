@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/shore.test.ts (38 tests | 1 failed) 13979ms
+   ❯ the step of a gate along its edge (gates.ts `clearPoint`; C-0601) (2)
+     × a gate 10 cm short of either node, the nearest clear point of its line past that node: the point given lies between the two, and none is given where none does 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the step of a gate along its edge (gates.ts `clearPoint`; C-0601) > a gate 10 cm short of either node, the nearest clear point of its line past that node: the point given lies between the two, and none is given where none does
+AssertionError: expected { x: 2521, y: +0 } to deeply equal { x: 2404, y: +0 }
+
+- Expected
++ Received
+
+  {
+-   "x": 2404,
++   "x": 2521,
+    "y": 0,
+  }
+
+ ❯ test/siting/shore.test.ts:208:108
+    206|       expect(past).toBeGreaterThan(10);
+    207|       expect(past).toBeLessThan(back);
+    208|       for (const edge of [[u, v], [v, u]] as [number, number][]) expec…
+       |                                                                                                            ^
+    209|       // The whole edge along the shore: no point of it holds, though …
+    210|       const whole = beside([P(a.x - 5, a.y + 10), P(b.x + 5, a.y + 10)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (38)
+   Start at  17:02:42
+   Duration  17.97s (tests 79%, transform 17%, import 4%)
+

@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/course.test.ts (25 tests | 1 failed) 2457ms
+   ❯ a street on a made slope (C-0603) (10)
+     × on a plane a street winds in bends and does not wriggle: 60 degrees or more no oftener than twice its turn-backs and once every 100 m 593ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > on a plane a street winds in bends and does not wriggle: 60 degrees or more no oftener than twice its turn-backs and once every 100 m
+AssertionError: expected 13 to be less than or equal to 10.842110835744734
+ ❯ test/siting/course.test.ts:174:143
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 2 passed (25)
+   Start at  16:53:59
+   Duration  5.67s (tests 45%, transform 45%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.45s · 45% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,6 @@
+1 7336 g 7/7 near  moved 257/262 rungs  uns 0 ok 
+2 5917 g 7/7 near  moved 259/270 rungs  uns 0 ok 
+3 5168 g 7/7 near  moved 298/313 rungs  uns 0 ok 
+4 2411 g 7/7 near  moved 268/281 rungs  uns 0 ok 
+5 2487 g 7/7 near  moved 301/316 rungs  uns 0 ok 
+6 2836 g 7/7 near  moved 238/254 rungs  uns 0 ok 

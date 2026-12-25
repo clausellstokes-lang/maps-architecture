@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m3
+
+ ❯ |layout| test/siting/wide.test.ts (10 tests | 1 failed) 3532ms
+   ❯ the lattice the roads lie on (C-0604) (4)
+     × a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small 2378ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small
+AssertionError: expected [ 408, +0 ] to deeply equal [ +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   408,
+    0,
+  ]
+
+ ❯ sound test/siting/wide.test.ts:223:27
+    221|     }
+    222|   }
+    223|   expect([wrong, folded]).toEqual([0, 0]);
+       |                           ^
+    224|   expect(L.minCostPerCm).toBeLessThanOrEqual(least);
+    225|   expect(L.long?.minCostPerCm).toBeLessThanOrEqual(longLeast);
+ ❯ test/siting/wide.test.ts:265:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (10)
+   Start at  16:55:28
+   Duration  6.69s (tests 54%, transform 38%, import 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.51s · 38% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

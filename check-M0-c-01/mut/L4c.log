@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/stage-edge.test.ts (13 tests | 1 failed) 62244ms
+   ❯ a walled stage 1 stands on its rounded edge (C-0602) (13)
+     × the pockets it counts are the rounding's own, on a town where the set before it has another number of them 203ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > the pockets it counts are the rounding's own, on a town where the set before it has another number of them
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/siting/stage-edge.test.ts:87:31
+     85|     const lake = [P(15_000, -10_000), P(35_000, -10_000), P(35_000, 10…
+     86|     const s = s3Slice(smallSite(5, { frameAreaHa: 900, walledHa: 100, …
+     87|     expect(s.levelSet.filled).toBe(1);
+       |                               ^
+     88|     expect(selectNodes(solvedField(s), s.threshold.t, [s.plaza.ring]).…
+     89|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (13)
+   Start at  17:03:01
+   Duration  66.69s (tests 94%, transform 5%, import 1%)
+

@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/join-checker.test.ts (17 tests | 1 failed) 173720ms
+   ❯ checker: beside two earlier streets at one node (close-s11) (1)
+     × a street that comes in between two earlier ones, beside both at its first meeting node, takes the way of the lower ordinal 41ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/join-checker.test.ts > checker: beside two earlier streets at one node (close-s11) > a street that comes in between two earlier ones, beside both at its first meeting node, takes the way of the lower ordinal
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/siting/join-checker.test.ts:299:37
+    297|     expect(one.nodes).toEqual(a);
+    298|     expect(two.nodes).toEqual(b);
+    299|     expect(three.route.attachIndex).toBe(0);
+       |                                     ^
+    300|     expect(three.nodes[0]).toBe(HUB);
+    301|     expect(three.nodes.slice(-(c.length - first))).toEqual(c.slice(fir…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  17:59:48
+   Duration  177.56s (tests 98%, transform 2%)
+

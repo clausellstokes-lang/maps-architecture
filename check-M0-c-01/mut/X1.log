@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/course.test.ts (25 tests | 1 failed) 9452ms
+   ❯ a course that needs nothing stands as it is, but for its way through the gate (C-0603, C-0604) (2)
+     × flat towns: every route as solved but within four steps of its gate, nothing searched, nothing near 1133ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a course that needs nothing stands as it is, but for its way through the gate (C-0603, C-0604) > flat towns: every route as solved but within four steps of its gate, nothing searched, nothing near
+AssertionError: expected 0 to be greater than 3
+ ❯ test/siting/course.test.ts:282:21
+    280|       lawful(s);
+    281|     }
+    282|     expect(through).toBeGreaterThan(3);
+       |                     ^
+    283|   });
+    284|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (25)
+   Start at  17:04:46
+   Duration  12.90s (tests 74%, transform 21%, import 5%)
+

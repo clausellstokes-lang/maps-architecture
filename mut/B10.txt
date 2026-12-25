@@ -1,0 +1,1 @@
+B10 RED 1 red, 28 green | a course that visits a node twice is no candidate: the next price is tried, and the best s

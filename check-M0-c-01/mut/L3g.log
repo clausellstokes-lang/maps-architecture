@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m2
+
+ ❯ |layout| test/siting/join.test.ts (15 tests | 1 failed) 33ms
+   ❯ inside: two streets that have met are one to the plaza (4)
+     × a pair that runs on neighbouring rows for 300 m is one from there; one that comes within a row in the last 100 m before the plaza stays two 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/join.test.ts > inside: two streets that have met are one to the plaza > a pair that runs on neighbouring rows for 300 m is one from there; one that comes within a row in the last 100 m before the plaza stays two
+AssertionError: expected [ 23042, 23043, 23044, 23244, …(114) ] to deeply equal [ 23241, 23242, 23243, 23244, …(114) ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+-   23241,
+-   23242,
+-   23243,
++   23042,
++   23043,
++   23044,
+    23244,
+    23444,
+    23644,
+    23844,
+    24044,
+
+ ❯ test/siting/join.test.ts:99:25
+     97|     const short = toRim(walk(above, [0, 3], [1, 16]), 1);
+     98|     const [, apart] = join([a, short], town);
+     99|     expect(apart.nodes).toEqual(short);
+       |                         ^
+    100|     expect(apart.route.attachIndex).toBe(1);
+    101|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (15)
+   Start at  16:57:10
+   Duration  3.42s (transform 78%, import 19%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.56s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,29 @@
+A2 13 s RED 1 red, 9 green | T, the pick contour and the threshold read the same weights as the routes
+A4 12 s RED 2 red, 8 green | every edge of the lattice costs `edgeCost` times it, and so does every long step, by a sec ;; T, the pick contour and the threshold read the same weights as the routes
+A5b 10 s RED 4 red, 6 green | every edge of the lattice costs `edgeCost` times it, and so does every long step, by a sec ;; T, the pick contour and the threshold read the same weights as the routes ;; one stream, 'site.land', opened once: three uniforms a furlong, then one a corner of each 
+A7 11 s RED 3 red, 7 green | every edge of the lattice costs `edgeCost` times it, and so does every long step, by a sec ;; T, the pick contour and the threshold read the same weights as the routes ;; one stream, 'site.land', opened once: three uniforms a furlong, then one a corner of each 
+A9 11 s RED 2 red, 8 green | every edge of the lattice costs `edgeCost` times it, and so does every long step, by a sec ;; T, the pick contour and the threshold read the same weights as the routes
+B1 10 s RED 1 red, 0 green | a middle node is laid on the middle of its long step, but where another course passes it o
+B2b 12 s RED 2 red, 0 green | a middle node is laid on the middle of its long step, but where another course passes it o ;; flat CITY 1 to 20: the slice's lattice sound, no two roads across one another but at a nod
+B4 15 s RED 1 red, 7 green | one between every two neighbouring directions whose four short edges are open and take no 
+B6 10 s RED 1 red, 0 green | a middle node is laid on the middle of its long step, but where another course passes it o
+B7 15 s RED 3 red, 5 green | without jitter: within 1 m of its line over 1 km, by the least-cost search and by the one  ;; on the fixture's lattice, whose nodes are moved by up to 5 m: within 10 m of its line over ;; a middle node is laid on the middle of its long step, but where another course passes it o
+B9 7 s RED 1 red, 0 green | sixty degrees are free, 90 cost half the price and 120 the price, more is never taken: no 
+B10 27 s RED 1 red, 28 green | a course that visits a node twice is no candidate: the next price is tried, and the best s
+B12 14 s SURVIVED 0 red, 8 green | 
+B14 9 s RED 1 red, 4 green | seed 1: the inward part is the least-cost way from the plaza to the pick, the outward the 
+B16 15 s SURVIVED 0 red, 8 green | 
+B18 9 s RED 1 red, 1 green | a road runs straight through its gate: where it goes the way of the gate's edge again with
+B20 47 s RED 3 red, 52 green | on a plane a street winds in bends and does not wriggle: 60 degrees or more no oftener tha ;; on ground of 100 and 200 % the legs part too ;; charges route.nodes: the tree's settled nodes plus each A*'s labelled nodes, under the law
+B22 15 s RED 1 red, 7 green | a triangle that would fold or fall under 50 square metres keeps the node, one that would n
+C2 8 s RED 4 red, 7 green | it takes the earlier one's way between the first and the last node they share, and may par ;; two roads that share their first nodes beyond the gates and part, and nothing after, stay  ;; a pair within 60 m over the first four nodes beyond the gates alone keeps two, unless it c
+C4 8 s RED 3 red, 8 green | a pair that crosses twice inside is one from the first meeting on its way in, its attach p ;; a pair that runs on neighbouring rows for 300 m is one from there; one that comes within a ;; of several earlier streets met at one node the one of the lowest ordinal is taken; the ord
+C6 8 s RED 1 red, 10 green | it takes the earlier one's way between the first and the last node they share, and may par
+C8 8 s RED 2 red, 9 green | a pair that runs on neighbouring rows for 300 m is one from there; one that comes within a ;; beside another within six nodes of its own gate it goes on; on a common node it joins ther
+C10 8 s RED 1 red, 10 green | a pair that comes within 50 m of one another 600 m beyond the gates has the same nodes fro
+C12 8 s RED 1 red, 10 green | a join that would come to a node twice is not taken
+C14 10 s RED 7 red, 4 green | a pair that crosses twice inside is one from the first meeting on its way in, its attach p ;; a pair that runs on neighbouring rows for 300 m is one from there; one that comes within a ;; of several earlier streets met at one node the one of the lowest ordinal is taken; the ord
+D2 5 s RED 1 red, 0 green | a pond whose corner stands abeam of the gate: of two clear points equally far the one towa
+D4 8 s RED 1 red, 0 green | beside the rounding the reach over water changes nothing, on a town where the two rules di
+E2 77 s RED 2 red, 2 green | a river 60 m wide along the edge, both banks chosen: no water between two banks of the res ;; it holds always: random land on random rivers, straight or bent, and the land stays the ne
+E4 134 s RED 1 red, 3 green | a river 60 m wide along the edge, both banks chosen: no water between two banks of the res

@@ -1,0 +1,267 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/m1
+
+ ❯ |layout| test/siting/selection.test.ts (13 tests | 1 failed) 2267ms
+   ❯ levelSet answers as on a fresh field, whatever it was asked before (11)
+     × with an unwalled stage's reach over water between, on a town with a river 638ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > with an unwalled stage's reach over water between, on a town with a river
+AssertionError: expected { t: 31663.388958754324, …(9) } to deeply equal { t: 31663.388958754324, …(9) }
+
+- Expected
++ Received
+
+@@ -99,24 +99,32 @@
+      {
+        "x": 13547,
+        "y": -17289,
+      },
+      {
+-       "x": 14292,
+-       "y": -16170,
++       "x": 13390,
++       "y": -16176,
++     },
++     {
++       "x": 12852,
++       "y": -15207,
++     },
++     {
++       "x": 13213,
++       "y": -14198,
+      },
+      {
+-       "x": 15737,
+-       "y": -15016,
++       "x": 13722,
++       "y": -12891,
+      },
+      {
+-       "x": 16089,
+-       "y": -14374,
++       "x": 14482,
++       "y": -11556,
+      },
+      {
+-       "x": 16848,
+-       "y": -12842,
++       "x": 15530,
++       "y": -11702,
+      },
+      {
+        "x": 16943,
+        "y": -12637,
+      },
+@@ -229,18 +237,26 @@
+        "y": 14852,
+      },
+      {
+        "x": 16755,
+        "y": 15708,
++     },
++     {
++       "x": 15600,
++       "y": 16322,
++     },
++     {
++       "x": 14280,
++       "y": 16456,
+      },
+      {
+-       "x": 15792,
+-       "y": 17542,
++       "x": 13574,
++       "y": 17411,
+      },
+      {
+-       "x": 15402,
+-       "y": 18318,
++       "x": 14176,
++       "y": 18476,
+      },
+      {
+        "x": 14975,
+        "y": 19427,
+      },
+@@ -733,24 +749,32 @@
+      [
+        3080,
+        3081,
+      ],
+      [
++       3080,
+        3160,
+-       3081,
++     ],
++     [
++       3159,
++       3160,
+      ],
+      [
++       3240,
+        3160,
+-       3161,
+      ],
+      [
++       3240,
+        3241,
+-       3161,
+      ],
+      [
++       3320,
+        3241,
+-       3242,
++     ],
++     [
++       3321,
++       3241,
+      ],
+      [
+        3321,
+        3242,
+      ],
+@@ -865,16 +889,24 @@
+      [
+        4281,
+        4361,
+      ],
+      [
++       4281,
+        4360,
+-       4361,
+      ],
+      [
++       4280,
+        4360,
+-       4441,
++     ],
++     [
++       4359,
++       4360,
++     ],
++     [
++       4440,
++       4360,
+      ],
+      [
+        4440,
+        4441,
+      ],
+@@ -1293,12 +1325,16 @@
+      {
+        "x": 11645,
+        "y": -20178,
+      },
+      {
+-       "x": 14292,
+-       "y": -16170,
++       "x": 13547,
++       "y": -17289,
++     },
++     {
++       "x": 14482,
++       "y": -11556,
+      },
+      {
+        "x": 16943,
+        "y": -12637,
+      },
+@@ -1331,10 +1367,14 @@
+        "y": 10684,
+      },
+      {
+        "x": 16755,
+        "y": 15708,
++     },
++     {
++       "x": 13574,
++       "y": 17411,
+      },
+      {
+        "x": 14975,
+        "y": 19427,
+      },
+@@ -12009,11 +12049,10 @@
+      0,
+      0,
+      0,
+      0,
+      0,
+-     1,
+      1,
+      1,
+      1,
+      1,
+      1,
+@@ -12090,10 +12129,11 @@
+      0,
+      0,
+      0,
+      0,
+      0,
++     0,
+      1,
+      1,
+      1,
+      1,
+      1,
+@@ -12104,11 +12144,11 @@
+      1,
+      1,
+      1,
+      1,
+      1,
+-     1,
++     0,
+      0,
+      0,
+      0,
+      0,
+      0,
+@@ -13210,11 +13250,10 @@
+      0,
+      0,
+      0,
+      0,
+      0,
+-     1,
+      1,
+      1,
+      1,
+      1,
+      1,
+@@ -13224,10 +13263,11 @@
+      1,
+      1,
+      1,
+      1,
+      1,
++     0,
+      0,
+      0,
+      0,
+      0,
+      0,
+
+ ❯ test/siting/selection.test.ts:150:21
+    148|     expect(new Set(want.slice(0, 3).map((w) => w.selected.join(''))).s…
+    149|     // A rounded stage has its own rule for water: the reach is not re…
+    150|     expect(want[4]).toEqual(want[5]);
+       |                     ^
+    151|   });
+    152|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (13)
+   Start at  17:04:09
+   Duration  6.38s (transform 48%, tests 36%, import 15%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.98s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

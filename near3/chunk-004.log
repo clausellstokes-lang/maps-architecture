@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/wide.test.ts (10 tests) 160821ms
+   ✓ the long steps of a lattice (C-0604) (3)
+     ✓ one between every two neighbouring directions whose four short edges are open and take no deck, at the cost of its own straight segment 865ms
+   ✓ a course at 30 degrees to an axis is straight (C-0604) (3)
+     ✓ the deck rule's re-solve keeps the six directions: no middle node in its course 478ms
+   ✓ the lattice the roads lie on (C-0604) (4)
+     ✓ a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small 7082ms
+     ✓ flat CITY 1 to 20: the slice's lattice sound, no two roads across one another but at a node, the axes no longer seen 25724ms
+     ✓ river CITY 1 to 20: the same lattice and no road across another 126096ms
+ ✓ |layout| test/siting/stage-edge.test.ts (13 tests) 53373ms
+   ✓ a walled stage 1 stands on its rounded edge (C-0602) (13)
+     ✓ flat, seed 1: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 1201ms
+     ✓ flat, seed 7: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 754ms
+     ✓ flat, seed 20251005: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 725ms
+     ✓ a river, seed 1 at CITY: the same 5358ms
+     ✓ a river, seed 9 at CITY: the same 5435ms
+     ✓ a river, seed 23 at CITY: the same 8839ms
+     ✓ rolling ground with a river, seed 1 at CITY: the same 13668ms
+     ✓ rolling ground with a river, seed 2 at CITY: the same 7612ms
+     ✓ rolling ground with a river, seed 12 at CITY: the same 8973ms
+     ✓ the reach is the table's: 150 m as shipped, and another where a view gives another 370ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 1247ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 1021ms
+ ✓ |tables| test/cell/cell.test.ts (75 tests) 217ms
+ ✓ |tables| test/data/census.test.ts (5 tests) 11ms
+ ✓ |tables| test/data/golden.test.ts (14 tests) 7ms
+
+ Test Files  6 passed (6)
+      Tests  122 passed (122)
+   Start at  14:23:05
+   Duration  228.09s (tests 95%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s11/near3/chunk-004.json

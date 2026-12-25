@@ -1,0 +1,20 @@
+2 reroute4= 7 7 0 relaid 5
+4 redraw6~ 7 7 0 relaid 6
+11 reroute1= 7 7 0 relaid 5
+13 redraw2~ reroute2= reroute3= 7 7 0 relaid 5
+14 redraw2~ redraw3~ redraw3~ redraw3~ drop3! 6 7 0 relaid 4
+16 redraw5~ redraw5~ reroute0= 7 7 0 relaid 6
+17 redraw4~ reroute4= 7 7 0 relaid 5
+22 redraw5~ 7 7 0 relaid 6
+23 reroute4= 7 7 0 relaid 4
+28 redraw6~ redraw6~ redraw6~ drop6! 6 7 0 relaid 3
+29 redraw5~ redraw5~ 7 7 0 relaid 5
+30 redraw5~ redraw5~ redraw6~ redraw5~ drop5! reroute4= 6 7 0 relaid 6
+33 reroute6= 7 7 0 relaid 5
+34 redraw4~ 7 7 0 relaid 6
+36 reroute3= 7 7 0 relaid 5
+37 redraw5~ 7 7 0 relaid 4
+40 redraw6~ 7 7 0 relaid 6
+41 redraw4~ redraw4~ 7 7 0 relaid 3
+44 redraw4~ redraw6~ redraw6~ reroute1= 7 7 0 relaid 5
+45 redraw6~ redraw6~ redraw6~ 7 7 0 relaid 5
