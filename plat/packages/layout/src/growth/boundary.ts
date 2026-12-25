@@ -5,7 +5,12 @@
 //   cell; the union read as T held at 0 on the enclosure's nodes, so S3's threshold and level set run on it unchanged),
 //   capped at the reachable land inside the frame as S3 (6) caps t₁ (the shortfall the stage's, reported), its outer
 //   contour by C-0017's marching triangles, simplified and Chaikin-smoothed as S3's (M0-c-01's `levelSet`); a capped
-//   stage that adds no land to stage k − 1's is folded into the last stage that holds land, its quota with it;
+//   stage that adds no land to stage k − 1's is folded into the last stage that holds land, its quota with it. A walled
+//   stage's set is ROUNDED (`roundReachCm`; siting/rounded.ts), the enclosure handed in held whatever its share: the land
+//   it holds is the threshold's but for rounded.ts's named cases and the case where the held nodes alone are more. An
+//   unwalled stage k ≥ 2 takes water only between two of its own banks (`spanReachCm`), so it does not run up a river.
+//   Both reaches are asked by the caller and carried by the boundary, so that `withPins` lays the same set again; asked
+//   for neither, the set is T's own — which is what S5d's top-up (./capacity.ts) gets until it hands on `spanReachCm`;
 // * stage 1's boundary is S3's contour and S5a commits S3's trace for it unchanged: `traceStage1` lays the registered
 //   strategy's trace and the strip stand-in by the enceinte's `traceWithStrips`, the calls `commitS3Slice` makes;
 // * T is one field, re-settled incrementally after each S5b at the nodes the new roads lower (`resettleT`): never a
@@ -21,7 +26,11 @@
 //   edge between the bridge's two `deck_end` vertices) is no split: its gate is the bridgehead, the deck end on the
 //   stage's side of the boundary, and a crossing in the water off every span, or a span with no single deck end on the
 //   stage's side, refuses the trace (E_INVARIANT, detect-and-refuse); the trace's batch refuses too when it leaves a
-//   vertex between the two deck ends of any span that stood before it. The stage's strips keep off the water as stage 1's
+//   vertex between the two deck ends of any span that stood before it. Where the caller lays the wall by its course
+//   (./mainRoads.ts `traceStep`; M0-c-02's `layCourse`), the outline handed in is that line, its gates already on it
+//   (`StageTraceOptions.course`): no point is inserted and no gate squared.
+//   The caller then makes the gate plan first (`planGates`) and holds one batch open round the trace and the strips, in
+//   which one try is made: a refused one is undone by that batch alone. The stage's strips keep off the water as stage 1's
 //   do (a water stop for every water ring, beside the arena's stops), and their batch refuses, nothing of them written,
 //   when it would break such a span or leave a setback edge in the water (C-0292; C-0452 (16)). Each seam arms exactly one
 //   callback batch: a strategy or a strip stand-in that opened a second is refused, never armed twice (C-0452 (14)).
@@ -52,11 +61,11 @@ import { commitS3Batch, PLAZA_ID, siteContext, traceWithStrips, type S3Batch, ty
 import { crossParams, distToRing, lat, selfTouches, TOUCH_CM, unitOf } from '../enceinte/plane.js';
 import { layStrips, stripWidths, traceLine, wayThrough } from '../enceinte/strips.js';
 import { BAND_SLACK_CM, bandMoved, baseEnceinte, l1Spec } from '../enceinte/trace.js';
-import type { StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
+import type { LaidLine, StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
 import { GROUND, waterRings, type WaterRing } from '../enceinte/water.js';
 import { stageThreshold, type WaterPull } from '../siting/field.js';
 import { area2Of, bearingCdeg, distToSegment2, HA_CM2, insideRing, perimeterOf, quot, ringIsSimple } from '../siting/geom.js';
-import { levelSet } from '../siting/levelset.js';
+import { levelSet, type LevelSetOptions } from '../siting/levelset.js';
 import type { Field, LevelSet, S3Slice, Threshold } from '../siting/types.js';
 
 /** One hectare in cm²: siting's constant, public here through the growth barrel. */
@@ -94,6 +103,10 @@ export interface StageBoundaryOptions {
   readonly enclosure?: Uint8Array | null;
   /** Contour vertices the outline keeps (S5b's destinations, S3's gates). */
   readonly pins?: readonly LatticePoint[];
+  /** A walled stage's rounding reach (cm; walls.json `trace.edgeReachM`): the set is rounded, the enclosure held whatever its share. */
+  readonly roundReachCm?: number;
+  /** An unwalled stage's reach over water (cm; the same cell): read at k ≥ 2, and not beside `roundReachCm`. */
+  readonly spanReachCm?: number;
 }
 
 /** A stage's boundary (§4.4 S5a *Boundary*). */
@@ -119,6 +132,17 @@ export interface StageBoundary {
   readonly shortfallCm2: number;
   /** A capped stage that adds no land: folded into the last stage that holds land, its quota with it (reported). */
   readonly folded: boolean;
+  /** The reach the set was rounded with (absent: not rounded), and the enclosure held in it: the very array, by which `levelSet` knows a set again. */
+  readonly roundReachCm?: number;
+  readonly held?: Uint8Array | null;
+  /** The reach over water the set was taken with (absent: none). */
+  readonly spanReachCm?: number;
+}
+
+/** What `levelSet` is asked for a boundary beside its field, its threshold and its pins. */
+export function setAsked(b: Pick<StageBoundary, 'k' | 'roundReachCm' | 'held' | 'spanReachCm'>): Pick<LevelSetOptions, 'round' | 'spanReachCm'> {
+  if (b.roundReachCm !== undefined) return { round: { reachCm: b.roundReachCm, keep: b.held ?? null, first: b.k === 1 } };
+  return b.spanReachCm === undefined ? {} : { spanReachCm: b.spanReachCm };
 }
 
 /**
@@ -133,7 +157,10 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
   for (let j = 0; j < k; j += 1) asked += quotas.stagesHa[j] * HA_CM2;
   const field = unionField(T, k >= 2 ? enclosure : null);
   const threshold = stageThreshold(field, asked);
-  const set = levelSet(field, threshold.t, opts.pins === undefined ? {} : { pins: opts.pins });
+  let reach: Pick<StageBoundary, 'roundReachCm' | 'held' | 'spanReachCm'> = {};
+  if (opts.roundReachCm !== undefined) reach = { roundReachCm: opts.roundReachCm, held: k >= 2 ? enclosure : null };
+  else if (opts.spanReachCm !== undefined && k >= 2) reach = { spanReachCm: opts.spanReachCm };
+  const set = levelSet(field, threshold.t, { ...setAsked({ k, ...reach }), ...(opts.pins === undefined ? {} : { pins: opts.pins }) });
   const enclosureCm2 = enclosure === null || k === 1 ? 0 : landOf(T, enclosure);
   const added = threshold.landCm2 - enclosureCm2;
   return {
@@ -149,12 +176,13 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
     capped: threshold.capped,
     shortfallCm2: threshold.shortfallCm2,
     folded: k >= 2 && threshold.capped && added <= 0,
+    ...reach,
   };
 }
 
 /** The outline of a stage boundary with more contour vertices kept (the selection unchanged). */
 export function withPins(b: StageBoundary, pins: readonly LatticePoint[]): StageBoundary {
-  return { ...b, set: levelSet(b.field, b.threshold.t, { pins }) };
+  return { ...b, set: levelSet(b.field, b.threshold.t, { ...setAsked(b), pins }) };
 }
 
 /** The re-settled field and the nodes the new roads lowered. */
@@ -478,6 +506,19 @@ export interface StageTraceOptions {
    * stop at each gate's corridor"). Absent: none, the strips as before (the widest given stop's half-width).
    */
   readonly ways?: readonly Pick<Way, 'id' | 'width'>[];
+  /**
+   * The gate plan, made before (`planGates`): for a caller whose kernel is a part of a batch it holds open, where a refused
+   * plan would undo nothing. ONE try is then made, with `bandSlackCm`: the second is a batch of the caller's. Absent: the
+   * plan is made here, and the second try too.
+   */
+  readonly plan?: GatePlan;
+  /** The slack that one try takes inside its band (cm; C-0567); read with `plan` only. */
+  readonly bandSlackCm?: number;
+  /**
+   * The outline is the line of the stage's course, every gate's vertex as planned a point of it, and `crossings` are that
+   * line's: it is laid as it is. What the trace takes beside it: the edge its band is held against, its water crossings.
+   */
+  readonly course?: Omit<LaidLine, 'line'>;
 }
 
 /** What `traceStage` laid: the trace, its gates with their ways, and the gate vertices it split onto the ways. */
@@ -497,7 +538,8 @@ export interface StageTraceResult extends StageTrace {
  * rank (N-54 (3)); then the strip stand-in, its stops read from the arena at the gates (C-0033). Refused, nothing of the
  * trace written, when a crossing cannot be put on its way, lies in the water off every span or meets a span with no
  * single deck end on the stage's side, or when the trace's batch would leave a vertex on a span. The stage's water gates
- * take the lowest free `gate:w<i>` (C-0324 (3)), so an earlier enceinte's water gates are no bar (L31; C-0452).
+ * take the lowest free `gate:w<i>` (C-0324 (3)), so an earlier enceinte's water gates are no bar (L31; C-0452). With
+ * `course` the outline is a course's line and `crossings` are that line's: see the header and `StageTraceOptions.course`.
  */
 export function traceStage(
   k: number,
@@ -512,33 +554,28 @@ export function traceStage(
   const site = slice.site;
   const arena = opts.key ?? GROUND;
   const water: WaterSet = opts.water ?? { bodies: [], bridges: [] };
-  // Where the gate vertices stand: planned in a batch that is always rejected (the arena untouched), then made again
-  // inside the trace's batch, which refuses if they land anywhere else. The strategy reads the gate points before its
-  // batch opens, and only the kernel's split places them (§3.6), so the plan is a batch of its own (C-0452 (10)).
   const wet = waterRings(water, kernel, arena);
-  let plan: GatePlan | null = null;
-  const probe = kernel.tx(l1Spec(arena, STAGES.S5), (o) => {
-    const r = placeGateVertices(kernel, arena, o, crossings, outline, wet);
-    if (!r.ok) return r;
-    plan = r.value;
-    return err('E_INVARIANT', 'S5a: the gate plan (a batch always rejected)');
-  });
-  if (plan === null) return err(probe.ok ? 'E_INVARIANT' : probe.code, `S5a: the gate vertices could not be put on their ways: ${probe.ok ? 'the plan was not made' : probe.detail}`);
-  const planned: GatePlan = plan;
+  const made = opts.plan === undefined ? planGates(kernel, arena, water, crossings, outline) : ok(opts.plan);
+  if (!made.ok) return err(made.code, made.detail);
+  const planned = made.value;
   const placed = planned.placed;
   const along = planned.along;
   // The outline with the gate vertices in it, each crossed square to its way over the outer strip's width on both sides
   // (the outline's vertices within that reach replaced), so the wall meets the way at its gate and nowhere beside it.
   const reach = stripWidths(site.tables.table('walls').row('era.default')).outer;
-  const inserted = squareGates(
-    insertOnOutline(
-      outline,
-      crossings.map((c, i) => ({ at: placed[i], side: c.side, u: c.u })),
-    ),
-    placed,
-    along,
-    reach,
-  );
+  const course = opts.course;
+  const inserted =
+    course !== undefined
+      ? [...outline]
+      : squareGates(
+          insertOnOutline(
+            outline,
+            crossings.map((c, i) => ({ at: placed[i], side: c.side, u: c.u })),
+          ),
+          placed,
+          along,
+          reach,
+        );
   // The closed chain starts at a vertex that is no gate (a gate is an existing vertex of its way; C-0244).
   const isGate = (q: XY): boolean => placed.some((g) => g.x === q.x && g.y === q.y);
   const start = inserted.findIndex((q, i) => !isGate(q) && !isGate(inserted[i === 0 ? inserted.length - 1 : i - 1]));
@@ -575,14 +612,15 @@ export function traceStage(
       enceinteId: opts.enceinteId ?? `enceinte:${String(k)}`,
       core: [previousLine],
       batchStage: STAGES.S5,
+      ...(course === undefined ? {} : { laid: { ...course, line: boundary } }),
       ...slack,
     },
   );
   // A trace the insertion moved past its band is made once more, that much inside it, through a seam of its own; where the
-  // second is refused too, the first refusal stands (C-0567).
+  // second is refused too, the first refusal stands (C-0567). With the plan handed in there is one try, the caller's.
   let host = arm();
-  let traced = trace(host, {});
-  if (bandMoved(traced)) {
+  let traced = trace(host, opts.plan === undefined || opts.bandSlackCm === undefined ? {} : { bandSlackCm: opts.bandSlackCm });
+  if (opts.plan === undefined && bandMoved(traced)) {
     const seam = arm();
     const second = trace(seam, { bandSlackCm: BAND_SLACK_CM });
     if (second.ok) {
@@ -619,8 +657,27 @@ export function traceStage(
   return ok({ enceinte: t.enceinte, gates, waterGates: t.waterGates, traced: t, strips: strips.value, gateWays, boundary }, [...traced.warnings, ...strips.warnings]);
 }
 
+/**
+ * Where the gate vertices stand: planned in a batch that is always rejected (the arena untouched), then made again inside the
+ * trace's batch, which refuses if they land anywhere else. The strategy reads the gate points before its batch opens, and
+ * only the kernel's split places them (§3.6), so the plan is a batch of its own (C-0452 (10)) — made on the kernel itself:
+ * on a part of an open batch its refusal would undo nothing. File-level.
+ */
+export function planGates(kernel: Kernel, arena: PlatKey, water: WaterSet, crossings: readonly BoundaryCrossing[], outline: readonly LatticePoint[]): KernelResult<GatePlan> {
+  const wet = waterRings(water, kernel, arena);
+  let plan: GatePlan | null = null;
+  const probe = kernel.tx(l1Spec(arena, STAGES.S5), (o) => {
+    const r = placeGateVertices(kernel, arena, o, crossings, outline, wet);
+    if (!r.ok) return r;
+    plan = r.value;
+    return err('E_INVARIANT', 'S5a: the gate plan (a batch always rejected)');
+  });
+  if (plan === null) return err(probe.ok ? 'E_INVARIANT' : probe.code, `S5a: the gate vertices could not be put on their ways: ${probe.ok ? 'the plan was not made' : probe.detail}`);
+  return ok(plan);
+}
+
 /** Where each crossing's gate vertex stands on its way: its point, the way's direction there, and the bridge it heads. */
-interface GatePlan {
+export interface GatePlan {
   readonly placed: readonly LatticePoint[];
   readonly along: readonly XY[];
   /** Per crossing: the bridge whose span it crossed (its gate that span's deck end on the stage's side), else null. */

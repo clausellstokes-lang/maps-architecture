@@ -5,7 +5,8 @@
 // 700 cm), which the strips took before the round. On a hand-built state: the small flat site (400 ha, 30 ha walled), S3's
 // commits, one S4 way north through the stage's outline (its one gate), a hand way 9 m outside the outline's straight east
 // side, its south half a lane 6 m wide and its north half a street 14 m wide (two `width_knot`s on its middle vertex, as
-// S4's class runs carry them), and stage 2's record with that outline.
+// S4's class runs carry them), and stage 2's record with that outline. The wall is the line its course lays about the
+// outline (M0-c-04 S9), a few metres off its side, so the probes are read off the wall.
 import { describe, expect, it } from 'vitest';
 import { STAGES, type Kernel, type KernelTx, type LatticePoint, type StageId } from '@plat/kernel';
 import type { Way } from '@plat/model';
@@ -109,15 +110,18 @@ describe('the S5 caller hands the arena\'s Way records to the stage\'s strips (Q
     expect(t.ok ? 'ok' : `${t.code} ${t.detail}`).toBe('ok');
     if (!t.ok) return;
     const wall = t.value.wall ?? [];
-    // The wall runs down the outline's straight east side at both probe heights: the geometry the probes read.
-    for (const y of [-8000, 8000]) expect(Math.abs(wallXAt(wall, y) - 40_000)).toBeLessThanOrEqual(50);
-    // 4.5 m outside the wall beside the lane: between the wall and the lane's corridor (its edge 6 m out) — the strip's.
-    // Before the round the lane took the widest gate way's half-width (700 cm): its corridor's edge 2 m out, this point in it.
-    expect(ownerAt(k, P(40_450, -8000))).toBe('wall_strip:2-outer');
-    // Beside the street the same point lies in the street's corridor (its edge 2 m out): no strip's.
-    expect(ownerAt(k, P(40_450, 8000))).not.toMatch(/^wall_strip/);
-    // Inside each corridor: no strip's; the inner strip beside both stretches the inner strip's.
+    // The wall's course runs beside the outline's straight east side and clear of the graded way, whose corridor starts 3 m
+    // (the lane) and 7 m (the street) from its line x = 409 m: every probe below is read off the wall itself.
+    const [lane, street] = [wallXAt(wall, -8000), wallXAt(wall, 8000)];
+    for (const x of [lane, street]) expect(Math.abs(x - 40_000)).toBeLessThanOrEqual(300);
+    // Beside the lane, 4 m inside its line: between the wall and the lane's corridor (its edge at 406 m) — the strip's.
+    // Before the round the lane took the widest gate way's half-width (700 cm): this point lay in its corridor.
+    expect(lane).toBeLessThan(40_400);
+    expect(ownerAt(k, P(40_500, -8000))).toBe('wall_strip:2-outer');
+    // Beside the street the same point lies in the street's corridor (its edge at 402 m): no strip's.
+    expect(ownerAt(k, P(40_500, 8000))).not.toMatch(/^wall_strip/);
+    // Inside each corridor: no strip's; 4 m inside the wall, beside both stretches, the inner strip's.
     for (const q of [P(40_900, -8000), P(40_900, 8000)]) expect(ownerAt(k, q)).not.toMatch(/^wall_strip/);
-    for (const q of [P(39_600, -8000), P(39_600, 8000)]) expect(ownerAt(k, q)).toBe('wall_strip:2-inner');
+    for (const [x, y] of [[lane, -8000], [street, 8000]]) expect(ownerAt(k, P(Math.round(x) - 400, y))).toBe('wall_strip:2-inner');
   });
 });

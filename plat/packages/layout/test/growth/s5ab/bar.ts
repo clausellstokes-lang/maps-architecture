@@ -44,6 +44,8 @@ export function barSeeds(first: number, last: number): void {
           continue;
         }
         bad.push(...violations(g));
+        // On flat ground every later wall stands on its course; the trace on the edge is for ground no course holds on.
+        for (const x of g.growth.stages) if (x.trace !== null && x.trace.traced.report.course?.laid !== true) bad.push(`seed ${String(seed)}: stage ${String(x.k)}: not on its course: ${String(x.trace.traced.report.course?.why)}`);
         const st = s5bStatistics(g);
         rows.push({ seed, ...st });
         if (st.gateShare !== 1) bad.push(`seed ${String(seed)}: gates on primaries ${String(st.gateShare)}`);
