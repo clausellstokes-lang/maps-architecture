@@ -58,14 +58,14 @@ index 4a33b285..d18888be 100644
      return out.value;
    }
 diff --git a/plat/packages/layout/src/enceinte/commit.ts b/plat/packages/layout/src/enceinte/commit.ts
-index 65d558de..a43f93af 100644
+index 65d558de..67c69e40 100644
 --- a/plat/packages/layout/src/enceinte/commit.ts
 +++ b/plat/packages/layout/src/enceinte/commit.ts
 @@ -255,6 +255,7 @@ export function courseInputOf(slice: S3Slice, k: Kernel, arena: PlatKey, water:
      height: heightAt(site.terrain),
      near: arenaVertices(k, arena),
      frame: { ring: site.frameRing, clearanceCm: stripWidths(site.tables.table('walls').row('era.default')).outer },
-+    ...((slice as any).bank ? { apart: (slice as any).bank.rivers.map((r: any) => ({ ring: r.ring, cm: site.land.regimes.filter((x) => site.tables.table('regimes').value(x, 'walled') === true).length > 1 && (globalThis as any).__T?.shared !== 1 ? ((globalThis as any).__T.quayM ?? 30) * 100 + stripWidths(site.tables.table('walls').row('era.default')).outer + stripWidths(site.tables.table('walls').row('era.default')).inner : stripWidths(site.tables.table('walls').row('era.default')).outer })) } : {}),
++    ...((slice as any).bank ? { apart: (slice as any).bank.rivers.map((r: any) => ({ ring: r.ring, cm: site.land.regimes.filter((x) => site.tables.table('regimes').value(x, 'walled') === true).length > 1 && ((globalThis as any).__T?.shared !== 1 || ((globalThis as any).__T.between ?? (site.land as any).between)) ? (((globalThis as any).__T.quayM ?? 30) + ((globalThis as any).__T.shared === 1 ? ((globalThis as any).__T.nearM ?? 68) : 23)) * 100 : stripWidths(site.tables.table('walls').row('era.default')).outer })) } : {}),
      ...courseCells(site),
    };
  }
@@ -130,26 +130,27 @@ index 3b1a65cd..f62fd73c 100644
          // A point between two gates would be a corner beside both: their straight side is cut beyond the first gate of the
          // row and beyond the last, wherever a point there keeps its distance from the gate and from the next stop.
 diff --git a/plat/packages/layout/src/fixtures/flat.ts b/plat/packages/layout/src/fixtures/flat.ts
-index 4e74cada..bdedfecc 100644
+index 4e74cada..7077c19f 100644
 --- a/plat/packages/layout/src/fixtures/flat.ts
 +++ b/plat/packages/layout/src/fixtures/flat.ts
-@@ -63,7 +63,9 @@ export function drawRings(townKey: Hash128, rows: StageRowRef): Rings {
+@@ -63,7 +63,10 @@ export function drawRings(townKey: Hash128, rows: StageRowRef): Rings {
    const one = s.float01() < oneWallShare;
    const growth = wallGrowth[0] + (wallGrowth[1] - wallGrowth[0]) * s.float01();
    const outside = outsideShare[0] + (outsideShare[1] - outsideShare[0]) * s.float01();
 -  return one ? { walls: 1, outside } : { walls: 2, growth, outside };
 +  const u = s.float01();
 +  const riverLimitM = 15 + 25 * u * u; // TRIAL J896
-+  return (one ? { walls: 1, outside, riverLimitM } : { walls: 2, growth, outside, riverLimitM }) as unknown as Rings;
++  const between = s.float01() < 1 / 3; // TRIAL J897: town between two walls at the river
++  return (one ? { walls: 1, outside, riverLimitM, between } : { walls: 2, growth, outside, riverLimitM, between }) as unknown as Rings;
  }
  
  /** a ÷ b for a share b in (0, 1), through the kernel's checked division (both sides × 10⁶). */
-@@ -112,7 +114,7 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
+@@ -112,7 +115,7 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
    const totalHa = whole.value;
    const townKey = entityKey(seedKey(seed), [0, 0], GROUND_KEY);
    const rings = opts.rings ?? 'drawn';
 -  const land = ringStages(rings === 'drawn' ? drawRings(townKey, rows) : rings, walledHa, totalHa, rows);
-+  const land = { ...ringStages(rings === 'drawn' ? drawRings(townKey, rows) : rings, walledHa, totalHa, rows), riverLimitM: (drawRings(townKey, rows) as any).riverLimitM as number };
++  const land = { ...ringStages(rings === 'drawn' ? drawRings(townKey, rows) : rings, walledHa, totalHa, rows), riverLimitM: (drawRings(townKey, rows) as any).riverLimitM as number, between: (drawRings(townKey, rows) as any).between as boolean };
  
    const w = frame.value.widthCm;
    const h = frame.value.heightCm;
@@ -192,7 +193,7 @@ index 62f8c40e..d62aa674 100644
      const s = brokenSpan(kernel, arena, spans);
      if (!s.ok) return err(s.code, `S5a's strips: ${s.detail}`);
 diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
-index 02582f9a..0226b324 100644
+index 02582f9a..f2d4f355 100644
 --- a/plat/packages/layout/src/growth/mainRoads.ts
 +++ b/plat/packages/layout/src/growth/mainRoads.ts
 @@ -26,6 +26,7 @@
@@ -209,7 +210,7 @@ index 02582f9a..0226b324 100644
  
 +import { fieldOver, frontShare, reduced, roomOf, T as TT, walledView, type Bank } from '../siting/bank.js';
 +import { quayOf } from '../siting/slice.js';
-+import { distRing, shareLine } from './shared.js';
++import { distRing, sharedReach, shareLine } from './shared.js';
 +import { fieldSources } from '../siting/field.js';
 +
  // ---- N_k ------------------------------------------------------------------------------------------------------------------
@@ -231,7 +232,7 @@ index 02582f9a..0226b324 100644
    set.contourEdges.forEach(([u, v], i) => {
      if (lattice.interior[u] !== 1 || lattice.water[u] !== 0) return;
 +    if ((roomOf(lattice)?.[v] ?? 1) <= 0) return;
-+    if ((opts as any).offWall !== undefined && distRing(set.contour[i], (opts as any).offWall) < NEAR_WALLS_CM() + 3_000) return;
++    if ((opts as any).offWall !== undefined && (opts as any).offWall(set.contour[i])) return;
      if (opts.outerMask !== undefined && opts.outerMask[v] !== 1) return;
      const inner = (opts.mask === undefined || opts.mask[u] === 1) && (opts.edgeOpen === undefined || opts.edgeOpen(u, v));
      if (!inner && opts.outsideReach?.[v] !== 1) return;
@@ -244,7 +245,7 @@ index 02582f9a..0226b324 100644
      threshold: slice.threshold,
      set: slice.levelSet,
      askedCm2: site.land.stagesHa[0] * HA_CM2,
-@@ -1150,11 +1160,54 @@ function heldEnclosure(state: GrowthState): Uint8Array {
+@@ -1150,11 +1160,56 @@ function heldEnclosure(state: GrowthState): Uint8Array {
   * hold more than stages 1 … k ask (then `t_k` is 0 and the land the held set's, over `askedCm2`); the enclosure's land, the
   * land the stage adds and the fold read the previous selection, the held nodes being land the stage adds.
   */
@@ -274,6 +275,8 @@ index 02582f9a..0226b324 100644
 +  const s = createRng().stream(state.slice.site.townKey, STAGES.S5 as StageId, CONCERNS['growth.weight' as never], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
 +  const fall = 0.4 + 0.35 * s.float01(); const u = rows.map(() => s.float01());
 +  let rank = rows.map((_r, j) => j).filter((j) => src[j].length > 0).sort((p, q) => rows[p].late - rows[q].late || u[q] - u[p] || p - q);
++  // J897: the bridge's road stands among the first two.
++  if ((state.slice as any).bridgeGate === true) { const at = rank.indexOf(0); if (at > 1) [rank[1], rank[at]] = [rank[at], rank[1]]; }
 +  while (rank.length > 1) { let sum = 0; rank.forEach((_j, i) => { sum += fall ** i; }); if ((askHa * fall ** (rank.length - 1)) / sum >= 1) break; rank = rank.slice(0, -1); }
 +  const stretch = new Map(rank.map((j, i) => [j, Math.sqrt(1 / fall ** i)]));
 +  const Tn = new Float64Array(n).fill(Infinity); const from = new Int32Array(n).fill(-1); const heap = new BinaryHeap(); const done = new Uint8Array(n);
@@ -296,21 +299,21 @@ index 02582f9a..0226b324 100644
 +    return stageBoundary(own ?? state.field, k, land, { enclosure: state.enclosure, spanReachCm: reachCm });
 +  }
 +  const walledK = land.regimes.filter((_r, i) => stageWalled(state.slice.site, i + 1)).length;
-+  const field = bank ? (fieldOver(walledView(state.slice.lattice, bank, quayOf(walledK, k), heldEnclosure(state)), state.field.road, state.field.a, fieldSources(state.slice.lattice)) as Field) : state.field;
++  const field = bank ? (fieldOver(walledView(state.slice.lattice, bank, quayOf(walledK, k, (state.slice.site.land as any).between), heldEnclosure(state)), state.field.road, state.field.a, fieldSources(state.slice.lattice)) as Field) : state.field;
 +  const b = stageBoundary(field, k, land, { enclosure: heldEnclosure(state), roundReachCm: reachCm });
    const enclosureCm2 = landOf(state.field, state.enclosure);
    const addedCm2 = b.landCm2 - enclosureCm2;
    return { ...b, enclosureCm2, addedCm2, folded: b.capped && addedCm2 <= 0 };
-@@ -1209,7 +1262,7 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
+@@ -1209,7 +1264,7 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
      for (let d = 0; d < 6; d += 1) if (lat.adjacency[6 * u + d] === v) return lat.slot[6 * u + d] !== -1 && ctx.weights[lat.slot[6 * u + d]] < Infinity;
      return false;
    };
 -  const picks = spawnPrimaries(b0, rec.count.n, c0, stream, { centre, mask: ctx.innerReach, outerMask: ctx.outerReach, edgeOpen, ...(walled ? { floor: 'preferred' } : { floor: 'binding', outsideReach: ctx.outsideReach }) });
-+  const picks = spawnPrimaries(b0, rec.count.n, c0, stream, { centre, mask: ctx.innerReach, outerMask: ctx.outerReach, edgeOpen, ...(walled ? { floor: 'preferred', ...((TT() as any).shared === 1 ? { offWall: lastWall(state) } : {}) } as SpawnOptions : { floor: 'binding', outsideReach: ctx.outsideReach }) });
++  const picks = spawnPrimaries(b0, rec.count.n, c0, stream, { centre, mask: ctx.innerReach, outerMask: ctx.outerReach, edgeOpen, ...(walled ? { floor: 'preferred', ...((TT() as any).shared === 1 ? { offWall: (() => { const w = lastWall(state); return w === null ? undefined : sharedReach(b0.set.outline, w, NEAR_WALLS_CM(), 15_000, 6_000); })() } : {}) } as SpawnOptions : { floor: 'binding', outsideReach: ctx.outsideReach }) });
    rec.picks = picks;
    rec.short = Math.max(0, rec.count.n - c0.length) - picks.length;
    // The boundary with the destinations kept as outline vertices (the selection unchanged).
-@@ -1254,9 +1307,12 @@ function crossingsOffGates(lines: readonly WayLine[], wall: readonly XY[], gates
+@@ -1254,9 +1309,12 @@ function crossingsOffGates(lines: readonly WayLine[], wall: readonly XY[], gates
   * where two gates find one crossing (one road crosses the edge twice and its two places slid together: a gate would be
   * lost), or where the plan is refused or a vertex lies farther.
   */
@@ -319,12 +322,12 @@ index 02582f9a..0226b324 100644
    const { slice, kernel, key, water } = state;
    const site = slice.site;
 +  const sh = (TT() as any).shared === 1 && (slice as any).bank !== undefined; const nearCm = NEAR_WALLS_CM(); const old = prev;
-+  const all = xs; const mine = sh ? xs.filter((x) => distRing(x.at, old) >= nearCm) : xs; const lost0 = all.length - mine.length; void lost0;
++  const all = xs; const reach = sh ? sharedReach(edge, old, nearCm, 15_000) : null; const mine = reach !== null ? xs.filter((x) => !reach(x.at)) : xs; const lost0 = all.length - mine.length; void lost0;
 +  if (sh) xs = mine;
    const c = layCourse({
      edge,
      streets: xs.map((x) => {
-@@ -1264,14 +1320,22 @@ function stageCourse(state: GrowthState, edge: readonly LatticePoint[], lines: r
+@@ -1264,14 +1322,22 @@ function stageCourse(state: GrowthState, edge: readonly LatticePoint[], lines: r
        return { at: x.at, line: run === undefined ? [x.at] : streetAbout(run.points, run.halfEdges.indexOf(x.halfEdge), x.at) };
      }),
      ways: lines.flatMap((l) => l.runs.map((r) => r.points)),
@@ -335,13 +338,13 @@ index 02582f9a..0226b324 100644
      height: heightAt(site.terrain),
      near: arenaVertices(kernel, key),
      frame: { ring: site.frameRing, clearanceCm: stripWidths(site.tables.table('walls').row('era.default')).outer },
-+    ...((slice as any).bank ? { apart: [...(slice as any).bank.rivers.map((r: any) => ({ ring: r.ring, cm: stripWidths(site.tables.table('walls').row('era.default')).outer })), ...(sh ? [] : [{ ring: prev, cm: stripWidths(site.tables.table('walls').row('era.default')).outer + stripWidths(site.tables.table('walls').row('era.default')).inner }])] } : {}),
++    ...((slice as any).bank ? { apart: [...(slice as any).bank.rivers.map((r: any) => ({ ring: r.ring, cm: stripWidths(site.tables.table('walls').row('era.default')).outer })), ...(sh ? [{ ring: prev, cm: nearCm + 100 }] : [{ ring: prev, cm: stripWidths(site.tables.table('walls').row('era.default')).outer + stripWidths(site.tables.table('walls').row('era.default')).inner }])] } : {}),
      ...courseCells(site),
    });
    if ('why' in c) return { laid: null, report: { laid: false, why: c.why, held: [], furtherCrossings: 0 } };
 +  if (sh) {
 +    const gatesOld = state.stages[0].gates.flatMap((g) => { const r = kernel.resolve({ role: 'gate', entity: g.id }, key); const p = kernel.plat(key); return r.view === 'vertices' ? r.vertices.map((v) => ({ x: p.vertices.x[v], y: p.vertices.y[v] })) : []; });
-+    const s = shareLine(c.line, prev, nearCm, 15_000, lines.flatMap((l) => l.runs.map((r) => r.points)), waterRings(water, kernel, key).map((w) => w.ring), gatesOld);
++    const s = shareLine(c.line, prev, nearCm, 15_000, lines.flatMap((l) => l.runs.map((r) => r.points)), waterRings(water, kernel, key).map((w) => w.ring), gatesOld, c.gates);
 +    (globalThis as any).__SHARED = typeof s === 'string' ? s : s.stretches;
 +    if (typeof s === 'string') return { laid: null, report: { laid: false, why: `shared: ${s}`, held: [], furtherCrossings: 0 } };
 +    (c as any).line = s.line; if (s.stretches.length > 0) (c as any).joined = true;
@@ -349,7 +352,7 @@ index 02582f9a..0226b324 100644
    const near2 = OWN_CROSSING_CM * OWN_CROSSING_CM;
    const report: CourseReport = { laid: true, why: null, held: c.held, furtherCrossings: crossingsOffGates(lines, c.line, c.gates, OWN_CROSSING_CM) };
    const not = (why: string): StageCourse => ({ laid: null, report: { ...report, laid: false, why } });
-@@ -1288,7 +1352,7 @@ function stageCourse(state: GrowthState, edge: readonly LatticePoint[], lines: r
+@@ -1288,7 +1354,7 @@ function stageCourse(state: GrowthState, edge: readonly LatticePoint[], lines: r
    if (far >= 0) return not(`the vertex of gate ${String(state.nextGateOrdinal + far)} lies more than ${String(OWN_CROSSING_CM)} cm from its point on the course`);
    const line = c.line.map((q) => placed[c.gates.findIndex((g) => same(g, q))] ?? q);
    // What the trace takes of the course beside its line stands here alone.
@@ -358,7 +361,7 @@ index 02582f9a..0226b324 100644
  }
  
  /**
-@@ -1310,7 +1374,7 @@ function laidOrTraced(state: GrowthState, k: number, edge: readonly LatticePoint
+@@ -1310,7 +1376,7 @@ function laidOrTraced(state: GrowthState, k: number, edge: readonly LatticePoint
    };
    const told = (r: KernelResult<StageTraceResult>, course: CourseReport): KernelResult<StageTraceResult> =>
      r.ok ? ok({ ...r.value, traced: { ...r.value.traced, report: { ...r.value.traced.report, course } } }, r.warnings) : r;
@@ -369,13 +372,13 @@ index 02582f9a..0226b324 100644
      const r = form(laid.line, laid.crossings, laid.extra);
 diff --git a/plat/packages/layout/src/growth/shared.ts b/plat/packages/layout/src/growth/shared.ts
 new file mode 100644
-index 00000000..596e5967
+index 00000000..7cada14f
 --- /dev/null
 +++ b/plat/packages/layout/src/growth/shared.ts
-@@ -0,0 +1,67 @@
+@@ -0,0 +1,84 @@
 +// TRIAL (child GY, J897): a later wall that shares the older one's line where the two would stand nearer than a row of blocks needs.
 +import type { LatticePoint } from '@plat/kernel';
-+import { area2, crossParams, d2, dist, footOn, inside, lat, segmentsCross } from '../enceinte/plane.js';
++import { area2, crossParams, dist, footOn, inside, lat, segmentsCross } from '../enceinte/plane.js';
 +import type { XY } from '../enceinte/types.js';
 +
 +const orient = <T extends XY>(r: readonly T[]): T[] => (area2(r) < 0 ? [...r].reverse() : [...r]);
@@ -402,43 +405,60 @@ index 00000000..596e5967
 + * `line` with every near stretch run along `old`'s own points. Where it leaves: a point of its own 0 to 150 m beyond the stretch, and a point of `old`,
 + * the straight side between them at the clearest angle, crossing no way, no water and neither wall. Text: why not.
 + */
-+export function shareLine(line0: readonly LatticePoint[], old0: readonly LatticePoint[], nearCm: number, eyeCm: number, ways: readonly (readonly XY[])[], waters: readonly (readonly XY[])[], gates: readonly XY[]): Shared | string {
++export function shareLine(line0: readonly LatticePoint[], old0: readonly LatticePoint[], nearCm: number, eyeCm: number, ways: readonly (readonly XY[])[], waters: readonly (readonly XY[])[], gates: readonly XY[], own: readonly XY[] = []): Shared | string {
++  for (const [reach, least] of [[15_000, 40], [30_000, 30]] as const) { const r = shareOnce(line0, old0, nearCm, eyeCm, ways, waters, gates, own, reach, least); if (typeof r !== 'string' || reach === 30_000) return r; }
++  return 'none';
++}
++function shareOnce(line0: readonly LatticePoint[], old0: readonly LatticePoint[], nearCm: number, eyeCm: number, ways: readonly (readonly XY[])[], waters: readonly (readonly XY[])[], gates: readonly XY[], own: readonly XY[], reach: number, least: number): Shared | string {
 +  const line = orient(line0); const old = orient(old0); const found = nearStretches(line, old, nearCm, eyeCm);
-+  if (found === null) return 'all of the line is near'; const { ring, near } = found; if (near.length === 0) return { line, stretches: [] };
-+  const oldRing = ringOf(old);
++  if (found === null) return 'all of the line is near'; const { ring } = found; const oldRing = ringOf(old); const wrap = (s: number, l: number): number => ((s % l) + l) % l;
++  // A short stretch is no shared wall: the two stay two lines there.
++  const near = found.near.filter(([a, b]) => wrap(place(oldRing, at(ring, b)) - place(oldRing, at(ring, a)), oldRing.length) >= LEAST_SHARED_CM && b - a >= LEAST_SHARED_CM * 0.5);
++  if (near.length === 0) return { line, stretches: [] };
 +  const cross = (a: XY, b: XY, r: readonly XY[], closed: boolean): boolean => { for (let i = 0; i + (closed ? 0 : 1) < r.length; i += 1) if (crossParams(a, b, r[i], r[i + 1 === r.length ? 0 : i + 1]) !== null) return true; return false; };
 +  const ang = (a: XY, b: XY, c: XY): number => { const u = Math.atan2(b.y - a.y, b.x - a.x); const v = Math.atan2(c.y - b.y, c.x - b.x); let t = Math.abs(v - u) * 57.29577951308232; if (t > 180) t = 360 - t; return t; };
-+  /** The junction at one end: `dir` 1 where the line leaves the old wall, −1 where it comes to it. */
-+  const joint = (s0: number, dir: 1 | -1): { own: number; k: number; p: XY; turn: number } | null => {
-+    let best: { own: number; k: number; p: XY; turn: number } | null = null; let score = Infinity; const foot = place(oldRing, at(ring, s0));
-+    for (let off = 0; off <= 15_000; off += 1_000) {
++  /** The older wall's points a joint may stand on: its own, and between them every 10 m. */
++  const seats: { s: number; own: boolean }[] = oldRing.along.flatMap((s, i) => { const l = (i + 1 === oldRing.along.length ? oldRing.length : oldRing.along[i + 1]) - s; const n = Math.floor(l / 1_000); return [{ s, own: true }, ...Array.from({ length: Math.max(0, n - 1) }, (_, k) => ({ s: s + ((k + 1) * l) / n, own: false }))]; });
++  const joint = (s0: number, dir: 1 | -1): { own: number; s: number; p: XY; w: LatticePoint; wedge: number } | null => {
++    let best: { own: number; s: number; p: XY; w: LatticePoint; wedge: number } | null = null; let score = Infinity; const foot = place(oldRing, at(ring, s0));
++    const free = Math.min(reach, ...own.map((g) => wrap(dir * (place(ring, g) - s0), ring.length) - 3_000));
++    for (let off = 0; off <= free; off += 1_000) {
 +      const p = at(ring, s0 + dir * off); const next = at(ring, s0 + dir * (off + 5_000));
 +      if (distRing(p, old) < nearCm * 0.6 || distRing(next, old) < nearCm * 0.8) continue;
-+      old.forEach((w, k) => {
-+        const away = Math.abs(((oldRing.along[k] - foot + 1.5 * oldRing.length) % oldRing.length) - 0.5 * oldRing.length); if (away > 20_000 || dist(w, p) > 20_000 || gates.some((g) => dist(g, w) < 3_000)) return;
-+        const back = old[(k - dir + old.length) % old.length]; const fwd = old[(k + dir + old.length) % old.length];
-+        const turn = ang(back, w, p); const wedge = 180 - ang(fwd, w, p); const bend = ang(w, p, next);
-+        // the wedge between the new side and the old wall going on; the two turns
-+        if (wedge < 40 || turn > 110 || bend > 95) return;
++      for (const seat of seats) {
++        if (Math.abs(wrap(seat.s - foot + 0.5 * oldRing.length, oldRing.length) - 0.5 * oldRing.length) > 20_000) continue;
++        const w = lat(at(oldRing, seat.s)); if (dist(w, p) > 20_000 || gates.some((g) => dist(g, w) < 2_300)) continue;
++        const back = at(oldRing, seat.s - dir * 2_000); const fwd = at(oldRing, seat.s + dir * 2_000);
++        const wedge = 180 - ang(fwd, w, p); const turn = ang(back, w, p); const bend = ang(w, p, next); if (wedge < least || turn > 110 || bend > 95) continue;
 +        const e = { x: w.x + (p.x - w.x) * 0.02, y: w.y + (p.y - w.y) * 0.02 };
-+        if (inside(old, e) || cross(e, p, old, true) || waters.some((r) => cross(w, p, r, true)) || ways.some((r) => cross(w, p, r, false))) return;
-+        const v = Math.abs(90 - wedge) + 0.5 * bend + off / 300 + dist(w, p) / 500; if (v < score) { score = v; best = { own: s0 + dir * off, k, p, turn: wedge }; }
-+      });
++        if (inside(old, e) || cross(e, p, old, true) || waters.some((r) => cross(w, p, r, true)) || ways.some((r) => cross(w, p, r, false))) continue;
++        const v = Math.abs(90 - wedge) + 0.5 * bend + off / 300 + dist(w, p) / 500 + (seat.own ? 0 : 5); if (v < score) { score = v; best = { own: s0 + dir * off, s: seat.s, p, w, wedge }; }
++      }
 +    }
 +    return best;
 +  };
 +  const ends = near.map(([a, b]) => ({ a: joint(a, -1), b: joint(b, 1) })); if (ends.some((e) => e.a === null || e.b === null)) return 'no clear side between the two walls';
-+  const out: XY[] = []; const stretches: Shared['stretches'] = [];
++  const out: XY[] = []; const stretches: Shared['stretches'] = []; let short = false;
 +  ends.forEach((e, i) => {
-+    const a = e.a as NonNullable<typeof e.a>; const b = e.b as NonNullable<typeof e.b>; let k = a.k; let len = 0; out.push(a.p, old[k]);
-+    while (k !== b.k) { const z = (k + 1) % old.length; len += dist(old[k], old[z]); k = z; out.push(old[k]); }
-+    out.push(b.p); stretches.push({ from: lat(old[a.k]), to: lat(old[b.k]), lengthCm: Math.round(len), angles: [Math.round(a.turn), Math.round(b.turn)] });
++    const a = e.a as NonNullable<typeof e.a>; const b = e.b as NonNullable<typeof e.b>; const len = wrap(b.s - a.s, oldRing.length); if (len < 3_000) short = true;
++    out.push(a.p, a.w); oldRing.along.map((s, k) => [wrap(s - a.s, oldRing.length), k]).filter(([s]) => s > 100 && s < len - 100).sort((p, q) => p[0] - q[0]).forEach(([, k]) => out.push(old[k])); out.push(b.w, b.p);
++    stretches.push({ from: a.w, to: b.w, lengthCm: Math.round(len), angles: [Math.round(a.wedge), Math.round(b.wedge)] });
 +    const nextA = (ends[(i + 1) % ends.length].a as NonNullable<typeof e.a>).own + (i + 1 === ends.length ? ring.length : 0);
 +    ring.along.flatMap((s, j) => [s - ring.length, s, s + ring.length].filter((x) => x > b.own + 200 && x < nextA - 200).map((x) => [x, j])).sort((p, q) => p[0] - q[0]).forEach(([, j]) => out.push(ring.pts[j]));
 +  });
++  if (short) return 'a shared stretch under 30 m';
 +  const res = out.map((p) => lat(p)).filter((p, i, l) => { const q = l[(i + 1) % l.length]; return p.x !== q.x || p.y !== q.y; });
 +  for (let i = 0; i < res.length; i += 1) for (let j = i + 2; j < res.length; j += 1) if (!(i === 0 && j === res.length - 1) && segmentsCross(res[i], res[(i + 1) % res.length], res[j], res[(j + 1) % res.length])) return 'the joined line crosses itself';
-+  void d2; return { line: res, stretches };
++  return { line: res, stretches };
++}
++/** The least length of the older wall a later one shares (cm). */
++const LEAST_SHARED_CM = 20_000;
++
++/** Does a point of `line` lie on a stretch that will be shared (`more` cm longer at both ends)? */
++export function sharedReach(line0: readonly XY[], old0: readonly XY[], nearCm: number, eyeCm: number, more = 0): (p: XY) => boolean {
++  const line = orient(line0); const old = orient(old0); const found = nearStretches(line, old, nearCm, eyeCm); if (found === null) return () => true; const { ring, near } = found; const o = ringOf(old); const wrap = (s: number, l: number): number => ((s % l) + l) % l;
++  const long = near.filter(([a, b]) => wrap(place(o, at(ring, b)) - place(o, at(ring, a)), o.length) >= LEAST_SHARED_CM && b - a >= LEAST_SHARED_CM * 0.5);
++  return (p) => { const s = place(ring, p); return long.some(([a, b]) => [s - ring.length, s, s + ring.length].some((x) => x >= a - more && x <= b + more)); };
 +}
 diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
 index 4c2fb522..1855d7ff 100644
@@ -804,7 +824,7 @@ index 7653afcf..8736206d 100644
    const below = level - share[v];
    if (!(above > 0 && below >= 0)) return 0.5;
 diff --git a/plat/packages/layout/src/siting/slice.ts b/plat/packages/layout/src/siting/slice.ts
-index 979fc555..00cb610c 100644
+index 979fc555..9c689b88 100644
 --- a/plat/packages/layout/src/siting/slice.ts
 +++ b/plat/packages/layout/src/siting/slice.ts
 @@ -48,6 +48,8 @@ import { levelSet, movedOutline, type LevelSetOptions } from './levelset.js';
@@ -816,27 +836,30 @@ index 979fc555..00cb610c 100644
  import type { Field, Gate, GatePick, GateRoute, GateRung, Lattice, LevelSet, S3Slice, Site, Threshold, UnservedRoute } from './types.js';
  
  /** The slice's options: a requested N₁, requested bearings, the water pull, route.nodes' limit, F-WALL's attempts. */
-@@ -160,6 +162,12 @@ export function stageA(site: Site, k = 0): number {
+@@ -160,6 +162,15 @@ export function stageA(site: Site, k = 0): number {
    return site.tables.table('regimes').num(site.land.regimes[k], 'a');
  }
  
 +/** TRIAL: how far (cm) a walled stage's line keeps from a bounding river: the last wall, and an earlier one. */
-+export function quayOf(walled: number, k: number): number {
-+  return (k >= walled || TT().shared === 1 ? (TT().quayM ?? 30) : (TT().quayM ?? 30) + (TT().innerM ?? 46)) * 100;
++export function quayOf(walled: number, k: number, between = false): number {
++  const last = TT().quayM ?? 30;
++  if (k >= walled) return last * 100;
++  if (TT().shared !== 1) return (last + (TT().innerM ?? 46)) * 100;
++  return (TT().between ?? between) ? (last + (TT().nearM ?? 68) + 5) * 100 : last * 100;
 +}
 +export type { Bank };
 +
  /** Stage 1's rounding: walls.json's reach where its regime is walled, else none (an unwalled stage grows along its roads). */
  function stageOneRound(site: Site): Round {
    if (site.tables.table('regimes').value(site.land.regimes[0], 'walled') !== true) return undefined;
-@@ -195,16 +203,31 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+@@ -195,16 +206,31 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
    const limit = opts.routeNodesLimit ?? workLimitOf(loadWorkLimits().law('route.nodes'), { kind: 'stage', stage: STAGES.S3 }, { latticeNodes: lattice.points.length });
  
    // (4) The pick contour: stage 1's land in the terrain-only field (a = 1), then the nested picks.
 -  const pickField = fieldT(lattice, [], 1);
 +  const bank = bankOf(site, lattice, plazaTree(lattice).dist);
 +  const walledCount = site.land.regimes.filter((r) => site.tables.table('regimes').value(r, 'walled') === true).length;
-+  const quay = quayOf(walledCount, 1);
++  const quay = quayOf(walledCount, 1, (site.land as any).between);
 +  const view = bank === null || walledCount === 0 ? lattice : walledView(lattice, bank, quay, plazaNodes(lattice));
 +  const landSide = bank === null ? lattice : dryOf(bank.shut, view);
 +  const pickField = fieldT(view, [], 1);
@@ -865,7 +888,7 @@ index 979fc555..00cb610c 100644
    const rungs: GateRung[] = [];
    const attempts = new Map<number, number>();
    // Per re-drawn pick, by its ordinal, the places of its ranked list it has been offered: its first is the pick itself.
-@@ -223,9 +246,11 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+@@ -223,9 +249,11 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
    const unserved: UnservedRoute[] = [...first.unserved];
    let routes = first.routes;
    picks = picks.filter((p) => routes.some((r) => r.ordinal === p.ordinal));
@@ -878,7 +901,7 @@ index 979fc555..00cb610c 100644
      const hit = coincidence(b.gates, apartCm);
      if (hit !== null) {
        const earlier = routes[hit[0]].ordinal;
-@@ -277,7 +302,7 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+@@ -277,7 +305,7 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
        const tried = resolves.get(r.ordinal) ?? 0;
        resolves.set(r.ordinal, tried + 1);
        const p = picks.find((q) => q.ordinal === r.ordinal) as GatePick;
@@ -887,7 +910,7 @@ index 979fc555..00cb610c 100644
        work += again.charged;
        if (again.routes.length === 1) {
          if (!solvedAs.has(r.ordinal)) solvedAs.set(r.ordinal, r);
-@@ -299,7 +324,7 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+@@ -299,7 +327,7 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
        const tried = reroutes.get(r.ordinal) ?? 0;
        if (tried >= GATE_REDRAWS) continue;
        reroutes.set(r.ordinal, tried + 1);
@@ -896,7 +919,7 @@ index 979fc555..00cb610c 100644
        rungs.push({ rung: 'reroute', ordinal: r.ordinal, with: -1, attempt: tried + 1, from: r.nodes[r.nodes.length - 1], to: re === null ? -1 : re.route.nodes[re.route.nodes.length - 1] });
        if (re !== null) {
          work += re.charged;
-@@ -308,7 +333,8 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+@@ -308,7 +336,8 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
        }
      }
      if (rerouted) continue;
@@ -906,7 +929,7 @@ index 979fc555..00cb610c 100644
    }
  }
  
-@@ -327,6 +353,7 @@ function finish(
+@@ -327,6 +356,7 @@ function finish(
    unserved: UnservedRoute[],
    work: number,
    limit: number,
@@ -914,7 +937,7 @@ index 979fc555..00cb610c 100644
  ): S3Slice {
    // The gates (a route that never leaves the selection gives none: reported with the unserved).
    // The boundary's outline keeps the gates as its vertices (the trace pins them, M0-c-02), a gate beside a shore moved.
-@@ -335,11 +362,13 @@ function finish(
+@@ -335,11 +365,13 @@ function finish(
    const nearCm = site.tables.table('ways').num('primary', 'separationM') * 100;
    const joinCm = site.tables.table('walls').num('gateLaw', 'joinM') * 100;
    const { selected } = b.set;
@@ -930,7 +953,7 @@ index 979fc555..00cb610c 100644
    const picks = settledPicks.map((p) => ({ ...p, at: lattice.points[p.node] }));
    const gateSites: GateSite[] = gates.map((g) => ({ ordinal: g.ordinal, at: g.at, bearingCdeg: g.bearingCdeg as GateSite['bearingCdeg'], kind: 'main', forced: false }));
    const destinations: Destination[] = [];
-@@ -356,7 +385,7 @@ function finish(
+@@ -356,7 +388,7 @@ function finish(
      solvedRoutes,
      field,
      threshold: b.threshold,
