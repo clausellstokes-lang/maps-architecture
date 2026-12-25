@@ -1,0 +1,48 @@
+// The hand cases of the pins: a square of 800 m with rounded corners, a river 30 m wide across its north side, gates near the corner.
+import { ccw, CO, corners, dist, f1, gatesOf, nearestOn, turnAt } from './lib.mts';
+export const MOD = process.env.MOD ?? 'course-clean';
+export const N = (await import(`/home/user/wt-eh1/plat/packages/layout/src/enceinte/${MOD}.ts`)) as any;
+const DEG = Math.PI / 180;
+const pt = (x: number, y: number) => ({ x: Math.round(x), y: Math.round(y) });
+export function square(half: number, round: number): any[] {
+  const reach = half - round; const out: any[] = [];
+  [[1, 1], [-1, 1], [-1, -1], [1, -1]].forEach(([x, y], q) => { for (let i = 0; i <= 12; i += 1) { const a = ((q + i / 12) * Math.PI) / 2; out.push(pt(x * reach + round * Math.cos(a), y * reach + round * Math.sin(a))); } });
+  return out;
+}
+/** A street through (x, y), its way in degrees from the east, 150 m to either side. */
+export const street = (x: number, y: number, way: number, inLen = 15000, outLen = 15000) => ({ at: pt(x, y), line: [pt(x - inLen * Math.cos(way * DEG), y - inLen * Math.sin(way * DEG)), pt(x + outLen * Math.cos(way * DEG), y + outLen * Math.sin(way * DEG))] });
+export const river = (x: number, h = 1500, from = 0) => ({ body: 'w', ring: [...Array.from({ length: 21 }, (_, i) => pt(x + h, from + 6000 * i)), ...Array.from({ length: 21 }, (_, i) => pt(x - h, from + 6000 * i)).reverse()] });
+export function input(edge: any[], streets: any[], more: any = {}): any {
+  const banks = (more.waters ?? []).flatMap((w: any) => w.ring);
+  return { edge, streets, ways: streets.map((s: any) => s.line), waters: [], core: [], height: () => 0, bandCm: 4000, near: (b: any) => banks.filter((q: any) => q.x >= b.minX && q.x <= b.maxX && q.y >= b.minY && q.y <= b.maxY), pointSpacingCm: 7000, crossingSlideCm: 4000, turnWeight: 1, departureWeight: 1, heightCapM: 1, ...more };
+}
+const draws = (seed: number) => { let a = (seed * 2654435761) >>> 0 || 1; return () => { a ^= a << 13; a >>>= 0; a ^= a >>> 17; a ^= a << 5; a >>>= 0; return a / 4294967296; }; };
+/** Hand square number s: one to three streets near a corner, on two in five a river across the side beyond it. */
+export function handOf(s: number): any {
+  const r = draws(s); for (let i = 0; i < 9; i += 1) r();
+  const half = 30000 + 1000 * Math.floor(20 * r()); const round = 1000 * (1 + Math.floor(6 * r()));
+  const x = half - 1000 * (4 + Math.floor(9 * r())); const slide = r() < 0.5 ? 0 : 4000;
+  const k = 1 + Math.floor(3 * r()); const y = half - 500 * Math.floor(2 + 16 * r()); const wide = r() < 0.5 ? 20 : 32;
+  const lines: number[][] = [];
+  for (let i = 0; i < k; i += 1) lines.push([y - 500 * Math.floor(i * (1 + 8 * r())), 5 * Math.round((r() - 0.5) * wide), r() < 0.25 ? 1000 * Math.floor(1 + 5 * r()) : 15000, r() < 0.15 ? 1000 * Math.floor(1 + 5 * r()) : 15000]);
+  // specOf
+  if (process.env.SPEC) console.log(s, JSON.stringify([half, round, x, slide, lines]));
+  const wet = r() < 0.4; if (process.env.SPEC) console.log('river', wet);
+  return input(square(half, round), [...lines.map(([a, w, i, o]) => street(half, a, w, i, o)), street(-half, 0, 180)], wet ? { waters: [river(x)], crossingSlideCm: slide } : {});
+}
+export function show(name: string, d: any): void {
+  for (const [k, M] of [['today', CO], [MOD, N]] as const) {
+    const c = M.layCourse(d); if (c.why) { console.log(name, k, c.why); continue; }
+    const g = gatesOf(c, ccw(d.edge));
+    console.log(name, k.padEnd(12), `line ${c.line.length} held ${JSON.stringify(c.held)}`);
+    g.forEach((x) => { const z = c.line.findIndex((p: any) => p.x === c.gates[x.i].x && p.y === c.gates[x.i].y); const n = c.line.length; if (d.streets[x.i].at.y > 20000) console.log(`   gate ${x.i} ${c.gates[x.i].x},${c.gates[x.i].y} t5/15/70 ${f1(x.t5)} ${f1(x.t15)} ${f1(x.t70)} off ${f1(x.toEdge)} corner ${f1(x.corner)} at ${f1(x.cornerAt)} | ${[-3, -2, -1, 1, 2, 3].map((o) => { const p = c.line[(z + o + n) % n]; return `${p.x},${p.y}`; }).join(' ')}`); });
+  }
+}
+if (process.argv[1].endsWith('hand.mts')) {
+  const E = square(40000, 2000); const W = { waters: [river(30500)] };
+  for (const y of [36000, 37500, 38000, 38500]) show(`gate at y ${y}`, input(E, [street(40000, y, 0), street(-40000, 0, 180)], W));
+  show('two gates', input(E, [street(40000, 36800, 0), street(40000, 38000, 0), street(-40000, 0, 180)], W));
+  show('slant', input(E, [street(40000, 37500, 80), street(-40000, 0, 180)], W));
+  show('slant2', input(E, [street(40000, 37500, 60), street(-40000, 0, 180)], W));
+  show('short', input(E, [street(40000, 37500, 0, 2000), street(-40000, 0, 180)], W));
+}
