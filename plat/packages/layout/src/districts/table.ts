@@ -1,6 +1,6 @@
 // S6's cells (M0-e-04; §4.5; C-0035, C-0245): the design's laws and rates are `district.json`'s (M0-s-02's table:
 // `district.growthRate`, the count law, the patch test's compactness, the perimeter's offset, the quarter law and its
-// two penalties); the edge test's class, the scraps' width, the wards' reach, the typing stand-in's synthetic demand table and the synthetic roster's
+// two penalties); the edge test's class, the scraps' widths, the least land outside a wall that is a district's, the wards' reach, the typing stand-in's synthetic demand table and the synthetic roster's
 // building count are this folder's own table `s6.json`, checked by @plat/tables' `parseTable` like every table
 // (unit, provenance, calibratable on every cell). No rate or law constant is written in code. S6 reads `s6` from the
 // run's TableView when the view carries one (a calibration's or a test's variant handed in through the run's tables),
@@ -85,9 +85,14 @@ export function minBarrierClass(t: Table = s6Table()): string {
   return t.str('edge', 'minBarrierClass');
 }
 
-/** S6's own cells of the small districts and the wards' seats (Q217), in cm. */
-export function mergeCells(t: Table = s6Table()): { readonly scrapWidthCm: number; readonly wardReachCm: number } {
-  return { scrapWidthCm: t.num('scrap', 'widthM') * 100, wardReachCm: t.num('ward', 'reachM') * 100 };
+/**
+ * S6's own cells of the small districts and the wards' seats (Q217), in cm. Two hold outside a ribbon town's last wall alone
+ * (./stage.ts): `scrap.apartWidthM`, the scrap's width there where no face of the district meets the wall's line — a row of
+ * plots one plot deep along the wall is no scrap, at 20 m two rows of river CITY 9 were —, and `open.leastM2`, under which a
+ * part of that land is no district's (`openLeastCm2`, cm²).
+ */
+export function mergeCells(t: Table = s6Table()): { readonly scrapWidthCm: number; readonly wardReachCm: number; readonly apartScrapWidthCm: number; readonly openLeastCm2: number } {
+  return { scrapWidthCm: t.num('scrap', 'widthM') * 100, wardReachCm: t.num('ward', 'reachM') * 100, apartScrapWidthCm: t.num('scrap', 'apartWidthM') * 100, openLeastCm2: t.num('open', 'leastM2') * 10_000 };
 }
 
 /** The synthetic roster's building count B at a rung (§4.5's N_q; C-0035). */

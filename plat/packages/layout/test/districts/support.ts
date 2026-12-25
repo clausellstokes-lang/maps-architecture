@@ -10,8 +10,8 @@
 // (`s6Run`), a bare ground arena's kernel (`kernel`), the grid's face graph and cell index (`graphOf`, `cell`,
 // `claimableOf`), the hectare (`HA`), one more chain on a built arena (`layChain`: an arterial ring, a river bank) and
 // the run's tables carrying a variant of S6's own table (`withS6`, `s6With`), S6's merges read back against the arena
-// (`growersOwn`, `innerEdges`) and the seats a ward may take (`landTaken`, `wardSeatsOf`); `cityRun` takes S1's land owner like
-// `town`.
+// (`growersOwn`, `innerEdges`), the seats a ward may take (`landTaken`, `wardSeatsOf`) and a made town whose last stage is a
+// ribbon (`madeTown`); `cityRun` takes S1's land owner like `town`.
 import {
   attachIndex,
   createKernel,
@@ -488,7 +488,7 @@ export interface GrowthRun {
  * The flat CITY fixture at `seed` through S3's commits, S4 and M0-c-04's `runS5ab` (stage 1 walled, stage 2 walled, stage
  * 3 open on the flat fixture), S5c's stand-in grid (`gridM`, 0: none) over the last outline clear of every wall, the
  * plaza and every gate (cityRun's recipe over every enceinte), and S6's input as the composer reads c-04's state:
- * the last stage with land's outline, each stage's outline, the ways, the sited features over the plaza and every
+ * the last stage with land's outline and whether it is a ribbon, each stage's outline, the ways, the sited features over the plaza and every
  * stage's gates with every enceinte's wall line (`walls`, C-0257).
  */
 export function growthRun(seed: number, gridM = 150): GrowthRun {
@@ -591,6 +591,7 @@ export function growthRun(seed: number, gridM = 150): GrowthRun {
     seedKey: seedKey(seed),
     rung: 'CITY',
     boundary,
+    ...(last.ribbon === true ? { ribbon: true } : {}),
     frame: site.frameRing,
     stageBoundaries: outlines,
     ways,
@@ -709,6 +710,115 @@ export function cell(a: GridArena, g: FaceGraph, i: number, j: number): number {
 /** A grid's land: no perimeter is laid, so every face inside the border (side 'outside' of the absent perimeter) unowned and dry. */
 export function claimableOf(g: FaceGraph): boolean[] {
   return g.faces.map((f) => f.side !== 'margin' && f.owner === null && !f.water);
+}
+
+// ---- a made ribbon town (round S8): a square wall, land outside it along its gate roads ----------------------------------
+
+/** Land outside the made town's wall, against one of its sides (metres; the wall's square is [0, 1000]²): from `at` along the side, `along` long, `out` deep. */
+export interface MadeStrip {
+  readonly side: 'S' | 'E' | 'N' | 'W';
+  readonly at: number;
+  readonly along: number;
+  readonly out: number;
+}
+
+/** One line laid in the made town, in metres. */
+export interface MadeLine {
+  readonly pts: readonly (readonly [number, number])[];
+  readonly class: Way['class'];
+}
+
+/** What the made ribbon town is made of. */
+export interface MadeOptions {
+  readonly strips: readonly MadeStrip[];
+  /** The ways outside the wall. */
+  readonly lines?: readonly MadeLine[];
+  /** Rings beside the boundary (S6's `loose`), counter-clockwise, in metres. */
+  readonly loose?: readonly (readonly (readonly [number, number])[])[];
+  /** An outer wall strip this deep (m) round the square, owned by `wall_strip:0-outer`, its outer line a `setback`. */
+  readonly outerStripM?: number;
+  /** A second, inner wall: the square [250, 750]². */
+  readonly innerWall?: boolean;
+  /** The last stage is no ribbon, though the boundary is the same (S6's `ribbon` absent). */
+  readonly plain?: boolean;
+}
+
+export interface MadeTown {
+  readonly plat: Plat;
+  readonly k: Kernel;
+  readonly ways: Way[];
+  readonly boundary: LatticePoint[];
+  readonly loose: LatticePoint[][];
+  readonly walls: WallLine[];
+  readonly input: S6Input;
+}
+
+/** A point of a wall side's own frame (u along the side from its lower or left end, v out of the wall), in metres. */
+function onSide(side: MadeStrip['side'], u: number, v: number): readonly [number, number] {
+  if (side === 'S') return [u, -v];
+  if (side === 'N') return [u, 1000 + v];
+  return side === 'E' ? [1000 + v, u] : [-v, u];
+}
+
+/**
+ * The made ribbon town: a wall round a square of 100 ha cut by `secondary` streets into cells of 1 ha, in a border of 5 km,
+ * its last boundary the square with the strips against it — an edge the town's own chains carry wherever no strip stands.
+ * The strips' inner ends lie on the wall (with `outerStripM`, on the strip's setback line, across which they are joined to it).
+ */
+export function madeTown(o: MadeOptions): MadeTown {
+  const M = (pts: readonly (readonly [number, number])[]): LatticePoint[] => pts.map(([x, y]) => P(x * 100, y * 100));
+  const { plat, k } = ringArena(5000, []);
+  const square = (a: number, b: number): LatticePoint[] => M([[a, a], [b, a], [b, b], [a, b]]);
+  const walls: WallLine[] = [...(o.innerWall === true ? [{ enceinte: 'enceinte:0', line: square(250, 750) }] : []), { enceinte: 'enceinte:1', line: square(0, 1000) }];
+  for (const w of walls) layChain(k, w.line as LatticePoint[], [{ role: 'wall', entity: w.enceinte }], { closed: true });
+  const s = o.outerStripM ?? 0;
+  if (s > 0) {
+    layChain(k, square(-s, 1000 + s), [{ role: 'setback', entity: 'enceinte:1' }], { closed: true });
+    const r = k.tx(spec(1, STAGES.S3), (ov) => {
+      const loc = k.geom.pointLocate(GROUND, 1, P(50_000, (-s * 100) / 2));
+      return loc.on === 'face' ? k.geom.setOwner(ov, [loc.face], 'wall_strip:0-outer') : err('E_INVARIANT', 'support: no strip face');
+    });
+    if (!r.ok) throw new Error(`support: the strip's owner was refused: ${r.code} ${r.detail}`);
+  }
+  const ways: Way[] = [];
+  const way = (pts: readonly (readonly [number, number])[], cls: Way['class']): void => {
+    const id = `way:${String(ways.length)}`;
+    layChain(k, M(pts), [{ role: 'way', entity: id }]);
+    ways.push(wayRecord(id, cls));
+  };
+  for (let i = 1; i < 10; i += 1) {
+    way([[i * 100, 0], [i * 100, 1000]], 'secondary');
+    way([[0, i * 100], [1000, i * 100]], 'secondary');
+  }
+  for (const l of o.lines ?? []) way(l.pts, l.class);
+  // the boundary, counter-clockwise from the lower left corner: each side's strips in the side's walking order
+  const ring: (readonly [number, number])[] = [];
+  for (const side of ['S', 'E', 'N', 'W'] as const) {
+    const back = side === 'N' || side === 'W';
+    ring.push(onSide(side, back ? 1000 + s : -s, s));
+    const own = o.strips.filter((x) => x.side === side).sort((a, b) => (back ? b.at - a.at : a.at - b.at));
+    for (const x of own) {
+      const [u0, u1] = back ? [x.at + x.along, x.at] : [x.at, x.at + x.along];
+      ring.push(onSide(side, u0, s), onSide(side, u0, s + x.out), onSide(side, u1, s + x.out), onSide(side, u1, s));
+    }
+  }
+  const boundary = M(ring);
+  const loose = (o.loose ?? []).map(M);
+  const input: S6Input = {
+    kernel: k,
+    key: GROUND,
+    seedKey: seedKey(5),
+    rung: 'CITY',
+    boundary,
+    ...(o.plain === true ? {} : { ribbon: true }),
+    ...(loose.length === 0 ? {} : { loose }),
+    frame: M([[-2500, -2500], [2500, -2500], [2500, 2500], [-2500, 2500]]),
+    stageBoundaries: [...walls.map((w) => w.line as LatticePoint[]), boundary],
+    ways,
+    features: [],
+    walls,
+  };
+  return { plat, k, ways, boundary, loose, walls, input };
 }
 
 // ---- readers of the committed arena (its own tables, never the code under test) ----------------------------------------

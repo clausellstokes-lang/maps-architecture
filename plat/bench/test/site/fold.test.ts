@@ -82,7 +82,7 @@ function good(seed: number, over: Partial<RunRecord> = {}): RunRecord {
     relief: { deepestCutCm: 380, carveMaxCm: 400, raised: 0, reliefCm: 6000, clampedCells: 0, limitCm: 1_000_000 },
     waterGates: wgOf([E1, E2]),
     bridges: { sites: 3, built: 1, builtWithSpan: 1, builtWayNamed: 1, sitesClear: 2, wayOverWaterOffSpan: 0 },
-    districts: { landHa: 100, nd: 11, districts: 12, countLaw: true, unownedByStage: 0, samples: 50, samplesContained: 50, samplesInDistricts: 44, wards: 4, wardMedianHa: 3, townMedianHa: 5, wardsBelow: true, leftovers: 0, belowFloor: 0, merges: 1 },
+    districts: { landHa: 100, nd: 11, districts: 12, apart: 0, countLaw: true, unownedByStage: 0, samples: 50, samplesContained: 50, samplesInDistricts: 44, samplesOpen: 0, wards: 4, wardMedianHa: 3, insideMedianHa: 5, townMedianHa: 5, wardsBelow: true, leftovers: 0, belowFloor: 0, merges: 1 },
     fields: { cellCm: 3200, bands: ['prosperity', 'density', 'greenery'].map((field) => ({ field, landCells: 900, perBand: [10, 10, 195, 392, 195, 98], maxErrorCells: 0.9, readBack: true })), recomputedEqual: true, weightZeroIdentical: true },
     corpus: { district: { roof: C0, spine: C0 }, water: { roof: C0, spine: C0 } },
     work: { 'hydro.cells': { work: 100, units: 100 }, 'grower.turns': { work: 30, units: 60 + seed }, 'field.cells': { work: 300, units: 100 } },
@@ -164,6 +164,13 @@ describe('the fold: each bar fails on one record that breaks it, naming its seed
       const recs = SEEDS.map((s) => good(s, { districts: { ...(good(s).districts as NonNullable<RunRecord['districts']>), districts: d, nd, countLaw: Math.abs(d - nd) <= 1 } }));
       expect(foldGroup('relief-60', 'default', recs).bars.countLaw.verdict).toBe(ok ? 'pass' : 'fail');
     }
+  });
+
+  it('countLaw reports the districts N_d counts, those outside a ribbon town\'s last wall beside them', () => {
+    const recs = SEEDS.map((s) => good(s, { districts: { ...(good(s).districts as NonNullable<RunRecord['districts']>), districts: 19, apart: 7, nd: 11, insideMedianHa: 9 } }));
+    const g = foldGroup('relief-60', 'default', recs);
+    expect(g.bars.countLaw.numbers).toMatchObject({ minOffBy: 1, maxOffBy: 1, medianDistricts: 12, medianApart: 7, medianNd: 11 });
+    expect(g.bars.gateWards.numbers).toMatchObject({ medianWardHa: 3, medianInsideHa: 9, medianTownHa: 5 });
   });
 
   it('gateWards: 9 of 10 below the town passes (≥ 90 %), 8 of 10 fails; runs with no ward do not count', () => {
@@ -387,12 +394,12 @@ describe('districtReceipt\'s arithmetic on a built S6 output (no samples: an emp
   const plat = createPlat(GROUND, { widthCm: 100_000, heightCm: 100_000, aspect: 1, marginShare: 0 } as never);
   attachIndex(plat, { gridCellCm: 5000 });
   const k = createKernel(new Map([[GROUND, plat]]));
-  const grown = (kind: string, ha: number, merged = -1) => ({ seed: { kind }, faces: [], areaCm2: ha * 1e8, perimeterCm: 0, turns: 0, mergedInto: merged });
-  const s6 = (nd: number, kinds: [string, number, number?][]): S6Output =>
+  const grown = (order: number, kind: string, ha: number, merged = -1) => ({ seed: { kind, order }, faces: [], areaCm2: ha * 1e8, perimeterCm: 0, turns: 0, mergedInto: merged });
+  const s6 = (nd: number, kinds: [string, number, number?][], apart: number[] = []): S6Output =>
     ({
       districts: kinds.filter((x) => (x[2] ?? -1) < 0).map((_, i) => ({ id: `district:${String(i)}` })),
-      report: { landHa: 100, nd, unowned: 0, leftovers: 1, belowFloor: 2, merges: 3 },
-      grow: { grown: kinds.map(([kind, ha, m]) => grown(kind, ha, m)) },
+      report: { landHa: 100, nd, unowned: 0, leftovers: 1, belowFloor: 2, merges: 3, apart, leftOpen: { parts: 0, areaCm2: 0 } },
+      grow: { grown: kinds.map(([kind, ha, m], i) => grown(i, kind, ha, m)) },
       perimeter: [],
       hinterland: 'district:hinterland',
     }) as unknown as S6Output;
@@ -419,7 +426,12 @@ describe('districtReceipt\'s arithmetic on a built S6 output (no samples: an emp
     expect([eq.wardMedianHa, eq.townMedianHa, eq.wardsBelow]).toEqual([2, 2, false]);
     // no ward: unobserved for this run (null)
     expect(districtReceipt(k, plat, s6(2, [['market', 1], ['remainder', 2]])).wardsBelow).toBeNull();
-    // a riverbank or market seed is no ward
+    // a riverbank or market seed is no ward; a ribbon town's districts outside its last wall are none of those N_d counts
+    const out: [string, number][] = [['gate', 3], ['market', 5], ['remainder', 7], ['leftover', 1], ['leftover', 1.5], ['leftover', 2]];
+    const rib = districtReceipt(k, plat, s6(3, out, [3, 4, 5]));
+    expect([rib.districts, rib.apart, rib.countLaw]).toEqual([6, 3, true]);
+    expect([rib.wardMedianHa, rib.insideMedianHa, rib.townMedianHa, rib.wardsBelow]).toEqual([3, 5, 2.5, true]);
+    expect(districtReceipt(k, plat, s6(6, out, [3, 4, 5])).countLaw).toBe(false);
     expect(districtReceipt(k, plat, s6(2, [['riverbank', 1], ['market', 3]])).wards).toBe(0);
   });
 });

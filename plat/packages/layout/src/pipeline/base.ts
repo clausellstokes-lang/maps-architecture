@@ -706,8 +706,11 @@ interface S6In {
   readonly resources?: SiteResources;
 }
 
-/** The stages' outlines k = 1 … K (a folded stage's is the stage before's), the last with land's, and the wall lines. */
-function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: LatticePoint[][]; boundary: LatticePoint[]; walls: WallLine[] } | null {
+/**
+ * The stages' outlines k = 1 … K (a folded stage's is the stage before's), the last with land's and whether that one is a
+ * ribbon outside a wall, and the wall lines.
+ */
+function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: LatticePoint[][]; boundary: LatticePoint[]; ribbon: boolean; walls: WallLine[] } | null {
   const outlines: LatticePoint[][] = [];
   for (const st of state.stages) {
     if (st.boundary !== null) outlines.push(st.boundary.set.outline.slice());
@@ -716,7 +719,7 @@ function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: Latti
   const last = state.stages[state.lastWithLand - 1]?.boundary ?? null;
   if (last === null) return null;
   const walls: WallLine[] = state.stages.filter((st) => st.wall !== null).map((st) => ({ enceinte: st.trace === null ? commit.enceinte.id : st.trace.enceinte.id, line: (st.wall as LatticePoint[]).slice() }));
-  return { outlines, boundary: last.set.outline.slice(), walls };
+  return { outlines, boundary: last.set.outline.slice(), ribbon: last.ribbon === true, walls };
 }
 
 /**
@@ -743,6 +746,7 @@ export function baseS6Input(input: S6In, kernel: Kernel, ctx: Pick<PipelineConte
     reroll: ctx.streamOpts(CONCERNS['district.seed'], TOWN_ROOT).reroll,
     rung: input.slice.site.rung,
     boundary: o.boundary,
+    ...(o.ribbon ? { ribbon: true } : {}),
     frame: input.slice.site.frameRing,
     stageBoundaries: o.outlines,
     ways,
@@ -811,13 +815,14 @@ function insidePoint(p: Plat, f: number): { x: number; y: number } | null {
 }
 
 /**
- * The L1 land faces under S5's last boundary that S6 left unclaimed (x-04 note 8; C-0443 (4)): live, no water (the face
- * or its L0 parent a water body's), owned by no one or still by an S1 land component (`land:<n>`), with a point inside
- * the boundary. Every other owner — a reservation, a wall strip, a district — is land S6 took or keeps by rule, so the
+ * The L1 land faces under S5's last boundary, or in a loose ring S6 was given (`S6Input.loose`), that S6 left unclaimed
+ * (x-04 note 8; C-0443 (4)): live, no water (the face or its L0 parent a water body's), owned by no one or still by an S1
+ * land component (`land:<n>`), with a point inside the boundary or the ring. Every other owner — a reservation, a wall
+ * strip, a district, or the hinterland for a scrap outside a ribbon town's wall — is land S6 took or keeps by rule, so the
  * count is the land under the boundary, less the water, the reservations and the strips, that no district holds. The
- * boundary lies inside S6's perimeter, so on every lawful run it is 0.
+ * boundary lies inside S6's perimeter, or is it, so on every lawful run it is 0.
  */
-function landLeftUnder(p: Plat, boundary: readonly LatticePoint[], water: WaterSet): number {
+function landLeftUnder(p: Plat, boundary: readonly LatticePoint[], water: WaterSet, loose: readonly (readonly LatticePoint[])[] = []): number {
   const bodies = new Set<number>();
   for (const b of water.bodies) {
     const h = handleOf(p, b.id);
@@ -833,7 +838,7 @@ function landLeftUnder(p: Plat, boundary: readonly LatticePoint[], water: WaterS
     const parent = F1.parent[f];
     if (parent >= 0 && bodies.has(F0.owner[parent])) continue;
     const q = insidePoint(p, f);
-    if (q !== null && insideRing(boundary, q)) left += 1;
+    if (q !== null && [boundary, ...loose].some((ring) => insideRing(ring, q))) left += 1;
   }
   return left;
 }
@@ -876,7 +881,7 @@ function stageS6(opts: BaseOptions): PipelineStage<S6In | null, Record<string, u
       // The soft check (x-04 note 8; C-0443 (4)): S6's land holds all the land under S5's last boundary less the water,
       // the reservations and the strips. A part left unclaimed fails safe — the districts S6 made stand — and is
       // counted, one W_LAND_UNCLAIMED per face left, never silent.
-      const left = landLeftUnder(k.plat(GROUND), s6in.value.boundary, input.water);
+      const left = landLeftUnder(k.plat(GROUND), s6in.value.boundary, input.water, s6in.value.loose);
       if (left > 0) ctx.report.warning(W_LAND_UNCLAIMED, left);
       // The second half (§4.5; C-0255 (12)): pass 1 after typing, over the arena S6 left.
       const p = k.plat(GROUND);

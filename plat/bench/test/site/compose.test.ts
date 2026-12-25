@@ -198,6 +198,12 @@ describe('the receipts on a derivation, each with its negative control (relief-6
     const wide = districtReceipt(d.model.kernel, p, { ...s6, perimeter: [...frame] });
     expect(wide.samples).toBeGreaterThan(r.samples);
     expect(wide.samplesContained).toBeLessThan(wide.samples);
+    // a scrap of a ribbon town's land is no sample: only where the stage left one, and no face larger than all of them
+    const read = (parts: number, areaCm2: number) => districtReceipt(d.model.kernel, p, { ...s6, perimeter: [...frame], report: { ...s6.report, leftOpen: { parts, areaCm2 } } });
+    const all = read(1, Infinity);
+    expect([all.samplesContained, all.samples + all.samplesOpen]).toEqual([all.samples, wide.samples + wide.samplesOpen]);
+    expect(all.samplesOpen).toBeGreaterThan(wide.samplesOpen);
+    for (const none of [read(0, Infinity), read(1, 1)]) expect([none.samplesOpen, none.samples]).toEqual([0, all.samples + all.samplesOpen]);
   });
 
   it('the corpus takes every L1 face a district owns and every L0 face a water body owns; the fields\' receipts hold and see the switch', { timeout: HEAVY }, () => {

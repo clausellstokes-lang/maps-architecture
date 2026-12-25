@@ -313,15 +313,19 @@ export function foldGroup(fixture: string, config: SpikeConfig, records: readonl
     samples: ds.reduce((s, r) => s + D(r).samples, 0),
     samplesContained: ds.reduce((s, r) => s + D(r).samplesContained, 0),
     samplesInDistricts: ds.reduce((s, r) => s + D(r).samplesInDistricts, 0),
+    samplesOpen: ds.reduce((s, r) => s + D(r).samplesOpen, 0),
     unownedByStage: ds.reduce((s, r) => s + D(r).unownedByStage, 0),
   });
-  const offBy = ds.map((r) => D(r).districts - D(r).nd);
+  // a ribbon town's districts outside its last wall stand beside N_d
+  const inside = (r: RunRecord): number => D(r).districts - D(r).apart;
+  const offBy = ds.map((r) => inside(r) - D(r).nd);
   const countLaw = bar(ds.length, 'derivations', ds.filter((r) => !D(r).countLaw).map((r) => r.seed), {
     within: ds.filter((r) => D(r).countLaw).length,
     minOffBy: offBy.length === 0 ? null : Math.min(...offBy),
     maxOffBy: offBy.length === 0 ? null : Math.max(...offBy),
     medianNd: ds.length === 0 ? null : quantiles(ds.map((r) => D(r).nd)).p50,
-    medianDistricts: ds.length === 0 ? null : quantiles(ds.map((r) => D(r).districts)).p50,
+    medianDistricts: ds.length === 0 ? null : quantiles(ds.map(inside)).p50,
+    medianApart: ds.length === 0 ? null : quantiles(ds.map((r) => D(r).apart)).p50,
     leftovers: ds.reduce((s, r) => s + D(r).leftovers, 0),
     belowFloor: ds.reduce((s, r) => s + D(r).belowFloor, 0),
     merges: ds.reduce((s, r) => s + D(r).merges, 0),
@@ -334,7 +338,7 @@ export function foldGroup(fixture: string, config: SpikeConfig, records: readonl
     observed: withWards.length,
     of: 'derivations with a gate or bridgehead ward',
     failing: withWards.filter((r) => D(r).wardsBelow === false).map((r) => r.seed).slice(0, 20),
-    numbers: { below, share: wardShare, shareMin: WARD_SHARE_MIN, medianWardHa: withWards.length === 0 ? null : quantiles(withWards.map((r) => D(r).wardMedianHa as number)).p50, medianTownHa: withWards.length === 0 ? null : quantiles(withWards.map((r) => D(r).townMedianHa)).p50 },
+    numbers: { below, share: wardShare, shareMin: WARD_SHARE_MIN, medianWardHa: withWards.length === 0 ? null : quantiles(withWards.map((r) => D(r).wardMedianHa as number)).p50, medianInsideHa: withWards.length === 0 ? null : quantiles(withWards.map((r) => D(r).insideMedianHa)).p50, medianTownHa: withWards.length === 0 ? null : quantiles(withWards.map((r) => D(r).townMedianHa)).p50 },
   };
 
   // S6's second half: the bands, weight 0.

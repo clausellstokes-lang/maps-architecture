@@ -134,8 +134,8 @@ describe('S6 on the real S3 slice and S4 (flat CITY fixture, S5c stand-in grid)'
 });
 
 describe('S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2)', () => {
-  it('river at seed 2 (900 ha, 30 ha walled): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed', { timeout: 900_000 }, () => {
-    const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30 };
+  it('river at seed 2 (900 ha, 30 ha walled in two walls): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed', { timeout: 900_000 }, () => {
+    const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30, rings: { walls: 2, growth: 1.6 } };
     // seed 2: the town reaches the river's banks and S4 builds a primary bridge (at seed 5 the town's land touches no
     // bank: the riverbank feature is dropped and reported, C-0245 (4))
     const r = runBase(RIVER, 2, { kind: 'all' });
@@ -176,6 +176,7 @@ describe('S6 on the river fixture: the water clause and the water seeds (§4.5; 
       expect(l !== null && ids.has(l) && l === o).toBe(false);
     }
     expect(waterEdges).toBeGreaterThan(100);
-    expect(besideDistrict).toBeGreaterThan(100);
+    // the river inside the walls and where the ribbons cross it: no strip of town runs along it outside (S8)
+    expect(besideDistrict).toBeGreaterThan(50);
   });
 });

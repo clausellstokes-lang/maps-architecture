@@ -174,9 +174,12 @@ export interface BridgeReceipt {
 
 /** The district receipt (§4.5; §16 M0 (e)): containment, the count law, the gate and bridgehead wards. */
 export interface DistrictReceipt {
+  /** The count law's land (ha) and N_d: in a ribbon town the land inside its last wall. */
   readonly landHa: number;
   readonly nd: number;
+  /** Every district, and how many of them stand outside a ribbon town's last wall, beside N_d (`S6Report.apart`). */
   readonly districts: number;
+  readonly apart: number;
   readonly countLaw: boolean;
   /** The stage's own count of claimable faces no district holds, and an independent sample. */
   readonly unownedByStage: number;
@@ -184,10 +187,14 @@ export interface DistrictReceipt {
   readonly samplesContained: number;
   /** Of those, the samples a district holds (the rest lie in reservations, wall strips or water). */
   readonly samplesInDistricts: number;
+  /** Points on a scrap of a ribbon town's land, the hinterland's by rule (`S6Report.leftOpen`): no sample. */
+  readonly samplesOpen: number;
   readonly wards: number;
-  /** Median areas (ha) of the gate and bridgehead wards and of every district; null when none. */
+  /** Median areas (ha): the gate and bridgehead wards' (null when none), the districts' N_d counts, every district's. */
   readonly wardMedianHa: number | null;
+  readonly insideMedianHa: number;
   readonly townMedianHa: number;
+  /** The wards' median against that of the districts N_d counts. */
   readonly wardsBelow: boolean | null;
   readonly leftovers: number;
   readonly belowFloor: number;
@@ -759,11 +766,19 @@ export function bridgeReceipt(k: Kernel, p: Plat, water: WaterSet, s4: S4Output)
 /** The sample spacing of the containment check (cm): one point every 50 m over the perimeter's box. */
 export const CONTAINMENT_STEP_CM = 5000;
 
-/** §4.5's bars on one run: containment, the count law (± 1), the gate and bridgehead wards against the town. */
+/** The area (cm²) of a face given by its rings, its holes taken off. */
+function ringsCm2(rings: readonly (readonly LatticePoint[])[]): number {
+  let twice = 0;
+  for (const ring of rings) for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) twice += ring[j].x * ring[i].y - ring[i].x * ring[j].y;
+  return Math.abs(twice) / 2;
+}
+
+/** §4.5's bars on one run: containment, the count law (± 1), the gate and bridgehead wards against the town inside its last wall. */
 export function districtReceipt(k: Kernel, p: Plat, s6: S6Output): DistrictReceipt {
   const ids = new Set(s6.districts.map((d) => d.id));
   // Containment, sampled: every point inside the perimeter lies in a district or in a face S6 does not claim (a
-  // reservation, the wall strips, water) — never in an unowned face, an S1 land component's face or the hinterland.
+  // reservation, the wall strips, water) — never in an unowned face, an S1 land component's face or the hinterland, but
+  // for the scraps a ribbon town leaves to it: a face of its no larger than all of them together is no sample.
   let xmin = Infinity;
   let xmax = -Infinity;
   let ymin = Infinity;
@@ -777,15 +792,21 @@ export function districtReceipt(k: Kernel, p: Plat, s6: S6Output): DistrictRecei
   let samples = 0;
   let contained = 0;
   let inDistrict = 0;
+  let open = 0;
+  const left = s6.report.leftOpen;
   for (let x = Math.ceil(xmin / CONTAINMENT_STEP_CM) * CONTAINMENT_STEP_CM; x <= xmax; x += CONTAINMENT_STEP_CM) {
     for (let y = Math.ceil(ymin / CONTAINMENT_STEP_CM) * CONTAINMENT_STEP_CM; y <= ymax; y += CONTAINMENT_STEP_CM) {
       const q = P(x, y);
       if (!insideRing(s6.perimeter, q)) continue;
       const loc = k.geom.pointLocate(GROUND, 1, q);
       if (loc.on !== 'face') continue;
-      samples += 1;
       const h = p.faces[loc.level].owner[loc.face];
       const owner = h >= 0 ? idOf(p, h) : null;
+      if (owner === s6.hinterland && left.parts > 0 && ringsCm2(faceRings(p, loc.level, loc.face)) <= left.areaCm2) {
+        open += 1;
+        continue;
+      }
+      samples += 1;
       if (owner !== null && owner !== s6.hinterland && !owner.startsWith('land:')) {
         contained += 1;
         if (ids.has(owner)) inDistrict += 1;
@@ -795,20 +816,25 @@ export function districtReceipt(k: Kernel, p: Plat, s6: S6Output): DistrictRecei
   const alive = s6.grow.grown.filter((d) => d.mergedInto < 0);
   const wards = alive.filter((d) => d.seed.kind === 'gate' || d.seed.kind === 'bridgehead').map((d) => d.areaCm2 / 1e8);
   const town = alive.map((d) => d.areaCm2 / 1e8);
+  const apart = new Set(s6.report.apart);
+  const inside = median(alive.filter((d) => !apart.has(d.seed.order)).map((d) => d.areaCm2 / 1e8));
   const wm = wards.length === 0 ? null : median(wards);
   return {
     landHa: s6.report.landHa,
     nd: s6.report.nd,
     districts: s6.districts.length,
-    countLaw: Math.abs(s6.districts.length - s6.report.nd) <= 1,
+    apart: apart.size,
+    countLaw: Math.abs(s6.districts.length - apart.size - s6.report.nd) <= 1,
     unownedByStage: s6.report.unowned,
     samples,
     samplesContained: contained,
     samplesInDistricts: inDistrict,
+    samplesOpen: open,
     wards: wards.length,
     wardMedianHa: wm,
+    insideMedianHa: inside,
     townMedianHa: median(town),
-    wardsBelow: wm === null ? null : wm < median(town),
+    wardsBelow: wm === null ? null : wm < inside,
     leftovers: s6.report.leftovers,
     belowFloor: s6.report.belowFloor,
     merges: s6.report.merges,

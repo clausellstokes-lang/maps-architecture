@@ -56,7 +56,7 @@ function faceDist2(g: FaceGraph, i: number, p: XY): number {
 }
 
 /** The squared distance of a point to a closed ring's edges (siting's `distToSegment2` per side). */
-function ringDist2(ring: readonly XY[], p: XY): number {
+export function ringDist2(ring: readonly XY[], p: XY): number {
   let best = Infinity;
   for (let i = 0; i < ring.length; i += 1) {
     const d = distToSegment2(p, ring[i], ring[i + 1 === ring.length ? 0 : i + 1]);

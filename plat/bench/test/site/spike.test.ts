@@ -569,7 +569,7 @@ describe('containment never counts an S1 land face as held (§4.5; C-0265)', () 
     const frame = [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }] as LatticePoint[];
     const grid: LatticePoint[] = [];
     for (let x = Math.ceil(x0 / CONTAINMENT_STEP_CM) * CONTAINMENT_STEP_CM; x <= x1; x += CONTAINMENT_STEP_CM) for (let y = Math.ceil(y0 / CONTAINMENT_STEP_CM) * CONTAINMENT_STEP_CM; y <= y1; y += CONTAINMENT_STEP_CM) grid.push({ x, y } as LatticePoint);
-    const s6 = { districts: [], perimeter: [...frame], hinterland: 'district:none', report: { landHa: 1, nd: 1, unowned: 0, leftovers: 0, belowFloor: 0, merges: 0 }, grow: { grown: [] } } as unknown as S6Output;
+    const s6 = { districts: [], perimeter: [...frame], hinterland: 'district:none', report: { landHa: 1, nd: 1, unowned: 0, leftovers: 0, belowFloor: 0, merges: 0, apart: [], leftOpen: { parts: 0, areaCm2: 0 } }, grow: { grown: [] } } as unknown as S6Output;
     const r = districtReceipt(k, p, s6);
     // the samples' owners, read independently: S1's land components, the faces S6 would not claim, none
     let land = 0;
