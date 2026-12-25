@@ -75,6 +75,12 @@
    "lands_with": "M0-c-01 S11"
   },
   {
+   "place": "§4.3 Routes, a fork at a gate",
+   "old": "and each gate\ncarries one road out and one street in (MFCG's gate identity; MFP-4).",
+   "new": "and each gate\ncarries one road out and one street in (MFCG's gate identity; MFP-4), but where two roads part less than 1 m from a gate they\npart at the gate.",
+   "lands_with": "M0-c-03 S7"
+  },
+  {
    "place": "§4.4 S5a Boundary, T",
    "old": "`T` is **one field**: computed at S3 (§4.2 S3 (6); ≈ 4 ms at\nCITY), recomputed once after S3's L0 batch only when a moat was carved;",
    "new": "`T` is **one field**: computed at S3 (§4.2 S3 (6); ≈ 4 ms at\nCITY), made once anew when S5 begins, from the roads as S3 and S4 laid them (a carved moat among what it reads; stage 1's\nboundary stays S3's);",
