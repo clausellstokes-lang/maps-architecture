@@ -205,8 +205,7 @@
    "lanes": [
     "build/M0-a-05-fix-s18",
     "check/M0-a-05-close-s18"
-   ],
-   "state": "rests: the allowance reads 98 % (12:54Z); starts again after 2026-12-25 09:00Z with the same arguments; closing check, 206 of 269 jobs done, its chain runs on; wip/child-a05s18 @ 6c045f3f"
+   ]
   },
   {
    "letter": "EW",
@@ -426,10 +425,9 @@
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC: all subjects handed back, K whole at 87e670ae (12:33Z); its trial tree and scripts may be asked again at the chain's end",
+   "round": "SPEC, subject L: lots along the wall between the gates (Q314): the trial, a picture for the owner, LINE 4 of M0-c-04 S10",
    "lanes": [],
-   "silent_minutes": 120,
-   "state": "rests as a seat; its machine hunts rare towns with the whole new form over the pause (findings.txt on wip/child-river-towns-runs)"
+   "silent_minutes": 240
   },
   {
    "letter": "FT",
@@ -556,8 +554,7 @@
    "lanes": [
     "build/M0-b-03-fix-s11",
     "check/M0-b-03-close-s11"
-   ],
-   "state": "rests: the allowance reads 98 % (12:54Z); starts again after 2026-12-25 09:00Z with the same arguments; closing check begun, wip/child-b03s11 @ b7034d75, the checker's chain runs on"
+   ]
   },
   {
    "letter": "GC",
@@ -582,8 +579,7 @@
     "check/M0-c-01-close-s7",
     "build/M0-c-02-fix-s8",
     "check/M0-c-02-close-s8"
-   ],
-   "state": "rests: the allowance reads 98 % (12:54Z); starts again after 2026-12-25 09:00Z with the same arguments; leg 2 built whole (nine lines, 51 of 51 mutants red), the census and the sweep run on; wip/child-c02s8 @ c0c95532"
+   ]
   },
   {
    "letter": "GE",
@@ -594,8 +590,7 @@
    "lanes": [
     "build/M0-c-02-fix-s9",
     "check/M0-c-02-close-s9"
-   ],
-   "state": "rests: the allowance reads 98 % (12:54Z); starts again after 2026-12-25 09:00Z with the same arguments; BUILD LANDED 12:55Z, its closing check begins after the reset; wip/child-c02s9d @ a462c659, nothing runs"
+   ]
   },
   {
    "letter": "GG",
@@ -618,8 +613,7 @@
    "lanes": [
     "build/M0-a-06-fix-s14",
     "check/M0-a-06-close-s14"
-   ],
-   "state": "rests: the allowance reads 98 % (12:54Z); starts again after 2026-12-25 09:00Z with the same arguments; closing check begun at 12:44Z, wip/child-a06s14 @ 57f760b0, nothing runs"
+   ]
   },
   {
    "letter": "GH",
@@ -628,7 +622,7 @@
    "created": "2026-12-23T08:05Z",
    "round": "READER: all three tasks handed back 12:45Z (3caeb3a4): seams-7, seams-4b (the share outside 0.05 to 0.30, the wealth ramp's reach), LINE 3 of M0-c-04 S10 built from its text",
    "lanes": [],
-   "state": "rests as a seat; its machine completes the list of named towns for the rings' switch over the pause (named.txt on wip/child-wall-reader-runs)"
+   "state": "rests: all handed back; its chain over the named towns is not run again (J887)"
   },
   {
    "letter": "GI",
@@ -647,8 +641,7 @@
    "round": "M0-c-01 S9, first link of the wall chain (BUILDONLY; base wip/wall-group @ bc285321)",
    "lanes": [
     "build/M0-c-01-fix-s9"
-   ],
-   "state": "rests until the reset: all runs ended 13:12Z (wip/child-c01s9-runs @ 4aa49918), tree 7ef010b8; 49 neighbour tests red, six of them to be looked at first (the hand-off, AFTER THE RESET)"
+   ]
   },
   {
    "letter": "GK",
@@ -659,8 +652,7 @@
    "lanes": [
     "build/M0-c-03-fix-s6",
     "check/M0-c-03-close-s6"
-   ],
-   "state": "rests: the allowance reads 98 % (12:54Z); starts again after 2026-12-25 09:00Z with the same arguments; build, wip/child-c03s6 @ 9ef3dbb1, all runs done, three declared reds to be judged"
+   ]
   }
  ],
  "runs": [
@@ -903,6 +895,12 @@
    "session": "session_01FE9mEu6gNuKQv8kfXvCd7E",
    "what": "gate main7-p3of3 @ f5194b3e (landings 123 to 129 with session/wall-seams-1 and -2)",
    "state": "done 11:39Z: only declared reds; archived"
+  },
+  {
+   "name": "hunt",
+   "session": "session_01FE9mEwMPDP9AMqREhJRKRx",
+   "what": "rare towns of the whole new form: about 1 500 new seeds through S6, every tenth to blocks (child FR's trial tree)",
+   "state": "runs since 09:05Z 2026-12-25; pushes to wip/child-river-towns-runs"
   }
  ]
 }
