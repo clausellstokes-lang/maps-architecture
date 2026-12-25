@@ -680,7 +680,7 @@
    "session": "session_01FE9mEupstSaMprqQKWx4hV",
    "branch": "wip/child-b03s13",
    "created": "2026-12-25T10:02Z",
-   "round": "M0-b-03 S12 landed; builds M0-s-02 S2 (entry 246, NEXT 3), then M0-b-03 S13 (entry 247, fable, NEXT 17) on its own tree 62d56db4; ids L-1300, C-0780 on",
+   "round": "M0-s-02 S2 PASS (30a9fa043); M0-b-03 S13 (the block cutter's switch) builds, next 17",
    "lanes": [
     "build/M0-b-03-fix-s12",
     "check/M0-b-03-close-s12"
@@ -854,7 +854,7 @@
    "session": "session_01FE9mEwfh3cGEy9BCizq1kV",
    "branch": "wip/child-c04s10",
    "created": "2026-12-25T16:43:13Z",
-   "round": "M0-c-04 S10 BUILT (9197eefe5 on wip/child-c04s10-leg1, 21:24Z; checked by HA); builds M0-e-04 S8 (entry 249, NEXT 10) with its closing check in the same session; then M0-c-04 S15 (entry 250, NEXT 19) on a base the managing seat names",
+   "round": "M0-e-04 S8 (districts inside and outside the walls): long test chain, then its closing check, next 10; S15 went to HB",
    "lanes": [
     "build/M0-c-04-fix-s10",
     "build/M0-e-04-fix-s8",
@@ -890,6 +890,17 @@
    "round": "M0-c-01 S18, closing check (walls that stop at a river), check only, next 20",
    "lanes": [
     "check/M0-c-01-close-s18"
+   ]
+  },
+  {
+   "letter": "HB",
+   "session": "session_01FE9mEwt3SkZZ2HtaymjXSS",
+   "branch": "wip/child-c04s15",
+   "created": "2026-12-25T22:48:09Z",
+   "round": "M0-c-04 S15 (weights, reach, rows, loose clusters), whole round, next 19; sends its hash when the build lands",
+   "lanes": [
+    "build/M0-c-04-fix-s15",
+    "check/M0-c-04-close-s15"
    ]
   }
  ],
