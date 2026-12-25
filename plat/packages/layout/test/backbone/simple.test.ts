@@ -3,6 +3,9 @@
 // frame.test.ts, at any seed), and at full strength on the town that showed the defect: the site bench's relief-3000
 // seed 109 at CITY, whose `gate:6/in` the parallel fold laid across its own course, so S4 refused the whole town
 // (`(way, way:13) branches`) in both of the bench's configurations.
+// THE COARSE CELL is not the bench's whole `coarse` configuration (c-03 S6; N-s5c-6): it registers the bench's coarse
+// RiverStrategy and runs the base's S6, where the bench also coarsens the fields of S6's second half
+// (`composedS6Run(true)`); S4 reads nothing of S6, so its input is the bench's.
 // THE COST: a town at relief-3000 is 60 – 90 s to S4 and several minutes to S6 on the build machine, so its two cells
 // run at full strength only (PLAT_FUZZ_RUNS unset; the pattern of enceinte/s5seeds.test.ts), each a test of its own.
 import fc from 'fast-check';

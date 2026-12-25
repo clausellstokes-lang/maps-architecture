@@ -16,10 +16,11 @@
 //     (the run's one place that does: a counted outcome, never silent); roads leaving the walled stage = 2N − 1.
 //   * 3418200249: `gate:0/out` spans `bridge:1` as committed — 11 points, the span after the third — so the deck's
 //     crossing run holds only its wet edges (`RouteGraph.deckOf`; a dry edge along the deck folded in drops a point).
+//   * 6: the first wall crosses the river at two water gates, whose records the run keeps (c-03 S6; Q275).
 import { describe, expect, it } from 'vitest';
 import { STAGES, ok, type KernelResult } from '@plat/kernel';
-import type { WaterSet } from '@plat/model';
-import { baseArena, createRegistry, insideRing, registerBase, run, type BaseBlueprint, type PipelineStage, type S3Slice, type S4Output } from '../../src/index.js';
+import type { Enceinte, Gate, WaterSet } from '@plat/model';
+import { baseArena, createRegistry, insideRing, registerBase, run, type BaseBlueprint, type PipelineStage, type S3Commit, type S3Slice, type S4Output } from '../../src/index.js';
 
 const SMALL_RIVER: BaseBlueprint = Object.freeze({
   size: Object.freeze({ rung: 'CITY', aspect: 1, areaHa: 30 }),
@@ -28,8 +29,8 @@ const SMALL_RIVER: BaseBlueprint = Object.freeze({
   walledHa: 6,
 }) as BaseBlueprint;
 
-/** The base chain through S4 at `seed` (S5 idle, later stages dropped): the slice, S4's output and S1's water. */
-function throughS4(seed: number): { slice: S3Slice; s4: S4Output; water: WaterSet } {
+/** The base chain through S4 at `seed` (S5 idle, later stages dropped): the slice, S4's output, S1's water; S3's commit and the run's own lists of walls and gates. */
+function throughS4(seed: number): { slice: S3Slice; s4: S4Output; water: WaterSet; commit: S3Commit; enceintes: readonly Enceinte[]; gates: readonly Gate[] } {
   const registry = createRegistry();
   registerBase(registry);
   const product = registry.products.get('base');
@@ -46,7 +47,7 @@ function throughS4(seed: number): { slice: S3Slice; s4: S4Output; water: WaterSe
   const s4 = model.data.get('s4') as S4Output | undefined;
   const water = model.data.get('water') as WaterSet | undefined;
   if (slice === undefined || s4 === undefined || water === undefined) throw new Error(`seed ${String(seed)}: the chain wrote no S3 slice, no S4 output or no water`);
-  return { slice, s4, water };
+  return { slice, s4, water, commit: model.data.get('s3.commit') as S3Commit, enceintes: model.data.get('enceintes') as readonly Enceinte[], gates: model.data.get('gates') as readonly Gate[] };
 }
 
 /** The angle (degrees, [0, 90]) between two lines, written here. */
@@ -164,4 +165,14 @@ describe('S4 on the small river town where the frame cuts the band (Q24; N-54 (2
       }
     });
   }
+});
+
+describe("the run's gate records where the first wall crosses the river (c-03 S6; Q275)", { timeout: 120_000 }, () => {
+  it('6: every gate the wall names has its record after S4, its two water gates as S3 wrote them', () => {
+    const { commit, enceintes, gates } = throughS4(6);
+    expect(commit.waterGates.map((g) => g.id)).toEqual(['gate:w0', 'gate:w1']);
+    expect(enceintes.map((e) => e.id)).toEqual([commit.enceinte.id]);
+    expect(gates.map((g) => g.id)).toEqual(enceintes[0].gates);
+    expect(gates.filter((g) => g.kind === 'water')).toEqual(commit.waterGates);
+  });
 });

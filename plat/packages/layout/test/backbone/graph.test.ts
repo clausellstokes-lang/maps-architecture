@@ -4,13 +4,14 @@
 // than a step is laid along it — its nearness measured to the earlier part's segments, its splice cut of a loop); and
 // the crossing cut (c-03 S5; Q187 (b)): a course a splice or a merge makes cross itself between two of its points is cut
 // at the crossing where the loop holds no pin and no held point and the new join meets nothing it may not, else the
-// fold is not taken, the merge not made.
+// fold is not taken, the merge not made. And c-03 S6's (Q274): no cut of a loop loses a pin or a held point, a pass
+// within `attractCm` is a crossing, a merge not made for one is reported, a route no merge moves is left as given.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { arterialGraph, foldParallel, type RoutePoint, type S4Route } from '../../src/index.js';
-import { crossingOf, withoutCrossings } from '../../src/backbone/graph.js';
+import { coursesMeet, crossingOf, withoutCrossings } from '../../src/backbone/graph.js';
 import { GATE3, GATE6, PLAZA, SHARED, WALL } from './seed109.js';
-import { nearest, P, selfContacts } from './support.js';
+import { P, selfContacts } from './support.js';
 
 const MERGE = 800;
 
@@ -96,6 +97,24 @@ describe('the arterial graph (§4.3; C-0236 (3))', () => {
     expect(new Set(pts).size).toBe(pts.length);
     expect(pts).toEqual(['0,0', '1000,0', '3000,0', '3500,1000', '5000,0', '6000,0']);
   });
+
+  it('makes no merge that would cut a pin or a held point out of a route, and keeps the one the merged point carries (c-03 S6; N-s5-2)', () => {
+    const a = route('a', 0, [pin(0, 0), [1000, 0], [3000, 0], [3000, 1000], pin(3000, 3000, 'gate', 'gate:a')]);
+    const c = route('c', 2, [pin(6000, 3000, 'gate', 'gate:c'), [4500, 1500], [3500, 0]]);
+    const b = (corner: RoutePoint, back: RoutePoint): S4Route => route('b', 1, [pin(0, 0), [1000, 0], [3000, 0], corner, [3500, -1000], back, [3500, 1000], [5000, 0], pin(6000, 0, 'gate', 'gate:b')]);
+    for (const k of [{ held: true }, { pin: 'landing', pinId: 'landing:0' }] as Partial<RoutePoint>[]) {
+      // The loop b makes from (3 000, 0) back to (3 500, 0) holds it: the pair is kept apart, and said so.
+      const routes = [a, b({ at: P(3000, -1000), ...k }, { at: P(3500, 0) }), c];
+      const g = arterialGraph(routes, MERGE);
+      expect(g.merges).toEqual([]);
+      expect(g.keptApart).toEqual([{ a: P(3000, 0), b: P(3500, 0), distanceCm: 500, why: 'crossing' }]);
+      expect(g.routes).toEqual(routes);
+    }
+    // b's second visit is the held one: merged, its loop cut, the junction held.
+    const m = arterialGraph([a, b({ at: P(3000, -1000) }, { at: P(3500, 0), held: true }), c], MERGE);
+    expect(m.merges.map((x) => [x.kept, x.merged])).toEqual([[P(3000, 0), P(3500, 0)]]);
+    expect(m.nodes.filter((n) => n.held).map((n) => n.at)).toEqual([P(3000, 0)]);
+  });
 });
 
 describe('the parallel fold (C-0236 (16))', () => {
@@ -168,6 +187,27 @@ describe('the parallel fold (C-0236 (16))', () => {
       seen.add(k);
     }
   });
+
+  it('cuts no loop that holds a pin or a held point, and keeps the one its second visit carries (c-03 S6; N-s5-2)', () => {
+    const a = route('a', 0, [pin(0, 0), [2500, 0], [5000, 0], [7500, 0], [10000, 0], [12500, 0], pin(15000, 0, 'gate', 'gate:a')]);
+    const part = (pts: (RoutePoint | [number, number])[]): S4Route => route('b', 1, [pin(0, 0), ...pts]);
+    for (const [name, k] of [['held', { held: true }], ['pinned', { pin: 'landing', pinId: 'landing:0' }]] as [string, Partial<RoutePoint>][]) {
+      // Between the two visits of (5 000, 0): the fold is not taken.
+      const kept = part([[5000, 0], { at: P(3800, 1000), ...k }, [2500, 2000], [5000, 2000], [7500, 2000], [10000, 8000], pin(15000, 15000, 'gate', 'gate:b')]);
+      const f = foldParallel([a, kept], sep, 2500, []);
+      expect(f.folds, name).toEqual([]);
+      expect(f.routes[1], name).toEqual(kept);
+      // The second visit itself, on the stretch of a the run is laid along: the loop goes, the point stays what it is.
+      const own = { at: P(7500, 0), ...k };
+      const g = foldParallel([a, part([[2500, 2000], [5000, 2000], [7500, 2000], [10000, 2000], own, [7500, -8000], pin(7500, -15000, 'gate', 'gate:b')])], sep, 2500, []);
+      expect(g.routes[1].points, name).toEqual([pin(0, 0), { at: P(2500, 0) }, { at: P(5000, 0) }, own, { at: P(7500, -8000) }, pin(7500, -15000, 'gate', 'gate:b')]);
+    }
+    // Where the first visit has a pin of its own, that one stays.
+    const landing = pin(7500, 0, 'landing', 'landing:0');
+    const onto = { ...a, points: a.points.map((p) => (p.at.x === 7500 ? landing : p)) };
+    const h = foldParallel([onto, part([[2500, 2000], [5000, 2000], [7500, 2000], [10000, 2000], { at: P(7500, 0), held: true }, [7500, -8000], pin(7500, -15000, 'gate', 'gate:b')])], sep, 2500, []);
+    expect(h.routes[1].points).toEqual([pin(0, 0), { at: P(2500, 0) }, { at: P(5000, 0) }, landing, { at: P(7500, -8000) }, pin(7500, -15000, 'gate', 'gate:b')]);
+  });
 });
 
 type XY = [number, number];
@@ -195,6 +235,68 @@ describe('where a course crosses itself, and the cut there (c-03 S5)', () => {
     expect(at([[0, 0], [100, 0], [200, 0]])).toBeNull();
   });
 
+  it('reads the course as the insertion lays it (§3.6, `attractCm` 26 cm; c-03 S6): a pass that near is a meeting, a segment that short none', () => {
+    // A vertex beside a segment's middle; a bend folded back over its first segment; a course come back beside its start.
+    expect(at([[0, 0], [1000, 0], [1000, 500], [500, 26], [500, 500]])).toEqual([0, 2]);
+    expect(at([[0, 0], [1000, 0], [1000, 500], [500, 27], [500, 500]])).toBeNull();
+    expect(at([[0, 0], [1000, 0], [0, 26]])).toEqual([0, 1]);
+    expect(at([[0, 0], [1000, 0], [0, 28]])).toBeNull();
+    expect(at([[0, 0], [1000, 0], [1000, 1000], [0, 1000], [-26, 0]])).toEqual([0, 3]);
+    expect(at([[0, 0], [1000, 0], [1000, 1000], [0, 1000], [-27, 0]])).toBeNull();
+    // A 20 cm segment is laid as its first point: no meeting of the two beside it, and the next runs from there — past
+    // (200, −20) at 24 cm, where the course's own segment keeps 40.
+    expect(at([[0, 0], [1000, 0], [1020, 0], [1020, 1000]])).toBeNull();
+    expect(at([[0, 0], [0, 20], [1000, 20], [1000, -500], [200, -20], [200, -500]])).toEqual([1, 3]);
+    expect(at([[0, 20], [1000, 20], [1000, -500], [200, -20], [200, -500]])).toBeNull();
+    // The loop ends at the last point of a short stretch.
+    expect(at([[0, 0], [1000, 0], [1000, 500], [500, 500], [500, 480], [500, -500]])).toEqual([0, 4]);
+    // The insertion keeps a pinned point and drops the one before it: the course's end, and a held point.
+    const foot: XY[] = [[0, 0], [1000, 0], [1000, 1000], [500, 1000], [500, 40], [500, 20]];
+    expect(at(foot)).toEqual([0, 4]);
+    expect(at([...foot.slice(0, 4), foot[5], foot[4]])).toBeNull();
+    const on = [...foot, [300, 500]].map(([x, y]) => P(x, y));
+    expect(crossingOf(on)).toBeNull();
+    expect(crossingOf(on, undefined, (i) => i === 5)).toEqual([0, 4]);
+    const part: RoutePoint[] = on.map((p, i) => (i === 5 ? { at: p, held: true } : { at: p }));
+    expect(withoutCrossings(part, () => true)).toEqual([part[0], part[5], part[6]]);
+    // A point visited twice is a meeting.
+    expect(at([[-1000, 0], [0, 0], [1000, 0], [1000, 1000], [0, 1000], [0, 0], [0, -1000]])).toEqual([1, 4]);
+  });
+
+  it('reads two courses the same way, whichever way each runs: off an end they share, a pass that near is a meeting (c-03 S6)', () => {
+    const meet = (p: XY[], q: XY[], street = false): boolean[] => {
+      const [a, b] = [p, q].map((c) => c.map(([x, y]) => P(x, y)));
+      const ways = [[a, b], [a, b.slice().reverse()], [a.slice().reverse(), b], [a.slice().reverse(), b.slice().reverse()]];
+      return [...new Set(ways.flatMap(([u, v]) => [coursesMeet(u, v, street), coursesMeet(v, u, street)]))];
+    };
+    const p: XY[] = [[0, 0], [1000, 0]];
+    // No end shared: across it, 26 cm off it, 27; and apart, though the line from the one's end to the other's would cross.
+    expect(meet(p, [[500, -500], [500, 500]])).toEqual([true]);
+    expect(meet(p, [[500, 26], [500, 500]])).toEqual([true]);
+    expect(meet(p, [[500, 27], [500, 500]])).toEqual([false]);
+    expect(meet([[0, 0], [0, 1000], [1000, 1000], [1000, 0]], [[500, 1500], [500, 2000]])).toEqual([false]);
+    // One end shared: square off it, and folded back along it.
+    expect(meet(p, [[1000, 0], [1000, 1000]])).toEqual([false]);
+    expect(meet(p, [[1000, 0], [0, 26]])).toEqual([true]);
+    expect(meet(p, [[1000, 0], [0, 28]])).toEqual([false]);
+    // Both ends shared.
+    expect(meet(p, [[0, 0], [500, 500], [1000, 0]])).toEqual([false]);
+    expect(meet(p, [[0, 0], [500, 26], [1000, 0]])).toEqual([true]);
+    // Each reaches the end they share by a segment laid as no segment.
+    expect(meet([[0, 0], [1000, 0], [1020, 0]], [[1020, 1000], [1020, 10], [1020, 0]])).toEqual([false]);
+    expect(meet([[0, 0], [1000, 0], [1000, 1000]], [[0, 0], [0, 20], [0, 1000], [1000, 1000]])).toEqual([false]);
+    // Two ends 10 cm apart; a point of both that is no end of both.
+    expect(meet(p, [[1010, 0], [1010, 1000]])).toEqual([true]);
+    const line: XY[] = [[-1000, 0], [0, 0], [1000, 0]];
+    expect(meet(line, [[0, -1000], [0, 0], [0, 1000]])).toEqual([true]);
+    expect(meet(line, [[0, 0], [0, 1000]])).toEqual([true]);
+    // Two chains of one street: a point of the one within √2 · 26 cm of a point of the other, but not one laid into the end they share.
+    expect(meet(line, [[0, 36], [0, 1000]])).toEqual([false]);
+    expect(meet(line, [[0, 36], [0, 1000]], true)).toEqual([true]);
+    expect(meet(line, [[0, 37], [0, 1000]], true)).toEqual([false]);
+    expect(meet(p, [[1000, 0], [1000, 30], [1000, 1000]], true)).toEqual([false]);
+  });
+
   it('cuts the loop between them, keeps the points given, and returns a course with no crossing as it is', () => {
     const r = route('r', 0, [pin(0, 0), [100, 0], [100, 100], [50, 50], [50, -50], pin(0, -100, 'gate', 'gate:r')]);
     const cut = withoutCrossings(r.points, () => true);
@@ -205,6 +307,38 @@ describe('where a course crosses itself, and the cut there (c-03 S5)', () => {
     expect(withoutCrossings(simple, () => false)).toBe(simple);
   });
 });
+
+// S4's courses in small: self-avoiding walks over a hexagonal lattice of 25 m, jittered below half the spacing (so its
+// edges cross nowhere), from one attach point; some of a part's points held.
+const N = 9;
+const JITTER = fc.array(fc.tuple(fc.integer({ min: -600, max: 600 }), fc.integer({ min: -600, max: 600 })), { minLength: N * N, maxLength: N * N });
+const MOVES = fc.array(fc.nat(5), { minLength: 12, maxLength: 30 });
+const HOLDS = fc.array(fc.nat(29), { maxLength: 2 });
+function walk(jitter: readonly (readonly [number, number])[], moves: readonly number[]): XY[] {
+  const steps = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];
+  const node = (q: number, r: number): XY => [2500 * q + 1250 * r + jitter[r * N + q][0], 2165 * r + jitter[r * N + q][1]];
+  let q = N >> 1;
+  let r = N >> 1;
+  const seen = new Set([r * N + q]);
+  const out = [node(q, r)];
+  for (const m of moves) {
+    for (let t = 0; t < 6; t += 1) {
+      const [dq, dr] = steps[(m + t) % 6];
+      const k = (r + dr) * N + q + dq;
+      if (q + dq < 0 || q + dq >= N || r + dr < 0 || r + dr >= N || seen.has(k)) continue;
+      q += dq;
+      r += dr;
+      seen.add(k);
+      out.push(node(q, r));
+      break;
+    }
+  }
+  return out;
+}
+const latticePart = (id: string, order: number, pts: readonly XY[], hold: readonly number[]): S4Route =>
+  route(id, order, pts.map(([x, y], i): RoutePoint => (i === 0 ? pin(x, y) : i === pts.length - 1 ? pin(x, y, 'gate', `gate:${id}`) : hold.includes(i) ? heldAt(x, y) : { at: P(x, y) })));
+/** The places of a part's pins and held points, in order, each once (a splice may repeat a point in place). */
+const keptAt = (r: S4Route): string[] => [...new Set(r.points.filter((p) => p.pin !== undefined || p.held === true).map((p) => `${String(p.at.x)},${String(p.at.y)}`))];
 
 describe('a fold whose join crosses the kept course (c-03 S5; Q187 (b))', () => {
   const sep = (): number => 4000;
@@ -250,6 +384,40 @@ describe('a fold whose join crosses the kept course (c-03 S5; Q187 (b))', () => 
     }
   });
 
+  it('cuts the loop where the join only passes a kept point within attractCm, and takes no fold where that loop holds a held point (c-03 S6; N-s5-1)', () => {
+    // The join (5 000, 0) → (12 000, 7 000) lies on y = x − 5 000: (9 000, 4 036) stands 25.5 cm off it, (9 000, 4 037) 26.2.
+    const by = (y: number, last: RoutePoint | XY = [8000, 9000]): S4Route => route('b', 1, [pin(0, 0), [2500, 2000], [5000, 2000], [7500, 2000], [10000, 2000], [12000, 7000], last, heldAt(9000, y), [3000, 5000], pin(0, 15000, 'gate', 'gate:b')]);
+    const folded = (b: S4Route): S4Route => foldParallel([a, b], sep, 2500, []).routes[1];
+    expect(xy(folded(by(4036)))).toEqual([[0, 0], [2500, 0], [5000, 0], [9000, 4036], [3000, 5000], [0, 15000]]);
+    expect(xy(folded(by(4037)))).toEqual([[0, 0], [2500, 0], [5000, 0], ...xy(by(4037)).slice(5)]);
+    expect(folded(by(4036, heldAt(8000, 9000)))).toEqual(by(4036, heldAt(8000, 9000)));
+  });
+
+  it('cuts the loop where an end of its stretch stands within √2 · attractCm of a point of the street, and takes no fold where that loop holds a held point (c-03 S6)', () => {
+    // The street leaves a's stretch at (5 000, 0), a junction; its own held point stands 34.5 cm from there, and 39.0.
+    const by = (x: number, y: number, last: RoutePoint | XY = [8000, 9000]): S4Route => route('b', 1, [pin(0, -10000), [0, -5000], [2500, -2000], [5000, -2000], [7500, -2000], [10000, -2000], [12000, 7000], last, heldAt(x, y), [1000, 5000], pin(0, 15000, 'gate', 'gate:b')]);
+    const folded = (b: S4Route): S4Route => foldParallel([a, b], sep, 2500, []).routes[1];
+    expect(xy(folded(by(4987, 32)))).toEqual([[0, -10000], [0, -5000], [2500, 0], [5000, 0], [4987, 32], [1000, 5000], [0, 15000]]);
+    expect(xy(folded(by(4985, 36)))).toEqual([[0, -10000], [0, -5000], [2500, 0], [5000, 0], ...xy(by(4985, 36)).slice(6)]);
+    expect(folded(by(4987, 32, heldAt(8000, 9000)))).toEqual(by(4987, 32, heldAt(8000, 9000)));
+    // The end where it comes onto the stretch, (2 500, 0): 34.5 cm.
+    expect(xy(folded(by(2490, 33)))).toEqual([[0, -10000], [0, -5000], [2500, 0], [2490, 33], [1000, 5000], [0, 15000]]);
+  });
+
+  it("looks at its own joins only: a part that came in with a spur no cut may take is folded beside it, and merged (c-03 S6)", () => {
+    // b's held spur (−3 000, 0) at its attach point: the next segment passes the attach point 10 cm off.
+    const spur = [pin(0, 10), heldAt(-3000, 0), heldAt(3000, 0)];
+    const b = route('b', 1, [...spur, [5000, 2000], [7500, 2000], [10000, 2000], [12500, 8000], pin(15000, 15000, 'gate', 'gate:b')]);
+    const long = route('a', 0, [pin(3000, -8000), [5000, 0], [7500, 0], [10000, 0], pin(20000, 0, 'gate', 'gate:a')]);
+    const f = foldParallel([long, b], sep, 2500, []);
+    expect(xy(f.routes[1])).toEqual([[0, 10], [-3000, 0], [3000, 0], [5000, 0], [7500, 0], [10000, 0], [12500, 8000], [15000, 15000]]);
+    // Two roads end 5 m apart on it: one junction.
+    const ends = [route('c', 2, [pin(12500, 20000, 'gate', 'gate:c'), [12500, 8000]]), route('d', 3, [pin(13000, -9000, 'gate', 'gate:d'), [12500, 7500]])];
+    const m = arterialGraph([route('b', 1, [...spur, [12500, 7500], [12500, 8000], pin(15000, 15000, 'gate', 'gate:b')]), ...ends], MERGE);
+    expect(m.merges).toHaveLength(1);
+    expect(m.keptApart).toEqual([]);
+  });
+
   it('looks at the next run after a fold it does not take', () => {
     // a comes back 200 m north; b, its loop held, runs beside that stretch too: only the second run is laid along a.
     const back = route('a', 0, [pin(0, 0), [2500, 0], [5000, 0], [20000, 0], [20000, 20000], [17500, 20000], [15000, 20000], [12500, 20000], pin(12500, 17500, 'gate', 'gate:a')]);
@@ -290,62 +458,26 @@ describe('a fold whose join crosses the kept course (c-03 S5; Q187 (b))', () => 
     for (const gone of [P(-10823, 32321), P(-13899, 32039)]) expect(pts).not.toContainEqual(gone);
   });
 
-  it('any two simple lattice courses: the folded part is simple, keeps its pins and held points in order, and is the routed one where no fold is taken', () => {
-    // Two self-avoiding walks over a hexagonal lattice of 25 m, jittered below half the spacing (so its edges cross
-    // nowhere), from one attach point: S4's courses in small.
-    const N = 9;
-    const steps = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];
+  it('any two simple lattice courses: the folded part is simple, keeps its pins and held points in order, and is the routed one where no fold is taken', { timeout: 120_000 }, () => {
     let folded = 0;
     let cut = 0;
     fc.assert(
-      fc.property(
-        fc.array(fc.tuple(fc.integer({ min: -600, max: 600 }), fc.integer({ min: -600, max: 600 })), { minLength: N * N, maxLength: N * N }),
-        fc.array(fc.nat(5), { minLength: 12, maxLength: 30 }),
-        fc.array(fc.nat(5), { minLength: 12, maxLength: 30 }),
-        fc.array(fc.nat(29), { maxLength: 2 }),
-        fc.constantFrom(4000, 6000),
-        (jitter, wa, wb, held, s) => {
-          const node = (q: number, r: number): XY => [2500 * q + 1250 * r + jitter[r * N + q][0], 2165 * r + jitter[r * N + q][1]];
-          const walk = (moves: readonly number[]): XY[] => {
-            let q = N >> 1;
-            let r = N >> 1;
-            const seen = new Set([r * N + q]);
-            const out = [node(q, r)];
-            for (const m of moves) {
-              for (let t = 0; t < 6; t += 1) {
-                const [dq, dr] = steps[(m + t) % 6];
-                const k = (r + dr) * N + q + dq;
-                if (q + dq < 0 || q + dq >= N || r + dr < 0 || r + dr >= N || seen.has(k)) continue;
-                q += dq;
-                r += dr;
-                seen.add(k);
-                out.push(node(q, r));
-                break;
-              }
-            }
-            return out;
-          };
-          const [pa, pb] = [walk(wa), walk(wb)];
-          const part = (id: string, order: number, pts: XY[], hold: readonly number[]): S4Route =>
-            route(id, order, pts.map(([x, y], i): RoutePoint => (i === 0 ? pin(x, y) : i === pts.length - 1 ? pin(x, y, 'gate', `gate:${id}`) : hold.includes(i) ? heldAt(x, y) : { at: P(x, y) })));
-          const a1 = part('a', 0, pa, []);
-          const b1 = part('b', 1, pb, held);
-          const f = foldParallel([a1, b1], () => s, 2500, []);
-          expect(f.routes[0]).toEqual(a1);
-          const r = f.routes[1];
-          expect(selfContacts(r.points.map((p) => p.at))).toEqual([]);
-          if (f.folds.length === 0) expect(r).toEqual(b1);
-          else folded += 1;
-          if (r.points.length < b1.points.length) cut += 1;
-          // The two courses share the attach point alone, and the one fold does not land there: no point is visited
-          // twice, so no loop but a crossing's is cut, and none holds a pin or a held point.
-          const keys = new Set(pa.slice(1).map(String));
-          const landsOnStart = f.folds.some((x) => [x.from, x.to].some((p) => nearest(a1.points.map((q) => q.at), p) === 0));
-          if (f.folds.length > 1 || landsOnStart || pb.some((p) => keys.has(String(p)))) return;
-          const kept = b1.points.filter((p) => p.pin !== undefined || p.held === true);
-          expect(r.points.filter((p) => kept.includes(p))).toEqual(kept);
-        },
-      ),
+      fc.property(JITTER, MOVES, MOVES, HOLDS, fc.constantFrom(4000, 6000), (jitter, wa, wb, held, s) => {
+        const [pa, pb] = [walk(jitter, wa), walk(jitter, wb)];
+        const a1 = latticePart('a', 0, pa, []);
+        const b1 = latticePart('b', 1, pb, held);
+        const f = foldParallel([a1, b1], () => s, 2500, []);
+        expect(f.routes[0]).toEqual(a1);
+        const r = f.routes[1];
+        expect(selfContacts(r.points.map((p) => p.at))).toEqual([]);
+        if (f.folds.length === 0) expect(r).toEqual(b1);
+        else folded += 1;
+        if (r.points.length < b1.points.length) cut += 1;
+        // Whatever the two courses share, no loop cut loses a pin or a held point (c-03 S6; N-s5-2; no two gates stand at one point).
+        if (String(pa.at(-1)) === String(pb.at(-1))) return;
+        const own = keptAt(b1);
+        expect(keptAt(r).filter((p) => own.includes(p))).toEqual(own);
+      }),
     );
     expect(folded).toBeGreaterThan(0);
     expect(cut).toBeGreaterThan(0);
@@ -375,6 +507,73 @@ describe('a merge that makes a route cross itself (c-03 S5)', () => {
       const g = arterialGraph(routes, MERGE, avoid);
       expect(g.merges).toEqual([]);
       expect(g.routes).toEqual(routes);
+      // Reported with its reason (c-03 S6; N-s5-3).
+      expect(g.keptApart).toEqual([{ a: P(3000, 0), b: P(3000, 600), distanceCm: 600, why: 'crossing' }]);
     }
+    // A gate that near the same junction is kept apart as a gate.
+    const g = arterialGraph([r(heldAt(6000, -2000)), c, route('d', 2, [pin(3000, -700, 'gate', 'gate:d'), [3000, 0]])], MERGE);
+    expect(g.keptApart.map((x) => [x.distanceCm, x.why])).toEqual([[600, 'crossing'], [700, 'gate']]);
+  });
+
+  it('is not made where the moved segment passes a held point of the route within attractCm (c-03 S6; N-s5-1)', () => {
+    // r's junction (2 000, 0) would move to (2 000, 600): its first segment then passes (1 000, 327) at 25.9 cm, (1 000, 328)
+    // at 26.8. The loop between holds the merged junction, now pinned.
+    const near = (y: number): S4Route => route('r', 0, [pin(0, 0), [2000, 0], [4000, 0], [4000, 3500], [1000, 3500], heldAt(1000, y), [200, 3500], pin(-2000, 6000, 'gate', 'gate:r')]);
+    const to = route('c', 1, [pin(2000, 600), [2000, 2000], pin(9000, 9000, 'gate', 'gate:c')]);
+    const from = route('d', 2, [pin(2000, -6000, 'gate', 'gate:d'), [2000, 0]]);
+    const whys = (y: number): [number, string[]] => {
+      const g = arterialGraph([near(y), to, from], MERGE);
+      return [g.merges.length, g.keptApart.map((x) => x.why)];
+    };
+    expect(whys(327)).toEqual([0, ['crossing']]);
+    expect(whys(328)).toEqual([1, []]);
+  });
+
+  it('cuts the loop where the junction it moves the street to stands within √2 · attractCm of a point of the street, and is not made where that loop holds a held point (c-03 S6)', () => {
+    // The junction (2 000, 600) ends a chain of r: the insertion lands r's next chain on it from (1 972, 621), 35.0 cm off, and
+    // not from (1 969, 622), 38.0.
+    const by = (x: number, y: number, top: RoutePoint | XY = [4000, 3500]): S4Route => route('r', 0, [pin(0, 0), [2000, 0], [4000, 0], top, [1000, 3500], heldAt(x, y), [200, 3500], pin(-2000, 6000, 'gate', 'gate:r')]);
+    const to = route('c', 1, [pin(2000, 600), [2000, 2000], pin(9000, 9000, 'gate', 'gate:c')]);
+    const from = route('d', 2, [pin(2000, -6000, 'gate', 'gate:d'), [2000, 0]]);
+    const merged = (r: S4Route): ReturnType<typeof arterialGraph> => arterialGraph([r, to, from], MERGE);
+    expect(xy(merged(by(1972, 621)).routes[0])).toEqual([[0, 0], [2000, 600], [1972, 621], [200, 3500], [-2000, 6000]]);
+    expect(xy(merged(by(1969, 622)).routes[0])).toEqual([[0, 0], [2000, 600], ...xy(by(1969, 622)).slice(2)]);
+    // Whichever the street passes first.
+    const back = route('r', 0, [pin(-2000, 6000), [200, 3500], heldAt(1972, 621), [1000, 3500], [4000, 3500], [4000, 0], [2000, 0], pin(0, 0, 'gate', 'gate:r')]);
+    expect(xy(merged(back).routes[0])).toEqual([[-2000, 6000], [200, 3500], [1972, 621], [2000, 600], [0, 0]]);
+    const held = merged(by(1972, 621, heldAt(4000, 3500)));
+    expect([held.merges.length, held.keptApart.map((x) => x.why)]).toEqual([0, ['crossing']]);
+  });
+
+  it('leaves a route it does not move as given, whatever that route does by itself, and ends (c-03 S6; N-s5c-3)', () => {
+    // Far from the merge of r, c and d: one route across itself round a held point, one back at a point it passed.
+    const across = route('x', 3, [pin(20000, 0), [30000, 0], heldAt(30000, 5000), [25000, 5000], [25000, -5000], pin(20000, -10000, 'gate', 'gate:x')]);
+    const back = route('y', 4, [pin(40000, 0), [45000, 0], heldAt(45000, 5000), [42000, 5000], [45000, 0], [50000, 0], pin(55000, 0, 'gate', 'gate:y')]);
+    const g = arterialGraph([r(), c, d, across, back], MERGE);
+    expect(g.merges).toHaveLength(1);
+    expect(g.routes.slice(3)).toEqual([across, back]);
+  });
+
+  it('any two simple lattice courses, their junctions merged at 20 m: each is simple and keeps its pins and held points where the merge puts them (c-03 S6; N-s5-2)', { timeout: 120_000 }, () => {
+    let merged = 0;
+    let apart = 0;
+    fc.assert(
+      fc.property(JITTER, MOVES, MOVES, HOLDS, HOLDS, (jitter, wa, wb, ha, hb) => {
+        const [pa, pb] = [walk(jitter, wa), walk(jitter, wb)];
+        if (String(pa.at(-1)) === String(pb.at(-1))) return;
+        const given = [latticePart('a', 0, pa, ha), latticePart('b', 1, pb, hb)];
+        const g = arterialGraph(given, 2000);
+        merged += g.merges.length;
+        apart += g.keptApart.filter((x) => x.why === 'crossing').length;
+        const into = new Map(g.merges.map((m) => [`${String(m.merged.x)},${String(m.merged.y)}`, `${String(m.kept.x)},${String(m.kept.y)}`]));
+        const put = (at: string): string => (into.has(at) ? put(into.get(at) as string) : at);
+        g.routes.forEach((x, i) => {
+          expect(selfContacts(x.points.map((p) => p.at))).toEqual([]);
+          expect(keptAt(x)).toEqual(expect.arrayContaining(keptAt(given[i]).map(put)));
+        });
+      }),
+    );
+    expect(merged).toBeGreaterThan(0);
+    expect(apart).toBeGreaterThan(0);
   });
 });

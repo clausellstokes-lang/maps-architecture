@@ -93,12 +93,15 @@ export interface JunctionMerge {
   readonly distanceCm: number;
 }
 
-/** Two junctions within the merge distance that were not merged: both pinned, or one a gate (C-0236 (3)). */
+/**
+ * Two junctions within the merge distance that were not merged: both pinned, or one a gate (C-0236 (3)), or a merge that
+ * would lay a route across itself where the crossing cannot be cut (c-03 S6).
+ */
 export interface JunctionKeptApart {
   readonly a: LatticePoint;
   readonly b: LatticePoint;
   readonly distanceCm: number;
-  readonly why: 'both_pinned' | 'gate';
+  readonly why: 'both_pinned' | 'gate' | 'crossing';
 }
 
 /** The arterial graph (§4.3): the union of the routes' edges with their multiplicities, its junctions merged, its chains. */
@@ -186,7 +189,10 @@ export interface S4Result {
   readonly network: Network;
   /** Every bridge of the water set; a site a committed route uses is `built` with its way (C-0076). */
   readonly bridges: readonly Bridge[];
-  /** The main gates with their outward way and their junction (§2.7 `Gate.way`, `Gate.junction`). */
+  /**
+   * Every gate of S3's commit, in its order: a main gate with its outward way and its junction (§2.7 `Gate.way`,
+   * `Gate.junction`), any other — a water gate — as S3 wrote it (c-03 S6).
+   */
   readonly gates: readonly Gate[];
   readonly graph: ArterialGraph;
   readonly classes: readonly ChainClass[];

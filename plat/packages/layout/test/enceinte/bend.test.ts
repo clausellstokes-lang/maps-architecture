@@ -336,15 +336,19 @@ describe('the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the repla
     expect(r.report.bugs).toEqual([]);
     const k = r.model.kernel;
     const plat = k.plat(GROUND);
-    // S5's gate records: stage 2's water gates after stage 1's in the arena (stage 1's gate:w0 and gate:w1 stand, S3's).
+    // The gate records after S5: S3's of the first wall, its water gates among them (c-03 S6, Q275), then stage 2's.
     const gates = r.model.data.get('gates') as { id: string; kind: string; enceinte: string }[];
     const ids = gates.map((g) => g.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(gates.filter((g) => g.kind === 'water').map((g) => [g.id, g.enceinte])).toEqual([
+      ['gate:w0', 'enceinte:1'],
+      ['gate:w1', 'enceinte:1'],
       ['gate:w2', 'enceinte:2'],
       ['gate:w3', 'enceinte:2'],
     ]);
     const enceintes = r.model.data.get('enceintes') as { id: string; gates: string[] }[];
+    // Every gate a wall names has its record, naming that wall.
+    for (const e of enceintes) expect(gates.filter((g) => g.enceinte === e.id).map((g) => g.id), e.id).toEqual(e.gates);
     expect(enceintes.find((e) => e.id === 'enceinte:2')?.gates.filter((g) => g.startsWith('gate:w'))).toEqual(['gate:w2', 'gate:w3']);
     // gate:w2 is the crossing that was refused: bank 0 walked one shore vertex along the south bank from the boundary's
     // crossing (41082, -4616) to (41323, -4451), bank 1 the boundary's crossing of the north bank.
