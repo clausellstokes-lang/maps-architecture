@@ -1,0 +1,1 @@
+stopped by the seat at 09:19: M1f was killed by the chain's stage 2 (step 3, ladder-integrated-river seeds 1-3), so this whole-file run was no longer needed; mirror3 restored

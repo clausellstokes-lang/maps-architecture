@@ -1,0 +1,65 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1181302561 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1181302561 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/plan-first/town-fusion-river.test.ts (13 tests | 2 failed | 11 skipped) 52673ms
+   ❯ fusion, with a river: a district read once is the arena's, before its lanes and after (13)
+     × seed 2 33811ms
+     × seed 12 18860ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-fusion-river.test.ts > fusion, with a river: a district read once is the arena's, before its lanes and after > seed 2
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:0x810g14d7hdt with its lanes: the ends of way:way:apna07gz5684t: the copy [[true,true]], the arena [[false,true]]",
++   "district:0x810g14d7hdt with its lanes: the ends of way:way:d43erftj322tq: the copy [[true,true]], the arena [[false,true]]",
++   "district:1ddgq9j6m2wcf with its lanes: the ends of way:way:5yqtvfy7hh86z: the copy [[true,true]], the arena [[true,false]]",
++   "district:2kzjx10xn4yk5 with its lanes: the ends of way:way:fn35j3a01g34d: the copy [[true,true]], the arena [[true,false]]",
++   "district:2kzjx10xn4yk5 with its lanes: the ends of way:way:5n0s0j76j0d0c: the copy [[true,true]], the arena [[true,false]]",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |bench| test/plan-first/town-fusion-river.test.ts > fusion, with a river: a district read once is the arena's, before its lanes and after > seed 12
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:4bzkfy3wwjhz2 with its lanes: the ends of way:way:9n88z7x66s2h3: the copy [[true,true]], the arena [[true,false]]",
++   "district:4bzkfy3wwjhz2 with its lanes: the ends of way:way:dvqjs4z3k85yd: the copy [[true,true]], the arena [[false,true]]",
++   "district:fw3g616078gbw with its lanes: the ends of way:way:44gxy0s31w0w3: the copy [[true,true]], the arena [[false,true]]",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 skipped (13)
+   Start at  07:40:37
+   Duration  55.95s (tests 94%, transform 5%, import 1%)
+

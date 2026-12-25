@@ -1,0 +1,88 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1343948804 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1343948804 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 2 failed) 1229ms
+   ❯ a district read once (4)
+     × the seams that hold a line, with every portal and its width whoever made it; the gap reads a portal round a far corner 13ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > the seams that hold a line, with every portal and its width whoever made it; the gap reads a portal round a far corner
+AssertionError: expected [ [ 'seam:ab', [] ], …(5) ] to deeply equal [ [ 'seam:ab', …(1) ], …(5) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,9 @@
+  [
+    [
+      "seam:ab",
+-     [
+-       "portal:b 20000,10000 420",
+-     ],
++     [],
+    ],
+    [
+      "seam:ac",
+      [],
+    ],
+@@ -21,10 +19,8 @@
+      "seam:cd",
+      [],
+    ],
+    [
+      "seam:c-",
+-     [
+-       "portal:c -10000,30300 400",
+-     ],
++     [],
+    ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:133:114
+    131|   it('the seams that hold a line, with every portal and its width whoe…
+    132|     const a = read(A);
+    133|     expect(a.seams.map((s) => [s.id, s.portals.map((q) => `${String(q.…
+       |                                                                                                                  ^
+    134|       ['seam:ab', ['portal:b 20000,10000 420']], ['seam:ac', []], ['se…
+    135|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+AssertionError: the plan's portals first: expected [ true, [ '20000,20000 360' ] ] to deeply equal [ true, [ '20000,20000 360', …(1) ] ]
+
+- Expected
++ Received
+
+  [
+    true,
+    [
+      "20000,20000 360",
+-     "20000,10000 420",
+    ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:178:66
+    176|     expect(runs(a, 'way:west')).toEqual([['0,0', '0,10000', '0,30000']…
+    177|     expect(runs(a, 'way:art')).toEqual([['20000,0', '20000,10000', '20…
+    178|     expect(portalsOf(a, 'way:art'), 'the plan\'s portals first').toEqu…
+       |                                                                  ^
+    179|     expect(portalsOf(a, 'way:1'), 'at its end, where the arterial carr…
+    180|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  06:30:30
+   Duration  5.80s (transform 66%, tests 22%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.72s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

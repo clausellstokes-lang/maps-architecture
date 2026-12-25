@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe P3: the census of land beyond the bound, each answer > integrated 2 river true city false
+PROBE P3 integrated 2 river test falling: beyond 0 [] lineagesTwice 0 {"districts":11,"refused":0,"pieces":212,"halves":48,"further":0,"blocks":190,"lanes":188,"spines":24,"renamed":0,"most":2,"under":3,"landing":5,"settledRead":7,"settledMoved":1,"moved":6,"movedMostCm":1,"sliverMostCm":0.7}
+PROBE P3 integrated 2 river test today: beyond 0 [] lineagesTwice 0 {"districts":11,"refused":0,"pieces":195,"halves":14,"further":0,"blocks":190,"lanes":171,"spines":7,"renamed":0,"most":2,"under":3,"landing":5,"settledRead":5,"settledMoved":1,"moved":6,"movedMostCm":1,"sliverMostCm":0.7}
+
+ ✓ |bench| test/plan-first/zz-probe-census.test.ts (1 test) 82751ms
+   ✓ probe P3: the census of land beyond the bound, each answer (1)
+     ✓ integrated 2 river true city false 82748ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:13:31
+   Duration  89.63s (tests 93%, transform 6%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/p3/integrated-2-1-t.json

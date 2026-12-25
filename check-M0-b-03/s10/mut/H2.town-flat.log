@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+ ❯ |bench| test/plan-first/town-integrated.test.ts (13 tests | 1 failed | 12 skipped) 16449ms
+   ❯ integrated: a district read once is the arena's, before its lanes and after (13)
+     × seed 1 16448ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > seed 1
+AssertionError: expected 0 to be greater than 0
+ ❯ test/plan-first/towns.ts:15:33
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+       |                                 ^
+     16|     // Every district was gone through whole, or stopped at a cut that…
+     17|     expect(out.tally.replayed + out.stopped.length).toBe(out.tally.dis…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  07:13:34
+   Duration  20.48s (tests 81%, transform 16%, import 2%)
+

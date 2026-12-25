@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/town.test.ts (12 tests | 1 failed) 115ms
+   ❯ a district read once (8)
+     × a seam of two streets with a portal on one: the other carries none of it, as `spinePortals` reads it 38ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (12)
+   Start at  09:14:46
+   Duration  4.29s (transform 81%, import 15%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.33s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > a seam of two streets with a portal on one: the other carries none of it, as `spinePortals` reads it
+AssertionError: expected [ true, [ '20000,10000 420' ] ] to deeply equal [ true, [] ]
+
+- Expected
++ Received
+
+  [
+    true,
+-   [],
++   [
++     "20000,10000 420",
++   ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:154:37
+    152|     const g = town('twoStreets');
+    153|     const b = readDistrict(g.plat, GROUND, B, g.widths, g.seams, PARTS…
+    154|     expect(portalsOf(b, 'way:mid')).toEqual([true, []]);
+       |                                     ^
+    155|     expect(portalsOf(b, 'way:art')).toEqual([true, ['20000,10000 420']…
+    156|     for (const id of ['way:mid', 'way:art']) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,1 @@
+{"id": "K4b", "what": "a wall that ends makes a junction", "rc": 1, "red": ["a wall of level 1 that merely ends at a street's tip makes no junction of it, as the kernel reads it 42ms"], "why": []}

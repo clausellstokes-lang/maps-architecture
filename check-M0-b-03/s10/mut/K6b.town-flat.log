@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 12 skipped (13)
+   Start at  06:57:54
+   Duration  25.77s (tests 85%, transform 13%, import 2%)
+

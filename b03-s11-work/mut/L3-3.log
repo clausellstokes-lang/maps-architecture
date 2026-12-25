@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/refused.test.ts (9 tests | 1 failed) 96ms
+   ❯ rule 1: an alley's lines (2)
+     × a wedge, its circle off its middle: the alley stands through the centre of its box, where today's line leaves a half too narrow 94ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (9)
+   Start at  09:15:22
+   Duration  3.79s (transform 83%, import 14%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.00s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/refused.test.ts > rule 1: an alley's lines > a wedge, its circle off its middle: the alley stands through the centre of its box, where today's line leaves a half too narrow
+AssertionError: expected [] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "half",
+-     {
+-       "x": 1509,
+-       "y": 1509,
+-     },
+-   ],
+-   [
+-     "half",
+-     {
+-       "x": 4141,
+-       "y": 1159,
+-     },
+-   ],
+- ]
++ []
+
+ ❯ recordsHold test/infill/plan/refused.test.ts:57:45
+     55|   const read = edgeReader(PARTS, false);
+     56|   const { land, seeds, kerb } = p.blockFaces[0];
+     57|   expect(land.map((x) => [x.kind, x.seed])).toEqual(seeds.map((s) => […
+       |                                             ^
+     58|   let parts = 0;
+     59|   for (const f of p.town.net.faces.keys()) {
+ ❯ test/infill/plan/refused.test.ts:80:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/splitSeeds.test.ts (11 tests) 7733ms
+   ✓ a split child’s seed lies inside the parent’s kerb at the cut, on its side of the spine (J318, C-0338) (5)
+     ✓ fixture seed 4: the face splits; each child's seed lies in the block's part on its side, never in the other component 2145ms
+     ✓ fixture seed 2: the face splits; each child's seed lies in the block's part on its side, never in the other component 2174ms
+   ✓ the CITY reproductions: integrated 4 and 7, fusion 3 (J318) — red before, green after (4)
+     ✓ integrated 7 block:3db2tkbbrfw6r: each side's part of the kerb at the cut holds exactly one seed — the recorded ones after, not before; kerbSeed with the parent on the rebuilt arena 329ms
+     ✓ fusion 3 block:9hfkbahxmkdbk: each side's part of the kerb at the cut holds exactly one seed — the recorded ones after, not before; kerbSeed with the parent on the rebuilt arena 314ms
+   ✓ a split child whose kerb holds no part of the parent’s records no seed — fewer seeds than L1 faces, never a wrong one (notes N-26 C11; queue row L25) (2)
+     ✓ fixture seed 4: every back-lane / through-alley block records no seed, every other block its one; S8 commits 990ms
+     ✓ fixture seed 2: every back-lane / through-alley block records no seed, every other block its one; S8 commits 1313ms
+ ✓ |layout| test/infill/fabric/stage.test.ts (8 tests) 2487ms
+   ✓ S8 over two districts sharing an arterial (7)
+     ✓ each lane’s width reaches the kerb: the width map holds it, and every block’s kerb keeps half of it off the lane’s centreline 736ms
+     ✓ two runs of one input give equal outputs and equal arenas 1205ms
+   ✓ a district whose fabric no strategy is registered for (1)
+     ✓ is refused, reported not_built, and the others are cut 472ms
+ ✓ |layout| test/infill/fabric/strips.test.ts (4 tests) 278ms
+ ✓ |layout| test/infill/fabric/width.test.ts (8 tests) 43ms
+ ✓ |layout| test/infill/plan/groups.test.ts (8 tests) 6124ms
+   ✓ districts in groups (line 2) (5)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 621ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 502ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2131ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 2814ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 922ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 847ms
+ ✓ |layout| test/infill/plan/ladder.test.ts (11 tests) 4660ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2545ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 461ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 500ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 390ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 247ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1250ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1011ms
+ ✓ |layout| test/pipeline/base/door.test.ts (2 tests) 9141ms
+   ✓ the base's `onBatch` sees the runner's batch door as it sees the façade (Q39; M0-x-02 notes 31, 33) (2)
+     ✓ a batch through the door and one through the façade are listed once each, in order, with equal fields; a refused batch and one that wrote nothing read committed false by either way 6318ms
+     ✓ a declared batch (an ops list) reads the form declared through the door as through the façade 2820ms
+ ✓ |layout| test/pipeline/base/guard.test.ts (2 tests) 6890ms
+   ✓ the base S6 refuses a run whose land S6 cannot claim (C-0264 (9)) (1)
+     ✓ flat fixture under the pre-fix claimable rule: one bug S6 E_INVARIANT naming land:0, W_LAND_UNCLAIMED once, no districts, S8 idle 4025ms
+   ✓ the base S6's soft check: land under S5's last boundary that S6 left unclaimed is counted (x-04 note 8; C-0443 (4)) (1)
+     ✓ flat fixture, the western half of the town left to land:0: S6 commits its districts, W_LAND_UNCLAIMED counts the L1 faces left under the boundary 2862ms
+ ✓ |layout| test/pipeline/base/order.test.ts (2 tests) 10ms
+
+ Test Files  12 passed (12)
+      Tests  83 passed (83)
+   Start at  11:48:38
+   Duration  61.62s (tests 66%, import 25%, transform 8%, setup 1%)
+
+     Import  |layout| 363 modules were evaluated 4107 times · 15.10s total, 25% of tracked time
+             ~13.77s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/b03-s11-work/related/part-016.json

@@ -1,0 +1,93 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -915487965 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-915487965 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1089ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 879ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 7098ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 6998ms
+ ❯ |layout| test/infill/plan/groups.test.ts (8 tests | 2 failed) 5844ms
+   ❯ districts in groups (line 2) (5)
+     × each goes into the first group that holds none it shares an outline vertex with: a shared corner is enough 11ms
+     × three districts round one vertex make three groups; two that share a corner alone are never in one 520ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 398ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2182ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 2677ms
+   ✓ the edge a block records is the finished net's (line 3) (3)
+     ✓ a street that ends at a stopped block's corner later in the same district: read again when the net is complete, no draw and no cut more 21ms
+     ✓ the same from a later group's lane: read again on the finished map at the stage's end 24ms
+     ✓ a district no later lane reaches is not read again 8ms
+ ✓ |layout| test/infill/plan/ladder.test.ts (11 tests) 4554ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2350ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 422ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 507ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 505ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 265ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > districts in groups (line 2) > each goes into the first group that holds none it shares an outline vertex with: a shared corner is enough
+AssertionError: expected [ [ +0, 1, 2 ], [ 3 ] ] to deeply equal [ [ +0, 2 ], [ 1, 3 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      0,
++     1,
+      2,
+    ],
+    [
+-     1,
+      3,
+    ],
+  ]
+
+ ❯ test/infill/plan/groups.test.ts:100:80
+     98|   it('each goes into the first group that holds none it shares an outl…
+     99|     const set = (...v: number[]): ReadonlySet<number> => new Set(v);
+    100|     expect(groupsOf([set(1, 2, 3), set(3, 4, 5), set(5, 6, 7), set(1, …
+       |                                                                                ^
+    101|     expect(groupsOf([set(1, 2), set(3, 4), set(2, 3)])).toEqual([[0, 1…
+    102|     expect(groupsOf([])).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > districts in groups (line 2) > three districts round one vertex make three groups; two that share a corner alone are never in one
+AssertionError: expected [ +0, +0, 1, 1 ] to deeply equal [ +0, 1, 2, 3 ]
+
+- Expected
++ Received
+
+  [
+    0,
++   0,
+    1,
+-   2,
+-   3,
++   1,
+  ]
+
+ ❯ test/infill/plan/groups.test.ts:128:76
+    126|     const [a, d] = [outlineOf(towns[0]), outlineOf(towns[3])];
+    127|     expect([...a].filter((v) => d.has(v))).toHaveLength(1);
+    128|     expect(inGroups(g, { byTree: true }, REAR).map((x) => x.group).sor…
+       |                                                                            ^
+    129|   });
+    130|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 44 passed (46)
+   Start at  12:45:37
+   Duration  26.80s (tests 72%, transform 17%, import 10%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/mut/M2b.hand.json

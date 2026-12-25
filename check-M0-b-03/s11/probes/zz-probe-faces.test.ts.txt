@@ -1,0 +1,28 @@
+// check/M0-b-03-close-s11, probe P1b (line 1): stress faces of another face seed than the tests' (1).
+import { describe, expect, it } from 'vitest';
+import { FCUT_KINDS, M0B_KINDS } from '../../src/bentcut/faces.js';
+import { nothingMet, sameFace, told } from './same.js';
+
+const KINDS = [...new Set([...M0B_KINDS, ...FCUT_KINDS])];
+const N = Number(process.env.PROBE_FACES ?? '60');
+const SEED = Number(process.env.PROBE_FACE_SEED ?? '3');
+
+describe(`probe P1b face seed ${String(SEED)}`, () => {
+  const met = nothingMet();
+  let taken = 0;
+  it.each(KINDS)('%s', { timeout: 3_600_000 }, (kind) => {
+    const wrong: string[] = [];
+    for (let i = 0; i < N; i += 1) {
+      const d = sameFace(kind, i, SEED, met);
+      if (d === null) continue;
+      taken += 1;
+      wrong.push(...d);
+    }
+    expect(wrong.slice(0, 8)).toEqual([]);
+  });
+  it('told', () => {
+    console.log(`PROBE P1b face seed ${String(SEED)}, ${String(N)} a kind, ${String(KINDS.length)} kinds, taken ${String(taken)}: ${told(met)}`);
+    expect(taken).toBeGreaterThan(0.9 * KINDS.length * N);
+    expect(met.refused).toBe(0);
+  });
+});

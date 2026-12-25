@@ -1,0 +1,17 @@
+M1a shore counts at an end layout KILLED
+M1b shore is a line layout KILLED
+M2a neighbour portal missed layout KILLED
+M2b portal round the end missed layout KILLED
+M2c far lines not read layout KILLED
+M3 undo leaves the arm layout KILLED
+M4 first seam always layout KILLED
+M5 made vertex no far side layout KILLED
+M6 undo leaves the runs layout KILLED
+M7 closed run keeps its start layout KILLED
+M8 split end as it is now layout KILLED
+M9 undo leaves the portal layout KILLED
+M10 a way ending there ignored layout KILLED
+M11 lane line in the cut direction layout KILLED
+M12 given junction gains an arm layout KILLED
+M13 planned spine not first layout KILLED
+M14 level-0 way without a width a line layout KILLED

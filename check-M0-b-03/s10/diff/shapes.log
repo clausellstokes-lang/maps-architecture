@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 580402109 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=580402109 draws the same cases (Q96, C-0057)
+stdout | test/infill/plan/zz-probe-shapes.test.ts > probe shapes > K4b: a wall of level 1 that merely ENDS at a street's tip makes no junction of it, as the kernel reads it
+PROBE K4b: copy [[true,false]]; kernel [[true,false]]; runs [["0,24000","4000,24000"]]
+
+stdout | test/infill/plan/zz-probe-shapes.test.ts > probe shapes > K8i: a seam of two streets with a portal on one: the other carries none of it, as spinePortals reads it
+PROBE K8i district:a way:mid: copy [true,[]]; arena [true,[]]; seams of the line ["seam:ab"]
+PROBE K8i district:a way:art: copy [true,["20000,10000 420"]]; arena [true,["20000,10000 420"]]; seams of the line ["seam:ab"]
+PROBE K8i district:b way:mid: copy [true,[]]; arena [true,[]]; seams of the line ["seam:ab"]
+PROBE K8i district:b way:art: copy [true,["20000,10000 420"]]; arena [true,["20000,10000 420"]]; seams of the line ["seam:ab"]
+
+ ❯ |layout| test/infill/plan/zz-probe-shapes.test.ts (4 tests | 2 failed) 139ms
+   ❯ probe shapes (4)
+     × S10-a loop: a lane onto a loop that hangs off a branch vertex of the way's own edges 22ms
+     × S10-a loopDown: a lane onto a loop that hangs off a branch vertex of the way's own edges 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/zz-probe-shapes.test.ts > probe shapes > S10-a loop: a lane onto a loop that hangs off a branch vertex of the way's own edges
+Error: E_INVARIANT (way, way:loop) branches: a linear role forms simple chains or rings (§3.10 role consistency)
+ ❯ write test/infill/plan/zz-probe-shapes.test.ts:34:22
+     32|   const write = (level: 0 | 1, op: (o: Overlay) => KernelResult<unknow…
+     33|     const r = k.tx({ ...BATCH, level }, op);
+     34|     if (!r.ok) throw new Error(`${r.code} ${r.detail}`);
+       |                      ^
+     35|   };
+     36|   const way = (level: 0 | 1, id: Id, widthCm: number, points: readonly…
+ ❯ way test/infill/plan/zz-probe-shapes.test.ts:38:5
+ ❯ town test/infill/plan/zz-probe-shapes.test.ts:58:5
+ ❯ test/infill/plan/zz-probe-shapes.test.ts:153:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/zz-probe-shapes.test.ts > probe shapes > S10-a loopDown: a lane onto a loop that hangs off a branch vertex of the way's own edges
+Error: E_INVARIANT (way, way:loop) branches: a linear role forms simple chains or rings (§3.10 role consistency)
+ ❯ write test/infill/plan/zz-probe-shapes.test.ts:34:22
+     32|   const write = (level: 0 | 1, op: (o: Overlay) => KernelResult<unknow…
+     33|     const r = k.tx({ ...BATCH, level }, op);
+     34|     if (!r.ok) throw new Error(`${r.code} ${r.detail}`);
+       |                      ^
+     35|   };
+     36|   const way = (level: 0 | 1, id: Id, widthCm: number, points: readonly…
+ ❯ way test/infill/plan/zz-probe-shapes.test.ts:38:5
+ ❯ town test/infill/plan/zz-probe-shapes.test.ts:62:5
+ ❯ test/infill/plan/zz-probe-shapes.test.ts:153:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  07:39:29
+   Duration  3.48s (transform 82%, import 13%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.73s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

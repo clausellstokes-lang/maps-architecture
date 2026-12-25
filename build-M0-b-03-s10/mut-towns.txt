@@ -1,0 +1,15 @@
+M1a shore counts at an end towns SURVIVED
+M1b shore is a line towns SURVIVED
+M2a neighbour portal missed towns KILLED
+M2b portal round the end missed towns KILLED
+M2c far lines not read towns KILLED
+M3 undo leaves the arm towns KILLED
+M4 first seam always towns KILLED
+M5 made vertex no far side towns KILLED
+M6 undo leaves the runs towns KILLED
+M7 closed run keeps its start towns SURVIVED
+M9 undo leaves the portal towns KILLED
+M10 a way ending there ignored towns KILLED
+M11 lane line in the cut direction towns KILLED
+M1a shore counts at an end river SURVIVED
+M1b shore is a line river KILLED

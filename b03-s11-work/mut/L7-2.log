@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/refused.test.ts (9 tests | 1 failed) 104ms
+   ❯ rule 1: an alley's lines (2)
+     × a hook, the centre of its box outside it: today's line alone 10ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (9)
+   Start at  09:17:01
+   Duration  3.62s (transform 81%, import 15%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.80s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/refused.test.ts > rule 1: an alley's lines > a hook, the centre of its box outside it: today's line alone
+AssertionError: expected [ { …(3) }, { …(3) } ] to deeply equal [ { …(3) } ]
+
+- Expected
++ Received
+
+@@ -4,10 +4,21 @@
+      "dir": {
+        "x": -0,
+        "y": 1,
+      },
+      "origin": {
++       "x": 4500,
++       "y": 2600,
++     },
++   },
++   {
++     "as": "through_alley",
++     "dir": {
++       "x": -0,
++       "y": 1,
++     },
++     "origin": {
+        "x": 1300,
+        "y": 1300,
+      },
+    },
+  ]
+
+ ❯ test/infill/plan/refused.test.ts:88:41
+     86|     const box = obb(hook);
+     87|     expect(box.ok && insidePart([hook], box.value.centre)).toBe(false);
+     88|     expect(fallingSpines(b).next(null)).toEqual(todaysSpines(b).next(n…
+       |                                         ^
+     89|     expect(fallingSpines(b).next(null)).toHaveLength(1);
+     90|     // A rectangle has both, the box's first; the direction is the sho…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

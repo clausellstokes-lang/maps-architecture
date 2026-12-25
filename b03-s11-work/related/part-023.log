@@ -1,0 +1,96 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+
+§13.1 (1) random input classes — coverage of the fuzz generators (M0-k-01)
+class             | shape   | arbitrary                                      | drawn | hits | share | floor | verdict
+------------------|---------|------------------------------------------------|-------|------|-------|-------|--------
+concave           | polygon | arb.polygon()                                  | 200   | 158  | 0.790 | 0.60  | pass   
+concave           | chain   | arb.chain()                                    | 200   | 148  | 0.740 | 0.50  | pass   
+holed             | polygon | arb.holedPolygon()                             | 200   | 200  | 1.000 | 1.00  | pass   
+holed             | chain   | — (a chain bounds no area, so it has no holes) | —     | —    | —     | —     | n/a    
+thin              | polygon | arb.thin()                                     | 200   | 200  | 1.000 | 1.00  | pass   
+thin              | chain   | arb.thin({ shape: 'chain' })                   | 200   | 200  | 1.000 | 1.00  | pass   
+near-collinear    | polygon | arb.nearCollinear()                            | 200   | 200  | 1.000 | 1.00  | pass   
+near-collinear    | chain   | arb.nearCollinear({ shape: 'chain' })          | 200   | 200  | 1.000 | 1.00  | pass   
+self-touching     | polygon | arb.selfTouching()                             | 200   | 200  | 1.000 | 1.00  | pass   
+self-touching     | chain   | arb.selfTouching({ shape: 'chain' })           | 200   | 200  | 1.000 | 1.00  | pass   
+snapped           | polygon | arb.regularSnapped()                           | 200   | 186  | 0.930 | 0.90  | pass   
+snapped           | chain   | arb.regularSnapped({ shape: 'chain' })         | 200   | 187  | 0.935 | 0.90  | pass   
+duplicated-vertex | polygon | arb.duplicated()                               | 200   | 200  | 1.000 | 1.00  | pass   
+duplicated-vertex | chain   | arb.duplicated({ shape: 'chain' })             | 200   | 200  | 1.000 | 1.00  | pass   
+≥ 300-vertex      | polygon | arb.large()                                    | 200   | 200  | 1.000 | 1.00  | pass   
+≥ 300-vertex      | chain   | arb.large({ shape: 'chain' })                  | 200   | 200  | 1.000 | 1.00  | pass   
+zero-area         | polygon | arb.zeroArea()                                 | 200   | 200  | 1.000 | 1.00  | pass   
+zero-area         | chain   | arb.zeroArea({ shape: 'chain' })               | 200   | 200  | 1.000 | 1.00  | pass   
+
+ ✓ |testkit| test/fuzz/coverage.test.ts (11 tests) 141ms
+ ✓ |testkit| test/fuzz/lattice.test.ts (79 tests) 13597ms
+   ✓ every arbitrary yields only coordinates snap accepts (§3.2 (1), (7)) (40)
+     ✓ arb.large() 444ms
+     ✓ arb.large({ shape: 'chain' }) 515ms
+   ✓ shrinking terminates on every arbitrary, at a value it could have drawn (39)
+     ✓ arb.large() 8275ms
+     ✓ arb.large({ shape: 'chain' }) 2993ms
+ ✓ |testkit| test/fuzz/seeds.test.ts (9 tests) 343ms
+   ✓ the seed family is a function of (name, i) alone (§13.2) (5)
+     ✓ gives the same seed for the same (name, i) whatever ran before, in any order, under any global configuration 322ms
+ ✓ |testkit| test/fuzz/shapes.test.ts (33 tests) 3395ms
+   ✓ rings built simple are simple and counter-clockwise (5)
+     ✓ arb.large() 412ms
+   ✓ arb.faceSet(kind): the M0 (b) face set and F-CUT's random faces (14)
+     ✓ curved at block scale: simple counter-clockwise outline inside CITY's frame, at its scale, centre placed, reach honest 346ms
+ ✓ |testkit| test/ladders/chain-bugs.test.ts (1 test) 3329ms
+   ✓ a chain fixture’s run carries its chain’s bugs (hardening round S2, notes row 2) (1)
+     ✓ wall/redraw’s run leaves bugs 1 beside its rung leaf; stageLadderCoverage over that row alone reports bugs 1, not covered 3326ms
+ ✓ |testkit| test/ladders/chain.test.ts (6 tests) 80381ms
+   ✓ the replaced adapters reproduce the registered ones (no option) (2)
+     ✓ the small flat town (60 ha walled, seed 1) through S8: S3, S4, S5, S6 with the fields, S8 replaced — the same digests and report 52899ms
+     ✓ the small river town (seed 2) through S4: S3 and S4 replaced over S1’s river and crossing sites — the same digests and report 21037ms
+   ✓ the cut and the overrides (3)
+     ✓ cut after S3: every base stage stays in the order, S4 – S8 write nothing, their stage-end digests S3’s 1459ms
+     ✓ S8’s district filter keeps the named district alone 4979ms
+ ✓ |testkit| test/ladders/coverage.test.ts (17 tests) 164477ms
+   ✓ the combined report (C-0109) (5)
+     ✓ every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 164080ms
+ ✓ |testkit| test/ladders/lifecycle.test.ts (2 tests) 137ms
+ ✓ |testkit| test/ladders/plain.test.ts (1 test) 127643ms
+   ✓ the plain flat fixture (runBase(FLAT_BLUEPRINT, 1)) (1)
+     ✓ reaches no stage rung outside F-CUT; F-CUT’s rungs counted (the baseline); bugs empty 127641ms
+ ✓ |testkit| test/ladders/rungs-growth.test.ts (12 tests) 47740ms
+   ✓ the plain chain (1)
+     ✓ plain/chain — the small flat town through S6 and the fields: no stage code at all 7021ms
+   ✓ F-WALL’s gate rungs and F-WORK on S3’s slice (3)
+     ✓ wall/redraw — two picks at one node: the later is re-drawn from its next candidate, and both stand 2239ms
+     ✓ wall/drop — the later pick ranks only the same node: three re-draws, then dropped and reported 2223ms
+     ✓ work/route-s3 — route.nodes’ limit 1: every gate route unserved, work_cut with the count 1994ms
+   ✓ F-NUM, F-WORK and F-BUDGET-STAGE on S5’s Stage objects (6)
+     ✓ growth/re-propose — proposal 2 refused E_BELOW_MIN_EDGE at attempt 0: re-proposed from the next attempt stream, and it stands 4709ms
+     ✓ growth/reject — proposal 2 refused at every attempt: re-proposed once, then rejected with a report line 4956ms
+     ✓ work/growth — growth.proposals floor 12: the queue closes at 12, work_cut with the count 4369ms
+     ✓ budget/top-up — stage 3 (unwalled) short by 30 %: one top-up, its shortfall reported 4454ms
+     ✓ budget/accept — stage 3 (unwalled) short by 75 %: one top-up, then the shortfall left accepted and reported (§5.2’s order; notes row 3) 4218ms
+     ✓ budget/accept, the walled form — stage 1 (walled) short by 50 %: its top-up is M1’s, the shortfall accepted and reported 2069ms
+   ✓ F-WORK on S6’s Stage object and the fields’ pass 1 (2)
+     ✓ work/grower — grower.turns floor 5: the grower stops at 5 turns, the leftover rule assigns the rest, work_cut 5041ms
+     ✓ work/fields — field.cells floor 1 000: the fields one step coarser, work_cut with the count 4437ms
+ ✓ |testkit| test/ladders/rungs-river.test.ts (9 tests) 5389ms
+   ✓ F-RIVER on S1’s RiverStrategy (5)
+     ✓ river/sink — a 3 m sink on the valley’s axis: carved deeper (rung 1, tier 2), within carveMaxCm, delivered full 392ms
+     ✓ work/hydro — hydro.cells floor 1: the hydrology one step coarser (R12-5’s cell), work_cut with the count 380ms
+   ✓ F-WALL’s trace rungs on the registered EnceinteStrategy (3)
+     ✓ wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds 1814ms
+     ✓ wall/union-simplify — a gate on a second notch the re-offset would close over: the re-offset loses the gate, the union-simplify holds 2239ms
+ ✓ |testkit| test/ladders/rungs-route.test.ts (4 tests) 42508ms
+   ✓ F-ROUTE on S4’s Stage object (the small river town, seed 2) (4)
+     ✓ route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved 17687ms
+     ✓ route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held 8046ms
+     ✓ route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path) 8487ms
+     ✓ work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085) 8284ms
+
+ Test Files  12 passed (12)
+      Tests  184 passed (184)
+   Start at  12:04:31
+   Duration  506.08s (tests 97%, import 2%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s11-work/related/part-023.json

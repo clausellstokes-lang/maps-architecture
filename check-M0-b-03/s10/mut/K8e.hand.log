@@ -1,0 +1,81 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -119551911 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-119551911 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 2 failed) 820ms
+   ❯ a district read once (4)
+     × the seams that hold a line, with every portal and its width whoever made it; the gap reads a portal round a far corner 12ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > the seams that hold a line, with every portal and its width whoever made it; the gap reads a portal round a far corner
+AssertionError: expected [] to deeply equal [ [ '20000,10000', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "20000,10000",
+-     {
+-       "arms": [],
+-       "given": "junction:b",
+-     },
+-   ],
+- ]
++ []
+
+ ❯ test/infill/plan/town.test.ts:140:80
+    138|     expect(portalsOf(a, 'way:west')).toEqual([false, []]);
+    139|     expect(() => runPortals(a, line(a, 'way:top'), 0, REACH)).toThrow(…
+    140|     expect([...a.junctions].map(([v, j]) => [at(PARTS.pointAt(a.net, v…
+       |                                                                                ^
+    141|   });
+    142|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+AssertionError: expected [ '20000,10000', true, …(2) ] to deeply equal [ '20000,10000', false, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,12 @@
+  [
+    "20000,10000",
+-   false,
+-   "junction:b",
++   true,
++   [
++     "way:art",
++     "way:6",
++   ],
+    [
+      "seam:ab",
+      "way:art",
+      360,
+    ],
+
+ ❯ test/infill/plan/town.test.ts:203:26
+    201|     // Onto the junction row of B's lane: named, and left as it is.
+    202|     const six = cut('way:6', P(18_000, 3000), [P(15_000, 10_000), P(20…
+    203|     expect(said(six)[1]).toEqual(['20000,10000', false, 'junction:b', …
+       |                          ^
+    204|     expect(six.ends[1].junction.arms).toEqual([]);
+    205|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  06:33:29
+   Duration  4.68s (transform 69%, tests 18%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.11s · 69% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

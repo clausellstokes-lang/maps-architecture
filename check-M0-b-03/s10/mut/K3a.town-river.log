@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+ ❯ |bench| test/plan-first/town-integrated-river.test.ts (13 tests | 2 failed | 11 skipped) 82570ms
+   ❯ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     × seed 1 37107ms
+     × seed 2 45460ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > seed 1
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:0x810g14d7hdt: the copy is not as it was before lane 6 of a random sequence",
++   "district:0x810g14d7hdt: the copy is not as it was before lane 5 of a random sequence",
++   "district:0x810g14d7hdt: the copy is not as it was before lane 4 of a random sequence",
++   "district:0x810g14d7hdt: the copy is not as it was before lane 3 of a random sequence",
++   "district:0x810g14d7hdt: the copy is not as it was before lane 2 of a random sequence",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |bench| test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > seed 2
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:0g4hs0tz73zfp: the copy is not as it was before lane 4 of a random sequence",
++   "district:0g4hs0tz73zfp: the copy is not as it was before lane 5 of a random sequence",
++   "district:0g4hs0tz73zfp: the copy is not as it was before lane 4 of a random sequence",
++   "district:0g4hs0tz73zfp: the copy is not as it was before lane 3 of a random sequence",
++   "district:0g4hs0tz73zfp: the copy is not as it was before lane 2 of a random sequence",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 skipped (13)
+   Start at  07:10:30
+   Duration  86.53s (tests 96%, transform 4%, import 1%)
+

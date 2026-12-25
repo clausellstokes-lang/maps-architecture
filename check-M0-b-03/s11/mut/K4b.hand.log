@@ -1,0 +1,69 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2048889723 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2048889723 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/plan/groups.test.ts (8 tests) 6224ms
+   ✓ districts in groups (line 2) (5)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 510ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 470ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2109ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3083ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 7757ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 7653ms
+ ✓ |layout| test/infill/plan/ladder.test.ts (11 tests) 4398ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2404ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 384ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 384ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 425ms
+ ❯ |layout| test/infill/plan/town.test.ts (12 tests | 1 failed) 1027ms
+   ❯ a district read once (8)
+     ✓ each way that bounds or touches it is one line, whole; a way that only passes a far end of one is held beside them; a shore is none 18ms
+     ✓ an end is a junction where another line of level 1 passes and no way ends: not on a shore, not on a way of level 0, not at a corner 4ms
+     × a wall of level 1 that merely ends at a street's tip makes no junction of it, as the kernel reads it 43ms
+     ✓ a seam of two streets with a portal on one: the other carries none of it, as `spinePortals` reads it 26ms
+     ✓ a way with a loop hanging off a vertex of its own cannot be: the kernel refuses it, so a line is one chain or one ring 61ms
+     ✓ the points and the runs of a line are frozen, as read and as a lane lengthens them: the lengths kept by an array cannot go stale 15ms
+     ✓ the seams that hold a line, with every portal and its width whoever made it; the gap reads a portal round a far corner 5ms
+     ✓ a street two districts lie across holds two seams: a portal goes to the one whose far district stands there 3ms
+   ✓ lanes on the copy (4)
+     ✓ a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 52ms
+     ✓ a lane with both ends on one edge of a street, whichever comes first: the street gains both points in its own order 16ms
+     ✓ a refused lane leaves the copy as it was, and a way the copy holds is no new lane 6ms
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 773ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 250ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > a wall of level 1 that merely ends at a street's tip makes no junction of it, as the kernel reads it
+AssertionError: expected [ true, true ] to deeply equal [ true, false ]
+
+- Expected
++ Received
+
+  [
+    true,
+-   false,
++   true,
+  ]
+
+ ❯ test/infill/plan/town.test.ts:143:49
+    141|     const g = town('stub');
+    142|     const a = readDistrict(g.plat, GROUND, A, g.widths, g.seams, PARTS…
+    143|     expect(lineEnds(a, line(a, 'way:stub'), 0)).toEqual([true, false]);
+       |                                                 ^
+    144|     const kernel = facesOf(g.plat, A).flatMap(({ face: part }) => {
+    145|       const kerb = readFace(g.plat, part, spineWidthsOf(g.widths));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 45 passed (46)
+   Start at  12:45:16
+   Duration  27.25s (tests 74%, transform 16%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/mut/K4b.hand.json

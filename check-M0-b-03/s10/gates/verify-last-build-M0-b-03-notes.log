@@ -1,0 +1,7 @@
+
+> plat-workspace@0.0.0 landed:verify /home/user/maps-architecture/plat
+> node tools/landed/verify.mjs -- flow-7 --item build-M0-b-03-notes
+
+landed:verify FAIL plat/docs/build/checks/M0-b-03-notes.md: the tree no longer matches build-M0-b-03-notes's record (created at landing; changed since)
+landed:verify flow-7 --item build-M0-b-03-notes: FAIL (1 record)
+ ELIFECYCLE  Command failed with exit code 1.

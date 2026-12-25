@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/groups.test.ts (8 tests | 1 failed) 1794ms
+   ❯ the edge a block records is the finished net's (line 3) (3)
+     × the same from a later group's lane: read again on the finished map at the stage's end 22ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (8)
+   Start at  09:15:09
+   Duration  5.61s (transform 57%, tests 33%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.11s · 57% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > the edge a block records is the finished net's (line 3) > the same from a later group's lane: read again on the finished map at the stage's end
+AssertionError: expected [ { x: 50, y: 50 }, …(3) ] to not deeply equal [ { x: 50, y: 50 }, …(3) ]
+
+Compared values have no visual difference.
+
+ ❯ test/infill/plan/groups.test.ts:235:43
+    233|     expect(on[at].group, 'the case: the west field is planned first').…
+    234|     expect(on.map((x) => x.plan.lanes.length)).toEqual(on.map((x) => (…
+    235|     expect(westOf(on[at].plan)?.kerb).not.toEqual(westOf(off[at].plan)…
+       |                                           ^
+    236|     expect(on[at].plan.counts.settled, 'not in its own district').toEq…
+    237|     expect(heldToMap(f, on)).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

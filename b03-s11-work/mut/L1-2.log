@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |bench| test/plan-first/ladder-fusion.test.ts (13 tests | 1 failed) 7837ms
+   ❯ fusion: the plan is the arena ladder's town (13)
+     × seed 1 7827ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (13)
+   Start at  09:12:18
+   Duration  12.83s (tests 62%, transform 32%, import 6%)
+
+  Transform  |bench| transforming modules took 4.03s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/ladder-fusion.test.ts > fusion: the plan is the arena ladder's town > seed 1
+RangeError: planner: attempt must be an integer in [0, 2], got 3
+ ❯ checkContext ../packages/layout/src/infill/planner.ts:632:11
+    630|   const attempt = ctx.attempt ?? 0;
+    631|   if (!(Number.isInteger(attempt) && attempt >= 0 && attempt < cells.m…
+    632|     throw new RangeError(`planner: attempt must be an integer in [0, $…
+       |           ^
+    633|   }
+    634|   if (attempt > 0 && ctx.stop === undefined) throw new RangeError('pla…
+ ❯ planCut ../packages/layout/src/infill/planner.ts:1312:39
+ ❯ Run.ladder ../packages/layout/src/infill/plan/ladder.ts:920:20
+ ❯ Run.plan ../packages/layout/src/infill/plan/ladder.ts:1052:51
+ ❯ planDistrict ../packages/layout/src/infill/plan/ladder.ts:1132:50
+ ❯ Object.partition test/plan-first/fabric.ts:108:18
+ ❯ Object.partition test/plan-first/fabric.ts:172:22
+ ❯ runS8 ../packages/layout/src/infill/stage.ts:125:22
+ ❯ Object.run src/fusion/runs.ts:365:17
+ ❯ Object.run src/fusion/runs.ts:201:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,25 @@
+{
+ "near": [
+  "near rc=0: 48 of 48 files, 417 tests passed, 0 failed, seed 2026122311, strength full"
+ ],
+ "related": [
+  319,
+  3978,
+  8
+ ],
+ "reds": [
+  "bench/test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36)",
+  "packages/layout/test/growth/s5ab/held.test.ts > the enclosure of stage k \u2212 1 is held with the standing wall (C-0475 (2)) relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it",
+  "packages/layout/test/growth/s5ab/q173.test.ts > Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) relief-60 default seed 118 (the wall chain branches at the ways' vertices beside two of its gates): the boundary handed clean, the trace's refusal verbatim",
+  "packages/layout/test/growth/s5ab/q173.test.ts > Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) relief-3000 default seed 32 (gate:7's vertex leaves the trace for the way's vertex 66 cm beside it): the boundary handed clean, the trace's refusal verbatim",
+  "packages/layout/test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand",
+  "packages/layout/test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand",
+  "packages/layout/test/siting/selection.test.ts > no source of the package writes what a kept selection stands on no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved",
+  "packages/layout/test/siting/selection.test.ts > no source of the package writes what a kept selection stands on it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none"
+ ],
+ "disk": [
+  6,
+  34,
+  0
+ ]
+}

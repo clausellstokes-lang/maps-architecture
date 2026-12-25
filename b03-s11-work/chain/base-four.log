@@ -1,0 +1,123 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/b03-s11-work/plat
+
+ ✓ |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > a real trim beside it (the end 10 m beyond the boundary): cut at the exit, a new `end` row there, the old one dropped 44ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > a trim of 30 cm (the exit beyond attractCm of the end): cut at the exit, a new `end` row 10ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > the exit 0.4 cm short of the end (on the lattice, the end itself): no stretch removed, no refusal, the street final with its own `end` row 8ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > the exit 2 cm short of the end (way:65's case: within attractCm, the cut lands on the end vertex): no stretch removed, no refusal, the street final with its own `end` row 5ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > the exit 26 cm short of the end (attractCm, inclusive): no stretch removed, no refusal, the street final with its own `end` row 20ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8) 8ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts > the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) > its `to` names no row: `E_DEGENERATE` counted, the street left provisional, nothing written 16ms
+ ✓ |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > with pins A, then B, then A 97ms
+ ✓ |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > with another threshold between 59ms
+ ✓ |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > with other rings kept clear between: none, one on the edge of the selection, another there, both; and a ring added to the list handed in 184ms
+ ✓ |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > with a second field between, on the same lattice object, at the same threshold, with other costs 73ms
+ ✓ |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > an empty selection, asked twice 38ms
+ ✓ |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > two calls that differ in pins alone take the selection once 4ms
+ ✓ |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 4619ms
+ × |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 5353ms
+   → expected [ …(2) ] to deeply equal []
+ × |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none 4517ms
+   → expected [ …(3) ] to deeply equal [ Array(1) ]
+ ✓ |layout| test/growth/s5cd/trim.test.ts > the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) > its `to` is a bearing (an end the kernel would not mark): `E_DEGENERATE` counted, the street left provisional, nothing written 14ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts > the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) > its end row holds a second arm: `E_DEGENERATE` counted, the street left provisional, nothing written 10ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts > the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) > its end row is of another kind (a T): `E_DEGENERATE` counted, the street left provisional, nothing written 9ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts > the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) > its end row is another street's: `E_DEGENERATE` counted, the street left provisional, nothing written 9ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts > the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) > a street whose step ends within the snap reach of a dead end does not snap to it: the `end` row keeps its one arm 18ms
+ × |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand 70624ms
+   → expected [ 14, 11 ] to deeply equal [ 13, 11 ]
+ × |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand 88888ms
+   → expected [ 8, 6 ] to deeply equal [ 9, 9 ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "infill/planner.ts: this.x = a()",
++   "infill/planner.ts: this.y = a()",
++ ]
+
+ ❯ test/siting/selection.test.ts:136:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none
+AssertionError: expected [ …(3) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "siting/levelset.ts: f.lattice.points[0].x = 1 as Cm",
++   "infill/planner.ts: this.x = a()",
++   "infill/planner.ts: this.y = a()",
+  ]
+
+ ❯ test/siting/selection.test.ts:163:21
+    161|       'z8(s).reverse()', 's.contour.length = 0', 'f.lattice.costs.rese…
+    162|     ]));
+    163|     expect(r.moved).toEqual(at(['f.lattice.points[0].x = 1 as Cm']));
+       |                     ^
+    164|   });
+    165| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 14, 11 ] to deeply equal [ 13, 11 ]
+
+- Expected
++ Received
+
+  [
+-   13,
++   14,
+    11,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:254:55
+    252|       ]);
+    253|       const pr3 = s5.prune[2];
+    254|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    255|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    256|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 8, 6 ] to deeply equal [ 9, 9 ]
+
+- Expected
++ Received
+
+  [
+-   9,
+-   9,
++   8,
++   6,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:254:55
+    252|       ]);
+    253|       const pr3 = s5.prune[2];
+    254|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    255|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    256|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 19 passed (23)
+   Start at  12:17:57
+   Duration  163.38s (tests 96%, transform 3%, import 1%)
+

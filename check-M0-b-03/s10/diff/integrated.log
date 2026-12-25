@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 987267140 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=987267140 draws the same cases (Q96, C-0057)
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated > seed 1
+DIFF integrated seed 1: {"waysOf":16401,"junctionAmong":540,"junctionAmong.true":472,"portalsOnLine":432,"lengthened":806}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated > seed 2
+DIFF integrated seed 2: {"waysOf":17314,"junctionAmong":532,"junctionAmong.true":465,"portalsOnLine":436,"lengthened":984}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated > seed 3
+DIFF integrated seed 3: {"waysOf":16357,"junctionAmong":526,"junctionAmong.true":463,"portalsOnLine":420,"lengthened":815}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated > seed 4
+DIFF integrated seed 4: {"waysOf":20078,"junctionAmong":561,"junctionAmong.true":481,"portalsOnLine":472,"lengthened":1171}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated > seed 5
+DIFF integrated seed 5: {"waysOf":17362,"junctionAmong":565,"junctionAmong.true":489,"portalsOnLine":454,"lengthened":940}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated > seed 6
+DIFF integrated seed 6: {"waysOf":24515,"junctionAmong":558,"junctionAmong.true":482,"portalsOnLine":446,"lengthened":1467}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated > seed 7
+DIFF integrated seed 7: {"waysOf":16864,"junctionAmong":560,"junctionAmong.true":495,"portalsOnLine":439,"lengthened":904}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated > seed 8
+DIFF integrated seed 8: {"waysOf":17234,"junctionAmong":553,"junctionAmong.true":479,"portalsOnLine":444,"lengthened":960}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated > seed 9
+DIFF integrated seed 9: {"waysOf":16421,"junctionAmong":503,"junctionAmong.true":436,"portalsOnLine":391,"lengthened":869}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated > seed 10
+DIFF integrated seed 10: {"waysOf":16252,"junctionAmong":561,"junctionAmong.true":496,"portalsOnLine":451,"lengthened":831}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated > seed 11
+DIFF integrated seed 11: {"waysOf":16988,"junctionAmong":571,"junctionAmong.true":505,"portalsOnLine":471,"lengthened":945}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated > seed 12
+DIFF integrated seed 12: {"waysOf":18135,"junctionAmong":565,"junctionAmong.true":491,"portalsOnLine":466,"lengthened":1053}; wrong 0; stopped 0
+
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  07:31:07
+   Duration  219.28s (tests 98%, transform 2%)
+

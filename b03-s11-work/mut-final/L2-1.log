@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/b03-s11-work/plat
+
+ ❯ |layout| test/infill/plan/groups.test.ts (8 tests | 1 failed) 1057ms
+   ❯ districts in groups (line 2) (5)
+     × L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 161ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (8)
+   Start at  12:33:26
+   Duration  4.98s (transform 66%, tests 22%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.19s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > districts in groups (line 2) > L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since
+AssertionError: expected 20000.432799693568 to be 20000.414399706817 // Object.is equality
+
+- Expected
++ Received
+
+- 20000.414399706817
++ 20000.432799693568
+
+ ❯ test/infill/plan/groups.test.ts:161:38
+    159|       const planned = inGroups(f, { byTree: true }, REAR);
+    160|       planned.forEach((x) => {
+    161|         expect(x.plan.report.lRefCm).toBe(before[x.job.i].lRefCm);
+       |                                      ^
+    162|         expect(x.plan.report.limits).toEqual(before[x.job.i].limits);
+    163|       });
+ ❯ test/infill/plan/groups.test.ts:160:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

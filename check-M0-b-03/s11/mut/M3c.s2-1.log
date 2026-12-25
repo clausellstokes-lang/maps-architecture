@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror2
+
+stdout | test/plan-first/switched.test.ts > twelve towns with every switch on, in groups > none of it empty
+plan-first, switched: {"towns":12,"groups":6,"late":80,"pieces":1892,"halves":420,"spines":210}
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  09:15:02
+   Duration  232.82s (tests 97%, transform 2%)
+

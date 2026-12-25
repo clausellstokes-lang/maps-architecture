@@ -1,0 +1,133 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1703813308 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1703813308 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 3 failed) 5094ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2596ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 434ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 590ms
+     ✓ an id or a lineage taken already goes to the mint, whose collision rule names it 261ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 451ms
+     ✓ one junction added in one half, or one cut refused there, leaves every draw and every id of the other half as it was; on the running count it moves them 273ms
+     ✓ a junction two lanes share belongs to the cut that made it; the later lane adds its arm and no name 336ms
+   ❯ a face whose road edge stands in several parts (Q220) (4)
+     × the largest is cut: the other goes with the child face that holds it and is found there 36ms
+     ✓ the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks 46ms
+     × a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own 46ms
+     × a cut that would cross land recorded already is refused `part` 17ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 10203ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 10083ms
+ ✓ |layout| test/infill/plan/groups.test.ts (8 tests) 6044ms
+   ✓ districts in groups (line 2) (5)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 576ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 528ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 1999ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 2888ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1264ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1052ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 223ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > the largest is cut: the other goes with the child face that holds it and is found there
+AssertionError: expected { stopped: +0, cut: +0, …(2) } to deeply equal { Object (stopped, cut, ...) }
+
+- Expected
++ Received
+
+  {
+-   "blocks": 1,
++   "blocks": 0,
+    "cut": 0,
+-   "stopped": 1,
++   "stopped": 0,
+    "under": 0,
+  }
+
+ ❯ test/infill/plan/ladder.test.ts:294:30
+    292|     // The strip is the larger part of a child: today it is the block,…
+    293|     expect(pieces(today).length).toBeLessThan(pieces(p).length);
+    294|     expect(p.counts.further).toEqual({ stopped: 1, cut: 0, under: 0, b…
+       |                              ^
+    295|     const land = pieces(p).filter((x) => x.kind === 'further');
+    296|     expect(land.map((x) => areaOf(x.kerb) >= PART_CM2)).toEqual([true]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own
+AssertionError: expected { stopped: +0, cut: +0, …(2) } to match object { stopped: 1, blocks: 1 }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "blocks": 1,
+-   "stopped": 1,
++   "blocks": 0,
++   "stopped": 0,
+  }
+
+ ❯ test/infill/plan/ladder.test.ts:331:30
+    329|     const f = joined(20_000, 2300, 3100, 3100);
+    330|     const p = planOf(f, ALL, { tables: { interior: drawing('backLane')…
+    331|     expect(p.counts.further).toMatchObject({ stopped: 1, blocks: 1 });
+       |                              ^
+    332|     expect(p.report.blocks).toBe(1);
+    333|     const further = pieces(p).filter((x) => x.kind === 'further');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > a cut that would cross land recorded already is refused `part`
+AssertionError: expected [ [ …(2) ], [ [ …(4) ], [] ] ] to deeply equal [ [ …(2) ] ]
+
+- Expected
++ Received
+
+@@ -16,10 +16,12 @@
+        {
+          "x": 300,
+          "y": 1800,
+        },
+      ],
++     [],
++   ],
+    [
+      [
+        {
+          "x": 300,
+          "y": 1900,
+@@ -34,9 +36,9 @@
+        },
+        {
+          "x": 300,
+          "y": 9700,
+        },
+-       ],
+      ],
++     [],
+    ],
+  ]
+
+ ❯ test/infill/plan/ladder.test.ts:369:74
+    367|     expect(p.report.rungs.filter((r) => r.why === 'part').length).toBe…
+    368|     expect(p.lanes).toEqual([]);
+    369|     expect(p.blockFaces.map((x) => [x.kerb, x.land.map((y) => y.kerb)]…
+       |                                                                          ^
+    370|   });
+    371| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  3 failed | 43 passed (46)
+   Start at  12:51:03
+   Duration  31.33s (tests 75%, transform 16%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/mut/M6g.hand.json

@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+ ❯ |bench| test/plan-first/town-integrated-river.test.ts (13 tests | 2 failed | 11 skipped) 99201ms
+   ❯ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     × seed 1 43028ms
+     × seed 2 56170ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > seed 1
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:1cjkxbz67mrwc with its lanes: the half-width of way:5d0baejxzdcm6: the copy 318.5510385561273, the arena 159.27551927806365",
++   "district:1cjkxbz67mrwc with its lanes: the half-width of way:0s3zw29bdmsak: the copy 349.13305344911004, the arena 174.56652672455502",
++   "district:1cjkxbz67mrwc with its lanes: the half-width of way:d4srgywcst5eh: the copy 352.1805712442093, the arena 176.09028562210466",
++   "district:1cjkxbz67mrwc with its lanes: the half-width of way:d5svv6dwphkfe: the copy 345.1204992899579, the arena 172.56024964497894",
++   "district:1cjkxbz67mrwc with its lanes: the half-width of way:3a656f2w4q29v: the copy 338.8223066162434, the arena 169.4111533081217",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |bench| test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > seed 2
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:0g4hs0tz73zfp with its lanes: the half-width of way:c42mdffb2wb92: the copy 307.4886927201835, the arena 153.74434636009175",
++   "district:0g4hs0tz73zfp with its lanes: the half-width of way:3campmy9fdrpb: the copy 312.5539431036815, the arena 156.27697155184075",
++   "district:0g4hs0tz73zfp with its lanes: the half-width of way:23hsfcv2k51zk: the copy 312.25501242770815, the arena 156.12750621385408",
++   "district:0g4hs0tz73zfp with its lanes: the half-width of way:er3yncj3y6x4a: the copy 311.7693413302027, the arena 155.88467066510134",
++   "district:0g4hs0tz73zfp with its lanes: the half-width of way:6686yj2pyn365: the copy 311.43830744468085, the arena 155.71915372234042",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 skipped (13)
+   Start at  06:59:29
+   Duration  103.30s (tests 96%, transform 3%, import 1%)
+

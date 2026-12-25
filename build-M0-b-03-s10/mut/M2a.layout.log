@@ -1,0 +1,61 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 28ms
+   ❯ a district read once (4)
+     × the seams that hold a line, with every portal and its width whoever made it; the gap reads a portal round a far corner 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > the seams that hold a line, with every portal and its width whoever made it; the gap reads a portal round a far corner
+AssertionError: expected [ [ 'seam:ab', [] ], …(5) ] to deeply equal [ [ 'seam:ab', …(1) ], …(5) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,9 @@
+  [
+    [
+      "seam:ab",
+-     [
+-       "portal:b 20000,10000 420",
+-     ],
++     [],
+    ],
+    [
+      "seam:ac",
+      [],
+    ],
+@@ -21,10 +19,8 @@
+      "seam:cd",
+      [],
+    ],
+    [
+      "seam:c-",
+-     [
+-       "portal:c -10000,30300 400",
+-     ],
++     [],
+    ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:131:114
+    129|   it('the seams that hold a line, with every portal and its width whoe…
+    130|     const a = read(A);
+    131|     expect(a.seams.map((s) => [s.id, s.portals.map((q) => `${String(q.…
+       |                                                                                                                  ^
+    132|       ['seam:ab', ['portal:b 20000,10000 420']], ['seam:ac', []], ['se…
+    133|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 2 passed (8)
+   Start at  05:06:12
+   Duration  2.93s (transform 81%, import 16%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 2.26s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

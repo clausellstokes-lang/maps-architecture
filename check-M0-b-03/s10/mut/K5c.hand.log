@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -290038372 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-290038372 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 920ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 36ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+AssertionError: expected [ [ '15000,17500', true, …(2) ], …(1) ] to deeply equal [ [ '15000,17500', true, …(2) ], …(1) ]
+
+- Expected
++ Received
+
+@@ -14,11 +14,11 @@
+      [
+        "way:north",
+        "way:2",
+      ],
+      [
+-       "seam:ad",
++       "seam:ac",
+        "way:north",
+        360,
+      ],
+    ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:183:23
+    181|     // Two lanes from the north street: across from D, across from C. …
+    182|     const two = cut('way:2', P(5000, 20_000), [P(15_000, 17_500), P(15…
+    183|     expect(said(two)).toEqual([['15000,17500', true, ['way:1', 'way:2'…
+       |                       ^
+    184|     const three = cut('way:3', P(5000, 20_000), [P(5000, 12_500), P(50…
+    185|     expect(said(three)[1]).toEqual(['5000,30000', true, ['way:north', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:32:25
+   Duration  4.61s (transform 67%, tests 21%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.96s · 67% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

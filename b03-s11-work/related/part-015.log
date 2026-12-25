@@ -1,0 +1,73 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/holes.test.ts (8 tests) 1150ms
+   ✓ a deep block holding a hole: its spine never slits (N-52 (4), C-0288) (2)
+     ✓ over holed lands that stop as one deep block (two lengths, two depths, two holes, four seeds): ways agree with the blocks 1053ms
+ ✓ |layout| test/infill/fabric/ladder.test.ts (19 tests) 27ms
+ ✓ |layout| test/infill/fabric/live-subset.test.ts (5 tests) 18490ms
+   ✓ S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741) (5)
+     ✓ (P-a) beside its own entities marked retired: S8 commits, every lineage kept, every address the old one with ~1, equal to the whole-list mint 1875ms
+     ✓ (P-b) the same with each old address’s ~1 held under a foreign lineage: every address ~2, every lineage kept, equal to the whole-list mint 2062ms
+     ✓ (P-c) every one-record mint of those runs is handed no entry and no id twice, in the order of the first reach — the dup chain, then the ~k chain — and some are handed a retired entry 10172ms
+     ✓ (P-d) the further shapes: a retired entry holding the natural’s ~1, a dup-chain survivor holding the reached address’s ~1 — every address ~2, equal to the whole-list mint 4374ms
+ ✓ |layout| test/infill/fabric/mint.test.ts (7 tests) 12213ms
+   ✓ the run’s mint against a live list that already holds the run’s own identities (queue row Q70) (4)
+     ✓ the same run again beside its own entities (same lineages, same addresses): every entity takes a free dup, none reuses a lineage or an address 1318ms
+     ✓ a third time beside both earlier runs (the lineages of dup 0 and dup 1 both taken): every entity walks the dup chain on to a free one 2262ms
+     ✓ beside entities holding the run’s addresses under other lineages: every entity keeps its lineage and takes the free ~k address 988ms
+   ✓ a run that takes a lane out again mints exactly what the whole-list mint gives (queue row Q70, NO-SHIFT) (1)
+     ✓ the needle wedge: a take-out then a re-mint at the same index; every identity, lane and block equal to the run whose every mint reads the whole live list 5928ms
+   ✓ the lifecycle stamp S8 writes is the model’s one builder’s (queue row Q87) (2)
+     ✓ at epoch 0: every lane, block and junction carries generatedLifecycle(0) 770ms
+     ✓ at epoch 3: every lane, block and junction carries generatedLifecycle(3) 939ms
+ ✓ |layout| test/infill/fabric/needle.test.ts (15 tests) 6329ms
+   ✓ a child whose kerb cannot be read refuses the cut, under its own cause (queue row Q199) (2)
+     ✓ the cut is refused ‘kerb-unread’, its lane, junctions and portals out of the arena; a later rung cuts the face, and the run commits what the fault-free one does 5944ms
+ ✓ |layout| test/infill/fabric/partSeeds.test.ts (5 tests) 498ms
+   ✓ S8 on a face whose back lane cuts one child’s kerb in two (Q102) (1)
+     ✓ three seeds: one in each of the two parts, one in the other child; each strictly inside its own part and the block, outside the spine’s band, and every part of a child’s kerb inside the block holds exactly one 403ms
+ ✓ |layout| test/infill/fabric/portals.test.ts (7 tests) 69ms
+ ✓ |layout| test/infill/fabric/registry.test.ts (7 tests) 17ms
+ ✓ |layout| test/infill/fabric/seamPortalsRow.test.ts (16 tests) 8159ms
+   ✓ runS8 evaluates the seam-portal row at its end (standalone, a context with a report sink) (4)
+     ✓ the honest run: the row is evaluated once and holds; the seams carry baseLane portals and the row’s check finds no problem 1116ms
+     ✓ a planted breach (drop): the row is evaluated once and fails, and S8 is refused E_INVARIANT naming the row 1076ms
+     ✓ a planted breach (repoint): the row is evaluated once and fails, and S8 is refused E_INVARIANT naming the row 1054ms
+     ✓ a context with no sink still evaluates the row: the breach is refused all the same 998ms
+   ✓ through the runner: the report line of seam-portals counts its evaluation; a breach is a refused stage (2)
+     ✓ the honest twin: S8’s seam-portals line passes with its evaluation counted (count 1), no bug, the lanes written 904ms
+     ✓ the planted breach: the line fails with its evaluation counted, one bug entry for S8, no output written, and nothing of S8 stays in the arena 1207ms
+   ✓ the planner’s portal gap reads every seam holding a spine, not the first one only (C-0298) (1)
+     ✓ portals of an earlier stage every 15 m along the arterial, recorded in its SECOND seam, keep every lane end off it; the row holds 853ms
+   ✓ a lane end on a way that is other districts’ boundary run, never its own district’s: no portal record (C-0298) (1)
+     ✓ the cross street’s west half bounds the north-west district and unowned land, its east half the two east districts: the north-west lanes end on it with no portal, and the row holds 930ms
+ ✓ |layout| test/infill/fabric/seedless.test.ts (2 tests) 2135ms
+   ✓ a split block’s seedless part, named and counted (notes N-25; the KI of C-0344 corrected by C-0426) (2)
+     ✓ an ordinary split (the two-district fixture’s back lanes and through alleys): every part holds a seed 2114ms
+ ✓ |layout| test/infill/fabric/seeds.test.ts (4 tests) 4061ms
+   ✓ a block’s seed is the pole of its L1 face’s kerb, split or not (N-57 (3)) (4)
+     ✓ property (two districts, seed 7): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them 2410ms
+     ✓ property (two districts, seed 11): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them 1487ms
+ ✓ |layout| test/infill/fabric/sharedVertex.test.ts (25 tests) 18299ms
+   ✓ the gap a spine’s end slides by reads the portals of every seam chain through its end vertices (N-57 (1)(a)) (10)
+     ✓ S8 on the bend (seed 7): every lane end near V stands the gap from the portal 44 cm past it, through V, and one that slid no more than that (Q108), and the row holds 3886ms
+     ✓ S8 on the bend with the portal 990 cm past V, nearly the whole gap (seed 7): the reach at V keeps its floor — no lane is laid at V — and the row holds 1939ms
+     ✓ S8 on the bend (seed 13): every lane end near V stands the gap from the portal 44 cm past it, through V, and one that slid no more than that (Q108), and the row holds 2628ms
+     ✓ S8 on the bend with the portal 990 cm past V, nearly the whole gap (seed 13): the reach at V keeps its floor — no lane is laid at V — and the row holds 2055ms
+   ✓ the antenna split keeps the portal gap at its tip (N-57 (1)(a); the smoke’s seeds 20, 39, 44, 23 (i)) (3)
+     ✓ S8 commits and its row holds (before this round: refused, a gap of 44 cm): the tip is refused, no lane starts there 1489ms
+     ✓ with no portal near the tip the antenna split starts at the tip and names the earlier stage’s junction there 1373ms
+   ✓ an end on the junction of an interior way and a boundary arterial reads the arterial (N-57 (1)(b); seed 23 (ii)) (5)
+     ✓ S8 on it commits and its row holds 1014ms
+   ✓ the gap readings sized by both lanes, and the insertion read reached (N-23 (c), (d); queue row L25) (3)
+     ✓ with the planner’s and the ladder’s portal readings switched off (a test seam), only the insertion read keeps the gap: the tip’s lane is taken out again, S8 commits and its row holds (K12, K22) 1470ms
+   ✓ a lane end on a vertex two seam chains of the district share goes under the planned spine’s seam (N-23 (b), K21) (1)
+     ✓ the antenna’s lane ends on V and its portal is in way:b’s seam (the planned spine first), not way:a’s; the row holds 2264ms
+
+ Test Files  12 passed (12)
+      Tests  120 passed (120)
+   Start at  11:47:00
+   Duration  97.58s (tests 74%, import 21%, transform 4%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s11-work/related/part-015.json

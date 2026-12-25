@@ -1,0 +1,56 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/refused.test.ts (9 tests | 1 failed) 137ms
+   ❯ rule 1: an alley's lines (2)
+     × a hook, the centre of its box outside it: today's line alone 13ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (9)
+   Start at  09:16:56
+   Duration  3.92s (transform 83%, import 13%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.13s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/refused.test.ts > rule 1: an alley's lines > a hook, the centre of its box outside it: today's line alone
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,17 +1,17 @@
+  [
+    [
+      {
+-       "x": 3000,
++       "x": 1500,
+        "y": 1500,
+      },
+      1,
+      "through_alley",
+    ],
+    [
+      {
+-       "x": 1500,
++       "x": 3000,
+        "y": 1500,
+      },
+      1,
+      "through_alley",
+    ],
+
+ ❯ test/infill/plan/refused.test.ts:92:92
+     90|     // A rectangle has both, the box's first; the direction is the sho…
+     91|     const rect: SpineBlock = { ...b, rings: [[P(0, 0), P(6000, 0), P(6…
+     92|     expect(fallingSpines(rect).next(null).map((l) => [l.origin, Math.a…
+       |                                                                                            ^
+     93|   });
+     94| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+ ❯ |bench| test/plan-first/town-integrated.test.ts (13 tests | 1 failed | 12 skipped) 20553ms
+   ❯ integrated: a district read once is the arena's, before its lanes and after (13)
+     × seed 1 20550ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > seed 1
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:1cjkxbz67mrwc with its lanes: rings: the copy [\"28931,-19740 31657,-19200 34256,-19534 34860,-19588 34867,-19316 34859,-19050 34837,-18783 34801,-18519 34687,-17823 34639,-17570 34578,-17321 34505,-17075 34418,-16833 34320,-16596 34209,-16364 34087,-16138 33953,-15918 33592,-15359 33475,-15185 33460,-15163 33638,-14878 33745,-14699 34282,-13755 34361,-13612 34912,-12565 35014,-12359 35107,-12148 35190,-11933 35526,-11002 35604,-10768 35671,-10530 35725,-10289 35768,-10046 35890,-9232 35924,-8954 35942,-8675 35944,-8395 35931,-8115 35902,-7837 35810,-7140 35770,-6889 35718,-6641 35654,",
++   "district:1cjkxbz67mrwc with its lanes: the lines that bound or touch: the copy [\"way:3\",\"way:5\"], the arena [\"way:07hfvtmt6ekky\",\"way:0s3zw29bdmsak\",\"way:1qgh6affk7wgm\",\"way:3\",\"way:3a656f2w4q29v\",\"way:5\",\"way:5d0baejxzdcm6\",\"way:6ksr8cvam0xhj\",\"way:6x6gcsx9964m1\",\"way:d4srgywcst5eh\",\"way:d5svv6dwphkfe\"]",
++   "district:1cjkxbz67mrwc with its lanes: the line way:3: the copy [[\"19988,-19148\",\"21039,-19147\",\"23375,-19507\",\"25917,-19293\",\"27120,-19471\",\"28931,-19740\",\"31657,-19200\",\"34256,-19534\",\"34860,-19588\",\"35701,-19664\",\"36856,-19703\",\"38012,-19688\",\"39167,-19618\",\"40370,-19540\",\"41620,-19455\",\"42916,-19361\",\"44260,-19260\",\"45572,-19238\",\"46854,-19295\",\"48105,-19431\",\"49325,-19645\",\"50543,-19761\",\"51758,-19778\",\"52972,-19696\",\"54183,-19516\",\"55343,-19249\",\"56454,-18897\",\"57514,-18459\",\"58525,-17935\",\"59589,-17550\",\"60708,-17304\",\"61882,-17197\",\"63110,-17228\",\"64336,-17253\",\"65560,-17270\",\"66782,-1",
++   "district:1cjkxbz67mrwc with its lanes: the line way:5: the copy [[\"150000,14660\",\"149385,14775\",\"148627,14861\",\"147521,14955\",\"146000,15070\",\"144062,15206\",\"142160,15269\",\"140294,15258\",\"138464,15174\",\"136669,15016\",\"135130,14927\",\"133846,14908\",\"132818,14958\",\"132045,15077\",\"131146,15158\",\"130121,15201\",\"128969,15206\",\"127691,15173\",\"126445,15156\",\"125230,15154\",\"124048,15169\",\"122897,15200\",\"121733,15243\",\"120556,15297\",\"119365,15364\",\"118161,15442\",\"117085,15473\",\"116138,15457\",\"115319,15393\",\"114629,15282\",\"113795,15198\",\"112819,15142\",\"111700,15113\",\"110437,15111\",\"109206,15120\",\"108005,1",
++   "district:1cjkxbz67mrwc with its lanes: the kernel's spine way:way:1qgh6affk7wgm is no line of the copy",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  07:11:57
+   Duration  24.61s (tests 84%, transform 14%, import 2%)
+

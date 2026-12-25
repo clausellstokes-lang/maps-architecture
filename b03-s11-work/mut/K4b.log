@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/town.test.ts (12 tests | 1 failed) 72ms
+   ❯ a district read once (8)
+     × a wall of level 1 that merely ends at a street's tip makes no junction of it, as the kernel reads it 42ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (12)
+   Start at  09:14:41
+   Duration  3.94s (transform 80%, import 17%, tests 2%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.05s · 80% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > a wall of level 1 that merely ends at a street's tip makes no junction of it, as the kernel reads it
+AssertionError: expected [ true, true ] to deeply equal [ true, false ]
+
+- Expected
++ Received
+
+  [
+    true,
+-   false,
++   true,
+  ]
+
+ ❯ test/infill/plan/town.test.ts:143:49
+    141|     const g = town('stub');
+    142|     const a = readDistrict(g.plat, GROUND, A, g.widths, g.seams, PARTS…
+    143|     expect(lineEnds(a, line(a, 'way:stub'), 0)).toEqual([true, false]);
+       |                                                 ^
+    144|     const kernel = facesOf(g.plat, A).flatMap(({ face: part }) => {
+    145|       const kerb = readFace(g.plat, part, spineWidthsOf(g.widths));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

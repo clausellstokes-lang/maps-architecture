@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/town.test.ts (8 tests) 943ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 851ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  05:55:10
+   Duration  5.63s (transform 70%, tests 17%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.78s · 70% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s10/parts/rel-layout.json

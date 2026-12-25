@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |bench| test/plan-first/town-integrated.test.ts (13 tests | 1 failed | 9 skipped) 73123ms
+   ❯ integrated: a district read once is the arena's, before its lanes and after (13)
+     × seed 4 17646ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > seed 4
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:1cjkxbz67mrwc with its lanes: the seams: the copy [[\"seam:4yfya3j8s15ne\",[\"district:dkm5jnyyyzfbw\",\"district:fw3g616078gbw\"],[\"way:9\"],[]],[\"seam:2dnwqy5229nfe\",[\"district:1cjkxbz67mrwc\",\"district:fw3g616078gbw\"],[\"way:5\"],[\"32641,-17583 314.5657559129405\",\"35873,-17089 314.12416250457824\"]],[\"seam:0skd87cg8zqz7\",[\"district:1cjkxbz67mrwc\",\"district:dkm5jnyyyzfbw\"],[\"way:5\"],[]],[\"seam:5wwfgpqr68k3v\",[\"district:1ddgq9j6m2wcf\",\"district:eew8m6z8ykfep\"],[\"way:4\"],[]],[\"seam:1mqav2fg5x2bg\",[\"district:2kzjx10xn4yk5\",\"district:2s9ett3zhrda8\"],[\"way:5\"],[]],[\"seam:8xd4jt5t4kg08\",[\"district:1",
++   "district:1cjkxbz67mrwc with its lanes: the seam at 35873,-17089: the copy [\"seam:2dnwqy5229nfe\",\"way:5\"], the arena [\"seam:0skd87cg8zqz7\",\"way:5\"]",
++   "district:1cjkxbz67mrwc with its lanes: the seam at 35873,-17089: the copy [\"seam:2dnwqy5229nfe\",\"way:5\"], the arena [\"seam:0skd87cg8zqz7\",\"way:5\"]",
++   "district:1cjkxbz67mrwc with its lanes: the seam at 35873,-17089: the copy [\"seam:2dnwqy5229nfe\",\"way:5\"], the arena [\"seam:0skd87cg8zqz7\",\"way:5\"]",
++   "district:1cjkxbz67mrwc: lane 3: the copy [\"way:d5svv6dwphkfe\",314.12416250457824,\"junction:6x5jm2eq8ksyj\",[\"way:5\",\"way:d5svv6dwphkfe\"],[\"seam:2dnwqy5229nfe\",\"35873,-17089\",314.12416250457824],\"junction:0t4evnx88m893\",[\"way:0s3zw29bdmsak\",\"way:d5svv6dwphkfe\"],null], the batch [\"way:d5svv6dwphkfe\",314.12416250457824,\"junction:6x5jm2eq8ksyj\",[\"way:5\",\"way:d5svv6dwphkfe\"],[\"seam:0skd87cg8zqz7\",\"35873,-17089\",314.12416250457824],\"junction:0t4evnx88m893\",[\"way:0s3zw29bdmsak\",\"way:d5svv6dwphkfe\"],null]",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 9 skipped (13)
+   Start at  06:11:49
+   Duration  76.64s (tests 96%, transform 4%, import 1%)
+

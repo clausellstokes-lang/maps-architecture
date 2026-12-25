@@ -1,0 +1,5 @@
+
+> plat-workspace@0.0.0 landed:verify /home/user/maps-architecture/plat
+> node tools/landed/verify.mjs -- flow-7 --item build-M0-b-03-s10
+
+landed:verify flow-7 --item build-M0-b-03-s10: ok (1 record)

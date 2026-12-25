@@ -1,0 +1,188 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 728400840 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=728400840 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 3 failed) 4293ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2306ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 476ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 562ms
+     ✓ an id or a lineage taken already goes to the mint, whose collision rule names it 233ms
+   ❯ the keys of the cutting tree (Q241) (3)
+     × a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 63ms
+     ✓ one junction added in one half, or one cut refused there, leaves every draw and every id of the other half as it was; on the running count it moves them 320ms
+     × a junction two lanes share belongs to the cut that made it; the later lane adds its arm and no name 247ms
+   ❯ a face whose road edge stands in several parts (Q220) (4)
+     ✓ the largest is cut: the other goes with the child face that holds it and is found there 32ms
+     × the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks 13ms
+     ✓ a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own 23ms
+     ✓ a cut that would cross land recorded already is refused `part` 7ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 9994ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 9890ms
+ ✓ |layout| test/infill/plan/groups.test.ts (8 tests) 7463ms
+   ✓ districts in groups (line 2) (5)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 716ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 625ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2857ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3213ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1341ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1113ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 221ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the keys of the cutting tree (Q241) > a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut
+AssertionError: expected [ …(82) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "junction junction:b35egsm13b46r",
++   "junction junction:f33kkem8emrp7",
++   "junction junction:16wvt0zh89rkj",
++   "junction junction:dejgp69qb07zr",
++   "junction junction:ap1081ffnxbvg",
++   "junction junction:2w8nph2v2xnvv",
++   "junction junction:7b5bt6cv9a4j1",
++   "junction junction:93nqs3qrebfd1",
++   "junction junction:0f525xc7q87zg",
++   "junction junction:66kban757nsph",
++   "junction junction:558647y0v1cha",
++   "junction junction:96spxs8vx8m3b",
++   "junction junction:ea9nesd6b1nfn",
++   "junction junction:0qjphyqqr61np",
++   "junction junction:eqms3w70h6my5",
++   "junction junction:9rwsvbr6pg3t1",
++   "junction junction:4tv8bbg41z6xn",
++   "junction junction:fbw8mfyfh97qa",
++   "junction junction:f1c3gvfbqrkp2",
++   "junction junction:0tjn3733yeyf3",
++   "junction junction:3vkczs4qq1g7b",
++   "junction junction:9vze2cpp5ds5j",
++   "junction junction:4s9m6423aqmtd",
++   "junction junction:cqghmtjvr0r88",
++   "junction junction:cv8a24cd5a269",
++   "junction junction:b2cw0xeesf62c",
++   "junction junction:97wt087a7624e",
++   "junction junction:cpfetxwsetz22",
++   "junction junction:6x9ex25asrg2x",
++   "junction junction:0t0mpsd3wjwjt",
++   "junction junction:1fsaf9d1qg94w",
++   "junction junction:fngbr6tdxcex8",
++   "junction junction:621z2tbetzk2s",
++   "junction junction:anxwtta23cdwq",
++   "junction junction:a7shebq922zqg",
++   "junction junction:42k81b7vmedvm",
++   "junction junction:9jgfb6py9qdpt",
++   "junction junction:07xpftxxcqanh",
++   "junction junction:f6478pr5ztm2k",
++   "junction junction:8mhmfgygzfx0w",
++   "junction junction:1tspcxge3f0pa",
++   "junction junction:cadjnzn2yk1b2",
++   "junction junction:dpa7cz8gv8zj2",
++   "junction junction:ecaz60aarpnaq",
++   "junction junction:0vaqsvzy466m8",
++   "junction junction:bgswttjhx9qhm",
++   "junction junction:ad6sn63ftenb5",
++   "junction junction:bnv64qtefxvg8",
++   "junction junction:7md1z45t9h14v",
++   "junction junction:djm6epzhfgvp1",
++   "junction junction:cpqvd8zpab2jf",
++   "junction junction:0gb8a3ja4kr8h",
++   "junction junction:8yek8v25zhbr3",
++   "junction junction:1pg6vcy1hnz51",
++   "block block:fjxcnmv46q4b1",
++   "block block:b44cp0jdeb5jr",
++   "block block:74ttcmcv90smf",
++   "block block:fgz1x4jamvagy",
++   "block block:2mw64tfxpscjg",
++   "block block:2fyqx8vnts9qe",
++   "block block:f8k9wkmh8d2z5",
++   "block block:bhez1d6wbgab3",
++   "block block:525hhv58n8e1r",
++   "block block:169qpf4ekkc9e",
++   "block block:3t2shw8a4a303",
++   "block block:a15cmdcwzncfy",
++   "block block:605ycxqf5nn3a",
++   "block block:95ymg82y1q4qm",
++   "block block:9r4x83qep7jd3",
++   "block block:0kktynray9hjt",
++   "block block:dfn5q0qze28gg",
++   "block block:2h5q25wxyftxg",
++   "block block:8cga3ye8v92jr",
++   "block block:1m1zfzvcbkyqq",
++   "block block:9mw9k5cbe38nm",
++   "block block:6agka51pk3zxc",
++   "block block:3fhz0c88p4a3k",
++   "block block:b3ek4cf1j58vb",
++   "block block:3jw5x7q13bcjq",
++   "block block:75ew3jffy2xvs",
++   "block block:6dt6mf2xm14bw",
++   "block block:f6z2qfm6m7w3b",
++ ]
+
+ ❯ test/infill/plan/ladder.test.ts:164:34
+    162|     const p = planOf(f, TREE, REAR);
+    163|     expect(p.report.lanes).toBeGreaterThan(20);
+    164|     expect(misnamed(p, root(f))).toEqual([]);
+       |                                  ^
+    165|     expect(p.blockFaces.every((b) => b.stop !== null)).toBe(true);
+    166|     // On a seam: portals, and a back lane's and an alley's own places.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the keys of the cutting tree (Q241) > a junction two lanes share belongs to the cut that made it; the later lane adds its arm and no name
+AssertionError: expected 'junction:9rwsvbr6pg3t1' to be 'junction:0f7ke6h2mwdet' // Object.is equality
+
+Expected: "junction:0f7ke6h2mwdet"
+Received: "junction:9rwsvbr6pg3t1"
+
+ ❯ test/infill/plan/ladder.test.ts:246:25
+    244|       const key = treeOf(p, root(f)).get(face[maker]) as LineageHash;
+    245|       const e = p.lanes[maker].junctions.indexOf(shared.id);
+    246|       expect(shared.id).toBe(addressOf('junction', keyed(key, PLACE.ju…
+       |                         ^
+    247|       expect(p.lanes[adder].junctions).toContain(shared.id);
+    248|       expect(p.lanes[adder].on.ends.find((x) => !x.fresh)).toBeDefined…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks
+AssertionError: expected [ …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "junction junction:8ftfeadq291nk",
++   "junction junction:9shawg75tmwe6",
++   "junction junction:3xbnnypvn41w8",
++   "junction junction:bd20w1f9266jz",
++   "block block:dqsxxx6c18fsg",
++   "block block:3rd9y3qwghwvf",
++   "block block:2fsgedgq44372",
++ ]
+
+ ❯ test/infill/plan/ladder.test.ts:308:28
+    306|     expect(p.lanes[0].id).toBe(addressOf('way', keyed(keyed(K, 7), 0),…
+    307|     expect(p.blockFaces[0].block).toBe(addressOf('block', K, GROUND));
+    308|     expect(misnamed(p, K)).toEqual([]);
+       |                            ^
+    309|     expect(p.counts.further).toMatchObject({ stopped: 0, cut: 1, under…
+    310|     // The strip is one piece of land, as it was, and no block of a ch…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  3 failed | 43 passed (46)
+   Start at  12:49:29
+   Duration  31.82s (tests 75%, transform 15%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/mut/M5d.hand.json

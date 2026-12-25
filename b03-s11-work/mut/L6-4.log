@@ -1,0 +1,114 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 5626ms
+   ❯ a face whose road edge stands in several parts (Q220) (4)
+     × a cut that would cross land recorded already is refused `part` 117ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  09:16:44
+   Duration  10.73s (tests 53%, transform 41%, import 5%)
+
+  Transform  |layout| transforming modules took 4.32s · 41% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > a cut that would cross land recorded already is refused `part`
+AssertionError: expected [ 'block', 'cut', 'block', …(73) ] to deeply equal [ 'block', 'cut' ]
+
+- Expected
++ Received
+
+  [
+    "block",
+    "cut",
++   "block",
++   "cut",
++   "cut",
++   "cut",
++   "block",
++   "cut",
++   "cut",
++   "block",
++   "block",
++   "cut",
++   "block",
++   "block",
++   "cut",
++   "cut",
++   "cut",
++   "block",
++   "block",
++   "cut",
++   "block",
++   "block",
++   "cut",
++   "block",
++   "cut",
++   "cut",
++   "block",
++   "block",
++   "cut",
++   "block",
++   "block",
++   "cut",
++   "cut",
++   "cut",
++   "block",
++   "cut",
++   "cut",
++   "block",
++   "block",
++   "cut",
++   "block",
++   "cut",
++   "block",
++   "block",
++   "cut",
++   "cut",
++   "block",
++   "cut",
++   "block",
++   "block",
++   "cut",
++   "block",
++   "cut",
++   "block",
++   "block",
++   "cut",
++   "cut",
++   "cut",
++   "block",
++   "block",
++   "cut",
++   "block",
++   "block",
++   "cut",
++   "cut",
++   "cut",
++   "block",
++   "block",
++   "block",
++   "cut",
++   "cut",
++   "block",
++   "block",
++   "cut",
++   "block",
++   "block",
+  ]
+
+ ❯ test/infill/plan/ladder.test.ts:355:50
+    353|     const edges: PlanParts = { ...PARTS, exactRegionOfRecord: (r) => (…
+    354|     const p = planOf(f, ALL, REAR, 0, edges);
+    355|     expect(p.report.stops.map((x) => x.outcome)).toEqual(['block', 'cu…
+       |                                                  ^
+    356|     expect(p.report.rungs.filter((r) => r.why === 'part').length).toBe…
+    357|     expect(p.lanes).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

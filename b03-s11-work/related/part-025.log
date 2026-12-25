@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/parity/check.test.ts (16 tests) 79ms
+ ✓ |testkit| test/parity/metrics.test.ts (27 tests) 393ms
+ ✓ |testkit| test/parity/ngfaces.test.ts (9 tests) 18ms
+ ✓ |testkit| test/parity/parity.test.ts (35 tests) 61ms
+ ✓ |testkit| test/runner/constructive.test.ts (154 tests) 45001ms
+   ✓ every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) (136)
+     ✓ limit/no-input-offsetface-empty 1267ms
+     ✓ limit/cap-rebuild-threshold 37788ms
+     ✓ the run over the whole set counts the known findings apart, none stale, none pending 980ms
+ ✓ |testkit| test/layout/growth-s5cd/intermediates.test.ts (5 tests) 45450ms
+   ✓ S5c absorbs its own intermediates on the registered plain seeds (census R-36) (5)
+     ✓ plain seed 9: the stage succeeds; the unmarked end is an intermediate, never a refusal 11930ms
+     ✓ plain seed 17: the stage succeeds; the unmarked end is an intermediate, never a refusal 11659ms
+     ✓ plain seed 20: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 12231ms
+     ✓ plain seed 23: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 9626ms
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 3460ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #330, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 480ms
+     ✓ F-CUT holed #464, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 2761ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 3727ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1097ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1029ms
+     ✓ triangular: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 707ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 524ms
+     ✓ holed: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 367ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 5224ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 2744ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1084ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 1393ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 207ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 15658ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 511ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 1725ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 13419ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 374ms
+
+ Test Files  12 passed (12)
+      Tests  274 passed (274)
+   Start at  12:12:37
+   Duration  134.78s (tests 90%, transform 5%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s11-work/related/part-025.json

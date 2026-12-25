@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 94ms
+   ❯ lanes on the copy (4)
+     × a lane with both ends on one edge of a street, whichever comes first: the street gains both points in its own order 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane with both ends on one edge of a street, whichever comes first: the street gains both points in its own order
+RangeError: plan/town: no line of the edge a lane ends on holds it: (2000, 30000)
+ ❯ check src/infill/plan/town.ts:130:21
+    128|
+    129| function check(holds: boolean, why: string): asserts holds {
+    130|   if (!holds) throw new RangeError(`plan/town: ${why}`);
+       |                     ^
+    131| }
+    132|
+ ❯ lengthened src/infill/plan/town.ts:344:3
+ ❯ cutLane src/infill/plan/town.ts:379:16
+ ❯ lane test/infill/plan/town.test.ts:95:13
+ ❯ test/infill/plan/town.test.ts:243:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 5 passed (8)
+   Start at  05:06:43
+   Duration  3.16s (transform 80%, import 16%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.39s · 80% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

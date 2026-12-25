@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 3144ms
+   ❯ the keys of the cutting tree (Q241) (3)
+     × a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 8ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (11)
+   Start at  09:16:08
+   Duration  6.95s (tests 46%, transform 45%, import 8%)
+
+  Transform  |layout| transforming modules took 3.08s · 45% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the keys of the cutting tree (Q241) > a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut
+AssertionError: expected { lane: +0, children: 1, …(3) } to deeply equal { lane: +0, children: 1, …(3) }
+
+- Expected
++ Received
+
+  {
+    "children": 1,
+    "furtherPart": 6,
+-   "junctions": 3,
++   "junctions": 1,
+    "lane": 0,
+    "portals": 5,
+  }
+
+ ❯ test/infill/plan/ladder.test.ts:157:19
+    155|
+    156|   it('a face\'s key is its parent\'s and its place; a block is its fac…
+    157|     expect(PLACE).toEqual({ lane: 0, children: 1, junctions: 3, portal…
+       |                   ^
+    158|     const f = square(3);
+    159|     const p = planOf(f, TREE, REAR);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

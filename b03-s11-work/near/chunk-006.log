@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/groups.test.ts (8 tests) 8708ms
+   ✓ districts in groups (line 2) (5)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 708ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 589ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2821ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 4519ms
+ ✓ |layout| test/infill/plan/ladder.test.ts (11 tests) 5921ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 3189ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 649ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 657ms
+     ✓ an id or a lineage taken already goes to the mint, whose collision rule names it 304ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 455ms
+     ✓ a junction two lanes share belongs to the cut that made it; the later lane adds its arm and no name 323ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 7932ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 7817ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1497ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1210ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 267ms
+ ✓ |layout| test/infill/fabric/width.test.ts (8 tests) 62ms
+
+ Test Files  6 passed (6)
+      Tests  54 passed (54)
+   Start at  10:09:09
+   Duration  34.68s (tests 72%, import 16%, transform 11%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s11-work/near/chunk-006.json

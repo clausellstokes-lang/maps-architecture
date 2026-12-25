@@ -1,0 +1,69 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 627448024 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=627448024 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 2 failed) 1038ms
+   ❯ a district read once (4)
+     × each way that bounds or touches it is one line, whole; a way that only passes a far end of one is held beside them; a shore is none 18ms
+     × the seams that hold a line, with every portal and its width whoever made it; the gap reads a portal round a far corner 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > each way that bounds or touches it is one line, whole; a way that only passes a far end of one is held beside them; a shore is none
+AssertionError: expected [ [ 'way:art', true, 500 ], …(7) ] to deeply equal [ [ 'way:art', true, 500 ], …(7) ]
+
+- Expected
++ Received
+
+@@ -29,14 +29,14 @@
+      true,
+      300,
+    ],
+    [
+      "way:quay",
+-     false,
++     true,
+      450,
+    ],
+    [
+      "way:top",
+-     false,
++     true,
+      350,
+    ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:103:66
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > the seams that hold a line, with every portal and its width whoever made it; the gap reads a portal round a far corner
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/infill/plan/town.test.ts:139:63
+    137|     expect(portalsOf(a, 'way:north')).toEqual([true, ['-10000,30000 40…
+    138|     expect(portalsOf(a, 'way:west')).toEqual([false, []]);
+    139|     expect(() => runPortals(a, line(a, 'way:top'), 0, REACH)).toThrow(…
+       |                                                               ^
+    140|     expect([...a.junctions].map(([v, j]) => [at(PARTS.pointAt(a.net, v…
+    141|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  06:33:23
+   Duration  4.79s (transform 65%, tests 22%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.00s · 65% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

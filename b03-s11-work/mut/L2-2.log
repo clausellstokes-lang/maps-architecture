@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/groups.test.ts (8 tests | 1 failed) 382ms
+   ❯ districts in groups (line 2) (5)
+     × three districts round one vertex make three groups; two that share a corner alone are never in one 368ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (8)
+   Start at  09:14:58
+   Duration  4.40s (transform 78%, import 12%, tests 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.25s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > districts in groups (line 2) > three districts round one vertex make three groups; two that share a corner alone are never in one
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/infill/plan/groups.test.ts:127:44
+    125|     const towns = g.districts.map((d) => readDistrict(g.plat, GROUND, …
+    126|     const [a, d] = [outlineOf(towns[0]), outlineOf(towns[3])];
+    127|     expect([...a].filter((v) => d.has(v))).toHaveLength(1);
+       |                                            ^
+    128|     expect(inGroups(g, { byTree: true }, REAR).map((x) => x.group).sor…
+    129|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

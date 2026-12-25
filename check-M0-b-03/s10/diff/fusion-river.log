@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1857686065 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1857686065 draws the same cases (Q96, C-0057)
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: fusion river > seed 1
+DIFF fusion river seed 1: {"waysOf":13004,"lengthened":980,"junctionAmong":525,"junctionAmong.true":461,"portalsOnLine":280}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: fusion river > seed 2
+DIFF fusion river seed 2: {"waysOf":26316,"lengthened":1781,"junctionAmong":409,"junctionAmong.true":338,"portalsOnLine":215,"K1c":20}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: fusion river > seed 3
+DIFF fusion river seed 3: {"waysOf":23058,"junctionAmong":382,"junctionAmong.true":316,"portalsOnLine":203,"lengthened":1721}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: fusion river > seed 4
+DIFF fusion river seed 4: {"waysOf":20327,"junctionAmong":446,"junctionAmong.true":379,"portalsOnLine":235,"lengthened":1368}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: fusion river > seed 5
+DIFF fusion river seed 5: {"waysOf":17079,"junctionAmong":409,"junctionAmong.true":349,"portalsOnLine":218,"lengthened":1094}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: fusion river > seed 6
+DIFF fusion river seed 6: {"waysOf":17019,"junctionAmong":508,"junctionAmong.true":441,"portalsOnLine":262,"lengthened":1382}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: fusion river > seed 7
+DIFF fusion river seed 7: {"waysOf":16814,"lengthened":1181,"junctionAmong":460,"junctionAmong.true":396,"portalsOnLine":239}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: fusion river > seed 8
+DIFF fusion river seed 8: {"waysOf":26697,"junctionAmong":446,"junctionAmong.true":360,"portalsOnLine":236,"lengthened":1840}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: fusion river > seed 9
+DIFF fusion river seed 9: {"waysOf":19397,"junctionAmong":503,"junctionAmong.true":441,"portalsOnLine":268,"lengthened":1430}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: fusion river > seed 10
+DIFF fusion river seed 10: {"waysOf":25473,"junctionAmong":428,"junctionAmong.true":358,"portalsOnLine":222,"lengthened":1835}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: fusion river > seed 11
+DIFF fusion river seed 11: {"waysOf":18728,"junctionAmong":453,"junctionAmong.true":395,"portalsOnLine":242,"lengthened":1295}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: fusion river > seed 12
+DIFF fusion river seed 12: {"waysOf":29085,"junctionAmong":473,"junctionAmong.true":408,"portalsOnLine":246,"lengthened":1611,"K1c":3}; wrong 0; stopped 0
+
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  07:31:07
+   Duration  356.36s (tests 99%, transform 1%)
+

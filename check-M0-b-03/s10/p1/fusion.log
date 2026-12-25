@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+stdout | test/plan-first/zz-probe-seeds.test.ts > probe P1: fusion > seed 13
+P1 fusion seed 13: {"districts":8,"replayed":8,"faces":128,"lines":226,"farLines":30,"ends":452,"junctionEnds":395,"levelZeroEnds":0,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":226,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":327,"cuts":114,"refusedBoth":0,"takenOut":2,"lanes":112,"slits":0,"lanePortals":0,"crossroads":0,"sequences":128,"sequenceCuts":752,"sequenceArms":124}; stopped []; wrong 0
+
+stdout | test/plan-first/zz-probe-seeds.test.ts > probe P1: fusion > seed 14
+P1 fusion seed 14: {"districts":10,"replayed":10,"faces":129,"lines":201,"farLines":18,"ends":402,"junctionEnds":352,"levelZeroEnds":0,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":201,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":288,"cuts":110,"refusedBoth":0,"takenOut":1,"lanes":109,"slits":0,"lanePortals":0,"crossroads":0,"sequences":160,"sequenceCuts":941,"sequenceArms":199}; stopped []; wrong 0
+
+stdout | test/plan-first/zz-probe-seeds.test.ts > probe P1: fusion > seed 15
+P1 fusion seed 15: {"districts":7,"replayed":7,"faces":124,"lines":206,"farLines":22,"ends":412,"junctionEnds":351,"levelZeroEnds":0,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":206,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":303,"cuts":111,"refusedBoth":1,"takenOut":0,"lanes":110,"slits":0,"lanePortals":0,"crossroads":0,"sequences":112,"sequenceCuts":657,"sequenceArms":108}; stopped []; wrong 0
+
+stdout | test/plan-first/zz-probe-seeds.test.ts > probe P1: fusion > seed 16
+P1 fusion seed 16: {"districts":8,"replayed":8,"faces":126,"lines":194,"farLines":18,"ends":388,"junctionEnds":338,"levelZeroEnds":0,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":194,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":288,"cuts":111,"refusedBoth":1,"takenOut":0,"lanes":110,"slits":0,"lanePortals":0,"crossroads":0,"sequences":128,"sequenceCuts":747,"sequenceArms":122}; stopped []; wrong 0
+
+ ✓ |bench| test/plan-first/zz-probe-seeds.test.ts (4 tests) 55488ms
+   ✓ probe P1: fusion (4)
+     ✓ seed 13 14729ms
+     ✓ seed 14 14198ms
+     ✓ seed 15 14168ms
+     ✓ seed 16 12391ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  06:38:38
+   Duration  59.34s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s10/p1/fusion.json

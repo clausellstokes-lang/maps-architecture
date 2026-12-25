@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 19ms
+   ❯ a district read once (4)
+     × each way that bounds or touches it is one line, whole; a way that only passes a far end of one is held beside them; a shore is none 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > each way that bounds or touches it is one line, whole; a way that only passes a far end of one is held beside them; a shore is none
+AssertionError: expected [ [ 'way:art', true, 500 ], …(5) ] to deeply equal [ [ 'way:art', true, 500 ], …(7) ]
+
+- Expected
++ Received
+
+@@ -27,16 +27,6 @@
+    [
+      "way:west",
+      true,
+      300,
+    ],
+-   [
+-     "way:quay",
+-     false,
+-     450,
+-   ],
+-   [
+-     "way:top",
+-     false,
+-     350,
+-   ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:103:66
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed (8)
+   Start at  05:06:19
+   Duration  3.05s (transform 81%, import 17%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 2.36s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

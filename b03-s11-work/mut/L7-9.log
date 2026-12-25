@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/refused.test.ts (9 tests | 1 failed) 255ms
+   ❯ rule 4: no landing beside the end of a wider street (3)
+     × measured against both ends of every street wider than the one landed on, within its half-width and the spine's 6ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (9)
+   Start at  09:17:39
+   Duration  4.32s (transform 80%, import 13%, tests 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.31s · 80% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/refused.test.ts > rule 4: no landing beside the end of a wider street > measured against both ends of every street wider than the one landed on, within its half-width and the spine's
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/infill/plan/refused.test.ts:170:65
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

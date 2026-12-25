@@ -1,0 +1,1 @@
+{"id": "L1-7", "what": "a lengthened line left open to an edit", "rc": 1, "red": ["the points and the runs of a line are frozen, as read and as a lane lengthens them: the lengths kept by an array cannot go stale 25ms"], "why": []}

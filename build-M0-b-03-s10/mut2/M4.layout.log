@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 40ms
+   ❯ a district read once (4)
+     × a street two districts lie across holds two seams: a portal goes to the one whose far district stands there 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > a street two districts lie across holds two seams: a portal goes to the one whose far district stands there
+AssertionError: expected 'seam:ac way:north' to be 'seam:ad way:north' // Object.is equality
+
+Expected: "seam:ad way:north"
+Received: "seam:ac way:north"
+
+ ❯ test/infill/plan/town.test.ts:151:34
+    149|     };
+    150|     expect(beside(P(0, H))).toBe('seam:ac way:north');
+    151|     expect(beside(P(20_000, H))).toBe('seam:ad way:north');
+       |                                  ^
+    152|     expect(beside(P(20_000, H), line(a, 'way:art'))).toBe('seam:ab way…
+    153|     // Planned on a line with no seam, or on none: the others there, b…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 3 passed (8)
+   Start at  05:58:46
+   Duration  3.80s (transform 83%, import 15%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 3.02s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

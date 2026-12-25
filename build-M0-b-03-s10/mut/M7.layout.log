@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 45ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "10500,6000",
+      "11000,6000",
+      "11000,9000",
+      "8000,9000",
+      "8000,6001",
+      "10500,6000",
++     "11000,6000",
+    ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:191:33
+    189|     expect(four.cut.kind).toBe('join');
+    190|     expect(said(four)).toEqual([['10500,0', true, ['way:4'], null], ['…
+    191|     expect(runs(a, 'way:isle')).toEqual([['10500,6000', '11000,6000', …
+       |                                 ^
+    192|     expect(lineEnds(a, line(a, 'way:4'), 0), 'the shore, the closed wa…
+    193|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 4 passed (8)
+   Start at  05:06:39
+   Duration  3.42s (transform 81%, import 16%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.66s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

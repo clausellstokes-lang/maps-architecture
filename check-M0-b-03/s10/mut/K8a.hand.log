@@ -1,0 +1,82 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -897283400 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-897283400 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 929ms
+   ❯ a district read once (4)
+     × each way that bounds or touches it is one line, whole; a way that only passes a far end of one is held beside them; a shore is none 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > each way that bounds or touches it is one line, whole; a way that only passes a far end of one is held beside them; a shore is none
+AssertionError: expected [ [ 'way:art', true, 1000 ], …(7) ] to deeply equal [ [ 'way:art', true, 500 ], …(7) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "way:art",
+      true,
+-     500,
++     1000,
+    ],
+    [
+      "way:isle",
+      true,
+-     150,
++     300,
+    ],
+    [
+      "way:mid",
+      true,
+-     210,
++     420,
+    ],
+    [
+      "way:north",
+      true,
+-     400,
++     800,
+    ],
+    [
+      "way:up",
+      true,
+-     250,
++     500,
+    ],
+    [
+      "way:west",
+      true,
+-     300,
++     600,
+    ],
+    [
+      "way:quay",
+      false,
+-     450,
++     900,
+    ],
+    [
+      "way:top",
+      false,
+-     350,
++     700,
+    ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:103:66
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:33:12
+   Duration  4.69s (transform 67%, tests 21%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.01s · 67% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

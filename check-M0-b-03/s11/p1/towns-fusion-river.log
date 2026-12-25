@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+stdout | test/plan-first/zz-probe-towns.test.ts > probe P1 fusion river > told
+PROBE P1 fusion river seeds 13,14,15,16: {"districts":60,"refused":0,"blocks":503,"lanes":485,"slits":0,"portals":0,"crossings":0,"courts":3,"stopped":0,"holed":0,"spines":42,"tries":798,"why":{"E_NOT_TWO_CROSSINGS":1,"contact":26,"kerb-arrival":114,"landing":27,"needle":4,"width":130}}
+
+ ✓ |bench| test/plan-first/zz-probe-towns.test.ts (5 tests) 139609ms
+   ✓ probe P1 fusion river (5)
+     ✓ seed 13 39647ms
+     ✓ seed 14 46028ms
+     ✓ seed 15 10983ms
+     ✓ seed 16 42941ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  12:57:59
+   Duration  147.47s (tests 95%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/p1/towns-fusion-river.json

@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 631047546 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=631047546 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 2 failed) 844ms
+   ❯ a district read once (4)
+     × an end is a junction where another line of level 1 passes and no way ends: not on a shore, not on a way of level 0, not at a corner 9ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 50ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > an end is a junction where another line of level 1 passes and no way ends: not on a shore, not on a way of level 0, not at a corner
+AssertionError: a far passing street, a far corner: expected [ false, false ] to deeply equal [ true, false ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+    false,
+  ]
+
+ ❯ test/infill/plan/town.test.ts:125:72
+    123|     const a = read(A);
+    124|     expect(ends(a, 'way:west'), 'a shore, the north street').toEqual([…
+    125|     expect(ends(a, 'way:north'), 'a far passing street, a far corner')…
+       |                                                                        ^
+    126|     expect(ends(a, 'way:up')).toEqual([true, true]);
+    127|     expect(ends(a, 'way:isle')).toEqual([false, false]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+AssertionError: way:way:north: expected [ false, false ] to deeply equal [ true, false ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+    false,
+  ]
+
+ ❯ test/infill/plan/town.test.ts:226:64
+    224|       const kerb = readFace(g.plat, part, spineWidthsOf(g.widths));
+    225|       for (const s of [...kerb.spines.values(), ...kerb.through]) {
+    226|         expect(lineEnds(a, line(a, s.chain.entity), 0), s.key).toEqual…
+       |                                                                ^
+    227|         spines += 1;
+    228|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  06:32:08
+   Duration  4.61s (transform 68%, tests 19%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.01s · 68% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

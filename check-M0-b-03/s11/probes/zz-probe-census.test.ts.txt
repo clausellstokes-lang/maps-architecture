@@ -1,0 +1,93 @@
+// check/M0-b-03-close-s11, probe P3 (line 3's census on the towns the line names, once with each answer of line 7):
+// every switch on, planned in groups and written; each recorded piece of land against the finished map (blockDrift's bound).
+import { area2, pointLocate, type FaceId, type LatticePoint } from '@plat/kernel';
+import { spineWidthsOf, wayWidthCm, type GrowthState } from '@plat/layout';
+import type { Way } from '@plat/model';
+import { describe, expect, it } from 'vitest';
+import { exactRegionOfFace } from '../../../packages/kernel/src/arr/kerb.js';
+import type { Planned } from '../../../packages/layout/src/infill/plan/groups.js';
+import { AT_THE_SWITCH, type PlanHow } from '../../../packages/layout/src/infill/plan/ladder.js';
+import { todaysSpines } from '../../../packages/layout/src/infill/plan/refused.js';
+import { blockDrift } from '../../src/fusion/measure.js';
+import { GROUND, sideOfRing, type Derivation, type RunKind } from '../../src/fusion/runs.js';
+import { TEST_SIZE } from '../fusion/support.js';
+import { askedFabric, derived, groupedFabric, type Asked } from './fabric.js';
+import { PARTS } from './support.js';
+
+function finishedEdges(d: Derivation): (q: LatticePoint) => readonly LatticePoint[] {
+  const p = d.model.kernel.plat(GROUND);
+  const ways = [...((d.model.data.get('s5.growth') as GrowthState).ways), ...((d.model.data.get('lanes') as readonly Way[]))];
+  const widths = spineWidthsOf(new Map(ways.map((w) => [w.id, wayWidthCm(w)])));
+  const read = new Map<FaceId, readonly (readonly LatticePoint[])[]>();
+  return (q) => {
+    const at = pointLocate(p, GROUND, 1, q);
+    if (at.on !== 'face') return [];
+    let rings = read.get(at.face);
+    if (rings === undefined) {
+      const r = exactRegionOfFace(p, at.face, widths);
+      rings = r.ok ? PARTS.closeNecks(r.value.region).rings : [];
+      read.set(at.face, rings);
+    }
+    return rings.find((r) => area2(r) > 0 && sideOfRing(q, r) === 'in') ?? [];
+  };
+}
+
+// PROBE_TOWNS: kind:seed:river:size, comma separated; size c (CITY) or t (the test size)
+const towns = (process.env.PROBE_TOWNS ?? 'fusion:23:0:c').split(',').map((t) => {
+  const [kind, seed, river, size] = t.split(':');
+  return { kind: kind as RunKind, seed: Number(seed), river: river === '1', city: size === 'c' };
+});
+
+describe('probe P3: the census of land beyond the bound, each answer', () => {
+  it.each(towns)('$kind $seed river $river city $city', { timeout: 3_600_000 }, ({ kind, seed, river, city }) => {
+    const size = city ? { river } : { ...TEST_SIZE, river };
+    const asked: Asked[] = [];
+    try {
+      derived(kind, seed, size, askedFabric(asked));
+    } catch (e) {
+      if (asked.length === 0) throw e;
+    }
+    for (const answer of ['falling', 'today'] as const) {
+      const how: PlanHow = answer === 'falling' ? AT_THE_SWITCH : { ...AT_THE_SWITCH, spines: todaysSpines };
+      let planned: Planned<Asked>[] = [];
+      const r = derived(kind, seed, size, groupedFabric(asked, how, (x) => (planned = x), { laneFallsToAlley: true }));
+      const edge = finishedEdges(r.run);
+      const beyond: string[] = [];
+      const n = { districts: planned.length, refused: planned.filter((x) => x.refused !== null).length, pieces: 0, halves: 0, further: 0, blocks: 0, lanes: 0, spines: 0, renamed: 0, most: 0, under: 0, landing: 0, settledRead: 0, settledMoved: 0, moved: 0, movedMostCm: 0, sliverMostCm: 0 };
+      for (const { plan } of planned) {
+        n.blocks += plan.report.blocks;
+        n.lanes += plan.report.lanes;
+        n.renamed += plan.counts.renamed;
+        n.most = Math.max(n.most, plan.counts.most);
+        n.under += plan.counts.further.under;
+        n.settledRead += plan.counts.settled.read;
+        n.settledMoved += plan.counts.settled.moved;
+        n.spines += plan.report.rungs.filter((x) => x.rung === 'deep' && x.outcome === 'cut').length;
+        n.landing += plan.report.rungs.filter((x) => x.rung === 'deep' && x.outcome === 'refused' && x.why === 'landing').length;
+        for (const b of plan.blockFaces) {
+          const own = b.land.some((x) => x.kind === 'half') ? [] : b.seeds.map((s) => ({ kind: 'block', seed: s, kerb: b.kerb }));
+          for (const x of [...own, ...b.land]) {
+            n.pieces += 1;
+            if (x.kind === 'half') n.halves += 1;
+            if (x.kind === 'further') n.further += 1;
+            const now = edge(x.seed);
+            const row = now.length < 3 ? null : blockDrift(x.kerb, [now], [], [x.seed]).rows[0];
+            if (row === null || !row.within) beyond.push(`${b.block} ${x.kind} at (${String(x.seed.x)}, ${String(x.seed.y)})`);
+            else if (row.drifted) {
+              n.moved += 1;
+              if (row.hausdorffCm > n.movedMostCm) n.movedMostCm = Math.round(row.hausdorffCm);
+              if (row.sliverCm > n.sliverMostCm) n.sliverMostCm = Math.round(row.sliverCm * 10) / 10;
+            }
+          }
+        }
+      }
+      const minted = planned.flatMap((x) => x.plan.minted);
+      const twice = minted.length - new Set(minted.map((m) => String(m.lineage))).size;
+      console.log(`PROBE P3 ${kind} ${String(seed)}${river ? ' river' : ''} ${city ? 'CITY' : 'test'} ${answer}: beyond ${String(beyond.length)} ${JSON.stringify(beyond.slice(0, 6))} lineagesTwice ${String(twice)} ${JSON.stringify(n)}`);
+      expect(beyond, `${answer}`).toEqual([]);
+      expect(n.refused, `${answer}: districts refused by the write`).toBe(0);
+      expect(twice, `${answer}: lineages used twice`).toBe(0);
+      expect(n.renamed).toBe(0);
+    }
+  });
+});

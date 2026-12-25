@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/sharedVertex.test.ts (20 tests) 13979ms
+   ✓ the gap a spine’s end slides by reads the portals of every seam chain through its end vertices (N-57 (1)(a)) (5)
+     ✓ S8 on the bend (seed 7): every lane end near V keeps the gap of the portal 44 cm past it (before this round: ends 48–49 cm from V on way:a), and the row holds 3527ms
+     ✓ S8 on the bend (seed 13): every lane end near V keeps the gap of the portal 44 cm past it (before this round: ends 48–49 cm from V on way:a), and the row holds 2575ms
+   ✓ the antenna split keeps the portal gap at its tip (N-57 (1)(a); the smoke’s seeds 20, 39, 44, 23 (i)) (3)
+     ✓ S8 commits and its row holds (before this round: refused, a gap of 44 cm): the tip is refused, no lane starts there 1465ms
+     ✓ with no portal near the tip the antenna split starts at the tip and names the earlier stage’s junction there 1370ms
+   ✓ an end on the junction of an interior way and a boundary arterial reads the arterial (N-57 (1)(b); seed 23 (ii)) (5)
+     ✓ S8 on it commits and its row holds 1070ms
+   ✓ the gap readings sized by both lanes, and the insertion read reached (N-23 (c), (d); queue row L25) (3)
+     ✓ with the planner’s and the ladder’s portal readings switched off (a test seam), only the insertion read keeps the gap: the tip’s lane is taken out again, S8 commits and its row holds (K12, K22) 1401ms
+   ✓ a lane end on a vertex two seam chains of the district share goes under the planned spine’s seam (N-23 (b), K21) (1)
+     ✓ the antenna’s lane ends on V and its portal is in way:b’s seam (the planned spine first), not way:a’s; the row holds 2449ms
+ ✓ |layout| test/infill/fabric/splitSeeds.test.ts (11 tests) 7985ms
+   ✓ a split child’s seed lies inside the parent’s kerb at the cut, on its side of the spine (J318, C-0338) (5)
+     ✓ fixture seed 4: the face splits; each child's seed lies in the block's part on its side, never in the other component 1888ms
+     ✓ fixture seed 2: the face splits; each child's seed lies in the block's part on its side, never in the other component 2214ms
+   ✓ the CITY reproductions: integrated 4 and 7, fusion 3 (J318) — red before, green after (4)
+     ✓ integrated 7 block:3db2tkbbrfw6r: each side's part of the kerb at the cut holds exactly one seed — the recorded ones after, not before; kerbSeed with the parent on the rebuilt arena 310ms
+     ✓ fusion 3 block:9hfkbahxmkdbk: each side's part of the kerb at the cut holds exactly one seed — the recorded ones after, not before; kerbSeed with the parent on the rebuilt arena 372ms
+   ✓ a split child whose kerb holds no part of the parent’s records no seed — fewer seeds than L1 faces, never a wrong one (notes N-26 C11; queue row L25) (2)
+     ✓ fixture seed 4: every back-lane / through-alley block records no seed, every other block its one; S8 commits 1155ms
+     ✓ fixture seed 2: every back-lane / through-alley block records no seed, every other block its one; S8 commits 1570ms
+ ✓ |layout| test/infill/plan/town.test.ts (8 tests) 1002ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 905ms
+ ✓ |layout| test/infill/fabric/stage.test.ts (8 tests) 3038ms
+   ✓ S8 over two districts sharing an arterial (7)
+     ✓ each lane’s width reaches the kerb: the width map holds it, and every block’s kerb keeps half of it off the lane’s centreline 859ms
+     ✓ two runs of one input give equal outputs and equal arenas 1417ms
+   ✓ a district whose fabric no strategy is registered for (1)
+     ✓ is refused, reported not_built, and the others are cut 707ms
+ ✓ |layout| test/infill/fabric/width.test.ts (8 tests) 58ms
+ ✓ |layout| test/infill/fabric/strips.test.ts (4 tests) 365ms
+   ✓ S8 inside the wall’s strips (M0-c-02’s committed strips, the small flat site) (4)
+     ✓ every lane end on the setback line stays there, square to it (85–95°) 337ms
+
+ Test Files  6 passed (6)
+      Tests  59 passed (59)
+   Start at  05:23:44
+   Duration  44.22s (tests 61%, import 30%, transform 8%, setup 1%)
+
+     Import  |layout| 346 modules were evaluated 2021 times · 13.20s total, 30% of tracked time
+             ~10.94s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s10/near/chunk-003.json

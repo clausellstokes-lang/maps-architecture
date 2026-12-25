@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/holes.test.ts (8 tests) 2002ms
+   ✓ a deep block holding a hole: its spine never slits (N-52 (4), C-0288) (2)
+     ✓ over holed lands that stop as one deep block (two lengths, two depths, two holes, four seeds): ways agree with the blocks 1812ms
+ ✓ |layout| test/infill/fabric/ladder.test.ts (19 tests) 22ms
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 1574ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 1505ms
+ ✓ |layout| test/infill/fabric/continuation.test.ts (4 tests) 6817ms
+   ✓ step 10 through S8: a crossroads at an interior junction (notes N-6) (2)
+     ✓ collinear (B due north): the antenna’s cut continues across L at J — admitted, a lane ends at J 2155ms
+     ✓ 9° off the arrival (beyond 6°, inside 12° and 60°): refused continuation-angle, and the face is cut by a later rung 2229ms
+   ✓ step 10 never crosses a district-boundary edge (notes N-6, N-23 (a)) (2)
+     ✓ L bounds the district (its east half the second district’s): refused continuation-boundary 1286ms
+     ✓ L in no seam, but B — through J — the district’s seam: the end read on the interior spine L is refused continuation-boundary all the same 1142ms
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 2473ms
+   ✓ F-WORK on cut.recursionDepth (C-0085) (4)
+     ✓ cuts fewer faces than the unlimited run, with every block still recorded 1980ms
+ ✓ |layout| test/infill/fabric/cells.test.ts (3 tests) 2308ms
+   ✓ S8 refuses an unreadable cut cell instead of standing in a constant (notes N-12) (3)
+     ✓ the shipped cells read as numbers: the same fixture runs 2200ms
+
+ Test Files  6 passed (6)
+      Tests  46 passed (46)
+   Start at  06:49:25
+   Duration  28.71s (tests 55%, import 28%, transform 16%, setup 1%)
+
+     Import  |layout| 343 modules were evaluated 2018 times · 7.79s total, 28% of tracked time
+             ~6.47s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s10/near/chunk-000.json

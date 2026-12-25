@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 5348ms
+   ❯ a face whose road edge stands in several parts (Q220) (4)
+     × the largest is cut: the other goes with the child face that holds it and is found there 24ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (11)
+   Start at  09:16:16
+   Duration  9.55s (tests 57%, transform 36%, import 7%)
+
+  Transform  |layout| transforming modules took 3.36s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > the largest is cut: the other goes with the child face that holds it and is found there
+AssertionError: expected 4 to be less than 4
+ ❯ test/infill/plan/ladder.test.ts:290:34
+    288|     const today = planOf(f, { byTree: true }, REAR);
+    289|     // The strip is the larger part of a child: today it is the block,…
+    290|     expect(pieces(today).length).toBeLessThan(pieces(p).length);
+       |                                  ^
+    291|     expect(p.counts.further).toEqual({ stopped: 1, cut: 0, under: 0, b…
+    292|     const land = pieces(p).filter((x) => x.kind === 'further');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

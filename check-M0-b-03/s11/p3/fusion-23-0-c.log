@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe P3: the census of land beyond the bound, each answer > fusion 23 river false city true
+PROBE P3 fusion 23 CITY falling: beyond 0 [] lineagesTwice 0 {"districts":32,"refused":0,"pieces":1384,"halves":686,"further":0,"blocks":1041,"lanes":1352,"spines":343,"renamed":0,"most":2,"under":5,"landing":10,"settledRead":93,"settledMoved":3,"moved":82,"movedMostCm":2,"sliverMostCm":1.5}
+PROBE P3 fusion 23 CITY today: beyond 0 [] lineagesTwice 0 {"districts":32,"refused":0,"pieces":1237,"halves":390,"further":0,"blocks":1042,"lanes":1205,"spines":195,"renamed":0,"most":2,"under":5,"landing":10,"settledRead":61,"settledMoved":3,"moved":61,"movedMostCm":2,"sliverMostCm":1.5}
+
+ ✓ |bench| test/plan-first/zz-probe-census.test.ts (1 test) 55976ms
+   ✓ probe P3: the census of land beyond the bound, each answer (1)
+     ✓ fusion 23 river false city true 55974ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:03:20
+   Duration  61.35s (tests 91%, transform 7%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/p3/fusion-23-0-c.json

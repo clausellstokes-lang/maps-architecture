@@ -1,0 +1,23 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -187975443 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-187975443 draws the same cases (Q96, C-0057)
+stdout | test/infill/plan/zz-probe-shapes.test.ts > probe shapes > K4b: a wall of level 1 that merely ENDS at a street's tip makes no junction of it, as the kernel reads it
+PROBE K4b: copy [[true,false]]; kernel [[true,false]]; runs [["0,24000","4000,24000"]]
+
+stdout | test/infill/plan/zz-probe-shapes.test.ts > probe shapes > K8i: a seam of two streets with a portal on one: the other carries none of it, as spinePortals reads it
+PROBE K8i district:a way:mid: copy [true,[]]; arena [true,[]]; seams of the line ["seam:ab"]
+PROBE K8i district:a way:art: copy [true,["20000,10000 420"]]; arena [true,["20000,10000 420"]]; seams of the line ["seam:ab"]
+PROBE K8i district:b way:mid: copy [true,[]]; arena [true,[]]; seams of the line ["seam:ab"]
+PROBE K8i district:b way:art: copy [true,["20000,10000 420"]]; arena [true,["20000,10000 420"]]; seams of the line ["seam:ab"]
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  07:40:02
+   Duration  3.57s (transform 82%, import 13%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.83s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

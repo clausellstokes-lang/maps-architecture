@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 389807430 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=389807430 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 1188ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+AssertionError: at its end, where the arterial carries its portal: expected [ false, [ '20000,20000 360' ] ] to deeply equal [ true, [ '20000,20000 360' ] ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+    [
+      "20000,20000 360",
+    ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:179:88
+    177|     expect(runs(a, 'way:art')).toEqual([['20000,0', '20000,10000', '20…
+    178|     expect(portalsOf(a, 'way:art'), 'the plan\'s portals first').toEqu…
+    179|     expect(portalsOf(a, 'way:1'), 'at its end, where the arterial carr…
+       |                                                                                        ^
+    180|
+    181|     // Two lanes from the north street: across from D, across from C. …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:30:50
+   Duration  5.51s (transform 66%, tests 22%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.50s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

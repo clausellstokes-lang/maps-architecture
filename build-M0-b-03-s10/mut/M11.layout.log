@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 43ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+AssertionError: from its lower end, as the arena gives a run: expected [ [ '20000,20000', '0,10000' ] ] to deeply equal [ [ '0,10000', '20000,20000' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "0,10000",
+      "20000,20000",
++     "0,10000",
+    ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:173:78
+    171|     const one = cut('way:1', P(5000, 20_000), [P(20_000, 20_000), P(0,…
+    172|     expect(said(one)).toEqual([['20000,20000', true, ['way:art', 'way:…
+    173|     expect(runs(a, 'way:1'), 'from its lower end, as the arena gives a…
+       |                                                                              ^
+    174|     expect(runs(a, 'way:west')).toEqual([['0,0', '0,10000', '0,30000']…
+    175|     expect(runs(a, 'way:art')).toEqual([['20000,0', '20000,10000', '20…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 4 passed (8)
+   Start at  05:06:56
+   Duration  3.61s (transform 81%, import 17%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.78s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

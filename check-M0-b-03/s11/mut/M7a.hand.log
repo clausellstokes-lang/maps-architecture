@@ -1,0 +1,109 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 508001561 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=508001561 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/plan/ladder.test.ts (11 tests) 4392ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2270ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 397ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 517ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 400ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 8938ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 8805ms
+ ✓ |layout| test/infill/plan/groups.test.ts (8 tests) 6898ms
+   ✓ districts in groups (line 2) (5)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 584ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 429ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2364ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3455ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1262ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1016ms
+ ❯ |layout| test/infill/plan/refused.test.ts (9 tests | 2 failed) 304ms
+   ❯ rule 1: an alley's lines (2)
+     ✓ a wedge, its circle off its middle: the alley stands through the centre of its box, where today's line leaves a half too narrow 111ms
+     × a hook, the centre of its box outside it: today's line alone 16ms
+   ✓ rules 2 and 3: the exchange, and the end (3)
+     ✓ a back lane refused because a half would be too narrow becomes an alley, by its width, its class and its record; without the flag, or refused on, the block keeps rear plots 72ms
+     ✓ only `width` leads to the exchange, only after the last try, and once 1ms
+     ✓ past a hole both answers try the two lines beside it, the nearer first 1ms
+   ❯ rule 4: no landing beside the end of a wider street (3)
+     × laid there, one half has no edge of that street and grows past the bound: its record holds the finished edge; refused as `landing`, the next line stands and the edges agree 60ms
+     ✓ a back lane refused for its landing is not exchanged 21ms
+     ✓ measured against both ends of every street wider than the one landed on, within its half-width and the spine's 1ms
+   ✓ the arm: a half in more parts than one (1)
+     ✓ an alley past the tip of a notch cuts an arm off one half: it stands, every part has its seed, and the finished edges are recorded 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/refused.test.ts > rule 1: an alley's lines > a hook, the centre of its box outside it: today's line alone
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,17 +1,17 @@
+  [
+    [
+      {
+-       "x": 3000,
++       "x": 1500,
+        "y": 1500,
+      },
+      1,
+      "through_alley",
+    ],
+    [
+      {
+-       "x": 1500,
++       "x": 3000,
+        "y": 1500,
+      },
+      1,
+      "through_alley",
+    ],
+
+ ❯ test/infill/plan/refused.test.ts:92:92
+     90|     // A rectangle has both, the box's first; the direction is the sho…
+     91|     const rect: SpineBlock = { ...b, rings: [[P(0, 0), P(6000, 0), P(6…
+     92|     expect(fallingSpines(rect).next(null).map((l) => [l.origin, Math.a…
+       |                                                                                            ^
+     93|   });
+     94| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/refused.test.ts > rule 4: no landing beside the end of a wider street > laid there, one half has no edge of that street and grows past the bound: its record holds the finished edge; refused as `landing`, the next line stands and the edges agree
+AssertionError: expected { interior: 'through_alley', …(2) } to match object { lanes: [ 'alley 3200,0 3200,3000' ] }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "lanes": [
+-     "alley 3200,0 3200,3000",
++     "alley 4180,0 4180,3000",
+    ],
+  }
+
+ ❯ test/infill/plan/refused.test.ts:158:74
+    156|     recordsHold(p);
+    157|     // The same place with the end farther off than the two half-width…
+    158|     expect(told(block(corner(2700), 17, 'throughAlley', fallingSpines)…
+       |                                                                          ^
+    159|   });
+    160|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 44 passed (46)
+   Start at  12:50:45
+   Duration  30.13s (tests 74%, transform 15%, import 10%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/mut/M7a.hand.json

@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1590807899 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1590807899 draws the same cases (Q96, C-0057)
+stdout | test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated: {"districts":150,"replayed":150,"faces":2340,"lines":3454,"farLines":438,"ends":6908,"junctionEnds":6080,"levelZeroWays":0,"seams":2370,"twoSeamLines":644,"portals":2975,"runs":3454,"runPortals":2921,"bounding":1833,"seamAt":43028,"seamByFarSide":561,"junctionRows":5102,"cuts":2043,"refusedBoth":2,"takenOut":5,"lanes":2036,"slits":0,"lanePortals":439,"crossroads":0,"sequences":2400,"sequenceCuts":14089}; stopped []
+
+ ❯ |bench| test/plan-first/town-integrated.test.ts (13 tests | 1 failed) 237796ms
+   ❯ integrated: a district read once is the arena's, before its lanes and after (13)
+     × none of it empty 6ms
+stdout | test/plan-first/town-fusion-river.test.ts > fusion, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first fusion river: {"districts":227,"replayed":227,"faces":1978,"lines":2866,"farLines":398,"ends":5732,"junctionEnds":4973,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":2866,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":4066,"cuts":1529,"refusedBoth":1,"takenOut":4,"lanes":1524,"slits":0,"lanePortals":0,"crossroads":0,"sequences":3632,"sequenceCuts":20814}; stopped []
+
+ ❯ |bench| test/plan-first/town-fusion-river.test.ts (13 tests | 1 failed) 376125ms
+   ❯ fusion, with a river: a district read once is the arena's, before its lanes and after (13)
+     × none of it empty 6ms
+stdout | test/plan-first/town-fusion.test.ts > fusion: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first fusion: {"districts":94,"replayed":94,"faces":1525,"lines":2491,"farLines":218,"ends":4982,"junctionEnds":4321,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":2491,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":3657,"cuts":1340,"refusedBoth":2,"takenOut":1,"lanes":1337,"slits":0,"lanePortals":0,"crossroads":0,"sequences":1504,"sequenceCuts":8813}; stopped []
+
+ ❯ |bench| test/plan-first/town-fusion.test.ts (13 tests | 1 failed) 159154ms
+   ❯ fusion: a district read once is the arena's, before its lanes and after (13)
+     × none of it empty 5ms
+stdout | test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated river: {"districts":348,"replayed":348,"faces":2670,"lines":3667,"farLines":674,"ends":7334,"junctionEnds":6420,"levelZeroWays":0,"seams":6652,"twoSeamLines":938,"portals":3924,"runs":3667,"runPortals":3428,"bounding":2097,"seamAt":44417,"seamByFarSide":1555,"junctionRows":5028,"cuts":1983,"refusedBoth":1,"takenOut":7,"lanes":1975,"slits":1,"lanePortals":434,"crossroads":0,"sequences":5568,"sequenceCuts":31981}; stopped []
+
+ ❯ |bench| test/plan-first/town-integrated-river.test.ts (13 tests | 1 failed) 437953ms
+   ❯ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     × none of it empty 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-fusion-river.test.ts > fusion, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+ FAIL  |bench| test/plan-first/town-fusion.test.ts > fusion: a district read once is the arena's, before its lanes and after > none of it empty
+ FAIL  |bench| test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+ FAIL  |bench| test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > none of it empty
+AssertionError: crossroads: expected 0 to be greater than 0
+ ❯ test/plan-first/towns.ts:22:161
+     20|     console.log(`plan-first ${kind}${river ? ' river' : ''}: ${JSON.st…
+     21|     const { tally } = all;
+     22|     for (const k of ['faces', 'lines', 'ends', 'junctionEnds', 'juncti…
+       |                                                                                                                                                                 ^
+     23|     // The fusion run has no seams (its districts stand in for S6's).
+     24|     for (const k of ['seams', 'portals', 'runPortals', 'lanePortals', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  4 failed | 48 passed (52)
+   Start at  04:58:21
+   Duration  441.39s (tests 99%, transform 1%)
+

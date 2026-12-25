@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 48ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+AssertionError: expected [ [ '15000,17500', true, …(2) ], …(1) ] to deeply equal [ [ '15000,17500', true, …(2) ], …(1) ]
+
+- Expected
++ Received
+
+@@ -14,11 +14,11 @@
+      [
+        "way:north",
+        "way:2",
+      ],
+      [
+-       "seam:ad",
++       "seam:ac",
+        "way:north",
+        360,
+      ],
+    ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:181:23
+    179|     // Two lanes from the north street: across from D, across from C. …
+    180|     const two = cut('way:2', P(5000, 20_000), [P(15_000, 17_500), P(15…
+    181|     expect(said(two)).toEqual([['15000,17500', true, ['way:1', 'way:2'…
+       |                       ^
+    182|     const three = cut('way:3', P(5000, 20_000), [P(5000, 12_500), P(50…
+    183|     expect(said(three)[1]).toEqual(['5000,30000', true, ['way:north', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 4 passed (8)
+   Start at  05:06:31
+   Duration  3.18s (transform 81%, import 16%, tests 2%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.46s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

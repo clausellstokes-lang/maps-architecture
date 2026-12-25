@@ -1,0 +1,22 @@
+// check/M0-b-03-close-s11, probe P1 (line 1): the plan against the arena's ladder on towns the round does not name.
+import { describe, expect, it } from 'vitest';
+import type { RunKind } from '../../src/fusion/runs.js';
+import { nothingMet, sameTown, told } from './same.js';
+
+const kind = (process.env.PROBE_KIND ?? 'fusion') as RunKind;
+const river = process.env.PROBE_RIVER === '1';
+const seeds = (process.env.PROBE_SEEDS ?? '13,14').split(',').map(Number);
+
+describe(`probe P1 ${kind}${river ? ' river' : ''}`, () => {
+  const met = nothingMet();
+  it.each(seeds)('seed %i', { timeout: 1_800_000 }, (seed) => {
+    const before = met.districts;
+    expect(sameTown(kind, seed, river, met)).toEqual([]);
+    expect(met.districts).toBeGreaterThan(before);
+  });
+  it('told', () => {
+    console.log(`PROBE P1 ${kind}${river ? ' river' : ''} seeds ${seeds.join(',')}: ${told(met)}`);
+    expect(met.refused).toBe(0);
+    expect(met.lanes).toBeGreaterThan(0);
+  });
+});

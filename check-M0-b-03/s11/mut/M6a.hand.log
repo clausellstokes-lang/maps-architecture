@@ -1,0 +1,120 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -932560705 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-932560705 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 3 failed) 4801ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2646ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 418ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 434ms
+     ✓ an id or a lineage taken already goes to the mint, whose collision rule names it 237ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 428ms
+     ✓ one junction added in one half, or one cut refused there, leaves every draw and every id of the other half as it was; on the running count it moves them 269ms
+     ✓ a junction two lanes share belongs to the cut that made it; the later lane adds its arm and no name 300ms
+   ❯ a face whose road edge stands in several parts (Q220) (4)
+     × the largest is cut: the other goes with the child face that holds it and is found there 25ms
+     ✓ the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks 14ms
+     × a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own 15ms
+     × a cut that would cross land recorded already is refused `part` 9ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 7627ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 7524ms
+ ✓ |layout| test/infill/plan/groups.test.ts (8 tests) 6700ms
+   ✓ districts in groups (line 2) (5)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 654ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 548ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2402ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3036ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1137ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 926ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 227ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > the largest is cut: the other goes with the child face that holds it and is found there
+AssertionError: expected 4 to be less than 4
+ ❯ test/infill/plan/ladder.test.ts:293:34
+    291|     const today = planOf(f, { byTree: true }, REAR);
+    292|     // The strip is the larger part of a child: today it is the block,…
+    293|     expect(pieces(today).length).toBeLessThan(pieces(p).length);
+       |                                  ^
+    294|     expect(p.counts.further).toEqual({ stopped: 1, cut: 0, under: 0, b…
+    295|     const land = pieces(p).filter((x) => x.kind === 'further');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/infill/plan/ladder.test.ts:334:21
+    332|     expect(p.report.blocks).toBe(1);
+    333|     const further = pieces(p).filter((x) => x.kind === 'further');
+    334|     expect(further).toHaveLength(1);
+       |                     ^
+    335|     expect(inside(further[0].kerb, P(22_300, 1550))).toBe(true);
+    336|     // Its turn draws a stop of its own and no interior: no spine lies…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > a cut that would cross land recorded already is refused `part`
+AssertionError: expected [ Array(1) ] to deeply equal [ [ …(2) ] ]
+
+- Expected
++ Received
+
+@@ -16,27 +16,8 @@
+        {
+          "x": 300,
+          "y": 1800,
+        },
+      ],
+-     [
+-       [
+-         {
+-           "x": 300,
+-           "y": 1900,
+-         },
+-         {
+-           "x": 9000,
+-           "y": 1900,
+-         },
+-         {
+-           "x": 9000,
+-           "y": 9700,
+-         },
+-         {
+-           "x": 300,
+-           "y": 9700,
+-         },
+-       ],
+-     ],
++     [],
+    ],
+  ]
+
+ ❯ test/infill/plan/ladder.test.ts:369:74
+    367|     expect(p.report.rungs.filter((r) => r.why === 'part').length).toBe…
+    368|     expect(p.lanes).toEqual([]);
+    369|     expect(p.blockFaces.map((x) => [x.kerb, x.land.map((y) => y.kerb)]…
+       |                                                                          ^
+    370|   });
+    371| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  3 failed | 43 passed (46)
+   Start at  12:50:02
+   Duration  28.85s (tests 73%, transform 17%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/mut/M6a.hand.json

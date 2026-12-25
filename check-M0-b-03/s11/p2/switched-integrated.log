@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+stdout | test/plan-first/zz-probe-switched.test.ts > twelve towns with every switch on, in groups > none of it empty
+PROBE P2 integrated 7,8,9,10 switched: {"towns":4,"groups":5,"late":22,"pieces":768,"halves":152,"spines":76}
+
+ ✓ |bench| test/plan-first/zz-probe-switched.test.ts (5 tests) 79016ms
+   ✓ twelve towns with every switch on, in groups (5)
+     ✓ integrated 7 22963ms
+     ✓ integrated 8 14974ms
+     ✓ integrated 9 23493ms
+     ✓ integrated 10 17579ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  12:59:21
+   Duration  85.29s (tests 93%, transform 6%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/p2/switched-integrated.json

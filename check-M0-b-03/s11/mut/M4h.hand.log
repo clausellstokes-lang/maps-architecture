@@ -1,0 +1,248 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 312323304 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=312323304 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/judge.test.ts (6 tests | 2 failed) 7185ms
+   ❯ a landing on a lane the face walks twice (Q290) (4)
+     × down at 25 m: 60 and 25 m wide 12ms
+     × down at 10 m: a child 10 m wide, refused 2ms
+     ✓ up at 25 m: today's first walk is the right one 1ms
+     ✓ each width is the short side of the part the cut makes of the face 101ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 7063ms
+     ✓ a flat ring has no short side, a ring without area no circle 4ms
+ ✓ |layout| test/infill/plan/groups.test.ts (8 tests) 6207ms
+   ✓ districts in groups (line 2) (5)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 546ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 495ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2189ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 2921ms
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 4137ms
+   ❯ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2401ms
+     × Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 128ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 440ms
+     ✓ an id or a lineage taken already goes to the mint, whose collision rule names it 234ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 387ms
+     ✓ one junction added in one half, or one cut refused there, leaves every draw and every id of the other half as it was; on the running count it moves them 220ms
+     ✓ a junction two lanes share belongs to the cut that made it; the later lane adds its arm and no name 251ms
+   ✓ a face whose road edge stands in several parts (Q220) (4)
+     ✓ the largest is cut: the other goes with the child face that holds it and is found there 19ms
+     ✓ the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks 16ms
+     ✓ a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own 26ms
+     ✓ a cut that would cross land recorded already is refused `part` 8ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1230ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 992ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 256ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/judge.test.ts > a landing on a lane the face walks twice (Q290) > down at 25 m: 60 and 25 m wide
+AssertionError: as the arena's ladder reads it: expected [ 6000, 2500 ] to deeply equal [ 6000, 3000 ]
+
+- Expected
++ Received
+
+  [
+    6000,
+-   3000,
++   2500,
+  ]
+
+ ❯ test/infill/plan/judge.test.ts:36:77
+     34|         expect(read(RING, chain, true)).toEqual(c.left);
+     35|         expect(read(jointed(c.x), chain, true), 'a vertex of both walk…
+     36|         expect(read(RING, chain, false), 'as the arena\'s ladder reads…
+       |                                                                             ^
+     37|       }
+     38|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/infill/plan/judge.test.ts > a landing on a lane the face walks twice (Q290) > down at 10 m: a child 10 m wide, refused
+AssertionError: as the arena's ladder reads it: expected 'width' to deeply equal [ 6000, 3000 ]
+
+- Expected:
+[
+  6000,
+  3000,
+]
+
++ Received:
+"width"
+
+ ❯ test/infill/plan/judge.test.ts:36:77
+     34|         expect(read(RING, chain, true)).toEqual(c.left);
+     35|         expect(read(jointed(c.x), chain, true), 'a vertex of both walk…
+     36|         expect(read(RING, chain, false), 'as the arena\'s ladder reads…
+       |                                                                             ^
+     37|       }
+     38|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the count of a face (line 1) > Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87
+AssertionError: expected { …(19) } to deeply equal { …(19) }
+
+- Expected
++ Received
+
+@@ -27,11 +27,11 @@
+      },
+      {
+        "depth": 2,
+        "face": "face:cjpkbd45dwd8c",
+        "facesAfter": 2,
+-       "kernelCalls": 19,
++       "kernelCalls": 1,
+        "outcome": "cut",
+      },
+      {
+        "depth": 3,
+        "face": "face:2jd6svq1pjmvh",
+@@ -266,11 +266,11 @@
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+        "rung": "c",
+        "slide": 14,
+-       "why": "floor",
++       "why": "width",
+      },
+      {
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+@@ -370,11 +370,11 @@
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+        "rung": "c",
+        "slide": 27,
+-       "why": "floor",
++       "why": "width",
+      },
+      {
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+@@ -394,11 +394,11 @@
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+        "rung": "c",
+        "slide": 30,
+-       "why": "floor",
++       "why": "width",
+      },
+      {
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+@@ -426,19 +426,19 @@
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+        "rung": "c",
+        "slide": 34,
+-       "why": "floor",
++       "why": "width",
+      },
+      {
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+        "rung": "c",
+        "slide": 35,
+-       "why": "floor",
++       "why": "width",
+      },
+      {
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+@@ -530,11 +530,11 @@
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+        "rung": "c",
+        "slide": 47,
+-       "why": "floor",
++       "why": "width",
+      },
+      {
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+@@ -634,11 +634,11 @@
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+        "rung": "c",
+        "slide": 60,
+-       "why": "floor",
++       "why": "width",
+      },
+      {
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+@@ -746,11 +746,11 @@
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+        "rung": "c",
+        "slide": 74,
+-       "why": "floor",
++       "why": "width",
+      },
+      {
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+@@ -818,11 +818,11 @@
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+        "rung": "c",
+        "slide": 83,
+-       "why": "floor",
++       "why": "width",
+      },
+      {
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+@@ -1226,10 +1226,10 @@
+      "W_DEEP_SPINE_REFUSED": 1,
+    },
+    "widthU": 0.6429972648620605,
+    "work": {
+      "candidates": 126,
+-     "kernelCalls": 21,
++     "kernelCalls": 3,
+      "recursionDepth": 3,
+    },
+    "workCut": [],
+  }
+
+ ❯ test/infill/plan/ladder.test.ts:60:43
+     58|       // With the reading off the plan is the arena ladder's, the cuts…
+     59|       const arena = runFixture(starFixture(n), { faults: { kerbRead: e…
+     60|       expect(planOf(f, {}, patch).report).toEqual(arena.infill.report.…
+       |                                           ^
+     61|       // The figure of the arena's ladder rests on the table's depths;…
+     62|       expect(calls({}), `star ${String(n)}, as today: ${String(today)}…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  3 failed | 43 passed (46)
+   Start at  12:48:31
+   Duration  26.65s (tests 73%, transform 16%, import 10%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/mut/M4h.hand.json

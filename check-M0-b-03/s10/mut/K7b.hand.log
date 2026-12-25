@@ -1,0 +1,81 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1288054129 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1288054129 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 2 failed) 78ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 18ms
+     × PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+AssertionError: expected [ '15000,17500', false, …(2) ] to deeply equal [ '15000,17500', false, …(2) ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,8 @@
+    "15000,17500",
+    false,
+    [
+      "way:1",
+      "way:2",
+-     "way:5",
+    ],
+    null,
+  ]
+
+ ❯ test/infill/plan/town.test.ts:198:27
+    196|     // On to a lane's end across the street: one more arm on the junct…
+    197|     const five = cut('way:5', P(15_000, 3000), [P(15_000, 0), P(15_000…
+    198|     expect(said(five)[1]).toEqual(['15000,17500', false, ['way:1', 'wa…
+       |                           ^
+    199|     expect(two.ends[0].junction.arms).toHaveLength(3);
+    200|     expect(lineEnds(a, line(a, 'way:2'), 0)).toEqual([false, true]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step
+Error: Property failed after 3 tests
+{ seed: -1288054129, path: "2:0:0:0:0:0:0:0:0:0:0:0:0", endOnFailure: true }
+Counterexample: [[{"face":0,"from":{"ring":0,"edge":0,"along":0,"spine":0},"to":{"ring":0,"edge":0,"along":0,"spine":0}}]]
+Shrunk 12 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ Object.assert ../../tools/vitest/fuzz-seed.mjs:62:38
+     60|   const fc = real.default ?? real;
+     61|   const runners = {
+     62|     assert: (property, params) => fc.assert(property, withRunSeed(para…
+       |                                      ^
+     63|     check: (property, params) => fc.check(property, withRunSeed(params…
+     64|     sample: (generator, params) => fc.sample(generator, withRunSeed(pa…
+ ❯ test/infill/plan/town.test.ts:269:8
+
+Caused by: RangeError: plan/town: the way way:r0 is a line of the copy already
+ ❯ check src/infill/plan/town.ts:130:21
+ ❯ cutLane src/infill/plan/town.ts:369:3
+ ❯ test/infill/plan/town.test.ts:282:21
+ ❯ test/infill/plan/town.test.ts:273:12
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  06:33:03
+   Duration  3.69s (transform 82%, import 15%, tests 2%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.89s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 63ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+AssertionError: expected [ 13 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   13,
++ ]
+
+ ❯ test/infill/plan/town.test.ts:204:39
+    202|     const six = cut('way:6', P(18_000, 3000), [P(15_000, 10_000), P(20…
+    203|     expect(said(six)[1]).toEqual(['20000,10000', false, 'junction:b', …
+    204|     expect(six.ends[1].junction.arms).toEqual([]);
+       |                                       ^
+    205|
+    206|     // The same lanes in the arena, in order: the same lines and the s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed | 4 passed (8)
+   Start at  05:59:25
+   Duration  4.06s (transform 82%, import 16%, tests 2%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.18s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

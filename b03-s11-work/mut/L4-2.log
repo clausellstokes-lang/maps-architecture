@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/judge.test.ts (6 tests | 1 failed) 21ms
+   ❯ a landing on a lane the face walks twice (Q290) (4)
+     × down at 25 m: 60 and 25 m wide 14ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (6)
+   Start at  09:33:55
+   Duration  4.67s (transform 84%, import 14%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.75s · 84% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/judge.test.ts > a landing on a lane the face walks twice (Q290) > down at 25 m: 60 and 25 m wide
+AssertionError: expected [ 6000, 3000 ] to deeply equal [ 6000, 2500 ]
+
+- Expected
++ Received
+
+  [
+    6000,
+-   2500,
++   3000,
+  ]
+
+ ❯ test/infill/plan/judge.test.ts:34:41
+     32|       const cut = [P(c.x, 3000), P(c.x, c.to)];
+     33|       for (const chain of [cut, cut.slice().reverse()]) {
+     34|         expect(read(RING, chain, true)).toEqual(c.left);
+       |                                         ^
+     35|         expect(read(jointed(c.x), chain, true), 'a vertex of both walk…
+     36|         expect(read(RING, chain, false), 'as the arena\'s ladder reads…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

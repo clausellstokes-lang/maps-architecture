@@ -1,0 +1,1 @@
+applied M1f: THE TRAP: portalIndex is not taken back after a refused candidate

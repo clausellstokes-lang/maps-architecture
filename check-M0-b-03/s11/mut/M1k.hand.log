@@ -1,0 +1,84 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1822313965 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1822313965 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/plan/ladder.test.ts (11 tests) 4233ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2003ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 433ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 430ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 468ms
+     ✓ a junction two lanes share belongs to the cut that made it; the later lane adds its arm and no name 312ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 10034ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 9916ms
+ ❯ |layout| test/infill/plan/groups.test.ts (8 tests | 2 failed) 6765ms
+   ✓ districts in groups (line 2) (5)
+     ✓ each goes into the first group that holds none it shares an outline vertex with: a shared corner is enough 3ms
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 548ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 458ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2425ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3282ms
+   ❯ the edge a block records is the finished net's (line 3) (3)
+     × a street that ends at a stopped block's corner later in the same district: read again when the net is complete, no draw and no cut more 19ms
+     × the same from a later group's lane: read again on the finished map at the stage's end 14ms
+     ✓ a district no later lane reaches is not read again 12ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1203ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 973ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 273ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > the edge a block records is the finished net's (line 3) > a street that ends at a stopped block's corner later in the same district: read again when the net is complete, no draw and no cut more
+AssertionError: expected [] to deeply equal [ '8000,0 14000,6000' ]
+
+- Expected
++ Received
+
+- [
+-   "8000,0 14000,6000",
+- ]
++ []
+
+ ❯ test/infill/plan/groups.test.ts:227:86
+    225|     const [, off] = plan(false);
+    226|     const [f, on] = plan(true);
+    227|     expect(on.lanes.map((l) => ringText([l.chain[0], l.chain[l.chain.l…
+       |                                                                                      ^
+    228|     expect(on.report).toEqual(off.report);
+    229|     expect(on.counts.settled).toMatchObject({ moved: 1 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > the edge a block records is the finished net's (line 3) > the same from a later group's lane: read again on the finished map at the stage's end
+AssertionError: expected [ +0, +0 ] to deeply equal [ +0, 1 ]
+
+- Expected
++ Received
+
+  [
+    0,
+-   1,
++   0,
+  ]
+
+ ❯ test/infill/plan/groups.test.ts:248:48
+    246|     const at = on.findIndex((x) => x.job.i === 0);
+    247|     expect(on[at].group, 'the case: the west field is planned first').…
+    248|     expect(on.map((x) => x.plan.lanes.length)).toEqual(on.map((x) => (…
+       |                                                ^
+    249|     expect(westOf(on[at].plan)?.kerb).not.toEqual(westOf(off[at].plan)…
+    250|     expect(on[at].plan.counts.settled, 'not in its own district').toEq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 44 passed (46)
+   Start at  12:44:45
+   Duration  30.44s (tests 76%, transform 15%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/mut/M1k.hand.json

@@ -1,0 +1,1 @@
+{"id": "L1-8", "what": "S9's squared cuts of rungs (b) and (a) not tried", "rc": 1, "red": ["Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 189ms"], "why": []}

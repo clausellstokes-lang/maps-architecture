@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+stdout | test/plan-first/zz-probe-seeds.test.ts > probe P1: integrated river > seed 13
+P1 integrated river seed 13: {"districts":18,"replayed":18,"faces":191,"lines":277,"farLines":38,"ends":554,"junctionEnds":488,"levelZeroEnds":8,"levelZeroWays":0,"seams":228,"twoSeamLines":62,"portals":202,"runs":277,"runPortals":245,"bounding":156,"seamAt":3363,"seamByFarSide":84,"junctionRows":399,"cuts":158,"refusedBoth":1,"takenOut":2,"lanes":155,"slits":0,"lanePortals":38,"crossroads":0,"sequences":288,"sequenceCuts":1701,"sequenceArms":329}; stopped []; wrong 0
+
+stdout | test/plan-first/zz-probe-seeds.test.ts > probe P1: integrated river > seed 14
+P1 integrated river seed 14: {"districts":33,"replayed":33,"faces":223,"lines":302,"farLines":72,"ends":604,"junctionEnds":528,"levelZeroEnds":0,"levelZeroWays":0,"seams":836,"twoSeamLines":84,"portals":352,"runs":302,"runPortals":272,"bounding":176,"seamAt":3504,"seamByFarSide":109,"junctionRows":394,"cuts":159,"refusedBoth":0,"takenOut":1,"lanes":158,"slits":1,"lanePortals":32,"crossroads":0,"sequences":528,"sequenceCuts":3085,"sequenceArms":826}; stopped []; wrong 0
+
+stdout | test/plan-first/zz-probe-seeds.test.ts > probe P1: integrated river > seed 15
+P1 integrated river seed 15: {"districts":29,"replayed":29,"faces":228,"lines":322,"farLines":58,"ends":644,"junctionEnds":550,"levelZeroEnds":0,"levelZeroWays":0,"seams":614,"twoSeamLines":88,"portals":498,"runs":322,"runPortals":412,"bounding":194,"seamAt":3881,"seamByFarSide":90,"junctionRows":429,"cuts":170,"refusedBoth":0,"takenOut":0,"lanes":170,"slits":0,"lanePortals":42,"crossroads":0,"sequences":464,"sequenceCuts":2601,"sequenceArms":768}; stopped []; wrong 0
+
+stdout | test/plan-first/zz-probe-seeds.test.ts > probe P1: integrated river > seed 16
+P1 integrated river seed 16: {"districts":34,"replayed":34,"faces":241,"lines":321,"farLines":68,"ends":642,"junctionEnds":552,"levelZeroEnds":0,"levelZeroWays":0,"seams":962,"twoSeamLines":88,"portals":318,"runs":321,"runPortals":245,"bounding":179,"seamAt":3832,"seamByFarSide":128,"junctionRows":424,"cuts":173,"refusedBoth":0,"takenOut":0,"lanes":173,"slits":0,"lanePortals":34,"crossroads":0,"sequences":544,"sequenceCuts":3040,"sequenceArms":848}; stopped []; wrong 0
+
+stdout | test/plan-first/zz-probe-seeds.test.ts > probe P1: integrated river > seed 17
+P1 integrated river seed 17: {"districts":44,"replayed":44,"faces":258,"lines":326,"farLines":70,"ends":652,"junctionEnds":552,"levelZeroEnds":19,"levelZeroWays":0,"seams":840,"twoSeamLines":94,"portals":320,"runs":326,"runPortals":315,"bounding":187,"seamAt":3937,"seamByFarSide":129,"junctionRows":437,"cuts":171,"refusedBoth":0,"takenOut":1,"lanes":170,"slits":0,"lanePortals":36,"crossroads":0,"sequences":704,"sequenceCuts":4074,"sequenceArms":1069}; stopped []; wrong 0
+
+stdout | test/plan-first/zz-probe-seeds.test.ts > probe P1: integrated river > seed 18
+P1 integrated river seed 18: {"districts":43,"replayed":43,"faces":243,"lines":329,"farLines":80,"ends":658,"junctionEnds":574,"levelZeroEnds":0,"levelZeroWays":0,"seams":1138,"twoSeamLines":102,"portals":307,"runs":329,"runPortals":264,"bounding":208,"seamAt":3798,"seamByFarSide":144,"junctionRows":412,"cuts":158,"refusedBoth":0,"takenOut":1,"lanes":157,"slits":0,"lanePortals":39,"crossroads":0,"sequences":688,"sequenceCuts":3918,"sequenceArms":1034}; stopped []; wrong 0
+
+ ✓ |bench| test/plan-first/zz-probe-seeds.test.ts (6 tests) 246325ms
+   ✓ probe P1: integrated river (6)
+     ✓ seed 13 40535ms
+     ✓ seed 14 44043ms
+     ✓ seed 15 26733ms
+     ✓ seed 16 41741ms
+     ✓ seed 17 49486ms
+     ✓ seed 18 43784ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  06:36:28
+   Duration  251.13s (tests 98%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s10/p1/integrated-river.json

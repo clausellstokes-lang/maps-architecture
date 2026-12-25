@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 653687304 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=653687304 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 941ms
+   ❯ lanes on the copy (4)
+     × a lane with both ends on one edge of a street, whichever comes first: the street gains both points in its own order 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane with both ends on one edge of a street, whichever comes first: the street gains both points in its own order
+RangeError: plan/town: no line of the edge a lane ends on holds it: (2000, 30000)
+ ❯ check src/infill/plan/town.ts:130:21
+    128|
+    129| function check(holds: boolean, why: string): asserts holds {
+    130|   if (!holds) throw new RangeError(`plan/town: ${why}`);
+       |                     ^
+    131| }
+    132|
+ ❯ lengthened src/infill/plan/town.ts:346:3
+ ❯ cutLane src/infill/plan/town.ts:382:16
+ ❯ lane test/infill/plan/town.test.ts:95:13
+ ❯ test/infill/plan/town.test.ts:245:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:32:47
+   Duration  4.54s (transform 65%, tests 21%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.86s · 65% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

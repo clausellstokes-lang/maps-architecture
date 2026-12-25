@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+ ❯ |bench| test/plan-first/town-integrated-river.test.ts (13 tests | 1 failed | 11 skipped) 94458ms
+   ❯ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     × seed 2 49831ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > seed 2
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:dfmabwjq55k29 at its turn: the seam at 2028,-15587: the copy [\"seam:cchb4j6v3tr3p\",\"way:2\"], the arena [\"seam:f0cgm0c2ejtfd\",\"way:2\"]",
++   "district:dfmabwjq55k29 at its turn: the seam at 2028,-15587: the copy [\"seam:cchb4j6v3tr3p\",\"way:2\"], the arena [\"seam:f0cgm0c2ejtfd\",\"way:2\"]",
++   "district:dfmabwjq55k29 at its turn: the seam at 2044,-14099: the copy [\"seam:cchb4j6v3tr3p\",\"way:2\"], the arena [\"seam:f0cgm0c2ejtfd\",\"way:2\"]",
++   "district:dfmabwjq55k29 at its turn: the seam at 2044,-14099: the copy [\"seam:cchb4j6v3tr3p\",\"way:2\"], the arena [\"seam:f0cgm0c2ejtfd\",\"way:2\"]",
++   "district:dfmabwjq55k29 at its turn: the seam at 1897,-12716: the copy [\"seam:cchb4j6v3tr3p\",\"way:2\"], the arena [\"seam:f0cgm0c2ejtfd\",\"way:2\"]",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 11 skipped (13)
+   Start at  07:03:00
+   Duration  98.77s (tests 96%, transform 4%, import 1%)
+

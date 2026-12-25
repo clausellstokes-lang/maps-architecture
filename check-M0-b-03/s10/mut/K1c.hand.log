@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 919221489 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=919221489 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 2 failed) 958ms
+   ❯ a district read once (4)
+     × an end is a junction where another line of level 1 passes and no way ends: not on a shore, not on a way of level 0, not at a corner 10ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > an end is a junction where another line of level 1 passes and no way ends: not on a shore, not on a way of level 0, not at a corner
+AssertionError: a shore, the north street: expected [ true, true ] to deeply equal [ false, true ]
+
+- Expected
++ Received
+
+  [
+-   false,
++   true,
+    true,
+  ]
+
+ ❯ test/infill/plan/town.test.ts:124:62
+    122|     const ends = (t: Town, id: string): unknown => lineEnds(t, line(t,…
+    123|     const a = read(A);
+    124|     expect(ends(a, 'way:west'), 'a shore, the north street').toEqual([…
+       |                                                              ^
+    125|     expect(ends(a, 'way:north'), 'a far passing street, a far corner')…
+    126|     expect(ends(a, 'way:up')).toEqual([true, true]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+AssertionError: the shore, the closed way: expected [ true, true ] to deeply equal [ false, true ]
+
+- Expected
++ Received
+
+  [
+-   false,
++   true,
+    true,
+  ]
+
+ ❯ test/infill/plan/town.test.ts:194:75
+    192|     expect(said(four)).toEqual([['10500,0', true, ['way:4'], null], ['…
+    193|     expect(runs(a, 'way:isle')).toEqual([['10500,6000', '11000,6000', …
+    194|     expect(lineEnds(a, line(a, 'way:4'), 0), 'the shore, the closed wa…
+       |                                                                           ^
+    195|
+    196|     // On to a lane's end across the street: one more arm on the junct…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  06:30:10
+   Duration  5.46s (transform 69%, tests 18%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.65s · 69% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 304132227 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=304132227 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 1073ms
+   ❯ a district read once (4)
+     × each way that bounds or touches it is one line, whole; a way that only passes a far end of one is held beside them; a shore is none 35ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > each way that bounds or touches it is one line, whole; a way that only passes a far end of one is held beside them; a shore is none
+AssertionError: expected [ 'way:art', 'way:mid', …(3) ] to deeply equal [ 'way:art', 'way:mid', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "way:art",
+    "way:mid",
+    "way:north",
++   "way:quay",
+    "way:top",
+  ]
+
+ ❯ test/infill/plan/town.test.ts:117:38
+    115|     const bare = new Map([...f.widths].filter(([id]) => id !== 'way:qu…
+    116|     const c = readDistrict(f.plat, GROUND, B, bare, f.seams, PARTS);
+    117|     expect(c.lines.map((l) => l.id)).toEqual(['way:art', 'way:mid', 'w…
+       |                                      ^
+    118|     expect(c.lines[line(c, 'way:mid')].halfWidthCm, 'a way of level 1 …
+    119|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:30:03
+   Duration  5.94s (transform 70%, tests 19%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.02s · 70% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

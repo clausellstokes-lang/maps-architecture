@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion > seed 1
+CENSUS fusion seed 1: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion > seed 2
+CENSUS fusion seed 2: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion > seed 3
+CENSUS fusion seed 3: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion > seed 4
+CENSUS fusion seed 4: {"ways":10,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion > seed 5
+CENSUS fusion seed 5: {"ways":9,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion > seed 6
+CENSUS fusion seed 6: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion > seed 7
+CENSUS fusion seed 7: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion > seed 8
+CENSUS fusion seed 8: {"ways":10,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion > seed 9
+CENSUS fusion seed 9: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion > seed 10
+CENSUS fusion seed 10: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion > seed 11
+CENSUS fusion seed 11: {"ways":9,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion > seed 12
+CENSUS fusion seed 12: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion > total
+CENSUS TOTAL fusion: {"ways":98,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  07:17:46
+   Duration  124.95s (tests 97%, transform 3%)
+

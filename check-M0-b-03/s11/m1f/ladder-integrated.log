@@ -1,0 +1,4 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror3
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1661553363 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1661553363 draws the same cases (Q96, C-0057)

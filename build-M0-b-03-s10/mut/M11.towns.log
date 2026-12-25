@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |bench| test/plan-first/town-integrated.test.ts (13 tests | 1 failed | 9 skipped) 19343ms
+   ❯ integrated: a district read once is the arena's, before its lanes and after (13)
+     × seed 1 19332ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > seed 1
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:1cjkxbz67mrwc with its lanes: the line way:0s3zw29bdmsak: the copy [[\"29340,-3912\",\"32304,-3756\",\"33224,-3849\",\"35167,-4044\"]], the arena [[\"35167,-4044\",\"33224,-3849\",\"32304,-3756\",\"29340,-3912\"]]",
++   "district:1cjkxbz67mrwc with its lanes: the line way:d5svv6dwphkfe: the copy [[\"30305,38\",\"30337,28\",\"31144,-225\",\"31946,-495\",\"32681,-760\",\"32741,-782\",\"33530,-1087\",\"34312,-1408\",\"35087,-1747\",\"35855,-2102\"]], the arena [[\"35855,-2102\",\"35087,-1747\",\"34312,-1408\",\"33530,-1087\",\"32741,-782\",\"32681,-760\",\"31946,-495\",\"31144,-225\",\"30337,28\",\"30305,38\"]]",
++   "district:1cjkxbz67mrwc with its lanes: the line way:07hfvtmt6ekky: the copy [[\"28929,-11716\",\"31610,-12727\",\"32275,-13104\",\"34072,-14124\"]], the arena [[\"34072,-14124\",\"32275,-13104\",\"31610,-12727\",\"28929,-11716\"]]",
++   "district:1cjkxbz67mrwc with its lanes: the line way:1qgh6affk7wgm: the copy [[\"32275,-13104\",\"32187,-13260\",\"30497,-16238\",\"31009,-18819\",\"31106,-19309\"]], the arena [[\"31106,-19309\",\"31009,-18819\",\"30497,-16238\",\"32187,-13260\",\"32275,-13104\"]]",
++   "district:1ddgq9j6m2wcf with its lanes: the line way:4v92p24mcn8r6: the copy [[\"1623,21699\",\"1344,18441\",\"1245,17288\",\"844,12615\",\"818,12597\",\"-1291,11186\",\"-2963,10067\",\"-4157,9269\",\"-4728,8887\",\"-5572,8322\",\"-6915,7423\",\"-8019,6684\",\"-8351,6461\"]], the arena [[\"-8351,6461\",\"-8019,6684\",\"-6915,7423\",\"-5572,8322\",\"-4728,8887\",\"-4157,9269\",\"-2963,10067\",\"-1291,11186\",\"818,12597\",\"844,12615\",\"1245,17288\",\"1344,18441\",\"1623,21699\"]]",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (13)
+   Start at  05:14:28
+   Duration  23.02s (tests 85%, transform 13%, import 2%)
+

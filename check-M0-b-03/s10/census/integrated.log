@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated > seed 1
+CENSUS integrated seed 1: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated > seed 2
+CENSUS integrated seed 2: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated > seed 3
+CENSUS integrated seed 3: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated > seed 4
+CENSUS integrated seed 4: {"ways":10,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated > seed 5
+CENSUS integrated seed 5: {"ways":9,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated > seed 6
+CENSUS integrated seed 6: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated > seed 7
+CENSUS integrated seed 7: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated > seed 8
+CENSUS integrated seed 8: {"ways":10,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated > seed 9
+CENSUS integrated seed 9: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated > seed 10
+CENSUS integrated seed 10: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated > seed 11
+CENSUS integrated seed 11: {"ways":9,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated > seed 12
+CENSUS integrated seed 12: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated > total
+CENSUS TOTAL integrated: {"ways":98,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  07:14:55
+   Duration  170.78s (tests 97%, transform 2%)
+

@@ -1,0 +1,68 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 871677150 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=871677150 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 2 failed) 732ms
+   ❯ a district read once (4)
+     × a street two districts lie across holds two seams: a portal goes to the one whose far district stands there 9ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > a street two districts lie across holds two seams: a portal goes to the one whose far district stands there
+AssertionError: expected 'seam:ac way:north' to be 'seam:ad way:north' // Object.is equality
+
+Expected: "seam:ad way:north"
+Received: "seam:ac way:north"
+
+ ❯ test/infill/plan/town.test.ts:151:34
+    149|     };
+    150|     expect(beside(P(0, H))).toBe('seam:ac way:north');
+    151|     expect(beside(P(20_000, H))).toBe('seam:ad way:north');
+       |                                  ^
+    152|     expect(beside(P(20_000, H), line(a, 'way:art'))).toBe('seam:ab way…
+    153|     // Planned on a line with no seam, or on none: the others there, b…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+AssertionError: expected [ [ '15000,17500', true, …(2) ], …(1) ] to deeply equal [ [ '15000,17500', true, …(2) ], …(1) ]
+
+- Expected
++ Received
+
+@@ -14,11 +14,11 @@
+      [
+        "way:north",
+        "way:2",
+      ],
+      [
+-       "seam:ad",
++       "seam:ac",
+        "way:north",
+        360,
+      ],
+    ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:183:23
+    181|     // Two lanes from the north street: across from D, across from C. …
+    182|     const two = cut('way:2', P(5000, 20_000), [P(15_000, 17_500), P(15…
+    183|     expect(said(two)).toEqual([['15000,17500', true, ['way:1', 'way:2'…
+       |                       ^
+    184|     const three = cut('way:3', P(5000, 20_000), [P(5000, 12_500), P(50…
+    185|     expect(said(three)[1]).toEqual(['5000,30000', true, ['way:north', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  06:32:14
+   Duration  4.45s (transform 69%, tests 17%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.97s · 69% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

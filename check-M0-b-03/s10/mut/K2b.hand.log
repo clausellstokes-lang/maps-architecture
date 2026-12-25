@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1944471313 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1944471313 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 1213ms
+   ❯ a district read once (4)
+     × the seams that hold a line, with every portal and its width whoever made it; the gap reads a portal round a far corner 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > the seams that hold a line, with every portal and its width whoever made it; the gap reads a portal round a far corner
+AssertionError: expected [ true, [] ] to deeply equal [ true, [ '-10000,30000 400' ] ]
+
+- Expected
++ Received
+
+  [
+    true,
+-   [
+-     "-10000,30000 400",
+-   ],
++   [],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:137:39
+    135|     ]);
+    136|     expect(portalsOf(a, 'way:art')).toEqual([true, ['20000,10000 420']…
+    137|     expect(portalsOf(a, 'way:north')).toEqual([true, ['-10000,30000 40…
+       |                                       ^
+    138|     expect(portalsOf(a, 'way:west')).toEqual([false, []]);
+    139|     expect(() => runPortals(a, line(a, 'way:top'), 0, REACH)).toThrow(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:30:37
+   Duration  6.21s (transform 68%, tests 20%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.06s · 68% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

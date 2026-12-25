@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 4159ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #330, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 634ms
+     ✓ F-CUT holed #464, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 3247ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 4267ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1258ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1128ms
+     ✓ triangular: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 867ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 557ms
+     ✓ holed: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 452ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 5853ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 3071ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1171ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 1607ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 261ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 17943ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 731ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 2276ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 14932ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 429ms
+
+ Test Files  6 passed (6)
+      Tests  28 passed (28)
+   Start at  09:35:23
+   Duration  41.11s (tests 82%, transform 10%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/near/chunk-007.json

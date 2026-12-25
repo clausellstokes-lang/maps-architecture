@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/refused.test.ts (9 tests | 1 failed) 161ms
+   ❯ rules 2 and 3: the exchange, and the end (3)
+     × a back lane refused because a half would be too narrow becomes an alley, by its width, its class and its record; without the flag, or refused on, the block keeps rear plots 51ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (9)
+   Start at  09:17:49
+   Duration  3.96s (transform 81%, import 14%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.08s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/refused.test.ts > rules 2 and 3: the exchange, and the end > a back lane refused because a half would be too narrow becomes an alley, by its width, its class and its record; without the flag, or refused on, the block keeps rear plots
+AssertionError: expected { interior: 'court', lanes: [], …(1) } to deeply equal { interior: 'rear_plots', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "interior": "rear_plots",
++   "interior": "court",
+    "lanes": [],
+    "refused": [
+      "width",
+    ],
+  }
+
+ ❯ test/infill/plan/refused.test.ts:105:23
+    103|     recordsHold(p);
+    104|     const off = block([ring(...RECT)], 17, 'backLane', fallingSpines, …
+    105|     expect(told(off)).toEqual({ interior: 'rear_plots', lanes: [], ref…
+       |                       ^
+    106|     expect(off.report.warnings).toEqual({ W_DEEP_SPINE_REFUSED: 1 });
+    107|     expect(told(block([ring(...RECT)], 17, 'backLane', todaysSpines)))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

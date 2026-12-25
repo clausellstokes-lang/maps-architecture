@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+ ❯ |bench| test/plan-first/town-integrated-river.test.ts (13 tests | 2 failed | 11 skipped) 89609ms
+   ❯ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     × seed 1 36700ms
+     × seed 2 52904ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > seed 1
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:1ddgq9j6m2wcf at its turn: the seams: the copy [[\"seam:9hs7wy15cbw90\",[\"district:dkm5jnyyyzfbw\",\"district:fw3g616078gbw\"],[\"way:1\"],[]],[\"seam:cmvkc3p68qbqh\",[\"district:2kzjx10xn4yk5\",\"district:4n5jpr9q6301t\"],[\"way:1\"],[]],[\"seam:2dnwqy5229nfe\",[\"district:2s9ett3zhrda8\",\"district:4n5jpr9q6301t\"],[\"way:1\"],[]],[\"seam:a5bh7zqjtvgf8\",[\"district:1ddgq9j6m2wcf\",\"district:dfmabwjq55k29\"],[\"way:0\"],[]],[\"seam:c65n3mg98pbsy\",[\"district:1ddgq9j6m2wcf\",\"district:eew8m6z8ykfep\"],[\"way:4\"],[]],[\"seam:83zezngrq37qz\",[\"district:1cjkxbz67mrwc\",\"district:fw3g616078gbw\"],[\"way:5\"],[]],[\"seam:0rwzj921",
++   "district:1ddgq9j6m2wcf at its turn: the portals of way:5: the copy [true,[]], the arena [true,[\"40319,-6414 335.5230274234194\"]]",
++   "district:1ddgq9j6m2wcf with its lanes: the seams: the copy [[\"seam:9hs7wy15cbw90\",[\"district:dkm5jnyyyzfbw\",\"district:fw3g616078gbw\"],[\"way:1\"],[]],[\"seam:cmvkc3p68qbqh\",[\"district:2kzjx10xn4yk5\",\"district:4n5jpr9q6301t\"],[\"way:1\"],[]],[\"seam:2dnwqy5229nfe\",[\"district:2s9ett3zhrda8\",\"district:4n5jpr9q6301t\"],[\"way:1\"],[]],[\"seam:a5bh7zqjtvgf8\",[\"district:1ddgq9j6m2wcf\",\"district:dfmabwjq55k29\"],[\"way:0\"],[\"1170,-6085 466.7067444334745\",\"-4943,-16714 427.1348575385088\",\"-6549,-20423 368.78899583581267\"]],[\"seam:c65n3mg98pbsy\",[\"district:1ddgq9j6m2wcf\",\"district:eew8m6z8ykfep\"],[\"way:4\"],[\"18902",
++   "district:1ddgq9j6m2wcf with its lanes: the portals of way:5: the copy [true,[]], the arena [true,[\"40319,-6414 335.5230274234194\"]]",
++   "district:2kzjx10xn4yk5 at its turn: the seams: the copy [[\"seam:9hs7wy15cbw90\",[\"district:dkm5jnyyyzfbw\",\"district:fw3g616078gbw\"],[\"way:1\"],[]],[\"seam:cmvkc3p68qbqh\",[\"district:2kzjx10xn4yk5\",\"district:4n5jpr9q6301t\"],[\"way:1\"],[]],[\"seam:cx9abypmgxmbj\",[\"district:2kzjx10xn4yk5\",\"district:2s9ett3zhrda8\"],[\"way:8\"],[]],[\"seam:2dnwqy5229nfe\",[\"district:2s9ett3zhrda8\",\"district:4n5jpr9q6301t\"],[\"way:1\"],[]],[\"seam:a5bh7zqjtvgf8\",[\"district:1ddgq9j6m2wcf\",\"district:dfmabwjq55k29\"],[\"way:0\"],[]],[\"seam:7kf7w4ckb4n8e\",[\"district:68nj555embmh1\",\"district:dkm5jnyyyzfbw\"],[\"way:8\"],[]],[\"seam:8xd4jt5t",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |bench| test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > seed 2
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:1cjkxbz67mrwc at its turn: the seams: the copy [[\"seam:9hs7wy15cbw90\",[\"district:1f5zc9pmw2eqx\",\"district:68nj555embmh1\"],[\"way:3\"],[]],[\"seam:ec5vq877fpkwa\",[\"district:2s9ett3zhrda8\",\"district:3fvjv43e8z408\"],[\"way:3\"],[]],[\"seam:2dnwqy5229nfe\",[\"district:3fvjv43e8z408\",\"district:fw3g616078gbw\"],[\"way:3\"],[]],[\"seam:cchb4j6v3tr3p\",[\"district:47xb61jjvvnpd\",\"district:dfmabwjq55k29\"],[\"way:2\"],[]],[\"seam:7kf7w4ckb4n8e\",[\"district:1cjkxbz67mrwc\",\"district:47xb61jjvvnpd\"],[\"way:5\"],[]],[\"seam:f0cgm0c2ejtfd\",[\"district:1cjkxbz67mrwc\",\"district:dfmabwjq55k29\"],[\"way:2\"],[]],[\"seam:cmqjmqvr",
++   "district:1cjkxbz67mrwc with its lanes: the seams: the copy [[\"seam:9hs7wy15cbw90\",[\"district:1f5zc9pmw2eqx\",\"district:68nj555embmh1\"],[\"way:3\"],[]],[\"seam:ec5vq877fpkwa\",[\"district:2s9ett3zhrda8\",\"district:3fvjv43e8z408\"],[\"way:3\"],[]],[\"seam:2dnwqy5229nfe\",[\"district:3fvjv43e8z408\",\"district:fw3g616078gbw\"],[\"way:3\"],[]],[\"seam:cchb4j6v3tr3p\",[\"district:47xb61jjvvnpd\",\"district:dfmabwjq55k29\"],[\"way:2\"],[]],[\"seam:7kf7w4ckb4n8e\",[\"district:1cjkxbz67mrwc\",\"district:47xb61jjvvnpd\"],[\"way:5\"],[\"12231,-18230 377.36930068648945\",\"17943,-20120 320.90783186769596\",\"15559,-19137 319.2796176932035\",\"6",
++   "district:1ddgq9j6m2wcf at its turn: the seams: the copy [[\"seam:cmqjmqvry5m82\",[\"district:1cjkxbz67mrwc\",\"district:dfmabwjq55k29\"],[\"way:0\"],[]],[\"seam:der0jsrnz9bcf\",[\"district:1ddgq9j6m2wcf\",\"district:dkm5jnyyyzfbw\"],[\"way:0\"],[]],[\"seam:8c6z0gev7vxyp\",[\"district:2kzjx10xn4yk5\",\"district:54eba96pg1gq8\"],[\"way:1\"],[]],[\"seam:7cpdcrcz2z9dh\",[\"district:1rea068hebszh\",\"district:25wg6rv78pjen\"],[\"way:1\"],[]],[\"seam:2dwwhw1f5cy1m\",[\"district:8y27cwtgh2bzs\",null],[\"way:1\"],[]],[\"seam:89egwhnnwwpwv\",[\"district:0g4hs0tz73zfp\",\"district:49zqj784apb9t\"],[\"way:1\"],[]],[\"seam:av6k29nh2mqz7\",[\"district:0g",
++   "district:1ddgq9j6m2wcf at its turn: the portals of way:0: the copy [true,[]], the arena [true,[\"-2133,7494 313.93439211124064\"]]",
++   "district:1ddgq9j6m2wcf at its turn: the portals of way:1: the copy [true,[]], the arena [true,[\"-10331,38748 309.72479623552795\"]]",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 skipped (13)
+   Start at  07:08:56
+   Duration  93.44s (tests 96%, transform 3%, import 1%)
+

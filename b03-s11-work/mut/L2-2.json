@@ -1,0 +1,1 @@
+{"id": "L2-2", "what": "sharing tested by edge alone", "rc": 1, "red": ["three districts round one vertex make three groups; two that share a corner alone are never in one 368ms"], "why": []}

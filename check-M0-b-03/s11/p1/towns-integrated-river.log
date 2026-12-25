@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+stdout | test/plan-first/zz-probe-towns.test.ts > probe P1 integrated river > told
+PROBE P1 integrated river seeds 13,14,15,16: {"districts":31,"refused":0,"blocks":736,"lanes":680,"slits":1,"portals":110,"crossings":0,"courts":8,"stopped":0,"holed":0,"spines":19,"tries":1374,"why":{"E_NOT_TWO_CROSSINGS":1,"angle":1,"contact":22,"kerb-arrival":147,"landing":22,"needle":1,"none":2,"width":457}}
+
+ ✓ |bench| test/plan-first/zz-probe-towns.test.ts (5 tests) 147333ms
+   ✓ probe P1 integrated river (5)
+     ✓ seed 13 42001ms
+     ✓ seed 14 47835ms
+     ✓ seed 15 13387ms
+     ✓ seed 16 44101ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  12:57:51
+   Duration  154.47s (tests 95%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/p1/towns-integrated-river.json

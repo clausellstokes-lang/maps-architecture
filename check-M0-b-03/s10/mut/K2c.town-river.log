@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+ ❯ |bench| test/plan-first/town-integrated-river.test.ts (13 tests | 2 failed | 11 skipped) 103420ms
+   ❯ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     × seed 1 47480ms
+     × seed 2 55937ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > seed 1
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:2s9ett3zhrda8 at its turn: the portals of way:3: the copy [true,[]], the arena [true,[\"8376,37523 338.8223066162434\"]]",
++   "district:2s9ett3zhrda8 with its lanes: the portals of way:3: the copy [true,[]], the arena [true,[\"8376,37523 338.8223066162434\"]]",
++   "district:47xb61jjvvnpd at its turn: the portals of way:3: the copy [true,[]], the arena [true,[\"8376,37523 338.8223066162434\"]]",
++   "district:47xb61jjvvnpd at its turn: the portals of way:338gc8js388hf: the copy [false,[]], the arena [true,[\"12734,-2452 403.5435491888951\"]]",
++   "district:47xb61jjvvnpd at its turn: the portals of way:4: the copy [true,[\"18902,-6294 402.8717134853444\",\"23287,-6410 392.1181514468456\",\"21319,-6767 378.9622964663537\"]], the arena [true,[\"18902,-6294 402.8717134853444\",\"23287,-6410 392.1181514468456\",\"21319,-6767 378.9622964663537\",\"12734,-2452 403.5435491888951\",\"8457,-1599 392.92864320843773\"]]",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |bench| test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > seed 2
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:1ddgq9j6m2wcf at its turn: the portals of way:1: the copy [true,[]], the arena [true,[\"-10331,38748 309.72479623552795\"]]",
++   "district:1ddgq9j6m2wcf with its lanes: the portals of way:1: the copy [true,[]], the arena [true,[\"-10331,38748 309.72479623552795\"]]",
++   "district:1rea068hebszh at its turn: the portals of way:1: the copy [true,[]], the arena [true,[\"-10331,38748 309.72479623552795\"]]",
++   "district:1rea068hebszh with its lanes: the portals of way:1: the copy [true,[]], the arena [true,[\"-10331,38748 309.72479623552795\"]]",
++   "district:25wg6rv78pjen at its turn: the portals of way:1: the copy [true,[]], the arena [true,[\"-10331,38748 309.72479623552795\"]]",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 skipped (13)
+   Start at  06:54:24
+   Duration  107.79s (tests 96%, transform 3%, import 1%)
+

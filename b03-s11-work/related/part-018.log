@@ -1,0 +1,114 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/field.test.ts (8 tests) 499ms
+   ✓ the field T (6)
+     ✓ the water-pull term at weight 0 is byte-identical to the term absent; at a positive weight it lowers T 336ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 673ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 564ms
+ ✓ |layout| test/siting/fwall.test.ts (10 tests) 2151ms
+   ✓ F-WALL's gate rungs (C-0085) (10)
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 355ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3) 581ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 763ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1476ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 410ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 9329ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 901ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 379ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: an edge is held against under a twentieth of the sides of the rings its box meets 7779ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 3988ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 331ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 315ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 1834ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1133ms
+ ✓ |layout| test/siting/levelset.test.ts (18 tests) 2394ms
+   ✓ the stage-1 level set (C-0017) (18)
+     ✓ seed 1: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 810ms
+     ✓ seed 7: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 472ms
+     ✓ seed 20251005: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 524ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 766ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 375ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 2864ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1821ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 388ms
+ ✓ |layout| test/siting/rounded.test.ts (23 tests) 5645ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (4)
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 595ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1380ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 2031ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 1078ms
+ ❯ |layout| test/siting/selection.test.ts (9 tests | 2 failed) 16508ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (7)
+     ✓ with pins A, then B, then A 110ms
+     ✓ with another threshold between 84ms
+     ✓ with other rings kept clear between: none, one on the edge of the selection, another there, both; and a ring added to the list handed in 206ms
+     ✓ with a second field between, on the same lattice object, at the same threshold, with other costs 61ms
+     ✓ an empty selection, asked twice 35ms
+     ✓ two calls that differ in pins alone take the selection once 7ms
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 4378ms
+   ❯ no source of the package writes what a kept selection stands on (2)
+     × no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 6363ms
+     × it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none 5077ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 771ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 494ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "infill/planner.ts: this.x = a()",
++   "infill/planner.ts: this.y = a()",
++ ]
+
+ ❯ test/siting/selection.test.ts:136:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none
+AssertionError: expected [ …(3) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "siting/levelset.ts: f.lattice.points[0].x = 1 as Cm",
++   "infill/planner.ts: this.x = a()",
++   "infill/planner.ts: this.y = a()",
+  ]
+
+ ❯ test/siting/selection.test.ts:163:21
+    161|       'z8(s).reverse()', 's.contour.length = 0', 'f.lattice.costs.rese…
+    162|     ]));
+    163|     expect(r.moved).toEqual(at(['f.lattice.points[0].x = 1 as Cm']));
+       |                     ^
+    164|   });
+    165| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  2 failed | 151 passed (153)
+   Start at  11:58:23
+   Duration  60.97s (tests 79%, import 13%, transform 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s11-work/related/part-018.json

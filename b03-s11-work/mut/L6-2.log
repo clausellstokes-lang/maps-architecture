@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 3988ms
+   ❯ a face whose road edge stands in several parts (Q220) (4)
+     × the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks 23ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (11)
+   Start at  09:16:27
+   Duration  7.82s (tests 52%, transform 39%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.00s · 39% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks
+AssertionError: expected { stopped: 1, cut: 1, under: +0, …(1) } to match object { stopped: +0, cut: 1, under: +0 }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "cut": 1,
+-   "stopped": 0,
++   "stopped": 1,
+    "under": 0,
+  }
+
+ ❯ test/infill/plan/ladder.test.ts:306:30
+    304|     expect(p.blockFaces[0].block).toBe(addressOf('block', K, GROUND));
+    305|     expect(misnamed(p, K)).toEqual([]);
+    306|     expect(p.counts.further).toMatchObject({ stopped: 0, cut: 1, under…
+       |                              ^
+    307|     // The strip is one piece of land, as it was, and no block of a ch…
+    308|     expect(heldOnce(p, [strip])).toEqual([1]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |bench| test/plan-first/town-integrated.test.ts (13 tests | 1 failed | 9 skipped) 19035ms
+   ❯ integrated: a district read once is the arena's, before its lanes and after (13)
+     × seed 1 19024ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > seed 1
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:1ddgq9j6m2wcf: the copy is not as it was before lane 3 of a random sequence",
++   "district:1ddgq9j6m2wcf: the copy is not as it was before lane 2 of a random sequence",
++   "district:1ddgq9j6m2wcf: the copy is not as it was before lane 1 of a random sequence",
++   "district:1ddgq9j6m2wcf: the copy with its lanes taken out is not the copy as read",
++   "district:2kzjx10xn4yk5: the copy is not as it was before lane 6 of a random sequence",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (13)
+   Start at  06:16:56
+   Duration  22.78s (tests 84%, transform 13%, import 2%)
+

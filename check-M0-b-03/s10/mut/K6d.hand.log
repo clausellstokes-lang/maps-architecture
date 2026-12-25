@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 239756291 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=239756291 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 775ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+AssertionError: from its lower end, as the arena gives a run: expected [ [ '20000,20000', '0,10000' ] ] to deeply equal [ [ '0,10000', '20000,20000' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "0,10000",
+      "20000,20000",
++     "0,10000",
+    ],
+  ]
+
+ ❯ test/infill/plan/town.test.ts:175:78
+    173|     const one = cut('way:1', P(5000, 20_000), [P(20_000, 20_000), P(0,…
+    174|     expect(said(one)).toEqual([['20000,20000', true, ['way:art', 'way:…
+    175|     expect(runs(a, 'way:1'), 'from its lower end, as the arena gives a…
+       |                                                                              ^
+    176|     expect(runs(a, 'way:west')).toEqual([['0,0', '0,10000', '0,30000']…
+    177|     expect(runs(a, 'way:art')).toEqual([['20000,0', '20000,10000', '20…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:32:52
+   Duration  4.17s (transform 68%, tests 19%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.73s · 68% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

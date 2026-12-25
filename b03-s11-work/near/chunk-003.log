@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/holes.test.ts (8 tests) 1626ms
+   ✓ a deep block holding a hole: its spine never slits (N-52 (4), C-0288) (2)
+     ✓ over holed lands that stop as one deep block (two lengths, two depths, two holes, four seeds): ways agree with the blocks 1463ms
+ ✓ |layout| test/infill/fabric/ladder.test.ts (19 tests) 22ms
+ ✓ |layout| test/infill/fabric/live-subset.test.ts (5 tests) 20577ms
+   ✓ S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741) (5)
+     ✓ (P-a) beside its own entities marked retired: S8 commits, every lineage kept, every address the old one with ~1, equal to the whole-list mint 2448ms
+     ✓ (P-b) the same with each old address’s ~1 held under a foreign lineage: every address ~2, every lineage kept, equal to the whole-list mint 2353ms
+     ✓ (P-c) every one-record mint of those runs is handed no entry and no id twice, in the order of the first reach — the dup chain, then the ~k chain — and some are handed a retired entry 11345ms
+     ✓ (P-d) the further shapes: a retired entry holding the natural’s ~1, a dup-chain survivor holding the reached address’s ~1 — every address ~2, equal to the whole-list mint 4420ms
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 657ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 622ms
+ ✓ |layout| test/infill/fabric/holedStars.test.ts (3 tests) 4185ms
+   ✓ a holed face whose plan is refused E_NOT_TWO_CROSSINGS ends its ladder (queue row Q92 (a)) (2)
+     ✓ the shipped cells: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 2957ms
+     ✓ the MFCG preset: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 907ms
+   ✓ a face no foot of the slide can cut is cut by a planned cut ending square (round S9’s finding on this draw) (1)
+     ✓ star 281: every rung (c) foot is refused, none for its arrival; a cut of rung (a) or (b), squared, cuts the face 319ms
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 2200ms
+   ✓ F-WORK on cut.recursionDepth (C-0085) (4)
+     ✓ cuts fewer faces than the unlimited run, with every block still recorded 1816ms
+
+ Test Files  6 passed (6)
+      Tests  47 passed (47)
+   Start at  10:06:29
+   Duration  47.08s (tests 64%, import 27%, transform 9%, setup 1%)
+
+     Import  |layout| 346 modules were evaluated 2031 times · 12.21s total, 27% of tracked time
+             ~10.13s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/b03-s11-work/near/chunk-003.json

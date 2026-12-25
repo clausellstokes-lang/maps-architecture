@@ -1,0 +1,144 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/town-fusion.test.ts > fusion: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first fusion: {"districts":94,"replayed":94,"faces":1525,"lines":2491,"farLines":218,"ends":4982,"junctionEnds":4321,"levelZeroEnds":0,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":2491,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":3657,"cuts":1340,"refusedBoth":2,"takenOut":1,"lanes":1337,"slits":0,"lanePortals":0,"crossroads":0,"sequences":1504,"sequenceCuts":8813,"sequenceArms":1594}; stopped []
+
+ ✓ |bench| test/plan-first/town-fusion.test.ts (13 tests) 145941ms
+   ✓ fusion: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 14702ms
+     ✓ seed 2 12749ms
+     ✓ seed 3 12755ms
+     ✓ seed 4 10967ms
+     ✓ seed 5 11614ms
+     ✓ seed 6 12242ms
+     ✓ seed 7 13656ms
+     ✓ seed 8 10789ms
+     ✓ seed 9 12354ms
+     ✓ seed 10 12060ms
+     ✓ seed 11 11165ms
+     ✓ seed 12 10878ms
+ ✓ |bench| test/profile/analysers.test.ts (11 tests) 10ms
+profile: --seed is required; usage: corepack pnpm bench -- profile --seed N [--run fusion|integrated] [--stage S8] [--mode plain|cpu|count] [--cuts] [--window N] [--out DIR] [--tag T] [--interval µs] [--top N] [--frame-ha N --walled-ha N] [--no-cut-count] [--load-max L] [--load-wait S] [--fns a,b] [--joint A>B] [--exclude F]
+ ✓ |bench| test/profile/entry.test.ts (15 tests) 9ms
+ ✓ |bench| test/scaffold/smoke.test.ts (3 tests) 11ms
+scan: 2870 files (whole text 25, sources 1517, JSON strings 124, bytes only 1204); normalisationVersion 1
+scan: 120 hits (token 8, 3-gram 50, colour 0, file 0, list 62); 120 allowed, 0 unreviewed
+scan: report /tmp/plat-k06-scan-out-X7vHVw/scan-report.json (19400 bytes)
+ ✓ |bench| test/scan/scan.test.ts (9 tests) 19434ms
+   ✓ the entry resolves plat/ from its own place (N-23: a scratch copy scans itself) (3)
+     ✓ on this tree, the real run stops naming denylist.json (exit 2) while the list is absent; with the list present it runs (exit 0 or 1, never 2) 7183ms
+     ✓ on this tree with a deny-list present (a synthetic one beside it), the real run scans plat/ and exits 0 or 1, never 2 (K6-6) 12147ms
+stdout | test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated: {"districts":96,"replayed":96,"faces":2278,"lines":3146,"farLines":320,"ends":6292,"junctionEnds":5580,"levelZeroEnds":0,"levelZeroWays":0,"seams":1092,"twoSeamLines":214,"portals":2112,"runs":3146,"runPortals":2386,"bounding":1466,"seamAt":39625,"seamByFarSide":150,"junctionRows":4849,"cuts":1990,"refusedBoth":5,"takenOut":3,"lanes":1982,"slits":0,"lanePortals":370,"crossroads":0,"sequences":1536,"sequenceCuts":9086,"sequenceArms":1334}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated.test.ts (13 tests) 190048ms
+   ✓ integrated: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 19668ms
+     ✓ seed 2 16625ms
+     ✓ seed 3 15681ms
+     ✓ seed 4 15375ms
+     ✓ seed 5 15683ms
+     ✓ seed 6 15062ms
+     ✓ seed 7 17403ms
+     ✓ seed 8 14145ms
+     ✓ seed 9 14388ms
+     ✓ seed 10 15861ms
+     ✓ seed 11 14999ms
+     ✓ seed 12 15144ms
+site: 2 derivations (relief-60 × default × seeds 1–2, test) on 1 worker(s)
+site: 1 / 2
+site: 2 / 2
+site: summary ../../../../tmp/site-spike-2kHNGk/summary.json
+site: relief-60 (default): 2 runs, S6 ok 2; refused none
+site: relief-60 (default): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates pass, spans unobserved, containment pass, countLaw fail, gateWards pass, fieldBands pass, weightZero pass, corpus fail
+site: relief-60 (default) times: S1 + S4 + S6 p50 3492.3 ms over 2 runs; informative (never judged unless authoritative)
+site: FAIL — spans unobserved, countLaw fail, corpus fail; report /tmp/site-spike-2kHNGk/a/site-spike.json; times /tmp/site-spike-2kHNGk/a/site-spike-timing.json
+ ✓ |bench| test/site/compose.test.ts (12 tests) 95397ms
+   ✓ the spike only watches: the derivation equals runBase's through S6 (3)
+     ✓ relief-60, seed 1: the stage roots S1 – S6, the S6 records and the report's bugs equal runBase's (which goes on to S8) 42371ms
+     ✓ S6 composed by the harness with the switch off is the base's S6: the same roots, districts and fields digest 13577ms
+   ✓ R12-5's coarsening switch (C-0080): one step coarser hydrology and fields, nothing upstream changed (1)
+     ✓ relief-60, seed 1: hydrology 25 → 32 m, fields 32 → 48 m, the heights before the carve identical, the switch reported 13098ms
+   ✓ the receipts on a derivation, each with its negative control (relief-60, seed 1, the test size) (5)
+     ✓ D8: every hydrology cell and every land cell has a direction and drains off the grid; one undefined land cell is counted 3757ms
+     ✓ containment, sampled inside the perimeter; a perimeter widened to the frame reaches the hinterland and is caught 568ms
+     ✓ the corpus takes every L1 face a district owns and every L0 face a water body owns; the fields' receipts hold and see the switch 2380ms
+   ✓ hardening round S3: a refused stage's record carries the runner's code and detail (Q122) (1)
+     ✓ a refusal planted at S5's end (relief-60 default seed 1, test size, which otherwise commits whole): the record names S5 with the runner's code and its detail text, and the class carries it once 17220ms
+   ✓ hardening round S3: the record's per-stage work rows (Q118) (1)
+     ✓ relief-60 default seed 1 (test size): every façade batch in kernelBatches with its overlay's counts; route.nodes at S3 and S4 from the slice's and S4's reports over the lattice 2315ms
+ ✓ |bench| test/site/fold.test.ts (56 tests) 139ms
+ ✓ |bench| test/site/hand.test.ts (4 tests) 146ms
+site: 4 derivations (relief-60, relief-3000 × default, coarse × seeds 1–1, test) on 1 worker(s)
+site: 1 / 4
+site: 2 / 4
+stdout | test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated river: {"districts":96,"replayed":96,"faces":2414,"lines":2948,"farLines":272,"ends":5896,"junctionEnds":5310,"levelZeroEnds":45,"levelZeroWays":0,"seams":734,"twoSeamLines":108,"portals":1353,"runs":2948,"runPortals":1644,"bounding":1110,"seamAt":40006,"seamByFarSide":296,"junctionRows":4722,"cuts":1985,"refusedBoth":4,"takenOut":3,"lanes":1978,"slits":0,"lanePortals":313,"crossroads":0,"sequences":1536,"sequenceCuts":9156,"sequenceArms":1444}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated-river.test.ts (13 tests) 364351ms
+   ✓ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 37015ms
+     ✓ seed 2 38895ms
+     ✓ seed 3 38325ms
+     ✓ seed 4 31265ms
+     ✓ seed 5 26535ms
+     ✓ seed 6 32608ms
+     ✓ seed 7 28166ms
+     ✓ seed 8 26200ms
+     ✓ seed 9 22957ms
+     ✓ seed 10 27237ms
+     ✓ seed 11 29817ms
+     ✓ seed 12 25323ms
+site: 3 / 4
+site: 4 / 4
+site: relief-60 (default): 1 runs, S6 ok 1; refused none
+site: relief-60 (default): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates unobserved, spans unobserved, containment pass, countLaw pass, gateWards pass, fieldBands pass, weightZero pass, corpus pass
+site: relief-60 (coarse): 1 runs, S6 ok 1; refused none
+site: relief-60 (coarse): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates unobserved, spans unobserved, containment pass, countLaw pass, gateWards pass, fieldBands pass, weightZero pass, corpus pass
+site: relief-3000 (default): 1 runs, S6 ok 1; refused none
+site: relief-3000 (default): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates unobserved, spans unobserved, containment pass, countLaw pass, gateWards pass, fieldBands pass, weightZero pass, corpus fail
+site: relief-3000 (coarse): 1 runs, S6 ok 1; refused none
+site: relief-3000 (coarse): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates unobserved, spans unobserved, containment pass, countLaw pass, gateWards pass, fieldBands pass, weightZero pass, corpus fail
+site: relief-60 (default) times: S1 + S4 + S6 p50 1099.2 ms over 1 runs; informative (never judged unless authoritative)
+site: relief-60 (coarse) times: S1 + S4 + S6 p50 752.9 ms over 1 runs; informative (never judged unless authoritative)
+site: relief-3000 (default) times: S1 + S4 + S6 p50 2967.6 ms over 1 runs; informative (never judged unless authoritative)
+site: relief-3000 (coarse) times: S1 + S4 + S6 p50 1019.7 ms over 1 runs; informative (never judged unless authoritative)
+site: FAIL — waterGates unobserved, spans unobserved, corpus fail; report /tmp/site-spike-2kHNGk/a-both-fixtures-both-configurations-test-size-seed-1/site-spike.json; times /tmp/site-spike-2kHNGk/a-both-fixtures-both-configurations-test-size-seed-1/site-spike-timing.json
+ ✓ |bench| test/site/spike.test.ts (10 tests) 152298ms
+   ✓ a route through a crossing site lays the span and the Bridge becomes built; a site no route uses stays a site (C-0076; §4.2 S1 (5)) (2)
+     ✓ 60 m relief, river from the north, seed 3: one bridge built with its span through its two deck_end vertices, every other site clear 19253ms
+   ✓ the river fixture's trace crosses the river only at water gates; every gate_end vertex lies on a shore and resolves; the strips end at the banks (C-0087) (3)
+     ✓ relief-60, seed 2: two water gates, the wall over the water only on their edges, each end on the river's shore, N unchanged 49015ms
+     ✓ the receipt is not blind: a commit naming no water gate leaves the wall over water ungated; a gate whose banks name another gate does not resolve 852ms
+   ✓ the water-gate receipt's own readings: the strip count counts, and the 2 cm tolerance holds on both sides (C-0087; C-0271 (6)) (2)
+     ✓ the strip receipt is not blind: with the town's land face read as the water, it counts every strip vertex inside that face past the tolerance, as the arena reads them 390ms
+   ✓ every enceinte's wall over water is read against its own water gates (N-54 (4); C-0087) (2)
+     ✓ relief-60 CITY seed 9: stage 2's water gates are read as stage 2's — each wall edge over the river that is its gate's chord between the gate's two bank pins reads gated; read with stage 1's records only, every one reads ungated 57300ms
+     ✓ a stage-2 bare chord still reads ungated: a chord whose gate S5 does not hold, a gate of another enceinte, a chord not between its gate's two bank pins 10875ms
+   ✓ containment never counts an S1 land face as held (§4.5; C-0265) (1)
+     ✓ a refusal planted at S5's end (relief-60, seed 1, test size; S6 not reached): over the arena S4 left, a perimeter at the frame meets land:<n> faces, each counted against the bar 14443ms
+site: 2 derivations (relief-60 × coarse × seeds 1–2, city) on 1 worker(s)
+site: 1 / 2
+site: 2 / 2
+site: relief-60 (coarse): 2 runs, S6 ok 2; refused none
+site: relief-60 (coarse): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates pass, spans pass, containment pass, countLaw pass, gateWards fail, fieldBands pass, weightZero pass, corpus fail
+site: relief-60 (coarse) times: S1 + S4 + S6 p50 21656.8 ms over 2 runs; informative (never judged unless authoritative)
+site: FAIL — gateWards fail, corpus fail; report /tmp/site-spike-2kHNGk/a-CITY-relief-60-coarse-seeds-1-2/site-spike.json; times /tmp/site-spike-2kHNGk/a-CITY-relief-60-coarse-seeds-1-2/site-spike-timing.json
+site: unknown argument "--nope"; usage: corepack pnpm bench -- site [--seeds N] [--first S] [--fixture relief-60|relief-3000|both] [--config default|coarse|both] [--size city|test] [--workers W] [--timing [--idle-ms N] [--every-ms N]] [--summary]
+site: --seeds takes a whole number 1 … 1000; usage: corepack pnpm bench -- site [--seeds N] [--first S] [--fixture relief-60|relief-3000|both] [--config default|coarse|both] [--size city|test] [--workers W] [--timing [--idle-ms N] [--every-ms N]] [--summary]
+site: --fixture takes relief-60, relief-3000 or both; usage: corepack pnpm bench -- site [--seeds N] [--first S] [--fixture relief-60|relief-3000|both] [--config default|coarse|both] [--size city|test] [--workers W] [--timing [--idle-ms N] [--every-ms N]] [--summary]
+site: --idle-ms and --every-ms go with --timing; usage: corepack pnpm bench -- site [--seeds N] [--first S] [--fixture relief-60|relief-3000|both] [--config default|coarse|both] [--size city|test] [--workers W] [--timing [--idle-ms N] [--every-ms N]] [--summary]
+ ✓ |bench| test/site/entry.test.ts (5 tests) 690475ms
+   ✓ bench -- site: the report, reproduced byte for byte (seeded) (5)
+     ✓ in-process on one thread and by the dispatcher across two worker threads: the same seeds give the same report file 121508ms
+     ✓ one thread and two worker threads give the same report file: both fixtures × both configurations, test size, seed 1 115994ms
+     ✓ one thread and two worker threads give the same report file: CITY, relief-60 coarse, seeds 1 – 2 452317ms
+     ✓ the pool puts each result back at its task's place: seven tasks on three workers, finishing in reverse order 646ms
+
+ Test Files  12 passed (12)
+      Tests  164 passed (164)
+   Start at  10:03:09
+   Duration  885.44s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/related/chunk-05.json

@@ -1,0 +1,135 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 3911ms
+   ❯ the keys of the cutting tree (Q241) (3)
+     × a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 72ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (11)
+   Start at  09:15:42
+   Duration  7.08s (tests 56%, transform 36%, import 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.51s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the keys of the cutting tree (Q241) > a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut
+AssertionError: expected [ '51 faces off the tree', …(95) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "51 faces off the tree",
++   "lane way:1zpyr5fjz4530",
++   "junction junction:63z2qbvsgew9m",
++   "junction junction:b6zkjb3bj149s",
++   "lane way:3xg99kr6xnpym",
++   "junction junction:etp2r87xynse9",
++   "junction junction:djj06b34nfw97",
++   "lane way:893h65fa2nbr3",
++   "junction junction:22gz4fpsqptay",
++   "junction junction:0spkfm7vkqpev",
++   "lane way:4pp683ec8c6d2",
++   "junction junction:0ydwbr892wfeq",
++   "junction junction:823e00zj7x62k",
++   "lane way:54c4h4sdtjxfc",
++   "junction junction:3gawrz419jjpg",
++   "junction junction:5q25ej7bhye8g",
++   "lane way:22dehbs1ps9zt",
++   "junction junction:fgg7kdy18fp37",
++   "junction junction:7jkb7fx6ss0w5",
++   "lane way:2x2hr6436wkx0",
++   "junction junction:1cajrf3cjw980",
++   "junction junction:94s3mjwp0fbmr",
++   "lane way:fjjc5qe54p2rt",
++   "junction junction:8tx3n4gg1zaqn",
++   "junction junction:4ka2q1c2c3q8t",
++   "lane way:fn5tf1hvpq87d",
++   "junction junction:0p8e17b3s2j3k",
++   "junction junction:3g455w3rpg7ze",
++   "lane way:5ptv5bf9ya0ke",
++   "junction junction:9ka8mdj7a0csn",
++   "junction junction:76bram1n4jtpm",
++   "lane way:7xcqr87qf2ctc",
++   "junction junction:f7zscx44q5b7e",
++   "junction junction:9rwmzxfcj22me",
++   "lane way:640a3c02c38vx",
++   "junction junction:2ym1qbnt634bp",
++   "junction junction:d8sn2dzmgt5ex",
++   "lane way:79vntvnj44xgd",
++   "junction junction:0zqxyg77m2mw7",
++   "junction junction:c3wsn4as7xe58",
++   "lane way:9b2m5t08nez0m",
++   "junction junction:9c19n16av27m5",
++   "junction junction:a9j9qpcte97hf",
++   "lane way:6sc91p4x0yn92",
++   "junction junction:5gfdefmryyfny",
++   "junction junction:a53deep9e8z36",
++   "lane way:4rj5nhpz1kjah",
++   "junction junction:fzsz28623h7qy",
++   "junction junction:6qvnrrbacd6cn",
++   "lane way:dveka8zf4yz80",
++   "junction junction:4fq73602eqgtp",
++   "junction junction:98p8wa3w5wey0",
++   "lane way:bwbhednz5pttv",
++   "junction junction:0tpp5bk4h6mv0",
++   "junction junction:fzyhxckp9j83s",
++   "lane way:7qjzad2hc6yc8",
++   "junction junction:02k0x3k5gv1d7",
++   "junction junction:4b3931ezw8htt",
++   "lane way:6gf289r8xkdvx",
++   "junction junction:1dz142ezev5b9",
++   "lane way:ep4dbqnyp8yjv",
++   "junction junction:390g4x5sry97a",
++   "junction junction:0ntdhnb9t9h0r",
++   "lane way:26ztrze1hxvsn",
++   "junction junction:03m57b6m49pp3",
++   "junction junction:ae43rq8qc45bw",
++   "lane way:0zy7a7tv845ym",
++   "junction junction:2r4qvptahamqa",
++   "junction junction:6sjpk30f2zksr",
++   "block block:fjxcnmv46q4b1",
++   "block block:awscyrc9r2q11",
++   "block block:ay6zfnx523ff5",
++   "block block:7ca21xa5jp8ay",
++   "block block:awghvwegx1wpx",
++   "block block:0a17zkcqch1zh",
++   "block block:drs2cf54ky3qs",
++   "block block:dhrgq1cqa5zh0",
++   "block block:f8ke7f64m8px3",
++   "block block:df4sn40252qnq",
++   "block block:4cyncwmhnj9r0",
++   "block block:68btjdz9sr3p3",
++   "block block:6a1qsg66zcdd9",
++   "block block:7ac3vy5wwffh2",
++   "block block:6sgkwnymkej74",
++   "block block:0kntsagv7y233",
++   "block block:e5wqwc3848rqw",
++   "block block:2ty76qxr3mzrq",
++   "block block:b01apw6a444rf",
++   "block block:8g231qmkf4jf5",
++   "block block:3spqf8q1ayhy7",
++   "block block:23cpdp02zej19",
++   "block block:2g3rgxraj1w97",
++   "block block:fxj1p25yfcx2r",
++   "block block:7dqdf53a2zfb5",
++   "block block:9bk04v4d8mtvs",
++   "block block:5xfetr0eehhzg",
++ ]
+
+ ❯ test/infill/plan/ladder.test.ts:161:34
+    159|     const p = planOf(f, TREE, REAR);
+    160|     expect(p.report.lanes).toBeGreaterThan(20);
+    161|     expect(misnamed(p, root(f))).toEqual([]);
+       |                                  ^
+    162|     expect(p.blockFaces.every((b) => b.stop !== null)).toBe(true);
+    163|     // On a seam: portals, and a back lane's and an alley's own places.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

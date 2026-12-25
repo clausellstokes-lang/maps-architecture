@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1467343151 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1467343151 draws the same cases (Q96, C-0057)
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated river > seed 1
+DIFF integrated river seed 1: {"waysOf":23046,"lengthened":1236,"junctionAmong":565,"junctionAmong.true":490,"portalsOnLine":477}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated river > seed 2
+DIFF integrated river seed 2: {"waysOf":46019,"junctionAmong":617,"junctionAmong.true":548,"portalsOnLine":474,"lengthened":2739}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated river > seed 3
+DIFF integrated river seed 3: {"waysOf":36786,"junctionAmong":646,"junctionAmong.true":561,"portalsOnLine":525,"lengthened":2367}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated river > seed 4
+DIFF integrated river seed 4: {"waysOf":33778,"junctionAmong":541,"junctionAmong.true":454,"portalsOnLine":433,"lengthened":1909}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated river > seed 5
+DIFF integrated river seed 5: {"waysOf":26663,"junctionAmong":559,"junctionAmong.true":482,"portalsOnLine":452,"lengthened":1450}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated river > seed 6
+DIFF integrated river seed 6: {"waysOf":30045,"junctionAmong":550,"junctionAmong.true":466,"portalsOnLine":478,"lengthened":1884}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated river > seed 7
+DIFF integrated river seed 7: {"waysOf":31990,"lengthened":1862,"junctionAmong":496,"junctionAmong.true":415,"portalsOnLine":415}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated river > seed 8
+DIFF integrated river seed 8: {"waysOf":42834,"junctionAmong":597,"junctionAmong.true":499,"portalsOnLine":503,"lengthened":2621}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated river > seed 9
+DIFF integrated river seed 9: {"waysOf":32607,"junctionAmong":578,"junctionAmong.true":493,"portalsOnLine":492,"lengthened":1848}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated river > seed 10
+DIFF integrated river seed 10: {"waysOf":40251,"lengthened":2480,"junctionAmong":605,"junctionAmong.true":521,"portalsOnLine":512}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated river > seed 11
+DIFF integrated river seed 11: {"waysOf":36508,"junctionAmong":586,"junctionAmong.true":506,"portalsOnLine":500,"lengthened":1954}; wrong 0; stopped 0
+
+stdout | test/plan-first/zz-probe-diff.test.ts > probe DIFF: integrated river > seed 12
+DIFF integrated river seed 12: {"waysOf":42756,"lengthened":2170,"junctionAmong":654,"junctionAmong.true":574,"portalsOnLine":526}; wrong 0; stopped 0
+
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  07:31:07
+   Duration  413.39s (tests 99%, transform 1%)
+

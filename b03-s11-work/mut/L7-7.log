@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/refused.test.ts (9 tests | 1 failed) 155ms
+   ❯ rules 2 and 3: the exchange, and the end (3)
+     × a back lane refused because a half would be too narrow becomes an alley, by its width, its class and its record; without the flag, or refused on, the block keeps rear plots 24ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (9)
+   Start at  09:17:27
+   Duration  4.86s (transform 82%, import 14%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.83s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/refused.test.ts > rules 2 and 3: the exchange, and the end > a back lane refused because a half would be too narrow becomes an alley, by its width, its class and its record; without the flag, or refused on, the block keeps rear plots
+AssertionError: expected { interior: 'through_alley', …(2) } to deeply equal { interior: 'through_alley', …(2) }
+
+- Expected
++ Received
+
+  {
+    "interior": "through_alley",
+    "lanes": [
+-     "alley 3200,0 3200,3000",
++     "lane 3200,0 3200,3000",
+    ],
+    "refused": [],
+  }
+
+ ❯ test/infill/plan/refused.test.ts:99:21
+     97|   it('a back lane refused because a half would be too narrow becomes a…
+     98|     const p = block([ring(...RECT)], 17, 'backLane', fallingSpines);
+     99|     expect(told(p)).toEqual({ interior: 'through_alley', lanes: ['alle…
+       |                     ^
+    100|     expect(p.blocks[0].reach).toBe('open');
+    101|     expect(p.lanes[0].widthCm, 'an alley\'s width, not a lane\'s').toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/seamPortalsRow.test.ts (16 tests) 9319ms
+   ✓ runS8 evaluates the seam-portal row at its end (standalone, a context with a report sink) (4)
+     ✓ the honest run: the row is evaluated once and holds; the seams carry baseLane portals and the row’s check finds no problem 1245ms
+     ✓ a planted breach (drop): the row is evaluated once and fails, and S8 is refused E_INVARIANT naming the row 1326ms
+     ✓ a planted breach (repoint): the row is evaluated once and fails, and S8 is refused E_INVARIANT naming the row 1174ms
+     ✓ a context with no sink still evaluates the row: the breach is refused all the same 1263ms
+   ✓ through the runner: the report line of seam-portals counts its evaluation; a breach is a refused stage (2)
+     ✓ the honest twin: S8’s seam-portals line passes with its evaluation counted (count 1), no bug, the lanes written 1150ms
+     ✓ the planted breach: the line fails with its evaluation counted, one bug entry for S8, no output written, and nothing of S8 stays in the arena 1317ms
+   ✓ the planner’s portal gap reads every seam holding a spine, not the first one only (C-0298) (1)
+     ✓ portals of an earlier stage every 15 m along the arterial, recorded in its SECOND seam, keep every lane end off it; the row holds 928ms
+   ✓ a lane end on a way that is other districts’ boundary run, never its own district’s: no portal record (C-0298) (1)
+     ✓ the cross street’s west half bounds the north-west district and unowned land, its east half the two east districts: the north-west lanes end on it with no portal, and the row holds 887ms
+ ✓ |layout| test/infill/fabric/seeds.test.ts (4 tests) 4047ms
+   ✓ a block’s seed is the pole of its L1 face’s kerb, split or not (N-57 (3)) (4)
+     ✓ property (two districts, seed 7): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them 2223ms
+     ✓ property (two districts, seed 11): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them 1678ms
+ ✓ |layout| test/infill/fabric/seedless.test.ts (2 tests) 2043ms
+   ✓ a split block’s seedless part, named and counted (notes N-25; the KI of C-0344 corrected by C-0426) (2)
+     ✓ an ordinary split (the two-district fixture’s back lanes and through alleys): every part holds a seed 2019ms
+ ✓ |layout| test/infill/fabric/needle.test.ts (13 tests) 375ms
+   ✓ S8 refuses a cut whose child’s kerb is a needle, and goes on (queue row L20) (2)
+     ✓ no block S8 recorded has a kerb tip below 12° on the band of a lane S8 cut 365ms
+ ✓ |layout| test/infill/fabric/portals.test.ts (7 tests) 108ms
+ ✓ |layout| test/infill/fabric/registry.test.ts (7 tests) 16ms
+
+ Test Files  6 passed (6)
+      Tests  49 passed (49)
+   Start at  05:23:12
+   Duration  31.39s (tests 52%, import 37%, transform 11%, setup 1%)
+
+     Import  |layout| 343 modules were evaluated 2017 times · 11.19s total, 37% of tracked time
+             ~9.29s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s10/near/chunk-002.json

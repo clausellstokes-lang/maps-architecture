@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 3043ms
+   ❯ what is read, and what is named (2)
+     × a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 353ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (11)
+   Start at  09:14:33
+   Duration  7.14s (transform 48%, tests 44%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.32s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > what is read, and what is named > a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved
+AssertionError: expected { face: 'face:242h2km49qfs4', …(4) } to match object { rung: 'antenna', …(2) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "outcome": "refused",
+    "rung": "antenna",
+-   "why": "kerb-unread",
++   "why": "needle",
+  }
+
+ ❯ test/infill/plan/ladder.test.ts:73:31
+     71|   it('a child whose edge cannot be read refuses its cut as `kerb-unrea…
+     72|     const p = planOf(needleWedge(), {}, {}, 0, unread(2));
+     73|     expect(p.report.rungs[1]).toMatchObject({ rung: 'antenna', outcome…
+       |                               ^
+     74|     expect(p.report.faces[0]).toMatchObject({ kernelCalls: 3, outcome:…
+     75|     const q = planOf(needleWedge(), {}, {}, 0, unread(1));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

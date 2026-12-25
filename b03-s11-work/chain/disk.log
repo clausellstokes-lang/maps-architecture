@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/seedless.test.ts (2 tests) 2387ms
+   ✓ a split block’s seedless part, named and counted (notes N-25; the KI of C-0344 corrected by C-0426) (2)
+     ✓ an ordinary split (the two-district fixture’s back lanes and through alleys): every part holds a seed 2359ms
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 1917ms
+   ✓ F-WORK on cut.recursionDepth (C-0085) (4)
+     ✓ cuts fewer faces than the unlimited run, with every block still recorded 1552ms
+ ✓ |layout| test/infill/fabric/splitSeeds.test.ts (11 tests) 8091ms
+   ✓ a split child’s seed lies inside the parent’s kerb at the cut, on its side of the spine (J318, C-0338) (5)
+     ✓ fixture seed 4: the face splits; each child's seed lies in the block's part on its side, never in the other component 2294ms
+     ✓ fixture seed 2: the face splits; each child's seed lies in the block's part on its side, never in the other component 2058ms
+   ✓ the CITY reproductions: integrated 4 and 7, fusion 3 (J318) — red before, green after (4)
+     ✓ integrated 7 block:3db2tkbbrfw6r: each side's part of the kerb at the cut holds exactly one seed — the recorded ones after, not before; kerbSeed with the parent on the rebuilt arena 304ms
+     ✓ fusion 3 block:9hfkbahxmkdbk: each side's part of the kerb at the cut holds exactly one seed — the recorded ones after, not before; kerbSeed with the parent on the rebuilt arena 421ms
+   ✓ a split child whose kerb holds no part of the parent’s records no seed — fewer seeds than L1 faces, never a wrong one (notes N-26 C11; queue row L25) (2)
+     ✓ fixture seed 4: every back-lane / through-alley block records no seed, every other block its one; S8 commits 1000ms
+     ✓ fixture seed 2: every back-lane / through-alley block records no seed, every other block its one; S8 commits 1495ms
+ ✓ |layout| test/infill/fabric/cells.test.ts (3 tests) 1926ms
+   ✓ S8 refuses an unreadable cut cell instead of standing in a constant (notes N-12) (3)
+     ✓ the shipped cells read as numbers: the same fixture runs 1858ms
+ ✓ |layout| test/infill/bands/shipped.test.ts (6 tests) 16ms
+ ✓ |layout| test/infill/fabric/batchDoor.test.ts (6 tests) 18795ms
+   ✓ S8’s district batches go through the runner’s batch door (queue row Q39, RL3) (5)
+     ✓ with a floor for `block` injected the row reads pass, counted once per committed district batch; the batches’ kernel work is charged under cut.kernelCalls 3235ms
+     ✓ with a floor no block meets every district is refused with the kernel’s code, nothing of it committed, and the row reads failed (M0-x-02’s note 32) 1123ms
+     ✓ the map is the one the façade gives: equal roots, lanes, blocks, portals and records; the door’s faces alone carry S8’s rank 1870ms
+     ✓ the base run: S8’s blocks carry S8’s rank and every committed district batch counts one evaluation of the row 11513ms
+   ✓ a district the door refuses leaves the shared width map as it was (notes N-19, on the door’s way) (1)
+     ✓ a door that runs the batch’s callback and then refuses: every width of the refused run gone, the entries and their order kept 959ms
+
+ Test Files  6 passed (6)
+      Tests  34 passed (34)
+   Start at  11:01:08
+   Duration  22.22s (tests 73%, transform 19%, import 7%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s11-work/chain/disk.json

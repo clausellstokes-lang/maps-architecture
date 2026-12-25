@@ -1,0 +1,132 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 427215067 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=427215067 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/judge.test.ts (6 tests | 4 failed) 8795ms
+   ❯ a landing on a lane the face walks twice (Q290) (4)
+     × down at 25 m: 60 and 25 m wide 17ms
+     × down at 10 m: a child 10 m wide, refused 3ms
+     × up at 25 m: today's first walk is the right one 2ms
+     × each width is the short side of the part the cut makes of the face 66ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 8704ms
+     ✓ a flat ring has no short side, a ring without area no circle 0ms
+ ✓ |layout| test/infill/plan/groups.test.ts (8 tests) 7200ms
+   ✓ districts in groups (line 2) (5)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 558ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 530ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2397ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3655ms
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 4490ms
+   ❯ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2413ms
+     × Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 74ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 535ms
+     ✓ an id or a lineage taken already goes to the mint, whose collision rule names it 246ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 469ms
+     ✓ one junction added in one half, or one cut refused there, leaves every draw and every id of the other half as it was; on the running count it moves them 302ms
+     ✓ a junction two lanes share belongs to the cut that made it; the later lane adds its arm and no name 336ms
+   ✓ a face whose road edge stands in several parts (Q220) (4)
+     ✓ the largest is cut: the other goes with the child face that holds it and is found there 46ms
+     ✓ the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks 23ms
+     ✓ a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own 30ms
+     ✓ a cut that would cross land recorded already is refused `part` 12ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1273ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1038ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 266ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/judge.test.ts > a landing on a lane the face walks twice (Q290) > down at 25 m: 60 and 25 m wide
+ FAIL  |layout| test/infill/plan/judge.test.ts > a landing on a lane the face walks twice (Q290) > up at 25 m: today's first walk is the right one
+AssertionError: expected [ 6000, 3000 ] to deeply equal [ 6000, 2500 ]
+
+- Expected
++ Received
+
+  [
+    6000,
+-   2500,
++   3000,
+  ]
+
+ ❯ test/infill/plan/judge.test.ts:34:41
+     32|       const cut = [P(c.x, 3000), P(c.x, c.to)];
+     33|       for (const chain of [cut, cut.slice().reverse()]) {
+     34|         expect(read(RING, chain, true)).toEqual(c.left);
+       |                                         ^
+     35|         expect(read(jointed(c.x), chain, true), 'a vertex of both walk…
+     36|         expect(read(RING, chain, false), 'as the arena\'s ladder reads…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/infill/plan/judge.test.ts > a landing on a lane the face walks twice (Q290) > down at 10 m: a child 10 m wide, refused
+AssertionError: expected [ 6000, 3000 ] to deeply equal 'width'
+
+- Expected:
+"width"
+
++ Received:
+[
+  6000,
+  3000,
+]
+
+ ❯ test/infill/plan/judge.test.ts:34:41
+     32|       const cut = [P(c.x, 3000), P(c.x, c.to)];
+     33|       for (const chain of [cut, cut.slice().reverse()]) {
+     34|         expect(read(RING, chain, true)).toEqual(c.left);
+       |                                         ^
+     35|         expect(read(jointed(c.x), chain, true), 'a vertex of both walk…
+     36|         expect(read(RING, chain, false), 'as the arena\'s ladder reads…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/infill/plan/judge.test.ts > a landing on a lane the face walks twice (Q290) > each width is the short side of the part the cut makes of the face
+AssertionError: expected { ok: true, kind: 'split', …(1) } to deeply equal { ok: true, kind: 'split', …(1) }
+
+- Expected
++ Received
+
+  {
+    "kind": "split",
+    "ok": true,
+    "widths": [
+      6000,
+-     2500,
++     3000,
+    ],
+  }
+
+ ❯ test/infill/plan/judge.test.ts:59:19
+     57|           return box.ok ? box.value.minorCm : 0;
+     58|         };
+     59|         expect(j).toEqual({ ok: true, kind: 'split', widths: [side(cut…
+       |                   ^
+     60|       }
+     61|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the count of a face (line 1) > Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87
+AssertionError: star 281: expected 205 to be less than or equal to 1
+ ❯ test/infill/plan/ladder.test.ts:57:63
+     55|       const patch = { preset: 'MFCG' as const, bands: f.districts[0].b…
+     56|       const calls = (how: Partial<PlanHow>): number => Math.max(...pla…
+     57|       expect(calls({ cutOnLeft: true }), `star ${String(n)}`).toBeLess…
+       |                                                               ^
+     58|       // With the reading off the plan is the arena ladder's, the cuts…
+     59|       const arena = runFixture(starFixture(n), { faults: { kerbRead: e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  5 failed | 41 passed (46)
+   Start at  12:47:22
+   Duration  29.96s (tests 75%, transform 15%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/mut/M4b.hand.json

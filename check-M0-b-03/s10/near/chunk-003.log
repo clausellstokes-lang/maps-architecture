@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/town.test.ts (8 tests) 1322ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1148ms
+ ✓ |layout| test/infill/fabric/width.test.ts (8 tests) 64ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 8257ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 4215ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1697ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 2341ms
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 4740ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #330, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 729ms
+     ✓ F-CUT holed #464, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 3750ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 4738ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1442ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1220ms
+     ✓ triangular: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 864ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 741ms
+     ✓ holed: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 466ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 324ms
+
+ Test Files  6 passed (6)
+      Tests  34 passed (34)
+   Start at  06:49:55
+   Duration  34.20s (tests 58%, transform 24%, import 17%, setup 1%)
+
+     Import  |layout| 342 modules were evaluated 677 times · 3.52s total, 38% of tracked time
+             ~1.74s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s10/near/chunk-003.json

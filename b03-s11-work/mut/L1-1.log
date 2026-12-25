@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 1202ms
+   ❯ the count of a face (line 1) (2)
+     × the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 1186ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (11)
+   Start at  09:12:12
+   Duration  5.14s (transform 64%, tests 24%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.18s · 64% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the count of a face (line 1) > the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut
+AssertionError: expected [ 3, 2 ] to deeply equal [ 3, 1 ]
+
+- Expected
++ Received
+
+  [
+    3,
+-   1,
++   2,
+  ]
+
+ ❯ test/infill/plan/ladder.test.ts:41:79
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

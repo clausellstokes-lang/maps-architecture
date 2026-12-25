@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+stdout | test/plan-first/zz-probe-judge.test.ts > each judgement on a stress face is its original to the bit > curved
+PROBE P4 judge, face seed 5, curved: 3334 faces, {"split":4360,"width":1032,"crossing":629,"suspected":1854,"contact":493,"angle":154}
+
+stdout | test/plan-first/zz-probe-judge.test.ts > each judgement on a stress face is its original to the bit > round-joined
+PROBE P4 judge, face seed 5, round-joined: 3334 faces, {"split":3656,"contact":975,"suspected":2251,"width":1824,"crossing":124,"angle":89}
+
+stdout | test/plan-first/zz-probe-judge.test.ts > each judgement on a stress face is its original to the bit > triangular
+PROBE P4 judge, face seed 5, triangular: 3334 faces, {"split":3401,"width":1414,"suspected":2433,"crossing":1293,"contact":402,"angle":158}
+
+stdout | test/plan-first/zz-probe-judge.test.ts > each judgement on a stress face is its original to the bit > C-shaped
+PROBE P4 judge, face seed 5, C-shaped: 3334 faces, {"crossing":4057,"suspected":4139,"contact":452,"angle":98,"width":505,"split":1556}
+
+stdout | test/plan-first/zz-probe-judge.test.ts > each judgement on a stress face is its original to the bit > holed
+PROBE P4 judge, face seed 5, holed: 3334 faces, {"contact":247,"suspected":3823,"slit":1232,"split":792,"crossing":3818,"holes":322,"width":241,"angle":16}
+
+stdout | test/plan-first/zz-probe-judge.test.ts > each judgement on a stress face is its original to the bit > concave
+PROBE P4 judge, face seed 5, concave: 3334 faces, {"angle":281,"suspected":2262,"split":4102,"crossing":1024,"width":1195,"contact":66}
+
+ ✓ |bench| test/plan-first/zz-probe-judge.test.ts (6 tests) 42197ms
+   ✓ each judgement on a stress face is its original to the bit (6)
+     ✓ curved 2702ms
+     ✓ round-joined 1637ms
+     ✓ triangular 889ms
+     ✓ C-shaped 35256ms
+     ✓ holed 957ms
+     ✓ concave 752ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  13:00:47
+   Duration  48.83s (tests 87%, transform 11%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/p4/judge-seed5.json

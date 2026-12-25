@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion river > seed 1
+CENSUS fusion river seed 1: {"ways":9,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion river > seed 2
+CENSUS fusion river seed 2: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion river > seed 3
+CENSUS fusion river seed 3: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion river > seed 4
+CENSUS fusion river seed 4: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion river > seed 5
+CENSUS fusion river seed 5: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion river > seed 6
+CENSUS fusion river seed 6: {"ways":10,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion river > seed 7
+CENSUS fusion river seed 7: {"ways":9,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion river > seed 8
+CENSUS fusion river seed 8: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion river > seed 9
+CENSUS fusion river seed 9: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion river > seed 10
+CENSUS fusion river seed 10: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion river > seed 11
+CENSUS fusion river seed 11: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion river > seed 12
+CENSUS fusion river seed 12: {"ways":9,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: fusion river > total
+CENSUS TOTAL fusion river: {"ways":97,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  07:14:55
+   Duration  310.27s (tests 99%, transform 1%)
+

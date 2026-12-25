@@ -1,0 +1,69 @@
+
+> plat-workspace@0.0.0 landed:verify /home/user/maps-architecture/plat
+> node tools/landed/verify.mjs -- flow-7
+
+landed:verify note: plat/docs/build/checks/M0-b-03-notes.md: the tree no longer matches check-M0-b-03-notes's record (created at landing; changed since)
+landed:verify note: plat/CLEAN-ROOM.md: check-integration-g7's appended L-0142 is no longer an added line
+landed:verify note: plat/CLEAN-ROOM.md: check-integration-g7's appended L-0146 is no longer an added line
+landed:verify note: plat/bench/manifest.json: the tree no longer matches session-bench-manifest's record (created at landing; changed since)
+landed:verify note: plat/bench/manifest.json: the tree no longer matches session-kreuse's record (created at landing; changed since)
+landed:verify note: plat/packages/kernel/API.md: the tree no longer matches session-kreuse's record (created at landing; changed since)
+landed:verify note: plat/packages/kernel/API.md: the tree no longer matches session-vtt-l-and-k11's record (created at landing; changed since)
+landed:verify note: plat/docs/build/checks/M0-a-01-notes.md: claimed by build-M0-a-01-notes and check-M0-a-01-notes
+landed:verify note: plat/docs/build/checks/M0-a-02-notes.md: claimed by build-M0-a-02-notes and check-M0-a-02-notes
+landed:verify note: plat/docs/build/checks/M0-a-03-notes.md: claimed by build-M0-a-03-notes and check-M0-a-03-notes
+landed:verify note: plat/docs/build/checks/M0-a-04-notes.md: claimed by build-M0-a-04-notes and check-M0-a-04-notes
+landed:verify note: plat/docs/build/checks/M0-a-05-notes.md: claimed by build-M0-a-05-notes and check-M0-a-05-notes
+landed:verify note: plat/docs/build/checks/M0-a-06-notes.md: claimed by build-M0-a-06-notes and check-M0-a-06-notes
+landed:verify note: plat/docs/build/checks/M0-a-07-notes.md: claimed by build-M0-a-07-notes and check-M0-a-07-notes and check-M0-a-07
+landed:verify note: plat/docs/build/checks/M0-a-08-notes.md: claimed by build-M0-a-08-notes and check-M0-a-08-notes
+landed:verify note: plat/docs/build/checks/M0-a-09-notes.md: claimed by build-M0-a-09-s20-notes and build-M0-a-09-s21-notes and build-M0-a-09-s22-notes and check-M0-a-09-notes
+landed:verify note: plat/docs/build/checks/M0-a-10-notes.md: claimed by build-M0-a-10-notes and check-M0-a-10-notes
+landed:verify note: plat/docs/build/checks/M0-a-11-notes.md: claimed by build-M0-a-11-notes and check-M0-a-11-notes
+landed:verify note: plat/docs/build/checks/M0-a-12-notes.md: claimed by build-M0-a-12-notes and check-M0-a-12-notes
+landed:verify note: plat/docs/build/checks/M0-a-13-notes.md: claimed by build-M0-a-13-notes and check-M0-a-13-notes
+landed:verify note: plat/docs/build/checks/M0-a-14-notes.md: claimed by build-M0-a-14-notes and check-M0-a-14-notes
+landed:verify note: plat/docs/build/checks/M0-a-15-notes.md: claimed by build-M0-a-15-notes and check-M0-a-15-notes
+landed:verify note: plat/docs/build/checks/M0-a-16-notes.md: claimed by build-M0-a-16-notes and check-M0-a-16-notes
+landed:verify note: plat/docs/build/checks/M0-b-02-notes.md: claimed by build-M0-b-02-notes and check-M0-b-02-notes
+landed:verify note: plat/docs/build/checks/M0-b-04-notes.md: claimed by build-M0-b-04-notes and check-M0-b-04-notes
+landed:verify note: plat/docs/build/checks/M0-b-05-notes.md: claimed by build-M0-b-05-notes and check-M0-b-05-notes
+landed:verify note: plat/docs/build/checks/M0-c-01-notes.md: claimed by build-M0-c-01-notes and check-M0-c-01-notes
+landed:verify note: plat/docs/build/checks/M0-c-02-notes.md: claimed by build-M0-c-02-notes and check-M0-c-02-notes
+landed:verify note: plat/docs/build/checks/M0-c-03-notes.md: claimed by build-M0-c-03-notes and check-M0-c-03-notes
+landed:verify note: plat/docs/build/checks/M0-c-04-notes.md: claimed by build-M0-c-04-notes and check-M0-c-04-notes
+landed:verify note: plat/docs/build/checks/M0-c-05-notes.md: claimed by build-M0-c-05-notes and check-M0-c-05-notes
+landed:verify note: plat/docs/build/checks/M0-c-06-notes.md: claimed by build-M0-c-06-notes and check-M0-c-06-notes and check-M0-c-06
+landed:verify note: plat/docs/build/checks/M0-c-07-notes.md: claimed by build-M0-c-07-notes and check-M0-c-07-notes
+landed:verify note: plat/docs/build/checks/M0-d-04-notes.md: claimed by build-M0-d-04-notes and check-M0-d-04-notes
+landed:verify note: plat/docs/build/checks/M0-d-05a-notes.md: claimed by build-M0-d-05a-notes and check-M0-d-05a-notes
+landed:verify note: plat/docs/build/checks/M0-d-05b-notes.md: claimed by build-M0-d-05b-notes and check-M0-d-05b-notes
+landed:verify note: plat/docs/build/checks/M0-d-06-notes.md: claimed by build-M0-d-06-notes and check-M0-d-06-notes
+landed:verify note: plat/docs/build/checks/M0-d-07-notes.md: claimed by build-M0-d-07-notes and check-M0-d-07-notes
+landed:verify note: plat/docs/build/checks/M0-d-08-notes.md: claimed by build-M0-d-08-notes and check-M0-d-08-notes
+landed:verify note: plat/docs/build/checks/M0-d-09-notes.md: claimed by build-M0-d-09-notes and check-M0-d-09-notes
+landed:verify note: plat/docs/build/checks/M0-e-01-notes.md: claimed by build-M0-e-01-notes and check-M0-e-01-notes
+landed:verify note: plat/docs/build/checks/M0-e-02-notes.md: claimed by build-M0-e-02-notes and check-M0-e-02-notes
+landed:verify note: plat/docs/build/checks/M0-e-03-notes.md: claimed by build-M0-e-03-notes and check-M0-e-03-notes
+landed:verify note: plat/docs/build/checks/M0-e-04-notes.md: claimed by build-M0-e-04-notes and check-M0-e-04-notes
+landed:verify note: plat/docs/build/checks/M0-e-05-notes.md: claimed by build-M0-e-05-notes and check-M0-e-05-notes
+landed:verify note: plat/docs/build/checks/M0-e-06-notes.md: claimed by build-M0-e-06-notes and check-M0-e-06-notes
+landed:verify note: plat/docs/build/checks/M0-f-01-notes.md: claimed by build-M0-f-01-notes and check-M0-f-01-notes
+landed:verify note: plat/docs/build/checks/M0-f-02a-notes.md: claimed by build-M0-f-02a-notes and check-M0-f-02a-notes
+landed:verify note: plat/docs/build/checks/M0-f-02b-notes.md: claimed by build-M0-f-02b-notes and check-M0-f-02b-notes
+landed:verify note: plat/docs/build/checks/M0-f-03a-notes.md: claimed by build-M0-f-03a-notes and check-M0-f-03a-notes
+landed:verify note: plat/docs/build/checks/M0-f-03b-notes.md: claimed by build-M0-f-03b-notes and check-M0-f-03b-notes
+landed:verify note: plat/docs/build/checks/M0-k-02-notes.md: claimed by build-M0-k-02-notes and check-M0-k-02-notes
+landed:verify note: plat/docs/build/checks/M0-k-03-notes.md: claimed by build-M0-k-03-notes and check-M0-k-03-notes
+landed:verify note: plat/docs/build/checks/M0-k-04-notes.md: claimed by build-M0-k-04-notes and check-M0-k-04-notes
+landed:verify note: plat/docs/build/checks/M0-k-05-notes.md: claimed by build-M0-k-05-notes and check-M0-k-05-notes
+landed:verify note: plat/docs/build/checks/M0-k-06-notes.md: claimed by build-M0-k-06-notes and check-M0-k-06-notes
+landed:verify note: plat/docs/build/checks/M0-k-07-notes.md: claimed by build-M0-k-07-notes and check-M0-k-07-notes
+landed:verify note: plat/docs/build/checks/M0-m-01-notes.md: claimed by build-M0-m-01-notes and check-M0-m-01-notes
+landed:verify note: plat/docs/build/checks/M0-s-02-notes.md: claimed by build-M0-s-02-notes and check-M0-s-02-notes
+landed:verify note: plat/docs/build/checks/M0-t-00-notes.md: claimed by build-M0-t-00-notes and check-M0-t-00-notes
+landed:verify note: plat/docs/build/checks/M0-x-02-notes.md: claimed by build-M0-x-02-notes and check-M0-x-02-notes
+landed:verify note: plat/docs/build/checks/M0-x-04-notes.md: claimed by build-M0-x-04-notes and check-M0-x-04-notes and check-M0-x-04
+landed:verify note: plat/docs/build/checks/M0-x-05-notes.md: claimed by build-M0-x-05-notes and check-M0-x-05-notes and check-M0-x-05
+landed:verify note: plat/docs/build/checks/M0-x-06-notes.md: claimed by build-M0-x-06-notes and check-M0-x-06-notes
+landed:verify flow-7: ok — 536 records, 2267 changed paths, 2267 attributed

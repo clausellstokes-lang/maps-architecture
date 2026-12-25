@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/judge.test.ts (6 tests | 1 failed) 208ms
+   ❯ each judgement is its original to the bit (2)
+     × the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 52ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (6)
+   Start at  09:33:50
+   Duration  4.60s (transform 80%, import 14%, tests 5%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.50s · 80% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/judge.test.ts > each judgement is its original to the bit > the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test
+Error: Property failed after 1 tests
+{ seed: 2026122311, path: "0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0", endOnFailure: true }
+Counterexample: [[[{"x":278,"y":-856},{"x":900,"y":0},{"x":278,"y":856},{"x":-728,"y":529},{"x":-728,"y":-529}]],{"ring":0,"edge":0,"along":0},{"ring":0,"edge":0,"along":0},null]
+Shrunk 16 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/infill/plan/judge.test.ts:83:8
+     81|     const row: InteriorRow = { plotDepthCm: 1600, shares: [1, 1, 1, 1]…
+     82|     const stream = (): ReturnType<ReturnType<typeof createRng>['stream…
+     83|     fc.assert(
+       |        ^
+     84|       fc.property(star, place, place, fc.option(place), (rings, a, b, …
+     85|         if (rings.length === 0) return;
+
+Caused by: AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+    "centre": {
+-     "x": 0.1484375,
+-     "y": -0.6640625,
++     "x": -724.8203125,
++     "y": 768.8203125,
+    },
+-   "thicknessCm": 1455.0996098805992,
++   "thicknessCm": 3532.7764294331373,
+  }
+
+ ❯ test/infill/plan/judge.test.ts:87:33
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/infill/plan/judge.test.ts:83:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

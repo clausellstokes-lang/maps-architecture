@@ -1,0 +1,72 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 211644748 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=211644748 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 4816ms
+   ❯ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2598ms
+     × Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 207ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 550ms
+     ✓ an id or a lineage taken already goes to the mint, whose collision rule names it 286ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 500ms
+     ✓ one junction added in one half, or one cut refused there, leaves every draw and every id of the other half as it was; on the running count it moves them 270ms
+     ✓ a junction two lanes share belongs to the cut that made it; the later lane adds its arm and no name 307ms
+   ✓ a face whose road edge stands in several parts (Q220) (4)
+     ✓ the largest is cut: the other goes with the child face that holds it and is found there 28ms
+     ✓ the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks 23ms
+     ✓ a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own 29ms
+     ✓ a cut that would cross land recorded already is refused `part` 15ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 7326ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 7219ms
+ ✓ |layout| test/infill/plan/groups.test.ts (8 tests) 6177ms
+   ✓ districts in groups (line 2) (5)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 569ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 496ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2259ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 2797ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1012ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 821ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 220ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the count of a face (line 1) > Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87
+AssertionError: expected { …(19) } to deeply equal { …(19) }
+
+- Expected
++ Received
+
+@@ -1226,10 +1226,10 @@
+      "W_DEEP_SPINE_REFUSED": 1,
+    },
+    "widthU": 0.6429972648620605,
+    "work": {
+      "candidates": 126,
+-     "kernelCalls": 21,
++     "kernelCalls": 12,
+      "recursionDepth": 3,
+    },
+    "workCut": [],
+  }
+
+ ❯ test/infill/plan/ladder.test.ts:60:43
+     58|       // With the reading off the plan is the arena ladder's, the cuts…
+     59|       const arena = runFixture(starFixture(n), { faults: { kerbRead: e…
+     60|       expect(planOf(f, {}, patch).report).toEqual(arena.infill.report.…
+       |                                           ^
+     61|       // The figure of the arena's ladder rests on the table's depths;…
+     62|       expect(calls({}), `star ${String(n)}, as today: ${String(today)}…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 45 passed (46)
+   Start at  12:43:48
+   Duration  27.62s (tests 73%, transform 17%, import 10%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/mut/M1e.hand.json

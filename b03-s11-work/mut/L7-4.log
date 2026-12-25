@@ -1,0 +1,61 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/refused.test.ts (9 tests | 1 failed) 217ms
+   ❯ rules 2 and 3: the exchange, and the end (3)
+     × only `width` leads to the exchange, only after the last try, and once 13ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (9)
+   Start at  09:17:10
+   Duration  4.28s (transform 80%, import 14%, tests 5%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.29s · 80% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/refused.test.ts > rules 2 and 3: the exchange, and the end > only `width` leads to the exchange, only after the last try, and once
+AssertionError: once: expected [ { …(3) }, { …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "as": "through_alley",
++     "dir": {
++       "x": -0,
++       "y": 1,
++     },
++     "origin": {
++       "x": 3000,
++       "y": 1500,
++     },
++   },
++   {
++     "as": "through_alley",
++     "dir": {
++       "x": -0,
++       "y": 1,
++     },
++     "origin": {
++       "x": 1500,
++       "y": 1500,
++     },
++   },
++ ]
+
+ ❯ test/infill/plan/refused.test.ts:121:64
+    119|     expect(answer.next(refusal('back_lane', 'width')).map((l) => l.as)…
+    120|     expect(answer.next(refusal('through_alley', 'width'))).toEqual([]);
+    121|     expect(answer.next(refusal('back_lane', 'width')), 'once').toEqual…
+       |                                                                ^
+    122|     expect(fallingSpines({ ...b, laneFallsToAlley: false }).next(refus…
+    123|     expect([answer.refused, todaysSpines(b).refused]).toEqual(['rear_p…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

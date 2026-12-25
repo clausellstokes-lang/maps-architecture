@@ -1,0 +1,106 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1640760736 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1640760736 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 3 failed) 176ms
+   ❯ a district read once (4)
+     × each way that bounds or touches it is one line, whole; a way that only passes a far end of one is held beside them; a shore is none 24ms
+   ❯ lanes on the copy (4)
+     × a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact 13ms
+     × PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 109ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > each way that bounds or touches it is one line, whole; a way that only passes a far end of one is held beside them; a shore is none
+AssertionError: expected [ [ 'water:sea', true, +0 ], …(8) ] to deeply equal [ [ 'way:art', true, 500 ], …(7) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,12 @@
+  [
+    [
++     "water:sea",
++     true,
++     0,
++   ],
++   [
+      "way:art",
+      true,
+      500,
+    ],
+    [
+
+ ❯ test/infill/plan/town.test.ts:103:66
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > a lane brings its line, its junctions and its portals, lengthens the lines it ends on and changes ends; each step back is exact
+RangeError: plan/town: no line of the edge a lane ends on holds it: (10500, 0)
+ ❯ check src/infill/plan/town.ts:130:21
+    128|
+    129| function check(holds: boolean, why: string): asserts holds {
+    130|   if (!holds) throw new RangeError(`plan/town: ${why}`);
+       |                     ^
+    131| }
+    132|
+ ❯ lengthened src/infill/plan/town.ts:346:3
+ ❯ cutLane src/infill/plan/town.ts:382:16
+ ❯ lane test/infill/plan/town.test.ts:95:13
+ ❯ cut test/infill/plan/town.test.ts:168:17
+ ❯ test/infill/plan/town.test.ts:190:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > lanes on the copy > PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step
+Error: Property failed after 6 tests
+{ seed: 1640760736, path: "5:0:0:0:1:5:1:1:6:2:0:0:0:0:0:3:3:3:5:3:3:8:2:1:5:17:15:16:15:15:16:16:16", endOnFailure: true }
+Counterexample: [[{"face":0,"from":{"ring":0,"edge":276299229,"along":0,"spine":0},"to":{"ring":0,"edge":744116644,"along":410,"spine":0}}]]
+Shrunk 32 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ Object.assert ../../tools/vitest/fuzz-seed.mjs:62:38
+     60|   const fc = real.default ?? real;
+     61|   const runners = {
+     62|     assert: (property, params) => fc.assert(property, withRunSeed(para…
+       |                                      ^
+     63|     check: (property, params) => fc.check(property, withRunSeed(params…
+     64|     sample: (generator, params) => fc.sample(generator, withRunSeed(pa…
+ ❯ test/infill/plan/town.test.ts:269:8
+
+Caused by: AssertionError: the copy after a step back: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/infill/plan/town.test.ts:294:82
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ Object.assert ../../tools/vitest/fuzz-seed.mjs:62:38
+ ❯ test/infill/plan/town.test.ts:269:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  06:29:57
+   Duration  5.22s (transform 83%, import 13%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.15s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

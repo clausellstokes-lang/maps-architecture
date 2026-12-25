@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 21ms
+   ❯ a district read once (4)
+     × each way that bounds or touches it is one line, whole; a way that only passes a far end of one is held beside them; a shore is none 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > each way that bounds or touches it is one line, whole; a way that only passes a far end of one is held beside them; a shore is none
+AssertionError: expected [ 'way:art', 'way:mid', …(3) ] to deeply equal [ 'way:art', 'way:mid', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "way:art",
+    "way:mid",
+    "way:north",
++   "way:quay",
+    "way:top",
+  ]
+
+ ❯ test/infill/plan/town.test.ts:116:90
+    114|     expect(b.lines[line(b, 'way:quay')].halfWidthCm).toBe(450);
+    115|     const bare = new Map([...f.widths].filter(([id]) => id !== 'way:qu…
+    116|     expect(readDistrict(f.plat, GROUND, B, bare, f.seams, PARTS).lines…
+       |                                                                                          ^
+    117|   });
+    118|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (11)
+      Tests  1 failed (8)
+   Start at  05:07:09
+   Duration  3.47s (transform 82%, import 16%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 2.70s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

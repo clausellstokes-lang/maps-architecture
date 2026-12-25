@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |bench| test/plan-first/town-integrated-river.test.ts (13 tests | 1 failed) 64095ms
+   ❯ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     × seed 2 26767ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > seed 2
+RangeError: plan/town: no line of the edge a lane ends on holds it: (-51486, -9201)
+ ❯ check ../packages/layout/src/infill/plan/town.ts:130:21
+    128|
+    129| function check(holds: boolean, why: string): asserts holds {
+    130|   if (!holds) throw new RangeError(`plan/town: ${why}`);
+       |                     ^
+    131| }
+    132|
+ ❯ lengthened ../packages/layout/src/infill/plan/town.ts:346:3
+ ❯ cutLane ../packages/layout/src/infill/plan/town.ts:382:16
+ ❯ sequence test/plan-first/support.ts:293:15
+ ❯ turn test/plan-first/support.ts:329:48
+ ❯ Object.tx test/plan-first/support.ts:371:71
+ ❯ Object.partition ../packages/layout/src/infill/bentCutFabric.ts:1688:15
+ ❯ runS8 ../packages/layout/src/infill/stage.ts:125:22
+ ❯ Object.run ../packages/layout/src/infill/stage.ts:233:14
+ ❯ Object.run ../packages/layout/src/pipeline/base.ts:983:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (13)
+   Start at  06:18:58
+   Duration  67.74s (tests 95%, transform 4%, import 1%)
+

@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+stdout | test/plan-first/zz-probe-towns.test.ts > probe P1 fusion > told
+PROBE P1 fusion seeds 13,14,15,16: {"districts":33,"refused":0,"blocks":443,"lanes":436,"slits":0,"portals":0,"crossings":0,"courts":4,"stopped":0,"holed":0,"spines":26,"tries":677,"why":{"E_NOT_TWO_CROSSINGS":3,"contact":21,"continuation-class":1,"kerb-arrival":63,"landing":19,"needle":1,"width":124}}
+
+ ✓ |bench| test/plan-first/zz-probe-towns.test.ts (5 tests) 32683ms
+   ✓ probe P1 fusion (5)
+     ✓ seed 13 9280ms
+     ✓ seed 14 8338ms
+     ✓ seed 15 7696ms
+     ✓ seed 16 7360ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  12:58:41
+   Duration  39.11s (tests 84%, transform 13%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/p1/towns-fusion.json

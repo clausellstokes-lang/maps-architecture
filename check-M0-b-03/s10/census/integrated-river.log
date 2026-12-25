@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s10/mirror
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated river > seed 1
+CENSUS integrated river seed 1: {"ways":9,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated river > seed 2
+CENSUS integrated river seed 2: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated river > seed 3
+CENSUS integrated river seed 3: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated river > seed 4
+CENSUS integrated river seed 4: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated river > seed 5
+CENSUS integrated river seed 5: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated river > seed 6
+CENSUS integrated river seed 6: {"ways":10,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated river > seed 7
+CENSUS integrated river seed 7: {"ways":9,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated river > seed 8
+CENSUS integrated river seed 8: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated river > seed 9
+CENSUS integrated river seed 9: {"ways":7,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated river > seed 10
+CENSUS integrated river seed 10: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated river > seed 11
+CENSUS integrated river seed 11: {"ways":8,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated river > seed 12
+CENSUS integrated river seed 12: {"ways":9,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+stdout | test/plan-first/zz-probe-census.test.ts > probe census: integrated river > total
+CENSUS TOTAL integrated river: {"ways":97,"noRun":0,"multiRun":0,"closedRuns":0,"loops":0,"sharedStart":0}
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  07:14:55
+   Duration  331.19s (tests 99%, transform 1%)
+

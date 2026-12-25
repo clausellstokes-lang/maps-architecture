@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/town.test.ts (12 tests | 1 failed) 138ms
+   ❯ a district read once (8)
+     × the points and the runs of a line are frozen, as read and as a lane lengthens them: the lengths kept by an array cannot go stale 25ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (12)
+   Start at  09:13:35
+   Duration  3.92s (transform 80%, import 15%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.03s · 80% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > the points and the runs of a line are frozen, as read and as a lane lengthens them: the lengths kept by an array cannot go stale
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/infill/plan/town.test.ts:175:20
+    173|     lane(a, 'way:1', P(5000, 20_000), [P(5000, H), P(0, 20_000)], ['wa…
+    174|     expect(a.lines[north].runs[0].points).not.toBe(before[0].points);
+    175|     expect(all(a)).toBe(true);
+       |                    ^
+    176|     // A closed way that starts elsewhere now, and a line of several r…
+    177|     lane(a, 'way:2', P(15_000, 3000), [P(10_500, 0), P(10_500, 6000)],…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

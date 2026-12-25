@@ -1,0 +1,289 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 2956ms
+   ❯ the count of a face (line 1) (2)
+     × Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 189ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (11)
+   Start at  09:18:20
+   Duration  7.44s (transform 50%, tests 41%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.67s · 50% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the count of a face (line 1) > Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87
+AssertionError: expected { …(19) } to deeply equal { …(19) }
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  {
+-   "blocks": 3,
+-   "builtAreaCm2": 101393881.5,
++   "blocks": 2,
++   "builtAreaCm2": 102775125.5,
+    "cells": 1,
+    "district": "district:8m4z5arc4ds0q",
+    "faces": [
+      {
+        "depth": 0,
+@@ -26,27 +26,13 @@
+        "outcome": "block",
+      },
+      {
+        "depth": 2,
+        "face": "face:cjpkbd45dwd8c",
+-       "facesAfter": 2,
+-       "kernelCalls": 19,
+-       "outcome": "cut",
+-     },
+-     {
+-       "depth": 3,
+-       "face": "face:2jd6svq1pjmvh",
+        "facesAfter": 1,
+-       "kernelCalls": 0,
+-       "outcome": "court",
+-     },
+-     {
+-       "depth": 3,
+-       "face": "face:65rw3xpsyzs0s",
+-       "facesAfter": 1,
+-       "kernelCalls": 0,
+-       "outcome": "court",
++       "kernelCalls": 18,
++       "outcome": "unresolved",
+      },
+    ],
+    "lRefCm": 13750.322705303206,
+    "laneLengths": [
+      {
+@@ -59,27 +45,21 @@
+        "cls": "lane",
+        "lane": "way:35t7hkx3vdr9p",
+        "lengthCm": 6941.14151574843,
+        "widthCm": 386.9073459504672,
+      },
+-     {
+-       "cls": "lane",
+-       "lane": "way:8rs670pk26az5",
+-       "lengthCm": 4004.157212002514,
+-       "widthCm": 344.43789054907984,
+-     },
+    ],
+-   "lanes": 3,
++   "lanes": 2,
+    "limits": {
+      "candidates": 18432,
+      "kernelCalls": 4608,
+      "recursionDepth": 28,
+    },
+    "p": 1.2192504710278436,
+-   "residueAreaCm2": 86780726,
+-   "residueShare": 0.8558773440387525,
+-   "residueSoftExceeded": true,
++   "residueAreaCm2": 0,
++   "residueShare": 0,
++   "residueSoftExceeded": false,
+    "rungs": [
+      {
+        "attempt": 0,
+        "face": "face:242h2km49qfs4",
+        "key": "S8/cut.t@face:242h2km49qfs4",
+@@ -991,116 +971,14 @@
+        "why": "contact",
+      },
+      {
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+-       "outcome": "cut",
+-       "rung": "c",
+-     },
+-     {
+-       "attempt": 0,
+-       "face": "face:2jd6svq1pjmvh",
+-       "outcome": "refused",
+-       "rung": "pre",
+-       "why": "landing",
+-     },
+-     {
+-       "attempt": 0,
+-       "face": "face:2jd6svq1pjmvh",
+-       "key": "S8/cut.t@face:2jd6svq1pjmvh",
+-       "outcome": "refused",
+-       "rung": "a",
+-       "turnCdeg": 0,
+-       "why": "width",
+-     },
+-     {
+-       "attempt": 1,
+-       "face": "face:2jd6svq1pjmvh",
+-       "key": "S8/cut.t@face:2jd6svq1pjmvh/a=1",
+-       "outcome": "refused",
+-       "rung": "a",
+-       "turnCdeg": 3600,
+-       "why": "kerb-arrival",
+-     },
+-     {
+-       "attempt": 2,
+-       "face": "face:2jd6svq1pjmvh",
+-       "key": "S8/cut.t@face:2jd6svq1pjmvh/a=2",
+-       "outcome": "refused",
+-       "rung": "a",
+-       "turnCdeg": 7200,
+-       "why": "width",
+-     },
+-     {
+-       "attempt": 0,
+-       "face": "face:2jd6svq1pjmvh",
+-       "outcome": "refused",
+-       "rung": "b",
+-       "why": "width",
+-     },
+-     {
+-       "attempt": 0,
+-       "face": "face:2jd6svq1pjmvh",
+-       "outcome": "refused",
+-       "rung": "c",
+-       "slide": 0,
+-       "why": "width",
+-     },
+-     {
+-       "attempt": 0,
+-       "face": "face:2jd6svq1pjmvh",
+        "outcome": "block",
+-       "rung": "d",
+-     },
+-     {
+-       "attempt": 0,
+-       "face": "face:65rw3xpsyzs0s",
+-       "key": "S8/cut.t@face:65rw3xpsyzs0s",
+-       "outcome": "refused",
+-       "rung": "a",
+-       "turnCdeg": 0,
+-       "why": "kerb-arrival",
+-     },
+-     {
+-       "attempt": 1,
+-       "face": "face:65rw3xpsyzs0s",
+-       "key": "S8/cut.t@face:65rw3xpsyzs0s/a=1",
+-       "outcome": "refused",
+-       "rung": "a",
+-       "turnCdeg": 3600,
+-       "why": "kerb-arrival",
+-     },
+-     {
+-       "attempt": 2,
+-       "face": "face:65rw3xpsyzs0s",
+-       "key": "S8/cut.t@face:65rw3xpsyzs0s/a=2",
+-       "outcome": "refused",
+-       "rung": "a",
+-       "turnCdeg": 7200,
+-       "why": "kerb-arrival",
+-     },
+-     {
+-       "attempt": 0,
+-       "face": "face:65rw3xpsyzs0s",
+-       "outcome": "refused",
+-       "rung": "b",
+-       "why": "kerb-arrival",
+-     },
+-     {
+-       "attempt": 0,
+-       "face": "face:65rw3xpsyzs0s",
+-       "outcome": "refused",
+-       "rung": "c",
+-       "slide": 0,
+-       "why": "kerb-arrival",
++       "rung": "unresolved",
++       "why": "ladder",
+      },
+-     {
+-       "attempt": 0,
+-       "face": "face:65rw3xpsyzs0s",
+-       "outcome": "block",
+-       "rung": "d",
+-     },
+    ],
+    "stops": [
+      {
+        "eHiCm": 6519.938650306749,
+        "eLoCm": 3963.9570552147243,
+@@ -1179,57 +1057,17 @@
+          0.9450410604476929,
+          0.7118008732795715,
+          0.6223898530006409,
+        ],
+      },
+-     {
+-       "eHiCm": 6519.938650306749,
+-       "eLoCm": 3963.9570552147243,
+-       "face": "face:2jd6svq1pjmvh",
+-       "g": 0.14351248741149902,
+-       "key": "S8/cut.stop@face:2jd6svq1pjmvh",
+-       "lineage": [
+-         3278459761,
+-         691329501,
+-       ],
+-       "minorCm": 9744.854225289291,
+-       "outcome": "cut",
+-       "tauCm": 4257.396316372186,
+-       "uniforms": [
+-         0.40006500482559204,
+-         0.43102437257766724,
+-         0.728291928768158,
+-         0.7276436686515808,
+-       ],
+-     },
+-     {
+-       "eHiCm": 6519.938650306749,
+-       "eLoCm": 3963.9570552147243,
+-       "face": "face:65rw3xpsyzs0s",
+-       "g": 0.4857316017150879,
+-       "key": "S8/cut.stop@face:65rw3xpsyzs0s",
+-       "lineage": [
+-         3018843161,
+-         1659077613,
+-       ],
+-       "minorCm": 7853.403569829604,
+-       "outcome": "cut",
+-       "tauCm": 5047.8055437763505,
+-       "uniforms": [
+-         0.059830665588378906,
+-         0.07453429698944092,
+-         0.48685240745544434,
+-         0.40731942653656006,
+    ],
+-     },
+-   ],
+    "warnings": {
+      "W_DEEP_SPINE_REFUSED": 1,
+    },
+    "widthU": 0.6429972648620605,
+    "work": {
+-     "candidates": 126,
+-     "kernelCalls": 21,
+-     "recursionDepth": 3,
++     "candidates": 114,
++     "kernelCalls": 20,
++     "recursionDepth": 2,
+    },
+    "workCut": [],
+  }
+
+ ❯ test/infill/plan/ladder.test.ts:60:43
+     58|       // With the reading off the plan is the arena ladder's, the cuts…
+     59|       const arena = runFixture(starFixture(n), { faults: { kerbRead: e…
+     60|       expect(planOf(f, {}, patch).report).toEqual(arena.infill.report.…
+       |                                           ^
+     61|       // The figure of the arena's ladder rests on the table's depths;…
+     62|       expect(calls({}), `star ${String(n)}, as today: ${String(today)}…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

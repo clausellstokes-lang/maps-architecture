@@ -1,0 +1,67 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/backbone/junctions.test.ts (5 tests) 11ms
+ ✓ |layout| test/backbone/route.test.ts (18 tests) 661ms
+ ✓ |layout| test/backbone/smooth.test.ts (5 tests) 9ms
+ ✓ |layout| test/backbone/span.test.ts (4 tests) 4905ms
+   ✓ a route through a crossing site lays the span and the Bridge becomes built (C-0076) (4)
+     ✓ seed 1: the span through the two deck_end vertices, the Bridge built, the far site still a site 1974ms
+     ✓ seed 2: the span through the two deck_end vertices, the Bridge built, the far site still a site 1420ms
+     ✓ seed 3: the span through the two deck_end vertices, the Bridge built, the far site still a site 1440ms
+ ✓ |layout| test/backbone/simple.test.ts (1 test) 9817ms
+   ✓ no committed S4 way meets itself except at its ends (c-03 S5) (1)
+     ✓ at any seed of the small sites and frames; and S4 refuses none of them for a way that branches 9815ms
+ ✓ |layout| test/backbone/stage.test.ts (10 tests) 5659ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 3344ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 1150ms
+   ✓ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     ✓ counts each outward part that meets the wall off its gate, and each inward one 1150ms
+ ✓ |layout| test/backbone/spines.test.ts (12 tests) 14859ms
+   ✓ the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) (4)
+     ✓ 4078456246: S4 commits, every way one simple path, the spur's node not on the committed course 916ms
+     ✓ 1104735897: S4 commits, every way one simple path, the spur's node not on the committed course 471ms
+     ✓ 2787492733: S4 commits, every way one simple path, the spur's node not on the committed course 501ms
+     ✓ 1625622056: S4 commits, every way one simple path, the spur's node not on the committed course 441ms
+   ✓ the gate end: a corridor node beyond the committed wall is dropped (Q52 A on EP-20's frame) (3)
+     ✓ 1334794515: S4 commits, every way one simple path, each inward part's points inside the wall 791ms
+     ✓ 3068986432: S4 commits, every way one simple path, each inward part's points inside the wall 600ms
+     ✓ 3296267945: S4 commits, every way one simple path, each inward part's points inside the wall 593ms
+   ✓ the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) (5)
+     ✓ small river 9: the join along the spike is refused, the part kept as given — no way on the wall, the part counted 3645ms
+     ✓ small river 1192931101: a join crossing the wall elsewhere is refused, the part kept as given and counted 2500ms
+     ✓ EP-20 3068986432: the outward way the insertion lays along the wall is read from the arena and counted 651ms
+     ✓ small river 238: a way laid along the wall against its direction is counted from the arena 2991ms
+     ✓ EP-20 121: a way laid along the wall against its direction is counted from the arena 752ms
+ ✓ |layout| test/backbone/water.test.ts (7 tests) 6139ms
+   ✓ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     ✓ seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1923ms
+     ✓ seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1368ms
+   ✓ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     ✓ seed 1: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 1293ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 1512ms
+ ✓ |layout| test/districts/grow.test.ts (23 tests) 636ms
+ ✓ |layout| test/districts/collinear.test.ts (4 tests) 10776ms
+   ✓ the perimeter is invariant under collinear splitting (N-56 (2); Q21) (3)
+     ✓ seed 1165799859: the outline with its collinear vertices (31 → 42 points, simple, CCW) gives the clean outline’s perimeter byte for byte — the committed one 1205ms
+     ✓ the 100 count-law seeds: perimeter(ring) === perimeter(collinear(ring)), the kind’s midpoints and drawn runs; the 100 perimeters unchanged by the round 9539ms
+ ✓ |layout| test/districts/bars.test.ts (1 test) 18721ms
+   ✓ the district bars at 100 seeds (§16 M0 (e)) (1)
+     ✓ containment 100 %, the count law within ± 1, the gate wards smaller than the town on ≥ 90 % of seeds 18719ms
+ ✓ |layout| test/districts/integration.test.ts (4 tests) 60501ms
+   ✓ S6 on the real S3 slice and S4 (flat CITY fixture, S5c stand-in grid) (3)
+     ✓ every land face held; reservation and strip faces keep their owners; the market at the plaza; gate wards at their gates behind the wall 23208ms
+     ✓ S8 cuts S6’s districts as they are (District, Seam, lineage); its child faces keep their district 6306ms
+     ✓ containment through parent: every L2 face corridorUnion lays over a district descends from that district’s L1 faces 1186ms
+   ✓ S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2) (1)
+     ✓ river at seed 2 (900 ha, 30 ha walled): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed 29799ms
+
+ Test Files  12 passed (12)
+      Tests  94 passed (94)
+   Start at  10:20:13
+   Duration  82.40s (tests 90%, transform 6%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/related/chunk-08.json

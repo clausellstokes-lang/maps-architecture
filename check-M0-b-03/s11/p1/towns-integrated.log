@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+stdout | test/plan-first/zz-probe-towns.test.ts > probe P1 integrated > told
+PROBE P1 integrated seeds 13,14,15,16: {"districts":31,"refused":0,"blocks":708,"lanes":672,"slits":0,"portals":129,"crossings":0,"courts":6,"stopped":0,"holed":0,"spines":18,"tries":1075,"why":{"E_NOT_TWO_CROSSINGS":2,"contact":35,"kerb-arrival":95,"landing":18,"needle":4,"none":5,"width":204}}
+
+ ✓ |bench| test/plan-first/zz-probe-towns.test.ts (5 tests) 40985ms
+   ✓ probe P1 integrated (5)
+     ✓ seed 13 12632ms
+     ✓ seed 14 9978ms
+     ✓ seed 15 9254ms
+     ✓ seed 16 9109ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  12:57:51
+   Duration  48.03s (tests 86%, transform 12%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/p1/towns-integrated.json

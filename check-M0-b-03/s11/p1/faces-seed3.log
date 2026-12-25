@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+stdout | test/plan-first/zz-probe-faces.test.ts > probe P1b face seed 3 > told
+PROBE P1b face seed 3, 60 a kind, 6 kinds, taken 360: {"districts":360,"refused":0,"blocks":3973,"lanes":3932,"slits":32,"portals":0,"crossings":0,"courts":30,"stopped":0,"holed":60,"spines":287,"tries":5901,"why":{"E_NOT_TWO_CROSSINGS":8,"angle":9,"contact":98,"floor":5,"kerb-arrival":319,"landing":40,"needle":37,"slit":4,"width":1409}}
+
+ ✓ |bench| test/plan-first/zz-probe-faces.test.ts (7 tests) 65953ms
+   ✓ probe P1b face seed 3 (7)
+     ✓ curved 19019ms
+     ✓ round-joined 7623ms
+     ✓ triangular 4689ms
+     ✓ C-shaped 12441ms
+     ✓ holed 10050ms
+     ✓ concave 12121ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  13:00:28
+   Duration  73.01s (tests 91%, transform 8%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/p1/faces-seed3.json

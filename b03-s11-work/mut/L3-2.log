@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/groups.test.ts (8 tests | 1 failed) 1964ms
+   ❯ the edge a block records is the finished net's (line 3) (3)
+     × a street that ends at a stopped block's corner later in the same district: read again when the net is complete, no draw and no cut more 26ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (8)
+   Start at  09:15:15
+   Duration  5.78s (transform 55%, tests 35%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.08s · 55% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > the edge a block records is the finished net's (line 3) > a street that ends at a stopped block's corner later in the same district: read again when the net is complete, no draw and no cut more
+AssertionError: expected { read: +0, moved: +0 } to match object { moved: 1 }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "moved": 1,
++   "moved": 0,
+  }
+
+ ❯ test/infill/plan/groups.test.ts:215:31
+    213|     expect(on.lanes.map((l) => ringText([l.chain[0], l.chain[l.chain.l…
+    214|     expect(on.report).toEqual(off.report);
+    215|     expect(on.counts.settled).toMatchObject({ moved: 1 });
+       |                               ^
+    216|     expect(westOf(on)?.block).toBe(westOf(off)?.block);
+    217|     expect(westOf(on)?.kerb).not.toEqual(westOf(off)?.kerb);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

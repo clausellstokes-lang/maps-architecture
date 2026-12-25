@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated: {"districts":150,"replayed":150,"faces":2340,"lines":3454,"farLines":438,"ends":6908,"junctionEnds":6080,"levelZeroEnds":0,"levelZeroWays":0,"seams":2370,"twoSeamLines":644,"portals":2975,"runs":3454,"runPortals":2921,"bounding":1833,"seamAt":43028,"seamByFarSide":561,"junctionRows":5102,"cuts":2043,"refusedBoth":2,"takenOut":5,"lanes":2036,"slits":0,"lanePortals":439,"crossroads":0,"sequences":2400,"sequenceCuts":14089,"sequenceArms":2329}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated.test.ts (13 tests) 247356ms
+   ✓ integrated: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 21010ms
+     ✓ seed 2 21807ms
+     ✓ seed 3 21501ms
+     ✓ seed 4 22467ms
+     ✓ seed 5 21231ms
+     ✓ seed 6 20810ms
+     ✓ seed 7 23332ms
+     ✓ seed 8 19791ms
+     ✓ seed 9 19135ms
+     ✓ seed 10 18444ms
+     ✓ seed 11 19575ms
+     ✓ seed 12 18247ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  05:53:47
+   Duration  251.32s (tests 98%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-b-03-s10/parts/rel-town-integrated.json

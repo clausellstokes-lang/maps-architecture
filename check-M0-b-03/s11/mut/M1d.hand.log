@@ -1,0 +1,601 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1201144250 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1201144250 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/groups.test.ts (8 tests | 2 failed) 4957ms
+   ❯ districts in groups (line 2) (5)
+     ✓ each goes into the first group that holds none it shares an outline vertex with: a shared corner is enough 4ms
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 724ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 569ms
+     × L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2751ms
+     × at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 836ms
+   ✓ the edge a block records is the finished net's (line 3) (3)
+     ✓ a street that ends at a stopped block's corner later in the same district: read again when the net is complete, no draw and no cut more 27ms
+     ✓ the same from a later group's lane: read again on the finished map at the stage's end 34ms
+     ✓ a district no later lane reaches is not read again 8ms
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 4765ms
+   ❯ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2555ms
+     × Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 205ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 604ms
+     ✓ an id or a lineage taken already goes to the mint, whose collision rule names it 261ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 507ms
+     ✓ one junction added in one half, or one cut refused there, leaves every draw and every id of the other half as it was; on the running count it moves them 282ms
+     ✓ a junction two lanes share belongs to the cut that made it; the later lane adds its arm and no name 267ms
+   ✓ a face whose road edge stands in several parts (Q220) (4)
+     ✓ the largest is cut: the other goes with the child face that holds it and is found there 27ms
+     ✓ the largest stops: it is the block, whole and recorded once; the other is cut under the key of the face at index 7, and its pieces are blocks 12ms
+     ✓ a part under the bound is counted and not recorded; one that stops is an entry of its block, without an interior of its own 30ms
+     ✓ a cut that would cross land recorded already is refused `part` 8ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 290ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 8442ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 8324ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1404ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1139ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > districts in groups (line 2) > L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since
+AssertionError: towns where L_ref read at the group would be another: expected 0 to be greater than 0
+ ❯ test/infill/plan/groups.test.ts:171:76
+    169|       if (turn.lRefCm !== before[late.job.i].lRefCm) bulged += 1;
+    170|     }
+    171|     expect(bulged, 'towns where L_ref read at the group would be anoth…
+       |                                                                            ^
+    172|   });
+    173|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > districts in groups (line 2) > at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map
+AssertionError: expected [ { …(19) }, { …(19) } ] to deeply equal [ { …(19) }, { …(19) } ]
+
+- Expected
++ Received
+
+@@ -403,179 +403,179 @@
+          "facesAfter": 1,
+          "kernelCalls": 0,
+          "outcome": "block",
+        },
+      ],
+-     "lRefCm": 20000.21322486338,
++     "lRefCm": 20000,
+      "laneLengths": [
+        {
+          "cls": "lane",
+          "lane": "way:f5aq4mcksb8zs",
+          "lengthCm": 11400.008588952183,
+-         "widthCm": 399.7319998963988,
++         "widthCm": 399.73331606251674,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:d7x8egs6c96pv",
+          "lengthCm": 10284.006981899782,
+-         "widthCm": 387.7909329631767,
++         "widthCm": 387.7920915426853,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:0gcbk7zcrxtg3",
+          "lengthCm": 7362.445863820725,
+-         "widthCm": 358.04808647839616,
++         "widthCm": 358.0488525406903,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:8xxrkqdedew04",
+          "lengthCm": 4350.002861949925,
+-         "widthCm": 330.26209719718076,
++         "widthCm": 330.26249656696206,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:1xwmb8hx5gwm8",
+          "lengthCm": 3430.002331879245,
+-         "widthCm": 322.55064688990444,
++         "widthCm": 322.5509444914506,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:0bq609erepd6x",
+          "lengthCm": 3602.002218258007,
+-         "widthCm": 323.95867291631146,
++         "widthCm": 323.9589890996183,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:dgwqs6nx0dgtq",
+          "lengthCm": 2643.0017018117296,
+-         "widthCm": 316.3319563409092,
++         "widthCm": 316.3321718742144,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:cf6sd1ysb0dj9",
+          "lengthCm": 5576.004390783208,
+-         "widthCm": 341.15103143208165,
++         "widthCm": 341.1515745034464,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:bkerngkhfm8mx",
+          "lengthCm": 4133.003596834994,
+-         "widthCm": 328.40464438992956,
++         "widthCm": 328.4050192468519,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:0yegm6npn1816",
+          "lengthCm": 2849.9860694085633,
+-         "widthCm": 317.9296557179803,
++         "widthCm": 317.92989233617095,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:53vmtkr676cgt",
+          "lengthCm": 2888.002146495038,
+-         "widthCm": 318.2261732436423,
++         "widthCm": 318.2264137749833,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:aer98h9dmj9nh",
+          "lengthCm": 2502.0017552806576,
+-         "widthCm": 315.260375681787,
++         "widthCm": 315.26057707341096,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:2z6anzj8bq3e3",
+          "lengthCm": 2755.493119523903,
+-         "widthCm": 317.1967199993328,
++         "widthCm": 317.19694694494933,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:5eebzyzxy9pm3",
+          "lengthCm": 3649.3589441699946,
+-         "widthCm": 324.3491940006459,
++         "widthCm": 324.3495153376709,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:4w38xfawawj5b",
+          "lengthCm": 3495.0021999287137,
+-         "widthCm": 323.0808201684621,
++         "widthCm": 323.08112476672056,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:3xdvpw7mskvs5",
+          "lengthCm": 3649.0300253912947,
+-         "widthCm": 324.3464774375241,
++         "widthCm": 324.3467987386985,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:567evwgkfm2r7",
+          "lengthCm": 3649.287040354017,
+-         "widthCm": 324.3486001370433,
++         "widthCm": 324.3489214662311,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:1vvjvakb76z8s",
+          "lengthCm": 8616.262389268402,
+-         "widthCm": 370.5227203872574,
++         "widthCm": 370.5236510776598,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:fg59y951bxj8r",
+          "lengthCm": 6727.457379836179,
+-         "widthCm": 351.9158436058276,
++         "widthCm": 351.91652874073327,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:db3d43nr72j12",
+          "lengthCm": 4540.00333742578,
+-         "widthCm": 331.9066869457154,
++         "widthCm": 331.90710801919573,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:8k0kjrkjx6p75",
+          "lengthCm": 3158.002528478105,
+-         "widthCm": 320.35834958345004,
++         "widthCm": 320.3586182531846,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:2gypzsjhfge1e",
+          "lengthCm": 2903.00273780066,
+-         "widthCm": 318.34343110558433,
++         "widthCm": 318.34367318438086,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:3951s1dr3jx97",
+          "lengthCm": 3724.0033127858146,
+-         "widthCm": 324.9671855631923,
++         "widthCm": 324.96751505587,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:e40v8cddtf1sp",
+          "lengthCm": 2901.001413127341,
+-         "widthCm": 318.3277786369553,
++         "widthCm": 318.3280205091857,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:6fdksf8130pna",
+          "lengthCm": 3502.002214061318,
+-         "widthCm": 323.13805677261644,
++         "widthCm": 323.13836212622806,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:5c2mq0azm2e6j",
+          "lengthCm": 4303.0034606846975,
+-         "widthCm": 329.8578847790453,
++         "widthCm": 329.85827881442356,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:1ja0j660199ee",
+          "lengthCm": 4303.004174313752,
+-         "widthCm": 329.8578909085821,
++         "widthCm": 329.8582849440412,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:9mb59tvb6p70c",
+          "lengthCm": 3776.462803324689,
+-         "widthCm": 325.40327518176105,
++         "widthCm": 325.40361042952617,
+        },
+      ],
+      "lanes": 28,
+      "limits": {
+        "candidates": 27136,
+@@ -2297,149 +2297,149 @@
+          "facesAfter": 1,
+          "kernelCalls": 0,
+          "outcome": "block",
+        },
+      ],
+-     "lRefCm": 20000.771199449922,
++     "lRefCm": 20000,
+      "laneLengths": [
+        {
+          "cls": "lane",
+          "lane": "way:cyb27y2g23v9v",
+          "lengthCm": 11399.525760482833,
+-         "widthCm": 387.444432455804,
++         "widthCm": 387.4493944126608,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:2mzjyjy4f1r1t",
+          "lengthCm": 9787.495597023191,
+-         "widthCm": 369.87020656934527,
++         "widthCm": 369.87417129232233,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:f85p2kffv9wkj",
+          "lengthCm": 5634.5696330467645,
+-         "widthCm": 331.00232252172356,
++         "widthCm": 331.00408172105153,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:1pg7gphdab1vk",
+          "lengthCm": 5367.387724485141,
+-         "widthCm": 328.863395628668,
++         "widthCm": 328.8650334564842,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:bxhqaxeezjz0z",
+          "lengthCm": 2879.0026726887445,
+-         "widthCm": 311.54137854222313,
++         "widthCm": 311.54203344752455,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:0jfzg2czadrc8",
+          "lengthCm": 2704.4739873237104,
+-         "widthCm": 310.52666991274583,
++         "widthCm": 310.52726723930493,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:0wcve3f391hm9",
+          "lengthCm": 4089.00305620811,
+-         "widthCm": 319.3414178494907,
++         "widthCm": 319.34251536111293,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:5n50z9rvm5rze",
+          "lengthCm": 3420.0030744471587,
+-         "widthCm": 314.8698987711905,
++         "widthCm": 314.87074255042376,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:6pb7dmmyn14qr",
+          "lengthCm": 5395.678261211782,
+-         "widthCm": 329.0875486991411,
++         "widthCm": 329.08919924632477,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:2dayrytv1pm4h",
+          "lengthCm": 5395.003814972769,
+-         "widthCm": 329.08219842824644,
++         "widthCm": 329.0838486718337,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:d0fgqzhqjm696",
+          "lengthCm": 3555.0021975684717,
+-         "widthCm": 315.7416419324206,
++         "widthCm": 315.7425351779473,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:cm1d09t0ah3z8",
+          "lengthCm": 3029.80036669668,
+-         "widthCm": 312.44185678578333,
++         "widthCm": 312.442562787925,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:f7qd6ywwewphx",
+          "lengthCm": 2666.9579339499846,
+-         "widthCm": 310.31248977290016,
++         "widthCm": 310.31307494599696,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:5bxtne23kfbh2",
+          "lengthCm": 9124.554194069753,
+-         "widthCm": 363.0185193733853,
++         "widthCm": 363.022095303442,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:d67bf8gtjwz65",
+          "lengthCm": 6052.4478747811145,
+-         "widthCm": 334.4442142102515,
++         "widthCm": 334.4461687166744,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:90w7zkd3s0nya",
+          "lengthCm": 3877.0026618897355,
+-         "widthCm": 317.88396055655005,
++         "widthCm": 317.8849753660493,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:76gyqb9snad9v",
+          "lengthCm": 3327.779824419288,
+-         "widthCm": 314.283600448513,
++         "widthCm": 314.28441095876735,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:8m66g3jj17r1t",
+          "lengthCm": 4913.438798100734,
+-         "widthCm": 325.34384277042733,
++         "widthCm": 325.3452808843344,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:dp2wksbz447bp",
+          "lengthCm": 3259.001805241888,
+-         "widthCm": 313.8513021025536,
++         "widthCm": 313.8520880824211,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:a2jh13rqprsys",
+          "lengthCm": 2735.092483986067,
+-         "widthCm": 310.70251396554806,
++         "widthCm": 310.7031212702222,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:4194d9bg68jzk",
+          "lengthCm": 4983.0042957321575,
+-         "widthCm": 325.8736339983436,
++         "widthCm": 325.8751021747846,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:d866h2rnf0011",
+          "lengthCm": 4006.0030711673617,
+-         "widthCm": 318.7664573810013,
++         "widthCm": 318.7675222670011,
+        },
+        {
+          "cls": "lane",
+          "lane": "way:7by9hvtkj20xg",
+          "lengthCm": 4792.4250584284455,
+-         "widthCm": 324.43065249177243,
++         "widthCm": 324.43203878750614,
+        },
+      ],
+      "lanes": 23,
+      "limits": {
+        "candidates": 27136,
+
+ ❯ test/infill/plan/groups.test.ts:189:42
+    187|         return plan;
+    188|       });
+    189|       expect(plans.map((p) => p.report)).toEqual(arena.infill.report.d…
+       |                                          ^
+    190|       if (plans[1].report.lRefCm !== atEntry[order[1]]) moved += 1;
+    191|       expect(String(recomputeLevelDigest(b.plat, 1))).toBe(String(reco…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the count of a face (line 1) > Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87
+AssertionError: expected { …(19) } to deeply equal { …(19) }
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  {
+    "blocks": 3,
+-   "builtAreaCm2": 101393881.5,
++   "builtAreaCm2": 102490337,
+    "cells": 1,
+    "district": "district:8m4z5arc4ds0q",
+    "faces": [
+      {
+        "depth": 0,
+@@ -45,40 +45,40 @@
+        "facesAfter": 1,
+        "kernelCalls": 0,
+        "outcome": "court",
+      },
+    ],
+-   "lRefCm": 13750.322705303206,
++   "lRefCm": 40000,
+    "laneLengths": [
+      {
+        "cls": "lane",
+        "lane": "way:f5aq4mcksb8zs",
+        "lengthCm": 7558.830406382049,
+-       "widthCm": 396.42677767192527,
++       "widthCm": 326.22851987151614,
+      },
+      {
+        "cls": "lane",
+        "lane": "way:35t7hkx3vdr9p",
+-       "lengthCm": 6941.14151574843,
+-       "widthCm": 386.9073459504672,
++       "lengthCm": 6952.862091871939,
++       "widthCm": 323.6878683838013,
+      },
+      {
+        "cls": "lane",
+        "lane": "way:8rs670pk26az5",
+-       "lengthCm": 4004.157212002514,
+-       "widthCm": 344.43789054907984,
++       "lengthCm": 4008.5148321518195,
++       "widthCm": 312.10334761906,
+      },
+    ],
+    "lanes": 3,
+    "limits": {
+      "candidates": 18432,
+      "kernelCalls": 4608,
+      "recursionDepth": 28,
+    },
+    "p": 1.2192504710278436,
+-   "residueAreaCm2": 86780726,
+-   "residueShare": 0.8558773440387525,
++   "residueAreaCm2": 87585563,
++   "residueShare": 0.8545738609484717,
+    "residueSoftExceeded": true,
+    "rungs": [
+      {
+        "attempt": 0,
+        "face": "face:242h2km49qfs4",
+@@ -986,11 +986,11 @@
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "refused",
+        "rung": "c",
+        "slide": 104,
+-       "why": "contact",
++       "why": "width",
+      },
+      {
+        "attempt": 0,
+        "face": "face:cjpkbd45dwd8c",
+        "outcome": "cut",
+@@ -1149,11 +1149,11 @@
+        "key": "S8/cut.stop@face:c97yq38sxx8sc",
+        "lineage": [
+          870228780,
+          3298809626,
+        ],
+-       "minorCm": 3435.896680635202,
++       "minorCm": 3478.436999669375,
+        "outcome": "block",
+        "tauCm": 4551.938495544391,
+        "uniforms": [
+          0.6429392695426941,
+          0.552991509437561,
+@@ -1169,11 +1169,11 @@
+        "key": "S8/cut.stop@face:cjpkbd45dwd8c",
+        "lineage": [
+          182334732,
+          3378146153,
+        ],
+-       "minorCm": 10913.961722889977,
++       "minorCm": 10930.227839623827,
+        "outcome": "cut",
+        "tauCm": 4787.858026995792,
+        "uniforms": [
+          0.4797390103340149,
+          0.9450410604476929,
+@@ -1189,11 +1189,11 @@
+        "key": "S8/cut.stop@face:2jd6svq1pjmvh",
+        "lineage": [
+          3278459761,
+          691329501,
+        ],
+-       "minorCm": 9744.854225289291,
++       "minorCm": 9771.032819681901,
+        "outcome": "cut",
+        "tauCm": 4257.396316372186,
+        "uniforms": [
+          0.40006500482559204,
+          0.43102437257766724,
+@@ -1209,11 +1209,11 @@
+        "key": "S8/cut.stop@face:65rw3xpsyzs0s",
+        "lineage": [
+          3018843161,
+          1659077613,
+        ],
+-       "minorCm": 7853.403569829604,
++       "minorCm": 7862.393448990586,
+        "outcome": "cut",
+        "tauCm": 5047.8055437763505,
+        "uniforms": [
+          0.059830665588378906,
+          0.07453429698944092,
+
+ ❯ test/infill/plan/ladder.test.ts:60:43
+     58|       // With the reading off the plan is the arena ladder's, the cuts…
+     59|       const arena = runFixture(starFixture(n), { faults: { kerbRead: e…
+     60|       expect(planOf(f, {}, patch).report).toEqual(arena.infill.report.…
+       |                                           ^
+     61|       // The figure of the arena's ladder rests on the table's depths;…
+     62|       expect(calls({}), `star ${String(n)}, as today: ${String(today)}…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  3 failed | 43 passed (46)
+   Start at  12:43:11
+   Duration  28.32s (tests 72%, transform 17%, import 10%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/mut/M1d.hand.json

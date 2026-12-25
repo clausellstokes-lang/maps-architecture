@@ -1,0 +1,103 @@
+// check/M0-b-03-close-s11, probe P4 (line 4), by hand: Q290's ring turned and mirrored (no bias of direction), thin faces at
+// the circle's cell budget, and the kept work space over faces of very different sizes.
+import { type LatticePoint } from '@plat/kernel';
+import { describe, expect, it } from 'vitest';
+import { judge as judged, type Judgement } from '../../../src/infill/ladder.js';
+import { circleOf, judgeCut, poleOf, shortSide } from '../../../src/infill/plan/judge.js';
+import { localThickness } from '../../../src/index.js';
+import { runFixture, P } from '../fabric/support.js';
+import { starFixture } from '../fabric/star.js';
+import { exactEdge, planOf } from './support.js';
+
+const FLOOR = { minWidthCm: 1200, minAngleCdeg: 1200 };
+type Ring = readonly LatticePoint[];
+const RING: Ring = [P(0, 0), P(10_000, 0), P(10_000, 6000), P(0, 6000), P(0, 3000), P(5000, 3000), P(0, 3000)];
+const turn = (q: LatticePoint, k: number): LatticePoint => (k === 0 ? q : turn(P(-q.y, q.x), k - 1));
+const widths = (j: Judgement): unknown => (j.ok && j.kind === 'split' ? [...j.widths].sort((a, b) => b - a) : j.ok ? j.kind : j.why);
+
+describe('probe P4: Q290 turned and mirrored', () => {
+  const cases = [
+    { x: 2500, to: 0, left: [6000, 2500] as unknown },
+    { x: 1000, to: 0, left: 'width' as unknown },
+    { x: 2500, to: 6000, left: [6000, 2500] as unknown },
+    { x: 4000, to: 0, left: [6000, 3000] as unknown }, // 40 x 30 m below the lane's inner part; the rest is 60 m
+    { x: 4000, to: 6000, left: [6000, 3000] as unknown },
+  ];
+  for (const k of [0, 1, 2, 3]) {
+    for (const mirror of [false, true]) {
+      it(`turned ${String(k)} quarter turns${mirror ? ', mirrored' : ''}`, () => {
+        const map = (q: LatticePoint): LatticePoint => turn(mirror ? P(-q.x, q.y) : q, k);
+        const ring = mirror ? RING.map(map).reverse() : RING.map(map);
+        for (const c of cases) {
+          const cut = [map(P(c.x, 3000)), map(P(c.x, c.to))];
+          for (const chain of [cut, cut.slice().reverse()]) {
+            expect(widths(judgeCut([ring], chain, FLOOR, 0, true)), `x ${String(c.x)} to ${String(c.to)}`).toEqual(c.left);
+            // off, it is the original
+            expect(judgeCut([ring], chain, FLOOR, 0, false)).toEqual(judged([ring], chain, FLOOR, 0));
+          }
+        }
+      });
+    }
+  }
+  it('a cut that lands on no doubled walk is read the same on and off', () => {
+    const plain: Ring = [P(0, 0), P(10_000, 0), P(10_000, 6000), P(0, 6000)];
+    for (const chain of [[P(2500, 0), P(2500, 6000)], [P(0, 3000), P(10_000, 3000)], [P(2500, 0), P(5000, 3000), P(2500, 6000)]]) {
+      expect(judgeCut([plain], chain, FLOOR, 0, true)).toEqual(judgeCut([plain], chain, FLOOR, 0, false));
+      expect(judgeCut([RING], [P(7000, 0), P(7000, 6000)], FLOOR, 0, true)).toEqual(judgeCut([RING], [P(7000, 0), P(7000, 6000)], FLOOR, 0, false));
+    }
+  });
+});
+
+describe('probe P4: the circle on thin faces and over a kept work space', () => {
+  const rect = (w: number, h: number): Ring => [P(0, 0), P(w, 0), P(w, h), P(0, h)];
+  it('thin boxes on both sides of the cell budget are the original\'s', () => {
+    for (const [w, h] of [[119_000, 30], [119_970, 30], [119_971, 30], [120_030, 30], [30, 119_970], [30, 120_030], [79_980, 20], [80_020, 20], [400_000, 100], [399_900, 100], [7999, 2], [8001, 2], [3999, 1], [4001, 1]] as const) {
+      for (const ring of [rect(w, h), [P(0, 0), P(w, 0), P(w, h)], [P(0, 0), P(w, h), P(0, h)]]) {
+        expect(circleOf([ring]), `${String(w)} x ${String(h)}`).toEqual(localThickness([ring]));
+        const t = localThickness([ring]);
+        expect(poleOf([ring])).toEqual(t.thicknessCm > 0 ? { x: Math.round(t.centre.x), y: Math.round(t.centre.y) } : null);
+      }
+    }
+  });
+  it('faces of many edges and of few, one after another, each the original\'s; asked again, the same', () => {
+    let s = 20261223;
+    const draw = (n: number): number => {
+      s = (Math.imul(s, 1_664_525) + 1_013_904_223) >>> 0;
+      return Math.floor((s / 2 ** 32) * n);
+    };
+    const star = (n: number, lo: number, hi: number): Ring => Array.from({ length: n }, (_, i) => {
+      const r = lo + draw(hi - lo);
+      const a = (2 * Math.PI * i) / n;
+      return P(Math.round(r * Math.cos(a)), Math.round(r * Math.sin(a)));
+    });
+    const seen: { rings: Ring[]; circle: unknown; side: number }[] = [];
+    for (const n of [5, 3000, 4, 700, 12, 5000, 3, 260, 40, 1500, 6]) {
+      const outer = star(n, 4000, 9000);
+      const rings = n >= 12 && n < 3000 ? [outer, star(5, 200, 900).reverse()] : [outer];
+      const want = localThickness(rings);
+      const got = circleOf(rings);
+      expect(got, `${String(n)} corners`).toEqual(want);
+      seen.push({ rings, circle: got, side: shortSide(outer) });
+    }
+    for (const x of seen.reverse()) {
+      expect(circleOf(x.rings)).toEqual(x.circle);
+      expect(shortSide(x.rings[0])).toBe(x.side);
+    }
+  });
+});
+
+describe('probe P4: the two stars of Q290, measured', () => {
+  it('stars 281 and 340 under MFCG: the most kernel calls on one face, off and on, and the arena\'s', { timeout: 600_000 }, () => {
+    for (const n of [281, 340]) {
+      const f = starFixture(n);
+      const patch = { preset: 'MFCG' as const, bands: f.districts[0].bands };
+      const most = (how: Parameters<typeof planOf>[1]): number => Math.max(...planOf(f, how, patch).report.faces.map((x) => x.kernelCalls));
+      const arena = runFixture(starFixture(n), { faults: { kerbRead: exactEdge }, preset: 'MFCG' });
+      const a = Math.max(...arena.infill.report.districts[0].faces.map((x) => x.kernelCalls));
+      const [off, on] = [most({}), most({ cutOnLeft: true })];
+      console.log(`PROBE P4 star ${String(n)}: most calls on a face: arena ${String(a)}, plan off ${String(off)}, plan cutOnLeft ${String(on)}`);
+      expect(off).toBe(a);
+      expect(on).toBeLessThanOrEqual(1);
+    }
+  });
+});

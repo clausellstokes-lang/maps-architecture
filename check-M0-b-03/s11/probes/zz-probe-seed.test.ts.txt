@@ -1,0 +1,39 @@
+// check/M0-b-03-close-s11, probe P5 (mutant M3c's equivalence): every recorded seed of a town planned with every switch on,
+// written out, so that the same run with `record` leaving the seed as it stopped can be held against it.
+import { writeFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import type { Planned } from '../../../packages/layout/src/infill/plan/groups.js';
+import { AT_THE_SWITCH } from '../../../packages/layout/src/infill/plan/ladder.js';
+import type { RunKind } from '../../src/fusion/runs.js';
+import { TEST_SIZE } from '../fusion/support.js';
+import { askedFabric, derived, groupedFabric, type Asked } from './fabric.js';
+
+const towns = (process.env.PROBE_TOWNS ?? 'fusion:87:0:c').split(',').map((t) => {
+  const [kind, seed, river, size] = t.split(':');
+  return { kind: kind as RunKind, seed: Number(seed), river: river === '1', city: size === 'c' };
+});
+
+describe('probe P5: the recorded seeds of a switched town', () => {
+  const out: Record<string, unknown> = {};
+  it.each(towns)('$kind $seed river $river city $city', { timeout: 3_600_000 }, ({ kind, seed, river, city }) => {
+    const size = city ? { river } : { ...TEST_SIZE, river };
+    const asked: Asked[] = [];
+    try {
+      derived(kind, seed, size, askedFabric(asked));
+    } catch (e) {
+      if (asked.length === 0) throw e;
+    }
+    let planned: Planned<Asked>[] = [];
+    const r = derived(kind, seed, size, groupedFabric(asked, AT_THE_SWITCH, (x) => (planned = x), { laneFallsToAlley: true }));
+    const rows = planned.flatMap(({ plan }) => plan.blockFaces.flatMap((b) => [...b.seeds.map((s, i) => [b.block, 'seed', i, s.x, s.y, b.kerb.length]), ...b.land.map((x, i) => [b.block, x.kind, i, x.seed.x, x.seed.y, x.kerb.length])]));
+    const n = { districts: planned.length, rows: rows.length, settledRead: 0, settledMoved: 0 };
+    for (const { plan } of planned) {
+      n.settledRead += plan.counts.settled.read;
+      n.settledMoved += plan.counts.settled.moved;
+    }
+    out[`${kind}:${String(seed)}:${river ? '1' : '0'}:${city ? 'c' : 't'}`] = { root: r.root, n, rows };
+    console.log(`PROBE P5 ${kind} ${String(seed)}${river ? ' river' : ''} ${city ? 'CITY' : 'test'}: root ${r.root} ${JSON.stringify(n)}`);
+    expect(rows.length).toBeGreaterThan(0);
+    writeFileSync(String(process.env.PROBE_OUT), JSON.stringify(out));
+  });
+});

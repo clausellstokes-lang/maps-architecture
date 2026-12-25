@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |layout| test/infill/plan/town.test.ts (8 tests | 1 failed) 27ms
+   ❯ a district read once (4)
+     × an end is a junction where another line of level 1 passes and no way ends: not on a shore, not on a way of level 0, not at a corner 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/town.test.ts > a district read once > an end is a junction where another line of level 1 passes and no way ends: not on a shore, not on a way of level 0, not at a corner
+AssertionError: a shore, the north street: expected [ true, true ] to deeply equal [ false, true ]
+
+- Expected
++ Received
+
+  [
+-   false,
++   true,
+    true,
+  ]
+
+ ❯ test/infill/plan/town.test.ts:124:62
+    122|     const ends = (t: Town, id: string): unknown => lineEnds(t, line(t,…
+    123|     const a = read(A);
+    124|     expect(ends(a, 'way:west'), 'a shore, the north street').toEqual([…
+       |                                                              ^
+    125|     expect(ends(a, 'way:north'), 'a far passing street, a far corner')…
+    126|     expect(ends(a, 'way:up')).toEqual([true, true]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (11)
+      Tests  1 failed | 20 passed (27)
+   Start at  05:58:17
+   Duration  4.71s (transform 72%, import 19%, tests 7%, setup 2%)
+
+  Transform  |layout| transforming modules took 3.19s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

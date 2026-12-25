@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror2
+
+ ❯ |layout| test/growth/s5ab/q173.test.ts (2 tests | 2 failed) 195778ms
+   ❯ Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) (2)
+     × relief-60 default seed 118 (the wall chain branches at the ways' vertices beside two of its gates): the boundary handed clean, the trace's refusal verbatim 42056ms
+     × relief-3000 default seed 32 (gate:7's vertex leaves the trace for the way's vertex 66 cm beside it): the boundary handed clean, the trace's refusal verbatim 153719ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/q173.test.ts > Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) > relief-60 default seed 118 (the wall chain branches at the ways' vertices beside two of its gates): the boundary handed clean, the trace's refusal verbatim
+AssertionError: expected 'ok' to be 'E_INVARIANT (wall, enceinte:2) branch…' // Object.is equality
+
+Expected: "E_INVARIANT (wall, enceinte:2) branches: a linear role forms simple chains or rings (§3.10 role consistency)"
+Received: "ok"
+
+ ❯ test/growth/s5ab/q173.test.ts:73:65
+     71|       expect(defectOf(outline, [wall])).toBeNull();
+     72|       // The trace's refusal, as the site spike records it (M0-e-06's …
+     73|       expect(trace.ok ? 'ok' : `${trace.code} ${trace.detail}`).toBe(r…
+       |                                                                 ^
+     74|     });
+     75|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5ab/q173.test.ts > Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) > relief-3000 default seed 32 (gate:7's vertex leaves the trace for the way's vertex 66 cm beside it): the boundary handed clean, the trace's refusal verbatim
+AssertionError: expected 'ok' to be 'E_INVARIANT trace: gate gate:7 is not…' // Object.is equality
+
+Expected: "E_INVARIANT trace: gate gate:7 is not on the committed trace at its point (§4.2 S3 (9))"
+Received: "ok"
+
+ ❯ test/growth/s5ab/q173.test.ts:73:65
+     71|       expect(defectOf(outline, [wall])).toBeNull();
+     72|       // The trace's refusal, as the site spike records it (M0-e-06's …
+     73|       expect(trace.ok ? 'ok' : `${trace.code} ${trace.detail}`).toBe(r…
+       |                                                                 ^
+     74|     });
+     75|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  11:46:17
+   Duration  199.98s (tests 98%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/alone/red-03.base.json

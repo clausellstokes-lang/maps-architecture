@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |bench| test/plan-first/town-integrated.test.ts (13 tests | 1 failed | 9 skipped) 19703ms
+   ❯ integrated: a district read once is the arena's, before its lanes and after (13)
+     × seed 1 19693ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > seed 1
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "district:1cjkxbz67mrwc with its lanes: the portals of way:5d0baejxzdcm6: the copy [false,[]], the arena [true,[\"34178,15610 418.6968300566521\"]]",
++   "district:1cjkxbz67mrwc with its lanes: the portals of way:1qgh6affk7wgm: the copy [false,[]], the arena [true,[\"31106,-19309 359.8681663813505\"]]",
++   "district:1ddgq9j6m2wcf with its lanes: the portals of way:4v92p24mcn8r6: the copy [false,[]], the arena [true,[\"-8351,6461 429.3678432761094\"]]",
++   "district:1ddgq9j6m2wcf with its lanes: the portals of way:4m5agw6pk0060: the copy [false,[]], the arena [true,[\"11002,8200 391.66084531749914\"]]",
++   "district:1ddgq9j6m2wcf with its lanes: the portals of way:0gjyp530cpa0e: the copy [false,[]], the arena [true,[\"15483,13951 364.1255957069898\"]]",
++ ]
+
+ ❯ test/plan-first/towns.ts:14:35
+     12|     for (const k of Object.keys(out.tally) as (keyof Tally)[]) all.tal…
+     13|     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`…
+     14|     expect(out.wrong.slice(0, 5)).toEqual([]);
+       |                                   ^
+     15|     expect(out.tally.districts).toBeGreaterThan(0);
+     16|     // Every district was gone through whole, or stopped at a cut that…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (13)
+   Start at  06:10:32
+   Duration  23.19s (tests 85%, transform 12%, import 2%)
+

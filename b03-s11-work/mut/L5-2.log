@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 3930ms
+   ❯ the keys of the cutting tree (Q241) (3)
+     × a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 63ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (11)
+   Start at  09:15:50
+   Duration  7.97s (tests 50%, transform 42%, import 7%)
+
+  Transform  |layout| transforming modules took 3.26s · 42% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the keys of the cutting tree (Q241) > a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut
+RangeError: lineage key: unit is not valid: undefined
+ ❯ refuse ../model/src/identity/lineage.ts:53:9
+     51|
+     52| function refuse(field: string, v: unknown): never {
+     53|   throw new RangeError(`lineage key: ${field} is not valid: ${String(v…
+       |         ^
+     54| }
+     55|
+ ❯ lineageLanesInto ../model/src/identity/lineage.ts:67:88
+ ❯ lineageHash ../model/src/identity/lineage.ts:102:3
+ ❯ keyed test/infill/plan/ladder.test.ts:100:93
+ ❯ id test/infill/plan/ladder.test.ts:124:81
+ ❯ test/infill/plan/ladder.test.ts:129:18
+ ❯ misnamed test/infill/plan/ladder.test.ts:127:22
+ ❯ test/infill/plan/ladder.test.ts:161:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

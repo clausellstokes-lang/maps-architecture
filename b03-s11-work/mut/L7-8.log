@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/refused.test.ts (9 tests | 1 failed) 218ms
+   ❯ rule 4: no landing beside the end of a wider street (3)
+     × laid there, one half has no edge of that street and grows past the bound: its record holds the finished edge; refused as `landing`, the next line stands and the edges agree 41ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (9)
+   Start at  09:17:33
+   Duration  4.51s (transform 81%, import 13%, tests 5%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.46s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/refused.test.ts > rule 4: no landing beside the end of a wider street > laid there, one half has no edge of that street and grows past the bound: its record holds the finished edge; refused as `landing`, the next line stands and the edges agree
+AssertionError: expected [ [ 'alley', true ] ] to deeply equal [ [ 'alley', false ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "alley",
+-     false,
++     true,
+    ],
+  ]
+
+ ❯ test/infill/plan/refused.test.ts:154:64
+    152|     recordsHold(laid);
+    153|     const p = block(corner(3146), 17, 'throughAlley', fallingSpines);
+    154|     expect(p.lanes.map((l) => [l.cls, l.chain[0].x === 3200])).toEqual…
+       |                                                                ^
+    155|     expect(grown(p)).toBeLessThanOrEqual(BOUND);
+    156|     recordsHold(p);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |bench| test/plan-first/town-integrated.test.ts (13 tests | 1 failed | 9 skipped) 3886ms
+   ❯ integrated: a district read once is the arena's, before its lanes and after (13)
+     × seed 1 3879ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > seed 1
+RangeError: plan/town: the way way:random5 is a line of the copy already
+ ❯ check ../packages/layout/src/infill/plan/town.ts:130:21
+    128|
+    129| function check(holds: boolean, why: string): asserts holds {
+    130|   if (!holds) throw new RangeError(`plan/town: ${why}`);
+       |                     ^
+    131| }
+    132|
+ ❯ cutLane ../packages/layout/src/infill/plan/town.ts:367:3
+ ❯ sequence test/plan-first/support.ts:293:15
+ ❯ turn test/plan-first/support.ts:332:48
+ ❯ Object.tx test/plan-first/support.ts:374:71
+ ❯ Object.partition ../packages/layout/src/infill/bentCutFabric.ts:1688:15
+ ❯ runS8 ../packages/layout/src/infill/stage.ts:125:22
+ ❯ Object.run ../packages/layout/src/infill/stage.ts:233:14
+ ❯ Object.run ../packages/layout/src/pipeline/base.ts:983:22
+ ❯ Object.run test/plan-first/support.ts:375:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (13)
+   Start at  05:13:55
+   Duration  7.11s (tests 56%, transform 37%, import 7%)
+
+  Transform  |bench| transforming modules took 2.56s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

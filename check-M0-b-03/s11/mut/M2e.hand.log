@@ -1,0 +1,90 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1865509906 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1865509906 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/groups.test.ts (8 tests | 2 failed) 4384ms
+   ❯ districts in groups (line 2) (5)
+     ✓ each goes into the first group that holds none it shares an outline vertex with: a shared corner is enough 3ms
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 491ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 462ms
+     × L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 535ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 2847ms
+   ❯ the edge a block records is the finished net's (line 3) (3)
+     ✓ a street that ends at a stopped block's corner later in the same district: read again when the net is complete, no draw and no cut more 16ms
+     ✓ the same from a later group's lane: read again on the finished map at the stage's end 17ms
+     × a district no later lane reaches is not read again 8ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 7666ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 7561ms
+ ✓ |layout| test/infill/plan/ladder.test.ts (11 tests) 4410ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2437ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 395ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 523ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 369ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1075ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 874ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 216ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > districts in groups (line 2) > L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since
+Error: tx 11/L1/callback/fn: arena: vertex null is not live
+ ❯ rethrown ../kernel/src/tx/tx.ts:617:10
+    615| function rethrown(t: OpenTx, form: 'declared' | 'callback' | 'dry', e:…
+    616|   const message = e instanceof Error ? e.message : String(e);
+    617|   return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t…
+       |          ^
+    618| }
+    619|
+ ❯ tx ../kernel/src/tx/tx.ts:575:11
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+ ❯ write test/infill/plan/groups.test.ts:20:17
+ ❯ Object.write test/infill/plan/groups.test.ts:61:26
+ ❯ src/infill/plan/groups.ts:79:23
+ ❯ src/infill/plan/groups.ts:78:11
+ ❯ planInGroups src/infill/plan/groups.ts:75:36
+
+Caused by: Error: arena: vertex null is not live
+ ❯ check ../kernel/src/arena/debug.ts:49:25
+ ❯ outgoing ../kernel/src/arena/walk.ts:50:3
+ ❯ test/infill/plan/groups.test.ts:29:37
+ ❯ ../kernel/src/facade/kernel.ts:351:98
+ ❯ within ../kernel/src/facade/kernel.ts:154:14
+ ❯ call ../kernel/src/facade/kernel.ts:351:82
+ ❯ run ../kernel/src/tx/tx.ts:647:15
+ ❯ tx ../kernel/src/tx/tx.ts:565:12
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+ ❯ write test/infill/plan/groups.test.ts:20:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > the edge a block records is the finished net's (line 3) > a district no later lane reaches is not read again
+AssertionError: each once at the start, the second group again: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ test/infill/plan/groups.test.ts:263:69
+    261|       input: (j) => inputOf(f, j.i, { ...patch, tables: { interior: dr…
+    262|     }, PARTS, { ...AS_THE_ARENA, settled: true, spines: todaysSpines }…
+    263|     expect(reads, 'each once at the start, the second group again').to…
+       |                                                                     ^
+    264|   });
+    265| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 44 passed (46)
+   Start at  12:46:05
+   Duration  25.56s (tests 71%, transform 18%, import 10%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/mut/M2e.hand.json

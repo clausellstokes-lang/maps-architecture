@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/refused.test.ts (9 tests | 1 failed) 256ms
+   ❯ the arm: a half in more parts than one (1)
+     × an alley past the tip of a notch cuts an arm off one half: it stands, every part has its seed, and the finished edges are recorded 21ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  09:17:44
+   Duration  4.17s (transform 79%, import 13%, tests 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.15s · 79% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/refused.test.ts > the arm: a half in more parts than one > an alley past the tip of a notch cuts an arm off one half: it stands, every part has its seed, and the finished edges are recorded
+AssertionError: expected [ { x: 899, y: 899 }, …(1) ] to have a length of 3 but got 2
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ test/infill/plan/refused.test.ts:185:35
+    183|     const p = block(hooked, 24, 'throughAlley', fallingSpines);
+    184|     expect(told(p)).toEqual({ interior: 'through_alley', lanes: ['alle…
+    185|     expect(p.blockFaces[0].seeds).toHaveLength(3);
+       |                                   ^
+    186|     expect(grown(p)).toBeLessThanOrEqual(BOUND);
+    187|     recordsHold(p);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

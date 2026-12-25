@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror
+
+stdout | test/infill/plan/zz-probe-judge-hand.test.ts > probe P4: the two stars of Q290, measured > stars 281 and 340 under MFCG: the most kernel calls on one face, off and on, and the arena's
+PROBE P4 star 281: most calls on a face: arena 19, plan off 19, plan cutOnLeft 1
+PROBE P4 star 340: most calls on a face: arena 87, plan off 87, plan cutOnLeft 1
+
+ ✓ |layout| test/infill/plan/zz-probe-judge-hand.test.ts (12 tests) 1345ms
+   ✓ probe P4: the two stars of Q290, measured (1)
+     ✓ stars 281 and 340 under MFCG: the most kernel calls on one face, off and on, and the arena's 792ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  12:57:51
+   Duration  6.41s (transform 68%, tests 22%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.21s · 68% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s11/p4/judge-hand.json

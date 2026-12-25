@@ -1,0 +1,55 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s11/plat
+
+ ❯ |layout| test/infill/plan/ladder.test.ts (11 tests | 1 failed) 4014ms
+   ❯ the keys of the cutting tree (Q241) (3)
+     × a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 285ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (11)
+   Start at  09:15:59
+   Duration  8.35s (tests 49%, transform 43%, import 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.46s · 43% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the keys of the cutting tree (Q241) > a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut
+AssertionError: expected [ Array(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "portal portal:36ps20e4a6aq7",
++   "portal portal:fknw2adtkcz84",
++   "portal portal:d3qh8a1qf9tqp",
++   "portal portal:c3b51hr26hsmq",
++   "portal portal:91b8zkp2nfjxc",
++   "portal portal:df21frk8cjpnt",
++   "portal portal:73z2mbz4wvadm",
++   "portal portal:87zh9neacx1cx",
++   "portal portal:fjy12nn154aa8",
++   "portal portal:3r24fpma1ynze",
++   "portal portal:cj77ch6sm5jz9",
++   "portal portal:aq7ww94csk6fk",
++   "portal portal:a6v97s46srmbf",
++   "portal portal:04hn9nc24mqtk",
++   "portal portal:b4r2t0aya4tbf",
++   "portal portal:39t16kmfp16m9",
++ ]
+
+ ❯ test/infill/plan/ladder.test.ts:168:36
+    166|     for (const treatment of ['backLane', 'throughAlley'] as const) {
+    167|       const q = planOf(g, TREE, { tables: { interior: drawing(treatmen…
+    168|       expect(misnamed(q, root(g))).toEqual([]);
+       |                                    ^
+    169|       expect(q.report.rungs.some((r) => r.rung === 'deep' && r.outcome…
+    170|       expect(new Set([...q.minted.map((m) => String(m.lineage))]).size…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

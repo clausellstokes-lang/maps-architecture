@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/s11/mirror3
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1954823962 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1954823962 draws the same cases (Q96, C-0057)
+stdout | test/plan-first/zz-probe-seed.test.ts > probe P5: the recorded seeds of a switched town > fusion 87 river false city true
+PROBE P5 fusion 87 CITY: root 673057725,3546016025,2832440415,1871804449 {"districts":33,"rows":2043,"settledRead":83,"settledMoved":7}
+
+stdout | test/plan-first/zz-probe-seed.test.ts > probe P5: the recorded seeds of a switched town > integrated 10 river false city true
+PROBE P5 integrated 10 CITY: root 3327831757,1913693785,3260145350,4066118302 {"districts":19,"rows":2243,"settledRead":76,"settledMoved":3}
+
+stdout | test/plan-first/zz-probe-seed.test.ts > probe P5: the recorded seeds of a switched town > fusion 3 river true city false
+PROBE P5 fusion 3 river test: root 453469735,556233122,2148958471,739953664 {"districts":21,"rows":170,"settledRead":3,"settledMoved":0}
+
+stdout | test/plan-first/zz-probe-seed.test.ts > probe P5: the recorded seeds of a switched town > integrated 4 river false city false
+PROBE P5 integrated 4 test: root 3313343289,1382229243,296259885,3378220523 {"districts":8,"rows":260,"settledRead":10,"settledMoved":3}
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  09:12:35
+   Duration  128.60s (tests 97%, transform 2%)
+

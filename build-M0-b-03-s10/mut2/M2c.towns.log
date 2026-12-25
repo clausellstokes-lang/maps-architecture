@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s10/plat
+
+ ❯ |bench| test/plan-first/town-integrated.test.ts (13 tests | 1 failed | 9 skipped) 3592ms
+   ❯ integrated: a district read once is the arena's, before its lanes and after (13)
+     × seed 1 3582ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > seed 1
+TypeError: Cannot read properties of undefined (reading 'seams')
+ ❯ runPortals ../packages/layout/src/infill/plan/town.ts:299:39
+    297|   for (const [end, q] of ends) {
+    298|     for (const o of end !== null ? end.lines : linesAt(town, q.vertex)…
+    299|       if (o === line || town.lines[o].seams.length === 0) continue;
+       |                                       ^
+    300|       const whole = town.lines[o].runs.flatMap((r) => r.points);
+    301|       const sv = lengthAt(whole, q);
+ ❯ test/plan-first/support.ts:150:17
+ ❯ test/plan-first/support.ts:149:12
+ ❯ agree test/plan-first/support.ts:146:14
+ ❯ turn test/plan-first/support.ts:327:5
+ ❯ Object.tx test/plan-first/support.ts:371:71
+ ❯ Object.partition ../packages/layout/src/infill/bentCutFabric.ts:1688:15
+ ❯ runS8 ../packages/layout/src/infill/stage.ts:125:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (13)
+   Start at  06:10:56
+   Duration  7.38s (tests 50%, transform 43%, import 7%, setup 1%)
+
+  Transform  |bench| transforming modules took 3.07s · 43% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

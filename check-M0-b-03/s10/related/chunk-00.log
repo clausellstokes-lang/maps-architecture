@@ -1,0 +1,81 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/town-fusion.test.ts > fusion: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first fusion: {"districts":94,"replayed":94,"faces":1525,"lines":2491,"farLines":218,"ends":4982,"junctionEnds":4321,"levelZeroEnds":0,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":2491,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":3657,"cuts":1340,"refusedBoth":2,"takenOut":1,"lanes":1337,"slits":0,"lanePortals":0,"crossroads":0,"sequences":1504,"sequenceCuts":8813,"sequenceArms":1594}; stopped []
+
+ ✓ |bench| test/plan-first/town-fusion.test.ts (13 tests) 167357ms
+   ✓ fusion: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 15147ms
+     ✓ seed 2 13621ms
+     ✓ seed 3 12253ms
+     ✓ seed 4 12529ms
+     ✓ seed 5 12340ms
+     ✓ seed 6 13489ms
+     ✓ seed 7 14389ms
+     ✓ seed 8 13046ms
+     ✓ seed 9 15328ms
+     ✓ seed 10 14857ms
+     ✓ seed 11 15308ms
+     ✓ seed 12 15038ms
+stdout | test/plan-first/town-fusion-river.test.ts > fusion, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first fusion river: {"districts":227,"replayed":227,"faces":1978,"lines":2866,"farLines":398,"ends":5732,"junctionEnds":4973,"levelZeroEnds":21,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":2866,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":4066,"cuts":1529,"refusedBoth":1,"takenOut":4,"lanes":1524,"slits":0,"lanePortals":0,"crossroads":0,"sequences":3632,"sequenceCuts":20814,"sequenceArms":5186}; stopped []
+
+ ✓ |bench| test/plan-first/town-fusion-river.test.ts (13 tests) 386150ms
+   ✓ fusion, with a river: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 35451ms
+     ✓ seed 2 36161ms
+     ✓ seed 3 37053ms
+     ✓ seed 4 35671ms
+     ✓ seed 5 30014ms
+     ✓ seed 6 37413ms
+     ✓ seed 7 34733ms
+     ✓ seed 8 29748ms
+     ✓ seed 9 21894ms
+     ✓ seed 10 30502ms
+     ✓ seed 11 35707ms
+     ✓ seed 12 21792ms
+ ✓ |layout| test/infill/plan/town.test.ts (8 tests) 1021ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 937ms
+stdout | test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated: {"districts":150,"replayed":150,"faces":2340,"lines":3454,"farLines":438,"ends":6908,"junctionEnds":6080,"levelZeroEnds":0,"levelZeroWays":0,"seams":2370,"twoSeamLines":644,"portals":2975,"runs":3454,"runPortals":2921,"bounding":1833,"seamAt":43028,"seamByFarSide":561,"junctionRows":5102,"cuts":2043,"refusedBoth":2,"takenOut":5,"lanes":2036,"slits":0,"lanePortals":439,"crossroads":0,"sequences":2400,"sequenceCuts":14089,"sequenceArms":2329}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated.test.ts (13 tests) 237096ms
+   ✓ integrated: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 22167ms
+     ✓ seed 2 22203ms
+     ✓ seed 3 20606ms
+     ✓ seed 4 20919ms
+     ✓ seed 5 19752ms
+     ✓ seed 6 18748ms
+     ✓ seed 7 22339ms
+     ✓ seed 8 17322ms
+     ✓ seed 9 19584ms
+     ✓ seed 10 18936ms
+     ✓ seed 11 18221ms
+     ✓ seed 12 16287ms
+stdout | test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated river: {"districts":348,"replayed":348,"faces":2670,"lines":3667,"farLines":674,"ends":7334,"junctionEnds":6420,"levelZeroEnds":46,"levelZeroWays":0,"seams":6652,"twoSeamLines":938,"portals":3924,"runs":3667,"runPortals":3428,"bounding":2097,"seamAt":44417,"seamByFarSide":1555,"junctionRows":5028,"cuts":1983,"refusedBoth":1,"takenOut":7,"lanes":1975,"slits":1,"lanePortals":434,"crossroads":0,"sequences":5568,"sequenceCuts":31981,"sequenceArms":8059}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated-river.test.ts (13 tests) 446094ms
+   ✓ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 38859ms
+     ✓ seed 2 44517ms
+     ✓ seed 3 47319ms
+     ✓ seed 4 43731ms
+     ✓ seed 5 34500ms
+     ✓ seed 6 38794ms
+     ✓ seed 7 36101ms
+     ✓ seed 8 33908ms
+     ✓ seed 9 25520ms
+     ✓ seed 10 40158ms
+     ✓ seed 11 34001ms
+     ✓ seed 12 28677ms
+
+ Test Files  5 passed (5)
+      Tests  60 passed (60)
+   Start at  07:20:28
+   Duration  449.59s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/s10/related/chunk-00.json
