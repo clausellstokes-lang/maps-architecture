@@ -837,6 +837,16 @@
    "lanes": [
     "check/M0-c-01-close-s11"
    ]
+  },
+  {
+   "letter": "GX",
+   "session": "session_01FE9mEwfh3cGEy9BCizq1kV",
+   "branch": "wip/child-c04s10",
+   "created": "2026-12-25T16:43:13Z",
+   "round": "reads the four texts of the ribbon, the later roads and the quarters together on wip/trial-j2 @ 51ed48e08 (docs/validation/ribbon-switch-2026-12-25/brief.md); then builds M0-c-04 S10 (six lines) and M0-e-04 S8 (two lines) on J2",
+   "lanes": [
+    "read/ribbon"
+   ]
   }
  ],
  "runs": [

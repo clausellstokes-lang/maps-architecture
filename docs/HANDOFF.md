@@ -24,6 +24,7 @@
 | G26 | session_01FE9mEwG7hx6nt7gXknDMgU | `wip/gate-main8-p3of3` | gate main8, part 3 of 3, on 2f2502071 (landings 130 to 133 with their seams); pushes its summary at the end |
 | GY | session_01FE9mEueDS64f2gmUQ9eri4 | `wip/child-river-walls` | walls that stop at the river (Q339, J896): trial on wip/trial-j2 @ 5a0ddf4cb, raw lines for the owner's picture first, then the order (docs/validation/walls-at-rivers-2026-12-25/brief.md); spec child, no lane |
 | GT | session_01FE9mEsutxAhUNSxPk8Jn4t | `wip/child-c01s11-check` | closing check of M0-c-01 S11 (entry 234) on d5571d432 (CHECKONLY, fable, NEXT 17; ids L-1290, C-0760) |
+| GX | session_01FE9mEwfh3cGEy9BCizq1kV | `wip/child-c04s10` | reads the four texts of the ribbon, the later roads and the quarters together on wip/trial-j2 @ 51ed48e08 (docs/validation/ribbon-switch-2026-12-25/brief.md); then builds M0-c-04 S10 (six lines) and M0-e-04 S8 (two lines) on J2 |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
