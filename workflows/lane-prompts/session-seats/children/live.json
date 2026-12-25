@@ -644,7 +644,7 @@
    "session": "session_01FE9mEtSRV4kgnWYY121hxC",
    "branch": "wip/child-c03s7",
    "created": "2026-12-25T11:18:51Z",
-   "round": "M0-c-03 S7: lines 1 to 3 built (9f3b0f77b, on J2), builds LINE 4 (roads along the map's border, Q340), then its closing check (fable, NEXT 9, L-1110)",
+   "round": "M0-c-03 S7 built and checked (two missing tests alone); writes them as S9, hands back without a second check (J890)",
    "lanes": [
     "build/M0-c-03-fix-s7"
    ]
@@ -737,7 +737,7 @@
    "session": "session_01FE9mEugQPch9fpHJGDnKXU",
    "branch": "wip/child-a05s21",
    "created": "2026-12-25T12:42:57Z",
-   "round": "M0-a-05 S21 built (656df5f8c), in its closing check; then S22 (four lines, from 58e04ec31); base wip/kernel-base @ 9fcbbf01; fable; NEXT 25, 27",
+   "round": "M0-a-05 S21 LANDED (the 136th); builds M0-a-05 S22 (entry 240, five lines) on wip/child-a05s21-leg1 @ 247536de2; fable; NEXT 27; ids L-1243, C-0712 on",
    "lanes": [
     "build/M0-a-05-fix-s21",
     "check/M0-a-05-close-s21",
@@ -772,7 +772,7 @@
    "session": "session_01FE9mEwYjakgofZimxbiSXJ",
    "branch": "wip/child-a07s5",
    "created": "2026-12-25T14:45:28Z",
-   "round": "M0-a-07 S5 PASSED (f55f4713c on wip/child-a07s5-leg1, lands after M0-a-05 S21); M0-a-06 S13 (entry 242, NEXT 15) with M0-a-13 S4 (entry 243, NEXT 5) on wip/child-a05s21-build, fable",
+   "round": "M0-a-07 S5 LANDED (the 137th); M0-a-06 S13 (entry 242, NEXT 15) in its closing check, then M0-a-13 S4 (entry 243, NEXT 5), base 9a167e5d; both land together; ids L-1260, C-0730 on",
    "lanes": [
     "build/M0-a-07-fix-s5",
     "check/M0-a-07-close-s5",
@@ -865,7 +865,7 @@
    "session": "session_01FE9mEsqWXgHX2Ua1K6FAz4",
    "branch": "wip/child-c05s9",
    "created": "2026-12-25T18:49:19Z",
-   "round": "M0-c-05 S9 (Q264, Q345, Q276, Q277; class 1): first the last reading of its order on wip/wall-joined-2 @ ccc53f284, binds it itself, then build and closing check in one session (fable, NEXT 10; ids L-1370, C-0820 on)",
+   "round": "M0-c-05 S9 (Q264, Q345, Q276, Q277; class 1): built, in its closing check on wip/wall-joined-2 @ ccc53f284 (fable, NEXT 10; ids L-1370, C-0820 on)",
    "lanes": [
     "build/M0-c-05-fix-s9",
     "check/M0-c-05-close-s9"
