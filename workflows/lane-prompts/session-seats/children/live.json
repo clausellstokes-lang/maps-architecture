@@ -853,7 +853,7 @@
    "session": "session_01FE9mEwfh3cGEy9BCizq1kV",
    "branch": "wip/child-c04s10",
    "created": "2026-12-25T16:43:13Z",
-   "round": "M0-c-04 S10 (entry 248), then M0-e-04 S8 (entry 249), then M0-c-04 S15 (entry 250, on a base the managing seat names); BUILDONLY each, one message a build",
+   "round": "M0-c-04 S10 BUILT (9197eefe5 on wip/child-c04s10-leg1, 21:24Z; checked by HA); builds M0-e-04 S8 (entry 249, NEXT 10) with its closing check in the same session; then M0-c-04 S15 (entry 250, NEXT 19) on a base the managing seat names",
    "lanes": [
     "build/M0-c-04-fix-s10",
     "build/M0-e-04-fix-s8",
@@ -869,6 +869,16 @@
    "lanes": [
     "build/M0-c-05-fix-s9",
     "check/M0-c-05-close-s9"
+   ]
+  },
+  {
+   "letter": "HA",
+   "session": "session_01FE9mEvBweaq5yHdxZe91dP",
+   "branch": "wip/child-c04s10-check",
+   "created": "2026-12-25T21:27:24Z",
+   "round": "closing check of M0-c-04 S10 (built by GX; CHECKONLY on wip/child-c04s10-leg1 @ 9197eefe5; fable, NEXT 17; ids L-1400, C-0840 on)",
+   "lanes": [
+    "M0-c-04"
    ]
   }
  ],

@@ -16,8 +16,9 @@
 | GN | session_01FE9mEugQPch9fpHJGDnKXU | `wip/child-a05s21` | M0-a-05 S21 LANDED (the 136th); builds M0-a-05 S22 (entry 240, five lines) on wip/child-a05s21-leg1 @ 247536de2; fable; NEXT 27; ids L-1243, C-0712 on |
 | GO | session_01FE9mEwYjakgofZimxbiSXJ | `wip/child-a07s5` | M0-a-07 S5 LANDED (the 137th); M0-a-06 S13 (entry 242, NEXT 15) in its closing check, then M0-a-13 S4 (entry 243, NEXT 5), base 9a167e5d; both land together; ids L-1260, C-0730 on |
 | GY | session_01FE9mEueDS64f2gmUQ9eri4 | `wip/child-river-walls` | walls that stop at the river and walls that share one line (Q339, Q341, Q344, J896, J897): texts M0-c-01 S18, M0-c-04 S14, S16 with fresh readers; then builds them itself on wip/wall-joined-2 @ ccc53f284, BUILDONLY (NEXT 20, 21, 23; ids L-1350, C-0800 on) |
-| GX | session_01FE9mEwfh3cGEy9BCizq1kV | `wip/child-c04s10` | M0-c-04 S10 (entry 248), then M0-e-04 S8 (entry 249), then M0-c-04 S15 (entry 250, on a base the managing seat names); BUILDONLY each, one message a build |
+| GX | session_01FE9mEwfh3cGEy9BCizq1kV | `wip/child-c04s10` | M0-c-04 S10 BUILT (9197eefe5 on wip/child-c04s10-leg1, 21:24Z; checked by HA); builds M0-e-04 S8 (entry 249, NEXT 10) with its closing check in the same session; then M0-c-04 S15 (entry 250, NEXT 19) on a base the managing seat names |
 | GZ | session_01FE9mEsqWXgHX2Ua1K6FAz4 | `wip/child-c05s9` | M0-c-05 S9 (Q264, Q345, Q276, Q277; class 1): built, in its closing check on wip/wall-joined-2 @ ccc53f284 (fable, NEXT 10; ids L-1370, C-0820 on) |
+| HA | session_01FE9mEvBweaq5yHdxZe91dP | `wip/child-c04s10-check` | closing check of M0-c-04 S10 (built by GX; CHECKONLY on wip/child-c04s10-leg1 @ 9197eefe5; fable, NEXT 17; ids L-1400, C-0840 on) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
