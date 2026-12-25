@@ -32,6 +32,9 @@ DECLARED = [  # (file suffix or folder, substring of the test's full name or '',
     ('packages/layout/test/growth/s5cd/trim.test.ts', 'the runs the closing check met', 'Q296 (two named towns)'),
     ('packages/kernel/test/arr/bands/derived.test.ts', 'straight lanes on B-FUZZ', 'Q295 (full strength, seed 40507)'),
     ('packages/kernel/test/arr/bands/ladderfuzz.test.ts', 'main ladder at seed', 'Q332 (full strength, network 7988)'),
+    ('packages/kernel/test/arr/booleans-buffers/buffer.test.ts', 'the chain the scratch overlay finds no route on', 'Q211 (its old case, since M0-a-05 S18)'),
+    ('packages/testkit/test/kernel/arr-booleans-buffers/agreement-buffer.test.ts', 'one or per-point half-widths', 'Q346 (seed 1798215468, 1 000 runs)'),
+    ('packages/kernel/test/arr/bands/bfuzz.test.ts', '0 crashes, 0 invalid outputs', 'Q329 (seed 3)'),
 ]
 
 
