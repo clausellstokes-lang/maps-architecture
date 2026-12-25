@@ -228,13 +228,13 @@ describe('S4 on the CITY flat fixture (§4.3; §16 M0 (c))', { timeout: 120_000 
         const pl = wayLine(ways.get(w.id) ?? []);
         const end = [pl[0], pl[pl.length - 1]].find((p) => border.has(key(p)));
         expect(end, `${w.id} ends on the border`).toBeDefined();
-        // Its bearing (C-0236 (18)): the compass bearing from its gate to that frame end (whole cdeg), and so within 2°
-        // of the gate's own S3 bearing (the through-road runs on along its route's last edge).
+        // Its bearing (C-0236 (18)): the compass bearing from its gate to that frame end (whole cdeg), and within 20° of the
+        // gate's own S3 bearing: the land's grain and ground lead a road off its straight line (C-0604; 2° while it ran straight).
         expect(w.from.kind).toBe('gate');
         if (w.from.kind !== 'gate' || w.to.kind !== 'bearing' || end === undefined) continue;
         const g = sliceGate(run, w.from.id);
         expect(bearingGap(w.to.bearingCdeg, compassCdeg(end.x - g.at.x, end.y - g.at.y)), `${w.id}'s bearing`).toBeLessThanOrEqual(1);
-        expect(bearingGap(w.to.bearingCdeg, g.bearingCdeg), `${w.id}'s bearing against its gate's`).toBeLessThanOrEqual(200);
+        expect(bearingGap(w.to.bearingCdeg, g.bearingCdeg), `${w.id}'s bearing against its gate's`).toBeLessThanOrEqual(2000);
       }
     });
 

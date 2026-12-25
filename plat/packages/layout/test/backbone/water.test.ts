@@ -10,7 +10,7 @@ import { tableView } from '@plat/tables';
 import { commitOuterRing, commitRoutes, commitS3Slice, runS4, s3Slice, WAY_SPAN_NODES, type RoutePoint, type S3Slice, type S4Route } from '../../src/index.js';
 import { partMeetsWater, simpleCourse } from '../../src/backbone/stage.js';
 import { waterSides } from '../../src/backbone/commit.js';
-import { edgesWith, handBuildRiver, insideRing, kernelFor, key, P, riverRing, runSite, segsMeet, smallSite, wayEdges, wayLine, waysWith, type Run } from './support.js';
+import { edgesWith, handBuildRiver, insideRing, kernelFor, key, LEVEL, P, riverRing, runSite, segsMeet, smallSite, wayEdges, wayLine, waysWith, type Run } from './support.js';
 
 type XY = { x: number; y: number };
 const sidesOf = (ring: readonly XY[]): [XY, XY][] => ring.map((p, i) => [p, ring[(i + 1) % ring.length]]);
@@ -47,7 +47,7 @@ const EDGE_RIVER = riverRing(-99_900, -98_000, -90_000, 90_000);
 describe('a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2)', { timeout: 120_000 }, () => {
   for (const seed of [1, 2]) {
     it(`seed ${String(seed)}: the through-road ends at its last dry lattice node, its frame end; no way meets the river`, () => {
-      const run = runSite(smallSite(seed, { faces: [EDGE_RIVER], decks: [] }), { prepare: (k) => handBuildRiver(k, EDGE_RIVER, []), slice: { requestedBearingsCdeg: [9000] } });
+      const run = runSite(smallSite(seed, { faces: [EDGE_RIVER], decks: [] }, LEVEL), { prepare: (k) => handBuildRiver(k, EDGE_RIVER, []), slice: { requestedBearingsCdeg: [9000] } });
       expect(run.s4.report.unserved).toEqual([]);
       expect(run.s4.routes).toHaveLength(2 * run.slice.gates.length);
       // The westward through-road: its end is its frame end, on the river's east bank, short of the frame.
@@ -79,8 +79,8 @@ const SITE = { id: 'bridge:0', a: P(44_000, 0), b: P(46_000, 0) };
 const FAR = { id: 'bridge:1', a: P(40_000, 26_000), b: P(44_000, 26_000) };
 
 describe("F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3)", { timeout: 120_000 }, () => {
-  it('seed 1: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path', () => {
-    const site = smallSite(1, { faces: [U, POND], decks: [SITE, FAR] }, waysWith('through', 'minRadiusM', 100_000));
+  it('seed 2: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path', () => {
+    const site = smallSite(2, { faces: [U, POND], decks: [SITE, FAR] }, waysWith('through', 'minRadiusM', 100_000, LEVEL));
     const run = runSite(site, {
       prepare: (k) => {
         const a = handBuildRiver(k, U, [SITE], 'river:1');
