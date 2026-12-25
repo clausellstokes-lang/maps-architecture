@@ -1682,3 +1682,187 @@ precondition's assertion, and `joinProfiles`' sentence for API.md). The scratch 
 | N-s11c-6 | The author's N-s11-2 confirmed: `kernel/test/facade/stubs.test.ts` 'every §4b row is judged by its first cell verbatim …' is red on the tree and, run by this lane, on the base's sources alike (`+ "the skeleton's downgrades as the default paths (§3.8)"`: a row of `M0.md` §4b the test's list lacks). It is the one red of NEAR's `test/facade` and of the scan tests (J812); the round neither causes it nor can reach it (the rest of `test/facade/` and `M0.md` are outside the write scope). | M0-a-16's list gains the row, with the re-landing of its record. | at the landing |
 | N-s11c-7 | **RELATED@1000's record of the closing check** (PLAT_FUZZ_SEED 20261223, `S/chain/rel/`, 44 chunks of 12, each with its report and exit code): 518 files, 559 file runs, 8 088 tests, 8 078 passed, 1 skipped, 9 failed in 7 files — Q152's six (`kernel/test/arr/bands` closing ×2, dryrun, hardening-s15, restage ×2), Q210's one (`site/test/terrain/range.test.ts`), the summary canary (J772 (7); 'relief-60 coarse seed 46 moved', the re-derived digest `4c9647bf1591…`) and N-s11c-6's `facade/stubs.test.ts`, the one red outside the declared list. Each of the seven files, alone at one worker and the same seed, fails the same tests with the same messages in the tree and on the pristine base (`S/chain/alone/`). No test stood at a time limit: the author's N-s11-6 pair and Q229's pair were green in this run. The seed-dependent declared reds (Q191, Q206, Q211, Q212, Q226) did not show at this seed. | Nothing for this item. The canary's digest on the base equals the tree's: the declared red hides no shift of the round. | — |
 | N-s11c-8 | **A profiled chain rekeyed WHOLLY onto edges of a standing chain whose profile is a scalar the caller did not hand in throws an assertion (CONFIRMED by the second sitting's probe, `S/s2/zz-s2.probe.test.ts`, tree and base).** `way:2` (500 – 3500) without a knot, `way:1` (1500 – 2500) with `linear` knots 100, 400, `rekey` way:1 → way:2 with `from`'s profile alone (or with `to: linear()`): `tx: a part with no knot takes the constant of its profile` (`writers.ts` `retypeEdgesIn`, the `check` after `toScalar`). The base throws on the same call (`arena: the element already carries (way, way:2, 0)`), so J264's count does not rise. It is the precondition `retypeEdges`' doc states since this round (a scalar side is not seen; the caller gives it a knot first and hands that profile in): with one knot 800 on `to` and its profile handed in the call commits and returns [800]; with two, [800, 900]; an unprofiled `from` inside a profiled `to`, [800, 900] — each a throw on the base. Where the scalar `to` is met end to end or in part and not handed in, `to` comes back with `from`'s knots and their constant across its own edges ([100, 400]; [100, 250]), as LINE 9 rules and as the base did end to end. **Beside it, for API.md:** `joinProfiles` (exported; called by no source of any package) now reads the join rule through `jointKnots` — of more than two knots on a join vertex the first and the last stay (the author's S11-2, C-0567 (7)); its result differs from the base's only on such an input and samples identically. | The assertion's text could name the remedy ('hand in `to`'s profile with a knot carrying its constant'), or the case could return `to` unchanged where `to` gains no edge; either is a hardening pin with the fixed case above. API.md §7's `retypeEdges` and `joinProfiles` sentences are the session's. | M4 (the hardening pass); API.md at the landing |
+
+## Hardening round S14 — a removal that demotes edges leaves its view's faces, and the suite says so (lane `build/M0-a-06-fix-s14`, flow flow-7, 2026-12-23)
+
+Opened by the session as M0-a-06's hardening round S14 (J237 (2); queue rows Q230, Q231 (J843, J844), brought forward by J871).
+The choices row is C-0570. Write scope: the owns, and three files of M0-a-14's on loan. In `src/tx/` only `relevel.ts` changed.
+The session's diagnosis was opened as the entry allows: `docs/validation/spec-a06-s14-2026-12-23/`, that folder and no other.
+
+| line | outcome | where | pins |
+|---|---|---|---|
+| LINE 1, Q230 | **FIXED** | `src/tx/relevel.ts` `materialise` (and the plans `rewriteRows` makes for it; `facePass` no longer returns `successor`, which had no other reader) | `test/tx/demotion.test.ts` (new, 21 tests); K05 re-pinned in `hardening.test.ts`; mutants P00 – P20 |
+| LINE 2, Q231, the loan | **FIXED** | `src/invariants/whole.ts` `faceRecords`, `misplaced`, and the row's place in `checkStageEnd`, `checkSave`, `checkCI`; `rows.ts` | `test/invariants/fixtures.test.ts`, describe 'face-records …' (41 tests) and the list of rows; mutants R00 – R21 |
+
+### The loan's scope
+
+Each file on the base is M0-a-14's record's. `landed:verify -- flow-7 --item M0-a-14` reports the three until the session re-lands
+that record. The diffs (base to tree, each reverse-applied to the tree's file gives the base's) lie in
+`/home/user/maps-scratch/waves/build-M0-a-06-s14/scope/`.
+
+| lent file | SHA-256 in the base | SHA-256 in the tree | the diff's SHA-256 |
+|---|---|---|---|
+| `kernel/src/invariants/whole.ts` | `6cb1a24a76c98d90c07cdfead3903019a77bcda3a37cbefa0021b1d3903fa29b` | `a99fdd7e7a6a2be721af143701399f2a5b0bae1473c26f0957a12025fa10629d` | `418b847af54c3e931e302377283eaeb6560d74e26ff8a0f2009bd3c0612d832e` |
+| `kernel/src/invariants/rows.ts` | `ebfd5e8780e492e953c911b386aa68a76dfaa3195e8f2a7fb35928f379540c84` | `1477776eabf378d06be54a27e3c5ebf992a1042ba1401a740ebc15455def6525` | `5505866803ba88a950633c0b26b2e69fc796c047c53cf9ec794b32fe1c7032da` |
+| `kernel/test/invariants/fixtures.test.ts` | `5cf9a874636f714907729a5246780a419057bef21ca40e9e7ffc977924c2cb8c` | `2348dfc1f963aa544398a57f03df0529d6f1fdd386d3d7ab502e72434c0b852b` | `1da47c3e9922d5ed7cc95ed549fc431f29ad3c890f2f91e7686b6af90350b99e` |
+
+### LINE 1: what the code does now, and where it leaves the entry's or the prototype's form
+
+(a) Each side of a demoted edge with no record at its new level has a HOLDER: the record, at the finest level from the one above the
+new level down to the old one, whose face holds the edge's midpoint. (b) At the new level the cycles are those of the parent's
+rings and of every side of that level the parent holds. (c) Each kept record is walked and charged once a pass, and a parent's
+cycles once. The proofs the entry asks for stand in `materialise`'s comment, four statements.
+
+* **The second reading is out** (the coarser records of the plan, through their successors). The proof: an edge is of its old level,
+  so each bounded face beside it has a record there, and the face pass keeps one where an edge demoted past the level lies. Only a
+  side in L0's unbounded outside finds no holder; no finer edge lies there (E_LEVEL). A side of a finer edge without a holder is an
+  assertion now, where the head went on without a record. It never fired in the histories below.
+* **A second way to the same damage, found by this seat's wide run and repaired** (`gen.mts` seed 40222; the head and the prototype
+  leave it too). A chain that goes in the same batch can free the last child of an own child's record at the very level the edge is
+  demoted TO. The gathering of the own-child ancestors (C-0219) read that record's rings before the demotion, saw no edge of its level
+  and freed it: a face without its record, and an arena that does not load. Four steps: an L2 ring of x, an L3 ring along it, an L4
+  ring of x elsewhere in the frame; x removed at L2. The gathering reads the level an edge is demoted to now. Its case stands in
+  `demotion.test.ts` ('an L4 ring of the entity goes with its L2 ring …'), mutant P20.
+* **A hole's face by one search**, not two: the smallest cycle round it decides, an outer ring before the outline of its own
+  component. The prototype took the smallest outer ring and then removed the holes that lie in another hole of it.
+* The exact test takes the midpoint of an edge of the hole that the ring does not run along, where the entry says a vertex of the
+  hole that is not on the ring. Both are exact; the midpoint needs no set of vertices a ring.
+* An own child's rings are not walked for `madeBy` any more: sides are served by rising level, so nothing asked for them.
+* **The entry's K05 is the prototype's FIRST form's.** It says 'ok work 212' moves to 'ok work 210'. The filed second form charges
+  208 (this lane's probe `k05.mts`, run on the prototype), and so does the tree: K05 is pinned at 208.
+
+**Against the prototype:** the encoded arenas are equal to the byte after every commit of the session's four generators (one digest
+each, tree = filed second form; the second way above lies in none of them): `isl2` 1 200 sequences `2f2b1ddceb3f3b273a34453f`, `isl3` 1 200 `8691977a9ab45ccaa562672f`, `multi`
+150 `89110ea73f9ce95804cb41e9`, `gen` 300 `19781b3c5bb686aa6d4f3bdf`. Damaged sequences, base to tree: 48 to 0, 23 to 0, 76 to 0, 25
+to 0.
+
+**Wider, on the tree:** 5 000 more histories of `gen` (seeds 60000 and 70000, 110 266 commits, 6 758 demoting), 2 500 mixed ones (`WR=1`, seed
+80000: stretches rekeyed, faces re-owned and cleared; 73 916 commits, 2 289 demoting) and 2 000 of `multi` (seed 1000): no damaged
+arena and no disagreement of the row with the tests' oracle; seven histories end in a throw the base has too (N-s14-1).
+
+**Charges** (`tx.facesWalked`, one removal), base to tree: `cells` 122 at n = 8 and 1 802 at 120 (base 160 and 2 400, damaged);
+closed squares in one face 370 at 8, 5 410 at 120, 22 510 at 500, 45 010 at 1 000 (base 8 280 at 120, 34 500 at 500).
+
+**The comparisons that are charged nothing.** Three loops compare boxes (then, where the box holds, points): a side with the kept
+records of a level; a hole with the cycles of its cut; a finer side with each record made in the face that held it. Counted: `cells`
+14 760 at n = 120 (n² + 3n), squares in one face 510 002 at n = 500 and 2 020 002 at 1 000 (2n² + 20n + 2). At the largest work limit
+a test uses, 1 000 000, a lawful batch removes at most some 66 600 cells (15 charges each) or 22 200 squares (45 each): some 4.4 × 10⁹
+and 1.0 × 10⁹ comparisons. They are a small part of that batch: at n = 1 000 squares `materialise` takes 37 ms (informative) of
+the batch's 14 800 ms, which the base takes too (N-s14-2).
+
+### LINE 2: the row, and what it holds beside the entry's four readings
+
+The row stands after `references-resolve` in `rows.ts`, `checkStageEnd`, `checkSave` and `checkCI`; in `checkCI` it is the last row,
+after the batch rows too. The prototype has it before them, and this round's first form had: RELATED then met a red of the round's
+own, testkit's `runner/planted.test.ts` 'a planted write behind the transaction …' (green on the base). An edge pulled across the
+frame breaks the records beside it as well, the B-FUZZ runner's reason keeps the first three problems, and on two of 21 inputs
+`face-records` pushed `simple-faces`, the cause, out of it. Listed last, the row names what it alone sees and hides no cause (mutant
+R21); every row's own verdict and text are as they were. **S1 reads it from now on:**
+`site/src/water/stage.ts` refuses its stage on any failing hard row of `checkStageEnd`, and its `report.stageEnd` gains a line.
+Beside (i) to (iv) as the entry states them:
+
+* **An L0 island that no L0 record lists is named.** The prototype left out every unlisted ring of L0 that is no outer ring, as the
+  arena's outside; the outside is only the one that no L0 record holds. Pinned.
+* **An outer ring has positive area, and a hole does not** (an own child's outer half-edge stored on its far side passed the
+  prototype's four readings: no neighbour claims the ring, and it is of coarser edges alone). Pinned, both.
+* A record that lists one ring twice has a text of its own. The prototype said 'two records'.
+* No slot decides a text or the order: the edge named leaves the ring's lowest (y, x) vertex, and the problems are sorted.
+
+**Agreement with the tests' oracle:** over `gen`'s commits below no commit had one of `faceProblems` and the row without the other;
+of 219 arenas damaged by hand (`corr.mts` 120: a hole moved, dropped or added) both named every one, where the suite's other rows
+named 136.
+
+**Its time** on finished arenas (informative, never a gate), beside `references-resolve` without references: integrated seed 1 at
+CITY (18 504 edge slots, 1 468 faces) 25 to 30 ms beside 5 ms; relief-60 seed 1 (11 828, 198) 28 ms beside 3 ms.
+
+**The text for §3.10** (the session's to write): invariant 'a level's records are its view's faces: a face with an edge of the level
+on a ring has exactly one record, and a record lists exactly its face's rings (§2.2 rule 2)'; class hard; scope 'stage end, save'
+(and CI); how: 'whole arena, per level: no half-edge on the rings of two records; every half-edge of the level itself on a record's
+ring, L0's outside apart; a ring no record lists is a hole of no recorded face, by the index and an exact test on one edge's
+midpoint; a record's outer ring winds counter-clockwise, and each hole lies in the outer ring and in no other hole'.
+
+### The shift, and that no town moves
+
+**Declared:** the face records after a removal that demotes edges past a level with records of its own (damaged on the base), and
+the work such a removal is charged. **Nothing else moves:**
+
+* *The registered families* (S9's six; 52 940 batches, probe `census.mts`), base = tree in every family's outcomes, refusal details
+  and `state(p)`, one digest each, 1 574 demoting batches among them. The refusal census, before = after: fuzz default 59 / 336,
+  along 104 / 384, regressions 49 / 220, wide default 3 478 / 16 800, along 4 575 / 19 200, heavy 3 574 / 16 000; E_KEPT 11 477,
+  E_INVARIANT 361, E_DEGENERATE 1; throws 0.
+* *The towns* (probe `roots.mts`; a line in `rewriteRows` counts, in scratch copies): integrated seed 1 (`derive`, its default size)
+  S1, S3, S4, S5, S6, S8 and the root `8c661c237a9ca7c7023dab55594ac99f`; relief-60 seed 1 (`deriveSpike`, default, city) S1, S3 to
+  S6, root `f539848ace24c0ca7c1ad996f82408a5`: base = tree. Batches that demoted an edge: 0 of 33 and 0 of 34 rewrites, on both.
+
+### Self-check (J183)
+
+One mirror, `selfcheck-build-M0-a-06-fix-s14` (a real copy; no link into the tree; `@plat/kernel` resolving inside), removed after;
+`/home/user/maps-scratch/waves/build-M0-a-06-s14/mut/mutants.py`, one exit file each, each file restored and compared after. Run over
+the pins' own files. **43 mutants, all red** (R00 – R21 once more on
+the final `whole.ts`, in a mirror made anew). Three lived at first and two were red by the drawn
+property alone; each has a case of its own since (P12, R11, R18; P11, P16).
+
+| ids | the fault | red |
+|---|---|---|
+| P00, P20 | the head's `relevel.ts`; an edge demoted to an own child's level not seen | 19; 1 |
+| P01, P03, P04, P05, P19 | the holes out of the containment test; the nested hole kept; coarsest level first; the next level above only; the old level only | 2 (R2); 4 (H1, H2 twice); 15; 6; 15 |
+| P02, P10, P13, P16 | the other sides left out; the parent's rings left out; no holes listed; an own child without holes | 9; 20; 20; 2 |
+| P06, P07 | a holder never moved when a record is made; an own child's sides not moved to it | 3 ('riders at two levels'); 3 (R1) |
+| P08, P09, P17, P18 | every record read again for every side (n = 120 refused); a parent's cycles walked again; either walk free | 5; 8; 5; 5 (the charges) |
+| P11, P12, P14, P15 | an outline before its own outer ring; the order without the level; a made side, a kept side not skipped | 2; 1; 23; 2 |
+| R00, R01, R06 | the row off; outer rings only; L2 only | 35; 8; 26 |
+| R02, R03, R04, R05, R19 | (ii), (iii), (iv) off; the face on the other side not left out (sound arenas fail); (i) off | 8; 5; 14; 40; 8 |
+| R07 – R12, R17, R18, R20 | each part of (ii) to (iv) by itself | 1 to 40 each |
+| R13 – R16, R21 | not at save, at stage end, in CI; before `references-resolve`; in CI before the batch rows | 41; 41; 41; 1; 1 |
+
+### Gates (tree, final sources)
+
+`install --frozen-lockfile` 0; `lint` 0 (9 whole-tree checks, the probe-red check among them); `build` 0; `scan` 0 unreviewed.
+NEAR at full strength (`tools/session/near.sh`, `packages/kernel/test/tx` and `test/invariants`, seed 97668798): 30 of 30 files,
+1 301 passed, 0 failed. The scan tests (J812; the 36 files of `kernel/test` that read sources from disk, @1000): 883 passed, 0
+failed.
+
+RELATED@1000 (PLAT_FUZZ_SEED 51214; the chain `/home/user/maps-scratch/waves/build-M0-a-06-s14/chain2`, `rel/`): 555 files in 47
+chunks, every file reported (597 file runs, a file of two projects counted twice): 8 738 passed, 9 skipped, 12 failed, **none of
+them this round's**. The six files this round touched had the same bytes before the chain and after it (`bytes.log`).
+
+| reds | file (`test/…`) | class |
+|---|---|---|
+| 6 | kernel `arr/bands/` closing ×2, dryrun, hardening-s15, restage ×2 | declared, Q152 |
+| 1 | bench `site/summary` (the canary, relief-60 coarse seed 46) | declared, J772 (7) |
+| 3 | layout `growth/s5ab/` held (seed 13), q173 ×2 | declared, Q173's old pins |
+| 2 | layout `growth/s5cd/trim` 'the site fixture at 2 000 ha / 160 ha walled, seed 5 …', '… at CITY (2 500 ha / 220 ha walled), seed 8 …' | NOT declared; the base's own (N-s14-3) |
+
+**All twelve are the base's own, shown:** their eight files run on the base copy at the same seed and strength (`redbase/`) give
+the same 72 outcomes, and each red's message is equal to the tree's, the canary's re-derived digest (`50a5ae297bb98afd…`) among
+them: a declared red hides no shift of this round. The two of `trim.test.ts` were also run alone, at one worker, on both
+(`…/build-M0-a-06-s14/reds/`, the tree's on the bytes of the earlier run below): red with the same values.
+
+An earlier RELATED at the same seed, on the bytes before the row moved to the end of `checkCI`, had these twelve and one more,
+testkit's `runner/planted.test.ts` (LINE 2 above): it is green now. Its counts are not the ones above.
+
+### Findings (not this round's)
+
+| id | finding | owner | when |
+|---|---|---|---|
+| N-s14-1 | **A lawful rekey or cut throws, on the base as on the tree:** one entity with chains at two levels in two places, rekeyed by a batch of the coarser level: `tx: a run has route vertices at its own level` (`chains.ts` `linesOfRuns`, from `retypeEdges`). Smallest: in the frame, `invisible` entity x, an L1 ring (1056, 2942) … (1060, 3584) and an L4 ring (585, 1230) – (815, 1460); then `retypeEdges` with `rekey` x to k at L1 or L2. Nine of 4 000 mixed histories (`WR=1 gen.mts`, seeds 30138, 80322, …). Its twin: `removeEdges` of a stretch of such an entity, `insert: vertex … lies on no single coarser run` (an L3 chain and an L4 ring of x, a side of the ring removed; seed 71667). Every throw rolls back. LAWFUL input, verdict MAKE-IT-SUCCEED; Q54's and Q194's kin. In `src/tx/`, outside this round's lines. | M0-a-06 S13 | with Q181 |
+| N-s14-2 | **A removal of n closed shapes in one face takes time that grows with n², and the charge does not see it**, base and tree alike: `sideAt` walks every ring of the record round a side that has none of its own, for each such side again, and charges 1. 1 000 squares: 15 s at a charge of 45 010. Correct output; the work limit is no bound on it. | M0-a-06 S13 | the hardening pass |
+| N-s14-3 | **Two reds that no list declares, on the base as on the tree:** `layout/test/growth/s5cd/trim.test.ts`, 'the trim on the runs the closing check met', seed 5 (expected `[13, 11]`, received `[14, 11]`) and seed 8 (`[9, 9]`, `[8, 6]`). They do not depend on the fuzz strength: each derives one named town. The landing that moved the counts was not traced here; whether they are old pins, as Q173's two files are, or a fault is for the owner to read. | M0-c-05 | its next round |
+
+### Hardening round S14 — the closing check's notes (lane `check/M0-a-06-close-s14`, 2026-12-25)
+
+Verdict in `checks/M0-a-06-s14.md`. No row is a blocker: N-s14c-1 is a further hardening pin (N-45: the code is right on
+every winding probed, and the row's named mutants die); N-s14c-2 and N-s14c-3 confirm, with smaller cases, two faults the
+base has too and other rows own; N-s14c-4 widens the wording of the declared shift by what this lane measured; N-s14c-5
+holds a disclosure of the author's ledger row for the session's word. N-s14c-6 is RELATED@1000's record and the two reds of
+it that no list declares, the base's own. Scratch: `S` =
+`/home/user/maps-scratch/waves/check-M0-a-06/s14` (`S/probe/*.mts`, `S/p1/*.log`, `S/mut/`, `S/surv/`).
+
+| id | observation | suggested handling | when |
+|---|---|---|---|
+| N-s14c-1 | **A mutant of this lane's own survives all of `test/tx` and 67 RELATED files at 1 000: the tie rule of `smaller` taken out of `cutOf`** (`relevel.ts`: `Math.abs(a.area) < Math.abs(b.area)` alone, so of a ring's inner cycle and its own outline — equal in size — the one met first in the cut decides; `S/mut/out/A13.*`, `S/surv/A13-near*.{log,json,rc}`, `S/surv/A13-rel.*`). NOT equivalent: under the mutant a ring laid CLOCKWISE round an island gives `L3 face 1's holes are not its view face's (0 recorded, 1 in the view)` — the round's own damage, a hole without its entry. Shown: thirteen hand cases (twelve of `demotion.test.ts`'s, one of this lane's) with every subset of their shapes laid the other way round (`S/probe/hand3.mts`, 476 runs): tree 476 sound, mutant 208 damaged (the first: 'one ring in the other, no L3 record before' with `big` reversed), base 456 damaged; this lane's generator on the mutant: 1 of 1 200 histories damaged with the shapes as drawn, 7 of 1 200 with each laid either way (one a throw of `check`). The tree is RIGHT on all of it; the rule's other mutant (the outline preferred, A19) is red (4 tests). Every closed shape of the round's tests is laid counter-clockwise, so the pin holds the rule for one winding only. | One case more in `demotion.test.ts`: 'one ring in the other, no L3 record before' (and H1) with `big`'s points reversed; better, the drawn property lays each closed shape either way round. Mutant A13 must die. A test only; no source changes. | with M0-a-06 S13 (the item's next round; it is the repair of Q230 that the pin guards), M4 at the latest |
+| N-s14c-2 | **One (role, entity) on ONE EDGE at two levels: `insertChain` commits an arena that the suite's hard row `level-consistency` fails and `encodeArena` refuses with a throw**, on the base as on the tree (`S/probe/twolev.mts`, cases A, B; found by `S/probe/own.mts`, seeds 8214, 9432 and 20258 of 13 000 histories). Three chains in the frame: L1 `invisible` c, the ring (1040, 1040) (2960, 1040) (2960, 1680) (1040, 1680); L3 `invisible` x, the ring (1040, 1680) (1680, 1680) (1680, 2960) (1040, 2960), which shares (1040, 1680) – (1680, 1680) with the first; L2 `invisible` x, the open chain (2960, 1680) – (1040, 1680). The third commits; then `level-consistency: the vertex (1680, 1680) (L3), finer than its L1 edges, lies inside no single L2 run: their rows of level 2 differ ([28/2/0] and [])` and `encodeArena: the rows of one level differ along a route edge of that level`. With another entity at L2 (case F) all is sound. The input is J843's UNLAWFUL class (one (role, entity) at two levels), entered by the door N-s11-3 already reports (`insertChain` given one entity twice, M0-a-05's); new here is only that the commit is not fail-safe on a shared edge. No face record is involved; not this round's lines. | REFUSE at the door, typed, before the first write (the kin of S11's E_LEVEL for a rekey); until then the row and the encoder stop it. | with N-s11-3's row (M0-a-05), or the session's ruling on that door |
+| N-s14c-3 | **The author's N-s14-1 reproduced by this lane (CONFIRMED): `retypeEdges` throws `tx: a run has route vertices at its own level` on the base as on the tree**, the session's `gen.mts` with `WR=1`, seed 800155 (one history of 800; `S/p1/genwr1-{base,tree}.log`, the two digests equal). The author classes the input LAWFUL / MAKE-IT-SUCCEED; J843 (as S11's verdict quotes it) calls one (role, entity) at two levels UNLAWFUL: the class is the session's to say once. | as N-s14-1 | as N-s14-1 |
+| N-s14c-4 | **The declared shift reaches one thing its sentence does not name: a batch of two calls whose first demotes and whose second removes the demoted edges.** Its record lists no demoted edge, and on the base it could leave an own child's record with no edge of its level and no child (rule 2: such a face keeps no record) — which the tests' oracle does not fault and the saved form loads, and which then REFUSED lawful chains (`E_KEPT`) in the face it covered. The tree frees it. Of 7 530 histories of `S/probe/own.mts` that are sound on the base, 5 have other bytes on the tree (seeds 1839, 6267, 6666, 7824, 8238), each from such a batch on (`S/p1/tr-{base,tree}-<seed>.log`, the records dumped at the step); 7 525 are equal to the byte. With a check for such records added (`own3.mts`, STRICT), 13 000 histories on the tree: none. The registered families' refusals do not move (11 227 = 11 227); the generator's own fall where the stale record stood. | One clause in C-0570's shift sentence at the landing ('… and a record such a batch left without an edge or a child'); no code. | at the landing (the session's sentence) |
+| N-s14c-5 | **A disclosure in the author's ledger row L-0976, for the session's word:** its seat ran `git status --short` and `git log --oneline` once, read only, 'against the lane's rule that no seat runs git'; L-0975 ran `git --version`. No file of the reference corpus is read by either command and nothing was written; no clean-room breach (rule 1 lists what a seat reads), a working-rule slip the row itself reports. | none, or the session's line in the wave's close | at the landing |
+| N-s14c-6 | **RELATED@1000 of the closing check, and two reds no list declares (the author's N-s14-3, CONFIRMED on the base):** PLAT_FUZZ_SEED 77031, `vitest related --run` over `relevel.ts`, `whole.ts`, `rows.ts`: 555 files in 47 chunks of 12, every file reported, 597 file runs, 8 738 passed, 9 skipped, 12 failed (`S/chain/rel/`). Ten are on the head's declared list — Q152 ×6 (kernel `arr/bands`: closing ×2, dryrun, hardening-s15, restage ×2), the summary canary (relief-60 coarse seed 46, re-derived `50a5ae297bb98afd…`), Q173's old pins ×3 (layout `growth/s5ab`: held seed 13, q173 ×2) — and each is red on the round's base with the same message (`S/chain/reds/declared-base.*`, `summary-base.*`), the canary's re-derived digest included. Two are not on it: `packages/layout/test/growth/s5cd/trim.test.ts`, 'the trim on the runs the closing check met', the site fixture at 2 000 ha / 160 ha walled, seed 5 (`expected [ 14, 11 ] to deeply equal [ 13, 11 ]`) and at CITY, seed 8 under { S5: 1 } (`expected [ 8, 6 ] to deeply equal [ 9, 9 ]`). Run alone, one worker, the same seed: red on the tree and red on the base mirror with the same values (`S/chain/reds/trim-{tree,base}.*`); each derives one named town, so the fuzz seed does not reach them. Not this round's: the base mirror differs from the tree in the round's six files and `demotion.test.ts` alone. | Add the two to the head's declared list, or trace the landing that moved the counts (old pins, as Q173's two files, or a fault): M0-c-05's to read. | M0-c-05's next round (S9), or the session's batch 3 |
