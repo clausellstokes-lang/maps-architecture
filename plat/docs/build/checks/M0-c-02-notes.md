@@ -1778,3 +1778,51 @@ at ce5126ca. Choices row C-0650, CLEAN-ROOM row L-1180. Read of the round's fold
     RELATED@1000 was not run (the addendum's (9)). testkit and pipeline/base/run.test.ts stand as the seams leave them.
     **Refusals, before and after (J264).** First walls: before, by the entry, relief-60 `coarse` 305; now 0 of 403. Second
     walls: risen on this link (N-92), and to be read on the joined tree, where M0-c-04 S9 rounds their edge and lays their course.
+
+## Closing check of hardening round S10 (`check/M0-c-02-close-s10`, 2026-12-25)
+
+`M0-c-02-s10.md`: **FAIL on one line** — LINE 3, in the source: a gate left on a corner of the course by the laws'
+halving, and beside it an outward corner of 100.7 and of 85.1 degrees that the edge does not have (relief-60 `default`
+67, `coarse` 153; `course.ts` `layOnce`, M0-c-02 S9's function; the verdict's section 5 has the mechanism, the figures
+and the required change). LINES 1, 2, 4 and 5 and N-89 are confirmed. These rows come from this lane's own 44 mutants
+(42 red; the control and N-102 green), its census of 202 first walls (0 refused, 0 thrown, 0 bugs; 155 of 155 records
+the builder's), the nudge on 46 towns and its probes under `/home/user/maps-scratch/waves/check-M0-c-02/s10/`. None of
+the rows below is a blocker (M0.md §3; the brief's (3)).
+
+98. **N-98 a comment that is no longer true** (`src/enceinte/commit.ts`, above `traceWithStrips`): 'The fifth argument was
+    the pull's cost surface: it is read no more, and stands until growth/boundary.ts stops handing `undefined` for it.' The
+    seam `session/wall-group-5` took that parameter out; the fifth argument is the plaza. *Handling:* strike the sentence
+    with S15, which opens the folder anyway; comment only.
+99. **N-99 `words.test.ts` carries dead lines** ('the strips: the engine's refusal of either line …', lines 116 to 122:
+    `corridors`, `plan` and `void plan` are used by nothing). *Handling:* remove with the next edit of the file; M4 at the
+    latest.
+100. **N-100 C-0650 names the tests that went by pointing at N-93**, where LINE 4 asked each to be named in the row with
+    the place its promise lives now. N-93's table has all eight. *Handling:* none needed unless the session wants the
+    row whole.
+101. **N-101 for whoever probes S3 (not this item's code):** a second call of `baseSite` and `s3Slice` inside one run
+    draws the streams again and moves the town (flat 1: other gates, turning 1.4413 for 1.4364). A probe makes the slice
+    once, as S3 does. *Handling:* a line in the probes' README, or a note to M0-c-01; no change here.
+102. **N-102 KI (test gap; with S15, else M4): a lost pin's word is unpinned.** Mutant E6 (`trace.ts`,
+    `why = un.detail === 'fixed' ? 'pin_lost' : 'empty'` made `why = 'empty'`) passes the seven pin files (110 tests), and
+    no test under `packages/layout/test` holds the word `pin_lost` (grep). The source is right; N-94's sentence 'under
+    the rung `empty` is said of an empty region alone' has no test on the side of the lost pin. Not equivalent: the
+    refusal's bracket word changes. The reading is older than the round (C-0556) and is none of LINE 5's mutants.
+    *Handling:* one case in `words.test.ts`: a union that cuts a pin off its outer line says `(pin_lost)`.
+103. **N-103 relief-3000 56 (both configurations), for the roads' rounds (M0-c-01 S10, S11): a road that touches the wall
+    off its gate.** The road of gate 4 comes to the wall from the east, lies on it at its node (-15271, -65085), 0.4 cm
+    from the wall's straight side and 29 m from the gate, runs on 2.2 m inside the wall and passes it at the gate
+    (-18126, -64600) at a flat angle. It touches and does not pass: `report.course.furtherCrossings` is 0, rightly, for
+    `streetCrossings` counts changes of side. The builder's N-91 does not name the town. S3 commits with no bug; what S4
+    makes of a way's node on the wall is the trace's warning of N-39 A07. *Handling:* read again on the joined tree, where
+    the road has its new shape; if it stands, a count of touches beside the crossings in `CourseReport`.
+104. **N-104 towns of this lane's census that the builder's store does not hold, each of a kind the entry gives:**
+    relief-60 `coarse` 203, a water gate that turns outward by 17.3 degrees over its 70 m arms (a chord of 99 m; told in
+    `held`, 'outward' 1733); the small frame's 22, a point the insertion put 2.6 m from a bank point; relief-60 `default`
+    203, 1.8 % beyond 35.6 cm under the nudge and 3.0 m at the farthest. And of the nudge itself: with this lane's three
+    draws relief-60 5 and the small frame's 15, which N-91 names over 3 %, stand at 0, and relief-60 56 at 10.3 % for
+    N-91's 5.2: the share hangs on the draw; no place beyond 5 m with either. *Handling:* the census of the joined tree
+    names them; a fixed draw in the builder's `bars.py` would make the two stores comparable.
+105. **N-105 N-91's cause for the corners of relief-60 67 and `coarse` 153 does not hold** ('far from any gate or river,
+    where the edge itself turns'): each stands 44 m and 55 m from a gate that is itself a corner of the course (111 and
+    127 degrees), and the edge turns 37 and 45 degrees over the same arms. This is the verdict's failing line, set down
+    here so that the notes do not carry the other cause unanswered. *Handling:* S15.
