@@ -8,7 +8,7 @@ import { STAGES, type Kernel, type KernelTx, type LatticePoint, type StageId } f
 import type { GateSite } from '@plat/model';
 import { baseEnceinte, commitOuterRing, commitS3Slice, ENCEINTE_STRATEGY_ID, flatFixture, s3Slice, siteContext, traceBase, type Site } from '../../src/index.js';
 import { ccw, departure, DEPARTURE_TOL_CM, lat, openRing } from '../../src/enceinte/plane.js';
-import { cityCommitted, closedChain, commitSite, densify, edgesOf, edgesWith, GROUND, handBuildWater, kernelFor, maxDeparture, P, ringDist, smallCommitted, smallSite, verticesWith, WALL, wallsWith } from './support.js';
+import { cityCommitted, closedChain, commitSite, densify, depthOf, edgesOf, edgesWith, GROUND, handBuildWater, kernelFor, maxDeparture, P, ringDist, smallCommitted, smallSite, verticesWith, WALL, wallsWith } from './support.js';
 
 const SEEDS = [1, 7];
 
@@ -37,7 +37,7 @@ describe('§4.2 S3 (9)\'s test on the CITY flat fixture', () => {
 
 describe('§4.2 S3 (9)\'s band held on every side, measured from the arena (C-0232; check B-1)', () => {
   // A course that leaves its edge as far as the ground asks keeps the band too: laid.test.ts's cone.
-  it('a trace that cannot keep the band is refused E_INVARIANT `band`, nothing committed: a boundary grazing a lake whose shore lies 100 m off it (the band measured from the boundary as given, not the water-spliced ring)', () => {
+  it('a boundary grazing a lake whose shore lies 100 m off it: the shore stands for the boundary there (C-0700), and the trace goes round it, thinned', () => {
     const site = smallSite(2);
     const { plat, k } = kernelFor(site);
     expect(commitOuterRing(site, k).ok).toBe(true);
@@ -52,6 +52,30 @@ describe('§4.2 S3 (9)\'s band held on every side, measured from the arena (C-02
       { ordinal: 0, at: P(-30000, 0), bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false },
       { ordinal: 1, at: P(0, -30000), bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false },
     ];
+    const r = traceBase(ring, gates, [], site.terrain, water, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k);
+    expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe('ok');
+    if (!r.ok) return;
+    const { line, report, waterGates } = r.value.traced;
+    expect(waterGates).toEqual([]);
+    expect(report.departureCm).toBeGreaterThan(9000);
+    // The lake's own corners stay, those of the square's straight sides go.
+    expect(line.length).toBeLessThan(40);
+    expect(report.simplify.before).toBeGreaterThan(200);
+    for (const [i, a] of line.entries()) {
+      const b = line[(i + 1) % line.length];
+      expect(depthOf(a, b, lake)).toBeLessThanOrEqual(3);
+      expect(Math.min(maxDeparture([a, b], ring), maxDeparture([a, b], lake))).toBeLessThanOrEqual(4000);
+    }
+    expect(closedChain(plat, WALL).length).toBe(line.length);
+  }, 60_000);
+
+  it('a trace that cannot keep the band is refused E_INVARIANT `band`, nothing committed: a round boundary of 600 m radius across a river 600 m wide, whose chord runs 80 m inside it (a crossing\'s chord stands for nothing)', () => {
+    const site = smallSite(2);
+    const { plat, k } = kernelFor(site);
+    expect(commitOuterRing(site, k).ok).toBe(true);
+    const water = handBuildWater(k, [P(-30000, -90000), P(30000, -90000), P(30000, 90000), P(-30000, 90000)], 'river:1', P(0, 0));
+    const ring = Array.from({ length: 180 }, (_v, i) => P(Math.round(60000 * Math.cos((i * Math.PI) / 90)), Math.round(60000 * Math.sin((i * Math.PI) / 90))));
+    const gates: GateSite[] = [0, 90].map((i, ordinal) => ({ ordinal, at: ring[i], bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false }));
     const r = traceBase(ring, gates, [], site.terrain, water, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k);
     expect(r.ok).toBe(false);
     if (r.ok) return;

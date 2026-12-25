@@ -1,0 +1,74 @@
+// capture.mts <out dir> <family> <config> <seed...>: S1 and S2 of the base pipeline, then S3's slice once, and the input of
+// `layCourse` for the first wall written out in the form of test/enceinte/fixtures/edge-*.json (with `frame` beside it).
+// The ground is cut to the cells within 140 m of the edge, the arena's vertices to the boxes the laying asks, 5 m wider.
+// Control: the course laid from the file is the course laid from the live input, byte for byte.
+import { existsSync, writeFileSync } from 'node:fs';
+const R = process.env.PLAT_DIR ?? '/home/user/wt-eh1/plat';
+const L = (await import(`${R}/packages/layout/src/index.ts`)) as any;
+const K = (await import(`${R}/packages/kernel/src/index.ts`)) as any;
+const S = (await import(`${R}/packages/site/src/index.ts`)) as any;
+const T = (await import(`${R}/packages/tables/src/index.ts`)) as any;
+const B = (await import(`${R}/packages/layout/src/pipeline/base.ts`)) as any;
+const C = (await import(`${R}/packages/layout/src/enceinte/commit.ts`)) as any;
+const CO = (await import(`${R}/packages/layout/src/enceinte/course.ts`)) as any;
+const PL = (await import(`${R}/packages/layout/src/enceinte/plane.ts`)) as any;
+const RB = L.RIVER_BLUEPRINT;
+const BP: Record<string, any> = {
+  flat: L.FLAT_BLUEPRINT,
+  river: RB,
+  'relief-60': { ...RB, site: { relief: 'rolling', river: RB.site.river ?? null }, terrain: 'base' },
+  'relief-3000': { ...RB, site: { relief: 'hilly', primitives: [{ kind: 'hill', at: { x: 0, y: 0 }, radiusM: 1200, heightM: 3000 }], river: RB.site.river ?? null }, terrain: 'base' },
+};
+const G = { layer: 'ground', part: 0 };
+const [out, fam, config, ...seeds] = process.argv.slice(2);
+for (const s of seeds) {
+  const file = `${out}/${fam}-${config}-${s}.json`;
+  if (existsSync(file)) continue;
+  const t0 = Date.now();
+  let text = '';
+  const reg = L.createRegistry();
+  L.registerBase(reg);
+  let bp = BP[fam];
+  if (config === 'coarse') {
+    const wl = T.loadWorkLimits();
+    reg.river.set('coarse', Object.freeze({ rivers(b: any, t: any, w: any, ctx: any, k: any) { return S.riverStrategy({ hydroCoarsen: true, hydroCellsLimit: B.hydroCellsLimit(t, ctx.tables, ctx.rung.rung, wl) }).rivers(b, t, w, ctx, k); } }));
+    bp = { ...bp, river: 'coarse' };
+  }
+  const product = reg.products.get('base');
+  const kept = product.stages.map((st: any) => {
+    const id = K.stageText(st.id);
+    if (id === 'S1' || id === 'S2') return st;
+    if (id !== 'S3') return Object.freeze({ ...st, run: () => ({ ok: true, value: {}, warnings: [] }) });
+    return Object.freeze({ ...st, run(i: any, ctx: any) {
+      const plan = B.waterPlanOf(ctx.kernel, i.water);
+      if (!plan.ok) { text = JSON.stringify({ refused: `${String(plan.code)} ${String(plan.detail)}` }); return plan; }
+      const slice = L.s3Slice(B.baseSite(i.bp, i.terrain, plan.value, ctx));
+      const inp = C.courseInputOf(slice, ctx.kernel, G, i.water);
+      const boxes: any[] = [];
+      const live = JSON.stringify(CO.layCourse({ ...inp, near: (b: any) => { boxes.push(b); return inp.near(b); } }));
+      const seen = new Map<string, any>();
+      for (const b of boxes) for (const q of inp.near({ minX: b.minX - 500, minY: b.minY - 500, maxX: b.maxX + 500, maxY: b.maxY + 500 })) seen.set(`${q.x},${q.y}`, { x: q.x, y: q.y });
+      const nearPts = [...seen.values()].sort((a, b) => a.y - b.y || a.x - b.x);
+      const t = slice.site.terrain;
+      const xs = inp.edge.map((p: any) => p.x); const ys = inp.edge.map((p: any) => p.y);
+      const c0 = Math.max(0, Math.floor((Math.min(...xs) - 14000 - t.originX) / t.cellCm)); const c1 = Math.min(t.cols - 1, Math.ceil((Math.max(...xs) + 14000 - t.originX) / t.cellCm));
+      const r0 = Math.max(0, Math.floor((Math.min(...ys) - 14000 - t.originY) / t.cellCm)); const r1 = Math.min(t.rows - 1, Math.ceil((Math.max(...ys) + 14000 - t.originY) / t.cellCm));
+      const heightCm: number[] = [];
+      for (let r = r0; r <= r1; r += 1) for (let c = c0; c <= c1; c += 1) {
+        const p = { x: t.originX + (c + 0.5) * t.cellCm, y: t.originY + (r + 0.5) * t.cellCm };
+        heightCm.push(PL.distToRing(p, inp.edge) <= 14000 ? t.heightCm[r * t.cols + c] : 0);
+      }
+      const terrain = { cellCm: t.cellCm, cols: c1 - c0 + 1, rows: r1 - r0 + 1, originX: t.originX + c0 * t.cellCm, originY: t.originY + r0 * t.cellCm, heightCm };
+      const { edge, streets, ways, waters, core, bandCm, frame, pointSpacingCm, crossingSlideCm, turnWeight, departureWeight, heightCapM } = inp;
+      text = JSON.stringify({ edge, streets, ways, waters, core, bandCm, nearPts, terrain, frame, numbers: { pointSpacingCm, crossingSlideCm, turnWeight, departureWeight, heightCapM } });
+      const d = JSON.parse(text);
+      const again = JSON.stringify(CO.layCourse({ ...d, ...d.numbers, height: CO.heightAt(d.terrain), near: (b: any) => d.nearPts.filter((q: any) => q.x >= b.minX && q.x <= b.maxX && q.y >= b.minY && q.y <= b.maxY) }));
+      console.log(`${fam} ${config} ${s}: ${again === live ? 'same' : 'DIFFERS'} ${live.slice(0, 40)} ${text.length} bytes, near ${nearPts.length}`);
+      return { ok: false, code: 'E_STOP', detail: 'captured', warnings: [] };
+    } });
+  });
+  product.stages.splice(0, product.stages.length, ...kept);
+  try { L.run(reg, { ...bp, seed: Number(s) }, { kind: 'all' }, { arenas: () => [L.baseArena(bp)] }); } catch (e) { if (text === '') text = JSON.stringify({ refused: String(e).slice(0, 300) }); }
+  writeFileSync(file, text === '' ? JSON.stringify({ refused: 'before S3' }) : text);
+  console.log(`  ${Date.now() - t0} ms`);
+}

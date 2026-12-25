@@ -439,7 +439,7 @@ describe('a pocket outside the wall (C-0650)', () => {
     const { k } = kernelFor(site);
     expect(commitOuterRing(site, k).ok).toBe(true);
     const line = ([[-30000, -30000], [30000, -30000], [30000, 30000], [500, 30000], [500, 25000], [6000, 25000], [6000, 15000], [-6000, 15000], [-6000, 25000], [-500, 25000], [-500, 30000], [-30000, 30000]] as const).map(([x, y]) => P(x, y));
-    const t = traceBase(line, [], [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, { laid: { line, edge: line, crossings: [] } });
+    const t = traceBase(line, [], [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, { laid: { line, edge: line, crossings: [], shores: [] } });
     if (!t.ok) throw new Error(`${t.code} ${t.detail}`);
     const r = layStrips(t.value, site.tables.table('walls').row('era.default'), k, { stops: [] });
     if (!r.ok) throw new Error(`${r.code} ${r.detail}`);

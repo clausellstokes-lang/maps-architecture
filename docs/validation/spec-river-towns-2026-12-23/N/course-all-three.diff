@@ -1,0 +1,290 @@
+diff --git a/plat/packages/layout/src/enceinte/course.ts b/plat/packages/layout/src/enceinte/course.ts
+index 0bc081d31..70a17aaad 100644
+--- a/plat/packages/layout/src/enceinte/course.ts
++++ b/plat/packages/layout/src/enceinte/course.ts
+@@ -6,7 +6,7 @@
+ //   anchor: a spacing from a water crossing, 1.1 spacings from a gate, for a gate's turn is read over 70 m arms and the
+ //   next point is where the wall bends. Anchors too near for both points share one, or none (`slotsOf`).
+ // * A gate is no corner. It takes no part in the shape and is put afterwards where its street cuts the straight side
+-//   between its two neighbours.
++//   between its two neighbours, and again when the laws have set a point between them.
+ // * A crossing is one straight chord whose ends slide along their banks, each at most `crossingSlideCm`, to the shortest,
+ //   every step of the slide lawful. Its place on the edge stays `crossWater`'s, wherever its ends slide.
+ // * Every free point moves off the edge along its normal, within the band, where higher ground is worth the turn it
+@@ -154,6 +154,10 @@ const PUSH_STEPS = 60;
+ /** The laws' repair: its rounds, the shortest stretch of the edge halved (cm). */
+ const HALVING_ROUNDS = 10;
+ const HALVING_MIN_CM = 150;
++/** A broken side over a stretch no longer than this takes the edge's own corners: no chord of a curved shore keeps off the water. */
++const CORNER_STRETCH_CM = 2_000;
++/** A corner nearer an end of the stretch than this is that end; one so near its middle is halved at in the middle's place. */
++const CORNER_CLEAR_CM = 100;
+ /** A side longer than this many spacings is cut into equal parts. */
+ const LONG_SIDE = 1.1;
+ 
+@@ -272,7 +276,10 @@ function groundOf(input: CourseInput): Ground | null {
+   const framed = (p: XY): boolean => frame === undefined || (inside(frame.ring, p) && distToRing(p, frame.ring) >= frame.clearanceCm);
+   const barred = (p: XY): boolean => !framed(p) || input.waters.some((w) => inside(w.ring, p)) || input.core.some((c) => inside(c, p) || distToRing(p, c) < CORE_CLEAR_CM);
+   const limit = bandLimit(input.bandCm);
+-  const inBand = (a: XY, b: XY): boolean => sideDeparture(a, b, edge, limit) <= limit;
++  // Where the edge runs in a water and comes back to the same bank, that stretch of shore stands for it: the wall can
++  // stand nowhere else, and a river as wide as the band would leave it out of the band.
++  const shores = made.shores.map((p) => [...p, ...p.slice(1, -1).reverse()]);
++  const inBand = (a: XY, b: XY): boolean => sideDeparture(a, b, edge, limit) <= limit || shores.some((p) => sideDeparture(a, b, p, limit) <= limit);
+   return { input, crossed: made.ring, loop: loopOf(made.ring), limit, found: made.crossings, segments, within, inBand, framed, barred };
+ }
+ 
+@@ -753,6 +760,10 @@ interface Stop {
+   readonly at: LatticePoint;
+   readonly s: number;
+   readonly gate: boolean;
++  /** At a gate: its street's index. */
++  readonly street?: number;
++  /** Set in by the laws' repair: no stop of the shape. */
++  readonly added?: boolean;
+ }
+ 
+ /**
+@@ -845,34 +856,42 @@ function layOnce(g: Ground, crossings: readonly WaterCrossing[], unslid: readonl
+ 
+   // The line put together, each gate where its street cuts the straight side between its neighbours.
+   const gates: LatticePoint[] = streets.map((s) => s.at);
+-  const missed: number[] = [];
+   /** The place where the side before (−1) or after (1) a gate stands on slot j; null at a gate (a ring of gates alone). */
+   const seen = (j: number, way: 1 | -1): LatticePoint | null => {
+     const a = slots[j].anchor;
+     if (a === undefined) return lat(placed.get(j) as XY);
+     return a.kind === 'gate' ? null : way < 0 ? crossings[a.index].exit : crossings[a.index].entry;
+   };
+-  const gateOf = (i: number, index: number): LatticePoint => {
++  /** Why a gate stands at its old place and on no straight side, by its street; read when the laws are kept. */
++  const unplaced = new Map<number, 'missed' | 'far'>();
++  /**
++   * Puts the gate of a street where the street cuts the straight sides between `stops`, nearest its old place. Gives the
++   * side it stands on and its share of it; null where it keeps its old place, `unplaced` saying why. `again`: the band is
++   * not asked of it, for its sides are read against the band after it and answer for it.
++   */
++  const putGate = (index: number, stops: readonly LatticePoint[], again: boolean): { side: number; u: number } | null => {
+     const { at: old, line } = streets[index];
+-    const a = seen(beside(i, -1), -1);
+-    const b = seen(beside(i, 1), 1);
+-    let best: XY | null = null;
++    let best: { p: XY; side: number; u: number } | null = null;
+     let far = Infinity;
+-    if (a !== null && b !== null) {
++    for (let side = 0; side + 1 < stops.length; side += 1) {
+       for (let j = 0; j + 1 < line.length; j += 1) {
+-        const x = crossParams(line[j], line[j + 1], a, b);
++        const x = crossParams(line[j], line[j + 1], stops[side], stops[side + 1]);
+         if (x === null || x.u < 0.02 || x.u > 0.98) continue;
+         const p = between(line[j], line[j + 1], x.t);
+         const d = dist(p, old);
+         if (d >= far || waters.some((w) => inside(w.ring, p) || distToRing(p, w.ring) < GATE_CLEAR_CM)) continue;
+         far = d;
+-        best = p;
++        best = { p, side, u: x.u };
+       }
+     }
+-    if (best !== null && far <= GATE_REACH_BANDS * bandCm && g.within(best, limit)) return lat(best);
+-    held.push({ at: 'gate', index, why: best === null ? 'missed' : 'far' });
+-    missed.push(index);
+-    return old;
++    if (best !== null && far <= GATE_REACH_BANDS * bandCm && (again || g.within(best.p, limit))) {
++      gates[index] = lat(best.p);
++      unplaced.delete(index);
++      return best;
++    }
++    gates[index] = old;
++    unplaced.set(index, best === null ? 'missed' : 'far');
++    return null;
+   };
+   let line: Stop[] = [];
+   slots.forEach(({ s, anchor }, i) => {
+@@ -881,8 +900,10 @@ function layOnce(g: Ground, crossings: readonly WaterCrossing[], unslid: readonl
+       const c = crossings[anchor.index];
+       line.push({ at: c.entry, s: anchor.s0, gate: false }, { at: c.exit, s: anchor.s1, gate: false });
+     } else {
+-      gates[anchor.index] = gateOf(i, anchor.index);
+-      line.push({ at: gates[anchor.index], s, gate: true });
++      const a = seen(beside(i, -1), -1);
++      const b = seen(beside(i, 1), 1);
++      putGate(anchor.index, a === null || b === null ? [] : [a, b], false);
++      line.push({ at: gates[anchor.index], s, gate: true, street: anchor.index });
+     }
+   });
+   line = inSideOrder(line, length);
+@@ -893,19 +914,102 @@ function layOnce(g: Ground, crossings: readonly WaterCrossing[], unslid: readonl
+   const reserved = wetSides(core, 0);
+   const cutsCore = (a: XY, b: XY): boolean => reserved.over(a, b) || core.some((c) => c.some((q, i) => segmentsCross(a, b, q, c[i + 1 === c.length ? 0 : i + 1])));
+ 
+-  // A side that breaks a law is halved at the middle of its stretch of the edge. By length, not at the edge's farthest
+-  // vertex: of two corners equally far a centimetre would choose.
++  // A side that breaks a law takes a point of the edge: the middle of its stretch. By length, not the edge's farthest
++  // vertex: of two corners equally far a centimetre would choose. Between a gate and a stop that is none the point stands
++  // farther from the gate, where a point beside a gate would: 1.1 spacings off, 24 m short of the other stop.
++  const cutAt = (a: Stop, b: Stop, gap: number): number => {
++    const half = gap * 0.5;
++    if (a.gate === b.gate) return half;
++    const off = Math.max(half, Math.min(GATE_SPACING * spacing, gap - GATE_BANK_CM));
++    return a.gate ? off : gap - off;
++  };
++  /**
++   * The gates put again wherever a point was set in between two stops of the shape with a gate between them: every gate
++   * there on the straight sides that now run from the one stop to the other, and in the sides' order.
++   */
++  const putAgain = (stops: Stop[]): Stop[] => {
++    const own = (p: Stop): boolean => !p.gate && p.added !== true;
++    const first = stops.findIndex(own);
++    if (first < 0) return stops;
++    let any = false;
++    const ring = [...stops.slice(first), ...stops.slice(0, first), stops[first]];
++    const out: Stop[] = [];
++    let from = 0;
++    for (let i = 1; i < ring.length; i += 1) {
++      if (!own(ring[i])) continue;
++      const run = ring.slice(from, i);
++      const bends = [...run.filter((p) => !p.gate), ring[i]];
++      from = i;
++      if (bends.length === 2 || !run.some((p) => p.gate)) {
++        out.push(...run);
++        continue;
++      }
++      any = true;
++      const reach = (p: Stop): number => roundOf(p.s - bends[0].s, length);
++      const put = run.filter((p) => p.gate).map((p) => {
++        const street = p.street as number;
++        const c = putGate(street, bends.map((q) => q.at), true);
++        // A gate at its old place keeps its place along the edge, and the side that lies there.
++        const side = c?.side ?? bends.slice(1, -1).filter((q) => reach(q) <= reach(p)).length;
++        const a = bends[side];
++        const s = c === null ? p.s : a.s + c.u * roundOf(bends[side + 1].s - a.s, length);
++        return { side, off: dist(gates[street], a.at), stop: { ...p, at: gates[street], s } };
++      });
++      bends.slice(0, -1).forEach((a, side) => {
++        const on = put.filter((q) => q.side === side);
++        const places = on.map((q) => q.stop.s).sort((x, y) => roundOf(x - a.s, length) - roundOf(y - a.s, length));
++        on.sort((x, y) => x.off - y.off);
++        out.push(a, ...on.map((q, j) => ({ ...q.stop, s: places[j] })));
++      });
++    }
++    // Where no gate was put again the line is given back as it came, its first stop with it.
++    return any ? out : stops;
++  };
++  const ownCorners = g.crossed.map((p, j) => ({ at: p, s: loop.along[j] }));
++  /** The sides, each named by its first stop's place in the line, that take a point in this round. */
++  const cutSides = (stops: readonly Stop[]): Set<number> => {
++    const n = stops.length;
++    const next = (i: number): number => (i + 1 === n ? 0 : i + 1);
++    const stretch = (i: number): number => roundOf(stops[next(i)].s - stops[i].s, length);
++    const cut = new Set<number>();
++    stops.forEach((a, i) => {
++      const b = stops[next(i)];
++      if (isChord(a.at, b.at) || stretch(i) < HALVING_MIN_CM || (g.inBand(a.at, b.at) && !water.over(a.at, b.at) && !cutsCore(a.at, b.at))) return;
++      // Between two gates a point would be a corner beside both: the straight side is cut beyond them instead, before the
++      // first gate and after the last, as long as such a point stands 24 m from the gate.
++      if (a.gate && b.gate && stops.some((p) => !p.gate)) {
++        let from = i;
++        while (stops[from].gate) from = from === 0 ? n - 1 : from - 1;
++        let to = next(i);
++        while (stops[next(to)].gate) to = next(to);
++        const beyond = [from, to].filter((j) => stretch(j) >= 2 * GATE_BANK_CM);
++        for (const j of beyond) cut.add(j);
++        if (beyond.length > 0) return;
++      }
++      cut.add(i);
++    });
++    return cut;
++  };
+   for (let round = 0; round < HALVING_ROUNDS; round += 1) {
++    const cut = cutSides(line);
+     const next = line.flatMap((a, i) => {
++      if (!cut.has(i)) return [a];
+       const b = line[i + 1 === line.length ? 0 : i + 1];
+       const gap = roundOf(b.s - a.s, length);
+-      if (isChord(a.at, b.at) || gap < HALVING_MIN_CM || (g.inBand(a.at, b.at) && !water.over(a.at, b.at) && !cutsCore(a.at, b.at))) return [a];
+-      const s = a.s + gap * 0.5;
+-      return [a, { at: lat(loop.at(s)), s, gate: false }];
++      const own = ownCorners.map((q) => ({ ...q, go: roundOf(q.s - a.s, length) })).filter((q) => q.go > CORNER_CLEAR_CM && q.go < gap - CORNER_CLEAR_CM).sort((p, q) => p.go - q.go);
++      if (gap <= CORNER_STRETCH_CM && own.length > 0) return [a, ...own.map(({ at: p, s }) => ({ at: p, s, gate: false, added: true }))];
++      const go = cutAt(a, b, gap);
++      const near = own.find((q) => Math.abs(q.go - go) <= CORNER_CLEAR_CM);
++      if (near !== undefined) return [a, { at: near.at, s: near.s, gate: false, added: true }];
++      const s = a.s + go;
++      return [a, { at: lat(loop.at(s)), s, gate: false, added: true }];
+     });
+     if (next.length === line.length) break;
+-    line = next;
++    line = putAgain(next);
+   }
++  // The gates that no straight side took, in the ring's order.
++  const missed = slots.flatMap(({ anchor }) => (anchor?.kind === 'gate' && unplaced.has(anchor.index) ? [anchor.index] : []));
++  for (const index of missed) held.push({ at: 'gate', index, why: unplaced.get(index) as 'missed' | 'far' });
+   // The points stand a spacing apart on the edge, and move: a side that came out long is cut in equal parts.
+   const out = openRing(
+     line.flatMap(({ at: a }, i) => {
+diff --git a/plat/packages/layout/src/enceinte/water.ts b/plat/packages/layout/src/enceinte/water.ts
+index 1a4e6d87e..be9e5be68 100644
+--- a/plat/packages/layout/src/enceinte/water.ts
++++ b/plat/packages/layout/src/enceinte/water.ts
+@@ -469,18 +469,18 @@ function runStraight(out: LatticePoint[], walk: BankWalk, other: XY, pins: Reado
+  * beside a settled bank are not looked at and nothing is routed or cut back: `waterGates` alone calls so, and it reads a
+  * trace that is committed already.
+  */
+-export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], near?: VerticesIn, band?: BankRouteBand): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string> } {
++export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], near?: VerticesIn, band?: BankRouteBand): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string>; shores: LatticePoint[][] } {
+   // The crossings to be routed whatever their chord (C-0567), named by their first cut; each round adds one or more.
+   const along = new Set<number>();
+   for (;;) {
+     const r = crossOnce(ring, pins, waters, near ?? ringVertices(waters), band, along);
+-    if (r.again.length === 0) return { ring: r.ring, crossings: r.crossings, keep: r.keep };
++    if (r.again.length === 0) return { ring: r.ring, crossings: r.crossings, keep: r.keep, shores: r.shores };
+     for (const i of r.again) along.add(i);
+   }
+ }
+ 
+ /** One round of `crossWater`: `along` the crossings (by their cut) routed whatever their chord; `again` those it asks to add. */
+-function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], src: VerticesIn, band: BankRouteBand | undefined, along: ReadonlySet<number>): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string>; again: readonly number[] } {
++function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], src: VerticesIn, band: BankRouteBand | undefined, along: ReadonlySet<number>): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string>; shores: LatticePoint[][]; again: readonly number[] } {
+   const n = ring.length;
+   const keep = new Set<string>();
+   const cuts: { s: number; t: number; w: number; j: number; u: number }[] = [];
+@@ -494,7 +494,7 @@ function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, wat
+       }
+     });
+   }
+-  if (cuts.length === 0) return { ring: [...ring], crossings: [], keep, again: [] };
++  if (cuts.length === 0) return { ring: [...ring], crossings: [], keep, shores: [], again: [] };
+   cuts.sort((p, q) => p.s - q.s || p.t - q.t || p.w - q.w || p.j - q.j);
+   const pointAt = (c: { s: number; t: number }): XY => {
+     const a = ring[c.s];
+@@ -507,6 +507,8 @@ function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, wat
+   };
+   const out: LatticePoint[] = [];
+   const crossings: WaterCrossing[] = [];
++  // Each graze's stretch of shore, from the point where the boundary meets the bank to the point where it leaves it.
++  const shores: LatticePoint[][] = [];
+   const ringOf: WaterRing[] = [];
+   // Per crossing: the cut it starts at, and the two walks of a routed one (null otherwise).
+   const cutOf: number[] = [];
+@@ -569,6 +571,7 @@ function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, wat
+         }
+         push(end);
+         keep.add(`${String(end.x)},${String(end.y)}`);
++        shores.push([entry, ...arc.vertices, end]);
+         continue;
+       }
+     }
+@@ -648,10 +651,10 @@ function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, wat
+       again.push(cutOf[i]);
+       settled[i] = { ...crossings[i], clear: false };
+     });
+-    if (again.some((i) => !along.has(i))) return { ring: placed, crossings: settled, keep, again };
+-    if (again.length > 0) return { ring: swapped(out, crossings, settled), crossings: settled, keep: keptOf(keep, crossings, settled), again: [] };
++    if (again.some((i) => !along.has(i))) return { ring: placed, crossings: settled, keep, shores, again };
++    if (again.length > 0) return { ring: swapped(out, crossings, settled), crossings: settled, keep: keptOf(keep, crossings, settled), shores, again: [] };
+   }
+-  return { ring: placed, crossings: settled, keep: keptOf(keep, crossings, settled), again: [] };
++  return { ring: placed, crossings: settled, keep: keptOf(keep, crossings, settled), shores, again: [] };
+ }
+ 
+ /** Where each bank the settling moved stands now, by the key of its place before. */

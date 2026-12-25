@@ -1,0 +1,43 @@
+// pins.mts <module…>: LINE 3's pins, each a line of the round's test, read on a module of the course (today's, the form, the mutants).
+import { ccw, corners, dist, f1, gatesOf, load, nearestOn } from './lib.mts';
+import { input, square, street } from './hand.mts';
+import { squareOf } from './hs.mts';
+import { bent } from './fuzz.mts';
+import { readdirSync } from 'node:fs';
+const G = '/home/user/maps-scratch/gatecorner'; const E = '/home/user/wt-eh1/plat/packages/layout/src/enceinte'; const FX = '/home/user/wt-eh1/plat/packages/layout/test/enceinte/fixtures';
+const T = (await import(`${E}/course.ts`)) as any;
+const held = (c: any): string => c.held.map((h: any) => `${h.at}${h.index}:${h.why}${h.turnCdeg === undefined ? '' : `:${f1(h.turnCdeg / 100)}`}`).join(' ');
+/** Every gate straight between its neighbours, or told as left at its old place; none told so that stands on its side. */
+const straight = (c: any, d: any): string => { const bad = c.gates.flatMap((g: any, i: number) => { const un = c.held.some((h: any) => h.at === 'gate' && h.index === i && h.why !== 'outward'); return (bent(c, i) > 3) !== un ? [i] : []; }); return bad.length ? `gates ${bad.join()} bent and not told, or told and straight` : ''; };
+/** Two lists of entries alike: the same words, the angles within half a degree. */
+const alike = (got: string, want: string): string => { const a = got.split(' '); const b = want.split(' '); const ok = a.length === b.length && a.every((x, i) => { const u = x.split(':'); const v = b[i].split(':'); return u[0] === v[0] && u[1] === v[1] && Math.abs(Number(u[2] ?? 0) - Number(v[2] ?? 0)) <= 0.5; }); return ok ? '' : `told "${got}" for "${want}"`; };
+const is = (what: string, got: any, want: any): string => (JSON.stringify(got) === JSON.stringify(want) ? '' : `${what} ${JSON.stringify(got)} for ${JSON.stringify(want)}`);
+const wall = (name: string, points: number, told: string, bar = true) => (L: any): string => {
+  const d = load(name); const c = L(d); if (c.why) return c.why; const e = ccw(d.edge);
+  const sharp = corners(c, e).filter((k: any) => k.gate <= 10000 && k.t > 60 && k.e70 < 60).map((k: any) => f1(k.t));
+  return straight(c, d) || (bar ? is('corners', sharp, []) : '') || alike(held(c), told) || is('points', c.line.length, points);
+};
+const hand = (spec: any, told: string, least = 0) => (L: any): string => {
+  const d = squareOf(spec); const c = L(d); if (c.why) return c.why;
+  const bends = c.line.filter((p: any) => !c.gates.some((g: any) => g.x === p.x && g.y === p.y)); const near = Math.min(...c.gates.map((g: any) => Math.min(...bends.map((p: any) => dist(p, g)))));
+  return straight(c, d) || alike(held(c), told) || (near < least ? `a corner ${f1(near / 100)} m from a gate` : '');
+};
+const pt = (x: number, y: number) => ({ x, y });
+/** The answer is today's, byte for byte. */
+const asToday = (d: any) => (L: any): string => (JSON.stringify(L(d)) === JSON.stringify(T.layCourse(d)) ? '' : 'not the bytes of today');
+const S4 = square(40000, 12000);
+export const PINS: [string, (L: any) => string][] = [
+  ['W67', wall(`${G}/cap/relief-60-default-67.json`, 73, '')],
+  ['W156', wall(`${G}/cap/relief-60-default-156.json`, 71, 'water1:unslid')],
+  ['W153', wall(`${G}/cap/relief-60-coarse-153.json`, 70, '')],
+  ['W233', wall(`${G}/hunt/relief-60-default-233.json`, 81, 'gate5:outward:41.4', false)],
+  ['W242', wall(`${FX}/edge-relief-60-coarse-242-wall1.json`, 79, '')],
+  ['two', hand([43000, 6000, 33000, 0, [[39000, -25, 15000, 15000], [36000, -20, 15000, 15000]]], 'gate0:outward:40.1', 1500)],
+  ['between', hand([47000, 1000, 0, 0, [[45500, 50, 15000, 15000], [45000, 20, 15000, 15000]]], 'gate0:outward:12.3 gate1:outward:20.9', 2000)],
+  ['three', hand([43000, 2000, 0, 0, [[41000, 35, 15000, 2000], [38500, -15, 15000, 15000], [34500, -35, 15000, 15000]]], 'gate0:outward:17.9 gate1:outward:23.2', 2000)],
+  ['short', hand([43000, 6000, 0, 4000, [[40500, 5, 15000, 15000], [38000, 40, 15000, 15000]]], 'gate0:outward:36.2', 2400)],
+  ['order', asToday(input(S4, [{ at: pt(40000, 0), line: [pt(46000, 0), pt(60000, 0)] }, { at: pt(-40000, 0), line: [pt(-46000, 0), pt(-60000, 0)] }]))],
+  ['hairpin', asToday(input(S4, [{ at: pt(40000, 8000), line: [pt(25000, 3000), pt(45000, 3000), pt(45000, 8000), pt(30000, 8000)] }, street(-40000, 0, 180)]))],
+  ['same', (L) => { for (const f of readdirSync(FX).filter((x) => x.startsWith('edge-') && !x.includes('coarse-242')).slice(0, Number(process.env.FIX ?? 4))) { const d = load(`${FX}/${f}`); if (JSON.stringify(L(d)) !== JSON.stringify(T.layCourse(d))) return `${f} moved`; } return ''; }],
+];
+if (process.argv[1].endsWith('/pins.mts')) for (const m of process.argv.slice(2)) { const L = ((await import(`${E}/${m}.ts`)) as any).layCourse; const red = PINS.flatMap(([n, p]) => { let r = ''; try { r = p(L); } catch (x) { r = `throws ${String(x).slice(0, 80)}`; } return r ? [`${n}: ${r}`] : []; }); console.log(m, red.length ? `RED\n   ${red.join('\n   ')}` : 'green'); }
