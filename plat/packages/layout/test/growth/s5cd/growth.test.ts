@@ -428,7 +428,7 @@ describe('the growth index names its exports', () => {
       'correlationOf', 'crossingMatrix', 'growStreets', 'growthArea', 'growthBatch', 'growthRecord', 'growthRules', 'growthStageLineage', 'growthStart',
       'growthStep', 'growthStreams', 'headingModel', 'headingStep', 'idNumber', 'initialCurvature', 'insertOnOutline', 'joinState', 'keepRecord', 'landOf',
       'legal', 'lineAngle', 'mainRoadCount', 'mainRoadStream', 'mainRoadsStep', 'outlineMeasures', 'pruneAndTrim', 'resettleT', 'ringMask', 'runS5',
-      'runS5ab', 's5aStage', 's5bStage', 's5bWorkLimit', 's5cStage', 's5dStage', 'spawnPrimaries', 'squareGates', 'stageBoundary', 'stageOneReach',
+      'runS5ab', 's5aStage', 's5bStage', 's5bWorkLimit', 's5cStage', 's5dStage', 'spawnPrimaries', 'squareGates', 'stageBoundary', 'stageReach',
       'stageWalled', 'standInDemand', 'streetOrigin', 'syntheticRamp', 'traceStage', 'traceStage1', 'traceStep', 'unionField', 'wallClearance', 'wayLines',
       'withPins', 'wrapAngle',
     ]);

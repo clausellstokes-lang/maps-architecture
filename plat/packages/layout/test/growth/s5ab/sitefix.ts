@@ -4,7 +4,8 @@
 // round's held enclosure keeps on every walled stage k ≥ 2 — every point of the wall standing before the stage inside
 // its boundary (C-0475 (2)). The `coarse` configuration is R12-5's switch as the spike registers it: the RiverStrategy
 // with `hydroCoarsen`, its work limit `hydroCellsLimit`'s. A CITY derivation costs about 1 – 3.5 min on the cloud
-// machine.
+// machine. Both have two walls between which the walled land grew 1.6 times, whatever the seed draws (Q293): the seeds'
+// findings are of second walls at those lands.
 import { ok, stageText, type Cm, type Seed } from '@plat/kernel';
 import type { WaterSet } from '@plat/model';
 import { riverStrategy, type RiverStrategy } from '@plat/site';
@@ -16,6 +17,7 @@ export const RELIEF_60: BaseBlueprint = {
   ...RIVER_BLUEPRINT,
   site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null },
   terrain: 'base',
+  rings: { walls: 2, growth: 1.6 },
 };
 
 /** M0-e-06's relief-3000 fixture at CITY: RIVER_BLUEPRINT's river on hilly ground over a 3 000 m hill at the centre. */
@@ -23,6 +25,7 @@ export const RELIEF_3000: BaseBlueprint = {
   ...RIVER_BLUEPRINT,
   site: { relief: 'hilly', primitives: [{ kind: 'hill', at: { x: 0 as Cm, y: 0 as Cm }, radiusM: 1200, heightM: 3000 }], river: RIVER_BLUEPRINT.site.river ?? null },
   terrain: 'base',
+  rings: { walls: 2, growth: 1.6 },
 };
 
 /** A fixture at the site harness's test size: M0-x-04's 900 ha frame with 30 ha walled (C-0264 (10); C-0271 (3)). */

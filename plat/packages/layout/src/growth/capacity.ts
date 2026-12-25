@@ -7,7 +7,7 @@
 //     boundary × the widest way's declared half-width there, in the share of the face the stage's land fills), floored at
 //     0; a reservation's face and a wall strip's face (C-0033's stand-in for S7's band) hold no built land;
 //   * each face's band is the prosperity field at its centroid, read through an injected FieldProvider — the synthetic
-//     ramp of C-0034 (1 − d ÷ R from the plaza, R the stage-1 level set's reach) unless the caller hands S6's driver-only
+//     ramp of C-0034 (1 − d ÷ R from the plaza, R the reach of the land grown so far, `stageReach`) unless the caller hands S6's driver-only
 //     pass-1 field (wired by M0-c-06) — cut by provisional cut points computed as §4.5 computes the recorded bands: over
 //     the built land grown so far (stages 1 … k), so that each band's share of it equals the band's household share;
 //   * the land per band is compared with the stage's demand per band (S2's Σ n(c, b, k) · plotArea(c, b) · (1 + λ_b) ÷
@@ -50,11 +50,18 @@ export function syntheticRamp(centre: XY, reachCm: number): FieldProvider {
   });
 }
 
-/** The stage-1 level set's reach R (C-0034): the farthest outline vertex from the site's centre (cm). */
-export function stageOneReach(state: GrowthState): number {
+/**
+ * The reach R of the ramp over the land grown by stage `k` (cm): the farthest vertex of that land's edge from the site's
+ * centre — stage 1's level set at k = 1, else stage k's own edge, a stage without one standing on the edge before it. The
+ * ramp is read over that land, so it falls to 0 at its rim and not inside it, however small the first wall is (Q293).
+ */
+export function stageReach(state: GrowthState, k: number): number {
+  if (!(Number.isInteger(k) && k >= 1 && k <= state.stages.length)) throw new RangeError(`stageReach: k is a stage 1 … ${String(state.stages.length)}, got ${String(k)}`);
+  let edge: readonly XY[] = state.slice.levelSet.outline;
+  for (let j = 2; j <= k; j += 1) edge = state.stages[j - 1].boundary?.set.outline ?? edge;
   const c = state.slice.site.centre;
   let r = 0;
-  for (const q of state.slice.levelSet.outline) r = Math.max(r, Math.sqrt((q.x - c.x) * (q.x - c.x) + (q.y - c.y) * (q.y - c.y)));
+  for (const q of edge) r = Math.max(r, Math.sqrt((q.x - c.x) * (q.x - c.x) + (q.y - c.y) * (q.y - c.y)));
   return r;
 }
 
@@ -216,7 +223,7 @@ export function capacityCheck(stage: StageRef, demand?: CapacityDemand, opts: { 
   const { state, k } = stage;
   const gs = state.stages[k - 1];
   if (gs === undefined || gs.k !== k) throw new RangeError(`capacityCheck: stage ${String(k)} has no S5a / S5b record`);
-  const field = opts.field ?? syntheticRamp(state.slice.site.centre, stageOneReach(state));
+  const field = opts.field ?? syntheticRamp(state.slice.site.centre, stageReach(state, k));
   const lattice = state.slice.lattice;
   const kernel = state.kernel;
   const key = state.key;
@@ -414,7 +421,7 @@ export interface CapacityOptions extends StreetGrowOptions, GrowthRuleOptions {
 export function capacityStep(state: GrowthState, k: number, streams: GrowthStreams, opts: CapacityOptions = {}): KernelResult<S5dRecord> {
   const gs = state.stages[k - 1];
   if (gs === undefined || gs.k !== k) throw new RangeError(`capacityStep: stage ${String(k)} has no S5a / S5b record`);
-  const field = opts.field ?? syntheticRamp(state.slice.site.centre, stageOneReach(state));
+  const field = opts.field ?? syntheticRamp(state.slice.site.centre, stageReach(state, k));
   const check = capacityCheck({ state, k }, opts.demand, { field });
   const base = { k, check, extraCm2: 0, boundary: null, rim: null, rimPrune: null, after: null };
   if (!check.short) return ok({ ...base, topUp: 'none', shortfallCm2: check.shortfallCm2, rungs: [] });

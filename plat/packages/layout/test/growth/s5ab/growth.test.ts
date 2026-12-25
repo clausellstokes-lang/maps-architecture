@@ -22,13 +22,16 @@ const FROM_SEED_2: readonly string[] = [
   'way:20 way:1 -62529,78528',
 ];
 
+/** Two walls, whatever the seed draws (Q293): for the tests that read a second one. */
+const TWO = { rings: { walls: 2, growth: 1.6 } } as const;
+
 describe('S5a / S5b on the CITY fixture', () => {
   it('every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T)', { timeout: 300_000 }, () => {
     for (const seed of [1, 2, 3]) expect(violations(cityGrown(seed))).toEqual([]);
   });
 
   it('the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled', { timeout: 300_000 }, () => {
-    const g = cityGrown(1);
+    const g = cityGrown(1, TWO);
     const [s1, s2, s3] = g.growth.stages;
     expect([s1.regime, s2.regime, s3.regime]).toEqual(['dense_core', 'walled_rings', 'ribbon']);
     expect([s1.walled, s2.walled, s3.walled]).toEqual([true, true, false]);
@@ -133,7 +136,7 @@ describe('S5a / S5b on the CITY fixture', () => {
   // Each S5b road's junction on seed 2 (N-20; C-0452 (20)): the way vertex its course leaves — the candidate nearest the
   // course's first ring node — pinned, with the way it lies on.
   it('pins the junction each S5b road leaves on seed 2', { timeout: 300_000 }, () => {
-    const g = cityGrown(2);
+    const g = cityGrown(2, TWO);
     const got = g.growth.stages.flatMap((s) => s.roads.map((r) => `${r.way.id} ${r.from.way} ${String(r.from.at.x)},${String(r.from.at.y)}`));
     expect(got).toEqual(FROM_SEED_2);
   });
@@ -287,7 +290,7 @@ describe('the steps and the Stage declarations', () => {
 // holds on each, and each branch is the one named.
 describe('S5a / S5b on the frames whose stages take the other branches', () => {
   it('N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1)', { timeout: 300_000 }, () => {
-    const g = grow(flatFixture(1, { frameAreaHa: 900, walledHa: 90 }));
+    const g = grow(flatFixture(1, { frameAreaHa: 900, walledHa: 90, ...TWO }));
     expect(violations(g)).toEqual([]);
     const s2 = g.growth.stages[1];
     expect(s2.walled).toBe(true);
@@ -297,7 +300,7 @@ describe('S5a / S5b on the frames whose stages take the other branches', () => {
   });
 
   it('a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 3)', { timeout: 300_000 }, () => {
-    const g = grow(flatFixture(3, { frameAreaHa: 240 }));
+    const g = grow(flatFixture(3, { frameAreaHa: 240, ...TWO }));
     expect(violations(g)).toEqual([]);
     const s3 = g.growth.stages[2];
     expect(s3.boundary?.capped).toBe(true);
@@ -312,7 +315,7 @@ describe('S5a / S5b on the frames whose stages take the other branches', () => {
     // Stage 3 on the 400 ha site, its standing roads replaced by two laid by hand where the ring is widest: a
     // straight road out through the edge, and a loop 5 m to either side of it whose corners are junctions. Every road must
     // leave a vertex of the first, for a junction starts none, and no course from there gets out of the loop.
-    const b = baseRun(flatFixture(3, { frameAreaHa: 400, walledHa: 30 }));
+    const b = baseRun(flatFixture(3, { frameAreaHa: 400, walledHa: 30, ...TWO }));
     const state = growthStart({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k });
     const stream = mainRoadStream(b.slice);
     expect(mainRoadsStep(state, 2, stream).ok).toBe(true);

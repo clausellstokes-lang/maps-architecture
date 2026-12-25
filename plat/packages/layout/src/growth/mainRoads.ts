@@ -1288,7 +1288,7 @@ function stageCourse(state: GrowthState, edge: readonly LatticePoint[], lines: r
   if (far >= 0) return not(`the vertex of gate ${String(state.nextGateOrdinal + far)} lies more than ${String(OWN_CROSSING_CM)} cm from its point on the course`);
   const line = c.line.map((q) => placed[c.gates.findIndex((g) => same(g, q))] ?? q);
   // What the trace takes of the course beside its line stands here alone.
-  return { laid: { line, crossings, extra: { plan: plan.value, course: { edge, crossings: c.crossings } } }, report };
+  return { laid: { line, crossings, extra: { plan: plan.value, course: { edge, crossings: c.crossings, shores: c.shores } } }, report };
 }
 
 /**

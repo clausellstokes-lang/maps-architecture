@@ -22,11 +22,12 @@ import { closedChain, GROUND, siteSeeds } from './support.js';
 /** All eight runs, or the first (support.ts). */
 const FULL = siteSeeds() === 'full';
 
-const RELIEF_60: BaseBlueprint = { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null }, terrain: 'base' };
+const RELIEF_60: BaseBlueprint = { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null }, terrain: 'base', rings: { walls: 2, growth: 1.6 } };
 const RELIEF_3000: BaseBlueprint = {
   ...RIVER_BLUEPRINT,
   site: { relief: 'hilly', primitives: [{ kind: 'hill', at: { x: 0 as Cm, y: 0 as Cm }, radiusM: 1200, heightM: 3000 }], river: RIVER_BLUEPRINT.site.river ?? null },
   terrain: 'base',
+  rings: { walls: 2, growth: 1.6 },
 };
 
 function coarseRivers(): RiverStrategy {

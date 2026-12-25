@@ -45,7 +45,7 @@ describe("ladder.json's three base rows", () => {
     expect(city.populationBand).toEqual([10000, 30000]);
     expect(city.populationTarget).toBe(20000);
     expect(city.frameAreaKm2AtTarget).toBe(25);
-    expect(city.stageRows).toEqual({ count: 3, walledShares: [0.55, 0.33], ribbonShare: 0.12, regimes: ['dense_core', 'walled_rings', 'ribbon'], oneWallShare: 1 / 3, wallGrowth: [2, 5] });
+    expect(city.stageRows).toEqual({ count: 3, walledShares: [0.55, 0.33], ribbonShare: 0.12, regimes: ['dense_core', 'walled_rings', 'ribbon'], oneWallShare: 1 / 3, wallGrowth: [2, 5], outsideShare: [0.05, 0.3] });
     expect(city.granularity.frontageScale).toBe(1);
     expect(city.greenery).toEqual({ parkPer1000Scale: 1, edgeGreenProb: 0.6, privateGreenShift: 0 });
     expect(city.matched).toEqual({ mfcgSize: 80, ftgSize: 'BIG_CITY' });
@@ -57,7 +57,7 @@ describe("ladder.json's three base rows", () => {
     expect(metro.stageRows.walledShares).toEqual([0.3, 0.3, 0.28]);
     expect(metro.stageRows.regimes).toEqual(['dense_core', 'walled_rings', 'walled_rings', 'ribbon']);
     // The walls' draw is CITY's: the other rungs' rows carry neither cell.
-    for (const s of [town.stageRows, metro.stageRows]) expect(['oneWallShare' in s, 'wallGrowth' in s]).toEqual([false, false]);
+    for (const s of [town.stageRows, metro.stageRows]) expect(['oneWallShare', 'wallGrowth', 'outsideShare'].filter((c) => c in s)).toEqual([]);
     expect(metro.granularity.frontageScale).toBe(0.9);
     expect(metro.granularity.depthScale).toBe(0.95);
     expect(metro.granularity.joinMaxDelta.rich).toBe(1);

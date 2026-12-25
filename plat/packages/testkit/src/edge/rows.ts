@@ -33,7 +33,7 @@ import { generatedLifecycle, type Terrain, type Way } from '@plat/model';
 import { terrainSampler } from '@plat/site';
 import { loadTable } from '@plat/tables';
 import { insetIn, ringBox } from './arena.js';
-import { edgeChain, SMALL_FLAT, type ChainRun, type S5Sub } from './chain.js';
+import { edgeChain, SMALL_FLAT, TWO_WALLS, type ChainRun, type S5Sub } from './chain.js';
 import { lp } from './kinds.js';
 import { arenaProblems, bugsOf, chainCheck, refusalDetail } from './observe.js';
 import { fixtureRandom } from './s8.js';
@@ -467,6 +467,7 @@ export const RELIEF_3000 = Object.freeze({
   site: Object.freeze({ relief: 'hilly' as const, primitives: Object.freeze([Object.freeze({ kind: 'hill' as const, at: { x: 0, y: 0 }, radiusM: 1200, heightM: 3000 })]), river: null }),
   terrain: 'base',
   walledHa: 6,
+  rings: TWO_WALLS,
 }) as unknown as typeof SMALL_FLAT;
 
 /**
@@ -500,7 +501,7 @@ function runEp23(seed: number): EdgeOutcome {
   const problems = [...c.unmet, ...c.problems];
   const terrain = run.model.data.get('terrain') as Terrain | undefined;
   if (terrain === undefined) return outcome('off', 'no terrain', [...problems, 'S1 wrote no terrain']);
-  const fixture = flatFixture(seed, { frameAreaHa: 30, walledHa: 6 });
+  const fixture = flatFixture(seed, { frameAreaHa: 30, walledHa: 6, rings: TWO_WALLS });
   const slice = s3Slice({ ...fixture, terrain });
   const site = slice.site;
   const sampler = terrainSampler(site.terrain, site.tables.table('terrain').num('settings', 'slopeQueryM') * 100);

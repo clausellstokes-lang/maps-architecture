@@ -88,17 +88,20 @@ export function heightStrategy(heightM: (x: number, y: number) => number): Terra
   }) as unknown as TerrainStrategy;
 }
 
+/** Two walls whatever the seed draws (Q293): the fixtures force their rungs at the second wall and at the stage after it. */
+const TWO_WALLS = Object.freeze({ walls: 2, growth: 1.6 } as const);
+
 /**
  * The small flat town: the flat fixture's site in a 400 ha frame with 30 ha walled (M0-c-02's and M0-c-03's small site),
  * or 60 ha (M0-c-05's, whose S5c grows streets on both sides of its arterials).
  */
 export function smallFlat(terrain = 'flat', walledHa = 30): BaseBlueprint {
-  return Object.freeze({ ...FLAT_BLUEPRINT, size: Object.freeze({ ...FLAT_BLUEPRINT.size, areaHa: 400 }), walledHa, terrain });
+  return Object.freeze({ ...FLAT_BLUEPRINT, size: Object.freeze({ ...FLAT_BLUEPRINT.size, areaHa: 400 }), walledHa, terrain, rings: TWO_WALLS });
 }
 
 /** The small river town: the river fixture's site (a river from the west) in the same frame, on `terrain`. */
 export function smallRiver(terrain = 'base', areaHa = 400, river: NonNullable<BaseBlueprint['site']['river']> = RIVER_BLUEPRINT.site.river as NonNullable<BaseBlueprint['site']['river']>): BaseBlueprint {
-  return Object.freeze({ ...RIVER_BLUEPRINT, size: Object.freeze({ ...RIVER_BLUEPRINT.size, areaHa }), site: Object.freeze({ ...RIVER_BLUEPRINT.site, river }), walledHa: 30, terrain });
+  return Object.freeze({ ...RIVER_BLUEPRINT, size: Object.freeze({ ...RIVER_BLUEPRINT.size, areaHa }), site: Object.freeze({ ...RIVER_BLUEPRINT.site, river }), walledHa: 30, terrain, rings: TWO_WALLS });
 }
 
 /** A valley running north to south: 2 % fall southward from 50 m, a trough 6 m deep and 600 m across along x = 0. */

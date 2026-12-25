@@ -200,8 +200,8 @@ export function fixtureGrown(seed: number, fx: FlatFixtureOptions = {}): Grown {
   return g;
 }
 
-/** The small fixture: 400 ha frame, 60 ha walled (fast). */
-export const SMALL: FlatFixtureOptions = { frameAreaHa: 400, walledHa: 60 };
+/** The small fixture: 400 ha frame, 60 ha walled (fast), two walls whatever the seed draws (Q293): its tests read a third stage. */
+export const SMALL: FlatFixtureOptions = { frameAreaHa: 400, walledHa: 60, rings: { walls: 2, growth: 1.6 } };
 
 // ---- the trim's door ---------------------------------------------------------------------------------------------------
 

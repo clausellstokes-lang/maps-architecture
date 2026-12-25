@@ -160,8 +160,8 @@ describe('the corridor clause up to the fidelity bound (N-56 (3) Q22; C-0311)', 
   }, 60_000);
 });
 
-/** SMALL_FLAT (M0-x-06's edge frame, C-0273 (4)): CITY, 30 ha at aspect 1, 6 ha walled, flat, no river. */
-const SMALL_FLAT: BaseBlueprint = { size: { rung: 'CITY', aspect: 1, areaHa: 30 }, site: { relief: 'plain', river: null }, terrain: 'flat', walledHa: 6 } as BaseBlueprint;
+/** SMALL_FLAT (M0-x-06's edge frame, C-0273 (4)): CITY, 30 ha at aspect 1, 6 ha walled, flat, no river; two walls, whatever the seed draws (Q293). */
+const SMALL_FLAT: BaseBlueprint = { size: { rung: 'CITY', aspect: 1, areaHa: 30 }, site: { relief: 'plain', river: null }, terrain: 'flat', walledHa: 6, rings: { walls: 2, growth: 1.6 } } as BaseBlueprint;
 
 /** The base registered through S5 (S6 and S8 dropped) and run at `seed` on SMALL_FLAT, with S5's refusal (code and detail). */
 function throughS5(seed: number): ReturnType<typeof run> & { refusal: { code: string; detail: string } | null } {
@@ -276,7 +276,7 @@ describe('the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22)', () => {
 
 describe('a strips chain below the insertion\'s floor is not laid (census R-31; Q52 F)', () => {
   // The small river frame (M0-x-06's cell bridge × frame): CITY, 30 ha of frame, 6 ha walled, the river from the west.
-  const SMALL_RIVER = { size: { rung: 'CITY', aspect: 1, areaHa: 30 }, site: { relief: 'plain', river: { inflowBearingCdeg: 27_000, mouth: 'none' } }, terrain: 'base', walledHa: 6 } as unknown as BaseBlueprint;
+  const SMALL_RIVER = { size: { rung: 'CITY', aspect: 1, areaHa: 30 }, site: { relief: 'plain', river: { inflowBearingCdeg: 27_000, mouth: 'none' } }, terrain: 'base', walledHa: 6, rings: { walls: 2, growth: 1.6 } } as unknown as BaseBlueprint;
 
   it('seed 1933152649: S3 commits (refused E_DEGENERATE `empty` before the round — the insertion of a ~15 cm inner chain), both strips typed', () => {
     const r = runBase(SMALL_RIVER, 1933152649 as never, { kind: 'all' });
