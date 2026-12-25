@@ -1,0 +1,116 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s6/m2/plat
+
+ ✓ |layout| test/backbone/graph.test.ts (29 tests) 727ms
+   ✓ a fold whose join crosses the kept course (c-03 S5; Q187 (b)) (9)
+     ✓ any two simple lattice courses: the folded part is simple, keeps its pins and held points in order, and is the routed one where no fold is taken 308ms
+   ✓ a merge that makes a route cross itself (c-03 S5) (6)
+     ✓ any two simple lattice courses, their junctions merged at 20 m: each is simple and keeps its pins and held points where the merge puts them (c-03 S6; N-s5-2) 339ms
+ ✓ |layout| test/backbone/stage.test.ts (12 tests) 6961ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 3299ms
+   ✓ S4's gate list (§2.7; c-03 S6, Q275) (1)
+     ✓ hands on every gate of S3's commit: the main ones with their way and junction, then the others as S3 wrote them, in its order 1297ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 1214ms
+   ✓ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     ✓ counts each outward part that meets the wall off its gate, and each inward one 1137ms
+ ❯ |layout| test/backbone/commit.test.ts (23 tests | 2 failed) 2238ms
+   ✓ commitRoutes' validation and fallback (C-0236 (12)) (3)
+     ✓ a smoothed course that would cut into the plaza falls back; the way never meets the plaza ring 88ms
+     ✓ reports the W_STRETCH_SHARED count of a near-duplicate run (the positive control of the count the CITY fixture holds at 0) 16ms
+     ✓ counts only the shares between ways: a street laid along the plaza's side next to its attach point is no braid (smallSite 5; c-03 S3) 1809ms
+   ✓ the T band's edges (C-0236 (11), C-0239; the hardening note 9) (1)
+     ✓ a branch 74° or 106° off the through line is a Y; 76° or 104° a T (the band 75°–105°, inclusive) 34ms
+   ✓ junction kinds after the fallback to the lattice courses (the hardening note 12; c-03 S3) (2)
+     ✓ the smoothed batch committed: the bent branch makes a T 10ms
+     ✓ the smoothed batch refused and the lattice courses committed: the kind is the lattice arms' — a Y 9ms
+   ✓ a way's class and its knots where its first chain is not its highest (the hardening note 10; C-0236 (10)) (1)
+     ✓ a primary run of two chains, then a through chain: the way is through, its one knot pair on the vertex the class changes at 15ms
+   ❯ a route part's spur is cut before the graph: the way stays one simple chain (Q52 A, R-35; c-03 S3) (6)
+     ✓ commits, the spur point gone, the way one open path from the attach point 7ms
+     × keeps the spur point where the shortcut would cut the plaza's corner, and the way clears the plaza; with the corner off the shortcut the spur is cut 19ms
+     ✓ a shortcut that crosses the part's own course is cut there; the part is kept as given where the loop holds a held point 18ms
+     × the cut's new join keeps off the plaza too: across it the part stays as given, beside it the cut is made (c-03 S6; N-s5c-1) 8ms
+     ✓ a deck span after a cut spur stays on its deck (c-03 S6; N-s5c-2) 8ms
+     ✓ a part given with its segment from the attach point across its own course is cut there too 5ms
+   ✓ a junction merge whose cut would cross the plaza is not made (c-03 S5) (1)
+     ✓ commitRoutes hands the graph its obstacle sides 19ms
+   ✓ a smoothed course that crosses itself falls back alone (c-03 S5; C-0236 (12)) (1)
+     ✓ the corner cut across a held point standing in it: that chain keeps its simplified course, the other its smoothed one, in one batch 12ms
+   ✓ a town whose street would pass itself within attractCm is committed (c-03 S6; N-s5-1) (8)
+     ✓ where a fold's join passes a held point of the street, and where a merged junction's street does 20ms
+     ✓ where a street comes in with a held point within √2 · 26 cm of its own junction: the loop between them goes, and one that holds a held point stays 31ms
+     ✓ a smoothed course within that reach of a point falls back alone, in one batch (6)
+       ✓ of its own chain 23ms
+       ✓ folded back at its first corner, as a town's street was (relief-3000 at 900 ha, seed 6: all seven of its chains were laid unsmoothed) 6ms
+       ✓ folded back over its first point, as another town's was (seed 41): the kernel took it, and the street began at its hook's tip, 5.8 m from its place on the plaza 6ms
+       ✓ of the next chain of its street: a road ends on the street between the two, and those two fall back 16ms
+       ✓ of the next chain of its street, from a point of the one to a point of the other: as far as √2 · 26 cm 50ms
+       ✓ of another street, though the boxes of the two stand apart 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/commit.test.ts > a route part's spur is cut before the graph: the way stays one simple chain (Q52 A, R-35; c-03 S3) > keeps the spur point where the shortcut would cut the plaza's corner, and the way clears the plaza; with the corner off the shortcut the spur is cut
+AssertionError: expected { points: [ '2000,0', …(3) ], …(1) } to deeply equal { points: [ '2000,0', …(4) ], …(1) }
+
+- Expected
++ Received
+
+  {
+-   "crossing": 0,
++   "crossing": 1,
+    "points": [
+      "2000,0",
+-     "2900,-25",
+      "-2100,-15",
+      "-2100,-10000",
+      "-2100,-20000",
+    ],
+  }
+
+ ❯ test/backbone/commit.test.ts:226:25
+    224|     expect(segsMeet(P(2900, -25), P(-2100, -15), corner[0], corner[3])…
+    225|     expect(segsMeet(P(2000, 0), P(-2100, -15), corner[0], corner[3])).…
+    226|     expect(run(corner)).toEqual({ points: given, crossing: 0 });
+       |                         ^
+    227|     // The same corner 12 cm further north: off the shortcut, the atta…
+    228|     expect(run(plaza)).toEqual({ points: [given[0], ...given.slice(2)]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/backbone/commit.test.ts > a route part's spur is cut before the graph: the way stays one simple chain (Q52 A, R-35; c-03 S3) > the cut's new join keeps off the plaza too: across it the part stays as given, beside it the cut is made (c-03 S6; N-s5c-1)
+AssertionError: expected [ '0,10000', '0,20', '5000,6', …(2) ] to deeply equal [ '0,10000', '0,20', '-3000,0', …(6) ]
+
+- Expected
++ Received
+
+  [
+    "0,10000",
+    "0,20",
+-   "-3000,0",
+-   "15000,0",
+-   "15000,5000",
+-   "6000,5000",
+    "5000,6",
+    "4000,5000",
+    "4000,10000",
+  ]
+
+ ❯ test/backbone/commit.test.ts:256:43
+    254|     // At x = 2 400 – 2 600 the shortcut (0, 20) → (15 000, 0) runs at…
+    255|     const plazaTo = (y: number): LatticePoint[] => [P(2400, 1), P(2600…
+    256|     expect(graphOf(poked(), plazaTo(15))).toEqual(poked().points.map((…
+       |                                           ^
+    257|     expect(graphOf(poked(), plazaTo(12))).toEqual(['0,10000', '0,20', …
+    258|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 62 passed (64)
+   Start at  09:34:45
+   Duration  15.13s (tests 67%, transform 23%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-03/s6/mut/out/M12.json

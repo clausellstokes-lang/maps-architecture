@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/M0-c-03-s6/base/plat
+
+ ❯ |bench| test/site/summary.test.ts (13 tests | 1 failed | 12 skipped) 88131ms
+   ❯ the summary is anchored to what it was derived on (hardening round S3, Q36) (5)
+     × the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36) 88128ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) > the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36)
+AssertionError: relief-60 coarse seed 46 moved: re-run the summary (Q36): expected '50a5ae297bb98afdfa25dae0e100cc4d23bb5…' to be 'eb2046ddce3ce2c1d605e075f6b0228c8d28d…' // Object.is equality
+
+Expected: "eb2046ddce3ce2c1d605e075f6b0228c8d28d3a4d3d5fd743ac9bd6db6b0e2b0"
+Received: "50a5ae297bb98afdfa25dae0e100cc4d23bb54dd39beb3bb0d5d5486be0fecd4"
+
+ ❯ test/site/summary.test.ts:258:119
+    256|     const r = runSpikeTask({ fixture: c.fixture, config: c.config as '…
+    257|     expect(Object.values(r.record.stages).every((o) => o === 'ok'), JS…
+    258|     expect(recordDigest(r.record), `${c.fixture} ${c.config} seed ${St…
+       |                                                                                                                       ^
+    259|   });
+    260|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  12:05:07
+   Duration  93.96s (tests 94%, transform 5%, import 1%)
+

@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s6/tree/plat
+
+ ✓ |layout| test/enceinte/bend.test.ts (14 tests) 67144ms
+   ✓ a crossing whose chord would leave the water is routed along its banks within the band (Q40 (1); C-0324 (1)) (9)
+     ✓ crossWater with the band: the oblique crossing walks the shore to the inner corner and crosses there as one clear chord; without the band it is left as before 569ms
+     ✓ crossWater: a pair whose chord leaves the band is no route (the inner corner's chord 18.6 m from the boundary under a 15 m band, its walk 11.7 m) 526ms
+     ✓ crossWater: a chord through a thin land needle between its nine samples is not clear — another pair is taken, its chord crossing no shore 711ms
+     ✓ through the strategy: the L-bend commits, each water gate one wall_gate edge across the water joining its two gate_end vertices on the shores, no other wall edge over water 1262ms
+     ✓ a routed chord settles as every chord does (Y12): a way's vertex in the water 10 cm off it, no shore's, leaves it not clear — refused before the pull, named, nothing written 571ms
+     ✓ through the strategy with a 5 m band: no bank route reaches a clear chord, so the trace is refused E_INVARIANT `water`, named, nothing written 359ms
+   ✓ water gate ids across enceintes (Q40 (2); C-0324 (3)) (1)
+     ✓ a second trace crossing the river where the first holds gate:w0 and gate:w1 takes gate:w2 and gate:w3, each gate_end resolving to one vertex 518ms
+   ✓ the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled (KI-10; Q46; C-0292 (2)) (1)
+     ✓ runBase commits every stage with no bug; no setback vertex of either enceinte lies in the water 23934ms
+   ✓ the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) (1)
+     ✓ runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 (routed along the south bank) and gate:w3, and S6 and S8 run 38279ms
+ ✓ |layout| test/backbone/water.test.ts (7 tests) 6179ms
+   ✓ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     ✓ seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1772ms
+     ✓ seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1454ms
+   ✓ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     ✓ seed 1: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 1434ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 1488ms
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  09:39:45
+   Duration  78.95s (tests 93%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-03/s6/D/near/chunk-002.json

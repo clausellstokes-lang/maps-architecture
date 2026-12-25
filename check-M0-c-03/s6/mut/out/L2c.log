@@ -1,0 +1,166 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s6/m2/plat
+
+ ❯ |layout| test/backbone/graph.test.ts (29 tests | 3 failed) 1016ms
+   ❯ the arterial graph (§4.3; C-0236 (3)) (5)
+     ✓ is the union of the routes with each edge carrying its multiplicity; chains split at degree ≠ 2 and at pins 11ms
+     ✓ merges junctions closer than 8 m on the graph (into the higher degree), and not those 8 m apart 2ms
+     ✓ merges a junction into a pinned one, keeps two pinned ones apart, and never merges into a gate 1ms
+     ✓ cuts out a loop a merge makes in a route 1ms
+     × makes no merge that would cut a pin or a held point out of a route, and keeps the one the merged point carries (c-03 S6; N-s5-2) 14ms
+   ❯ the parallel fold (C-0236 (16)) (5)
+     ✓ lays a later route running within the separation of an earlier one for more than a step along it 2ms
+     ✓ leaves runs beyond the separation, runs of one step, held points, the other kind of part, and runs whose joins cross 1ms
+     ✓ measures the run's nearness to the earlier part's segments, not its vertices: a run beside the middle of a long segment folds (N-c1c-1) 1ms
+     ✓ cuts a loop the splice makes: a part that left the earlier one and folds back onto it stays a simple path (the hardening note 4) 1ms
+     × cuts no loop that holds a pin or a held point, and keeps the one its second visit carries (c-03 S6; N-s5-2) 2ms
+   ✓ where a course crosses itself, and the cut there (c-03 S5) (4)
+     ✓ names the first segment that meets an earlier one off a shared end, and the last such; an end they share and a point repeated in place are no crossing 1ms
+     ✓ reads the course as the insertion lays it (§3.6, `attractCm` 26 cm; c-03 S6): a pass that near is a meeting, a segment that short none 1ms
+     ✓ reads two courses the same way, whichever way each runs: off an end they share, a pass that near is a meeting (c-03 S6) 3ms
+     ✓ cuts the loop between them, keeps the points given, and returns a course with no crossing as it is 0ms
+   ❯ a fold whose join crosses the kept course (c-03 S5; Q187 (b)) (9)
+     ✓ cuts the loop there: the course comes out simple, the loop's points gone 1ms
+     ✓ does not take the fold where the loop holds a pin or a held point, or the new join meets a side of avoid: the route byte for byte the routed one 2ms
+     ✓ cuts the loop where the join only passes a kept point within attractCm, and takes no fold where that loop holds a held point (c-03 S6; N-s5-1) 1ms
+     ✓ cuts the loop where an end of its stretch stands within √2 · attractCm of a point of the street, and takes no fold where that loop holds a held point (c-03 S6) 1ms
+     ✓ looks at its own joins only: a part that came in with a spur no cut may take is folded beside it, and merged (c-03 S6) 1ms
+     ✓ looks at the next run after a fold it does not take 0ms
+     ✓ cuts two crossings of one fold, one at each of its joins 1ms
+     ✓ relief-3000 seed 109's own parts: gate:6/in folded onto gate:3/in comes out simple, the two points of the loop gone 48ms
+     × any two simple lattice courses: the folded part is simple, keeps its pins and held points in order, and is the routed one where no fold is taken 480ms
+   ✓ a merge that makes a route cross itself (c-03 S5) (6)
+     ✓ is made and the loop cut 1ms
+     ✓ is not made where the loop holds a held point or a pin, or the new join meets a side it may not: every route as given 1ms
+     ✓ is not made where the moved segment passes a held point of the route within attractCm (c-03 S6; N-s5-1) 0ms
+     ✓ cuts the loop where the junction it moves the street to stands within √2 · attractCm of a point of the street, and is not made where that loop holds a held point (c-03 S6) 1ms
+     ✓ leaves a route it does not move as given, whatever that route does by itself, and ends (c-03 S6; N-s5c-3) 0ms
+     ✓ any two simple lattice courses, their junctions merged at 20 m: each is simple and keeps its pins and held points where the merge puts them (c-03 S6; N-s5-2) 429ms
+ ✓ |layout| test/backbone/stage.test.ts (12 tests) 6798ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 2971ms
+   ✓ S4's gate list (§2.7; c-03 S6, Q275) (1)
+     ✓ hands on every gate of S3's commit: the main ones with their way and junction, then the others as S3 wrote them, in its order 1253ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 1396ms
+   ✓ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     ✓ counts each outward part that meets the wall off its gate, and each inward one 1165ms
+ ✓ |layout| test/backbone/commit.test.ts (23 tests) 2027ms
+   ✓ commitRoutes' validation and fallback (C-0236 (12)) (3)
+     ✓ counts only the shares between ways: a street laid along the plaza's side next to its attach point is no braid (smallSite 5; c-03 S3) 1636ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/graph.test.ts > the arterial graph (§4.3; C-0236 (3)) > makes no merge that would cut a pin or a held point out of a route, and keeps the one the merged point carries (c-03 S6; N-s5-2)
+AssertionError: expected [ { kept: { x: 3000, y: +0 }, …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "distanceCm": 500,
++     "kept": {
++       "x": 3000,
++       "y": 0,
++     },
++     "merged": {
++       "x": 3500,
++       "y": 0,
++     },
++   },
++ ]
+
+ ❯ test/backbone/graph.test.ts:109:24
+    107|       const routes = [a, b({ at: P(3000, -1000), ...k }, { at: P(3500,…
+    108|       const g = arterialGraph(routes, MERGE);
+    109|       expect(g.merges).toEqual([]);
+       |                        ^
+    110|       expect(g.keptApart).toEqual([{ a: P(3000, 0), b: P(3500, 0), dis…
+    111|       expect(g.routes).toEqual(routes);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/backbone/graph.test.ts > the parallel fold (C-0236 (16)) > cuts no loop that holds a pin or a held point, and keeps the one its second visit carries (c-03 S6; N-s5-2)
+AssertionError: pinned: expected [ { route: 'b', onto: 'a', …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "from": {
++       "x": 2500,
++       "y": 2000,
++     },
++     "lengthCm": 5000,
++     "onto": "a",
++     "route": "b",
++     "to": {
++       "x": 7500,
++       "y": 2000,
++     },
++   },
++ ]
+
+ ❯ test/backbone/graph.test.ts:198:29
+    196|       const kept = part([[5000, 0], { at: P(3800, 1000), ...k }, [2500…
+    197|       const f = foldParallel([a, kept], sep, 2500, []);
+    198|       expect(f.folds, name).toEqual([]);
+       |                             ^
+    199|       expect(f.routes[1], name).toEqual(kept);
+    200|       // The second visit itself, on the stretch of a the run is laid …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/backbone/graph.test.ts > a fold whose join crosses the kept course (c-03 S5; Q187 (b)) > any two simple lattice courses: the folded part is simple, keeps its pins and held points in order, and is the routed one where no fold is taken
+Error: Property failed after 194 tests
+{ seed: 20261225, path: "193:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:2:0:0:0:2:1:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:31:31:6:8:11:10:17:8:9:8:11:12:12:22:25:25:60:32:28:38:37:52:52:33:27:35:37:39:41:31:44:46:46:46:47", endOnFailure: true }
+Counterexample: [[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,-192],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[0,3,1,0,0,0,0,1,4,5,2,0,1,5,0,0,0],[2,3,0,0,0,3,0,0,0,3,5,0,0,0,0,0,0,0],[11],6000]
+Shrunk 199 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/backbone/graph.test.ts:464:8
+    462|     let folded = 0;
+    463|     let cut = 0;
+    464|     fc.assert(
+       |        ^
+    465|       fc.property(JITTER, MOVES, MOVES, HOLDS, fc.constantFrom(4000, 6…
+    466|         const [pa, pb] = [walk(jitter, wa), walk(jitter, wb)];
+
+Caused by: AssertionError: expected [ '15000,8660', '25000,17320' ] to deeply equal [ '15000,8660', '23750,6495', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "15000,8660",
+-   "23750,6495",
+    "25000,17320",
+  ]
+
+ ❯ test/backbone/graph.test.ts:479:58
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/backbone/graph.test.ts:464:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  3 failed | 61 passed (64)
+   Start at  09:29:23
+   Duration  15.01s (tests 67%, transform 23%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-03/s6/mut/out/L2c.json

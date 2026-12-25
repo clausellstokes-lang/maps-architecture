@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/backbone/route.test.ts (18 tests) 1004ms
+ ✓ |layout| test/backbone/simple.test.ts (3 tests) 619221ms
+   ✓ no committed S4 way meets itself except at its ends (c-03 S5) (3)
+     ✓ at any seed of the small sites and frames; and S4 refuses none of them for a way that branches 96993ms
+     ✓ relief-3000 seed 109 at CITY, default: S4, S5 and S6 commit, no bug; gate:6/in's street simple 280258ms
+     ✓ relief-3000 seed 109 at CITY, coarse: S4, S5 and S6 commit, no bug; gate:6/in's street simple 241966ms
+ ✓ |layout| test/backbone/smooth.test.ts (5 tests) 17ms
+ ✓ |layout| test/backbone/span.test.ts (4 tests) 7257ms
+   ✓ a route through a crossing site lays the span and the Bridge becomes built (C-0076) (4)
+     ✓ seed 1: the span through the two deck_end vertices, the Bridge built, the far site still a site 3067ms
+     ✓ seed 2: the span through the two deck_end vertices, the Bridge built, the far site still a site 1894ms
+     ✓ seed 3: the span through the two deck_end vertices, the Bridge built, the far site still a site 2106ms
+ ✓ |layout| test/backbone/spines.test.ts (12 tests) 25311ms
+   ✓ the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) (4)
+     ✓ 4078456246: S4 commits, every way one simple path, the spur's node not on the committed course 1859ms
+     ✓ 1104735897: S4 commits, every way one simple path, the spur's node not on the committed course 845ms
+     ✓ 2787492733: S4 commits, every way one simple path, the spur's node not on the committed course 818ms
+     ✓ 1625622056: S4 commits, every way one simple path, the spur's node not on the committed course 798ms
+   ✓ the gate end: a corridor node beyond the committed wall is dropped (Q52 A on EP-20's frame) (3)
+     ✓ 1334794515: S4 commits, every way one simple path, each inward part's points inside the wall 1505ms
+     ✓ 3068986432: S4 commits, every way one simple path, each inward part's points inside the wall 1098ms
+     ✓ 3296267945: S4 commits, every way one simple path, each inward part's points inside the wall 923ms
+   ✓ the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) (5)
+     ✓ small river 9: the join along the spike is refused, the part kept as given — no way on the wall, the part counted 6144ms
+     ✓ small river 1192931101: a join crossing the wall elsewhere is refused, the part kept as given and counted 5050ms
+     ✓ EP-20 3068986432: the outward way the insertion lays along the wall is read from the arena and counted 937ms
+     ✓ small river 238: a way laid along the wall against its direction is counted from the arena 4498ms
+     ✓ EP-20 121: a way laid along the wall against its direction is counted from the arena 827ms
+ ✓ |layout| test/backbone/stage.test.ts (12 tests) 8798ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 4229ms
+   ✓ S4's gate list (§2.7; c-03 S6, Q275) (1)
+     ✓ hands on every gate of S3's commit: the main ones with their way and junction, then the others as S3 wrote them, in its order 1839ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 1371ms
+   ✓ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     ✓ counts each outward part that meets the wall off its gate, and each inward one 1338ms
+
+ Test Files  6 passed (6)
+      Tests  54 passed (54)
+   Start at  11:29:07
+   Duration  674.39s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/M0-c-03-s6/near/chunk-001.json

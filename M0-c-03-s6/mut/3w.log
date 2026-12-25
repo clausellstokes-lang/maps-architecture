@@ -1,0 +1,81 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s6/plat
+
+ ✓ |layout| test/backbone/graph.test.ts (29 tests) 2198ms
+   ✓ a fold whose join crosses the kept course (c-03 S5; Q187 (b)) (9)
+     ✓ any two simple lattice courses: the folded part is simple, keeps its pins and held points in order, and is the routed one where no fold is taken 1147ms
+   ✓ a merge that makes a route cross itself (c-03 S5) (6)
+     ✓ any two simple lattice courses, their junctions merged at 20 m: each is simple and keeps its pins and held points where the merge puts them (c-03 S6; N-s5-2) 853ms
+ ✓ |layout| test/backbone/stage.test.ts (12 tests) 21176ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 9254ms
+   ✓ S4's gate list (§2.7; c-03 S6, Q275) (1)
+     ✓ hands on every gate of S3's commit: the main ones with their way and junction, then the others as S3 wrote them, in its order 4158ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 3753ms
+   ✓ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     ✓ counts each outward part that meets the wall off its gate, and each inward one 3979ms
+ ❯ |layout| test/backbone/commit.test.ts (23 tests | 1 failed) 6826ms
+   ✓ commitRoutes' validation and fallback (C-0236 (12)) (3)
+     ✓ a smoothed course that would cut into the plaza falls back; the way never meets the plaza ring 237ms
+     ✓ reports the W_STRETCH_SHARED count of a near-duplicate run (the positive control of the count the CITY fixture holds at 0) 41ms
+     ✓ counts only the shares between ways: a street laid along the plaza's side next to its attach point is no braid (smallSite 5; c-03 S3) 5148ms
+   ✓ the T band's edges (C-0236 (11), C-0239; the hardening note 9) (1)
+     ✓ a branch 74° or 106° off the through line is a Y; 76° or 104° a T (the band 75°–105°, inclusive) 129ms
+   ✓ junction kinds after the fallback to the lattice courses (the hardening note 12; c-03 S3) (2)
+     ✓ the smoothed batch committed: the bent branch makes a T 27ms
+     ✓ the smoothed batch refused and the lattice courses committed: the kind is the lattice arms' — a Y 19ms
+   ✓ a way's class and its knots where its first chain is not its highest (the hardening note 10; C-0236 (10)) (1)
+     ✓ a primary run of two chains, then a through chain: the way is through, its one knot pair on the vertex the class changes at 50ms
+   ✓ a route part's spur is cut before the graph: the way stays one simple chain (Q52 A, R-35; c-03 S3) (6)
+     ✓ commits, the spur point gone, the way one open path from the attach point 16ms
+     ✓ keeps the spur point where the shortcut would cut the plaza's corner, and the way clears the plaza; with the corner off the shortcut the spur is cut 42ms
+     ✓ a shortcut that crosses the part's own course is cut there; the part is kept as given where the loop holds a held point 57ms
+     ✓ the cut's new join keeps off the plaza too: across it the part stays as given, beside it the cut is made (c-03 S6; N-s5c-1) 149ms
+     ✓ a deck span after a cut spur stays on its deck (c-03 S6; N-s5c-2) 26ms
+     ✓ a part given with its segment from the attach point across its own course is cut there too 44ms
+   ✓ a junction merge whose cut would cross the plaza is not made (c-03 S5) (1)
+     ✓ commitRoutes hands the graph its obstacle sides 38ms
+   ✓ a smoothed course that crosses itself falls back alone (c-03 S5; C-0236 (12)) (1)
+     ✓ the corner cut across a held point standing in it: that chain keeps its simplified course, the other its smoothed one, in one batch 39ms
+   ❯ a town whose street would pass itself within attractCm is committed (c-03 S6; N-s5-1) (8)
+     ✓ where a fold's join passes a held point of the street, and where a merged junction's street does 103ms
+     ✓ where a street comes in with a held point within √2 · 26 cm of its own junction: the loop between them goes, and one that holds a held point stays 121ms
+     ❯ a smoothed course within that reach of a point falls back alone, in one batch (6)
+       ✓ of its own chain 97ms
+       ✓ folded back at its first corner, as a town's street was (relief-3000 at 900 ha, seed 6: all seven of its chains were laid unsmoothed) 46ms
+       ✓ folded back over its first point, as another town's was (seed 41): the kernel took it, and the street began at its hook's tip, 5.8 m from its place on the plaza 27ms
+       ✓ of the next chain of its street: a road ends on the street between the two, and those two fall back 81ms
+       × of the next chain of its street, from a point of the one to a point of the other: as far as √2 · 26 cm 203ms
+       ✓ of another street, though the boxes of the two stand apart 64ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/commit.test.ts > a town whose street would pass itself within attractCm is committed (c-03 S6; N-s5-1) > a smoothed course within that reach of a point falls back alone, in one batch > of the next chain of its street, from a point of the one to a point of the other: as far as √2 · 26 cm
+AssertionError: expected { batches: 1, unsmoothed: 2 } to deeply equal { batches: 1, unsmoothed: +0 }
+
+- Expected
++ Received
+
+  {
+    "batches": 1,
+-   "unsmoothed": 0,
++   "unsmoothed": 2,
+  }
+
+ ❯ test/backbone/commit.test.ts:450:32
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 63 passed (64)
+   Start at  11:18:15
+   Duration  47.09s (tests 66%, transform 25%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 11.73s · 25% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/M0-c-03-s6/mut/3w.json

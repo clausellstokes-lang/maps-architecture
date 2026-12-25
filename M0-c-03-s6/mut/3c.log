@@ -1,0 +1,305 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-03-fix-s6/plat
+
+ ❯ |layout| test/backbone/graph.test.ts (29 tests | 4 failed) 2679ms
+   ✓ the arterial graph (§4.3; C-0236 (3)) (5)
+     ✓ is the union of the routes with each edge carrying its multiplicity; chains split at degree ≠ 2 and at pins 11ms
+     ✓ merges junctions closer than 8 m on the graph (into the higher degree), and not those 8 m apart 8ms
+     ✓ merges a junction into a pinned one, keeps two pinned ones apart, and never merges into a gate 1ms
+     ✓ cuts out a loop a merge makes in a route 1ms
+     ✓ makes no merge that would cut a pin or a held point out of a route, and keeps the one the merged point carries (c-03 S6; N-s5-2) 4ms
+   ✓ the parallel fold (C-0236 (16)) (5)
+     ✓ lays a later route running within the separation of an earlier one for more than a step along it 5ms
+     ✓ leaves runs beyond the separation, runs of one step, held points, the other kind of part, and runs whose joins cross 1ms
+     ✓ measures the run's nearness to the earlier part's segments, not its vertices: a run beside the middle of a long segment folds (N-c1c-1) 6ms
+     ✓ cuts a loop the splice makes: a part that left the earlier one and folds back onto it stays a simple path (the hardening note 4) 2ms
+     ✓ cuts no loop that holds a pin or a held point, and keeps the one its second visit carries (c-03 S6; N-s5-2) 2ms
+   ❯ where a course crosses itself, and the cut there (c-03 S5) (4)
+     ✓ names the first segment that meets an earlier one off a shared end, and the last such; an end they share and a point repeated in place are no crossing 1ms
+     × reads the course as the insertion lays it (§3.6, `attractCm` 26 cm; c-03 S6): a pass that near is a meeting, a segment that short none 31ms
+     × reads two courses the same way, whichever way each runs: off an end they share, a pass that near is a meeting (c-03 S6) 12ms
+     ✓ cuts the loop between them, keeps the points given, and returns a course with no crossing as it is 1ms
+   ❯ a fold whose join crosses the kept course (c-03 S5; Q187 (b)) (9)
+     ✓ cuts the loop there: the course comes out simple, the loop's points gone 4ms
+     ✓ does not take the fold where the loop holds a pin or a held point, or the new join meets a side of avoid: the route byte for byte the routed one 9ms
+     × cuts the loop where the join only passes a kept point within attractCm, and takes no fold where that loop holds a held point (c-03 S6; N-s5-1) 15ms
+     ✓ cuts the loop where an end of its stretch stands within √2 · attractCm of a point of the street, and takes no fold where that loop holds a held point (c-03 S6) 1ms
+     ✓ looks at its own joins only: a part that came in with a spur no cut may take is folded beside it, and merged (c-03 S6) 1ms
+     ✓ looks at the next run after a fold it does not take 1ms
+     ✓ cuts two crossings of one fold, one at each of its joins 10ms
+     ✓ relief-3000 seed 109's own parts: gate:6/in folded onto gate:3/in comes out simple, the two points of the loop gone 165ms
+     ✓ any two simple lattice courses: the folded part is simple, keeps its pins and held points in order, and is the routed one where no fold is taken 1171ms
+   ❯ a merge that makes a route cross itself (c-03 S5) (6)
+     ✓ is made and the loop cut 1ms
+     ✓ is not made where the loop holds a held point or a pin, or the new join meets a side it may not: every route as given 4ms
+     × is not made where the moved segment passes a held point of the route within attractCm (c-03 S6; N-s5-1) 9ms
+     ✓ cuts the loop where the junction it moves the street to stands within √2 · attractCm of a point of the street, and is not made where that loop holds a held point (c-03 S6) 1ms
+     ✓ leaves a route it does not move as given, whatever that route does by itself, and ends (c-03 S6; N-s5c-3) 1ms
+     ✓ any two simple lattice courses, their junctions merged at 20 m: each is simple and keeps its pins and held points where the merge puts them (c-03 S6; N-s5-2) 1177ms
+ ❯ |layout| test/backbone/stage.test.ts (12 tests | 1 failed) 21116ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ declares id S4, the declared op form, F-ROUTE its ladder, the town its lineage unit, route.nodes among its laws 17ms
+     ✓ reads its input from the model record and refuses one without the slice, the commits or the façade 4ms
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 10603ms
+   ✓ S4's gate list (§2.7; c-03 S6, Q275) (1)
+     ✓ hands on every gate of S3's commit: the main ones with their way and junction, then the others as S3 wrote them, in its order 3919ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 3624ms
+   ✓ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     ✓ counts each outward part that meets the wall off its gate, and each inward one 2888ms
+   ❯ onGateSide's hold and its guard (c-03 S3, S4) (6)
+     ✓ drops the point beyond the wall and joins the gate to the first point inside when that join keeps clear 7ms
+     ✓ keeps the part as given when the join meets the wall elsewhere (a dent between the gate and the point) 0ms
+     ✓ keeps the part as given when the join passes a wall vertex within attractCm (the insertion would lay it on the wall) 0ms
+     ✓ keeps the part as given when the join's far end lies within attractCm of a wall side 0ms
+     ✓ cuts the join's crossing of the part's own course, or keeps the part as given where the loop holds a held point or the new join is not clear 10ms
+     × cuts the join where it passes a node of the part within attractCm, or keeps the part as given where that loop holds a held point; a spur the part came in with is not the hold's 21ms
+ ❯ |layout| test/backbone/commit.test.ts (23 tests | 4 failed) 7192ms
+   ✓ commitRoutes' validation and fallback (C-0236 (12)) (3)
+     ✓ a smoothed course that would cut into the plaza falls back; the way never meets the plaza ring 242ms
+     ✓ reports the W_STRETCH_SHARED count of a near-duplicate run (the positive control of the count the CITY fixture holds at 0) 101ms
+     ✓ counts only the shares between ways: a street laid along the plaza's side next to its attach point is no braid (smallSite 5; c-03 S3) 6013ms
+   ✓ the T band's edges (C-0236 (11), C-0239; the hardening note 9) (1)
+     ✓ a branch 74° or 106° off the through line is a Y; 76° or 104° a T (the band 75°–105°, inclusive) 121ms
+   ✓ junction kinds after the fallback to the lattice courses (the hardening note 12; c-03 S3) (2)
+     ✓ the smoothed batch committed: the bent branch makes a T 20ms
+     ✓ the smoothed batch refused and the lattice courses committed: the kind is the lattice arms' — a Y 16ms
+   ✓ a way's class and its knots where its first chain is not its highest (the hardening note 10; C-0236 (10)) (1)
+     ✓ a primary run of two chains, then a through chain: the way is through, its one knot pair on the vertex the class changes at 45ms
+   ✓ a route part's spur is cut before the graph: the way stays one simple chain (Q52 A, R-35; c-03 S3) (6)
+     ✓ commits, the spur point gone, the way one open path from the attach point 24ms
+     ✓ keeps the spur point where the shortcut would cut the plaza's corner, and the way clears the plaza; with the corner off the shortcut the spur is cut 32ms
+     ✓ a shortcut that crosses the part's own course is cut there; the part is kept as given where the loop holds a held point 50ms
+     ✓ the cut's new join keeps off the plaza too: across it the part stays as given, beside it the cut is made (c-03 S6; N-s5c-1) 52ms
+     ✓ a deck span after a cut spur stays on its deck (c-03 S6; N-s5c-2) 21ms
+     ✓ a part given with its segment from the attach point across its own course is cut there too 4ms
+   ✓ a junction merge whose cut would cross the plaza is not made (c-03 S5) (1)
+     ✓ commitRoutes hands the graph its obstacle sides 42ms
+   ✓ a smoothed course that crosses itself falls back alone (c-03 S5; C-0236 (12)) (1)
+     ✓ the corner cut across a held point standing in it: that chain keeps its simplified course, the other its smoothed one, in one batch 30ms
+   ❯ a town whose street would pass itself within attractCm is committed (c-03 S6; N-s5-1) (8)
+     × where a fold's join passes a held point of the street, and where a merged junction's street does 41ms
+     ✓ where a street comes in with a held point within √2 · 26 cm of its own junction: the loop between them goes, and one that holds a held point stays 50ms
+     ❯ a smoothed course within that reach of a point falls back alone, in one batch (6)
+       × of its own chain 83ms
+       ✓ folded back at its first corner, as a town's street was (relief-3000 at 900 ha, seed 6: all seven of its chains were laid unsmoothed) 25ms
+       ✓ folded back over its first point, as another town's was (seed 41): the kernel took it, and the street began at its hook's tip, 5.8 m from its place on the plaza 26ms
+       × of the next chain of its street: a road ends on the street between the two, and those two fall back 29ms
+       ✓ of the next chain of its street, from a point of the one to a point of the other: as far as √2 · 26 cm 96ms
+       × of another street, though the boxes of the two stand apart 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/commit.test.ts > a town whose street would pass itself within attractCm is committed (c-03 S6; N-s5-1) > where a fold's join passes a held point of the street, and where a merged junction's street does
+AssertionError: S4: the spines' batch was refused (E_INVARIANT: (way, way:1) branches: a linear role forms simple chains or rings (§3.10 role consistency)); on the lattice courses too: (way, way:1) branches: a linear role forms simple chains or rings (§3.10 role consistency): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/backbone/commit.test.ts:372:55
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |layout| test/backbone/commit.test.ts > a town whose street would pass itself within attractCm is committed (c-03 S6; N-s5-1) > a smoothed course within that reach of a point falls back alone, in one batch > of its own chain
+AssertionError: expected { batches: 2, unsmoothed: 2 } to deeply equal { batches: 1, unsmoothed: 1 }
+
+- Expected
++ Received
+
+  {
+-   "batches": 1,
+-   "unsmoothed": 1,
++   "batches": 2,
++   "unsmoothed": 2,
+  }
+
+ ❯ test/backbone/commit.test.ts:416:31
+    414|
+    415|     it('of its own chain', { timeout: 60_000 }, () => {
+    416|       expect(run(a(near), b)).toEqual({ batches: 1, unsmoothed: 1 });
+       |                               ^
+    417|       expect(run(a(off), b)).toEqual({ batches: 1, unsmoothed: 0 });
+    418|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |layout| test/backbone/commit.test.ts > a town whose street would pass itself within attractCm is committed (c-03 S6; N-s5-1) > a smoothed course within that reach of a point falls back alone, in one batch > of the next chain of its street: a road ends on the street between the two, and those two fall back
+AssertionError: expected { batches: 2, unsmoothed: 3 } to deeply equal { batches: 1, unsmoothed: 2 }
+
+- Expected
++ Received
+
+  {
+-   "batches": 1,
+-   "unsmoothed": 2,
++   "batches": 2,
++   "unsmoothed": 3,
+  }
+
+ ❯ test/backbone/commit.test.ts:435:31
+    433|     it('of the next chain of its street: a road ends on the street bet…
+    434|       const c = part('gate:c', 1, [pt(20000, 15000, { pin: 'gate', pin…
+    435|       expect(run(a(near), c)).toEqual({ batches: 1, unsmoothed: 2 });
+       |                               ^
+    436|       expect(run(a(off), c)).toEqual({ batches: 1, unsmoothed: 0 });
+    437|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |layout| test/backbone/commit.test.ts > a town whose street would pass itself within attractCm is committed (c-03 S6; N-s5-1) > a smoothed course within that reach of a point falls back alone, in one batch > of another street, though the boxes of the two stand apart
+AssertionError: expected { batches: 1, unsmoothed: +0 } to deeply equal { batches: 1, unsmoothed: 2 }
+
+- Expected
++ Received
+
+  {
+    "batches": 1,
+-   "unsmoothed": 2,
++   "unsmoothed": 0,
+  }
+
+ ❯ test/backbone/commit.test.ts:459:41
+    457|       const straight = part('gate:a', 0, [pt(0, 0, attach), pt(10000, …
+    458|       const below = (y: number): S4Route => part('gate:b', 1, [pt(4000…
+    459|       expect(run(straight, below(-26))).toEqual({ batches: 1, unsmooth…
+       |                                         ^
+    460|       expect(run(straight, below(-27))).toEqual({ batches: 1, unsmooth…
+    461|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |layout| test/backbone/graph.test.ts > where a course crosses itself, and the cut there (c-03 S5) > reads the course as the insertion lays it (§3.6, `attractCm` 26 cm; c-03 S6): a pass that near is a meeting, a segment that short none
+AssertionError: expected null to deeply equal [ +0, 2 ]
+
+- Expected:
+[
+  0,
+  2,
+]
+
++ Received:
+null
+
+ ❯ test/backbone/graph.test.ts:240:73
+    238|   it('reads the course as the insertion lays it (§3.6, `attractCm` 26 …
+    239|     // A vertex beside a segment's middle; a bend folded back over its…
+    240|     expect(at([[0, 0], [1000, 0], [1000, 500], [500, 26], [500, 500]])…
+       |                                                                         ^
+    241|     expect(at([[0, 0], [1000, 0], [1000, 500], [500, 27], [500, 500]])…
+    242|     expect(at([[0, 0], [1000, 0], [0, 26]])).toEqual([0, 1]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |layout| test/backbone/graph.test.ts > where a course crosses itself, and the cut there (c-03 S5) > reads two courses the same way, whichever way each runs: off an end they share, a pass that near is a meeting (c-03 S6)
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ test/backbone/graph.test.ts:275:46
+    273|     // No end shared: across it, 26 cm off it, 27; and apart, though t…
+    274|     expect(meet(p, [[500, -500], [500, 500]])).toEqual([true]);
+    275|     expect(meet(p, [[500, 26], [500, 500]])).toEqual([true]);
+       |                                              ^
+    276|     expect(meet(p, [[500, 27], [500, 500]])).toEqual([false]);
+    277|     expect(meet([[0, 0], [0, 1000], [1000, 1000], [1000, 0]], [[500, 1…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |layout| test/backbone/graph.test.ts > a fold whose join crosses the kept course (c-03 S5; Q187 (b)) > cuts the loop where the join only passes a kept point within attractCm, and takes no fold where that loop holds a held point (c-03 S6; N-s5-1)
+AssertionError: expected [ [ +0, +0 ], [ 2500, +0 ], …(6) ] to deeply equal [ [ +0, +0 ], [ 2500, +0 ], …(4) ]
+
+- Expected
++ Received
+
+@@ -10,10 +10,18 @@
+    [
+      5000,
+      0,
+    ],
+    [
++     12000,
++     7000,
++   ],
++   [
++     8000,
++     9000,
++   ],
++   [
+      9000,
+      4036,
+    ],
+    [
+      3000,
+
+ ❯ test/backbone/graph.test.ts:391:34
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  |layout| test/backbone/graph.test.ts > a merge that makes a route cross itself (c-03 S5) > is not made where the moved segment passes a held point of the route within attractCm (c-03 S6; N-s5-1)
+AssertionError: expected [ 1, [] ] to deeply equal [ +0, [ 'crossing' ] ]
+
+- Expected
++ Received
+
+  [
+-   0,
+-   [
+-     "crossing",
+-   ],
++   1,
++   [],
+  ]
+
+ ❯ test/backbone/graph.test.ts:528:23
+    526|       return [g.merges.length, g.keptApart.map((x) => x.why)];
+    527|     };
+    528|     expect(whys(327)).toEqual([0, ['crossing']]);
+       |                       ^
+    529|     expect(whys(328)).toEqual([1, []]);
+    530|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  |layout| test/backbone/stage.test.ts > onGateSide's hold and its guard (c-03 S3, S4) > cuts the join where it passes a node of the part within attractCm, or keeps the part as given where that loop holds a held point; a spur the part came in with is not the hold's
+AssertionError: expected [ '2000,8000', '4000,7500', …(4) ] to deeply equal [ '2000,8000', '4000,7500', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "2000,8000",
+    "4000,7500",
+    "9000,4036",
++   "2000,6000",
++   "8000,3000",
+    "10000,5000",
+  ]
+
+ ❯ test/backbone/stage.test.ts:220:69
+    218|   it("cuts the join where it passes a node of the part within attractC…
+    219|     const course = (y: number, x: RoutePoint = at(8000, 3000)): RouteP…
+    220|     expect(keys(onGateSide(course(4036), [], SQUARE, true).points)).to…
+       |                                                                     ^
+    221|     expect(keys(onGateSide(course(4037), [], SQUARE, true).points)).to…
+    222|     const held = course(4036, { at: P(8000, 3000), held: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  9 failed | 55 passed (64)
+   Start at  11:10:00
+   Duration  45.39s (tests 70%, transform 21%, import 9%)
+
+JSON report written to /home/user/maps-scratch/waves/M0-c-03-s6/mut/3c.json

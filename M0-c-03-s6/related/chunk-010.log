@@ -1,0 +1,76 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/strips.test.ts (13 tests) 9858ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 2130ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1574ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 1413ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 1044ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 768ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 565ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 1085ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 1053ms
+ ✓ |layout| test/enceinte/trace.test.ts (22 tests) 21330ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 4855ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 3882ms
+   ✓ §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) (3)
+     ✓ small seed 6, the outward field: the committed wall departs from the boundary by ≤ 40 m everywhere, every gate on it exactly 1111ms
+     ✓ small seed 6, the inward field: the committed wall departs from the boundary by ≤ 40 m everywhere, every gate on it exactly 1099ms
+   ✓ the band proved again inside the batch, on the wall as committed (C-0232 (2); N-8) (2)
+     ✓ a way's vertex 25 cm beyond that chord's farthest point, 40.18 m from the boundary: the insertion routes the wall through it (§3.6 step 3) and the batch is refused E_INVARIANT `band`, nothing written 628ms
+     ✓ without the way the same trace commits, its chord across the bay 39.93 m out at most (the line the batch was given keeps the band) 722ms
+   ✓ the band measured from the boundary as given, never the ring after the water splice (C-0232 (3); N-9) (2)
+     ✓ under an outward field the smoothing holds the band of the boundary as given: the line and its departure pinned 643ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 1198ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 1221ms
+   ✓ pull, smooth and simplify on the flat fixture (§4.4 S5a (2), (3)) (2)
+     ✓ reads the smoothing passes and the simplify's minimum segment from walls.json (a changed cell changes the trace) 1865ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ commits the trace in S5a's batch (§4.1's S5 row, k = 1) after S3's 1081ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 2415ms
+ ✓ |layout| test/enceinte/water.test.ts (18 tests) 40743ms
+   ✓ the water gate on a synthetic river (C-0087) (8)
+     ✓ seed 1: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 6301ms
+     ✓ seed 4: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 4559ms
+     ✓ the pull keeps each water crossing where the boundary crosses: under a field pulling the vertices about the crossings out, the bank points stay on the shores 29157ms
+   ✓ a crossing whose chord would leave the water (C-0226 (7); §2.2 rule 7) (2)
+     ✓ through the strategy: the oblique crossing is routed along its banks to a clear chord and commits, each water gate one wall_gate edge (C-0324; was refused E_INVARIANT `water` under C-0300) 672ms
+ ✓ |layout| test/enceinte/ways.test.ts (6 tests) 1066ms
+   ✓ an arena way with no gate whose run ends inside a strip's band (Q131; N-52; the registered hand record) (3)
+     ✓ outer, 20 m on the outer side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not 348ms
+ ✓ |layout| test/fields/blur.test.ts (6 tests) 90ms
+ ✓ |layout| test/fields/city.test.ts (1 test) 17493ms
+   ✓ pass 1 on the flat CITY fixture through S3, S4 and S6 (1)
+     ✓ the bar holds on all three fields; the sources are the plaza, markets, main streets, gates and the wall; two runs one digest 17491ms
+ ✓ |layout| test/fields/cuts.test.ts (9 tests) 169ms
+ ✓ |layout| test/fields/edt.test.ts (4 tests) 1210ms
+   ✓ distanceTransform: exact (Felzenszwalb–Huttenlocher) (4)
+     ✓ equals the brute-force squared distance on 300 random grids and masks, its nearest index a source at that distance 991ms
+ ✓ |layout| test/fields/pass1.test.ts (21 tests) 8311ms
+   ✓ FieldBands (the here-bar: the cuts give the shares' land within one cell; C-0049) (2)
+     ✓ on 8 seeds, all three fields: every band holds its share of the land within one cell; the middle band comfortable 3038ms
+   ✓ the soft terms at weight 0 (C-0049) (3)
+     ✓ byte-identical on a wet site too (a river strip, the terrain and a wells raster, where q(x) is not 0): rows at weight 0 equal rows removed 433ms
+   ✓ ε (§4.5: a low-frequency fBm from the field.chance stream with a declared share, 0.15) (6)
+     ✓ its raster is the blur of the stream's fBm normalised over the grid (its own mean subtracted), scaled once: read independently at every cell 408ms
+     ✓ kernels with no variance over the land carry no share to scale against: ε vanishes, the field is the kernels' constant, no NaN 997ms
+   ✓ the per-face values and the driver-only state (3)
+     ✓ every face of the district fixture, seeds 1 – 8, all three fields: its value is the mean of the stored (clamped) values over its cells, read independently 435ms
+   ✓ pass 1 is a function of committed state (1)
+     ✓ two runs over two arenas built afresh at one seed are byte-identical; another seed differs 973ms
+ ✓ |layout| test/fields/relief.test.ts (6 tests) 689ms
+ ✓ |layout| test/fields/sources.test.ts (6 tests) 102ms
+ ✓ |layout| test/fields/work.test.ts (6 tests) 298ms
+
+ Test Files  12 passed (12)
+      Tests  118 passed (118)
+   Start at  12:08:56
+   Duration  117.15s (tests 88%, import 7%, transform 4%)
+
+JSON report written to /home/user/maps-scratch/waves/M0-c-03-s6/related/chunk-010.json

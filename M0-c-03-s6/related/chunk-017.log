@@ -1,0 +1,71 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/fwall.test.ts (10 tests) 2012ms
+   ✓ F-WALL's gate rungs (C-0085) (10)
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 337ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3) 546ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 731ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1407ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 315ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 9766ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 841ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 360ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: an edge is held against under a twentieth of the sides of the rings its box meets 8313ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 4010ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 303ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 324ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 1876ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1119ms
+ ✓ |layout| test/siting/levelset.test.ts (18 tests) 2197ms
+   ✓ the stage-1 level set (C-0017) (18)
+     ✓ seed 1: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 812ms
+     ✓ seed 7: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 474ms
+     ✓ seed 20251005: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 432ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 696ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 365ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 2645ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1594ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 398ms
+     ✓ seed 7: the slice's plaza is at the nucleus and its vertices are the attach points 336ms
+ ✓ |layout| test/siting/rings.test.ts (7 tests) 6458ms
+   ✓ the walls drawn by the town's key (4)
+     ✓ is the town's own whatever its size and its frame, and the run's as the bare fixture's 6057ms
+ ✓ |layout| test/siting/rounded.test.ts (23 tests) 5075ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (4)
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 500ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1167ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 1939ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 936ms
+ ✓ |layout| test/siting/selection.test.ts (9 tests) 15582ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (7)
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 4137ms
+   ✓ no source of the package writes what a kept selection stands on (2)
+     ✓ no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 5943ms
+     ✓ it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 4844ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 787ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 537ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 4337ms
+   ✓ every M0 case's generator, 1000 draws (139)
+     ✓ limit/cap-rebuild-threshold yields lattice input snap accepts, its witness holding 395ms
+
+ Test Files  12 passed (12)
+      Tests  468 passed (468)
+   Start at  12:40:05
+   Duration  72.84s (tests 77%, transform 12%, import 10%, setup 1%)
+
+  Transform  |testkit| transforming modules took 4.41s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/M0-c-03-s6/related/chunk-017.json

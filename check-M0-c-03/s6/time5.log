@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s6/tree/plat
+
+
+ Test Files  5 passed (5)
+      Tests  85 passed (85)
+   Start at  09:13:34
+   Duration  59.17s (tests 90%, transform 7%, import 3%)
+

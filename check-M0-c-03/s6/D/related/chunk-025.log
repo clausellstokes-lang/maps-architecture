@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s6/tree/plat
+
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 18375ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 442ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 1906ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ insertChain: a refusal returned after the batch committed (a refused batch that writes) is caught 402ms
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 2887ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 2005ms
+     ✓ a permutation divergence is caught on every sampled input 1718ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 3514ms
+     ✓ kerb (kerb planted) 1811ms
+     ✓ query (query planted) 305ms
+     ✓ encodeArena (encodeArena planted) 375ms
+     ✓ tileRings (tileRings planted) 453ms
+   ✓ insetRing empties monotonically on its collapsed branch too (N-18) (1)
+     ✓ a collapse planted at the smaller distance while the larger one is ok is caught as "collapsed but … did not" 362ms
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 645ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 635ms
+ ✓ |testkit| test/runner/planted.test.ts (15 tests) 21156ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 450ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 490ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 557ms
+     ✓ negative controls: nothing planted, nothing counted 433ms
+   ✓ an edge under minEdge: lawful in a second try’s result, told by a replay, and in no other (M0-a-08’s hardening round S6) (3)
+     ✓ the inputs whose overlay is refused — offsetFace 634, buffer 815 — give a valid result 11936ms
+     ✓ the exact pass’s result planted where the overlay commits is held to minEdge 1979ms
+     ✓ a short edge planted in a committed offsetFace’s result is caught 4275ms
+ ✓ |testkit| test/runner/primitives.test.ts (31 tests) 14409ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (31)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 635ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2591ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 3017ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1218ms
+     ✓ encodeArena: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 388ms
+     ✓ hexLattice: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 354ms
+     ✓ booleans: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 329ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1479ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 1806ms
+     ✓ the work quantiles per counter (C-0091): n, p50 ≤ p99 ≤ p999 ≤ max, the unit count, the unit of M0.md §2.2 390ms
+     ✓ a run is a function of (family, index): twice the same report, and [first, first + n) a slice of a longer run 428ms
+ ✓ |testkit| test/scaffold/smoke.test.ts (3 tests) 13ms
+ ✓ |testkit| test/scanner/scanner.test.ts (76 tests) 10361ms
+   ✓ a deny-list at the committed size (N-36: one load per run, every class a digest-keyed set) (1)
+     ✓ a synthetic list at the committed counts loads and the planted hits are found on it 10019ms
+
+ Test Files  6 passed (6)
+      Tests  165 passed (165)
+   Start at  11:32:45
+   Duration  75.14s (tests 87%, transform 7%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-03/s6/D/related/chunk-025.json

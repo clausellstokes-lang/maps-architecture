@@ -1,0 +1,61 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/timing-phase/preflight.test.ts (48 tests) 3481ms
+   ✓ the harness probe's child (the units' own loader) (1)
+     ✓ says whether an index exports `run`, whatever it prints as it loads, and gives the load error of one that fails 2993ms
+ ✓ |bench| test/timing-phase/receipts.test.ts (17 tests) 312ms
+ ✓ |bench| test/timing-phase/rules.test.ts (21 tests) 211ms
+ ✓ |bench| test/timing-phase/scoreStates.test.ts (12 tests) 7207ms
+   ✓ by source: the committed score is named by its guards, its state test and the helper alone (2)
+     ✓ no other file under bench/test names it 777ms
+   ✓ by running: the default file null (5)
+     ✓ the harness, on this machine and on a planted quiet one 2305ms
+     ✓ bench -- timing, with and without --batch 794ms
+   ✓ by running: the default file written (5)
+     ✓ the harness, on this machine and on a planted quiet one 2197ms
+     ✓ bench -- timing, with and without --batch 842ms
+script.test: the live table's other named processes (listed, not judged): the real detector: process: MainThread (pid 15073) at ≥ 10 % CPU; process: MainThread (pid 15900) at ≥ 10 % CPU; the second table: process: MainThread (pid 15073) at ≥ 10 % CPU; process: MainThread (pid 15900) at ≥ 10 % CPU
+ ✓ |bench| test/timing-phase/script.test.ts (22 tests) 565ms
+tiers.test: the real tier:pr manifest inside the bundle: 10 built job(s), 63 unit(s) a run
+ ✓ |bench| test/timing-phase/tiers.test.ts (18 tests) 7551ms
+   ✓ the REAL tier:pr manifest inside the measuring process (Q262): a bundle of the phase's own recipe, run by plain node, with a planted executor (1)
+     ✓ no job fails to load; every unit of every built job is asked for in both runs; reportProblems finds nothing wrong with pr-whole.json 7336ms
+wiring.test: the gate table's Chromium bundle (production option): {"build":"production","from":"the Chromium worker's bundle (M0-d-06's buildCrossHostBundles with { production: true }, C-0466), scanned","debugFlagLeft":false,"keepNames":0}, 1927295 bytes
+ ✓ |bench| test/timing-phase/wiring.test.ts (9 tests) 1240ms
+   ✓ the Chromium leg's stage table (C-0082): the gates' calls, bundled for the browser by M0-d-06's bundler (3)
+     ✓ the table bundles for the node and browser legs (esbuild only; no browser is launched) 636ms
+     ✓ the timing phase's Chromium bundle (bundleCache: M0-d-06's production option, C-0466) scans production: the free flag gone, no __name 545ms
+ ✓ |bench| test/worklimits/fit.test.ts (47 tests) 1860ms
+ ✓ |layout| test/backbone/backbone.test.ts (34 tests) 34476ms
+   ✓ S4 on the CITY flat fixture (§4.3; §16 M0 (c)) (33)
+     ✓ seed 1: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 6529ms
+     ✓ seed 1: §13.2 — no two spines run closer than their class separation for more than one step length 1760ms
+     ✓ seed 2: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 5324ms
+     ✓ seed 2: §13.2 — no two spines run closer than their class separation for more than one step length 1647ms
+     ✓ seed 3: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 4778ms
+     ✓ seed 3: §13.2 — no two spines run closer than their class separation for more than one step length 1737ms
+     ✓ seed 5: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 5390ms
+     ✓ seed 5: §13.2 — no two spines run closer than their class separation for more than one step length 1735ms
+     ✓ is deterministic: a second run of a seed commits the same spines and records 5027ms
+ ✓ |layout| test/backbone/frame.test.ts (7 tests) 6999ms
+   ✓ S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) (6)
+     ✓ 3535584350: gate:0/out's site given up with no other site in the band — re-solved round it, served dry to the frame 1128ms
+     ✓ 1192931101: no deck beyond the frame in the graph; the ladder never fires and every part is laid with no span 3044ms
+     ✓ 3207739920: gate:1/out's site given up, the band's other site unusable, no path — unserved by rule, and S4's report lists it 579ms
+     ✓ 3418200249: gate:0/out spans bridge:1 on the deck's wet edges only — 11 points, the span after the third 664ms
+     ✓ 22: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 505ms
+     ✓ 3418200249: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 481ms
+   ✓ the run's gate records where the first wall crosses the river (c-03 S6; Q275) (1)
+     ✓ 6: every gate the wall names has its record after S4, its two water gates as S3 wrote them 589ms
+ ✓ |layout| test/backbone/commit.test.ts (23 tests) 2539ms
+   ✓ commitRoutes' validation and fallback (C-0236 (12)) (3)
+     ✓ counts only the shares between ways: a street laid along the plaza's side next to its attach point is no braid (smallSite 5; c-03 S3) 2067ms
+ ✓ |layout| test/backbone/classify.test.ts (6 tests) 12ms
+
+ Test Files  12 passed (12)
+      Tests  264 passed (264)
+   Start at  11:57:02
+   Duration  89.16s (tests 76%, transform 13%, import 10%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/M0-c-03-s6/related/chunk-006.json

@@ -1,0 +1,76 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s6/m2/plat
+
+ ✓ |layout| test/backbone/commit.test.ts (23 tests) 2073ms
+   ✓ commitRoutes' validation and fallback (C-0236 (12)) (3)
+     ✓ counts only the shares between ways: a street laid along the plaza's side next to its attach point is no braid (smallSite 5; c-03 S3) 1649ms
+ ❯ |layout| test/backbone/stage.test.ts (12 tests | 1 failed) 7907ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ declares id S4, the declared op form, F-ROUTE its ladder, the town its lineage unit, route.nodes among its laws 7ms
+     ✓ reads its input from the model record and refuses one without the slice, the commits or the façade 1ms
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 3877ms
+   ✓ S4's gate list (§2.7; c-03 S6, Q275) (1)
+     ✓ hands on every gate of S3's commit: the main ones with their way and junction, then the others as S3 wrote them, in its order 1287ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 1368ms
+   ✓ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     ✓ counts each outward part that meets the wall off its gate, and each inward one 1349ms
+   ❯ onGateSide's hold and its guard (c-03 S3, S4) (6)
+     ✓ drops the point beyond the wall and joins the gate to the first point inside when that join keeps clear 3ms
+     ✓ keeps the part as given when the join meets the wall elsewhere (a dent between the gate and the point) 0ms
+     ✓ keeps the part as given when the join passes a wall vertex within attractCm (the insertion would lay it on the wall) 0ms
+     ✓ keeps the part as given when the join's far end lies within attractCm of a wall side 0ms
+     × cuts the join's crossing of the part's own course, or keeps the part as given where the loop holds a held point or the new join is not clear 10ms
+     ✓ cuts the join where it passes a node of the part within attractCm, or keeps the part as given where that loop holds a held point; a spur the part came in with is not the hold's 0ms
+ ✓ |layout| test/backbone/graph.test.ts (29 tests) 865ms
+   ✓ a fold whose join crosses the kept course (c-03 S5; Q187 (b)) (9)
+     ✓ any two simple lattice courses: the folded part is simple, keeps its pins and held points in order, and is the routed one where no fold is taken 434ms
+   ✓ a merge that makes a route cross itself (c-03 S5) (6)
+     ✓ any two simple lattice courses, their junctions merged at 20 m: each is simple and keeps its pins and held points where the merge puts them (c-03 S6; N-s5-2) 347ms
+ ✓ |layout| test/backbone/water.test.ts (7 tests) 6075ms
+   ✓ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     ✓ seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1964ms
+     ✓ seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1382ms
+   ✓ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     ✓ seed 1: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 1362ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 1341ms
+ ✓ |layout| test/backbone/span.test.ts (4 tests) 4786ms
+   ✓ a route through a crossing site lays the span and the Bridge becomes built (C-0076) (4)
+     ✓ seed 1: the span through the two deck_end vertices, the Bridge built, the far site still a site 1648ms
+     ✓ seed 2: the span through the two deck_end vertices, the Bridge built, the far site still a site 1748ms
+     ✓ seed 3: the span through the two deck_end vertices, the Bridge built, the far site still a site 1325ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/stage.test.ts > onGateSide's hold and its guard (c-03 S3, S4) > cuts the join's crossing of the part's own course, or keeps the part as given where the loop holds a held point or the new join is not clear
+AssertionError: expected [ { at: 6, bridge: 'bridge:0' } ] to deeply equal [ { at: 3, bridge: 'bridge:0' } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "at": 3,
++     "at": 6,
+      "bridge": "bridge:0",
+    },
+  ]
+
+ ❯ test/backbone/stage.test.ts:213:21
+    211|     const o = onGateSide(after, [{ at: 6, bridge: 'bridge:0' }], SQUAR…
+    212|     expect(keys(o.points)).toEqual(['10000,5000', '10500,3500', '16000…
+    213|     expect(o.spans).toEqual([{ at: 3, bridge: 'bridge:0' }]);
+       |                     ^
+    214|   });
+    215|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 74 passed (75)
+   Start at  09:35:01
+   Duration  28.39s (tests 78%, transform 12%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-03/s6/mut/out/M22.json

@@ -1,0 +1,7 @@
+23 ('base lost pin/held', 'spur same', 'fold differs') [7, 71, 199, 385, 463, 597, 619, 625, 939, 1131]
+3 ('base lost pin/held', 'spur tree cut more', 'fold differs') [21, 1837, 2519]
+13 ('base lost pin/held', 'spur tree cut less', 'fold differs') [93, 137, 281, 1071, 1921, 1967, 1969, 2369, 3065, 3155]
+58 ('none lost', 'spur tree cut less', 'fold differs') [97, 99, 181, 379, 395, 439, 671, 755, 775, 805]
+3 ('none lost', 'spur tree cut more', 'fold differs') [135, 1599, 2231]
+4 ('none lost', 'spur same', 'fold differs') [157, 1391, 1975, 2951]
+6 ('base lost pin/held', 'spur same', 'fold same') [577, 765, 931, 1481, 2591, 3169]

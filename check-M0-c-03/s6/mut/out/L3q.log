@@ -1,0 +1,156 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-03/s6/m1/plat
+
+ ✓ |layout| test/backbone/stage.test.ts (12 tests) 7357ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 3501ms
+   ✓ S4's gate list (§2.7; c-03 S6, Q275) (1)
+     ✓ hands on every gate of S3's commit: the main ones with their way and junction, then the others as S3 wrote them, in its order 1327ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 1284ms
+   ✓ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     ✓ counts each outward part that meets the wall off its gate, and each inward one 1224ms
+ ❯ |layout| test/backbone/commit.test.ts (23 tests | 2 failed) 2192ms
+   ✓ commitRoutes' validation and fallback (C-0236 (12)) (3)
+     ✓ a smoothed course that would cut into the plaza falls back; the way never meets the plaza ring 65ms
+     ✓ reports the W_STRETCH_SHARED count of a near-duplicate run (the positive control of the count the CITY fixture holds at 0) 37ms
+     ✓ counts only the shares between ways: a street laid along the plaza's side next to its attach point is no braid (smallSite 5; c-03 S3) 1771ms
+   ✓ the T band's edges (C-0236 (11), C-0239; the hardening note 9) (1)
+     ✓ a branch 74° or 106° off the through line is a Y; 76° or 104° a T (the band 75°–105°, inclusive) 25ms
+   ✓ junction kinds after the fallback to the lattice courses (the hardening note 12; c-03 S3) (2)
+     ✓ the smoothed batch committed: the bent branch makes a T 8ms
+     ✓ the smoothed batch refused and the lattice courses committed: the kind is the lattice arms' — a Y 6ms
+   ✓ a way's class and its knots where its first chain is not its highest (the hardening note 10; C-0236 (10)) (1)
+     ✓ a primary run of two chains, then a through chain: the way is through, its one knot pair on the vertex the class changes at 10ms
+   ✓ a route part's spur is cut before the graph: the way stays one simple chain (Q52 A, R-35; c-03 S3) (6)
+     ✓ commits, the spur point gone, the way one open path from the attach point 5ms
+     ✓ keeps the spur point where the shortcut would cut the plaza's corner, and the way clears the plaza; with the corner off the shortcut the spur is cut 10ms
+     ✓ a shortcut that crosses the part's own course is cut there; the part is kept as given where the loop holds a held point 15ms
+     ✓ the cut's new join keeps off the plaza too: across it the part stays as given, beside it the cut is made (c-03 S6; N-s5c-1) 14ms
+     ✓ a deck span after a cut spur stays on its deck (c-03 S6; N-s5c-2) 6ms
+     ✓ a part given with its segment from the attach point across its own course is cut there too 4ms
+   ✓ a junction merge whose cut would cross the plaza is not made (c-03 S5) (1)
+     ✓ commitRoutes hands the graph its obstacle sides 15ms
+   ✓ a smoothed course that crosses itself falls back alone (c-03 S5; C-0236 (12)) (1)
+     ✓ the corner cut across a held point standing in it: that chain keeps its simplified course, the other its smoothed one, in one batch 9ms
+   ❯ a town whose street would pass itself within attractCm is committed (c-03 S6; N-s5-1) (8)
+     ✓ where a fold's join passes a held point of the street, and where a merged junction's street does 23ms
+     ✓ where a street comes in with a held point within √2 · 26 cm of its own junction: the loop between them goes, and one that holds a held point stays 25ms
+     ❯ a smoothed course within that reach of a point falls back alone, in one batch (6)
+       ✓ of its own chain 17ms
+       ✓ folded back at its first corner, as a town's street was (relief-3000 at 900 ha, seed 6: all seven of its chains were laid unsmoothed) 5ms
+       ✓ folded back over its first point, as another town's was (seed 41): the kernel took it, and the street began at its hook's tip, 5.8 m from its place on the plaza 6ms
+       × of the next chain of its street: a road ends on the street between the two, and those two fall back 29ms
+       ✓ of the next chain of its street, from a point of the one to a point of the other: as far as √2 · 26 cm 77ms
+       × of another street, though the boxes of the two stand apart 8ms
+ ❯ |layout| test/backbone/graph.test.ts (29 tests | 1 failed) 820ms
+   ✓ the arterial graph (§4.3; C-0236 (3)) (5)
+     ✓ is the union of the routes with each edge carrying its multiplicity; chains split at degree ≠ 2 and at pins 5ms
+     ✓ merges junctions closer than 8 m on the graph (into the higher degree), and not those 8 m apart 2ms
+     ✓ merges a junction into a pinned one, keeps two pinned ones apart, and never merges into a gate 1ms
+     ✓ cuts out a loop a merge makes in a route 1ms
+     ✓ makes no merge that would cut a pin or a held point out of a route, and keeps the one the merged point carries (c-03 S6; N-s5-2) 1ms
+   ✓ the parallel fold (C-0236 (16)) (5)
+     ✓ lays a later route running within the separation of an earlier one for more than a step along it 2ms
+     ✓ leaves runs beyond the separation, runs of one step, held points, the other kind of part, and runs whose joins cross 1ms
+     ✓ measures the run's nearness to the earlier part's segments, not its vertices: a run beside the middle of a long segment folds (N-c1c-1) 1ms
+     ✓ cuts a loop the splice makes: a part that left the earlier one and folds back onto it stays a simple path (the hardening note 4) 1ms
+     ✓ cuts no loop that holds a pin or a held point, and keeps the one its second visit carries (c-03 S6; N-s5-2) 1ms
+   ❯ where a course crosses itself, and the cut there (c-03 S5) (4)
+     ✓ names the first segment that meets an earlier one off a shared end, and the last such; an end they share and a point repeated in place are no crossing 1ms
+     ✓ reads the course as the insertion lays it (§3.6, `attractCm` 26 cm; c-03 S6): a pass that near is a meeting, a segment that short none 1ms
+     × reads two courses the same way, whichever way each runs: off an end they share, a pass that near is a meeting (c-03 S6) 10ms
+     ✓ cuts the loop between them, keeps the points given, and returns a course with no crossing as it is 0ms
+   ✓ a fold whose join crosses the kept course (c-03 S5; Q187 (b)) (9)
+     ✓ cuts the loop there: the course comes out simple, the loop's points gone 1ms
+     ✓ does not take the fold where the loop holds a pin or a held point, or the new join meets a side of avoid: the route byte for byte the routed one 1ms
+     ✓ cuts the loop where the join only passes a kept point within attractCm, and takes no fold where that loop holds a held point (c-03 S6; N-s5-1) 1ms
+     ✓ cuts the loop where an end of its stretch stands within √2 · attractCm of a point of the street, and takes no fold where that loop holds a held point (c-03 S6) 1ms
+     ✓ looks at its own joins only: a part that came in with a spur no cut may take is folded beside it, and merged (c-03 S6) 1ms
+     ✓ looks at the next run after a fold it does not take 0ms
+     ✓ cuts two crossings of one fold, one at each of its joins 1ms
+     ✓ relief-3000 seed 109's own parts: gate:6/in folded onto gate:3/in comes out simple, the two points of the loop gone 38ms
+     ✓ any two simple lattice courses: the folded part is simple, keeps its pins and held points in order, and is the routed one where no fold is taken 384ms
+   ✓ a merge that makes a route cross itself (c-03 S5) (6)
+     ✓ is made and the loop cut 0ms
+     ✓ is not made where the loop holds a held point or a pin, or the new join meets a side it may not: every route as given 1ms
+     ✓ is not made where the moved segment passes a held point of the route within attractCm (c-03 S6; N-s5-1) 1ms
+     ✓ cuts the loop where the junction it moves the street to stands within √2 · attractCm of a point of the street, and is not made where that loop holds a held point (c-03 S6) 1ms
+     ✓ leaves a route it does not move as given, whatever that route does by itself, and ends (c-03 S6; N-s5c-3) 3ms
+     ✓ any two simple lattice courses, their junctions merged at 20 m: each is simple and keeps its pins and held points where the merge puts them (c-03 S6; N-s5-2) 358ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/commit.test.ts > a town whose street would pass itself within attractCm is committed (c-03 S6; N-s5-1) > a smoothed course within that reach of a point falls back alone, in one batch > of the next chain of its street: a road ends on the street between the two, and those two fall back
+AssertionError: expected { batches: 2, unsmoothed: 3 } to deeply equal { batches: 1, unsmoothed: 2 }
+
+- Expected
++ Received
+
+  {
+-   "batches": 1,
+-   "unsmoothed": 2,
++   "batches": 2,
++   "unsmoothed": 3,
+  }
+
+ ❯ test/backbone/commit.test.ts:435:31
+    433|     it('of the next chain of its street: a road ends on the street bet…
+    434|       const c = part('gate:c', 1, [pt(20000, 15000, { pin: 'gate', pin…
+    435|       expect(run(a(near), c)).toEqual({ batches: 1, unsmoothed: 2 });
+       |                               ^
+    436|       expect(run(a(off), c)).toEqual({ batches: 1, unsmoothed: 0 });
+    437|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/backbone/commit.test.ts > a town whose street would pass itself within attractCm is committed (c-03 S6; N-s5-1) > a smoothed course within that reach of a point falls back alone, in one batch > of another street, though the boxes of the two stand apart
+AssertionError: expected { batches: 1, unsmoothed: +0 } to deeply equal { batches: 1, unsmoothed: 2 }
+
+- Expected
++ Received
+
+  {
+    "batches": 1,
+-   "unsmoothed": 2,
++   "unsmoothed": 0,
+  }
+
+ ❯ test/backbone/commit.test.ts:459:41
+    457|       const straight = part('gate:a', 0, [pt(0, 0, attach), pt(10000, …
+    458|       const below = (y: number): S4Route => part('gate:b', 1, [pt(4000…
+    459|       expect(run(straight, below(-26))).toEqual({ batches: 1, unsmooth…
+       |                                         ^
+    460|       expect(run(straight, below(-27))).toEqual({ batches: 1, unsmooth…
+    461|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/backbone/graph.test.ts > where a course crosses itself, and the cut there (c-03 S5) > reads two courses the same way, whichever way each runs: off an end they share, a pass that near is a meeting (c-03 S6)
+AssertionError: expected [ false ] to deeply equal [ true ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+  ]
+
+ ❯ test/backbone/graph.test.ts:275:46
+    273|     // No end shared: across it, 26 cm off it, 27; and apart, though t…
+    274|     expect(meet(p, [[500, -500], [500, 500]])).toEqual([true]);
+    275|     expect(meet(p, [[500, 26], [500, 500]])).toEqual([true]);
+       |                                              ^
+    276|     expect(meet(p, [[500, 27], [500, 500]])).toEqual([false]);
+    277|     expect(meet([[0, 0], [0, 1000], [1000, 1000], [1000, 0]], [[500, 1…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  3 failed | 61 passed (64)
+   Start at  09:32:09
+   Duration  15.65s (tests 68%, transform 22%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-03/s6/mut/out/L3q.json
