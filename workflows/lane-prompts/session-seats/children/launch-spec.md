@@ -45,7 +45,9 @@ M0-c-01 S6 and M0-c-05 S6 as the pattern (python3: the `rounds` list; read both 
   timing (the owner's MacBook Air as the reference machine); bench/test/site/summary.test.ts's canary (J772 (7): no seat re-runs
   or edits a summary); Q296 — packages/layout/test/growth/s5cd/trim.test.ts, 'the trim on the runs the
   closing check met' (two cases); Q295 — packages/kernel/test/arr/bands/derived.test.ts, 'straight lanes on B-FUZZ's chord networks'
-  (seed 40507, full strength; M0-a-09 S23); Q229 — three tests that stand at vitest's 5 000 ms default on a slow container, base and tree
+  (seed 40507, full strength; M0-a-09 S23); Q332 — the same folder's ladderfuzz.test.ts, 'main ladder at seed
+  20261112' at full strength alone (M0-a-05 S22 LINE 4); on a tree with c9993a748 or wip/kernel-base but without 2f2502071 also ladder.test.ts ×3,
+  ladderfuzz.test.ts ×2 and derived.test.ts at seed 279049297 (old counts); Q229 — three tests that stand at vitest's 5 000 ms default on a slow container, base and tree
   alike: packages/kernel/test/facade/stubs.test.ts 'every notBuilt … is a refused row's site …', packages/layout/test/growth/s5cd/growth.test.ts 'on a bent arterial at growthArea's spacing …' and
   packages/layout/test/siting/lattice.test.ts 'on flat ground away from the plaza each edge costs its length …' (the session's batch 3 and M0-c-05 S9).
 

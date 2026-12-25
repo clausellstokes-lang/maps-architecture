@@ -41,6 +41,7 @@ REDS = ("THE HEAD'S DECLARED REDS (2026-12-22), should a run of yours reach them
         "reference-machine tests of bench/test/calibrate, host and timing; bench/test/site/summary.test.ts's canary (J772 (7): no seat re-runs or edits a summary); Q296 — two trims of named river towns "
         "(packages/layout/test/growth/s5cd/trim.test.ts, 'the trim on the runs the closing check met', two cases); Q295 — packages/kernel/test/arr/bands/derived.test.ts, "
         "'straight lanes on B-FUZZ's chord networks' at PLAT_FUZZ_SEED 40507, full strength (M0-a-09 S23 is its fix); "
+        "Q332 — the same folder's ladderfuzz.test.ts, 'main ladder at seed 20261112' at FULL strength alone (one network of 10 000; M0-a-05 S22 LINE 4 is its fix); on a tree that holds c9993a748 or wip/kernel-base without 2f2502071 also ladder.test.ts ×3, ladderfuzz.test.ts ×2 (4 at full strength) and derived.test.ts at seed 279049297 there (old counts); "
         "Q229 — THREE TESTS THAT STAND AT VITEST'S 5 000 ms DEFAULT on a slow container, base and tree alike: packages/kernel/test/facade/stubs.test.ts 'every notBuilt … is a refused row's site …', packages/layout/test/growth/s5cd/growth.test.ts 'on a bent arterial at growthArea's spacing …' and packages/layout/test/siting/lattice.test.ts 'on flat ground away from the plaza each edge costs its length …' (the session's batch 3 and M0-c-05 S9 give them limits of their own). A red "
         "outside this list is re-run alone at its seed, and on the round's base in a mirror, before it is charged to the round. ")
 

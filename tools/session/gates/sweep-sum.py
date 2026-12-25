@@ -5,7 +5,7 @@ usage: sweep-sum.py reds <seed dir> <tree's plat dir>            -> the red test
            as counts by row (the table below), each with how many were red again when the file ran ALONE on one worker
            at the same seed — and one line per NEW red with the same reading (RED AGAIN alone: a red of the seed or of
            every seed; GREEN alone: a load flake). Every red in full goes to <seed dir>/reds.txt.
-The table is the head's declared reds at 2026-12-23 (docs/HANDOFF.md, THE DECLARED REDS OF THE HEAD; the same list stands in tools/session/
+The table is the head's declared reds at 2026-12-25 (docs/HANDOFF.md, THE DECLARED REDS OF THE HEAD; the same list stands in tools/session/
 compose_entry.py and in launch-spec.md); bring it up to date when a row closes — a stale tag only mislabels a line, it hides nothing: every red is printed."""
 import glob
 import json
@@ -31,6 +31,7 @@ DECLARED = [  # (file suffix or folder, substring of the test's full name or '',
     ('bench/test/site/summary.test.ts', '', 'J772 (7) (the canary)'),
     ('packages/layout/test/growth/s5cd/trim.test.ts', 'the runs the closing check met', 'Q296 (two named towns)'),
     ('packages/kernel/test/arr/bands/derived.test.ts', 'straight lanes on B-FUZZ', 'Q295 (full strength, seed 40507)'),
+    ('packages/kernel/test/arr/bands/ladderfuzz.test.ts', 'main ladder at seed', 'Q332 (full strength, network 7988)'),
 ]
 
 

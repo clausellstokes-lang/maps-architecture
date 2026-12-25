@@ -1,0 +1,37 @@
+// The block at a point in every reading: recorded edge, the exact region on the finished map (necks closed or not), the served edge, S9's block. at.mts <kind> <seed> <x> <y>
+import * as L from '@plat/layout';
+import { closeNecks, corridorUnion, faceRings, kerb, pointLocate, STAGES } from '@plat/kernel';
+import { exactRegionOfFace } from '../../../packages/kernel/src/arr/kerb.ts';
+import { RELIEF_60, RELIEF_3000, riverOn } from '../../src/site/fixtures.ts';
+import { newInstruments, runRegistry, GROUND } from '../../src/fusion/runs.ts';
+import { widthMap } from '../../src/fusion/measure.ts';
+import { compareRings } from '../../src/fusion/hausdorff.ts';
+const [kind, seed, x, y] = [process.argv[2], ...process.argv.slice(3).map(Number)] as [string, number, number, number];
+const q: any = { x, y }; const inside = (r: any[], p: any): boolean => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i].y > p.y !== r[j].y > p.y && p.x < ((r[j].x - r[i].x) * (p.y - r[i].y)) / (r[j].y - r[i].y) + r[i].x) c = !c; return c; };
+const A = (r: any[]): number => Math.round(Math.abs(r.reduce((s, a, i) => { const b = r[(i + 1) % r.length]; return s + a.x * b.y - b.x * a.y; }, 0)) / 20000 * 10) / 10;
+const bp: any = { ...riverOn((kind === 'relief-60' ? RELIEF_60 : RELIEF_3000) as never), seed };
+const { model } = L.run(runRegistry('integrated', newInstruments(), {}), bp, { kind: 'all' }, { arenas: () => [L.baseArena(bp)] });
+const k: any = model.kernel; const p = k.plat(GROUND); const W = L.spineWidthsOf(widthMap({ model } as never)); const inf: any = model.data.get('infill');
+const at: any = pointLocate(p, GROUND, 1, q); const part = (rs: any): any[] => rs.find((r: any) => inside(r, q)) ?? [];
+const b = inf.blockFaces.find((z: any) => z.seeds.some((s: any) => s.x === x && s.y === y) || (z.land ?? []).some((s: any) => s.seed.x === x && s.seed.y === y));
+const i = b.seeds.findIndex((s: any) => s.x === x && s.y === y); const halves = (b.land ?? []).filter((z: any) => z.kind === 'half');
+const rec = (b.land ?? []).find((z: any) => z.seed.x === x && z.seed.y === y)?.kerb ?? halves[i]?.kerb ?? b.kerb;
+const ex: any = exactRegionOfFace(p, at.face, W); const e0 = part(ex.value.region); const e1 = part(closeNecks(ex.value.region).rings);
+const spec = (level: number): any => ({ key: GROUND, level, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: STAGES.S8 }, stage: STAGES.S8, rederivesFrom: STAGES.S8, workLimit: 1e9 });
+let served: any[] = []; k.tx(spec(1), (o: any) => { const r: any = kerb(o, at.face, W); served = r.ok ? part(r.value) : []; return { ok: true, value: undefined, warnings: [] }; });
+const d = (model.data.get('blocks') as any[]).find((z) => z.id === b.block).district; const u = k.tx(spec(2), (o: any) => corridorUnion(o, { owner: d, level: 1 } as never, W)); const a2: any = pointLocate(p, GROUND, 2, q); const s9 = a2.on === 'face' ? faceRings(p, a2.level, a2.face)[0] : [];
+const R: Record<string, any> = { recorded: rec, exact: e0, exactClosed: e1, served, s9 };
+console.log(kind, seed, 'block', b.block, 'how', b.how, 'seeds', b.seeds.length, 'land', (b.land ?? []).map((z: any) => z.kind).join(), 's9 ok', u.ok, 'face m2', A(faceRings(p, 1, at.face)[0] as any));
+for (const [n, r] of Object.entries(R)) console.log(' ', n, r.length, 'pts', A(r), 'm2', Object.entries(R).map(([m, s]) => `${m}:${r.length > 2 && s.length > 2 ? compareRings(r, s).cm.toFixed(0) : '-'}`).join(' '));
+if (process.env.RINGS) console.log(JSON.stringify(R));
+
+{ // the farthest corner of the exact edge from the served one, and back
+  const far = (a: any[], b: any[]): [number, number, number] => { let w: [number, number, number] = [0, 0, 0]; for (const p0 of a) { let m = 1e18; for (let i = 0; i < b.length; i += 1) { const u = b[i], v = b[(i + 1) % b.length]; const dx = v.x - u.x, dy = v.y - u.y, l = dx * dx + dy * dy; const t = l === 0 ? 0 : Math.max(0, Math.min(1, ((p0.x - u.x) * dx + (p0.y - u.y) * dy) / l)); m = Math.min(m, Math.hypot(u.x + t * dx - p0.x, u.y + t * dy - p0.y)); } if (m > w[0]) w = [m, p0.x, p0.y]; } return w; };
+  if (s9.length > 2) console.log('  TIP exact beyond s9 (cm, x, y)', far(e0, s9).map(Math.round).join(' '), '| s9 beyond exact', far(s9, e0).map(Math.round).join(' '), '| district', d, '| l1 face corners', faceRings(p, 1, at.face)[0].length);
+}
+if (process.env.LOOPS) {
+  const all = a2.on === 'face' ? faceRings(p, a2.level, a2.face) : []; let sv: any[] = []; k.tx(spec(1), (o: any) => { const r: any = kerb(o, at.face, W); sv = r.ok ? r.value : [String(r.detail)]; return { ok: true, value: undefined, warnings: [] }; });
+  for (const [n, rs] of [['exact', ex.value.region], ['served', sv], ['s9', all], ['l1 face', faceRings(p, 1, at.face)]] as [string, any[]][]) console.log('  LOOPS', n, rs.map((r: any) => `${r.length}pts ${A(r)}m2 at ${r[0].x},${r[0].y}`).join(' ; '));
+  const near = (a: any, r: any[]): number => { let m = 1e18; for (let i = 0; i < r.length; i += 1) { const u = r[i], v = r[(i + 1) % r.length]; const dx = v.x - u.x, dy = v.y - u.y, l = dx * dx + dy * dy; const t = l === 0 ? 0 : Math.max(0, Math.min(1, ((a.x - u.x) * dx + (a.y - u.y) * dy) / l)); m = Math.min(m, Math.hypot(u.x + t * dx - a.x, u.y + t * dy - a.y)); } return m; };
+  for (const [n, A1, B1] of [['served to s9', sv, all], ['s9 to served', all, sv], ['exact to s9', ex.value.region, all], ['s9 to exact', all, ex.value.region]] as [string, any[], any[]][]) { let w: any = [0]; for (const r of A1) for (const q0 of r) { const m = Math.min(...B1.map((b: any) => near(q0, b))); if (m > w[0]) w = [m, q0.x, q0.y]; } console.log('  ', n, w.map(Math.round).join(' ')); }
+}

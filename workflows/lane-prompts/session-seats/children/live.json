@@ -641,11 +641,10 @@
   {
    "letter": "GJ",
    "session": "session_01FE9mEtSRV4kgnWYY121hxC",
-   "branch": "wip/child-c01s11",
+   "branch": "wip/child-c03s7",
    "created": "2026-12-25T11:18:51Z",
-   "round": "M0-c-01 S11 (five lines, entry 234), then M0-c-03 S7 (two lines, entry 235): BUILDONLY, on wip/wall-group",
+   "round": "M0-c-01 S11 built and handed back (d5571d432, 15:28Z; its check runs elsewhere); builds M0-c-03 S7 (entry 235, three lines, NEXT 9) on it: BUILDONLY",
    "lanes": [
-    "build/M0-c-01-fix-s11",
     "build/M0-c-03-fix-s7"
    ]
   },
@@ -752,7 +751,8 @@
    "round": "spec child: M0-b-03 S13 (the switch to the new block cutter) and M0-s-02 S2 (its cells) made final on the parts as built; docs/validation/s8-switch-2026-12-25/",
    "lanes": [
     "spec/s8-switch"
-   ]
+   ],
+   "state": "done: M0-s-02 S2 and M0-b-03 S13 final (42788f372), bound as entries 246 and 247; filed in docs/validation/s8-switch-2026-12-25; archived"
   },
   {
    "letter": "GW",
@@ -785,10 +785,38 @@
    "session": "session_01FE9mEwk3yJcFENLsYN1PNU",
    "branch": "wip/child-c02s16",
    "created": "2026-12-25T15:00:59Z",
-   "round": "M0-c-02 S16 (entry 241, four lines, BUILDONLY, NEXT 17) on wip/wall-group-b @ f5983c637, the entry from b86cfb249",
+   "round": "M0-c-02 S16 (entry 241, four lines) built (de0cd5ce9, 16:13Z); since 16:15Z its closing check in the same session (fable; NEXT 17)",
    "lanes": [
-    "build/M0-c-02-fix-s16"
+    "build/M0-c-02-fix-s16",
+    "check/M0-c-02-close-s16"
    ]
+  },
+  {
+   "letter": "G24",
+   "session": "session_01FE9mEtQ6bSaJqKqocB31C4",
+   "branch": "wip/gate-main8-p1of3",
+   "created": "2026-12-25T16:16:45Z",
+   "round": "gate main8, part 1 of 3, on 2f2502071 (landings 130 to 133 with their seams); pushes its summary at the end",
+   "lanes": [],
+   "silent_minutes": 600
+  },
+  {
+   "letter": "G25",
+   "session": "session_01FE9mEwZHpmYbfMT5cgJymV",
+   "branch": "wip/gate-main8-p2of3",
+   "created": "2026-12-25T16:16:45Z",
+   "round": "gate main8, part 2 of 3, on 2f2502071 (landings 130 to 133 with their seams); pushes its summary at the end",
+   "lanes": [],
+   "silent_minutes": 600
+  },
+  {
+   "letter": "G26",
+   "session": "session_01FE9mEwG7hx6nt7gXknDMgU",
+   "branch": "wip/gate-main8-p3of3",
+   "created": "2026-12-25T16:16:45Z",
+   "round": "gate main8, part 3 of 3, on 2f2502071 (landings 130 to 133 with their seams); pushes its summary at the end",
+   "lanes": [],
+   "silent_minutes": 600
   }
  ],
  "runs": [
