@@ -45,7 +45,7 @@ describe('the calibratable census (C-0070)', () => {
       expect(census.length).toBe(snapshot.count);
     }
     expect(snapshot.cells).toHaveLength(snapshot.count);
-    expect(snapshot.count).toBe(182);
+    expect(snapshot.count).toBe(184);
   });
 
   it("past a table's golden version a hand-over may add a calibratable cell and never lose one; at it the snapshot is exact (N2)", () => {

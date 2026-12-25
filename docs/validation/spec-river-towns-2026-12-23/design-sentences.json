@@ -5,19 +5,19 @@
   {
    "place": "§1.1, row CITY",
    "old": "3 stages; 0.55 / 0.33 walled, ribbon 0.12",
-   "new": "2 or 3 stages; 0.88 walled, in one ring or two (§4.2 S2), ribbon 0.12",
+   "new": "2 or 3 stages; walled in one ring or two, a ribbon of 0.05 to 0.30 outside (§4.2 S2)",
    "lands_with": "the rings (Q293), with the switch"
   },
   {
    "place": "§4.2 S2, Stages and the walled share, CITY",
    "old": "**CITY** 3 — inner walled 0.55, outer walled 0.33, ribbon 0.12;",
-   "new": "**CITY** 3 or 2 — walled 0.88, ribbon 0.12: in `oneWallShare` of the cities (a third; our own estimate, no\nsource counts it for large towns) one wall holds all of the walled share, as at TOWN; in the others the walled land has\ngrown by a factor `g` between the first wall and the second, `g` uniform in `wallGrowth` ([2, 5]), so the inner stage\nholds 0.88 ÷ `g` and the outer the rest (of 31 new walls that ran round all or most of an old town\n18 held two to five times the land of the wall before and 11 more than that; the middle was four times, for all 64 steps\ncounted three; docs/validation/wall-rings-2026-12-23);",
+   "new": "**CITY** 3 or 2 — a ribbon outside the last wall and the walled land inside it (0.12 and 0.88 for the reference presets; else\ndrawn, below): in `oneWallShare` of the cities (a third; our own estimate, no\nsource counts it for large towns) one wall holds all of the walled share, as at TOWN; in the others the walled land has\ngrown by a factor `g` between the first wall and the second, `g` uniform in `wallGrowth` ([2, 5]), so the inner stage\nholds the walled land ÷ `g` and the outer the rest (of 31 new walls that ran round all or most of an old town\n18 held two to five times the land of the wall before and 11 more than that; the middle was four times, for all 64 steps\ncounted three; docs/validation/wall-rings-2026-12-23);",
    "lands_with": "the rings (Q293), with the switch"
   },
   {
    "place": "§4.2 S2, the same paragraph, after METROPOLIS",
    "old": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12. FTG",
-   "new": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12. S2 draws the number of walls and then `g`, once a town,\nfrom `stages.rings` (§6.1), always both, so a town keeps its `g` when the share of one-walled cities changes; a creation\nsetting (*wall rings*, §7.7) sets either by hand. FTG",
+   "new": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12. S2 draws the number of walls, then `g`, then the share `s`\nof the town's land outside its last wall, once a town, from `stages.rings` (§6.1), always all three; `s` is uniform in\n`outsideShare` ([0.05, 0.30]) and the ribbon is the walled land × `s` ÷ (1 − `s`), the walled land staying as it is. So a town keeps its `g` when the share of one-walled cities changes; a creation\nsetting (*wall rings*, §7.7) sets either by hand. FTG",
    "lands_with": "the rings (Q293), with the switch"
   },
   {
@@ -53,7 +53,7 @@
   {
    "place": "§4.2 S3 (7), courses laid again",
    "old": "then\n   dropped and reported (F-WALL). In a walled stage",
-   "new": "then\n   dropped and reported (F-WALL). A gate route that comes within 40 m of another leg of itself, or turns back on itself, is\n   then laid again inside its two sides of the boundary, its gate and the gate's edge fixed, at least cost with a price on\n   every turn-back (150 m of the course's own mean cost, doubled at most twice while legs stay nearer than 40 m); two gate\n   routes that meet inside the boundary, or run on neighbouring nodes, are one from there to the plaza. `T`, the boundary\n   and the gates stay those of the first routes; what still stands nearer is reported by gate. In a walled stage",
+   "new": "then\n   dropped and reported (F-WALL). A gate route that comes within 40 m of another leg of itself, or turns back on itself, is\n   then laid again inside its two sides of the boundary, its gate and the gate's edge fixed, at least cost with a price on\n   every turn-back (150 m of the course's own mean cost, doubled at most twice while legs stay nearer than 40 m); two gate\n   routes that meet inside the boundary, or run on neighbouring nodes, are one from there to the plaza, and two that come\n   within 60 m of one another in the land are one road from there to the frame. `T`, the boundary\n   and the gates stay those of the first routes; what still stands nearer is reported by gate. In a walled stage",
    "lands_with": "M0-c-01 S10 (that two routes are one: M0-c-01 S11)"
   },
   {
@@ -65,7 +65,7 @@
   {
    "place": "§4.3 Lattice and costs, the land",
    "old": "class, so growth reuses streets) × landValue (×",
-   "new": "class, so growth reuses streets) × landValue × the land (1 + `grainAcross` · sin² of the edge's angle to its furlong's\ndirection, times the ground's quality, exp of a slow smooth field: the older field lines and the good and poor building\nground that bend roads and lengthen towns where the ground is flat; both drawn once from the concern `site.land` of S3\nunder the town's key (§6.1), strengths 0 for none) (×",
+   "new": "class, so growth reuses streets) × landValue × the land (1 + `grainAcross` · sin² of the edge's angle to its furlong's\ndirection, times the ground's quality, exp of a slow smooth field: the older field lines and the good and poor building\nground that bend roads and lengthen towns where the ground is flat; both drawn once from the concern `site.land` of S3\nunder the town's key (§6.1), strengths 0 for none; `grainAcross` at most 1, for above it the price is no longer convex in\ndirection and a road across the furlongs would be cheaper as a zigzag) (×",
    "lands_with": "M0-c-01 S11"
   },
   {
@@ -83,7 +83,7 @@
   {
    "place": "§4.4 S5a Boundary, no new field",
    "old": "so no\nstage computes a new field (SCL-3).",
-   "new": "so no\nstage computes a new `T` (SCL-3). An unwalled stage outside a wall takes its land not from `T` but from a field of its own:\nleast cost outside the enclosure from the points where the standing main roads leave it, along those roads at 1/`a` of open\nground, `a` its regime's row (ribbon 4). So it lies along the gate roads; `T` is not touched.",
+   "new": "so no\nstage computes a new `T` (SCL-3). An unwalled stage outside a wall takes its land not from `T` but from a field of its own:\nleast cost outside the enclosure from the points where the standing main roads leave it, along those roads at 1/`a` of open\nground, `a` its regime's row (ribbon 4). So it lies along the gate roads. The roads share it unevenly: ranked, those older than the first wall before the later ones and\nby a drawn number within each (`growth.weight`), each takes the land of the one before it times `r`, one `r` a town in\n`outsideFall` ([0.40, 0.75]); a road whose part would be under `outsideLeastHa` (1 ha) has none. So one gate has the great\nsuburb, a second a smaller one, and some stand bare. `T` is not touched.",
    "lands_with": "M0-c-04 S10"
   },
   {
@@ -139,6 +139,24 @@
    "old": "re-offset with a larger radius → topology-preserving union-simplify (`booleans`, §3.7)",
    "new": "topology-preserving union-simplify (`booleans`, exact, §3.7)",
    "lands_with": "M0-c-02 S10"
+  },
+  {
+   "place": "§4.5, the seeds",
+   "old": "density-guided remainder, `N_d` seeds in all (below).",
+   "new": "density-guided remainder, `N_d` seeds in all (below; the strips outside a wall beside them).",
+   "lands_with": "M0-e-04 S9 (J879 (3))"
+  },
+  {
+   "place": "§4.5, One law for count and band",
+   "old": "`N_d = round(3.5 · √(A_ha / 10))` seeds over the settlement's\nland A (FTG's 10 ha anchor",
+   "new": "`N_d = round(3.5 · √(A_ha / 10))` seeds over the settlement's\nland A — for a town with a wall whose last stage is a ribbon, the land inside the last wall: each strip along a gate road\noutside is a district of its own beside the law's count, its band and its limit of gate wards, as a faubourg was — (FTG's 10 ha anchor",
+   "lands_with": "M0-e-04 S9 (J879 (3))"
+  },
+  {
+   "place": "§4.2 S3 (7), twin gates",
+   "old": "Two routes that cross the boundary at one point cannot both be gates,",
+   "new": "Two routes that cross the boundary within 100 m of one another cannot both be gates,",
+   "lands_with": "M0-c-01 S10 (Q299)"
   }
  ],
  "places_looked_at_and_left": [

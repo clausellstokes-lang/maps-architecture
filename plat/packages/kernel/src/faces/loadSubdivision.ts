@@ -13,18 +13,23 @@
 //   the faces of a source add up to its outline (`area`), no side is left over (`open`) or crosses into another source
 //   (`source`), no two edges meet but at a shared vertex (`meet`), consecutive new points of one line lie farther apart
 //   than `attractCm` (`attract`), nothing new stands within `minEdge` of what it does not meet (`clearance`), the links
-//   turn round each vertex in its clockwise order (`rotation`), and each hole lies in its own face (`nesting`).
+//   turn round each vertex in its clockwise order (`rotation`), and each hole lies in its own face (`nesting`). One class
+//   of `clearance` is the door's: a standing vertex beside an end part of a split standing edge, for an edge outside the
+//   sources, which the record does not hold, may join the two.
 // * the door reads the arena: the outline stands as it was read (`outline`), a vertex put into a coarser edge keeps
-//   within the hot pixel of its route (`bend`), no finer record lies in a source (E_KEPT, as the insertion refuses it), each
-//   vertex row can be written (`row`), and the far side of each split outline edge is the one the record names (`far`) — a
-//   face by walking the ring beyond the edge, no face (−1) by one `recordLeftOf`, the door's only index query, which needs
-//   the index current for the level's faces.
+//   within the hot pixel of its route and no vertex put into an edge passes an edge that leaves the edge's end (`bend`),
+//   a vertex the proof left is joined to its part by an edge that stays whole (`clearance`), no finer record lies in a
+//   source (E_KEPT, as the insertion refuses it), each vertex row can be written (`row`), and the far side of each split
+//   outline edge is the one the record names (`far`) — a face by walking the ring beyond the edge, no face (−1) by one
+//   `recordLeftOf`, the door's only index query, which needs the index current for the level's faces.
 // Every other refusal is E_INVARIANT with the detail `subdivision <tag>: …` and the edge it names; the arena is untouched.
 //
 // Charged: `insert.points` per new vertex, `tx.facesWalked` per ring walked (E_WORK_LIMIT before the first write).
 // Not seen here, and the planner's to read: what stands outside the sources beside the outline (a split vertex takes its
 // place by §3.6's placement rule, which reads the arena), and a vertex on none of the rings inside a source (C-0214's
-// isolated point). The commit's clearance row judges what stands within `minEdge` of either.
+// isolated point). What stands within `minEdge` of a split outline edge the commit's clearance row judges (E_INVARIANT
+// `clearance: …`, no `subdivision` tag), because the splice notes the edge's ends, new vertices and pieces in the batch's
+// log, which that row reads; an edge at the split edge's own end, which the row excuses, the door judges (`bend`).
 import {
   addRole,
   addRoleRow,
@@ -40,6 +45,7 @@ import {
   isVertexLive,
   LEVELS,
   MAX_ORDINAL,
+  outgoing,
   roleIdOf,
   roleInfo,
   rowsOn,
@@ -56,7 +62,7 @@ import {
 import { setFacesOuter, setHalfEdgesNext, setHalfEdgesOrigin, setHalfEdgesPrev, setVerticesOut } from '../arena/write.js';
 import { homeOf, indexAdd, indexChange, indexDelete, ITEM_EDGE, ITEM_FACE, ITEM_VERTEX, routeHandlePair, routeRun, type ItemRef } from '../index/index.js';
 import { chainJournal, INSERT_POINTS, promote, TX_FACES_WALKED } from '../insert/index.js';
-import { HOT_PIXEL_SQ } from '../insert/placement.js';
+import { HOT_PIXEL_SQ, inSweptWedge } from '../insert/placement.js';
 import { WALK_REACH_CM } from '../insert/rewalk.js';
 import { carriesRow } from '../insert/splitThrough.js';
 import { crossingStep, isLatticeCoord, lp, segmentCloserThan, segmentsMeet } from '../num/exact.js';
@@ -329,12 +335,12 @@ function spokesOf(r: SubdivisionRecord): Spokes {
  * What the insertion would not have kept: two edges that meet off a shared vertex (`meet`), two consecutive new points of
  * one line within `attractCm`, inclusive (`attract`: the insertion draws them together), and a new vertex or edge nearer
  * than `minEdge` to an edge or vertex it does not meet, or a new edge shorter than it (`clearance`, §3.10). Standing edges the
- * plan left whole are not judged against each other. Two kinds of short
- * edge the insertion does keep, so `attract` passes them: one with an end where another line was put into its own (the split
- * flag, and the line — a row of it — on both sides), and one between two landings, each placed on its edge. Every decision is exact
- * (num/exact.ts); a uniform grid over the net only names the candidates.
+ * plan left whole are not judged against each other. An edge with an end put into another edge — a landing — the insertion
+ * keeps from `minEdge` on, so `attract` passes it, whichever end that is: the record does not hold the order the line was
+ * drawn in. `left` takes each standing vertex beside an end part of a split standing edge that no edge of the record joins
+ * to it. Every decision is exact (num/exact.ts); a uniform grid over the net only names the candidates.
  */
-function spacingFault(r: SubdivisionRecord, spokes: Spokes): KernelResult<never> | null {
+function spacingFault(r: SubdivisionRecord, spokes: Spokes, left: number[]): KernelResult<never> | null {
   const X = r.x;
   const Y = r.y;
   const O = r.origin;
@@ -344,25 +350,20 @@ function spacingFault(r: SubdivisionRecord, spokes: Spokes): KernelResult<never>
   // The edges the plan left as they stood.
   const whole = new Uint8Array(nE);
   for (const q of r.outline) if (q.pieces.length === 1) whole[q.pieces[0]] = 1;
-  const shares = (a: number, b: number): boolean => a === b || (a >= 0 && b >= 0 && r.rowSets[a].some((w) => r.rowSets[b].some((z) => rowKeyText(w) === rowKeyText(z))));
   // The vertices put into an edge that was there before them: a line's landings.
   const landed = new Uint8Array(nV);
   for (let v = nS; v < nV; v++) if (r.split[v - nS] !== 0) landed[v] = 1;
   for (const q of r.outline) for (let i = 1; i < q.pieces.length; i++) landed[O[2 * q.pieces[i]]] = 1;
-  const passed = (v: number, set: number): boolean => {
-    if (landed[v] === 0) return false;
-    let n = 0;
-    for (let i = spokes.start[v]; i < spokes.start[v + 1]; i++) if (shares(r.rows[spokes.list[i] >> 1], set)) n += 1;
-    return n >= 2;
-  };
   for (let e = 0; e < nE; e++) {
     if (whole[e] !== 0) continue;
     const a = O[2 * e];
     const b = O[2 * e + 1];
     const d2 = (X[b] - X[a]) * (X[b] - X[a]) + (Y[b] - Y[a]) * (Y[b] - Y[a]);
     const set = r.rows[e];
-    const drawn = landed[a] === 0 || landed[b] === 0;
-    if (set >= 0 && a >= nS && b >= nS && d2 <= ATTRACT_SQ && drawn && !passed(a, set) && !passed(b, set)) return fault(r, 'attract', e, 'two consecutive new points of one line stand within attractCm');
+    // Two points of a line's own within attractCm: the insertion draws them together. A landing it places on its edge and
+    // keeps from minEdge on (Q284: the end of a cut 25 to 26 cm from the point before it).
+    const drawn = landed[a] === 0 && landed[b] === 0;
+    if (set >= 0 && a >= nS && b >= nS && d2 <= ATTRACT_SQ && drawn) return fault(r, 'attract', e, 'two consecutive new points of one line stand within attractCm');
     if (d2 < MIN_EDGE_SQ) return fault(r, 'clearance', e, 'an edge is shorter than minEdge');
   }
   let minX = Infinity;
@@ -448,7 +449,11 @@ function spacingFault(r: SubdivisionRecord, spokes: Spokes): KernelResult<never>
         const z = O[spokes.list[j] ^ 1];
         if (z === a || z === b) near = true;
       }
-      if (!near) return fault(r, 'clearance', e, `the vertex (${X[v]}, ${Y[v]}) stands within minEdge of an edge it does not meet`);
+      if (near) continue;
+      // A standing vertex beside an end part of a split standing edge: an edge outside the sources may join it to that
+      // part's standing end, as §3.10's row reads it. The record holds no such edge; the door reads the arena (`joinFault`).
+      if (v < nS && r.rows[e] === -1 && (a < nS || b < nS)) left.push(v, e);
+      else return fault(r, 'clearance', e, `the vertex (${X[v]}, ${Y[v]}) stands within minEdge of an edge it does not meet`);
     }
   }
   return null;
@@ -518,16 +523,22 @@ function nestingFault(r: SubdivisionRecord, rings: readonly number[][][]): Kerne
 }
 
 /**
- * Proves a planned sub-division on the record alone (see the module comment): pure, exact, nothing of the arena read. Null
+ * Proves a planned sub-division on the record alone (see the module comment): pure, exact, nothing of the arena read — so
+ * the one class of `clearance` that an edge outside the sources decides passes here and is the door's. Null
  * inside the result where it holds; E_INVARIANT with the detail `subdivision <tag>: …` at the first fault, in the module
  * comment's order.
  */
 export function proveSubdivision(record: SubdivisionRecord): KernelResult<null> {
+  return prove(record, []);
+}
+
+/** The proof; `left` takes what the record alone cannot decide: pairs (standing vertex, end part of a split standing edge) within minEdge. */
+function prove(record: SubdivisionRecord, left: number[]): KernelResult<null> {
   const shape = shapeFault(record) ?? bendFault(record);
   if (shape !== null) return shape;
   const net: Rings = { faceOf: new Int32Array(record.next.length).fill(-1), rings: [] };
   const spokes = spokesOf(record);
-  return ringFault(record, net) ?? spacingFault(record, spokes) ?? rotationFault(record, spokes) ?? nestingFault(record, net.rings) ?? ok(null);
+  return ringFault(record, net) ?? spacingFault(record, spokes, left) ?? rotationFault(record, spokes) ?? nestingFault(record, net.rings) ?? ok(null);
 }
 
 // ---- the proof against the arena ----------------------------------------------------------------------------------------
@@ -563,6 +574,19 @@ function outlineFault(t: OpenTx, r: SubdivisionRecord): KernelResult<never> | nu
         const v = r.origin[2 * q.pieces[i]];
         const off = ux * (r.y[v] - ay) - uy * (r.x[v] - ax);
         if (off * off > HOT_PIXEL_SQ * (ux * ux + uy * uy)) return fault(r, 'bend', q.pieces[i], 'a vertex put into a coarser edge stands off its route');
+      }
+    }
+    // No edge in the wedge the split edge sweeps at its ends (§3.6's placement rule), read in the arena: the record holds no
+    // edge outside its sources, and the commit's clearance row excuses an edge at a neighbour.
+    if (q.pieces.length > 1) {
+      const X = p.vertices.x;
+      const Y = p.vertices.y;
+      for (const [end, far, e] of [[a, b, q.pieces[1]], [b, a, q.pieces[q.pieces.length - 1]]] as const) {
+        const v = r.origin[2 * e];
+        for (const g of outgoing(p, end)) {
+          const c = O[g ^ 1];
+          if (g >> 1 !== q.edge >> 1 && inSweptWedge(X[far] - X[end], Y[far] - Y[end], r.x[v] - X[end], r.y[v] - Y[end], X[c] - X[end], Y[c] - Y[end])) return fault(r, 'bend', e, 'a vertex put into a standing edge passes an edge that leaves its end');
+        }
       }
     }
     for (const s of [0, 1] as const) {
@@ -657,6 +681,24 @@ function rowFault(t: OpenTx, r: SubdivisionRecord): KernelResult<never> | null {
   return null;
 }
 
+/**
+ * Each pair the proof left: an edge of the arena that the plan does not split joins the vertex to a standing end of the
+ * part, or the two stand too near (`clearance`).
+ */
+function joinFault(t: OpenTx, r: SubdivisionRecord, left: readonly number[]): KernelResult<never> | null {
+  if (left.length === 0) return null;
+  const O = t.plat.halfEdges.origin;
+  const split = new Set<number>();
+  for (const q of r.outline) if (q.pieces.length > 1) split.add(q.edge >> 1);
+  for (let i = 0; i < left.length; i += 2) {
+    const v = left[i];
+    const e = left[i + 1];
+    const ends = [r.origin[2 * e], r.origin[2 * e + 1]].filter((z) => z < r.standing.length).map((z) => r.standing[z]);
+    if (!outgoing(t.plat, r.standing[v]).some((h) => !split.has(h >> 1) && ends.includes(O[h ^ 1]))) return fault(r, 'clearance', e, `the vertex (${r.x[v]}, ${r.y[v]}) stands within minEdge of an edge it does not meet`);
+  }
+  return null;
+}
+
 // ---- the splice -----------------------------------------------------------------------------------------------------------
 
 /**
@@ -667,10 +709,11 @@ function rowFault(t: OpenTx, r: SubdivisionRecord): KernelResult<never> | null {
 export function loadSubdivision(o: Overlay, record: SubdivisionRecord): KernelResult<SubdivisionLoaded> {
   const { t, refused } = enterWriter<SubdivisionLoaded>(o);
   if (refused !== null) return refused;
-  const proof = proveSubdivision(record);
+  const left: number[] = [];
+  const proof = prove(record, left);
   if (!proof.ok) return err(proof.code, proof.detail);
   if (!chargeTx(t, INSERT_POINTS, record.x.length - record.standing.length)) return doomed<SubdivisionLoaded>(t) as KernelResult<SubdivisionLoaded>;
-  const against = outlineFault(t, record) ?? rowFault(t, record);
+  const against = outlineFault(t, record) ?? joinFault(t, record, left) ?? rowFault(t, record);
   if (against !== null) return against;
   const beyond = readBeyond(t, record);
   if (!beyond.ok) return err(beyond.code, beyond.detail);
@@ -751,6 +794,15 @@ function splice(t: OpenTx, r: SubdivisionRecord, beyond: Beyond): SubdivisionLoa
     C.newPairs.push(h >> 1);
   }
   const H = (h: number): HalfEdgeId => along[h >> 1] ^ (h & 1);
+  // A split outline edge ends one-rings and stands anew beside what the record does not hold: the commit's clearance row
+  // (§3.10) judges its ends, the vertices put into it and its pieces, as it judges what the batch's removals changed.
+  for (const { q } of stood) {
+    t.log.vertices.push(V[O[2 * q.pieces[0]]]);
+    for (const e of q.pieces) {
+      t.log.vertices.push(V[O[2 * e + 1]]);
+      t.log.pairs.push(along[e] >> 1);
+    }
+  }
   for (const { q, keeps } of stood) {
     const e = q.pieces[keeps];
     setHalfEdgesOrigin(p, q.edge, V[O[2 * e]]);

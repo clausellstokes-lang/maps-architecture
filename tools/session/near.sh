@@ -46,7 +46,9 @@ for l in open(o+'/jobs.tsv'):
     except Exception: bad.append(n); continue
     p+=r['numPassedTests']; f+=r['numFailedTests']
     for t in r['testResults']:
-        name=t['name'].split('/plat/')[-1]; seen.add(name)
+        name=os.path.relpath(t['name'],os.environ['P'])  # a mirror need not be called plat
+        if name.startswith('..'): name=t['name'].split('/plat/')[-1]
+        seen.add(name)
         fa=[a for a in t['assertionResults'] if a['status']=='failed']
         for a in t['assertionResults']:
             every.add((name,a['fullName']))

@@ -1,0 +1,133 @@
+
+== B flat: 50 towns, 0 refused
+   detour   1.09 (1.07-1.11)
+   swing    0.11 (0.09-0.13)
+   through  1.09 (1.07-1.12)
+   round    0.87 (0.84-0.89)
+   long     1.33 (1.15-1.43)
+   off      0.16 (0.11-0.27)
+   order    0.10 (0.07-0.13)
+   worst    1.33 (1.17-1.44)
+   T        0.98 (0.97-0.99)
+   axis     country 0.35, in town 0.30
+   gap      middle 326.00 (268.00-374.00)  least 155
+   walls 81  gates 549  one-walled 19
+   S3 ms    4545.00 (4115.25-5709.25)  most 8668
+   road over 1.6: 3 towns: flat 34 1, flat 37 1, flat 76 2
+
+== all but A : 115 towns, 0 refused
+   detour   1.09 (1.07-1.14)
+   swing    0.12 (0.09-0.16)
+   through  1.10 (1.07-1.14)
+   round    0.84 (0.79-0.88)
+   long     1.33 (1.18-1.49)
+   off      0.20 (0.13-0.33)
+   order    0.10 (0.07-0.18)
+   worst    1.41 (1.21-1.55)
+   T        0.99 (0.98-1.00)
+   axis     country 0.34, in town 0.31
+   gap      middle 306.00 (242.00-354.00)  least 61
+   walls 188  gates 1157  one-walled 42
+   S3 ms    4605.00 (3808.00-6152.00)  most 12459
+
+== B river: 30 towns, 0 refused
+   detour   1.09 (1.07-1.11)
+   swing    0.12 (0.09-0.12)
+   through  1.11 (1.08-1.14)
+   round    0.85 (0.81-0.88)
+   long     1.30 (1.18-1.45)
+   off      0.18 (0.14-0.24)
+   order    0.10 (0.07-0.12)
+   worst    1.41 (1.23-1.47)
+   T        0.99 (0.98-1.00)
+   axis     country 0.37, in town 0.34
+   gap      middle 319.50 (293.00-358.00)  least 159
+   walls 54  gates 352  one-walled 6
+   S3 ms    5438.50 (4356.25-7432.00)  most 12459
+   street off a gate: 1 towns: river 16 2
+   corner over 60: 1 towns: river 37 1
+   road over 1.6: 3 towns: river 16 2, river 27 1, river 31 1
+
+== B hill100: 5 towns, 0 refused
+   detour   1.27 (1.14-1.28)
+   swing    0.17 (0.15-0.27)
+   through  1.10 (1.10-1.12)
+   round    0.83 (0.82-0.84)
+   long     1.43 (1.30-1.54)
+   off      0.22 (0.15-0.26)
+   order    0.04 (0.04-0.05)
+   worst    1.91 (1.45-2.12)
+   T        0.99 (0.99-0.99)
+   axis     country 0.27, in town 0.25
+   gap      middle 268.00  least 115
+   walls 7  gates 50  one-walled 3
+   S3 ms    6122.00 (5328.00-6294.00)  most 6585
+   road over 1.6: 3 towns: hill100 3 1, hill100 2 1, hill100 5 1
+
+== B hill200: 5 towns, 0 refused
+   detour   1.50 (1.29-1.73)
+   swing    0.26 (0.20-0.35)
+   through  1.17 (1.13-1.18)
+   round    0.81 (0.77-0.83)
+   long     1.73 (1.68-1.88)
+   off      0.36 (0.26-0.37)
+   order    0.07 (0.07-0.07)
+   worst    2.07 (1.92-2.10)
+   T        0.98 (0.98-0.98)
+   axis     country 0.24, in town 0.26
+   gap      middle 259.50  least 111
+   walls 7  gates 50  one-walled 3
+   S3 ms    6210.00 (5261.00-6500.00)  most 7136
+   gate outward over 10: 1 towns: hill200 4 1
+   road over 1.6: 3 towns: hill200 4 1, hill200 3 2, hill200 5 1
+   gates under 60 m apart: 2 towns: hill200 3 [19], hill200 5 [17]
+
+== B hill400: 5 towns, 0 refused
+   detour   2.37 (2.27-2.38)
+   swing    0.37 (0.37-0.44)
+   through  1.33 (1.26-1.51)
+   round    0.82 (0.80-0.82)
+   long     1.60 (1.47-1.63)
+   off      0.52 (0.47-0.58)
+   order    0.06 (0.05-0.12)
+   worst    3.21 (3.21-3.42)
+   T        0.99 (0.99-0.99)
+   axis     country 0.22, in town 0.27
+   gap      middle 291.50  least 152
+   walls 7  gates 48  one-walled 3
+   S3 ms    8448.00 (6173.00-8994.00)  most 9026
+   gate outward over 10: 1 towns: hill400 3 2
+   road over 1.6: 5 towns: hill400 1 5, hill400 2 3, hill400 4 3, hill400 5 5, hill400 3 7
+   gates under 60 m apart: 1 towns: hill400 5 [23]
+
+== S flat: 10 towns, 0 refused
+   detour   1.07 (1.06-1.29)
+   swing    0.11 (0.09-0.21)
+   through  1.07 (1.05-1.10)
+   round    0.73 (0.72-0.74)
+   long     1.43 (1.35-1.49)
+   off      0.32 (0.21-0.48)
+   order    0.61 (0.49-0.74)
+   worst    1.49 (1.10-1.72)
+   T        1.00 (1.00-1.00)
+   axis     country 0.39, in town 0.31
+   gap      middle 151.50 (109.25-166.00)  least 68
+   walls 16  gates 54  one-walled 4
+   S3 ms    1777.00 (1654.75-2150.00)  most 2398
+
+== S river: 10 towns, 0 refused
+   detour   1.16 (1.06-1.32)
+   swing    0.18 (0.09-0.23)
+   through  1.10 (1.08-1.12)
+   round    0.75 (0.74-0.76)
+   long     1.23 (1.12-1.31)
+   off      0.41 (0.19-0.51)
+   order    0.56 (0.49-0.75)
+   worst    1.47 (1.14-1.86)
+   T        1.00 (1.00-1.00)
+   axis     country 0.42, in town 0.31
+   gap      middle 134.50 (113.00-162.75)  least 61
+   walls 16  gates 54  one-walled 4
+   S3 ms    2144.00 (1683.50-2265.25)  most 3269
+   gate outward over 10: 2 towns: river 2 1, river 6 1
+   corner over 60: 1 towns: river 1 1

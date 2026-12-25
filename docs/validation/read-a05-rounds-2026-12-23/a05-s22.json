@@ -1,0 +1,98 @@
+{
+ "ready": "with the edits",
+ "edits": [
+  {
+   "place": "session",
+   "old": "ITS PLACE: after the item's round S18 has landed.",
+   "new": "ITS PLACE: after the item's rounds S18 and S21 have landed.",
+   "why": "The short way writes through `writeEdge`, whose `addRows` enters S21's route; built and run in that order."
+  },
+  {
+   "place": "session",
+   "old": "you may open it, and its figures are re-measured on YOUR base before they are quoted.",
+   "new": "you may open it, and its figures are re-measured on YOUR base before they are quoted. IT DOES NOT APPLY TO THE HEAD (S18 split `wholeProblem` in two, S21 moved the lines beside it), it charges a wrong 7 and it does not read the limit; the same two lines, corrected and brought to S21's tree, are docs/validation/read-a05-rounds-2026-12-23/s22.diff, which you may open too.",
+   "why": "The patch is on 00a132cf and carries two faults its own review found."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "PIN: that test unchanged; a chain of 100 edges in one face makes 7 faces readings (count `query` calls with kinds.faces) where it made 100;",
+   "new": "PIN: that test unchanged; for a chain of 100 edges in one face the re-walk makes 7 faces readings where it made 100, counted as a difference (the whole op asks for faces elsewhere too: 12 readings against 105, `query` wrapped by vi.mock on src/index/query.js);",
+   "why": "Counted over the op, as the pin reads, neither number is met: 12 against 105 with LINE 2 in, 303 without both."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "the old loop kept in the test as the oracle.",
+   "new": "the old loop as the oracle: a setter beside the constant in rewalk.ts, not exported by the folder's index, that makes the group 1.",
+   "why": "'Kept in the test' would copy a function of 350 lines that reads private helpers; a group of one IS the old loop."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "MUTANTS: the answers taken without the edge's own test (red where a record meets the joined box and no edge's box);",
+   "new": "MUTANTS: the answers taken without the edge's own test (red in the comparison with the group of one, 40 of 2 000 cases; rewalk.test.ts alone stays green);",
+   "why": "Run: this mutant passes the existing test file, so the comparison must be in the round."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "In `walk`, in the FIRST pass alone (chainPath 'watch', not extended, no own run, no finer face record in the arena):",
+   "new": "In `walk`, in the FIRST pass alone (chainPath 'watch', not extended, no own run, no face record of a finer level ever allocated in the arena: `slots.face[l].top` is 0):",
+   "why": "Says which reading: the slot top never falls, so an arena that once held a finer record keeps to the long way."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "`wholeProblem` at the chain's end leaves out what was laid so.",
+   "new": "`wholeBreach` (which `wholeProblem` reads) at the chain's end leaves out the edges laid so and the vertices whose two edges were, by a set of the vertices so laid that every pass empties at its start; the other calls of the two functions stay as they are.",
+   "why": "S18 put the reading into `wholeBreach`; a set kept from a pass undone would hold freed slots."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "the old path kept in the test as the oracle, by a switch)",
+   "new": "the old path as the oracle, by a setter in insertChain.ts that the folder's index does not export)",
+   "why": "A test cannot reach a context's field: insertChain makes it."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "queries on S5b's chains of the CITY fixture fall below a quarter.",
+   "new": "queries on such chains fall below a quarter: MEASURED on S21's tree, fusion 3 at CITY, S5b's 7 chains 25 967 to 1 985 and S4's 14 chains 26 798 to 2 300; pinned in the item's own folder on one chain of 101 points (1 705 to 135), for the kernel's tests build no town.",
+   "why": "Counted again; the CITY fixture is no part of the item's owns."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "the limit not read; the extended pass admitted — each red.",
+   "new": "the limit not read; the passes that cut back admitted (chainPath 'back' and null) — each red. The extended pass admitted is EQUIVALENT (8 000 cases, none differs: on clear ground its first reading is the first pass's): no mutant, the condition stays as a statement of scope.",
+   "why": "The entry says that mutant is red; it is not. The one beside it is (109 of 8 000)."
+  }
+ ],
+ "findings": [
+  {
+   "grade": "should",
+   "text": "One of the entry's mutants ('the extended pass admitted') is equivalent and one ('without the edge's own test') lives in the item's test file. Edits."
+  },
+  {
+   "grade": "should",
+   "text": "The prototype named by the entry does not apply to the head and holds both faults its review found. Edit: s22.diff, on S21's tree."
+  },
+  {
+   "grade": "note",
+   "text": "The gain is S4's, not S5's: S4 falls to about half (fusion 3 0.55 to 0.30 s, integrated 4 0.57 to 0.30 s, relief-60 2 0.83 to 0.41 s) and S5b by 0.3 to 0.7 s; S5 as a whole falls by 5 % at most, for 60 to 80 % of it is the walls' scratch overlays, whose chains of two points never take the short way."
+  },
+  {
+   "grade": "note",
+   "text": "The clause's list of declared reds is of 22 December: take today's from launch-spec.md at the binding."
+  },
+  {
+   "grade": "note",
+   "text": "Conditions no case tells apart in 2 000 cases, kept as scope: the last edge's length, no own run, no finer record. The entry names none of them as a mutant."
+  }
+ ],
+ "ran": [
+  "both lines built on S21's tree (s22.diff); type check clean",
+  "way.mts: the short way and the grouped reading against the long way and one reading an edge, in one kernel: 2 000 cases, 7 087 chains (2 172 under a work limit, 604 refused for it): arena bit for bit, index, both journals, warnings, placed points, refusals and work counts equal in all",
+  "17 mutants: 9 red (the reach at minEdge 7 cases, the turn 183, the step's length 65, the last point 1 408, the others 1 775, the limit 227, the back pass 24, the two of LINE 1); 8 000 cases for the five that stayed green",
+  "sixteen towns through S8 (thirteen at test size, three at CITY): every root, record, report and arena equal",
+  "times before and after on fusion 3, integrated 4, relief-60 2; query counts per stage; a CPU profile of fusion 3 and relief-60 2"
+ ],
+ "not_ran": [
+  "an idle machine: other runs shared the four cores, before and after alike",
+  "the item's register replayed through the setter (its cases are in the generator's kinds)"
+ ]
+}

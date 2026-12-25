@@ -8,7 +8,8 @@
 // a function returning one, a property assigned one. A write is an element or a length assigned, a mutating method, or
 // one of the properties itself assigned. It follows names, not memory: an array written through a name it had before it
 // became such a property (a constructor's own work) is not seen, and a copy (`slice`, a spread) is another array; the
-// points a copy shares are held by `moved`, which lists every `x` or `y` that is a number and is assigned anywhere.
+// points a copy shares are held by `moved`, which lists every `x` or `y` that is a number and is assigned anywhere but as an
+// object's own first value in its constructor.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,7 +37,7 @@ const VISITING = new Set(['forEach', 'map', 'filter', 'some', 'every', 'find', '
 export interface Reading {
   /** Each write, as `file: the statement's text`. */
   writes: string[];
-  /** Each assignment to an `x` or a `y` property that holds a number: a point moved in place. */
+  /** Each assignment to an `x` or a `y` property that holds a number: a point moved in place. The first value of a new object's own is none. */
   moved: string[];
   /** The properties, variables and parameters that hold one of the arrays: `interface.property` or `file:name`. */
   holders: Set<string>;
@@ -180,12 +181,18 @@ export function readKeptArrays(extra: Readonly<Record<string, string>> = {}): Re
   const writes: string[] = [];
   const moved: string[] = [];
   const say = (n: ts.Node): string => `${relative(SRC, n.getSourceFile().fileName).split('\\').join('/')}: ${n.getText().split('\n')[0]}`;
+  /** `this.x` in the body of a constructor itself: the object is new, nothing that another holds is moved. */
+  const firstValue = (l: ts.PropertyAccessExpression): boolean => {
+    let p: ts.Node = l.parent;
+    while (!ts.isFunctionLike(p) && !ts.isSourceFile(p)) p = p.parent;
+    return l.expression.kind === ts.SyntaxKind.ThisKeyword && ts.isConstructorDeclaration(p);
+  };
   const target = (n: ts.Node, l0: ts.Expression): void => {
     const l = bare(l0);
     if (ts.isArrayLiteralExpression(l)) return l.elements.forEach((x) => target(n, x));
     if (ts.isElementAccessExpression(l) && shares(l.expression)) writes.push(say(n));
     if (!ts.isPropertyAccessExpression(l)) return;
-    if ((l.name.text === 'x' || l.name.text === 'y') && isNumber(l)) moved.push(say(n));
+    if ((l.name.text === 'x' || l.name.text === 'y') && isNumber(l) && !firstValue(l)) moved.push(say(n));
     const s = checker.getSymbolAtLocation(l.name);
     const d = s === undefined ? undefined : declared(base(s));
     const own = d !== undefined && ts.isInterfaceDeclaration(d.parent) && (KEPT[d.parent.name.text] ?? []).includes(l.name.text);

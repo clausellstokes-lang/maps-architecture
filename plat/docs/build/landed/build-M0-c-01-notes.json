@@ -1,22 +1,22 @@
 {
   "schema": "plat-landed-record/1",
   "item": "build-M0-c-01-notes",
-  "lane": "build/M0-c-01-fix-s9",
-  "lanes": ["build/M0-c-01-consolidate-1", "build/M0-c-01-fix-s2", "build/M0-c-01-fix-s3", "build/M0-c-01-fix-s4", "build/M0-c-01-fix-s5", "build/M0-c-01-fix-s6", "session/notes-rows-1", "build/M0-c-01-fix-s8", "build/M0-c-01-fix-s10", "build/M0-c-01-fix-s7", "build/M0-c-01-fix-s9"],
+  "lane": "session/wall-group-2",
+  "lanes": ["build/M0-c-01-consolidate-1", "build/M0-c-01-fix-s2", "build/M0-c-01-fix-s3", "build/M0-c-01-fix-s4", "build/M0-c-01-fix-s5", "build/M0-c-01-fix-s6", "session/notes-rows-1", "build/M0-c-01-fix-s8", "build/M0-c-01-fix-s10", "build/M0-c-01-fix-s7", "build/M0-c-01-fix-s9", "session/wall-group-2"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T09:20:53.635Z",
+  "date": "2026-12-25T09:24:39.818Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-c-01-notes.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-c-01-notes.md", "status": "created", "sha256": "add7c4b4da53ec6f4caea322eb9defe047fdf2706108f01c5499723e18fdfd23", "size": 111387 }
+    { "path": "plat/docs/build/checks/M0-c-01-notes.md", "status": "created", "sha256": "e76c629b94b1daab3302e6ea8648807ba5d20c45e4b7b44f3046e449b5f7fff9", "size": 119703 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0460", "L-0601", "L-0603", "L-0816", "L-0818", "L-0886", "L-0908", "L-0964", "L-0966", "L-1102", "L-1103"],
-      "lines": ["85273013a94471ad", "b71384e936169233", "3b4d5451faa95234", "3544546819aa6e1c", "a5619ab4d2a1be43", "c85a732f2183d213", "5c0ae5aeb000ed91", "2251d8ff403d5840", "42873dbf64f6be68", "71bc43bfc15cbd37", "a1aa49570f3c0432"],
+      "ids": ["L-0460", "L-0601", "L-0603", "L-0816", "L-0818", "L-0886", "L-0908", "L-0964", "L-0966", "L-1102", "L-1103", "L-1105"],
+      "lines": ["85273013a94471ad", "b71384e936169233", "3b4d5451faa95234", "3544546819aa6e1c", "a5619ab4d2a1be43", "c85a732f2183d213", "5c0ae5aeb000ed91", "2251d8ff403d5840", "42873dbf64f6be68", "71bc43bfc15cbd37", "a1aa49570f3c0432", "af627aa1dd21d3d2"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

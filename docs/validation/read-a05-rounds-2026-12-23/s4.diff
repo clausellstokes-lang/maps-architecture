@@ -1,0 +1,71 @@
+diff --git a/packages/kernel/src/warp/warp.ts b/packages/kernel/src/warp/warp.ts
+index db1edaaf..63f72dc4 100644
+--- a/packages/kernel/src/warp/warp.ts
++++ b/packages/kernel/src/warp/warp.ts
+@@ -223,8 +223,9 @@ function attempt(t: OpenTx, plans: readonly Plan[], byLevel: readonly Plan[], by
+   movers.sort((a, b) => compareVertices(p, a, b));
+   const problem = stepProblem(view, movers, held);
+   if (problem !== null) return { ok: false, reason: problem };
+-  // §3.10's placement bound: every slid and re-seated vertex within the hot pixel of its route as the step leaves it.
+-  const bound = placementBoundProblem(view, plans.filter((pl) => pl.kind !== 'free' && view.moving(pl.v)).map((pl) => ({ v: pl.v, route: pl.route as RouteOf })));
++  // §3.10's placement bound: every slid and re-seated vertex that moves, or an end of whose route moves, within the hot pixel of
++  // its route as the step leaves it (a re-seat that lands where it stood is no mover, yet its route may have moved: Q263).
++  const bound = placementBoundProblem(view, plans.flatMap((pl) => (pl.kind !== 'free' && [pl.v, (pl.route as RouteOf).a, (pl.route as RouteOf).b].some((v) => view.moving(v)) ? [{ v: pl.v, route: pl.route as RouteOf }] : [])));
+   if (bound !== null) return { ok: false, reason: bound };
+   // A held finer vertex stays within the hot pixel of its run as the step leaves it (§3.6 held (5) keeps the run's ends,
+   // so this holds whenever the closure is complete; checked, not assumed — C-0197).
+@@ -279,14 +280,13 @@ function projected(view: StepView, pl: Plan, held: ReadonlySet<VertexId>, s: num
+   return { x: ax + f.value * ux, y: ay + f.value * uy };
+ }
+ 
+-/** Do the two edges at a vertex carry identical rows of their level (one run continuing through it)? */
++/** Are the two edges at a vertex of one level, with a row of it in common (one run continuing through it, §2.2 rule 3 (b)'s reading)? */
+ function sameRun(p: Plat, g: HalfEdgeId, h: HalfEdgeId): boolean {
+-  const T = p.halfEdges;
+-  if (T.level[g >> 1] !== T.level[h >> 1]) return false;
+-  const m = T.level[g >> 1];
++  const m = p.halfEdges.level[g >> 1];
++  if (m !== p.halfEdges.level[h >> 1]) return false;
+   const R = p.roles;
+-  const text = (e: HalfEdgeId): string => rowsOn(p, 'edge', e).filter((r) => R.level[r] === m).map((r) => `${R.kind[r]}/${R.entity[r]}/${R.ordinal[r]}`).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).join(';');
+-  return text(g) === text(h);
++  const rows = (e: HalfEdgeId): number[] => rowsOn(p, 'edge', e).filter((r) => R.level[r] === m);
++  return rows(g).some((a) => rows(h).some((b) => R.kind[a] === R.kind[b] && R.entity[a] === R.entity[b] && R.ordinal[a] === R.ordinal[b]));
+ }
+ 
+ /**
+diff --git a/packages/kernel/test/warp/fixtures.test.ts b/packages/kernel/test/warp/fixtures.test.ts
+index 3f2a56f7..ad93ac4a 100644
+--- a/packages/kernel/test/warp/fixtures.test.ts
++++ b/packages/kernel/test/warp/fixtures.test.ts
+@@ -897,6 +897,30 @@ describe('the placement rule\'s band reaches attractCm inclusive: a slide seated
+   });
+ });
+ 
++describe('the band on a vertical route: the steep branch is taken there, for the other divides by nothing (N-s3c-1)', () => {
++  it('the junction dragged (0, −1 990) beside an unlocked foot at (2 000, 27) slides to (2 000, 52)', () => {
++    const arena = (): ReturnType<typeof framed> => {
++      const p = framed();
++      commit(p, 0, (o) => insertChain(o, [pt(2000, 0), pt(2000, 4000)], [{ role: 'shore', entity: 'water:1' }], 'mandatory'));
++      commit(p, 1, (o) => {
++        must(insertChain(o, [pt(2000, 2000), pt(2000 + 1500, 2000)], [{ role: 'way', entity: 'way:1' }], 'mandatory'));
++        return insertChain(o, [pt(2000, 27), pt(3000, 27)], [{ role: 'way', entity: 'way:2' }], 'mandatory');
++      });
++      return p;
++    };
++    const drag = pointwise([[2000, 2000, 0, -1990]]);
++    const region = box(1900, 1900, 2100, 2100);
++    const c = charged(arena(), 1, drag, region);
++    expect(c.warnings).toEqual(['W_PLACED 2000,52']);
++    expect(c.counts).toEqual({ 'insert.placementCandidates': 53 });
++    const p = arena();
++    const r = report(warpBatch(p, 1, drag, region));
++    expect(r.report.halvings).toBe(0);
++    expect(r.report.moves.map((m) => `${m.kind} ${m.to.x},${m.to.y}`)).toEqual(['slide 2000,52']);
++    healthy(p);
++  });
++});
++
+ /**
+  * The shore (1 000, 1 100)–(2 000, 3 500), along (5, 12) · 200 — a STEEP route (|Δy| > |Δx|: the band's other branch of
+  * `shallow`, the rows of y) — with way:1's L1 junction on it at (1 500, 2 300) and an unlocked L1 way:2 foot at (1 010,

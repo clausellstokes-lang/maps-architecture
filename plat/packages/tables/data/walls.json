@@ -30,7 +30,9 @@
     "gateLaw": {
       "intercept": {"value": 1, "unit": "count", "provenance": "ref:MFCG gate law", "calibratable": false},
       "coefficient": {"value": 0.47, "unit": "ratio", "provenance": "ref:MFCG gate law", "calibratable": false},
-      "waterfrontShare": {"value": 0.1, "unit": "share", "provenance": "own", "calibratable": true}
+      "waterfrontShare": {"value": 0.1, "unit": "share", "provenance": "own", "calibratable": true},
+      "apartM": {"value": 100, "unit": "m", "provenance": "own", "calibratable": false, "note": "the least distance between a wall's gates, measured on 151 towns (docs/validation/spec-river-towns-2026-12-23/H, 2026-12-23)"},
+      "joinM": {"value": 60, "unit": "m", "provenance": "own", "calibratable": false, "note": "nearer than this two country roads go on as one, measured on 151 towns (docs/validation/spec-river-towns-2026-12-23/H, 2026-12-23)"}
     }
   }
 }

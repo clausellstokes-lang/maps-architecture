@@ -1,0 +1,271 @@
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+index 5204f271..5b399a81 100644
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -10831,7 +10831,8 @@ every building, plot and district has a permanent address that follows it, separ
+ | `plan.damage` | 0 | geometry-free; non-rerollable by salt; epoch component 0. Item 123's damage thresholds (§6.3 *Plan damage*): one uniform per plan element, keyed by (the building's lineage, the element's id) at the stage id its `plan.*` concerns carry, no rung counter, reroll or salt entering — fixed for the element's life, never re-drawn; read by every reader that draws a plan's damage: §2.6 step 7's damage layer, V03 (the plan's drawing per state, its exports, the panel lines), V02 (the exterior), V04 (cellars, crypts and underground buildings), §8.6 and §11.1 |
+ | `view.weather` | 0 | view only; non-rerollable. The weather timeline (item 124; *The weather stream*, below): keyed from the session seed by the spell index, never from the seed key; the spell's marks (§8.2's *Weather effects*: positions, lengths and sways) on further keys of the same concern — the spell's entity key folded through the one mixer with the frame's world-aligned cell as structured components — so a mark stays put while its spell lasts; read by §8.4's per-frame weather layer and §8.2's effect marks, which §8.8 places above the tiles — never by a stage, a digest, a tile key or an export |
+ | `site.land` | default | S3's land (§4.3 *Lattice and costs*): the grain and the quality of the ground that an edge's cost is multiplied by, keyed by the root's key — drawn once, before the lattice's first edge and in one fixed order, their count set by the frame alone; no draw while both strengths of the `graph` row are 0 |
+-| `stages.rings` | default | S2's enclosing rings (§1.1's stage rows), keyed by the root's key — two uniforms once, always both and in this order: the first says one ring or two, the second how much the enclosed land grew between them; neither reads the size. The site fixture draws them at M0 under S2's stage id |
++| `stages.rings` | default | S2's enclosing rings (§1.1's stage rows), keyed by the root's key — three uniforms once, always all and in this order: the first says one ring or two, the second how much the enclosed land grew between them, the third what share of the whole stands outside the last; none reads the size. The site fixture draws them at M0 under S2's stage id |
++| `growth.weight` | default | S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each main road that leaves it draws the stage's land, keyed by the root's key — one uniform of the town, then a block of 64 more, road i reading number i, so that one road more moves no other's number |
+ | `world.recipe` | default | V13: W0's template draw by the world root and the op ordinal; W1's noise by the op index and the cell position (from M-W1) |
+ | `world.climate` | default | V13: W3's moisture start jitter by the coarse row |
+ | `world.resources` | default | V13: W5's per-cell draws by the rule ordinal and the cell |
+diff --git a/plat/packages/kernel/src/registry/concerns.json b/plat/packages/kernel/src/registry/concerns.json
+index afe2704e..238f6b6f 100644
+--- a/plat/packages/kernel/src/registry/concerns.json
++++ b/plat/packages/kernel/src/registry/concerns.json
+@@ -1218,7 +1218,19 @@
+       "readers": [
+         "S2"
+       ],
+-      "keyedBy": "S2's enclosing rings (§1.1's stage rows), keyed by the root's key — two uniforms once, always both and in this order: the first says one ring or two, the second how much the enclosed land grew between them; neither reads the size. The site fixture draws them at M0 under S2's stage id"
++      "keyedBy": "S2's enclosing rings (§1.1's stage rows), keyed by the root's key — three uniforms once, always all and in this order: the first says one ring or two, the second how much the enclosed land grew between them, the third what share of the whole stands outside the last; none reads the size. The site fixture draws them at M0 under S2's stage id"
++    },
++    {
++      "id": 95,
++      "name": "growth.weight",
++      "row": 68,
++      "cap": "default",
++      "rerollable": false,
++      "retired": false,
++      "readers": [
++        "S5"
++      ],
++      "keyedBy": "S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each main road that leaves it draws the stage's land, keyed by the root's key — one uniform of the town, then a block of 64 more, road i reading number i, so that one road more moves no other's number"
+     }
+   ]
+ }
+diff --git a/plat/packages/kernel/src/registry/ids.ts b/plat/packages/kernel/src/registry/ids.ts
+index 7202c1d4..98c688b2 100644
+--- a/plat/packages/kernel/src/registry/ids.ts
++++ b/plat/packages/kernel/src/registry/ids.ts
+@@ -102,6 +102,7 @@ export const CONCERNS = Object.freeze({
+   'view.weather': 92 as ConcernId,
+   'site.land': 93 as ConcernId,
+   'stages.rings': 94 as ConcernId,
++  'growth.weight': 95 as ConcernId,
+ });
+ 
+ /** A registered concern's name. */
+diff --git a/plat/packages/kernel/test/rng/registry.snapshot.json b/plat/packages/kernel/test/rng/registry.snapshot.json
+index da3e3ecc..2bcce3d9 100644
+--- a/plat/packages/kernel/test/rng/registry.snapshot.json
++++ b/plat/packages/kernel/test/rng/registry.snapshot.json
+@@ -97,7 +97,8 @@
+       [91, "plan.damage"],
+       [92, "view.weather"],
+       [93, "site.land"],
+-      [94, "stages.rings"]
++      [94, "stages.rings"],
++      [95, "growth.weight"]
+     ]
+   },
+   "stages": {
+diff --git a/plat/packages/kernel/test/rng/registry.test.ts b/plat/packages/kernel/test/rng/registry.test.ts
+index 2535bce5..1f379be4 100644
+--- a/plat/packages/kernel/test/rng/registry.test.ts
++++ b/plat/packages/kernel/test/rng/registry.test.ts
+@@ -109,6 +109,7 @@ const TABLE: [string[], 'default' | number | '—'][] = [
+   [['view.weather'], 0],
+   [['site.land'], 'default'],
+   [['stages.rings'], 'default'],
++  [['growth.weight'], 'default'],
+ ];
+ 
+ /** §6.1: "The registry marks which are [rerollable]: exactly …". */
+@@ -246,7 +247,8 @@ describe('the concern registry: every §6.1 row present with its cap, in row ord
+     for (const row of CONCERN_REGISTRY.rows) expect(concernRow(row.id)).toBe(row);
+     expect(CONCERNS['terrain.noise']).toBe(0);
+     expect([CONCERNS['site.land'], CONCERNS['stages.rings']]).toEqual([93, 94]);
+-    expect(CONCERNS['stages.rings']).toBe(CONCERN_COUNT - 1);
++    expect(CONCERNS['growth.weight']).toBe(95);
++    expect(CONCERNS['growth.weight']).toBe(CONCERN_COUNT - 1);
+     expect(concernRow(CONCERN_COUNT)).toBeUndefined();
+   });
+ });
+diff --git a/plat/packages/layout/src/fixtures/flat.ts b/plat/packages/layout/src/fixtures/flat.ts
+index b67b04cd..6bb35a90 100644
+--- a/plat/packages/layout/src/fixtures/flat.ts
++++ b/plat/packages/layout/src/fixtures/flat.ts
+@@ -20,8 +20,11 @@ import type { Site, WaterPlan } from '../siting/types.js';
+  */
+ export const CITY_MATCHED_WALLED_HA = 220;
+ 
+-/** A town's walls: one, or two with the factor by which the walled land grew from the first to the second. */
+-export type Rings = { readonly walls: 1 } | { readonly walls: 2; readonly growth: number };
++/**
++ * A town's walls: one, or two with the factor by which the walled land grew from the first to the second; and the share of
++ * the whole town that stands outside the last of them (absent: the rung's `ribbonShare`).
++ */
++export type Rings = ({ readonly walls: 1 } | { readonly walls: 2; readonly growth: number }) & { readonly outside?: number };
+ 
+ /** The flat fixture's options: a smaller frame (§4.13 EP-20's capped case), another walled area, an empty water plan. */
+ export interface FlatFixtureOptions {
+@@ -48,26 +51,34 @@ function hectares(v: number): number {
+ }
+ 
+ /**
+- * A town's walls drawn (Q293): two uniforms of the concern `stages.rings` under S2 and the town's key, always both and in
+- * this order — the first below the row's `oneWallShare` is one wall, the second the growth, even over `wallGrowth`. The
+- * draw reads the key alone, so a town keeps its walls whatever its size and its frame.
++ * A town's walls drawn (Q293): three uniforms of the concern `stages.rings` under S2 and the town's key, always all and
++ * in this order — the first below the row's `oneWallShare` is one wall, the second the growth, even over `wallGrowth`, the
++ * third the share outside the last wall, even over `outsideShare`. The draw reads the key alone, so a town keeps its walls whatever its size and its frame.
+  */
+ export function drawRings(townKey: Hash128, rows: StageRowRef): Rings {
+-  const { oneWallShare, wallGrowth } = rows;
+-  if (oneWallShare === undefined || wallGrowth === undefined) throw new RangeError('drawRings: the rung\'s row draws no walls (CITY\'s alone does)');
++  const { oneWallShare, wallGrowth, outsideShare } = rows;
++  if (oneWallShare === undefined || wallGrowth === undefined || outsideShare === undefined) throw new RangeError('drawRings: the rung\'s row draws no walls (CITY\'s alone does)');
+   const s = createRng().stream(townKey, STAGES.S2, CONCERNS['stages.rings'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
+   const one = s.float01() < oneWallShare;
+   const growth = wallGrowth[0] + (wallGrowth[1] - wallGrowth[0]) * s.float01();
+-  return one ? { walls: 1 } : { walls: 2, growth };
++  const outside = outsideShare[0] + (outsideShare[1] - outsideShare[0]) * s.float01();
++  return one ? { walls: 1, outside } : { walls: 2, growth, outside };
++}
++
++/** a ÷ b for a share b in (0, 1), through the kernel's checked division (both sides × 10⁶). */
++function ratioOf(a: number, b: number): number {
++  return quot(a * 1_000_000, b * 1_000_000, 'count', 'the land outside the last wall');
+ }
+ 
+ /**
+  * The stage lands and regimes of a town with these walls, `walledHa` inside the last of them and `totalHa` in all: with one
+  * wall the core is the whole walled land; with two it is that land ÷ the growth, and the second wall takes the rest. The
+- * ribbon keeps its share of the whole.
++ * ribbon keeps its share of the whole, or with `outside` = s takes `walledHa` × s ÷ (1 − s): the walled land never moves.
+  */
+ export function ringStages(rings: Rings, walledHa: number, totalHa: number, rows: StageRowRef): { stagesHa: number[]; regimes: string[] } {
+-  const ribbon = hectares(rows.ribbonShare * totalHa);
++  const s = rings.outside;
++  if (s !== undefined && !(s > 0 && s < 1)) throw new RangeError(`ringStages: the share outside the last wall lies between 0 and 1, got ${String(s)}`);
++  const ribbon = hectares(s === undefined ? rows.ribbonShare * totalHa : ratioOf(walledHa * s, 1 - s));
+   const last = rows.regimes[rows.regimes.length - 1];
+   if (rings.walls === 1) return { stagesHa: [hectares(walledHa), ribbon], regimes: [rows.regimes[0], last] };
+   if (!(Number.isFinite(rings.growth) && rings.growth > 1)) throw new RangeError(`ringStages: the walled land grows by a factor above 1, got ${String(rings.growth)}`);
+diff --git a/plat/packages/layout/test/siting/rings.test.ts b/plat/packages/layout/test/siting/rings.test.ts
+index c234ed3a..b0fd845a 100644
+--- a/plat/packages/layout/test/siting/rings.test.ts
++++ b/plat/packages/layout/test/siting/rings.test.ts
+@@ -64,6 +64,28 @@ describe("the walls drawn by the town's key", () => {
+     expect([1, 2, 3, 4, 5, 6, 7, 8].map((s) => say(drawRings(keyOf(s), ROWS)))).toEqual(['2.0785', 'one', '4.0348', 'one', 'one', '4.1825', '4.0456', '2.1362']);
+   });
+ 
++  it('the share outside the last wall: even over its range, the walls where they were, the walled land untouched', { timeout: 60_000 }, () => {
++    const N = 10_000;
++    const sum = [0, 0];
++    const n = [0, 0];
++    for (let seed = 1; seed <= N; seed += 1) {
++      const r = drawRings(keyOf(seed), ROWS);
++      const s = r.outside as number;
++      expect(s >= 0.05 && s < 0.25).toBe(true);
++      sum[r.walls - 1] += (s - 0.05) / 0.2;
++      n[r.walls - 1] += 1;
++    }
++    // One range whatever the walls: each half of the towns has its middle at the middle of it.
++    for (const k of [0, 1]) expect(Math.abs(sum[k] / n[k] - 0.5)).toBeLessThan(0.02);
++    for (const rings of [{ walls: 1 }, { walls: 2, growth: 3 }] as Rings[]) for (const outside of [0.05, 0.12, 0.25]) {
++      const drawn = ringStages({ ...rings, outside }, 220, 250, ROWS).stagesHa;
++      const plain = ringStages(rings, 220, 250, ROWS).stagesHa;
++      expect(drawn.slice(0, -1)).toEqual(plain.slice(0, -1));
++      expect(drawn[drawn.length - 1]).toBeCloseTo((220 * outside) / (1 - outside), 5);
++    }
++    for (const outside of [0, 1, -0.1, Number.NaN]) expect(() => ringStages({ walls: 1, outside }, 220, 250, ROWS)).toThrow(/lies between 0 and 1/);
++  });
++
+   it("is the town's own whatever its size and its frame, and the run's as the bare fixture's", { timeout: 60_000 }, () => {
+     for (const seed of [1, 2, 3, 4, 5, 6]) {
+       const r = drawRings(keyOf(seed), ROWS);
+diff --git a/plat/packages/tables/data/ladder.json b/plat/packages/tables/data/ladder.json
+index 55e3f083..bd16416a 100644
+--- a/plat/packages/tables/data/ladder.json
++++ b/plat/packages/tables/data/ladder.json
+@@ -51,6 +51,7 @@
+       "stageRows.regimes": {"value": ["dense_core", "walled_rings", "ribbon"], "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false},
+       "stageRows.oneWallShare": {"value": 0.3333333333333333, "unit": "share", "provenance": "own", "calibratable": false, "note": "the count of walls and the growth of the walled land between two of them, read from walled towns of the time (docs/validation/wall-rings-2026-12-23/); one third to the last bit of a double"},
+       "stageRows.wallGrowth": {"value": [2, 5], "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the count of walls and the growth of the walled land between two of them, read from walled towns of the time (docs/validation/wall-rings-2026-12-23/)"},
++      "stageRows.outsideShare": {"value": [0.05, 0.25], "unit": "share", "provenance": "own", "calibratable": false, "note": "the share of a city's land outside its last wall, drawn a town; read from old towns, its upper end held down until large suburbs have lanes of their own (docs/validation/outside-the-walls-2026-12-23/)"},
+       "budgets": {"value": "budgets.CITY", "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false},
+       "granularity.frontageScale": {"value": 1.0, "unit": "ratio", "provenance": "architecture 2026-09-25", "calibratable": true},
+       "granularity.depthScale": {"value": 1.0, "unit": "ratio", "provenance": "architecture 2026-09-25", "calibratable": true},
+diff --git a/plat/packages/tables/data/walls.json b/plat/packages/tables/data/walls.json
+index 109aee2b..20472dfe 100644
+--- a/plat/packages/tables/data/walls.json
++++ b/plat/packages/tables/data/walls.json
+@@ -31,6 +31,8 @@
+       "intercept": {"value": 1, "unit": "count", "provenance": "ref:MFCG gate law", "calibratable": false},
+       "coefficient": {"value": 0.47, "unit": "ratio", "provenance": "ref:MFCG gate law", "calibratable": false},
+       "waterfrontShare": {"value": 0.1, "unit": "share", "provenance": "own", "calibratable": true},
++      "outsideFall": {"value": [0.4, 0.75], "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the land outside along one gate road against the next larger one's, one number a town in this range; read from old towns whose houses were counted gate by gate (docs/validation/outside-the-walls-2026-12-23/)"},
++      "outsideLeastHa": {"value": 1, "unit": "ha", "provenance": "own", "calibratable": false, "note": "a gate road whose part of the land outside would be under this has none; read from old towns whose houses were counted gate by gate (docs/validation/outside-the-walls-2026-12-23/)"},
+       "apartM": {"value": 100, "unit": "m", "provenance": "own", "calibratable": false, "note": "the least distance between a wall's gates, measured on 151 towns (docs/validation/spec-river-towns-2026-12-23/H, 2026-12-23)"},
+       "joinM": {"value": 60, "unit": "m", "provenance": "own", "calibratable": false, "note": "nearer than this two country roads go on as one, measured on 151 towns (docs/validation/spec-river-towns-2026-12-23/H, 2026-12-23)"}
+     }
+diff --git a/plat/packages/tables/src/loader/ladder.ts b/plat/packages/tables/src/loader/ladder.ts
+index 2185d2fc..e540c371 100644
+--- a/plat/packages/tables/src/loader/ladder.ts
++++ b/plat/packages/tables/src/loader/ladder.ts
+@@ -29,6 +29,8 @@ export interface StageRowRef {
+   oneWallShare?: number;
+   /** With two walls, the least and the largest factor by which the walled land grew between them (CITY alone). */
+   wallGrowth?: readonly [number, number];
++  /** The least and the largest share of the whole town outside its last wall, drawn with the walls (CITY alone). */
++  outsideShare?: readonly [number, number];
+ }
+ 
+ /** A row key of the budget register (§12.10; M1 — the register itself is not built at M0). */
+@@ -146,6 +148,7 @@ export function rungProfile(rung: Rung, table?: Table): RungProfile {
+       regimes: t.strs(rung, 'stageRows.regimes'),
+       ...(t.has(rung, 'stageRows.oneWallShare') ? { oneWallShare: t.num(rung, 'stageRows.oneWallShare') } : {}),
+       ...(t.has(rung, 'stageRows.wallGrowth') ? { wallGrowth: t.pair(rung, 'stageRows.wallGrowth') } : {}),
++      ...(t.has(rung, 'stageRows.outsideShare') ? { outsideShare: t.pair(rung, 'stageRows.outsideShare') } : {}),
+     },
+     budgets: t.str(rung, 'budgets'),
+     granularity: {
+diff --git a/plat/packages/tables/test/data/golden.json b/plat/packages/tables/test/data/golden.json
+index 3047f310..c577333f 100644
+--- a/plat/packages/tables/test/data/golden.json
++++ b/plat/packages/tables/test/data/golden.json
+@@ -1,7 +1,7 @@
+ {
+   "ladder.json": {
+     "version": 1,
+-    "sha256": "28fafcba4cdab352638afeb0f65aa1d0065f440dc62752e6cce59f2b28936fe8"
++    "sha256": "192105c626b33eae18d475bc18cdb87a017234f1163fff53784c8be06d2e4d14"
+   },
+   "granularity.json": {
+     "version": 1,
+@@ -29,7 +29,7 @@
+   },
+   "walls.json": {
+     "version": 1,
+-    "sha256": "600ed96a72b2cd571b0cef692d324ecea08a61fd6ab35525353d51e3158d8d66"
++    "sha256": "d8c52d39655a05da4c1cc45e713429444de1f924d385a4c0af86cc5b8da35db8"
+   },
+   "lattice.json": {
+     "version": 1,
+diff --git a/plat/packages/tables/test/loader/ladder.test.ts b/plat/packages/tables/test/loader/ladder.test.ts
+index 5b79bcb4..14d8b420 100644
+--- a/plat/packages/tables/test/loader/ladder.test.ts
++++ b/plat/packages/tables/test/loader/ladder.test.ts
+@@ -45,7 +45,7 @@ describe("ladder.json's three base rows", () => {
+     expect(city.populationBand).toEqual([10000, 30000]);
+     expect(city.populationTarget).toBe(20000);
+     expect(city.frameAreaKm2AtTarget).toBe(25);
+-    expect(city.stageRows).toEqual({ count: 3, walledShares: [0.55, 0.33], ribbonShare: 0.12, regimes: ['dense_core', 'walled_rings', 'ribbon'], oneWallShare: 1 / 3, wallGrowth: [2, 5] });
++    expect(city.stageRows).toEqual({ count: 3, walledShares: [0.55, 0.33], ribbonShare: 0.12, regimes: ['dense_core', 'walled_rings', 'ribbon'], oneWallShare: 1 / 3, wallGrowth: [2, 5], outsideShare: [0.05, 0.25] });
+     expect(city.granularity.frontageScale).toBe(1);
+     expect(city.greenery).toEqual({ parkPer1000Scale: 1, edgeGreenProb: 0.6, privateGreenShift: 0 });
+     expect(city.matched).toEqual({ mfcgSize: 80, ftgSize: 'BIG_CITY' });
+@@ -57,7 +57,7 @@ describe("ladder.json's three base rows", () => {
+     expect(metro.stageRows.walledShares).toEqual([0.3, 0.3, 0.28]);
+     expect(metro.stageRows.regimes).toEqual(['dense_core', 'walled_rings', 'walled_rings', 'ribbon']);
+     // The walls' draw is CITY's: the other rungs' rows carry neither cell.
+-    for (const s of [town.stageRows, metro.stageRows]) expect(['oneWallShare' in s, 'wallGrowth' in s]).toEqual([false, false]);
++    for (const s of [town.stageRows, metro.stageRows]) expect(['oneWallShare', 'wallGrowth', 'outsideShare'].filter((c) => c in s)).toEqual([]);
+     expect(metro.granularity.frontageScale).toBe(0.9);
+     expect(metro.granularity.depthScale).toBe(0.95);
+     expect(metro.granularity.joinMaxDelta.rich).toBe(1);

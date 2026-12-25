@@ -1,0 +1,148 @@
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+index 5204f271..4c6aeca5 100644
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -10832,6 +10832,7 @@ every building, plot and district has a permanent address that follows it, separ
+ | `view.weather` | 0 | view only; non-rerollable. The weather timeline (item 124; *The weather stream*, below): keyed from the session seed by the spell index, never from the seed key; the spell's marks (§8.2's *Weather effects*: positions, lengths and sways) on further keys of the same concern — the spell's entity key folded through the one mixer with the frame's world-aligned cell as structured components — so a mark stays put while its spell lasts; read by §8.4's per-frame weather layer and §8.2's effect marks, which §8.8 places above the tiles — never by a stage, a digest, a tile key or an export |
+ | `site.land` | default | S3's land (§4.3 *Lattice and costs*): the grain and the quality of the ground that an edge's cost is multiplied by, keyed by the root's key — drawn once, before the lattice's first edge and in one fixed order, their count set by the frame alone; no draw while both strengths of the `graph` row are 0 |
+ | `stages.rings` | default | S2's enclosing rings (§1.1's stage rows), keyed by the root's key — two uniforms once, always both and in this order: the first says one ring or two, the second how much the enclosed land grew between them; neither reads the size. The site fixture draws them at M0 under S2's stage id |
++| `growth.weight` | default | S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each course that leaves it draws the stage's land, keyed by the root's key — one uniform of the root, then 64 more at once, course i reading number i, so that one course more moves no other's number |
+ | `world.recipe` | default | V13: W0's template draw by the world root and the op ordinal; W1's noise by the op index and the cell position (from M-W1) |
+ | `world.climate` | default | V13: W3's moisture start jitter by the coarse row |
+ | `world.resources` | default | V13: W5's per-cell draws by the rule ordinal and the cell |
+diff --git a/plat/packages/kernel/src/registry/concerns.json b/plat/packages/kernel/src/registry/concerns.json
+index afe2704e..3df7c9e8 100644
+--- a/plat/packages/kernel/src/registry/concerns.json
++++ b/plat/packages/kernel/src/registry/concerns.json
+@@ -1,7 +1,7 @@
+ {
+   "$comment": "The concern registry of §6.1 (G-P6) — versioned data inside @plat/kernel (C-0005), append-only: each row keeps the u16 id it was appended with; ids are never renumbered or reused; a new concern is a reviewed change appended at the end (C-0020). Rows in §6.1's table order, one per concern; `row` is the table row it shares; `cap` the attempt cap as the table writes it (\"default\" or a number; null for a retired id); `keyedBy` the table cell verbatim, the one statement of how its draws are keyed; `readers` the reader stages or programs the cell names; `reservedUntil` the milestone whose item lands the first reader (no field: read at M0). ConcernId constants are generated from this file into ids.ts (test/rng/gen-registry.ts). Item M0-d-01.",
+   "registry": "concerns",
+-  "version": 2,
++  "version": 3,
+   "rows": [
+     {
+       "id": 0,
+@@ -1219,6 +1219,18 @@
+         "S2"
+       ],
+       "keyedBy": "S2's enclosing rings (§1.1's stage rows), keyed by the root's key — two uniforms once, always both and in this order: the first says one ring or two, the second how much the enclosed land grew between them; neither reads the size. The site fixture draws them at M0 under S2's stage id"
++    },
++    {
++      "id": 95,
++      "name": "growth.weight",
++      "row": 68,
++      "cap": "default",
++      "rerollable": false,
++      "retired": false,
++      "readers": [
++        "S5"
++      ],
++      "keyedBy": "S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each course that leaves it draws the stage's land, keyed by the root's key — one uniform of the root, then 64 more at once, course i reading number i, so that one course more moves no other's number"
+     }
+   ]
+ }
+diff --git a/plat/packages/kernel/src/registry/ids.ts b/plat/packages/kernel/src/registry/ids.ts
+index 7202c1d4..cbbbd836 100644
+--- a/plat/packages/kernel/src/registry/ids.ts
++++ b/plat/packages/kernel/src/registry/ids.ts
+@@ -1,4 +1,4 @@
+-// GENERATED from concerns.json (version 2) and stages.json (version 1) by
++// GENERATED from concerns.json (version 3) and stages.json (version 1) by
+ // packages/kernel/test/rng/gen-registry.ts — do not edit by hand: change the registry (append-only, C-0020) and run
+ // `node packages/kernel/test/rng/gen-registry.ts` from plat/; test/rng/registry.test.ts fails while this file is stale.
+ // The typed constants of the kernel's two registries (§6.1; §14: "ConcernId … generated as typed constants — never a
+@@ -102,6 +102,7 @@ export const CONCERNS = Object.freeze({
+   'view.weather': 92 as ConcernId,
+   'site.land': 93 as ConcernId,
+   'stages.rings': 94 as ConcernId,
++  'growth.weight': 95 as ConcernId,
+ });
+ 
+ /** A registered concern's name. */
+diff --git a/plat/packages/kernel/test/rng/registry.snapshot.json b/plat/packages/kernel/test/rng/registry.snapshot.json
+index da3e3ecc..26ff5244 100644
+--- a/plat/packages/kernel/test/rng/registry.snapshot.json
++++ b/plat/packages/kernel/test/rng/registry.snapshot.json
+@@ -1,7 +1,7 @@
+ {
+   "$comment": "The registries as committed at M0 (item M0-d-01; C-0020): every row id with its name. registry.test.ts holds the live registries append-only against it — every row here keeps its id and name, rows are only appended; the ids freeze at M0's exit. A new row is appended to the registry, never here, unless a choices row re-records the snapshot.",
+   "concerns": {
+-    "version": 2,
++    "version": 3,
+     "rows": [
+       [0, "terrain.noise"],
+       [1, "terrain.controls"],
+@@ -97,7 +97,8 @@
+       [91, "plan.damage"],
+       [92, "view.weather"],
+       [93, "site.land"],
+-      [94, "stages.rings"]
++      [94, "stages.rings"],
++      [95, "growth.weight"]
+     ]
+   },
+   "stages": {
+diff --git a/plat/packages/kernel/test/rng/registry.test.ts b/plat/packages/kernel/test/rng/registry.test.ts
+index 2535bce5..1f379be4 100644
+--- a/plat/packages/kernel/test/rng/registry.test.ts
++++ b/plat/packages/kernel/test/rng/registry.test.ts
+@@ -109,6 +109,7 @@ const TABLE: [string[], 'default' | number | '—'][] = [
+   [['view.weather'], 0],
+   [['site.land'], 'default'],
+   [['stages.rings'], 'default'],
++  [['growth.weight'], 'default'],
+ ];
+ 
+ /** §6.1: "The registry marks which are [rerollable]: exactly …". */
+@@ -246,7 +247,8 @@ describe('the concern registry: every §6.1 row present with its cap, in row ord
+     for (const row of CONCERN_REGISTRY.rows) expect(concernRow(row.id)).toBe(row);
+     expect(CONCERNS['terrain.noise']).toBe(0);
+     expect([CONCERNS['site.land'], CONCERNS['stages.rings']]).toEqual([93, 94]);
+-    expect(CONCERNS['stages.rings']).toBe(CONCERN_COUNT - 1);
++    expect(CONCERNS['growth.weight']).toBe(95);
++    expect(CONCERNS['growth.weight']).toBe(CONCERN_COUNT - 1);
+     expect(concernRow(CONCERN_COUNT)).toBeUndefined();
+   });
+ });
+diff --git a/plat/packages/tables/data/walls.json b/plat/packages/tables/data/walls.json
+index 109aee2b..20472dfe 100644
+--- a/plat/packages/tables/data/walls.json
++++ b/plat/packages/tables/data/walls.json
+@@ -31,6 +31,8 @@
+       "intercept": {"value": 1, "unit": "count", "provenance": "ref:MFCG gate law", "calibratable": false},
+       "coefficient": {"value": 0.47, "unit": "ratio", "provenance": "ref:MFCG gate law", "calibratable": false},
+       "waterfrontShare": {"value": 0.1, "unit": "share", "provenance": "own", "calibratable": true},
++      "outsideFall": {"value": [0.4, 0.75], "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the land outside along one gate road against the next larger one's, one number a town in this range; read from old towns whose houses were counted gate by gate (docs/validation/outside-the-walls-2026-12-23/)"},
++      "outsideLeastHa": {"value": 1, "unit": "ha", "provenance": "own", "calibratable": false, "note": "a gate road whose part of the land outside would be under this has none; read from old towns whose houses were counted gate by gate (docs/validation/outside-the-walls-2026-12-23/)"},
+       "apartM": {"value": 100, "unit": "m", "provenance": "own", "calibratable": false, "note": "the least distance between a wall's gates, measured on 151 towns (docs/validation/spec-river-towns-2026-12-23/H, 2026-12-23)"},
+       "joinM": {"value": 60, "unit": "m", "provenance": "own", "calibratable": false, "note": "nearer than this two country roads go on as one, measured on 151 towns (docs/validation/spec-river-towns-2026-12-23/H, 2026-12-23)"}
+     }
+diff --git a/plat/packages/tables/test/data/golden.json b/plat/packages/tables/test/data/golden.json
+index 3047f310..cf67ef76 100644
+--- a/plat/packages/tables/test/data/golden.json
++++ b/plat/packages/tables/test/data/golden.json
+@@ -29,7 +29,7 @@
+   },
+   "walls.json": {
+     "version": 1,
+-    "sha256": "600ed96a72b2cd571b0cef692d324ecea08a61fd6ab35525353d51e3158d8d66"
++    "sha256": "d8c52d39655a05da4c1cc45e713429444de1f924d385a4c0af86cc5b8da35db8"
+   },
+   "lattice.json": {
+     "version": 1,
+diff --git a/plat/packages/testkit/baselines/denylist-allow.json b/plat/packages/testkit/baselines/denylist-allow.json
+index 56236866..cb5af167 100644
+--- a/plat/packages/testkit/baselines/denylist-allow.json
++++ b/plat/packages/testkit/baselines/denylist-allow.json
+@@ -332,8 +332,8 @@
+   {
+     "check": "list",
+     "file": "packages/kernel/src/registry/concerns.json",
+-    "text": "terrain noise default town root controls water coast river islands delta site centre siting blueprint features rung feature draws then appended after them this order geology flag uniform item relief toggle auto pick reads class each drawn whether ignores draw setting either moves other sewer layer existence intent surprise fresh seed gate picks trade partner bearing where gives none host input binding hashed derivation unit never when unrelated facts change reserve plaza reservations castle precinct roster with ordinal keyed route router growth heading branch mainroad curvature district seeds grower turn skips absorbed neighbour lineage remainder first face number creation index operator grows scoped regroup exactly type typing alloc allocation including edge green orchard choice dispersal controlled random share block relaxation pass field chance prosperity bent items twice attempt step position bell corner three uniforms turned frames component side retired start deterministic rule reserved reader reused keeps lane street fillet predictor test stage ring courses shared phase vertex jitter spacing factor width exponent through dmath farsidealt plot plots fusion splitting from members buildings keeping their streams because continues vacancy bounds join joins cluster wholeblock fractional bonus concealed institution mode cover residential building request post build placement assign dossier event positive relocation causing collective record status reaches assignment siteplan front recession packing template heights material greenery fields crop forest hinterland outside listed deposit which staged decor decoration centrepiece pins stall neighbourhood tier weight decay people deriveperson content relations naming rerollable epoch rename case renaming quarter names emblem generator warp kernel transform strike pool entity dwell spans conversions reclamation silting course shift body land churn extra more carried scaled years kind island place count slot reason outline underside access kinds indices network routing connection basement lottery every systems system part arena element source undercity size settlement links underground closure generators edited lifeline target concerns they call same fixed above neighbourhoods ordinary pseudo style paint programs compass furniture crowns render instances instance function setstyle stamptiles stamp tile library constant four finalisers over words domain reference tiles border band view reroll salt read plat poisson builder tools builds shipped asset worker only fallback rebuild whose hash differs mutate geometry designation mutator added main relocate stream entrance rear yard door decision deriving entrances mutation disturbs plan program buildinggenerator counters roles derives what hangs window demand furnish layout wings stair core market convergence term interior deep treatment reach pair stop threshold retried frame plans steps works starts week offset within span duration inside workstable range second dated scheduled edit given alone light sources flicker pure time raised raisedreasonkey aqueduct viaduct elevated generation pier pitch spanspacingcm support open vault stations gates here fabric select drawing nothing before hood dispatch primitives redraw massing that compose dormers porch rooms village product stages track density palisade walls condition enceinte stretch along trace dismantlestretchm choosing shares patched among patchmaterials rows admitted culture while atgeneration false under history replay damage free thresholds carry counter entering life state exports panel lines exterior cellars crypts weather timeline below session spell marks effects positions lengths sways further keys concern folded mixer world aligned cell structured components mark stays lasts effect places digest export lattice and costs the grain quality ground cost multiplied key once one set both strengths ways json graph row are city two always says wall stagerows onewallshare how much walled grew between wallgrowth neither fixture",
+-    "reason": "Lists 8, 10, 32, 43, 66, 102, 108 and 154: the column holds the string values of our concern registry, whose 95 names stand in the order of §6.1's table with that table's key texts."
++    "text": "terrain noise default town root controls water coast river islands delta site centre siting blueprint features rung feature draws then appended after them this order geology flag uniform item relief toggle auto pick reads class each drawn whether ignores draw setting either moves other sewer layer existence intent surprise fresh seed gate picks trade partner bearing where gives none host input binding hashed derivation unit never when unrelated facts change reserve plaza reservations castle precinct roster with ordinal keyed route router growth heading branch mainroad curvature district seeds grower turn skips absorbed neighbour lineage remainder first face number creation index operator grows scoped regroup exactly type typing alloc allocation including edge green orchard choice dispersal controlled random share block relaxation pass field chance prosperity bent items twice attempt step position bell corner three uniforms turned frames component side retired start deterministic rule reserved reader reused keeps lane street fillet predictor test stage ring courses shared phase vertex jitter spacing factor width exponent through dmath farsidealt plot plots fusion splitting from members buildings keeping their streams because continues vacancy bounds join joins cluster wholeblock fractional bonus concealed institution mode cover residential building request post build placement assign dossier event positive relocation causing collective record status reaches assignment siteplan front recession packing template heights material greenery fields crop forest hinterland outside listed deposit which staged decor decoration centrepiece pins stall neighbourhood tier weight decay people deriveperson content relations naming rerollable epoch rename case renaming quarter names emblem generator warp kernel transform strike pool entity dwell spans conversions reclamation silting course shift body land churn extra more carried scaled years kind island place count slot reason outline underside access kinds indices network routing connection basement lottery every systems system part arena element source undercity size settlement links underground closure generators edited lifeline target concerns they call same fixed above neighbourhoods ordinary pseudo style paint programs compass furniture crowns render instances instance function setstyle stamptiles stamp tile library constant four finalisers over words domain reference tiles border band view reroll salt read plat poisson builder tools builds shipped asset worker only fallback rebuild whose hash differs mutate geometry designation mutator added main relocate stream entrance rear yard door decision deriving entrances mutation disturbs plan program buildinggenerator counters roles derives what hangs window demand furnish layout wings stair core market convergence term interior deep treatment reach pair stop threshold retried frame plans steps works starts week offset within span duration inside workstable range second dated scheduled edit given alone light sources flicker pure time raised raisedreasonkey aqueduct viaduct elevated generation pier pitch spanspacingcm support open vault stations gates here fabric select drawing nothing before hood dispatch primitives redraw massing that compose dormers porch rooms village product stages track density palisade walls condition enceinte stretch along trace dismantlestretchm choosing shares patched among patchmaterials rows admitted culture while atgeneration false under history replay damage free thresholds carry counter entering life state exports panel lines exterior cellars crypts weather timeline below session spell marks effects positions lengths sways further keys concern folded mixer world aligned cell structured components mark stays lasts effect places digest export lattice and costs the grain quality ground cost multiplied key once one set both strengths ways json graph row are city two always says wall stagerows onewallshare how much walled grew between wallgrowth neither fixture last enclosure boundary strongly leaves reading",
++    "reason": "Lists 8, 10, 32, 43, 66, 102, 108 and 154: the column holds the string values of our concern registry, whose 96 names stand in the order of §6.1's table with that table's key texts."
+   },
+   {
+     "check": "list",

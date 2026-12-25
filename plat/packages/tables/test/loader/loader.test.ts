@@ -55,6 +55,20 @@ describe('every shipped table loads', () => {
 });
 
 describe('a malformed table file is refused, naming where', () => {
+  it('ways.json takes a strength of the grain from 0 to 1 and no other, as its value or a preset, with the reason', () => {
+    const at = (value: number, preset?: number): unknown => {
+      const raw = deepCopy(TABLE_SOURCES.get('ways')) as unknown as { rows: { graph: { grainAcross: Record<string, unknown> } } };
+      const c = raw.rows.graph.grainAcross;
+      c.value = value;
+      if (preset !== undefined) c.presets = { MFCG: { value: preset, provenance: 'own' } };
+      return raw;
+    };
+    for (const v of [0, 0.5, 1]) expect(parseTable('ways', at(v)).num('graph', 'grainAcross')).toBe(v);
+    for (const raw of [at(1.01), at(1.5), at(-0.1), at(1, 1.5)]) {
+      expect(checkTable('ways', raw)).toMatchObject([{ table: 'ways', row: 'graph', cell: 'grainAcross', reason: expect.stringMatching(/outside \[0, 1\]: .*zigzag/) as unknown }]);
+    }
+  });
+
   const cases: [string, (raw: Record<string, unknown>) => void, string][] = [
     ['a file naming another table', (r) => (r.table = 'u'), "the file names table 'u', not 't'"],
     ['version 0', (r) => (r.version = 0), 'version must be a positive integer'],

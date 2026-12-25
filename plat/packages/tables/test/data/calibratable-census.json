@@ -1,5 +1,5 @@
 {
-  "count": 182,
+  "count": 184,
   "cells": [
     "ladder/CITY/granularity.depthScale",
     "ladder/CITY/granularity.frontageScale",
@@ -54,6 +54,8 @@
     "regimes/walled_rings/blockDepthFloorM",
     "ways/alley/minRadiusM",
     "ways/alley/separationM",
+    "ways/graph/grainAcross",
+    "ways/graph/groundVary",
     "ways/graph/kSlope",
     "ways/lane/minRadiusM",
     "ways/lane/separationM",

@@ -204,7 +204,7 @@ describe('no source of the package writes what a kept selection stands on', () =
     expect(names(r)).toEqual(expect.arrayContaining(['GrowthState.enclosure', 'growth/capacity.ts:sel', 'siting/geom.ts:ring', 'siting/levelset.ts:water']));
   });
 
-  it('it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none', { timeout: 120_000 }, () => {
+  it('it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object\'s own first value', { timeout: 120_000 }, () => {
     const plants = [
       'export function z1(s: LevelSet): void { s.selected[0] = 1; }',
       'export function z2(s: LevelSet): void { const sel = s.selected; sel[1] = 1; }',
@@ -218,6 +218,7 @@ describe('no source of the package writes what a kept selection stands on', () =
       'export function za(f: Field): void { f.lattice.costs.reservations[0].ring.push(f.lattice.points[0]); }',
       'export function zb(f: Field): void { f.lattice.points[0].x = 1 as Cm; }',
       'export function zc(s: LevelSet): LatticePoint[] { const c = s.contour.slice(); c.pop(); return [...s.contour].reverse(); }',
+      'export class Zd { x: number; constructor() { this.x = 0; ((): void => { this.x = 2; })(); } move(): void { this.x = 3; } }',
     ];
     const r = readKeptArrays({ 'siting/levelset.ts': plants.join('\n') });
     const at = (texts: string[]): string[] => texts.map((x) => `siting/levelset.ts: ${x}`);
@@ -225,6 +226,6 @@ describe('no source of the package writes what a kept selection stands on', () =
       's.selected[0] = 1', 'sel[1] = 1', 'a[2] ^= 1', 'points.pop()', 'land.fill(0)', 'e[0] += 1', 'f.T[3]++', 'f.T = new Float64Array(0)', 'f.lattice.adjacency.set([1], 0)',
       'z8(s).reverse()', 's.contour.length = 0', 'f.lattice.costs.reservations[0].ring.push(f.lattice.points[0])',
     ]));
-    expect(r.moved).toEqual(at(['f.lattice.points[0].x = 1 as Cm']));
+    expect(r.moved).toEqual(at(['f.lattice.points[0].x = 1 as Cm', 'this.x = 2', 'this.x = 3']));
   });
 });

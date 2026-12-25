@@ -1,0 +1,26 @@
+diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
+index d44cf730..0e92e4b9 100644
+--- a/plat/packages/layout/src/pipeline/base.ts
++++ b/plat/packages/layout/src/pipeline/base.ts
+@@ -528,7 +528,7 @@ function stageS3(opts: BaseOptions): PipelineStage<S3In | null, Record<string, u
+     version: '1',
+     inputs: ['blueprint', 'terrain', 'water', 's1'],
+     outputs: ['s3', 's3.slice', 's3.commit', 'reservations', 'enceintes', 'gates'],
+-    streamKeys: ['reserve.plaza', 'route', 'gate.pick'],
++    streamKeys: ['reserve.plaza', 'route', 'gate.pick', 'site.land'],
+     invariants: [] as Invariant[],
+     ladder: [
+       { failureClass: 'F-WALL', rungs: ['redraw', 'drop', 'reroute', 'reoffset', 'union_simplify'] },
+diff --git a/plat/packages/layout/test/pipeline/base/table.test.ts b/plat/packages/layout/test/pipeline/base/table.test.ts
+index 7083267c..649c3566 100644
+--- a/plat/packages/layout/test/pipeline/base/table.test.ts
++++ b/plat/packages/layout/test/pipeline/base/table.test.ts
+@@ -153,7 +153,7 @@ describe("every stage's op form matches §4.1's statement (M0.md §5 item 25)",
+     expect([...s1.streamKeys].sort()).toEqual(['terrain.noise', 'water.river']);
+     const s3 = byName('S3');
+     expect(s3.id).toBe(STAGES.S3);
+-    expect([...s3.streamKeys].sort()).toEqual(['gate.pick', 'reserve.plaza', 'route']);
++    expect([...s3.streamKeys].sort()).toEqual(['gate.pick', 'reserve.plaza', 'route', 'site.land']);
+     expect(s3.workLimits.map((l) => l.counter)).toEqual(['route.nodes']);
+     expect(s3.ladder.map((l) => l.failureClass)).toEqual(['F-WALL', 'F-ROUTE']);
+     const s4 = byName('S4');

@@ -44,6 +44,32 @@ const TOP_FIELDS: ReadonlySet<string> = new Set(['table', 'version', 'section', 
 /** A row key: a stable key that may also begin with a digit. */
 const ROW_KEY = /^[A-Za-z0-9][A-Za-z0-9_.\-]*$/;
 
+/** The number cells a table takes within bounds only, by `table/row/cell`, each with its reason. */
+const BOUNDS: Readonly<Record<string, { readonly lo: number; readonly hi: number; readonly why: string }>> = {
+  'ways/graph/grainAcross': {
+    lo: 0,
+    hi: 1,
+    why: '1 + k sin² of the angle to the furlong is convex in the direction up to k = 1; above it a road across the furlongs is cheaper as a zigzag',
+  },
+};
+
+/** The presets' values of a raw cell, in key order. */
+function presetValues(presets: Record<string, unknown>): unknown[] {
+  return sortedKeys(presets).map((k) => {
+    const p = presets[k];
+    return isRecord(p) ? p.value : undefined;
+  });
+}
+
+/** The bound a cell's value, or a preset's, breaks: its reason, or null. */
+function boundIssue(key: string, raw: unknown): string | null {
+  const b = Object.hasOwn(BOUNDS, key) ? BOUNDS[key] : undefined;
+  if (b === undefined || !isRecord(raw)) return null;
+  const presets = isRecord(raw.presets) ? presetValues(raw.presets) : [];
+  const out = [raw.value, ...presets].find((v) => typeof v === 'number' && !(v >= b.lo && v <= b.hi));
+  return out === undefined ? null : `${String(out)} lies outside [${String(b.lo)}, ${String(b.hi)}]: ${b.why}`;
+}
+
 /** Every issue of one raw table file (none: it loads). */
 export function checkTable(id: string, raw: unknown): TableIssue[] {
   const issues: TableIssue[] = [];
@@ -75,6 +101,8 @@ export function checkTable(id: string, raw: unknown): TableIssue[] {
     for (const ck of sortedKeys(row)) {
       if (!STABLE_KEY.test(ck)) issue(`cell key '${ck}' is not a stable key`, rk, ck);
       issues.push(...checkCell(row[ck], { table: id, row: rk, cell: ck }));
+      const bound = boundIssue(`${id}/${rk}/${ck}`, row[ck]);
+      if (bound !== null) issue(bound, rk, ck);
     }
   }
   return issues;
