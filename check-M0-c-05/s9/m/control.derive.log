@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/T/plat
+
+ ✓ |bench| test/fusion/derive.test.ts (12 tests) 37825ms
+   ✓ both runs (9)
+     ✓ the restart guard counts a registered stage the order never ran 3410ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  21:09:40
+   Duration  43.58s (tests 87%, transform 11%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/control.derive.json

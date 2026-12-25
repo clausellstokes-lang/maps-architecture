@@ -1,0 +1,10 @@
+record k=3 regime ribbon walled false: ends dead meets null provisional false class secondary points -45225,117600 -47804,115240 -50210,112550 -50262,112481
+steps {"accepted":15,"rejected":{"parallel":12,"angle":1},"deflected":0,"biased":0} rungs []
+arena -50262,112481 -50210,112550 -47804,115240 -45225,117600
+prune k=1 trimmed [] all trims  pruned way:47 way:44 refused {}
+prune k=2 trimmed [] all trims  pruned way:65 refused {}
+prune k=3 trimmed [{"way":"way:75","cutAt":{"x":-50262,"y":112481},"removedCm":1015.0102278844543}] all trims way:74 way:75 way:76 way:77 way:78 way:81 pruned way:78 way:77 way:76 way:73 refused {}
+stage 1 walled true outline 98 vertices; within 30 m of the end: 
+stage 2 walled true outline 123 vertices; within 30 m of the end: 
+stage 3 walled false outline 180 vertices; within 30 m of the end: #101 -49896,110583
+   side -51101,116838 -> -49896,110583 -> -54742,111408

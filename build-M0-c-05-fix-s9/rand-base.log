@@ -1,0 +1,19 @@
+19 taken-inside way:20 -2244,7754 2845.2
+19 taken-inside way:21 5849,11671 480.8
+22 taken-inside way:20 2369,4368 498.5
+50 falseX junction:1
+90 falseX junction:1
+221 falseX junction:1
+567 lone-end junction:3
+1845 provisional way:20
+2342 end way:21
+3450 stray junction:4 (X) names way:20, which does not pass its vertex
+3895 stray junction:1 (X) names way:20, which does not pass its vertex
+4808 provisional way:20
+5051 stray junction:4 (T) names way:21, which does not pass its vertex
+7701 end way:20
+7913 end way:20
+9821 provisional way:20
+10263 lone-end junction:3
+10980 lone-end junction:2
+{"skip":8210,"areas":3790,"streets":5310,"provisional":1758,"FAULT taken-inside":393,"FAULT falseX":245,"FAULT lone-end":3,"FAULT provisional":3,"unmarked":3,"FAULT end":3,"FAULT stray":4}

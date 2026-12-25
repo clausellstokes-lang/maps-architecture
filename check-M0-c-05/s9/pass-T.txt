@@ -1,0 +1,8 @@
+flat-22: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",84]]
+flat-29: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",98]]
+plain-28: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",82]]
+river-4: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",84]]
+plain-18: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",88]]
+plain-21: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",114]]
+flat-1: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",78]]
+plain-1: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",90]]

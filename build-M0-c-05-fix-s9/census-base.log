@@ -1,0 +1,318 @@
+flat:7 8.426  b3b804086cca6f2d68c512aeb7f50e9d 
+flat:1 9.589  5bd39db1302c61e425d74cfac3689f3f 
+flat:2 5.293  2ca3f2c270b0a107527d67466593365d 
+flat:8 8.647  ed5c29c33924b3a1c96c4625da8a9cd1 
+flat:3 8.536  b4dd84aea61d433e6016c99fb56609f5 
+flat:9 8.733  aa3a9ae7d75f4f091bb166e37a015483 a stage 3: way:202
+flat:4 4.301  aa6363ca467c4e61aaaa5fc245bf59ed f junction:128 way:75 with way:50
+flat:10 4.356  1e98d12471254c358d78d45539d7a33a a stage 2: way:241
+flat:5 4.54  3dbb00b196c270b6e8b3a7a3cd3af884 
+flat:11 5.168  a15fd56ce88b0b268b41e6618cbfc305 
+flat:6 8.503  27ffbd902d96350d91a429b4705b75c6 
+flat:12 8.035  5fff22c36bc34e76c37a39153deb928e 
+flat:13 10.418  4737e9254a2b7d64f172cb4761eff2cd 
+flat:14 5.706  f0a10daf376ab176b143c73c92fe6256 
+flat:15 8.474  b53f66b30d83988bc38189cc47a476e0 a stage 3: way:108
+flat:16 7.459  e5395d4399b1abf2644b1adceb45ec0a 
+flat:17 8.342  89eb545f34c00aa8d39566ce5d5d5125 
+flat:18 4.169  679f3a0f2c1ed760591231f5e6151035 
+flat:25 10.144  00756d148ff4ae790a13bb1f7d94bbc2 
+flat:19 12.088  4c1f9bcfd5b43ab24dd289afd401ed0e 
+flat:26 5.247  f93513ee8be1c6bcb2f1cacf52d81a2b 
+flat:20 9.025  a7be96ddded5ab9cf83878d7b7a402cd 
+flat:27 8.973  0a3ffc4780ca168332037b68677c8260 
+flat:21 9.308  5ac8853649986884ef2d6fb0e8220811 
+flat:28 7.051  4eec3d642e00e15ccd82f68840aa597d 
+flat:22 5.963  2087c0be8e75802ad60937de7fb666e3 d way:243 setback 20007,85307 0.000; d way:243 setback 20007,85307 0.000
+flat:29 7.745  67a309dd13e942c7eaaf4abe15dcfcf0 d way:40 setback 67973,-65769 1.000
+flat:23 8.647  f48f884aef14f407d4ea8bad2ef18d97 
+flat:30 8.506  5bff08b9bb475167fdfaf757012fbfd5 
+flat:24 8.467  6d66f6f2edbbd998625146a14ad08b1c a stage 2: way:41
+flat:31 10.606  b55b9abf02ce74839e3f08e88aca44e1 d way:114 edge -154927,-19833 0.999
+flat:32 7.574  e09e19fa308a1128a58c06a2b8ee587f 
+flat:33 7.236  8c0f6ac7f0243065e151234b1a41d3a2 a stage 3: way:197
+flat:34 3.991  abd5c7c420be9142a876696eed59f258 
+flat:35 6.327  27f3fd64896053d38866c2069b41bc2b 
+flat:36 8.312  a933b5936e62cf6dd588ccfe5eb33873 a stage 1: way:27
+flat:37 10.193  d9ea5c4ec2525b7b14e666656b9ec558 
+flat:43 10.919  19b4e7e0df73435b42c4da420eeae7f7 a stage 3: way:126
+flat:38 8.601  e6902aec6452fae1b02e3a4dc49aa1de 
+flat:44 5.269  e2f8bd983faa20dfc66b77c3796ea885 a stage 2: way:190
+flat:39 8.214  808f7e687b965218e019fb01ddc9bda1 
+flat:45 7.736  85c62b46d37abf59a6cc885be46d6949 
+flat:40 10.599  40602386b731b60685a957e6624b1290 a stage 1: way:20
+flat:46 9.945  329d4b295d5406a7b7fca32e02a172fb a stage 3: way:196
+flat:47 5.083  9eed36a6f63c5b968b326580b60aeb5f a stage 1: way:50
+flat:41 5.526  ee30e3031eb71633096b2b3370d80282 a stage 1: way:52; e junction:113 way:52 way:54
+flat:42 4.76  6570feeabe0ba10e2e47e54b922a5afe 
+flat:48 9.066  2e297f6cdc4a07b5f79021294fa865fd d way:214 setback 64115,-26835 0.000; d way:214 setback 64115,-26835 0.000
+flat:49 9.554  0fc4a3637c029ee5294924e34c43bb69 a stage 3: way:109
+flat:50 5.046  c5c7c40b659ae983ee3ce7ee2bdade01 a stage 1: way:20; e junction:149 way:20 way:54
+flat:51 8.712  247cc8d63cc46bf2a20625de6f3c19f7 
+flat:52 5.239  27ca5dc1795b5b7f7cb3108b804443bd 
+flat:53 8.981  147de78bece152d16dd2884d481a2a49 e junction:525 way:116 way:179
+flat:54 7.807  326da65d0568efa3d2af1c0b937d36a4 
+flat:61 6.348  0b69aaae66c4283a6dea6ec2dc1adeab a stage 2: way:294
+flat:55 11.652  5bdd66668a8f7874ac2af579e76d0df3 a stage 1: way:49
+flat:56 4.596  e8cfa84ef1343e84463ec4a5858038a8 a stage 1: way:33; a stage 2: way:211
+flat:62 8.158  ba30b00d1daf892192c7fa86985d23cc a stage 2: way:52
+flat:57 5.048  17516ef5a3bec5ab71a210695a6632b9 
+flat:58 4.565  ef42dc56989802fdb6d80832ffccb56f 
+flat:63 8.357  458e89952ef2090d7c401d39f21fa408 
+flat:59 4.594  9cba30493da2dd1ec44d8c3b03cd3a81 
+flat:64 9.42  50d1a6620857e8199c240b9ff4608ff8 a stage 2: way:52; a stage 3: way:129
+flat:60 6.558  4ef54f585bf15508384edf576bb5b432 
+flat:65 4.342  087f0b44f4b918d73523694cd2f4da14 
+flat:67 5.656  17f883b8d343870c885acda474863fb1 a stage 1: way:57; e junction:190 way:66 way:97
+flat:66 7.876  8006e4b15fbaa2782a936eef8520f4d1 
+flat:68 9.055  e00b1c29f822d06bea3f7bb3ea67051c a stage 3: way:190
+flat:69 4.437  0b938f23bf69b000aded3b2e4352777d a stage 2: way:178
+flat:70 5.638  43bb08035c6da337b41361e50d4e1e9e a stage 1: way:34
+flat:71 9.184  199e3db0def21badf4b7f90d24a891be 
+flat:72 7.255  a5faf8e4bd6fd02b3345cd55ea6d12a2 
+flat:73 9.286  404f2e2ae4ad9572d1581dc7d2eb8dd9 
+flat:79 6.468  8662e3fda5570b65af27cca207d08d9c a stage 1: way:91; a stage 2: way:210
+flat:74 8.854  2bf1e5027790ebc4e3d53966f128d844 a stage 3: way:210 way:221
+flat:80 9.057  b393b2e5a395fb2c8e679c6c158410b9 a stage 3: way:129
+flat:75 7.741  d98ed67a8e48d14068fdd80ef07c47f8 a stage 3: way:142 way:188
+flat:76 4.798  f67b5e8783a83c9bfb7ec3c4d4bcf11b a stage 1: way:37; a stage 2: way:224
+flat:81 8.603  c22f3eac5ef4d5ae1b45a64737d84a4e a stage 3: way:180
+flat:77 7.928  f4a80e46a9195cea6eff81a54a9ba31b 
+flat:82 9.422  d40a778b698a9902201deb438bc7e488 d way:109 setback -72010,75452 0.959
+flat:78 5.006  c64cb608a8fa51f43b7a52e235644938 
+flat:83 8.245  2401e6ea3dbba65c305e17aa628b8cb2 
+flat:85 7.999  57a9cfcefc2933f0d3e8fce77379d980 a stage 2: way:291
+flat:84 9.76  4f0703b7810a0fe4a1ccb16a25b6d765 
+flat:87 8.299  f61cabaf5e0ee520560468d9efd77a2c a stage 3: way:116
+flat:88 13.286  846d59bc81c8ee874e12ab67d642c1b7 
+flat:89 11.787  10b63b92d7d329286827e41d5fc142ec f junction:515 way:104 with way:285
+flat:90 7.546  ef9e43ed1f056ea20824f5c481e9cff0 
+flat:91 13.574  6274f230c97be6394b343526c5f80b16 a stage 3: way:171
+flat:92 14.08  f5d328b1abdaada120af59b6ff499042 
+flat:97 6.793  fc7bd2586e469d7910c8593d6d4744e1 a stage 2: way:258 way:269
+flat:93 7.842  a730c0d141f0ef8b94260f8062200f73 
+flat:94 7.059  6abc6e618715928c6a7cdbe25fec7fa6 a stage 3: way:126
+flat:98 9.769  c91c53e263eaf041e5cf6d15b606b6f9 f junction:579 way:273 with way:280; f junction:583 way:280 with way:273
+flat:95 4.692  191f9a11776b63851077e741ccc3c7fc a stage 1: way:82
+flat:96 4.395  7ebe8bed126abfb0f86a2804d5cb269e 
+flat:99 8.347  41c54810dd0503a08a909b52aa96f379 
+flat:100 8.859  dfc441566770175b44c68497a2c9c8fc 
+flat:103 9.393  749dbf8edcc02565455c213aaae68b67 
+flat:101 7.475  8fc713cb85bf8744dbe8c10214c0a2e1 a stage 2: way:40
+flat:104 5.015  bef040d68522d6f8dad77e2485928c76 a stage 2: way:145
+flat:105 7.208  29928b0aec6804d0e29c0a8d255c35e5 a stage 3: way:244
+flat:102 9.194  d67121f222cc3962405f84f324220a35 a stage 3: way:237; e junction:466 way:237 way:242
+flat:106 5.389  81d6e928873d6f8e4cec577ad4add4ab 
+flat:107 4.196  2f76788a53495c9a49c208951811e16d 
+flat:108 6.793  5a48364e13699dffc97b0bf2f54515a7 
+flat:109 9.656  82c81003badb97f3eb36a4de2a8b63ae 
+flat:110 8.616  da4f6eb631e7c202100934aaa4642376 a stage 3: way:156
+flat:111 8.966  89274b4f42f4197e6a8de6eb1e882171 
+flat:112 8.397  c2306bd89587f33586e53cebbacc410d a stage 3: way:164
+flat:115 9.737  55e2c20bd347e130f381e466f2de953c 
+flat:113 7.105  24f484a763fbc5876784b72fd252e55d a stage 3: way:130; f junction:348 way:105 with way:107
+flat:116 8.776  29c9b7bf38de69a348bbb907ff85baf7 
+flat:117 3.638  38fbc2014dd0089dddaa080a0330024d 
+flat:114 8.587  6f4839c977e1eb5c23389fa0f740138b 
+flat:118 3.746  5fdfee0d4b776ea4e69a4a112ec2e45d 
+flat:119 7.634  bd117a38f511de2e8b55496b8a2fcbc0 a stage 3: way:109
+flat:120 4.578  729c70ce4d2164b84af8711e8061cc80 a stage 2: way:207
+flat:121 9.627  99c3172a18f7af7832de963ca1815dcb 
+flat:122 9.224  b4ae21c3a697a30004ac2dc1046c3f18 
+flat:123 7.224  42539a915801d7732575a3db42cf0465 f junction:277 way:128 with way:147; f junction:291 way:147 with way:128
+flat:124 6.681  5b602fb71e590f3120bf6b8da990f267 
+flat:125 3.825  98181bd135952498370959a43c2bbc90 
+flat:127 9.3  3d70211ede1aab63e107faa5032bfed8 a stage 3: way:222
+flat:126 7.03  ac87bbe63bb66901b7e1517cab75f689 a stage 3: way:119 way:121
+flat:128 7.49  d7e446948e4f7d948164c4b0d90b0987 
+flat:129 4.231  443c09ca87d1868846becdd87f1ffde0 a stage 1: way:42; a stage 2: way:199
+flat:130 6.878  a741d73965f824e468e1d4c893747ad6 
+flat:133 9.472  4ac5ca5264b9744847f2db5681d430c0 a stage 3: way:284
+flat:134 3.996  6c78c322623814a2aab6be2c01754ad7 
+flat:131 7.212  290ead1e04043e04184e01b1debc6d73 a stage 2: way:54; e junction:346 way:227 way:75
+flat:135 7.718  a91ff74e709c827c913123d241446946 a stage 2: way:66
+flat:132 6.744  880efbdd0c6534056a110f3a14c717cc a stage 3: way:123
+flat:136 6.558  c6ea93c8fe9803ab1cc57bc81f4b3651 
+flat:137 6.743  cabd79b89350d8d97fb73a7b3b7494cb 
+flat:138 6.935  1701f77e02bcd74bfef62698e1e14e78 
+flat:139 7.737  4b324bd78ddada426cd1b3283bf115ed 
+flat:140 7.298  66031c4d721cc6e34d28d354837bfc21 
+flat:141 7.583  252873e0cca319e1aa8812c1c97f590b a stage 3: way:151
+flat:142 3.719  85774e05fa21d118c370c4344cd5bda9 a stage 2: way:174
+flat:143 8.657  1418bd219009584622bbbaf7fe07b8f0 a stage 3: way:164 way:168
+flat:145 10.524  44f17aa53820da309aae89a9a74dab98 a stage 3: way:105
+flat:144 7.109  449e3a7e60ce684010ad99dfdd2dfea5 
+flat:146 7.15  719b03a1a790186367a11d651faba1a3 
+flat:147 4.029  1417bb9a2fca949c897041202533143f a stage 2: way:262
+flat:148 6.814  bf3d952ad4ddbee9ed5274ccba9e6f85 a stage 3: way:168
+river:1 11.643  e265084db4aaa6b3446682f831712f6e a stage 3: way:102
+flat:149 4.077  576e305d43f207d0b8f3e0891ad8c2fd a stage 1: way:48; a stage 2: way:174 way:270
+river:2 5.343  fcc855ff7f54376ff34689a270d0c96a 
+flat:150 7.363  d957cf0979d137c4ae5b7bcbbf694537 
+river:3 9.35  851e563a9634c678a60b706ba9ae1115 
+river:4 4.735  1f54568bd7f36fc55f3a3a0be347d053 d way:26 setback 63417,-47717 0.000; d way:26 setback 63417,-47717 0.000
+river:5 6.971  b4cb3099f1c459947c51942bdc415b49 a stage 2: way:290
+river:6 8.428  1e4c94286bdd5767a9c311c8c7f42554 
+river:7 7.569  55c989e118d0ac4b59c2367db06797c1 
+river:8 10.01  fedbf0e77e80c4283ff1356f6d160321 
+river:9 12.111  37ff8381381e699c4784dc5f175bc2c5 
+river:10 6.1  a4f8cb78261ee4f722f84dbce1267836 a stage 1: way:95; a stage 2: way:218
+river:11 6.918  2fe842e3b01abcbeb9f6c4e4c62ef6f4 a stage 1: way:87 way:89; a stage 2: way:220; e junction:163 way:20 way:89
+plain:1 10.852  f789d4722e183f01 
+plain:2 4.821  6a4871982a311106 a stage 2: way:240
+river:12 8.903  b7bde3d53887db768c33b48df56234a2 
+plain:3 8.043  a83b59247161579f f junction:560 way:280 with way:90; f junction:576 way:90 with way:280
+plain:4 4.253  31ed9bdce832e456 
+plain:5 4.653  1c6c74b1e9bd39cf f junction:528 way:181 with way:248
+plain:11 6.125  b5495ad4ee737751 
+plain:6 7.955  06949e7da5ca3fa0 a stage 3: way:152
+plain:7 6.204  a7debad139bb13e2 
+plain:12 7.465  5431bb7315e49278 
+plain:8 7.095  22b892f84991b931 
+plain:13 7.129  6a8b3ebcd660fa6a 
+plain:10 4.063  b8485551977d7a75 
+plain:14 4.081  dad1ef6c0eb324eb a stage 1: way:47; e junction:154 way:35 way:58
+plain:15 7.133  e4a2303029241b28 a stage 1: way:12; a stage 3: way:71
+plain:16 6.634  7c52417e8fc4b81b a stage 3: way:124
+plain:17 7.229  70fd3fdac42d9b6c 
+plain:18 3.24  345aa17ccaafd2ff d way:135 setback 50607,-48207 0.977; a stage 2: way:132
+plain:19 6.414  30b0206d601ae8f8 f junction:331 way:176 with way:178; f junction:339 way:178 with way:176
+plain:21 8.5  8b8b64232ea8944e f junction:357 way:197 with way:195; f junction:378 way:195 with way:197
+plain:22 4.328  1b2645e8b5bc531c 
+plain:20 8.544  8ef35fa8b7f37cbe a stage 3: way:96
+plain:23 7.215  1f26e829962539b7 
+plain:24 7.072  8676680cc6f37613 
+plain:25 6.662  44c56d832a5bcba6 
+plain:26 3.322  757de4af1d6e5005 a stage 2: way:164
+plain:27 6.826  7dee8ca4ff91e52d f junction:346 way:170 with way:164
+plain:31 10.031  d6e060cbf9e560be a stage 3: way:230
+plain:28 6.891  25a254b1ee8081fe 
+plain:32 8.018  d26c767272e2d2d9 
+plain:29 7.391  6496a88b037c8080 
+plain:33 7.454  6890c2cc89c84f53 a stage 2: way:35; a stage 3: way:148
+plain:30 7.887  461ffcefc92a436e 
+plain:34 3.756  dc6e1485c1b11a8b 
+plain:35 7.596  ec3a3b45e3e88bc8 
+plain:36 8.61  efebe27a4906de6e a stage 1: way:20
+plain:41 5.565  72e9acf51a36bcdb 
+plain:37 8.415  e6029686b7df56d6 
+plain:42 4.394  064a409136a82cac 
+plain:38 6.423  10f1f5638ee6f8ed 
+plain:43 8.743  ba8c1eae24acf4bc a stage 2: way:72; e junction:138 way:35 way:72
+plain:39 6.794  eb9c70c603fe3b52 f junction:307 way:126 with way:128
+plain:44 3.836  a574635d79d563f4 a stage 2: way:188
+plain:40 7.123  dd0e9b09f3a99e48 a stage 2: way:57
+plain:45 6.831  46b1e3deb14b3d3d a stage 3: way:127
+plain:46 6.989  dc998a699342cbbc a stage 3: way:182
+plain:47 3.674  7ec4e3ae5a31b82e f junction:109 way:53 with way:51
+plain:48 6.078  36757607e5ea3e88 
+plain:49 7.408  f61bf0b7c032f2b2 
+plain:50 3.259  0b01424c0307ae68 
+plain:51 9.825  5e501c1415d033b2 
+plain:52 4.941  1d3ef291a5b2cf19 a stage 2: way:187
+plain:53 8.059  49904d58844b1d66 
+plain:54 7.435  0e16e160022eeb62 
+plain:55 7.767  47954215a3f870c2 f junction:498 way:104 with way:274; f junction:560 way:138 with way:281; f junction:582 way:281 with way:138
+plain:61 5.901  d3513d54c02e3ab1 a stage 2: way:266
+plain:56 3.952  de3ba9ab9635d8f4 
+plain:57 4.615  b225253255a1fd66 a stage 2: way:253; e junction:218 way:110 way:73
+plain:62 7.603  abe7bbb69ff01c2a e junction:88 way:18 way:46; f junction:263 way:129 with way:68
+plain:58 4.362  e44a24c37cd5ae6d 
+plain:63 7.891  c6555ceda59769a5 
+plain:59 4.748  b25d271324a95711 a stage 2: way:216 way:294
+plain:64 9.156  26fcf68959f1d037 
+plain:60 8.664  e0765300d1224ed0 
+plain:65 4.098  fb208540fd26db66 a stage 2: way:176
+plain:66 7.496  ccd3f44d4a309ff7 a stage 3: way:121 way:149
+plain:71 9.739  d4c42e2fd2529a53 
+plain:67 3.941  584c2e7565dae2e4 
+plain:72 7.529  547be1c9155fce43 a stage 1: way:14
+plain:68 8.679  5068c3253469ec41 
+plain:69 3.604  a3f19aefb1a231af 
+plain:73 7.321  6d14ae9c4d7ffcf2 f junction:323 way:159 with way:157; f junction:343 way:157 with way:159
+plain:70 3.979  0506d9332b14a263 a stage 1: way:101; a stage 2: way:149
+plain:74 8.432  8bb999161614cc9c a stage 3: way:213
+plain:75 8.167  1adb36d5fdaddf23 
+plain:76 5.24  208cc75e6962a6c8 
+plain:77 6.65  16a4ac2bb50a9fb4 
+plain:78 4.894  c1177620a3a0b4f7 a stage 1: way:88
+plain:79 4.084  7ff3507b65f37d0b 
+rim:1 4.731  004e67fb49c11e34 
+rim:2 3.15  3b04f9e15b8ef56b 
+plain:80 9.245  a2b822894d24125a a stage 2: way:32; f junction:481 way:259 with way:194
+rim:3 3.004  8a071e9f86345ed4 
+rim:4 3.852  64ddcdff2ab97e63 
+rim:5 2.884  d3c17b3ebddb02e8 
+rim:6 2.857  fcba3e39b8d5a8d2 
+rim:7 3.852  37cc3d9eb9e3e154 
+rim:8 2.844  535e6ca301f669e1 
+rim:9 2.781  7899baf35e342a05 
+rim:10 2.545  2bd6ae3b646bfa7f 
+rim:11 2.51  949c6ba14fea1da1 a stage 3: way:30
+rim:12 2.871  4a58d84153ab858f 
+rim:13 2.725  cc763357af1cfe6b 
+rim:16 3.881  dc2eac2ece336020 
+rim:14 2.731  f5d9651f63a5aadf 
+rim:17 2.813  b71dd53f2b799180 
+rim:15 2.333  9b283211283f2af6 
+rim:18 3.1  cefd18bdf7c0af02 
+rim:19 3.198  3bf8409704d22dbb 
+rim:20 2.754  eccbab288f1066d8 
+rim:21 3.089  09203194deb68815 a stage 1: way:13; e junction:28 way:13 way:16
+rim:22 3.099  4ed1bc9f80a64cb7 
+rim:32 4.511  381230b61295cbc1 g way:18
+rim:23 3.157  68dac86417f7f4c8 
+rim:33 3.222  1325c3c18b9287cd 
+rim:24 3.273  52fabb4be500bde5 
+rim:34 2.981  8babe62ac1f9a179 
+rim:25 3.168  860627e3939940ba a stage 3: way:35
+rim:35 3.659  f6256d462774e8ec 
+rim:26 3.264  91db8ac9117b9952 
+rim:36 3.002  abc42f694a38aa7b 
+rim:37 2.687  3e3ae706f50fe011 
+rim:27 3.324  c80316b66a491475 
+rim:38 3.081  420c143b7154201b 
+rim:28 3.508  9112aa8fb2d6535a 
+rim:39 2.766  dc4cbaabeaaf525d a stage 3: way:35
+rim:29 2.678  d03c7644c5304aef 
+rim:30 2.853  60e5e71371eec7b0 
+rim:40 3.376  d0034c6279980bb9 
+rim:41 3.711  1627c0c2befcd21e 
+rim:42 2.919  9a99657a21ec139b 
+rim:43 3.442  5dec82217e8eaf80 
+rim:44 2.818  d88b634cdc67de20 
+rim:45 2.763  ffd64ef6ff7a9b9a 
+rim:46 4.398  62807642a6f7426e 
+rim:47 3.291  0ac760123af34712 
+rim:48 3.268  5ba12ee4afddd80a a stage 3: way:27
+rim:49 3.26  c44441072ac2af4d 
+rim:50 2.487  4f490c98bee9c190 a stage 3: way:30
+rim:51 2.528  0dbdb5db5e665228 
+rim:52 2.412  4eff4b7d67739d2d 
+rim:53 2.68  89ce1624fd5f6a89 
+rim:54 2.504  a801fe48f078b315 
+rim:55 2.575  e083dcca50c31849 
+rim:56 2.473  096d567bcf1c42ec 
+rim:57 2.694  0adcc496c53c6d0e 
+rim:58 2.861  95daaeb8ef8d569b 
+rim:59 2.683  513c69369cec300f 
+ha900:1 5.423  2efa09796c4b580d 
+rim:60 3.29  80a9f8cd649957ce 
+ha900:2 3.133  6289f4d26ae1e4fc 
+ha900:3 4.177  e637caa9dfa9a501 a stage 3: way:193
+ha900:4 3.349  75b7b60b0cc72107 
+small:2 2.086  3da039f290c7ba7c 
+small:3 2.044  18f2495537185d33 
+ha900:5 3.062  57fe117938559fa3 
+small:4 1.119  b7dcce58f2835f14 
+small:5 0.952  fa24312b780e473d 
+small:6 1.514  cf32c6efdb74e029 
+ha900:6 4.344  e287e80a5edb08d0 a stage 1: way:13; a stage 2: way:43
+small:7 1.136  42aa954725c7231b 
+small:8 1.44  454ab6c3b9c2880b 
+small:9 1.305  2d3f739b92cbb818 
+small:10 0.928  5feccdf72e85bde0 
+ha900:7 4.193  dfe5fbea94a64fec 
+ha900:8 4.411  7d71cf29e38af202 
+ha900:9 3.658  301c4e6801d5a165 
+ha900:10 2.754  855719d7b6729af2 

@@ -1,0 +1,53 @@
+128 pairs
+B {'unmarked': 39, 'bearingTo': 39, 'falseX': 5, 'unjoinedEnd': 10, 'unjoinedMeet': 19, 'unjoinedMeetMulti': 93, 'provisional': 0, 'lineEnds': 39, 'stray': 0, 'noVertex': 0, 'runs': 0, 'out52': 4952, 'out500': 4952, 'outLenM': 86573, 'outMaxCm': 339520}
+T {'unmarked': 0, 'bearingTo': 0, 'falseX': 0, 'unjoinedEnd': 0, 'unjoinedMeet': 3, 'unjoinedMeetMulti': 93, 'provisional': 0, 'lineEnds': 0, 'stray': 0, 'noVertex': 0, 'runs': 0, 'out52': 0, 'out500': 0, 'outLenM': 0, 'outMaxCm': 47}
+refusals B {'growth.refused': 9, 'batchRefused': 0, 'prune.refused': 0, 'W_END_UNMARKED': 39, 'fnum reject': 54, 'fnum re_propose': 56, 'streets': 21452, 'ways': 24317}
+refusals T {'growth.refused': 0, 'batchRefused': 0, 'prune.refused': 0, 'W_END_UNMARKED': 0, 'fnum reject': 57, 'fnum re_propose': 59, 'streets': 21042, 'ways': 23907}
+{('flat', 'equal'): 29, ('flat', 'differs'): 12, ('ha900', 'equal'): 6, ('ha900', 'differs'): 4, ('ha900p', 'differs'): 3, ('ha900p', 'equal'): 7, ('plain', 'equal'): 23, ('plain', 'differs'): 22, ('river', 'differs'): 5, ('river', 'equal'): 7, ('small', 'equal'): 10}
+   flat-4	junctions+streets-record	unjoinedEnd=1	ways 250->250 fnum 0->0 root aa6363ca->aa6363ca
+   flat-9	root+junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 185->185 fnum 2->2 root aa3a9ae7->71cf2135
+   flat-10	root+junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 266->266 fnum 2->2 root 1e98d124->2b4221f1
+   flat-15	root+junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 183->183 fnum 2->2 root b53f66b3->5a1efd49
+   flat-22	root+lines+junctions+streets-record		ways 293->293 fnum 0->0 root 2087c0be->969a766e
+   flat-24	root+junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 191->191 fnum 2->2 root 6d66f6f2->d0f5453d
+   flat-29	root+lines+junctions+streets-record		ways 137->137 fnum 0->0 root 67a309dd->3ae31966
+   flat-31	root+lines+junctions+streets-record	out52=9	ways 274->271 fnum 0->2 root b55b9abf->b5cbe3ce
+   flat-33	root+junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 187->187 fnum 3->3 root 8c0f6ac7->35a45a74
+   flat-36	root+junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 254->254 fnum 4->4 root a933b593->864d8ac4
+   flat-40	root+junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 208->208 fnum 2->2 root 40602386->cfa7feb5
+   flat-86	root+lines+junctions+streets-record	unmarked=1,falseX=1,out52=4943,lineEnds=1	ways 591->200 fnum 0->0 root 9d55e1db->70cc5e82
+   ha900-4	lines+junctions+streets-record		ways 77->77 fnum 0->0 root None->None
+   ha900-6	junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 84->84 fnum 2->2 root None->None
+   ha900-7	junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 87->87 fnum 4->4 root None->None
+   ha900-8	junctions+ways-record+streets-record	unmarked=2,falseX=1,lineEnds=2	ways 84->84 fnum 4->4 root None->None
+   ha900p-1	lines+junctions+streets-record		ways 190->188 fnum 0->0 root None->None
+   ha900p-3	junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 260->260 fnum 2->2 root None->None
+   ha900p-6	junctions+ways-record+streets-record	unmarked=2,lineEnds=2	ways 242->242 fnum 5->5 root None->None
+   plain-2	junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 290->290 fnum 2->2 root None->None
+   plain-3	junctions+streets-record	unjoinedEnd=2	ways 270->270 fnum 0->0 root None->None
+   plain-5	junctions+streets-record	unjoinedEnd=1	ways 315->315 fnum 4->4 root None->None
+   plain-6	junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 248->248 fnum 2->2 root None->None
+   plain-14	junctions+ways-record+streets-record	unmarked=1,falseX=1,lineEnds=1	ways 270->270 fnum 2->2 root None->None
+   plain-15	junctions+ways-record+streets-record	unmarked=2,lineEnds=2	ways 196->196 fnum 4->4 root None->None
+   plain-16	junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 147->147 fnum 2->2 root None->None
+   plain-18	lines+junctions+streets-record	unmarked=1,lineEnds=1	ways 170->170 fnum 2->2 root None->None
+   plain-19	junctions+streets-record	unjoinedEnd=2	ways 213->213 fnum 0->0 root None->None
+   plain-20	junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 177->177 fnum 2->2 root None->None
+   plain-21	lines+junctions+streets-record	unjoinedEnd=2	ways 274->268 fnum 0->4 root None->None
+   plain-26	junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 172->172 fnum 2->2 root None->None
+   plain-27	junctions+streets-record	unjoinedEnd=1	ways 157->157 fnum 4->4 root None->None
+   plain-28	junctions+ways-record+streets-record		ways 152->152 fnum 0->0 root None->None
+   plain-31	junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 258->258 fnum 2->2 root None->None
+   plain-33	junctions+ways-record+streets-record	unmarked=2,lineEnds=2	ways 182->182 fnum 4->4 root None->None
+   plain-36	junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 267->267 fnum 2->2 root None->None
+   plain-39	junctions+streets-record	unjoinedEnd=1	ways 155->155 fnum 0->0 root None->None
+   plain-40	junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 199->199 fnum 2->2 root None->None
+   plain-43	junctions+ways-record+streets-record	unmarked=1,falseX=1,lineEnds=1	ways 293->293 fnum 0->0 root None->None
+   plain-44	junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 234->234 fnum 2->2 root None->None
+   plain-45	junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 178->178 fnum 2->2 root None->None
+   river-1	root+junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 162->162 fnum 2->2 root e265084d->89be316c
+   river-4	root+lines+junctions+streets-record		ways 255->247 fnum 0->0 root 1f54568b->9156bc83
+   river-5	root+junctions+ways-record+streets-record	unmarked=1,lineEnds=1	ways 300->300 fnum 2->2 root b4cb3099->266b0947
+   river-10	root+junctions+ways-record+streets-record	unmarked=2,lineEnds=2	ways 247->247 fnum 6->6 root a4f8cb78->ba0f1d39
+   river-11	root+junctions+ways-record+streets-record	unmarked=3,falseX=1,lineEnds=3	ways 237->237 fnum 4->4 root 2fe842e3->f80592f9
+differ with no sign read on B: ['flat-22', 'flat-29', 'ha900-4', 'ha900p-1', 'plain-28', 'river-4']

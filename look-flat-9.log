@@ -1,0 +1,26 @@
+GKEYS [
+  'slice',     'kernel',
+  'key',       'water',
+  'plaza',     'rg',
+  'field',     'outward',
+  'enclosure', 'lastWithLand',
+  'ways',      'junctions',
+  'stages',    'nextGateOrdinal',
+  'folded',    'report'
+] STAGE [
+  'k',          'regime',
+  'walled',     'boundary',
+  'foldedInto', 'count',
+  'crossings',  'picks',
+  'redraws',    'short',
+  'roads',      'unserved',
+  'ribbon',     'lowered',
+  'trace',      'gates',
+  'wall'
+]
+WAY {"id":"way:79","class":"lane","spine":{"role":"way","entity":"way:79"},"width":300,"from":{"kind":"junction","id":"junction:154"},"to":{"kind":"junction","id":"junction:155"},"growthStage":3,"epoch":0,"provisional":false,"lifecycle":{"existence":"generated","flags":{"locked":false,"pinned":false,"edited":false,"assigned":false},"since":{"epoch":0,"seq":0}}}
+PATHS [
+  's#.growth.stages.#.boundary.lanes.#.points.#',
+  's#.growth.#.streets.#.points.#'
+]
+flat 9 0 j2 22.7s {"S1":432,"S3":2296,"S4":1033,"S5":10672} walls 4+0 off0 8+0 off0 

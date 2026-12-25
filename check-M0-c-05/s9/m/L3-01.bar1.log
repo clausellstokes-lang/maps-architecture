@@ -1,0 +1,227 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M2/plat
+
+ ❯ |testkit| test/layout/growth-s5cd/bar-1.test.ts (7 tests | 7 failed) 73982ms
+   ❯ the S5 bar on the flat fixture, seeds 1 – 6 (7)
+     × seed 1 21232ms
+     × seed 2 6109ms
+     × seed 3 17191ms
+     × seed 4 5689ms
+     × seed 5 6224ms
+     × seed 6 17533ms
+     × the junction row pooled and the growth-drift row over the chunk 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > seed 1
+AssertionError: way:12: expected [ { x: -30222, y: -54358 }, …(1) ] to deeply equal [ { x: -42192, y: -38842 }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -42192,
+-     "y": -38842,
+-   },
+-   {
+      "x": -30222,
+      "y": -54358,
++   },
++   {
++     "x": -42192,
++     "y": -38842,
+    },
+  ]
+
+ ❯ barSeed test/layout/growth-s5cd/bar.ts:46:56
+     44|     for (const { way } of g.streets) {
+     45|       const line = lines.get(way.id) ?? [];
+     46|       expect([line[0], line[line.length - 1]], way.id).toEqual([vertex…
+       |                                                        ^
+     47|       for (const end of [way.from, way.to]) expect(end.kind === 'junct…
+     48|     }
+ ❯ test/layout/growth-s5cd/bar-1.test.ts:7:112
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |testkit| test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > seed 2
+AssertionError: way:18: expected [ { x: 48149, y: -4421 }, …(1) ] to deeply equal [ { x: 33370, y: 6542 }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": 33370,
+-     "y": 6542,
+-   },
+-   {
+      "x": 48149,
+      "y": -4421,
++   },
++   {
++     "x": 33370,
++     "y": 6542,
+    },
+  ]
+
+ ❯ barSeed test/layout/growth-s5cd/bar.ts:46:56
+     44|     for (const { way } of g.streets) {
+     45|       const line = lines.get(way.id) ?? [];
+     46|       expect([line[0], line[line.length - 1]], way.id).toEqual([vertex…
+       |                                                        ^
+     47|       for (const end of [way.from, way.to]) expect(end.kind === 'junct…
+     48|     }
+ ❯ test/layout/growth-s5cd/bar-1.test.ts:7:112
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |testkit| test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > seed 3
+AssertionError: way:9: expected [ { x: -11012, y: -33546 }, …(1) ] to deeply equal [ { x: -24833, y: -15251 }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -24833,
+-     "y": -15251,
+-   },
+-   {
+      "x": -11012,
+      "y": -33546,
++   },
++   {
++     "x": -24833,
++     "y": -15251,
+    },
+  ]
+
+ ❯ barSeed test/layout/growth-s5cd/bar.ts:46:56
+     44|     for (const { way } of g.streets) {
+     45|       const line = lines.get(way.id) ?? [];
+     46|       expect([line[0], line[line.length - 1]], way.id).toEqual([vertex…
+       |                                                        ^
+     47|       for (const end of [way.from, way.to]) expect(end.kind === 'junct…
+     48|     }
+ ❯ test/layout/growth-s5cd/bar-1.test.ts:7:112
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |testkit| test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > seed 4
+AssertionError: way:17: expected [ { x: 50094, y: -45665 }, …(1) ] to deeply equal [ { x: 52273, y: -19619 }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": 52273,
+-     "y": -19619,
+-   },
+-   {
+      "x": 50094,
+      "y": -45665,
++   },
++   {
++     "x": 52273,
++     "y": -19619,
+    },
+  ]
+
+ ❯ barSeed test/layout/growth-s5cd/bar.ts:46:56
+     44|     for (const { way } of g.streets) {
+     45|       const line = lines.get(way.id) ?? [];
+     46|       expect([line[0], line[line.length - 1]], way.id).toEqual([vertex…
+       |                                                        ^
+     47|       for (const end of [way.from, way.to]) expect(end.kind === 'junct…
+     48|     }
+ ❯ test/layout/growth-s5cd/bar-1.test.ts:7:112
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |testkit| test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > seed 5
+AssertionError: way:16: expected [ { x: -77388, y: -77912 }, …(1) ] to deeply equal [ { x: -77323, y: -65223 }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -77323,
+-     "y": -65223,
+-   },
+-   {
+      "x": -77388,
+      "y": -77912,
++   },
++   {
++     "x": -77323,
++     "y": -65223,
+    },
+  ]
+
+ ❯ barSeed test/layout/growth-s5cd/bar.ts:46:56
+     44|     for (const { way } of g.streets) {
+     45|       const line = lines.get(way.id) ?? [];
+     46|       expect([line[0], line[line.length - 1]], way.id).toEqual([vertex…
+       |                                                        ^
+     47|       for (const end of [way.from, way.to]) expect(end.kind === 'junct…
+     48|     }
+ ❯ test/layout/growth-s5cd/bar-1.test.ts:7:112
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |testkit| test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > seed 6
+AssertionError: way:9: expected [ { x: -15461, y: -8683 }, …(1) ] to deeply equal [ { x: -21772, y: 15135 }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -21772,
+-     "y": 15135,
+-   },
+-   {
+      "x": -15461,
+      "y": -8683,
++   },
++   {
++     "x": -21772,
++     "y": 15135,
+    },
+  ]
+
+ ❯ barSeed test/layout/growth-s5cd/bar.ts:46:56
+     44|     for (const { way } of g.streets) {
+     45|       const line = lines.get(way.id) ?? [];
+     46|       expect([line[0], line[line.length - 1]], way.id).toEqual([vertex…
+       |                                                        ^
+     47|       for (const end of [way.from, way.to]) expect(end.kind === 'junct…
+     48|     }
+ ❯ test/layout/growth-s5cd/bar-1.test.ts:7:112
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |testkit| test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > the junction row pooled and the growth-drift row over the chunk
+TypeError: actual value must be number or bigint, received "object"
+ ❯ pooledJunctions test/layout/growth-s5cd/bar.ts:72:14
+     70|   const median = measured('junction.angles', doc, 'all/median') as num…
+     71|   const share4 = measured('junction.share4', doc) as number;
+     72|   expect(p5).toBeGreaterThanOrEqual(30);
+       |              ^
+     73|   expect(median).toBeGreaterThanOrEqual(85);
+     74|   expect(median).toBeLessThanOrEqual(95);
+ ❯ test/layout/growth-s5cd/bar-1.test.ts:9:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  21:05:38
+   Duration  78.81s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L3-01.bar1.json

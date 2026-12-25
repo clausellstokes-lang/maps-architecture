@@ -1,0 +1,52 @@
+L1-01	the vertex asked at the recorded point	hand: 1 red of 128 (1 beyond control)	KILLED
+L1-02	the own crossing not looked for	hand: 3 red of 128 (3 beyond control)	KILLED
+L1-03	any junction of its own taken for it	hand: 1 red of 128 (1 beyond control)	KILLED
+L1-04	the way that stands there not looked for	hand: 3 red of 128 (3 beyond control)	KILLED
+L1-05	the ways its own junctions join not left out	hand: 1 red of 128 (1 beyond control)	KILLED
+L1-06	the first way not taken by id (deadEnd)	hand: 1 red of 128 (1 beyond control)	KILLED
+L1-07	the T of its own written as an end	hand: 3 red of 128 (3 beyond control)	KILLED
+L1-08	the T of its own not offered to the snap	hand: 1 red of 128 (1 beyond control)	KILLED
+L1-09	ends and meets not written (deadEnd)	hand: 6 red of 128 (6 beyond control)	KILLED
+L1-10	a crossing with a stop left an X at the close	hand: 6 red of 128 (6 beyond control)	KILLED
+L1-11	... and after the trim	hand: 2 red of 128 (2 beyond control)	KILLED
+L1-12	a T only where neither way runs through	hand: 8 red of 128 (8 beyond control)	KILLED
+L1-13	every crossing made a T	hand: 8 red of 128 (8 beyond control)	KILLED
+L1-14	the crossing on the last point left out again	hand: 1 red of 128 (1 beyond control)	KILLED
+L1-15	an X beside a snap	hand: 1 red of 128 (1 beyond control)	KILLED
+L1-16	the bare end laid with the chain where the segments run out	hand: 2 red of 128 (2 beyond control)	KILLED
+L1-17	the refused mark not counted	hand: 1 red of 128 (1 beyond control)	KILLED
+L1-18	the ends not read again	hand: 4 red of 128 (4 beyond control)	KILLED
+L1-19	the junctions there not asked (joinEnds)	hand: 27 red of 128 (27 beyond control)	KILLED
+L1-20	the way there not the first by id (joinEnds)	hand: 1 red of 128 (1 beyond control)	KILLED
+L1-21	ends and meets not written there (joinEnds)	hand: 3 red of 128 (3 beyond control)	KILLED
+L1-22	a street without a line kept where another has ended on it	hand: 1 red of 128 (1 beyond control)	KILLED
+L1-23	the junctions that name it left as they are	hand: 1 red of 128 (1 beyond control)	KILLED
+L1-24	the other's meets left	hand: 1 red of 128 (1 beyond control)	KILLED
+L1-25	a street that others meet pruned for its length	hand: 2 red of 128 (2 beyond control)	KILLED
+L1-26	the line read in the arena's order	hand: 12 red of 128 (12 beyond control)	KILLED
+L1-27	the line read from its other end	hand: 60 red of 128 (60 beyond control)	KILLED
+L2-01	what is met in the step's first centimetre left out of the hits	hand: 5 red of 128 (5 beyond control); towns: 0 red of 2 (0 beyond control)	KILLED
+L2-02	the centimetre forgiven for every kind	hand: 5 red of 128 (5 beyond control); towns: 2 red of 2 (2 beyond control)	KILLED
+L2-03	a way met at its start	hand: 58 red of 128 (58 beyond control)	KILLED
+L2-04	the end as laid not read	hand: 5 red of 128 (5 beyond control)	KILLED
+L2-05	a touch of the laid path read at the step's end	hand: 3 red of 128 (3 beyond control)	KILLED
+L2-06	the path to a square foot asked of nothing	hand: 1 red of 128 (1 beyond control)	KILLED
+L2-07	the path to a near miss asked of nothing	hand: 3 red of 128 (3 beyond control)	KILLED
+L2-08	the bay not seen	hand: 6 red of 128 (6 beyond control)	KILLED
+L2-09	the step ended on the second meeting	hand: 3 red of 128 (3 beyond control)	KILLED
+L2-10	a second meeting at the step's own end left alone	hand: 2 red of 128 (2 beyond control)	KILLED
+L2-11	the bay's middle not asked again	hand: 1 red of 128 (1 beyond control)	KILLED
+L2-12	a side run along not read as an exit	hand: 1 red of 128 (1 beyond control)	KILLED
+L2-13	the exit the first meeting, as S8 has it	hand: 2 red of 128 (2 beyond control)	KILLED
+L2-14	a first point beyond the edge not counted	hand: 1 red of 128 (1 beyond control)	KILLED
+L2-15	a last point inside not asked for	hand: 1 red of 128 (1 beyond control)	KILLED
+L2-16	a crossing beyond the cut left to go with the tail	hand: 1 red of 128 (1 beyond control)	KILLED
+L2-17	the end laid back inside left provisional	hand: 2 red of 128 (2 beyond control)	KILLED
+L2-18	settle without the way's own flag	hand: 27 red of 128 (27 beyond control)	KILLED
+L2-19	the exit read from the whole line asked for	hand: 1 red of 128 (1 beyond control)	KILLED
+L3-01	a run never turned in fromOrigin	bar1: 7 red of 7 (7 beyond control)	KILLED
+L3-02	the record's first point in metricDoc again	bar1: 7 red of 7 (7 beyond control)	KILLED
+L3-03	the record's point in city.test.ts	city: 4 red of 11 (2 beyond control)	KILLED
+L3-04	the record's point in metricDocOf	derive: 2 red of 12 (2 beyond control)	KILLED
+L5-01	the farthest such vertex taken (findLastIndex)	hand: 1 red of 128 (1 beyond control); rim31: 0 red of 1 (0 beyond control)	KILLED
+L5-02	the class not asked by the prune	hand: 0 red of 128 (0 beyond control); rim31: 1 red of 1 (1 beyond control)	KILLED

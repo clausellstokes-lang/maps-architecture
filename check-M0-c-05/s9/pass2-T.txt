@@ -1,0 +1,2 @@
+ha900-4: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",22]]
+ha900p-1: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",104]]

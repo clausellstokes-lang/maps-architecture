@@ -1,0 +1,53 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M2/plat
+
+ ❯ |bench| test/fusion/derive.test.ts (12 tests | 2 failed) 39632ms
+   ✓ the fusion run’s stand-in districts (C-0034) (2)
+     ✓ each walled coarse face its own district, banded by 1 − d ÷ R from the plaza, its stage the innermost wall holding it 3ms
+     ✓ the corpus re-runs on the stand-in faces as read before S8: one face each, far fewer than the blocks 0ms
+   ✓ the integrated run’s districts (1)
+     ✓ banded by the district’s pass-1 prosperity cut by the town’s FieldBands; the corpus on S6’s faces, before S8 0ms
+   ❯ both runs (9)
+     ✓ fusion: the face counts, the bands' samples, the cut lengths in metres 1ms
+     × fusion: the street network holds every S4 / S5 way and every lane; S5c's streets read from their origin 12ms
+     ✓ fusion: roads leaving each walled stage counted against its main gates; no lane in a wall strip 9ms
+     ✓ fusion: the work rows — S5c's two counters per growth stage, S8's three per district, units the law inverted 1ms
+     ✓ integrated: the face counts, the bands' samples, the cut lengths in metres 1ms
+     × integrated: the street network holds every S4 / S5 way and every lane; S5c's streets read from their origin 7ms
+     ✓ integrated: roads leaving each walled stage counted against its main gates; no lane in a wall strip 8ms
+     ✓ integrated: the work rows — S5c's two counters per growth stage, S8's three per district, units the law inverted 3ms
+     ✓ the restart guard counts a registered stage the order never ran 3927ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/fusion/derive.test.ts > both runs > fusion: the street network holds every S4 / S5 way and every lane; S5c's streets read from their origin
+ FAIL  |bench| test/fusion/derive.test.ts > both runs > integrated: the street network holds every S4 / S5 way and every lane; S5c's streets read from their origin
+AssertionError: expected { x: -9732, y: 17000 } to deeply equal { x: 5359, y: 23543 }
+
+- Expected
++ Received
+
+  {
+-   "x": 5359,
+-   "y": 23543,
++   "x": -9732,
++   "y": 17000,
+  }
+
+ ❯ test/fusion/derive.test.ts:157:27
+    155|       const w2 = doc2.ways.find((w) => w.id === one.way.id);
+    156|       const w1 = doc.ways.find((w) => w.id === one.way.id);
+    157|       expect(w2?.line[0]).toEqual(vertexOf(d, one.way.to));
+       |                           ^
+    158|       expect(w2?.line).toEqual(w1?.line.slice().reverse());
+    159|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)
+   Start at  21:06:57
+   Duration  46.13s (tests 86%, transform 12%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L3-04.derive.json

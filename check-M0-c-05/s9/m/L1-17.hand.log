@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M2/plat
+
+ ❯ |layout| test/growth/s5cd/ends.test.ts (16 tests | 1 failed) 322ms
+   ❯ a street whose walk stops ends on the vertex the insertion laid its last point on (10)
+     ✓ the wall’s setback line 5 cm ahead (side 1) takes it: an `end` junction on the line 61ms
+     ✓ the wall’s setback line 24 cm ahead (side 1) takes it: an `end` junction on the line 30ms
+     ✓ the wall’s setback line 5 cm ahead (side -1) takes it: an `end` junction on the line 13ms
+     ✓ 10 cm beyond a way that then runs beside it, it goes back on its crossing: it never crossed, and ends there in a T 12ms
+     ✓ on the crossed way, 28 cm along it from the crossing: a T of its own with that way 18ms
+     ✓ that T is offered to the snap as every T is: a street that ends there later is its third arm 20ms
+     ✓ on a vertex where two other ways meet in a junction of theirs: a T of its own beside it, as a step that ends there takes 18ms
+     ✓ on a vertex where another street already ended on it: that T stays, and the end takes an `end` junction beside it 21ms
+     ✓ its segments run out on a way it then never crosses: the crossing is the T it ends in 15ms
+     × an end the kernel will not mark (planted) leaves a bearing for `to`, counted under `intermediates`, and the street stands 23ms
+   ✓ a crossing the lattice puts on the step’s own last point is a crossing (3)
+     ✓ the walk goes on: an X there 20ms
+     ✓ the walk stops there: a T 9ms
+     ✓ the step ends on a junction standing there (a snap): that junction takes it, no X beside it 21ms
+   ✓ a crossing on whose vertex one of its two ways starts or stops is a T (3)
+     ✓ the way it crosses stops 5 cm beyond 15ms
+     ✓ the street starts 5 cm before it 16ms
+     ✓ the street stops 10 cm beyond it, on the wall’s setback line 9ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1099ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 377ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts (43 tests | 3 skipped) 484ms
+ ✓ |layout| test/growth/s5cd/edge.test.ts (25 tests | 2 skipped) 340ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > an end the kernel will not mark (planted) leaves a bearing for `to`, counted under `intermediates`, and the street stands
+AssertionError: expected {} to deeply equal { W_END_UNMARKED: 1 }
+
+- Expected
++ Received
+
+- {
+-   "W_END_UNMARKED": 1,
+- }
++ {}
+
+ ❯ test/growth/s5cd/ends.test.ts:138:33
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 127 passed | 5 skipped (133)
+   Start at  21:03:07
+   Duration  8.97s (transform 48%, tests 27%, import 23%, setup 2%)
+
+  Transform  |layout| transforming modules took 4.09s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L1-17.hand.json

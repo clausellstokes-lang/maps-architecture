@@ -1,0 +1,28 @@
+GKEYS [
+  'slice',     'kernel',
+  'key',       'water',
+  'plaza',     'rg',
+  'field',     'outward',
+  'enclosure', 'lastWithLand',
+  'ways',      'junctions',
+  'stages',    'nextGateOrdinal',
+  'folded',    'report'
+] STAGE [
+  'k',          'regime',
+  'walled',     'boundary',
+  'foldedInto', 'count',
+  'crossings',  'picks',
+  'redraws',    'short',
+  'roads',      'unserved',
+  'ribbon',     'lowered',
+  'trace',      'gates',
+  'wall'
+]
+WAY {"id":"way:71","class":"lane","spine":{"role":"way","entity":"way:71"},"width":300,"from":{"kind":"junction","id":"junction:138"},"to":{"kind":"junction","id":"junction:139"},"growthStage":3,"epoch":0,"provisional":false,"lifecycle":{"existence":"generated","flags":{"locked":false,"pinned":false,"edited":false,"assigned":false},"since":{"epoch":0,"seq":0}}}
+WAY {"id":"way:72","class":"lane","spine":{"role":"way","entity":"way:72"},"width":300,"from":{"kind":"junction","id":"junction:140"},"to":{"kind":"junction","id":"junction:141"},"growthStage":3,"epoch":0,"provisional":false,"lifecycle":{"existence":"generated","flags":{"locked":false,"pinned":false,"edited":false,"assigned":false},"since":{"epoch":0,"seq":0}}}
+PATHS [
+  's#.growth.stages.#.trace.strips.lines.outer.#.#',
+  's#.growth.stages.#.boundary.lanes.#.points.#',
+  's#.growth.#.streets.#.points.#'
+]
+river 7 0 j2 23.2s {"S1":1870,"S3":2289,"S4":853,"S5":10238} walls 4+0 off0 8+0 off0 

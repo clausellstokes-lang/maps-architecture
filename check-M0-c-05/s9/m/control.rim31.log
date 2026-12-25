@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/T/plat
+
+ ✓ |layout| test/growth/s5cd/rim.test.ts (5 tests | 4 skipped) 6089ms
+   ✓ S5d's rim: a street of several steps keeps the part on its main road (Q247) (3)
+     ✓ seed 31: `way:55`, a lane that the trim cuts to 32 cm, stays: for their length secondaries alone are pruned (N-s8c-4) 6087ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 4 skipped (5)
+   Start at  21:07:20
+   Duration  10.92s (tests 57%, transform 37%, import 6%)
+
+  Transform  |layout| transforming modules took 3.95s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/control.rim31.json

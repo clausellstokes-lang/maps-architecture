@@ -1,0 +1,16 @@
+ha900p-1: knots inside a street's line that stand outside an unwalled stage's edge or less than 1 cm inside it: 0
+ha900p-1: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",100]]
+plain-21: knots inside a street's line that stand outside an unwalled stage's edge or less than 1 cm inside it: 0
+plain-21: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",116]]
+flat-31: knots inside a street's line that stand outside an unwalled stage's edge or less than 1 cm inside it: 9
+    way:114 @-154927,-19833 inside by 0.999 cm
+    way:114 @-156041,-16250 outside by 2679.475 cm
+    way:114 @-156800,-13702 outside by 4569.526 cm
+    way:114 @-157635,-10108 outside by 7657.984 cm
+    way:114 @-158249,-7563 outside by 10104.140 cm
+    way:114 @-158604,-4292 outside by 13151.927 cm
+flat-31: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",106]]
+plain-1: knots inside a street's line that stand outside an unwalled stage's edge or less than 1 cm inside it: 0
+plain-1: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",90]]
+flat-5: knots inside a street's line that stand outside an unwalled stage's edge or less than 1 cm inside it: 0
+flat-5: streets passing a line that is no way at an interior vertex: 0; roles met at street vertices [["setback",104]]

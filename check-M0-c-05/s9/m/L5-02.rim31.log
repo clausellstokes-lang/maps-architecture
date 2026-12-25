@@ -1,0 +1,77 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M1/plat
+
+ ❯ |layout| test/growth/s5cd/rim.test.ts (5 tests | 1 failed | 4 skipped) 5766ms
+   ↓ S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for four times its land) (2)
+     ↓ the trim runs on the rim's record, which holds provisional streets, each on its own one-armed `end` row
+     ↓ the trim cuts each at the GROWN boundary and leaves none provisional; the prune then takes the short dangling ones
+   ❯ S5d's rim: a street of several steps keeps the part on its main road (Q247) (3)
+     ↓ seed 28: way:23
+     ↓ seed 54: way:23
+     × seed 31: `way:55`, a lane that the trim cuts to 32 cm, stays: for their length secondaries alone are pruned (N-s8c-4) 5765ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 31: `way:55`, a lane that the trim cuts to 32 cm, stays: for their length secondaries alone are pruned (N-s8c-4)
+AssertionError: expected [ 'way:55', 'way:54', 'way:46', …(3) ] to deeply equal [ 'way:54', 'way:46', 'way:37', …(2) ]
+
+- Expected
++ Received
+
+@@ -1,6 +1,7 @@
+  [
++   "way:55",
+    "way:54",
+    "way:46",
+    "way:37",
+    "way:29",
+    "way:26",
+
+ ❯ test/growth/s5cd/rim.test.ts:161:55
+    159|     expect.soft(d.rimPrune?.refused).toEqual({});
+    160|     expect.soft(d.rimPrune?.trimmed.find((q) => q.way === 'way:55')?.c…
+    161|     expect.soft(d.rimPrune?.pruned.map((q) => q.way)).toEqual(['way:54…
+       |                                                       ^
+    162|     const st = d.rim?.streets.find((s) => s.way.id === 'way:55');
+    163|     expect.soft([st?.way.class, st?.ends, st?.provisional, Math.round(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 31: `way:55`, a lane that the trim cuts to 32 cm, stays: for their length secondaries alone are pruned (N-s8c-4)
+AssertionError: expected [ undefined, undefined, undefined, +0 ] to deeply equal [ 'lane', 'dead', false, 32 ]
+
+- Expected
++ Received
+
+  [
+-   "lane",
+-   "dead",
+-   false,
+-   32,
++   undefined,
++   undefined,
++   undefined,
++   0,
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:163:103
+    161|     expect.soft(d.rimPrune?.pruned.map((q) => q.way)).toEqual(['way:54…
+    162|     const st = d.rim?.streets.find((s) => s.way.id === 'way:55');
+    163|     expect.soft([st?.way.class, st?.ends, st?.provisional, Math.round(…
+       |                                                                                                       ^
+    164|   });
+    165| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  21:06:49
+   Duration  10.45s (tests 56%, transform 37%, import 6%)
+
+  Transform  |layout| transforming modules took 3.83s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L5-02.rim31.json

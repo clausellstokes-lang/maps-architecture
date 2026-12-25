@@ -1,0 +1,103 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M3/plat
+
+ ❯ |layout| test/growth/s5cd/trim.test.ts (43 tests | 1 failed | 3 skipped) 542ms
+   ✓ the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) (6)
+     ✓ a real trim beside it (the end 10 m beyond the boundary): cut at the exit, a new `end` row there, the old one dropped 73ms
+     ✓ a trim of 30 cm (the exit beyond attractCm of the end): cut at the exit, a new `end` row 20ms
+     ✓ the exit 0.4 cm short of the end (on the lattice, the end itself): no stretch removed, no refusal, the street final with its own `end` row 11ms
+     ✓ the exit 2 cm short of the end (way:65's case: within attractCm, the cut lands on the end vertex): no stretch removed, no refusal, the street final with its own `end` row 11ms
+     ✓ the exit 26 cm short of the end (attractCm, inclusive): no stretch removed, no refusal, the street final with its own `end` row 7ms
+     ✓ a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8) 9ms
+   ✓ the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) (6)
+     ✓ its `to` names no row: `E_DEGENERATE` counted, the street left provisional, nothing written 25ms
+     ✓ its `to` is a bearing (an end the kernel would not mark): `E_DEGENERATE` counted, the street left provisional, nothing written 17ms
+     ✓ its end row holds a second arm: `E_DEGENERATE` counted, the street left provisional, nothing written 16ms
+     ✓ its end row is of another kind (a T): `E_DEGENERATE` counted, the street left provisional, nothing written 16ms
+     ✓ its end row is another street's: `E_DEGENERATE` counted, the street left provisional, nothing written 11ms
+     ✓ a street whose step ends within the snap reach of a dead end does not snap to it: the `end` row keeps its one arm 30ms
+   ❯ the trim asks what else stands on the part it removes, just beyond the boundary (Q243) (16)
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond 26ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, the street running south (the trim reads its run in reverse) 20ms
+     ✓ an arterial across the provisional end, 45 degrees, 35 cm beyond 17ms
+     ✓ an arterial across the provisional end, 42 degrees, 27 cm beyond 11ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, on the end vertex itself: nothing to trim 16ms
+     ✓ an arterial across the provisional end, control: 45 degrees, 6 m beyond: the cut stays at the exit 17ms
+     ✓ an arterial across the provisional end, control: 90 degrees, 60 cm beyond, the street ending on it: the cut stays at the exit 17ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the straight one first: both end on the vertex they share 17ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 11ms
+     ✓ two provisional ends that cross, 35 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 12ms
+     ✓ by hand: a way that ends on its end vertex, 30 cm beyond the boundary: nothing to trim 9ms
+     ✓ by hand: control: an arterial across the part that stays, 40 cm inside: the cut stays at the exit 8ms
+     ✓ by hand: control: a way that ends on the street 10 cm inside the boundary: the cut lands on its vertex 8ms
+     ✓ by hand: a way that ends on the street within reach of the street's own T, the exit 10 cm beyond that T 6ms
+     × two other chains on the part to go, 20 and 50 cm beyond the boundary: the cut lands on the nearer (N-s8c-1) 18ms
+     ✓ control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways 9ms
+   ✓ the trim reads a street from the vertex its `from` junction stands on (Q247) (12)
+     ✓ north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept 6ms
+     ✓ north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept 8ms
+     ✓ south, the same as the first: cut at the boundary, the part on the main road kept 5ms
+     ✓ north, the first point on the bend itself: cut at the boundary, the part on the main road kept 4ms
+     ✓ south, the first point on the bend itself: cut at the boundary, the part on the main road kept 4ms
+     ✓ goes whole, with its T and its end row: 9 m inside, 50 m outside: the inner part is shorter than a block 5ms
+     ✓ goes whole, with its T and its end row: the exit 20 cm beyond its own T, on which the cut lands: nothing of it is inside 4ms
+     ✓ goes whole, with its T and its end row: the same, its first point on the bend itself 4ms
+     ✓ goes whole, with its T and its end row: the same, a lane 4ms
+     ✓ goes whole, with its T and its end row: the same, a lane whose first point the bend took 4ms
+     ✓ a street that comes back beside its own T: the end nearer to the recorded point is the wrong one 8ms
+     ✓ its `from` row on neither end: counted `E_RUNS`, nothing written, still provisional 6ms
+   ↓ the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) (2)
+     ↓ the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+     ↓ the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+   ↓ the trim on a town whose street it read from the wrong end (Q247) (1)
+     ↓ flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+ ✓ |layout| test/growth/s5cd/edge.test.ts (25 tests | 2 skipped) 425ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1231ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 388ms
+   ✓ the destination bias turns a step at most the legal angle (C-0260 (3)) (2)
+     ✓ property: a biased step never turns more than the legal angle from its heading 333ms
+ ✓ |layout| test/growth/s5cd/ends.test.ts (16 tests) 314ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > two other chains on the part to go, 20 and 50 cm beyond the boundary: the cut lands on the nearer (N-s8c-1)
+AssertionError: expected [ {}, [ [ 'way:20', +0, 5050 ] ], [] ] to deeply equal [ {}, [ [ 'way:20', +0, 5020 ] ], [] ]
+
+- Expected
++ Received
+
+@@ -2,10 +2,10 @@
+    {},
+    [
+      [
+        "way:20",
+        0,
+-       5020,
++       5050,
+      ],
+    ],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:379:29
+    377|     const c = byHand(6_500, [[-3_500, 5_020], [0, 5_020]], 5_000, null…
+    378|     layRows(c.k, [P(3_500, 5_050), P(0, 5_050)], 'way:8', []);
+    379|     expect.soft(trimmed(c)).toEqual([{}, [['way:20', 0, 5_020]], []]);
+       |                             ^
+    380|     expect.soft(chain(c.k, 'way:8').flat()).toContainEqual([0, 5_050]);
+    381|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 127 passed | 5 skipped (133)
+   Start at  21:06:09
+   Duration  9.69s (transform 47%, tests 28%, import 24%, setup 2%)
+
+  Transform  |layout| transforming modules took 4.24s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L5-01.hand.json

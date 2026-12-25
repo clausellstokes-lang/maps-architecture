@@ -1,0 +1,4 @@
+24217 stray junction:4 (T) names way:9, which does not pass its vertex
+44619 end way:20
+56208 end way:20
+{"skip":33078,"areas":14922,"streets":20778,"provisional":6862,"FAULT stray":1,"FAULT end":2}

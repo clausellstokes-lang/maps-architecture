@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M1/plat
+
+ ✓ |layout| test/growth/s5cd/edge.test.ts (25 tests | 2 skipped) 456ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1266ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 433ms
+   ✓ the destination bias turns a step at most the legal angle (C-0260 (3)) (2)
+     ✓ property: a biased step never turns more than the legal angle from its heading 319ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts (43 tests | 3 skipped) 537ms
+ ✓ |layout| test/growth/s5cd/ends.test.ts (16 tests) 298ms
+
+ Test Files  4 passed (4)
+      Tests  128 passed | 5 skipped (133)
+   Start at  21:06:37
+   Duration  10.46s (transform 48%, tests 26%, import 24%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.76s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L5-02.hand.json

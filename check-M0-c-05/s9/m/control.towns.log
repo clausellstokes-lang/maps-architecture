@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/T/plat
+
+ ✓ |layout| test/growth/s5cd/edge.test.ts (25 tests | 23 skipped) 32443ms
+   ✓ the towns whose streets went out into the fields (Q345) (2)
+     ✓ flat CITY, seed 86: no street of the last stage stands more than 5 m outside its edge and the last wall 16636ms
+     ✓ flat CITY, seed 31: no street of the last stage stands more than 5 m outside its edge and the last wall 15805ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 23 skipped (25)
+   Start at  21:06:42
+   Duration  37.20s (tests 88%, transform 10%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/control.towns.json

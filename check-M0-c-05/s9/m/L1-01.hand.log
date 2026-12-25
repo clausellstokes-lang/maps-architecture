@@ -1,0 +1,80 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M1/plat
+
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1316ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 366ms
+   ✓ the destination bias turns a step at most the legal angle (C-0260 (3)) (2)
+     ✓ property: a biased step never turns more than the legal angle from its heading 307ms
+   ✓ the wall, shores and reservations (4)
+     ✓ property: a step never crosses a band (the wall is never crossed) 388ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts (43 tests | 3 skipped) 587ms
+ ✓ |layout| test/growth/s5cd/edge.test.ts (25 tests | 2 skipped) 401ms
+ ❯ |layout| test/growth/s5cd/ends.test.ts (16 tests | 1 failed) 280ms
+   ❯ a street whose walk stops ends on the vertex the insertion laid its last point on (10)
+     ✓ the wall’s setback line 5 cm ahead (side 1) takes it: an `end` junction on the line 50ms
+     ✓ the wall’s setback line 24 cm ahead (side 1) takes it: an `end` junction on the line 16ms
+     ✓ the wall’s setback line 5 cm ahead (side -1) takes it: an `end` junction on the line 10ms
+     ✓ 10 cm beyond a way that then runs beside it, it goes back on its crossing: it never crossed, and ends there in a T 17ms
+     ✓ on the crossed way, 28 cm along it from the crossing: a T of its own with that way 12ms
+     × that T is offered to the snap as every T is: a street that ends there later is its third arm 26ms
+     ✓ on a vertex where two other ways meet in a junction of theirs: a T of its own beside it, as a step that ends there takes 27ms
+     ✓ on a vertex where another street already ended on it: that T stays, and the end takes an `end` junction beside it 24ms
+     ✓ its segments run out on a way it then never crosses: the crossing is the T it ends in 8ms
+     ✓ an end the kernel will not mark (planted) leaves a bearing for `to`, counted under `intermediates`, and the street stands 15ms
+   ✓ a crossing the lattice puts on the step’s own last point is a crossing (3)
+     ✓ the walk goes on: an X there 17ms
+     ✓ the walk stops there: a T 8ms
+     ✓ the step ends on a junction standing there (a snap): that junction takes it, no X beside it 7ms
+   ✓ a crossing on whose vertex one of its two ways starts or stops is a T (3)
+     ✓ the way it crosses stops 5 cm beyond 14ms
+     ✓ the street starts 5 cm before it 13ms
+     ✓ the street stops 10 cm beyond it, on the wall’s setback line 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > that T is offered to the snap as every T is: a street that ends there later is its third arm
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -8,13 +8,13 @@
+        "kind": "junction",
+      },
+    ],
+    [
+      "way:21",
+-     "snap",
+-     "junction:3",
++     "T",
++     "way:20",
+      {
+-       "id": "junction:3",
++       "id": "junction:4",
+        "kind": "junction",
+      },
+    ],
+  ]
+
+ ❯ test/growth/s5cd/ends.test.ts:109:77
+    107|     const lines: Line[] = [['way', 'way:9', [[-6_428, -4_448], [1_000,…
+    108|     const g = grown(lines, { bias: false, seeds: [{ at: P(-6_876, 10_1…
+    109|     expect(g.rec.streets.map((s) => [s.way.id, s.ends, s.meets, s.way.…
+       |                                                                             ^
+    110|       ['way:20', 'T', 'way:9', { kind: 'junction', id: 'junction:3' }],
+    111|       ['way:21', 'snap', 'junction:3', { kind: 'junction', id: 'juncti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 127 passed | 5 skipped (133)
+   Start at  21:02:14
+   Duration  9.57s (transform 46%, tests 29%, import 23%, setup 2%)
+
+  Transform  |layout| transforming modules took 4.12s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L1-01.hand.json

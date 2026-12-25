@@ -1,0 +1,71 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M3/plat
+
+ ✓ |layout| test/growth/s5cd/edge.test.ts (25 tests | 2 skipped) 383ms
+ ❯ |layout| test/growth/s5cd/ends.test.ts (16 tests | 1 failed) 319ms
+   ✓ a street whose walk stops ends on the vertex the insertion laid its last point on (10)
+     ✓ the wall’s setback line 5 cm ahead (side 1) takes it: an `end` junction on the line 66ms
+     ✓ the wall’s setback line 24 cm ahead (side 1) takes it: an `end` junction on the line 14ms
+     ✓ the wall’s setback line 5 cm ahead (side -1) takes it: an `end` junction on the line 11ms
+     ✓ 10 cm beyond a way that then runs beside it, it goes back on its crossing: it never crossed, and ends there in a T 22ms
+     ✓ on the crossed way, 28 cm along it from the crossing: a T of its own with that way 16ms
+     ✓ that T is offered to the snap as every T is: a street that ends there later is its third arm 29ms
+     ✓ on a vertex where two other ways meet in a junction of theirs: a T of its own beside it, as a step that ends there takes 27ms
+     ✓ on a vertex where another street already ended on it: that T stays, and the end takes an `end` junction beside it 25ms
+     ✓ its segments run out on a way it then never crosses: the crossing is the T it ends in 14ms
+     ✓ an end the kernel will not mark (planted) leaves a bearing for `to`, counted under `intermediates`, and the street stands 13ms
+   ❯ a crossing the lattice puts on the step’s own last point is a crossing (3)
+     ✓ the walk goes on: an X there 18ms
+     ✓ the walk stops there: a T 7ms
+     × the step ends on a junction standing there (a snap): that junction takes it, no X beside it 15ms
+   ✓ a crossing on whose vertex one of its two ways starts or stops is a T (3)
+     ✓ the way it crosses stops 5 cm beyond 13ms
+     ✓ the street starts 5 cm before it 15ms
+     ✓ the street stops 10 cm beyond it, on the wall’s setback line 11ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1089ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 367ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts (43 tests | 3 skipped) 535ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a crossing the lattice puts on the step’s own last point is a crossing > the step ends on a junction standing there (a snap): that junction takes it, no X beside it
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+@@ -4,10 +4,11 @@
+      "junction:90",
+      "junction:90",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
++     "junction:1 T [way:20 way:9] 0,3250",
+    ],
+    "line": [
+      [
+        0,
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:156:21
+    154|     // the T of an earlier street on way:9: the line as the index hold…
+    155|     const g = grown([['way', 'way:9', [[-20_000, 3_249], [20_000, 3_25…
+    156|     expect(read(g)).toEqual({ line: [[0, 0], [0, 3_250]], ends: ['snap…
+       |                     ^
+    157|   });
+    158| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 127 passed | 5 skipped (133)
+   Start at  21:02:57
+   Duration  8.83s (transform 47%, tests 28%, import 23%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.92s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L1-15.hand.json

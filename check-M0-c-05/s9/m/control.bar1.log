@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/T/plat
+
+stdout | test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"1-6","junctions":{"p5":78.99085279613915,"median":91.52380643906864,"share4":0.02108433734939759},"drift":{"windows":1,"p50":17.33462913731348,"over90":0},"seeds":[{"seed":1,"p5":81.06567086123079,"median":91.50951636039855,"share4":0.017964071856287425,"grown":136},{"seed":2,"p5":77.74980895089924,"median":91.33212076864294,"share4":0.03426791277258567,"grown":263},{"seed":3,"p5":79.45796743573969,"median":91.6427991552938,"share4":0.013114754098360656,"grown":247},{"seed":4,"p5":80.68317160121516,"median":91.43863668576877,"share4":0,"grown":192},{"seed":5,"p5":77.43660560446462,"median":91.21919624725342,"share4":0.030136986301369864,"grown":287},{"seed":6,"p5":78.48230599694442,"median":91.88156683598078,"share4":0.02214022140221402,"grown":226}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-1.test.ts (7 tests) 70166ms
+   ✓ the S5 bar on the flat fixture, seeds 1 – 6 (7)
+     ✓ seed 1 19996ms
+     ✓ seed 2 5719ms
+     ✓ seed 3 17179ms
+     ✓ seed 4 5609ms
+     ✓ seed 5 5222ms
+     ✓ seed 6 16250ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  21:07:32
+   Duration  74.79s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/control.bar1.json

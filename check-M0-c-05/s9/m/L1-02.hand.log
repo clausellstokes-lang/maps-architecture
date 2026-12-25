@@ -1,0 +1,152 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M2/plat
+
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1393ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 440ms
+   ✓ the destination bias turns a step at most the legal angle (C-0260 (3)) (2)
+     ✓ property: a biased step never turns more than the legal angle from its heading 379ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts (43 tests | 3 skipped) 577ms
+ ✓ |layout| test/growth/s5cd/edge.test.ts (25 tests | 2 skipped) 391ms
+ ❯ |layout| test/growth/s5cd/ends.test.ts (16 tests | 3 failed) 329ms
+   ❯ a street whose walk stops ends on the vertex the insertion laid its last point on (10)
+     ✓ the wall’s setback line 5 cm ahead (side 1) takes it: an `end` junction on the line 61ms
+     ✓ the wall’s setback line 24 cm ahead (side 1) takes it: an `end` junction on the line 19ms
+     ✓ the wall’s setback line 5 cm ahead (side -1) takes it: an `end` junction on the line 13ms
+     × 10 cm beyond a way that then runs beside it, it goes back on its crossing: it never crossed, and ends there in a T 40ms
+     ✓ on the crossed way, 28 cm along it from the crossing: a T of its own with that way 20ms
+     ✓ that T is offered to the snap as every T is: a street that ends there later is its third arm 23ms
+     ✓ on a vertex where two other ways meet in a junction of theirs: a T of its own beside it, as a step that ends there takes 23ms
+     ✓ on a vertex where another street already ended on it: that T stays, and the end takes an `end` junction beside it 30ms
+     × its segments run out on a way it then never crosses: the crossing is the T it ends in 13ms
+     ✓ an end the kernel will not mark (planted) leaves a bearing for `to`, counted under `intermediates`, and the street stands 8ms
+   ❯ a crossing the lattice puts on the step’s own last point is a crossing (3)
+     ✓ the walk goes on: an X there 15ms
+     × the walk stops there: a T 13ms
+     ✓ the step ends on a junction standing there (a snap): that junction takes it, no X beside it 11ms
+   ✓ a crossing on whose vertex one of its two ways starts or stops is a T (3)
+     ✓ the way it crosses stops 5 cm beyond 12ms
+     ✓ the street starts 5 cm before it 14ms
+     ✓ the street stops 10 cm beyond it, on the wall’s setback line 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > 10 cm beyond a way that then runs beside it, it goes back on its crossing: it never crossed, and ends there in a T
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+@@ -1,14 +1,15 @@
+  {
+    "ends": [
+-     "T",
+-     "way:9",
+-     "junction:1",
++     "dead",
++     null,
++     "junction:2",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+      "junction:1 T [way:20 way:9] 0,3240",
++     "junction:2 end [way:20] 0,3240",
+    ],
+    "line": [
+      [
+        0,
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:94:21
+     92|     const g = grown([['way', 'way:9', [[-20_000, 3_240], [500, 3_240],…
+     93|     expect(g.rec.streets[0].points.map((q) => [q.x, q.y])).toEqual([[0…
+     94|     expect(read(g)).toEqual({ line: [[0, 0], [0, 3_240]], ends: ['T', …
+       |                     ^
+     95|     expect(g.rec.intermediates).toEqual({});
+     96|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > its segments run out on a way it then never crosses: the crossing is the T it ends in
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+@@ -1,14 +1,15 @@
+  {
+    "ends": [
+-     "T",
+-     "way:9",
+-     "junction:1",
++     "dead",
++     null,
++     "junction:2",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+      "junction:1 T [way:20 way:9] 0,3240",
++     "junction:2 end [way:20] 0,3240",
+    ],
+    "line": [
+      [
+        0,
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:132:21
+    130|   it('its segments run out on a way it then never crosses: the crossin…
+    131|     const g = grown([['way', 'way:9', [[-20_000, 3_240], [20_000, 3_24…
+    132|     expect(read(g)).toEqual({ line: [[0, 0], [0, 3_240]], ends: ['T', …
+       |                     ^
+    133|   });
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a crossing the lattice puts on the step’s own last point is a crossing > the walk stops there: a T
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+@@ -1,14 +1,15 @@
+  {
+    "ends": [
+-     "T",
+-     "way:9",
+-     "junction:1",
++     "dead",
++     null,
++     "junction:2",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+      "junction:1 T [way:20 way:9] 0,3250",
++     "junction:2 end [way:20] 0,3250",
+    ],
+    "line": [
+      [
+        0,
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:151:21
+    149|   it('the walk stops there: a T', () => {
+    150|     const g = grown([['way', 'way:9', [[-20_000, 3_249], [1_000, 3_250…
+    151|     expect(read(g)).toEqual({ line: [[0, 0], [0, 3_250]], ends: ['T', …
+       |                     ^
+    152|   });
+    153|   it('the step ends on a junction standing there (a snap): that juncti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  3 failed | 125 passed | 5 skipped (133)
+   Start at  21:02:14
+   Duration  9.77s (transform 46%, tests 30%, import 23%, setup 2%)
+
+  Transform  |layout| transforming modules took 4.17s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L1-02.hand.json

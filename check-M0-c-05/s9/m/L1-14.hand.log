@@ -1,0 +1,65 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M2/plat
+
+ ✓ |layout| test/growth/s5cd/edge.test.ts (25 tests | 2 skipped) 380ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1154ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 380ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts (43 tests | 3 skipped) 520ms
+ ❯ |layout| test/growth/s5cd/ends.test.ts (16 tests | 1 failed) 349ms
+   ✓ a street whose walk stops ends on the vertex the insertion laid its last point on (10)
+     ✓ the wall’s setback line 5 cm ahead (side 1) takes it: an `end` junction on the line 63ms
+     ✓ the wall’s setback line 24 cm ahead (side 1) takes it: an `end` junction on the line 22ms
+     ✓ the wall’s setback line 5 cm ahead (side -1) takes it: an `end` junction on the line 14ms
+     ✓ 10 cm beyond a way that then runs beside it, it goes back on its crossing: it never crossed, and ends there in a T 21ms
+     ✓ on the crossed way, 28 cm along it from the crossing: a T of its own with that way 14ms
+     ✓ that T is offered to the snap as every T is: a street that ends there later is its third arm 24ms
+     ✓ on a vertex where two other ways meet in a junction of theirs: a T of its own beside it, as a step that ends there takes 25ms
+     ✓ on a vertex where another street already ended on it: that T stays, and the end takes an `end` junction beside it 28ms
+     ✓ its segments run out on a way it then never crosses: the crossing is the T it ends in 15ms
+     ✓ an end the kernel will not mark (planted) leaves a bearing for `to`, counted under `intermediates`, and the street stands 17ms
+   ❯ a crossing the lattice puts on the step’s own last point is a crossing (3)
+     × the walk goes on: an X there 30ms
+     ✓ the walk stops there: a T 10ms
+     ✓ the step ends on a junction standing there (a snap): that junction takes it, no X beside it 13ms
+   ✓ a crossing on whose vertex one of its two ways starts or stops is a T (3)
+     ✓ the way it crosses stops 5 cm beyond 16ms
+     ✓ the street starts 5 cm before it 18ms
+     ✓ the street stops 10 cm beyond it, on the wall’s setback line 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a crossing the lattice puts on the step’s own last point is a crossing > the walk goes on: an X there
+AssertionError: expected [ …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "junction:0 T [way:0 way:20] 0,0",
+-   "junction:1 X [way:20 way:9] 0,3250",
+-   "junction:2 end [way:20] 0,40000",
++   "junction:1 end [way:20] 0,40000",
+  ]
+
+ ❯ test/growth/s5cd/ends.test.ts:147:31
+    145|     const g = grown([['way', 'way:9', [[-20_000, 3_249], [20_000, 3_25…
+    146|     expect(g.rec.steps.accepted).toBe(13);
+    147|     expect(read(g).junctions).toEqual([ORIGIN, 'junction:1 X [way:20 w…
+       |                               ^
+    148|   });
+    149|   it('the walk stops there: a T', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 127 passed | 5 skipped (133)
+   Start at  21:02:57
+   Duration  8.95s (transform 47%, tests 29%, import 23%, setup 2%)
+
+  Transform  |layout| transforming modules took 3.91s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L1-14.hand.json

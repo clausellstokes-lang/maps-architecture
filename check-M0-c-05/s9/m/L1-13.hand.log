@@ -1,0 +1,254 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M1/plat
+
+ ❯ |layout| test/growth/s5cd/ends.test.ts (16 tests | 4 failed) 359ms
+   ❯ a street whose walk stops ends on the vertex the insertion laid its last point on (10)
+     ✓ the wall’s setback line 5 cm ahead (side 1) takes it: an `end` junction on the line 58ms
+     ✓ the wall’s setback line 24 cm ahead (side 1) takes it: an `end` junction on the line 29ms
+     ✓ the wall’s setback line 5 cm ahead (side -1) takes it: an `end` junction on the line 16ms
+     ✓ 10 cm beyond a way that then runs beside it, it goes back on its crossing: it never crossed, and ends there in a T 16ms
+     × on the crossed way, 28 cm along it from the crossing: a T of its own with that way 31ms
+     × that T is offered to the snap as every T is: a street that ends there later is its third arm 24ms
+     × on a vertex where two other ways meet in a junction of theirs: a T of its own beside it, as a step that ends there takes 25ms
+     ✓ on a vertex where another street already ended on it: that T stays, and the end takes an `end` junction beside it 16ms
+     ✓ its segments run out on a way it then never crosses: the crossing is the T it ends in 18ms
+     ✓ an end the kernel will not mark (planted) leaves a bearing for `to`, counted under `intermediates`, and the street stands 20ms
+   ❯ a crossing the lattice puts on the step’s own last point is a crossing (3)
+     × the walk goes on: an X there 20ms
+     ✓ the walk stops there: a T 10ms
+     ✓ the step ends on a junction standing there (a snap): that junction takes it, no X beside it 30ms
+   ✓ a crossing on whose vertex one of its two ways starts or stops is a T (3)
+     ✓ the way it crosses stops 5 cm beyond 12ms
+     ✓ the street starts 5 cm before it 16ms
+     ✓ the street stops 10 cm beyond it, on the wall’s setback line 13ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1219ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 380ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts (43 tests | 3 skipped) 569ms
+ ❯ |layout| test/growth/s5cd/edge.test.ts (25 tests | 4 failed | 2 skipped) 426ms
+   ✓ a street’s last knot less than a centimetre from the stage’s edge (9)
+     ✓ half a centimetre before the edge: the step that passes the edge is provisional, the street’s last, and is trimmed 56ms
+     ✓ on the edge: the step that passes the edge is provisional, the street’s last, and is trimmed 15ms
+     ✓ one centimetre before it: the step that passes the edge is provisional, the street’s last, and is trimmed 23ms
+     ✓ half a centimetre beyond it: the step that passes the edge is provisional, the street’s last, and is trimmed 10ms
+     ✓ a step that ends 0.9 cm inside the edge: the street goes no farther 10ms
+     ✓ a step that ends on an oblique edge: the street goes no farther 7ms
+     ✓ a step that ends on a corner that points inward: the street goes no farther 6ms
+     ✓ a step that ends 1 cm beside a corner that points inward, 0.3 cm before its side: the street goes no farther 16ms
+     ✓ a knot the lattice rounds over the edge: the step ends the street there 12ms
+   ❯ what the trim takes lies outside the stage (11)
+     ✓ a bay of the edge narrower than a step: the street ends in it, and no later street meets the part to go 41ms
+     ✓ a corner of the edge that the step as laid alone touches: the street ends at it, and no later street meets a part to go 9ms
+     ✓ a bay whose far side stands at the step’s own end: the street ends in the bay, and no later street ends on it 23ms
+     × a corner of the edge that only the insertion’s move brings under a street is no place to cut it: it is cut where its last step left 30ms
+     × two crossings before the edge that the insertion laid a centimetre beyond it: the street ends on the last, and no junction names it where it has gone 32ms
+     ✓ a street whose first point the insertion laid beyond the edge, on the bend of the way it leaves, lies beyond it whole: it goes 6ms
+     ✓ a street whose first point alone the insertion laid beyond the edge stays, up to where its last step left 15ms
+     ✓ a street cut on its own origin goes, and what had ended on it there ends on the way that it left 20ms
+     ✓ an end the insertion laid back inside leaves nothing to trim: the street is final 4ms
+     ✓ a cut on the vertex of an arterial 30 cm beyond the edge: the street ends on it in a T; one too short to stay goes whole 53ms
+     ✓ two streets cut on one vertex: one T of the two, the other keeps its `end` 14ms
+   ❯ a cut beside a crossing of the street’s own (2)
+     × 25 cm inside the edge takes the cut: the street stops there, a T 7ms
+     × 30 cm inside it does not: a crossing 7ms
+   ✓ the wall’s setback line (1)
+     ✓ half a centimetre beyond a knot it stops the street there 8ms
+   ↓ the towns whose streets went out into the fields (Q345) (2)
+     ↓ flat CITY, seed 86: no street of the last stage stands more than 5 m outside its edge and the last wall
+     ↓ flat CITY, seed 31: no street of the last stage stands more than 5 m outside its edge and the last wall
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > a corner of the edge that only the insertion’s move brings under a street is no place to cut it: it is cut where its last step left
+AssertionError: expected [ [ 'T', [ 'way:20', 'way:9' ] ] ] to deeply equal [ [ 'X', [ 'way:20', 'way:9' ] ] ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    [
+-     "X",
++     "T",
+      [
+        "way:20",
+        "way:9",
+      ],
+    ],
+
+ ❯ test/growth/s5cd/edge.test.ts:139:20
+    137|     expect(trim(c)).toEqual([{}, [['way:20', 0, 15_000]]]);
+    138|     expect(line(c, 'way:20')).toEqual([[0, 0], [25, 3_000], [0, 3_250]…
+    139|     expect(met(c)).toEqual([['X', ['way:20', 'way:9']]]);
+       |                    ^
+    140|     expect(strayArms(c.state)).toEqual([]);
+    141|     // the stage reaches out from the east to the corner, 9 m beyond t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > two crossings before the edge that the insertion laid a centimetre beyond it: the street ends on the last, and no junction names it where it has gone
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    [
+-     "X",
++     "T",
+      [
+        "way:10",
+        "way:20",
+      ],
+    ],
+
+ ❯ test/growth/s5cd/edge.test.ts:164:69
+    162|     expect(line(c, 'way:20')).toEqual([[0, 0], [23, 3_097], [5, 3_127]…
+    163|     expect(trim(c)).toEqual([{}, [['way:20', 5, 3_127]]]);
+    164|     expect(c.state.junctions.slice(1).map((j) => [j.kind, j.arms])).to…
+       |                                                                     ^
+    165|     expect(strayArms(c.state)).toEqual([]);
+    166|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a cut beside a crossing of the street’s own > 25 cm inside the edge takes the cut: the street stops there, a T
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a cut beside a crossing of the street’s own > 30 cm inside it does not: a crossing
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -20,11 +20,11 @@
+        ],
+      ],
+    ],
+    [
+      [
+-       "X",
++       "T",
+        [
+          "way:20",
+          "way:9",
+        ],
+      ],
+
+ ❯ test/growth/s5cd/edge.test.ts:241:33
+    239|     const c = grownIn([[-30_000, -20_000], [30_000, -20_000], [30_000,…
+    240|     const met = (): unknown[] => c.state.junctions.filter((j) => j.arm…
+    241|     expect([streets(c), met()]).toEqual([[['way:20', 'boundary', true,…
+       |                                 ^
+    242|     trim(c);
+    243|     expect([streets(c), met()]).toEqual([[['way:20', 'dead', false, la…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > on the crossed way, 28 cm along it from the crossing: a T of its own with that way
+AssertionError: expected { line: [ [ +0, +0 ], …(2) ], …(2) } to deeply equal { line: [ [ +0, +0 ], …(2) ], …(2) }
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "way:9",
+      "junction:2",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+-     "junction:1 X [way:20 way:9] 0,3213",
++     "junction:1 T [way:20 way:9] 0,3213",
+      "junction:2 T [way:20 way:9] 18,3235",
+    ],
+    "line": [
+      [
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:101:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > that T is offered to the snap as every T is: a street that ends there later is its third arm
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+  [
+    "junction:0 T [way:0 way:20] 0,0",
+-   "junction:1 X [way:20 way:9] 0,3213",
++   "junction:1 T [way:20 way:9] 0,3213",
+    "junction:2 T [way:21 way:7] -6876,10129",
+    "junction:3 T [way:20 way:21 way:9] 18,3235",
+  ]
+
+ ❯ test/growth/s5cd/ends.test.ts:113:31
+    111|       ['way:21', 'snap', 'junction:3', { kind: 'junction', id: 'juncti…
+    112|     ]);
+    113|     expect(read(g).junctions).toEqual([ORIGIN, 'junction:1 X [way:20 w…
+       |                               ^
+    114|   });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > on a vertex where two other ways meet in a junction of theirs: a T of its own beside it, as a step that ends there takes
+AssertionError: expected { line: [ [ +0, +0 ], …(2) ], …(2) } to deeply equal { line: [ [ +0, +0 ], …(2) ], …(2) }
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "way:7",
+      "junction:2",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+-     "junction:1 X [way:20 way:9] 0,3200",
++     "junction:1 T [way:20 way:9] 0,3200",
+      "junction:2 T [way:20 way:7] 15,3260",
+    ],
+    "line": [
+      [
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:120:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a crossing the lattice puts on the step’s own last point is a crossing > the walk goes on: an X there
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "junction:0 T [way:0 way:20] 0,0",
+-   "junction:1 X [way:20 way:9] 0,3250",
++   "junction:1 T [way:20 way:9] 0,3250",
+    "junction:2 end [way:20] 0,40000",
+  ]
+
+ ❯ test/growth/s5cd/ends.test.ts:147:31
+    145|     const g = grown([['way', 'way:9', [[-20_000, 3_249], [20_000, 3_25…
+    146|     expect(g.rec.steps.accepted).toBe(13);
+    147|     expect(read(g).junctions).toEqual([ORIGIN, 'junction:1 X [way:20 w…
+       |                               ^
+    148|   });
+    149|   it('the walk stops there: a T', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  8 failed | 120 passed | 5 skipped (133)
+   Start at  21:02:57
+   Duration  9.11s (transform 46%, tests 30%, import 22%, setup 2%)
+
+  Transform  |layout| transforming modules took 3.91s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L1-13.hand.json

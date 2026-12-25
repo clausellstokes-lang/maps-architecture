@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/districts/walls.test.ts (4 tests | 1 failed) 141422ms
+   ❯ gate wards on two enceintes (C-0257; the g13 integration check’s B-1) (4)
+     × every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported 92023ms
+     ✓ two runs of one seed on two enceintes are identical (districts, typing, the report) 48866ms
+     ✓ the one-call form that cannot tell two enceintes apart, or a gate whose enceinte has no line, is refused 20ms
+     ✓ extramural (the typing’s relation): exactly the districts lying outside every wall line 502ms
+ ✓ |layout| test/infill/bands/granularityBands.test.ts (20 tests) 20ms
+ ✓ |layout| test/infill/bands/blockDepthRange.test.ts (14 tests) 15ms
+ ✓ |layout| test/infill/bands/shipped.test.ts (6 tests) 29ms
+ ✓ |layout| test/districts/typing.test.ts (9 tests) 16ms
+ ✓ |layout| test/infill/bands/properties.test.ts (5 tests) 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/districts/walls.test.ts > gate wards on two enceintes (C-0257; the g13 integration check’s B-1) > every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/districts/walls.test.ts:103:34
+    101|         // behind its own wall and outside every inner enceinte: every…
+    102|         expect([...regionsOfOwner(t, ward.id)]).toEqual([own]);
+    103|         expect(ward.growthStage).toBe(t.growth.stages.filter((st) => s…
+       |                                  ^
+    104|         wardsOf[own] += 1;
+    105|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 57 passed (58)
+   Start at  20:17:08
+   Duration  152.16s (tests 94%, transform 4%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-05-fix-s9/nb/chunk-002.json

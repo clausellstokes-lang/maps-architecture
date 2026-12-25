@@ -1,0 +1,3521 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M3/plat
+
+ ❯ |layout| test/growth/s5cd/edge.test.ts (25 tests | 15 failed | 2 skipped) 298ms
+   ❯ a street’s last knot less than a centimetre from the stage’s edge (9)
+     × half a centimetre before the edge: the step that passes the edge is provisional, the street’s last, and is trimmed 66ms
+     ✓ on the edge: the step that passes the edge is provisional, the street’s last, and is trimmed 13ms
+     × one centimetre before it: the step that passes the edge is provisional, the street’s last, and is trimmed 10ms
+     ✓ half a centimetre beyond it: the step that passes the edge is provisional, the street’s last, and is trimmed 10ms
+     × a step that ends 0.9 cm inside the edge: the street goes no farther 9ms
+     ✓ a step that ends on an oblique edge: the street goes no farther 6ms
+     ✓ a step that ends on a corner that points inward: the street goes no farther 12ms
+     × a step that ends 1 cm beside a corner that points inward, 0.3 cm before its side: the street goes no farther 6ms
+     ✓ a knot the lattice rounds over the edge: the step ends the street there 5ms
+   ❯ what the trim takes lies outside the stage (11)
+     × a bay of the edge narrower than a step: the street ends in it, and no later street meets the part to go 21ms
+     ✓ a corner of the edge that the step as laid alone touches: the street ends at it, and no later street meets a part to go 9ms
+     × a bay whose far side stands at the step’s own end: the street ends in the bay, and no later street ends on it 11ms
+     × a corner of the edge that only the insertion’s move brings under a street is no place to cut it: it is cut where its last step left 12ms
+     × two crossings before the edge that the insertion laid a centimetre beyond it: the street ends on the last, and no junction names it where it has gone 25ms
+     × a street whose first point the insertion laid beyond the edge, on the bend of the way it leaves, lies beyond it whole: it goes 24ms
+     × a street whose first point alone the insertion laid beyond the edge stays, up to where its last step left 16ms
+     × a street cut on its own origin goes, and what had ended on it there ends on the way that it left 7ms
+     ✓ an end the insertion laid back inside leaves nothing to trim: the street is final 5ms
+     × a cut on the vertex of an arterial 30 cm beyond the edge: the street ends on it in a T; one too short to stay goes whole 5ms
+     × two streets cut on one vertex: one T of the two, the other keeps its `end` 6ms
+   ❯ a cut beside a crossing of the street’s own (2)
+     × 25 cm inside the edge takes the cut: the street stops there, a T 5ms
+     × 30 cm inside it does not: a crossing 5ms
+   ✓ the wall’s setback line (1)
+     ✓ half a centimetre beyond a knot it stops the street there 7ms
+   ↓ the towns whose streets went out into the fields (Q345) (2)
+     ↓ flat CITY, seed 86: no street of the last stage stands more than 5 m outside its edge and the last wall
+     ↓ flat CITY, seed 31: no street of the last stage stands more than 5 m outside its edge and the last wall
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1225ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 440ms
+ ❯ |layout| test/growth/s5cd/trim.test.ts (43 tests | 35 failed | 3 skipped) 549ms
+   ❯ the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) (6)
+     × a real trim beside it (the end 10 m beyond the boundary): cut at the exit, a new `end` row there, the old one dropped 46ms
+     × a trim of 30 cm (the exit beyond attractCm of the end): cut at the exit, a new `end` row 14ms
+     ✓ the exit 0.4 cm short of the end (on the lattice, the end itself): no stretch removed, no refusal, the street final with its own `end` row 14ms
+     ✓ the exit 2 cm short of the end (way:65's case: within attractCm, the cut lands on the end vertex): no stretch removed, no refusal, the street final with its own `end` row 6ms
+     ✓ the exit 26 cm short of the end (attractCm, inclusive): no stretch removed, no refusal, the street final with its own `end` row 7ms
+     × a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8) 10ms
+   ❯ the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) (6)
+     × its `to` names no row: `E_DEGENERATE` counted, the street left provisional, nothing written 18ms
+     × its `to` is a bearing (an end the kernel would not mark): `E_DEGENERATE` counted, the street left provisional, nothing written 24ms
+     × its end row holds a second arm: `E_DEGENERATE` counted, the street left provisional, nothing written 9ms
+     × its end row is of another kind (a T): `E_DEGENERATE` counted, the street left provisional, nothing written 7ms
+     × its end row is another street's: `E_DEGENERATE` counted, the street left provisional, nothing written 9ms
+     ✓ a street whose step ends within the snap reach of a dead end does not snap to it: the `end` row keeps its one arm 25ms
+   ❯ the trim asks what else stands on the part it removes, just beyond the boundary (Q243) (16)
+     × an arterial across the provisional end, 45 degrees, 30 cm beyond 19ms
+     × an arterial across the provisional end, 45 degrees, 30 cm beyond, the street running south (the trim reads its run in reverse) 29ms
+     × an arterial across the provisional end, 45 degrees, 35 cm beyond 22ms
+     × an arterial across the provisional end, 42 degrees, 27 cm beyond 17ms
+     × an arterial across the provisional end, 45 degrees, 30 cm beyond, on the end vertex itself: nothing to trim 10ms
+     × an arterial across the provisional end, control: 45 degrees, 6 m beyond: the cut stays at the exit 13ms
+     × an arterial across the provisional end, control: 90 degrees, 60 cm beyond, the street ending on it: the cut stays at the exit 11ms
+     × two provisional ends that cross, 45 degrees, 28 cm beyond, the straight one first: both end on the vertex they share 7ms
+     × two provisional ends that cross, 45 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 7ms
+     × two provisional ends that cross, 35 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 13ms
+     ✓ by hand: a way that ends on its end vertex, 30 cm beyond the boundary: nothing to trim 11ms
+     × by hand: control: an arterial across the part that stays, 40 cm inside: the cut stays at the exit 13ms
+     × by hand: control: a way that ends on the street 10 cm inside the boundary: the cut lands on its vertex 7ms
+     × by hand: a way that ends on the street within reach of the street's own T, the exit 10 cm beyond that T 5ms
+     × two other chains on the part to go, 20 and 50 cm beyond the boundary: the cut lands on the nearer (N-s8c-1) 7ms
+     × control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways 7ms
+   ❯ the trim reads a street from the vertex its `from` junction stands on (Q247) (12)
+     × north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept 11ms
+     × north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept 8ms
+     × south, the same as the first: cut at the boundary, the part on the main road kept 9ms
+     × north, the first point on the bend itself: cut at the boundary, the part on the main road kept 14ms
+     × south, the first point on the bend itself: cut at the boundary, the part on the main road kept 11ms
+     × goes whole, with its T and its end row: 9 m inside, 50 m outside: the inner part is shorter than a block 10ms
+     × goes whole, with its T and its end row: the exit 20 cm beyond its own T, on which the cut lands: nothing of it is inside 6ms
+     × goes whole, with its T and its end row: the same, its first point on the bend itself 11ms
+     × goes whole, with its T and its end row: the same, a lane 13ms
+     × goes whole, with its T and its end row: the same, a lane whose first point the bend took 28ms
+     × a street that comes back beside its own T: the end nearer to the recorded point is the wrong one 16ms
+     × its `from` row on neither end: counted `E_RUNS`, nothing written, still provisional 21ms
+   ↓ the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) (2)
+     ↓ the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+     ↓ the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+   ↓ the trim on a town whose street it read from the wrong end (Q247) (1)
+     ↓ flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+ ❯ |layout| test/growth/s5cd/ends.test.ts (16 tests | 10 failed) 380ms
+   ❯ a street whose walk stops ends on the vertex the insertion laid its last point on (10)
+     × the wall’s setback line 5 cm ahead (side 1) takes it: an `end` junction on the line 57ms
+     × the wall’s setback line 24 cm ahead (side 1) takes it: an `end` junction on the line 33ms
+     × the wall’s setback line 5 cm ahead (side -1) takes it: an `end` junction on the line 41ms
+     × 10 cm beyond a way that then runs beside it, it goes back on its crossing: it never crossed, and ends there in a T 22ms
+     × on the crossed way, 28 cm along it from the crossing: a T of its own with that way 20ms
+     × that T is offered to the snap as every T is: a street that ends there later is its third arm 26ms
+     × on a vertex where two other ways meet in a junction of theirs: a T of its own beside it, as a step that ends there takes 29ms
+     × on a vertex where another street already ended on it: that T stays, and the end takes an `end` junction beside it 21ms
+     × its segments run out on a way it then never crosses: the crossing is the T it ends in 16ms
+     ✓ an end the kernel will not mark (planted) leaves a bearing for `to`, counted under `intermediates`, and the street stands 13ms
+   ❯ a crossing the lattice puts on the step’s own last point is a crossing (3)
+     ✓ the walk goes on: an X there 14ms
+     × the walk stops there: a T 11ms
+     ✓ the step ends on a junction standing there (a snap): that junction takes it, no X beside it 18ms
+   ✓ a crossing on whose vertex one of its two ways starts or stops is a T (3)
+     ✓ the way it crosses stops 5 cm beyond 18ms
+     ✓ the street starts 5 cm before it 23ms
+     ✓ the street stops 10 cm beyond it, on the wall’s setback line 15ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 60 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a street’s last knot less than a centimetre from the stage’s edge > half a centimetre before the edge: the step that passes the edge is provisional, the street’s last, and is trimmed
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a street’s last knot less than a centimetre from the stage’s edge > one centimetre before it: the step that passes the edge is provisional, the street’s last, and is trimmed
+AssertionError: expected [ {}, [] ] to deeply equal [ {}, [ [ 'way:20', +0, 3250 ] ] ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       3250,
+-     ],
+-   ],
++   [],
+  ]
+
+ ❯ test/growth/s5cd/edge.test.ts:69:21
+     67|     const c = grownIn([[-30_000, -20_000], [30_000, -20_000], [30_000,…
+     68|     expect(streets(c)).toEqual([['way:20', 'boundary', true, laid]]);
+     69|     expect(trim(c)).toEqual([{}, cut]);
+       |                     ^
+     70|     expect(streets(c)).toEqual([['way:20', 'dead', false, [[0, 0], [0,…
+     71|     expect(strayArms(c.state)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a street’s last knot less than a centimetre from the stage’s edge > a step that ends 0.9 cm inside the edge: the street goes no farther
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a street’s last knot less than a centimetre from the stage’s edge > a step that ends 1 cm beside a corner that points inward, 0.3 cm before its side: the street goes no farther
+AssertionError: expected [ {}, [] ] to deeply equal [ {}, [ [ 'way:20', +0, 3250 ] ] ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       3250,
+-     ],
+-   ],
++   [],
+  ]
+
+ ❯ test/growth/s5cd/edge.test.ts:83:21
+     81|     const c = grownIn(ring, [north()]);
+     82|     expect(streets(c)).toEqual([['way:20', 'boundary', true, out ? [[0…
+     83|     expect(trim(c)).toEqual([{}, out ? [['way:20', 0, 3_250]] : []]);
+       |                     ^
+     84|     expect(streets(c)).toEqual([['way:20', 'dead', false, [[0, 0], [0,…
+     85|     expect(strayArms(c.state)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > a bay of the edge narrower than a step: the street ends in it, and no later street meets the part to go
+AssertionError: expected [ {}, [] ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       3900,
+-     ],
+-     [
+-       "way:21",
+-       -30000,
+-       7450,
+-     ],
+-   ],
++   [],
+  ]
+
+ ❯ test/growth/s5cd/edge.test.ts:105:21
+    103|     expect(streets(c)[0]).toEqual(['way:20', 'boundary', true, [[0, 0]…
+    104|     expect(c.rec.streets[1].meets).toBeNull();
+    105|     expect(trim(c)).toEqual([{}, [['way:20', 0, 3_900], ['way:21', -30…
+       |                     ^
+    106|     expect(streets(c)[0]).toEqual(['way:20', 'dead', false, [[0, 0], […
+    107|     expect(strayArms(c.state)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > a bay whose far side stands at the step’s own end: the street ends in the bay, and no later street ends on it
+AssertionError: expected [ {}, [] ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       3300,
+-     ],
+-     [
+-       "way:21",
+-       0,
+-       3850,
+-     ],
+-   ],
++   [],
+  ]
+
+ ❯ test/growth/s5cd/edge.test.ts:127:21
+    125|     expect(streets(c)[0]).toEqual(['way:20', 'boundary', true, [[0, 0]…
+    126|     expect(c.rec.streets[1].meets).toBeNull();
+    127|     expect(trim(c)).toEqual([{}, [['way:20', 0, 3_300], ['way:21', 0, …
+       |                     ^
+    128|     expect(strayArms(c.state)).toEqual([]);
+    129|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > a corner of the edge that only the insertion’s move brings under a street is no place to cut it: it is cut where its last step left
+AssertionError: expected [ {}, [] ] to deeply equal [ {}, [ [ 'way:20', +0, 15000 ] ] ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       15000,
+-     ],
+-   ],
++   [],
+  ]
+
+ ❯ test/growth/s5cd/edge.test.ts:137:21
+    135|     const inward: Pt[] = [[-17_000, -20_000], [30_000, -20_000], [30_0…
+    136|     const c = grownIn(inward, [north()], 0.5, bend(3_000));
+    137|     expect(trim(c)).toEqual([{}, [['way:20', 0, 15_000]]]);
+       |                     ^
+    138|     expect(line(c, 'way:20')).toEqual([[0, 0], [25, 3_000], [0, 3_250]…
+    139|     expect(met(c)).toEqual([['X', ['way:20', 'way:9']]]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > two crossings before the edge that the insertion laid a centimetre beyond it: the street ends on the last, and no junction names it where it has gone
+AssertionError: expected [ {}, [] ] to deeply equal [ {}, [ [ 'way:20', 5, 3127 ] ] ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       5,
+-       3127,
+-     ],
+-   ],
++   [],
+  ]
+
+ ❯ test/growth/s5cd/edge.test.ts:163:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > a street whose first point the insertion laid beyond the edge, on the bend of the way it leaves, lies beyond it whole: it goes
+AssertionError: expected [ {}, [ [ 'way:20', -1480, 5903 ] ] ] to deeply equal [ {}, [ [ 'way:20', +0, 3010 ] ] ]
+
+- Expected
++ Received
+
+  [
+    {},
+    [
+      [
+        "way:20",
+-       0,
+-       3010,
++       -1480,
++       5903,
+      ],
+    ],
+  ]
+
+ ❯ test/growth/s5cd/edge.test.ts:172:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > a street whose first point alone the insertion laid beyond the edge stays, up to where its last step left
+AssertionError: expected [] to deeply equal [ [ 'way:20', 'dead', false, …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "way:20",
+-     "dead",
+-     false,
+-     [
+-       [
+-         0,
+-         990,
+-       ],
+-       [
+-         1438,
+-         3905,
+-       ],
+-       [
+-         2491,
+-         6000,
+-       ],
+-     ],
+-   ],
+- ]
++ []
+
+ ❯ test/growth/s5cd/edge.test.ts:181:24
+    179|     const c = up(6_000);
+    180|     expect(trim(c)).toEqual([{}, [['way:20', 2_491, 6_000]]]);
+    181|     expect(streets(c)).toEqual([['way:20', 'dead', false, [[0, 990], […
+       |                        ^
+    182|     // its last point laid back inside, onto the end of way:10: nothin…
+    183|     const d = up(6_804, [['way:10', [[12_000, 6_799], [2_912, 6_799]]]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > a street cut on its own origin goes, and what had ended on it there ends on the way that it left
+AssertionError: expected [ {}, [] ] to deeply equal [ {}, [ [ 'way:21', +0, 6500 ] ] ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:21",
+-       0,
+-       6500,
+-     ],
+-   ],
++   [],
+  ]
+
+ ❯ test/growth/s5cd/edge.test.ts:192:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > a cut on the vertex of an arterial 30 cm beyond the edge: the street ends on it in a T; one too short to stay goes whole
+AssertionError: expected [ {}, [] ] to deeply equal [ {}, [ [ 'way:20', +0, 3130 ] ] ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       3130,
+-     ],
+-   ],
++   [],
+  ]
+
+ ❯ test/growth/s5cd/edge.test.ts:211:21
+    209|     const c = cut(3_100);
+    210|     expect(met(c)).toEqual([]);
+    211|     expect(trim(c)).toEqual([{}, [['way:20', 0, 3_130]]]);
+       |                     ^
+    212|     expect([streets(c), met(c)]).toEqual([[['way:20', 'T', false, [[0,…
+    213|     const short = cut(2_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > two streets cut on one vertex: one T of the two, the other keeps its `end`
+AssertionError: expected [ {}, [] ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       5028,
+-     ],
+-     [
+-       "way:21",
+-       0,
+-       5028,
+-     ],
+-   ],
++   [],
+  ]
+
+ ❯ test/growth/s5cd/edge.test.ts:227:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a cut beside a crossing of the street’s own > 25 cm inside the edge takes the cut: the street stops there, a T
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+@@ -11,16 +11,20 @@
+          ],
+          [
+            0,
+            2975,
+          ],
++         [
++           0,
++           3250,
++         ],
+        ],
+      ],
+    ],
+    [
+      [
+-       "T",
++       "X",
+        [
+          "way:20",
+          "way:9",
+        ],
+      ],
+
+ ❯ test/growth/s5cd/edge.test.ts:243:33
+    241|     expect([streets(c), met()]).toEqual([[['way:20', 'boundary', true,…
+    242|     trim(c);
+    243|     expect([streets(c), met()]).toEqual([[['way:20', 'dead', false, la…
+       |                                 ^
+    244|     expect(strayArms(c.state)).toEqual([]);
+    245|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a cut beside a crossing of the street’s own > 30 cm inside it does not: a crossing
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+@@ -13,11 +13,11 @@
+            0,
+            2970,
+          ],
+          [
+            0,
+-           3000,
++           3250,
+          ],
+        ],
+      ],
+    ],
+    [
+
+ ❯ test/growth/s5cd/edge.test.ts:243:33
+    241|     expect([streets(c), met()]).toEqual([[['way:20', 'boundary', true,…
+    242|     trim(c);
+    243|     expect([streets(c), met()]).toEqual([[['way:20', 'dead', false, la…
+       |                                 ^
+    244|     expect(strayArms(c.state)).toEqual([]);
+    245|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > the wall’s setback line 5 cm ahead (side 1) takes it: an `end` junction on the line
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      null,
+      "junction:1",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+-     "junction:1 end [way:20] 0,3255",
++     "junction:1 end [way:20] 0,0",
+    ],
+    "line": [
+      [
+        0,
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:87:21
+     85|     const g = grown([['setback', 'enceinte:2', [[-20_000, y], [20_000,…
+     86|     expect(g.rec.streets[0].points.map((q) => [q.x, q.y])).toEqual([[0…
+     87|     expect(read(g)).toEqual({ line: [[0, 0], [0, y]], ends: ['dead', n…
+       |                     ^
+     88|     expect(g.rec.intermediates).toEqual({});
+     89|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > the wall’s setback line 24 cm ahead (side 1) takes it: an `end` junction on the line
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      null,
+      "junction:1",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+-     "junction:1 end [way:20] 0,3274",
++     "junction:1 end [way:20] 0,0",
+    ],
+    "line": [
+      [
+        0,
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:87:21
+     85|     const g = grown([['setback', 'enceinte:2', [[-20_000, y], [20_000,…
+     86|     expect(g.rec.streets[0].points.map((q) => [q.x, q.y])).toEqual([[0…
+     87|     expect(read(g)).toEqual({ line: [[0, 0], [0, y]], ends: ['dead', n…
+       |                     ^
+     88|     expect(g.rec.intermediates).toEqual({});
+     89|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > the wall’s setback line 5 cm ahead (side -1) takes it: an `end` junction on the line
+AssertionError: expected { line: [ [ +0, +0 ], …(1) ], …(2) } to deeply equal { line: [ [ +0, +0 ], …(1) ], …(2) }
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      null,
+      "junction:1",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+-     "junction:1 end [way:20] 0,-3255",
++     "junction:1 end [way:20] 0,0",
+    ],
+    "line": [
+      [
+        0,
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:87:21
+     85|     const g = grown([['setback', 'enceinte:2', [[-20_000, y], [20_000,…
+     86|     expect(g.rec.streets[0].points.map((q) => [q.x, q.y])).toEqual([[0…
+     87|     expect(read(g)).toEqual({ line: [[0, 0], [0, y]], ends: ['dead', n…
+       |                     ^
+     88|     expect(g.rec.intermediates).toEqual({});
+     89|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > 10 cm beyond a way that then runs beside it, it goes back on its crossing: it never crossed, and ends there in a T
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+@@ -1,14 +1,15 @@
+  {
+    "ends": [
+-     "T",
+-     "way:9",
+-     "junction:1",
++     "dead",
++     null,
++     "junction:2",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+      "junction:1 T [way:20 way:9] 0,3240",
++     "junction:2 end [way:20] 0,0",
+    ],
+    "line": [
+      [
+        0,
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:94:21
+     92|     const g = grown([['way', 'way:9', [[-20_000, 3_240], [500, 3_240],…
+     93|     expect(g.rec.streets[0].points.map((q) => [q.x, q.y])).toEqual([[0…
+     94|     expect(read(g)).toEqual({ line: [[0, 0], [0, 3_240]], ends: ['T', …
+       |                     ^
+     95|     expect(g.rec.intermediates).toEqual({});
+     96|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > on the crossed way, 28 cm along it from the crossing: a T of its own with that way
+AssertionError: expected { line: [ [ +0, +0 ], …(2) ], …(2) } to deeply equal { line: [ [ +0, +0 ], …(2) ], …(2) }
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  {
+    "ends": [
+-     "T",
+-     "way:9",
++     "dead",
++     null,
+      "junction:2",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+      "junction:1 X [way:20 way:9] 0,3213",
+-     "junction:2 T [way:20 way:9] 18,3235",
++     "junction:2 end [way:20] 0,0",
+    ],
+    "line": [
+      [
+        0,
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:101:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > that T is offered to the snap as every T is: a street that ends there later is its third arm
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "way:20",
+-     "T",
+-     "way:9",
++     "dead",
++     null,
+      {
+        "id": "junction:3",
+        "kind": "junction",
+      },
+    ],
+    [
+      "way:21",
+-     "snap",
+-     "junction:3",
++     "T",
++     "way:20",
+      {
+-       "id": "junction:3",
++       "id": "junction:4",
+        "kind": "junction",
+      },
+    ],
+  ]
+
+ ❯ test/growth/s5cd/ends.test.ts:109:77
+    107|     const lines: Line[] = [['way', 'way:9', [[-6_428, -4_448], [1_000,…
+    108|     const g = grown(lines, { bias: false, seeds: [{ at: P(-6_876, 10_1…
+    109|     expect(g.rec.streets.map((s) => [s.way.id, s.ends, s.meets, s.way.…
+       |                                                                             ^
+    110|       ['way:20', 'T', 'way:9', { kind: 'junction', id: 'junction:3' }],
+    111|       ['way:21', 'snap', 'junction:3', { kind: 'junction', id: 'juncti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > on a vertex where two other ways meet in a junction of theirs: a T of its own beside it, as a step that ends there takes
+AssertionError: expected { line: [ [ +0, +0 ], …(2) ], …(2) } to deeply equal { line: [ [ +0, +0 ], …(2) ], …(2) }
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  {
+    "ends": [
+-     "T",
+-     "way:7",
++     "dead",
++     null,
+      "junction:2",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+      "junction:1 X [way:20 way:9] 0,3200",
+-     "junction:2 T [way:20 way:7] 15,3260",
++     "junction:2 end [way:20] 0,0",
+    ],
+    "line": [
+      [
+        0,
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:120:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > on a vertex where another street already ended on it: that T stays, and the end takes an `end` junction beside it
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+@@ -6,11 +6,11 @@
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+      "junction:1 T [way:21 way:9] 4596,7946",
+      "junction:2 T [way:20 way:21] 0,3250",
+-     "junction:3 end [way:20] 0,3250",
++     "junction:3 end [way:20] 0,0",
+    ],
+    "line": [
+      [
+        0,
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:127:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a street whose walk stops ends on the vertex the insertion laid its last point on > its segments run out on a way it then never crosses: the crossing is the T it ends in
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+@@ -1,14 +1,15 @@
+  {
+    "ends": [
+-     "T",
+-     "way:9",
+-     "junction:1",
++     "dead",
++     null,
++     "junction:2",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+      "junction:1 T [way:20 way:9] 0,3240",
++     "junction:2 end [way:20] 0,0",
+    ],
+    "line": [
+      [
+        0,
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:132:21
+    130|   it('its segments run out on a way it then never crosses: the crossin…
+    131|     const g = grown([['way', 'way:9', [[-20_000, 3_240], [20_000, 3_24…
+    132|     expect(read(g)).toEqual({ line: [[0, 0], [0, 3_240]], ends: ['T', …
+       |                     ^
+    133|   });
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/ends.test.ts > a crossing the lattice puts on the step’s own last point is a crossing > the walk stops there: a T
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+@@ -1,14 +1,15 @@
+  {
+    "ends": [
+-     "T",
+-     "way:9",
+-     "junction:1",
++     "dead",
++     null,
++     "junction:2",
+    ],
+    "junctions": [
+      "junction:0 T [way:0 way:20] 0,0",
+      "junction:1 T [way:20 way:9] 0,3250",
++     "junction:2 end [way:20] 0,0",
+    ],
+    "line": [
+      [
+        0,
+        0,
+
+ ❯ test/growth/s5cd/ends.test.ts:151:21
+    149|   it('the walk stops there: a T', () => {
+    150|     const g = grown([['way', 'way:9', [[-20_000, 3_249], [1_000, 3_250…
+    151|     expect(read(g)).toEqual({ line: [[0, 0], [0, 3_250]], ends: ['T', …
+       |                     ^
+    152|   });
+    153|   it('the step ends on a junction standing there (a snap): that juncti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > a real trim beside it (the end 10 m beyond the boundary): cut at the exit, a new `end` row there, the old one dropped
+AssertionError: expected [] to deeply equal [ [ 'way:3', { x: +0, y: 5000 } ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "way:3",
+-     {
+-       "x": 0,
+-       "y": 5000,
+-     },
+-   ],
+- ]
++ []
+
+ ❯ test/growth/s5cd/trim.test.ts:120:59
+    118|     if (!pr.ok) return;
+    119|     expect(pr.value.refused).toEqual({});
+    120|     expect(pr.value.trimmed.map((t) => [t.way, t.cutAt])).toEqual([['w…
+       |                                                           ^
+    121|     expect(pr.value.trimmed[0].removedCm).toBe(1_000);
+    122|     expect(street.points).toEqual([P(0, 0), P(0, 5_000)]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > a trim of 30 cm (the exit beyond attractCm of the end): cut at the exit, a new `end` row
+AssertionError: expected [] to deeply equal [ [ 'way:3', { x: +0, y: 4970 }, 30 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "way:3",
+-     {
+-       "x": 0,
+-       "y": 4970,
+-     },
+-     30,
+-   ],
+- ]
++ []
+
+ ❯ test/growth/s5cd/trim.test.ts:137:72
+    135|     if (!pr.ok) return;
+    136|     expect(pr.value.refused).toEqual({});
+    137|     expect(pr.value.trimmed.map((t) => [t.way, t.cutAt, t.removedCm]))…
+       |                                                                        ^
+    138|     expect(street.way.to).toEqual({ kind: 'junction', id: 'junction:2'…
+    139|     expect(endShape(street, rec.junctions)).toEqual(FINAL);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8)
+AssertionError: expected [] to deeply equal [ [ 'way:4', { x: 10000, y: 4998 } ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "way:4",
+-     {
+-       "x": 10000,
+-       "y": 4998,
+-     },
+-   ],
+- ]
++ []
+
+ ❯ test/growth/s5cd/trim.test.ts:191:59
+    189|     if (!pr.ok) return;
+    190|     expect(pr.value.refused).toEqual({});
+    191|     expect(pr.value.trimmed.map((t) => [t.way, t.cutAt])).toEqual([['w…
+       |                                                           ^
+    192|     // `way:3` made final on its own `end` row; `way:4` cut onto `junc…
+    193|     expect(street.way.to).toEqual({ kind: 'junction', id: 'junction:1'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) > its `to` names no row: `E_DEGENERATE` counted, the street left provisional, nothing written
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) > its `to` is a bearing (an end the kernel would not mark): `E_DEGENERATE` counted, the street left provisional, nothing written
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) > its end row holds a second arm: `E_DEGENERATE` counted, the street left provisional, nothing written
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) > its end row is of another kind (a T): `E_DEGENERATE` counted, the street left provisional, nothing written
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) > its end row is another street's: `E_DEGENERATE` counted, the street left provisional, nothing written
+AssertionError: expected { k: 3, trimmed: [], pruned: [], …(2) } to deeply equal { k: 3, trimmed: [], pruned: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "blockWidthCm": 3000,
+    "k": 3,
+    "pruned": [],
+-   "refused": {
+-     "E_DEGENERATE": 1,
+-   },
++   "refused": {},
+    "trimmed": [],
+  }
+
+ ❯ test/growth/s5cd/trim.test.ts:227:24
+    225|       expect(pr.ok).toBe(true);
+    226|       if (!pr.ok) return;
+    227|       expect(pr.value).toEqual({ k: 3, trimmed: [], pruned: [], blockW…
+       |                        ^
+    228|       expect([street.provisional, street.way.provisional, street.ends]…
+    229|       expect(records()).toBe(held);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, 45 degrees, 30 cm beyond
+AssertionError: expected [ {}, [], [] ] to deeply equal [ {}, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       5030,
+-     ],
+-     [
+-       "way:21",
+-       1000,
+-       -5000,
+-     ],
+-   ],
++   [],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:331:29
+    329|     expect(c.rec.junctions.some((j) => j.arms.includes('way:9'))).toBe…
+    330|     expect(chain(c.k, 'way:20').flat()).toContainEqual([0, way * (edge…
+    331|     expect.soft(trimmed(c)).toEqual([{}, [...(cutY === end ? [] : [['w…
+       |                             ^
+    332|     expect.soft(said(c.rec)).toEqual([['way:20', false, line(0, way, […
+    333|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, 45 degrees, 30 cm beyond
+AssertionError: expected [ [ 'way:20', false, …(1) ], …(1) ] to deeply equal [ [ 'way:20', false, …(1) ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "way:20",
+      false,
+-     "0,0 0,3250 0,5030",
++     "0,0 0,3250 0,6500",
+    ],
+    [
+      "way:21",
+      false,
+-     "1000,0 1000,-3250 1000,-5000",
++     "1000,0 1000,-3250 1000,-6500",
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:332:30
+    330|     expect(chain(c.k, 'way:20').flat()).toContainEqual([0, way * (edge…
+    331|     expect.soft(trimmed(c)).toEqual([{}, [...(cutY === end ? [] : [['w…
+    332|     expect.soft(said(c.rec)).toEqual([['way:20', false, line(0, way, […
+       |                              ^
+    333|   });
+    334|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, 45 degrees, 30 cm beyond, the street running south (the trim reads its run in reverse)
+AssertionError: expected [ {}, [], [] ] to deeply equal [ {}, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       -5030,
+-     ],
+-     [
+-       "way:21",
+-       1000,
+-       5000,
+-     ],
+-   ],
++   [],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:331:29
+    329|     expect(c.rec.junctions.some((j) => j.arms.includes('way:9'))).toBe…
+    330|     expect(chain(c.k, 'way:20').flat()).toContainEqual([0, way * (edge…
+    331|     expect.soft(trimmed(c)).toEqual([{}, [...(cutY === end ? [] : [['w…
+       |                             ^
+    332|     expect.soft(said(c.rec)).toEqual([['way:20', false, line(0, way, […
+    333|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, 45 degrees, 30 cm beyond, the street running south (the trim reads its run in reverse)
+AssertionError: expected [ [ 'way:20', false, …(1) ], …(1) ] to deeply equal [ [ 'way:20', false, …(1) ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "way:20",
+      false,
+-     "0,0 0,-3250 0,-5030",
++     "0,0 0,-3250 0,-6500",
+    ],
+    [
+      "way:21",
+      false,
+-     "1000,0 1000,3250 1000,5000",
++     "1000,0 1000,3250 1000,6500",
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:332:30
+    330|     expect(chain(c.k, 'way:20').flat()).toContainEqual([0, way * (edge…
+    331|     expect.soft(trimmed(c)).toEqual([{}, [...(cutY === end ? [] : [['w…
+    332|     expect.soft(said(c.rec)).toEqual([['way:20', false, line(0, way, […
+       |                              ^
+    333|   });
+    334|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, 45 degrees, 35 cm beyond
+AssertionError: expected [ {}, [], [] ] to deeply equal [ {}, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       5035,
+-     ],
+-     [
+-       "way:21",
+-       1000,
+-       -5000,
+-     ],
+-   ],
++   [],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:331:29
+    329|     expect(c.rec.junctions.some((j) => j.arms.includes('way:9'))).toBe…
+    330|     expect(chain(c.k, 'way:20').flat()).toContainEqual([0, way * (edge…
+    331|     expect.soft(trimmed(c)).toEqual([{}, [...(cutY === end ? [] : [['w…
+       |                             ^
+    332|     expect.soft(said(c.rec)).toEqual([['way:20', false, line(0, way, […
+    333|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, 45 degrees, 35 cm beyond
+AssertionError: expected [ [ 'way:20', false, …(1) ], …(1) ] to deeply equal [ [ 'way:20', false, …(1) ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "way:20",
+      false,
+-     "0,0 0,3250 0,5035",
++     "0,0 0,3250 0,6500",
+    ],
+    [
+      "way:21",
+      false,
+-     "1000,0 1000,-3250 1000,-5000",
++     "1000,0 1000,-3250 1000,-6500",
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:332:30
+    330|     expect(chain(c.k, 'way:20').flat()).toContainEqual([0, way * (edge…
+    331|     expect.soft(trimmed(c)).toEqual([{}, [...(cutY === end ? [] : [['w…
+    332|     expect.soft(said(c.rec)).toEqual([['way:20', false, line(0, way, […
+       |                              ^
+    333|   });
+    334|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, 42 degrees, 27 cm beyond
+AssertionError: expected [ {}, [], [] ] to deeply equal [ {}, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       5027,
+-     ],
+-     [
+-       "way:21",
+-       1000,
+-       -5000,
+-     ],
+-   ],
++   [],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:331:29
+    329|     expect(c.rec.junctions.some((j) => j.arms.includes('way:9'))).toBe…
+    330|     expect(chain(c.k, 'way:20').flat()).toContainEqual([0, way * (edge…
+    331|     expect.soft(trimmed(c)).toEqual([{}, [...(cutY === end ? [] : [['w…
+       |                             ^
+    332|     expect.soft(said(c.rec)).toEqual([['way:20', false, line(0, way, […
+    333|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, 42 degrees, 27 cm beyond
+AssertionError: expected [ [ 'way:20', false, …(1) ], …(1) ] to deeply equal [ [ 'way:20', false, …(1) ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "way:20",
+      false,
+-     "0,0 0,3250 0,5027",
++     "0,0 0,3250 0,6500",
+    ],
+    [
+      "way:21",
+      false,
+-     "1000,0 1000,-3250 1000,-5000",
++     "1000,0 1000,-3250 1000,-6500",
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:332:30
+    330|     expect(chain(c.k, 'way:20').flat()).toContainEqual([0, way * (edge…
+    331|     expect.soft(trimmed(c)).toEqual([{}, [...(cutY === end ? [] : [['w…
+    332|     expect.soft(said(c.rec)).toEqual([['way:20', false, line(0, way, […
+       |                              ^
+    333|   });
+    334|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, 45 degrees, 30 cm beyond, on the end vertex itself: nothing to trim
+AssertionError: expected [ {}, [], [] ] to deeply equal [ {}, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:21",
+-       1000,
+-       -6470,
+-     ],
+-   ],
++   [],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:331:29
+    329|     expect(c.rec.junctions.some((j) => j.arms.includes('way:9'))).toBe…
+    330|     expect(chain(c.k, 'way:20').flat()).toContainEqual([0, way * (edge…
+    331|     expect.soft(trimmed(c)).toEqual([{}, [...(cutY === end ? [] : [['w…
+       |                             ^
+    332|     expect.soft(said(c.rec)).toEqual([['way:20', false, line(0, way, […
+    333|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, 45 degrees, 30 cm beyond, on the end vertex itself: nothing to trim
+AssertionError: expected [ [ 'way:20', false, …(1) ], …(1) ] to deeply equal [ [ 'way:20', false, …(1) ], …(1) ]
+
+- Expected
++ Received
+
+@@ -5,8 +5,8 @@
+      "0,0 0,3250 0,6500",
+    ],
+    [
+      "way:21",
+      false,
+-     "1000,0 1000,-3250 1000,-6470",
++     "1000,0 1000,-3250 1000,-6500",
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:332:30
+    330|     expect(chain(c.k, 'way:20').flat()).toContainEqual([0, way * (edge…
+    331|     expect.soft(trimmed(c)).toEqual([{}, [...(cutY === end ? [] : [['w…
+    332|     expect.soft(said(c.rec)).toEqual([['way:20', false, line(0, way, […
+       |                              ^
+    333|   });
+    334|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, control: 45 degrees, 6 m beyond: the cut stays at the exit
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, control: 90 degrees, 60 cm beyond, the street ending on it: the cut stays at the exit
+AssertionError: expected [ {}, [], [] ] to deeply equal [ {}, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       5000,
+-     ],
+-     [
+-       "way:21",
+-       1000,
+-       -5000,
+-     ],
+-   ],
++   [],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:331:29
+    329|     expect(c.rec.junctions.some((j) => j.arms.includes('way:9'))).toBe…
+    330|     expect(chain(c.k, 'way:20').flat()).toContainEqual([0, way * (edge…
+    331|     expect.soft(trimmed(c)).toEqual([{}, [...(cutY === end ? [] : [['w…
+       |                             ^
+    332|     expect.soft(said(c.rec)).toEqual([['way:20', false, line(0, way, […
+    333|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, control: 45 degrees, 6 m beyond: the cut stays at the exit
+AssertionError: expected [ [ 'way:20', false, …(1) ], …(1) ] to deeply equal [ [ 'way:20', false, …(1) ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "way:20",
+      false,
+-     "0,0 0,3250 0,5000",
++     "0,0 0,3250 0,6500",
+    ],
+    [
+      "way:21",
+      false,
+-     "1000,0 1000,-3250 1000,-5000",
++     "1000,0 1000,-3250 1000,-6500",
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:332:30
+    330|     expect(chain(c.k, 'way:20').flat()).toContainEqual([0, way * (edge…
+    331|     expect.soft(trimmed(c)).toEqual([{}, [...(cutY === end ? [] : [['w…
+    332|     expect.soft(said(c.rec)).toEqual([['way:20', false, line(0, way, […
+       |                              ^
+    333|   });
+    334|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > an arterial across the provisional end, control: 90 degrees, 60 cm beyond, the street ending on it: the cut stays at the exit
+AssertionError: expected [ [ 'way:20', false, …(1) ], …(1) ] to deeply equal [ [ 'way:20', false, …(1) ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "way:20",
+      false,
+-     "0,0 0,3250 0,5000",
++     "0,0 0,3250 0,5060",
+    ],
+    [
+      "way:21",
+      false,
+-     "1000,0 1000,-3250 1000,-5000",
++     "1000,0 1000,-3250 1000,-6500",
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:332:30
+    330|     expect(chain(c.k, 'way:20').flat()).toContainEqual([0, way * (edge…
+    331|     expect.soft(trimmed(c)).toEqual([{}, [...(cutY === end ? [] : [['w…
+    332|     expect.soft(said(c.rec)).toEqual([['way:20', false, line(0, way, […
+       |                              ^
+    333|   });
+    334|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > two provisional ends that cross, 45 degrees, 28 cm beyond, the straight one first: both end on the vertex they share
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > two provisional ends that cross, 45 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share
+AssertionError: expected [ {}, [], [] ] to deeply equal [ {}, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       5028,
+-     ],
+-     [
+-       "way:21",
+-       0,
+-       5028,
+-     ],
+-   ],
++   [],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:346:29
+    344|     expect(c.rec.junctions.every((j) => j.arms.length === 1 || j.arms.…
+    345|     for (const id of ['way:20', 'way:21']) expect(chain(c.k, id).flat(…
+    346|     expect.soft(trimmed(c)).toEqual([{}, [['way:20', 0, y], ['way:21',…
+       |                             ^
+    347|     expect.soft(c.rec.streets.map((s) => s.provisional)).toEqual([fals…
+    348|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > two provisional ends that cross, 35 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share
+AssertionError: expected [ {}, [], [] ] to deeply equal [ {}, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       5027,
+-     ],
+-     [
+-       "way:21",
+-       0,
+-       5027,
+-     ],
+-   ],
++   [],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:346:29
+    344|     expect(c.rec.junctions.every((j) => j.arms.length === 1 || j.arms.…
+    345|     for (const id of ['way:20', 'way:21']) expect(chain(c.k, id).flat(…
+    346|     expect.soft(trimmed(c)).toEqual([{}, [['way:20', 0, y], ['way:21',…
+       |                             ^
+    347|     expect.soft(c.rec.streets.map((s) => s.provisional)).toEqual([fals…
+    348|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > by hand: control: an arterial across the part that stays, 40 cm inside: the cut stays at the exit
+AssertionError: expected [ {}, [], [] ] to deeply equal [ {}, [ [ 'way:20', +0, 5000 ] ], [] ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       5000,
+-     ],
+-   ],
++   [],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:372:29
+    370|     const c = byHand(endY, other, edge, null);
+    371|     const short = cutY !== null && cutY < 3_000;
+    372|     expect.soft(trimmed(c)).toEqual([{}, cutY === null ? [] : [['way:2…
+       |                             ^
+    373|     expect.soft(c.rec.streets.map((s) => s.provisional)).toEqual(short…
+    374|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > by hand: control: a way that ends on the street 10 cm inside the boundary: the cut lands on its vertex
+AssertionError: expected [ {}, [], [] ] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       2000,
+-     ],
+-   ],
+-   [
+-     "way:20",
+-   ],
++   [],
++   [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:372:29
+    370|     const c = byHand(endY, other, edge, null);
+    371|     const short = cutY !== null && cutY < 3_000;
+    372|     expect.soft(trimmed(c)).toEqual([{}, cutY === null ? [] : [['way:2…
+       |                             ^
+    373|     expect.soft(c.rec.streets.map((s) => s.provisional)).toEqual(short…
+    374|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > by hand: control: a way that ends on the street 10 cm inside the boundary: the cut lands on its vertex
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > by hand: a way that ends on the street within reach of the street's own T, the exit 10 cm beyond that T
+AssertionError: expected [ false ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   false,
++ ]
+
+ ❯ test/growth/s5cd/trim.test.ts:373:58
+    371|     const short = cutY !== null && cutY < 3_000;
+    372|     expect.soft(trimmed(c)).toEqual([{}, cutY === null ? [] : [['way:2…
+    373|     expect.soft(c.rec.streets.map((s) => s.provisional)).toEqual(short…
+       |                                                          ^
+    374|   });
+    375|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > by hand: a way that ends on the street within reach of the street's own T, the exit 10 cm beyond that T
+AssertionError: expected [ {}, [], [] ] to deeply equal [ {}, [ [ 'way:20', +0, 40 ] ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       40,
+-     ],
+-   ],
+-   [
+-     "way:20",
+-   ],
++   [],
++   [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:372:29
+    370|     const c = byHand(endY, other, edge, null);
+    371|     const short = cutY !== null && cutY < 3_000;
+    372|     expect.soft(trimmed(c)).toEqual([{}, cutY === null ? [] : [['way:2…
+       |                             ^
+    373|     expect.soft(c.rec.streets.map((s) => s.provisional)).toEqual(short…
+    374|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > two other chains on the part to go, 20 and 50 cm beyond the boundary: the cut lands on the nearer (N-s8c-1)
+AssertionError: expected [ {}, [], [] ] to deeply equal [ {}, [ [ 'way:20', +0, 5020 ] ], [] ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       5020,
+-     ],
+-   ],
++   [],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:379:29
+    377|     const c = byHand(6_500, [[-3_500, 5_020], [0, 5_020]], 5_000, null…
+    378|     layRows(c.k, [P(3_500, 5_050), P(0, 5_050)], 'way:8', []);
+    379|     expect.soft(trimmed(c)).toEqual([{}, [['way:20', 0, 5_020]], []]);
+       |                             ^
+    380|     expect.soft(chain(c.k, 'way:8').flat()).toContainEqual([0, 5_050]);
+    381|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways
+AssertionError: expected [ {}, [], [] ] to deeply equal [ {}, [ [ 'way:20', +0, 2000 ] ], [] ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:20",
+-       0,
+-       2000,
+-     ],
+-   ],
++   [],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:385:29
+    383|   it("control, by hand: a lane's own junction on the street 10 cm insi…
+    384|     const c = byHand(3_250, [[0, 2_000], [3_500, 2_000]], 2_010, 'junc…
+    385|     expect.soft(trimmed(c)).toEqual([{}, [['way:20', 0, 2_000]], []]);
+       |                             ^
+    386|     // The record's points are the arena's chain, each vertex once.
+    387|     expect.soft(said(c.rec)).toEqual([['way:20', false, '0,0 0,2000']]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways
+AssertionError: expected [ [ 'way:20', false, '0,0 0,3250' ] ] to deeply equal [ [ 'way:20', false, '0,0 0,2000' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "way:20",
+      false,
+-     "0,0 0,2000",
++     "0,0 0,3250",
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:387:30
+    385|     expect.soft(trimmed(c)).toEqual([{}, [['way:20', 0, 2_000]], []]);
+    386|     // The record's points are the arena's chain, each vertex once.
+    387|     expect.soft(said(c.rec)).toEqual([['way:20', false, '0,0 0,2000']]…
+       |                              ^
+    388|     expect.soft(chain(c.k, 'way:20')).toEqual([[[0, 0], [0, 2_000]]]);
+    389|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, j.arms.join(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways
+AssertionError: expected [ [ [ +0, +0 ], [ +0, 2000 ], …(1) ] ] to deeply equal [ [ [ +0, +0 ], [ +0, 2000 ] ] ]
+
+- Expected
++ Received
+
+@@ -6,7 +6,11 @@
+      ],
+      [
+        0,
+        2000,
+      ],
++     [
++       0,
++       3250,
++     ],
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:388:39
+    386|     // The record's points are the arena's chain, each vertex once.
+    387|     expect.soft(said(c.rec)).toEqual([['way:20', false, '0,0 0,2000']]…
+    388|     expect.soft(chain(c.k, 'way:20')).toEqual([[[0, 0], [0, 2_000]]]);
+       |                                       ^
+    389|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, j.arms.join(…
+    390|     expect.soft(rowAt(c.k, 'junction:2')).toEqual([0, 2_000]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways
+AssertionError: expected [ [ 'junction:0', 'T', …(1) ], …(2) ] to deeply equal [ [ 'junction:0', 'T', …(1) ], …(2) ]
+
+- Expected
++ Received
+
+@@ -3,15 +3,15 @@
+      "junction:0",
+      "T",
+      "way:0 way:20",
+    ],
+    [
++     "junction:1",
++     "end",
++     "way:20",
++   ],
++   [
+      "junction:2",
+      "T",
+      "way:20 way:9",
+-   ],
+-   [
+-     "junction:3",
+-     "end",
+-     "way:20",
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:389:79
+    387|     expect.soft(said(c.rec)).toEqual([['way:20', false, '0,0 0,2000']]…
+    388|     expect.soft(chain(c.k, 'way:20')).toEqual([[[0, 0], [0, 2_000]]]);
+    389|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, j.arms.join(…
+       |                                                                               ^
+    390|     expect.soft(rowAt(c.k, 'junction:2')).toEqual([0, 2_000]);
+    391|     expect.soft(strayArms(c.state)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim asks what else stands on the part it removes, just beyond the boundary (Q243) > control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "junction:1 (end) stands on no single vertex",
++ ]
+
+ ❯ test/growth/s5cd/trim.test.ts:391:37
+    389|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, j.arms.join(…
+    390|     expect.soft(rowAt(c.k, 'junction:2')).toEqual([0, 2_000]);
+    391|     expect.soft(strayArms(c.state)).toEqual([]);
+       |                                     ^
+    392|   });
+    393| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point on the bend itself: cut at the boundary, the part on the main road kept
+AssertionError: expected [] to deeply equal [ [ 'way:3', [ -69, 6000 ] ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "way:3",
+-     [
+-       -69,
+-       6000,
+-     ],
+-   ],
+- ]
++ []
+
+ ❯ test/growth/s5cd/trim.test.ts:443:68
+    441|     expect.soft(pr.value.refused).toEqual({});
+    442|     expect.soft(pr.value.pruned).toEqual([]);
+    443|     expect.soft(pr.value.trimmed.map((t) => [t.way, xy(t.cutAt)])).toE…
+       |                                                                    ^
+    444|     expect.soft(pr.value.trimmed[0]?.removedCm).toBeCloseTo(1_801.322,…
+    445|     // The record is the arena's whole chain, read from the T to the c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the same as the first: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point on the bend itself: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the first point on the bend itself: cut at the boundary, the part on the main road kept
+AssertionError: expected undefined to be close to 1801.322, received difference is NaN, but expected 0.005
+ ❯ test/growth/s5cd/trim.test.ts:444:49
+    442|     expect.soft(pr.value.pruned).toEqual([]);
+    443|     expect.soft(pr.value.trimmed.map((t) => [t.way, xy(t.cutAt)])).toE…
+    444|     expect.soft(pr.value.trimmed[0]?.removedCm).toBeCloseTo(1_801.322,…
+       |                                                 ^
+    445|     // The record is the arena's whole chain, read from the T to the c…
+    446|     expect.soft(c.st.points.map(xy)).toEqual(kept);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept
+AssertionError: expected [ [ 13, 14 ], [ 200, 2600 ], …(2) ] to deeply equal [ [ +0, +0 ], [ 200, 2600 ], …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     0,
+-     0,
++     13,
++     14,
+    ],
+    [
+      200,
+      2600,
+    ],
+    [
+      -100,
+      5200,
+    ],
+    [
+-     -69,
+-     6000,
++     0,
++     7800,
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:446:38
+    444|     expect.soft(pr.value.trimmed[0]?.removedCm).toBeCloseTo(1_801.322,…
+    445|     // The record is the arena's whole chain, read from the T to the c…
+    446|     expect.soft(c.st.points.map(xy)).toEqual(kept);
+       |                                      ^
+    447|     expect.soft(chain(c.k, 'way:3')).toEqual([asArena(kept)]);
+    448|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, rowAt(c.k, j…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point on the bend itself: cut at the boundary, the part on the main road kept
+AssertionError: expected [ [ [ +0, +0 ], [ 200, 2600 ], …(2) ] ] to deeply equal [ [ [ +0, +0 ], [ 200, 2600 ], …(2) ] ]
+
+- Expected
++ Received
+
+@@ -11,10 +11,10 @@
+      [
+        -100,
+        5200,
+      ],
+      [
+-       -69,
+-       6000,
++       0,
++       7800,
+      ],
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:447:38
+    445|     // The record is the arena's whole chain, read from the T to the c…
+    446|     expect.soft(c.st.points.map(xy)).toEqual(kept);
+    447|     expect.soft(chain(c.k, 'way:3')).toEqual([asArena(kept)]);
+       |                                      ^
+    448|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, rowAt(c.k, j…
+    449|     expect.soft([c.st.provisional, c.st.way.provisional, c.st.way.to])…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point on the bend itself: cut at the boundary, the part on the main road kept
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -6,13 +6,13 @@
+        0,
+        0,
+      ],
+    ],
+    [
+-     "junction:2",
++     "junction:1",
+      "end",
+      [
+-       -69,
+-       6000,
++       0,
++       7800,
+      ],
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:448:79
+    446|     expect.soft(c.st.points.map(xy)).toEqual(kept);
+    447|     expect.soft(chain(c.k, 'way:3')).toEqual([asArena(kept)]);
+    448|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, rowAt(c.k, j…
+       |                                                                               ^
+    449|     expect.soft([c.st.provisional, c.st.way.provisional, c.st.way.to])…
+    450|     expect.soft(strayArms(c.state)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the same as the first: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point on the bend itself: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the first point on the bend itself: cut at the boundary, the part on the main road kept
+AssertionError: expected [ false, false, …(1) ] to deeply equal [ false, false, …(1) ]
+
+- Expected
++ Received
+
+  [
+    false,
+    false,
+    {
+-     "id": "junction:2",
++     "id": "junction:1",
+      "kind": "junction",
+    },
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:449:72
+    447|     expect.soft(chain(c.k, 'way:3')).toEqual([asArena(kept)]);
+    448|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, rowAt(c.k, j…
+    449|     expect.soft([c.st.provisional, c.st.way.provisional, c.st.way.to])…
+       |                                                                        ^
+    450|     expect.soft(strayArms(c.state)).toEqual([]);
+    451|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept
+AssertionError: expected [] to deeply equal [ [ 'way:3', [ -69, 7000 ] ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "way:3",
+-     [
+-       -69,
+-       7000,
+-     ],
+-   ],
+- ]
++ []
+
+ ❯ test/growth/s5cd/trim.test.ts:443:68
+    441|     expect.soft(pr.value.refused).toEqual({});
+    442|     expect.soft(pr.value.pruned).toEqual([]);
+    443|     expect.soft(pr.value.trimmed.map((t) => [t.way, xy(t.cutAt)])).toE…
+       |                                                                    ^
+    444|     expect.soft(pr.value.trimmed[0]?.removedCm).toBeCloseTo(1_801.322,…
+    445|     // The record is the arena's whole chain, read from the T to the c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept
+AssertionError: expected [ [ 1, 1001 ], [ 200, 3600 ], …(2) ] to deeply equal [ [ 1, 1000 ], [ 200, 3600 ], …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+      1,
+-     1000,
++     1001,
+    ],
+    [
+      200,
+      3600,
+    ],
+    [
+      -100,
+      6200,
+    ],
+    [
+-     -69,
+-     7000,
++     0,
++     8800,
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:446:38
+    444|     expect.soft(pr.value.trimmed[0]?.removedCm).toBeCloseTo(1_801.322,…
+    445|     // The record is the arena's whole chain, read from the T to the c…
+    446|     expect.soft(c.st.points.map(xy)).toEqual(kept);
+       |                                      ^
+    447|     expect.soft(chain(c.k, 'way:3')).toEqual([asArena(kept)]);
+    448|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, rowAt(c.k, j…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+@@ -11,10 +11,10 @@
+      [
+        -100,
+        6200,
+      ],
+      [
+-       -69,
+-       7000,
++       0,
++       8800,
+      ],
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:447:38
+    445|     // The record is the arena's whole chain, read from the T to the c…
+    446|     expect.soft(c.st.points.map(xy)).toEqual(kept);
+    447|     expect.soft(chain(c.k, 'way:3')).toEqual([asArena(kept)]);
+       |                                      ^
+    448|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, rowAt(c.k, j…
+    449|     expect.soft([c.st.provisional, c.st.way.provisional, c.st.way.to])…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -6,13 +6,13 @@
+        1,
+        1000,
+      ],
+    ],
+    [
+-     "junction:2",
++     "junction:1",
+      "end",
+      [
+-       -69,
+-       7000,
++       0,
++       8800,
+      ],
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:448:79
+    446|     expect.soft(c.st.points.map(xy)).toEqual(kept);
+    447|     expect.soft(chain(c.k, 'way:3')).toEqual([asArena(kept)]);
+    448|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, rowAt(c.k, j…
+       |                                                                               ^
+    449|     expect.soft([c.st.provisional, c.st.way.provisional, c.st.way.to])…
+    450|     expect.soft(strayArms(c.state)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the same as the first: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the first point on the bend itself: cut at the boundary, the part on the main road kept
+AssertionError: expected [] to deeply equal [ [ 'way:3', [ -69, -6000 ] ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "way:3",
+-     [
+-       -69,
+-       -6000,
+-     ],
+-   ],
+- ]
++ []
+
+ ❯ test/growth/s5cd/trim.test.ts:443:68
+    441|     expect.soft(pr.value.refused).toEqual({});
+    442|     expect.soft(pr.value.pruned).toEqual([]);
+    443|     expect.soft(pr.value.trimmed.map((t) => [t.way, xy(t.cutAt)])).toE…
+       |                                                                    ^
+    444|     expect.soft(pr.value.trimmed[0]?.removedCm).toBeCloseTo(1_801.322,…
+    445|     // The record is the arena's whole chain, read from the T to the c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the same as the first: cut at the boundary, the part on the main road kept
+AssertionError: expected [ [ 13, -14 ], [ 200, -2600 ], …(2) ] to deeply equal [ [ +0, +0 ], [ 200, -2600 ], …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     0,
+-     0,
++     13,
++     -14,
+    ],
+    [
+      200,
+      -2600,
+    ],
+    [
+      -100,
+      -5200,
+    ],
+    [
+-     -69,
+-     -6000,
++     0,
++     -7800,
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:446:38
+    444|     expect.soft(pr.value.trimmed[0]?.removedCm).toBeCloseTo(1_801.322,…
+    445|     // The record is the arena's whole chain, read from the T to the c…
+    446|     expect.soft(c.st.points.map(xy)).toEqual(kept);
+       |                                      ^
+    447|     expect.soft(chain(c.k, 'way:3')).toEqual([asArena(kept)]);
+    448|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, rowAt(c.k, j…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the same as the first: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the first point on the bend itself: cut at the boundary, the part on the main road kept
+AssertionError: expected [ [ [ +0, -7800 ], …(3) ] ] to deeply equal [ [ [ -69, -6000 ], …(3) ] ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    [
+      [
+-       -69,
+-       -6000,
++       0,
++       -7800,
+      ],
+      [
+        -100,
+        -5200,
+      ],
+
+ ❯ test/growth/s5cd/trim.test.ts:447:38
+    445|     // The record is the arena's whole chain, read from the T to the c…
+    446|     expect.soft(c.st.points.map(xy)).toEqual(kept);
+    447|     expect.soft(chain(c.k, 'way:3')).toEqual([asArena(kept)]);
+       |                                      ^
+    448|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, rowAt(c.k, j…
+    449|     expect.soft([c.st.provisional, c.st.way.provisional, c.st.way.to])…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the same as the first: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the first point on the bend itself: cut at the boundary, the part on the main road kept
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -6,13 +6,13 @@
+        0,
+        0,
+      ],
+    ],
+    [
+-     "junction:2",
++     "junction:1",
+      "end",
+      [
+-       -69,
+-       -6000,
++       0,
++       -7800,
+      ],
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:448:79
+    446|     expect.soft(c.st.points.map(xy)).toEqual(kept);
+    447|     expect.soft(chain(c.k, 'way:3')).toEqual([asArena(kept)]);
+    448|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, rowAt(c.k, j…
+       |                                                                               ^
+    449|     expect.soft([c.st.provisional, c.st.way.provisional, c.st.way.to])…
+    450|     expect.soft(strayArms(c.state)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point on the bend itself: cut at the boundary, the part on the main road kept
+AssertionError: expected [ [ +0, +0 ], [ 200, 2600 ], …(2) ] to deeply equal [ [ +0, +0 ], [ 200, 2600 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -10,9 +10,9 @@
+    [
+      -100,
+      5200,
+    ],
+    [
+-     -69,
+-     6000,
++     0,
++     7800,
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:446:38
+    444|     expect.soft(pr.value.trimmed[0]?.removedCm).toBeCloseTo(1_801.322,…
+    445|     // The record is the arena's whole chain, read from the T to the c…
+    446|     expect.soft(c.st.points.map(xy)).toEqual(kept);
+       |                                      ^
+    447|     expect.soft(chain(c.k, 'way:3')).toEqual([asArena(kept)]);
+    448|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, rowAt(c.k, j…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the first point on the bend itself: cut at the boundary, the part on the main road kept
+AssertionError: expected [ [ +0, +0 ], [ 200, -2600 ], …(2) ] to deeply equal [ [ +0, +0 ], [ 200, -2600 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -10,9 +10,9 @@
+    [
+      -100,
+      -5200,
+    ],
+    [
+-     -69,
+-     -6000,
++     0,
++     -7800,
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:446:38
+    444|     expect.soft(pr.value.trimmed[0]?.removedCm).toBeCloseTo(1_801.322,…
+    445|     // The record is the arena's whole chain, read from the T to the c…
+    446|     expect.soft(c.st.points.map(xy)).toEqual(kept);
+       |                                      ^
+    447|     expect.soft(chain(c.k, 'way:3')).toEqual([asArena(kept)]);
+    448|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, rowAt(c.k, j…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: 9 m inside, 50 m outside: the inner part is shorter than a block
+AssertionError: expected [] to deeply equal [ [ 'way:3', [ 69, 900 ], 5011.095 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "way:3",
+-     [
+-       69,
+-       900,
+-     ],
+-     5011.095,
+-   ],
+- ]
++ []
+
+ ❯ test/growth/s5cd/trim.test.ts:464:93
+    462|     if (!pr.ok) throw new Error(pr.code);
+    463|     expect.soft(pr.value.refused).toEqual({});
+    464|     expect.soft(pr.value.trimmed.map((t) => [t.way, xy(t.cutAt), thous…
+       |                                                                                             ^
+    465|     expect.soft(pr.value.pruned.map((q) => [q.way, thousandth(q.length…
+    466|     expect.soft(chain(c.k, 'way:3')).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: 9 m inside, 50 m outside: the inner part is shorter than a block
+AssertionError: expected [] to deeply equal [ [ 'way:3', 902.641 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "way:3",
+-     902.641,
+-   ],
+- ]
++ []
+
+ ❯ test/growth/s5cd/trim.test.ts:465:78
+    463|     expect.soft(pr.value.refused).toEqual({});
+    464|     expect.soft(pr.value.trimmed.map((t) => [t.way, xy(t.cutAt), thous…
+    465|     expect.soft(pr.value.pruned.map((q) => [q.way, thousandth(q.length…
+       |                                                                              ^
+    466|     expect.soft(chain(c.k, 'way:3')).toEqual([]);
+    467|     expect.soft([c.rec.streets, c.rec.junctions, c.state.ways.map((w) …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: 9 m inside, 50 m outside: the inner part is shorter than a block
+AssertionError: expected [ [ [ +0, +0 ], [ 200, 2600 ], …(1) ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     [
++       0,
++       0,
++     ],
++     [
++       200,
++       2600,
++     ],
++     [
++       0,
++       5900,
++     ],
++   ],
++ ]
+
+ ❯ test/growth/s5cd/trim.test.ts:466:38
+    464|     expect.soft(pr.value.trimmed.map((t) => [t.way, xy(t.cutAt), thous…
+    465|     expect.soft(pr.value.pruned.map((q) => [q.way, thousandth(q.length…
+    466|     expect.soft(chain(c.k, 'way:3')).toEqual([]);
+       |                                      ^
+    467|     expect.soft([c.rec.streets, c.rec.junctions, c.state.ways.map((w) …
+    468|     expect.soft(chain(c.k, 'way:10')).toEqual([LEVEL]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: 9 m inside, 50 m outside: the inner part is shorter than a block
+AssertionError: expected [ [ { way: { …(10) }, …(8) } ], …(3) ] to deeply equal [ [], [], [ 'way:10' ], [] ]
+
+- Expected
++ Received
+
+  [
+-   [],
+-   [],
++   [
++     {
++       "ends": "dead",
++       "index": 0,
++       "lineage": [
++         0,
++         0,
++       ],
++       "meets": null,
++       "parent": "way:10",
++       "points": [
++         {
++           "x": 13,
++           "y": 14,
++         },
++         {
++           "x": 200,
++           "y": 2600,
++         },
++         {
++           "x": 0,
++           "y": 5900,
++         },
++       ],
++       "proposal": 0,
++       "provisional": false,
++       "way": {
++         "class": "secondary",
++         "epoch": 0,
++         "from": {
++           "id": "junction:0",
++           "kind": "junction",
++         },
++         "growthStage": 3,
++         "id": "way:3",
++         "lifecycle": {
++           "existence": "generated",
++           "flags": {
++             "assigned": false,
++             "edited": false,
++             "locked": false,
++             "pinned": false,
++           },
++           "since": {
++             "epoch": 0,
++             "seq": 0,
++           },
++         },
++         "provisional": false,
++         "spine": {
++           "entity": "way:3",
++           "role": "way",
++         },
++         "to": {
++           "id": "junction:1",
++           "kind": "junction",
++         },
++         "width": 600,
++       },
++     },
++   ],
++   [
++     {
++       "arms": [
++         "way:10",
++         "way:3",
++       ],
++       "id": "junction:0",
++       "kind": "T",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:0",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++     {
++       "arms": [
++         "way:3",
++       ],
++       "id": "junction:1",
++       "kind": "end",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:1",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++   ],
++   [
++     "way:10",
++     "way:3",
++   ],
+    [
++     {
++       "arms": [
+          "way:10",
++         "way:3",
+        ],
+-   [],
++       "id": "junction:0",
++       "kind": "T",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:0",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++     {
++       "arms": [
++         "way:3",
++       ],
++       "id": "junction:1",
++       "kind": "end",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:1",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++   ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:467:101
+    465|     expect.soft(pr.value.pruned.map((q) => [q.way, thousandth(q.length…
+    466|     expect.soft(chain(c.k, 'way:3')).toEqual([]);
+    467|     expect.soft([c.rec.streets, c.rec.junctions, c.state.ways.map((w) …
+       |                                                                                                     ^
+    468|     expect.soft(chain(c.k, 'way:10')).toEqual([LEVEL]);
+    469|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the exit 20 cm beyond its own T, on which the cut lands: nothing of it is inside
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the same, its first point on the bend itself
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the same, a lane
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the same, a lane whose first point the bend took
+AssertionError: expected [] to deeply equal [ [ 'way:3', [ +0, +0 ], 7826.854 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "way:3",
+-     [
+-       0,
+-       0,
+-     ],
+-     7826.854,
+-   ],
+- ]
++ []
+
+ ❯ test/growth/s5cd/trim.test.ts:464:93
+    462|     if (!pr.ok) throw new Error(pr.code);
+    463|     expect.soft(pr.value.refused).toEqual({});
+    464|     expect.soft(pr.value.trimmed.map((t) => [t.way, xy(t.cutAt), thous…
+       |                                                                                             ^
+    465|     expect.soft(pr.value.pruned.map((q) => [q.way, thousandth(q.length…
+    466|     expect.soft(chain(c.k, 'way:3')).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the exit 20 cm beyond its own T, on which the cut lands: nothing of it is inside
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the same, its first point on the bend itself
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the same, a lane
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the same, a lane whose first point the bend took
+AssertionError: expected [] to deeply equal [ [ 'way:3', +0 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "way:3",
+-     0,
+-   ],
+- ]
++ []
+
+ ❯ test/growth/s5cd/trim.test.ts:465:78
+    463|     expect.soft(pr.value.refused).toEqual({});
+    464|     expect.soft(pr.value.trimmed.map((t) => [t.way, xy(t.cutAt), thous…
+    465|     expect.soft(pr.value.pruned.map((q) => [q.way, thousandth(q.length…
+       |                                                                              ^
+    466|     expect.soft(chain(c.k, 'way:3')).toEqual([]);
+    467|     expect.soft([c.rec.streets, c.rec.junctions, c.state.ways.map((w) …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the exit 20 cm beyond its own T, on which the cut lands: nothing of it is inside
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the same, its first point on the bend itself
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the same, a lane
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the same, a lane whose first point the bend took
+AssertionError: expected [ [ [ +0, +0 ], [ 200, 2600 ], …(2) ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     [
++       0,
++       0,
++     ],
++     [
++       200,
++       2600,
++     ],
++     [
++       -100,
++       5200,
++     ],
++     [
++       0,
++       7800,
++     ],
++   ],
++ ]
+
+ ❯ test/growth/s5cd/trim.test.ts:466:38
+    464|     expect.soft(pr.value.trimmed.map((t) => [t.way, xy(t.cutAt), thous…
+    465|     expect.soft(pr.value.pruned.map((q) => [q.way, thousandth(q.length…
+    466|     expect.soft(chain(c.k, 'way:3')).toEqual([]);
+       |                                      ^
+    467|     expect.soft([c.rec.streets, c.rec.junctions, c.state.ways.map((w) …
+    468|     expect.soft(chain(c.k, 'way:10')).toEqual([LEVEL]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the exit 20 cm beyond its own T, on which the cut lands: nothing of it is inside
+AssertionError: expected [ [ { way: { …(10) }, …(8) } ], …(3) ] to deeply equal [ [], [], [ 'way:10' ], [] ]
+
+- Expected
++ Received
+
+  [
+-   [],
+-   [],
++   [
++     {
++       "ends": "dead",
++       "index": 0,
++       "lineage": [
++         0,
++         0,
++       ],
++       "meets": null,
++       "parent": "way:10",
++       "points": [
++         {
++           "x": 13,
++           "y": 14,
++         },
++         {
++           "x": 200,
++           "y": 2600,
++         },
++         {
++           "x": -100,
++           "y": 5200,
++         },
++         {
++           "x": 0,
++           "y": 7800,
++         },
++       ],
++       "proposal": 0,
++       "provisional": false,
++       "way": {
++         "class": "secondary",
++         "epoch": 0,
++         "from": {
++           "id": "junction:0",
++           "kind": "junction",
++         },
++         "growthStage": 3,
++         "id": "way:3",
++         "lifecycle": {
++           "existence": "generated",
++           "flags": {
++             "assigned": false,
++             "edited": false,
++             "locked": false,
++             "pinned": false,
++           },
++           "since": {
++             "epoch": 0,
++             "seq": 0,
++           },
++         },
++         "provisional": false,
++         "spine": {
++           "entity": "way:3",
++           "role": "way",
++         },
++         "to": {
++           "id": "junction:1",
++           "kind": "junction",
++         },
++         "width": 600,
++       },
++     },
++   ],
++   [
++     {
++       "arms": [
++         "way:10",
++         "way:3",
++       ],
++       "id": "junction:0",
++       "kind": "T",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:0",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++     {
++       "arms": [
++         "way:3",
++       ],
++       "id": "junction:1",
++       "kind": "end",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:1",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++   ],
++   [
++     "way:10",
++     "way:3",
++   ],
+    [
++     {
++       "arms": [
+          "way:10",
++         "way:3",
+        ],
+-   [],
++       "id": "junction:0",
++       "kind": "T",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:0",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++     {
++       "arms": [
++         "way:3",
++       ],
++       "id": "junction:1",
++       "kind": "end",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:1",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++   ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:467:101
+    465|     expect.soft(pr.value.pruned.map((q) => [q.way, thousandth(q.length…
+    466|     expect.soft(chain(c.k, 'way:3')).toEqual([]);
+    467|     expect.soft([c.rec.streets, c.rec.junctions, c.state.ways.map((w) …
+       |                                                                                                     ^
+    468|     expect.soft(chain(c.k, 'way:10')).toEqual([LEVEL]);
+    469|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the same, its first point on the bend itself
+AssertionError: expected [ [ { way: { …(10) }, …(8) } ], …(3) ] to deeply equal [ [], [], [ 'way:10' ], [] ]
+
+- Expected
++ Received
+
+  [
+-   [],
+-   [],
++   [
++     {
++       "ends": "dead",
++       "index": 0,
++       "lineage": [
++         0,
++         0,
++       ],
++       "meets": null,
++       "parent": "way:10",
++       "points": [
++         {
++           "x": 0,
++           "y": 0,
++         },
++         {
++           "x": 200,
++           "y": 2600,
++         },
++         {
++           "x": -100,
++           "y": 5200,
++         },
++         {
++           "x": 0,
++           "y": 7800,
++         },
++       ],
++       "proposal": 0,
++       "provisional": false,
++       "way": {
++         "class": "secondary",
++         "epoch": 0,
++         "from": {
++           "id": "junction:0",
++           "kind": "junction",
++         },
++         "growthStage": 3,
++         "id": "way:3",
++         "lifecycle": {
++           "existence": "generated",
++           "flags": {
++             "assigned": false,
++             "edited": false,
++             "locked": false,
++             "pinned": false,
++           },
++           "since": {
++             "epoch": 0,
++             "seq": 0,
++           },
++         },
++         "provisional": false,
++         "spine": {
++           "entity": "way:3",
++           "role": "way",
++         },
++         "to": {
++           "id": "junction:1",
++           "kind": "junction",
++         },
++         "width": 600,
++       },
++     },
++   ],
++   [
++     {
++       "arms": [
++         "way:10",
++         "way:3",
++       ],
++       "id": "junction:0",
++       "kind": "T",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:0",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++     {
++       "arms": [
++         "way:3",
++       ],
++       "id": "junction:1",
++       "kind": "end",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:1",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++   ],
++   [
++     "way:10",
++     "way:3",
++   ],
+    [
++     {
++       "arms": [
+          "way:10",
++         "way:3",
+        ],
+-   [],
++       "id": "junction:0",
++       "kind": "T",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:0",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++     {
++       "arms": [
++         "way:3",
++       ],
++       "id": "junction:1",
++       "kind": "end",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:1",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++   ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:467:101
+    465|     expect.soft(pr.value.pruned.map((q) => [q.way, thousandth(q.length…
+    466|     expect.soft(chain(c.k, 'way:3')).toEqual([]);
+    467|     expect.soft([c.rec.streets, c.rec.junctions, c.state.ways.map((w) …
+       |                                                                                                     ^
+    468|     expect.soft(chain(c.k, 'way:10')).toEqual([LEVEL]);
+    469|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the same, a lane
+AssertionError: expected [ [ { way: { …(10) }, …(8) } ], …(3) ] to deeply equal [ [], [], [ 'way:10' ], [] ]
+
+- Expected
++ Received
+
+  [
+-   [],
+-   [],
++   [
++     {
++       "ends": "dead",
++       "index": 0,
++       "lineage": [
++         0,
++         0,
++       ],
++       "meets": null,
++       "parent": "way:10",
++       "points": [
++         {
++           "x": 0,
++           "y": 0,
++         },
++         {
++           "x": 200,
++           "y": 2600,
++         },
++         {
++           "x": -100,
++           "y": 5200,
++         },
++         {
++           "x": 0,
++           "y": 7800,
++         },
++       ],
++       "proposal": 0,
++       "provisional": false,
++       "way": {
++         "class": "lane",
++         "epoch": 0,
++         "from": {
++           "id": "junction:0",
++           "kind": "junction",
++         },
++         "growthStage": 3,
++         "id": "way:3",
++         "lifecycle": {
++           "existence": "generated",
++           "flags": {
++             "assigned": false,
++             "edited": false,
++             "locked": false,
++             "pinned": false,
++           },
++           "since": {
++             "epoch": 0,
++             "seq": 0,
++           },
++         },
++         "provisional": false,
++         "spine": {
++           "entity": "way:3",
++           "role": "way",
++         },
++         "to": {
++           "id": "junction:1",
++           "kind": "junction",
++         },
++         "width": 600,
++       },
++     },
++   ],
++   [
++     {
++       "arms": [
++         "way:10",
++         "way:3",
++       ],
++       "id": "junction:0",
++       "kind": "T",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:0",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++     {
++       "arms": [
++         "way:3",
++       ],
++       "id": "junction:1",
++       "kind": "end",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:1",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++   ],
++   [
++     "way:10",
++     "way:3",
++   ],
+    [
++     {
++       "arms": [
+          "way:10",
++         "way:3",
+        ],
+-   [],
++       "id": "junction:0",
++       "kind": "T",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:0",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++     {
++       "arms": [
++         "way:3",
++       ],
++       "id": "junction:1",
++       "kind": "end",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:1",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++   ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:467:101
+    465|     expect.soft(pr.value.pruned.map((q) => [q.way, thousandth(q.length…
+    466|     expect.soft(chain(c.k, 'way:3')).toEqual([]);
+    467|     expect.soft([c.rec.streets, c.rec.junctions, c.state.ways.map((w) …
+       |                                                                                                     ^
+    468|     expect.soft(chain(c.k, 'way:10')).toEqual([LEVEL]);
+    469|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[78/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > goes whole, with its T and its end row: the same, a lane whose first point the bend took
+AssertionError: expected [ [ { way: { …(10) }, …(8) } ], …(3) ] to deeply equal [ [], [], [ 'way:10' ], [] ]
+
+- Expected
++ Received
+
+  [
+-   [],
+-   [],
++   [
++     {
++       "ends": "dead",
++       "index": 0,
++       "lineage": [
++         0,
++         0,
++       ],
++       "meets": null,
++       "parent": "way:10",
++       "points": [
++         {
++           "x": 13,
++           "y": 14,
++         },
++         {
++           "x": 200,
++           "y": 2600,
++         },
++         {
++           "x": -100,
++           "y": 5200,
++         },
++         {
++           "x": 0,
++           "y": 7800,
++         },
++       ],
++       "proposal": 0,
++       "provisional": false,
++       "way": {
++         "class": "lane",
++         "epoch": 0,
++         "from": {
++           "id": "junction:0",
++           "kind": "junction",
++         },
++         "growthStage": 3,
++         "id": "way:3",
++         "lifecycle": {
++           "existence": "generated",
++           "flags": {
++             "assigned": false,
++             "edited": false,
++             "locked": false,
++             "pinned": false,
++           },
++           "since": {
++             "epoch": 0,
++             "seq": 0,
++           },
++         },
++         "provisional": false,
++         "spine": {
++           "entity": "way:3",
++           "role": "way",
++         },
++         "to": {
++           "id": "junction:1",
++           "kind": "junction",
++         },
++         "width": 600,
++       },
++     },
++   ],
++   [
++     {
++       "arms": [
++         "way:10",
++         "way:3",
++       ],
++       "id": "junction:0",
++       "kind": "T",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:0",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++     {
++       "arms": [
++         "way:3",
++       ],
++       "id": "junction:1",
++       "kind": "end",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:1",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++   ],
++   [
++     "way:10",
++     "way:3",
++   ],
+    [
++     {
++       "arms": [
+          "way:10",
++         "way:3",
+        ],
+-   [],
++       "id": "junction:0",
++       "kind": "T",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:0",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++     {
++       "arms": [
++         "way:3",
++       ],
++       "id": "junction:1",
++       "kind": "end",
++       "lifecycle": {
++         "existence": "generated",
++         "flags": {
++           "assigned": false,
++           "edited": false,
++           "locked": false,
++           "pinned": false,
++         },
++         "since": {
++           "epoch": 0,
++           "seq": 0,
++         },
++       },
++       "vertex": {
++         "entity": "junction:1",
++         "ordinal": 0,
++         "role": "junction",
++       },
++     },
++   ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:467:101
+    465|     expect.soft(pr.value.pruned.map((q) => [q.way, thousandth(q.length…
+    466|     expect.soft(chain(c.k, 'way:3')).toEqual([]);
+    467|     expect.soft([c.rec.streets, c.rec.junctions, c.state.ways.map((w) …
+       |                                                                                                     ^
+    468|     expect.soft(chain(c.k, 'way:10')).toEqual([LEVEL]);
+    469|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[79/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > a street that comes back beside its own T: the end nearer to the recorded point is the wrong one
+AssertionError: expected [ {}, [], [] ] to deeply equal [ {}, [ [ 'way:3', 30, 163 ] ], [] ]
+
+- Expected
++ Received
+
+  [
+    {},
+-   [
+-     [
+-       "way:3",
+-       30,
+-       163,
+-     ],
+-   ],
++   [],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:477:29
+    475|     const b = c.state.stages[2] as unknown as { boundary: { set: { out…
+    476|     b.boundary.set.outline = [P(-20_000, -20_000), P(20_000, -20_000),…
+    477|     expect.soft(trimmed(c)).toEqual([{}, [['way:3', 30, 163]], []]);
+       |                             ^
+    478|     expect.soft(c.st.points.map(xy)).toEqual([[0, 0], [-2_000, 1_500],…
+    479|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[80/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > a street that comes back beside its own T: the end nearer to the recorded point is the wrong one
+AssertionError: expected [ [ 24, 20 ], [ -2000, 1500 ], …(3) ] to deeply equal [ [ +0, +0 ], [ -2000, 1500 ], …(3) ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    [
+-     0,
+-     0,
++     24,
++     20,
+    ],
+    [
+      -2000,
+      1500,
+    ],
+@@ -14,9 +14,9 @@
+    [
+      -200,
+      3000,
+    ],
+    [
+-     30,
+-     163,
++     40,
++     40,
+    ],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:478:38
+    476|     b.boundary.set.outline = [P(-20_000, -20_000), P(20_000, -20_000),…
+    477|     expect.soft(trimmed(c)).toEqual([{}, [['way:3', 30, 163]], []]);
+    478|     expect.soft(c.st.points.map(xy)).toEqual([[0, 0], [-2_000, 1_500],…
+       |                                      ^
+    479|   });
+    480|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[81/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > its `from` row on neither end: counted `E_RUNS`, nothing written, still provisional
+AssertionError: expected [ {}, [ [ 'way:3', -69, 6000 ] ], [] ] to deeply equal [ { E_RUNS: 1 }, [], [] ]
+
+- Expected
++ Received
+
+  [
+-   {
+-     "E_RUNS": 1,
+-   },
+-   [],
++   {},
++   [
++     [
++       "way:3",
++       -69,
++       6000,
++     ],
++   ],
+    [],
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:485:29
+    483|     const held = (): string => JSON.stringify([chain(c.k, 'way:3'), ch…
+    484|     const before = held();
+    485|     expect.soft(trimmed(c)).toEqual([{ E_RUNS: 1 }, [], []]);
+       |                             ^
+    486|     expect.soft(held()).toBe(before);
+    487|     expect.soft([c.st.provisional, c.st.way.provisional]).toEqual([tru…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[82/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > its `from` row on neither end: counted `E_RUNS`, nothing written, still provisional
+AssertionError: expected '[[[[0,0],[200,2600],[-100,5200],[-69,…' to be '[[[[0,0],[200,2600],[-100,5200],[0,78…' // Object.is equality
+
+Expected: "[[[[0,0],[200,2600],[-100,5200],[0,7800]]],[[[-50000,0],[0,0],[50000,0]]],[{"x":13,"y":14},{"x":200,"y":2600},{"x":-100,"y":5200},{"x":0,"y":7800}],[{"id":"junction:0","vertex":{"role":"junction","entity":"junction:0","ordinal":0},"arms":["way:10","way:3"],"kind":"T","lifecycle":{"existence":"generated","flags":{"locked":false,"pinned":false,"edited":false,"assigned":false},"since":{"epoch":0,"seq":0}}},{"id":"junction:1","vertex":{"role":"junction","entity":"junction:1","ordinal":0},"arms":["way:3"],"kind":"end","lifecycle":{"existence":"generated","flags":{"locked":false,"pinned":false,"edited":false,"assigned":false},"since":{"epoch":0,"seq":0}}}]]"
+Received: "[[[[0,0],[200,2600],[-100,5200],[-69,6000]]],[[[-50000,0],[0,0],[50000,0]]],[{"x":0,"y":0},{"x":200,"y":2600},{"x":-100,"y":5200},{"x":-69,"y":6000}],[{"id":"junction:0","vertex":{"role":"junction","entity":"junction:0","ordinal":0},"arms":["way:10","way:3"],"kind":"T","lifecycle":{"existence":"generated","flags":{"locked":false,"pinned":false,"edited":false,"assigned":false},"since":{"epoch":0,"seq":0}}},{"id":"junction:2","vertex":{"role":"junction","entity":"junction:2","ordinal":0},"arms":["way:3"],"kind":"end","lifecycle":{"existence":"generated","flags":{"locked":false,"pinned":false,"edited":false,"assigned":false},"since":{"epoch":0,"seq":0}}}]]"
+
+ ❯ test/growth/s5cd/trim.test.ts:486:25
+    484|     const before = held();
+    485|     expect.soft(trimmed(c)).toEqual([{ E_RUNS: 1 }, [], []]);
+    486|     expect.soft(held()).toBe(before);
+       |                         ^
+    487|     expect.soft([c.st.provisional, c.st.way.provisional]).toEqual([tru…
+    488|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[83/116]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > its `from` row on neither end: counted `E_RUNS`, nothing written, still provisional
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+
+- Expected
++ Received
+
+  [
+-   true,
+-   true,
++   false,
++   false,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:487:59
+    485|     expect.soft(trimmed(c)).toEqual([{ E_RUNS: 1 }, [], []]);
+    486|     expect.soft(held()).toBe(before);
+    487|     expect.soft([c.st.provisional, c.st.way.provisional]).toEqual([tru…
+       |                                                           ^
+    488|   });
+    489| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[84/116]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  60 failed | 68 passed | 5 skipped (133)
+   Start at  21:03:38
+   Duration  9.98s (transform 48%, tests 27%, import 23%, setup 2%)
+
+  Transform  |layout| transforming modules took 4.34s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L1-27.hand.json

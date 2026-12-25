@@ -1,0 +1,106 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M2/plat
+
+ ❯ |layout| test/growth/s5cd/legality.test.ts (49 tests | 1 failed) 1043ms
+   ✓ the clearance and its rules (1)
+     ✓ walled CITY: max(block depth, 160 m / 2) + half a 6 m secondary (83 m as the table is signed); ribbon (block scale): max(block depth, 30 / 2) + 3 (33 m) 3ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ a run parallel to a spine 50 m off is not accepted as it was: deflected ≥ 30° off it, away, or rejected 2ms
+     ✓ the same run 90 m off (beyond the clearance) is accepted as it was 1ms
+     ✓ a setback band, a shore, a reservation and an unwalled boundary take the same clearance 1ms
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 311ms
+   ✓ the deflection’s limit and the first step (C-0258 (2), (3)) (4)
+     ✓ a step converging on a spine needs more than the legal angle to turn 31° off it: rejected, never deflected 0ms
+     ✓ a step already turning away by 10° is deflected by 21° to 31° off it (a turn within the legal angle) 0ms
+     ✓ property: an accepted deflection never turns the step more than the legal angle 186ms
+     ✓ a first step leaves as proposed: neither deflected (an illegal one is rejected) nor biased 1ms
+   ✓ the destination bias turns a step at most the legal angle (C-0260 (3)) (2)
+     ✓ a spine 20° off the heading turns the step to its foot; one 45° or 60° off does not (no bias) 1ms
+     ✓ property: a biased step never turns more than the legal angle from its heading 269ms
+   ✓ a street across the arterial the step leaves (C-0260 (1)) (10)
+     ✓ the right side’s first step half a spacing along, beside the left side’s street across the arterial, is accepted as proposed 1ms
+     ✓ a street on the step’s own side of the arterial still takes the clearance: rejected, parallel 1ms
+     ✓ a step leaving no way (a later step) reads no far side: the same street beside it is a parallel run 0ms
+     ✓ a street whose start the lattice rounded 1 cm onto the step’s side of the arterial is still across it (the 1 cm tolerance) 0ms
+     ✓ a band, a shore, a reservation or a boundary wholly across the arterial still takes the clearance (only a way is across) 1ms
+     ✓ a later step starting on its own street’s previous segment and turning reads no far side: a parallel street beyond that segment still rejects it 0ms
+     ✓ on a bent arterial, the street across half a spacing back starts off the start segment’s line on the step’s side, yet is across: the step is accepted (C-0262 (1)) 1ms
+     ✓ on a bent arterial, a street across whose segment ENDS on the arterial (a T back onto it) is read as leaving it there: the step is accepted (C-0262 (1), both ends of f read) 0ms
+     ✓ the far end is read against the segment h the street leaves, not the step’s segment g: across h but on the step’s side of g is across; on the step’s side of h but across g is not (C-0262 (1)) 0ms
+     ✓ a street leaving a segment of the arterial that runs against the step’s segment (a hairpin) is not read as across: it keeps the clearance (C-0262 (1), fail safe) 0ms
+   ✓ a street’s every step reads the far side of the way it left (C-0263 (1)) (5)
+     ✓ a later step beside the street across the way its street left is accepted as proposed 1ms
+     ✓ without a recorded origin, the same step keeps the clearance (a street whose side was not read) 0ms
+     ✓ a street on the step’s own side, or one that left another way, keeps the clearance 0ms
+     ✓ the recorded sides are checked against the geometry: with the arterial ending short of the pair (no way between them), the clearance holds (detect and refuse) 0ms
+     ✓ streetOrigin reads the side where the street leaves: left +1, right −1, null on the line or where no segment holds it 0ms
+   ✓ the wall, shores and reservations (4)
+     ✓ a proposal reaching the setback band stops there 0ms
+     ✓ property: a step never crosses a band (the wall is never crossed) 230ms
+     ✓ a reservation or a shore met at ≥ 30° ends the proposal there 1ms
+     ✓ met at less than 30°, a reservation or a shore is no place to end: the step is deflected or rejected 0ms
+   ✓ snap, bias and the T (5)
+     ✓ a junction within 0.35 · step of the end is snapped to; one beyond it is not 0ms
+     ✓ a junction a way runs through is never snapped to: the step meets the way there in a T (every junction S5c makes or reads is a vertex of a way) 0ms
+     ✓ destination bias: a spine within 1.5 steps ahead turns the step to it, ending in a T; beyond the reach, or with bias off, no turn 0ms
+     ✓ a near miss: a way within 0.35 · step of the end is joined at its foot in a T 0ms
+     ✓ a way met at less than 30° is no junction 0ms
+   ✓ the crossing matrix (4)
+     ✓ organic crosses only a lower-or-equal class collinear within 6° 0ms
+     ✓ the 6° limit to the bit: a turn of 600 · RAD_PER_CDEG crosses, the next double up stops in a T (heading.ts’s constant, never π ÷ 18 000) 0ms
+     ✓ the regimes table states the 6°; ringed and american are M1’s 1ms
+     ✓ in legal: a straight secondary step crosses a secondary (an X), a turning one stops on it in a T, a primary is never crossed 0ms
+   ❯ an unwalled stage’s boundary (2)
+     ✓ is crossed by a provisional step that ends the proposal beyond it 1ms
+     × met twice by one step (a bay narrower than it), it is left in the bay: midway between the two meetings, never beyond the second 14ms
+   ✓ the exact side of a line no street passes (a setback line, a shore, a reservation, a stage’s boundary) (8)
+     ✓ the last knot half a centimetre before it: the step meets it 1ms
+     ✓ from that knot a step back into the stage goes on, as from one 20 m inside, whose step out is provisional 3ms
+     ✓ the step’s end rounded across it: the step ends there, on the near side; the boundary’s is provisional, beyond it 1ms
+     ✓ a corner of it that the path as laid alone touches: the step ends at the corner, not at its own end 1ms
+     ✓ a line that the step runs along is not met but run beside, and refused; out through a corner of the boundary whose next side it runs along, the step ends at the corner 1ms
+     ✓ a T is bent to its square foot, and a near miss joined at its foot, only where none stands before the foot 1ms
+     ✓ a near miss on a corner of a way: the way’s other piece, which starts at that corner, does not stand before it 0ms
+     ✓ a way is met from one centimetre on: the way the step leaves is none it meets 0ms
+ ✓ |layout| test/growth/s5cd/edge.test.ts (25 tests | 2 skipped) 421ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts (43 tests | 3 skipped) 519ms
+ ✓ |layout| test/growth/s5cd/ends.test.ts (16 tests) 362ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/legality.test.ts > an unwalled stage’s boundary > met twice by one step (a bay narrower than it), it is left in the bay: midway between the two meetings, never beyond the second
+AssertionError: expected [ 'boundary', true, 1300, 2 ] to deeply equal [ 'boundary', true, 700, 1 ]
+
+- Expected
++ Received
+
+  [
+    "boundary",
+    true,
+-   700,
+-   1,
++   1300,
++   2,
+  ]
+
+ ❯ test/growth/s5cd/legality.test.ts:581:84
+    579|     const tip = [{ a: P(200, 2_001), b: P(700, 1) }, { a: P(700, 1), b…
+    580|     const w = legal(step(Math.atan2(3.8, 3_000)), ctxOf([at(1_000), at…
+    581|     expect.soft(w.verdict === 'accept' && [w.ends, w.provisional, w.to…
+       |                                                                                    ^
+    582|   });
+    583| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 127 passed | 5 skipped (133)
+   Start at  21:05:05
+   Duration  8.81s (transform 44%, tests 29%, import 25%, setup 2%)
+
+     Import  |layout| 350 modules were evaluated 1380 times · 2.07s total, 25% of tracked time
+             ~1.54s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L2-11.hand.json

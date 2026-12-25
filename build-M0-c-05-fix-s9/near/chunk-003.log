@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/layout/growth-s5cd/drift.test.ts (7 tests) 974ms
+ ✓ |testkit| test/layout/growth-s5cd/derivation-unit.test.ts (2 tests) 4241ms
+   ✓ S5c’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 2490ms
+     ✓ its record — ways keyed by the growth stage in acceptance order — is the same on every slot assignment 1749ms
+ ✓ |testkit| test/layout/growth-s5cd/intermediates.test.ts (4 tests) 60607ms
+   ✓ S5c absorbs its own intermediates on the registered plain seeds (census R-36) (4)
+     ✓ plain seed 43: the stage succeeds; the moved end is named, never a refusal 23244ms
+     ✓ plain seed 6: the stage succeeds; the moved end is named, F-NUM rejects on its proposal, never a refusal 17536ms
+     ✓ plain seed 20: the stage succeeds; the moved end is named, F-NUM rejects on its proposal, never a refusal 19820ms
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"dense_core","windows":192,"p50":20.334041099244185,"p90":47.406326220593165,"over90":0}
+
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"ribbon","windows":644,"p50":17.334206294378852,"p90":45.89565793086854,"over90":0}
+
+ ✓ |testkit| test/layout/growth-s5cd/drift-grown.test.ts (2 tests) 190053ms
+   ✓ §13.5 growth drift on S5c’s grown streets (a pool that can fail) (2)
+     ✓ dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 16208ms
+     ✓ ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 173843ms
+ ✓ |testkit| test/layout/growth-s5cd/bar-row.test.ts (2 tests) 7ms
+stdout | test/layout/growth-s5cd/bar-4.test.ts > the S5 bar on the flat fixture, seeds 19 – 24 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"19-24","junctions":{"p5":76.55654015227165,"median":91.73808145225567,"share4":0.02503576537911302},"drift":{"windows":4,"p50":18.121480844351506,"over90":0},"seeds":[{"seed":19,"p5":76.3857045891657,"median":92.03433608638251,"share4":0.025974025974025976,"grown":191},{"seed":20,"p5":77.58277374200435,"median":91.8707367704504,"share4":0.015873015873015872,"grown":155},{"seed":21,"p5":79.03114349365526,"median":91.63043639137507,"share4":0.016233766233766232,"grown":245},{"seed":22,"p5":75.67571348058519,"median":91.76488115344252,"share4":0.03582089552238806,"grown":269},{"seed":23,"p5":79.13533341535091,"median":91.63711158990314,"share4":0.02097902097902098,"grown":118},{"seed":24,"p5":75.3464279614297,"median":91.453384480817,"share4":0.03125,"grown":162}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-4.test.ts (7 tests) 99654ms
+   ✓ the S5 bar on the flat fixture, seeds 19 – 24 (7)
+     ✓ seed 19 17630ms
+     ✓ seed 20 19233ms
+     ✓ seed 21 16837ms
+     ✓ seed 22 6032ms
+     ✓ seed 23 17607ms
+     ✓ seed 24 22025ms
+
+ Test Files  6 passed (6)
+      Tests  24 passed (24)
+   Start at  20:09:19
+   Duration  363.22s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-05-fix-s9/near/chunk-003.json

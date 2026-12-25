@@ -1,0 +1,12 @@
+ha900p-1: ways 190; signs 3
+    laid path alone touches a band from @-22097,-82300
+    start within 1 cm of a band @-18808,-81701 steps 3
+    start within 1 cm of a band @-18808,-81701 steps 0
+plain-21: ways 274; signs 2
+    laid path alone touches a boundary from @-97989,-77285
+    start within 1 cm of a boundary @-100883,-78861 steps 1
+plain-28: ways 152; signs 1
+    laid path alone touches a boundary from @-92246,-84489
+plain-1: ways 159; signs 0
+plain-7: ways 183; signs 0
+ha900p-2: ways 277; signs 0

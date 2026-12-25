@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/core/runner.test.ts (52 tests) 732ms
+ ✓ |layout| test/pipeline/core/rows.test.ts (13 tests) 180ms
+ ✓ |layout| test/pipeline/core/order.test.ts (13 tests) 199ms
+ ✓ |layout| test/pipeline/core/registry.test.ts (12 tests) 16ms
+ ✓ |layout| test/pipeline/core/rows-base.test.ts (2 tests) 22452ms
+   ✓ the base table declares no row without an evaluator (Q32 walker) (2)
+     ✓ on the flat fixture every declared stage-end row of every base stage is reported at its end, and the guard refuses nothing 22438ms
+
+ Test Files  5 passed (5)
+      Tests  92 passed (92)
+   Start at  20:22:41
+   Duration  30.77s (tests 79%, transform 11%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-05-fix-s9/nb/chunk-011.json

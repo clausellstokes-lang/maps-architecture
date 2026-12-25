@@ -1,0 +1,251 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/T/plat
+
+ ❯ |layout| test/growth/s5cd/trim.test.ts (43 tests | 3 failed) 40617ms
+   ✓ the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) (6)
+     ✓ a real trim beside it (the end 10 m beyond the boundary): cut at the exit, a new `end` row there, the old one dropped 76ms
+     ✓ a trim of 30 cm (the exit beyond attractCm of the end): cut at the exit, a new `end` row 17ms
+     ✓ the exit 0.4 cm short of the end (on the lattice, the end itself): no stretch removed, no refusal, the street final with its own `end` row 9ms
+     ✓ the exit 2 cm short of the end (way:65's case: within attractCm, the cut lands on the end vertex): no stretch removed, no refusal, the street final with its own `end` row 7ms
+     ✓ the exit 26 cm short of the end (attractCm, inclusive): no stretch removed, no refusal, the street final with its own `end` row 19ms
+     ✓ a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8) 11ms
+   ✓ the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) (6)
+     ✓ its `to` names no row: `E_DEGENERATE` counted, the street left provisional, nothing written 22ms
+     ✓ its `to` is a bearing (an end the kernel would not mark): `E_DEGENERATE` counted, the street left provisional, nothing written 15ms
+     ✓ its end row holds a second arm: `E_DEGENERATE` counted, the street left provisional, nothing written 34ms
+     ✓ its end row is of another kind (a T): `E_DEGENERATE` counted, the street left provisional, nothing written 16ms
+     ✓ its end row is another street's: `E_DEGENERATE` counted, the street left provisional, nothing written 10ms
+     ✓ a street whose step ends within the snap reach of a dead end does not snap to it: the `end` row keeps its one arm 17ms
+   ✓ the trim asks what else stands on the part it removes, just beyond the boundary (Q243) (16)
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond 49ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, the street running south (the trim reads its run in reverse) 59ms
+     ✓ an arterial across the provisional end, 45 degrees, 35 cm beyond 24ms
+     ✓ an arterial across the provisional end, 42 degrees, 27 cm beyond 22ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, on the end vertex itself: nothing to trim 14ms
+     ✓ an arterial across the provisional end, control: 45 degrees, 6 m beyond: the cut stays at the exit 21ms
+     ✓ an arterial across the provisional end, control: 90 degrees, 60 cm beyond, the street ending on it: the cut stays at the exit 25ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the straight one first: both end on the vertex they share 49ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 46ms
+     ✓ two provisional ends that cross, 35 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 12ms
+     ✓ by hand: a way that ends on its end vertex, 30 cm beyond the boundary: nothing to trim 9ms
+     ✓ by hand: control: an arterial across the part that stays, 40 cm inside: the cut stays at the exit 15ms
+     ✓ by hand: control: a way that ends on the street 10 cm inside the boundary: the cut lands on its vertex 11ms
+     ✓ by hand: a way that ends on the street within reach of the street's own T, the exit 10 cm beyond that T 11ms
+     ✓ two other chains on the part to go, 20 and 50 cm beyond the boundary: the cut lands on the nearer (N-s8c-1) 11ms
+     ✓ control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways 10ms
+   ✓ the trim reads a street from the vertex its `from` junction stands on (Q247) (12)
+     ✓ north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept 9ms
+     ✓ north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept 7ms
+     ✓ south, the same as the first: cut at the boundary, the part on the main road kept 7ms
+     ✓ north, the first point on the bend itself: cut at the boundary, the part on the main road kept 16ms
+     ✓ south, the first point on the bend itself: cut at the boundary, the part on the main road kept 9ms
+     ✓ goes whole, with its T and its end row: 9 m inside, 50 m outside: the inner part is shorter than a block 10ms
+     ✓ goes whole, with its T and its end row: the exit 20 cm beyond its own T, on which the cut lands: nothing of it is inside 12ms
+     ✓ goes whole, with its T and its end row: the same, its first point on the bend itself 13ms
+     ✓ goes whole, with its T and its end row: the same, a lane 8ms
+     ✓ goes whole, with its T and its end row: the same, a lane whose first point the bend took 16ms
+     ✓ a street that comes back beside its own T: the end nearer to the recorded point is the wrong one 12ms
+     ✓ its `from` row on neither end: counted `E_RUNS`, nothing written, still provisional 8ms
+   ❯ the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) (2)
+     × the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand 13816ms
+     × the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand 14793ms
+   ❯ the trim on a town whose street it read from the wrong end (Q247) (1)
+     × flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more 11233ms
+ ❯ |layout| test/growth/s5cd/seeds.test.ts (3 tests | 3 failed) 14510ms
+   ❯ Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect (3)
+     × seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 5981ms
+     × seed 3: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 4602ms
+     × seed 6: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 3924ms
+ ✓ |layout| test/growth/s5cd/standing.test.ts (3 tests) 83ms
+stdout | test/layout/growth-s5cd/bar-3.test.ts > the S5 bar on the flat fixture, seeds 13 – 18 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"13-18","junctions":{"p5":78.34907213320936,"median":91.63860023652914,"share4":0.023368251410153102},"drift":{"windows":2,"p50":35.31476560631398,"over90":0},"seeds":[{"seed":13,"p5":80.17403110315583,"median":91.56092507454728,"share4":0.022727272727272728,"grown":118},{"seed":14,"p5":73.37036525650655,"median":91.39709378929761,"share4":0.03728813559322034,"grown":244},{"seed":15,"p5":79.09856478895011,"median":92.19999137129713,"share4":0.00980392156862745,"grown":173},{"seed":16,"p5":81.58302326634097,"median":91.26378046300678,"share4":0.007042253521126761,"grown":125},{"seed":17,"p5":78.23582928243668,"median":91.87770088600969,"share4":0.02413793103448276,"grown":212},{"seed":18,"p5":79.54368329422742,"median":91.45968060748723,"share4":0.028089887640449437,"grown":146}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-3.test.ts (7 tests) 80032ms
+   ✓ the S5 bar on the flat fixture, seeds 13 – 18 (7)
+     ✓ seed 13 19085ms
+     ✓ seed 14 6175ms
+     ✓ seed 15 16214ms
+     ✓ seed 16 15827ms
+     ✓ seed 17 17915ms
+     ✓ seed 18 4599ms
+stdout | test/layout/growth-s5cd/bar-2.test.ts > the S5 bar on the flat fixture, seeds 7 – 12 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"7-12","junctions":{"p5":79.11195215700069,"median":91.52894507117135,"share4":0.018575851393188854},"drift":{"windows":2,"p50":33.17876373324928,"over90":0},"seeds":[{"seed":7,"p5":78.56884510582312,"median":92.15640753806744,"share4":0.005376344086021506,"grown":162},{"seed":8,"p5":79.33559538583553,"median":91.1352393963569,"share4":0.016574585635359115,"grown":157},{"seed":9,"p5":80.8289322041853,"median":91.7266844933078,"share4":0.014563106796116505,"grown":178},{"seed":10,"p5":78.9217255547401,"median":91.3984184445265,"share4":0.01718213058419244,"grown":243},{"seed":11,"p5":77.25567308907922,"median":91.31899701367513,"share4":0.041666666666666664,"grown":221},{"seed":12,"p5":81.89154129825069,"median":91.7891706132806,"share4":0,"grown":123}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-2.test.ts (7 tests) 73190ms
+   ✓ the S5 bar on the flat fixture, seeds 7 – 12 (7)
+     ✓ seed 7 15766ms
+     ✓ seed 8 17246ms
+     ✓ seed 9 15195ms
+     ✓ seed 10 5186ms
+     ✓ seed 11 5076ms
+     ✓ seed 12 14562ms
+stdout | test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"1-6","junctions":{"p5":78.99085279613915,"median":91.52380643906864,"share4":0.02108433734939759},"drift":{"windows":1,"p50":17.33462913731348,"over90":0},"seeds":[{"seed":1,"p5":81.06567086123079,"median":91.50951636039855,"share4":0.017964071856287425,"grown":136},{"seed":2,"p5":77.74980895089924,"median":91.33212076864294,"share4":0.03426791277258567,"grown":263},{"seed":3,"p5":79.45796743573969,"median":91.6427991552938,"share4":0.013114754098360656,"grown":247},{"seed":4,"p5":80.68317160121516,"median":91.43863668576877,"share4":0,"grown":192},{"seed":5,"p5":77.43660560446462,"median":91.21919624725342,"share4":0.030136986301369864,"grown":287},{"seed":6,"p5":78.48230599694442,"median":91.88156683598078,"share4":0.02214022140221402,"grown":226}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-1.test.ts (7 tests) 65651ms
+   ✓ the S5 bar on the flat fixture, seeds 1 – 6 (7)
+     ✓ seed 1 18274ms
+     ✓ seed 2 5221ms
+     ✓ seed 3 14571ms
+     ✓ seed 4 5062ms
+     ✓ seed 5 5334ms
+     ✓ seed 6 16951ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/seeds.test.ts > Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect > seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing
+AssertionError: expected 27 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 27
+
+ ❯ test/growth/s5cd/seeds.test.ts:156:27
+    154|       // The replay is the registered composition: the same S5 root, a…
+    155|       expect(t.root).toBe(plain.root);
+    156|       expect(plain.draws).toBe(0);
+       |                           ^
+    157|       expect(t.draws).toBe(0);
+    158|       expect(plain.s5?.growth.map((g) => [g.k, g.seeds, g.proposalsMad…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |layout| test/growth/s5cd/seeds.test.ts > Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect > seed 3: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ test/growth/s5cd/seeds.test.ts:156:27
+    154|       // The replay is the registered composition: the same S5 root, a…
+    155|       expect(t.root).toBe(plain.root);
+    156|       expect(plain.draws).toBe(0);
+       |                           ^
+    157|       expect(t.draws).toBe(0);
+    158|       expect(plain.s5?.growth.map((g) => [g.k, g.seeds, g.proposalsMad…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |layout| test/growth/s5cd/seeds.test.ts > Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect > seed 6: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing
+AssertionError: expected 21 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 21
+
+ ❯ test/growth/s5cd/seeds.test.ts:156:27
+    154|       // The replay is the registered composition: the same S5 root, a…
+    155|       expect(t.root).toBe(plain.root);
+    156|       expect(plain.draws).toBe(0);
+       |                           ^
+    157|       expect(t.draws).toBe(0);
+    158|       expect(plain.s5?.growth.map((g) => [g.k, g.seeds, g.proposalsMad…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 6, 6 ] to deeply equal [ 13, 11 ]
+
+- Expected
++ Received
+
+  [
+-   13,
+-   11,
++   6,
++   6,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:511:55
+    509|       ]);
+    510|       const pr3 = s5.prune[2];
+    511|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    512|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    513|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 10, 9 ] to deeply equal [ 9, 9 ]
+
+- Expected
++ Received
+
+  [
+-   9,
++   10,
+    9,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:511:55
+    509|       ]);
+    510|       const pr3 = s5.prune[2];
+    511|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    512|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    513|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) > flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+AssertionError: expected 3322.1999088301372 to be close to 3013.81, received difference is 308.3899088301373, but expected 0.05
+ ❯ test/growth/s5cd/trim.test.ts:541:73
+    539|     const pr = t.s5?.prune[2];
+    540|     expect.soft(pr?.refused).toEqual({});
+    541|     expect.soft(pr?.trimmed.find((x) => x.way === 'way:83')?.removedCm…
+       |                                                                         ^
+    542|     expect.soft(pr?.pruned.find((x) => x.way === 'way:83')?.lengthCm).…
+    543|     const state = t.model.data.get('s5.growth' as never) as GrowthStat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) > flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+AssertionError: expected 346.09247319177575 to be close to 922.61, received difference is 576.5175268082243, but expected 0.05
+ ❯ test/growth/s5cd/trim.test.ts:542:71
+    540|     expect.soft(pr?.refused).toEqual({});
+    541|     expect.soft(pr?.trimmed.find((x) => x.way === 'way:83')?.removedCm…
+    542|     expect.soft(pr?.pruned.find((x) => x.way === 'way:83')?.lengthCm).…
+       |                                                                       ^
+    543|     const state = t.model.data.get('s5.growth' as never) as GrowthStat…
+    544|     expect.soft(state.ways.some((w) => w.id === 'way:83')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) > flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+AssertionError: expected [ 80, 154 ] to deeply equal [ 82, 157 ]
+
+- Expected
++ Received
+
+  [
+-   82,
+-   157,
++   80,
++   154,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:547:62
+    545|     expect.soft(t.s5?.growth[2].streets.some((s) => s.way.id === 'way:…
+    546|     expect.soft([...state.junctions, ...(t.s5?.growth[2].junctions ?? …
+    547|     expect.soft([state.ways.length, state.junctions.length]).toEqual([…
+       |                                                              ^
+    548|     expect.soft(chain(state.kernel, 'way:83')).toEqual([]);
+    549|     // (`throughS5` has asked the arms of every junction of the town: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  6 failed | 64 passed (70)
+   Start at  20:52:48
+   Duration  286.25s (tests 96%, transform 3%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/near/chunk-002.json

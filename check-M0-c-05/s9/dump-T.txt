@@ -1,0 +1,27 @@
+#### state 1348 {"ring":[[-30000,-20000],[30000,-20000],[30000,-5263],[-30000,21202],[-30000,4046],[6000,4046],[6000,3986],[-30000,3986]],"u":0.99,"seeds":[{"at":[0,0],"way":"way:0","along":[1,0]},{"at":[105,3179],"way":"way:9","along":[-0.997775561029291,-0.06666280681672229]}],"others":[["way:9",[[5992,3572],[5,3172],[-5982,2772]],"secondary"],["way:10",[[-4336,8107],[25,3986]],"secondary"]]}
+  streets after growth: [["way:20","boundary",null,true,"{\"kind\":\"junction\",\"id\":\"junction:2\"}","0,0 0,3172 0,3985 0,4016","arena:","0,0 5,3172 25,3986 -3,4013"]]
+  junctions after growth: ["junction:0 T [way:0 way:20] 0,0","junction:1 X [way:20 way:9] 5,3172","junction:2 end [way:20] -3,4013"]
+  steps: [{"accepted":2,"rejected":{"parallel":1},"deflected":0,"biased":0},[],{},{}]
+  trim: {"k":3,"trimmed":[],"pruned":[],"blockWidthCm":3000,"refused":{}}
+  streets after trim: [["way:20","T","way:10",false,"{\"kind\":\"junction\",\"id\":\"junction:2\"}","arena:","0,0 5,3172 25,3986 -3,4013"]]
+  others: [["way:9","-5982,2772 5,3172 5992,3572"],["way:10","25,3986 -3,4013 -4336,8107"]]
+  junctions after trim: ["junction:0 T [way:0 way:20] 0,0","junction:1 X [way:20 way:9] 5,3172","junction:2 T [way:10 way:20] -3,4013"]
+  seen: {"cats":["unjoinedMeet"],"detail":{"unjoinedMeet":"way:20 with way:10 @25,3986 (junctions there: )"}}
+#### state 403 {"ring":[[-30000,-20000],[30000,-20000],[30000,12176],[-30000,12176],[-30000,7720],[40,7720],[40,7700],[-30000,7700]],"u":0.9,"seeds":[{"at":[0,0],"way":"way:0","along":[0.9999990718070269,-0.0013624922329205274]},{"at":[-1660,2134],"way":"way:9","along":[-0.93250111382144,0.3611670980609581]}],"others":[["way:9",[[-5576,617],[19,2784],[5614,4951]],"secondary"],["way:10",[[-5990,3724],[-7,3973]],"secondary"]]}
+  streets after growth: [["way:20","boundary",null,true,"{\"kind\":\"junction\",\"id\":\"junction:2\"}","0,0 4,2778 5,3850 10,7700","arena:","0,0 19,2784 5,3850 -7,3973 10,7700"]]
+  junctions after growth: ["junction:0 T [way:0 way:20] 0,0","junction:1 X [way:20 way:9] 19,2784","junction:2 end [way:20] 10,7700"]
+  steps: [{"accepted":2,"rejected":{"parallel":1},"deflected":0,"biased":0},[],{},{}]
+  trim: {"k":3,"trimmed":[],"pruned":[],"blockWidthCm":3000,"refused":{}}
+  streets after trim: [["way:20","dead",null,false,"{\"kind\":\"junction\",\"id\":\"junction:2\"}","arena:","0,0 19,2784 5,3850 -7,3973 10,7700"]]
+  others: [["way:9","-5576,617 19,2784 5614,4951"],["way:10","-5990,3724 -7,3973"]]
+  junctions after trim: ["junction:0 T [way:0 way:20] 0,0","junction:1 X [way:20 way:9] 19,2784","junction:2 end [way:20] 10,7700"]
+  seen: {"cats":["unjoinedMeet"],"detail":{"unjoinedMeet":"way:20 with way:10 @-7,3973 (junctions there: )"}}
+#### state 7239 {"ring":[[-30000,-20000],[30000,-20000],[30000,3250],[18015,3250],[10,3350],[15,3250],[-30000,3250]],"u":0.5,"seeds":[{"at":[0,0],"way":"way:0","along":[0.9999999897815732,0.0001429575229782229]},{"at":[-3250,0],"way":"way:0","along":[0.7071067811865476,-0.7071067811865476]}],"others":[["way:9",[[-5886,4383],[5538,911]],"secondary"],["way:10",[[5977,3563],[-15,3249]],"secondary"]]}
+  streets after growth: [["way:20","boundary",null,true,"{\"kind\":\"junction\",\"id\":\"junction:2\"}","0,0 0,2594 0,3250","arena:","0,0 0,2594 -15,3249"],["way:21","T","way:20",false,"{\"kind\":\"junction\",\"id\":\"junction:4\"}","-3250,0 0,2594","arena:","-3250,0 0,2594"]]
+  junctions after growth: ["junction:0 T [way:0 way:20] 0,0","junction:1 X [way:20 way:9] 0,2594","junction:2 end [way:20] -15,3249","junction:3 T [way:0 way:21] -3250,0","junction:4 T [way:20 way:21] 0,2594"]
+  steps: [{"accepted":2,"rejected":{},"deflected":0,"biased":0},[],{},{}]
+  trim: {"k":3,"trimmed":[],"pruned":[],"blockWidthCm":3000,"refused":{}}
+  streets after trim: [["way:20","T","way:10",false,"{\"kind\":\"junction\",\"id\":\"junction:2\"}","arena:","0,0 0,2594 -15,3249"],["way:21","T","way:20",false,"{\"kind\":\"junction\",\"id\":\"junction:4\"}","arena:","-3250,0 0,2594"]]
+  others: [["way:9","5538,911 0,2594 -5886,4383"],["way:10","-15,3249 5977,3563"]]
+  junctions after trim: ["junction:0 T [way:0 way:20] 0,0","junction:1 X [way:20 way:9] 0,2594","junction:2 T [way:10 way:20] -15,3249","junction:3 T [way:0 way:21] -3250,0","junction:4 T [way:20 way:21] 0,2594"]
+  seen: {"cats":["unjoinedMeetMulti"],"detail":{"unjoinedMeetMulti":"way:21 with way:9 @0,2594 (junctions there: junction:1 X [way:20 way:9]; junction:4 T [way:20 way:21])"}}

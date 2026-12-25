@@ -1,0 +1,116 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/B/plat
+
+ ❯ |bench| test/fusion/derive.test.ts (12 tests | 2 failed) 46118ms
+   ✓ the fusion run’s stand-in districts (C-0034) (2)
+     ✓ each walled coarse face its own district, banded by 1 − d ÷ R from the plaza, its stage the innermost wall holding it 6ms
+     ✓ the corpus re-runs on the stand-in faces as read before S8: one face each, far fewer than the blocks 0ms
+   ✓ the integrated run’s districts (1)
+     ✓ banded by the district’s pass-1 prosperity cut by the town’s FieldBands; the corpus on S6’s faces, before S8 0ms
+   ❯ both runs (9)
+     ✓ fusion: the face counts, the bands' samples, the cut lengths in metres 2ms
+     × fusion: the street network holds every S4 / S5 way and every lane; S5c's streets read from their origin 8ms
+     ✓ fusion: roads leaving each walled stage counted against its main gates; no lane in a wall strip 10ms
+     ✓ fusion: the work rows — S5c's two counters per growth stage, S8's three per district, units the law inverted 1ms
+     ✓ integrated: the face counts, the bands' samples, the cut lengths in metres 7ms
+     × integrated: the street network holds every S4 / S5 way and every lane; S5c's streets read from their origin 10ms
+     ✓ integrated: roads leaving each walled stage counted against its main gates; no lane in a wall strip 14ms
+     ✓ integrated: the work rows — S5c's two counters per growth stage, S8's three per district, units the law inverted 1ms
+     ✓ the restart guard counts a registered stage the order never ran 4617ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (40 tests) 1235ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 436ms
+   ✓ the destination bias turns a step at most the legal angle (C-0260 (3)) (2)
+     ✓ property: a biased step never turns more than the legal angle from its heading 313ms
+ ✓ |layout| test/growth/s5cd/growth.test.ts (22 tests) 6883ms
+   ✓ S5c on a walled hand case (9)
+     ✓ every junction it made has its arms ≥ 30° apart (the 30° rule) 470ms
+     ✓ both sides of the arterial grow streets: the seeds alternate sides along it (C-0254 (3)), walled and ribbon 576ms
+     ✓ at growthArea’s own spacing — seeds half a seed spacing apart, the sides alternating — every seed’s street grows, on both sides (C-0260 (1)) 1976ms
+     ✓ walled, at growthArea’s spacing and at 0.9 of it, no street leaving the arterial dead-ends after one or two steps: every later step reads the far side of the way its street left (C-0263 (1)) 888ms
+     ✓ on a bent arterial at growthArea’s spacing — 8° (walled) and 6° (ribbon) per seed spacing, short segments — every seed’s street grows, on its own side (C-0262 (1)) 2150ms
+ ❯ |testkit| test/layout/growth-s5cd/intermediates.test.ts (5 tests | 4 failed) 67598ms
+   ❯ S5c absorbs its own intermediates on the registered plain seeds (census R-36) (5)
+     × plain seed 9: the stage succeeds; the unmarked end is an intermediate, never a refusal 16881ms
+     × plain seed 17: the stage succeeds; the unmarked end is an intermediate, never a refusal 16311ms
+     ✓ plain seed 20: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 17832ms
+     × plain seed 23: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 16565ms
+     × over the four seeds: four unmarked ends and two F-NUM rejects, every run whole (the census, before = after) 7ms
+stdout | test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"1-6","junctions":{"p5":78.99085279613915,"median":91.52380643906864,"share4":0.02108433734939759},"drift":{"windows":1,"p50":17.33462913731348,"over90":0},"seeds":[{"seed":1,"p5":81.06567086123079,"median":91.50951636039855,"share4":0.017964071856287425,"grown":136},{"seed":2,"p5":77.74980895089924,"median":91.33212076864294,"share4":0.03426791277258567,"grown":263},{"seed":3,"p5":79.45796743573969,"median":91.6427991552938,"share4":0.013114754098360656,"grown":247},{"seed":4,"p5":80.68317160121516,"median":91.43863668576877,"share4":0,"grown":192},{"seed":5,"p5":77.43660560446462,"median":91.21919624725342,"share4":0.030136986301369864,"grown":287},{"seed":6,"p5":78.48230599694442,"median":91.88156683598078,"share4":0.02214022140221402,"grown":226}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-1.test.ts (7 tests) 66933ms
+   ✓ the S5 bar on the flat fixture, seeds 1 – 6 (7)
+     ✓ seed 1 19489ms
+     ✓ seed 2 5402ms
+     ✓ seed 3 15517ms
+     ✓ seed 4 5042ms
+     ✓ seed 5 5202ms
+     ✓ seed 6 15985ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) > plain seed 9: the stage succeeds; the unmarked end is an intermediate, never a refusal
+ FAIL  |testkit| test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) > plain seed 17: the stage succeeds; the unmarked end is an intermediate, never a refusal
+ FAIL  |testkit| test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) > plain seed 23: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/layout/growth-s5cd/intermediates.test.ts:35:24
+     33|       // The intermediate: one dead end left unmarked, counted under `…
+     34|       const unmarked = recs.reduce((n, g) => n + (g.intermediates['W_E…
+     35|       expect(unmarked).toBe(1);
+       |                        ^
+     36|       const bearing = recs.flatMap((g) => g.streets.filter((s) => s.wa…
+     37|       expect(bearing.length).toBe(unmarked);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |testkit| test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) > over the four seeds: four unmarked ends and two F-NUM rejects, every run whole (the census, before = after)
+AssertionError: expected { unmarked: 1, rejects: 1 } to deeply equal { unmarked: 4, rejects: 2 }
+
+- Expected
++ Received
+
+  {
+-   "rejects": 2,
+-   "unmarked": 4,
++   "rejects": 1,
++   "unmarked": 1,
+  }
+
+ ❯ test/layout/growth-s5cd/intermediates.test.ts:57:19
+     55|   }
+     56|   it('over the four seeds: four unmarked ends and two F-NUM rejects, e…
+     57|     expect(tally).toEqual({ unmarked: 4, rejects: 2 });
+       |                   ^
+     58|   });
+     59| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |bench| test/fusion/derive.test.ts > both runs > fusion: the street network holds every S4 / S5 way and every lane; S5c's streets read from their origin
+ FAIL  |bench| test/fusion/derive.test.ts > both runs > integrated: the street network holds every S4 / S5 way and every lane; S5c's streets read from their origin
+AssertionError: expected 0 to be greater than 0
+ ❯ test/fusion/derive.test.ts:136:21
+    134|         }
+    135|       }
+    136|       expect(grown).toBeGreaterThan(0);
+       |                     ^
+    137|       expect(doc.wall).toEqual(wallLines(state(d)).at(-1)?.ring);
+    138|       // A street whose committed run ends at its origin is read rever…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  6 failed | 80 passed (86)
+   Start at  21:08:52
+   Duration  206.52s (tests 92%, transform 6%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/j/basenew.json

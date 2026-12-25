@@ -1,0 +1,506 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-05/s9/M3/plat
+
+ ❯ |layout| test/growth/s5cd/edge.test.ts (25 tests | 16 failed | 2 skipped) 363ms
+   ❯ a street’s last knot less than a centimetre from the stage’s edge (9)
+     × half a centimetre before the edge: the step that passes the edge is provisional, the street’s last, and is trimmed 69ms
+     × on the edge: the step that passes the edge is provisional, the street’s last, and is trimmed 16ms
+     × one centimetre before it: the step that passes the edge is provisional, the street’s last, and is trimmed 16ms
+     × half a centimetre beyond it: the step that passes the edge is provisional, the street’s last, and is trimmed 11ms
+     × a step that ends 0.9 cm inside the edge: the street goes no farther 11ms
+     × a step that ends on an oblique edge: the street goes no farther 14ms
+     × a step that ends on a corner that points inward: the street goes no farther 9ms
+     × a step that ends 1 cm beside a corner that points inward, 0.3 cm before its side: the street goes no farther 12ms
+     × a knot the lattice rounds over the edge: the step ends the street there 9ms
+   ❯ what the trim takes lies outside the stage (11)
+     × a bay of the edge narrower than a step: the street ends in it, and no later street meets the part to go 23ms
+     × a corner of the edge that the step as laid alone touches: the street ends at it, and no later street meets a part to go 9ms
+     ✓ a bay whose far side stands at the step’s own end: the street ends in the bay, and no later street ends on it 14ms
+     ✓ a corner of the edge that only the insertion’s move brings under a street is no place to cut it: it is cut where its last step left 59ms
+     ✓ two crossings before the edge that the insertion laid a centimetre beyond it: the street ends on the last, and no junction names it where it has gone 11ms
+     ✓ a street whose first point the insertion laid beyond the edge, on the bend of the way it leaves, lies beyond it whole: it goes 5ms
+     × a street whose first point alone the insertion laid beyond the edge stays, up to where its last step left 6ms
+     ✓ a street cut on its own origin goes, and what had ended on it there ends on the way that it left 8ms
+     × an end the insertion laid back inside leaves nothing to trim: the street is final 10ms
+     × a cut on the vertex of an arterial 30 cm beyond the edge: the street ends on it in a T; one too short to stay goes whole 11ms
+     ✓ two streets cut on one vertex: one T of the two, the other keeps its `end` 11ms
+   ❯ a cut beside a crossing of the street’s own (2)
+     × 25 cm inside the edge takes the cut: the street stops there, a T 7ms
+     × 30 cm inside it does not: a crossing 10ms
+   ✓ the wall’s setback line (1)
+     ✓ half a centimetre beyond a knot it stops the street there 10ms
+   ↓ the towns whose streets went out into the fields (Q345) (2)
+     ↓ flat CITY, seed 86: no street of the last stage stands more than 5 m outside its edge and the last wall
+     ↓ flat CITY, seed 31: no street of the last stage stands more than 5 m outside its edge and the last wall
+ ✓ |layout| test/growth/s5cd/legality.test.ts (49 tests) 1204ms
+   ✓ no strip thinner than a plot depth between parallel spines (4)
+     ✓ property: every accepted step is ≥ 30° off a spine or keeps the clearance from it 380ms
+ ❯ |layout| test/growth/s5cd/trim.test.ts (43 tests | 11 failed | 3 skipped) 600ms
+   ❯ the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) (6)
+     × a real trim beside it (the end 10 m beyond the boundary): cut at the exit, a new `end` row there, the old one dropped 61ms
+     × a trim of 30 cm (the exit beyond attractCm of the end): cut at the exit, a new `end` row 23ms
+     × the exit 0.4 cm short of the end (on the lattice, the end itself): no stretch removed, no refusal, the street final with its own `end` row 10ms
+     × the exit 2 cm short of the end (way:65's case: within attractCm, the cut lands on the end vertex): no stretch removed, no refusal, the street final with its own `end` row 9ms
+     × the exit 26 cm short of the end (attractCm, inclusive): no stretch removed, no refusal, the street final with its own `end` row 13ms
+     × a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8) 14ms
+   ✓ the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) (6)
+     ✓ its `to` names no row: `E_DEGENERATE` counted, the street left provisional, nothing written 41ms
+     ✓ its `to` is a bearing (an end the kernel would not mark): `E_DEGENERATE` counted, the street left provisional, nothing written 16ms
+     ✓ its end row holds a second arm: `E_DEGENERATE` counted, the street left provisional, nothing written 17ms
+     ✓ its end row is of another kind (a T): `E_DEGENERATE` counted, the street left provisional, nothing written 17ms
+     ✓ its end row is another street's: `E_DEGENERATE` counted, the street left provisional, nothing written 12ms
+     ✓ a street whose step ends within the snap reach of a dead end does not snap to it: the `end` row keeps its one arm 27ms
+   ✓ the trim asks what else stands on the part it removes, just beyond the boundary (Q243) (16)
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond 23ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, the street running south (the trim reads its run in reverse) 18ms
+     ✓ an arterial across the provisional end, 45 degrees, 35 cm beyond 18ms
+     ✓ an arterial across the provisional end, 42 degrees, 27 cm beyond 17ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, on the end vertex itself: nothing to trim 12ms
+     ✓ an arterial across the provisional end, control: 45 degrees, 6 m beyond: the cut stays at the exit 15ms
+     ✓ an arterial across the provisional end, control: 90 degrees, 60 cm beyond, the street ending on it: the cut stays at the exit 19ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the straight one first: both end on the vertex they share 19ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 16ms
+     ✓ two provisional ends that cross, 35 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 15ms
+     ✓ by hand: a way that ends on its end vertex, 30 cm beyond the boundary: nothing to trim 8ms
+     ✓ by hand: control: an arterial across the part that stays, 40 cm inside: the cut stays at the exit 12ms
+     ✓ by hand: control: a way that ends on the street 10 cm inside the boundary: the cut lands on its vertex 10ms
+     ✓ by hand: a way that ends on the street within reach of the street's own T, the exit 10 cm beyond that T 14ms
+     ✓ two other chains on the part to go, 20 and 50 cm beyond the boundary: the cut lands on the nearer (N-s8c-1) 11ms
+     ✓ control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways 10ms
+   ❯ the trim reads a street from the vertex its `from` junction stands on (Q247) (12)
+     × north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept 10ms
+     × north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept 10ms
+     × south, the same as the first: cut at the boundary, the part on the main road kept 10ms
+     × north, the first point on the bend itself: cut at the boundary, the part on the main road kept 7ms
+     × south, the first point on the bend itself: cut at the boundary, the part on the main road kept 6ms
+     ✓ goes whole, with its T and its end row: 9 m inside, 50 m outside: the inner part is shorter than a block 6ms
+     ✓ goes whole, with its T and its end row: the exit 20 cm beyond its own T, on which the cut lands: nothing of it is inside 9ms
+     ✓ goes whole, with its T and its end row: the same, its first point on the bend itself 5ms
+     ✓ goes whole, with its T and its end row: the same, a lane 9ms
+     ✓ goes whole, with its T and its end row: the same, a lane whose first point the bend took 17ms
+     ✓ a street that comes back beside its own T: the end nearer to the recorded point is the wrong one 5ms
+     ✓ its `from` row on neither end: counted `E_RUNS`, nothing written, still provisional 7ms
+   ↓ the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) (2)
+     ↓ the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+     ↓ the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+   ↓ the trim on a town whose street it read from the wrong end (Q247) (1)
+     ↓ flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+ ✓ |layout| test/growth/s5cd/ends.test.ts (16 tests) 350ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 27 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a street’s last knot less than a centimetre from the stage’s edge > half a centimetre before the edge: the step that passes the edge is provisional, the street’s last, and is trimmed
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a street’s last knot less than a centimetre from the stage’s edge > on the edge: the step that passes the edge is provisional, the street’s last, and is trimmed
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a street’s last knot less than a centimetre from the stage’s edge > one centimetre before it: the step that passes the edge is provisional, the street’s last, and is trimmed
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a street’s last knot less than a centimetre from the stage’s edge > half a centimetre beyond it: the step that passes the edge is provisional, the street’s last, and is trimmed
+AssertionError: expected [ Array(1) ] to deeply equal [ [ 'way:20', 'dead', false, …(1) ] ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    [
+      "way:20",
+      "dead",
+-     false,
++     true,
+      [
+        [
+          0,
+          0,
+        ],
+
+ ❯ test/growth/s5cd/edge.test.ts:70:24
+     68|     expect(streets(c)).toEqual([['way:20', 'boundary', true, laid]]);
+     69|     expect(trim(c)).toEqual([{}, cut]);
+     70|     expect(streets(c)).toEqual([['way:20', 'dead', false, [[0, 0], [0,…
+       |                        ^
+     71|     expect(strayArms(c.state)).toEqual([]);
+     72|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/27]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a street’s last knot less than a centimetre from the stage’s edge > a step that ends 0.9 cm inside the edge: the street goes no farther
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a street’s last knot less than a centimetre from the stage’s edge > a step that ends on an oblique edge: the street goes no farther
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a street’s last knot less than a centimetre from the stage’s edge > a step that ends on a corner that points inward: the street goes no farther
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a street’s last knot less than a centimetre from the stage’s edge > a step that ends 1 cm beside a corner that points inward, 0.3 cm before its side: the street goes no farther
+AssertionError: expected [ Array(1) ] to deeply equal [ [ 'way:20', 'dead', false, …(1) ] ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    [
+      "way:20",
+      "dead",
+-     false,
++     true,
+      [
+        [
+          0,
+          0,
+        ],
+
+ ❯ test/growth/s5cd/edge.test.ts:84:24
+     82|     expect(streets(c)).toEqual([['way:20', 'boundary', true, out ? [[0…
+     83|     expect(trim(c)).toEqual([{}, out ? [['way:20', 0, 3_250]] : []]);
+     84|     expect(streets(c)).toEqual([['way:20', 'dead', false, [[0, 0], [0,…
+       |                        ^
+     85|     expect(strayArms(c.state)).toEqual([]);
+     86|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/27]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a street’s last knot less than a centimetre from the stage’s edge > a knot the lattice rounds over the edge: the step ends the street there
+AssertionError: expected [ Array(1) ] to deeply equal [ [ 'way:20', 'dead', false, …(1) ] ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    [
+      "way:20",
+      "dead",
+-     false,
++     true,
+      [
+        [
+          0,
+          0,
+        ],
+
+ ❯ test/growth/s5cd/edge.test.ts:93:24
+     91|     expect(streets(c)).toEqual([['way:20', 'boundary', true, [[0, 0], …
+     92|     expect(trim(c)).toEqual([{}, []]);
+     93|     expect(streets(c)).toEqual([['way:20', 'dead', false, [[0, 0], [1_…
+       |                        ^
+     94|   });
+     95| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/27]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > a bay of the edge narrower than a step: the street ends in it, and no later street meets the part to go
+AssertionError: expected [ 'way:20', 'dead', true, [ …(3) ] ] to deeply equal [ 'way:20', 'dead', false, [ …(3) ] ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    "way:20",
+    "dead",
+-   false,
++   true,
+    [
+      [
+        0,
+        0,
+      ],
+
+ ❯ test/growth/s5cd/edge.test.ts:106:27
+    104|     expect(c.rec.streets[1].meets).toBeNull();
+    105|     expect(trim(c)).toEqual([{}, [['way:20', 0, 3_900], ['way:21', -30…
+    106|     expect(streets(c)[0]).toEqual(['way:20', 'dead', false, [[0, 0], […
+       |                           ^
+    107|     expect(strayArms(c.state)).toEqual([]);
+    108|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/27]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > a corner of the edge that the step as laid alone touches: the street ends at it, and no later street meets a part to go
+AssertionError: expected [ 'way:20', 'dead', true, [ …(2) ] ] to deeply equal [ 'way:20', 'dead', false, [ …(2) ] ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    "way:20",
+    "dead",
+-   false,
++   true,
+    [
+      [
+        0,
+        0,
+      ],
+
+ ❯ test/growth/s5cd/edge.test.ts:117:27
+    115|     expect(streets(c)[0]).toEqual(['way:20', 'boundary', true, [[0, 0]…
+    116|     trim(c);
+    117|     expect(streets(c)[0]).toEqual(['way:20', 'dead', false, [[0, 0], […
+       |                           ^
+    118|     expect(strayArms(c.state)).toEqual([]);
+    119|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/27]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > a street whose first point alone the insertion laid beyond the edge stays, up to where its last step left
+AssertionError: expected [ Array(1) ] to deeply equal [ [ 'way:20', 'dead', false, …(1) ] ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    [
+      "way:20",
+      "dead",
+-     false,
++     true,
+      [
+        [
+          0,
+          990,
+        ],
+
+ ❯ test/growth/s5cd/edge.test.ts:181:24
+    179|     const c = up(6_000);
+    180|     expect(trim(c)).toEqual([{}, [['way:20', 2_491, 6_000]]]);
+    181|     expect(streets(c)).toEqual([['way:20', 'dead', false, [[0, 990], […
+       |                        ^
+    182|     // its last point laid back inside, onto the end of way:10: nothin…
+    183|     const d = up(6_804, [['way:10', [[12_000, 6_799], [2_912, 6_799]]]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/27]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > an end the insertion laid back inside leaves nothing to trim: the street is final
+AssertionError: expected [ [ 'way:20', 'T', true, [ …(3) ] ] ] to deeply equal [ [ 'way:20', 'T', false, [ …(3) ] ] ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    [
+      "way:20",
+      "T",
+-     false,
++     true,
+      [
+        [
+          0,
+          0,
+        ],
+
+ ❯ test/growth/s5cd/edge.test.ts:203:24
+    201|     expect(streets(c)).toEqual([['way:20', 'boundary', true, [[0, 0], …
+    202|     expect(trim(c)).toEqual([{}, []]);
+    203|     expect(streets(c)).toEqual([['way:20', 'T', false, [[0, 0], [0, 3_…
+       |                        ^
+    204|     expect(met(c)).toEqual([['T', ['way:20', 'way:9']]]);
+    205|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/27]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > what the trim takes lies outside the stage > a cut on the vertex of an arterial 30 cm beyond the edge: the street ends on it in a T; one too short to stay goes whole
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,11 @@
+  [
+    [
+      [
+        "way:20",
+        "T",
+-       false,
++       true,
+        [
+          [
+            0,
+            0,
+          ],
+
+ ❯ test/growth/s5cd/edge.test.ts:212:34
+    210|     expect(met(c)).toEqual([]);
+    211|     expect(trim(c)).toEqual([{}, [['way:20', 0, 3_130]]]);
+    212|     expect([streets(c), met(c)]).toEqual([[['way:20', 'T', false, [[0,…
+       |                                  ^
+    213|     const short = cut(2_000);
+    214|     trim(short);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/27]⎯
+
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a cut beside a crossing of the street’s own > 25 cm inside the edge takes the cut: the street stops there, a T
+ FAIL  |layout| test/growth/s5cd/edge.test.ts > a cut beside a crossing of the street’s own > 30 cm inside it does not: a crossing
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,11 @@
+  [
+    [
+      [
+        "way:20",
+        "dead",
+-       false,
++       true,
+        [
+          [
+            0,
+            0,
+          ],
+
+ ❯ test/growth/s5cd/edge.test.ts:243:33
+    241|     expect([streets(c), met()]).toEqual([[['way:20', 'boundary', true,…
+    242|     trim(c);
+    243|     expect([streets(c), met()]).toEqual([[['way:20', 'dead', false, la…
+       |                                 ^
+    244|     expect(strayArms(c.state)).toEqual([]);
+    245|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/27]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > a real trim beside it (the end 10 m beyond the boundary): cut at the exit, a new `end` row there, the old one dropped
+AssertionError: expected { provisional: false, …(5) } to deeply equal { provisional: false, …(5) }
+
+- Expected
++ Received
+
+@@ -20,7 +20,7 @@
+          "seq": 0,
+        },
+      },
+    },
+    "toKind": "junction",
+-   "wayProvisional": false,
++   "wayProvisional": true,
+  }
+
+ ❯ test/growth/s5cd/trim.test.ts:124:45
+    122|     expect(street.points).toEqual([P(0, 0), P(0, 5_000)]);
+    123|     expect(street.way.to).toEqual({ kind: 'junction', id: 'junction:2'…
+    124|     expect(endShape(street, rec.junctions)).toEqual(FINAL);
+       |                                             ^
+    125|     expect(rec.junctions.map((j) => j.id)).toEqual(['junction:0', 'jun…
+    126|     const line = wayLines(k, ['way:3'], GROUND)[0];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/27]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > a trim of 30 cm (the exit beyond attractCm of the end): cut at the exit, a new `end` row
+AssertionError: expected { provisional: false, …(5) } to deeply equal { provisional: false, …(5) }
+
+- Expected
++ Received
+
+@@ -20,7 +20,7 @@
+          "seq": 0,
+        },
+      },
+    },
+    "toKind": "junction",
+-   "wayProvisional": false,
++   "wayProvisional": true,
+  }
+
+ ❯ test/growth/s5cd/trim.test.ts:139:45
+    137|     expect(pr.value.trimmed.map((t) => [t.way, t.cutAt, t.removedCm]))…
+    138|     expect(street.way.to).toEqual({ kind: 'junction', id: 'junction:2'…
+    139|     expect(endShape(street, rec.junctions)).toEqual(FINAL);
+       |                                             ^
+    140|   });
+    141|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/27]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > the exit 0.4 cm short of the end (on the lattice, the end itself): no stretch removed, no refusal, the street final with its own `end` row
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > the exit 2 cm short of the end (way:65's case: within attractCm, the cut lands on the end vertex): no stretch removed, no refusal, the street final with its own `end` row
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > the exit 26 cm short of the end (attractCm, inclusive): no stretch removed, no refusal, the street final with its own `end` row
+AssertionError: expected { provisional: false, …(5) } to deeply equal { provisional: false, …(5) }
+
+- Expected
++ Received
+
+@@ -20,7 +20,7 @@
+          "seq": 0,
+        },
+      },
+    },
+    "toKind": "junction",
+-   "wayProvisional": false,
++   "wayProvisional": true,
+  }
+
+ ❯ test/growth/s5cd/trim.test.ts:159:47
+    157|       expect(pr.value.pruned).toEqual([]);
+    158|       // Final as a trimmed street is — the same flags, a `to` on an `…
+    159|       expect(endShape(street, rec.junctions)).toEqual(FINAL);
+       |                                               ^
+    160|       expect(street.way.to).toEqual({ kind: 'junction', id: 'junction:…
+    161|       expect(street.points).toEqual([P(0, 0), P(0, 5_000)]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/27]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) > a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8)
+AssertionError: expected { provisional: false, …(5) } to deeply equal { provisional: false, …(5) }
+
+- Expected
++ Received
+
+@@ -20,7 +20,7 @@
+          "seq": 0,
+        },
+      },
+    },
+    "toKind": "junction",
+-   "wayProvisional": false,
++   "wayProvisional": true,
+  }
+
+ ❯ test/growth/s5cd/trim.test.ts:194:45
+    192|     // `way:3` made final on its own `end` row; `way:4` cut onto `junc…
+    193|     expect(street.way.to).toEqual({ kind: 'junction', id: 'junction:1'…
+    194|     expect(endShape(street, rec.junctions)).toEqual(FINAL);
+       |                                             ^
+    195|     expect(second.way.to).toEqual({ kind: 'junction', id: 'junction:4'…
+    196|     expect(second.provisional).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/27]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the same as the first: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > north, the first point on the bend itself: cut at the boundary, the part on the main road kept
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim reads a street from the vertex its `from` junction stands on (Q247) > south, the first point on the bend itself: cut at the boundary, the part on the main road kept
+AssertionError: expected [ false, true, …(1) ] to deeply equal [ false, false, …(1) ]
+
+- Expected
++ Received
+
+  [
+    false,
+-   false,
++   true,
+    {
+      "id": "junction:2",
+      "kind": "junction",
+    },
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:449:72
+    447|     expect.soft(chain(c.k, 'way:3')).toEqual([asArena(kept)]);
+    448|     expect.soft(c.rec.junctions.map((j) => [j.id, j.kind, rowAt(c.k, j…
+    449|     expect.soft([c.st.provisional, c.st.way.provisional, c.st.way.to])…
+       |                                                                        ^
+    450|     expect.soft(strayArms(c.state)).toEqual([]);
+    451|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/27]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  27 failed | 101 passed | 5 skipped (133)
+   Start at  21:04:41
+   Duration  9.71s (transform 48%, tests 28%, import 22%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.41s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-05/s9/m/L2-18.hand.json
