@@ -8,17 +8,21 @@ The owner, 25 December: plots "around the outside of a wall in uneven patches ju
 |---|---|---|
 | a street does not walk out of its stage | M0-c-05 S10, bound to wip/wall-joined-2 @ ccc53f28 | `c05-s10/` (round, cure, test) |
 | a suburb ends at a reach of its own | M0-c-04 S15, after its LINE 1 | `cap/` |
-| loose clusters of plots | M0-c-04 S15, its last line, with one edit of M0-e-04 S8 | `line-loose.json`, `clusters.ts.txt` |
+| loose clusters of plots | M0-c-04 S15 LINE 4, with one edit of M0-e-04 S8 | `line-loose.json`, `clusters.ts.txt` |
+
+**The whole order is `fold/round-c04-s15.json`:** weights, cap, rows, clusters, the bridge's road. The first line went to another round, which closes the same hole with three more.
 
 The whole trial tree is `joint-with-clusters.diff`, on cdfba8c5.
 
 ## The clusters
 
-2 to 8 a town, 0.4 to 2 ha each and one or two of 3 to 5 where much land is asked, with 60 to 250 m of open land before them. They stand on a main road, or on a lane of their own that may leave its road inside a suburb and come out through its flank. One side of the town in three has none. No two are alike: each side of the lane has its own depth, length and beginning, a quarter of the small ones is built on one side alone, and the lane bends twice.
+2 to 8 a town, 0.4 to 2 ha each and one or two of 3 to 5 where much land is asked, with 60 to 250 m of open land before them. They stand on a main road, or on a lane of their own that may leave its road inside a suburb and come out through its flank. One side of the town in three has none. No two are alike: each side of the lane has its own length and beginning and stands in two parts of different depth, a quarter of the small ones is built on one side alone, and the lane bends twice.
 
 Each is a ring of its own beside the stage's edge. Joining it to the edge by a strip along the road was tried and fails: the district stage threw the thin land away as scraps, and strips on two roads can close a ring that streets then fill.
 
 ## Figures
+
+Measured with one depth a side; with two, ten towns to S6 kept the counts and the land, none refused.
 
 Thirty towns (flat, river, relief-60, 1 to 10), the share outside drawn over [0.25, 0.45], `outsideLeastHa` 3, the cap on; medians, range in brackets:
 
@@ -55,10 +59,11 @@ The cap alone, at five shares up to 0.55: `cap/figures.txt`. An earlier form of 
 - **S8's bar of 8 s is not met at any share** and cannot be read here: this tree carries the old, slow S8 and four towns ran side by side.
 - **A cluster's side stays one block,** as a row along the wall does; some of the large blocks are such.
 - **At 0.45 the clusters may hold as little as 5 %:** their number stops at 8.
-- Ten of 229 clusters fell away because a later road crossed them; their land went to the suburbs.
+- Ten of 229 clusters fell away because a later road crossed them. Their land is lost: the stage is that much short, for S5d makes a shortfall good only past its tolerance.
+- One lane of 284 was refused for a sharp corner at its road, and seven ran within 30 m of another given lane; the line now has a rule against each, not run in the trial.
 - **Tests were run for the first line alone.** The pins of the other two are written from the figures.
 
-**Stream:** `growth.weight`, one block of 536 uniforms after the 65 of the shares and the 193 of the rows.
+**Stream:** `growth.weight`, one block of 632 uniforms after the 65 of the shares and the 193 of the rows.
 
 **The design's sentence** (S5a): "Beyond the suburbs a few loose clusters of plots stand on the main roads or on lanes of their own, each a ring of its own with open land before it, 2 to 8 a town and none on some sides of it; their land is part of the stage's drawn share."
 
