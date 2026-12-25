@@ -740,6 +740,16 @@
     "build/M0-a-05-fix-s22",
     "check/M0-a-05-close-s22"
    ]
+  },
+  {
+   "letter": "GV",
+   "session": "session_01FE9mEvM6Kec7vtp1yu4SL9",
+   "branch": "wip/child-s8-switch",
+   "created": "2026-12-25T13:14:51Z",
+   "round": "spec child: M0-b-03 S13 (the switch to the new block cutter) and M0-s-02 S2 (its cells) made final on the parts as built; docs/validation/s8-switch-2026-12-25/",
+   "lanes": [
+    "spec/s8-switch"
+   ]
   }
  ],
  "runs": [

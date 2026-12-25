@@ -21,6 +21,7 @@
 | GQ | session_01FE9mEvsWAK9xToyPuKtmZ2 | `wip/child-a08s7` | M0-a-08 S7 (one exact engine, the overlay deleted; base ce5126ca, fable; NEXT 8); lands with the one change |
 | GS | session_01FE9mEw6NZjDPjcE1ptENcV | `wip/child-c02s10-check` | M0-c-02 S10, the CLOSING CHECK alone (the wall on the laid course, its strips on the exact engine; J878, J889: on `wip/wall-group-b` @ fbbefb338, the build as child GM handed it back joined with the seam session/wall-group-5; checker fable; a further round is s15; ledger ids L-1220, C-0690 on) |
 | GN | session_01FE9mEugQPch9fpHJGDnKXU | `wip/child-a05s21` | M0-a-05 S21, then S22 (two legs, two hand-backs; base wip/kernel-base @ 9fcbbf01, with S18 as built; fable; NEXT 25, 27) |
+| GV | session_01FE9mEvM6Kec7vtp1yu4SL9 | `wip/child-s8-switch` | spec child: M0-b-03 S13 (the switch to the new block cutter) and M0-s-02 S2 (its cells) made final on the parts as built; docs/validation/s8-switch-2026-12-25/ |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
