@@ -1,0 +1,18 @@
+part 2 of 3: every 3th file of the lists below, from the 2th
+lint rc= part 1 runs it
+content-scan rc= part 1 runs it
+verify rc= part 1 runs it
+near ( part 1 runs it
+install rc=0
+build rc=0
+related@1000 (workers=3, in chunks of 12 files, seed 1798215468: packages/kernel/src/faces/loadSubdivision.ts packages/kernel/src/faces/netLand.ts packages/kernel/src/faces/split.ts packages/kernel/src/insert/insertChain.ts packages/kernel/src/insert/rewalk.ts packages/kernel/src/insert/snapRound.ts packages/kernel/src/insert/stretch.ts packages/kernel/src/invariants/rows.ts packages/kernel/src/invariants/whole.ts packages/kernel/src/registry/concerns.json packages/kernel/src/registry/ids.ts packages/kernel/src/tx/relevel.ts packages/layout/src/backbone/commit.ts packages/layout/src/backbone/graph.ts packages/layout/src/backbone/stage.ts packages/layout/src/backbone/types.ts packages/tables/data/walls.json packages/tables/data/ways.json packages/tables/src/loader/table.ts) rc=1 Test Files 6 failed | 202 passed (208 results for 193 of 193 listed files); Tests 8 failed | 2466 passed (2482);
+  related red: bench/test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) the canary CITY record re-derived on this tree is the run's: a stage change that mov
+  related red: packages/kernel/test/arr/bands/dryrun.test.ts > the held cycle runs along the part’s row edges, never the chords between its placed vertices (C-0417; B-ME2) draws 389 and 1109 (seed 20261011): a face the held
+  related red: packages/kernel/test/arr/bands/hardening-s15.test.ts > B-NEST (the S14 closing check’s blocker): the nesting oracle reads each ring’s depth parity — a kerb island inside a hole of kerb(F) is well nested the widened 
+  related red: packages/kernel/test/arr/bands/restage.test.ts > the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) N1 (round S11 NEAR, random seed): face 2’s tip stands on way:
+  related red: packages/kernel/test/arr/bands/restage.test.ts > the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) N2 (round S11 NEAR, random seed): face 0’s kerb leaves way:2’
+  related red: packages/layout/test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at 2 000 ha / 160 ha walled, seed
+  related red: packages/layout/test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at CITY (2 500 ha / 220 ha walled
+  related red: packages/testkit/test/kernel/arr-booleans-buffers/agreement-buffer.test.ts > buffer agrees with both oracles, split by attraction (§3.7, §13.1) buffer: round, square and miter joins; round, square and flat ends; one or per-point half-wid
+scans@1000 (the source-reading tests RELATED did not run: 7 of the tree's 66; workers=3, chunks of 12, seed 1798215468) rc=0 Test Files 0 failed | 8 passed (7 of 7 listed); Tests 0 failed | 65 passed (65);
+full-only (FULL strength, by cell, three at a time; the strength-gated files RELATED reached): s3-fwall-60-coarse rc=0 [0 failed | 32 passed of 32 run]; s3-degenerate-3000-default rc=0 [0 failed | 25 passed of 25 run]; s5-later-rungs rc=0 [0 failed | 8 passed of 8 run];

@@ -1,0 +1,165 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/gates-main8-p2of3/plat
+
+ ✓ |testkit| test/fuzz/seeds.test.ts (9 tests) 414ms
+   ✓ the seed family is a function of (name, i) alone (§13.2) (5)
+     ✓ gives the same seed for the same (name, i) whatever ran before, in any order, under any global configuration 390ms
+ ✓ |testkit| test/fuzz/contacts.test.ts (9 tests) 1396ms
+   ✓ the holed polygons' holes are inside the outer ring (§13.1 (1)) (6)
+     ✓ arb.holedPolygon({ contact: 'mixed' }): each hole inside, with its stated contact 392ms
+ ✓ |testkit| test/ladders/rungs-route.test.ts (4 tests) 44063ms
+   ✓ F-ROUTE on S4’s Stage object (the small river town, seed 2) (4)
+     ✓ route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved 20824ms
+     ✓ route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held 7670ms
+     ✓ route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path) 7626ms
+     ✓ work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085) 7940ms
+stdout | test/kernel/arr-bands/agreement-tilerings.test.ts > tileRings agrees with the oracles’ ring less every earlier ring (§3.4, §13.1) > every ring’s pieces, by attraction; the overlap refusal only where the oracle’s piece has a hole
+arr-bands/tileRings: 1000 cases — drawn 2868 (unattracted 2195, share 0.765; attracted 673); passed 2195 + 673; refusals {}; unjudged 0; settled {"overlap-unattracted":31,"overlap-attracted":1}; notes {"overlap allowed by the piece":1}; sources {"arb":2732,"fix/tilerings-covered":50,"fix/tilerings-cut-in-two":54,"fix/seed-clip-rotated-t":32}; guard 100
+
+ ✓ |testkit| test/kernel/arr-bands/agreement-tilerings.test.ts (1 test) 7333ms
+   ✓ tileRings agrees with the oracles’ ring less every earlier ring (§3.4, §13.1) (1)
+     ✓ every ring’s pieces, by attraction; the overlap refusal only where the oracle’s piece has a hole 7321ms
+stdout | test/kernel/arr-bands/harness.test.ts > arr-bands judge: ours held to the hard ring checks on every case (Q84; M0-k-03 N1) > an unattracted case: an invalid ours that passes compareSplit against the oracle fails the verdict
+arr-bands/op: 1 cases — drawn 1 (unattracted 1, share 1.000; attracted 0); passed 1 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"fam":1}; guard 1
+
+stdout | test/kernel/arr-bands/harness.test.ts > arr-bands judge: ours held to the hard ring checks on every case (Q84; M0-k-03 N1) > the control: a valid ours of the same region passes the judge and the verdict
+arr-bands/op: 1 cases — drawn 1 (unattracted 1, share 1.000; attracted 0); passed 1 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"fam":1}; guard 1
+
+ ✓ |testkit| test/kernel/arr-bands/harness.test.ts (7 tests) 55ms
+ ✓ |testkit| test/ladders/chain.test.ts (6 tests) 78720ms
+   ✓ the replaced adapters reproduce the registered ones (no option) (2)
+     ✓ the small flat town (60 ha walled, seed 1) through S8: S3, S4, S5, S6 with the fields, S8 replaced — the same digests and report 53488ms
+     ✓ the small river town (seed 2) through S4: S3 and S4 replaced over S1’s river and crossing sites — the same digests and report 18610ms
+   ✓ the cut and the overrides (3)
+     ✓ cut after S3: every base stage stays in the order, S4 – S8 write nothing, their stage-end digests S3’s 1476ms
+     ✓ S8’s district filter keeps the named district alone 5139ms
+ ✓ |testkit| test/kernel/arr-booleans-buffers/guard.test.ts (2 tests) 38ms
+ ✓ |testkit| test/ladders/plain.test.ts (1 test) 114454ms
+   ✓ the plain flat fixture (runBase(FLAT_BLUEPRINT, 1)) (1)
+     ✓ reaches no stage rung outside F-CUT; F-CUT’s rungs counted (the baseline); bugs empty 114452ms
+ ✓ |testkit| test/layout/districts/collinear-chain.test.ts (3 tests) 6514ms
+   ✓ S6 on a boundary with collinear vertices (N-56 (2)) (3)
+     ✓ seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter 2613ms
+     ✓ a natural outline with a collinear vertex (seed 103): S6 commits the merged outline’s perimeter — the shift the round makes, by rule 1728ms
+     ✓ self-touching 2191303060 was the collinear defect (its outline carries two collinear vertices): now absorbed; coincident 2708765650 (the ring given twice) absorbed on the buffer rung since round S4 2171ms
+stdout | test/kernel/arr-booleans-buffers/agreement-buffer.test.ts > buffer agrees with both oracles, split by attraction (§3.7, §13.1) > buffer: round, square and miter joins; round, square and flat ends; one or per-point half-widths
+arr/buffer: seed 1798215468 — 1000 cases — drawn 1000 (unattracted 258, share 0.258; attracted 742, share 0.742); passed 258 + 741; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; W_PLACED cases 143 (failed 1); stretch beyond √2·attractCm 91 (failed 1, farthest 2015.8 cm); snap-rounded {}; sources {"arb-thin":81,"arb-chain":290,"arb-chain-sparse":395,"arb-stroke":125,"arb-near-collinear":67,"limit/no-input-buffer-empty":23,"further/buffer-square-joins":8,"further/buffer-miter-joins":6,"further/buffer-flat-ends":5}; guard 100; our engine: refusals that reached a caller 0, second tries insertChain's 4, own 0; setup refusals 0 (not asserted: the test's own insertion) {"second/insertChain/E_INVARIANT":4} (seed 1798215468; replay with PLAT_FUZZ_SEED=1798215468)
+
+ ❯ |testkit| test/kernel/arr-booleans-buffers/agreement-buffer.test.ts (1 test | 1 failed) 98999ms
+   ❯ buffer agrees with both oracles, split by attraction (§3.7, §13.1) (1)
+     × buffer: round, square and miter joins; round, square and flat ends; one or per-point half-widths 98988ms
+ ✓ |testkit| test/kernel/io/fuzz.test.ts (1 test) 31213ms
+   ✓ the round trip over the fuzz arenas (§13.1, M0-k-01) (1)
+     ✓ 1000 fuzz arenas: save → load → save byte-identical, equal, every hard invariant 31211ms
+ ✓ |testkit| test/kernel/arr-booleans-buffers/register.test.ts (85 tests) 120669ms
+   ✓ the PENDING-S3 lines (N-43 A and B; N-44): every repro commits within the bars (9)
+     ✓ S3-A-4a (buffer): README item 4 (a) (fast-check seed 770804368): insertChain THREW 'the vertex (-64984, -64953) stands within minEdge …' on S3's in-flight code (line A); it commits on the overlay (hardening round S6) 986ms
+     ✓ S3-A-n42a (buffer): N-42 (a): one case in 10^4 refused E_INVARIANT 'no route … keeps clearance' on S1/S2 code; it commits on the overlay (hardening round S6) 608ms
+     ✓ S3-A-fix1-1 (buffer): C-0211 (2) case 1: E_INVARIANT 'no route from (-17146, 12375) to (-17837, 10679) …'; it commits on the overlay (hardening round S6) 1324ms
+     ✓ S3-A-fix1-2 (buffer): C-0211 (2) case 2: E_INVARIANT 'no route from (-48618, -42484) to (-47975, -44198) …'; it commits on the overlay (hardening round S6) 706ms
+     ✓ S3-A-close (buffer): close-r1 near run: E_INVARIANT 'no route from (-65118, 64460) to (-65062, 64544) …' (s174 of 217); since hardening round S6 it commits: the overlay still refuses it, the second try gives its rings 1300ms
+     ✓ S3-B-check (offsetFace): first check's near run: |D| 3 424 944.5 > 3 409 867.9, s42 W_PLACED 1 572.9 cm off; since hardening round S6 it commits: the overlay still refuses it, the second try gives its rings 699ms
+     ✓ S3-B-close (offsetFace): close-r1 near run: |D| 4 980 085.9 > 2 687 207.8, s90 W_PLACED 1 933.2 cm off; it commits on the overlay (hardening round S6) 503ms
+   ✓ the refusal register (N-44 (4)): each row is in the list that says what its case does (76)
+     ✓ R-offsetFace-m5801-main1 (offsetFace) commits, rings: PR measure seed -5801: E_INVARIANT 'insert: no route from (56188, -63810) to (56162, -63884) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 488ms
+     ✓ R-offsetFace-m5203-main1 (offsetFace) commits, rings: PR measure seed -5203: E_INVARIANT 'insert: no route from (-42647, 50319) to (-42815, 50198) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 737ms
+     ✓ R-offsetFace-m5203-main2 (offsetFace) commits, empty: PR measure seed -5203: E_INVARIANT 'insert: no route from (-60195, 20739) to (-60014, 20741) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1345ms
+     ✓ R-offsetFace-m6203-main1 (offsetFace) commits, empty: PR measure seed -6203: E_INVARIANT 'insert: no route from (-60287, -875) to (-58665, 151) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 453ms
+     ✓ R-offsetFace-m6007-main1 (offsetFace) commits, empty: PR measure seed -6007: E_INVARIANT 'insert: no route from (54798, 47718) to (54594, 47989) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1132ms
+     ✓ R-offsetFace-m6203-main2 (offsetFace) commits, rings: PR measure seed -6203: E_INVARIANT 'insert: no route from (36157, 44276) to (36223, 44594) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 676ms
+     ✓ R-offsetFace-m6007-main2 (offsetFace) commits, rings: PR measure seed -6007: E_INVARIANT 'insert: no route from (21985, -53550) to (21873, -53520) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 4189ms
+     ✓ R-offsetFace-m5801-main2 (offsetFace) commits, empty: PR measure seed -5801: E_INVARIANT 'insert: no route from (9637, -10510) to (10952, -12837) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1764ms
+     ✓ R-offsetFace-m5623-main1 (offsetFace) commits, rings: PR measure seed -5623: E_INVARIANT 'insert: no route from (-52705, 6136) to (-52795, 6295) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1009ms
+     ✓ R-offsetFace-m5407-main1 (offsetFace) commits, empty: PR measure seed -5407: E_INVARIANT 'insert: no route from (-62865, -34114) to (-62528, -34182) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1014ms
+     ✓ R-offsetFace-m5623-bridge1 (offsetFace) commits, empty: PR measure seed -5623: E_INVARIANT 'insert: no route from (39217, 11059) to (39284, 11126) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 770ms
+     ✓ R-offsetFace-m5407-main2 (offsetFace) commits, empty: PR measure seed -5407: E_INVARIANT 'insert: no route from (30074, 62429) to (29971, 62555) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 6952ms
+     ✓ R-offsetFace-m5623-main2 (offsetFace) commits, empty: PR measure seed -5623: E_INVARIANT 'insert: no route from (-62808, 23696) to (-63361, 22796) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 3310ms
+     ✓ R-offsetFace-m5801-bridge1 (offsetFace) commits, empty: PR measure seed -5801: E_INVARIANT 'insert: no route from (33148, 15193) to (33130, 15142) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 437ms
+     ✓ R-offsetFace-m5203-bridge1 (offsetFace) commits, empty: PR measure seed -5203: E_INVARIANT 'insert: no route from (13689, 10349) to (13729, 10390) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 500ms
+     ✓ R-offsetFace-m6007-bridge1 (offsetFace) commits, empty: PR measure seed -6007: E_INVARIANT 'insert: no route from (-55251, 54092) to (-55251, 54030) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 392ms
+     ✓ R-offsetFace-m5407-bridge1 (offsetFace) commits, rings: PR measure seed -5407: E_INVARIANT 'insert: no route from (-58269, -64279) to (-58329, -64243) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 8569ms
+     ✓ R-offsetFace-5501-main1 (offsetFace) commits, empty: PR measure seed 5501: E_INVARIANT 'insert: no route from (-39062, 8760) to (-37991, 9136) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 774ms
+     ✓ R-offsetFace-5101-main1 (offsetFace) commits, rings: PR measure seed 5101: E_INVARIANT 'insert: no route from (-56759, -41448) to (-53669, -43795) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 921ms
+     ✓ R-offsetFace-5101-bridge1 (offsetFace) commits, empty: PR measure seed 5101: E_INVARIANT 'insert: no route from (15710, 57682) to (15792, 57686) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 1095ms
+     ✓ R-offsetFace-5903-main1 (offsetFace) commits, empty: PR measure seed 5903: E_INVARIANT 'insert: no route from (30375, -54932) to (30342, -54788) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 845ms
+     ✓ R-offsetFace-5501-main2 (offsetFace) commits, rings: PR measure seed 5501: E_INVARIANT 'insert: no route from (7753, -30697) to (7632, -30827) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 709ms
+     ✓ R-offsetFace-5903-main2 (offsetFace) commits, empty: PR measure seed 5903: E_INVARIANT 'insert: no route from (-19871, -60568) to (-20063, -60505) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 3150ms
+     ✓ R-offsetFace-6101-main1 (offsetFace) commits, rings: PR measure seed 6101: E_INVARIANT 'insert: no route from (-40202, -58746) to (-40270, -58709) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 846ms
+     ✓ R-offsetFace-6101-main2 (offsetFace) commits, rings: PR measure seed 6101: E_INVARIANT 'insert: no route from (-28175, -59077) to (-28576, -57376) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 984ms
+     ✓ R-offsetFace-5101-main2 (offsetFace) commits, rings: PR measure seed 5101: E_INVARIANT 'insert: no route from (-16113, -37982) to (-16178, -38172) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1175ms
+     ✓ R-offsetFace-5309-main1 (offsetFace) commits, empty: PR measure seed 5309: E_INVARIANT 'insert: no route from (-8744, 1548) to (-7033, 3445) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 911ms
+     ✓ R-offsetFace-5701-main1 (offsetFace) commits, rings: PR measure seed 5701: E_INVARIANT 'insert: no route from (-49129, 39392) to (-48976, 39248) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 824ms
+     ✓ R-offsetFace-5309-main2 (offsetFace) commits, empty: PR measure seed 5309: E_INVARIANT 'insert: no route from (-30845, -63665) to (-28967, -63877) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 675ms
+     ✓ R-offsetFace-5701-main2 (offsetFace) commits, rings: PR measure seed 5701: E_INVARIANT 'insert: no route from (-20104, -42197) to (-18806, -40458) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1072ms
+     ✓ R-offsetFace-5903-bridge1 (offsetFace) commits, empty: PR measure seed 5903: E_INVARIANT 'insert: no route from (-41489, 16459) to (-41515, 16397) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 540ms
+     ✓ R-offsetFace-5501-bridge1 (offsetFace) commits, empty: PR measure seed 5501: E_INVARIANT 'insert: no route from (45191, 33626) to (45106, 33659) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 3320ms
+     ✓ R-offsetFace-5309-bridge1 (offsetFace) commits, rings: PR measure seed 5309: E_INVARIANT 'insert: no route from (31522, -17895) to (31560, -17934) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 1117ms
+     ✓ R-buffer-m5407-main1 (buffer) commits, rings: PR measure seed -5407: E_INVARIANT 'insert: no route from (51271, -50262) to (51234, -50192) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 905ms
+     ✓ R-buffer-m5407-main2 (buffer) commits, rings: PR measure seed -5407: E_INVARIANT 'insert: no route from (-22666, 31577) to (-22700, 31585) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 799ms
+     ✓ R-buffer-m5203-main1 (buffer) commits, rings: PR measure seed -5203: E_INVARIANT 'insert: no route from (6251, -50333) to (5405, -50438) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 653ms
+     ✓ R-buffer-m5203-main2 (buffer) commits, rings: PR measure seed -5203: E_INVARIANT 'insert: no route from (50376, 44026) to (50627, 43179) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 4861ms
+     ✓ R-buffer-m5801-main1 (buffer) commits, rings: PR measure seed -5801: E_INVARIANT 'insert: no route from (-14808, 18160) to (-14774, 18334) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 920ms
+     ✓ R-buffer-m5801-main2 (buffer) commits, rings: PR measure seed -5801: E_INVARIANT 'insert: no route from (22067, 28540) to (21960, 28674) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 928ms
+     ✓ R-buffer-m6007-main1 (buffer) commits, rings: PR measure seed -6007: E_INVARIANT 'insert: no route from (50800, -46050) to (51004, -45855) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1132ms
+     ✓ R-buffer-m5801-bridge1 (buffer) commits, rings: PR measure seed -5801: E_INVARIANT 'insert: no route from (-64627, 64435) to (-64727, 64418) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 1839ms
+     ✓ R-buffer-m6007-main2 (buffer) commits, rings: PR measure seed -6007: E_INVARIANT 'insert: no route from (46671, 42616) to (46340, 43107) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 6949ms
+     ✓ R-buffer-m5623-main1 (buffer) commits, rings: PR measure seed -5623: E_INVARIANT 'insert: no route from (15071, -31669) to (15842, -32290) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 435ms
+     ✓ R-buffer-m5623-main2 (buffer) commits, rings: PR measure seed -5623: E_INVARIANT 'insert: no route from (-63502, -35709) to (-63700, -34921) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1407ms
+     ✓ R-buffer-m5623-bridge1 (buffer) commits, rings: PR measure seed -5623: E_INVARIANT 'insert: no route from (13809, -22435) to (13783, -22515) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 1487ms
+     ✓ R-buffer-m6007-bridge1 (buffer) commits, rings: PR measure seed -6007: E_INVARIANT 'insert: no route from (33397, 52062) to (33319, 52083) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 1669ms
+     ✓ R-buffer-m5407-bridge1 (buffer) commits, rings: PR measure seed -5407: E_INVARIANT 'insert: no route from (-22432, 15840) to (-22462, 15829) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 1654ms
+     ✓ R-buffer-m5203-bridge1 (buffer) commits, rings: PR measure seed -5203: E_INVARIANT 'insert: no route from (-29244, 8464) to (-29175, 8386) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 479ms
+     ✓ R-buffer-m6203-main2 (buffer) commits, rings: PR measure seed -6203: E_INVARIANT 'insert: no route from (-43650, 4627) to (-43508, 4877) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1153ms
+     ✓ R-buffer-m6203-bridge1 (buffer) commits, rings: PR measure seed -6203: E_INVARIANT 'insert: no route from (-17238, -40462) to (-17287, -40442) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 397ms
+     ✓ R-buffer-5101-main1 (buffer) commits, rings: PR measure seed 5101: E_INVARIANT 'insert: no route from (-67081, 59036) to (-66987, 58751) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 2460ms
+     ✓ R-buffer-5101-main2 (buffer) commits, rings: PR measure seed 5101: E_INVARIANT 'insert: no route from (21820, -55092) to (21237, -55405) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 665ms
+     ✓ R-buffer-5309-main1 (buffer) commits, rings: PR measure seed 5309: E_INVARIANT 'insert: no route from (-18932, -984) to (-19019, -1151) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 2618ms
+     ✓ R-buffer-5501-main1 (buffer) commits, rings: PR measure seed 5501: E_INVARIANT 'insert: no route from (-1536, -29897) to (-1531, -29978) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 998ms
+     ✓ R-buffer-5501-main2 (buffer) commits, rings: PR measure seed 5501: E_INVARIANT 'insert: no route from (8626, -14911) to (10570, -15327) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 422ms
+     ✓ R-buffer-5701-main1 (buffer) commits, rings: PR measure seed 5701: E_INVARIANT 'insert: no route from (31923, 20356) to (31606, 20430) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1257ms
+     ✓ R-buffer-5309-main2 (buffer) commits, rings: PR measure seed 5309: E_INVARIANT 'insert: no route from (-47556, 28394) to (-46399, 28659) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 407ms
+     ✓ R-buffer-5309-bridge1 (buffer) commits, rings: PR measure seed 5309: E_INVARIANT 'insert: no route from (-27193, -11623) to (-27238, -11607) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 9709ms
+     ✓ R-buffer-5501-bridge1 (buffer) commits, rings: PR measure seed 5501: E_INVARIANT 'insert: no route from (59514, -64879) to (59606, -64891) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 550ms
+     ✓ R-buffer-5101-bridge1 (buffer) commits, rings: PR measure seed 5101: E_INVARIANT 'insert: no route from (33421, 45047) to (33350, 45047) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 970ms
+     ✓ R-buffer-5903-main1 (buffer) commits, rings: PR measure seed 5903: E_INVARIANT 'insert: no route from (-55472, 1189) to (-54627, 1202) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1624ms
+     ✓ R-buffer-5903-bridge1 (buffer) commits, rings: PR measure seed 5903: E_INVARIANT 'insert: no route from (-64624, 29703) to (-64639, 29646) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 871ms
+     ✓ R-buffer-5903-main2 (buffer) commits, rings: PR measure seed 5903: E_INVARIANT 'insert: no route from (33618, -36708) to (33758, -36658) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1391ms
+     ✓ R-buffer-6101-main1 (buffer) commits, rings: PR measure seed 6101: E_INVARIANT 'insert: no route from (35699, 3891) to (35872, 5878) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 2749ms
+     ✓ R-buffer-6101-main2 (buffer) commits, rings: PR measure seed 6101: E_INVARIANT 'insert: no route from (57272, -12913) to (57364, -13111) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 902ms
+     ✓ R-offsetFace-m6421-main1 (offsetFace) commits, empty: PR measure seed -6421: E_INVARIANT 'insert: no route from (-30032, -10888) to (-30252, -11022) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 847ms
+     ✓ R-offsetFace-6521-main1 (offsetFace) commits, rings: PR measure seed 6521: E_INVARIANT 'insert: no route from (1875, 61463) to (1685, 61817) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 2493ms
+     ✓ R-offsetFace-m6421-main2 (offsetFace) commits, rings: PR measure seed -6421: E_INVARIANT 'insert: no route from (55569, 58091) to (55725, 57967) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 1188ms
+     ✓ R-offsetFace-6521-main2 (offsetFace) commits, empty: PR measure seed 6521: E_INVARIANT 'insert: no route from (-48353, 44596) to (-49912, 42158) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 749ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/agreement-buffer.test.ts > buffer agrees with both oracles, split by attraction (§3.7, §13.1) > buffer: round, square and miter joins; round, square and flat ends; one or per-point half-widths
+AssertionError: arr/buffer (seed 1798215468; replay with PLAT_FUZZ_SEED=1798215468): failures: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "buffer [arb-thin] attracted vs clipper2: area (faces 2/3, |Δ| 3247391.6 ≤ 1601487.8?) — {\"chains\":[[{\"x\":62867,\"y\":-65390},{\"x\":62872,\"y\":-65390},{\"x\":62885,\"y\":-65369},{\"x\":62890,\"y\":-65315},{\"x\":62895,\"y\":-65306},{\"x\":62904,\"y\":-65360},{\"x\":62915,\"y\":-65345},{\"x\":62920,\"y\":-65386},{\"x\":62972,\"y\":-65536},{\"x\":62978,\"y\":-65532},{\"x\":62978,\"y\":-65531},{\"x\":62972,\"y\":-65535},{\"x\":62920,\"y\":-65385},{\"x\":62915,\"y\":-65344},{\"x\":62904,\"y\":-65359},{\"x\":62895,\"y\":-65305},{\"x\":62890,\"y\":-65314},{\"x\":62885,\"y\":-65368},{\"x\":62872,\"y\":-65389},{\"x\":62867,\"y\":-65389}],[{\"x\":-42501,\"y\":65535},{\"x\":-42481,\"y\":65469},{\"x\":-42461,\"y\":65494},{\"x\":-42441,\"y\":65504},{\"x\":-42418,\"y\":65520},{\"x\":-42418,\"y\":65518},{\"x\":-42441,\"y\":65502},{\"x\":-42461,\"y\":65492},{\"x\":-42481,\"y\":65467},{\"x\":-42501,\"y\":65533}]],\"w\":[113,1787,7,1288,2,805,1554,533,1881,820,1195,1995,1269,916,5,1562,2,806,538,9,846,1993,225,275,569,1481,1663,1299,1999,1697],\"joins\":\"miter\",\"ends\":\"round\",\"source\":\"arb-thin\"}",
++ ]
+
+ ❯ verdict test/kernel/arr-booleans-buffers/support.ts:1545:40
+    1543|   expect(ref.reached, said(`our engine's refusals that reached a calle…
+    1544|   expect(ref.secondTries.own, said(`overlays refused by a fault of the…
+    1545|   expect(h.failures, said('failures')).toEqual([]);
+       |                                        ^
+    1546|   expect(h.invalid, said('invalid outputs')).toEqual([]);
+    1547|   expect(line.failures, said('the report’s failures')).toEqual({});
+ ❯ runAgreement test/kernel/arr-booleans-buffers/support.ts:1472:3
+ ❯ test/kernel/arr-booleans-buffers/agreement-buffer.test.ts:30:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 128 passed (129)
+   Start at  16:45:08
+   Duration  204.29s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/gates-main8-p2of3.rel/014.json
