@@ -31,7 +31,7 @@ let model: any, report: any, thrown = '';
 try { ({ model, report } = run(registry, { ...base, seed } as never, { kind: 'all' }, { arenas: () => [baseArena(base)] }) as any); } catch (e) { thrown = String((e as Error).stack).slice(0, 400); }
 process.on('exit', () => { for (const x of ((globalThis as any).__LOG ?? []).slice(0, 6)) console.log('DBG', JSON.stringify(x)); });
 const say = (o: any): void => { appendFileSync(outFile, JSON.stringify(o) + '\n'); console.log(JSON.stringify(o)); };
-const head: any = { kind, seed, T, centre: (globalThis as any).__CENTRE ?? null, plazaM: (globalThis as any).__PLAZA ?? null, shared: (globalThis as any).__SHARED ?? null, waists: (globalThis as any).__WAIST ?? null, whyNotShared: (globalThis as any).__WHY ?? null, alone: (globalThis as any).__ALONE ?? false, jointTry: (globalThis as any).__TRY ?? null, tally: (globalThis as any).__TALLY ?? null, plazaToBankM: (globalThis as any).__ROOM ?? null, between: T.between, ms, log, thrown };
+const head: any = { kind, seed, T, centre: (globalThis as any).__CENTRE ?? null, plazaM: (globalThis as any).__PLAZA ?? null, shared: (globalThis as any).__SHARED ?? null, waists: (globalThis as any).__WAIST ?? null, whyNotShared: (globalThis as any).__WHY ?? null, alone: (globalThis as any).__ALONE ?? false, jointTry: (globalThis as any).__TRY ?? null, tally: (globalThis as any).__TALLY ?? null, plazaToBankM: (globalThis as any).__ROOM ?? null, between: T.between, pieces: (globalThis as any).__PIECES ?? null, small: (globalThis as any).__SMALL ?? null, ms, log, thrown };
 if (model === undefined) say(head);
 else {
   const p: Plat = model.kernel.plat(KEY); const get = (k: string): any => model.data.get(k as never); const xy = (v: number): Q => [p.vertices.x[v], p.vertices.y[v]];

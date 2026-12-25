@@ -257,7 +257,7 @@ index 62f8c40e..d62aa674 100644
      const s = brokenSpan(kernel, arena, spans);
      if (!s.ok) return err(s.code, `S5a's strips: ${s.detail}`);
 diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
-index e2e8f3a6..0e011213 100644
+index e2e8f3a6..602d7f31 100644
 --- a/plat/packages/layout/src/growth/mainRoads.ts
 +++ b/plat/packages/layout/src/growth/mainRoads.ts
 @@ -26,6 +26,7 @@
@@ -410,7 +410,7 @@ index e2e8f3a6..0e011213 100644
    const reachCm = edgeReachCm(state.slice.site);
 -  if (!walled) return stageBoundary(state.field, k, land, { enclosure: state.enclosure, spanReachCm: reachCm });
 -  const b = stageBoundary(state.field, k, land, { enclosure: heldEnclosure(state), roundReachCm: reachCm });
-+  const bank = (state.slice as any).bank as Bank | null | undefined;
++  const bank = (state.slice as any).later as Bank | null | undefined;
 +  if (!walled) {
 +    const own = lastStageField(state, bank ?? null, land.regimes[k - 1], (land.stagesHa[k - 1] as number));
 +    return stageBoundary(own ?? state.field, k, land, { enclosure: state.enclosure, spanReachCm: reachCm });
@@ -450,12 +450,12 @@ index e2e8f3a6..0e011213 100644
      ways: lines.flatMap((l) => l.runs.map((r) => r.points)),
 -    waters: waterRings(water, kernel, key),
 -    core: [slice.plaza.ring, prev],
-+    waters: waterRings(water, kernel, key).filter((w) => !sh || !((slice as any).bank?.rivers ?? []).some((r: any) => r.ring.length === w.ring.length && r.ring[0].x === w.ring[0].x && r.ring[0].y === w.ring[0].y)),
++    waters: waterRings(water, kernel, key).filter((w) => !sh || !((slice as any).later?.rivers ?? []).some((r: any) => r.ring.length === w.ring.length && r.ring[0].x === w.ring[0].x && r.ring[0].y === w.ring[0].y)),
 +    core: sh ? [slice.plaza.ring] : [slice.plaza.ring, prev],
      height: heightAt(site.terrain),
      near: arenaVertices(kernel, key),
      frame: { ring: site.frameRing, clearanceCm: stripWidths(site.tables.table('walls').row('era.default')).outer },
-+    ...((slice as any).bank ? { apart: [...(slice as any).bank.rivers.map((r: any) => ({ ring: r.ring, cm: stripWidths(site.tables.table('walls').row('era.default')).outer })), ...(sh ? [{ ring: prev, cm: nearCm + 100 }] : [{ ring: prev, cm: stripWidths(site.tables.table('walls').row('era.default')).outer + stripWidths(site.tables.table('walls').row('era.default')).inner }])] } : {}),
++    ...((slice as any).later ? { apart: [...(slice as any).later.rivers.map((r: any) => ({ ring: r.ring, cm: stripWidths(site.tables.table('walls').row('era.default')).outer })), ...(sh ? [{ ring: prev, cm: nearCm + 100 }] : [{ ring: prev, cm: stripWidths(site.tables.table('walls').row('era.default')).outer + stripWidths(site.tables.table('walls').row('era.default')).inner }])] } : {}),
      ...courseCells(site),
    });
    if ('why' in c) return { laid: null, report: { laid: false, why: c.why, held: [], furtherCrossings: 0 } };
@@ -644,7 +644,7 @@ index 4c2fb522..1855d7ff 100644
      id: STAGES.S3 as StageId,
 diff --git a/plat/packages/layout/src/siting/bank.ts b/plat/packages/layout/src/siting/bank.ts
 new file mode 100644
-index 00000000..fea91e99
+index 00000000..ec815a93
 --- /dev/null
 +++ b/plat/packages/layout/src/siting/bank.ts
 @@ -0,0 +1,174 @@
@@ -665,9 +665,9 @@ index 00000000..fea91e99
 +const span = (d: DeckSegment): number => Math.sqrt((d.a.x - d.b.x) ** 2 + (d.a.y - d.b.y) ** 2);
 +
 +/** The rivers at least the town's limit wide where the town meets them, and what they part off. Null: none. */
-+export function bankOf(site: Site, lattice: Lattice, dist0: Float64Array, only?: readonly number[]): Bank | null {
++export function bankOf(site: Site, lattice: Lattice, dist0: Float64Array, only?: readonly number[], least?: number): Bank | null {
 +  if (!T().on) return null;
-+  const limitCm = (T().limitM ?? (site.land as any).riverLimitM) * 100;
++  const limitCm = least ?? (T().limitM ?? (site.land as any).riverLimitM) * 100;
 +  const { points } = lattice;
 +  const faces = lattice.costs.water.faces;
 +  const nearNode = (p: XY): number => { let b = Infinity; const r = (1.5 * lattice.spacingCm) ** 2; for (let i = 0; i < points.length; i += 1) { const d = (points[i].x - p.x) ** 2 + (points[i].y - p.y) ** 2; if (d <= r && lattice.water[i] === 0 && dist0[i] < b) b = dist0[i]; } return b; };
@@ -966,7 +966,7 @@ index 7653afcf..8736206d 100644
    const below = level - share[v];
    if (!(above > 0 && below >= 0)) return 0.5;
 diff --git a/plat/packages/layout/src/siting/slice.ts b/plat/packages/layout/src/siting/slice.ts
-index 979fc555..004f2cf0 100644
+index 979fc555..08af0840 100644
 --- a/plat/packages/layout/src/siting/slice.ts
 +++ b/plat/packages/layout/src/siting/slice.ts
 @@ -48,6 +48,8 @@ import { levelSet, movedOutline, type LevelSetOptions } from './levelset.js';
@@ -994,21 +994,41 @@ index 979fc555..004f2cf0 100644
  /** Stage 1's rounding: walls.json's reach where its regime is walled, else none (an unwalled stage grows along its roads). */
  function stageOneRound(site: Site): Round {
    if (site.tables.table('regimes').value(site.land.regimes[0], 'walled') !== true) return undefined;
-@@ -195,16 +206,51 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+@@ -195,16 +206,71 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
    const limit = opts.routeNodesLimit ?? workLimitOf(loadWorkLimits().law('route.nodes'), { kind: 'stage', stage: STAGES.S3 }, { latticeNodes: lattice.points.length });
  
    // (4) The pick contour: stage 1's land in the terrain-only field (a = 1), then the nested picks.
 -  const pickField = fieldT(lattice, [], 1);
 +  const walledCount = site.land.regimes.filter((r) => site.tables.table('regimes').value(r, 'walled') === true).length;
 +  // A wide river out of the last wall's reach bounds nothing: the town and its country roads cross it as today.
++  let firstOnly: number[] = [];
 +  let bank = walledCount === 0 ? null : bankOf(site, lattice, plazaTree(lattice).dist);
++  // A river under the town's limit: what each walled stage would hold beyond it, in the terrain-only field of the open lattice.
++  if (walledCount > 0 && (TT() as any).piece !== 0 && TT().on) {
++    const wide = new Set((bank?.rivers ?? []).map((r) => r.face)); const said: any[] = []; let land = 0; const of0 = fieldT(lattice, [], 1); const cell = lattice.spacingCm * lattice.spacingCm * 0.8660254 / HA_CM2;
++    const sets = site.land.regimes.flatMap((r, i) => (site.tables.table('regimes').value(r, 'walled') === true ? [((land += site.land.stagesHa[i]), levelSet(of0, stageThreshold(of0, land * HA_CM2).t))] : []));
++    lattice.costs.water.faces.forEach((ring, face) => {
++      if (wide.has(face)) return; const one = bankOf(site, lattice, plazaTree(lattice).dist, [face], 0); if (one === null) return;
++      const held = sets.map((st) => { let ha = 0; let deep = 0; let wet = 0; for (let i = 0; i < lattice.points.length; i += 1) { if (st.selected[i] !== 1) continue; if (lattice.water[i] === 1) { if (one.dist[i] === 0) wet += 1; continue; } if (one.own[i] === 1) continue; ha += cell; deep = Math.max(deep, Math.min(one.dist[i], 30_000)); } const near = st.contourEdges.some(([u]) => one.dist[u] <= 6_000); return { ha: Math.round(ha * 10) / 10, deep: Math.round(deep / 100), near }; });
++      said.push({ face, w: Math.round(one.rivers[0].widthCm / 100), held });
++    });
++    (globalThis as any).__PIECES = said;
++    // Under the limit it bounds the stage that would hold less than a real piece beyond it: 7 ha, somewhere 100 m deep.
++    const small = (h: { ha: number; deep: number; near: boolean }): boolean => (h.near || h.ha > 0) && (h.ha < 7 || h.deep < 100);
++    const add = said.filter((x) => small(x.held[x.held.length - 1])).map((x) => x.face as number); firstOnly = said.filter((x) => x.held.length > 1 && !add.includes(x.face) && small(x.held[0])).map((x) => x.face as number);
++    (globalThis as any).__SMALL = [add.length, firstOnly.length];
++    if (add.length > 0) bank = bankOf(site, lattice, plazaTree(lattice).dist, [...wide, ...add], 0);
++  }
 +  if (bank !== null && (TT() as any).reachAll !== 1) {
 +    const first = bank; const all = site.land.regimes.reduce((sum, r, i) => (site.tables.table('regimes').value(r, 'walled') === true ? sum + site.land.stagesHa[i] : sum), 0) * HA_CM2; const q = quayOf(walledCount, walledCount);
 +    const v0 = walledView(lattice, bank, q, plazaNodes(lattice)); const f0 = fieldT(v0, [], 1); const s0 = levelSet(f0, stageThreshold(f0, all).t); const rm = roomOf(v0) as Float64Array;
 +    const front = [...new Set(s0.contourEdges.filter(([, v]) => rm[v] <= 0).map(([u]) => u))].map((u) => lattice.points[u]); const lim = q + 2 * lattice.spacingCm;
 +    const met = first.rivers.filter((r) => front.some((p) => r.ring.some((a, i) => distToSegment2(p, a, r.ring[i + 1 === r.ring.length ? 0 : i + 1]) <= lim * lim))).map((r) => r.face);
-+    if (met.length === 0) bank = null; else if (met.length < first.rivers.length) bank = bankOf(site, lattice, plazaTree(lattice).dist, met);
++    if (met.length === 0) bank = null; else if (met.length < first.rivers.length) bank = bankOf(site, lattice, plazaTree(lattice).dist, met, 0);
 +  }
++  // What bounds the later stages; the first may keep off a river the later ones cross.
++  const later = bank;
++  if (firstOnly.length > 0) bank = bankOf(site, lattice, plazaTree(lattice).dist, [...(bank?.rivers ?? []).map((r) => r.face), ...firstOnly], 0);
 +  if ((TT() as any).stop) {
 +    const walls = walledCount; const drawn = (site.land as any).between; let front = 0; let room = Infinity;
 +    if (bank !== null && walls > 0) { room = Math.min(...thePlaza.ring.map((p) => Math.min(...bank.rivers.map((r) => Math.sqrt(Math.min(...r.ring.map((a, i) => distToSegment2(p, a, r.ring[i + 1 === r.ring.length ? 0 : i + 1])))))))) / 100;
@@ -1050,7 +1070,7 @@ index 979fc555..004f2cf0 100644
    const rungs: GateRung[] = [];
    const attempts = new Map<number, number>();
    // Per re-drawn pick, by its ordinal, the places of its ranked list it has been offered: its first is the pick itself.
-@@ -223,9 +269,11 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+@@ -223,9 +289,11 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
    const unserved: UnservedRoute[] = [...first.unserved];
    let routes = first.routes;
    picks = picks.filter((p) => routes.some((r) => r.ordinal === p.ordinal));
@@ -1063,7 +1083,7 @@ index 979fc555..004f2cf0 100644
      const hit = coincidence(b.gates, apartCm);
      if (hit !== null) {
        const earlier = routes[hit[0]].ordinal;
-@@ -277,7 +325,7 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+@@ -277,7 +345,7 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
        const tried = resolves.get(r.ordinal) ?? 0;
        resolves.set(r.ordinal, tried + 1);
        const p = picks.find((q) => q.ordinal === r.ordinal) as GatePick;
@@ -1072,7 +1092,7 @@ index 979fc555..004f2cf0 100644
        work += again.charged;
        if (again.routes.length === 1) {
          if (!solvedAs.has(r.ordinal)) solvedAs.set(r.ordinal, r);
-@@ -299,7 +347,7 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+@@ -299,7 +367,7 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
        const tried = reroutes.get(r.ordinal) ?? 0;
        if (tried >= GATE_REDRAWS) continue;
        reroutes.set(r.ordinal, tried + 1);
@@ -1081,17 +1101,17 @@ index 979fc555..004f2cf0 100644
        rungs.push({ rung: 'reroute', ordinal: r.ordinal, with: -1, attempt: tried + 1, from: r.nodes[r.nodes.length - 1], to: re === null ? -1 : re.route.nodes[re.route.nodes.length - 1] });
        if (re !== null) {
          work += re.charged;
-@@ -308,7 +356,8 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+@@ -308,7 +376,8 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
        }
      }
      if (rerouted) continue;
 -    return finish(site, thePlaza, lattice, pickSet, n, picks, routes, solvedRoutes, b, round, rungs, unserved, work, limit);
 +    const out = finish(site, thePlaza, lattice, pickSet, n, picks, routes, solvedRoutes, b, round, rungs, unserved, work, limit, bank === null ? null : { a1, view, held: br === null ? undefined : 0 });
-+    return { ...out, bank, quayM: quay, nLand, frontShare: share, bridgeGate: br !== null, bridgeAsked: bp !== null } as S3Slice;
++    return { ...out, bank, later, quayM: quay, nLand, frontShare: share, bridgeGate: br !== null, bridgeAsked: bp !== null } as S3Slice;
    }
  }
  
-@@ -327,6 +376,7 @@ function finish(
+@@ -327,6 +396,7 @@ function finish(
    unserved: UnservedRoute[],
    work: number,
    limit: number,
@@ -1099,7 +1119,7 @@ index 979fc555..004f2cf0 100644
  ): S3Slice {
    // The gates (a route that never leaves the selection gives none: reported with the unserved).
    // The boundary's outline keeps the gates as its vertices (the trace pins them, M0-c-02), a gate beside a shore moved.
-@@ -335,11 +385,13 @@ function finish(
+@@ -335,11 +405,13 @@ function finish(
    const nearCm = site.tables.table('ways').num('primary', 'separationM') * 100;
    const joinCm = site.tables.table('walls').num('gateLaw', 'joinM') * 100;
    const { selected } = b.set;
@@ -1115,7 +1135,7 @@ index 979fc555..004f2cf0 100644
    const picks = settledPicks.map((p) => ({ ...p, at: lattice.points[p.node] }));
    const gateSites: GateSite[] = gates.map((g) => ({ ordinal: g.ordinal, at: g.at, bearingCdeg: g.bearingCdeg as GateSite['bearingCdeg'], kind: 'main', forced: false }));
    const destinations: Destination[] = [];
-@@ -356,7 +408,7 @@ function finish(
+@@ -356,7 +428,7 @@ function finish(
      solvedRoutes,
      field,
      threshold: b.threshold,
