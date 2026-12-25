@@ -811,6 +811,7 @@ Sources read beyond the design, all named by the brief: `C/README.md`, `design-s
 | 1: a through-road that ends less than 1 m from the map's edge | **FIXED** (declared shift), PINNED | `stage.ts` `frameEnd` and its call |
 | 2: a road S4 solves again keeps its own end at the frame | **FIXED** (declared shift), PINNED | `stage.ts` `outwardCourse`, `rimByGround`, `S4Output.outward`; `types.ts` `RouteRung.target` |
 | 3: a fork less than 1 m from a gate is the gate | **FIXED** (no town of this base has one), PINNED | `graph.ts` `mergePlan`, `GATE_FORK_CM`; the comment on `JunctionKeptApart` |
+| 4: a road that has come to the map's edge leaves the map there (second leg of the lane) | **FIXED** (declared shift), PINNED | `stage.ts` `frameEnds`, `toEdge`, `cutAtEdge`, `rimByGround`'s question; the last subsection |
 
 `commit.ts`, `route.ts` and the folder's index are as they were.
 
@@ -898,14 +899,103 @@ pipeline `base/run` 5. Two of them now stop at another number, both named towns:
 
 ### Notes for the session
 
-* **N-s7-1 (a fault of the roads as they now come; not in the lines, not built).** A road whose last lattice edge runs nearly along the map's edge goes on along it: the frame point is where that edge's ray meets the frame.
+* **N-s7-1 (LINE 4 since; built, below).** A road whose last lattice edge runs nearly along the map's edge goes on along it: the frame point is where that edge's ray meets the frame.
   Of 3 948 roads kept as S3 gave them the last piece is longer than 50 m on 137, than 500 m on 43 and than 1 km on 18: flat CITY 61 `gate:1/out` 4 097 m (its gate looks north-west, 327 degrees; the road ends on the east side, at 57), relief-3000 14 three roads 2 239 m each, flat CITY 2 `gate:2/out` 563 m (its node
   stands 15 m inside). The same on the base. LINE 1 says "2 m inside gets the extra point as today", so it stays. The cure would be the foot in place of the ray's point where the latter is
   farther than, say, two lattice steps; one line in `frameEnd`. I would take it into the chain.
-* **N-s7-2 (LINE 2's rule at the water's edge).** The rim node nearest to a road's lost end is as a rule the last one before the river, and from 43 of those 101 nodes the last few metres to the frame are water: the road ends on the bank,
+* **N-s7-2 (LINE 4 since; built, below).** The rim node nearest to a road's lost end is as a rule the last one before the river, and from 43 of those 101 nodes the last few metres to the frame are water: the road ends on the bank,
   3 to 30 m short of the map's edge (C-0250). Asking for a rim node whose way on to the frame is dry would put them on it.
 * **N-s7-3.** On small river 45 the river takes both roads' common end, and the road of the south-east gate goes round the town to the west bank (its bearing 122 → 273 degrees): the line's rule,
   on a town whose S3 had sent both roads to one end north-west.
 * **N-s7-4 (for M0-c-02 S10 and M0-c-04 S9).** After LINE 3 a gate may carry three ways or more, and a way may run from gate to gate. A reader that counts two ways a gate will find such a town once the gates move.
   §4.3's "each gate carries one road out and one street in" has no new text in `design-sentences.json`.
 * N-s11-7 (streets nearer than their separation) is not touched.
+
+### LINE 4 (the lane's second leg, 2026-12-25; choices row C-0606, ledger row L-1109)
+
+Built on the tree of LINES 1 to 3, "before" here. The four subsections above are the first leg's and stand as they were, but for `frameEnd`, which is `frameEnds` now, and `outward.test.ts`, whose cases follow. Read outside plat/: the folder
+`docs/validation/spec-river-towns-2026-12-23/O/`, which the line names. The `stage.ts` part of its `road-ends.diff` is taken as it is; its `mainRoads.ts` part is the session's and is not touched.
+
+* **(a) `frameEnds`** gives the places in order: straight on along the last edge where that is at most two lattice steps away, then the foot on the nearest side; the caller takes the first with a dry way, else the road ends at its node (C-0250).
+* **(b) `toEdge`** ends the course at its first rim node, or where a run of more than eight nodes beside the edge begins, never inside the gate's corridor of four nodes. `S4Output.outward` holds the course as cut.
+* **(c) `rimByGround`** asks `dry` of each rim node: the way to the frame's nearest side. A dry one goes before a nearer wet one.
+* **Added to the working form:** `cutAtEdge`. A cut by `toEdge` can fall on a node in the middle of a bridge of two edges or more (a river near the map's side); the part would then turn back from the deck's far end to a node over the water.
+  The cut moves on to the bridge's far bank. None of the 101 towns of the census with a road over a bridge needs it; the pin is a made one. **For the seam:** `growth/mainRoads.ts` in `road-ends.diff` calls `toEdge` alone; where a later road can cross a deck near the frame it wants the same.
+
+**Census** (S1 to S4, the 1 493 towns of the first leg, the same command with four more figures a road, `l4-census.sh`; the "before" run gives every digest of the first leg's census again). A run is the length of the road's points within 60 m of a side, counted back from its end.
+
+| | before | tree |
+|---|---|---|
+| towns refused | 1 (small river 242, at S3) | 1, the same |
+| parts `unserved` | 39 | 39, the same ones |
+| roads leaving | 4 078 | 4 078 |
+| ends short of the map's edge | 82 | 25 |
+| runs beside the edge over 150 m | 250 | 36 |
+| the longest such run | 4 341 m | 342 m |
+| last piece over 60 m | 126 | 0 |
+| the longest last piece | 4 097 m | 49.9 m |
+| ends of the 101 roads led to the bank's node, short of the edge | 43 | 1 |
+| parts off their gate / chains unsmoothed | 263 / 228 | 263 / 226 |
+
+By family, short of the edge and runs over 150 m, before → tree: flat CITY 0 → 0 and 63 → 7; river CITY 7 → 0 and 24 → 2; relief-60 CITY 4 → 0 and 16 → 3; relief-3000 CITY 7 → 0 and 36 → 14; 220 ha in 240 ha 0 → 0 and 2 → 0; relief-60 at the test size 7 → 0 and 12 → 1;
+river at the test size 21 → 3 and 97 → 9; the small river frame 36 → 22 and 0 → 0. 378 towns move, no other; S3's routes and gates are the same on all; 648 courses are cut and 20 take another course to the bank. No town has more unsmoothed chains, and no road that reached the edge stops short of it now.
+
+* **What is left.** The 25 short ends stand at a node from which every way to the frame is water, 3 to 30 m from it: 24 at the node S3 gave the road, kept as it was, and one (river at the test size, 30) see N-s7-5. The 36 runs swing out and in again just inside the 60 m, as the measurement in `O/README.md` has it.
+* Of the ends on the frame's line, 60 (54 before) are no vertex of the arena: beside a river's mouth the committed border lies some centimetres off the line (7 to 26 on the ten looked at), and the road ends on the border's vertex there, within `attractCm`.
+
+**Pins** (`outward.test.ts`): LINE 1's unit cases restated for `frameEnds`, results kept, and P(9900, 2000), P(9937, 5000) as the line says; `frameEnds` at 25 and 26 m, slant, on each side; `toEdge` in the line's cases, on all four sides; `rimByGround` with water before the nearest, the nearest five and all;
+a route whose way straight on is wet and whose foot is dry; the bank's node with a pool before the frame; the cut on a bridge; flat CITY 61; flat, river and relief-60 CITY 1 to 5, each road's end and last piece and its record. LINE 2's first case asks for the road's own node or the rim node beside it: the course comes to that one first.
+
+**Mutants** (25, all red; `l4-mut.py`):
+
+| id | the fault |
+|---|---|
+| D1, D2, D3 | the ray's point however far; the foot first; the dry question asked of the first place alone |
+| D4, D5, D6, D12, D13, D14 | `toEdge` without the run beside; without the first rim node; without `keep`; at eight nodes; the run though the rim comes first; beside within one step |
+| D7, D15 | the record `outward` uncut; the course not cut at all |
+| D8, D9, D10, D11 | `dry` ignored in `rimByGround`; the bank's node by distance alone (not asked at the call); a dry node not displaced by a nearer dry one; a dry one displaced by a nearer wet one |
+| D16, D17, D18 | a cut on a bridge stays there; a node on the frame given a place; no foot at all |
+| A2b to A5b, B1b, B12b, B13b | the first leg's A2 to A5, B1, B12, B13 on the lines this leg rewrote |
+
+D9 survived the first sweep (the foot alone brings those roads of CITY towns to the edge); the pool before the frame was added for it.
+
+**NEAR** (`packages/layout/test/backbone`, full strength, `near.sh`, seed 771203, on the final bytes): 14 files, 170 green and 23 red, the 23 of the table above and no other, with the same words. **The four neighbour folders** (10 runs, seed 326566654): 88 files, 966 green and 42 red,
+the same 42 as before; four of them stop at another number, all on named towns: `draws` (seed 4), `rim` (small fixture, seed 1, two cases), `trim` (site fixture, seed 5). No golden or digest is re-recorded. RELATED@1000 is not run (the round's entry).
+
+**Gates** (after the last edit): `install --frozen-lockfile` 0; `lint` 0 (probe-red ok); `build` 0; `corepack pnpm scan` 0 unreviewed.
+
+* **N-s7-5 (not built).** `toEdge` cuts at the FIRST rim node, whatever stands before the frame there. On river at the test size 30, `gate:2/out` is led to a dry bank node, passes a rim node with 29 m of water before the frame one step earlier, is cut there and ends short, as it did before. One road of 4 078; a cut that asked `dry` too would end it on the edge, but `toEdge` is shared with the later roads as the line words it.
+
+## Closing check of S7 (lane `check/M0-c-03-close-s7`, 2026-12-25), for the further round, M4 and the session
+
+The verdict is `checks/M0-c-03-s7.md`: FAIL, on two missing tests and on nothing else (ledger L-1110). The source of the four lines is right, the pins the lines
+list are there and green, 47 mutants of the check's own are red, the gates are 0, the refusals stand at 1 as on the base. The first two rows are the failing
+lines, for the further round; the others are notes, none a failing line.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| B-s7-A | **No test holds the first dry place at the frame where the foot is wet (mutant X-1 survives).** `routesFromSlice` takes the first place of `frameEnds` whose way from the node is dry; that is right. A place taken only where the foot is dry too leaves `outward.test.ts` 23 of 23 green and NEAR at 170 green and 23 red, the tree's own. On the 1 393 census towns with water it ends 11 roads of 11 towns 9.8 to 28.4 m short of the edge, each with a dry way straight on: river CITY 10 `gate:5/out`, river at the test size 86 `gate:2/out`, small river 46, 162, 193, 290, 537, 541, 618, 701, 966. `readEnds` asks only whether the foot is across water, and on flat, river and relief-60 CITY 1 to 5 no road ends off the line. CONFIRMED. | Tests only, `outward.test.ts`: a made case with the way straight on dry and a pool before the foot (the road ends straight on); `readEnds` asks every place of `frameEnds`; river CITY 10, every road out on the frame's line. | the further round s9 |
+| B-s7-B | **No test holds that `outward` has no row for a road given up for water (mutant X-2 survives).** The row is pushed inside `if (dry(part))`; that is right. Pushed behind it, `outward.test.ts` and NEAR stay as on the tree. Small river 233, 319 and 797 have such a part (`unserved`, why 'water'); the tree gives them no row, and only the check's census says so. M0-c-04 S9 LINE 7 and S10 read the standing roads in that record. CONFIRMED. | Tests only, the same file: a made road out whose own course meets water: no row of its ordinal, the other gates keep theirs; wherever a town's S4 is read, the ordinals of `outward` are those of the outward parts of `routes`. | the further round s9 |
+| Q-1 | **A question for the managing seat (J825 (3), J871), about ledger row L-1108.** The builder's row says it ran one text search over `docs/validation/spec-river-towns-2026-12-23/M/README.md`, "run by mistake", which "returned no line". LINE 3 names one file of that folder, `M/fork-clean.diff`. Neither seat of this check opened the file. | The managing seat says whether that file holds research, capture or reference data. The verdict on every line of code stands without it. | the session |
+| K-s7-1 | Confirms the builder's N-s7-5: `toEdge` cuts at the first rim node whatever stands before the frame there, so a road led to a dry bank node can be cut one node earlier at a wet one and end short of the edge. One road of 4 078: river at the test size 30, `gate:2/out`, its rung `target: 'bank'`, 29.3 m short on the tree as on the base; the other 100 roads led to a bank's node end on the line. Fails safely (C-0250). | A cut that asks `dry` of the rim node, in `stage.ts` and in the later roads alike (the seam of M0-c-04 S9). | M4, or the seam |
+| K-s7-2 | `frameEnds` gives the foot on the nearest side even where the last edge leads away from it (prev (9990, 5000), last (9000, 5000) in a 100 m frame: the foot (10000, 5000) lies back over the road's own last piece). A course cut by `toEdge` comes towards the frame at its last node; no town of the census has it. Contrived. | A test that a road's last piece turns by a right angle at most; or the side the last edge leads to. | M4 |
+| K-s7-3 | Where the place under 1 m is refused because the new last segment, from the point before, would cross water, the road ends at its node; the second place is not tried. Contrived (a shore within 1 m of the frame). | As it is; a note. | M4 |
+| K-s7-4 | Straight on is taken up to exactly two steps even where the road runs along the frame less than 1 m inside it (prev (9950, 2000), last (9950, 5000): 50 m along the border, 50 cm inside). As the line words it; a node that near the frame is a rim node and the course is cut at the first. Contrived. | As it is; a note. | M4 |
+| K-s7-5 | The census of the check, its own driver and measures (S1, S3, S4; 1 493 towns; base to tree): refused 1 to 1 (small river 242 at S3, the same text); unserved parts 39 to 39, the same; roads out 4 078; ends off the frame's line 137 to 25, of them with a dry way to it 108 to 0; under 1 m short 93 to 0; outside the frame 0 and 0; last piece over 60 m 124 to 0 (the longest 4 097 m to 49.9 m); runs within 60 m of the edge over 150 m 237 to 36 (the longest 4 341 m to 342 m); no road on the line on the base and off it on the tree; S4 differs on 413 towns, the S3 slice on none; the S4 digests equal the builder's store on 1 493 of 1 493. Of the 172 rungs taken on a road solved again, 101 are to the bank's node on the tree and none to any rim node. The record `outward`: rows = outward parts and ordinal order on 1 492 of 1 492 towns, no bad row. The four neighbour folders at 10 runs: 42 red, by name the 42 of the base lane's own run at that seed. | None; the figures for the session. | the session |
+
+## Hardening round S7, the further round (lane `build/M0-c-03-fix-s9`, 2026-12-25): rows B-s7-A and B-s7-B
+
+Tests only, all in `packages/layout/test/backbone/outward.test.ts` (23 cases before, 26 now). No byte of `packages/layout/src/` is changed, so no output moves and the refusal census stands as the closing check measured it (1 493 towns, 1 refused on the base and on the tree).
+LINES 1 to 4 stay as built. The round's choices row is C-0607.
+
+| row | outcome | the pins | mutant |
+|---|---|---|---|
+| B-s7-A (FAILING LINE A) | PINNED | 'dry straight on, across water to the nearest side': a road that ends 2 m short of the east side, a pool of 10 cm half way to its foot: it ends at the point straight on, every point as with no water. `readEnds` asks of a road that ends off the line that EVERY place `frameEnds` gives from its last two points is across water, and that there is one. River CITY 10: every road out ends on the frame's line, and at least one of them straight on, dry, with its foot across water (`gate:5/out`), so the case stays live there. | X-1 (a place is taken only where the foot is dry too): 2 red of 26, the made case and river CITY 10 (`readEnds`: the place (-250000, -243354) of `gate:5/out` is dry) |
+| B-s7-B (FAILING LINE B) | PINNED | 'a road out given up for water has no row in the record `outward`': a pool of 10 cm on the middle of the road's own last edge: one rung more, `unserved`, why 'water', the part gone from `routes`, its row gone from `outward`, every other gate's part and row as with no water. `rowsAreRoads`: the rows of `outward` are the outward parts of `routes`, in their order; asked in `readEnds` (flat, river and relief-60 CITY 1 to 5, flat 61, river 10), on river CITY 9, on the route kept as given and in the made case. | X-2 (the row pushed whether the part was kept or given up): 1 red of 26, the made case |
+
+The mutants are the check's own, word for word, each alone in the lane's mirror, the source restored and compared after each. The file on the tree: 26 of 26.
+
+**NEAR** (`packages/layout/test/backbone`, full strength, `near.sh`, seed 697821214, the closing check's seed, on the final bytes): 14 files, 173 green and 23 red, by name and with the same words the 23 that stand on the base. **The four neighbour folders** (10 runs, seed 326566654): 88 files, 966 green and 42 red,
+the 42 of the closing check's run by name. RELATED@1000 is not run (the round's entry). No test of the folder reads sources from disk (J812).
+
+**Gates** (after the last edit): `install --frozen-lockfile` 0; `lint` 0 (probe-red ok); `build` 0; `corepack pnpm scan` 0 unreviewed.

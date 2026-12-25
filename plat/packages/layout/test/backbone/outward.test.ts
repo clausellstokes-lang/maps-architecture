@@ -18,6 +18,11 @@ function boxOf(ring: readonly XY[]): [number, number, number, number] {
   return [Math.min(...ring.map((p) => p.x)), Math.min(...ring.map((p) => p.y)), Math.max(...ring.map((p) => p.x)), Math.max(...ring.map((p) => p.y))];
 }
 
+/** The record `outward` has one row for each outward part S4 handed on, in their order, and none for a part it gave up. */
+function rowsAreRoads(name: string, r: Pick<S4Output, 'outward' | 'routes'>): void {
+  expect(r.outward.map((x) => `gate:${String(x.ordinal)}/out`), name).toEqual(r.routes.filter((q) => q.part === 'outward').map((q) => q.id));
+}
+
 describe('a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1)', () => {
   // The frame 100 m square; the road comes from the west.
   const FRAME = [P(0, 0), P(10_000, 0), P(10_000, 10_000), P(0, 10_000)];
@@ -39,8 +44,8 @@ describe('a through-road that ends less than 1 m from the map edge is brought on
     expect(ends(P(5000, 2000), P(5000, -9))).toEqual([{ at: P(5000, 0), beyond: false }]);
   });
 
-  /** The outward part of the gate whose road ends nearest the frame's east side, its last node put `short` cm inside that side and `north` cm north of the node before it; `faces` the water the parts are read against. */
-  function eastRoad(short: number, faces: readonly (readonly LatticePoint[])[] = [], north = 0): { points: S4Output['routes'][number]['points']; node: LatticePoint; before: LatticePoint; bearing: number; gate: XY; unserved: string[] } {
+  /** S4's routes with the gate whose road ends nearest the frame's east side, that road's last node put `short` cm inside that side and `north` cm north of the node before it; `faces` the water the parts are read against. */
+  function eastTown(short: number, faces: readonly (readonly LatticePoint[])[] = [], north = 0): { r: ReturnType<typeof routesFromSlice>; node: LatticePoint; before: LatticePoint; gate: S3Slice['gates'][number] } {
     const site = smallSite(1, undefined, LEVEL);
     const slice = s3Slice(site, { requestedBearingsCdeg: [9000] });
     const { k } = kernelFor(site);
@@ -54,7 +59,12 @@ describe('a through-road that ends less than 1 m from the map edge is brought on
     const before = s.lattice.points[nodes[nodes.length - 2]];
     const node = P(x1 - short, before.y + north);
     const made: S3Slice = { ...s, lattice: { ...s.lattice, points: s.lattice.points.map((p, i) => (i === last ? node : p)), costs: { ...s.lattice.costs, water: { ...s.lattice.costs.water, faces: faces.map((f) => f.slice()) } } } };
-    const r = routesFromSlice(made, c.value, routeGraph(made.lattice));
+    return { r: routesFromSlice(made, c.value, routeGraph(made.lattice)), node, before, gate };
+  }
+
+  /** The outward part of that gate. */
+  function eastRoad(short: number, faces: readonly (readonly LatticePoint[])[] = [], north = 0): { points: S4Output['routes'][number]['points']; node: LatticePoint; before: LatticePoint; bearing: number; gate: XY; unserved: string[] } {
+    const { r, node, before, gate } = eastTown(short, faces, north);
     const part = r.routes.find((q) => q.id === `gate:${String(gate.ordinal)}/out`);
     if (part === undefined) throw new Error('no outward part');
     return { points: part.points, node, before, bearing: part.to.kind === 'bearing' ? part.to.bearingCdeg : -1, gate: gate.at, unserved: r.unserved };
@@ -104,6 +114,37 @@ describe('a through-road that ends less than 1 m from the map edge is brought on
     const wet = eastRoad(200, [[P(x1 - 105, y - 5), P(x1 - 95, y - 5), P(x1 - 95, y + 5), P(x1 - 105, y + 5)]], 2000);
     expect(wet.unserved).toEqual([]);
     expect(wet.points.slice(-2)).toEqual([{ at: dry.node }, { at: P(x1, dry.node.y), pin: 'frame' }]);
+  });
+
+  it('dry straight on, across water to the nearest side: it ends at the point straight on, as with no water (LINE 4)', { timeout: 60_000 }, () => {
+    const dry = eastRoad(200, [], 2000);
+    const x1 = dry.node.x + 200;
+    const on = dry.points[dry.points.length - 1].at;
+    // A pool of 10 cm half way to the foot, more than 10 cm below the way straight on.
+    const pool = [P(x1 - 105, dry.node.y - 5), P(x1 - 95, dry.node.y - 5), P(x1 - 95, dry.node.y + 5), P(x1 - 105, dry.node.y + 5)];
+    expect(segmentMeetsRing(pool, dry.node, P(x1, dry.node.y))).toBe(true);
+    expect(segmentMeetsRing(pool, dry.node, on)).toBe(false);
+    const wet = eastRoad(200, [pool], 2000);
+    expect(wet.unserved).toEqual([]);
+    expect(wet.points.slice(-2)).toEqual([{ at: dry.node }, { at: on, pin: 'frame' }]);
+    expect(wet.points).toEqual(dry.points);
+  });
+
+  it('a road out given up for water has no row in the record `outward`; the other gates keep theirs', { timeout: 60_000 }, () => {
+    const dry = eastTown(200);
+    const id = `gate:${String(dry.gate.ordinal)}/out`;
+    rowsAreRoads('dry', dry.r);
+    expect(dry.r.unserved).toEqual([]);
+    expect(dry.r.outward.map((x) => x.ordinal)).toContain(dry.gate.ordinal);
+    expect(dry.r.outward.length).toBeGreaterThan(1);
+    // A pool of 10 cm on the middle of the road's own last edge.
+    const [x, y] = [Math.round((dry.before.x + dry.node.x) / 2), dry.node.y];
+    const wet = eastTown(200, [[P(x - 5, y - 5), P(x + 5, y - 5), P(x + 5, y + 5), P(x - 5, y + 5)]]).r;
+    expect(wet.rungs).toEqual([...dry.r.rungs, { route: id, rung: 'unserved', held: true, why: 'water' }]);
+    expect(wet.unserved).toEqual([id]);
+    expect(wet.routes).toEqual(dry.r.routes.filter((q) => q.id !== id));
+    expect(wet.outward).toEqual(dry.r.outward.filter((q) => q.ordinal !== dry.gate.ordinal));
+    rowsAreRoads('wet', wet);
   });
 
   for (const seed of [1, 2, 3]) {
@@ -222,6 +263,7 @@ describe('a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2
     expect(over(r).length).toBeGreaterThan(0);
     expect(r.s4.report.rungs).toEqual([]);
     expect(r.s4.outward.map((x) => x.ordinal)).toEqual(r.slice.gates.map((g) => g.ordinal).sort((a, b) => a - b));
+    rowsAreRoads('kept as given', r.s4);
     for (const g of r.slice.gates) {
       const nodes = r.slice.routes.find((q) => q.ordinal === g.ordinal)?.nodes ?? [];
       const row = r.s4.outward.find((x) => x.ordinal === g.ordinal);
@@ -344,6 +386,7 @@ describe('a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2
     const s4 = model.data.get('s4') as S4Output;
     const slice = model.data.get('s3.slice') as S3Slice;
     expect(s4.report.unserved).toEqual([]);
+    rowsAreRoads('river 9', s4);
     const again = s4.report.rungs.filter((x) => x.held);
     expect(again.length).toBeGreaterThan(0);
     for (const x of again) expect(x.target).toBe('bank');
@@ -479,10 +522,11 @@ describe('a road that has come to the map edge leaves the map there (c-03 S7, LI
   };
   const RELIEF_60: BaseBlueprint = { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null }, terrain: 'base' };
 
-  /** Every road out ends on the frame's line, or at a node whose way to the nearest side is water; none has a last piece over 60 m; the record's course is the road's. The courses cut short of S3's. */
+  /** Every road out ends on the frame's line, or at a node from which every way to it is water; none has a last piece over 60 m; the record's course is the road's. The courses cut short of S3's. */
   const readEnds = (name: string, s4: S4Output, slice: S3Slice): number => {
     const [x0, y0, x1, y1] = boxOf(slice.site.frameRing);
     const inset = (p: XY): number => Math.min(p.x - x0, x1 - p.x, p.y - y0, y1 - p.y);
+    rowsAreRoads(name, s4);
     let cut = 0;
     const roads = s4.routes.filter((q) => q.part === 'outward');
     expect(roads.length, name).toBeGreaterThan(0);
@@ -490,8 +534,9 @@ describe('a road that has come to the map edge leaves the map there (c-03 S7, LI
       const id = `${name} ${q.id}`;
       const [before, end] = q.points.slice(-2).map((p) => p.at);
       if (inset(end) !== 0) {
-        const foot = [P(x0, end.y), P(x1, end.y), P(end.x, y0), P(end.x, y1)].reduce((a, b) => (Math.hypot(b.x - end.x, b.y - end.y) < Math.hypot(a.x - end.x, a.y - end.y) ? b : a));
-        expect(slice.lattice.costs.water.faces.some((f) => segmentMeetsRing(f, end, foot)), id).toBe(true);
+        const places = frameEnds(before, end, slice.site.frameRing, slice.lattice.spacingCm);
+        expect(places.length, id).toBeGreaterThan(0);
+        for (const e of places) expect(slice.lattice.costs.water.faces.some((f) => segmentMeetsRing(f, end, e.at)), `${id} at ${key(e.at)}`).toBe(true);
       }
       expect(Math.hypot(end.x - before.x, end.y - before.y), id).toBeLessThanOrEqual(6000);
       const row = s4.outward.find((x) => q.id === `gate:${String(x.ordinal)}/out`);
@@ -507,6 +552,22 @@ describe('a road that has come to the map edge leaves the map there (c-03 S7, LI
   it('flat CITY 61: no last piece of a road out is longer than 60 m (4 097 m on the way of gate:1 before)', { timeout: 120_000 }, () => {
     const r = runSite(flatFixture(61));
     readEnds('flat 61', r.s4, r.slice);
+  });
+
+  // The road of gate:5 comes to the edge dry straight on (26.2 m), with water before the nearest side.
+  it('river CITY 10: every road out ends on the map border, one of them straight on where the nearest side is across water', { timeout: 120_000 }, () => {
+    const { s4, slice } = town(RIVER_BLUEPRINT, 10);
+    readEnds('river 10', s4, slice);
+    const [x0, y0, x1, y1] = boxOf(slice.site.frameRing);
+    let live = 0;
+    for (const q of s4.routes.filter((x) => x.part === 'outward')) {
+      const [prev, node, end] = q.points.slice(-3).map((p) => p.at);
+      expect(Math.min(end.x - x0, x1 - end.x, end.y - y0, y1 - end.y), q.id).toBe(0);
+      const places = frameEnds(prev, node, slice.site.frameRing, slice.lattice.spacingCm);
+      const wet = places.map((e) => slice.lattice.costs.water.faces.some((f) => segmentMeetsRing(f, node, e.at)));
+      if (places.length === 2 && key(places[0].at) === key(end) && !wet[0] && wet[1]) live += 1;
+    }
+    expect(live).toBeGreaterThan(0);
   });
 
   for (const [name, of] of [
