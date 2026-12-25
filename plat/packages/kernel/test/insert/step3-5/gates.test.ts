@@ -12,7 +12,8 @@ import { describe, expect, it } from 'vitest';
 import type { Plat, VertexId } from '../../../src/arena/index.js';
 import { fidelityProblems, routedRuns } from './fidelity.js';
 import { insert, optsOf, REGISTER, standing, type Chain, type GateCase, type P2 } from './gateCases.js';
-import { allProblems, contentPrint, dissolvableProblems, framed, ins, TIMEOUT, tx, vertexAtPoint } from './support.js';
+import { dissolvableProblems, ins } from './shapeOracle.js';
+import { allProblems, contentPrint, framed, TIMEOUT, tx, vertexAtPoint } from './support.js';
 import { walkProblems } from './walk.js';
 
 /** Every judge of a commit (§3.6's bound against the input, §3.10 and the records, no dissolvable vertex, the walk). */

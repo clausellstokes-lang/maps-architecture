@@ -25,7 +25,8 @@ import type { Level } from '../../../src/types/index.js';
 import { ALONG_MIX, randomBatch, rng, type Live } from '../../tx/fuzzgen.js';
 import { framed as txFramed, spec } from '../../tx/support.js';
 import { genChain } from './gen.js';
-import { allProblems, dissolvableProblems, edgeRows, framed, generator, indexed, ins, intIn, liveEdges, pt, tx, vertexAtPoint } from './support.js';
+import { dissolvableProblems, ins } from './shapeOracle.js';
+import { allProblems, edgeRows, framed, generator, indexed, intIn, liveEdges, pt, tx, vertexAtPoint } from './support.js';
 
 /** The degree of every vertex in one row's edge set (`role/entity`), keyed by its lattice position. */
 function rowDegrees(p: Plat, row: string): Map<string, number> {

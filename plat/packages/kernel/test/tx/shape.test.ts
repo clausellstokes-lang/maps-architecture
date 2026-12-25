@@ -1,9 +1,9 @@
 // M0-a-06, hardening round S10 (lane build/M0-a-06-fix-s10; checks/M0-a-06-notes.md 'Hardening round S10'; C-0538): the
 // kernel-internal vertex role `shape` (§2.2 rule 3; amendment ab items 997, 998, 1000, 1001) as tx keeps, strips and
 // settles its rows, the pin rule beside it, and the caller's door closed to it. A chain C's own point v landed on another
-// chain A's run it shares on both sides carries the split flag and the row (shape, C). No writer of this round writes such
-// a row (`insertChain` does, in a later round), so the tests plant it — inside a committed batch, at the chain's level —
-// and it leaves only through the writers.
+// chain A's run it shares on both sides carries the split flag and the row (shape, C). `insertChain`
+// writes such a row (M0-a-05 S21); where a case wants one the insertion does not write, the test plants it — inside a
+// committed batch, at the chain's level — and it leaves only through the writers.
 //
 // The rule (tx/relevel.ts `settleShapeRows`): M1 e on fewer than two of v's edges → the row goes; M2 no split flag → the
 // row goes; M3 v of degree 2 with no other entity's row → the row AND the flag go; M4 else kept — each read in the
@@ -54,7 +54,7 @@ function drop(p: Plat, entity: string, level: Level = L2, role = ROLE): CommitRe
 /** Plants (shape, entity) at the points' vertices, inside one committed batch of the chain's level. */
 function plant(p: Plat, entity: string, at: readonly XY[] = [V], level: Level = L2): void {
   commit(p, level, () => {
-    for (const [x, y] of at) addRole(p, vertexAtPoint(p, x, y), { role: 'shape', entity }, level);
+    for (const [x, y] of at) if (!shapes(p, [x, y]).includes(entity)) addRole(p, vertexAtPoint(p, x, y), { role: 'shape', entity }, level);
     return ok(null);
   });
   valid(p);
