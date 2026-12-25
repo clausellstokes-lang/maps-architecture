@@ -1,6 +1,6 @@
 // M0-c-02 hardening round S10, lines 2 and 5 (C-0650) — the kernel as the enceinte calls it, '@plat/kernel' replaced by
-// itself with a counter and a switch. Line 2: every call of `buffer` and `booleans` from enceinte/ asks for the exact
-// engine, over a CITY town's S3 and its stage 2's S5a and over the hand case that reaches the union (the functions are
+// itself with a counter and a switch. Line 2: every call of `buffer` and `booleans` from enceinte/ is seen, and hands
+// no engine (M0-a-08 S7 left one, the exact one), over a CITY town's S3 and its stage 2's S5a and over the hand case that reaches the union (the functions are
 // imports, so a wrapped `Kernel` would see none of them). Line 5 (J264): a refusal keeps its own words — 'empty' is said
 // of an empty region and of nothing else, 'collapsed' of an empty region or side of the strips, and a refusal of the
 // simplify, which the trace goes on without, stands in the report.
@@ -47,8 +47,8 @@ function edge(boundary: LatticePoint[], more: readonly LatticePoint[] = []) {
   return { plat, r: traceBase(boundary, gates, [], site.terrain, NO_WATER, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k) };
 }
 
-describe('every call of the enceinte asks for the exact engine (C-0650 line 2)', () => {
-  it('a CITY town\'s S3 and its stage 2\'s wall: `buffer`, by the exact engine, from both of its places', () => {
+describe('every call of the enceinte goes to the one engine and names none (C-0650 line 2; M0-a-08 S7)', () => {
+  it('a CITY town\'s S3 and its stage 2\'s wall: `buffer`, from both of its places', () => {
     seen.length = 0;
     const registry = createRegistry();
     registerBase(registry);
@@ -67,13 +67,13 @@ describe('every call of the enceinte asks for the exact engine (C-0650 line 2)',
     const t = traceStep(state, 2);
     expect(t.ok && t.value.trace !== null).toBe(true);
     expect(callsOf('buffer').length).toBeGreaterThanOrEqual(first + 4);
-    expect([...new Set([...callsOf('buffer'), ...callsOf('booleans')])]).toEqual(['exact']);
+    expect([...new Set([...callsOf('buffer'), ...callsOf('booleans')])]).toEqual([undefined]);
   }, 300_000);
 
-  it('the bent slot: `booleans`, by the exact engine', () => {
+  it('the bent slot: `booleans`, once', () => {
     seen.length = 0;
     expect(edge(bentSlot()).r.ok).toBe(true);
-    expect(callsOf('booleans')).toEqual(['exact']);
+    expect(callsOf('booleans')).toEqual([undefined]);
     expect(callsOf('buffer')).toEqual([]);
   });
 });

@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-02",
-  "lane": "session/wall-group-8",
-  "lanes": ["build/M0-c-02", "build/M0-c-02-fix1", "build/M0-c-02-fix-s1", "build/M0-c-02-fix-s2", "build/M0-c-02-fix-s3", "build/M0-c-02-fix-s4", "build/M0-c-02-consolidate-1", "build/M0-c-02-fix-s5", "build/M0-c-02-fix-s6", "build/M0-c-02-fix-s7", "session/a08s6-scope-1", "session/wall-seams-1", "session/wall-group-4", "session/wall-group-6", "build/M0-c-02-fix-s16", "session/wall-group-7", "build/M0-c-02-fix-s17", "session/wall-group-8"],
+  "lane": "session/wall-group-10",
+  "lanes": ["build/M0-c-02", "build/M0-c-02-fix1", "build/M0-c-02-fix-s1", "build/M0-c-02-fix-s2", "build/M0-c-02-fix-s3", "build/M0-c-02-fix-s4", "build/M0-c-02-consolidate-1", "build/M0-c-02-fix-s5", "build/M0-c-02-fix-s6", "build/M0-c-02-fix-s7", "session/a08s6-scope-1", "session/wall-seams-1", "session/wall-group-4", "session/wall-group-6", "build/M0-c-02-fix-s16", "session/wall-group-7", "build/M0-c-02-fix-s17", "session/wall-group-8", "session/wall-group-10"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T19:05:49.940Z",
+  "date": "2026-12-25T20:11:50.000Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/enceinte/", "plat/packages/layout/test/enceinte/", "plat/packages/testkit/test/edge/repins.test.ts (seam from M0-x-06: J601 — the Q37 census pin re-pinned by c-02 S5)"],
   "counts": { "created": 70, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -80,13 +80,13 @@
     { "path": "plat/packages/layout/test/enceinte/trace.test.ts", "status": "created", "sha256": "42a1ac93a13039f287d52e7ac2ae2a065398e20f09804ca8e66ba2d82b801025", "size": 22333 },
     { "path": "plat/packages/layout/test/enceinte/water.test.ts", "status": "created", "sha256": "1b0580de442f737b5bfd7112bb7268d098d4fae50e6a3e21d000df4318431253", "size": 19236 },
     { "path": "plat/packages/layout/test/enceinte/ways.test.ts", "status": "created", "sha256": "7296a7ae276bf6f62e4cb276acc7b978437f27e2837f416abc3699c9b4d103d6", "size": 10239 },
-    { "path": "plat/packages/layout/test/enceinte/words.test.ts", "status": "created", "sha256": "0c987a066f53a44753220e06ad2a50843e275bb5bd1de07ea03159ac145d3c85", "size": 11271 }
+    { "path": "plat/packages/layout/test/enceinte/words.test.ts", "status": "created", "sha256": "f370c69450d38ffe78339fbfbf8d16f3e4eafef10a68413c0ff85222bdb7b803", "size": 11303 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0224", "L-0243", "L-0352", "L-0388", "L-0415", "L-0444", "L-0478", "L-0700", "L-0763", "L-0940", "L-0993", "L-1201", "L-1202", "L-1203", "L-1230", "L-1232"],
-      "lines": ["280a019e57f34af9", "9c0e54beadd96c67", "cba5119a2b700d41", "b313b563ab2a849c", "068621240819c84a", "ccc0bdbef1259cd5", "c4515b40afaf5c0b", "b5a5e6b8c5879048", "c151644e9fcc7f3e", "2df1e77d5db59421", "1671f93e79e3ec08", "6300ed3377cc3481", "c671fca9c4fe86c0", "fca01b25f5b6724c", "37aaebe0b4f74820", "a4652614e6ccf6fb"],
+      "ids": ["L-0224", "L-0243", "L-0352", "L-0388", "L-0415", "L-0444", "L-0478", "L-0700", "L-0763", "L-0940", "L-0993", "L-1201", "L-1202", "L-1203", "L-1205", "L-1230", "L-1232"],
+      "lines": ["280a019e57f34af9", "9c0e54beadd96c67", "cba5119a2b700d41", "b313b563ab2a849c", "068621240819c84a", "ccc0bdbef1259cd5", "c4515b40afaf5c0b", "b5a5e6b8c5879048", "c151644e9fcc7f3e", "2df1e77d5db59421", "1671f93e79e3ec08", "6300ed3377cc3481", "c671fca9c4fe86c0", "fca01b25f5b6724c", "83d2608ffcc17cc7", "37aaebe0b4f74820", "a4652614e6ccf6fb"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
