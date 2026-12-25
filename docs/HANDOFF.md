@@ -19,6 +19,7 @@
 | GV | session_01FE9mEvM6Kec7vtp1yu4SL9 | `wip/child-s8-switch` | spec child: M0-b-03 S13 (the switch to the new block cutter) and M0-s-02 S2 (its cells) made final on the parts as built; docs/validation/s8-switch-2026-12-25/ |
 | GW | session_01FE9mExMCadm3skYdWnCY1V | `wip/child-c04s9` | M0-c-04 S9 (entry 245, five lines), read from the text alone and built since 14:27Z on wip/wall-joined @ 60930ffb9, build only (NEXT 12) |
 | GO | session_01FE9mEwYjakgofZimxbiSXJ | `wip/child-a07s5` | M0-a-07 S5 (entry 244, NEXT 6, handed back by itself), then M0-a-06 S13 (entry 242, NEXT 15) with M0-a-13 S4 (entry 243, NEXT 5), on wip/child-a05s21-build @ 9a167e5d (fable checks) |
+| GU | session_01FE9mEwk3yJcFENLsYN1PNU | `wip/child-c02s16` | M0-c-02 S16 (entry 241, four lines, BUILDONLY, NEXT 17) on wip/wall-group-b @ f5983c637, the entry from b86cfb249 |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 

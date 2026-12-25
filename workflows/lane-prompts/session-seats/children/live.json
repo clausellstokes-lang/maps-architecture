@@ -779,6 +779,16 @@
     "build/M0-a-13-fix-s4",
     "check/M0-a-13-close-s4"
    ]
+  },
+  {
+   "letter": "GU",
+   "session": "session_01FE9mEwk3yJcFENLsYN1PNU",
+   "branch": "wip/child-c02s16",
+   "created": "2026-12-25T15:00:59Z",
+   "round": "M0-c-02 S16 (entry 241, four lines, BUILDONLY, NEXT 17) on wip/wall-group-b @ f5983c637, the entry from b86cfb249",
+   "lanes": [
+    "build/M0-c-02-fix-s16"
+   ]
   }
  ],
  "runs": [
