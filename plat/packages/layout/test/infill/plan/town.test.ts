@@ -6,14 +6,12 @@ import { describe, expect, it } from 'vitest';
 import { attachIndex, createKernel, createPlat, outgoing, pointLocate, splitThrough, STAGES, type Cm, type Kernel, type KernelResult, type KernelTx, type LatticePoint, type Overlay, type Plat } from '@plat/kernel';
 import type { Id, Portal, Seam } from '@plat/model';
 import { readFace } from '../../../../kernel/src/arr/kerb.js';
-import * as net from '../../../../kernel/src/faces/net.js';
-import { judge } from '../../../../kernel/src/faces/netLand.js';
-import { chainRuns, portalGap, spineWidthsOf } from '../../../src/index.js';
-import type { PlanParts } from '../../../src/infill/plan/parts.js';
-import { cutLane, lineEnds, readDistrict, runPortals, seamAt, undoLane, type Town, type TownLane } from '../../../src/infill/plan/town.js';
+import { chainRuns, portalGap, spinePortals, spineWidthsOf } from '../../../src/index.js';
+import { cutLane, lineEnds, readDistrict, runPortals, seamAt, undoLane, wholeLine, type Town, type TownLane } from '../../../src/infill/plan/town.js';
 import { CELLS, facesOf, GROUND, P } from '../fabric/support.js';
+import { PARTS } from './support.js';
 
-const PARTS: PlanParts = { ...net, judge };
+
 const REACH = (w: number): number => portalGap(CELLS, w, 400);
 const W = 40_000;
 const H = 30_000;
@@ -24,9 +22,11 @@ const BATCH: KernelTx = { key: GROUND, level: 1, ops: [], expect: [], onFail: 'r
  * Two districts south of `way:north`, A west and B east of the arterial `way:art`, and two north of it, C west and D
  * east of `way:up`. A and B stand on a shore; B is closed on the east by a way of level 0 with a width, `way:quay`, and halved by
  * `way:mid`; A holds a closed way, `way:isle`. `way:north` begins 100 m west of A, where `way:top` passes, and on `way:top`,
- * 3 m from there, a lane of C has left a portal; another, of B, stands on the arterial.
+ * 3 m from there, a lane of C has left a portal; another, of B, stands on the arterial. The shapes (the closing check's of
+ * round S10): `stub`, a dead-end street in A where a wall of level 1 ends too; `twoStreets`, the seam of A and B over the
+ * arterial and `way:mid`; `loop` and `loopDown`, a way with a loop hanging off a vertex of its own.
  */
-function town(): { plat: Plat; k: Kernel; widths: Map<Id, number>; seams: Seam[] } {
+function town(shape?: 'stub' | 'twoStreets' | 'loop' | 'loopDown'): { plat: Plat; k: Kernel; widths: Map<Id, number>; seams: Seam[] } {
   const plat = createPlat(GROUND, { widthCm: 60_000 as Cm, heightCm: 60_000 as Cm, aspect: 1, marginShare: 0.3 });
   attachIndex(plat, { gridCellCm: 5000 });
   const widths = new Map<Id, number>();
@@ -49,6 +49,15 @@ function town(): { plat: Plat; k: Kernel; widths: Map<Id, number>; seams: Seam[]
   way(1, 'way:top', 700, [P(-10_000, H - 8000), P(-10_000, H + 10_000), P(W, H + 10_000), P(W, H)]);
   way(1, 'way:up', 500, [P(10_000, H), P(10_000, H + 10_000)]);
   way(1, 'way:isle', 300, [P(11_000, 6000), P(11_000, 9000), P(8000, 9000), P(8000, 6001)], true);
+  if (shape === 'stub') {
+    way(1, 'way:stub', 400, [P(0, 24_000), P(4000, 24_000)]);
+    write(1, (o) => k.geom.insertChain(o, [P(4000, 24_000), P(4000, 27_000)], [{ role: 'wall', entity: 'wall:w' }], 'mandatory'));
+  }
+  if (shape === 'loop' || shape === 'loopDown') {
+    const y = shape === 'loop' ? 12_000 : 16_000;
+    way(1, 'way:loop', 400, [P(0, y), P(3000, y)]);
+    way(1, 'way:loop', 400, shape === 'loop' ? [P(3000, y), P(6000, 13_000), P(6000, 15_000), P(3000, 15_000)] : [P(3000, y), P(6000, y), P(6000, 12_000), P(3000, 12_000)], true);
+  }
   const row = (at: LatticePoint, role: 'portal' | 'junction', entity: Id): void => write(1, (o) => {
     const hit = pointLocate(plat, GROUND, 1, at);
     const h = hit.on === 'edge' ? hit.edge : hit.on === 'vertex' ? outgoing(plat, hit.vertex)[0] : -1;
@@ -72,7 +81,7 @@ function town(): { plat: Plat; k: Kernel; widths: Map<Id, number>; seams: Seam[]
   const portal = (id: Id, wayId: Id, widthCm: number, by: Id): Portal => ({ id, wayId, class: 'lane', widthCm: widthCm as Cm, at: { role: 'portal', entity: id }, bearing: 0 as never, from: 'baseLane', by });
   return {
     plat, k, widths,
-    seams: [seam([A, B], ['way:art'], [portal('portal:b', 'way:b', 420, B)]), seam([A, C], ['way:north']), seam([A, D], ['way:north']), seam([B, D], ['way:north']), seam([C, D], ['way:up']), seam([C, null], ['way:top'], [portal('portal:c', 'way:c', 400, C)])],
+    seams: [seam([A, B], shape === 'twoStreets' ? ['way:art', 'way:mid'] : ['way:art'], [portal('portal:b', 'way:b', 420, B)]), seam([A, C], ['way:north']), seam([A, D], ['way:north']), seam([B, D], ['way:north']), seam([C, D], ['way:up']), seam([C, null], ['way:top'], [portal('portal:c', 'way:c', 400, C)])],
   };
 }
 
@@ -126,6 +135,50 @@ describe('a district read once', () => {
     expect(ends(a, 'way:up')).toEqual([true, true]);
     expect(ends(a, 'way:isle')).toEqual([false, false]);
     expect(ends(read(B), 'way:mid'), 'the arterial, the quay').toEqual([true, false]);
+  });
+
+  it('a wall of level 1 that merely ends at a street\'s tip makes no junction of it, as the kernel reads it', () => {
+    const g = town('stub');
+    const a = readDistrict(g.plat, GROUND, A, g.widths, g.seams, PARTS);
+    expect(lineEnds(a, line(a, 'way:stub'), 0)).toEqual([true, false]);
+    const kernel = facesOf(g.plat, A).flatMap(({ face: part }) => {
+      const kerb = readFace(g.plat, part, spineWidthsOf(g.widths));
+      return [...kerb.spines.values(), ...kerb.through].filter((s) => s.chain.entity === 'way:stub').map((s) => s.lines[0].junction);
+    });
+    expect(kernel).toEqual([[true, false]]);
+  });
+
+  it('a seam of two streets with a portal on one: the other carries none of it, as `spinePortals` reads it', () => {
+    const g = town('twoStreets');
+    const b = readDistrict(g.plat, GROUND, B, g.widths, g.seams, PARTS);
+    expect(portalsOf(b, 'way:mid')).toEqual([true, []]);
+    expect(portalsOf(b, 'way:art')).toEqual([true, ['20000,10000 420']]);
+    for (const id of ['way:mid', 'way:art']) {
+      const arena = spinePortals(g.plat, GROUND, g.seams, id, b.lines[line(b, id)].runs[0].points, [], REACH);
+      expect(portalsOf(b, id), id).toEqual([arena.bounding, arena.portals.map((q) => `${at(q.at as LatticePoint)} ${String(q.laneWidthCm)}`)]);
+    }
+  });
+
+  it('a way with a loop hanging off a vertex of its own cannot be: the kernel refuses it, so a line is one chain or one ring', () => {
+    for (const shape of ['loop', 'loopDown'] as const) expect(() => town(shape)).toThrow('branches: a linear role forms simple chains or rings');
+  });
+
+  it('the points and the runs of a line are frozen, as read and as a lane lengthens them: the lengths kept by an array cannot go stale', () => {
+    const a = read(A);
+    const [north, before] = [line(a, 'way:north'), a.lines[line(a, 'way:north')].runs];
+    const all = (t: Town): boolean => t.lines.every((l) => Object.isFrozen(l.runs) && l.runs.every((r) => Object.isFrozen(r.points)));
+    expect(all(a)).toBe(true);
+    expect(() => (before[0].points as unknown as LatticePoint[]).splice(1, 1)).toThrow(TypeError);
+    expect(() => ((before[0].points as unknown as { x: number }[])[0] = { x: 0 })).toThrow(TypeError);
+    lane(a, 'way:1', P(5000, 20_000), [P(5000, H), P(0, 20_000)], ['way:north', 'way:west']);
+    expect(a.lines[north].runs[0].points).not.toBe(before[0].points);
+    expect(all(a)).toBe(true);
+    // A closed way that starts elsewhere now, and a line of several runs read end to end.
+    lane(a, 'way:2', P(15_000, 3000), [P(10_500, 0), P(10_500, 6000)], ['none', 'way:isle']);
+    expect(all(a)).toBe(true);
+    const runs2 = Object.freeze([a.lines[north].runs[0], a.lines[line(a, 'way:west')].runs[0]]);
+    expect(Object.isFrozen(wholeLine(runs2)) && wholeLine(runs2) === wholeLine(runs2)).toBe(true);
+    expect(wholeLine(runs2)).toEqual(runs2.flatMap((r) => r.points));
   });
 
   it('the seams that hold a line, with every portal and its width whoever made it; the gap reads a portal round a far corner', () => {
