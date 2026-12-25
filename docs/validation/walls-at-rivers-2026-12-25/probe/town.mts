@@ -31,7 +31,7 @@ let model: any, report: any, thrown = '';
 try { ({ model, report } = run(registry, { ...base, seed } as never, { kind: 'all' }, { arenas: () => [baseArena(base)] }) as any); } catch (e) { thrown = String((e as Error).stack).slice(0, 400); }
 process.on('exit', () => { for (const x of ((globalThis as any).__LOG ?? []).slice(0, 6)) console.log('DBG', JSON.stringify(x)); });
 const say = (o: any): void => { appendFileSync(outFile, JSON.stringify(o) + '\n'); console.log(JSON.stringify(o)); };
-const head = { kind, seed, T, centre: (globalThis as any).__CENTRE ?? null, ms, log, thrown };
+const head = { kind, seed, T, centre: (globalThis as any).__CENTRE ?? null, plazaM: (globalThis as any).__PLAZA ?? null, ms, log, thrown };
 if (model === undefined) say(head);
 else {
   const p: Plat = model.kernel.plat(KEY); const get = (k: string): any => model.data.get(k as never); const xy = (v: number): Q => [p.vertices.x[v], p.vertices.y[v]];
