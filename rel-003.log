@@ -1,0 +1,117 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/gates-main8-p1of3/plat
+
+ ✓ |kernel| test/facade/stamps.test.ts (24 tests) 173ms
+ ✓ |kernel| test/facade/facade.test.ts (55 tests) 1287ms
+ ✓ |kernel| test/faces/hole.test.ts (8 tests) 132ms
+ ✓ |kernel| test/digest/levelDigest.test.ts (94 tests) 2790ms
+   ✓ the update on slots: many operations in one batch, slots freed and taken again (C-0569) (16)
+     ✓ 200 lanes cut by splitFace: in one batch, and in 200 batches, the digests are the recomputed ones and each other's 660ms
+stdout | test/arr/bands/necks.test.ts > LINE 2: random regions > 250 boxes less random spines: the rules' letter wherever that is a region, never a crossing, itself a second time
+NECKS {"regions":250,"cut":117,"closed":165,"dropped":372,"towardsHole":6,"holes":22,"letterNoRegion":0}
+
+stdout | test/arr/bands/necks.test.ts > LINE 2: random regions > 250 pairs of rooms joined through a gap between two corners: the same, the sliver at the stretch's end turning either way
+NECKS at a gap {"regions":181,"notSimple":69,"closed":114,"left":13,"right":15,"letterNoRegion":1}
+
+ ✓ |kernel| test/arr/bands/necks.test.ts (23 tests) 726ms
+   ✓ LINE 2: random regions (2)
+     ✓ 250 boxes less random spines: the rules' letter wherever that is a region, never a crossing, itself a second time 654ms
+ ✓ |kernel| test/arr/bands/representation.test.ts (2 tests) 360ms
+ ✓ |kernel| test/arr/bands/switch-prod.test.ts (2 tests) 192ms
+ ✓ |kernel| test/arr/bands/vertexcontact.test.ts (18 tests) 4063ms
+   ✓ J264 (C-0381): where the one overlay finds no route, kerb(F) is read in two steps — the edge spines’ kerb less the vertex-only spines’ parts (3)
+     ✓ B-FUZZ seed 1012 network 1855 (three chords converging on the frame corner, a square profile band up to 595 cm through F’s vertex): the one overlay refuses; the staged read commits, clear of the vertex-only band, within the edge spines’ kerb 1830ms
+     ✓ B-FUZZ seed 20261011 network 2182 (chords 0.29° apart from the frame corner, bands of 26 and 37 cm, thinner than the attraction): the one overlay refuses; the staged region is an attracted case (§3.7) — within an overlay’s move of the vertex-only band — and commits 694ms
+   ✓ C-0380 (2): the census’s two promises — a refused edge spines’ kerb stays refused; the reach test reads a profile band’s wider end (5)
+     ✓ B-FUZZ seed 20261011 draw 1525 face 1 (the edge spines’ kerb refused 'no route' once): read now, kerb(F) clear of the vertex-only band, corridorUnion commits 477ms
+ ❯ |kernel| test/arr/booleans-buffers/buffer.test.ts (28 tests | 1 failed) 4620ms
+   ✓ buffer: strips and ends on one straight segment (4)
+     ✓ a flat end stops the strip at its end point: the exact rectangle 23ms
+     ✓ a square end extends the strip by the half-width beyond its end point 8ms
+     ✓ a round end is a fan of chords on the circle (every vertex within the half-width, none beyond it by more than the snap) 22ms
+     ✓ reports no move warning: nothing moved beyond the hot pixel (an unattracted case of §3.7) 5ms
+   ✓ the round chords: the sagitta rule (§3.7) (3)
+     ✓ ≈ 27 chords per full circle at a 3 m radius (27 or 28, the ceiling of 2π ÷ 2·acos(1 − 2 ÷ 300)) 0ms
+     ✓ every step keeps a sagitta of at most 2 cm, and one step fewer would not 1ms
+     ✓ a round end of 3 m takes half a circle of chords: 13–15 arc vertices beyond the end point 16ms
+   ✓ buffer: joins (§3.7; §13.1 further limits) (9)
+     ✓ a miter join extends the two outer edges to their meeting point 8ms
+     ✓ a square join cuts the corner square at the half-width from the vertex 7ms
+     ✓ a round join keeps every vertex within the half-width of the chain 7ms
+     ✓ the miter limit: a sharp turn is cut square at twice the half-width from the vertex 12ms
+     ✓ a miter within the limit (a right angle: √2 · w < 2 w) is not cut 11ms
+     ✓ a reversal (a 180° turn) joins ahead of the vertex under every join kind 20ms
+     ✓ the miter limit on both sides of its bound: a 110° turn keeps its miter point (w ÷ cos 55° ≈ 1.74 w), a 125° turn is cut at 2 w 10ms
+     ✓ with per-point half-widths a join uses its vertex’s own half-width (C-0196 (2)) 6ms
+     ✓ a straight-on vertex has no join: the strip is the one rectangle 5ms
+   ✓ buffer: half-widths (4)
+     ✓ per-point half-widths make each segment a trapezoid (§3.7: sampled at each end) 4ms
+     ✓ one half-width per input point of every chain, in order 12ms
+     ✓ a list of another length, a negative or a non-finite half-width is the caller’s error 1ms
+     ✓ a coordinate off the lattice is E_OUT_OF_RANGE 1ms
+   ✓ buffer: the empty result (§3.11) (2)
+     ✓ no chain, a zero half-width and a chain of one distinct point are E_DEGENERATE empty 0ms
+     ✓ a part the first union level would leave alone still passes the insertion rules: a 3 cm buffer collapses to empty, no sub-minEdge ring 6ms
+   ❯ a property over random chains: valid output covering every chain point, inside the half-width (4)
+     ✓ every output ring simple, outer rings counter-clockwise, every vertex within 2 w (+ √2 · attractCm when attracted) of the chain 4112ms
+     × Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause 296ms
+     ✓ the clauses bind: a planted result that breaks one is named by it 0ms
+     ✓ bufferParts gives counter-clockwise lattice parts only 0ms
+   ✓ the scaled quotient: buffer and insetRing divide through num/exact.ts divScaled (§3.2 (8), C-0044) (2)
+     ✓ the same value — or the same null — on the boundary values (negative, half, the floor 2⁻²⁰, max, infinite, NaN) 8ms
+     ✓ the same value on the quotients the folder’s constructions take: sagitta, arc steps, miter, cut legs, clips 16ms
+stdout | test/faces/bfuzz.test.ts > B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces > 0 crashes, 0 hangs, 0 invalid outputs; splitFace never bends a cut into a pinch
+B-FUZZ faces: 1000 built of 1000; commits [["absorb",1000],["band",62],["claim",959],["hole",544],["merge",898],["pin",1000],["radial",151],["split",390],["thin",490],["thin cut",332],["tip",490],["tip cut",264]]
+
+ ✓ |kernel| test/arr/bands/ladder.test.ts (9 tests) 14599ms
+   ✓ LINE 4 (i): the second rung is the construction's operation, on the arena the first found (2)
+     ✓ a planted first-rung refusal: draw 1109 of seed 20261011, and draw 72, whose construction closes an end along the run and reads its face again 501ms
+   ✓ LINE 4 (iii): the read ladder (2)
+     ✓ the lay on every face of line 8's fixtures and of the corpus it serves; the construction's read on the faces of the run whose lay refused 623ms
+   ✓ LINE 4 (iv), (v): the switch is one arena's; absent, one run (2)
+     ✓ (v) absent: one run an operation, refused ones included, no exact read and no lay — the fixtures, the corpus, the networks the construction refuses in the run 12907ms
+ ✓ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (22 tests) 3396ms
+   ✓ §13.1 properties (2)
+     ✓ insetRing empties monotonically: each inset inside the one before, the area never growing, once collapsed always collapsed 1019ms
+     ✓ offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm; within perimeter × √2 · attractCm where a step moved a feature, §3.7 — the perimeter of both sets) 1781ms
+stdout | test/faces/bfuzz.test.ts > B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces > with isolated vertex-role points inside the face (integration g8 B-1): 0 crashes, every point left isolated
+B-FUZZ faces, isolated points: 1000 built of 1000, 745 holding a point inside the face; commits [["absorb",1000],["band",41],["claim",958],["hole",488],["merge",898],["pin",1000],["radial",100],["split",237]]
+
+ ✓ |kernel| test/faces/bfuzz.test.ts (2 tests) 25535ms
+   ✓ B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces (2)
+     ✓ 0 crashes, 0 hangs, 0 invalid outputs; splitFace never bends a cut into a pinch 14737ms
+     ✓ with isolated vertex-role points inside the face (integration g8 B-1): 0 crashes, every point left isolated 10796ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > a property over random chains: valid output covering every chain point, inside the half-width > Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause
+AssertionError: expected { ok: true, …(2) } to match object { Object (ok, code, ...) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "E_INVARIANT",
+-   "detail": StringMatching /^insert: no route from/,
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/arr/booleans-buffers/buffer.test.ts:286:79
+    284|
+    285|   it('Q211: the chain the scratch overlay finds no route on gives one …
+    286|     expect(buffer([Q211.chain], Q211.w, 'round', 'round', { by: 'overl…
+       |                                                                               ^
+    287|     const r = buffer([Q211.chain], Q211.w, 'round', 'round');
+    288|     expect(brokenClause(Q211.chain, Q211.w, r)).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 286 passed (287)
+   Start at  18:56:25
+   Duration  27.42s (tests 91%, transform 6%, import 3%)
+
+JSON report written to /home/user/maps-scratch/gates-main8-p1of3.rel/003.json
