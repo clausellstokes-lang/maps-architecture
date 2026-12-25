@@ -18,11 +18,12 @@
 | GF | session_01FE9mEtRWRmWZ8jJ9MhB6SV | `wip/child-a06s14` | M0-a-06 S14 (Q230, Q231: the one way a removal commits a damaged map; two lines; bound J873 @ 19e02cf7, this seat's own branch; checker fable; a further round is s15) |
 | GH | session_01FE9mEx43T15XD4LymYxxaG | `wip/child-wall-reader` | READER: all three tasks handed back 12:45Z (3caeb3a4): seams-7, seams-4b (the share outside 0.05 to 0.30, the wealth ramp's reach), LINE 3 of M0-c-04 S10 built from its text |
 | GI | session_01FE9mEwKLw4Mur7CMDnQEfJ | `wip/child-kernel-reader` | READER, done @ d1543517 (docs/validation/read-a05-rounds-2026-12-23/): M0-a-05 S21 and S22, M0-a-06 S13 with M0-a-13 S4, and the order of M0-a-07 S5 |
-| GJ | session_01FE9mEtSRV4kgnWYY121hxC | `wip/child-c01s15` | M0-c-01 S15, called S10 in the chain (a road leaves along its own radius, a street that doubles back is laid again): second link of the wall chain (BUILDONLY; base wip/wall-group @ f526b721); before it M0-c-01 S9, built @ 59ccc3c5 |
+| GJ | session_01FE9mEtSRV4kgnWYY121hxC | `wip/child-c01s11` | M0-c-01 S11 (five lines, entry 234), then M0-c-03 S7 (two lines, entry 235): BUILDONLY, on wip/wall-group |
 | GK | session_01FE9mEwZTF7z647qP7ANztF | `wip/child-c03s6` | M0-c-03 S6 (Q274, Q275: the first wall's water gates keep their records at S4; a street that passes itself or comes back to a held point; six lines; bound J879 @ da7db6ea, this seat's own branch; checker fable; a further round is s8) |
 | GP | session_01FE9mEupstSaMprqQKWx4hV | `wip/child-b03s12` | M0-b-03 S12 (planned blocks written in one step; the commit rung; base 5c9f75da = the head + S11's build, fable; NEXT 16); lands with S11 |
 | GM | session_01FE9mEwesBsc4KAznwnHrfT | `wip/child-c02s10` | M0-c-02 S10, BUILDONLY (the walls' switch; arm B of the wall chain, base ce5126ca; NEXT 15) |
 | GQ | session_01FE9mEvsWAK9xToyPuKtmZ2 | `wip/child-a08s7` | M0-a-08 S7 (one exact engine, the overlay deleted; base ce5126ca, fable; NEXT 8); lands with the one change |
+| GR | session_01FE9mEvUU58zvhUstPKBN9E | `wip/child-c01s15-check` | closing check of M0-c-01 S15 (CHECKONLY; base wip/wall-group @ 10aaf49c; fable; NEXT 16) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 

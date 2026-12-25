@@ -23,3 +23,27 @@ stay, what it costs, whether the far bank should be taken at all where the strip
 
 Scripts: `zz-edge.mts.txt` (one town on the real tree, the slice written out; needs `(globalThis as any).__SLICE = slice` as the first line of `commitS3Slice`), `zz-knots.mts.txt` (many towns with
 and without the cure: moved, refused, the narrowest fold), `zz-probe.mts.txt` (the trial tree's town.mts with the built `layCourse` beside), `pic.py`, `pic3.py`.
+
+## PART 1, measured (child FR, 2026-12-25)
+
+500 towns on `f526b721`, S1 to S3, each without and with the cure: river 1 to 50 and 101 to 150, relief-60 51 to 150, relief-3000 51 to 100, each at CITY and at the test size (`edge.mts.txt`, `bank.py`, `results/500-edges.txt`). `cure.diff` was run; `cure-clean.diff` is the same rule as clean code and gives the same edge on all 15 towns that move. On this tree only the first wall's edge is rounded, so S3 shows all.
+
+| | |
+|---|---|
+| edges that meet the river | 38 of 500, none of them on relief-3000 |
+| edges that move | 15, by 0.03 to 0.25 ha, nowhere more than 30 m |
+| gates that move | none |
+| refusals | 1 goes (relief-60 95 CITY), none comes; 2 are there with and without it |
+| the moved towns to S5 | 14 of 15 before, 15 of 15 after |
+| narrowest fold of any edge (two sides nearer than half the way between them) | 3.4 m before; 376 m after, the next town's |
+| extra passes | one an edge; none of the 500 needed a second |
+
+The two refusals that stay: relief-3000 79 at the test size (`layStrips`, the frame's corner: Q280's kind) and river 149 at the test size (S3, 'the trace's side 22165,-3881 → 24868,1616 lies over water': part 2's kind).
+
+On made ground (`pin.mts.txt`, 6 480 cases) 51 have such water left out before the cure and none after. The line for M0-c-01 S11 is `line5-c01-s11.json`; `cure-test.diff` is a test that is red without it.
+
+### The far bank: leave it
+
+A piece of the town behind the river that is nowhere 93 m deep stands in 11 of the 500 towns (11 of the 38 whose edge meets the river). Its wall is 30 to 200 m long. Ten of the eleven hold at most 0.21 ha; relief-60 95 is the worst with two pieces, 0.66 and 0.16 ha. The other far banks are true bridgeheads, 100 to 660 m deep.
+
+A rule against it was tried (`bank-rule-tried.diff`, `bank-rule-tried.png`: left the cure, middle and right the rule in two forms): such a piece is taken out and the selection taken again. The edge then runs in the river, or, when the water goes with the piece, in jagged steps along the near bank; on relief-60 95 a gate moves 534 m in the first form and 113 m in the second, and a fold of 33 or 21 m comes back. To be worth having it would need its own smoothing of the shore. Advice: no rule now.
