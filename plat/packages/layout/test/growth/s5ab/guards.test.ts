@@ -79,8 +79,17 @@ describe('roadFault: each rule a road keeps, one fixture per fault (C-0244 (6))'
     expect(roadFault(twice, J, D, [], [], OUTLINE)).toBe('outline');
     // Crossing it once but elsewhere than the destination.
     expect(roadFault([J, P(5_000, 0), P(10_000, 5_000), P(20_000, 5_000)], J, D, [], [], OUTLINE)).toBe('outline');
-    // No outline test for an unwalled stage.
+    // No outline handed in: no outline test.
     expect(roadFault([J, P(5_000, 0), P(10_000, 5_000), P(20_000, 5_000)], J, D, [], [], null)).toBeNull();
+  });
+
+  it("'outline', an unwalled stage's (no destination named): once anywhere, or never, but not twice", () => {
+    expect(roadFault(ROAD, J, null, [], WAY, OUTLINE)).toBeNull();
+    expect(roadFault([J, P(5_000, 0), P(10_000, 5_000), P(20_000, 5_000)], J, null, [], [], OUTLINE)).toBeNull();
+    const outside = [P(12_000, -5_000), P(13_000, 0), P(20_000, 5_000)];
+    expect(roadFault(outside, outside[0], null, [], [], OUTLINE)).toBeNull();
+    expect(roadFault([J, P(2_000, 12_000), P(6_000, 0), P(6_000, -12_000)], J, null, [], [], OUTLINE)).toBe('outline');
+    expect(roadFault([P(12_000, -5_000), P(8_000, 0), P(20_000, 5_000)], P(12_000, -5_000), null, [], [], OUTLINE)).toBe('outline');
   });
 });
 

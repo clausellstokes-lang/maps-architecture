@@ -1,29 +1,30 @@
 // `traceStage`'s second try (M0-c-02 hardening round S8, line 6; C-0567): where the insertion alone moves stage k's trace
 // past its band — the refusal ends in `BAND_MOVED_TAG` — the strategy is called once more with a slack of 74 cm, through a
 // seam of its own; any other refusal is the answer, and where the second try is refused too the first refusal is. Every
-// seam still arms one batch (C-0452 (14)): a strategy that opens two in one try is refused. On a flat 400 ha site by hand:
-// a round second boundary 500 m in radius, one road through it, the cost surface pulling the wall inward, and a line that
-// stands 20 cm beyond the wall's deepest side.
+// seam still arms one batch (C-0452 (14)): a strategy that opens two in one try is refused. Called with no gate plan, as
+// here, `traceStage` makes both tries itself; `traceStep` hands it the plan and makes the second a batch of its own
+// (later-course.test.ts). On a flat 400 ha site by hand: a round second boundary 500 m in radius, one road through it, a
+// wall that keeps the band's inner limit all round, and a line that stands 20 cm beyond the wall's deepest side. Nothing
+// pulls a wall inward since M0-c-02 S10, so the mocked strategy hands the trace that wall as a laid line (its option
+// `laid`), the slack of the try farther out from the limit.
 import { describe, expect, it, vi } from 'vitest';
 import { err, STAGES, type Kernel, type KernelTx, type LatticePoint, type Plat, type StageId } from '@plat/kernel';
 import { commitOuterRing, commitS3Slice, flatFixture, s3Slice } from '../../../src/index.js';
 import { boundaryCrossings, traceStage, wayLines } from '../../../src/growth/boundary.js';
 import { GROUND, kernelFor, P } from './support.js';
 
-/** A cost of the ground a wall is pulled down: the pull is gone since M0-c-02 S10; M0-c-04 S9 states these cases without it. */
-type CostField = (q: LatticePoint) => number;
-
 /**
- * What the mocked strategy opens before its own trace, through the kernel it is handed (a batch of its own, or nothing), and the
- * cost surface it hands on for stage 2's trace: `traceStage` takes none of its own.
+ * What the mocked strategy does: the calls it has seen, what it opens before its own trace through the kernel it is handed (a
+ * batch of its own, or nothing), and whether it lays its own line (`deepLine`).
  */
-const extra: { calls: number; open: ((k: Kernel) => void) | null; field: CostField | null } = { calls: 0, open: null, field: null };
+const extra: { calls: number; open: ((k: Kernel) => void) | null; own: boolean } = { calls: 0, open: null, own: false };
 
 vi.mock('../../../src/enceinte/trace.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/enceinte/trace.js')>();
   const trace: typeof real.baseEnceinte.trace = (...a) => {
     extra.calls += 1;
-    const r = real.baseEnceinte.trace(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], extra.field === null ? a[8] : { ...a[8], costField: extra.field } as (typeof a)[8]);
+    const laid = { line: deepLine(a[1][0].at, a[8]?.bandSlackCm ?? 0), edge: a[0], crossings: [] };
+    const r = real.baseEnceinte.trace(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], extra.own ? { ...a[8], laid } : a[8]);
     if (r.ok) extra.open?.(a[7]);
     return r;
   };
@@ -34,7 +35,19 @@ const L1_S4: KernelTx = { key: GROUND, level: 1, ops: [], expect: [], onFail: 'r
 const TAG = /\[band: moved by the insertion\]$/;
 const R = 50000;
 const CIRCLE = Array.from({ length: 150 }, (_u, i) => P(Math.round(R * Math.cos((2 * Math.PI * (i + 0.5)) / 150)), Math.round(R * Math.sin((2 * Math.PI * (i + 0.5)) / 150))));
-const inward: CostField = (q) => Math.hypot(q.x, q.y) / 100;
+
+/**
+ * The wall along the band's inner limit: an even ring of 30 sides, the middle of each facing the middle of one of the
+ * boundary's 150 sides 39.93 m farther out (11 cm less than the radii say), `slackCm` less deep; and the gate, on the
+ * boundary's north side, between its two nearest corners but those within 100 m of it, which are left out (a laid gate's
+ * two sides meet at 100 degrees or more).
+ */
+function deepLine(gate: LatticePoint, slackCm: number): LatticePoint[] {
+  const r = (R - 4004 + slackCm) / Math.cos(Math.PI / 30);
+  // Counter-clockwise from the first corner west of north, the gate before it.
+  const corners = Array.from({ length: 30 }, (_u, i) => (2 * Math.PI * (i + 8.5)) / 30).map((a) => P(Math.round(r * Math.cos(a)), Math.round(r * Math.sin(a))));
+  return [gate, ...corners.filter((p) => Math.hypot(p.x - gate.x, p.y - gate.y) > 10_000)];
+}
 
 /** Stage 2's trace on the round boundary with `ways` laid beside the road, through a kernel whose `n`-th batch may be refused. */
 function lay(ways: readonly (readonly LatticePoint[])[], plant?: { n: number; detail: string }): { r: ReturnType<typeof traceStage>; plat: Plat; batches: number } {
@@ -56,9 +69,9 @@ function lay(ways: readonly (readonly LatticePoint[])[], plant?: { n: number; de
     return plant !== undefined && plant.n === n ? err('E_INVARIANT', plant.detail) : k.tx(spec, fn);
   }) as Kernel['tx'];
   extra.calls = 0;
-  extra.field = inward;
+  extra.own = true;
   const r = traceStage(2, CIRCLE, xs, slice, c.value.plaza, c.value.traced.line, Object.freeze({ ...k, tx }) as Kernel, { firstOrdinal: 100 });
-  extra.field = null;
+  extra.own = false;
   return { r, plat, batches: n };
 }
 

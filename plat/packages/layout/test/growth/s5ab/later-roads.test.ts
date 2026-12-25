@@ -1,0 +1,272 @@
+// Where a later stage's main roads leave (M0-c-04 hardening round S9, line 3; §4.4 S5b), on hand states: the small flat
+// site (400 ha, 30 ha walled) as a stage begins, its lattice closed but for the places a case is about. A walled stage owes
+// its gates: the floor between destinations is a preference, and only 100 m from another gate never yields. An unwalled
+// stage takes nothing nearer than the floor and is short instead; its road may leave a standing road outside the edge and
+// never enter the town. A re-draw stands four lattice steps from every candidate that was routed and failed, and is
+// measured when it is taken. A place from which only a bridge leads to the frame is none. The search is replaced by itself
+// with a switch, by which a case makes a course fail.
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { LatticePoint } from '@plat/kernel';
+import { flatFixture, growthStart, mainRoadsStep, mainRoadStream, stageBoundary, traceStep, type GrowthStage, type GrowthState } from '../../../src/index.js';
+import { gapOf, wayMeetings } from './checks.js';
+import { baseRun, insideRing, regimesWith, roleEdges } from './support.js';
+
+/** The searches S5b made, by pick, what for and its target; `fail` makes one find nothing. */
+interface Search {
+  readonly pick: number;
+  readonly what: string;
+  readonly target: LatticePoint;
+}
+const router: { fail: (s: Search) => boolean; made: Search[] } = { fail: () => false, made: [] };
+afterEach(() => {
+  router.fail = () => false;
+  router.made = [];
+});
+vi.mock('../../../src/backbone/route.js', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../../src/backbone/route.js')>();
+  return {
+    ...real,
+    routeLadder: (...a: Parameters<typeof real.routeLadder>): ReturnType<typeof real.routeLadder> => {
+      const at = /^s5b:\d+\/(\d+)\/(.*)$/.exec(a[3].route ?? '');
+      if (at === null) return real.routeLadder(...a);
+      const search = { pick: Number(at[1]), what: at[2], target: a[0].lattice.points[a[2][0]] };
+      router.made.push(search);
+      return router.fail(search) ? { ok: true, value: null, warnings: [] } : real.routeLadder(...a);
+    },
+  };
+});
+
+const dist = (a: { x: number; y: number }, b: { x: number; y: number }): number => Math.hypot(a.x - b.x, a.y - b.y);
+
+/** The site as stage k begins (2 or 3), its unwalled stage's roads one per `spacingM` of edge where that is given. */
+function begins(k: 2 | 3, seed = 1, spacingM?: number): GrowthState {
+  const site = flatFixture(seed, { frameAreaHa: 400, walledHa: 30 });
+  const b = baseRun(spacingM === undefined ? site : { ...site, tables: regimesWith('ribbon', 'mainRoadSpacingM.CITY', spacingM) });
+  const state = growthStart({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k });
+  if (k === 3) {
+    expect(mainRoadsStep(state, 2, mainRoadStream(b.slice)).ok).toBe(true);
+    expect(traceStep(state, 2).ok).toBe(true);
+    router.made = [];
+  }
+  return state;
+}
+
+function step(state: GrowthState, k: 2 | 3): GrowthStage {
+  const m = mainRoadsStep(state, k, mainRoadStream(state.slice));
+  if (!m.ok) throw new Error(`later-roads.test: ${m.code} ${m.detail}`);
+  return m.value;
+}
+
+type Edge = readonly [number, number];
+type Contour = { at: LatticePoint; edge: Edge }[];
+
+/** The contour of the stage about to begin, from a town of the same seed taken one step farther. */
+function contourOf(k: 2 | 3, seed = 1, spacingM?: number): { contour: Contour; stage: GrowthStage } {
+  const stage = step(begins(k, seed, spacingM), k);
+  const set = stage.boundary?.set;
+  if (set === undefined) throw new Error('later-roads.test: no boundary');
+  router.made = [];
+  return { contour: set.contour.map((at, i) => ({ at, edge: set.contourEdges[i] })), stage };
+}
+
+/** Every graph edge with an end in `nodes`. */
+function edgesAt(state: GrowthState, nodes: ReadonlySet<number>): number[] {
+  const g = state.slice.lattice.graph;
+  const out: number[] = [];
+  for (let u = 0; u < g.n; u += 1) for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) if (nodes.has(u) || nodes.has(g.targets[e])) out.push(e);
+  return out;
+}
+
+/**
+ * The contour shut but where `open` holds: no road passes its crossed edges, nor gets to the frame from an outside node that
+ * has no open one.
+ */
+function closeAll(state: GrowthState, contour: Contour, open: (at: LatticePoint) => boolean): void {
+  const kept = new Set(contour.filter((c) => open(c.at)).map((c) => c.edge[1]));
+  const shut = new Set(contour.map((c) => c.edge[1]).filter((v) => !kept.has(v)));
+  const { weights, offsets, targets } = state.slice.lattice.graph;
+  for (const e of edgesAt(state, shut)) weights[e] = Infinity;
+  for (const { at, edge } of contour) {
+    if (open(at)) continue;
+    for (const [u, v] of [edge, [edge[1], edge[0]]]) for (let e = offsets[u]; e < offsets[u + 1]; e += 1) if (targets[e] === v) weights[e] = Infinity;
+  }
+}
+
+describe('a walled stage owes its gates (§4.4 S5b; the floor a preference, 100 m from another gate never)', () => {
+  it('where every place left stands within 100 m of an older road\'s crossing the pick is unserved, twin, and the wall one gate short', { timeout: 120_000 }, () => {
+    const { contour, stage } = contourOf(2);
+    expect([stage.count.n, stage.crossings.length, stage.roads.length]).toEqual([4, 3, 1]);
+    const x = stage.crossings[0].at;
+    const state = begins(2);
+    closeAll(state, contour, (p) => dist(p, x) <= 9_900);
+    const st = step(state, 2);
+    expect(st.picks.length).toBe(1);
+    expect(st.picks[0].alternatives.length).toBeGreaterThan(2);
+    expect([st.roads, st.short, router.made]).toEqual([[], 0, []]);
+    expect(st.unserved).toEqual([{ stage: 2, pick: 0, why: 'twin' }]);
+    const t = traceStep(state, 2);
+    expect(t.ok && t.value.gates.filter((g) => g.kind === 'main').length).toBe(3);
+  });
+
+  it('a pick whose best places stand within 100 m of a crossing takes the first beyond, inside the floor, and none of them is a re-draw', { timeout: 120_000 }, () => {
+    const { contour, stage } = contourOf(2);
+    const x = stage.crossings[0];
+    const state = begins(2);
+    const open = contour.filter((c) => dist(c.at, x.at) <= 16_000);
+    closeAll(state, contour, (p) => dist(p, x.at) <= 16_000);
+    // Steep ground beyond 100 m: the score alone would take the places beside the road, one after the other.
+    for (const c of open) if (dist(c.at, x.at) > 10_000) state.slice.lattice.slope[c.edge[0]] = 3;
+    const st = step(state, 2);
+    const near = (p: LatticePoint): boolean => dist(p, x.at) <= 10_000;
+    expect(st.picks[0].alternatives.slice(0, 4).map((c) => near(c.at))).toEqual([true, true, true, true]);
+    expect(st.unserved).toEqual([]);
+    expect(st.roads.length).toBe(1);
+    expect(dist(st.roads[0].pick.at, x.at)).toBeGreaterThan(10_000);
+    // Inside the floor all the same: half the even spacing of four roads is 45 degrees.
+    expect(gapOf(st.roads[0].pick.bearingCdeg, x.bearingCdeg)).toBeLessThan(4_500);
+    expect(router.made.filter((s) => s.what === 'in').length).toBe(1);
+    expect(st.redraws).toBe(1);
+  });
+
+  it('two picks where there is room for one: the second is twin to the gate this stage has laid', { timeout: 120_000 }, () => {
+    const { contour, stage } = contourOf(2);
+    // One standing road struck from the network, so that two gates are owed; the room 90 m about the stage's own pick
+    const pick = stage.picks[0].at;
+    // (not the one of the highest number, which the stage's own first road would then take).
+    const state = begins(2);
+    const last = Math.max(...state.ways.map((w) => Number(w.id.slice(4))));
+    const strike = stage.crossings.filter((c) => c.way !== `way:${String(last)}`).reduce((m, c) => (dist(c.at, pick) > dist(m.at, pick) ? c : m)).way;
+    state.ways = state.ways.filter((w) => w.id !== strike);
+    closeAll(state, contour, (p) => dist(p, pick) <= 4_500);
+    const st = step(state, 2);
+    expect(st.crossings.length).toBe(2);
+    expect(st.picks.length).toBe(2);
+    expect(st.roads.map((r) => r.pick.ordinal)).toEqual([0]);
+    expect(st.unserved).toEqual([{ stage: 2, pick: 1, why: 'twin' }]);
+  });
+
+  it('no road of a walled stage starts outside it: with its ring shut there is no pick', { timeout: 120_000 }, () => {
+    const { contour } = contourOf(2);
+    const state = begins(2);
+    for (const e of edgesAt(state, new Set(contour.map((c) => c.edge[0])))) state.slice.lattice.graph.weights[e] = Infinity;
+    const st = step(state, 2);
+    expect([st.picks, st.roads, st.short]).toEqual([[], [], 1]);
+  });
+});
+
+describe('an unwalled stage keeps the floor (§4.4 S5b)', () => {
+  it('where every place left stands beside a road the rest is short: nothing nearer than the floor is picked', { timeout: 120_000 }, () => {
+    const { contour, stage } = contourOf(3);
+    const n = stage.count.n;
+    const floor = 18_000 / n;
+    const open = begins(3);
+    const [a] = stage.crossings;
+    // Only places nearer than the floor to a standing road (10 degrees nearer: a place's outside node may have two edges).
+    const c = open.slice.site.centre;
+    const bearing = (p: LatticePoint): number => (((Math.atan2(p.x - c.x, p.y - c.y) * 18_000) / Math.PI) + 36_000) % 36_000;
+    closeAll(open, contour, (p) => gapOf(bearing(p), a.bearingCdeg) < floor - 1_000);
+    const none = step(open, 3);
+    expect(none.count.n).toBeGreaterThan(none.crossings.length);
+    expect([none.picks, none.roads, none.unserved, none.short]).toEqual([[], [], [], n - none.crossings.length]);
+  });
+
+  it('with its ring shut its roads leave standing roads outside the edge and never enter the town', { timeout: 120_000 }, () => {
+    const { contour } = contourOf(3, 1, 250);
+    const state = begins(3, 1, 250);
+    for (const e of edgesAt(state, new Set(contour.map((c) => c.edge[0])))) state.slice.lattice.graph.weights[e] = Infinity;
+    const st = step(state, 3);
+    const b = st.boundary;
+    if (b === null) throw new Error('later-roads.test: no boundary');
+    expect(st.roads.length).toBeGreaterThan(1);
+    const ways = roleEdges(state.kernel.plat(state.key), 'way');
+    for (const r of st.roads) {
+      expect(r.pick.outside).toBe(true);
+      expect(r.pick.at).toEqual(state.slice.lattice.points[r.pick.edge[1]]);
+      expect(r.points).toContainEqual(r.pick.at);
+      expect(insideRing(b.set.outline, r.from.at)).toBe(false);
+      expect(r.nodes.filter((u) => b.set.selected[u] === 1)).toEqual([]);
+      expect(new Set(r.nodes).size).toBe(r.nodes.length);
+      expect(wayMeetings(ways.get(r.way.id) ?? [], b.set.outline)).toEqual([]);
+    }
+    // No such place is a pin of the outline: the boundary is the one picked on.
+    expect(b.set.outline).toEqual(stageBoundary(b.source, 3, state.slice.site.land, { enclosure: state.enclosure, spanReachCm: 15_000 }).set.outline);
+  });
+
+  it('a re-draw is measured against the picks still to be laid, as against the crossings and the roads laid', { timeout: 240_000 }, () => {
+    const { contour, stage } = contourOf(3, 1, 200);
+    const floor = 18_000 / stage.count.n;
+    const [first, second] = stage.picks;
+    const state = begins(3, 1, 200);
+    // Two rooms alone: a small one about the stage's first pick, and one about its second, narrower than the floor on either
+    // side of it and a little steeper, so that the first pick falls into the small one and the second into the other.
+    const { lattice, site } = state.slice;
+    const bearing = (p: LatticePoint): number => (((Math.atan2(p.x - site.centre.x, p.y - site.centre.y) * 18_000) / Math.PI) + 36_000) % 36_000;
+    const small = (p: LatticePoint): boolean => dist(p, first.at) < 3_000;
+    const other = (p: LatticePoint): boolean => gapOf(bearing(p), second.bearingCdeg) < floor / 2 - 50;
+    closeAll(state, contour, (p) => small(p) || other(p));
+    for (const c of contour) if (other(c.at)) lattice.slope[c.edge[0]] = 0.5;
+    // The first pick's own course fails. The other room is lawful for it but for the second pick, still to be laid.
+    router.fail = (s) => s.pick === 0 && s.what === 'in' && router.made.filter((x) => x.pick === 0 && x.what === 'in').length === 1;
+    const st = step(state, 3);
+    expect(small(st.picks[0].at)).toBe(true);
+    expect(st.picks.length).toBe(2);
+    expect(other(st.picks[1].at)).toBe(true);
+    const far = st.picks[0].alternatives.filter((c) => other(c.at) && st.crossings.every((x) => gapOf(x.bearingCdeg, c.bearingCdeg) >= floor));
+    expect(far.length).toBeGreaterThan(0);
+    expect(st.unserved).toEqual([{ stage: 3, pick: 0, why: 'inner' }]);
+    expect(st.roads.map((r) => r.pick.ordinal)).toEqual([1]);
+  });
+});
+
+describe('the re-draws', () => {
+  it('each stands four lattice steps from every candidate routed before it, and the whole list is open: four neighbours fail for one reason', { timeout: 120_000 }, () => {
+    const { stage } = contourOf(2);
+    const state = begins(2);
+    // Everything within 90 m of the first pick fails: the best sixteen stand there side by side.
+    const p = stage.picks[0];
+    expect(p.alternatives.filter((a) => dist(a.at, p.at) < 9_000).length).toBeGreaterThanOrEqual(4);
+    router.fail = (s) => s.what === 'in' && dist(s.target, p.at) < 11_000;
+    const st = step(state, 2);
+    expect(st.unserved).toEqual([]);
+    expect([st.roads.length, st.redraws]).toEqual([1, 1]);
+    const tried = router.made.filter((s) => s.what === 'in').map((s) => s.target);
+    expect(tried.length).toBeGreaterThan(1);
+    expect(tried.length).toBeLessThanOrEqual(1 + 3 + 3);
+    // Read on the courses' inner ends, two steps inside the edge: a little nearer than the places themselves.
+    for (let i = 1; i < tried.length; i += 1) for (const q of tried.slice(0, i)) expect(dist(tried[i], q)).toBeGreaterThan(8_000);
+    expect(dist(st.roads[0].pick.at, p.at)).toBeGreaterThanOrEqual(10_000);
+  });
+
+  it('a pick that fails three re-draws outside the floor tries three inside it on a walled stage, and keeps its first reason', { timeout: 120_000 }, () => {
+    const state = begins(2);
+    let first = true;
+    router.fail = (s) => {
+      if (s.what === 'in') {
+        const f = first;
+        first = false;
+        return f;
+      }
+      return true;
+    };
+    const st = step(state, 2);
+    expect(st.roads).toEqual([]);
+    expect(st.unserved).toEqual([{ stage: 2, pick: 0, why: 'inner' }]);
+    // The pick itself, then three and three.
+    expect(router.made.filter((s) => s.what === 'in').length).toBe(7);
+  });
+});
+
+describe('what a place reaches is read without the bridges, for these roads take none', () => {
+  it('a side of the town from which only a bridge leads to the frame has no place: short, not a pick that fails', { timeout: 120_000 }, () => {
+    const { contour } = contourOf(3);
+    const made = begins(3);
+    const deckOf = made.rg.deckOf.slice();
+    for (const e of edgesAt(made, new Set(contour.map((c) => c.edge[1])))) if (made.slice.lattice.graph.weights[e] < Infinity) deckOf[e] = 0;
+    const deck = { id: 'deck:hand' } as (typeof made.rg.decks)[number];
+    const state: GrowthState = { ...made, rg: { ...made.rg, deckOf, decks: [deck] } };
+    const st = step(state, 3);
+    expect(st.short).toBe(st.count.n - st.crossings.length);
+    expect(st.short).toBeGreaterThan(0);
+    expect([st.picks, st.unserved, st.roads]).toEqual([[], [], []]);
+  });
+});
