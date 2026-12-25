@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/mu2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1926275336 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1926275336 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-towns.test.ts (7 tests | 1 failed) 71349ms
+   ❯ later stages of whole towns (M0-c-04 S9) (7)
+     × relief-3000 CITY 1: every gate of the second wall this stage spawned keeps the floor, 22.5 degrees, from every other (three stood within 3 degrees of a road) 21026ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-towns.test.ts > later stages of whole towns (M0-c-04 S9) > relief-3000 CITY 1: every gate of the second wall this stage spawned keeps the floor, 22.5 degrees, from every other (three stood within 3 degrees of a road)
+AssertionError: expected 2076 to be greater than or equal to 2250
+ ❯ test/growth/s5ab/later-towns.test.ts:56:92
+     54|     s.roads.forEach((_r, i) => {
+     55|       const at = s.crossings.length + i;
+     56|       for (let j = 0; j < all.length; j += 1) if (j !== at) expect(gap…
+       |                                                                                            ^
+     57|     });
+     58|   });
+ ❯ test/growth/s5ab/later-towns.test.ts:54:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 15 passed (19)
+   Start at  17:43:08
+   Duration  108.02s (tests 96%, transform 3%, import 1%)
+

@@ -1,0 +1,56 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  15:54:41
+   Duration  79.74s (tests 95%, transform 4%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1200129340 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1200129340 draws the same cases (Q96, C-0057)
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  16:15:42
+   Duration  151.84s (tests 97%, transform 3%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1313745903 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1313745903 draws the same cases (Q96, C-0057)
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (14 tests | 1 failed) 46378ms
+   ❯ a later wall is laid by its course (§4.4 S5a *Trace*) (8)
+     × relief-60 at the test size, seed 36: a road that crosses the line as handed on, and the wall as the insertion laid it nowhere 2636ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (14)
+   Start at  16:24:47
+   Duration  51.21s (tests 91%, transform 7%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 773564205 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=773564205 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > a later wall is laid by its course (§4.4 S5a *Trace*) > relief-60 at the test size, seed 36: a road that crosses the line as handed on, and the wall as the insertion laid it nowhere
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ onItsCourse test/growth/s5ab/later-course.test.ts:126:53
+    124|   // Every crossing of a standing road with the wall off its gates is …
+    125|   const off = passesOffGates([...ways.values()], closedRing(roleEdges(…
+    126|   expect(tr.traced.report.course?.furtherCrossings).toBe(off.size);
+       |                                                     ^
+    127| }
+    128|
+ ❯ test/growth/s5ab/later-course.test.ts:158:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

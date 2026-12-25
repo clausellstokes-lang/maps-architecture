@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/boundary.test.ts (18 tests | 1 failed) 2385ms
+   ❯ stageBoundary (9)
+     × a walled stage's boundary is rounded over the enclosure it is handed, and withPins lays the same set again 344ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (18)
+   Start at  15:19:44
+   Duration  9.01s (transform 62%, tests 27%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.43s · 62% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1881648460 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1881648460 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/boundary.test.ts > stageBoundary > a walled stage's boundary is rounded over the enclosure it is handed, and withPins lays the same set again
+RangeError: levelSet: the pin (-14430, -85597) is not a contour vertex
+ ❯ pinIndices src/siting/levelset.ts:395:25
+    393|   for (const p of pins) {
+    394|     const i = ring.findIndex((q) => q.x === p.x && q.y === p.y);
+    395|     if (i === -1) throw new RangeError(`levelSet: the pin (${String(p.…
+       |                         ^
+    396|     if (!out.includes(i)) out.push(i);
+    397|   }
+ ❯ levelSet src/siting/levelset.ts:503:16
+ ❯ withPins src/growth/boundary.ts:185:23
+ ❯ test/growth/s5ab/boundary.test.ts:97:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

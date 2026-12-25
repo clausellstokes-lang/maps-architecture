@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/boundary.test.ts (18 tests | 1 failed) 2232ms
+   ❯ stageBoundary (9)
+     × a walled stage's boundary is rounded over the enclosure it is handed, and withPins lays the same set again 381ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (18)
+   Start at  15:19:04
+   Duration  8.30s (transform 63%, tests 28%, import 9%)
+
+  Transform  |layout| transforming modules took 5.04s · 63% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1419238620 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1419238620 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/boundary.test.ts > stageBoundary > a walled stage's boundary is rounded over the enclosure it is handed, and withPins lays the same set again
+AssertionError: expected Uint8Array[ 0, 0, 0, 0, 0, 0, 0, …(46202) ] to be Uint8Array[ 0, 0, 0, 0, 0, 0, 0, …(46202) ] // Object.is equality
+
+If it should pass with deep equality, replace "toBe" with "toStrictEqual"
+
+Expected: Uint8Array[ 0, 0, 0, 0, 0, 0, 0, …(46202) ]
+Received: serializes to the same string
+
+
+Compared values have no visual difference.
+
+ ❯ test/growth/s5ab/boundary.test.ts:88:20
+     86|     // enclosure itself held, no copy (`levelSet` knows a set again by…
+     87|     expect([b.threshold, b.landCm2, b.addedCm2]).toEqual([own.threshol…
+     88|     expect(b.held).toBe(keep);
+       |                    ^
+     89|     const rounded = levelSet(unionField(s.field, keep), own.threshold.…
+     90|     expect(b.set.selected).toEqual(rounded.selected);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

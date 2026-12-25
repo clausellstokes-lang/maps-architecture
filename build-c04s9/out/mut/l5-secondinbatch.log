@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (10 tests | 1 failed) 62820ms
+   ❯ where the course is not taken the stage is traced on its edge (6)
+     × the plain trace's second try is a batch of its own, made only where the insertion moved the first past the band (C-0567) 4299ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  15:51:11
+   Duration  67.21s (tests 94%, transform 5%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1103248111 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1103248111 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > where the course is not taken the stage is traced on its edge > the plain trace's second try is a batch of its own, made only where the insertion moved the first past the band (C-0567)
+AssertionError: expected [ false, [ undefined ], 1 ] to deeply equal [ true, [ undefined, 74 ], 2 ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+    [
+      undefined,
+-     74,
+    ],
+-   2,
++   1,
+  ]
+
+ ❯ test/growth/s5ab/later-course.test.ts:241:55
+    239|     expect([once.t.ok, once.slacks, once.batches]).toEqual([true, [und…
+    240|     const again = run([`first ${TAG}`, null]);
+    241|     expect([again.t.ok, again.slacks, again.batches]).toEqual([true, […
+       |                                                       ^
+    242|     const both = run([`first ${TAG}`, 'second']);
+    243|     expect(both.t).toMatchObject({ ok: false, code: 'E_INVARIANT', det…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

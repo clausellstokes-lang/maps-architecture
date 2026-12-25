@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (10 tests | 1 failed) 65792ms
+   ❯ where the course is not taken the stage is traced on its edge (6)
+     × the plain trace's second try is a batch of its own, made only where the insertion moved the first past the band (C-0567) 11049ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  15:52:19
+   Duration  69.56s (tests 95%, transform 4%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1974254104 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1974254104 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > where the course is not taken the stage is traced on its edge > the plain trace's second try is a batch of its own, made only where the insertion moved the first past the band (C-0567)
+AssertionError: expected { ok: true, …(2) } to match object { Object (ok, detail) }
+(18 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "another refusal",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/growth/s5ab/later-course.test.ts:245:21
+    243|     expect(both.t).toMatchObject({ ok: false, code: 'E_INVARIANT', det…
+    244|     const other = run(['another refusal', null]);
+    245|     expect(other.t).toMatchObject({ ok: false, detail: 'another refusa…
+       |                     ^
+    246|     expect(other.batches).toBe(1);
+    247|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

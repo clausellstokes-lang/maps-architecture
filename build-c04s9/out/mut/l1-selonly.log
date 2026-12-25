@@ -1,0 +1,70 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/held-unit.test.ts (2 tests | 1 failed) 2087ms
+   ❯ what the held enclosure takes (N-49, N-60; C-0475 (2)) (2)
+     × every dry node inside the standing wall or its clearance that T reaches, and no dry node it does not 2080ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (2)
+   Start at  15:19:14
+   Duration  6.62s (transform 56%, tests 33%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.57s · 56% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1567176412 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1567176412 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/held-unit.test.ts > what the held enclosure takes (N-49, N-60; C-0475 (2)) > every dry node inside the standing wall or its clearance that T reaches, and no dry node it does not
+AssertionError: expected [ 2589, 2590, 2596, 2666, 2677, …(25) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   2589,
++   2590,
++   2596,
++   2666,
++   2677,
++   2757,
++   2823,
++   2902,
++   2982,
++   3081,
++   3161,
++   3460,
++   3483,
++   3564,
++   3700,
++   3940,
++   4125,
++   4262,
++   4442,
++   4583,
++   4601,
++   4664,
++   4680,
++   4757,
++   4826,
++   4835,
++   4908,
++   4910,
++   4911,
++   4912,
++ ]
+
+ ❯ test/growth/s5ab/held-unit.test.ts:55:70
+     53|     const enclosure = state.enclosure;
+     54|     const b = step();
+     55|     expect(candidates.filter((u) => u !== cut && b.held?.[u] !== 1)).t…
+       |                                                                      ^
+     56|     expect(b.held?.[cut]).toBe(0);
+     57|     expect(b.field.T[cut]).toBe(Infinity);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

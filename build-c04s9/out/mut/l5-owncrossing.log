@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (10 tests | 1 failed) 48680ms
+   ❯ where the course is not taken the stage is traced on its edge (6)
+     × a road that does not cross the line at its own gate: by name, no laid line tried 1031ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (10)
+   Start at  15:50:14
+   Duration  55.45s (tests 88%, transform 10%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 640907409 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=640907409 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > where the course is not taken the stage is traced on its edge > a road that does not cross the line at its own gate: by name, no laid line tried
+Error: tx 5/L1/callback/fn: Cannot read properties of undefined (reading 'way')
+ ❯ rethrown ../kernel/src/tx/tx.ts:617:10
+    615| function rethrown(t: OpenTx, form: 'declared' | 'callback' | 'dry', e:…
+    616|   const message = e instanceof Error ? e.message : String(e);
+    617|   return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t…
+       |          ^
+    618| }
+    619|
+ ❯ tx ../kernel/src/tx/tx.ts:575:11
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+ ❯ planGates src/growth/boundary.ts:669:24
+ ❯ stageCourse src/growth/mainRoads.ts:1284:16
+ ❯ laidOrTraced src/growth/mainRoads.ts:1313:28
+ ❯ Module.traceStep src/growth/mainRoads.ts:1348:15
+ ❯ traced test/growth/s5ab/later-course.test.ts:80:13
+ ❯ test/growth/s5ab/later-course.test.ts:205:12
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'way')
+ ❯ placeGateVertices src/growth/boundary.ts:715:55
+ ❯ src/growth/boundary.ts:670:15
+ ❯ ../kernel/src/facade/kernel.ts:351:98
+ ❯ within ../kernel/src/facade/kernel.ts:154:14
+ ❯ call ../kernel/src/facade/kernel.ts:351:82
+ ❯ run ../kernel/src/tx/tx.ts:647:15
+ ❯ tx ../kernel/src/tx/tx.ts:565:12
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+ ❯ planGates src/growth/boundary.ts:669:24
+ ❯ stageCourse src/growth/mainRoads.ts:1284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

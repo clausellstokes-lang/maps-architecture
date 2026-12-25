@@ -1,0 +1,100 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/held-unit.test.ts (2 tests | 1 failed) 3820ms
+   ❯ what the held enclosure takes (N-49, N-60; C-0475 (2)) (2)
+     × the water along which the wall runs: the next edge holds the wall in the river, not its dry bank alone 1493ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  15:19:22
+   Duration  11.01s (transform 56%, tests 35%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 6.00s · 56% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1450775659 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1450775659 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/held-unit.test.ts > what the held enclosure takes (N-49, N-60; C-0475 (2)) > the water along which the wall runs: the next edge holds the wall in the river, not its dry bank alone
+AssertionError: expected [ { x: 27180, y: 19832 }, …(14) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "x": 27180,
++     "y": 19832,
++   },
++   {
++     "x": 23840,
++     "y": 22700,
++   },
++   {
++     "x": 20077,
++     "y": 25032,
++   },
++   {
++     "x": 15892,
++     "y": 27081,
++   },
++   {
++     "x": 11117,
++     "y": 28624,
++   },
++   {
++     "x": 7255,
++     "y": 29641,
++   },
++   {
++     "x": 2885,
++     "y": 30779,
++   },
++   {
++     "x": 85,
++     "y": 31446,
++   },
++   {
++     "x": -6169,
++     "y": 32871,
++   },
++   {
++     "x": -9011,
++     "y": 33245,
++   },
++   {
++     "x": -13641,
++     "y": 32935,
++   },
++   {
++     "x": -19712,
++     "y": 29947,
++   },
++   {
++     "x": -22895,
++     "y": 26153,
++   },
++   {
++     "x": -24649,
++     "y": 22375,
++   },
++   {
++     "x": -25993,
++     "y": 18039,
++   },
++ ]
+
+ ❯ test/growth/s5ab/held-unit.test.ts:89:61
+     87|     expect(ring.filter((p) => !insideOf(bank.set.outline, p)).length).…
+     88|     const b = step();
+     89|     expect(ring.filter((p) => !insideOf(b.set.outline, p))).toEqual([]…
+       |                                                             ^
+     90|     for (const u of river) expect(b.held?.[u]).toBe(clearOf(lattice.po…
+     91|     expect(river.filter((u) => b.held?.[u] === 1).length).toBeGreaterT…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

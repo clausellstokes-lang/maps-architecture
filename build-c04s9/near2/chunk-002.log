@@ -1,0 +1,64 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/later-towns.test.ts (7 tests) 177741ms
+   ✓ later stages of whole towns (M0-c-04 S9) (7)
+     ✓ relief-60 coarse 242 at CITY: the second wall, whose first runs along the river, builds on its course, its edge round the first 20424ms
+     ✓ river CITY 9: no point of the last edge more than 200 m beyond the last wall (603 m where the edge ran up the river) 17296ms
+     ✓ river CITY 16 with two walls, the second 1.6 times the first: eight gates (one was lost to a place only a bridge led on from) 16914ms
+     ✓ relief-3000 CITY 1: every gate of the second wall this stage spawned keeps the floor, 22.5 degrees, from every other (three stood within 3 degrees of a road) 16352ms
+     ✓ the hill of 200 m, seed 3, its rings drawn: no two gates of the second wall nearer than 60 m 18490ms
+     ✓ relief-60 CITY 9, its rings drawn: no two gates of the second wall nearer than 60 m 14582ms
+     ✓ the flat town that fills its frame (240 ha, 220 ha walled), seeds 1 to 30: none is refused, every wall inside the next edge 73676ms
+ ✓ |layout| test/growth/s5ab/q173.test.ts (8 tests) 149384ms
+   ✓ Q173: the boundary S5a hands the stage-2 trace is clean, and the trace commits with every gate of it at its point (8)
+     ✓ relief-60 default seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 11783ms
+     ✓ relief-3000 default seed 32 (was E_INVARIANT trace: gate gate:7 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 22969ms
+     ✓ relief-3000 default seed 81 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 21316ms
+     ✓ relief-3000 default seed 188 (was E_INVARIANT trace: gate gate:9 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 21136ms
+     ✓ relief-60 coarse seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 10007ms
+     ✓ relief-3000 coarse seed 32 (was E_INVARIANT trace: gate gate:7 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 22305ms
+     ✓ relief-3000 coarse seed 81 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 18768ms
+     ✓ relief-3000 coarse seed 188 (was E_INVARIANT trace: gate gate:9 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 21090ms
+ ✓ |layout| test/growth/s5ab/later-roads.test.ts (12 tests) 32943ms
+   ✓ a walled stage owes its gates (§4.4 S5b; the floor a preference, 100 m from another gate never) (5)
+     ✓ where every place left stands within 100 m of an older road's crossing the pick is unserved, twin, and the wall one gate short 3233ms
+     ✓ a pick whose best places stand within 100 m of a crossing takes the first beyond, inside the floor, and none of them is a re-draw 1591ms
+     ✓ two picks where there is room for one: the second is twin to the gate this stage has laid 1708ms
+     ✓ a road into the stage starts from a standing road inside the edge: one that runs 12 m outside it serves no gate 1636ms
+     ✓ no road of a walled stage starts outside it: with its ring shut there is no pick 1524ms
+   ✓ an unwalled stage keeps the floor (§4.4 S5b) (4)
+     ✓ where every place left stands beside a road the rest is short: nothing nearer than the floor is picked 4012ms
+     ✓ with its ring shut its roads leave standing roads outside the edge and never enter the town 3981ms
+     ✓ a road that stays outside comes to its place by another way than it leaves: with one passage there it is unserved, not laid over itself 3875ms
+     ✓ a re-draw is measured against the picks still to be laid, as against the crossings and the roads laid 4516ms
+   ✓ the re-draws (2)
+     ✓ each stands four lattice steps from every candidate routed before it, and the whole list is open: four neighbours fail for one reason 1672ms
+     ✓ a pick that fails three re-draws outside the floor tries three inside it on a walled stage, and keeps its first reason 895ms
+   ✓ what a place reaches is read without the bridges, for these roads take none (1)
+     ✓ a side of the town from which only a bridge leads to the frame has no place: short, not a pick that fails 4297ms
+ ✓ |layout| test/growth/s5ab/later-gates.test.ts (8 tests) 15597ms
+   ✓ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     ✓ R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip 1946ms
+     ✓ R2: one road through the wall three times is one corridor: three strips a side, no setback line loose 1582ms
+     ✓ R3: a gate 10 m from the north frame, straight: the strips commit, no road in them 1596ms
+     ✓ R3: a gate 10 m from the south frame, straight: the strips commit, no road in them 2235ms
+     ✓ R3: a gate 10 m from the south frame, laid from the border in: the strips commit, no road in them 1517ms
+     ✓ R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them 1494ms
+     ✓ R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round 4019ms
+     ✓ R4: a T at the gate whose ending road stands first in the arena: the road that passes is read 1204ms
+ ✓ |layout| test/growth/s5ab/proof.test.ts (3 tests) 5398ms
+   ✓ S5a's strips with the pond's stop withheld (N-16) (3)
+     ✓ handed every stop, the strips are laid and keep off the pond and the puddle 2142ms
+     ✓ the puddle's stop withheld: a setback edge crossing it between two dry vertices refuses the strips' batch, nothing written 1709ms
+     ✓ the pond's stop withheld: a setback vertex in the pond refuses the strips' batch, nothing written 1543ms
+ ✓ |layout| test/growth/s5ab/resettle.test.ts (5 tests) 2862ms
+   ✓ resettleT (5)
+     ✓ equals a full recompute over the extended road set, lowering exactly the nodes whose T falls (60 road sets) 2766ms
+
+ Test Files  6 passed (6)
+      Tests  43 passed (43)
+   Start at  16:28:13
+   Duration  392.82s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-c04s9/near2/chunk-002.json

@@ -1,0 +1,579 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/mu1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -814581561 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-814581561 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-roads.test.ts (12 tests | 1 failed) 2350ms
+   ❯ a walled stage owes its gates (§4.4 S5b; the floor a preference, 100 m from another gate never) (5)
+     × where every place left stands within 100 m of an older road's crossing the pick is unserved, twin, and the wall one gate short 2336ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-roads.test.ts > a walled stage owes its gates (§4.4 S5b; the floor a preference, 100 m from another gate never) > where every place left stands within 100 m of an older road's crossing the pick is unserved, twin, and the wall one gate short
+AssertionError: expected [ [ { way: { …(10) }, …(7) } ], …(2) ] to deeply equal [ [], +0, [] ]
+
+- Expected
++ Received
+
+  [
+-   [],
++   [
++     {
++       "end": "junction:10",
++       "from": {
++         "at": {
++           "x": 12067,
++           "y": -21841,
++         },
++         "junction": "junction:9",
++         "way": "way:1",
++       },
++       "level": 0,
++       "nodes": [
++         2834,
++         2833,
++         2752,
++         2751,
++         2672,
++         2593,
++         2514,
++         2434,
++         2354,
++         2275,
++         2196,
++         2117,
++         2037,
++         1958,
++         1879,
++         1800,
++         1720,
++         1641,
++         1561,
++         1481,
++         1401,
++         1322,
++         1242,
++         1161,
++         1081,
++         1001,
++         922,
++         843,
++         763,
++         684,
++         604,
++         524,
++         444,
++         365,
++         284,
++         204,
++         124,
++         47,
++       ],
++       "pick": {
++         "alternatives": [
++           {
++             "at": {
++               "x": 6977,
++               "y": -30708,
++             },
++             "bearingCdeg": 16720,
++             "edge": [
++               2593,
++               2513,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 7418,
++               "y": -30719,
++             },
++             "bearingCdeg": 16642,
++             "edge": [
++               2593,
++               2514,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 10336,
++               "y": -30783,
++             },
++             "bearingCdeg": 16144,
++             "edge": [
++               2594,
++               2515,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 22769,
++               "y": -22008,
++             },
++             "bearingCdeg": 13403,
++             "edge": [
++               2919,
++               2839,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 12179,
++               "y": -30558,
++             },
++             "bearingCdeg": 15827,
++             "edge": [
++               2595,
++               2516,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 21455,
++               "y": -24255,
++             },
++             "bearingCdeg": 13851,
++             "edge": [
++               2838,
++               2758,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 20067,
++               "y": -25794,
++             },
++             "bearingCdeg": 14212,
++             "edge": [
++               2837,
++               2757,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 18480,
++               "y": -27431,
++             },
++             "bearingCdeg": 14603,
++             "edge": [
++               2756,
++               2677,
++             ],
++             "outside": false,
++           },
++           {
++             "at": {
++               "x": 14701,
++               "y": -29630,
++             },
++             "bearingCdeg": 15361,
++             "edge": [
++               2675,
++               2596,
++             ],
++             "outside": false,
++           },
++         ],
++         "at": {
++           "x": 7418,
++           "y": -30719,
++         },
++         "bearingCdeg": 16642,
++         "edge": [
++           2593,
++           2514,
++         ],
++         "ordinal": 0,
++         "outside": false,
++         "ranked": [
++           2593,
++           2593,
++           2594,
++           2919,
++         ],
++       },
++       "points": [
++         {
++           "x": 12067,
++           "y": -21841,
++         },
++         {
++           "x": 10149,
++           "y": -23166,
++         },
++         {
++           "x": 9226,
++           "y": -23864,
++         },
++         {
++           "x": 8658,
++           "y": -24377,
++         },
++         {
++           "x": 8162,
++           "y": -24962,
++         },
++         {
++           "x": 7524,
++           "y": -25948,
++         },
++         {
++           "x": 5411,
++           "y": -25771,
++         },
++         {
++           "x": 5978,
++           "y": -27764,
++         },
++         {
++           "x": 7141,
++           "y": -30211,
++         },
++         {
++           "x": 7418,
++           "y": -30719,
++         },
++         {
++           "x": 8358,
++           "y": -32444,
++         },
++         {
++           "x": 7518,
++           "y": -34393,
++         },
++         {
++           "x": 6589,
++           "y": -36758,
++         },
++         {
++           "x": 7681,
++           "y": -39091,
++         },
++         {
++           "x": 8861,
++           "y": -41279,
++         },
++         {
++           "x": 9259,
++           "y": -42340,
++         },
++         {
++           "x": 9431,
++           "y": -43201,
++         },
++         {
++           "x": 9495,
++           "y": -43994,
++         },
++         {
++           "x": 9440,
++           "y": -44753,
++         },
++         {
++           "x": 9546,
++           "y": -45670,
++         },
++         {
++           "x": 9811,
++           "y": -46722,
++         },
++         {
++           "x": 10407,
++           "y": -48058,
++         },
++         {
++           "x": 11254,
++           "y": -49610,
++         },
++         {
++           "x": 11995,
++           "y": -50904,
++         },
++         {
++           "x": 12629,
++           "y": -51939,
++         },
++         {
++           "x": 13155,
++           "y": -52715,
++         },
++         {
++           "x": 13575,
++           "y": -53234,
++         },
++         {
++           "x": 14022,
++           "y": -53922,
++         },
++         {
++           "x": 14498,
++           "y": -54780,
++         },
++         {
++           "x": 15001,
++           "y": -55809,
++         },
++         {
++           "x": 15532,
++           "y": -57008,
++         },
++         {
++           "x": 16146,
++           "y": -58265,
++         },
++         {
++           "x": 16842,
++           "y": -59580,
++         },
++         {
++           "x": 17620,
++           "y": -60953,
++         },
++         {
++           "x": 18481,
++           "y": -62385,
++         },
++         {
++           "x": 19200,
++           "y": -63637,
++         },
++         {
++           "x": 19776,
++           "y": -64709,
++         },
++         {
++           "x": 20211,
++           "y": -65602,
++         },
++         {
++           "x": 20475,
++           "y": -66368,
++         },
++         {
++           "x": 20680,
++           "y": -67240,
++         },
++         {
++           "x": 20741,
++           "y": -68376,
++         },
++         {
++           "x": 20685,
++           "y": -69724,
++         },
++         {
++           "x": 20512,
++           "y": -71283,
++         },
++         {
++           "x": 20518,
++           "y": -72723,
++         },
++         {
++           "x": 20701,
++           "y": -74043,
++         },
++         {
++           "x": 21062,
++           "y": -75243,
++         },
++         {
++           "x": 21601,
++           "y": -76323,
++         },
++         {
++           "x": 22004,
++           "y": -77428,
++         },
++         {
++           "x": 22270,
++           "y": -78558,
++         },
++         {
++           "x": 22400,
++           "y": -79711,
++         },
++         {
++           "x": 22395,
++           "y": -80890,
++         },
++         {
++           "x": 22384,
++           "y": -82010,
++         },
++         {
++           "x": 22368,
++           "y": -83072,
++         },
++         {
++           "x": 22347,
++           "y": -84076,
++         },
++         {
++           "x": 22322,
++           "y": -85021,
++         },
++         {
++           "x": 22305,
++           "y": -86001,
++         },
++         {
++           "x": 22297,
++           "y": -87016,
++         },
++         {
++           "x": 22297,
++           "y": -88064,
++         },
++         {
++           "x": 22307,
++           "y": -89147,
++         },
++         {
++           "x": 22261,
++           "y": -90107,
++         },
++         {
++           "x": 22161,
++           "y": -90944,
++         },
++         {
++           "x": 22005,
++           "y": -91659,
++         },
++         {
++           "x": 21869,
++           "y": -92304,
++         },
++         {
++           "x": 21835,
++           "y": -93023,
++         },
++         {
++           "x": 21942,
++           "y": -93844,
++         },
++         {
++           "x": 22175,
++           "y": -94755,
++         },
++         {
++           "x": 22639,
++           "y": -95833,
++         },
++         {
++           "x": 23108,
++           "y": -96771,
++         },
++         {
++           "x": 23581,
++           "y": -97570,
++         },
++         {
++           "x": 24058,
++           "y": -98229,
++         },
++         {
++           "x": 24540,
++           "y": -98749,
++         },
++         {
++           "x": 24929,
++           "y": -99168,
++         },
++         {
++           "x": 25224,
++           "y": -99487,
++         },
++         {
++           "x": 25454,
++           "y": -99735,
++         },
++         {
++           "x": 25700,
++           "y": -100000,
++         },
++       ],
++       "stage": 2,
++       "way": {
++         "class": "primary",
++         "epoch": 0,
++         "from": {
++           "id": "junction:9",
++           "kind": "junction",
++         },
++         "growthStage": 2,
++         "id": "way:6",
++         "lifecycle": {
++           "existence": "generated",
++           "flags": {
++             "assigned": false,
++             "edited": false,
++             "locked": false,
++             "pinned": false,
++           },
++           "since": {
++             "epoch": 0,
++             "seq": 0,
++           },
++         },
++         "provisional": false,
++         "spine": {
++           "entity": "way:6",
++           "role": "way",
++         },
++         "to": {
++           "bearingCdeg": 16522,
++           "kind": "bearing",
++         },
++         "width": 800,
++       },
++     },
++   ],
+    0,
+-   [],
++   [
++     {
++       "pick": 0,
++       "target": {
++         "x": 5411,
++         "y": -25771,
++       },
++       "what": "in",
++     },
++     {
++       "pick": 0,
++       "target": {
++         "x": 25263,
++         "y": -99529,
++       },
++       "what": "out",
++     },
++   ],
+  ]
+
+ ❯ test/growth/s5ab/later-roads.test.ts:105:47
+    103|     expect(st.picks.length).toBe(1);
+    104|     expect(st.picks[0].alternatives.length).toBeGreaterThan(2);
+    105|     expect([st.roads, st.short, router.made]).toEqual([[], 0, []]);
+       |                                               ^
+    106|     expect(st.unserved).toEqual([{ stage: 2, pick: 0, why: 'twin' }]);
+    107|     const t = traceStep(state, 2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (12)
+   Start at  17:42:00
+   Duration  6.58s (transform 54%, tests 37%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.44s · 54% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

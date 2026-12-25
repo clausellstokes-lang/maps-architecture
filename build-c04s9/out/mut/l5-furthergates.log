@@ -1,0 +1,56 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  15:56:02
+   Duration  77.20s (tests 94%, transform 5%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -84982298 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-84982298 draws the same cases (Q96, C-0057)
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:57:20
+   Duration  317.65s (tests 99%, transform 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -627862493 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-627862493 draws the same cases (Q96, C-0057)
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (13 tests | 1 failed) 51152ms
+   ❯ a later wall is laid by its course (§4.4 S5a *Trace*) (7)
+     × relief-3000 at CITY, seed 12: the road that crosses it once more has no gate on this wall 35137ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (13)
+   Start at  16:18:15
+   Duration  55.81s (tests 92%, transform 7%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1639754067 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1639754067 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > a later wall is laid by its course (§4.4 S5a *Trace*) > relief-3000 at CITY, seed 12: the road that crosses it once more has no gate on this wall
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ onItsCourse test/growth/s5ab/later-course.test.ts:126:53
+    124|   // Every crossing of a standing road with the wall off its gates is …
+    125|   const off = passesOffGates([...ways.values()], closedRing(roleEdges(…
+    126|   expect(tr.traced.report.course?.furtherCrossings).toBe(off.size);
+       |                                                     ^
+    127| }
+    128|
+ ❯ test/growth/s5ab/later-course.test.ts:157:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/mu1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1129767950 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1129767950 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-roads.test.ts (12 tests | 1 failed) 26766ms
+   ❯ an unwalled stage keeps the floor (§4.4 S5b) (4)
+     × a re-draw is measured against the picks still to be laid, as against the crossings and the roads laid 4033ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-roads.test.ts > an unwalled stage keeps the floor (§4.4 S5b) > a re-draw is measured against the picks still to be laid, as against the crossings and the roads laid
+AssertionError: expected [ { stage: 3, pick: 1, why: 'outer' } ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "pick": 0,
++     "pick": 1,
+      "stage": 3,
+-     "why": "inner",
++     "why": "outer",
+    },
+  ]
+
+ ❯ test/growth/s5ab/later-roads.test.ts:253:25
+    251|     const far = st.picks[0].alternatives.filter((c) => other(c.at) && …
+    252|     expect(far.length).toBeGreaterThan(0);
+    253|     expect(st.unserved).toEqual([{ stage: 3, pick: 0, why: 'inner' }]);
+       |                         ^
+    254|     expect(st.roads.map((r) => r.pick.ordinal)).toEqual([1]);
+    255|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (12)
+   Start at  17:42:35
+   Duration  30.85s (tests 87%, transform 11%, import 2%)
+

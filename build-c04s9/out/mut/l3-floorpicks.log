@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/spawn.test.ts (10 tests | 1 failed) 949ms
+   ❯ spawnPrimaries (9)
+     × the floor, half the even spacing of N_k roads: binding, nothing nearer to a crossing or a pick is picked and the rest are owed 18ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (10)
+   Start at  15:27:55
+   Duration  5.00s (transform 66%, tests 20%, import 14%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.15s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1177279063 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1177279063 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/spawn.test.ts > spawnPrimaries > the floor, half the even spacing of N_k roads: binding, nothing nearer to a crossing or a pick is picked and the rest are owed
+AssertionError: expected 1771 to be greater than or equal to 3000
+ ❯ test/growth/s5ab/spawn.test.ts:198:32
+    196|       expect(bound.length).toBeGreaterThan(0);
+    197|       expect(bound.length).toBeLessThan(n - 1);
+    198|       expect(least(at(bound))).toBeGreaterThanOrEqual(floor);
+       |                                ^
+    199|       // Nothing lawful was left: every candidate stands nearer than t…
+    200|       for (const a of candidates(b2, c, north)) expect(Math.min(...at(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

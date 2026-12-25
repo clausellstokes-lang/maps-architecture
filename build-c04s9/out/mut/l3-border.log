@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 1 failed) 77715ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     × a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 3) 4800ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (13)
+   Start at  15:46:15
+   Duration  84.18s (tests 93%, transform 6%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1089745938 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1089745938 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 3)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 3: way:15: its end (-77229, 12628) is not on the frame",
++ ]
+
+ ❯ test/growth/s5ab/growth.test.ts:301:27
+    299|   it('a capped stage that still adds land runs S5b and reports the des…
+    300|     const g = grow(flatFixture(3, { frameAreaHa: 240 }));
+    301|     expect(violations(g)).toEqual([]);
+       |                           ^
+    302|     const s3 = g.growth.stages[2];
+    303|     expect(s3.boundary?.capped).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

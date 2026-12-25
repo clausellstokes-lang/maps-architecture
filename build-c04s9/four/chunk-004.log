@@ -1,0 +1,87 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/enceinte/laid.test.ts (32 tests | 1 failed) 53916ms
+   ✓ traceBase takes a laid line as it is (7)
+     ✓ point for point, sides of 8 m and corners among them; the report says that nothing else ran 276ms
+     ✓ refused: a line that touches itself, one through the core, one that leaves the core outside 19ms
+     ✓ refused: a gate whose two sides meet at less than 100 degrees; at 101 it stands, and the angle is the gate's alone 97ms
+     ✓ refused: a side past 40 m of the edge — measured from the edge handed over, never from the line 153ms
+     ✓ a side 0.8 m long at 39.95 m from the edge keeps the band: where the bound clears nothing the side is measured 89ms
+     ✓ refused: a side over water that is no crossing handed over; with its crossing the same line has its water gate 113ms
+     ✓ refused: a gate that is no point of the line (read back once the batch has committed: the caller's batch undoes it) 45ms
+   ❯ stage 1 on its course (`traceWithStrips`) (10)
+     ✓ flat 1: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 4534ms
+     ✓ flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 10263ms
+     ✓ river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 6017ms
+     ✓ river 13: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 15738ms
+     × trace and strips are one batch, each form of the line a batch of its own; the slice given is not written 5696ms
+     ✓ a course whose gate its street does not cross, or whose gate stands off its route, is not taken 2625ms
+     ✓ a street that crosses the line off every gate is counted, once a place, and is no ground to fall back 957ms
+     ✓ the insertion's refusal of the laid line is the reason, its code and its text 967ms
+     ✓ its numbers are walls.json's, its clearance the outer strip's width 1809ms
+     ✓ on a cone the line leaves the edge for the ground above it and keeps the band, every gate on it 1542ms
+   ✓ the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) (12)
+     ✓ seed 1: no vertex of the wall nearer to it than the outer strip's width 389ms
+     ✓ seed 2: no vertex of the wall nearer to it than the outer strip's width 176ms
+     ✓ seed 3: no vertex of the wall nearer to it than the outer strip's width 177ms
+     ✓ seed 4: no vertex of the wall nearer to it than the outer strip's width 241ms
+     ✓ seed 5: no vertex of the wall nearer to it than the outer strip's width 175ms
+     ✓ seed 6: no vertex of the wall nearer to it than the outer strip's width 229ms
+     ✓ seed 7: no vertex of the wall nearer to it than the outer strip's width 223ms
+     ✓ seed 8: no vertex of the wall nearer to it than the outer strip's width 262ms
+     ✓ seed 9: no vertex of the wall nearer to it than the outer strip's width 250ms
+     ✓ seed 10: no vertex of the wall nearer to it than the outer strip's width 250ms
+     ✓ seed 11: no vertex of the wall nearer to it than the outer strip's width 283ms
+     ✓ seed 3675333415: no vertex of the wall nearer to it than the outer strip's width 309ms
+   ✓ the parts (3)
+     ✓ partsOfBatch: a part's refusal, passed on, undoes every part; a declared batch inside is refused; reads and writes are the kernel's 6ms
+     ✓ streetCrossings: the passages from one side to the other, a corner met counted once, a touch not at all 0ms
+     ✓ streetAbout: 150 m each way at the least where the street is so long, the whole of it where it is not 0ms
+ ✓ |layout| test/enceinte/sides.test.ts (13 tests) 18409ms
+   ✓ through the strategy: no committed wall edge over water but a water gate's (the property, per edge) (4)
+     ✓ the synthetic river (water.test's seed 1): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 8730ms
+     ✓ the synthetic river (water.test's seed 5): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 5002ms
+   ✓ the relief-60 CITY seed 9 stage-2 replay (N-54 (1) Q5): the ring and boundary beside a ~22 m river (1)
+     ✓ every committed wall edge is dry or a water gate's course edge; the four crossings are its four water gates 3948ms
+ ✓ |layout| test/enceinte/oneroad.test.ts (14 tests) 3108ms
+   ✓ one corridor a road: the whole route in the place of its window (Q244; C-0567) (11)
+     ✓ P2 a road that turns along the wall, its window up to the turn: the lines of the whole route given as the stop alone 649ms
+     ✓ P2 a road that turns along the wall, all turned by 0.37 rad, its window beyond the turn: the lines of the whole route given as the stop alone 324ms
+     ✓ P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone 350ms
+ ✓ |layout| test/enceinte/q173sites.test.ts (8 tests | 7 skipped) 28311ms
+   ✓ Q173 / Q187 (a): the eight runs commit S5's stage-2 trace, every gate crossed at its floor or above (C-0556) (8)
+     ✓ relief-60 default seed 118 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 28309ms
+ ✓ |layout| test/enceinte/simplify.test.ts (8 tests) 5939ms
+   ✓ the trace's simplify and its refusals (5)
+     ✓ removes the spike's tip (interior angle 90° < 100°) when nothing refuses it 618ms
+     ✓ a removal that would make the trace touch itself is refused: with a notch reaching up under the spike, the tip stands and the trace stays simple 1282ms
+     ✓ a removal that would enter a reservation (the core) is refused 703ms
+     ✓ a removal that would cross the water is refused 815ms
+     ✓ a pinned vertex is never removed: a gate on the spike's tip 753ms
+   ✓ the simplify held within the band (C-0226 (4), C-0232 (1)) (1)
+     ✓ a side of its input that leaves the band is not the simplify's to repair: it returns null (the line then refused), never a result with that side 1759ms
+ ✓ |layout| test/enceinte/pull.test.ts (6 tests) 171ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) > trace and strips are one batch, each form of the line a batch of its own; the slice given is not written
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/enceinte/laid.test.ts:229:3
+    227|   const courseOf = (t: ReturnType<typeof small>) => (t.r.ok ? t.r.valu…
+    228|
+    229|   it('trace and strips are one batch, each form of the line a batch of…
+       |   ^
+    230|     const t = small();
+    231|     expect(courseOf(t)).toMatchObject({ laid: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 73 passed | 7 skipped (81)
+   Start at  15:49:22
+   Duration  119.83s (tests 93%, import 4%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-c04s9/four/chunk-004.json

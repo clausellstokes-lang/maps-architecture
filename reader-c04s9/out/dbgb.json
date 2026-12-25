@@ -1,0 +1,314 @@
+{
+ "town": "r3000-default-11",
+ "w1": 65,
+ "ok": true,
+ "stages": [
+  {
+   "k": 1,
+   "walled": true,
+   "n": 7,
+   "c": 0,
+   "picks": 0,
+   "roads": 0,
+   "short": 0,
+   "unserved": [],
+   "redraws": 0,
+   "folded": null,
+   "capped": false,
+   "landHa": 137.48,
+   "askHa": 137.5,
+   "ownHa": 137.48,
+   "bear": [],
+   "cb": [],
+   "gates": 7,
+   "pos": [
+    [
+     "gate:0",
+     "way:1",
+     -16042,
+     65011
+    ],
+    [
+     "gate:1",
+     "way:3",
+     -16629,
+     -62209
+    ],
+    [
+     "gate:2",
+     "way:5",
+     65580,
+     -5243
+    ],
+    [
+     "gate:3",
+     "way:8",
+     -66442,
+     1285
+    ],
+    [
+     "gate:4",
+     "way:11",
+     -43282,
+     50005
+    ],
+    [
+     "gate:5",
+     "way:14",
+     39984,
+     52268
+    ],
+    [
+     "gate:6",
+     "way:18",
+     33266,
+     -56598
+    ]
+   ],
+   "at": [
+    {
+     "id": "gate:0",
+     "out": 0,
+     "min": 180
+    },
+    {
+     "id": "gate:1",
+     "out": 0,
+     "min": 180
+    },
+    {
+     "id": "gate:2",
+     "out": 0,
+     "min": 180
+    },
+    {
+     "id": "gate:3",
+     "out": 0,
+     "min": 180
+    },
+    {
+     "id": "gate:4",
+     "out": 0,
+     "min": 180
+    },
+    {
+     "id": "gate:5",
+     "out": 0,
+     "min": 180
+    },
+    {
+     "id": "gate:6",
+     "out": 1.9,
+     "min": 178
+    }
+   ],
+   "badGate": [],
+   "water": [],
+   "nearM": 311,
+   "offGate": [],
+   "maxCorner": 20,
+   "turning": 1.05
+  },
+  {
+   "k": 2,
+   "walled": true,
+   "n": 8,
+   "c": 9,
+   "picks": 0,
+   "roads": 0,
+   "short": 0,
+   "unserved": [],
+   "redraws": 0,
+   "folded": null,
+   "capped": false,
+   "landHa": 220.02,
+   "askHa": 220,
+   "ownHa": 220.02,
+   "bear": [],
+   "cb": [
+    25,
+    108,
+    126,
+    134,
+    142,
+    145,
+    318,
+    322,
+    329
+   ],
+   "prevOut": 0,
+   "farM": 268,
+   "course": null,
+   "dep": 990.1944404546642,
+   "gates": 9,
+   "pos": [
+    [
+     "gate:7",
+     "way:1",
+     -56871,
+     63618
+    ],
+    [
+     "gate:8",
+     "way:1",
+     -54770,
+     70453
+    ],
+    [
+     "gate:9",
+     "way:1",
+     -48173,
+     80992
+    ],
+    [
+     "gate:10",
+     "way:3",
+     50962,
+     -73527
+    ],
+    [
+     "gate:11",
+     "way:5",
+     54212,
+     -70337
+    ],
+    [
+     "gate:12",
+     "way:5",
+     61321,
+     -58767
+    ],
+    [
+     "gate:13",
+     "way:5",
+     76784,
+     -25382
+    ],
+    [
+     "gate:14",
+     "way:14",
+     36765,
+     78082
+    ],
+    [
+     "gate:15",
+     "way:18",
+     64054,
+     -46557
+    ]
+   ],
+   "at": [
+    {
+     "id": "gate:7",
+     "out": -12.8,
+     "min": 167
+    },
+    {
+     "id": "gate:8",
+     "out": 8.9,
+     "min": 171
+    },
+    {
+     "id": "gate:9",
+     "out": 28.8,
+     "min": 151
+    },
+    {
+     "id": "gate:10",
+     "out": 24.8,
+     "min": 155
+    },
+    {
+     "id": "gate:11",
+     "out": 13.2,
+     "min": 167
+    },
+    {
+     "id": "gate:12",
+     "out": 22.4,
+     "min": 155
+    },
+    {
+     "id": "gate:13",
+     "out": 2.3,
+     "min": 178
+    },
+    {
+     "id": "gate:14",
+     "out": -0.1,
+     "min": 174
+    },
+    {
+     "id": "gate:15",
+     "out": -7.4,
+     "min": 173
+    }
+   ],
+   "badGate": [
+    {
+     "id": "gate:9",
+     "out": 28.8,
+     "min": 151
+    },
+    {
+     "id": "gate:10",
+     "out": 24.8,
+     "min": 155
+    },
+    {
+     "id": "gate:11",
+     "out": 13.2,
+     "min": 167
+    },
+    {
+     "id": "gate:12",
+     "out": 22.4,
+     "min": 155
+    }
+   ],
+   "water": [],
+   "nearM": 46,
+   "offGate": [],
+   "maxCorner": 51,
+   "turning": 5.66
+  },
+  {
+   "k": 3,
+   "walled": false,
+   "n": 14,
+   "c": 3,
+   "picks": 11,
+   "roads": 9,
+   "short": 0,
+   "unserved": [
+    "3:invalid(way,way,way,way)",
+    "5:invalid(way,way,way,way)"
+   ],
+   "redraws": 7,
+   "folded": null,
+   "capped": false,
+   "landHa": 250.01,
+   "askHa": 250,
+   "ownHa": 250.01,
+   "bear": [
+    30,
+    34,
+    89,
+    94,
+    95,
+    138,
+    139,
+    329,
+    330
+   ],
+   "cb": [
+    21,
+    152,
+    336
+   ],
+   "prevOut": 0,
+   "farM": 93
+  }
+ ],
+ "s": 8
+}

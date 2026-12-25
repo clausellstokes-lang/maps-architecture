@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/base/plat
+
+ ❯ |testkit| test/edge/standing.test.ts (10 tests | 3 failed) 2297ms
+   ❯ the states the 1 000-seed run found missing their homes now reach them (B3) (4)
+     × EP-05/S5d at seed 3370761151 (no face whose reserves cover its land) 714ms
+     × EP-01/S5b/zero-area at seed 4289703501 (no main road at stage 2) 682ms
+     × EP-04/S5b at seed 2606651115 (no stage k ≥ 2 with N_k ≤ c) 388ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/edge/standing.test.ts > the states the 1 000-seed run found missing their homes now reach them (B3) > EP-05/S5d at seed 3370761151 (no face whose reserves cover its land)
+ FAIL  |testkit| test/edge/standing.test.ts > the states the 1 000-seed run found missing their homes now reach them (B3) > EP-01/S5b/zero-area at seed 4289703501 (no main road at stage 2)
+ FAIL  |testkit| test/edge/standing.test.ts > the states the 1 000-seed run found missing their homes now reach them (B3) > EP-04/S5b at seed 2606651115 (no stage k ≥ 2 with N_k ≤ c)
+AssertionError: expected 1 to be greater than 1
+ ❯ test/edge/standing.test.ts:87:29
+     85|       const o = f.run(seed);
+     86|       expect(judgeEdgeOutcome(f, seed, o)).toBeNull();
+     87|       expect(o.facts.tries).toBeGreaterThan(1);
+       |                             ^
+     88|       expect(o.facts.stateSeed).not.toBe(seed);
+     89|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 19 passed (22)
+   Start at  20:09:59
+   Duration  22.58s (tests 61%, transform 33%, import 5%)
+
+  Transform  |testkit| transforming modules took 5.70s · 65% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

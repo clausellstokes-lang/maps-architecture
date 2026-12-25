@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/held-unit.test.ts (2 tests | 1 failed) 1948ms
+   ❯ what the held enclosure takes (N-49, N-60; C-0475 (2)) (2)
+     × every dry node inside the standing wall or its clearance that T reaches, and no dry node it does not 1936ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (2)
+   Start at  15:19:34
+   Duration  8.43s (transform 66%, tests 24%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.42s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 358530517 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=358530517 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/held-unit.test.ts > what the held enclosure takes (N-49, N-60; C-0475 (2)) > every dry node inside the standing wall or its clearance that T reaches, and no dry node it does not
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/growth/s5ab/held-unit.test.ts:56:27
+     54|     const b = step();
+     55|     expect(candidates.filter((u) => u !== cut && b.held?.[u] !== 1)).t…
+     56|     expect(b.held?.[cut]).toBe(0);
+       |                           ^
+     57|     expect(b.field.T[cut]).toBe(Infinity);
+     58|     // The held set as a whole: the enclosure and those nodes, no othe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

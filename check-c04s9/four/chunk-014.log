@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/m0
+
+ ✓ |layout| test/pipeline/core/runner.test.ts (52 tests) 747ms
+ ✓ |layout| test/pipeline/core/rows.test.ts (13 tests) 168ms
+
+ Test Files  2 passed (2)
+      Tests  65 passed (65)
+   Start at  19:47:45
+   Duration  6.11s (transform 64%, import 19%, tests 16%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.68s · 64% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-c04s9/four/chunk-014.json

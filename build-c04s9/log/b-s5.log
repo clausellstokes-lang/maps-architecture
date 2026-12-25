@@ -1,0 +1,346 @@
+river30-default-2 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near319.2 | k3u N2 c2 r0(0o) sh0 un[] far24
+river30-default-1 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near305.5 | k3u N2 c2 r0(0o) sh0 un[] far70
+river30-default-3 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near311.3 | k3u N2 c2 r0(0o) sh0 un[] far29
+river30-default-4 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near272.9 | k3u N2 c2 r0(0o) sh0 un[] far28
+river30-default-5 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near320.1 | k3u N2 c2 r0(0o) sh0 un[] far21
+river30-default-6 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out0 fl0 off0 near241 | k3u N2 c2 r0(0o) sh0 un[] far43
+river30-default-7 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near319.9 | k3u N2 c2 r0(0o) sh0 un[] far23
+river30-default-8 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near331.5 | k3u N2 c2 r0(0o) sh0 un[] far28
+river30-default-9 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace crosses the core after the union-simplify rung on the smoothed boundary (core); the later rungs are notBuilt('M1') (§5.2; C-0085) 1s :: k2W N2 c2 r0(0o) sh0 un[] far28
+river30-default-10 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near317.3 | k3u N2 c2 r0(0o) sh0 un[] far24
+river30-default-11 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near299.1 | k3u N2 c2 r0(0o) sh0 un[] far24
+river30-default-12 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near301 | k3u N2 c2 r0(0o) sh0 un[] far23
+river30-default-13 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl1 off0 near301.8 | k3u N2 c2 r0(0o) sh0 un[] far27
+river30-default-14 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near322.1 | k3u N2 c2 r0(0o) sh0 un[] far28
+river30-default-15 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near303.1 | k3u N2 c2 r0(0o) sh0 un[] far26
+river30-default-16 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near314.3 | k3u N2 c2 r0(0o) sh0 un[] far24
+river30-default-17 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near323.8 | k3u N2 c2 r0(0o) sh0 un[] far25
+river30-default-18 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near304 | k3u N2 c2 r0(0o) sh0 un[] far28
+river30-default-19 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near289.2 | k3u N2 c2 r0(0o) sh0 un[] far20
+river30-default-20 OK 1s :: k2W N2 c2 r0(0o) sh0 un[] g2 plain out2 fl0 off0 near309.2 | k3u N2 c2 r0(0o) sh0 un[] far23
+flat240-default-2 OK 4s :: k2W N8 c7 r0(0o) sh0 un[invalid(outline,outline,outline,outline)] g7 plain out0 fl0 off0 near443 | k3u N14 c7 r0(0o) sh7 un[] far173
+flat240-default-1 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near454.6 | k3u N13 c8 r0(0o) sh5 un[] far76
+flat240-default-4 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near458.5 | k3u N14 c8 r0(0o) sh6 un[] far155
+flat240-default-3 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near419.2 | k3u N14 c8 r0(0o) sh6 un[] far86
+flat240-default-5 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near385 | k3u N14 c8 r0(0o) sh6 un[] far173
+flat240-default-6 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near426.5 | k3u N14 c8 r0(0o) sh6 un[] far157
+flat240-default-8 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near481.7 | k3u N14 c8 r0(0o) sh6 un[] far82
+flat240-default-7 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near434.5 | k3u N14 c8 r0(0o) sh6 un[] far105
+flat240-default-10 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near456.4 | k3u N14 c8 r0(0o) sh6 un[] far87
+flat240-default-9 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near496.7 | k3u N14 c8 r0(0o) sh6 un[] far68
+flat240-default-11 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near445.6 | k3u N14 c8 r0(0o) sh6 un[] far89
+flat240-default-12 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near409.8 | k3u N14 c8 r5(0o) sh0 un[invalid(way)] far174
+flat240-default-13 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near480.8 | k3u N14 c8 r0(0o) sh6 un[] far103
+flat240-default-14 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near438 | k3u N14 c8 r0(0o) sh6 un[] far79
+flat240-default-15 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near463.4 | k3u N14 c8 r0(0o) sh6 un[] far121
+flat240-default-16 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near433.9 | k3u N14 c8 r0(0o) sh6 un[] far86
+flat240-default-17 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near482.9 | k3u N14 c8 r0(0o) sh6 un[] far97
+flat240-default-18 OK 4s :: k2W N8 c7 r0(0o) sh0 un[invalid(outline,outline,outline,outline)] g7 plain out2 fl0 off0 near460.4 | k3u N14 c7 r0(0o) sh7 un[] far158
+flat240-default-19 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near443.1 | k3u N14 c8 r5(0o) sh0 un[invalid(way,way,way,way)] far157
+flat240-default-20 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near498.2 | k3u N14 c8 r0(0o) sh6 un[] far109
+flat240-default-21 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out2 fl0 off0 near453.2 | k3u N14 c8 r0(0o) sh6 un[] far86
+flat240-default-22 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near391.8 | k3u N14 c8 r0(0o) sh6 un[] far172
+flat240-default-23 OK 3s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near473.4 | k3u N14 c8 r0(0o) sh6 un[] far91
+flat240-default-24 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near433.6 | k3u N14 c8 r0(0o) sh6 un[] far100
+flat240-default-25 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near434.9 | k3u N14 c10 r0(0o) sh4 un[] far108
+flat240-default-26 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near380.1 | k3u N14 c8 r5(0o) sh0 un[invalid(way)] far180
+flat240-default-27 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near378.8 | k3u N14 c8 r0(0o) sh6 un[] far90
+flat240-default-28 OK 4s :: k2W N8 c7 r0(0o) sh0 un[invalid(outline,outline,outline,outline)] g7 plain out0 fl0 off0 near386.5 | k3u N14 c7 r0(0o) sh7 un[] far127
+flat240-default-29 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near387.3 | k3u N14 c8 r0(0o) sh6 un[] far95
+flat240-default-30 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near408.4 | k3u N14 c8 r0(0o) sh6 un[] far93
+flat300-default-1 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out3 fl0 off0 near432.7 | k3u N14 c8 r6(0o) sh0 un[] far125
+flat300-default-2 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out5 fl0 off0 near449.7 | k3u N14 c8 r6(0o) sh0 un[] far91
+flat300-default-3 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out4 fl1 off0 near345 | k3u N14 c8 r6(0o) sh0 un[] far96
+flat300-default-4 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out3 fl1 off0 near397.1 | k3u N13 c8 r5(0o) sh0 un[] far106
+flat300-default-5 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out3 fl1 off0 near435.4 | k3u N14 c8 r6(0o) sh0 un[] far109
+flat300-default-6 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out3 fl0 off0 near480 | k3u N13 c8 r5(0o) sh0 un[] far115
+flat300-default-7 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near452.4 | k3u N14 c8 r6(0o) sh0 un[] far133
+flat300-default-8 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near500.2 | k3u N14 c8 r6(0o) sh0 un[] far139
+flat300-default-9 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out5 fl1 off0 near474.7 | k3u N14 c8 r6(0o) sh0 un[] far106
+flat300-default-10 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out4 fl0 off0 near439 | k3u N14 c8 r6(0o) sh0 un[] far100
+flat300-default-11 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out5 fl2 off0 near480.2 | k3u N14 c8 r6(0o) sh0 un[] far91
+flat300-default-12 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out3 fl2 off0 near434.4 | k3u N14 c8 r6(0o) sh0 un[] far108
+flat300-default-13 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near441.4 | k3u N13 c8 r5(0o) sh0 un[] far124
+flat300-default-14 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out5 fl0 off0 near455.2 | k3u N14 c8 r6(0o) sh0 un[] far111
+flat300-default-15 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out2 fl0 off0 near489 | k3u N14 c8 r6(0o) sh0 un[] far136
+flat300-default-16 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out4 fl0 off0 near440 | k3u N14 c8 r6(0o) sh0 un[] far109
+flat300-default-17 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out4 fl0 off0 near471.5 | k3u N14 c8 r6(0o) sh0 un[] far112
+flat300-default-18 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out3 fl0 off0 near456.5 | k3u N14 c8 r6(0o) sh0 un[] far119
+flat300-default-19 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out3 fl0 off0 near492.8 | k3u N14 c8 r6(0o) sh0 un[] far117
+flat300-default-20 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out5 fl0 off0 near381.1 | k3u N14 c8 r6(0o) sh0 un[] far108
+flat400-default-1 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near479.9 | k3u N14 c8 r6(0o) sh0 un[] far85
+flat400-default-2 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near297 | k3u N14 c8 r6(0o) sh0 un[] far75
+flat400-default-3 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl1 off0 near481.8 | k3u N14 c8 r6(0o) sh0 un[] far74
+flat400-default-4 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near482 | k3u N14 c8 r6(0o) sh0 un[] far78
+flat400-default-5 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl0 off0 near575.3 | k3u N14 c8 r6(0o) sh0 un[] far78
+flat400-default-6 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near537.4 | k3u N15 c8 r7(0o) sh0 un[] far88
+flat400-default-7 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near452.2 | k3u N15 c8 r7(0o) sh0 un[] far77
+flat400-default-8 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near452 | k3u N14 c8 r6(0o) sh0 un[] far80
+flat400-default-9 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near373.4 | k3u N14 c8 r6(0o) sh0 un[] far77
+flat400-default-10 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near517 | k3u N14 c8 r6(0o) sh0 un[] far82
+flat400-default-11 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl1 off0 near499 | k3u N15 c8 r7(0o) sh0 un[] far83
+flat400-default-12 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl0 off0 near498.4 | k3u N14 c8 r6(0o) sh0 un[] far74
+flat400-default-13 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl4 off0 near502.7 | k3u N14 c8 r6(0o) sh0 un[] far70
+flat400-default-14 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near390.3 | k3u N14 c8 r6(0o) sh0 un[] far83
+flat400-default-15 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl1 off0 near454.6 | k3u N15 c8 r7(0o) sh0 un[] far85
+flat400-default-16 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl0 off0 near652.6 | k3u N14 c8 r6(0o) sh0 un[] far79
+flat400-default-17 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near421.3 | k3u N14 c8 r6(0o) sh0 un[] far77
+flat400-default-18 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl3 off0 near483 | k3u N14 c8 r6(0o) sh0 un[] far92
+flat400-default-19 OK 4s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near437.3 | k3u N15 c8 r7(0o) sh0 un[] far83
+flat400-default-20 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl0 off0 near486.5 | k3u N14 c8 r6(0o) sh0 un[] far76
+river240-default-1 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near447.6 | k3u N13 c8 r0(0o) sh5 un[] far44
+river240-default-2 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near473.5 | k3u N14 c8 r0(0o) sh6 un[] far38
+river240-default-3 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out2 fl0 off0 near457.7 | k3u N14 c8 r0(0o) sh6 un[] far87
+river240-default-4 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near328.7 | k3u N14 c8 r0(0o) sh6 un[] far171
+river240-default-5 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near429.4 | k3u N14 c8 r0(0o) sh6 un[] far73
+river240-default-6 NO REFUSED S5a 2: E_INVARIANT S5a's strips: a setback vertex of enceinte:2 (77453, -34215) lies in water:river:0 (§4.8: the strips end at the banks) 8s :: k2W N8 c7 r1(0o) sh0 un[] far371
+river240-default-7 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out1 fl0 off0 near434.8 | k3u N14 c8 r0(0o) sh6 un[] far86
+river240-default-8 NO REFUSED S5a 2: E_INVARIANT layStrips: a setback vertex (-77464, 46047) lies beyond the frame (§4.13 wall × frame; N-54 (1)) 6s :: k2W N8 c7 r0(0o) sh0 un[inner] far358
+river240-default-9 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out0 fl0 off0 near440.6 | k3u N14 c8 r0(0o) sh6 un[] far103
+river240-default-10 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace crosses the core after the union-simplify rung on the smoothed boundary (core); the later rungs are notBuilt('M1') (§5.2; C-0085) 9s :: k2W N8 c6 r2(0o) sh0 un[] far385
+river300-default-1 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out2 fl0 off0 near425.9 | k3u N14 c8 r6(0o) sh0 un[] far138
+river300-default-2 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 6s :: k2W N8 c6 r2(0o) sh0 un[] far249
+river300-default-3 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out5 fl0 off0 near348.3 | k3u N13 c8 r5(0o) sh0 un[] far95
+river300-default-4 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out3 fl0 off0 near479.5 | k3u N14 c8 r6(0o) sh0 un[] far106
+river300-default-5 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out4 fl0 off0 near434.7 | k3u N13 c8 r5(0o) sh0 un[] far117
+river300-default-6 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out4 fl0 off0 near542.3 | k3u N14 c8 r6(0o) sh0 un[] far117
+river300-default-7 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out4 fl2 off0 near408.7 | k3u N14 c8 r6(0o) sh0 un[] far110
+river300-default-9 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out3 fl1 off0 near434.1 | k3u N14 c8 r6(0o) sh0 un[] far110
+river300-default-8 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out3 fl1 off0 near442.1 | k3u N14 c8 r6(0o) sh0 un[] far106
+river400-default-1 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near441.2 | k3u N15 c8 r7(0o) sh0 un[] far89
+river300-default-10 NO REFUSED S5a 2: E_INVARIANT S5a's strips: a setback vertex of enceinte:2 (-7823, -86602) lies in water:river:0 (§4.8: the strips end at the banks) 10s :: k2W N8 c7 r0(0o) sh0 un[invalid(obstacle,obstacle,obstacle,obstacle)] far258
+river400-default-3 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near431.8 | k3u N14 c8 r6(0o) sh0 un[] far73
+river400-default-2 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near439.7 | k3u N15 c8 r7(0o) sh0 un[] far83
+river400-default-5 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near428.8 | k3u N14 c8 r6(0o) sh0 un[] far85
+river400-default-4 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl0 off0 near480.1 | k3u N15 c8 r7(0o) sh0 un[] far83
+river400-default-7 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near390.2 | k3u N14 c8 r6(0o) sh0 un[] far80
+river400-default-6 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out5 fl0 off0 near488.2 | k3u N15 c8 r7(0o) sh0 un[] far81
+river400-default-8 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl0 off0 near640.8 | k3u N14 c8 r6(0o) sh0 un[] far74
+river400-default-9 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl3 off0 near379.4 | k3u N14 c8 r6(0o) sh0 un[] far91
+r60s-default-1 OK 4s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl0 off0 near473.1 | k3u N5 c4 r0(0o) sh1 un[] far35
+river400-default-10 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near491 | k3u N14 c8 r6(0o) sh0 un[] far85
+r60s-default-3 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl0 off0 near421.3 | k3u N5 c4 r1(0o) sh0 un[] far49
+r60s-default-2 OK 5s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl0 off0 near462.8 | k3u N7 c4 r2(0o) sh1 un[] far107
+r60s-default-4 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl1 off0 near262.3 | k3u N6 c4 r0(0o) sh1 un[outer] far47
+r60s-default-5 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl0 off0 near448.8 | k3u N5 c4 r0(0o) sh1 un[] far43
+r60s-default-6 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl0 off0 near470.2 | k3u N5 c4 r1(0o) sh0 un[] far52
+r60s-default-7 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl0 off0 near451 | k3u N5 c4 r0(0o) sh1 un[] far40
+r60s-default-8 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl0 off0 near445 | k3u N5 c4 r0(0o) sh1 un[] far40
+r60s-default-9 OK 4s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl0 off0 near459.1 | k3u N5 c4 r0(0o) sh1 un[] far41
+r60s-default-10 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl0 off0 near445.7 | k3u N5 c4 r1(0o) sh0 un[] far56
+r60s-default-11 OK 5s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl0 off0 near438.2 | k3u N5 c4 r0(0o) sh1 un[] far37
+r60s-default-12 OK 7s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out2 fl0 off0 near408.4 | k3u N7 c4 r1(0o) sh2 un[] far159
+r60s-default-13 OK 5s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl0 off0 near241.7 | k3u N6 c4 r1(0o) sh1 un[] far150
+r60s-default-14 OK 4s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl1 off0 near459.3 | k3u N5 c4 r1(0o) sh0 un[] far43
+r60s-default-15 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl0 off0 near438.7 | k3u N5 c4 r1(0o) sh0 un[] far43
+r60s-default-16 OK 4s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl0 off0 near447.2 | k3u N5 c4 r0(0o) sh1 un[] far37
+r60s-default-17 OK 4s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl1 off0 near446.2 | k3u N5 c4 r1(0o) sh0 un[] far44
+r60s-default-18 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl1 off0 near444.2 | k3u N5 c4 r0(0o) sh0 un[invalid(way,way,way,way)] far52
+r60s-default-19 OK 4s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl1 off0 near451.5 | k3u N5 c4 r1(0o) sh0 un[] far42
+r60s-default-20 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl0 off0 near452.6 | k3u N5 c4 r1(0o) sh0 un[] far40
+r60s-default-21 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl0 off0 near449.1 | k3u N5 c4 r0(0o) sh1 un[] far49
+r60s-default-22 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 3s :: k2W N4 c3 r1(0o) sh0 un[] far181
+r60s-default-24 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl1 off0 near454 | k3u N5 c4 r1(0o) sh0 un[] far38
+r60s-default-25 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl2 off0 near448.8 | k3u N5 c4 r1(0o) sh0 un[] far42
+r60s-default-23 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 8s :: k2W N4 c2 r2(0o) sh0 un[] far247
+r60s-default-26 OK 4s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl0 off0 near459.7 | k3u N5 c4 r1(0o) sh0 un[] far51
+r60s-default-27 OK 4s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl0 off0 near317.5 | k3u N5 c4 r0(0o) sh1 un[] far32
+r60s-default-28 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl0 off0 near450.9 | k3u N5 c4 r1(0o) sh0 un[] far42
+r60s-default-29 OK 4s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl1 off0 near448.1 | k3u N5 c4 r0(0o) sh1 un[] far33
+r60s-default-30 OK 4s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl0 off0 near441.5 | k3u N5 c4 r1(0o) sh0 un[] far48
+r60s-default-31 OK 4s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl1 off0 near475.9 | k3u N5 c4 r0(0o) sh1 un[] far34
+r60s-default-32 OK 4s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl0 off0 near432.7 | k3u N5 c4 r1(0o) sh0 un[] far47
+r60s-default-33 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl0 off0 near412 | k3u N5 c4 r0(0o) sh1 un[] far35
+r60s-default-35 OK 4s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl0 off0 near404.2 | k3u N5 c4 r1(0o) sh0 un[] far42
+r60s-default-34 OK 5s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl0 off0 near474.1 | k3u N5 c4 r0(0o) sh1 un[] far43
+r60s-default-36 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out3 fl0 off0 near451.2 | k3u N5 c4 r1(0o) sh0 un[] far44
+r60s-default-37 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl0 off0 near427.3 | k3u N5 c4 r0(0o) sh1 un[] far31
+r60s-default-38 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 4s :: k2W N4 c3 r1(0o) sh0 un[] far270
+r60s-default-39 OK 2s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl1 off0 near480 | k3u N5 c4 r0(0o) sh0 un[invalid(way,way,way,way)] far38
+r60s-default-40 OK 3s :: k2W N4 c3 r1(0o) sh0 un[] g4 plain out4 fl0 off0 near462.2 | k3u N5 c4 r0(0o) sh1 un[] far36
+river+g-default-16 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl0 off0 near124.8 | k3u N17 c10 r7(0o) sh0 un[] far368
+r3000+g-default-1 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out4 fl0 off2 near22 | k3u N14 c4 r5(0o) sh0 un[invalid(way,way,way,way) outer invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far107
+hill200+d-default-3 OK 11s :: k2W N8 c4 r4(0o) sh0 un[] g8 plain out3 fl1 off0 near103.3 | k3u N15 c8 r7(0o) sh0 un[] far184
+r60+d-default-9 OK 11s :: k2W N8 c4 r4(0o) sh0 un[] g8 plain out4 fl1 off0 near378.3 | k3u N16 c8 r8(0o) sh0 un[] far94
+r3000-default-1 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out4 fl0 off2 near22 | k3u N14 c4 r5(0o) sh0 un[invalid(way,way,way,way) outer invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far107
+r3000-default-2 OK 17s :: k2W N8 c5 r3(0o) sh0 un[] g8 plain out5 fl1 off0 near9.5 | k3u N14 c6 r8(0o) sh0 un[] far88
+r3000-default-3 OK 15s :: k2W N8 c6 r2(0o) sh0 un[] g8 plain out6 fl0 off3 near18.7 | k3u N13 c6 r1(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far100
+r3000-default-4 OK 13s :: k2W N8 c5 r3(0o) sh0 un[] g8 plain out5 fl0 off1 near21.6 | k3u N13 c9 r4(0o) sh0 un[] far97
+r3000-default-5 OK 17s :: k2W N8 c3 r5(0o) sh0 un[] g8 plain out4 fl0 off0 near26.5 | k3u N14 c8 r1(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far125
+r3000-default-6 OK 13s :: k2W N8 c5 r3(0o) sh0 un[] g8 plain out6 fl0 off0 near172.9 | k3u N14 c11 r3(0o) sh0 un[] far88
+r3000-default-7 OK 15s :: k2W N8 c5 r0(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] g5 plain out1 fl0 off0 near631.1 | k3u N14 c14 r0(0o) sh0 un[] far145
+r3000-default-8 OK 19s :: k2W N8 c6 r2(0o) sh0 un[] g8 plain out6 fl0 off0 near121 | k3u N14 c8 r1(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far98
+r3000-default-9 OK 11s :: k2W N8 c8 r0(0o) sh0 un[] g8 plain out2 fl0 off1 near22.9 | k3u N14 c5 r5(0o) sh0 un[outer outer outer invalid(way,way,way,way)] far104
+r3000-default-10 OK 14s :: k2W N8 c4 r4(0o) sh0 un[] g8 plain out6 fl0 off0 near23 | k3u N14 c8 r6(0o) sh0 un[] far104
+r3000-default-11 OK 12s :: k2W N8 c9 r0(0o) sh0 un[] g9 plain out4 fl0 off0 near45.5 | k3u N14 c3 r9(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way)] far93
+r3000-default-12 OK 13s :: k2W N8 c8 r0(0o) sh0 un[] g8 plain out3 fl0 off4 near22.3 | k3u N14 c4 r3(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far101
+r3000-default-13 OK 19s :: k2W N8 c3 r5(0o) sh0 un[] g8 plain out6 fl0 off0 near13.6 | k3u N14 c8 r3(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far100
+r3000-default-14 OK 12s :: k2W N8 c4 r4(0o) sh0 un[] g8 plain out6 fl0 off0 near26.5 | k3u N14 c7 r2(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far90
+r3000-default-15 OK 15s :: k2W N8 c5 r3(0o) sh0 un[] g8 plain out4 fl0 off0 near87.3 | k3u N13 c7 r6(0o) sh0 un[] far91
+r3000-default-16 OK 13s :: k2W N8 c10 r0(0o) sh0 un[] g10 plain out5 fl0 off5 near16.7 | k3u N14 c7 r5(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way)] far114
+r3000-default-17 OK 11s :: k2W N8 c6 r2(0o) sh0 un[] g8 plain out4 fl0 off5 near0 | k3u N14 c5 r9(0o) sh0 un[] far91
+r3000-default-18 OK 18s :: k2W N8 c5 r3(0o) sh0 un[] g8 plain out5 fl0 off0 near46.2 | k3u N14 c7 r2(0o) sh0 un[outer invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far112
+r3000-default-19 OK 21s :: k2W N8 c3 r5(0o) sh0 un[] g8 plain out8 fl0 off0 near20.6 | k3u N14 c8 r0(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far96
+r3000-default-20 OK 16s :: k2W N8 c5 r3(0o) sh0 un[] g8 plain out6 fl0 off0 near25.9 | k3u N14 c10 r4(0o) sh0 un[] far117
+r3000-default-21 OK 16s :: k2W N8 c5 r3(0o) sh0 un[] g8 plain out5 fl0 off0 near164.6 | k3u N14 c14 r0(0o) sh0 un[] far98
+r3000-default-22 OK 16s :: k2W N8 c4 r4(0o) sh0 un[] g8 plain out5 fl0 off0 near29.8 | k3u N14 c8 r2(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far110
+r3000-default-24 OK 10s :: k2W N8 c8 r0(0o) sh0 un[] g8 plain out5 fl0 off0 near13.1 | k3u N14 c6 r5(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far116
+r3000-default-23 OK 15s :: k2W N8 c3 r5(0o) sh0 un[] g8 plain out5 fl0 off0 near23.6 | k3u N14 c8 r4(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way)] far97
+r3000-default-26 OK 11s :: k2W N8 c4 r2(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way)] g6 plain out2 fl0 off0 near46.9 | k3u N13 c10 r2(0o) sh0 un[invalid(way,way,way,way)] far103
+r3000-default-25 OK 20s :: k2W N8 c5 r2(0o) sh0 un[invalid(way,way,way,way)] g7 plain out5 fl1 off0 near14.5 | k3u N14 c7 r4(0o) sh0 un[outer outer outer] far124
+r3000-default-28 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out4 fl0 off0 near23.6 | k3u N14 c7 r7(0o) sh0 un[] far95
+r3000-default-27 OK 19s :: k2W N8 c5 r2(0o) sh0 un[outer] g7 plain out6 fl0 off0 near143.3 | k3u N14 c9 r4(0o) sh0 un[invalid(way,way,way,way)] far124
+r3000-default-29 OK 11s :: k2W N8 c6 r2(0o) sh0 un[] g8 plain out5 fl0 off1 near22.2 | k3u N14 c10 r4(0o) sh0 un[] far97
+r3000-default-30 OK 15s :: k2W N8 c5 r3(0o) sh0 un[] g8 plain out5 fl0 off0 near259 | k3u N14 c7 r3(0o) sh0 un[invalid(way,way,way,way) outer outer outer] far99
+r3000-default-79 OK 13s :: k2W N8 c5 r3(0o) sh0 un[] g8 plain out5 fl0 off0 near25.6 | k3u N14 c8 r3(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far97
+r3000-default-89 OK 10s :: k2W N8 c5 r3(0o) sh0 un[] g8 plain out5 fl0 off0 near165 | k3u N14 c8 r3(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far99
+r3000-coarse-14 OK 12s :: k2W N8 c4 r4(0o) sh0 un[] g8 plain out6 fl0 off0 near26.5 | k3u N14 c7 r2(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far90
+r3000-default-96 OK 18s :: k2W N8 c5 r2(0o) sh0 un[invalid(way,way,way,way)] g7 plain out5 fl0 off0 near159.5 | k3u N14 c10 r3(0o) sh0 un[invalid(way,way,way,way)] far108
+r3000-coarse-89 OK 11s :: k2W N8 c5 r3(0o) sh0 un[] g8 plain out5 fl0 off0 near165 | k3u N14 c8 r3(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far99
+r3000-coarse-79 OK 13s :: k2W N8 c5 r3(0o) sh0 un[] g8 plain out5 fl0 off0 near25.6 | k3u N14 c8 r3(0o) sh0 un[invalid(way,way,way,way) invalid(way,way,way,way) invalid(way,way,way,way)] far97
+flat-default-1 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl0 off0 near621.8 | k3u N15 c8 r7(0o) sh0 un[] far76
+r3000-coarse-96 OK 14s :: k2W N8 c5 r2(0o) sh0 un[invalid(way,way,way,way)] g7 plain out5 fl0 off0 near159.5 | k3u N14 c10 r3(0o) sh0 un[invalid(way,way,way,way)] far108
+flat-default-2 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl2 off0 near612.5 | k3u N14 c8 r6(0o) sh0 un[] far77
+flat-default-3 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near658.7 | k3u N14 c8 r6(0o) sh0 un[] far72
+flat-default-4 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near625.9 | k3u N14 c8 r6(0o) sh0 un[] far74
+flat-default-5 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl3 off0 near582.3 | k3u N15 c8 r7(0o) sh0 un[] far79
+flat-default-6 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl2 off0 near585.4 | k3u N14 c8 r6(0o) sh0 un[] far70
+flat-default-7 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near605.8 | k3u N14 c8 r6(0o) sh0 un[] far89
+flat-default-8 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near635.8 | k3u N14 c8 r6(0o) sh0 un[] far74
+flat-default-9 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near612.2 | k3u N15 c8 r7(0o) sh0 un[] far81
+flat-default-10 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl0 off0 near632.6 | k3u N14 c8 r6(0o) sh0 un[] far77
+flat-default-11 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near635 | k3u N15 c8 r7(0o) sh0 un[] far79
+flat-default-12 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near624.3 | k3u N15 c8 r7(0o) sh0 un[] far87
+flat-default-13 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near590.2 | k3u N15 c8 r7(0o) sh0 un[] far72
+flat-default-14 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near618.3 | k3u N14 c8 r6(0o) sh0 un[] far68
+flat-default-15 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl1 off0 near632.6 | k3u N14 c8 r6(0o) sh0 un[] far74
+flat-default-16 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl1 off0 near641.4 | k3u N14 c8 r6(0o) sh0 un[] far74
+flat-default-18 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near619.2 | k3u N15 c8 r7(0o) sh0 un[] far79
+flat-default-17 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near649.8 | k3u N15 c8 r7(0o) sh0 un[] far89
+flat-default-19 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near595.4 | k3u N14 c8 r6(0o) sh0 un[] far75
+flat-default-20 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl2 off0 near592.1 | k3u N14 c8 r6(0o) sh0 un[] far71
+flat-default-21 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl1 off0 near633.6 | k3u N14 c8 r6(0o) sh0 un[] far73
+flat-default-22 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near595.6 | k3u N15 c8 r7(0o) sh0 un[] far85
+flat-default-23 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl0 off0 near622.1 | k3u N14 c8 r6(0o) sh0 un[] far76
+flat-default-24 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near570.6 | k3u N14 c8 r6(0o) sh0 un[] far81
+flat-default-25 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near660.3 | k3u N15 c8 r7(0o) sh0 un[] far80
+flat-default-26 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near592.2 | k3u N15 c8 r7(0o) sh0 un[] far78
+flat-default-27 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl0 off0 near647.7 | k3u N14 c8 r6(0o) sh0 un[] far78
+flat-default-28 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl1 off0 near637.2 | k3u N14 c8 r6(0o) sh0 un[] far82
+flat-default-29 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl4 off0 near658.2 | k3u N14 c8 r6(0o) sh0 un[] far79
+flat-default-30 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near599.7 | k3u N14 c8 r6(0o) sh0 un[] far77
+river-default-2 OK 9s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near632.6 | k3u N14 c8 r6(0o) sh0 un[] far87
+river-default-1 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near522.1 | k3u N14 c8 r6(0o) sh0 un[] far79
+river-default-3 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near644.5 | k3u N14 c8 r6(0o) sh0 un[] far71
+river-default-4 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near641.1 | k3u N15 c8 r7(0o) sh0 un[] far87
+river-default-5 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near624.7 | k3u N14 c8 r6(0o) sh0 un[] far80
+river-default-6 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near595.4 | k3u N14 c8 r6(0o) sh0 un[] far76
+river-default-7 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near561.4 | k3u N14 c8 r6(0o) sh0 un[] far71
+river-default-8 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near621.3 | k3u N14 c8 r6(0o) sh0 un[] far79
+river-default-10 OK 9s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near586.8 | k3u N14 c8 r6(0o) sh0 un[] far90
+river-default-9 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl2 off0 near440.6 | k3u N18 c8 r10(0o) sh0 un[] far603
+river-default-11 OK 13s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl1 off0 near635.4 | k3u N19 c8 r11(0o) sh0 un[] far654
+river-default-12 OK 11s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl1 off0 near588.7 | k3u N14 c8 r6(0o) sh0 un[] far81
+river-default-14 OK 9s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl0 off0 near625.5 | k3u N14 c8 r6(0o) sh0 un[] far76
+river-default-13 OK 14s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near660.2 | k3u N21 c8 r13(0o) sh0 un[] far230
+river-default-15 OK 11s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near567.6 | k3u N15 c8 r7(0o) sh0 un[] far82
+river-default-16 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl0 off0 near124.8 | k3u N17 c10 r7(0o) sh0 un[] far368
+river-default-17 OK 9s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near646.8 | k3u N14 c8 r6(0o) sh0 un[] far92
+river-default-18 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl1 off0 near560.3 | k3u N15 c8 r7(0o) sh0 un[] far92
+river-default-19 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near584.8 | k3u N15 c8 r7(0o) sh0 un[] far91
+river-default-20 OK 16s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl3 off0 near672.8 | k3u N15 c8 r7(0o) sh0 un[] far73
+river-default-21 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near520.8 | k3u N14 c8 r6(0o) sh0 un[] far81
+river-default-23 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 9s :: k2W N8 c7 r1(0o) sh0 un[] far692
+river-default-22 OK 11s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near595.6 | k3u N15 c8 r7(0o) sh0 un[] far87
+river-default-24 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near660.3 | k3u N15 c8 r7(0o) sh0 un[] far83
+river-default-25 OK 13s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl0 off0 near442.4 | k3u N14 c8 r6(0o) sh0 un[] far74
+river-default-26 OK 13s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near603.9 | k3u N15 c8 r7(0o) sh0 un[] far77
+river-default-27 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl3 off0 near625.4 | k3u N14 c8 r6(0o) sh0 un[] far72
+river-default-29 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near652.4 | k3u N14 c8 r6(0o) sh0 un[] far78
+river-default-28 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl1 off0 near621.2 | k3u N14 c8 r6(0o) sh0 un[] far83
+river-default-30 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl3 off0 near531 | k3u N14 c8 r6(0o) sh0 un[] far79
+river-default-239 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 13s :: k2W N8 c7 r1(0o) sh0 un[] far673
+river-default-303 OK 13s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl1 off0 near487.1 | k3u N20 c8 r12(0o) sh0 un[] far303
+r60-default-1 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 15s :: k2W N8 c7 r1(0o) sh0 un[] far590
+r60-default-2 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near647.7 | k3u N14 c8 r6(0o) sh0 un[] far85
+r60-default-3 OK 11s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near600.2 | k3u N15 c8 r7(0o) sh0 un[] far79
+r60-default-4 OK 9s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near609 | k3u N15 c8 r7(0o) sh0 un[] far76
+r60-default-5 OK 9s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near595.6 | k3u N15 c8 r7(0o) sh0 un[] far84
+r60-default-6 OK 11s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near597.8 | k3u N15 c8 r7(0o) sh0 un[] far84
+r60-default-7 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl2 off0 near584.1 | k3u N15 c8 r7(0o) sh0 un[] far77
+r60-default-8 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl1 off0 near608.2 | k3u N14 c8 r6(0o) sh0 un[] far89
+r60-default-9 OK 15s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl1 off0 near534.3 | k3u N16 c8 r8(0o) sh0 un[] far151
+r60-default-10 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near614.7 | k3u N15 c8 r7(0o) sh0 un[] far80
+r60-default-11 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 14s :: k2W N8 c9 r0(0o) sh0 un[] far443
+r60-default-12 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 10s :: k2W N8 c7 r1(0o) sh0 un[] far644
+r60-default-14 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl1 off0 near635.2 | k3u N15 c8 r7(0o) sh0 un[] far83
+r60-default-13 OK 20s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near621.2 | k3u N15 c8 r7(0o) sh0 un[] far79
+r60-default-15 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 15s :: k2W N8 c11 r0(0o) sh0 un[] far552
+r60-default-16 OK 15s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out5 fl0 off0 near505 | k3u N16 c8 r8(0o) sh0 un[] far148
+r60-default-17 OK 13s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl0 off0 near532.7 | k3u N21 c8 r13(0o) sh0 un[] far666
+r60-default-18 OK 13s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near569 | k3u N15 c8 r7(0o) sh0 un[] far81
+r60-default-19 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near614.4 | k3u N14 c8 r6(0o) sh0 un[] far81
+r60-default-20 OK 18s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near504.9 | k3u N15 c9 r6(0o) sh0 un[] far80
+r60-default-21 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl2 off0 near594 | k3u N14 c8 r6(0o) sh0 un[] far78
+r60-default-23 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 11s :: k2W N8 c7 r1(0o) sh0 un[] far648
+r60-default-22 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl1 off0 near503.6 | k3u N14 c8 r6(0o) sh0 un[] far76
+r60-default-24 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl0 off0 near633.1 | k3u N15 c8 r7(0o) sh0 un[] far76
+r60-default-25 OK 14s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl2 off0 near601 | k3u N15 c8 r6(0o) sh0 un[invalid(obstacle,obstacle,obstacle,obstacle)] far75
+r60-default-26 OK 11s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl0 off0 near524.5 | k3u N14 c8 r6(0o) sh0 un[] far98
+r60-default-27 OK 9s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl4 off0 near606.8 | k3u N15 c8 r7(0o) sh0 un[] far73
+r60-default-28 OK 11s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl2 off0 near641.4 | k3u N14 c8 r6(0o) sh0 un[] far77
+r60-default-29 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near498.9 | k3u N15 c8 r7(0o) sh0 un[] far79
+r60-default-30 OK 11s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near634.2 | k3u N14 c8 r6(0o) sh0 un[] far83
+r60-default-31 OK 16s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl1 off0 near583.9 | k3u N19 c8 r11(0o) sh0 un[] far248
+r60-default-32 OK 11s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near532.9 | k3u N15 c8 r7(0o) sh0 un[] far79
+r60-default-33 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near519.7 | k3u N20 c8 r12(0o) sh0 un[] far535
+r60-default-34 OK 11s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl3 off0 near411.9 | k3u N18 c8 r10(0o) sh0 un[] far525
+r60-default-35 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near627 | k3u N14 c8 r6(0o) sh0 un[] far82
+r60-default-36 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl0 off0 near568 | k3u N15 c8 r7(0o) sh0 un[] far99
+r60-default-37 OK 9s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near584.6 | k3u N15 c8 r7(0o) sh0 un[] far85
+r60-default-38 OK 14s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl3 off0 near575.1 | k3u N19 c8 r11(0o) sh0 un[] far219
+r60-default-39 OK 13s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near566.6 | k3u N15 c8 r7(0o) sh0 un[] far80
+r60-default-40 OK 11s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near587.4 | k3u N15 c8 r7(0o) sh0 un[] far77
+r60-default-41 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl1 off0 near625.8 | k3u N14 c8 r6(0o) sh0 un[] far73
+r60-default-43 OK 14s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near627.1 | k3u N14 c8 r6(0o) sh0 un[] far80
+r60-default-42 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 17s :: k2W N8 c7 r1(0o) sh0 un[] far631
+r60-default-45 OK 9s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl3 off0 near549.2 | k3u N15 c8 r7(0o) sh0 un[] far83
+r60-default-44 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 16s :: k2W N8 c7 r1(0o) sh0 un[] far587
+r60-default-46 OK 8s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near619 | k3u N14 c8 r6(0o) sh0 un[] far75
+r60-default-47 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 7s :: k2W N8 c7 r1(0o) sh0 un[] far737
+r60-default-48 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near621.2 | k3u N15 c8 r7(0o) sh0 un[] far84
+r60-default-49 OK 11s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl0 off0 near605.3 | k3u N14 c8 r6(0o) sh0 un[] far81
+r60-default-50 OK 16s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near624.9 | k3u N15 c8 r7(0o) sh0 un[] far77
+r60-default-51 OK 16s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near614.4 | k3u N15 c8 r7(0o) sh0 un[] far75
+r60-default-52 OK 15s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near572.7 | k3u N15 c8 r7(0o) sh0 un[] far74
+r60-default-53 OK 16s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl2 off0 near583.2 | k3u N15 c8 r7(0o) sh0 un[] far77
+r60-default-54 OK 20s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl0 off0 near583.9 | k3u N14 c8 r6(0o) sh0 un[] far91
+r60-default-55 OK 13s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl3 off0 near607.3 | k3u N14 c8 r6(0o) sh0 un[] far79
+r60-default-57 OK 13s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl1 off0 near583.7 | k3u N15 c8 r7(0o) sh0 un[] far78
+r60-default-56 OK 16s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near618.2 | k3u N14 c8 r6(0o) sh0 un[] far82
+r60-default-58 OK 13s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl3 off0 near576.6 | k3u N15 c8 r7(0o) sh0 un[] far76
+r60-default-59 OK 18s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl1 off0 near502.7 | k3u N14 c8 r6(0o) sh0 un[] far74
+r60-default-60 OK 15s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out5 fl1 off0 near553.1 | k3u N14 c8 r6(0o) sh0 un[] far79
+r60-default-156 OK 25s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl1 off0 near440.6 | k3u N22 c10 r11(0o) sh0 un[inner] far391
+r60-coarse-1 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 18s :: k2W N8 c7 r1(0o) sh0 un[] far563
+r60-coarse-2 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near647.7 | k3u N14 c8 r6(0o) sh0 un[] far85
+r60-coarse-3 OK 14s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near600.2 | k3u N15 c8 r7(0o) sh0 un[] far79
+r60-coarse-4 OK 13s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near609 | k3u N15 c8 r7(0o) sh0 un[] far76
+r60-coarse-5 OK 14s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl2 off0 near595.6 | k3u N15 c8 r7(0o) sh0 un[] far84
+r60-coarse-6 OK 14s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near597.8 | k3u N15 c8 r7(0o) sh0 un[] far84
+r60-coarse-7 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl2 off0 near584.1 | k3u N15 c8 r7(0o) sh0 un[] far77
+r60-coarse-8 OK 14s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl1 off0 near633.4 | k3u N14 c8 r6(0o) sh0 un[] far89
+r60-coarse-9 OK 16s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl0 off0 near74.9 | k3u N19 c8 r11(0o) sh0 un[] far565
+r60-coarse-10 OK 10s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out7 fl0 off0 near614.7 | k3u N15 c8 r7(0o) sh0 un[] far80
+r60-coarse-11 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 11s :: k2W N8 c7 r1(0o) sh0 un[] far583
+r60-coarse-12 OK 18s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl0 off0 near605.9 | k3u N20 c8 r12(0o) sh0 un[] far264
+r60-coarse-13 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 13s :: k2W N8 c7 r1(0o) sh0 un[] far517
+r60-coarse-14 OK 12s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out8 fl1 off0 near635.2 | k3u N15 c8 r7(0o) sh0 un[] far83
+r60-coarse-15 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 16s :: k2W N8 c10 r0(0o) sh0 un[] far533
+r60-coarse-178 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 13s :: k2W N8 c7 r1(0o) sh0 un[] far350
+r60-coarse-88 OK 20s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl2 off0 near190.5 | k3u N23 c8 r15(0o) sh0 un[] far295
+r60-coarse-188 OK 20s :: k2W N8 c7 r1(0o) sh0 un[] g8 plain out6 fl2 off0 near580.6 | k3u N22 c8 r14(0o) sh0 un[] far266
+r60-coarse-196 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 26s :: k2W N8 c7 r1(0o) sh0 un[] far632
+r60-coarse-197 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 16s :: k2W N8 c7 r1(0o) sh0 un[] far696
+r60-coarse-239 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 13s :: k2W N8 c7 r1(0o) sh0 un[] far673
+r60-coarse-242 NO REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085) 11s :: k2W N8 c7 r1(0o) sh0 un[] far629

@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (10 tests | 1 failed) 2079ms
+   ❯ a later wall is laid by its course (§4.4 S5a *Trace*) (4)
+     × on the small flat site: a gate for each crossing of the edge, on the line and on its road; two batches, the plan and the wall 2076ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (10)
+   Start at  15:48:10
+   Duration  6.24s (transform 53%, tests 34%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.22s · 53% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -249074759 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-249074759 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > a later wall is laid by its course (§4.4 S5a *Trace*) > on the small flat site: a gate for each crossing of the edge, on the line and on its road; two batches, the plan and the wall
+Error: tx 5/L1/callback/fn: Cannot read properties of undefined (reading 'x')
+ ❯ rethrown ../kernel/src/tx/tx.ts:617:10
+    615| function rethrown(t: OpenTx, form: 'declared' | 'callback' | 'dry', e:…
+    616|   const message = e instanceof Error ? e.message : String(e);
+    617|   return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t…
+       |          ^
+    618| }
+    619|
+ ❯ tx ../kernel/src/tx/tx.ts:575:11
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+ ❯ Object.tx test/growth/s5ab/later-course.test.ts:130:106
+ ❯ form src/growth/mainRoads.ts:1308:22
+ ❯ laidOrTraced src/growth/mainRoads.ts:1316:15
+ ❯ Module.traceStep src/growth/mainRoads.ts:1348:15
+ ❯ traced test/growth/s5ab/later-course.test.ts:80:13
+ ❯ onItsCourse test/growth/s5ab/later-course.test.ts:94:14
+ ❯ test/growth/s5ab/later-course.test.ts:133:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'x')
+ ❯ key src/enceinte/trace.ts:104:32
+ ❯ src/enceinte/trace.ts:181:48
+ ❯ Object.traceBase [as trace] src/enceinte/trace.ts:181:32
+ ❯ Object.trace test/growth/s5ab/later-course.test.ts:50:33
+ ❯ trace src/growth/boundary.ts:600:127
+ ❯ traceStage src/growth/boundary.ts:622:16
+ ❯ src/growth/mainRoads.ts:1308:56
+ ❯ ../kernel/src/facade/kernel.ts:351:98
+ ❯ within ../kernel/src/facade/kernel.ts:154:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

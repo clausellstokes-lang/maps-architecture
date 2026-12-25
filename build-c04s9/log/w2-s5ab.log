@@ -1,0 +1,10 @@
+r3000-default-1 OK 15s :: k2W N8 c5 r3(0o) sh0 un[] g8 LAID out0 fl0 off1 near60.5 | k3u N13 c6 r7(0o) sh0 un[] far126
+r3000-default-3 OK 18s :: k2W N8 c4 r4(0o) sh0 un[] g8 LAID out0 fl0 off0 near399.8 | k3u N14 c10 r3(0o) sh0 un[invalid(way,way,way,way)] far113
+r3000-default-6 OK 17s :: k2W N8 c5 r3(0o) sh0 un[] g8 LAID out0 fl0 off0 near329.5 | k3u N13 c11 r1(0o) sh0 un[invalid(way,way,way,way)] far105
+r3000-default-7 OK 21s :: k2W N8 c5 r3(0o) sh0 un[] g8 LAID out0 fl0 off0 near336.5 | k3u N14 c17 r0(0o) sh0 un[] far155
+r60-default-1 OK 24s :: k2W N8 c7 r1(0o) sh0 un[] g8 LAID out0 fl0 off0 near329.3 | k3u N15 c8 r3(1o) sh3 un[inner] far136
+r60-coarse-1 OK 21s :: k2W N8 c7 r1(0o) sh0 un[] g8 LAID out0 fl0 off0 near1.1 | k3u N15 c8 r6(5o) sh0 un[outer] far145
+r60-coarse-88 OK 18s :: k2W N8 c7 r1(0o) sh0 un[] g8 LAID out0 fl0 off0 near156 | k3u N16 c8 r6(4o) sh0 un[outer outer] far147
+r60-default-12 OK 14s :: k2W N8 c7 r1(0o) sh0 un[] g8 LAID out0 fl0 off0 near556.4 | k3u N15 c8 r7(5o) sh0 un[] far134
+r3000-default-2 OK 18s :: k2W N8 c4 r4(0o) sh0 un[] g8 LAID out0 fl0 off0 near326.3 | k3u N14 c7 r7(1o) sh0 un[] far113
+r3000-default-9 OK 10s :: k2W N8 c6 r2(0o) sh0 un[] g8 LAID out0 fl0 off0 near143.4 | k3u N14 c9 r5(2o) sh0 un[] far121

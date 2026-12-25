@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/mu2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -684033585 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-684033585 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (14 tests | 1 failed) 9062ms
+   ❯ a later wall is laid by its course (§4.4 S5a *Trace*) (8)
+     × over a river: the water crossings handed on are the course's, a water gate at each 5852ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > a later wall is laid by its course (§4.4 S5a *Trace*) > over a river: the water crossings handed on are the course's, a water gate at each
+AssertionError: expected { laid: false, …(3) } to deeply equal { laid: true, why: null, …(2) }
+
+- Expected
++ Received
+
+@@ -6,8 +6,8 @@
+        "index": 0,
+        "turnCdeg": 1367,
+        "why": "outward",
+      },
+    ],
+-   "laid": true,
+-   "why": null,
++   "laid": false,
++   "why": "E_INVARIANT trace: gate gate:5 is not on the committed trace at its point (§4.2 S3 (9))",
+  }
+
+ ❯ onItsCourse test/growth/s5ab/later-course.test.ts:101:35
+     99|   if (tr === null) throw new Error('later-course.test: no trace');
+    100|   const course = seen.courses[0];
+    101|   expect(tr.traced.report.course).toEqual({ laid: true, why: null, hel…
+       |                                   ^
+    102|   const plat = state.kernel.plat(GROUND);
+    103|   const ways = roleEdges(plat, 'way');
+ ❯ test/growth/s5ab/later-course.test.ts:142:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (14)
+   Start at  17:49:17
+   Duration  13.57s (tests 68%, transform 28%, import 4%)
+
+  Transform  |layout| transforming modules took 3.68s · 28% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

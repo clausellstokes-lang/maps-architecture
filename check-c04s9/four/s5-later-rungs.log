@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/m0
+
+ ↓ |layout| test/enceinte/s5seeds.test.ts (26 tests | 26 skipped)
+
+ Test Files  1 skipped (1)
+      Tests  26 skipped (26)
+   Start at  19:28:46
+   Duration  4.43s (transform 85%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.63s · 85% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-c04s9/four/s5-later-rungs.json

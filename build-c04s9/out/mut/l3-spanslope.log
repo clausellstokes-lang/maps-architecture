@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/spawn.test.ts (10 tests | 1 failed) 1096ms
+   ❯ spawnPrimaries (9)
+     × a ring cut into islands: with the outside handed in, the pick falls in the widest gap, on the outside node, and says so 25ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (10)
+   Start at  16:15:35
+   Duration  5.28s (transform 63%, tests 22%, import 14%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.19s · 63% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1262005101 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1262005101 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/spawn.test.ts > spawnPrimaries > a ring cut into islands: with the outside handed in, the pick falls in the widest gap, on the outside node, and says so
+AssertionError: expected 26551 to be 26564 // Object.is equality
+
+- Expected
++ Received
+
+- 26564
++ 26551
+
+ ❯ test/growth/s5ab/spawn.test.ts:241:29
+    239|       if (p.outside) expect(p.at).toEqual(L.points[v]);
+    240|       else expect(b2.set.contour).toContainEqual(p.at);
+    241|       expect(p.bearingCdeg).toBe(bearing(p.at.x - c.x, p.at.y - c.y));
+       |                             ^
+    242|     }
+    243|     // An outside node that does not reach the frame, or that no road …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

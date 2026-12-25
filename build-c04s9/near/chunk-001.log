@@ -1,0 +1,69 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/held.test.ts (8 tests) 167674ms
+   ✓ the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) (8)
+     ✓ relief-60 default at the test size, seed 12: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall) 12219ms
+     ✓ the small river frame, seed 9: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall) 1401ms
+     ✓ relief-60 default at CITY, seed 156: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to it) 28145ms
+     ✓ RIVER at the test size, seed 2: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to it) 5663ms
+     ✓ relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 27672ms
+     ✓ relief-60 default seed 84 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 29000ms
+     ✓ relief-60 default seed 156 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 32943ms
+     ✓ relief-60 default seed 162 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 30613ms
+ ✓ |layout| test/growth/s5ab/later-course.test.ts (10 tests) 78093ms
+   ✓ a later wall is laid by its course (§4.4 S5a *Trace*) (4)
+     ✓ on the small flat site: a gate for each crossing of the edge, on the line and on its road; two batches, the plan and the wall 5822ms
+     ✓ over a river: the water crossings handed on are the course's, a water gate at each 10791ms
+     ✓ relief-60 at the test size, seed 17: one road crosses the laid wall once more off its gate, counted and no gate 6869ms
+     ✓ relief-3000 at CITY, seed 1: a road runs 2.8 m along the wall into its gate, and is not counted 21438ms
+   ✓ where the course is not taken the stage is traced on its edge (6)
+     ✓ the course's own reason: every gate within the snap of its road's crossing of the edge, no laid line handed on 2146ms
+     ✓ the strips of the laid line refused: nothing of it stays, the arena digest for digest the one with the course switched off 5246ms
+     ✓ the trace of the laid line refused: nothing of it stays, the arena digest for digest the one with the course switched off 3864ms
+     ✓ a road that does not cross the line at its own gate: by name, no laid line tried 1933ms
+     ✓ two gates of one road that find the same crossing, relief-3000 at CITY, seed 11: a gate each, on the edge 10658ms
+     ✓ the plain trace's second try is a batch of its own, made only where the insertion moved the first past the band (C-0567) 9323ms
+ ✓ |layout| test/growth/s5ab/held-unit.test.ts (2 tests) 2495ms
+   ✓ what the held enclosure takes (N-49, N-60; C-0475 (2)) (2)
+     ✓ every dry node inside the standing wall or its clearance that T reaches, and no dry node it does not 1374ms
+     ✓ the water along which the wall runs: the next edge holds the wall in the river, not its dry bank alone 1119ms
+ ✓ |layout| test/growth/s5ab/growth.test.ts (13 tests) 68020ms
+   ✓ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 34603ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 3559ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 7048ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad stream 7292ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 3464ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 2808ms
+   ✓ S5a / S5b on the frames whose stages take the other branches (3)
+     ✓ N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 3643ms
+     ✓ a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 3) 3646ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (a made case) 1762ms
+ ✓ |layout| test/growth/s5ab/guards.test.ts (15 tests) 20ms
+ ✓ |layout| test/growth/s5ab/held-coarse.test.ts (16 tests) 336150ms
+   ✓ towns whose second wall was refused for its edge commit S5 (C-0475 (2); N-92) (16)
+     ✓ relief-60 coarse seed 88: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 20950ms
+     ✓ relief-60 coarse seed 178: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 19019ms
+     ✓ relief-60 coarse seed 188: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 15719ms
+     ✓ relief-60 coarse seed 196: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 32530ms
+     ✓ relief-60 coarse seed 197: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 32596ms
+     ✓ relief-60 coarse seed 1: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 22221ms
+     ✓ relief-60 coarse seed 239: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 16071ms
+     ✓ relief-60 default seed 1: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 24295ms
+     ✓ relief-60 default seed 11: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 17307ms
+     ✓ relief-60 default seed 12: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 18785ms
+     ✓ relief-60 default seed 15: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 21413ms
+     ✓ relief-60 default seed 23: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 14890ms
+     ✓ relief-60 default seed 42: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 20184ms
+     ✓ relief-60 default seed 44: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 26702ms
+     ✓ relief-60 default seed 47: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 15933ms
+     ✓ river default seed 239: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 17526ms
+
+ Test Files  6 passed (6)
+      Tests  64 passed (64)
+   Start at  15:18:56
+   Duration  663.71s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-c04s9/near/chunk-001.json

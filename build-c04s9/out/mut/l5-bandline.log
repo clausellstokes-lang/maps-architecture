@@ -1,0 +1,282 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (10 tests | 1 failed) 3065ms
+   ❯ a later wall is laid by its course (§4.4 S5a *Trace*) (4)
+     × on the small flat site: a gate for each crossing of the edge, on the line and on its road; two batches, the plan and the wall 3063ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (10)
+   Start at  15:48:17
+   Duration  8.02s (transform 52%, tests 39%, import 8%)
+
+  Transform  |layout| transforming modules took 4.04s · 52% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -410186407 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-410186407 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > a later wall is laid by its course (§4.4 S5a *Trace*) > on the small flat site: a gate for each crossing of the edge, on the line and on its road; two batches, the plan and the wall
+AssertionError: expected [ { x: 2892, y: -30710 }, …(28) ] to deeply equal [ { x: 2385, y: -30414 }, …(45) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": 2385,
+-     "y": -30414,
++     "x": 2892,
++     "y": -30710,
+    },
+    {
+-     "x": 6977,
+-     "y": -30708,
++     "x": 8986,
++     "y": -29749,
+    },
+    {
+-     "x": 10336,
+-     "y": -30783,
++     "x": 15170,
++     "y": -26158,
+    },
+    {
+-     "x": 12328,
+-     "y": -30343,
++     "x": 20921,
++     "y": -22819,
+    },
+    {
+-     "x": 18480,
+-     "y": -27431,
++     "x": 24638,
++     "y": -18321,
+    },
+    {
+-     "x": 21455,
+-     "y": -24255,
++     "x": 27254,
++     "y": -13069,
+    },
+    {
+-     "x": 22769,
+-     "y": -22008,
++     "x": 29148,
++     "y": -7529,
+    },
+    {
+-     "x": 23968,
+-     "y": -19409,
++     "x": 30346,
++     "y": -1782,
+    },
+    {
+-     "x": 26401,
+-     "y": -12908,
++     "x": 30384,
++     "y": 4096,
+    },
+    {
+-     "x": 27994,
+-     "y": -8440,
++     "x": 28273,
++     "y": 10830,
+    },
+    {
+-     "x": 29946,
+-     "y": -2092,
++     "x": 26154,
++     "y": 17588,
+    },
+    {
+-     "x": 30941,
+-     "y": 2055,
++     "x": 21951,
++     "y": 22594,
+    },
+    {
+-     "x": 31479,
+-     "y": 6967,
++     "x": 16305,
++     "y": 26237,
+    },
+    {
+-     "x": 30825,
+-     "y": 10668,
++     "x": 10048,
++     "y": 28785,
+    },
+    {
+-     "x": 29248,
+-     "y": 15339,
++     "x": 3579,
++     "y": 30598,
+    },
+    {
+-     "x": 26388,
+-     "y": 19254,
++     "x": -3086,
++     "y": 31557,
+    },
+    {
+-     "x": 23146,
+-     "y": 22039,
++     "x": -9747,
++     "y": 30840,
+    },
+    {
+-     "x": 19492,
+-     "y": 24303,
++     "x": -15683,
++     "y": 27448,
+    },
+    {
+-     "x": 15429,
+-     "y": 26292,
++     "x": -21308,
++     "y": 24234,
+    },
+    {
+-     "x": 10793,
+-     "y": 27790,
++     "x": -25460,
++     "y": 18572,
+    },
+    {
+-     "x": 7044,
+-     "y": 28778,
++     "x": -28002,
++     "y": 12036,
+    },
+    {
+-     "x": 2801,
+-     "y": 29883,
++     "x": -29373,
++     "y": 5091,
+    },
+    {
+-     "x": 83,
+-     "y": 30530,
+-   },
+-   {
+-     "x": -5989,
+-     "y": 31914,
+-   },
+-   {
+-     "x": -8749,
+-     "y": 32277,
+-   },
+-   {
+-     "x": -13244,
+-     "y": 31976,
+-   },
+-   {
+-     "x": -19138,
+-     "y": 29075,
+-   },
+-   {
+-     "x": -22228,
+-     "y": 25391,
++     "x": -29364,
++     "y": -1926,
+    },
+    {
+-     "x": -23931,
+-     "y": 21723,
+-   },
+-   {
+-     "x": -25236,
+-     "y": 17514,
+-   },
+-   {
+-     "x": -26160,
+-     "y": 14738,
+-   },
+-   {
+-     "x": -27080,
+-     "y": 12054,
+-   },
+-   {
+-     "x": -28031,
+-     "y": 8918,
+-   },
+-   {
+-     "x": -29080,
+-     "y": 4407,
+-   },
+-   {
+-     "x": -29483,
+-     "y": 1772,
+-   },
+-   {
+-     "x": -29580,
+-     "y": -2287,
+-   },
+-   {
+-     "x": -28215,
+-     "y": -8600,
+-   },
+-   {
+-     "x": -25928,
+-     "y": -13069,
+-   },
+-   {
+-     "x": -23973,
+-     "y": -15861,
+-   },
+-   {
+-     "x": -22287,
+-     "y": -17947,
+-   },
+-   {
+-     "x": -19635,
+-     "y": -20796,
++     "x": -27517,
++     "y": -8552,
+    },
+    {
+-     "x": -16288,
+-     "y": -23803,
++     "x": -23337,
++     "y": -14778,
+    },
+    {
+-     "x": -12518,
+-     "y": -26276,
++     "x": -19097,
++     "y": -21092,
+    },
+    {
+-     "x": -9294,
+-     "y": -27746,
++     "x": -14511,
++     "y": -25136,
+    },
+    {
+-     "x": -6407,
+-     "y": -28693,
++     "x": -9124,
++     "y": -28115,
+    },
+    {
+-     "x": -2250,
+-     "y": -29637,
++     "x": -3235,
++     "y": -30017,
+    },
+  ]
+
+ ❯ onItsCourse test/growth/s5ab/later-course.test.ts:116:22
+    114|   expect(seen.traces.length).toBe(1);
+    115|   const { laid } = seen.traces[0].opts;
+    116|   expect(laid?.edge).toEqual(st.boundary?.set.outline);
+       |                      ^
+    117|   expect(laid?.crossings).toEqual(course.crossings);
+    118|   const moved = course.line.map((q) => gates[course.gates.findIndex((g…
+ ❯ test/growth/s5ab/later-course.test.ts:133:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

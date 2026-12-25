@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/mu1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -386991571 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-386991571 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (14 tests | 1 failed) 119019ms
+   ❯ where the course is not taken the stage is traced on its edge (6)
+     × two gates of one road that find the same crossing, relief-3000 at CITY, seed 11: a gate each, on the edge 10967ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > where the course is not taken the stage is traced on its edge > two gates of one road that find the same crossing, relief-3000 at CITY, seed 11: a gate each, on the edge
+AssertionError: expected { laid: true, why: null, …(2) } to match object { laid: false, …(1) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "laid": false,
+-   "why": "two gates find the same crossing of their street with the line",
++   "laid": true,
++   "why": null,
+  }
+
+ ❯ test/growth/s5ab/later-course.test.ts:220:44
+    218|     const xs = asked(state);
+    219|     const st = traced(state);
+    220|     expect(st.trace?.traced.report.course).toMatchObject({ laid: false…
+       |                                            ^
+    221|     expect(new Set(xs.map((x) => x.way)).size).toBeLessThan(xs.length);
+    222|     const places = st.gates.filter((g) => g.kind === 'main').map((g) =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (14)
+   Start at  17:49:17
+   Duration  123.54s (tests 96%, transform 3%)
+

@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/mu1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 292288202 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=292288202 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/spawn.test.ts (10 tests | 1 failed) 888ms
+   ❯ spawnPrimaries (9)
+     × a ring cut into islands: with the outside handed in, the pick falls in the widest gap, on the outside node, and says so 30ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/spawn.test.ts > spawnPrimaries > a ring cut into islands: with the outside handed in, the pick falls in the widest gap, on the outside node, and says so
+AssertionError: expected { x: -82625, y: -6493 } to deeply equal { x: -83932, y: -6400 }
+
+- Expected
++ Received
+
+  {
+-   "x": -83932,
+-   "y": -6400,
++   "x": -82625,
++   "y": -6493,
+  }
+
+ ❯ test/growth/s5ab/spawn.test.ts:239:35
+    237|       const [u, v] = p.edge;
+    238|       expect(p.outside).toBe(island[u] !== 1);
+    239|       if (p.outside) expect(p.at).toEqual(L.points[v]);
+       |                                   ^
+    240|       else expect(b2.set.contour).toContainEqual(p.at);
+    241|       expect(p.bearingCdeg).toBe(bearing(p.at.x - c.x, p.at.y - c.y));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 8 passed (10)
+   Start at  17:56:43
+   Duration  5.47s (transform 71%, tests 17%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.73s · 71% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/mu2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1364920366 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1364920366 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (14 tests | 1 failed) 2780ms
+   ❯ a later wall is laid by its course (§4.4 S5a *Trace*) (8)
+     × on the small flat site: a gate for each crossing of the edge, on the line and on its road; two batches, the plan and the wall 2769ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > a later wall is laid by its course (§4.4 S5a *Trace*) > on the small flat site: a gate for each crossing of the edge, on the line and on its road; two batches, the plan and the wall
+AssertionError: expected { laid: false, …(3) } to deeply equal { laid: true, why: null, …(2) }
+
+- Expected
++ Received
+
+  {
+    "furtherCrossings": 0,
+    "held": [],
+-   "laid": true,
+-   "why": null,
++   "laid": false,
++   "why": "E_INVARIANT S5a: the gate vertex of crossing 0 landed at (16292, -28467), not where it was planned (15170, -26158)",
+  }
+
+ ❯ onItsCourse test/growth/s5ab/later-course.test.ts:101:35
+     99|   if (tr === null) throw new Error('later-course.test: no trace');
+    100|   const course = seen.courses[0];
+    101|   expect(tr.traced.report.course).toEqual({ laid: true, why: null, hel…
+       |                                   ^
+    102|   const plat = state.kernel.plat(GROUND);
+    103|   const ways = roleEdges(plat, 'way');
+ ❯ test/growth/s5ab/later-course.test.ts:135:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (14)
+   Start at  17:45:37
+   Duration  7.05s (transform 51%, tests 40%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.50s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

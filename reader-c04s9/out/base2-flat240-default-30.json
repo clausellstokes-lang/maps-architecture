@@ -1,0 +1,180 @@
+{
+ "town": "flat240-default-30",
+ "w1": 67,
+ "ok": true,
+ "stages": [
+  {
+   "k": 1,
+   "walled": true,
+   "n": 7,
+   "c": 0,
+   "picks": 0,
+   "roads": 0,
+   "short": 0,
+   "unserved": [],
+   "redraws": 0,
+   "folded": null,
+   "capped": false,
+   "landHa": 137.48,
+   "askHa": 137.5,
+   "ownHa": 137.48,
+   "bear": [],
+   "cb": [],
+   "gates": 7,
+   "at": [
+    {
+     "id": "gate:0",
+     "out": 0.2,
+     "min": 180
+    },
+    {
+     "id": "gate:1",
+     "out": 0.2,
+     "min": 180
+    },
+    {
+     "id": "gate:2",
+     "out": 2.5,
+     "min": 177
+    },
+    {
+     "id": "gate:3",
+     "out": 2.9,
+     "min": 177
+    },
+    {
+     "id": "gate:4",
+     "out": 8.8,
+     "min": 171
+    },
+    {
+     "id": "gate:5",
+     "out": 4.7,
+     "min": 175
+    },
+    {
+     "id": "gate:6",
+     "out": 7.6,
+     "min": 172
+    }
+   ],
+   "badGate": [],
+   "water": [],
+   "nearM": 454,
+   "offGate": [],
+   "maxCorner": 28,
+   "turning": 1.7
+  },
+  {
+   "k": 2,
+   "walled": true,
+   "n": 8,
+   "c": 7,
+   "picks": 1,
+   "roads": 1,
+   "short": 0,
+   "unserved": [],
+   "redraws": 0,
+   "folded": null,
+   "capped": false,
+   "landHa": 220.02,
+   "askHa": 220,
+   "ownHa": 220.02,
+   "bear": [
+    21
+   ],
+   "cb": [
+    67,
+    97,
+    151,
+    185,
+    248,
+    280,
+    334
+   ],
+   "prevOut": 0,
+   "farM": 321,
+   "course": null,
+   "dep": 869.5495514624067,
+   "gates": 8,
+   "at": [
+    {
+     "id": "gate:7",
+     "out": -2.9,
+     "min": 151
+    },
+    {
+     "id": "gate:8",
+     "out": -1.7,
+     "min": 156
+    },
+    {
+     "id": "gate:9",
+     "out": -1.5,
+     "min": 172
+    },
+    {
+     "id": "gate:10",
+     "out": -0.9,
+     "min": 179
+    },
+    {
+     "id": "gate:11",
+     "out": -17.8,
+     "min": 151
+    },
+    {
+     "id": "gate:12",
+     "out": 0.3,
+     "min": 179
+    },
+    {
+     "id": "gate:13",
+     "out": -24.7,
+     "min": 155
+    },
+    {
+     "id": "gate:14",
+     "out": -2.4,
+     "min": 174
+    }
+   ],
+   "badGate": [],
+   "water": [],
+   "nearM": 408,
+   "offGate": [],
+   "maxCorner": 44,
+   "turning": 5.4
+  },
+  {
+   "k": 3,
+   "walled": false,
+   "n": 14,
+   "c": 8,
+   "picks": 0,
+   "roads": 0,
+   "short": 6,
+   "unserved": [],
+   "redraws": 0,
+   "folded": null,
+   "capped": true,
+   "landHa": 224.19,
+   "askHa": 250,
+   "ownHa": 224.19,
+   "bear": [],
+   "cb": [
+    21,
+    67,
+    97,
+    151,
+    185,
+    248,
+    280,
+    334
+   ],
+   "prevOut": 66,
+   "farM": 93
+  }
+ ],
+ "s": 2
+}

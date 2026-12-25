@@ -1,0 +1,67 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  15:34:01
+   Duration  31.09s (tests 87%, transform 10%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -275676163 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-275676163 draws the same cases (Q96, C-0057)
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:34:33
+   Duration  233.31s (tests 98%, transform 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2116731299 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2116731299 draws the same cases (Q96, C-0057)
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/later-roads.test.ts (12 tests | 1 failed) 25746ms
+   ❯ an unwalled stage keeps the floor (§4.4 S5b) (4)
+     × a road that stays outside comes to its place by another way than it leaves: with one passage there it is unserved, not laid over itself 4074ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (12)
+   Start at  16:14:06
+   Duration  30.59s (tests 85%, transform 13%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 29493703 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=29493703 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-roads.test.ts > an unwalled stage keeps the floor (§4.4 S5b) > a road that stays outside comes to its place by another way than it leaves: with one passage there it is unserved, not laid over itself
+AssertionError: expected [ { stage: 3, pick: +0, …(2) } ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    {
++     "faults": [
++       "self",
++       "self",
++       "self",
++       "self",
++     ],
+      "pick": 0,
+      "stage": 3,
+-     "why": "inner",
++     "why": "invalid",
+    },
+  ]
+
+ ❯ test/growth/s5ab/later-roads.test.ts:228:25
+    226|     const st = step(state, 3);
+    227|     expect(st.picks.map((p) => [p.outside, p.edge])).toEqual([[true, […
+    228|     expect(st.unserved).toEqual([{ stage: 3, pick: 0, why: 'inner' }]);
+       |                         ^
+    229|     expect(st.roads).toEqual([]);
+    230|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/mu1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 943300660 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=943300660 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (14 tests | 1 failed) 99533ms
+   ❯ where the course is not taken the stage is traced on its edge (6)
+     × the strips of the laid line refused: nothing of it stays, the arena digest for digest the one with the course switched off 4045ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > where the course is not taken the stage is traced on its edge > the strips of the laid line refused: nothing of it stays, the arena digest for digest the one with the course switched off
+Error: later-course.test: E_INVARIANT planted: the strips of the laid line
+ ❯ traced test/growth/s5ab/later-course.test.ts:84:20
+     82| function traced(state: GrowthState): GrowthStage {
+     83|   const t = traceStep(state, 2);
+     84|   if (!t.ok) throw new Error(`later-course.test: ${t.code} ${t.detail}…
+       |                    ^
+     85|   return t.value;
+     86| }
+ ❯ test/growth/s5ab/later-course.test.ts:195:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (14)
+   Start at  17:45:55
+   Duration  103.69s (tests 96%, transform 3%, import 1%)
+

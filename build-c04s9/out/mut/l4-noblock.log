@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/spawn.test.ts (10 tests | 1 failed) 986ms
+   ❯ spawnPrimaries (9)
+     × nested without a floor: a smaller count is a prefix of a larger one; one block of draws whatever is asked 16ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (10)
+   Start at  15:47:47
+   Duration  5.70s (transform 68%, tests 18%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.74s · 68% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1313716502 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1313716502 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/spawn.test.ts > spawnPrimaries > nested without a floor: a smaller count is a prefix of a larger one; one block of draws whatever is asked
+AssertionError: N_k 0: expected 0.9994750022888184 to be 0.6743248701095581 // Object.is equality
+
+- Expected
++ Received
+
+- 0.6743248701095581
++ 0.9994750022888184
+
+ ❯ test/growth/s5ab/spawn.test.ts:149:50
+    147|       const used: Stream = mainRoadStream(s);
+    148|       expect(spawnPrimaries(b2, n, SEVEN, used, { centre: s.site.centr…
+    149|       expect(used.float01(), `N_k ${String(n)}`).toBe(after(s, 360 * M…
+       |                                                  ^
+    150|     }
+    151|     // Deterministic: the same stream gives the same picks.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

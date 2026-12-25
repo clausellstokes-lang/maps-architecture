@@ -1,0 +1,183 @@
+== 0. records: tree 193 of 193 | base (mine) 40 of 40
+   no record: []
+   crashes (not REFUSED): []
+== 1. refusals (S1-S5 whole)
+  list A (the 28 the base refuses): 28 towns; base refuses 28, tree refuses 4
+     TREE REFUSES river240:default:6 | base: refused | REFUSED S5a 2: E_INVARIANT S5a's strips: a setback vertex of enceinte:2 (77453, -34215) lies in water:river:0 (§4.8: the strips end at the banks)
+     TREE REFUSES river240:default:8 | base: refused | REFUSED S5a 2: E_INVARIANT layStrips: a setback vertex (-77461, 67448) lies beyond the frame (§4.13 wall × frame; N-54 (1))
+     TREE REFUSES river240:default:10 | base: refused | REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace crosses the core after the union-simplify rung on the smoothed boundary (core); the later rungs are notBuilt('M1') (§5.2; C-0085)
+     TREE REFUSES river300:default:10 | base: refused | REFUSED S5a 2: E_INVARIANT S5a's strips: a setback vertex of enceinte:2 (-7823, -86602) lies in water:river:0 (§4.8: the strips end at the banks)
+  list B (every third of the others): 106 towns; base refuses 0, tree refuses 0
+  list C (my own 40): 40 towns; base refuses 2, tree refuses 0
+     base refused, tree builds: r60:default:62 | REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary 
+     base refused, tree builds: r60:default:64 | REFUSED S5a 2: E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary 
+  list D (named towns): 19 towns; base refuses 0, tree refuses 0
+  RISE (refused on the tree, built on the base): []
+== 2. against the builder's records (n2 where it has the town, else n1)
+  compared {'n2': 109, 'none': 40, 'n1': 44} | equal in every field read: 149 | differ: 4
+   DIFF r3000:default:17 n2 ['k2 furtherCrossings 0 / 1 (n2)']
+   DIFF r3000:default:29 n2 ['k2 furtherCrossings 0 / 2 (n2)']
+   DIFF r60s:default:16 n2 ['k2 furtherCrossings 0 / 2 (n2)']
+   DIFF r60s:default:36 n2 ['k2 furtherCrossings 0 / 1 (n2)']
+== 3. the lines on the towns (tree records)
+  walled: outward corner of the edge over 60: 30
+       flat240:default:9 k2 86
+       flat240:default:15 k2 107
+       flat240:default:18 k2 103
+       flat240:default:21 k2 80
+       flat300:default:3 k2 99
+       flat300:default:6 k2 101
+       flat300:default:9 k2 89
+       flat300:default:12 k2 109
+       flat300:default:15 k2 102
+       flat300:default:18 k2 100
+       flat400:default:10 k2 94
+       flat400:default:16 k2 92
+       r60:coarse:88 k2 102
+       r60:coarse:196 k2 69
+       r60:coarse:197 k2 65
+       r60:coarse:242 k2 66
+       r60:default:44 k2 114
+       r60:default:62 k2 78
+       r60s:default:13 k2 62
+       river:default:239 k2 84
+       river240:default:2 k2 108
+       river240:default:10 k2 83
+       river30:default:1 k2 90
+       river30:default:4 k2 77
+       river300:default:1 k2 119
+       river300:default:2 k2 90
+       river300:default:5 k2 126
+       river300:default:8 k2 93
+       river300:default:10 k2 99
+       river400:default:8 k2 89
+  short on a stage that is not capped: 6
+       flat300:default:15 k3 4
+       r60:default:1 k3 3
+       r60:default:44 k3 2
+       r60:default:64 k3 2
+       r60s:default:23 k3 1
+       river300:default:2 k3 1
+  unwalled: edge more than 200 m beyond the last wall: 1
+       hill200+d:default:3 k3 258 m
+  set land != threshold land by more than a cell: 6
+       r60:coarse:15 k3 land 250.01 own 250.44 ask 250
+       r60:coarse:16 k3 land 250.01 own 250.93 ask 250
+       r60:default:1 k3 land 250.01 own 251.42 ask 250
+       r60:default:33 k3 land 250.01 own 250.88 ask 250
+       river:default:16 k3 land 250.01 own 250.61 ask 250
+       river+g:default:16 k3 land 250.01 own 250.61 ask 250
+  walled: points of the wall before outside the edge: 1
+       river240:default:10 k2 1
+  unserved by reason, tree: {'flat240': {'invalid(obstacle,obstacle,obstacle,obstacle)': 1, 'inner': 1}, 'flat300': {'inner': 1}, 'hill200+d': {'invalid(way,way,way,way)': 1}, 'r3000:coarse': {'invalid(way,way,way,way)': 3}, 'r3000:default': {'invalid(way,way,way,way)': 19, 'outer': 6}, 'r60:coarse': {'outer': 4, 'invalid(obstacle,obstacle,obstacle,obstacle)': 1}, 'r60:default': {'inner': 1, 'invalid(way,way,way,way)': 1}}
+  unserved by reason, base (same towns that built): {'flat240': {'invalid(way)': 1, 'invalid(outline,outline,outline,outline)': 1}, 'r3000+g': {'invalid(way,way,way,way)': 4, 'outer': 1}, 'r3000:coarse': {'invalid(way,way,way,way)': 28, 'outer': 1}, 'r3000:default': {'invalid(way,way,way,way)': 96, 'outer': 4, 'invalid(way,obstacle,obstacle,obstacle)': 1}, 'r60:coarse': {'outer': 1}, 'r60:default': {'inner': 1}, 'r60s': {'outer': 1}, 'river240': {'inner': 1}, 'river300': {'invalid(obstacle,obstacle,obstacle,obstacle)': 1}}
+  roads laid on later stages: {'flat': 113, 'flat240': 15, 'flat300': 36, 'flat400': 51, 'hill200+d': 10, 'r3000+g': 10, 'r3000:coarse': 78, 'r3000:default': 242, 'r60+d': 11, 'r60:coarse': 156, 'r60:default': 268, 'r60s': 34, 'river': 154, 'river+g': 7, 'river240': 6, 'river30': 0, 'river300': 29, 'river400': 22} | outside: 469
+  stages that leave more unserved than the base:
+       flat240:default:18 k3 ['invalid(obstacle,obstacle,obstacle,obstacle)', 'inner'] / base []
+       flat300:default:9 k3 ['inner'] / base []
+       hill200+d:default:3 k3 ['invalid(way,way,way,way)'] / base []
+       r3000:default:11 k3 ['invalid(way,way,way,way)', 'outer', 'outer'] / base ['invalid(way,way,way,way)', 'invalid(way,way,way,way)']
+       r3000:default:39 k3 ['invalid(way,way,way,way)', 'invalid(way,way,way,way)', 'invalid(way,way,way,way)', 'invalid(way,way,way,way)'] / base ['invalid(way,way,way,way)', 'invalid(way,way,way,way)', 'invalid(way,way,way,way)']
+       r3000:default:40 k2 ['invalid(way,way,way,way)'] / base []
+       r60:coarse:88 k3 ['outer', 'outer'] / base []
+== 4. the wall's bars
+ ---- walls of stage 2 (CITY)
+  flat: 15 walls (15 on their course), 120 gates, 0 water gates; turning median 1.86 most 1.92; nudge pooled 0.00 % farthest 0.21 m
+  river: 20 walls (20 on their course), 160 gates, 14 water gates; turning median 1.8900000000000001 most 2.79; nudge pooled 0.08 % farthest 0.63 m
+       outward corner over 60 1 ['9 62 deg, bank 0 m, frame 1828 m, gate False']
+       road gate outward over 10 1 ['16 gate:11 10.9 laid held=[{"at": "gate", "index": 4, "why": "outward", "turnCdeg": 1091}]']
+       water gate outward over 10 1 ['34 gate:w2 12.5 held=[{"at": "water", "index": 0, "why": "outward", "turnCdeg": 1254}]']
+  r60:default: 35 walls (35 on their course), 280 gates, 36 water gates; turning median 2.01 most 2.77; nudge pooled 0.02 % farthest 0.36 m
+       outward corner over 60 1 ['42 80 deg, bank 0 m, frame 1798 m, gate False']
+       road gate outward over 10 1 ['15 gate:11 17.1 laid held=[{"at": "gate", "index": 4, "why": "outward", "turnCdeg": 1708}]']
+       vertex within 12 m of a bank point 2 ['42 [4.1, 2.3]', '44 [7.3]']
+       water gate outward over 10 2 ['11 gate:w2 10.1 held=[{"at": "water", "index": 0, "why": "outward", "turnCdeg": 1012}]', '47 gate:w2 13.5 held=[{"at": "water", "index": 0, "why": "outward", "turnCdeg": 1354}]']
+       ways through the wall off a gate (mine / the report) 1 ["64 1/0 ['way:57@66717,-57115']"]
+  r60:coarse: 20 walls (19 on their course), 160 gates, 34 water gates; turning median 2.2199999999999998 most 3.62; nudge pooled 0.49 % farthest 2.67 m
+       outward corner over 60 2 ['1 66 deg, bank 0 m, frame 1664 m, gate False', '16 62 deg, bank 0 m, frame 1669 m, gate False']
+       outward corner over 60 NOT at a bank point 1 ['17 67 deg, bank None m, frame 1803 m, gate False']
+       over 3 % of the length moved under the nudge 1 ['197 4.9 %']
+       road gate outward over 10 9 ['196 gate:13 18.2 laid held=[{"at": "gate", "index": 6, "why": "outward", "turnCdeg": 1816}]', '197 gate:7 27.8 TRACED held=[{"at": "gate", "index": 3, "why": "far", "turnCdeg": 8839}, {"at": "water", "index": 1, "why": "outward", "turnCdeg": 1296}]', '197 gate:8 35.6 TRACED held=[{"at": "gate", "index": 3, "why": "far", "turnCdeg": 8839}, {"at": "water", "index": 1, "why": "outward", "turnCdeg": 1296}]', '197 gate:9 30.3 TRACED held=[{"at": "gate", "index": 3, "why": "far", "turnCdeg": 8839}, {"at": "water", "index": 1, "why": "outward", "turnCdeg": 1296}]', '197 gate:10 63.1 TRACED held=[{"at": "gate", "index": 3, "why": "far", "turnCdeg": 8839}, {"at": "water", "index": 1, "why": "outward", "turnCdeg": 1296}]', '197 gate:11 34 TRACED held=[{"at": "gate", "index": 3, "why": "far", "turnCdeg": 8839}, {"at": "water", "index": 1, "why": "outward", "turnCdeg": 1296}]', '197 gate:12 34.4 TRACED held=[{"at": "gate", "index": 3, "why": "far", "turnCdeg": 8839}, {"at": "water", "index": 1, "why": "outward", "turnCdeg": 1296}]', '197 gate:13 31.6 TRACED held=[{"at": "gate", "index": 3, "why": "far", "turnCdeg": 8839}, {"at": "water", "index": 1, "why": "outward", "turnCdeg": 1296}]', '242 gate:10 12.8 laid held=[{"at": "gate", "index": 3, "why": "outward", "turnCdeg": 1285}]']
+       traced, not on its course 1 ["197: E_INVARIANT laid: a gate's angle: the line's two sides at the gate -67125,-71661 meet at less than 10000 centi"]
+       two gates nearer than 60 m (Q299) 3 ['1 1.1 m gate:12(way:11) gate:13(way:15)', '9 1 m gate:9(way:5) gate:13(way:15)', '15 0.9 m gate:12(way:11) gate:13(way:11)']
+       vertex within 12 m of a bank point 2 ['1 [0.4]', '196 [0.5]']
+  r3000:default: 30 walls (29 on their course), 239 gates, 0 water gates; turning median 1.1349999999999998 most 1.58; nudge pooled 0.00 % farthest 0.2 m
+       road gate outward over 10 5 ['11 gate:9 24.5 TRACED held=[{"at": "gate", "index": 2, "why": "missed", "turnCdeg": 3191}, {"at": "gate", "index": 3, "why": "outward", "turnCdeg": 1148}]', '11 gate:10 15.6 TRACED held=[{"at": "gate", "index": 2, "why": "missed", "turnCdeg": 3191}, {"at": "gate", "index": 3, "why": "outward", "turnCdeg": 1148}]', '11 gate:11 18.7 TRACED held=[{"at": "gate", "index": 2, "why": "missed", "turnCdeg": 3191}, {"at": "gate", "index": 3, "why": "outward", "turnCdeg": 1148}]', '11 gate:12 10.1 TRACED held=[{"at": "gate", "index": 2, "why": "missed", "turnCdeg": 3191}, {"at": "gate", "index": 3, "why": "outward", "turnCdeg": 1148}]', '11 gate:14 15.7 TRACED held=[{"at": "gate", "index": 2, "why": "missed", "turnCdeg": 3191}, {"at": "gate", "index": 3, "why": "outward", "turnCdeg": 1148}]']
+       traced, not on its course 1 ['11: two gates find the same crossing of their street with the line']
+       two gates nearer than 60 m (Q299) 4 ['11 47 m gate:7(way:1) gate:8(way:1)', '16 2 m gate:8(way:3) gate:9(way:3)', '24 3 m gate:9(way:6) gate:11(way:14)', '31 9.7 m gate:9(way:8) gate:10(way:13)']
+       ways through the wall off a gate (mine / the report) 7 ['11 0/3 []', "12 1/1 ['way:17@43919,75961']", "13 1/1 ['way:14@46008,76200']", "16 1/0 ['way:3@25422,-77835']", "29 2/0 ['way:5@51675,-70560', 'way:5@51955,-70327']", "40 3/0 ['way:14@74199,31565', 'way:14@73297,33047', 'way:14@73178,33222']", "79 2/2 ['way:7@-44077,71179', 'way:67@-18985,-79756']"]
+  r3000:coarse: 9 walls (9 on their course), 72 gates, 0 water gates; turning median 1.11 most 1.19; nudge pooled 0.00 % farthest 0.2 m
+       ways through the wall off a gate (mine / the report) 1 ["79 2/2 ['way:7@-44077,71179', 'way:67@-18985,-79756']"]
+  pooled over CITY: 129 walls, nudge 0.094 %
+ ---- walls of stage 1 (CITY)
+  flat: 15 walls (0 on their course), 105 gates, 0 water gates; turning median 1.39 most 1.46; nudge pooled 0.22 % farthest 1.98 m
+       over 3 % of the length moved under the nudge 1 ['7 3.3 %']
+  river: 20 walls (0 on their course), 140 gates, 14 water gates; turning median 1.4249999999999998 most 2.42; nudge pooled 0.03 % farthest 0.4 m
+       outward corner over 60 NOT at a bank point 1 ['239 61 deg, bank 55 m, frame 1773 m, gate False']
+       road gate outward over 10 1 ['239 gate:2 12.2 held=[]']
+  r60:default: 35 walls (0 on their course), 245 gates, 30 water gates; turning median 1.6 most 2.8; nudge pooled 0.67 % farthest 4.71 m
+       outward corner over 60 1 ['42 76 deg, bank 0 m, frame 1925 m, gate False']
+       outward corner over 60 NOT at a bank point 1 ['156 74 deg, bank 30 m, frame 2071 m, gate False']
+       over 3 % of the length moved under the nudge 2 ['48 5.1 %', '57 15.1 %']
+       road gate outward over 10 1 ['42 gate:3 31.6 held=[]']
+       vertex within 12 m of a bank point 1 ['47 [5.1]']
+       water gate outward over 10 1 ['62 gate:w2 18.4 held=[]']
+  r60:coarse: 20 walls (0 on their course), 140 gates, 32 water gates; turning median 1.9249999999999998 most 2.89; nudge pooled 0.26 % farthest 6.96 m
+       a place beyond 5 m under the nudge 1 ['178 6.96 m']
+       no course (nudge not read) 1 ['196 over water']
+       outward corner over 60 1 ['88 67 deg, bank 0 m, frame 1866 m, gate False']
+       outward corner over 60 NOT at a bank point 2 ['197 67 deg, bank 64 m, frame 1861 m, gate True', '197 66 deg, bank 12 m, frame 1979 m, gate False']
+       road gate outward over 10 19 ['13 gate:4 11.1 held=[]', '88 gate:3 43.4 held=[]', '196 gate:0 34.3 held=[]', '196 gate:1 40.7 held=[]', '196 gate:2 37.2 held=[]', '196 gate:3 29.2 held=[]', '196 gate:4 45.6 held=[]', '196 gate:5 34.7 held=[]', '196 gate:6 38.9 held=[]', '197 gate:0 72.1 held=[]', '197 gate:1 40.3 held=[]', '197 gate:2 32.9 held=[]', '197 gate:3 62.8 held=[]', '197 gate:4 52.3 held=[]', '197 gate:5 38.1 held=[]', '197 gate:6 34.6 held=[]', '239 gate:6 17.3 held=[]', '242 gate:1 23.6 held=[]', '242 gate:3 15.1 held=[]']
+       vertex within 12 m of a bank point 2 ['196 [7.6, 1.1]', '197 [2.9, 5.6, 8.9]']
+       water gate outward over 10 6 ['20 gate:w1 14.8 held=[]', '88 gate:w0 18.6 held=[]', '88 gate:w3 21 held=[]', '178 gate:w4 26.6 held=[]', '178 gate:w5 20.1 held=[]', '196 gate:w0 42.8 held=[]']
+  r3000:default: 30 walls (0 on their course), 209 gates, 0 water gates; turning median 1.01 most 1.06; nudge pooled 0.00 % farthest 0.04 m
+       ways through the wall off a gate (mine / the report) 2 ["13 1/None ['way:4@-59662,-26288']", "33 1/None ['way:16@61203,19609']"]
+  r3000:coarse: 9 walls (0 on their course), 63 gates, 0 water gates; turning median 1 most 1.06; nudge pooled 0.00 % farthest 0.02 m
+  pooled over CITY: 129 walls, nudge 0.256 %
+== 5. first walls, tree against base, gate for gate
+   FIRST WALL DIFFERS flat240:default:12
+   FIRST WALL DIFFERS river30:default:9
+  equal 191 differ 2
+== 6. named towns
+   r3000:default:22 OK
+        {'k': 2, 'walled': True, 'n': 8, 'c': 4, 'picks': 4, 'roads': 4, 'outRoads': 0, 'short': 0, 'redraws': 1, 'unserved': [], 'gates': 8, 'nearM': 328.4, 'pair': 'gate:10(way:64) gate:12(way:66)', 'farM': 237, 'minGapDeg': 23.5, 'floorDeg': 22.5, 'minApartM': 334.3} course True None further 0
+        {'k': 3, 'walled': False, 'n': 14, 'c': 10, 'picks': 4, 'roads': 4, 'outRoads': 0, 'short': 0, 'redraws': 3, 'unserved': [], 'gates': None, 'nearM': None, 'pair': None, 'farM': 127, 'minGapDeg': 14.95, 'floorDeg': 12.86, 'minApartM': 251.7} course None None further None
+   r3000:default:11 OK
+        {'k': 2, 'walled': True, 'n': 8, 'c': 9, 'picks': 0, 'roads': 0, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': 9, 'nearM': 47, 'pair': 'gate:7(way:1) gate:8(way:1)', 'farM': 253, 'minGapDeg': None, 'floorDeg': 22.5, 'minApartM': None} course False two gates find the same crossing of their street with the line further 3
+        {'k': 3, 'walled': False, 'n': 14, 'c': 3, 'picks': 11, 'roads': 8, 'outRoads': 1, 'short': 0, 'redraws': 2, 'unserved': ['invalid(way,way,way,way)', 'outer', 'outer'], 'gates': None, 'nearM': None, 'pair': None, 'farM': 109, 'minGapDeg': 13.07, 'floorDeg': 12.86, 'minApartM': 202.2} course None None further None
+   r60:coarse:197 OK
+        {'k': 2, 'walled': True, 'n': 8, 'c': 7, 'picks': 1, 'roads': 1, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': 8, 'nearM': 547, 'pair': 'gate:10(way:8) gate:14(way:68)', 'farM': 236, 'minGapDeg': 33.82, 'floorDeg': 22.5, 'minApartM': 547} course False E_INVARIANT laid: a gate's angle: the line's two sides at the gate -67125,-71661 meet at l further 0
+        {'k': 3, 'walled': False, 'n': 16, 'c': 8, 'picks': 8, 'roads': 7, 'outRoads': 1, 'short': 0, 'redraws': 0, 'unserved': ['invalid(obstacle,obstacle,obstacle,obstacle)'], 'gates': None, 'nearM': None, 'pair': None, 'farM': 163, 'minGapDeg': 13.96, 'floorDeg': 11.25, 'minApartM': 216.5} course None None further None
+   river+g:default:16 OK
+        {'k': 2, 'walled': True, 'n': 8, 'c': 7, 'picks': 1, 'roads': 1, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': 8, 'nearM': 93.6, 'pair': 'gate:7(way:1) gate:11(way:11)', 'farM': 254, 'minGapDeg': 65.82, 'floorDeg': 22.5, 'minApartM': 913} course True None further 0
+        {'k': 3, 'walled': False, 'n': 14, 'c': 8, 'picks': 6, 'roads': 6, 'outRoads': 2, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': None, 'nearM': None, 'pair': None, 'farM': 139, 'minGapDeg': 12.97, 'floorDeg': 12.86, 'minApartM': 205.8} course None None further None
+   r3000+g:default:1 OK
+        {'k': 2, 'walled': True, 'n': 8, 'c': 5, 'picks': 3, 'roads': 3, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': 8, 'nearM': 60.5, 'pair': 'gate:8(way:3) gate:11(way:8)', 'farM': 235, 'minGapDeg': 23.36, 'floorDeg': 22.5, 'minApartM': 354.3} course True None further 0
+        {'k': 3, 'walled': False, 'n': 13, 'c': 6, 'picks': 7, 'roads': 7, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': None, 'nearM': None, 'pair': None, 'farM': 126, 'minGapDeg': 14.03, 'floorDeg': 13.85, 'minApartM': 239.5} course None None further None
+   hill200+d:default:3 OK
+        {'k': 2, 'walled': True, 'n': 8, 'c': 4, 'picks': 4, 'roads': 4, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': 8, 'nearM': 307.6, 'pair': 'gate:6(way:5) gate:10(way:18)', 'farM': 781, 'minGapDeg': 22.53, 'floorDeg': 22.5, 'minApartM': 330.9} course True None further 0
+        {'k': 3, 'walled': False, 'n': 15, 'c': 8, 'picks': 7, 'roads': 6, 'outRoads': 4, 'short': 0, 'redraws': 0, 'unserved': ['invalid(way,way,way,way)'], 'gates': None, 'nearM': None, 'pair': None, 'farM': 258, 'minGapDeg': 13.61, 'floorDeg': 12, 'minApartM': 184.8} course None None further None
+   r60+d:default:9 OK
+        {'k': 2, 'walled': True, 'n': 8, 'c': 4, 'picks': 4, 'roads': 4, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': 8, 'nearM': 385.1, 'pair': 'gate:6(way:5) gate:11(way:22)', 'farM': 591, 'minGapDeg': 26.99, 'floorDeg': 22.5, 'minApartM': 376} course True None further 0
+        {'k': 3, 'walled': False, 'n': 15, 'c': 8, 'picks': 7, 'roads': 7, 'outRoads': 3, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': None, 'nearM': None, 'pair': None, 'farM': 164, 'minGapDeg': 12.7, 'floorDeg': 12, 'minApartM': 195.5} course None None further None
+   r60:coarse:1 OK
+        {'k': 2, 'walled': True, 'n': 8, 'c': 7, 'picks': 1, 'roads': 1, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': 8, 'nearM': 1.1, 'pair': 'gate:12(way:11) gate:13(way:15)', 'farM': 261, 'minGapDeg': 45.25, 'floorDeg': 22.5, 'minApartM': 611} course True None further 0
+        {'k': 3, 'walled': False, 'n': 15, 'c': 8, 'picks': 7, 'roads': 6, 'outRoads': 5, 'short': 0, 'redraws': 0, 'unserved': ['outer'], 'gates': None, 'nearM': None, 'pair': None, 'farM': 145, 'minGapDeg': 17.39, 'floorDeg': 12, 'minApartM': 291.8} course None None further None
+   r3000:default:1 OK
+        {'k': 2, 'walled': True, 'n': 8, 'c': 5, 'picks': 3, 'roads': 3, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': 8, 'nearM': 60.5, 'pair': 'gate:8(way:3) gate:11(way:8)', 'farM': 235, 'minGapDeg': 23.36, 'floorDeg': 22.5, 'minApartM': 354.3} course True None further 0
+        {'k': 3, 'walled': False, 'n': 13, 'c': 6, 'picks': 7, 'roads': 7, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': None, 'nearM': None, 'pair': None, 'farM': 126, 'minGapDeg': 14.03, 'floorDeg': 13.85, 'minApartM': 239.5} course None None further None
+   river:default:9 OK
+        {'k': 2, 'walled': True, 'n': 8, 'c': 7, 'picks': 1, 'roads': 1, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': 8, 'nearM': 442.7, 'pair': 'gate:10(way:7) gate:12(way:11)', 'farM': 242, 'minGapDeg': 42.57, 'floorDeg': 22.5, 'minApartM': 629} course True None further 0
+        {'k': 3, 'walled': False, 'n': 15, 'c': 8, 'picks': 7, 'roads': 7, 'outRoads': 2, 'short': 0, 'redraws': 1, 'unserved': [], 'gates': None, 'nearM': None, 'pair': None, 'farM': 150, 'minGapDeg': 14.88, 'floorDeg': 12, 'minApartM': 236.1} course None None further None
+   river:default:16 OK
+        {'k': 2, 'walled': True, 'n': 8, 'c': 7, 'picks': 1, 'roads': 1, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': 8, 'nearM': 93.6, 'pair': 'gate:7(way:1) gate:11(way:11)', 'farM': 254, 'minGapDeg': 65.82, 'floorDeg': 22.5, 'minApartM': 913} course True None further 0
+        {'k': 3, 'walled': False, 'n': 14, 'c': 8, 'picks': 6, 'roads': 6, 'outRoads': 2, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': None, 'nearM': None, 'pair': None, 'farM': 139, 'minGapDeg': 12.97, 'floorDeg': 12.86, 'minApartM': 205.8} course None None further None
+   r60:coarse:242 OK
+        {'k': 2, 'walled': True, 'n': 8, 'c': 7, 'picks': 1, 'roads': 1, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': 8, 'nearM': 591, 'pair': 'gate:10(way:6) gate:14(way:42)', 'farM': 253, 'minGapDeg': 39.99, 'floorDeg': 22.5, 'minApartM': 599.6} course True None further 0
+        {'k': 3, 'walled': False, 'n': 16, 'c': 8, 'picks': 8, 'roads': 8, 'outRoads': 3, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': None, 'nearM': None, 'pair': None, 'farM': 147, 'minGapDeg': 17.68, 'floorDeg': 11.25, 'minApartM': 262.5} course None None further None
+   r60:default:156 OK
+        {'k': 2, 'walled': True, 'n': 8, 'c': 7, 'picks': 1, 'roads': 1, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': 8, 'nearM': 410.5, 'pair': 'gate:11(way:8) gate:14(way:67)', 'farM': 249, 'minGapDeg': 27.45, 'floorDeg': 22.5, 'minApartM': 415.2} course True None further 0
+        {'k': 3, 'walled': False, 'n': 15, 'c': 8, 'picks': 7, 'roads': 7, 'outRoads': 4, 'short': 0, 'redraws': 1, 'unserved': [], 'gates': None, 'nearM': None, 'pair': None, 'farM': 140, 'minGapDeg': 13.6, 'floorDeg': 12, 'minApartM': 242.1} course None None further None
+   river30:default:9 OK
+        {'k': 2, 'walled': True, 'n': 2, 'c': 2, 'picks': 0, 'roads': 0, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': 2, 'nearM': 248.7, 'pair': 'gate:2(way:1) gate:3(way:3)', 'farM': 27, 'minGapDeg': None, 'floorDeg': 90, 'minApartM': None} course True None further 0
+        {'k': 3, 'walled': False, 'n': 2, 'c': 2, 'picks': 0, 'roads': 0, 'outRoads': 0, 'short': 0, 'redraws': 0, 'unserved': [], 'gates': None, 'nearM': None, 'pair': None, 'farM': 49, 'minGapDeg': None, 'floorDeg': 90, 'minApartM': None} course None None further None

@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/base/table.test.ts (22 tests) 221ms
+ ✓ |layout| test/pipeline/base/watermask.test.ts (9 tests) 17993ms
+   ✓ the water mask by rows, on hand-built water (5)
+     ✓ equals it on star-shaped lakes with an island, every vertex on the half-cell lattice 2822ms
+   ✓ the water mask by rows, on the registered S1's water (4)
+     ✓ the river on plain ground, seed 1: the same array, no point located, one walk a face 2609ms
+     ✓ the river with an estuary, seed 2: the same array, no point located, one walk a face 2427ms
+     ✓ the river on rolling ground, seed 1: the same array, no point located, one walk a face 2959ms
+     ✓ the river and a tributary on hilly ground, seed 3: the same array, no point located, one walk a face 7047ms
+ ✓ |layout| test/pipeline/core/order.test.ts (13 tests) 122ms
+ ✓ |layout| test/pipeline/core/registry.test.ts (12 tests) 18ms
+ ✓ |layout| test/pipeline/base/view.test.ts (3 tests) 29314ms
+   ✓ the base reads the run's one tables view (Q99, J480; x-04 S2, C-0464) (3)
+     ✓ runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages 16597ms
+     ✓ runBase handed a view: the arena, S6 and its sited features read that very view 12703ms
+ ✓ |layout| test/pipeline/core/rows-base.test.ts (2 tests) 18647ms
+   ✓ the base table declares no row without an evaluator (Q32 walker) (2)
+     ✓ on the flat fixture every declared stage-end row of every base stage is reported at its end, and the guard refuses nothing 18633ms
+
+ Test Files  6 passed (6)
+      Tests  61 passed (61)
+   Start at  16:23:47
+   Duration  75.19s (tests 90%, import 5%, transform 5%)
+
+JSON report written to /home/user/maps-scratch/waves/build-c04s9/four/chunk-013.json

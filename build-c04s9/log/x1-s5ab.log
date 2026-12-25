@@ -1,0 +1,11 @@
+flat240-default-14 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 LAID out0 fl0 off0 near434.8 | k3u N14 c8 r0(0o) sh6 un[] far105
+flat240-default-18 OK 5s :: k2W N8 c7 r1(0o) sh0 un[] g8 LAID out0 fl0 off0 near460.6 | k3u N14 c8 r0(0o) sh5 un[inner] far172
+flat240-default-21 OK 6s :: k2W N8 c7 r1(0o) sh0 un[] g8 LAID out0 fl0 off0 near449.4 | k3u N14 c8 r0(0o) sh6 un[] far86
+r60-coarse-197 OK 31s :: k2W N8 c7 r1(0o) sh0 un[] g8 TRACED:E_INVARIANT laid: a gate's angle: the line's two sides at the gate -67125,-71661 out7 fl0 off0 near547 | k3u N16 c8 r7(1o) sh0 un[invalid(obstacle,obstacle,obstacle,obstacle)] far163
+flat300-default-8 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 LAID out0 fl0 off0 near500.3 | k3u N14 c8 r5(3o) sh1 un[] far144
+flat300-default-9 OK 7s :: k2W N8 c7 r1(0o) sh0 un[] g8 LAID out1 fl0 off0 near475.8 | k3u N14 c8 r5(0o) sh0 un[inner] far126
+river-default-20 OK 16s :: k2W N8 c7 r1(0o) sh0 un[] g8 LAID out0 fl0 off0 near614.4 | k3u N15 c8 r6(4o) sh0 un[inner] far135
+r60-default-1 OK 26s :: k2W N8 c7 r1(0o) sh0 un[] g8 LAID out0 fl0 off0 near329.3 | k3u N15 c8 r3(1o) sh3 un[inner] far136
+r60-coarse-88 OK 21s :: k2W N8 c7 r1(0o) sh0 un[] g8 LAID out0 fl0 off0 near156 | k3u N16 c8 r5(3o) sh0 un[outer outer outer] far147
+r3000-default-28 OK 16s :: k2W N8 c5 r3(0o) sh0 un[] g8 LAID out0 fl0 off0 near324.7 | k3u N14 c9 r4(1o) sh0 un[invalid(way,way,way,way)] far116
+r3000-default-6 OK 17s :: k2W N8 c5 r3(0o) sh0 un[] g8 LAID out0 fl0 off0 near329.5 | k3u N13 c11 r1(0o) sh0 un[invalid(way,way,way,way)] far105

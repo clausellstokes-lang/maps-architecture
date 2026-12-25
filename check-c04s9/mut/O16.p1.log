@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/mu1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1801998012 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1801998012 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (14 tests | 1 failed) 122721ms
+   ❯ where the course is not taken the stage is traced on its edge (6)
+     × the plain trace's second try is a batch of its own, made only where the insertion moved the first past the band (C-0567) 1156ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-course.test.ts > where the course is not taken the stage is traced on its edge > the plain trace's second try is a batch of its own, made only where the insertion moved the first past the band (C-0567)
+AssertionError: expected [ false, [ undefined ], 1 ] to deeply equal [ true, [ undefined, 74 ], 2 ]
+
+- Expected
++ Received
+
+  [
+-   true,
++   false,
+    [
+      undefined,
+-     74,
+    ],
+-   2,
++   1,
+  ]
+
+ ❯ test/growth/s5ab/later-course.test.ts:247:49
+    245|     plant.moved = true;
+    246|     const own = run([]);
+    247|     expect([own.t.ok, own.slacks, own.batches]).toEqual([true, [undefi…
+       |                                                 ^
+    248|     plant.moved = false;
+    249|     const once = run([null]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 13 passed (14)
+   Start at  17:51:23
+   Duration  126.79s (tests 97%, transform 3%)
+

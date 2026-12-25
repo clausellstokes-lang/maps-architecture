@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/mu2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1861078476 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1861078476 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/held-unit.test.ts (2 tests | 1 failed) 1598ms
+   ❯ what the held enclosure takes (N-49, N-60; C-0475 (2)) (2)
+     × every dry node inside the standing wall or its clearance that T reaches, and no dry node it does not 1583ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/held-unit.test.ts > what the held enclosure takes (N-49, N-60; C-0475 (2)) > every dry node inside the standing wall or its clearance that T reaches, and no dry node it does not
+AssertionError: 2511: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/growth/s5ab/held-unit.test.ts:61:44
+     59|     for (let u = 0; u < T.length; u += 1) {
+     60|       const held = enclosure[u] === 1 || (lattice.interior[u] === 1 &&…
+     61|       expect(b.held?.[u] === 1, String(u)).toBe(held);
+       |                                            ^
+     62|       expect(b.field.T[u], String(u)).toBe(held ? 0 : T[u]);
+     63|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (2)
+      Tests  1 failed (2)
+   Start at  17:54:31
+   Duration  6.24s (transform 63%, tests 27%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.76s · 63% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

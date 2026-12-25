@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/mu1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2049960494 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2049960494 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 1 failed) 38539ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     × the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled
+AssertionError: expected [ [ undefined, undefined ], …(2) ] to deeply equal [ [ 15000, undefined ], …(2) ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    [
+-     15000,
++     undefined,
+      undefined,
+    ],
+    [
+      15000,
+      undefined,
+
+ ❯ test/growth/s5ab/growth.test.ts:37:90
+     35|     // Each boundary says how its set was taken: the walled ones round…
+     36|     // over water; so stage 1's, laid again with other pins, is S3's s…
+     37|     expect([s1, s2, s3].map((s) => [s.boundary?.roundReachCm, s.bounda…
+       |                                                                                          ^
+     38|     expect([s1.boundary?.held, s2.boundary?.held === null]).toEqual([n…
+     39|     if (s1.boundary !== null) expect(withPins(s1.boundary, []).set.sel…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 7 passed (17)
+      Tests  1 failed | 62 passed (74)
+   Start at  17:59:05
+   Duration  906.22s (tests 99%, transform 1%)
+

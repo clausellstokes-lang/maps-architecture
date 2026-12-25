@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-c04s9/mu1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1246477907 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1246477907 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/later-roads.test.ts (12 tests | 1 failed) 14027ms
+   ❯ an unwalled stage keeps the floor (§4.4 S5b) (4)
+     × where every place left stands beside a road the rest is short: nothing nearer than the floor is picked 2163ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-roads.test.ts > an unwalled stage keeps the floor (§4.4 S5b) > where every place left stands beside a road the rest is short: nothing nearer than the floor is picked
+RangeError: resettleT: nodes 4837 and 4837 are not lattice neighbours
+ ❯ mark src/growth/boundary.ts:223:11
+    221|       return;
+    222|     }
+    223|     throw new RangeError(`resettleT: nodes ${String(u)} and ${String(v…
+       |           ^
+    224|   };
+    225|   for (const r of newRoads) {
+ ❯ resettleT src/growth/boundary.ts:227:7
+ ❯ Module.mainRoadsStep src/growth/mainRoads.ts:1227:15
+ ❯ step test/growth/s5ab/later-roads.test.ts:55:13
+ ❯ contourOf test/growth/s5ab/later-roads.test.ts:65:17
+ ❯ test/growth/s5ab/later-roads.test.ts:175:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (12)
+   Start at  17:48:09
+   Duration  18.56s (tests 76%, transform 20%, import 3%)
+

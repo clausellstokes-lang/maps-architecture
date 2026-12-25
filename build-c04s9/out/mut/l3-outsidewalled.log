@@ -1,0 +1,86 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  15:29:04
+   Duration  38.75s (tests 92%, transform 7%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 965584745 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=965584745 draws the same cases (Q96, C-0057)
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s9/plat
+
+ ❯ |layout| test/growth/s5ab/later-roads.test.ts (12 tests | 1 failed) 2278ms
+   ❯ a walled stage owes its gates (§4.4 S5b; the floor a preference, 100 m from another gate never) (5)
+     × where every place left stands within 100 m of an older road's crossing the pick is unserved, twin, and the wall one gate short 2249ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (12)
+   Start at  16:26:04
+   Duration  6.39s (transform 54%, tests 37%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.35s · 54% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1461790666 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1461790666 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-roads.test.ts > a walled stage owes its gates (§4.4 S5b; the floor a preference, 100 m from another gate never) > where every place left stands within 100 m of an older road's crossing the pick is unserved, twin, and the wall one gate short
+AssertionError: expected [ Array(3) ] to deeply equal [ [], +0, [] ]
+
+- Expected
++ Received
+
+  [
+    [],
+    0,
+-   [],
++   [
++     {
++       "pick": 0,
++       "target": {
++         "x": 99999,
++         "y": -86296,
++       },
++       "what": "out",
++     },
++     {
++       "pick": 0,
++       "target": {
++         "x": 24711,
++         "y": -21361,
++       },
++       "what": "in",
++     },
++     {
++       "pick": 0,
++       "target": {
++         "x": 19622,
++         "y": -99377,
++       },
++       "what": "out",
++     },
++     {
++       "pick": 0,
++       "target": {
++         "x": 6388,
++         "y": -32490,
++       },
++       "what": "in",
++     },
++   ],
+  ]
+
+ ❯ test/growth/s5ab/later-roads.test.ts:105:47
+    103|     expect(st.picks.length).toBe(1);
+    104|     expect(st.picks[0].alternatives.length).toBeGreaterThan(2);
+    105|     expect([st.roads, st.short, router.made]).toEqual([[], 0, []]);
+       |                                               ^
+    106|     expect(st.unserved).toEqual([{ stage: 2, pick: 0, why: 'twin' }]);
+    107|     const t = traceStep(state, 2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

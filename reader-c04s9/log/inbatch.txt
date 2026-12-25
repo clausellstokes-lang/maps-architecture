@@ -1,0 +1,4 @@
+0 calls 1 ok line 30 wall edges 32
+1 calls 2 E_INVARIANT band: the inserted trace departs from its boundary by more than 4000 cm from -8652,-45320 (§4.2 S3 (9); C-0232) [band: moved by the insertion] line - wall edges 0
+third batch: 0 calls 1 ok wall edges 32
+third batch: 1 calls 2 ok wall edges 34
