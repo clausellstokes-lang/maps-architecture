@@ -1,0 +1,17 @@
+// a scratch probe: S1 to S3 of one CITY town on this tree; what the wall's strategy is handed, and whether S3 refuses
+import { baseArena, createRegistry, registerBase, run, type BaseBlueprint } from '@plat/layout';
+import { stageText } from '@plat/kernel';
+import { writeFileSync } from 'node:fs';
+import { coarseRiverStrategy } from './src/site/compose.ts';
+import { RELIEF_60, RELIEF_3000, riverOn } from './src/site/fixtures.ts';
+const [kind, seedText, out, upto = 'S3'] = process.argv.slice(2); const seed = Number(seedText);
+const base = { ...riverOn(kind.startsWith('relief-60') ? RELIEF_60 : RELIEF_3000), ...(kind.endsWith('c') ? { river: 'coarse' } : {}) } as unknown as BaseBlueprint;
+const registry = createRegistry(); registerBase(registry); if (kind.endsWith('c')) registry.river.set('coarse', coarseRiverStrategy({} as never));
+if (process.env.CURE === '0') (globalThis as any).__CURE = 0; const calls: any[] = []; const log: string[] = [];
+const M: Map<string, any> = (registry as any).enceinte;
+for (const [k, s] of [...M]) M.set(k, { ...s, trace: (b: any, g: any, r: any, t: any, w: any, p: any, ...rest: any[]) => { const o = s.trace(b, g, r, t, w, p, ...rest); calls.push({ strategy: k, boundary: b, gates: g, waters: w, core: r, ok: o.ok, detail: o.ok ? '' : `${o.code} ${o.detail}` }); return o; } });
+const stages = registry.products.get('base')?.stages ?? [];
+stages.forEach((s: any, i) => { const id = stageText(s.id); if (Number(id.slice(1)) > Number(upto.slice(1))) (stages as any)[i] = { ...s, inputsOf: () => null }; else (stages as any)[i] = { ...s, run: (inp: any, ctx: any) => { const o = s.run(inp, ctx); if (!o.ok) log.push(`${id} ${o.code} ${String(o.detail).slice(0, 400)}`); return o; } }; });
+let thrown = ''; try { run(registry, { ...base, seed } as never, { kind: 'all' }, { arenas: () => [baseArena(base)] }); } catch (e) { thrown = String((e as any)?.stack).slice(0, 500); }
+const sl: any = (globalThis as any).__SLICE; writeFileSync(out, JSON.stringify({ kind, seed, log, thrown, slice: sl }, (k, v) => (v instanceof Map ? [...v] : typeof v === 'function' ? undefined : v)));
+if (process.env.CURE === '0') void 0; console.log('cured', JSON.stringify((globalThis as any).__CURED ?? [])); console.log(kind, seed, 'log', log, 'thrown', thrown, 'slice', Object.keys(sl ?? {}).join(' '));
