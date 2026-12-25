@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/ways.test.ts (9 tests | 1 failed) 1265ms
+   ❯ an arena way's corridor at its local width (Q132; N-56) (5)
+     × a run that lacks one knot's vertex: one stretch, whole, at the profile's widest 13ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (9)
+   Start at  12:19:22
+   Duration  6.95s (transform 69%, tests 19%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.61s · 69% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1298365615 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1298365615 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/ways.test.ts > an arena way's corridor at its local width (Q132; N-56) > a run that lacks one knot's vertex: one stretch, whole, at the profile's widest
+AssertionError: expected [ { …(2) } ] to deeply equal [ { …(2) } ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    {
+-     "halfWidthCm": 700,
++     "halfWidthCm": 300,
+      "path": [
+        {
+          "x": -20900,
+          "y": -15000,
+        },
+
+ ❯ test/enceinte/ways.test.ts:116:59
+    114|   it('a run that lacks one knot\'s vertex: one stretch, whole, at the …
+    115|     const run = [POINTS[0], POINTS[1]];
+    116|     expect(localStretches(laidRamp(), GROUND, RAMP, run)).toEqual([{ p…
+       |                                                           ^
+    117|   }, 60_000);
+    118|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

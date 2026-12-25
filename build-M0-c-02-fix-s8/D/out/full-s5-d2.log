@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/s5seeds.test.ts (17 tests | 16 skipped) 90189ms
+   ✓ F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) (17)
+     ✓ the relief-60 site spike, default (N-33, Q88: seed 2) — seed 2: S1 – S5 commit, no bug 90186ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 16 skipped (17)
+   Start at  12:18:22
+   Duration  93.73s (tests 96%, transform 3%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/out/full-s5-d2.json

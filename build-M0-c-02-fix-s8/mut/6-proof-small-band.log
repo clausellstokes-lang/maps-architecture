@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/bandslack.test.ts (8 tests | 1 failed) 46492ms
+   ❯ the band under the insertion (C-0567) (4)
+     × a second way beyond the side the second try lays: it commits past the smaller band, within the whole one 24057ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (8)
+   Start at  12:21:51
+   Duration  63.36s (tests 74%, import 19%, transform 7%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1538793669 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1538793669 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) > a second way beyond the side the second try lays: it commits past the smaller band, within the whole one
+Error: bandslack.test: E_INVARIANT band: the inserted trace departs from its boundary by more than 4000 cm from -22374,13386 (§4.2 S3 (9); C-0232) [band: moved by the insertion]
+ ❯ lineOf test/enceinte/bandslack.test.ts:54:22
+     52|
+     53| const lineOf = (t: ReturnType<typeof traced>): readonly LatticePoint[]…
+     54|   if (!t.r.ok) throw new Error(`bandslack.test: ${t.r.code} ${t.r.deta…
+       |                      ^
+     55|   return t.r.value.traced.line;
+     56| };
+ ❯ test/enceinte/bandslack.test.ts:116:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

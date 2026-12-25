@@ -1,0 +1,418 @@
+== A gates (the tree)
+  install: rc 0
+  lint: rc 0
+  build: rc 0
+  scan: rc 1
+  verify: rc 0
+  verify-end: rc 0
+  scantests: rc 0
+== B pins, one seed (20261225)
+  mb: rc 1 116 passed, 58 failed, 1 skipped of 175
+    red: packages/layout/test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) the slack is the insertion's fidelity bound, 2 · √2 · attractCm, in whole centimetres up
+    red: packages/layout/test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) a way 20 cm beyond a side 39.9 m from its boundary: refused with the tag, committed with the slack, no side past the band
+    red: packages/layout/test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) a second way beyond the side the second try lays: it commits past the smaller band, within the whole one
+    red: packages/layout/test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) only the tagged refusal counts as the band moved
+    red: packages/layout/test/enceinte/bandslack.test.ts > stage 1's second try (`traceWithStrips`; C-0567) the round town with the way beside its wall commits, in three batches: the trace refused, the trace again, the strips
+    red: packages/layout/test/enceinte/bandslack.test.ts > stage 1's second try (`traceWithStrips`; C-0567) the second try refused too: the first refusal is the answer
+    red: packages/layout/test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) (1) the later end is dropped
+    red: packages/layout/test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) (2) else the earlier: the later end a pin
+    red: packages/layout/test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) (3) else the free end is stepped back along its own side to the first centimetre more than 27 cm clear
+    red: packages/layout/test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) neither end may move: nothing changes
+    red: packages/layout/test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) every place the end may step to lays a changed side over the water: nothing is stepped
+    red: packages/layout/test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) a corner whose sides stand clear, and a short side whose sides run on, are left
+    red: packages/layout/test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) a stepped shore pin stays pinned at its new place — in the mask, the pins and the pin points alike — and takes offset 0
+    red: packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed
+    red: packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides type
+    red: packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides type
+    red: packages/layout/test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corridor point of a stop in a strip f
+    red: packages/layout/test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed
+    red: packages/layout/test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed
+    red: packages/layout/test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) seed 1671642301 (stage 2's inner strip at the stand-in corridor's far end): no corridor point of a stop in a strip face, both si
+    red: packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 as drawn: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, once, no side over the water, no 
+    red: packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1b as drawn: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on
+    red: packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 as drawn: a gate among the walked points stays on the ring
+    red: packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 turned over: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, once, no side over the water, 
+    red: packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1b turned over: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on
+    red: packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 turned over: a gate among the walked points stays on the ring
+    red: packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 with the ring rotated so that the crossing holds its start: the same crossing, no spur (the exit is the ring's first cut)
+    red: packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 as drawn: a straight land side beyond the band — the walk along the shore stays on the ring
+    red: packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 turned over: a straight land side beyond the band — the walk along the shore stays on the ring
+    red: packages/layout/test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) P2 as drawn: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the bank kept, every kept point on 
+    red: packages/layout/test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) P2 turned over: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the bank kept, every kept point 
+    red: packages/layout/test/enceinte/crossing.test.ts > the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) seed 242, stage 1: four crossings, each clear, no side of the ring over the water
+    red: packages/layout/test/enceinte/crossing.test.ts > the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear
+    red: packages/layout/test/enceinte/fwall.test.ts > the retries on our own intermediates (C-0474; N-67, N-68) near points merged: of a pair 20 cm apart the later goes, else the earlier, else both stay; the wrap likewise
+    red: packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P2 a road that turns along the wall, its window up to the turn: the lines of the whole route given as the stop alone
+    red: packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P2 a road that turns along the wall, all turned by 0.37 rad, its window beyond the turn: the lines of the whole route given as the st
+    red: packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone
+    red: packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P2 a road that weaves over the glacis line, a window of five: the lines of the whole route given as the stop alone
+    red: packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P2 a road that weaves over the glacis line, all turned by 0.37 rad, a window of five: the lines of the whole route given as the stop 
+    red: packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P4 two gates, one road straight, the other along the wall: the route stands for its own gate's window, never another's
+    red: packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P4, P6 two gates on one shared road, turned by 0 rad: both sides typed, no line loose
+    red: packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P4, P6 two gates on one shared road, turned by 0.37 rad: both sides typed, no line loose
+    red: packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P4, P6 two gates on one shared road, turned by 0.8 rad: both sides typed, no line loose
+    red: packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P4, P6 two gates on one shared road, turned by 1.2 rad: both sides typed, no line loose
+    red: packages/layout/test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none
+    red: packages/layout/test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) G5 two gaps: two runs, the longest first
+    red: packages/layout/test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) G4 a clean wall round one with a gap: its own list is empty
+    red: packages/layout/test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round)
+    red: packages/layout/test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) seed 1: no line loose, 4 inner and 7 outer strips (742 m loose in 7 runs before the round, 1 inner and 5 outer strips)
+    red: packages/layout/test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report
+    red: packages/layout/test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip
+    red: packages/layout/test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) R2: one road through the wall three times is one corridor: three strips a side, no setback line loose
+    red: packages/layout/test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them
+    red: packages/layout/test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the w
+    red: packages/layout/test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips'
+    red: packages/layout/test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) the second try refused too: the first refusal is the answer
+    red: packages/layout/test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14))
+    red: packages/layout/test/pipeline/base/loose.test.ts > W_SETBACK_LOOSE (Q280; C-0567) runs of 16, 14 and 30 m on each of two walls: 2 counted in S3, 2 in S5
+  ma: rc 0 174 passed, 0 failed, 1 skipped of 175
+  mb-s3-242: rc 1 0 passed, 1 failed, 122 skipped of 123
+    red: packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) F-WALL — relief-60 coarse (1 seeds) seed 242: S3 commits — no bug, the trace one simple closed run, both strips ty
+== C mutants (killed = rc non-zero with a failed assertion or file in the report)
+  BASE: rc 0 192 passed, 0 failed, 1 skipped
+  BASE3: rc 0 22 passed, 0 failed, 0 skipped
+  1a	LINE 1	KILLED	5 red	only the exit's land side read
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 turned over: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, 
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1b turned over: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed 
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 turned over: a gate among the walked points stays on the ring
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 with the ring rotated so that the crossing holds its start: the same crossing, no spur (the exit is the ring
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 turned over: a straight land side beyond the band — the walk along the shore stays on the ring
+  1b	LINE 1	KILLED	6 red	only the entry's land side read
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 as drawn: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, onc
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1b as drawn: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 as drawn: a gate among the walked points stays on the ring
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 with the ring rotated so that the crossing holds its start: the same crossing, no spur (the exit is the ring
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 as drawn: a straight land side beyond the band — the walk along the shore stays on the ring
+      packages/layout/test/enceinte/crossing.test.ts > the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) seed 242, stage 1: four crossings, each clear, no side of the ring over the water
+  1c	LINE 1	KILLED	7 red	the contact condition left out of the route
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 as drawn: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, onc
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 as drawn: a gate among the walked points stays on the ring
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 turned over: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, 
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 turned over: a gate among the walked points stays on the ring
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 as drawn: a straight land side beyond the band — the walk along the shore stays on the ring
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 turned over: a straight land side beyond the band — the walk along the shore stays on the ring
+  1d	LINE 1	KILLED	2 red	the spur kept (runStraight never called)
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 as drawn: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, onc
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 turned over: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, 
+  1e	LINE 1	KILLED	2 red	the trimming's gate guard dropped
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 as drawn: a gate among the walked points stays on the ring
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 turned over: a gate among the walked points stays on the ring
+  1f	LINE 1	KILLED	2 red	the trimming's band test dropped
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 as drawn: a straight land side beyond the band — the walk along the shore stays on the ring
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1 turned over: a straight land side beyond the band — the walk along the shore stays on the ring
+  1g	LINE 1	KILLED	2 red	the failed route handed on as clear (the unsettled crossing marked clear)
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1b as drawn: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1b turned over: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed 
+  1h	LINE 1	KILLED	2 red	the failed route handed on as settled (the settling not undone)
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1b as drawn: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on
+      packages/layout/test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) P1b turned over: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed 
+  2a	LINE 2	KILLED	1 red	only the entry's walk cut back
+      packages/layout/test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) P2 turned over: a plain bank route back over two followed vertices — no vertex twice, no self-touch, th
+  2b	LINE 2	KILLED	2 red	only the exit's walk cut back
+      packages/layout/test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) P2 as drawn: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the b
+      packages/layout/test/enceinte/crossing.test.ts > the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear
+  2c	LINE 2	KILLED	3 red	the nearest repeated point taken
+      packages/layout/test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) P2 as drawn: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the b
+      packages/layout/test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) P2 turned over: a plain bank route back over two followed vertices — no vertex twice, no self-touch, th
+      packages/layout/test/enceinte/crossing.test.ts > the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear
+  2d	LINE 2	KILLED	3 red	only a route made by line 1 cut back
+      packages/layout/test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) P2 as drawn: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the b
+      packages/layout/test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) P2 turned over: a plain bank route back over two followed vertices — no vertex twice, no self-touch, th
+      packages/layout/test/enceinte/crossing.test.ts > the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear
+  2e	LINE 2	KILLED	3 red	the keep set left as it was
+      packages/layout/test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) P2 as drawn: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the b
+      packages/layout/test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) P2 turned over: a plain bank route back over two followed vertices — no vertex twice, no self-touch, th
+      packages/layout/test/enceinte/crossing.test.ts > the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear
+  2f	LINE 2	KILLED	2 red	cutBack's gate guard dropped
+      packages/layout/test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) P2 as drawn: a gate in the loop — the ring stands as the route laid it
+      packages/layout/test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) P2 turned over: a gate in the loop — the ring stands as the route laid it
+  3a	LINE 3	KILLED	1 red	the second pass left out
+      packages/layout/test/enceinte/corner.test.ts > relief-60 `default`, CITY, seed 42, stage 2: the town's own input, frozen (C-0567) commits, one simple closed wall with every gate on it, on the ring with its acute corner parted
+  3b	LINE 3	KILLED	3 red	step (3) left out
+      packages/layout/test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) (3) else the free end is stepped back along its own side to the first centimetre more than 27 cm clear
+      packages/layout/test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) a stepped shore pin stays pinned at its new place — in the mask, the pins and the pin points alike — and takes offset 0
+      packages/layout/test/enceinte/corner.test.ts > relief-60 `default`, CITY, seed 42, stage 2: the town's own input, frozen (C-0567) commits, one simple closed wall with every gate on it, on the ring with its acute corner parted
+  3c	LINE 3	KILLED	1 red	step (3)'s dry test dropped
+      packages/layout/test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) every place the end may step to lays a changed side over the water: nothing is stepped
+  3d	LINE 3	KILLED	2 red	the clearance taken at the touch itself (26 cm, not 27)
+      packages/layout/test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) (3) else the free end is stepped back along its own side to the first centimetre more than 27 cm clear
+      packages/layout/test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) a stepped shore pin stays pinned at its new place — in the mask, the pins and the pin points alike — and takes offset 0
+  X131b	LINE 4	KILLED	5 red	the arena's ways never read as stops
+      packages/layout/test/enceinte/ways.test.ts > an arena way with no gate whose run ends inside a strip's band (Q131; N-52; the registered hand record) outer, 20 m on the outer side: the strips commit — its end vertex is no gate's — 
+      packages/layout/test/enceinte/ways.test.ts > an arena way with no gate whose run ends inside a strip's band (Q131; N-52; the registered hand record) outer, 60 m on the outer side: the strips commit — its end vertex is no gate's — 
+      packages/layout/test/enceinte/ways.test.ts > an arena way with no gate whose run ends inside a strip's band (Q131; N-52; the registered hand record) inner, 20 m on the inner side: the strips commit — its end vertex is no gate's — 
+      packages/layout/test/enceinte/ways.test.ts > an arena way's corridor at its local width (Q132; N-56) with the Way records given, the outer strip beside the lane stops at the lane's corridor (6 m outside the wall), not the street's
+      packages/layout/test/enceinte/ways.test.ts > an arena way's corridor at its local width (Q132; N-56) without the records the way takes `wayHalfWidthCm` along its whole run, as before the round
+  X132c	LINE 4	KILLED	1 red	a side takes the narrowest value the profile reaches on it
+      packages/layout/test/enceinte/ways.test.ts > an arena way's corridor at its local width (Q132; N-56) a ramp from 600 to 1 400 cm: each side of the run takes the widest value the profile reaches on it (1 000, then 1 400 cm)
+  X132d	LINE 4	KILLED	1 red	a lost knot gives the profile's narrowest value
+      packages/layout/test/enceinte/ways.test.ts > an arena way's corridor at its local width (Q132; N-56) a run that lacks one knot's vertex: one stretch, whole, at the profile's widest
+  XF1	LINE 4	KILLED	1 red	the untangle retry dropped
+      packages/layout/test/enceinte/fwall.test.ts > the retries on our own intermediates (C-0474; N-67, N-68) the pull untangled: both rungs lose the gate in a 9 m notch, and the trace commits on the pull with its own crossings undone
+  XN1	LINE 4	KILLED	1 red	mergedNear's fixed guards dropped
+      packages/layout/test/enceinte/fwall.test.ts > the retries on our own intermediates (C-0474; N-67, N-68) near points merged: of a pair 20 cm apart the later goes, else the earlier, else both stay; the wrap likewise
+  XD1	LINE 4	KILLED	1 red	any refusal of a setback chain's insertion skipped
+      packages/layout/test/enceinte/ways.test.ts > a setback chain the kernel refuses refuses the strips (N-68) the insertion's code and detail are the answer, whatever they are; only E_DEGENERATE `empty` is passed over
+  5a	LINE 5	KILLED	1 red	any other value of PLAT_SITE_SEEDS read as reduced, no error
+      packages/layout/test/enceinte/siteseeds.test.ts > PLAT_SITE_SEEDS (N-72; C-0567) any other value is an error naming the variable, the value and the one it takes
+  5b	LINE 5	KILLED	1 red	a seed file reads the environment itself (bracket form)
+      packages/layout/test/enceinte/siteseeds.test.ts > PLAT_SITE_SEEDS (N-72; C-0567) no test file of the folder but support.ts holds the process environment
+  6a	LINE 6	KILLED	1 red	the slack at 26 cm
+      packages/layout/test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) the slack is the insertion's fidelity bound, 2 · √2 · attractCm, in whole centimetres up
+  6b	LINE 6	KILLED	1 red	the proofs held to the smaller band
+      packages/layout/test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) a second way beyond the side the second try lays: it commits past the smaller band, within the whole one
+  6c	LINE 6	KILLED	3 red	the second try on the first seam
+      packages/layout/test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips'
+      packages/layout/test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) the second try refused too: the first refusal is the answer
+      packages/layout/test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14))
+  6d	LINE 6	KILLED	3 red	the second try on any refusal
+      packages/layout/test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) only the tagged refusal counts as the band moved
+      packages/layout/test/enceinte/bandslack.test.ts > stage 1's second try (`traceWithStrips`; C-0567) a trace refused for another reason is not tried again
+      packages/layout/test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) a trace refused for another reason is not tried again
+  6e1	LINE 6	KILLED	1 red	the second try's refusal returned (stage 1)
+      packages/layout/test/enceinte/bandslack.test.ts > stage 1's second try (`traceWithStrips`; C-0567) the second try refused too: the first refusal is the answer
+  6e2	LINE 6	KILLED	1 red	the second try's refusal returned (later stages)
+      packages/layout/test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) the second try refused too: the first refusal is the answer
+  7a	LINE 7	KILLED	12 red	the window kept beside the whole route
+      packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P2 a road that turns along the wall, its window up to the turn: the lines of the whole route given as t
+      packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P2 a road that turns along the wall, all turned by 0.37 rad, its window beyond the turn: the lines of t
+      packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given
+      packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P2 a road that weaves over the glacis line, a window of five: the lines of the whole route given as the
+      packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P2 a road that weaves over the glacis line, all turned by 0.37 rad, a window of five: the lines of the 
+      packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P4 two gates, one road straight, the other along the wall: the route stands for its own gate's window, 
+  7b	LINE 7	KILLED	1 red	the stop's path left as the window's
+      packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given
+  7c	LINE 7	KILLED	1 red	a corridor put in another gate's window's place
+      packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P4 two gates, one road straight, the other along the wall: the route stands for its own gate's window, 
+  8a	LINE 8	KILLED	9 red	the stub always
+      packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" befor
+      packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" befo
+      packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" befo
+      packages/layout/test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corrido
+      packages/layout/test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every encein
+      packages/layout/test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceint
+  8b	LINE 8	KILLED	36 red	the width not passed
+      packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 3443032966: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed
+      packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 3027099408: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed
+      packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 1318978557: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed
+      packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 3198053629: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed
+      packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" befor
+      packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" befo
+  8c	LINE 8	KILLED	2 red	the end of a run taken
+      packages/layout/test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along t
+      packages/layout/test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) R4: a T at the gate whose ending road stands first in the arena: the road that passes is read
+  8d	LINE 8	KILLED	2 red	(c) left out: a corridor a gate, not a run
+      packages/layout/test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) R2: one road through the wall three times is one corridor: three strips a side, no setback line loose
+      packages/layout/test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along t
+  8e	LINE 8	KILLED	3 red	(d) left out: the cap's direction never turned
+      packages/layout/test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) R3: a gate 10 m from the south frame, straight: the strips commit, no road in them
+      packages/layout/test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) R3: a gate 10 m from the south frame, laid from the border in: the strips commit, no road in them
+      packages/layout/test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them
+  8f	LINE 8	KILLED	8 red	half the width
+      packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" befor
+      packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" befo
+      packages/layout/test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" befo
+      packages/layout/test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corrido
+      packages/layout/test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every encein
+      packages/layout/test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceint
+  9a	LINE 9	KILLED	9 red	every setback edge listed (one direction looked up twice)
+      packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P4, P6 two gates on one shared road, turned by 0 rad: both sides typed, no line loose
+      packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P4, P6 two gates on one shared road, turned by 0.37 rad: both sides typed, no line loose
+      packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P4, P6 two gates on one shared road, turned by 0.8 rad: both sides typed, no line loose
+      packages/layout/test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) P4, P6 two gates on one shared road, turned by 1.2 rad: both sides typed, no line loose
+      packages/layout/test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none
+      packages/layout/test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) G5 two gaps: two runs, the longest first
+  9b	LINE 9	KILLED	3 red	runs not joined
+      packages/layout/test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none
+      packages/layout/test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) G5 two gaps: two runs, the longest first
+      packages/layout/test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) G4 a clean wall round one with a gap: its own list is empty
+  9c	LINE 9	KILLED	1 red	every enceinte's edges read
+      packages/layout/test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) G4 a clean wall round one with a gap: its own list is empty
+  9d	LINE 9	KILLED	1 red	the shortest first
+      packages/layout/test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) G5 two gaps: two runs, the longest first
+  9e	LINE 9	KILLED	2 red	the bound dropped
+      packages/layout/test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report
+      packages/layout/test/pipeline/base/loose.test.ts > W_SETBACK_LOOSE (Q280; C-0567) runs of 16, 14 and 30 m on each of two walls: 2 counted in S3, 2 in S5
+  9f	LINE 9	KILLED	1 red	the count of S5a dropped
+      packages/layout/test/pipeline/base/loose.test.ts > W_SETBACK_LOOSE (Q280; C-0567) runs of 16, 14 and 30 m on each of two walls: 2 counted in S3, 2 in S5
+  9g	LINE 9	KILLED	1 red	OWN: the bound at the inner strip's width
+      packages/layout/test/pipeline/base/loose.test.ts > W_SETBACK_LOOSE (Q280; C-0567) runs of 16, 14 and 30 m on each of two walls: 2 counted in S3, 2 in S5
+  killed 48 of 48; not killed: []
+  restore.log:  (empty = every mutant mirror equal to the tree)
+== D own census
+  ma: 34 derivations, 0 refused or with a bug
+    r3000-coarse-5-S5: 225 s; walls [('enceinte:1', 'a15900396972e927'), ('enceinte:2', 'f288808629397ecd')]; strips [('enceinte:1', {'inner': 10, 'outer': 13}, '6977420b0d6c24f5', 6628), ('enceinte:2', {'inner': 9, 'outer': 10}, 'cabf490499c155d9', 7782)]; loose [('enceinte:1', [235]), ('enceinte:2', [])]; warnings {}
+    r3000-coarse-6-S5: 242 s; walls [('enceinte:1', 'a2ae8179ce285b83'), ('enceinte:2', 'f02db8a21e237959')]; strips [('enceinte:1', {'inner': 11, 'outer': 13}, '55b3adfbd79367af', 6239), ('enceinte:2', {'inner': 8, 'outer': 10}, '6558fcf59dff597b', 6945)]; loose [('enceinte:1', []), ('enceinte:2', [64])]; warnings {}
+    r3000-default-1-S5: 227 s; walls [('enceinte:1', '21a5f0765dfc72dc'), ('enceinte:2', '235747777561885a')]; strips [('enceinte:1', {'inner': 10, 'outer': 16}, 'e695d6d12311b55f', 7013), ('enceinte:2', {'inner': 8, 'outer': 7}, '57196de414718535', 6674)]; loose [('enceinte:1', []), ('enceinte:2', [136])]; warnings {}
+    r3000-default-2-S5: 331 s; walls [('enceinte:1', '5b3961a4fc725be3'), ('enceinte:2', '59672e8c381303da')]; strips [('enceinte:1', {'inner': 13, 'outer': 13}, '8003d41fe019e36b', 5285), ('enceinte:2', {'inner': 12, 'outer': 10}, 'b713d5021771bbb8', 5895)]; loose [('enceinte:1', [83]), ('enceinte:2', [])]; warnings {}
+    r3000-default-3-S5: 299 s; walls [('enceinte:1', '09c320fb3435713b'), ('enceinte:2', '7429d839f41946d8')]; strips [('enceinte:1', {'inner': 11, 'outer': 14}, '11b8286cc78d5b7e', 6116), ('enceinte:2', {'inner': 11, 'outer': 12}, '3f3121cf0fbe16c3', 5543)]; loose [('enceinte:1', [2109, 130, 70, 59]), ('enceinte:2', [])]; warnings {'S3': {'W_SETBACK_LOOSE': 1}}
+    r3000-default-4-S5: 184 s; walls [('enceinte:1', '7ae717b3baa5aede'), ('enceinte:2', 'bc73eb732e204303')]; strips [('enceinte:1', {'inner': 12, 'outer': 16}, 'bed2d8cfd4225324', 11350), ('enceinte:2', {'inner': 8, 'outer': 8}, 'be7175ad56437695', 7833)]; loose [('enceinte:1', [16945, 236]), ('enceinte:2', [])]; warnings {'S3': {'W_SETBACK_LOOSE': 1}}
+    r3000t-default-1-S3: 22 s; walls [('enceinte:1', '2233f2cdea41331f')]; strips [('enceinte:1', {'inner': 4, 'outer': 7}, 'a3a6becfb47a9d88', 5837)]; loose [('enceinte:1', [])]; warnings {}
+    r3000t-default-13-S3: 26 s; walls [('enceinte:1', '71e646889cf154aa')]; strips [('enceinte:1', {'inner': 4, 'outer': 12}, 'e2792c1c5cad465b', 4752)]; loose [('enceinte:1', [])]; warnings {}
+    r3000t-default-2-S3: 18 s; walls [('enceinte:1', 'e4e27a4b74a2a4ee')]; strips [('enceinte:1', {'inner': 6, 'outer': 7}, 'cde4daf68d53f1c4', 6103)]; loose [('enceinte:1', [29])]; warnings {}
+    r3000t-default-2-S5: 47 s; walls [('enceinte:1', 'd2c1f17084b7519c'), ('enceinte:2', '76d9a74c9eb27447')]; strips [('enceinte:1', {'inner': 6, 'outer': 7}, 'cde4daf68d53f1c4', 6103), ('enceinte:2', {'inner': 5, 'outer': 9}, 'a5b5d463e891422c', 5315)]; loose [('enceinte:1', [29]), ('enceinte:2', [362, 66])]; warnings {}
+    r3000t-default-3-S3: 21 s; walls [('enceinte:1', 'acf83256e8976b9f')]; strips [('enceinte:1', {'inner': 6, 'outer': 9}, '5475632297612cab', 5500)]; loose [('enceinte:1', [58])]; warnings {}
+    r3000t-default-33-S3: 22 s; walls [('enceinte:1', '904fa20202ab9ca4')]; strips [('enceinte:1', {'inner': 4, 'outer': 11}, '36ed7f7ae4d4f6c6', 6686)]; loose [('enceinte:1', [287, 220, 38])]; warnings {}
+    r60-coarse-201-S5: 132 s; walls [('enceinte:1', 'ae387a2bb047c1c7'), ('enceinte:2', '821aa86609586bb0')]; strips [('enceinte:1', {'inner': 7, 'outer': 7}, '8bd4a5fb5c9d21e0', 7579), ('enceinte:2', {'inner': 8, 'outer': 10}, 'f03fb4634ee091d1', 7354)]; loose [('enceinte:1', []), ('enceinte:2', [])]; warnings {}
+    r60-coarse-202-S5: 59 s; walls [('enceinte:1', '8b208b7c234c8c20'), ('enceinte:2', 'bfcf71378f0b3a3f')]; strips [('enceinte:1', {'inner': 7, 'outer': 7}, '36825bb68667ba10', 6671), ('enceinte:2', {'inner': 8, 'outer': 8}, '173e99d0b9ab3369', 8135)]; loose [('enceinte:1', [27]), ('enceinte:2', [])]; warnings {}
+    r60-coarse-203-S5: 101 s; walls [('enceinte:1', 'c9f87f89e45073c3'), ('enceinte:2', '90eec217d9a87e3a')]; strips [('enceinte:1', {'inner': 14, 'outer': 9}, 'b3f5e045dca2857b', 6629), ('enceinte:2', {'inner': 27, 'outer': 11}, 'afac9640cf8b77cc', 8503)]; loose [('enceinte:1', []), ('enceinte:2', [])]; warnings {}
+    r60-coarse-204-S5: 147 s; walls [('enceinte:1', 'cbb6ba42fd4eb07e'), ('enceinte:2', '090707eb19fff75e')]; strips [('enceinte:1', {'inner': 7, 'outer': 7}, '54635ab1c2b08726', 6317), ('enceinte:2', {'inner': 8, 'outer': 8}, 'e12a4b65542340e8', 7852)]; loose [('enceinte:1', [219]), ('enceinte:2', [])]; warnings {}
+    r60-coarse-239-S5: 202 s; walls [('enceinte:1', '30219ea49393b2ed'), ('enceinte:2', '4a78f89ad360a225')]; strips [('enceinte:1', {'inner': 10, 'outer': 8}, '68ff25e5f835b7f8', 6834), ('enceinte:2', {'inner': 29, 'outer': 12}, 'c8c74b692df0f222', 7513)]; loose [('enceinte:1', []), ('enceinte:2', [63])]; warnings {}
+    r60-coarse-242-S3: 172 s; walls [('enceinte:1', '468b3c3943436ed0')]; strips [('enceinte:1', {'inner': 16, 'outer': 11}, 'e9dacbe195513143', 7815)]; loose [('enceinte:1', [])]; warnings {}
+    r60-coarse-242-S5: 590 s; walls [('enceinte:1', 'd38ca8144687c3ae'), ('enceinte:2', 'a1987abc61cd0d27')]; strips [('enceinte:1', {'inner': 16, 'outer': 11}, 'e9dacbe195513143', 7815), ('enceinte:2', {'inner': 31, 'outer': 13}, '69baa0e4cd65315f', 6565)]; loose [('enceinte:1', []), ('enceinte:2', [39])]; warnings {}
+    r60-default-1-S5: 254 s; walls [('enceinte:1', 'a5fc16c346604d65'), ('enceinte:2', 'fa0d5ffec4a482ba')]; strips [('enceinte:1', {'inner': 12, 'outer': 9}, '40a1a5c06c62e2fc', 7748), ('enceinte:2', {'inner': 24, 'outer': 13}, '550ad2ef75dfeca9', 6504)]; loose [('enceinte:1', []), ('enceinte:2', [118])]; warnings {}
+    r60-default-118-S5: 57 s; walls [('enceinte:1', '524c17b6393261f7'), ('enceinte:2', 'f472f171004bd434')]; strips [('enceinte:1', {'inner': 8, 'outer': 7}, 'ca541e8d7453845c', 6392), ('enceinte:2', {'inner': 8, 'outer': 8}, '45369800339ecc9c', 6206)]; loose [('enceinte:1', []), ('enceinte:2', [])]; warnings {}
+    r60-default-2-S5: 94 s; walls [('enceinte:1', 'c877101630f69bdf'), ('enceinte:2', '5050f42e4afb2a5b')]; strips [('enceinte:1', {'inner': 7, 'outer': 7}, 'bf4fbc1c12c91ee4', 7203), ('enceinte:2', {'inner': 8, 'outer': 8}, '65d53c31495e6b0c', 7132)]; loose [('enceinte:1', []), ('enceinte:2', [105])]; warnings {}
+    r60-default-3-S5: 126 s; walls [('enceinte:1', 'f0d1cd3e01d33ec2'), ('enceinte:2', 'c8e28ba74610ccdf')]; strips [('enceinte:1', {'inner': 7, 'outer': 7}, '9ad7a34f542195ad', 6717), ('enceinte:2', {'inner': 8, 'outer': 8}, 'a393d6d235dd01a5', 6104)]; loose [('enceinte:1', [106]), ('enceinte:2', [])]; warnings {}
+    r60-default-4-S5: 116 s; walls [('enceinte:1', 'ecbf233196771210'), ('enceinte:2', '2fac929ad4139241')]; strips [('enceinte:1', {'inner': 7, 'outer': 7}, '70375b7c1ba8c828', 7067), ('enceinte:2', {'inner': 9, 'outer': 8}, '6df9ed0b629207f5', 8033)]; loose [('enceinte:1', [155]), ('enceinte:2', [])]; warnings {}
+    r60-default-42-S5: 572 s; walls [('enceinte:1', 'af6d87fdd1903fa5'), ('enceinte:2', 'c02704548ce96fac')]; strips [('enceinte:1', {'inner': 9, 'outer': 11}, '7105e1eebc483d95', 11467), ('enceinte:2', {'inner': 27, 'outer': 10}, 'e3b5caad721d968d', 10312)]; loose [('enceinte:1', []), ('enceinte:2', [38])]; warnings {}
+    river-default-3-S5: 63 s; walls [('enceinte:1', '196b8b24fd7ba74d'), ('enceinte:2', '3f892228e5de636a')]; strips [('enceinte:1', {'inner': 7, 'outer': 7}, '953832f6cc929f64', 7624), ('enceinte:2', {'inner': 8, 'outer': 8}, '27af97fac347879a', 6784)]; loose [('enceinte:1', [171, 86]), ('enceinte:2', [140])]; warnings {}
+    river-default-4-S5: 119 s; walls [('enceinte:1', '5b11d2179ad4214e'), ('enceinte:2', '1752f18b30d73c42')]; strips [('enceinte:1', {'inner': 7, 'outer': 7}, '5282af39390a8932', 7242), ('enceinte:2', {'inner': 8, 'outer': 8}, '67c1085014eeae2b', 6639)]; loose [('enceinte:1', []), ('enceinte:2', [41])]; warnings {}
+    river-default-5-S5: 111 s; walls [('enceinte:1', '9140252550803f86'), ('enceinte:2', '531b28312c8f13e5')]; strips [('enceinte:1', {'inner': 8, 'outer': 7}, '682e948bb6609d5d', 6262), ('enceinte:2', {'inner': 10, 'outer': 8}, 'a98c604f5cd2eccd', 6447)]; loose [('enceinte:1', [128, 89]), ('enceinte:2', [])]; warnings {}
+    river900-default-12-S5: 14 s; walls [('enceinte:1', 'a538ac30dfac3370'), ('enceinte:2', 'de632ce0dbd5e4cd')]; strips [('enceinte:1', {'inner': 3, 'outer': 4}, 'c94d4f15bedd186f', 6135), ('enceinte:2', {'inner': 15, 'outer': 6}, '84e4fe182aaf22f1', 6768)]; loose [('enceinte:1', []), ('enceinte:2', [])]; warnings {}
+    river900-default-14-S5: 24 s; walls [('enceinte:1', '97b81cbe0e970b70'), ('enceinte:2', 'f6c6219b3efc2cf6')]; strips [('enceinte:1', {'inner': 3, 'outer': 3}, 'e02ad2dd86246f16', 7731), ('enceinte:2', {'inner': 9, 'outer': 5}, 'ff8263245ac1c17a', 7635)]; loose [('enceinte:1', []), ('enceinte:2', [])]; warnings {}
+    river900-default-8-S3: 2 s; walls [('enceinte:1', 'fa7286a2a10cc962')]; strips [('enceinte:1', {'inner': 3, 'outer': 3}, 'ca1a6d12a46289d4', 6819)]; loose [('enceinte:1', [])]; warnings {}
+    river900-default-8-S5: 17 s; walls [('enceinte:1', 'fa7286a2a10cc962'), ('enceinte:2', '62c0367e16ba190d')]; strips [('enceinte:1', {'inner': 3, 'outer': 3}, 'ca1a6d12a46289d4', 6819), ('enceinte:2', {'inner': 8, 'outer': 6}, '9bacc31806a91ee7', 5148)]; loose [('enceinte:1', []), ('enceinte:2', [])]; warnings {}
+    rivern-default-1-S5: 33 s; walls [('enceinte:1', '5d6716486aea79a7'), ('enceinte:2', '25047ab497139928')]; strips [('enceinte:1', {'inner': 5, 'outer': 5}, '0d02daafabbc77a1', 5573), ('enceinte:2', {'inner': 12, 'outer': 6}, '02133ede14a994db', 6597)]; loose [('enceinte:1', []), ('enceinte:2', [])]; warnings {}
+    rivern-default-6-S5: 31 s; walls [('enceinte:1', 'd9e1761ac5417183'), ('enceinte:2', 'ace3ba788fab62a3')]; strips [('enceinte:1', {'inner': 7, 'outer': 5}, '72249806492f77b1', 5234), ('enceinte:2', {'inner': 10, 'outer': 9}, '5a5bd7b55163eedd', 5253)]; loose [('enceinte:1', [57]), ('enceinte:2', [556])]; warnings {}
+  mb: 15 derivations, 3 refused or with a bug
+    r60-coarse-242-S3: [{"stage": "S3", "code": "E_SELF_INTERSECT", "detail": "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (\u00a75.2; C-0085)"}] thrown None bugs 1
+    r60-coarse-239-S5: [{"stage": "S5", "code": "E_SELF_INTERSECT", "detail": "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (\u00a75.2; C-0085)"}] thrown None bugs 1
+    r60-default-42-S5: [{"stage": "S5", "code": "E_SELF_INTERSECT", "detail": "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (\u00a75.2; C-0085)"}] thrown None bugs 1
+    r3000-default-1-S5: 192 s; walls [('enceinte:1', 'af10701cfaf8e49c'), ('enceinte:2', '489bd8667bad9d8f')]; strips [('enceinte:1', {'inner': 7, 'outer': 13}, 'f601be346e8c2f65', 9108), ('enceinte:2', {'inner': 7, 'outer': 10}, 'b7d12b1e6b20ce77', 7465)]; loose [('enceinte:1', None), ('enceinte:2', None)]; warnings {}
+    r3000-default-3-S5: 260 s; walls [('enceinte:1', '5116a51c87edf38c'), ('enceinte:2', '1732a0e6be3bf5c7')]; strips [('enceinte:1', {'inner': 9, 'outer': 11}, '398e2fdf6fdac8c4', 6116), ('enceinte:2', {'inner': 12, 'outer': 11}, 'f8916d373287f642', 5543)]; loose [('enceinte:1', None), ('enceinte:2', None)]; warnings {}
+    r3000t-default-1-S3: 20 s; walls [('enceinte:1', '9ef47ffe2e2ff717')]; strips [('enceinte:1', {'inner': 1, 'outer': 5}, 'fd15f1c4c7ec7ba1', 10106)]; loose [('enceinte:1', None)]; warnings {}
+    r3000t-default-13-S3: 24 s; walls [('enceinte:1', '9e2695dbdb05b908')]; strips [('enceinte:1', {'inner': 3, 'outer': 7}, '3cb04eac050ec4d0', 24758)]; loose [('enceinte:1', None)]; warnings {}
+    r3000t-default-2-S3: 17 s; walls [('enceinte:1', 'e4e27a4b74a2a4ee')]; strips [('enceinte:1', {'inner': 5, 'outer': 3}, '6be6c0504d7ff8fa', 9779)]; loose [('enceinte:1', None)]; warnings {}
+    r3000t-default-2-S5: 31 s; walls [('enceinte:1', 'd2c1f17084b7519c'), ('enceinte:2', '1361a09766e6618b')]; strips [('enceinte:1', {'inner': 5, 'outer': 3}, '6be6c0504d7ff8fa', 9779), ('enceinte:2', {'inner': 4, 'outer': 5}, 'f039825b8600beaa', 10524)]; loose [('enceinte:1', None), ('enceinte:2', None)]; warnings {}
+    r3000t-default-3-S3: 22 s; walls [('enceinte:1', 'fdbdc6fc2a2919e2')]; strips [('enceinte:1', {'inner': 4, 'outer': 5}, 'c9addc5605f034b8', 5500)]; loose [('enceinte:1', None)]; warnings {}
+    r3000t-default-33-S3: 24 s; walls [('enceinte:1', 'd3eff2a01df286ba')]; strips [('enceinte:1', {'inner': 3, 'outer': 11}, '089102611a392f94', 27894)]; loose [('enceinte:1', None)]; warnings {}
+    r60-coarse-201-S5: 123 s; walls [('enceinte:1', 'ae387a2bb047c1c7'), ('enceinte:2', '04a915c115e36b66')]; strips [('enceinte:1', {'inner': 7, 'outer': 7}, '8bd4a5fb5c9d21e0', 7579), ('enceinte:2', {'inner': 8, 'outer': 8}, '322b5cec6c8f4860', 7354)]; loose [('enceinte:1', None), ('enceinte:2', None)]; warnings {}
+    r60-coarse-239-S5: 317 s; walls [('enceinte:1', '30219ea49393b2ed')]; strips [('enceinte:1', {'inner': 10, 'outer': 8}, '68ff25e5f835b7f8', 6834)]; loose [('enceinte:1', None)]; warnings {}
+    r60-coarse-242-S3: 149 s; walls []; strips []; loose []; warnings {}
+    r60-default-1-S5: 235 s; walls [('enceinte:1', 'a5fc16c346604d65'), ('enceinte:2', 'c884e5e88b61afe8')]; strips [('enceinte:1', {'inner': 12, 'outer': 9}, '40a1a5c06c62e2fc', 7748), ('enceinte:2', {'inner': 23, 'outer': 11}, '644ee1dd8f3bf00a', 6504)]; loose [('enceinte:1', None), ('enceinte:2', None)]; warnings {}
+    r60-default-42-S5: 529 s; walls [('enceinte:1', 'af6d87fdd1903fa5')]; strips [('enceinte:1', {'inner': 9, 'outer': 11}, '7105e1eebc483d95', 11467)]; loose [('enceinte:1', None)]; warnings {}
+    river-default-3-S5: 48 s; walls [('enceinte:1', '196b8b24fd7ba74d'), ('enceinte:2', 'd6a2e305a4f23c07')]; strips [('enceinte:1', {'inner': 7, 'outer': 7}, '953832f6cc929f64', 7624), ('enceinte:2', {'inner': 9, 'outer': 8}, '1af49bef6434b6d6', 6485)]; loose [('enceinte:1', None), ('enceinte:2', None)]; warnings {}
+    river900-default-8-S5: 16 s; walls [('enceinte:1', 'fa7286a2a10cc962'), ('enceinte:2', '58890534b89453b8')]; strips [('enceinte:1', {'inner': 3, 'outer': 3}, 'ca1a6d12a46289d4', 6819), ('enceinte:2', {'inner': 5, 'outer': 5}, '0d00e85dfddee3bc', 5317)]; loose [('enceinte:1', None), ('enceinte:2', None)]; warnings {}
+  on both sides: 15
+    r3000-default-1-S5: refused before False after False; walls MOVED ['enceinte:1', 'enceinte:2']; strips MOVED ['enceinte:1', 'enceinte:2']; crossWater live EQUAL
+    r3000-default-3-S5: refused before False after False; walls MOVED ['enceinte:1', 'enceinte:2']; strips MOVED ['enceinte:1', 'enceinte:2']; crossWater live EQUAL
+    r3000t-default-1-S3: refused before False after False; walls MOVED ['enceinte:1']; strips MOVED ['enceinte:1']; crossWater live EQUAL
+    r3000t-default-13-S3: refused before False after False; walls MOVED ['enceinte:1']; strips MOVED ['enceinte:1']; crossWater live EQUAL
+    r3000t-default-2-S3: refused before False after False; walls EQUAL; strips MOVED ['enceinte:1']; crossWater live EQUAL
+    r3000t-default-2-S5: refused before False after False; walls MOVED ['enceinte:2']; strips MOVED ['enceinte:1', 'enceinte:2']; crossWater live EQUAL
+    r3000t-default-3-S3: refused before False after False; walls MOVED ['enceinte:1']; strips MOVED ['enceinte:1']; crossWater live EQUAL
+    r3000t-default-33-S3: refused before False after False; walls MOVED ['enceinte:1']; strips MOVED ['enceinte:1']; crossWater live EQUAL
+    r60-coarse-201-S5: refused before False after False; walls MOVED ['enceinte:2']; strips MOVED ['enceinte:2']; crossWater live EQUAL
+    r60-coarse-239-S5: refused before True after False; walls MOVED ['enceinte:2']; strips MOVED count; crossWater live MOVED
+    r60-coarse-242-S3: refused before True after False; walls MOVED ['enceinte:1']; strips MOVED count; crossWater live MOVED
+    r60-default-1-S5: refused before False after False; walls MOVED ['enceinte:2']; strips MOVED ['enceinte:2']; crossWater live EQUAL
+    r60-default-42-S5: refused before True after False; walls MOVED ['enceinte:2']; strips MOVED count; crossWater live EQUAL
+    river-default-3-S5: refused before False after False; walls MOVED ['enceinte:2']; strips MOVED ['enceinte:2']; crossWater live EQUAL
+    river900-default-8-S5: refused before False after False; walls MOVED ['enceinte:2']; strips MOVED ['enceinte:2']; crossWater live EQUAL
+  census on the towns run on both sides: refused before 3, after 0
+== E the stored crossWater inputs replayed
+  ma: rc 0, 61 inputs; thrown 0; equal to the live output (ma) 61
+    rings no lawful trace can come from (a vertex twice, a kept point off the ring, a side over open water) or a crossing not clear: 0
+  mb: rc 0, 61 inputs; thrown 0; equal to the live output (ma) 58
+    rings no lawful trace can come from (a vertex twice, a kept point off the ring, a side over open water) or a crossing not clear: 3
+      {"name": "cw-r60-coarse-239-S5-1.json", "out": "5accfbf8e94292ec", "live": "0271dc27a3588229", "ringPoints": 535, "twice": 2, "keptOff": 0, "crossings": 2, "notClear": 0, "routed": 1, "sidesOverWater": 0, "selfTouch": true}
+      {"name": "cw-r60-coarse-242-S3-0.json", "out": "b7d13b0ac4c44c40", "live": "2075c514b52f5cf6", "ringPoints": 530, "twice": 0, "keptOff": 0, "crossings": 4, "notClear": 0, "routed": 0, "sidesOverWater": 1, "selfTouch": true}
+      {"name": "cw-r60-coarse-242-S5-0.json", "out": "b7d13b0ac4c44c40", "live": "2075c514b52f5cf6", "ringPoints": 530, "twice": 0, "keptOff": 0, "crossings": 4, "notClear": 0, "routed": 0, "sidesOverWater": 1, "selfTouch": true}
+  inputs on both sides 61; output moved on 3:
+    cw-r60-coarse-239-S5-1.json BEFORE {"out": "5accfbf8e94292ec", "ringPoints": 535, "twice": 2, "keptOff": 0, "crossings": 2, "notClear": 0, "routed": 1, "sidesOverWater": 0, "selfTouch": true} AFTER {"out": "0271dc27a3588229", "ringPoints": 529, "twice": 0, "keptOff": 0, "crossings": 2, "notClear": 0, "routed": 1, "sidesOverWater": 0, "selfTouch": true}
+    cw-r60-coarse-242-S3-0.json BEFORE {"out": "b7d13b0ac4c44c40", "ringPoints": 530, "twice": 0, "keptOff": 0, "crossings": 4, "notClear": 0, "routed": 0, "sidesOverWater": 1, "selfTouch": true} AFTER {"out": "2075c514b52f5cf6", "ringPoints": 530, "twice": 0, "keptOff": 0, "crossings": 4, "notClear": 0, "routed": 1, "sidesOverWater": 0, "selfTouch": true}
+    cw-r60-coarse-242-S5-0.json BEFORE {"out": "b7d13b0ac4c44c40", "ringPoints": 530, "twice": 0, "keptOff": 0, "crossings": 4, "notClear": 0, "routed": 0, "sidesOverWater": 1, "selfTouch": true} AFTER {"out": "2075c514b52f5cf6", "ringPoints": 530, "twice": 0, "keptOff": 0, "crossings": 4, "notClear": 0, "routed": 1, "sidesOverWater": 0, "selfTouch": true}
+== F NEAR (the tree, full strength, PLAT_SITE_SEEDS=full)
+  rc 0
+  near rc=0: 26 of 26 files, 300 tests passed, 0 failed, seed 20261225, strength full
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 100: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 10: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 127: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 12: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 138: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 13: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 158: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 165: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 166: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 179: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 180: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 189: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 194: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 199: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 23: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does not know): packages/layout/test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) E_DEGENERATE — relief-3000 coarse (25 seeds) seed 25: S3 commits — no bug, the trace one simple closed run, both strips typed
+    case skipped in every job (a skip of its own, or a new case this script does 
+    chunk-000: rc 0 81 passed, 0 failed, 0 skipped, 722 s
+    chunk-001: rc 0 72 passed, 0 failed, 0 skipped, 171 s
+    chunk-002: rc 0 84 passed, 0 failed, 0 skipped, 157 s
+    chunk-003: rc 0 38 passed, 0 failed, 0 skipped, 335 s
+    q173-r3000-coarse: rc 0 3 passed, 0 failed, 5 skipped, 541 s
+    q173-r3000-default: rc 0 3 passed, 0 failed, 5 skipped, 533 s
+    q173-r60: rc 0 2 passed, 0 failed, 6 skipped, 98 s
+    s3-edeg-r3000-coarse-0: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-edeg-r3000-coarse-1: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-edeg-r3000-coarse-2: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-edeg-r3000-coarse-3: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-edeg-r3000-default-0: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-edeg-r3000-default-1: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-edeg-r3000-default-2: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-edeg-r3000-default-3: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-fwall-r3000-coarse-0: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-fwall-r3000-default-0: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-fwall-r60-coarse-0: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-fwall-r60-coarse-1: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-fwall-r60-coarse-2: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-fwall-r60-coarse-242-0: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-fwall-r60-coarse-3: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-fwall-r60-default-0: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-fwall-r60-default-1: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-fwall-r60-default-2: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s3-fwall-r60-default-3: rc 0 0 passed, 0 failed, 123 skipped, 0 s
+    s5-a: rc 0 3 passed, 0 failed, 14 skipped, 65 s
+    s5-b: rc 0 3 passed, 0 failed, 14 skipped, 285 s
+    s5-c: rc 0 4 passed, 0 failed, 13 skipped, 1034 s
+    s5-d: rc 0 4 passed, 0 failed, 13 skipped, 438 s
+    s5-e: rc 0 3 passed, 0 failed, 14 skipped, 708 s
+== G scan tests @1000
+  rc 0 70 passed, 0 failed, files 7
+== H RELATED@1000, seed 20261225
+    chunk-00: rc 0 89 passed, 0 failed
+    chunk-01: rc 0 94 passed, 0 failed
+    chunk-02: rc 1 100 passed, 1 failed
+    chunk-03: rc 0 89 passed, 0 failed
+    chunk-04: rc 1 175 passed, 1 failed
+    chunk-05: rc 0 212 passed, 0 failed
+    chunk-06: rc 0 180 passed, 0 failed
+    chunk-07: rc 0 119 passed, 0 failed
+    chunk-08: rc 0 165 passed, 0 failed
+    chunk-09: rc 0 111 passed, 0 failed
+    chunk-10: rc 0 124 passed, 0 failed
+    chunk-11: rc 1 68 passed, 1 failed
+    chunk-12: rc 1 80 passed, 2 failed
+    chunk-13: rc 1 118 passed, 2 failed
+    chunk-14: rc 0 114 passed, 0 failed
+    chunk-15: rc 1 90 passed, 2 failed
+    chunk-16: rc 0 174 passed, 0 failed
+    chunk-17: rc 0 514 passed, 0 failed
+    chunk-18: rc 0 222 passed, 0 failed
+    chunk-19: rc 0 78 passed, 0 failed
+    chunk-20: rc 0 121 passed, 0 failed
+    chunk-21: rc 0 211 passed, 0 failed
+    chunk-22: rc 1 82 passed, 2 failed
+    chunk-23: rc 0 59 passed, 0 failed
+    chunk-24: rc 0 317 passed, 0 failed
+    chunk-25: rc 0 110 passed, 0 failed
+  list rc 0; files 303 of 303; 3816 passed, 11 failed, 138 skipped
+    red: bench/test/fusion/drift.test.ts > S8 ≡ S9 on the river fixture (N-59’s routed finding; C-0437 (3), (4)) base river seeds 2 and 4 (900 ha, 30 ha walled): no block beyond the bound — S9’s block read where L2 holds no record (the L1 face itself) and its faces’ pi
+    red: bench/test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36)
+    red: packages/layout/test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+    red: packages/layout/test/growth/s5ab/q173.test.ts > Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) relief-60 default seed 118 (the wall chain branches at the ways' vertices beside two of its gates): the boundar
+    red: packages/layout/test/growth/s5ab/q173.test.ts > Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) relief-3000 default seed 32 (gate:7's vertex leaves the trace for the way's vertex 66 cm beside it): the bounda
+    red: packages/layout/test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record hold
+    red: packages/layout/test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final
+    red: packages/layout/test/pipeline/base/run.test.ts > S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and S6 seeds their de
+    red: packages/layout/test/pipeline/base/run.test.ts > S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) river at seed 5: S4 builds bridge:8 on a through way, both deck ends seed S6 as bridgeheads; withhold
+    red: packages/testkit/test/ladders/coverage.test.ts > the combined report (C-0109) every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered
+    red: packages/testkit/test/ladders/rungs-s8.test.ts > each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) cut/antenna — the small flat town (seed 6): a face whose ring carries a dead-end way’s antenna is split from its tip

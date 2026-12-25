@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/corner.test.ts (8 tests | 1 failed | 1 skipped) 18ms
+   ❯ the corners parted, by hand (C-0567) (7)
+     × (3) else the free end is stepped back along its own side to the first centimetre more than 27 cm clear 11ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 1 skipped (8)
+   Start at  12:18:36
+   Duration  5.76s (transform 87%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.80s · 87% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1276492264 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1276492264 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) > (3) else the free end is stepped back along its own side to the first centimetre more than 27 cm clear
+AssertionError: expected [ null, …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
++   null,
+    Set {
+-     "10000,0",
+-     "20,24",
+-     "10000,6000",
+      "15000,3000",
+-     "33,0",
+-   },
+-   Set {
+-     "10000,0",
++     "10000,6000",
+      "20,24",
+-     "10000,6000",
+-     "15000,3000",
+      "33,0",
+-   },
+-   Set {
+      "10000,0",
+-     "20,24",
+-     "10000,6000",
+-     "15000,3000",
+-     "33,0",
+    },
++   null,
+  ]
+
+ ❯ test/enceinte/corner.test.ts:50:30
+     48|     // B stands 24 cm above A's side: 27 cm is passed where the side s…
+     49|     const wet = wetSides([POND], 0);
+     50|     expect(passes([B], wet)).toEqual([without(A, P(33, 0)), without(A,…
+       |                              ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

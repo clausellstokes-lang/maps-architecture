@@ -1,0 +1,1 @@
+{"key":"town/relief-60/coarse/239","s3":{"ok":false,"code":"E_INVARIANT","detail":"trace: gate gate:2 is not on the committed trace at its point (§4.2 S3 (9))"},"bugs":[{"cls":"E_INVARIANT","entity":"town:10bqcwtcw044g","key":"S3@town:10bqcwtcw044g","stage":"S3"}],"gates":{},"secs":43}

@@ -1,0 +1,82 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5cd/capacity.test.ts (12 tests) 90358ms
+   ✓ the plain fixture takes no top-up (the stand-in demand, C-0016) (6)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60}: every stage within 5 %, no top-up, a whole report 5420ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60}: every stage within 5 %, no top-up, a whole report 4492ms
+     ✓ seed 1 {}: every stage within 5 %, no top-up, a whole report 14362ms
+   ✓ the top-up (F-BUDGET-STAGE) (5)
+     ✓ an unwalled stage short by > 5 % takes ONE top-up: its level set grows, S5c grows the rim, the remainder is reported 11911ms
+     ✓ the rim’s streets continue the stage’s acceptance index: their lineage keys are the stage’s next, none reused (§6.3) 23198ms
+     ✓ a stage within 5 % takes none 12293ms
+     ✓ a walled stage short by > 5 % accepts and reports its shortfall (its arc’s re-trace is M1’s); its boundary unchanged 5566ms
+     ✓ a capped stage (no reachable land left) takes none: its shortfall reported 13074ms
+ ✓ |layout| test/growth/s5cd/city.test.ts (11 tests) 58980ms
+   ✓ S5 on the flat fixture (5)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 6065ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 4950ms
+     ✓ seed 1 {}: streets in their stage, no wall crossed, records = arena 15195ms
+     ✓ is deterministic: two runs give the same records and the same level digests 7731ms
+   ✓ the seeds (C-0254 (3)) (4)
+     ✓ lie on the arterials inside stage 1’s wall, half a seed spacing apart along each, their sides alternating, clear of the bands 1960ms
+     ✓ each seed’s side follows its position along its run — left at an even n, right at an odd one — never the count of seeds kept (C-0260 (2)) 12012ms
+     ✓ seed 2 {}: S5c's streets leave their arterials on both sides 11050ms
+ ✓ |layout| test/growth/s5cd/draws.test.ts (15 tests) 344193ms
+   ✓ Q150: the growth stage draws at every seed of the site fixture from the sweep's boundary frame (1 100 ha, 50 ha walled) (12)
+     ✓ seed 1: S5c seeds stage 1 and draws from the growth stage's own streams 26728ms
+     ✓ seed 2: S5c seeds stage 1 and draws from the growth stage's own streams 34826ms
+     ✓ seed 3: S5c seeds stage 1 and draws from the growth stage's own streams 30473ms
+     ✓ seed 4: S5c seeds stage 1 and draws from the growth stage's own streams 28634ms
+     ✓ seed 5: S5c seeds stage 1 and draws from the growth stage's own streams 22009ms
+     ✓ seed 6: S5c seeds stage 1 and draws from the growth stage's own streams 29075ms
+     ✓ seed 7: S5c seeds stage 1 and draws from the growth stage's own streams 24442ms
+     ✓ seed 8: S5c seeds stage 1 and draws from the growth stage's own streams 24986ms
+     ✓ seed 9: S5c seeds stage 1 and draws from the growth stage's own streams 25595ms
+     ✓ seed 10: S5c seeds stage 1 and draws from the growth stage's own streams 29523ms
+     ✓ seed 11: S5c seeds stage 1 and draws from the growth stage's own streams 28842ms
+     ✓ seed 12: S5c seeds stage 1 and draws from the growth stage's own streams 14137ms
+   ✓ Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for (3)
+     ✓ seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 7397ms
+     ✓ seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 10946ms
+     ✓ seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 6571ms
+ ✓ |layout| test/growth/s5cd/growth.test.ts (22 tests) 6855ms
+   ✓ S5c on a walled hand case (9)
+     ✓ every junction it made has its arms ≥ 30° apart (the 30° rule) 440ms
+     ✓ both sides of the arterial grow streets: the seeds alternate sides along it (C-0254 (3)), walled and ribbon 528ms
+     ✓ at growthArea’s own spacing — seeds half a seed spacing apart, the sides alternating — every seed’s street grows, on both sides (C-0260 (1)) 1957ms
+     ✓ walled, at growthArea’s spacing and at 0.9 of it, no street leaving the arterial dead-ends after one or two steps: every later step reads the far side of the way its street left (C-0263 (1)) 756ms
+     ✓ on a bent arterial at growthArea’s spacing — 8° (walled) and 6° (ribbon) per seed spacing, short segments — every seed’s street grows, on its own side (C-0262 (1)) 2294ms
+ ✓ |layout| test/growth/s5cd/heading.test.ts (9 tests) 137ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (40 tests) 235ms
+ ✓ |layout| test/growth/s5cd/locator.test.ts (8 tests) 36011ms
+   ✓ faceLocator equals pointLocate on the CITY fixture (2)
+     ✓ for every cell and its three neighbour points 31726ms
+     ✓ every vertex of level 1 or coarser lies on an edge of level 1 or coarser 4038ms
+ ✓ |layout| test/growth/s5cd/prune.test.ts (6 tests) 44944ms
+   ✓ the prune and trim on the CITY town (frame 900 ha) (5)
+     ✓ seed 1: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 11778ms
+     ✓ seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 11233ms
+     ✓ seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 10925ms
+     ✓ an arterial handed to the trim as a provisional street is never trimmed 10999ms
+ ✓ |layout| test/growth/s5cd/rim.test.ts (2 tests) 10348ms
+ ✓ |layout| test/growth/s5cd/seeds.test.ts (3 tests) 24749ms
+   ✓ Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect (3)
+     ✓ seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 9871ms
+     ✓ seed 3: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 7840ms
+     ✓ seed 6: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 7034ms
+ ✓ |layout| test/growth/s5ab/stage1.test.ts (3 tests) 33790ms
+   ✓ S5a, k = 1 (3)
+     ✓ commits S3's trace byte for byte: every level digest equal to commitS3Slice's arena 12227ms
+     ✓ with a river band given: the same arena, the same water gates and strips, the same warnings 20031ms
+     ✓ S5 starts from stage 1 as S3 and S4 left it: S3's boundary, field and trace, S4's network, no S5b 1529ms
+ ✓ |layout| test/growth/s5ab/ways.test.ts (1 test) 3386ms
+   ✓ the S5 caller hands the arena's Way records to the stage's strips (Q132; N-61 (1); C-0474) (1)
+     ✓ stage 2's outer strip beside the lane's stretch stops at the lane's corridor (6 m out), beside the street's at the street's (2 m out) 3385ms
+
+ Test Files  12 passed (12)
+      Tests  132 passed (132)
+   Start at  07:03:24
+   Duration  667.69s (tests 98%, import 1%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s7/chain/rel/chunk-12.json

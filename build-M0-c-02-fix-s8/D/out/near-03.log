@@ -1,0 +1,64 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/strips.test.ts (16 tests) 68422ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1749ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1428ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 1352ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 1443ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 926ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 774ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 1253ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 1263ms
+   ✓ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 22806ms
+     ✓ seed 1: no line loose, 4 inner and 7 outer strips (742 m loose in 7 runs before the round, 1 inner and 5 outer strips) 17007ms
+     ✓ seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 18171ms
+ ✓ |layout| test/enceinte/trace.test.ts (22 tests) 22975ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 5460ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 4279ms
+   ✓ §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) (3)
+     ✓ small seed 6, the outward field: the committed wall departs from the boundary by ≤ 40 m everywhere, every gate on it exactly 1215ms
+     ✓ small seed 6, the inward field: the committed wall departs from the boundary by ≤ 40 m everywhere, every gate on it exactly 1161ms
+   ✓ the band proved again inside the batch, on the wall as committed (C-0232 (2); N-8) (2)
+     ✓ a way's vertex 25 cm beyond that chord's farthest point, 40.18 m from the boundary: the insertion routes the wall through it (§3.6 step 3) and the batch is refused E_INVARIANT `band`, nothing written 477ms
+     ✓ without the way the same trace commits, its chord across the bay 39.93 m out at most (the line the batch was given keeps the band) 548ms
+   ✓ the band measured from the boundary as given, never the ring after the water splice (C-0232 (3); N-9) (2)
+     ✓ under an outward field the smoothing holds the band of the boundary as given: the line and its departure pinned 483ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 1414ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 1419ms
+   ✓ pull, smooth and simplify on the flat fixture (§4.4 S5a (2), (3)) (2)
+     ✓ reads the smoothing passes and the simplify's minimum segment from walls.json (a changed cell changes the trace) 1896ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ commits the trace in S5a's batch (§4.1's S5 row, k = 1) after S3's 1193ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 2981ms
+ ✓ |layout| test/enceinte/water.test.ts (18 tests) 43748ms
+   ✓ the water gate on a synthetic river (C-0087) (8)
+     ✓ seed 1: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 6611ms
+     ✓ seed 4: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 4927ms
+     ✓ the pull keeps each water crossing where the boundary crosses: under a field pulling the vertices about the crossings out, the bank points stay on the shores 31423ms
+   ✓ a crossing whose chord would leave the water (C-0226 (7); §2.2 rule 7) (2)
+     ✓ through the strategy: the oblique crossing is routed along its banks to a clear chord and commits, each water gate one wall_gate edge (C-0324; was refused E_INVARIANT `water` under C-0300) 718ms
+ ✓ |layout| test/enceinte/ways.test.ts (9 tests) 1082ms
+   ✓ an arena way with no gate whose run ends inside a strip's band (Q131; N-52; the registered hand record) (3)
+     ✓ outer, 20 m on the outer side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not 369ms
+ ✓ |layout| test/growth/s5ab/second-try.test.ts (5 tests) 176273ms
+   ✓ a later stage's second try (C-0567) (5)
+     ✓ the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 35179ms
+     ✓ nothing beside the wall: the strategy runs once 18220ms
+     ✓ a trace refused for another reason is not tried again 18565ms
+     ✓ the second try refused too: the first refusal is the answer 38979ms
+     ✓ a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 65327ms
+
+ Test Files  5 passed (5)
+      Tests  70 passed (70)
+   Start at  09:11:54
+   Duration  343.07s (tests 91%, import 8%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/out/near-03.json

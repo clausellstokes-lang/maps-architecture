@@ -1,0 +1,11 @@
+frame {"widthCm":500000,"heightCm":500000,"aspect":1,"marginShare":0.3} [
+  'key',       'frame',
+  'lattice',   'vertices',
+  'halfEdges', 'roles',
+  'faces',     'indexHome',
+  'version',   'handles',
+  'slots',     'index'
+]
+ring true
+F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085) 415835 ms cells 6863 holes 0
+125497

@@ -1,0 +1,1599 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/mb/plat
+
+ ✓ |layout| test/growth/s5ab/span.test.ts (15 tests) 39298ms
+   ✓ S5a: a stage boundary crossing a bridge's span (N-54 (3)) (15)
+     ✓ the gate is the bridgehead on the stage's side, the span stays one edge between its deck ends 3335ms
+     ✓ a refused trace leaves the arena as it found it: no gate split, the span whole, the version unchanged 6826ms
+     ✓ a boundary crossing the span twice (no single deck end on the stage's side) is refused, nothing written 1467ms
+     ✓ a finger of the boundary across the span with neither deck end inside is refused, named verbatim, nothing written (carried: the trace beneath a deck is M3a's) 1529ms
+     ✓ a crossing in the water off every span is refused, nothing written 1780ms
+     ✓ a trace whose wall crosses a span over the water is refused in its own batch by the chord proof, nothing written 1770ms
+     ✓ a trace whose wall would put a vertex on a span is refused in its own batch by the span proof, nothing written (the pond withheld: a caller's miss) 1702ms
+     ✓ an outline crossing the dry approach edge 3 m before the bridgehead: the gate split at the crossing, the strips off the pond, the span whole 2563ms
+     ✓ an outline crossing the way 20 m before the bridge: the strips end at the banks, none in the pond 3181ms
+     ✓ the trace makes one callback batch and the strips one, after the gate plan; nothing else is opened 2535ms
+     ✓ two gates at one bridgehead are refused, named, nothing written 1344ms
+     ✓ a crossing 20 cm from the far deck end gates at that deck end (the vertex snap first), the span whole 2493ms
+     ✓ a crossing 40 cm from a way vertex takes that vertex as its gate; nothing split beside it 2258ms
+     ✓ a stage-3 trace over the water after stage 2's water gates commits with the lowest free ones, gate:w2 and gate:w3 3896ms
+     ✓ strips that would break a span are refused in their own batch, no setback line written (a line over the deck planted beside theirs) 2613ms
+ ✓ |layout| test/enceinte/bend.test.ts (14 tests) 59418ms
+   ✓ a crossing whose chord would leave the water is routed along its banks within the band (Q40 (1); C-0324 (1)) (9)
+     ✓ crossWater with the band: the oblique crossing walks the shore to the inner corner and crosses there as one clear chord; without the band it is left as before 566ms
+     ✓ crossWater: a pair whose chord leaves the band is no route (the inner corner's chord 18.6 m from the boundary under a 15 m band, its walk 11.7 m) 519ms
+     ✓ crossWater: a chord through a thin land needle between its nine samples is not clear — another pair is taken, its chord crossing no shore 545ms
+     ✓ through the strategy: the L-bend commits, each water gate one wall_gate edge across the water joining its two gate_end vertices on the shores, no other wall edge over water 797ms
+     ✓ a routed chord settles as every chord does (Y12): a way's vertex in the water 10 cm off it, no shore's, leaves it not clear — refused before the pull, named, nothing written 1054ms
+     ✓ through the strategy with a 5 m band: no bank route reaches a clear chord, so the trace is refused E_INVARIANT `water`, named, nothing written 302ms
+   ✓ water gate ids across enceintes (Q40 (2); C-0324 (3)) (1)
+     ✓ a second trace crossing the river where the first holds gate:w0 and gate:w1 takes gate:w2 and gate:w3, each gate_end resolving to one vertex 454ms
+   ✓ the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled (KI-10; Q46; C-0292 (2)) (1)
+     ✓ runBase commits every stage with no bug; no setback vertex of either enceinte lies in the water 21591ms
+   ✓ the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) (1)
+     ✓ runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 (routed along the south bank) and gate:w3, and S6 and S8 run 33214ms
+ ❯ |layout| test/enceinte/strips.test.ts (16 tests | 3 failed) 66103ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1562ms
+     ✓ seed 3: the strips end at each gate's corridor — none enters it, each reaches it 50ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1261ms
+     ✓ seed 5: the strips end at each gate's corridor — none enters it, each reaches it 44ms
+     ✓ the setback lines are L1 chains carrying the structural setback role on the enceinte; a strip cannot be merged away 7ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 1173ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 1098ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 763ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 645ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 1102ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 1104ms
+   ✓ the wall is a barrier (§4.6): kerb(F) beside the wall stops at the strip (2)
+     ✓ the town face's kerb meets no strip and keeps the inner setback distance from the wall outside the gates' corridors 64ms
+     ✓ a synthetic L1 lane planned through the strip is refused by the barrier; one inside the town is admitted 40ms
+   ❯ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     × seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 20579ms
+     × seed 1: no line loose, 4 inner and 7 outer strips (742 m loose in 7 runs before the round, 1 inner and 5 outer strips) 16823ms
+     × seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 19784ms
+ ❯ |layout| test/enceinte/corridor.test.ts (32 tests | 7 failed) 27637ms
+   ✓ the corridor clause up to the fidelity bound (N-56 (3) Q22; C-0311) (8)
+     ✓ the slack is N-43 B's fidelity bound, 2·√2·attractCm 2ms
+     ✓ a cap attracted onto a trace vertex 15 cm inside the corridor: the strips commit, each side's face holding that vertex typed wall_strip 356ms
+     ✓ a vertex deeper in the corridor than the bound is no cap's: the cap closes on the corridor's edge and the strips commit beside it 174ms
+     ✓ a face beyond the setback line is no strip however near the trace its vertices stand (RQ5, by area): the town inside a closed inner setback stays untyped 149ms
+     ✓ a way run along the trace (RQ5): the strips stop at its corridor along its whole length — the corridor's own face, holding the gate's vertex, is no strip's, and the strips on either side of it commit 154ms
+     ✓ a way along the trace 110 cm wide, off the trace's vertices (N-22 (b) under RQ5): the face that held a vertex 110 cm in is cut along the corridor's edge, the strips commit beside it 134ms
+     ✓ a gate whose way runs inward only (N-23): the outer side's one face holds the gate's vertex, so the outer side is refused, named, nothing written 141ms
+     ✓ a probe meeting open ground beyond the strip's width (N-24): the glacis line cut away by the frame on the west and no border laid, the outer side's one face is the open ground — refused, named 119ms
+   ✓ RQ5 on hand fixtures: each way's corridor stops the strips along its whole length (N-26; §4.8 as amended, item 130 (b)) (3)
+     ✓ a way along the wall's outside, its corridor over the trace (given as a corridor, no gate on it): the faces inside the corridor hold no vertex deeper than the slack, yet they are no strip's — membership by area 127ms
+     ✓ a gate's way read from the arena bends along the wall inside: the way chain through the gate's vertex is read whole, and the strips stop at its corridor there too 155ms
+     ✓ a way of the arena with no gate on it runs along the wall inside: read from the arena at `wayHalfWidthCm`, its corridor stops the strips there 126ms
+   ❯ the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) (7)
+     ✓ seed 3443032966: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 1030ms
+     ✓ seed 3027099408: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 749ms
+     ✓ seed 1318978557: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 839ms
+     ✓ seed 3198053629: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 791ms
+     × seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1385ms
+     × seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1577ms
+     × seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1288ms
+   ✓ a strips chain below the insertion's floor is not laid (census R-31; Q52 F) (1)
+     ✓ seed 1933152649: S3 commits (refused E_DEGENERATE `empty` before the round — the insertion of a ~15 cm inner chain), both strips typed 3742ms
+   ❯ RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) (4)
+     × seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corridor point of a stop in a strip face, both sides of every enceinte typed 1302ms
+     × seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 1174ms
+     × seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 1287ms
+     × seed 1671642301 (stage 2's inner strip at the stand-in corridor's far end): no corridor point of a stop in a strip face, both sides of every enceinte typed 1297ms
+   ✓ every piece of the strip zone typed (N-28; N-22 (a); C-0311 (4)) (8)
+     ✓ seed 2704069009 (N-28 (146 cm)): no untyped face in the strip zone outside the stops' corridors 1102ms
+     ✓ seed 1793505783 (N-28 (200 cm)): no untyped face in the strip zone outside the stops' corridors 979ms
+     ✓ seed 3435165676 (N-28 (110 cm)): no untyped face in the strip zone outside the stops' corridors 951ms
+     ✓ seed 671252167 (N-28 (163 cm)): no untyped face in the strip zone outside the stops' corridors 1004ms
+     ✓ seed 3568440702 (N-28 (102 cm)): no untyped face in the strip zone outside the stops' corridors 997ms
+     ✓ seed 3709170404 (N-28 (167 cm)): no untyped face in the strip zone outside the stops' corridors 1254ms
+     ✓ seed 1149953023 (N-22 (a): a stage-1 outer face holding a vertex 50.3 cm in): no untyped face in the strip zone outside the stops' corridors 1403ms
+     ✓ seed 3436289613 (N-22 (a): a face holding a vertex 50.0 cm in): no untyped face in the strip zone outside the stops' corridors 973ms
+   ✓ a face holding a vertex inside a corridor between the attraction distance and the slack is typed (N-22 (a)) (1)
+     ✓ seed 3980833922: that face is wall_strip:2-outer 868ms
+ ✓ |layout| test/enceinte/chord.test.ts (12 tests) 7195ms
+   ✓ the relief-60 CITY seed 9 stage-2 replay: gate:w0's chord from pin to pin (N-54 (1) residual) (3)
+     ✓ commits with every water gate's chord one wall edge from gate_end 0 to gate_end 1: 0 ungated wet sides under the strict reading 3137ms
+     ✓ the twin with the pin withheld — a stage-1 wall vertex in the water 10 cm off the chord, no shore vertex to settle on — is refused E_INVARIANT `water` before the pull, nothing written 1111ms
+     ✓ the twin whose chord the insertion splits — a stage-1 wall stub crossing gate:w0's chord in the water, 3 m each side — is refused inside the batch (the wall_gate run is 2 edges), nothing written 2801ms
+ ❯ |layout| test/enceinte/fwall.test.ts (14 tests | 1 failed) 28768ms
+   ✓ F-WALL's trace rungs (C-0085) (8)
+     ✓ a 60 m notch (narrower than twice the band) whose walls the pull brings together self-touches; the re-offset rung repairs it 2274ms
+     ✓ the same notch at 100 m (wider than twice the band) takes no rung: its walls stop 20 m apart 247ms
+     ✓ with a gate on the wall of a second, 70 m notch the re-offset would close over, the re-offset loses the gate and the union-simplify rung repairs the trace 2750ms
+     ✓ a trace crossing the core that neither rung repairs is refused, E_SELF_INTERSECT, nothing committed 5509ms
+     ✓ a boundary as given that touches itself (a slot 20 cm wide, a gate on its wall) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim (RL2; C-0474) 8096ms
+     ✓ the detection: a self-touch (sides within the attraction distance, or crossing) and a crossing of the core 1ms
+     ✓ the detection's fold-back clause alone: a sliver triangle (every pair of its sides adjacent) folds back on itself; a right triangle does not (N-4, M34) 0ms
+     ✓ a rung holds only within the band: a repaired trace departing more than 40 m from the boundary is not taken 14ms
+   ✓ the pull's own crossings undone (Q122, Q88 / Q46; C-0474) (4)
+     ✓ a 10 m notch whose walls the pull moves 8 m into it crosses itself; untangled, no two sides touch and every offset is the pull's halved or none 19ms
+     ✓ property: on a simple ring, any pull along the normals untangles to a line no two sides of which touch (fast-check) 1845ms
+     ✓ the smoothing kept simple where the smoothing as built makes the line cross: a free apex smoothed down onto a pinned spike is put back (C-0474) 1ms
+     ✓ property: the smoothing kept simple leaves a simple line simple, its pins exact (fast-check) 5357ms
+   ❯ the retries on our own intermediates (C-0474; N-67, N-68) (2)
+     ✓ the pull untangled: both rungs lose the gate in a 9 m notch, and the trace commits on the pull with its own crossings undone 2645ms
+     × near points merged: of a pair 20 cm apart the later goes, else the earlier, else both stay; the wrap likewise 5ms
+ ❯ |layout| test/enceinte/crossing.test.ts (16 tests | 13 failed) 576ms
+   ❯ LINE 1 — a settled bank never leaves the wall over the water (C-0567) (10)
+     × P1 as drawn: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, once, no side over the water, no spur 16ms
+     × P1b as drawn: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on 8ms
+     × P1 as drawn: a gate among the walked points stays on the ring 5ms
+     × P1 turned over: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, once, no side over the water, no spur 1ms
+     × P1b turned over: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on 1ms
+     × P1 turned over: a gate among the walked points stays on the ring 2ms
+     × P1 with the ring rotated so that the crossing holds its start: the same crossing, no spur (the exit is the ring's first cut) 2ms
+     × P1 as drawn: a straight land side beyond the band — the walk along the shore stays on the ring 1ms
+     × P1 turned over: a straight land side beyond the band — the walk along the shore stays on the ring 1ms
+     ✓ without a band (waterGates, a reader of a committed trace) the settled ring is as it was 1ms
+   ❯ LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) (4)
+     × P2 as drawn: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the bank kept, every kept point on the ring 28ms
+     ✓ P2 as drawn: a gate in the loop — the ring stands as the route laid it 15ms
+     × P2 turned over: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the bank kept, every kept point on the ring 13ms
+     ✓ P2 turned over: a gate in the loop — the ring stands as the route laid it 14ms
+   ❯ the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) (2)
+     × seed 242, stage 1: four crossings, each clear, no side of the ring over the water 276ms
+     × seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear 189ms
+ ✓ |layout| test/enceinte/ways.test.ts (9 tests) 965ms
+ ❯ |layout| test/enceinte/oneroad.test.ts (14 tests | 13 failed) 3139ms
+   ❯ one corridor a road: the whole route in the place of its window (Q244; C-0567) (11)
+     × P2 a road that turns along the wall, its window up to the turn: the lines of the whole route given as the stop alone 508ms
+     × P2 a road that turns along the wall, all turned by 0.37 rad, its window beyond the turn: the lines of the whole route given as the stop alone 311ms
+     × P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone 318ms
+     × P2 a road that weaves over the glacis line, a window of five: the lines of the whole route given as the stop alone 176ms
+     × P2 a road that weaves over the glacis line, all turned by 0.37 rad, a window of five: the lines of the whole route given as the stop alone 170ms
+     ✓ P3 a road straight out of its gate: its route runs in no strip beyond the window, and the lines are the window's 243ms
+     × P4 two gates, one road straight, the other along the wall: the route stands for its own gate's window, never another's 268ms
+     × P4, P6 two gates on one shared road, turned by 0 rad: both sides typed, no line loose 180ms
+     × P4, P6 two gates on one shared road, turned by 0.37 rad: both sides typed, no line loose 174ms
+     × P4, P6 two gates on one shared road, turned by 0.8 rad: both sides typed, no line loose 178ms
+     × P4, P6 two gates on one shared road, turned by 1.2 rad: both sides typed, no line loose 180ms
+   ❯ the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) (3)
+     × G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none 148ms
+     × G5 two gaps: two runs, the longest first 148ms
+     × G4 a clean wall round one with a gap: its own list is empty 136ms
+ ❯ |layout| test/growth/s5ab/later-gates.test.ts (8 tests | 4 failed) 19915ms
+   ❯ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     × R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip 2966ms
+     × R2: one road through the wall three times is one corridor: three strips a side, no setback line loose 2856ms
+     ✓ R3: a gate 10 m from the north frame, straight: the strips commit, no road in them 2549ms
+     ✓ R3: a gate 10 m from the south frame, straight: the strips commit, no road in them 2405ms
+     ✓ R3: a gate 10 m from the south frame, laid from the border in: the strips commit, no road in them 2581ms
+     × R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them 2376ms
+     × R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round 2112ms
+     ✓ R4: a T at the gate whose ending road stands first in the arena: the road that passes is read 2066ms
+ ❯ |layout| test/enceinte/bandslack.test.ts (8 tests | 6 failed) 91327ms
+   ❯ the band under the insertion (C-0567) (4)
+     × the slack is the insertion's fidelity bound, 2 · √2 · attractCm, in whole centimetres up 8ms
+     × a way 20 cm beyond a side 39.9 m from its boundary: refused with the tag, committed with the slack, no side past the band 10798ms
+     × a second way beyond the side the second try lays: it commits past the smaller band, within the whole one 12346ms
+     × only the tagged refusal counts as the band moved 1ms
+   ❯ stage 1's second try (`traceWithStrips`; C-0567) (4)
+     × the round town with the way beside its wall commits, in three batches: the trace refused, the trace again, the strips 11052ms
+     ✓ without the way: one trace batch and the strips', the line that of the trace alone 30132ms
+     ✓ a trace refused for another reason is not tried again 16207ms
+     × the second try refused too: the first refusal is the answer 10781ms
+ ❯ |layout| test/enceinte/corner.test.ts (8 tests | 7 failed | 1 skipped) 10ms
+   ❯ the corners parted, by hand (C-0567) (7)
+     × (1) the later end is dropped 5ms
+     × (2) else the earlier: the later end a pin 1ms
+     × (3) else the free end is stepped back along its own side to the first centimetre more than 27 cm clear 1ms
+     × neither end may move: nothing changes 0ms
+     × every place the end may step to lays a changed side over the water: nothing is stepped 1ms
+     × a corner whose sides stand clear, and a short side whose sides run on, are left 0ms
+     × a stepped shore pin stays pinned at its new place — in the mask, the pins and the pin points alike — and takes offset 0 1ms
+   ↓ relief-60 `default`, CITY, seed 42, stage 2: the town's own input, frozen (C-0567) (1)
+     ↓ commits, one simple closed wall with every gate on it, on the ring with its acute corner parted
+ ❯ |layout| test/growth/s5ab/second-try.test.ts (5 tests | 3 failed) 150632ms
+   ❯ a later stage's second try (C-0567) (5)
+     × the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 22109ms
+     ✓ nothing beside the wall: the strategy runs once 29364ms
+     ✓ a trace refused for another reason is not tried again 25393ms
+     × the second try refused too: the first refusal is the answer 20657ms
+     × a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 53105ms
+ ✓ |layout| test/enceinte/siteseeds.test.ts (3 tests) 281ms
+ ❯ |layout| test/pipeline/base/loose.test.ts (1 test | 1 failed) 2922ms
+   ❯ W_SETBACK_LOOSE (Q280; C-0567) (1)
+     × runs of 16, 14 and 30 m on each of two walls: 2 counted in S3, 2 in S5 2920ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 58 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) > the slack is the insertion's fidelity bound, 2 · √2 · attractCm, in whole centimetres up
+AssertionError: expected undefined to be 74 // Object.is equality
+
+- Expected:
+74
+
++ Received:
+undefined
+
+ ❯ test/enceinte/bandslack.test.ts:96:27
+     94| describe('the band under the insertion (C-0567)', () => {
+     95|   it('the slack is the insertion\'s fidelity bound, 2 · √2 · attractCm…
+     96|     expect(BAND_SLACK_CM).toBe(Math.ceil(2 * Math.SQRT2 * LATTICE.attr…
+       |                           ^
+     97|     expect(BAND_SLACK_CM).toBe(74);
+     98|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/58]⎯
+
+ FAIL  |layout| test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) > a way 20 cm beyond a side 39.9 m from its boundary: refused with the tag, committed with the slack, no side past the band
+AssertionError: expected 'band: the inserted trace departs from…' to match /^band: the inserted trace departs fro…/
+
+- Expected:
+/^band: the inserted trace departs from its boundary by more than 4000 cm from -?\d+,-?\d+ \(§4\.2 S3 \(9\); C-0232\) \[band: moved by the insertion\]$/
+
++ Received:
+"band: the inserted trace departs from its boundary by more than 4000 cm from -25528,-4922 (§4.2 S3 (9); C-0232)"
+
+ ❯ test/enceinte/bandslack.test.ts:106:24
+    104|     if (a.r.ok) return;
+    105|     expect(a.r.code).toBe('E_INVARIANT');
+    106|     expect(a.r.detail).toMatch(/^band: the inserted trace departs from…
+       |                        ^
+    107|     expect(bandMoved(a.r)).toBe(true);
+    108|     const b = traced([FIRST.way], BAND_SLACK_CM);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/58]⎯
+
+ FAIL  |layout| test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) > a second way beyond the side the second try lays: it commits past the smaller band, within the whole one
+Error: bandslack.test: E_INVARIANT band: the inserted trace departs from its boundary by more than 4000 cm from -25528,-4922 (§4.2 S3 (9); C-0232)
+ ❯ lineOf test/enceinte/bandslack.test.ts:54:22
+     52|
+     53| const lineOf = (t: ReturnType<typeof traced>): readonly LatticePoint[]…
+     54|   if (!t.r.ok) throw new Error(`bandslack.test: ${t.r.code} ${t.r.deta…
+       |                      ^
+     55|   return t.r.value.traced.line;
+     56| };
+ ❯ test/enceinte/bandslack.test.ts:114:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/58]⎯
+
+ FAIL  |layout| test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) > only the tagged refusal counts as the band moved
+TypeError: bandMoved is not a function
+ ❯ test/enceinte/bandslack.test.ts:123:12
+    121|
+    122|   it('only the tagged refusal counts as the band moved', () => {
+    123|     expect(bandMoved(err('E_INVARIANT', `x [${BAND_MOVED_TAG}]`))).toB…
+       |            ^
+    124|     expect(bandMoved(err('E_INVARIANT', 'band: the trace departs from …
+    125|     expect(bandMoved(err('E_INVARIANT', `[${BAND_MOVED_TAG}] x`))).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/58]⎯
+
+ FAIL  |layout| test/enceinte/bandslack.test.ts > stage 1's second try (`traceWithStrips`; C-0567) > the round town with the way beside its wall commits, in three batches: the trace refused, the trace again, the strips
+AssertionError: expected 'band: the inserted trace departs from…' to be 'ok' // Object.is equality
+
+Expected: "ok"
+Received: "band: the inserted trace departs from its boundary by more than 4000 cm from -25528,-4922 (§4.2 S3 (9); C-0232)"
+
+ ❯ test/enceinte/bandslack.test.ts:133:40
+    131|   it('the round town with the way beside its wall commits, in three ba…
+    132|     const t = town([FIRST.way]);
+    133|     expect(t.r.ok ? 'ok' : t.r.detail).toBe('ok');
+       |                                        ^
+    134|     expect(t.batches).toBe(3);
+    135|     expect(maxDeparture(closedChain(t.plat, WALL), CIRCLE)).toBeLessTh…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/58]⎯
+
+ FAIL  |layout| test/enceinte/bandslack.test.ts > stage 1's second try (`traceWithStrips`; C-0567) > the second try refused too: the first refusal is the answer
+TypeError: bandMoved is not a function
+ ❯ test/enceinte/bandslack.test.ts:154:12
+    152|     const t = town([FIRST.way], { n: 2, detail: 'planted: the second t…
+    153|     expect(t.r.ok).toBe(false);
+    154|     expect(bandMoved(t.r)).toBe(true);
+       |            ^
+    155|     expect(t.batches).toBe(2);
+    156|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/58]⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) > (1) the later end is dropped
+TypeError: partedCorners is not a function
+ ❯ test/enceinte/corner.test.ts:32:15
+     30| const passes = (fixed: readonly LatticePoint[], wet = dry): (Set<strin…
+     31|   [RING, [...RING].reverse(), [...RING.slice(2), ...RING.slice(0, 2)]]…
+     32|     const p = partedCorners(r, new Set(fixed.map(k)), wet);
+       |               ^
+     33|     return p === null ? null : new Set(p.kept.map((i) => k(p.at.get(i)…
+     34|   });
+ ❯ passes test/enceinte/corner.test.ts:31:72
+ ❯ test/enceinte/corner.test.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/58]⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) > (2) else the earlier: the later end a pin
+TypeError: partedCorners is not a function
+ ❯ test/enceinte/corner.test.ts:32:15
+     30| const passes = (fixed: readonly LatticePoint[], wet = dry): (Set<strin…
+     31|   [RING, [...RING].reverse(), [...RING.slice(2), ...RING.slice(0, 2)]]…
+     32|     const p = partedCorners(r, new Set(fixed.map(k)), wet);
+       |               ^
+     33|     return p === null ? null : new Set(p.kept.map((i) => k(p.at.get(i)…
+     34|   });
+ ❯ passes test/enceinte/corner.test.ts:31:72
+ ❯ test/enceinte/corner.test.ts:43:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/58]⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) > (3) else the free end is stepped back along its own side to the first centimetre more than 27 cm clear
+TypeError: partedCorners is not a function
+ ❯ test/enceinte/corner.test.ts:32:15
+     30| const passes = (fixed: readonly LatticePoint[], wet = dry): (Set<strin…
+     31|   [RING, [...RING].reverse(), [...RING.slice(2), ...RING.slice(0, 2)]]…
+     32|     const p = partedCorners(r, new Set(fixed.map(k)), wet);
+       |               ^
+     33|     return p === null ? null : new Set(p.kept.map((i) => k(p.at.get(i)…
+     34|   });
+ ❯ passes test/enceinte/corner.test.ts:31:72
+ ❯ test/enceinte/corner.test.ts:50:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/58]⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) > neither end may move: nothing changes
+TypeError: partedCorners is not a function
+ ❯ test/enceinte/corner.test.ts:32:15
+     30| const passes = (fixed: readonly LatticePoint[], wet = dry): (Set<strin…
+     31|   [RING, [...RING].reverse(), [...RING.slice(2), ...RING.slice(0, 2)]]…
+     32|     const p = partedCorners(r, new Set(fixed.map(k)), wet);
+       |               ^
+     33|     return p === null ? null : new Set(p.kept.map((i) => k(p.at.get(i)…
+     34|   });
+ ❯ passes test/enceinte/corner.test.ts:31:72
+ ❯ test/enceinte/corner.test.ts:54:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/58]⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) > every place the end may step to lays a changed side over the water: nothing is stepped
+TypeError: partedCorners is not a function
+ ❯ test/enceinte/corner.test.ts:32:15
+     30| const passes = (fixed: readonly LatticePoint[], wet = dry): (Set<strin…
+     31|   [RING, [...RING].reverse(), [...RING.slice(2), ...RING.slice(0, 2)]]…
+     32|     const p = partedCorners(r, new Set(fixed.map(k)), wet);
+       |               ^
+     33|     return p === null ? null : new Set(p.kept.map((i) => k(p.at.get(i)…
+     34|   });
+ ❯ passes test/enceinte/corner.test.ts:31:72
+ ❯ test/enceinte/corner.test.ts:58:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/58]⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) > a corner whose sides stand clear, and a short side whose sides run on, are left
+TypeError: partedCorners is not a function
+ ❯ test/enceinte/corner.test.ts:62:12
+     60|
+     61|   it('a corner whose sides stand clear, and a short side whose sides r…
+     62|     expect(partedCorners([FAR, A, P(0, 40), P(10000, 6000), P(15000, 3…
+       |            ^
+     63|     expect(partedCorners([P(-10000, 0), A, P(30, 0), P(10000, 0), P(0,…
+     64|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/58]⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) > a stepped shore pin stays pinned at its new place — in the mask, the pins and the pin points alike — and takes offset 0
+TypeError: partedCorners is not a function
+ ❯ test/enceinte/corner.test.ts:76:15
+     74|       floors: Float64Array.from([NaN, NaN, NaN, 0.5, NaN]),
+     75|     };
+     76|     const p = partedCorners(RING, new Set([k(B), k(gate)]), wetSides([…
+       |               ^
+     77|     expect(p).not.toBeNull();
+     78|     if (p === null) return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/58]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) > seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face
+AssertionError: expected [ [ 1, +0 ], [ 2, 183 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     183,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:272:86
+    270|       expect(owners.filter((o) => o === 'wall_strip:2-outer').length).…
+    271|       const encs = enceintesOf(r);
+    272|       expect([...coveredCorridorPoints(r.model.kernel, encs, sliceOf(r…
+       |                                                                                      ^
+    273|     }, 120_000);
+    274|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/58]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) > seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face
+AssertionError: expected [ [ 1, +0 ], [ 2, 156 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     156,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:272:86
+    270|       expect(owners.filter((o) => o === 'wall_strip:2-outer').length).…
+    271|       const encs = enceintesOf(r);
+    272|       expect([...coveredCorridorPoints(r.model.kernel, encs, sliceOf(r…
+       |                                                                                      ^
+    273|     }, 120_000);
+    274|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/58]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) > seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face
+AssertionError: expected [ [ 1, +0 ], [ 2, 223 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     223,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:272:86
+    270|       expect(owners.filter((o) => o === 'wall_strip:2-outer').length).…
+    271|       const encs = enceintesOf(r);
+    272|       expect([...coveredCorridorPoints(r.model.kernel, encs, sliceOf(r…
+       |                                                                                      ^
+    273|     }, 120_000);
+    274|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/58]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) > seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corridor point of a stop in a strip face, both sides of every enceinte typed
+AssertionError: expected [ [ 1, +0 ], [ 2, 100 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     100,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:324:38
+    322|       expect(encs.length).toBeGreaterThanOrEqual(stage);
+    323|       const covered = coveredCorridorPoints(r.model.kernel, encs, slic…
+    324|       expect([...covered.entries()]).toEqual(encs.map((e) => [e.stage,…
+       |                                      ^
+    325|       const v = r.model.kernel.view(GROUND, 1);
+    326|       const owners = new Set(v.faces().map((f) => v.owner(f) ?? ''));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/58]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) > seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed
+AssertionError: expected [ [ 1, +0 ], [ 2, 201 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     201,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:324:38
+    322|       expect(encs.length).toBeGreaterThanOrEqual(stage);
+    323|       const covered = coveredCorridorPoints(r.model.kernel, encs, slic…
+    324|       expect([...covered.entries()]).toEqual(encs.map((e) => [e.stage,…
+       |                                      ^
+    325|       const v = r.model.kernel.view(GROUND, 1);
+    326|       const owners = new Set(v.faces().map((f) => v.owner(f) ?? ''));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/58]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) > seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed
+AssertionError: expected [ [ 1, +0 ], [ 2, 46 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     46,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:324:38
+    322|       expect(encs.length).toBeGreaterThanOrEqual(stage);
+    323|       const covered = coveredCorridorPoints(r.model.kernel, encs, slic…
+    324|       expect([...covered.entries()]).toEqual(encs.map((e) => [e.stage,…
+       |                                      ^
+    325|       const v = r.model.kernel.view(GROUND, 1);
+    326|       const owners = new Set(v.faces().map((f) => v.owner(f) ?? ''));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/58]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) > seed 1671642301 (stage 2's inner strip at the stand-in corridor's far end): no corridor point of a stop in a strip face, both sides of every enceinte typed
+AssertionError: expected [ [ 1, +0 ], [ 2, 124 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     124,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:324:38
+    322|       expect(encs.length).toBeGreaterThanOrEqual(stage);
+    323|       const covered = coveredCorridorPoints(r.model.kernel, encs, slic…
+    324|       expect([...covered.entries()]).toEqual(encs.map((e) => [e.stage,…
+       |                                      ^
+    325|       const v = r.model.kernel.view(GROUND, 1);
+    326|       const owners = new Set(v.faces().map((f) => v.owner(f) ?? ''));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/58]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 as drawn: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, once, no side over the water, no spur
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 turned over: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, once, no side over the water, no spur
+AssertionError: expected 2049.8878906325995 to be less than or equal to 2
+ ❯ test/enceinte/crossing.test.ts:47:22
+     45|     it(`P1 ${name}: past the tip of a spit nearer the far bank the wal…
+     46|       const r = made(f(LINE), f(SPIT));
+     47|       expect(r.over).toBeLessThanOrEqual(2);
+       |                      ^
+     48|       expect(r.crossings).toHaveLength(1);
+     49|       const [c] = r.crossings;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/58]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1b as drawn: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1b turned over: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/enceinte/crossing.test.ts:61:23
+     59|       expect(r.crossings).toHaveLength(1);
+     60|       const [c] = r.crossings;
+     61|       expect(c.clear).toBe(false);
+       |                       ^
+     62|       expect([c.entry.y, c.exit.y].sort((a, b) => a - b)).toEqual([0, …
+     63|       expect(r.over).toBeLessThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/58]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 as drawn: a gate among the walked points stays on the ring
+AssertionError: expected [ +0, 6490 ] to deeply equal [ +0, 10000 ]
+
+- Expected
++ Received
+
+  [
+    0,
+-   10000,
++   6490,
+  ]
+
+ ❯ test/enceinte/crossing.test.ts:74:85
+     72|       expect(r.crossings).toHaveLength(1);
+     73|       expect(r.crossings[0].clear).toBe(true);
+     74|       expect([r.crossings[0].entry.y, r.crossings[0].exit.y].sort((a, …
+       |                                                                                     ^
+     75|       expect(r.ring.map(k)).toContain(k(gate));
+     76|       expect(r.over).toBeLessThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/58]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 turned over: a gate among the walked points stays on the ring
+AssertionError: expected [ 3510, 10000 ] to deeply equal [ +0, 10000 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   3510,
+    10000,
+  ]
+
+ ❯ test/enceinte/crossing.test.ts:74:85
+     72|       expect(r.crossings).toHaveLength(1);
+     73|       expect(r.crossings[0].clear).toBe(true);
+     74|       expect([r.crossings[0].entry.y, r.crossings[0].exit.y].sort((a, …
+       |                                                                                     ^
+     75|       expect(r.ring.map(k)).toContain(k(gate));
+     76|       expect(r.over).toBeLessThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/58]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 with the ring rotated so that the crossing holds its start: the same crossing, no spur (the exit is the ring's first cut)
+AssertionError: expected 2049.8878906325995 to be less than or equal to 2
+ ❯ test/enceinte/crossing.test.ts:88:22
+     86|       const whole = made(ring, f(SPIT));
+     87|       const r = made(rotated, f(SPIT));
+     88|       expect(r.over).toBeLessThanOrEqual(2);
+       |                      ^
+     89|       expect(r.crossings).toHaveLength(1);
+     90|       expect(r.crossings[0]).toEqual(whole.crossings[0]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/58]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 as drawn: a straight land side beyond the band — the walk along the shore stays on the ring
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 turned over: a straight land side beyond the band — the walk along the shore stays on the ring
+AssertionError: expected 1049.889882952996 to be less than or equal to 2
+ ❯ test/enceinte/crossing.test.ts:104:22
+    102|     it(`P1 ${name}: a straight land side beyond the band — the walk al…
+    103|       const r = made(f(SLANT), f(TIP));
+    104|       expect(r.over).toBeLessThanOrEqual(2);
+       |                      ^
+    105|       // The river is crossed twice, once slantwise and once square on…
+    106|       expect(r.crossings).toHaveLength(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/58]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) > P2 as drawn: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the bank kept, every kept point on the ring
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) > P2 turned over: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the bank kept, every kept point on the ring
+AssertionError: expected 15 to be 17 // Object.is equality
+
+- Expected
++ Received
+
+- 17
++ 15
+
+ ❯ test/enceinte/crossing.test.ts:138:43
+    136|     it(`P2 ${name}: a plain bank route back over two followed vertices…
+    137|       const r = made(f(GRAZE), f(BACK));
+    138|       expect(new Set(r.ring.map(k)).size).toBe(r.ring.length);
+       |                                           ^
+    139|       expect(selfTouches(r.ring)).toBe(false);
+    140|       expect(r.over).toBeLessThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/58]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) > seed 242, stage 1: four crossings, each clear, no side of the ring over the water
+AssertionError: expected 2033.8235339351127 to be less than or equal to 2
+ ❯ test/enceinte/crossing.test.ts:186:33
+    184|     expect(r.crossings.map((c) => c.clear)).toEqual(r.crossings.map(()…
+    185|     expect(r.crossings).toHaveLength(4);
+    186|     expect(deepest(r, r.rings)).toBeLessThanOrEqual(2);
+       |                                 ^
+    187|     // The third crossing, which ended 90 m back on the bank it left (…
+    188|     const c = r.crossings[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/58]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) > seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear
+AssertionError: expected 533 to be 535 // Object.is equality
+
+- Expected
++ Received
+
+- 535
++ 533
+
+ ❯ test/enceinte/crossing.test.ts:196:41
+    194|   it('seed 239, stage 2: no vertex of the ring twice, every kept point…
+    195|     const r = replay('relief60c-s239-stage2.json');
+    196|     expect(new Set(r.ring.map(k)).size).toBe(r.ring.length);
+       |                                         ^
+    197|     for (const c of r.crossings) expect(c.clear).toBe(true);
+    198|     const on = new Set(r.ring.map(k));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/58]⎯
+
+ FAIL  |layout| test/enceinte/fwall.test.ts > the retries on our own intermediates (C-0474; N-67, N-68) > near points merged: of a pair 20 cm apart the later goes, else the earlier, else both stay; the wrap likewise
+TypeError: mergedNear is not a function
+ ❯ test/enceinte/fwall.test.ts:244:12
+    242|     const fixed = (...at: number[]): Set<string> => new Set(at.map((i)…
+    243|     const dry = wetSides([], 0);
+    244|     expect(mergedNear(ring, fixed(), dry)).toEqual([0, 1, 3, 5]);
+       |            ^
+    245|     expect(mergedNear(ring, fixed(1, 4, 6), dry)).toEqual([1, 4, 5, 6]…
+    246|     expect(mergedNear(ring, fixed(0, 1, 2, 3, 4, 6), dry)).toEqual([0,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/58]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P2 a road that turns along the wall, its window up to the turn: the lines of the whole route given as the stop alone
+AssertionError: expected { inner: [ [ { …(2) }, …(7) ] ], …(1) } to deeply equal { inner: [ [ { …(2) }, …(7) ] ], …(1) }
+
+- Expected
++ Received
+
+@@ -36,12 +36,20 @@
+      ],
+    ],
+    "outer": [
+      [
+        {
+-         "x": -20000,
++         "x": -21250,
+          "y": -700,
++       },
++       {
++         "x": -21350,
++         "y": -693,
++       },
++       {
++         "x": -21447,
++         "y": -672,
+        },
+        {
+          "x": -21491,
+          "y": -656,
+        },
+@@ -370,17 +378,73 @@
+          "y": 15000,
+        },
+        {
+          "x": -20550,
+          "y": 15000,
++       },
++       {
++         "x": -20550,
++         "y": 700,
++       },
++     ],
++     [
++       {
++         "x": -20000,
++         "y": -700,
++       },
++       {
++         "x": -19200,
++         "y": -700,
++       },
++     ],
++     [
++       {
++         "x": -19200,
++         "y": 700,
++       },
++       {
++         "x": -20000,
++         "y": 700,
+        },
++     ],
++     [
++       {
++         "x": -21250,
++         "y": -700,
++       },
++       {
++         "x": -20000,
++         "y": -700,
++       },
++     ],
++     [
++       {
++         "x": -20000,
++         "y": 700,
++       },
+        {
+          "x": -20550,
+          "y": 700,
++       },
++     ],
++     [
++       {
++         "x": -21250,
++         "y": -700,
+        },
+        {
+          "x": -20000,
++         "y": -700,
++       },
++     ],
++     [
++       {
++         "x": -20000,
++         "y": 700,
++       },
++       {
++         "x": -20550,
+          "y": 700,
+        },
+      ],
+    ],
+  }
+
+ ❯ test/enceinte/oneroad.test.ts:68:27
+     66|       const twice = strips(rad, (at) => ({ stops: [road(at, WEST, pts.…
+     67|       const once = strips(rad, (at) => ({ stops: [road(at, WEST, pts)]…
+     68|       expect(twice.lines).toEqual(once.lines);
+       |                           ^
+     69|       expect(twice.faces).toEqual(once.faces);
+     70|       expect(twice.loose).toEqual(once.loose);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/58]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P2 a road that turns along the wall, all turned by 0.37 rad, its window beyond the turn: the lines of the whole route given as the stop alone
+AssertionError: expected { inner: [ [ { …(2) }, …(7) ] ], …(1) } to deeply equal { inner: [ [ { …(2) }, …(7) ] ], …(1) }
+
+- Expected
++ Received
+
+@@ -383,16 +383,128 @@
+        },
+        {
+          "x": -20063,
+          "y": -5101,
+        },
++     ],
++     [
++       {
++         "x": -18393,
++         "y": -7885,
++       },
++       {
++         "x": -17648,
++         "y": -7596,
++       },
++     ],
++     [
++       {
++         "x": -18154,
++         "y": -6290,
++       },
++       {
++         "x": -18900,
++         "y": -6579,
++       },
++     ],
++     [
++       {
++         "x": -19753,
++         "y": -8382,
++       },
++       {
++         "x": -19654,
++         "y": -8366,
++       },
++     ],
++     [
++       {
++         "x": -19654,
++         "y": -8366,
++       },
++       {
++         "x": -19559,
++         "y": -8337,
++       },
++     ],
++     [
++       {
++         "x": -19559,
++         "y": -8337,
++       },
++       {
++         "x": -18394,
++         "y": -7885,
++       },
++     ],
++     [
++       {
++         "x": -18900,
++         "y": -6579,
++       },
++       {
++         "x": -19412,
++         "y": -6778,
++       },
++     ],
++     [
+        {
+          "x": -19412,
+          "y": -6778,
+        },
+        {
++         "x": -20063,
++         "y": -5101,
++       },
++     ],
++     [
++       {
++         "x": -19753,
++         "y": -8382,
++       },
++       {
++         "x": -19654,
++         "y": -8366,
++       },
++     ],
++     [
++       {
++         "x": -19654,
++         "y": -8366,
++       },
++       {
++         "x": -19559,
++         "y": -8337,
++       },
++     ],
++     [
++       {
++         "x": -19559,
++         "y": -8337,
++       },
++       {
++         "x": -18394,
++         "y": -7885,
++       },
++     ],
++     [
++       {
+          "x": -18900,
+          "y": -6579,
++       },
++       {
++         "x": -19412,
++         "y": -6778,
++       },
++     ],
++     [
++       {
++         "x": -19412,
++         "y": -6778,
++       },
++       {
++         "x": -20063,
++         "y": -5101,
+        },
+      ],
+    ],
+  }
+
+ ❯ test/enceinte/oneroad.test.ts:68:27
+     66|       const twice = strips(rad, (at) => ({ stops: [road(at, WEST, pts.…
+     67|       const once = strips(rad, (at) => ({ stops: [road(at, WEST, pts)]…
+     68|       expect(twice.lines).toEqual(once.lines);
+       |                           ^
+     69|       expect(twice.faces).toEqual(once.faces);
+     70|       expect(twice.loose).toEqual(once.loose);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/58]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone
+AssertionError: expected { inner: [ [ { …(2) }, …(7) ] ], …(1) } to deeply equal { inner: [ [ { …(2) }, …(7) ] ], …(1) }
+
+- Expected
++ Received
+
+@@ -411,10 +411,30 @@
+        },
+      ],
+      [
+        {
+          "x": -20000,
++         "y": -700,
++       },
++       {
++         "x": -19200,
++         "y": -700,
++       },
++     ],
++     [
++       {
++         "x": -19200,
++         "y": 700,
++       },
++       {
++         "x": -20000,
++         "y": 700,
++       },
++     ],
++     [
++       {
++         "x": -20000,
+          "y": 4547,
+        },
+        {
+          "x": -19926,
+          "y": 4811,
+@@ -482,10 +502,70 @@
+          "y": 10488,
+        },
+        {
+          "x": -20000,
+          "y": 10490,
++       },
++     ],
++     [
++       {
++         "x": -21250,
++         "y": -700,
++       },
++       {
++         "x": -20000,
++         "y": -700,
++       },
++     ],
++     [
++       {
++         "x": -20000,
++         "y": 700,
++       },
++       {
++         "x": -20564,
++         "y": 700,
++       },
++     ],
++     [
++       {
++         "x": -20564,
++         "y": 700,
++       },
++       {
++         "x": -20598,
++         "y": 2411,
++       },
++     ],
++     [
++       {
++         "x": -21445,
++         "y": -672,
++       },
++       {
++         "x": -21348,
++         "y": -693,
++       },
++     ],
++     [
++       {
++         "x": -21348,
++         "y": -693,
++       },
++       {
++         "x": -21250,
++         "y": -700,
++       },
++     ],
++     [
++       {
++         "x": -21250,
++         "y": -700,
++       },
++       {
++         "x": -20000,
++         "y": -700,
+        },
+      ],
+      [
+        {
+          "x": -20000,
+@@ -493,10 +573,12 @@
+        },
+        {
+          "x": -20564,
+          "y": 700,
+        },
++     ],
++     [
+        {
+          "x": -20598,
+          "y": 2411,
+        },
+        {
+@@ -514,9 +596,29 @@
+          "y": 7487,
+        },
+        {
+          "x": -20000,
+          "y": 9322,
++       },
++     ],
++     [
++       {
++         "x": -21445,
++         "y": -672,
++       },
++       {
++         "x": -21348,
++         "y": -693,
++       },
++     ],
++     [
++       {
++         "x": -21348,
++         "y": -693,
++       },
++       {
++         "x": -21250,
++         "y": -700,
+        },
+      ],
+    ],
+  }
+
+ ❯ test/enceinte/oneroad.test.ts:68:27
+     66|       const twice = strips(rad, (at) => ({ stops: [road(at, WEST, pts.…
+     67|       const once = strips(rad, (at) => ({ stops: [road(at, WEST, pts)]…
+     68|       expect(twice.lines).toEqual(once.lines);
+       |                           ^
+     69|       expect(twice.faces).toEqual(once.faces);
+     70|       expect(twice.loose).toEqual(once.loose);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/58]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P2 a road that weaves over the glacis line, a window of five: the lines of the whole route given as the stop alone
+Error: oneroad.test: refused: E_INVARIANT layStrips: a side's lines closed no strip face — the inner side: its side (-20000, 5422) → (-20000, 700) runs 74 cm or more inside gate:0's corridor (its interior meets the corridor)
+ ❯ strips test/enceinte/oneroad.test.ts:45:20
+     43|   const h = hand(rad);
+     44|   const r = layStrips(h.e, h.row, h.k, opts(h.at));
+     45|   if (!r.ok) throw new Error(`oneroad.test: refused: ${r.code} ${r.det…
+       |                    ^
+     46|   return r.value;
+     47| }
+ ❯ test/enceinte/oneroad.test.ts:66:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/58]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P2 a road that weaves over the glacis line, all turned by 0.37 rad, a window of five: the lines of the whole route given as the stop alone
+Error: oneroad.test: refused: E_INVARIANT layStrips: a side's lines closed no strip face — the inner side: its side (-20607, -2179) → (-18900, -6579) runs 74 cm or more inside gate:0's corridor (its interior meets the corridor)
+ ❯ strips test/enceinte/oneroad.test.ts:45:20
+     43|   const h = hand(rad);
+     44|   const r = layStrips(h.e, h.row, h.k, opts(h.at));
+     45|   if (!r.ok) throw new Error(`oneroad.test: refused: ${r.code} ${r.det…
+       |                    ^
+     46|   return r.value;
+     47| }
+ ❯ test/enceinte/oneroad.test.ts:66:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/58]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P4 two gates, one road straight, the other along the wall: the route stands for its own gate's window, never another's
+AssertionError: expected { inner: [ …(2) ], …(1) } to deeply equal { inner: [ …(2) ], …(1) }
+
+- Expected
++ Received
+
+@@ -277,21 +277,25 @@
+        },
+        {
+          "x": -20550,
+          "y": 700,
+        },
+-       {
+-         "x": -20000,
+-         "y": 700,
+-       },
+      ],
+      [
+        {
+-         "x": -20000,
++         "x": -21250,
+          "y": -700,
++       },
++       {
++         "x": -21350,
++         "y": -693,
+        },
+        {
++         "x": -21447,
++         "y": -672,
++       },
++       {
+          "x": -21491,
+          "y": -656,
+        },
+        {
+          "x": -21483,
+@@ -414,9 +418,69 @@
+          "y": -21500,
+        },
+        {
+          "x": -700,
+          "y": -20000,
++       },
++     ],
++     [
++       {
++         "x": -20000,
++         "y": -700,
++       },
++       {
++         "x": -19200,
++         "y": -700,
++       },
++     ],
++     [
++       {
++         "x": -19200,
++         "y": 700,
++       },
++       {
++         "x": -20000,
++         "y": 700,
++       },
++     ],
++     [
++       {
++         "x": -21250,
++         "y": -700,
++       },
++       {
++         "x": -20000,
++         "y": -700,
++       },
++     ],
++     [
++       {
++         "x": -20000,
++         "y": 700,
++       },
++       {
++         "x": -20550,
++         "y": 700,
++       },
++     ],
++     [
++       {
++         "x": -21250,
++         "y": -700,
++       },
++       {
++         "x": -20000,
++         "y": -700,
++       },
++     ],
++     [
++       {
++         "x": -20000,
++         "y": 700,
++       },
++       {
++         "x": -20550,
++         "y": 700,
+        },
+      ],
+    ],
+  }
+
+ ❯ test/enceinte/oneroad.test.ts:86:24
+     84|     const both = strips(0, (at) => ({ stops: [road(at, SOUTH, straight…
+     85|     const once = strips(0, (at) => ({ stops: [road(at, SOUTH, straight…
+     86|     expect(both.lines).toEqual(once.lines);
+       |                        ^
+     87|     expect(both.faces).toEqual(once.faces);
+     88|   }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/58]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P4, P6 two gates on one shared road, turned by 0 rad: both sides typed, no line loose
+ FAIL  |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P4, P6 two gates on one shared road, turned by 1.2 rad: both sides typed, no line loose
+AssertionError: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ test/enceinte/oneroad.test.ts:105:23
+    103|       expect(s.faces.inner).toBeGreaterThan(0);
+    104|       expect(s.faces.outer).toBeGreaterThan(0);
+    105|       expect(s.loose).toEqual([]);
+       |                       ^
+    106|     }, 60_000);
+    107|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/58]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P4, P6 two gates on one shared road, turned by 0.37 rad: both sides typed, no line loose
+Error: oneroad.test: refused: E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-160000, -160000) lies 200166 cm from the trace, beyond the strip's 1500 cm
+ ❯ strips test/enceinte/oneroad.test.ts:45:20
+     43|   const h = hand(rad);
+     44|   const r = layStrips(h.e, h.row, h.k, opts(h.at));
+     45|   if (!r.ok) throw new Error(`oneroad.test: refused: ${r.code} ${r.det…
+       |                    ^
+     46|   return r.value;
+     47| }
+ ❯ test/enceinte/oneroad.test.ts:102:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/58]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P4, P6 two gates on one shared road, turned by 0.8 rad: both sides typed, no line loose
+Error: oneroad.test: refused: E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (-160000, -160000) lies 206250 cm from the trace, beyond the strip's 1500 cm
+ ❯ strips test/enceinte/oneroad.test.ts:45:20
+     43|   const h = hand(rad);
+     44|   const r = layStrips(h.e, h.row, h.k, opts(h.at));
+     45|   if (!r.ok) throw new Error(`oneroad.test: refused: ${r.code} ${r.det…
+       |                    ^
+     46|   return r.value;
+     47| }
+ ❯ test/enceinte/oneroad.test.ts:102:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/58]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) > G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none
+AssertionError: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ test/enceinte/oneroad.test.ts:132:33
+    130|
+    131|   it('G1 a line laid with a gap: one run, more than a kilometre long, …
+    132|     expect(planted([]).s.loose).toEqual([]);
+       |                                 ^
+    133|     const { loose } = planted([4]).s;
+    134|     expect(loose).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/58]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) > G5 two gaps: two runs, the longest first
+AssertionError: Target cannot be null or undefined.
+ ❯ test/enceinte/oneroad.test.ts:142:19
+    140|   it('G5 two gaps: two runs, the longest first', () => {
+    141|     const { loose } = planted([4, 7]).s;
+    142|     expect(loose).toHaveLength(2);
+       |                   ^
+    143|     expect(loose[0].lengthCm).toBeGreaterThan(100_000);
+    144|     expect(loose[1].lengthCm).toBeLessThan(1000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/58]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) > G4 a clean wall round one with a gap: its own list is empty
+AssertionError: Target cannot be null or undefined.
+ ❯ test/enceinte/oneroad.test.ts:149:21
+    147|   it('G4 a clean wall round one with a gap: its own list is empty', ()…
+    148|     const { k, row, s } = planted([4]);
+    149|     expect(s.loose).toHaveLength(1);
+       |                     ^
+    150|     const outer = wall(k, SQUARE.map(([x, y]) => P(x * 3, y * 3)), 'en…
+    151|     const r = layStrips(outer, row, k, { stops: [] });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/58]⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round)
+AssertionError: expected 24758.096150552446 to be less than 10000
+ ❯ test/enceinte/strips.test.ts:414:32
+    412|     const sides = [...strips.lines.inner, ...strips.lines.outer].flatM…
+    413|     expect(sides.length).toBeGreaterThan(20);
+    414|     expect(Math.max(...sides)).toBeLessThan(10_000);
+       |                                ^
+    415|   }, 300_000);
+    416|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/58]⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 1: no line loose, 4 inner and 7 outer strips (742 m loose in 7 runs before the round, 1 inner and 5 outer strips)
+AssertionError: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ test/enceinte/strips.test.ts:419:26
+    417|   it('seed 1: no line loose, 4 inner and 7 outer strips (742 m loose i…
+    418|     const { strips, warnings } = throughS3(1);
+    419|     expect(strips.loose).toEqual([]);
+       |                          ^
+    420|     expect(strips.faces).toEqual({ inner: 4, outer: 7 });
+    421|     expect(warnings).not.toHaveProperty('W_SETBACK_LOOSE');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/58]⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report
+AssertionError: Target cannot be null or undefined.
+ ❯ test/enceinte/strips.test.ts:426:26
+    424|   it('seed 3: a tip where the line meets a road at a sharp angle is in…
+    425|     const { strips, warnings } = throughS3(3);
+    426|     expect(strips.loose).toHaveLength(1);
+       |                          ^
+    427|     expect(strips.loose[0].lengthCm).toBeLessThan(100);
+    428|     expect(warnings).not.toHaveProperty('W_SETBACK_LOOSE');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/58]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip
+AssertionError: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ test/growth/s5ab/later-gates.test.ts:86:34
+     84|   it('R1: a road that runs 150 m along the wall outside its gate: no m…
+     85|     const l = lay(SQUARE, { a: [[0, 34000], [0, 39500], [0, 40500], [3…
+     86|     expect(laid(l).strips.loose).toEqual([]);
+       |                                  ^
+     87|     expect(l.gates).toBe(1);
+     88|     expect(roadInStrip(l.plat, l.k)).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/58]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R2: one road through the wall three times is one corridor: three strips a side, no setback line loose
+AssertionError: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ test/growth/s5ab/later-gates.test.ts:98:21
+     96|     const s = laid(l).strips;
+     97|     expect(s.faces).toEqual({ inner: 3, outer: 3 });
+     98|     expect(s.loose).toEqual([]);
+       |                     ^
+     99|     expect(roadInStrip(l.plat, l.k)).toBe(0);
+    100|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/58]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them
+AssertionError: expected 84.68458793646792 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 84.68458793646792
+
+ ❯ test/growth/s5ab/later-gates.test.ts:115:40
+    113|       expect(s.faces.inner).toBeGreaterThan(0);
+    114|       expect(s.faces.outer).toBeGreaterThan(0);
+    115|       expect(roadInStrip(l.plat, l.k)).toBe(0);
+       |                                        ^
+    116|     });
+    117|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/58]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round
+AssertionError: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ test/growth/s5ab/later-gates.test.ts:130:23
+    128|       expect(l.gates).toBeGreaterThan(0);
+    129|       expect(s.faces).toEqual({ inner: 1, outer: 1 });
+    130|       expect(s.loose).toEqual([]);
+       |                       ^
+    131|       return s.lines;
+    132|     });
+ ❯ test/growth/s5ab/later-gates.test.ts:125:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/58]⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips'
+AssertionError: expected 'band: the inserted trace departs from…' to be 'ok' // Object.is equality
+
+Expected: "ok"
+Received: "band: the inserted trace departs from its boundary by more than 4000 cm from -6351,45701 (§4.2 S3 (9); C-0232)"
+
+ ❯ test/growth/s5ab/second-try.test.ts:92:40
+     90|   it('the insertion moves the trace past its band: the strategy runs t…
+     91|     const t = lay([BESIDE]);
+     92|     expect(t.r.ok ? 'ok' : t.r.detail).toBe('ok');
+       |                                        ^
+     93|     expect(extra.calls).toBe(2);
+     94|     expect(t.batches).toBe(4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/58]⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > the second try refused too: the first refusal is the answer
+AssertionError: expected 'band: the inserted trace departs from…' to match /\[band: moved by the insertion\]$/
+
+- Expected:
+/\[band: moved by the insertion\]$/
+
++ Received:
+"band: the inserted trace departs from its boundary by more than 4000 cm from -6351,45701 (§4.2 S3 (9); C-0232)"
+
+ ❯ test/growth/s5ab/second-try.test.ts:115:24
+    113|     expect(t.r.ok).toBe(false);
+    114|     if (t.r.ok) return;
+    115|     expect(t.r.detail).toMatch(TAG);
+       |                        ^
+    116|     expect(extra.calls).toBe(2);
+    117|     expect(t.batches).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/58]⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14))
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/growth/s5ab/second-try.test.ts:125:27
+    123|       const t = lay(ways);
+    124|       extra.open = null;
+    125|       expect(extra.calls).toBe(tries);
+       |                           ^
+    126|       expect(t.r).toMatchObject({ ok: false, code: 'E_INVARIANT', deta…
+    127|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/58]⎯
+
+ FAIL  |layout| test/pipeline/base/loose.test.ts > W_SETBACK_LOOSE (Q280; C-0567) > runs of 16, 14 and 30 m on each of two walls: 2 counted in S3, 2 in S5
+AssertionError: expected {} to deeply equal { S3: 2, S5: 2 }
+
+- Expected
++ Received
+
+- {
+-   "S3": 2,
+-   "S5": 2,
+- }
++ {}
+
+ ❯ test/pipeline/base/loose.test.ts:33:21
+     31|     expect(r.model.data.get('enceintes')).toHaveLength(2);
+     32|     const counted = Object.fromEntries(r.report.stages.filter((s) => '…
+     33|     expect(counted).toEqual({ S3: 2, S5: 2 });
+       |                     ^
+     34|   });
+     35| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/58]⎯
+
+
+ Test Files  10 failed | 5 passed (15)
+      Tests  58 failed | 116 passed | 1 skipped (175)
+   Start at  14:26:35
+   Duration  547.55s (tests 91%, import 8%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/pins/mb.json

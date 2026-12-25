@@ -1,0 +1,70 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/md/plat
+
+ ❯ |layout| test/enceinte/ways.test.ts (9 tests | 1 failed) 1059ms
+   ✓ an arena way with no gate whose run ends inside a strip's band (Q131; N-52; the registered hand record) (3)
+     ✓ outer, 20 m on the outer side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not 325ms
+     ✓ outer, 60 m on the outer side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not 182ms
+     ✓ inner, 20 m on the inner side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not 143ms
+   ❯ an arena way's corridor at its local width (Q132; N-56) (5)
+     ✓ the profile read along the run: the lane's stretch at 300 cm, the street's at 700 cm 8ms
+     × a ramp from 600 to 1 400 cm: each side of the run takes the widest value the profile reaches on it (1 000, then 1 400 cm) 16ms
+     ✓ a run that lacks one knot's vertex: one stretch, whole, at the profile's widest 5ms
+     ✓ with the Way records given, the outer strip beside the lane stops at the lane's corridor (6 m outside the wall), not the street's width; beside the street it stops at the street's 138ms
+     ✓ without the records the way takes `wayHalfWidthCm` along its whole run, as before the round 125ms
+   ✓ a setback chain the kernel refuses refuses the strips (N-68) (1)
+     ✓ the insertion's code and detail are the answer, whatever they are; only E_DEGENERATE `empty` is passed over 113ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/ways.test.ts > an arena way's corridor at its local width (Q132; N-56) > a ramp from 600 to 1 400 cm: each side of the run takes the widest value the profile reaches on it (1 000, then 1 400 cm)
+AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal [ { …(2) }, { …(2) } ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    {
+-     "halfWidthCm": 500,
++     "halfWidthCm": 300,
+      "path": [
+        {
+          "x": -20900,
+          "y": -15000,
+        },
+@@ -11,11 +11,11 @@
+          "y": 0,
+        },
+      ],
+    },
+    {
+-     "halfWidthCm": 700,
++     "halfWidthCm": 500,
+      "path": [
+        {
+          "x": -20900,
+          "y": 0,
+        },
+
+ ❯ test/enceinte/ways.test.ts:108:62
+    106|
+    107|   it('a ramp from 600 to 1 400 cm: each side of the run takes the wide…
+    108|     expect(localStretches(laidRamp(), GROUND, RAMP, POINTS)).toEqual([
+       |                                                              ^
+    109|       { path: [POINTS[0], POINTS[1]], halfWidthCm: 500 },
+    110|       { path: [POINTS[1], POINTS[2]], halfWidthCm: 700 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  15:28:47
+   Duration  4.58s (transform 64%, tests 24%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.84s · 64% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/X132c.json

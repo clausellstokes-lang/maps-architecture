@@ -1,0 +1,884 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/mc/plat
+
+ ✓ |layout| test/enceinte/strips.test.ts (16 tests) 71532ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 2076ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1452ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 1458ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 1205ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 862ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 843ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 1170ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 1275ms
+   ✓ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 23428ms
+     ✓ seed 1: no line loose, 4 inner and 7 outer strips (742 m loose in 7 runs before the round, 1 inner and 5 outer strips) 17103ms
+     ✓ seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 20412ms
+ ❯ |layout| test/enceinte/oneroad.test.ts (14 tests | 1 failed) 3994ms
+   ✓ one corridor a road: the whole route in the place of its window (Q244; C-0567) (11)
+     ✓ P2 a road that turns along the wall, its window up to the turn: the lines of the whole route given as the stop alone 567ms
+     ✓ P2 a road that turns along the wall, all turned by 0.37 rad, its window beyond the turn: the lines of the whole route given as the stop alone 326ms
+     ✓ P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone 403ms
+     ✓ P2 a road that weaves over the glacis line, a window of five: the lines of the whole route given as the stop alone 329ms
+     ✓ P2 a road that weaves over the glacis line, all turned by 0.37 rad, a window of five: the lines of the whole route given as the stop alone 372ms
+     ✓ P3 a road straight out of its gate: its route runs in no strip beyond the window, and the lines are the window's 257ms
+     ✓ P4 two gates, one road straight, the other along the wall: the route stands for its own gate's window, never another's 272ms
+     ✓ P4, P6 two gates on one shared road, turned by 0 rad: both sides typed, no line loose 179ms
+     ✓ P4, P6 two gates on one shared road, turned by 0.37 rad: both sides typed, no line loose 183ms
+     ✓ P4, P6 two gates on one shared road, turned by 0.8 rad: both sides typed, no line loose 170ms
+     ✓ P4, P6 two gates on one shared road, turned by 1.2 rad: both sides typed, no line loose 176ms
+   ❯ the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) (3)
+     ✓ G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none 305ms
+     ✓ G5 two gaps: two runs, the longest first 143ms
+     × G4 a clean wall round one with a gap: its own list is empty 307ms
+ ✓ |layout| test/pipeline/base/loose.test.ts (1 test) 5422ms
+   ✓ W_SETBACK_LOOSE (Q280; C-0567) (1)
+     ✓ runs of 16, 14 and 30 m on each of two walls: 2 counted in S3, 2 in S5 5420ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) > G4 a clean wall round one with a gap: its own list is empty
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "edges": [
++       [
++         {
++           "x": -21493,
++           "y": 20147,
++         },
++         {
++           "x": -21500,
++           "y": 20000,
++         },
++       ],
++       [
++         {
++           "x": -21471,
++           "y": 20293,
++         },
++         {
++           "x": -21493,
++           "y": 20147,
++         },
++       ],
++       [
++         {
++           "x": -21435,
++           "y": 20435,
++         },
++         {
++           "x": -21471,
++           "y": 20293,
++         },
++       ],
++       [
++         {
++           "x": -21386,
++           "y": 20574,
++         },
++         {
++           "x": -21435,
++           "y": 20435,
++         },
++       ],
++       [
++         {
++           "x": -21323,
++           "y": 20707,
++         },
++         {
++           "x": -21386,
++           "y": 20574,
++         },
++       ],
++       [
++         {
++           "x": -21247,
++           "y": 20833,
++         },
++         {
++           "x": -21323,
++           "y": 20707,
++         },
++       ],
++       [
++         {
++           "x": -21160,
++           "y": 20952,
++         },
++         {
++           "x": -21247,
++           "y": 20833,
++         },
++       ],
++       [
++         {
++           "x": -21061,
++           "y": 21061,
++         },
++         {
++           "x": -21160,
++           "y": 20952,
++         },
++       ],
++       [
++         {
++           "x": -20952,
++           "y": 21160,
++         },
++         {
++           "x": -21061,
++           "y": 21061,
++         },
++       ],
++       [
++         {
++           "x": -20833,
++           "y": 21247,
++         },
++         {
++           "x": -20952,
++           "y": 21160,
++         },
++       ],
++       [
++         {
++           "x": -20707,
++           "y": 21323,
++         },
++         {
++           "x": -20833,
++           "y": 21247,
++         },
++       ],
++       [
++         {
++           "x": -20574,
++           "y": 21386,
++         },
++         {
++           "x": -20707,
++           "y": 21323,
++         },
++       ],
++       [
++         {
++           "x": -20435,
++           "y": 21435,
++         },
++         {
++           "x": -20574,
++           "y": 21386,
++         },
++       ],
++       [
++         {
++           "x": -20293,
++           "y": 21471,
++         },
++         {
++           "x": -20435,
++           "y": 21435,
++         },
++       ],
++       [
++         {
++           "x": -20147,
++           "y": 21493,
++         },
++         {
++           "x": -20293,
++           "y": 21471,
++         },
++       ],
++       [
++         {
++           "x": -20000,
++           "y": 21500,
++         },
++         {
++           "x": -20147,
++           "y": 21493,
++         },
++       ],
++       [
++         {
++           "x": 20000,
++           "y": 21500,
++         },
++         {
++           "x": -20000,
++           "y": 21500,
++         },
++       ],
++       [
++         {
++           "x": 20147,
++           "y": 21493,
++         },
++         {
++           "x": 20000,
++           "y": 21500,
++         },
++       ],
++       [
++         {
++           "x": 20293,
++           "y": 21471,
++         },
++         {
++           "x": 20147,
++           "y": 21493,
++         },
++       ],
++       [
++         {
++           "x": 20435,
++           "y": 21435,
++         },
++         {
++           "x": 20293,
++           "y": 21471,
++         },
++       ],
++       [
++         {
++           "x": 20574,
++           "y": 21386,
++         },
++         {
++           "x": 20435,
++           "y": 21435,
++         },
++       ],
++       [
++         {
++           "x": 20707,
++           "y": 21323,
++         },
++         {
++           "x": 20574,
++           "y": 21386,
++         },
++       ],
++       [
++         {
++           "x": 20833,
++           "y": 21247,
++         },
++         {
++           "x": 20707,
++           "y": 21323,
++         },
++       ],
++       [
++         {
++           "x": 20952,
++           "y": 21160,
++         },
++         {
++           "x": 20833,
++           "y": 21247,
++         },
++       ],
++       [
++         {
++           "x": 21061,
++           "y": 21061,
++         },
++         {
++           "x": 20952,
++           "y": 21160,
++         },
++       ],
++       [
++         {
++           "x": 21160,
++           "y": 20952,
++         },
++         {
++           "x": 21061,
++           "y": 21061,
++         },
++       ],
++       [
++         {
++           "x": 21247,
++           "y": 20833,
++         },
++         {
++           "x": 21160,
++           "y": 20952,
++         },
++       ],
++       [
++         {
++           "x": 21323,
++           "y": 20707,
++         },
++         {
++           "x": 21247,
++           "y": 20833,
++         },
++       ],
++       [
++         {
++           "x": 21386,
++           "y": 20574,
++         },
++         {
++           "x": 21323,
++           "y": 20707,
++         },
++       ],
++       [
++         {
++           "x": 21435,
++           "y": 20435,
++         },
++         {
++           "x": 21386,
++           "y": 20574,
++         },
++       ],
++       [
++         {
++           "x": 21471,
++           "y": 20293,
++         },
++         {
++           "x": 21435,
++           "y": 20435,
++         },
++       ],
++       [
++         {
++           "x": 21493,
++           "y": 20147,
++         },
++         {
++           "x": 21471,
++           "y": 20293,
++         },
++       ],
++       [
++         {
++           "x": 21500,
++           "y": 20000,
++         },
++         {
++           "x": 21493,
++           "y": 20147,
++         },
++       ],
++       [
++         {
++           "x": 21500,
++           "y": -20000,
++         },
++         {
++           "x": 21500,
++           "y": 20000,
++         },
++       ],
++       [
++         {
++           "x": 21493,
++           "y": -20147,
++         },
++         {
++           "x": 21500,
++           "y": -20000,
++         },
++       ],
++       [
++         {
++           "x": 21471,
++           "y": -20293,
++         },
++         {
++           "x": 21493,
++           "y": -20147,
++         },
++       ],
++       [
++         {
++           "x": 21435,
++           "y": -20435,
++         },
++         {
++           "x": 21471,
++           "y": -20293,
++         },
++       ],
++       [
++         {
++           "x": 21386,
++           "y": -20574,
++         },
++         {
++           "x": 21435,
++           "y": -20435,
++         },
++       ],
++       [
++         {
++           "x": 21323,
++           "y": -20707,
++         },
++         {
++           "x": 21386,
++           "y": -20574,
++         },
++       ],
++       [
++         {
++           "x": 21247,
++           "y": -20833,
++         },
++         {
++           "x": 21323,
++           "y": -20707,
++         },
++       ],
++       [
++         {
++           "x": 21160,
++           "y": -20952,
++         },
++         {
++           "x": 21247,
++           "y": -20833,
++         },
++       ],
++       [
++         {
++           "x": 21061,
++           "y": -21061,
++         },
++         {
++           "x": 21160,
++           "y": -20952,
++         },
++       ],
++       [
++         {
++           "x": 20952,
++           "y": -21160,
++         },
++         {
++           "x": 21061,
++           "y": -21061,
++         },
++       ],
++       [
++         {
++           "x": 20833,
++           "y": -21247,
++         },
++         {
++           "x": 20952,
++           "y": -21160,
++         },
++       ],
++       [
++         {
++           "x": 20707,
++           "y": -21323,
++         },
++         {
++           "x": 20833,
++           "y": -21247,
++         },
++       ],
++       [
++         {
++           "x": 20574,
++           "y": -21386,
++         },
++         {
++           "x": 20707,
++           "y": -21323,
++         },
++       ],
++       [
++         {
++           "x": 20435,
++           "y": -21435,
++         },
++         {
++           "x": 20574,
++           "y": -21386,
++         },
++       ],
++       [
++         {
++           "x": 20293,
++           "y": -21471,
++         },
++         {
++           "x": 20435,
++           "y": -21435,
++         },
++       ],
++       [
++         {
++           "x": 20147,
++           "y": -21493,
++         },
++         {
++           "x": 20293,
++           "y": -21471,
++         },
++       ],
++       [
++         {
++           "x": 20000,
++           "y": -21500,
++         },
++         {
++           "x": 20147,
++           "y": -21493,
++         },
++       ],
++       [
++         {
++           "x": -20000,
++           "y": -21500,
++         },
++         {
++           "x": 20000,
++           "y": -21500,
++         },
++       ],
++       [
++         {
++           "x": -20152,
++           "y": -21492,
++         },
++         {
++           "x": -20000,
++           "y": -21500,
++         },
++       ],
++       [
++         {
++           "x": -20227,
++           "y": -21481,
++         },
++         {
++           "x": -20152,
++           "y": -21492,
++         },
++       ],
++       [
++         {
++           "x": -20302,
++           "y": -21469,
++         },
++         {
++           "x": -20227,
++           "y": -21481,
++         },
++       ],
++       [
++         {
++           "x": -20375,
++           "y": -21450,
++         },
++         {
++           "x": -20302,
++           "y": -21469,
++         },
++       ],
++       [
++         {
++           "x": -20449,
++           "y": -21431,
++         },
++         {
++           "x": -20375,
++           "y": -21450,
++         },
++       ],
++       [
++         {
++           "x": -20520,
++           "y": -21405,
++         },
++         {
++           "x": -20449,
++           "y": -21431,
++         },
++       ],
++       [
++         {
++           "x": -20592,
++           "y": -21378,
++         },
++         {
++           "x": -20520,
++           "y": -21405,
++         },
++       ],
++       [
++         {
++           "x": -20728,
++           "y": -21312,
++         },
++         {
++           "x": -20592,
++           "y": -21378,
++         },
++       ],
++       [
++         {
++           "x": -20792,
++           "y": -21272,
++         },
++         {
++           "x": -20728,
++           "y": -21312,
++         },
++       ],
++       [
++         {
++           "x": -20857,
++           "y": -21231,
++         },
++         {
++           "x": -20792,
++           "y": -21272,
++         },
++       ],
++       [
++         {
++           "x": -20917,
++           "y": -21185,
++         },
++         {
++           "x": -20857,
++           "y": -21231,
++         },
++       ],
++       [
++         {
++           "x": -20977,
++           "y": -21138,
++         },
++         {
++           "x": -20917,
++           "y": -21185,
++         },
++       ],
++       [
++         {
++           "x": -21032,
++           "y": -21086,
++         },
++         {
++           "x": -20977,
++           "y": -21138,
++         },
++       ],
++       [
++         {
++           "x": -21087,
++           "y": -21033,
++         },
++         {
++           "x": -21032,
++           "y": -21086,
++         },
++       ],
++       [
++         {
++           "x": -21136,
++           "y": -20976,
++         },
++         {
++           "x": -21087,
++           "y": -21033,
++         },
++       ],
++       [
++         {
++           "x": -21186,
++           "y": -20918,
++         },
++         {
++           "x": -21136,
++           "y": -20976,
++         },
++       ],
++       [
++         {
++           "x": -21229,
++           "y": -20856,
++         },
++         {
++           "x": -21186,
++           "y": -20918,
++         },
++       ],
++       [
++         {
++           "x": -21273,
++           "y": -20793,
++         },
++         {
++           "x": -21229,
++           "y": -20856,
++         },
++       ],
++       [
++         {
++           "x": -21347,
++           "y": -20661,
++         },
++         {
++           "x": -21273,
++           "y": -20793,
++         },
++       ],
++       [
++         {
++           "x": -21407,
++           "y": -20521,
++         },
++         {
++           "x": -21347,
++           "y": -20661,
++         },
++       ],
++       [
++         {
++           "x": -21429,
++           "y": -20449,
++         },
++         {
++           "x": -21407,
++           "y": -20521,
++         },
++       ],
++       [
++         {
++           "x": -21452,
++           "y": -20376,
++         },
++         {
++           "x": -21429,
++           "y": -20449,
++         },
++       ],
++       [
++         {
++           "x": -21467,
++           "y": -20302,
++         },
++         {
++           "x": -21452,
++           "y": -20376,
++         },
++       ],
++       [
++         {
++           "x": -21483,
++           "y": -20227,
++         },
++         {
++           "x": -21467,
++           "y": -20302,
++         },
++       ],
++       [
++         {
++           "x": -21490,
++           "y": -20152,
++         },
++         {
++           "x": -21483,
++           "y": -20227,
++         },
++       ],
++       [
++         {
++           "x": -21498,
++           "y": -20076,
++         },
++         {
++           "x": -21490,
++           "y": -20152,
++         },
++       ],
++       [
++         {
++           "x": -21498,
++           "y": -19924,
++         },
++         {
++           "x": -21498,
++           "y": -20076,
++         },
++       ],
++       [
++         {
++           "x": -21483,
++           "y": -19773,
++         },
++         {
++           "x": -21498,
++           "y": -19924,
++         },
++       ],
++       [
++         {
++           "x": -21491,
++           "y": -655,
++         },
++         {
++           "x": -21483,
++           "y": -19773,
++         },
++       ],
++       [
++         {
++           "x": -20000,
++           "y": -700,
++         },
++         {
++           "x": -21491,
++           "y": -655,
++         },
++       ],
++     ],
++     "lengthCm": 150258.5338687163,
++   },
++ ]
+
+ ❯ test/enceinte/oneroad.test.ts:153:37
+    151|     const r = layStrips(outer, row, k, { stops: [] });
+    152|     expect(r.ok ? 'ok' : r.detail).toBe('ok');
+    153|     if (r.ok) expect(r.value.loose).toEqual([]);
+       |                                     ^
+    154|   }, 60_000);
+    155| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 30 passed (31)
+   Start at  16:03:41
+   Duration  86.64s (tests 94%, transform 4%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/9c.json

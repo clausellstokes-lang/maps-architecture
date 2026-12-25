@@ -1,0 +1,72 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1528847278 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1528847278 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/one-selection.test.ts (2 tests | 2 failed) 65ms
+   ❯ the stage-1 selection's one derivation, read from the source (C-0523; N-s6c-1) (2)
+     × levelSet is called twice, in stageOneSet and on the pick field; boundaryOf and pinGates each call stageOneSet, whose one return keeps the reserved rings clear under no condition 49ms
+     × the reading finds each planted fault: a selection of its own at either reader, the rings under a condition, a renamed levelSet 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/one-selection.test.ts > the stage-1 selection's one derivation, read from the source (C-0523; N-s6c-1) > levelSet is called twice, in stageOneSet and on the pick field; boundaryOf and pinGates each call stageOneSet, whose one return keeps the reserved rings clear under no condition
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -15,11 +15,11 @@
+        "s3Slice",
+        "pickField",
+      ],
+    ],
+    "movedClear": [
+-     "reservedRings(lattice)",
++     null,
+    ],
+    "options": [
+      "pins",
+      "keepClear: reservedRings(lattice)",
+    ],
+
+ ❯ test/siting/one-selection.test.ts:89:29
+     87| describe("the stage-1 selection's one derivation, read from the source…
+     88|   it('levelSet is called twice, in stageOneSet and on the pick field; …
+     89|     expect(shapeOf(SOURCE)).toEqual(LAWFUL);
+       |                             ^
+     90|   });
+     91|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/one-selection.test.ts > the stage-1 selection's one derivation, read from the source (C-0523; N-s6c-1) > the reading finds each planted fault: a selection of its own at either reader, the rings under a condition, a renamed levelSet
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -19,11 +19,11 @@
+        "s3Slice",
+        "pickField",
+      ],
+    ],
+    "movedClear": [
+-     "reservedRings(lattice)",
++     null,
+    ],
+    "options": [
+      "pins",
+      "keepClear: reservedRings(lattice)",
+    ],
+
+ ❯ test/siting/one-selection.test.ts:96:87
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  06:25:49
+   Duration  740ms (import 64%, transform 17%, tests 11%, setup 6%, worker 1%)
+

@@ -1,0 +1,121 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/mc/plat
+
+ ✓ |layout| test/enceinte/corridor.test.ts (32 tests) 28385ms
+   ✓ the corridor clause up to the fidelity bound (N-56 (3) Q22; C-0311) (8)
+     ✓ a cap attracted onto a trace vertex 15 cm inside the corridor: the strips commit, each side's face holding that vertex typed wall_strip 381ms
+   ✓ the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) (7)
+     ✓ seed 3443032966: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 971ms
+     ✓ seed 3027099408: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 759ms
+     ✓ seed 1318978557: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 762ms
+     ✓ seed 3198053629: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 691ms
+     ✓ seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1420ms
+     ✓ seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1383ms
+     ✓ seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1348ms
+   ✓ a strips chain below the insertion's floor is not laid (census R-31; Q52 F) (1)
+     ✓ seed 1933152649: S3 commits (refused E_DEGENERATE `empty` before the round — the insertion of a ~15 cm inner chain), both strips typed 5207ms
+   ✓ RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) (4)
+     ✓ seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corridor point of a stop in a strip face, both sides of every enceinte typed 1399ms
+     ✓ seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 1238ms
+     ✓ seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 1253ms
+     ✓ seed 1671642301 (stage 2's inner strip at the stand-in corridor's far end): no corridor point of a stop in a strip face, both sides of every enceinte typed 1303ms
+   ✓ every piece of the strip zone typed (N-28; N-22 (a); C-0311 (4)) (8)
+     ✓ seed 2704069009 (N-28 (146 cm)): no untyped face in the strip zone outside the stops' corridors 1122ms
+     ✓ seed 1793505783 (N-28 (200 cm)): no untyped face in the strip zone outside the stops' corridors 997ms
+     ✓ seed 3435165676 (N-28 (110 cm)): no untyped face in the strip zone outside the stops' corridors 995ms
+     ✓ seed 671252167 (N-28 (163 cm)): no untyped face in the strip zone outside the stops' corridors 965ms
+     ✓ seed 3568440702 (N-28 (102 cm)): no untyped face in the strip zone outside the stops' corridors 981ms
+     ✓ seed 3709170404 (N-28 (167 cm)): no untyped face in the strip zone outside the stops' corridors 1158ms
+     ✓ seed 1149953023 (N-22 (a): a stage-1 outer face holding a vertex 50.3 cm in): no untyped face in the strip zone outside the stops' corridors 1024ms
+     ✓ seed 3436289613 (N-22 (a): a face holding a vertex 50.0 cm in): no untyped face in the strip zone outside the stops' corridors 931ms
+   ✓ a face holding a vertex inside a corridor between the attraction distance and the slack is typed (N-22 (a)) (1)
+     ✓ seed 3980833922: that face is wall_strip:2-outer 838ms
+ ❯ |layout| test/growth/s5ab/later-gates.test.ts (8 tests | 2 failed) 18519ms
+   ❯ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     ✓ R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip 2595ms
+     ✓ R2: one road through the wall three times is one corridor: three strips a side, no setback line loose 2331ms
+     ✓ R3: a gate 10 m from the north frame, straight: the strips commit, no road in them 2334ms
+     ✓ R3: a gate 10 m from the south frame, straight: the strips commit, no road in them 2355ms
+     ✓ R3: a gate 10 m from the south frame, laid from the border in: the strips commit, no road in them 2338ms
+     ✓ R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them 2313ms
+     × R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round 2212ms
+     × R4: a T at the gate whose ending road stands first in the arena: the road that passes is read 2038ms
+ ✓ |layout| test/enceinte/strips.test.ts (16 tests) 60564ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1509ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1231ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 1147ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 1034ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 788ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 623ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 1082ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 1092ms
+   ✓ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 19954ms
+     ✓ seed 1: no line loose, 4 inner and 7 outer strips (742 m loose in 7 runs before the round, 1 inner and 5 outer strips) 15071ms
+     ✓ seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 16819ms
+ ✓ |layout| test/growth/s5ab/span.test.ts (15 tests) 36880ms
+   ✓ S5a: a stage boundary crossing a bridge's span (N-54 (3)) (15)
+     ✓ the gate is the bridgehead on the stage's side, the span stays one edge between its deck ends 3008ms
+     ✓ a refused trace leaves the arena as it found it: no gate split, the span whole, the version unchanged 6272ms
+     ✓ a boundary crossing the span twice (no single deck end on the stage's side) is refused, nothing written 1320ms
+     ✓ a finger of the boundary across the span with neither deck end inside is refused, named verbatim, nothing written (carried: the trace beneath a deck is M3a's) 1275ms
+     ✓ a crossing in the water off every span is refused, nothing written 1256ms
+     ✓ a trace whose wall crosses a span over the water is refused in its own batch by the chord proof, nothing written 1442ms
+     ✓ a trace whose wall would put a vertex on a span is refused in its own batch by the span proof, nothing written (the pond withheld: a caller's miss) 1478ms
+     ✓ an outline crossing the dry approach edge 3 m before the bridgehead: the gate split at the crossing, the strips off the pond, the span whole 2492ms
+     ✓ an outline crossing the way 20 m before the bridge: the strips end at the banks, none in the pond 2816ms
+     ✓ the trace makes one callback batch and the strips one, after the gate plan; nothing else is opened 2691ms
+     ✓ two gates at one bridgehead are refused, named, nothing written 1329ms
+     ✓ a crossing 20 cm from the far deck end gates at that deck end (the vertex snap first), the span whole 2480ms
+     ✓ a crossing 40 cm from a way vertex takes that vertex as its gate; nothing split beside it 2538ms
+     ✓ a stage-3 trace over the water after stage 2's water gates commits with the lowest free ones, gate:w2 and gate:w3 3928ms
+     ✓ strips that would break a span are refused in their own batch, no setback line written (a line over the deck planted beside theirs) 2549ms
+ ✓ |layout| test/enceinte/oneroad.test.ts (14 tests) 3964ms
+   ✓ one corridor a road: the whole route in the place of its window (Q244; C-0567) (11)
+     ✓ P2 a road that turns along the wall, its window up to the turn: the lines of the whole route given as the stop alone 512ms
+     ✓ P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone 367ms
+     ✓ P2 a road that weaves over the glacis line, a window of five: the lines of the whole route given as the stop alone 331ms
+     ✓ P2 a road that weaves over the glacis line, all turned by 0.37 rad, a window of five: the lines of the whole route given as the stop alone 314ms
+ ✓ |layout| test/enceinte/ways.test.ts (9 tests) 1125ms
+   ✓ an arena way with no gate whose run ends inside a strip's band (Q131; N-52; the registered hand record) (3)
+     ✓ outer, 20 m on the outer side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not 385ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round
+Error: later-gates.test: refused: E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (0, 40000) is gate:100's gate vertex (the face crosses its corridor)
+ ❯ laid test/growth/s5ab/later-gates.test.ts:53:22
+     51|
+     52| function laid(l: ReturnType<typeof lay>): StageTraceResult {
+     53|   if (!l.r.ok) throw new Error(`later-gates.test: refused: ${l.r.code}…
+       |                      ^
+     54|   return l.r.value;
+     55| }
+ ❯ test/growth/s5ab/later-gates.test.ts:127:17
+ ❯ test/growth/s5ab/later-gates.test.ts:125:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R4: a T at the gate whose ending road stands first in the arena: the road that passes is read
+Error: later-gates.test: refused: E_INVARIANT layStrips: a side's lines closed no strip face — the inner side: vertex (0, 40000) is gate:100's gate vertex (the face crosses its corridor)
+ ❯ laid test/growth/s5ab/later-gates.test.ts:53:22
+     51|
+     52| function laid(l: ReturnType<typeof lay>): StageTraceResult {
+     53|   if (!l.r.ok) throw new Error(`later-gates.test: refused: ${l.r.code}…
+       |                      ^
+     54|   return l.r.value;
+     55| }
+ ❯ test/growth/s5ab/later-gates.test.ts:148:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 92 passed (94)
+   Start at  15:56:40
+   Duration  156.80s (tests 96%, transform 2%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/8c.json

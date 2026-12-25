@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/strips.test.ts (16 tests | 1 failed | 13 skipped) 29056ms
+   ❯ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     × seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 28998ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 skipped (16)
+   Start at  12:34:23
+   Duration  35.91s (tests 81%, transform 16%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -466479045 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-466479045 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round)
+AssertionError: expected 24758.096150552446 to be less than 10000
+ ❯ test/enceinte/strips.test.ts:414:32
+    412|     const sides = [...strips.lines.inner, ...strips.lines.outer].flatM…
+    413|     expect(sides.length).toBeGreaterThan(20);
+    414|     expect(Math.max(...sides)).toBeLessThan(10_000);
+       |                                ^
+    415|   }, 300_000);
+    416|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

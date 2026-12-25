@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/mc/plat
+
+ ❯ |layout| test/enceinte/siteseeds.test.ts (3 tests | 1 failed) 271ms
+   ❯ PLAT_SITE_SEEDS (N-72; C-0567) (3)
+     ✓ unset: the reduced cells; `full`: the whole lists; the fuzz size has no say 2ms
+     ✓ any other value is an error naming the variable, the value and the one it takes 1ms
+     × no test file of the folder but support.ts holds the process environment 266ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/siteseeds.test.ts > PLAT_SITE_SEEDS (N-72; C-0567) > no test file of the folder but support.ts holds the process environment
+AssertionError: expected [ 'q173sites.test.ts', 'support.ts' ] to deeply equal [ 'support.ts' ]
+
+- Expected
++ Received
+
+  [
++   "q173sites.test.ts",
+    "support.ts",
+  ]
+
+ ❯ test/enceinte/siteseeds.test.ts:47:85
+     45|     const files = readdirSync(FOLDER, { recursive: true, encoding: 'ut…
+     46|     expect(files.length).toBeGreaterThan(20);
+     47|     expect(files.filter((f) => readsEnv(readFileSync(new URL(f, FOLDER…
+       |                                                                                     ^
+     48|   });
+     49| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  15:29:48
+   Duration  3.79s (transform 71%, import 21%, tests 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.56s · 71% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/5b.json

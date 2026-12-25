@@ -1,0 +1,93 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/layout/growth-s5cd/bar-1.test.ts > the S5 bar on the flat fixture, seeds 1 – 6 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"1-6","junctions":{"p5":75.63588239200763,"median":92.51744859103935,"share4":0.01937046004842615},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":1,"p5":70.86877099597154,"median":92.82461493034462,"share4":0,"grown":59},{"seed":2,"p5":80.86688332720209,"median":91.56587927845521,"share4":0,"grown":60},{"seed":3,"p5":79.07165915782,"median":91.25409865246661,"share4":0.015384615384615385,"grown":55},{"seed":4,"p5":64.28480071729325,"median":92.49081739775913,"share4":0.08108108108108109,"grown":59},{"seed":5,"p5":77.33354576069296,"median":93.0016694216088,"share4":0.013888888888888888,"grown":61},{"seed":6,"p5":77.73382892572208,"median":93.21526901597595,"share4":0,"grown":54}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-1.test.ts (7 tests) 112500ms
+   ✓ the S5 bar on the flat fixture, seeds 1 – 6 (7)
+     ✓ seed 1 20767ms
+     ✓ seed 2 18599ms
+     ✓ seed 3 18324ms
+     ✓ seed 4 19057ms
+     ✓ seed 5 17890ms
+     ✓ seed 6 17744ms
+stdout | test/layout/growth-s5cd/bar-2.test.ts > the S5 bar on the flat fixture, seeds 7 – 12 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"7-12","junctions":{"p5":75.37095081496875,"median":92.04136315855351,"share4":0.03132530120481928},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":7,"p5":74.67511161104238,"median":92.95204531888204,"share4":0.05970149253731343,"grown":51},{"seed":8,"p5":75.24332983924943,"median":92.27344760419153,"share4":0.014285714285714285,"grown":57},{"seed":9,"p5":77.4799057535864,"median":92.42595537602402,"share4":0.043478260869565216,"grown":57},{"seed":10,"p5":67.26874981902567,"median":90.6780005983062,"share4":0.04225352112676056,"grown":55},{"seed":11,"p5":80.68767193637294,"median":91.98410890231811,"share4":0,"grown":55},{"seed":12,"p5":71.53435533923846,"median":92.39382458788359,"share4":0.02857142857142857,"grown":53}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-2.test.ts (7 tests) 115953ms
+   ✓ the S5 bar on the flat fixture, seeds 7 – 12 (7)
+     ✓ seed 7 19304ms
+     ✓ seed 8 19458ms
+     ✓ seed 9 20653ms
+     ✓ seed 10 17966ms
+     ✓ seed 11 18643ms
+     ✓ seed 12 19832ms
+stdout | test/layout/growth-s5cd/bar-3.test.ts > the S5 bar on the flat fixture, seeds 13 – 18 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"13-18","junctions":{"p5":75.2912480623931,"median":92.40846201954271,"share4":0.029345372460496615},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":13,"p5":78.0257120023999,"median":91.912727880172,"share4":0.014492753623188406,"grown":58},{"seed":14,"p5":76.32878274352427,"median":91.38140464268778,"share4":0.024691358024691357,"grown":67},{"seed":15,"p5":69.29113248554256,"median":92.63574663685512,"share4":0.027777777777777776,"grown":57},{"seed":16,"p5":66.61281003670406,"median":91.78858725973689,"share4":0.04225352112676056,"grown":57},{"seed":17,"p5":76.42094191035285,"median":92.7466488408198,"share4":0.025974025974025976,"grown":62},{"seed":18,"p5":77.20539236315022,"median":92.96245776897369,"share4":0.0410958904109589,"grown":53}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-3.test.ts (7 tests) 122166ms
+   ✓ the S5 bar on the flat fixture, seeds 13 – 18 (7)
+     ✓ seed 13 20895ms
+     ✓ seed 14 19425ms
+     ✓ seed 15 19792ms
+     ✓ seed 16 21484ms
+     ✓ seed 17 20992ms
+     ✓ seed 18 19488ms
+stdout | test/layout/growth-s5cd/bar-4.test.ts > the S5 bar on the flat fixture, seeds 19 – 24 > the junction row pooled and the growth-drift row over the chunk
+{"chunk":"19-24","junctions":{"p5":64.98275404318336,"median":92.13420263609697,"share4":0.05069124423963134},"drift":{"windows":0,"p50":null,"over90":0},"seeds":[{"seed":19,"p5":61.457637693693044,"median":92.13576620982823,"share4":0.05333333333333334,"grown":62},{"seed":20,"p5":79.07633074695322,"median":91.176679862752,"share4":0.04411764705882353,"grown":59},{"seed":21,"p5":52.598575258309474,"median":92.06536158557942,"share4":0.07792207792207792,"grown":59},{"seed":22,"p5":73.75266060518898,"median":92.73349529236258,"share4":0.056338028169014086,"grown":52},{"seed":23,"p5":75.77086695470815,"median":92.26472052539452,"share4":0.029411764705882353,"grown":53},{"seed":24,"p5":63.50294211378288,"median":92.21050695377647,"share4":0.04,"grown":60}]}
+
+ ✓ |testkit| test/layout/growth-s5cd/bar-4.test.ts (7 tests) 124471ms
+   ✓ the S5 bar on the flat fixture, seeds 19 – 24 (7)
+     ✓ seed 19 22398ms
+     ✓ seed 20 20827ms
+     ✓ seed 21 20725ms
+     ✓ seed 22 20508ms
+     ✓ seed 23 19826ms
+     ✓ seed 24 20094ms
+ ✓ |testkit| test/layout/growth-s5cd/bar-row.test.ts (2 tests) 7ms
+ ✓ |testkit| test/layout/growth-s5cd/derivation-unit.test.ts (2 tests) 4654ms
+   ✓ S5c’s batch through the issue-order harness (M0-d-08) (2)
+     ✓ commits bit for bit alike: fresh, again, slots reversed, slots renumbered 2579ms
+     ✓ its record — ways keyed by the growth stage in acceptance order — is the same on every slot assignment 2073ms
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"dense_core","windows":192,"p50":20.334041099244185,"p90":47.406326220593165,"over90":0}
+
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"ribbon","windows":644,"p50":17.334206294378852,"p90":45.89565793086854,"over90":0}
+
+ ✓ |testkit| test/layout/growth-s5cd/drift-grown.test.ts (2 tests) 145568ms
+   ✓ §13.5 growth drift on S5c’s grown streets (a pool that can fail) (2)
+     ✓ dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 12368ms
+     ✓ ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 133198ms
+ ✓ |testkit| test/layout/growth-s5cd/drift.test.ts (7 tests) 696ms
+ ✓ |testkit| test/layout/growth-s5cd/intermediates.test.ts (5 tests) 85501ms
+   ✓ S5c absorbs its own intermediates on the registered plain seeds (census R-36) (5)
+     ✓ plain seed 9: the stage succeeds; the unmarked end is an intermediate, never a refusal 21467ms
+     ✓ plain seed 17: the stage succeeds; the unmarked end is an intermediate, never a refusal 21986ms
+     ✓ plain seed 20: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 21735ms
+     ✓ plain seed 23: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 20309ms
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 3916ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #330, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 654ms
+     ✓ F-CUT holed #464, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 3031ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 4262ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1446ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 987ms
+     ✓ triangular: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 768ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 709ms
+     ✓ holed: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 350ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 7320ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 3427ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1488ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 2401ms
+
+ Test Files  12 passed (12)
+      Tests  59 passed (59)
+   Start at  11:20:08
+   Duration  737.74s (tests 99%, import 1%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/out/rel-23.json

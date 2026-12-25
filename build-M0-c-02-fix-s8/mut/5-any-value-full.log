@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/siteseeds.test.ts (3 tests | 1 failed) 19ms
+   ❯ PLAT_SITE_SEEDS (N-72; C-0567) (3)
+     × any other value is an error naming the variable, the value and the one it takes 15ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (3)
+   Start at  12:21:22
+   Duration  7.51s (transform 79%, import 19%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.69s · 79% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -435871869 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-435871869 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/siteseeds.test.ts > PLAT_SITE_SEEDS (N-72; C-0567) > any other value is an error naming the variable, the value and the one it takes
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/enceinte/siteseeds.test.ts:33:55
+     31|   it('any other value is an error naming the variable, the value and t…
+     32|     for (const v of ['', '1', 'FULL', 'reduced']) {
+     33|       expect(() => siteSeeds({ PLAT_SITE_SEEDS: v })).toThrow(`PLAT_SI…
+       |                                                       ^
+     34|     }
+     35|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

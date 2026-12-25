@@ -1,0 +1,91 @@
+applied M10 slice.ts
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/s7/mc/plat
+
+ ❯ |layout| test/siting/shore.test.ts (36 tests | 1 failed) 55513ms
+   ✓ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) (8)
+     ✓ gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 23742ms
+     ✓ gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1692ms
+     ✓ gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1614ms
+     ✓ gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 1504ms
+     ✓ every gate of the site beside a pond of its own: each moves, and the outline holds them all 18683ms
+     ✓ a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands 184ms
+     ✓ a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it 76ms
+     ✓ the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge 118ms
+   ✓ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0566) (2)
+     ✓ small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 2171ms
+     ✓ small site 7, gate 1: with clear points on that side alone, none holds and the route leaves by another edge 1082ms
+   ❯ an edge that hugs the shore from end to end is shut and the route solved again (C-0566) (2)
+     ✓ small site 2, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it 1476ms
+     × every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved 172ms
+   ✓ every gate of a small site with a random pond beside a gate (C-0566) (1)
+     ✓ stands clear of the shore, strictly between the nodes of its own edge, at one point in every record 2425ms
+   ✓ a slice with no gate beside a shore is the slice it was, byte for byte (C-0566) (23)
+     ✓ small site 1 52ms
+     ✓ small site 2 49ms
+     ✓ small site 3 48ms
+     ✓ small site 7 48ms
+     ✓ small site 11 42ms
+     ✓ small site 13 38ms
+     ✓ the capped site 4 24ms
+     ✓ small flat frame 81 5ms
+     ✓ small flat frame 136 5ms
+     ✓ small flat frame 1229 5ms
+     ✓ small flat frame 1484 5ms
+     ✓ small flat frame 1902 5ms
+     ✓ small flat frame 2402 5ms
+     ✓ small flat frame 2466 4ms
+     ✓ small flat frame 2643 4ms
+     ✓ small flat frame 3529 4ms
+     ✓ small flat frame 3716 5ms
+     ✓ small flat frame 19818 4ms
+     ✓ river site 3 55ms
+     ✓ river site 4 37ms
+     ✓ river site 21, deck at 0 47ms
+     ✓ river site 21, deck at 200 m 35ms
+     ✓ river site 25 37ms
+ ✓ |layout| test/siting/decks.test.ts (8 tests) 83202ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (7)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 8969ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 15656ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 27207ms
+     ✓ the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 6872ms
+     ✓ the small river frame at seed 765046355 (Q52 D) 8292ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 6505ms
+     ✓ the small river frame at seed 3484178840 (Q52 D) 9592ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1568ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 333ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 722ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 374ms
+ ✓ |layout| test/siting/one-selection.test.ts (2 tests) 164ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > an edge that hugs the shore from end to end is shut and the route solved again (C-0566) > every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ test/siting/shore.test.ts:254:32
+    252|       s = s3Slice(wet(2, ponds));
+    253|       if (k < 3) {
+    254|         expect(s.gates.length).toBe(dry.gates.length);
+       |                                ^
+    255|         expect(edges.has(gateOf(s, 0).edge.join())).toBe(false);
+    256|         expectOnePointEach(s, ponds);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 78 passed (79)
+   Start at  08:36:34
+   Duration  149.38s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/s7/mut/M10.json

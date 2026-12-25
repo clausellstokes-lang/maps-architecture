@@ -1,0 +1,98 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/mc/plat
+
+ ❯ |layout| test/enceinte/bandslack.test.ts (8 tests | 2 failed) 126211ms
+   ❯ the band under the insertion (C-0567) (4)
+     ✓ the slack is the insertion's fidelity bound, 2 · √2 · attractCm, in whole centimetres up 2ms
+     ✓ a way 20 cm beyond a side 39.9 m from its boundary: refused with the tag, committed with the slack, no side past the band 19855ms
+     ✓ a second way beyond the side the second try lays: it commits past the smaller band, within the whole one 19577ms
+     × only the tagged refusal counts as the band moved 8ms
+   ❯ stage 1's second try (`traceWithStrips`; C-0567) (4)
+     ✓ the round town with the way beside its wall commits, in three batches: the trace refused, the trace again, the strips 21632ms
+     ✓ without the way: one trace batch and the strips', the line that of the trace alone 23072ms
+     × a trace refused for another reason is not tried again 21429ms
+     ✓ the second try refused too: the first refusal is the answer 20634ms
+ ❯ |layout| test/growth/s5ab/second-try.test.ts (5 tests | 1 failed) 186951ms
+   ❯ a later stage's second try (C-0567) (5)
+     ✓ the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 37335ms
+     ✓ nothing beside the wall: the strategy runs once 21684ms
+     × a trace refused for another reason is not tried again 37801ms
+     ✓ the second try refused too: the first refusal is the answer 35994ms
+     ✓ a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 54135ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) > only the tagged refusal counts as the band moved
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/enceinte/bandslack.test.ts:124:109
+    122|   it('only the tagged refusal counts as the band moved', () => {
+    123|     expect(bandMoved(err('E_INVARIANT', `x [${BAND_MOVED_TAG}]`))).toB…
+    124|     expect(bandMoved(err('E_INVARIANT', 'band: the trace departs from …
+       |                                                                                                             ^
+    125|     expect(bandMoved(err('E_INVARIANT', `[${BAND_MOVED_TAG}] x`))).toB…
+    126|     expect(bandMoved({ ok: true, value: null, warnings: [] })).toBe(fa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/enceinte/bandslack.test.ts > stage 1's second try (`traceWithStrips`; C-0567) > a trace refused for another reason is not tried again
+AssertionError: expected { ok: true, value: { …(5) }, …(1) } to match object { Object (ok, code, ...) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "E_INVARIANT",
+-   "detail": "planted: another refusal",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/enceinte/bandslack.test.ts:147:17
+    145|   it('a trace refused for another reason is not tried again', () => {
+    146|     const t = town([FIRST.way], { n: 1, detail: 'planted: another refu…
+    147|     expect(t.r).toMatchObject({ ok: false, code: 'E_INVARIANT', detail…
+       |                 ^
+    148|     expect(t.batches).toBe(1);
+    149|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > a trace refused for another reason is not tried again
+AssertionError: expected { ok: true, value: { …(7) }, …(1) } to match object { Object (ok, code, ...) }
+(9 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "E_INVARIANT",
+-   "detail": "planted: another refusal",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/growth/s5ab/second-try.test.ts:106:17
+    104|   it('a trace refused for another reason is not tried again', { timeou…
+    105|     const t = lay([BESIDE], { n: 2, detail: 'planted: another refusal'…
+    106|     expect(t.r).toMatchObject({ ok: false, code: 'E_INVARIANT', detail…
+       |                 ^
+    107|     expect(extra.calls).toBe(1);
+    108|     expect(t.batches).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 10 passed (13)
+   Start at  15:40:51
+   Duration  347.48s (tests 90%, import 9%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/6d.json

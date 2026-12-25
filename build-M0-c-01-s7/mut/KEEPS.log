@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 339615889 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=339615889 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/shore.test.ts (36 tests | 2 failed) 47243ms
+   ❯ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-CXXX) (2)
+     × small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 192ms
+     × small site 7, gate 1: with clear points on that side alone, none holds and the route leaves by another edge 259ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-CXXX) > small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds
+AssertionError: expected [ { x: 852, y: -27537 } ] to deep equally contain { x: 535, y: -26655 }
+
+- Expected:
+{
+  "x": 535,
+  "y": -26655,
+}
+
++ Received:
+[
+  {
+    "x": 852,
+    "y": -27537,
+  },
+]
+
+ ❯ test/siting/shore.test.ts:194:21
+    192|     expect(want.cm).toBeGreaterThan(first.cm);
+    193|     const s = s3Slice(wet(7, [pond]));
+    194|     expect(want.at).toContainEqual(gateOf(s, 1).at);
+       |                     ^
+    195|     expectOnlyMoved(dry, s, g);
+    196|     expectOnePointEach(s, [pond]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-CXXX) > small site 7, gate 1: with clear points on that side alone, none holds and the route leaves by another edge
+AssertionError: expected [ 2760, 2681 ] to not deeply equal [ 2760, 2681 ]
+
+Compared values have no visual difference.
+
+ ❯ test/siting/shore.test.ts:208:35
+    206|     const s = s3Slice(wet(7, [pond]));
+    207|     expect(s.gates.length).toBe(dry.gates.length);
+    208|     expect(gateOf(s, 1).edge).not.toEqual(g.edge);
+       |                                   ^
+    209|     expectOnePointEach(s, [pond]);
+    210|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 34 passed (36)
+   Start at  06:22:26
+   Duration  52.43s (tests 91%, transform 8%, import 1%)
+

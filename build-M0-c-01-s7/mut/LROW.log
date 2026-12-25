@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2109683644 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2109683644 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/lattice-rows.test.ts (12 tests | 1 failed) 168183ms
+   ❯ what an edge reads (2)
+     × the river on rolling ground, seed 1, 900 ha: under a tenth of the vertex reads that every side takes 166892ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/lattice-rows.test.ts > what an edge reads > the river on rolling ground, seed 1, 900 ha: under a tenth of the vertex reads that every side takes
+AssertionError: expected 4363421140 to be less than 105925344
+ ❯ test/siting/lattice-rows.test.ts:346:25
+    344|     expect(bySides).toBeGreaterThan(1_000_000);
+    345|     // what the rows leave is mostly the nodes' own water test, which …
+    346|     expect(byRows * 10).toBeLessThan(bySides);
+       |                         ^
+    347|   });
+    348| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  06:25:51
+   Duration  171.65s (tests 98%, transform 2%)
+

@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/q173sites.test.ts (8 tests | 5 skipped) 537777ms
+   ✓ Q173 / Q187 (a): the eight runs commit S5's stage-2 trace, every gate crossed at its floor or above (C-0556) (8)
+     ✓ relief-3000 coarse seed 32 (before the round: gate:7 off the trace): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 159014ms
+     ✓ relief-3000 coarse seed 81 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 159681ms
+     ✓ relief-3000 coarse seed 188 (before the round: gate:9 off the trace): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 219077ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 5 skipped (8)
+   Start at  17:00:38
+   Duration  541.19s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/near/q173-r3000-coarse.json

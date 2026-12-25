@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/growth/s5ab/later-gates.test.ts (8 tests | 1 failed) 2405ms
+   ❯ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     × R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip 2391ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (8)
+   Start at  12:35:28
+   Duration  6.39s (transform 51%, tests 39%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.18s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2018406086 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2018406086 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip
+RangeError: layStrips: a main gate's corridor needs wayHalfWidthCm when the stops are read from the arena
+ ❯ stopsFromArena src/enceinte/strips.ts:270:44
+    268|     const v = one({ role: 'gate', entity: g });
+    269|     if (v >= 0) {
+    270|       if (halfWidthCm === undefined) throw new RangeError('layStrips: …
+       |                                            ^
+    271|       const q = at(v);
+    272|       // The way through the gate, whole (RQ5): the way chain whose ru…
+ ❯ layStrips src/enceinte/strips.ts:434:44
+ ❯ traceStage src/growth/boundary.ts:609:18
+ ❯ lay test/growth/s5ab/later-gates.test.ts:48:13
+ ❯ test/growth/s5ab/later-gates.test.ts:85:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

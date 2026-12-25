@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/q173sites.test.ts (8 tests | 7 skipped) 51499ms
+   ✓ Q173 / Q187 (a): the eight runs commit S5's stage-2 trace, every gate crossed at its floor or above (C-0556) (8)
+     ✓ relief-60 default seed 118 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 51497ms
+ ✓ |layout| test/enceinte/s3seeds.test.ts (123 tests | 116 skipped) 589319ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (123)
+     ✓ F-WALL — relief-60 default (32 seeds) (32)
+       ✓ seed 16: S3 commits — no bug, the trace one simple closed run, both strips typed 53896ms
+     ✓ F-WALL — relief-60 coarse (32 seeds) (32)
+       ✓ seed 16: S3 commits — no bug, the trace one simple closed run, both strips typed 53391ms
+     ✓ F-WALL — relief-3000 default (4 seeds) (4)
+       ✓ seed 4: S3 commits — no bug, the trace one simple closed run, both strips typed 74297ms
+     ✓ F-WALL — relief-3000 coarse (4 seeds) (4)
+       ✓ seed 4: S3 commits — no bug, the trace one simple closed run, both strips typed 74600ms
+     ✓ E_DEGENERATE — relief-3000 default (25 seeds) (25)
+       ✓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed 87129ms
+     ✓ E_DEGENERATE — relief-3000 coarse (25 seeds) (25)
+       ✓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed 97065ms
+     ✓ F-WALL — relief-60 coarse (1 seeds) (1)
+       ✓ seed 242: S3 commits — no bug, the trace one simple closed run, both strips typed 148932ms
+ ✓ |layout| test/enceinte/s5seeds.test.ts (17 tests | 14 skipped) 49938ms
+   ✓ F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) (17)
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 8: S1 – S5 commit, no bug 16529ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 12: S1 – S5 commit, no bug 12324ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 14: S1 – S5 commit, no bug 21083ms
+
+ Test Files  3 passed (3)
+      Tests  11 passed | 137 skipped (148)
+   Start at  09:17:39
+   Duration  695.62s (tests 99%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/out/near-long-reduced.json

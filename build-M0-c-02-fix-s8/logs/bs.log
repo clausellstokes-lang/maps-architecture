@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 177216518 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=177216518 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) > the slack is the insertion's fidelity bound, 2 · √2 · attractCm, in whole centimetres up 14ms
+ ✓ |layout| test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) > a way 20 cm beyond a side 39.9 m from its boundary: refused with the tag, committed with the slack, no side past the band 24710ms
+ ✓ |layout| test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) > a second way beyond the side the second try lays: it commits past the smaller band, within the whole one 21964ms
+ ✓ |layout| test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) > only the tagged refusal counts as the band moved 1ms
+ ✓ |layout| test/enceinte/bandslack.test.ts > stage 1's second try (`traceWithStrips`; C-0567) > the round town with the way beside its wall commits, in three batches: the trace refused, the trace again, the strips 27481ms
+ ✓ |layout| test/enceinte/bandslack.test.ts > stage 1's second try (`traceWithStrips`; C-0567) > without the way: one trace batch and the strips', the line that of the trace alone 27354ms
+ ✓ |layout| test/enceinte/bandslack.test.ts > stage 1's second try (`traceWithStrips`; C-0567) > a trace refused for another reason is not tried again 13399ms
+ ✓ |layout| test/enceinte/bandslack.test.ts > stage 1's second try (`traceWithStrips`; C-0567) > the second try refused too: the first refusal is the answer 21178ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:05:47
+   Duration  153.31s (tests 89%, import 9%, transform 2%)
+

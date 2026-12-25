@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ↓ |layout| test/enceinte/s3seeds.test.ts (123 tests | 123 skipped)
+
+ Test Files  1 skipped (1)
+      Tests  123 skipped (123)
+   Start at  16:43:25
+   Duration  5.05s (transform 86%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.20s · 86% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/near/s3-fwall-r60-default-0.json

@@ -1,0 +1,104 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/md/plat
+
+ ❯ |layout| test/enceinte/corner.test.ts (8 tests | 2 failed) 421221ms
+   ❯ the corners parted, by hand (C-0567) (7)
+     ✓ (1) the later end is dropped 4ms
+     ✓ (2) else the earlier: the later end a pin 0ms
+     × (3) else the free end is stepped back along its own side to the first centimetre more than 27 cm clear 11ms
+     ✓ neither end may move: nothing changes 0ms
+     ✓ every place the end may step to lays a changed side over the water: nothing is stepped 11ms
+     ✓ a corner whose sides stand clear, and a short side whose sides run on, are left 0ms
+     × a stepped shore pin stays pinned at its new place — in the mask, the pins and the pin points alike — and takes offset 0 6ms
+   ✓ relief-60 `default`, CITY, seed 42, stage 2: the town's own input, frozen (C-0567) (1)
+     ✓ commits, one simple closed wall with every gate on it, on the ring with its acute corner parted 421185ms
+ ✓ |layout| test/enceinte/fwall.test.ts (14 tests) 24571ms
+   ✓ F-WALL's trace rungs (C-0085) (8)
+     ✓ a 60 m notch (narrower than twice the band) whose walls the pull brings together self-touches; the re-offset rung repairs it 2232ms
+     ✓ with a gate on the wall of a second, 70 m notch the re-offset would close over, the re-offset loses the gate and the union-simplify rung repairs the trace 2388ms
+     ✓ a trace crossing the core that neither rung repairs is refused, E_SELF_INTERSECT, nothing committed 4774ms
+     ✓ a boundary as given that touches itself (a slot 20 cm wide, a gate on its wall) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim (RL2; C-0474) 6807ms
+   ✓ the pull's own crossings undone (Q122, Q88 / Q46; C-0474) (4)
+     ✓ property: on a simple ring, any pull along the normals untangles to a line no two sides of which touch (fast-check) 1387ms
+     ✓ property: the smoothing kept simple leaves a simple line simple, its pins exact (fast-check) 4448ms
+   ✓ the retries on our own intermediates (C-0474; N-67, N-68) (2)
+     ✓ the pull untangled: both rungs lose the gate in a 9 m notch, and the trace commits on the pull with its own crossings undone 2374ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) > (3) else the free end is stepped back along its own side to the first centimetre more than 27 cm clear
+AssertionError: expected [ Array(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    Set {
+      "10000,0",
++     "31,0",
+      "20,24",
+      "10000,6000",
+      "15000,3000",
+-     "33,0",
+    },
+    Set {
+-     "10000,0",
+-     "20,24",
+-     "10000,6000",
+      "15000,3000",
+-     "33,0",
++     "10000,6000",
++     "20,24",
++     "31,0",
++     "10000,0",
+    },
+    Set {
+-     "10000,0",
+      "20,24",
+      "10000,6000",
+      "15000,3000",
+-     "33,0",
++     "10000,0",
++     "31,0",
+    },
+  ]
+
+ ❯ test/enceinte/corner.test.ts:50:30
+     48|     // B stands 24 cm above A's side: 27 cm is passed where the side s…
+     49|     const wet = wetSides([POND], 0);
+     50|     expect(passes([B], wet)).toEqual([without(A, P(33, 0)), without(A,…
+       |                              ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) > a stepped shore pin stays pinned at its new place — in the mask, the pins and the pin points alike — and takes offset 0
+AssertionError: expected { x: 31, y: +0 } to deeply equal { x: 33, y: +0 }
+
+- Expected
++ Received
+
+  {
+-   "x": 33,
++   "x": 31,
+    "y": 0,
+  }
+
+ ❯ test/enceinte/corner.test.ts:81:23
+     79|     const r = baseOn(b, p.kept, p.at, new Set([k(gate)]), 10000);
+     80|     const at = P(33, 0);
+     81|     expect(r.ring[1]).toEqual(at);
+       |                       ^
+     82|     expect([...r.mask]).toEqual([0, 1, 1, 1, 0]);
+     83|     expect([...r.pins].sort()).toEqual([at, B, gate].map(k).sort());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 20 passed (22)
+   Start at  15:21:15
+   Duration  449.71s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/3d.json

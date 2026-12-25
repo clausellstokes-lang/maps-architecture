@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/corridor.test.ts (32 tests | 1 failed) 8193ms
+   ❯ the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) (7)
+     × seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1783ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (32)
+   Start at  12:36:33
+   Duration  12.76s (tests 66%, transform 29%, import 5%)
+
+  Transform  |layout| transforming modules took 3.59s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2015686979 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2015686979 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) > seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face
+AssertionError: expected [ [ 1, +0 ], [ 2, 490 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     490,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:272:86
+    270|       expect(owners.filter((o) => o === 'wall_strip:2-outer').length).…
+    271|       const encs = enceintesOf(r);
+    272|       expect([...coveredCorridorPoints(r.model.kernel, encs, sliceOf(r…
+       |                                                                                      ^
+    273|     }, 120_000);
+    274|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

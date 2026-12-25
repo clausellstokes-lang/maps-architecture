@@ -1,0 +1,95 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/crossing.test.ts (16 tests) 1281ms
+   ✓ the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) (2)
+     ✓ seed 242, stage 1: four crossings, each clear, no side of the ring over the water 632ms
+     ✓ seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear 404ms
+ ✓ |layout| test/enceinte/frame.test.ts (6 tests) 3442ms
+   ✓ the strips at the frame: a corridor cap on the border, and the frame refusal (2)
+     ✓ a frame-arc gate whose corridor's flat cap lies on the map border: every setback vertex inside the frame 1311ms
+     ✓ given the frame, a setback vertex beyond it refuses the strips (E_INVARIANT), nothing written 1457ms
+   ✓ EP-20 seed 496296019 (wall × frame; N-54 (1) Q6) (1)
+     ✓ the seed's trace, stops and frame: the strips laid, every setback vertex inside the frame (it was 125 cm beyond) 662ms
+ ✓ |layout| test/enceinte/oneroad.test.ts (14 tests) 5792ms
+   ✓ one corridor a road: the whole route in the place of its window (Q244; C-0567) (11)
+     ✓ P2 a road that turns along the wall, its window up to the turn: the lines of the whole route given as the stop alone 783ms
+     ✓ P2 a road that turns along the wall, all turned by 0.37 rad, its window beyond the turn: the lines of the whole route given as the stop alone 567ms
+     ✓ P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone 511ms
+     ✓ P2 a road that weaves over the glacis line, a window of five: the lines of the whole route given as the stop alone 424ms
+     ✓ P2 a road that weaves over the glacis line, all turned by 0.37 rad, a window of five: the lines of the whole route given as the stop alone 457ms
+     ✓ P3 a road straight out of its gate: its route runs in no strip beyond the window, and the lines are the window's 482ms
+     ✓ P4 two gates, one road straight, the other along the wall: the route stands for its own gate's window, never another's 380ms
+     ✓ P4, P6 two gates on one shared road, turned by 0.37 rad: both sides typed, no line loose 330ms
+     ✓ P4, P6 two gates on one shared road, turned by 0.8 rad: both sides typed, no line loose 305ms
+   ✓ the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) (3)
+     ✓ G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none 383ms
+     ✓ G4 a clean wall round one with a gap: its own list is empty 425ms
+ ✓ |layout| test/enceinte/pull.test.ts (15 tests) 8055ms
+   ✓ pull and pin (5)
+     ✓ through the strategy: the committed trace moves toward the ridge, within 40 m of the boundary, every gate exactly on it 7563ms
+ ✓ |layout| test/enceinte/fwall.test.ts (14 tests) 30077ms
+   ✓ F-WALL's trace rungs (C-0085) (8)
+     ✓ a 60 m notch (narrower than twice the band) whose walls the pull brings together self-touches; the re-offset rung repairs it 2773ms
+     ✓ with a gate on the wall of a second, 70 m notch the re-offset would close over, the re-offset loses the gate and the union-simplify rung repairs the trace 3306ms
+     ✓ a trace crossing the core that neither rung repairs is refused, E_SELF_INTERSECT, nothing committed 6577ms
+     ✓ a boundary as given that touches itself (a slot 20 cm wide, a gate on its wall) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim (RL2; C-0474) 8017ms
+   ✓ the pull's own crossings undone (Q122, Q88 / Q46; C-0474) (4)
+     ✓ property: on a simple ring, any pull along the normals untangles to a line no two sides of which touch (fast-check) 1607ms
+     ✓ property: the smoothing kept simple leaves a simple line simple, its pins exact (fast-check) 4751ms
+   ✓ the retries on our own intermediates (C-0474; N-67, N-68) (2)
+     ✓ the pull untangled: both rungs lose the gate in a 9 m notch, and the trace commits on the pull with its own crossings undone 2850ms
+ ✓ |layout| test/enceinte/q173sites.test.ts (8 tests | 7 skipped) 55768ms
+   ✓ Q173 / Q187 (a): the eight runs commit S5's stage-2 trace, every gate crossed at its floor or above (C-0556) (8)
+     ✓ relief-60 default seed 118 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 55765ms
+ ✓ |layout| test/enceinte/s5seeds.test.ts (17 tests | 14 skipped) 52715ms
+   ✓ F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) (17)
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 8: S1 – S5 commit, no bug 16909ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 12: S1 – S5 commit, no bug 12813ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 14: S1 – S5 commit, no bug 22990ms
+ ✓ |layout| test/enceinte/gatefloor.test.ts (7 tests) 139249ms
+   ✓ (c) property over the item's own seeds: no committed trace carries an angle under its gate's floor (C-0556) (3)
+     ✓ the small flat site, seeds 1 – 12, flat: every gate at or above its floor on the committed line 20457ms
+     ✓ the small flat site, seeds 1 – 12, a pit at the centre: every gate at or above its floor on the committed line 116014ms
+     ✓ property: where the free pull and smoothing keep every gate's floor, the floored ones are the same, path for path (fast-check) 2480ms
+ ✓ |layout| test/enceinte/simplify.test.ts (8 tests) 4702ms
+   ✓ the trace's simplify and its refusals (5)
+     ✓ removes the spike's tip (interior angle 90° < 100°) when nothing refuses it 680ms
+     ✓ a removal that would make the trace touch itself is refused: with a notch reaching up under the spike, the tip stands and the trace stays simple 1154ms
+     ✓ a removal that would enter a reservation (the core) is refused 493ms
+     ✓ a removal that would cross the water is refused 469ms
+     ✓ a pinned vertex is never removed: a gate on the spike's tip 472ms
+   ✓ the simplify held within the band (C-0226 (4), C-0232 (1)) (1)
+     ✓ a side of its input that leaves the band is not the simplify's to repair: it returns null (the line then refused), never a result with that side 1430ms
+ ✓ |layout| test/enceinte/sides.test.ts (17 tests) 17629ms
+   ✓ through the strategy: no committed wall edge over water but a water gate's (the property, per edge) (5)
+     ✓ the river 10 m outside the town under an outward field: the trace keeps to the near bank, every edge dry, no gate 326ms
+     ✓ the synthetic river (water.test's seed 1): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 6764ms
+     ✓ the synthetic river (water.test's seed 4): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 4804ms
+     ✓ a graze along a bulged shore arc commits: the trace follows the shore, no wall edge midpoint more than 2 cm in the water, no gate 2125ms
+   ✓ the relief-60 CITY seed 9 stage-2 replay (N-54 (1) Q5): the ring and boundary beside a ~22 m river (1)
+     ✓ every committed wall edge is dry or a water gate's course edge; the four crossings are its four water gates 3129ms
+ ✓ |layout| test/enceinte/siteseeds.test.ts (3 tests) 280ms
+ ✓ |layout| test/enceinte/s3seeds.test.ts (123 tests | 116 skipped) 643548ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (123)
+     ✓ F-WALL — relief-60 default (32 seeds) (32)
+       ✓ seed 16: S3 commits — no bug, the trace one simple closed run, both strips typed 56657ms
+     ✓ F-WALL — relief-60 coarse (32 seeds) (32)
+       ✓ seed 16: S3 commits — no bug, the trace one simple closed run, both strips typed 56050ms
+     ✓ F-WALL — relief-3000 default (4 seeds) (4)
+       ✓ seed 4: S3 commits — no bug, the trace one simple closed run, both strips typed 84371ms
+     ✓ F-WALL — relief-3000 coarse (4 seeds) (4)
+       ✓ seed 4: S3 commits — no bug, the trace one simple closed run, both strips typed 86251ms
+     ✓ E_DEGENERATE — relief-3000 default (25 seeds) (25)
+       ✓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed 111690ms
+     ✓ E_DEGENERATE — relief-3000 coarse (25 seeds) (25)
+       ✓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed 108421ms
+     ✓ F-WALL — relief-60 coarse (1 seeds) (1)
+       ✓ seed 242: S3 commits — no bug, the trace one simple closed run, both strips typed 140103ms
+
+ Test Files  12 passed (12)
+      Tests  111 passed | 137 skipped (248)
+   Start at  17:54:00
+   Duration  678.26s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/related/chunk-09.json

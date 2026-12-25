@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/s3seeds.test.ts (123 tests | 115 skipped) 403765ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (123)
+     ✓ F-WALL — relief-60 coarse (32 seeds) (32)
+       ✓ seed 84: S3 commits — no bug, the trace one simple closed run, both strips typed 99018ms
+       ✓ seed 85: S3 commits — no bug, the trace one simple closed run, both strips typed 67325ms
+       ✓ seed 86: S3 commits — no bug, the trace one simple closed run, both strips typed 37261ms
+       ✓ seed 90: S3 commits — no bug, the trace one simple closed run, both strips typed 46941ms
+       ✓ seed 112: S3 commits — no bug, the trace one simple closed run, both strips typed 33169ms
+       ✓ seed 116: S3 commits — no bug, the trace one simple closed run, both strips typed 31016ms
+       ✓ seed 117: S3 commits — no bug, the trace one simple closed run, both strips typed 48083ms
+       ✓ seed 121: S3 commits — no bug, the trace one simple closed run, both strips typed 40940ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed | 115 skipped (123)
+   Start at  20:09:37
+   Duration  406.94s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/r2/s3-fwall-r60-coarse-2.json

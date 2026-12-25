@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/s5seeds.test.ts (17 tests | 14 skipped) 259200ms
+   ✓ F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) (17)
+     ✓ RIVER_BLUEPRINT (Q46: 3, 4 S5 F-WALL; 5 S3 F-WALL) — seed 3: S1 – S5 commit, no bug 56313ms
+     ✓ RIVER_BLUEPRINT (Q46: 3, 4 S5 F-WALL; 5 S3 F-WALL) — seed 4: S1 – S5 commit, no bug 101103ms
+     ✓ RIVER_BLUEPRINT (Q46: 3, 4 S5 F-WALL; 5 S3 F-WALL) — seed 5: S1 – S5 commit, no bug 101781ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 14 skipped (17)
+   Start at  12:17:41
+   Duration  262.70s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/out/full-s5-riv.json

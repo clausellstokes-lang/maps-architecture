@@ -1,0 +1,172 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/bentcut/fcut.test.ts (12 tests) 19825ms
+   ✓ the F-CUT counters (2)
+     ✓ reproduce run to run (seeded): the same faces give the same records and the same fold 1806ms
+     ✓ the bounded run’s depth-0 ladder is the whole run’s: the same rungs, kernel calls, outcome and faces left 2279ms
+   ✓ an unresolved ladder (hardening S3, N-1; C-0433 (1)) (2)
+     ✓ every ladder of a whole district is read from S8’s report: its unresolved endings and its face-count decreases (K30) 3225ms
+   ✓ a throw on a face (2)
+     ✓ the two whole districts the 10⁵ run found S8 throwing on (holed #330 and #464, seed 1) run whole and hold the bar 2414ms
+   ✓ the substitution residue per district (soft ≤ 5 %, reported) (2)
+     ✓ on whole districts of the faces: each share is residue / built, flagged above 5 % 8473ms
+   ✓ F-CUT on the PR tier’s sample (2)
+     ✓ the ladder ends in ≤ 6 kernel calls and the face count never decreases (60 concave and holed faces) 1619ms
+ ✓ |bench| test/bentcut/pool.test.ts (2 tests) 4247ms
+   ✓ runTasks (2)
+     ✓ a worker that exits without an error event fails the run, naming the exit — never hangs (hardening S3, N-8) 4241ms
+ ✓ |bench| test/bentcut/report.test.ts (6 tests) 9224ms
+   ✓ T34-1’s mean of g (3)
+     ✓ on S8’s own stop draws round the M0 (b) kinds: the first faces’ g lie in [0, 1] and their mean sits within 3 s.e. 9208ms
+ ✓ |bench| test/bentcut/signature.test.ts (16 tests) 37804ms
+   ✓ the signature measures on a hand-built face (4)
+     ✓ a hand-built rectangle through S8: every planner cut replayed, its arrival square, and the same start twice gives σ = 0 1032ms
+   ✓ the replay (5)
+     ✓ runs S8’s own batch: the same report as runS8, and every planner cut lands on its committed lane 8252ms
+     ✓ a replay over S8’s own limit is not S8’s run: S8’s own run stands, unmeasured (K21; the replay seam) 406ms
+   ✓ the fillet share (1)
+     ✓ is 0 on a face set whose legs are all shorter than w_min, and above 0 on the same faces at the shipped w_min 10578ms
+   ✓ §16 M0 (b)’s corner and arrival clauses on the PR tier’s sample of the M0 (b) faces (C-0073) (5)
+     ✓ the corner within 0.10 of mid-course on ≥ 80 % of bent cuts and the arrival ≥ 85° on ≥ 95 %, by M0-k-05’s metric functions 10696ms
+   ✓ the arrival read from the committed geometry (hardening S3, N-2) (1)
+     ✓ equals, on S8’s committed arena, the ends counted apart; square on the hand-built rectangle 6542ms
+crosshost: no fixture; usage: corepack pnpm bench -- crosshost run <fixture> [--timing] [--legs <leg,…>] [--workers off|on|both]
+crosshost: the fixture "bench/src/crosshost/fixtures/no-such-fixture.json" does not exist under plat/
+crosshost: the fixture "../../etc/passwd" does not exist under plat/
+crosshost tiny (bench/test/crosshost/tiny.json): 3 seeds × 2 stages = 4 cells per run
+reference node-arm64 workers off; compared with node-x64-rosetta workers off (the reference did not run here)
+  node-x64-rosetta workers off: ran [node v24.12.0, x64, native-x64, thread main] — the comparison base
+  node-x64-rosetta workers on: ran [node v24.12.0, x64, native-x64, thread worker] — agrees bit for bit
+  chromium workers off: blocked — chromium refused to launch from the Playwright cache (/tmp/plat-crosshost-bench-j7fDSl/fake-cache/chromium-1223/chrome-linux64/chrome): Protocol error (Browser.getVersion): Internal server error, session closed. Failed to launch browser.; never downloaded (the no-download rule, C-0028)
+  chromium workers on: blocked — chromium refused to launch from the Playwright cache (/tmp/plat-crosshost-bench-j7fDSl/fake-cache/chromium-1223/chrome-linux64/chrome): Protocol error (Browser.getVersion): Internal server error, session closed. Failed to launch browser.; never downloaded (the no-download rule, C-0028)
+verdict: incomplete
+crosshost: full report /tmp/plat-crosshost-bench-j7fDSl/out-fake/crosshost-tiny.json
+crosshost tiny (bench/test/crosshost/tiny.json): 3 seeds × 2 stages = 4 cells per run, timing on
+reference node-arm64 workers off; compared with node-x64-rosetta workers on (the reference did not run here)
+  node-x64-rosetta workers on: ran [node v24.12.0, x64, native-x64, thread worker] — the comparison base
+verdict: pass
+timing node-x64-rosetta workers on (informative; the timing phase stamps and judges, C-0082): once p50 0.313 ms, per-seed p50 0.028 ms
+crosshost: full report /tmp/plat-crosshost-bench-j7fDSl/out-timing/crosshost-tiny.json
+crosshost kernel (bench/src/crosshost/fixtures/kernel.json): 16 seeds × 9 stages = 99 cells per run
+reference node-arm64 workers off; compared with node-x64-rosetta workers off (the reference did not run here)
+  node-arm64 workers off: blocked — needs an arm64 Node and this host is linux x64 — the reference Mac's leg (C-0028), a Mac step
+  node-arm64 workers on: blocked — needs an arm64 Node and this host is linux x64 — the reference Mac's leg (C-0028), a Mac step
+  node-x64-rosetta workers off: ran [node v24.12.0, x64, native-x64, thread main] — the comparison base
+  node-x64-rosetta workers on: ran [node v24.12.0, x64, native-x64, thread worker] — agrees bit for bit
+  chromium workers off: blocked — chromium's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-6v92tS/chromium-1223/chrome-linux64/chrome; never downloaded (the no-download rule, C-0028) — a Mac step
+  chromium workers on: blocked — chromium's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-6v92tS/chromium-1223/chrome-linux64/chrome; never downloaded (the no-download rule, C-0028) — a Mac step
+  firefox workers off: blocked — firefox's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-6v92tS/firefox-1522/firefox/firefox; never downloaded (the no-download rule, C-0028) — a Mac step
+  firefox workers on: blocked — firefox's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-6v92tS/firefox-1522/firefox/firefox; never downloaded (the no-download rule, C-0028) — a Mac step
+  webkit workers off: blocked — webkit's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-6v92tS/webkit-2287/pw_run.sh; never downloaded (the no-download rule, C-0028) — a Mac step
+  webkit workers on: blocked — webkit's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-6v92tS/webkit-2287/pw_run.sh; never downloaded (the no-download rule, C-0028) — a Mac step
+verdict: incomplete
+crosshost: summary /tmp/plat-crosshost-bench-j7fDSl/summary-kernel.json
+crosshost: full report /tmp/plat-crosshost-bench-j7fDSl/out-kernel/crosshost-kernel.json
+crosshost kernel (bench/src/crosshost/fixtures/kernel.json): 16 seeds × 9 stages = 99 cells per run
+reference node-arm64 workers off; compared with node-x64-rosetta workers off (the reference did not run here)
+  node-x64-rosetta workers off: ran [node v24.12.0, x64, native-x64, thread main] — the comparison base
+  node-x64-rosetta workers on: ran [node v24.12.0, x64, native-x64, thread worker] — agrees bit for bit
+  chromium workers off: blocked — chromium's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-336eiX/chromium-1223/chrome-linux64/chrome; never downloaded (the no-download rule, C-0028) — a Mac step
+  chromium workers on: blocked — chromium's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-336eiX/chromium-1223/chrome-linux64/chrome; never downloaded (the no-download rule, C-0028) — a Mac step
+verdict: incomplete
+crosshost: summary /tmp/plat-crosshost-bench-j7fDSl/summary-narrowed-legs.json not written: a narrowed run (legs node-x64-rosetta,chromium; workers off,on; timing off) — the summary records the full run only (all five legs, workers off and on, timing off)
+crosshost: full report /tmp/plat-crosshost-bench-j7fDSl/out-narrowed-legs/crosshost-kernel.json
+crosshost kernel (bench/src/crosshost/fixtures/kernel.json): 16 seeds × 9 stages = 99 cells per run
+reference node-arm64 workers off; compared with node-x64-rosetta workers on (the reference did not run here)
+  node-arm64 workers on: blocked — needs an arm64 Node and this host is linux x64 — the reference Mac's leg (C-0028), a Mac step
+  node-x64-rosetta workers on: ran [node v24.12.0, x64, native-x64, thread worker] — the comparison base
+  chromium workers on: blocked — chromium's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-336eiX/chromium-1223/chrome-linux64/chrome; never downloaded (the no-download rule, C-0028) — a Mac step
+  firefox workers on: blocked — firefox's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-336eiX/firefox-1522/firefox/firefox; never downloaded (the no-download rule, C-0028) — a Mac step
+  webkit workers on: blocked — webkit's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-336eiX/webkit-2287/pw_run.sh; never downloaded (the no-download rule, C-0028) — a Mac step
+verdict: incomplete
+crosshost: summary /tmp/plat-crosshost-bench-j7fDSl/summary-narrowed-workers.json not written: a narrowed run (legs node-arm64,node-x64-rosetta,chromium,firefox,webkit; workers on; timing off) — the summary records the full run only (all five legs, workers off and on, timing off)
+crosshost: full report /tmp/plat-crosshost-bench-j7fDSl/out-narrowed-workers/crosshost-kernel.json
+crosshost kernel (bench/src/crosshost/fixtures/kernel.json): 16 seeds × 9 stages = 99 cells per run, timing on
+reference node-arm64 workers off; compared with node-x64-rosetta workers off (the reference did not run here)
+  node-arm64 workers off: blocked — needs an arm64 Node and this host is linux x64 — the reference Mac's leg (C-0028), a Mac step
+  node-arm64 workers on: blocked — needs an arm64 Node and this host is linux x64 — the reference Mac's leg (C-0028), a Mac step
+  node-x64-rosetta workers off: ran [node v24.12.0, x64, native-x64, thread main] — the comparison base
+  node-x64-rosetta workers on: ran [node v24.12.0, x64, native-x64, thread worker] — agrees bit for bit
+  chromium workers off: blocked — chromium's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-336eiX/chromium-1223/chrome-linux64/chrome; never downloaded (the no-download rule, C-0028) — a Mac step
+  chromium workers on: blocked — chromium's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-336eiX/chromium-1223/chrome-linux64/chrome; never downloaded (the no-download rule, C-0028) — a Mac step
+  firefox workers off: blocked — firefox's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-336eiX/firefox-1522/firefox/firefox; never downloaded (the no-download rule, C-0028) — a Mac step
+  firefox workers on: blocked — firefox's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-336eiX/firefox-1522/firefox/firefox; never downloaded (the no-download rule, C-0028) — a Mac step
+  webkit workers off: blocked — webkit's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-336eiX/webkit-2287/pw_run.sh; never downloaded (the no-download rule, C-0028) — a Mac step
+  webkit workers on: blocked — webkit's pinned build (playwright-core 1.60.0, C-0051) is not in the Playwright cache: no /tmp/plat-crosshost-bench-j7fDSl/empty-cache-336eiX/webkit-2287/pw_run.sh; never downloaded (the no-download rule, C-0028) — a Mac step
+verdict: incomplete
+timing node-x64-rosetta workers off (informative; the timing phase stamps and judges, C-0082): xoshiro.kat p50 97.349 ms, dmath.kat p50 110.951 ms, lanes.kat p50 1.117 ms, lanes p50 0.442 ms, xoshiro p50 0.077 ms, dmath p50 0.813 ms, regularFit p50 0.830 ms, circumcentres p50 1.648 ms, constructive p50 21.013 ms
+timing node-x64-rosetta workers on (informative; the timing phase stamps and judges, C-0082): xoshiro.kat p50 112.263 ms, dmath.kat p50 127.741 ms, lanes.kat p50 1.016 ms, lanes p50 0.439 ms, xoshiro p50 0.072 ms, dmath p50 0.778 ms, regularFit p50 0.759 ms, circumcentres p50 1.296 ms, constructive p50 23.491 ms
+crosshost: summary /tmp/plat-crosshost-bench-j7fDSl/summary-narrowed-timing.json not written: a narrowed run (legs node-arm64,node-x64-rosetta,chromium,firefox,webkit; workers off,on; timing on) — the summary records the full run only (all five legs, workers off and on, timing off)
+crosshost: full report /tmp/plat-crosshost-bench-j7fDSl/out-narrowed-timing/crosshost-kernel.json
+ ✓ |bench| test/crosshost/runner.test.ts (10 tests) 8991ms
+   ✓ the cache-only launch (2)
+     ✓ sets PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 before playwright-core loads, as the install script does 356ms
+     ✓ launches exactly the pinned build inside the cache it is pointed at; a build that refuses to start is blocked, never downloaded 399ms
+   ✓ the timing mode's report shape on a fixture bundle (3)
+     ✓ the kernel fixture's full run writes the numbers-only summary: counts, statuses, the verdict 2244ms
+     ✓ a narrowed kernel run (fewer legs, one workers setting, the timing mode) leaves the summary unwritten and says so 5701ms
+ ✓ |bench| test/determinism/args.test.ts (8 tests) 36ms
+ ✓ |bench| test/determinism/census.test.ts (8 tests) 14309ms
+   ✓ over a spike run (1)
+     ✓ counts the run's stream keys and lineage hashes, none colliding, and the run is the same with the census on 14294ms
+ ✓ |bench| test/determinism/pair.test.ts (12 tests) 35583ms
+   ✓ the re-derivation pair at one seed (C-0090) (2)
+     ✓ re-draws S5, S6 and S8 and leaves S1, S3 and S4 as they were 22876ms
+   ✓ the mint after the matching on a real pair (C-0274; the CITY bar form found 196 pre-mint duplicates) (1)
+     ✓ a fresh entity whose natural address the batch retires and hands on takes ~k: 0 duplicate ids (the fusion spike at seed 6) 9930ms
+   ✓ the timing workload (1)
+     ✓ is the pair as M0-d-05b times it, stamped by M0-f-01's harness (CONTENDED here, never a result) 2602ms
+ ✓ |bench| test/determinism/planted.test.ts (3 tests) 2463ms
+   ✓ a planted nondeterminism (2)
+     ✓ is caught by the first differing seed, on the legs and in the check runs 405ms
+     ✓ the control: without the plant nothing differs 302ms
+   ✓ a planted clock read (hardening S1, check note 4) (1)
+     ✓ is named by the dilation runs as the first difference, and by nothing else 1752ms
+ ✓ |bench| test/determinism/records.test.ts (3 tests) 27386ms
+   ✓ the records tree (3)
+     ✓ gives one pair of roots per seed, and the batches move them 9799ms
+     ✓ runs the oracle after the build and every batch; the roots are the same with it on 5837ms
+     ✓ misses at the batch whose record was changed behind the digest's back (a negative control, model and records trees) 11748ms
+ ✓ |bench| test/determinism/report.test.ts (10 tests) 18ms
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict fail
+cross-host fail: node-x64-rosetta/off ran on native-x64, node-x64-rosetta/on ran on native-x64 DIFFERS
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+first difference: seed 3, stage scratch.planted (cross-host node-x64-rosetta/on (model))
+FAIL cross-host: 1 run(s) differ, 0 failed
+determinism: summary /tmp/plat-determinism-Q3lsVB/summary.json
+determinism: full report /tmp/plat-determinism-Q3lsVB/determinism-spike.json
+determinism: --seeds takes a count, a range a..b or a list of distinct u32 seeds; usage: corepack pnpm bench -- determinism [--seeds N | a..b | s,s,…] [--pairs N] [--checks N] [--size city|test] [--legs <leg,…>] [--workers off|on|both] [--jobs N] [--no-timing] [--idle-ms N] [--repeats N] [--entry <plat path> --stages <id,…>]
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict pass
+cross-host pass: node-x64-rosetta/off ran on native-x64
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+determinism: full report /tmp/plat-determinism-Q3lsVB/determinism-spike.json
+determinism determinism-spike: 4 seeds (city), 3 stages; verdict incomplete
+cross-host incomplete: node-arm64/off blocked, node-x64-rosetta/off ran on native-x64
+in-process (0 seeds) vs null: not compared
+distinctness: 0 stream keys, 0 lineage hashes, collisions 0 / 0, entity lineages shared 0
+oracle: 0 batches, 0 mismatches; dilation 0 runs, 0 differ (0 clock reads); op order 0 runs, 0 differ (0 batches permuted)
+matching: 0 pairs, survive 0 succeed 0 tombstone 0 fresh 0; duplicate ids 0 (after the mint; 0 suffixed ~k), silent re-binds 0
+refused stages: 0 (the 0 in-process seeds only; 4 cross-host-only seeds compared, not counted); timings: 0 stamped (0 contended — reported, never a result)
+determinism: full report /tmp/plat-determinism-Q3lsVB/determinism-spike.json
+determinism: crosshost: the entry "nowhere/at-all.ts" does not exist under plat/
+ ✓ |bench| test/determinism/runner.test.ts (4 tests) 226437ms
+   ✓ the runner reproduces its own report (1)
+     ✓ byte for byte on a second run (seeded): the whole spike city — the fusion spike, the site spike and the records tree — at seed 4, its pairs and the check runs (hardening S1, check note 5; seed 4 since M0-c-04 S5, J712) 225561ms
+   ✓ the command (1)
+     ✓ writes the report and the summary it is asked for, and exits by the verdict (a planted table: fail, 1) 832ms
+
+ Test Files  12 passed (12)
+      Tests  94 passed (94)
+   Start at  09:29:18
+   Duration  401.50s (tests 97%, import 2%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/out/rel-01.json

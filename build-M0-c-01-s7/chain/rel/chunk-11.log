@@ -1,0 +1,139 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/boundary.test.ts (16 tests) 1841ms
+   ✓ stageBoundary (7)
+     ✓ stage 1 is S3's contour: its threshold, its selection, its contour 658ms
+     ✓ stage k ≥ 2: {T ≤ t_k} ∪ enclosure(k − 1) holds stages 1 … k's land within one cell and the enclosure 611ms
+ ✓ |layout| test/growth/s5ab/growth.test.ts (13 tests) 110037ms
+   ✓ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 41204ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 7178ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 13796ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad stream 13474ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 6459ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 8515ms
+   ✓ S5a / S5b on the frames whose stages take the other branches (3)
+     ✓ N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 6879ms
+     ✓ a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 1) 8971ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (400 ha, seed 3) 3242ms
+ ✓ |layout| test/growth/s5ab/guards.test.ts (14 tests) 26ms
+ ✓ |layout| test/growth/s5ab/held-coarse.test.ts (5 tests) 541413ms
+   ✓ the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) (5)
+     ✓ relief-60 coarse seed 88: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 116764ms
+     ✓ relief-60 coarse seed 178: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 120891ms
+     ✓ relief-60 coarse seed 188: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 141607ms
+     ✓ relief-60 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 72530ms
+     ✓ relief-60 coarse seed 197: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 89616ms
+ ✓ |layout| test/growth/s5ab/held-unit.test.ts (1 test) 2167ms
+   ✓ the held enclosure keeps a node T cannot reach out of the held set (N-49; C-0475 (2)) (1)
+     ✓ a dry interior node inside the standing wall, cut off from T, stays out of stage 2's selection while the nodes beside it are held 2166ms
+ ❯ |layout| test/growth/s5ab/held.test.ts (7 tests | 1 failed) 473325ms
+   ❯ the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) (7)
+     ✓ relief-60 default at the test size, seed 12 (Q88's class; seed 2 until M0-e-02 S2 moved its river): stage 2's boundary holds stage 1's wall (was nine points up to 5.4 m outside), the handed boundary clear of it 10546ms
+     ✓ relief-60 default at CITY, seed 1 (Q88's CITY reading): stage 2's boundary holds stage 1's wall (was nine points up to 2.3 m outside), the handed boundary clear of it 15639ms
+     ✓ a boundary that already holds the wall before it is the plain one (the repair's trigger): RIVER 900 ha / 30 ha seed 2, its wall 6.6 m inside 10684ms
+     × relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 74353ms
+     ✓ relief-60 default seed 84 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 82561ms
+     ✓ relief-60 default seed 156 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 157671ms
+     ✓ relief-60 default seed 162 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 121864ms
+ ✓ |layout| test/growth/s5ab/proof.test.ts (3 tests) 9102ms
+   ✓ S5a's strips with the pond's stop withheld (N-16) (3)
+     ✓ handed every stop, the strips are laid and keep off the pond and the puddle 3971ms
+     ✓ the puddle's stop withheld: a setback edge crossing it between two dry vertices refuses the strips' batch, nothing written 2701ms
+     ✓ the pond's stop withheld: a setback vertex in the pond refuses the strips' batch, nothing written 2425ms
+ ❯ |layout| test/growth/s5ab/q173.test.ts (2 tests | 2 failed) 220547ms
+   ❯ Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) (2)
+     × relief-60 default seed 118 (the wall chain branches at the ways' vertices beside two of its gates): the boundary handed clean, the trace's refusal verbatim 42113ms
+     × relief-3000 default seed 32 (gate:7's vertex leaves the trace for the way's vertex 66 cm beside it): the boundary handed clean, the trace's refusal verbatim 178431ms
+ ✓ |layout| test/growth/s5ab/resettle.test.ts (5 tests) 3661ms
+   ✓ resettleT (5)
+     ✓ equals a full recompute over the extended road set, lowering exactly the nodes whose T falls (60 road sets) 3571ms
+ ✓ |layout| test/growth/s5ab/site.test.ts (4 tests) 1016153ms
+   ✓ the gate squares that folded against each other: the seeds commit S5 (relief-3000, CITY; C-0475 (1)) (4)
+     ✓ relief-3000 default seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 264998ms
+     ✓ relief-3000 default seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 238616ms
+     ✓ relief-3000 coarse seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 288520ms
+     ✓ relief-3000 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 224014ms
+ ✓ |layout| test/growth/s5ab/span.test.ts (15 tests) 44245ms
+   ✓ S5a: a stage boundary crossing a bridge's span (N-54 (3)) (15)
+     ✓ the gate is the bridgehead on the stage's side, the span stays one edge between its deck ends 4378ms
+     ✓ a refused trace leaves the arena as it found it: no gate split, the span whole, the version unchanged 9353ms
+     ✓ a boundary crossing the span twice (no single deck end on the stage's side) is refused, nothing written 1715ms
+     ✓ a finger of the boundary across the span with neither deck end inside is refused, named verbatim, nothing written (carried: the trace beneath a deck is M3a's) 1889ms
+     ✓ a crossing in the water off every span is refused, nothing written 2128ms
+     ✓ a trace whose wall crosses a span over the water is refused in its own batch by the chord proof, nothing written 1954ms
+     ✓ a trace whose wall would put a vertex on a span is refused in its own batch by the span proof, nothing written (the pond withheld: a caller's miss) 1804ms
+     ✓ an outline crossing the dry approach edge 3 m before the bridgehead: the gate split at the crossing, the strips off the pond, the span whole 2861ms
+     ✓ an outline crossing the way 20 m before the bridge: the strips end at the banks, none in the pond 2905ms
+     ✓ the trace makes one callback batch and the strips one, after the gate plan; nothing else is opened 2847ms
+     ✓ two gates at one bridgehead are refused, named, nothing written 1572ms
+     ✓ a crossing 20 cm from the far deck end gates at that deck end (the vertex snap first), the span whole 2485ms
+     ✓ a crossing 40 cm from a way vertex takes that vertex as its gate; nothing split beside it 2297ms
+     ✓ a stage-3 trace over the water after stage 2's water gates commits with the lowest free ones, gate:w2 and gate:w3 3752ms
+     ✓ strips that would break a span are refused in their own batch, no setback line written (the pond withheld: a caller's miss) 2300ms
+ ✓ |layout| test/growth/s5ab/spawn.test.ts (6 tests) 478ms
+   ✓ mainRoadCount (1)
+     ✓ walled: the land law on the land inside the enceinte; unwalled: one per 450 m of boundary at CITY 449ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+AssertionError: expected 695 to be 700 // Object.is equality
+
+- Expected
++ Received
+
+- 700
++ 695
+
+ ❯ test/growth/s5ab/held.test.ts:151:48
+    149|         if (s3.boundary === null) return;
+    150|         expect(s3.boundary.threshold.t).toBe(T3_SEED13);
+    151|         expect(s3.boundary.set.outline.length).toBe(OUTLINE3_SEED13);
+       |                                                ^
+    152|         const wall2 = d.growth.stages[1].wall ?? [];
+    153|         expect(wall2.filter((p) => !insideOf(s3.boundary?.set.outline …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/q173.test.ts > Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) > relief-60 default seed 118 (the wall chain branches at the ways' vertices beside two of its gates): the boundary handed clean, the trace's refusal verbatim
+AssertionError: expected 'ok' to be 'E_INVARIANT (wall, enceinte:2) branch…' // Object.is equality
+
+Expected: "E_INVARIANT (wall, enceinte:2) branches: a linear role forms simple chains or rings (§3.10 role consistency)"
+Received: "ok"
+
+ ❯ test/growth/s5ab/q173.test.ts:73:65
+     71|       expect(defectOf(outline, [wall])).toBeNull();
+     72|       // The trace's refusal, as the site spike records it (M0-e-06's …
+     73|       expect(trace.ok ? 'ok' : `${trace.code} ${trace.detail}`).toBe(r…
+       |                                                                 ^
+     74|     });
+     75|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/q173.test.ts > Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) > relief-3000 default seed 32 (gate:7's vertex leaves the trace for the way's vertex 66 cm beside it): the boundary handed clean, the trace's refusal verbatim
+AssertionError: expected 'ok' to be 'E_INVARIANT trace: gate gate:7 is not…' // Object.is equality
+
+Expected: "E_INVARIANT trace: gate gate:7 is not on the committed trace at its point (§4.2 S3 (9))"
+Received: "ok"
+
+ ❯ test/growth/s5ab/q173.test.ts:73:65
+     71|       expect(defectOf(outline, [wall])).toBeNull();
+     72|       // The trace's refusal, as the site spike records it (M0-e-06's …
+     73|       expect(trace.ok ? 'ok' : `${trace.code} ${trace.detail}`).toBe(r…
+       |                                                                 ^
+     74|     });
+     75|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 10 passed (12)
+      Tests  3 failed | 88 passed (91)
+   Start at  07:01:56
+   Duration  2436.58s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s7/chain/rel/chunk-11.json

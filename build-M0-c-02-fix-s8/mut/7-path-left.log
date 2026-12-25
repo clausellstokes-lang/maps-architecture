@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/oneroad.test.ts (14 tests | 1 failed) 1740ms
+   ❯ one corridor a road: the whole route in the place of its window (Q244; C-0567) (11)
+     × P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone 418ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (14)
+   Start at  12:35:01
+   Duration  7.21s (transform 63%, tests 25%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.30s · 63% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -601135486 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-601135486 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone
+AssertionError: expected { inner: [ [ { …(2) }, …(7) ] ], …(1) } to deeply equal { inner: [ [ { …(2) }, …(7) ] ], …(1) }
+
+- Expected
++ Received
+
+@@ -404,10 +404,22 @@
+        {
+          "x": -21496,
+          "y": 11152,
+        },
+        {
++         "x": -20240,
++         "y": 10650,
++       },
++       {
++         "x": -20152,
++         "y": 10607,
++       },
++       {
++         "x": -20071,
++         "y": 10553,
++       },
++       {
+          "x": -20000,
+          "y": 10490,
+        },
+      ],
+      [
+
+ ❯ test/enceinte/oneroad.test.ts:68:27
+     66|       const twice = strips(rad, (at) => ({ stops: [road(at, WEST, pts.…
+     67|       const once = strips(rad, (at) => ({ stops: [road(at, WEST, pts)]…
+     68|       expect(twice.lines).toEqual(once.lines);
+       |                           ^
+     69|       expect(twice.faces).toEqual(once.faces);
+     70|       expect(twice.loose).toEqual(once.loose);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

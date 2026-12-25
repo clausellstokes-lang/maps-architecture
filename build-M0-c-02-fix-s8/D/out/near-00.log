@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/bandslack.test.ts (8 tests) 113145ms
+   ✓ the band under the insertion (C-0567) (4)
+     ✓ a way 20 cm beyond a side 39.9 m from its boundary: refused with the tag, committed with the slack, no side past the band 18839ms
+     ✓ a second way beyond the side the second try lays: it commits past the smaller band, within the whole one 18370ms
+   ✓ stage 1's second try (`traceWithStrips`; C-0567) (4)
+     ✓ the round town with the way beside its wall commits, in three batches: the trace refused, the trace again, the strips 24072ms
+     ✓ without the way: one trace batch and the strips', the line that of the trace alone 19889ms
+     ✓ a trace refused for another reason is not tried again 10124ms
+     ✓ the second try refused too: the first refusal is the answer 21844ms
+ ✓ |layout| test/enceinte/bend.test.ts (14 tests) 76494ms
+   ✓ a crossing whose chord would leave the water is routed along its banks within the band (Q40 (1); C-0324 (1)) (9)
+     ✓ crossWater with the band: the oblique crossing walks the shore to the inner corner and crosses there as one clear chord; without the band it is left as before 723ms
+     ✓ crossWater: no route when the band does not reach a clear chord (the inner corner 33 m from the entry, a 5 m band) 386ms
+     ✓ crossWater: a pair whose chord leaves the band is no route (the inner corner's chord 18.6 m from the boundary under a 15 m band, its walk 11.7 m) 577ms
+     ✓ crossWater: a chord through a thin land needle between its nine samples is not clear — another pair is taken, its chord crossing no shore 677ms
+     ✓ through the strategy: the L-bend commits, each water gate one wall_gate edge across the water joining its two gate_end vertices on the shores, no other wall edge over water 958ms
+     ✓ a routed chord settles as every chord does (Y12): a way's vertex in the water 10 cm off it, no shore's, leaves it not clear — refused before the pull, named, nothing written 510ms
+   ✓ water gate ids across enceintes (Q40 (2); C-0324 (3)) (1)
+     ✓ a second trace crossing the river where the first holds gate:w0 and gate:w1 takes gate:w2 and gate:w3, each gate_end resolving to one vertex 617ms
+   ✓ the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled (KI-10; Q46; C-0292 (2)) (1)
+     ✓ runBase commits every stage with no bug; no setback vertex of either enceinte lies in the water 31096ms
+   ✓ the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) (1)
+     ✓ runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 (routed along the south bank) and gate:w3, and S6 and S8 run 40495ms
+ ✓ |layout| test/enceinte/chord.test.ts (12 tests) 7852ms
+   ✓ the relief-60 CITY seed 9 stage-2 replay: gate:w0's chord from pin to pin (N-54 (1) residual) (3)
+     ✓ commits with every water gate's chord one wall edge from gate_end 0 to gate_end 1: 0 ungated wet sides under the strict reading 3571ms
+     ✓ the twin with the pin withheld — a stage-1 wall vertex in the water 10 cm off the chord, no shore vertex to settle on — is refused E_INVARIANT `water` before the pull, nothing written 1276ms
+     ✓ the twin whose chord the insertion splits — a stage-1 wall stub crossing gate:w0's chord in the water, 3 m each side — is refused inside the batch (the wall_gate run is 2 edges), nothing written 2827ms
+ ✓ |layout| test/enceinte/commit.test.ts (7 tests) 3856ms
+   ✓ S3's L1 batch (§4.1 S3: the map border, then the plaza as a barrier face) (4)
+     ✓ lays the border as one closed L1 chain on the frame rectangle carrying border on the Terrain entity, and adds no L0 edge 1803ms
+   ✓ the slice's trace keeps out of the plaza (N-39, A08: `traceWithStrips` hands the S3 batch's plaza to the strategy) (1)
+     ✓ a 3 ha town (its plaza 26.8 m inside the outline) under a field pulling the line toward the plaza: the trace is held on its ring, never inside 722ms
+   ✓ the slice's commits report the trace's warnings, then the strips' (N-39, A07; C-0336) (1)
+     ✓ a way's vertex 10 cm off the boundary draws the trace onto it: commitS3Slice's warnings begin with the trace's W_ATTRACTED there 1137ms
+ ✓ |layout| test/enceinte/corner.test.ts (8 tests | 1 skipped) 27ms
+
+ Test Files  5 passed (5)
+      Tests  48 passed | 1 skipped (49)
+   Start at  09:08:12
+   Duration  217.12s (tests 93%, import 5%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/out/near-00.json

@@ -1,0 +1,79 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 389318997 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=389318997 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/shore.test.ts (36 tests | 3 failed) 69043ms
+   ❯ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-CXXX) (2)
+     × small site 7, gate 1: with clear points on that side alone, none holds and the route leaves by another edge 2313ms
+   ❯ an edge that hugs the shore from end to end is shut and the route solved again (C-CXXX) (2)
+     × small site 2, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it 181ms
+     × every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved 166ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-CXXX) > small site 7, gate 1: with clear points on that side alone, none holds and the route leaves by another edge
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ test/siting/shore.test.ts:207:28
+    205|     expect(nearest(dry, g, [pond], (p) => outlineHolds(dry, swapped(dr…
+    206|     const s = s3Slice(wet(7, [pond]));
+    207|     expect(s.gates.length).toBe(dry.gates.length);
+       |                            ^
+    208|     expect(gateOf(s, 1).edge).not.toEqual(g.edge);
+    209|     expectOnePointEach(s, [pond]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > an edge that hugs the shore from end to end is shut and the route solved again (C-CXXX) > small site 2, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it
+AssertionError: expected [ 1, 2 ] to deeply equal [ +0, 1, 2 ]
+
+- Expected
++ Received
+
+  [
+-   0,
+    1,
+    2,
+  ]
+
+ ❯ test/siting/shore.test.ts:226:43
+    224|     expect(nearest(dry, g, [pond]).at).toEqual([]);
+    225|     const s = s3Slice(wet(2, [pond]));
+    226|     expect(s.gates.map((q) => q.ordinal)).toEqual(dry.gates.map((q) =>…
+       |                                           ^
+    227|     expect(s.report.unserved).toEqual([]);
+    228|     expect(s.report.gatesDropped).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > an edge that hugs the shore from end to end is shut and the route solved again (C-CXXX) > every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ test/siting/shore.test.ts:254:32
+    252|       s = s3Slice(wet(2, ponds));
+    253|       if (k < 3) {
+    254|         expect(s.gates.length).toBe(dry.gates.length);
+       |                                ^
+    255|         expect(edges.has(gateOf(s, 0).edge.join())).toBe(false);
+    256|         expectOnePointEach(s, ponds);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 33 passed (36)
+   Start at  06:19:52
+   Duration  78.14s (tests 89%, transform 10%, import 1%)
+

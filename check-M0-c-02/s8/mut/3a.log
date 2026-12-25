@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/mc/plat
+
+ ❯ |layout| test/enceinte/corner.test.ts (8 tests | 1 failed) 441485ms
+   ✓ the corners parted, by hand (C-0567) (7)
+     ✓ (1) the later end is dropped 3ms
+     ✓ (2) else the earlier: the later end a pin 1ms
+     ✓ (3) else the free end is stepped back along its own side to the first centimetre more than 27 cm clear 2ms
+     ✓ neither end may move: nothing changes 0ms
+     ✓ every place the end may step to lays a changed side over the water: nothing is stepped 12ms
+     ✓ a corner whose sides stand clear, and a short side whose sides run on, are left 0ms
+     ✓ a stepped shore pin stays pinned at its new place — in the mask, the pins and the pin points alike — and takes offset 0 2ms
+   ❯ relief-60 `default`, CITY, seed 42, stage 2: the town's own input, frozen (C-0567) (1)
+     × commits, one simple closed wall with every gate on it, on the ring with its acute corner parted 441462ms
+ ✓ |layout| test/enceinte/fwall.test.ts (14 tests) 28672ms
+   ✓ F-WALL's trace rungs (C-0085) (8)
+     ✓ a 60 m notch (narrower than twice the band) whose walls the pull brings together self-touches; the re-offset rung repairs it 2207ms
+     ✓ with a gate on the wall of a second, 70 m notch the re-offset would close over, the re-offset loses the gate and the union-simplify rung repairs the trace 2446ms
+     ✓ a trace crossing the core that neither rung repairs is refused, E_SELF_INTERSECT, nothing committed 5415ms
+     ✓ a boundary as given that touches itself (a slot 20 cm wide, a gate on its wall) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim (RL2; C-0474) 7535ms
+   ✓ the pull's own crossings undone (Q122, Q88 / Q46; C-0474) (4)
+     ✓ property: on a simple ring, any pull along the normals untangles to a line no two sides of which touch (fast-check) 2445ms
+     ✓ property: the smoothing kept simple leaves a simple line simple, its pins exact (fast-check) 5835ms
+   ✓ the retries on our own intermediates (C-0474; N-67, N-68) (2)
+     ✓ the pull untangled: both rungs lose the gate in a 9 m notch, and the trace commits on the pull with its own crossings undone 2614ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > relief-60 `default`, CITY, seed 42, stage 2: the town's own input, frozen (C-0567) > commits, one simple closed wall with every gate on it, on the ring with its acute corner parted
+AssertionError: expected 'F-WALL: the trace touches itself afte…' to be 'ok' // Object.is equality
+
+Expected: "ok"
+Received: "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)"
+
+ ❯ test/enceinte/corner.test.ts:127:36
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 21 passed (22)
+   Start at  15:12:50
+   Duration  474.45s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/3a.json

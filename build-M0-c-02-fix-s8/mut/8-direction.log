@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/growth/s5ab/later-gates.test.ts (8 tests | 1 failed) 13118ms
+   ❯ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     × R3: a gate 10 m from the south frame, straight: the strips commit, no road in them 2920ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (8)
+   Start at  12:36:15
+   Duration  16.78s (tests 79%, transform 17%, import 4%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1581904182 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1581904182 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R3: a gate 10 m from the south frame, straight: the strips commit, no road in them
+Error: later-gates.test: refused: E_INVARIANT layStrips: a side's lines closed no strip face — the outer side: vertex (0, -99000) is gate:100's gate vertex (the face crosses its corridor)
+ ❯ laid test/growth/s5ab/later-gates.test.ts:53:22
+     51|
+     52| function laid(l: ReturnType<typeof lay>): StageTraceResult {
+     53|   if (!l.r.ok) throw new Error(`later-gates.test: refused: ${l.r.code}…
+       |                      ^
+     54|   return l.r.value;
+     55| }
+ ❯ test/growth/s5ab/later-gates.test.ts:112:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

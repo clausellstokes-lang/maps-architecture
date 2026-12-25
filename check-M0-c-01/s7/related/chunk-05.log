@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/tier-jobs/summary.test.ts (9 tests) 5799ms
+   ✓ the section a tier run gives the summary (numbers, names and statuses; the run it came from) (3)
+     ✓ names the run (its source, time, mode, report sha256 and the manifest digest), the verdict, the counts, every job and the pending and not-built entries 5725ms
+ ✓ |bench| test/tier-jobs/units.test.ts (14 tests) 30ms
+ ✓ |bench| test/tiers/exec.test.ts (12 tests) 6334ms
+   ✓ spawnExecutor (3)
+     ✓ measures a busy child's CPU time and wall-clock, passes its exit code, and reports its pid 702ms
+   ✓ the command entry (tier:pr | tier:nightly | tier:milestone) (1)
+     ✓ a bad tier or argument exits 64; --list derives the statuses and runs nothing 5484ms
+ ✓ |bench| test/tiers/status.test.ts (18 tests) 138ms
+ ✓ |bench| test/tiers/manifest.test.ts (11 tests) 153ms
+ ✓ |bench| test/timing-phase/groups.test.ts (15 tests) 132ms
+bundle.test: built the production bundle in 1118 ms (17080863 bytes); its --list ran in 659 ms
+ ✓ |bench| test/timing-phase/bundle.test.ts (13 tests) 2035ms
+   ✓ (a) the production bundle: built by the recipe, its --list answers production (RL10 (a); Q8: no bar runs) (1)
+     ✓ builds with no error, no __name and the flag defined; 'node <bundle> --list' from outside plat/ exits 0 with the thirteen ids and its build line 'production' 1939ms
+ ✓ |bench| test/timing-phase/receipts.test.ts (17 tests) 405ms
+ ✓ |bench| test/timing-phase/rules.test.ts (21 tests) 217ms
+ ✓ |bench| test/timing-phase/preflight.test.ts (48 tests) 4145ms
+   ✓ the harness probe's child (the units' own loader) (1)
+     ✓ says whether an index exports `run`, whatever it prints as it loads, and gives the load error of one that fails 3594ms
+script.test: the live table's other named processes (listed, not judged): the real detector: process: MainThread (pid 3250) at ≥ 10 % CPU; process: esbuild (esbuild, pid 3387); the second table: process: MainThread (pid 3250) at ≥ 10 % CPU; process: esbuild (esbuild, pid 3387)
+ ✓ |bench| test/timing-phase/script.test.ts (22 tests) 616ms
+ ✓ |bench| test/timing-phase/scoreStates.test.ts (12 tests) 9467ms
+   ✓ by source: the committed score is named by its guards, its state test and the helper alone (2)
+     ✓ no other file under bench/test names it 1069ms
+   ✓ by running: the default file null (5)
+     ✓ the harness, on this machine and on a planted quiet one 2634ms
+     ✓ bench -- timing, with and without --batch 2693ms
+   ✓ by running: the default file written (5)
+     ✓ the harness, on this machine and on a planted quiet one 888ms
+     ✓ bench -- timing, with and without --batch 1827ms
+
+ Test Files  12 passed (12)
+      Tests  212 passed (212)
+   Start at  09:44:57
+   Duration  22.30s (tests 60%, import 20%, transform 18%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/s7/related/chunk-05.json

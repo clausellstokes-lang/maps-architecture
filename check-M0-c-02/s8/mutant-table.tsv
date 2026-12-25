@@ -1,0 +1,48 @@
+1a	LINE 1	only the exit's land side read	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+1b	LINE 1	only the entry's land side read	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+1c	LINE 1	the contact condition left out of the route	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+1d	LINE 1	the spur kept (runStraight never called)	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+1e	LINE 1	the trimming's gate guard dropped	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+1f	LINE 1	the trimming's band test dropped	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+1g	LINE 1	the failed route handed on as clear (the unsettled crossing marked clear)	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+1h	LINE 1	the failed route handed on as settled (the settling not undone)	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+2a	LINE 2	only the entry's walk cut back	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+2b	LINE 2	only the exit's walk cut back	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+2c	LINE 2	the nearest repeated point taken	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+2d	LINE 2	only a route made by line 1 cut back	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+2e	LINE 2	the keep set left as it was	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+2f	LINE 2	cutBack's gate guard dropped	crossing.test.ts chord.test.ts bend.test.ts water.test.ts
+3a	LINE 3	the second pass left out	corner.test.ts fwall.test.ts
+3b	LINE 3	step (3) left out	corner.test.ts fwall.test.ts
+3c	LINE 3	step (3)'s dry test dropped	corner.test.ts fwall.test.ts
+3d	LINE 3	the clearance taken at the touch itself (26 cm, not 27)	corner.test.ts fwall.test.ts
+X131b	LINE 4	the arena's ways never read as stops	ways.test.ts
+X132c	LINE 4	a side takes the narrowest value the profile reaches on it	ways.test.ts
+X132d	LINE 4	a lost knot gives the profile's narrowest value	ways.test.ts
+XF1	LINE 4	the untangle retry dropped	fwall.test.ts
+XN1	LINE 4	mergedNear's fixed guards dropped	fwall.test.ts
+XD1	LINE 4	any refusal of a setback chain's insertion skipped	ways.test.ts
+5a	LINE 5	any other value of PLAT_SITE_SEEDS read as reduced, no error	siteseeds.test.ts
+5b	LINE 5	a seed file reads the environment itself (bracket form)	siteseeds.test.ts
+6a	LINE 6	the slack at 26 cm	bandslack.test.ts second-try.test.ts
+6b	LINE 6	the proofs held to the smaller band	bandslack.test.ts second-try.test.ts
+6c	LINE 6	the second try on the first seam	bandslack.test.ts second-try.test.ts
+6d	LINE 6	the second try on any refusal	bandslack.test.ts second-try.test.ts
+6e1	LINE 6	the second try's refusal returned (stage 1)	bandslack.test.ts second-try.test.ts
+6e2	LINE 6	the second try's refusal returned (later stages)	bandslack.test.ts second-try.test.ts
+7a	LINE 7	the window kept beside the whole route	oneroad.test.ts strips.test.ts
+7b	LINE 7	the stop's path left as the window's	oneroad.test.ts strips.test.ts
+7c	LINE 7	a corridor put in another gate's window's place	oneroad.test.ts strips.test.ts
+8a	LINE 8	the stub always	later-gates.test.ts corridor.test.ts oneroad.test.ts strips.test.ts ways.test.ts span.test.ts
+8b	LINE 8	the width not passed	later-gates.test.ts corridor.test.ts oneroad.test.ts strips.test.ts ways.test.ts span.test.ts
+8c	LINE 8	the end of a run taken	later-gates.test.ts corridor.test.ts oneroad.test.ts strips.test.ts ways.test.ts span.test.ts
+8d	LINE 8	(c) left out: a corridor a gate, not a run	later-gates.test.ts corridor.test.ts oneroad.test.ts strips.test.ts ways.test.ts span.test.ts
+8e	LINE 8	(d) left out: the cap's direction never turned	later-gates.test.ts corridor.test.ts oneroad.test.ts strips.test.ts ways.test.ts span.test.ts
+8f	LINE 8	half the width	later-gates.test.ts corridor.test.ts oneroad.test.ts strips.test.ts ways.test.ts span.test.ts
+9a	LINE 9	every setback edge listed (one direction looked up twice)	oneroad.test.ts strips.test.ts loose.test.ts
+9b	LINE 9	runs not joined	oneroad.test.ts strips.test.ts loose.test.ts
+9c	LINE 9	every enceinte's edges read	oneroad.test.ts strips.test.ts loose.test.ts
+9d	LINE 9	the shortest first	oneroad.test.ts strips.test.ts loose.test.ts
+9e	LINE 9	the bound dropped	oneroad.test.ts strips.test.ts loose.test.ts
+9f	LINE 9	the count of S5a dropped	oneroad.test.ts strips.test.ts loose.test.ts
+9g	LINE 9	OWN: the bound at the inner strip's width	oneroad.test.ts strips.test.ts loose.test.ts

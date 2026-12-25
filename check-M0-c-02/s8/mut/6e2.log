@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/mc/plat
+
+ ❯ |layout| test/growth/s5ab/second-try.test.ts (5 tests | 1 failed) 180310ms
+   ❯ a later stage's second try (C-0567) (5)
+     ✓ the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 40371ms
+     ✓ nothing beside the wall: the strategy runs once 22640ms
+     ✓ a trace refused for another reason is not tried again 20924ms
+     × the second try refused too: the first refusal is the answer 37626ms
+     ✓ a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 58746ms
+ ✓ |layout| test/enceinte/bandslack.test.ts (8 tests) 119642ms
+   ✓ the band under the insertion (C-0567) (4)
+     ✓ a way 20 cm beyond a side 39.9 m from its boundary: refused with the tag, committed with the slack, no side past the band 20691ms
+     ✓ a second way beyond the side the second try lays: it commits past the smaller band, within the whole one 21670ms
+   ✓ stage 1's second try (`traceWithStrips`; C-0567) (4)
+     ✓ the round town with the way beside its wall commits, in three batches: the trace refused, the trace again, the strips 21840ms
+     ✓ without the way: one trace batch and the strips', the line that of the trace alone 22448ms
+     ✓ a trace refused for another reason is not tried again 10637ms
+     ✓ the second try refused too: the first refusal is the answer 22351ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > the second try refused too: the first refusal is the answer
+AssertionError: expected 'planted: the second try' to match /\[band: moved by the insertion\]$/
+
+- Expected:
+/\[band: moved by the insertion\]$/
+
++ Received:
+"planted: the second try"
+
+ ❯ test/growth/s5ab/second-try.test.ts:115:24
+    113|     expect(t.r.ok).toBe(false);
+    114|     if (t.r.ok) return;
+    115|     expect(t.r.detail).toMatch(TAG);
+       |                        ^
+    116|     expect(extra.calls).toBe(2);
+    117|     expect(t.batches).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 12 passed (13)
+   Start at  15:46:41
+   Duration  340.40s (tests 88%, import 11%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/6e2.json

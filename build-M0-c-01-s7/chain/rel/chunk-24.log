@@ -1,0 +1,65 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/runner/deferred.test.ts (9 tests) 6655ms
+   ✓ the report's deferred counts equal M0-k-02's tags (C-0038) (5)
+     ✓ the counts report and its summary carry the same deferred counts 488ms
+   ✓ the summary names each ladder fixture whole and reports the oracle draw guard (the hardening round S1: N-12, N-13) (2)
+     ✓ §13.1's ≥ 10⁵ unattracted draws are reported per oracle primitive (met at this size, projected to 10⁶), never asserted 5379ms
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 20599ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 528ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 2093ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ insertChain: a mandatory chain refused E_BELOW_MIN_EDGE (planted, nothing committed) is invalid; an optional one is not 325ms
+     ✓ insertChain: a refusal returned after the batch committed (a refused batch that writes) is caught 409ms
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 3222ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 1906ms
+     ✓ a permutation divergence is caught on every sampled input 1992ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 4507ms
+     ✓ kerb (kerb planted) 1851ms
+     ✓ query (query planted) 379ms
+     ✓ encodeArena (encodeArena planted) 475ms
+     ✓ tileRings (tileRings planted) 446ms
+   ✓ insetRing empties monotonically on its collapsed branch too (N-18) (1)
+     ✓ a collapse planted at the smaller distance while the larger one is ok is caught as "collapsed but … did not" 374ms
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 767ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 750ms
+ ✓ |testkit| test/runner/planted.test.ts (12 tests) 3630ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 606ms
+     ✓ a mandatory chain refused E_OUT_OF_RANGE in the real insertChain family is a bug abort: a `bugs` entry per such input, never an invalid output (N-4) 353ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 615ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 722ms
+     ✓ negative controls: nothing planted, nothing counted 558ms
+ ✓ |testkit| test/runner/primitives.test.ts (31 tests) 17163ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (31)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 850ms
+     ✓ splitFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 362ms
+     ✓ warp: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 395ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 3435ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 3646ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1412ms
+     ✓ query: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 337ms
+     ✓ encodeArena: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 464ms
+     ✓ hexLattice: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 339ms
+     ✓ booleans: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 391ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1652ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 2039ms
+     ✓ the work quantiles per counter (C-0091): n, p50 ≤ p99 ≤ p999 ≤ max, the unit count, the unit of M0.md §2.2 434ms
+     ✓ a run is a function of (family, index): twice the same report, and [first, first + n) a slice of a longer run 414ms
+ ✓ |testkit| test/scaffold/smoke.test.ts (3 tests) 12ms
+ ✓ |testkit| test/scanner/scanner.test.ts (76 tests) 11971ms
+   ✓ a deny-list at the committed size (N-36: one load per run, every class a digest-keyed set) (1)
+     ✓ a synthetic list at the committed counts loads and the planted hits are found on it 11558ms
+
+ Test Files  7 passed (7)
+      Tests  171 passed (171)
+   Start at  07:37:53
+   Duration  73.11s (tests 84%, transform 8%, import 7%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s7/chain/rel/chunk-24.json

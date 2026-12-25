@@ -1,0 +1,94 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/edge/hardening.test.ts (12 tests) 279ms
+ ✓ |testkit| test/edge/kinds.test.ts (3 tests) 330ms
+ ✓ |testkit| test/edge/s8kind.test.ts (3 tests) 1664ms
+   ✓ S8's kind reaches the faces S8 cuts (3)
+     ✓ every kind stands in the west district's faces (scale 1); the kindless state carries none 443ms
+     ✓ every kind stands in the west district's faces (scale 3); the kindless state carries none 1152ms
+ ✓ |testkit| test/edge/seeds.test.ts (4 tests) 68ms
+ ✓ |testkit| test/edge/standing.test.ts (10 tests) 9813ms
+   ✓ the states the 1 000-seed run found missing their homes now reach them (B3) (4)
+     ✓ EP-05/S5d at seed 3370761151 (no face whose reserves cover its land) 2838ms
+     ✓ EP-01/S5b/zero-area at seed 4289703501 (no main road at stage 2) 2174ms
+     ✓ EP-04/S5b at seed 2606651115 (no stage k ≥ 2 with N_k ≤ c) 1737ms
+     ✓ cell/bridge×frame at seed 430280188 (no crossing site beyond the frame) 3047ms
+ ✓ |testkit| test/fuzz/contacts.test.ts (9 tests) 1179ms
+
+§13.1 (1) random input classes — coverage of the fuzz generators (M0-k-01)
+class             | shape   | arbitrary                                      | drawn | hits | share | floor | verdict
+------------------|---------|------------------------------------------------|-------|------|-------|-------|--------
+concave           | polygon | arb.polygon()                                  | 200   | 158  | 0.790 | 0.60  | pass   
+concave           | chain   | arb.chain()                                    | 200   | 148  | 0.740 | 0.50  | pass   
+holed             | polygon | arb.holedPolygon()                             | 200   | 200  | 1.000 | 1.00  | pass   
+holed             | chain   | — (a chain bounds no area, so it has no holes) | —     | —    | —     | —     | n/a    
+thin              | polygon | arb.thin()                                     | 200   | 200  | 1.000 | 1.00  | pass   
+thin              | chain   | arb.thin({ shape: 'chain' })                   | 200   | 200  | 1.000 | 1.00  | pass   
+near-collinear    | polygon | arb.nearCollinear()                            | 200   | 200  | 1.000 | 1.00  | pass   
+near-collinear    | chain   | arb.nearCollinear({ shape: 'chain' })          | 200   | 200  | 1.000 | 1.00  | pass   
+self-touching     | polygon | arb.selfTouching()                             | 200   | 200  | 1.000 | 1.00  | pass   
+self-touching     | chain   | arb.selfTouching({ shape: 'chain' })           | 200   | 200  | 1.000 | 1.00  | pass   
+snapped           | polygon | arb.regularSnapped()                           | 200   | 186  | 0.930 | 0.90  | pass   
+snapped           | chain   | arb.regularSnapped({ shape: 'chain' })         | 200   | 187  | 0.935 | 0.90  | pass   
+duplicated-vertex | polygon | arb.duplicated()                               | 200   | 200  | 1.000 | 1.00  | pass   
+duplicated-vertex | chain   | arb.duplicated({ shape: 'chain' })             | 200   | 200  | 1.000 | 1.00  | pass   
+≥ 300-vertex      | polygon | arb.large()                                    | 200   | 200  | 1.000 | 1.00  | pass   
+≥ 300-vertex      | chain   | arb.large({ shape: 'chain' })                  | 200   | 200  | 1.000 | 1.00  | pass   
+zero-area         | polygon | arb.zeroArea()                                 | 200   | 200  | 1.000 | 1.00  | pass   
+zero-area         | chain   | arb.zeroArea({ shape: 'chain' })               | 200   | 200  | 1.000 | 1.00  | pass   
+
+ ✓ |testkit| test/fuzz/coverage.test.ts (11 tests) 154ms
+ ✓ |testkit| test/fuzz/lattice.test.ts (79 tests) 3937ms
+   ✓ every arbitrary yields only coordinates snap accepts (§3.2 (1), (7)) (40)
+     ✓ arb.large() 438ms
+     ✓ arb.large({ shape: 'chain' }) 497ms
+   ✓ shrinking terminates on every arbitrary, at a value it could have drawn (39)
+     ✓ arb.large() 1193ms
+     ✓ arb.large({ shape: 'chain' }) 597ms
+ ✓ |testkit| test/fuzz/seeds.test.ts (9 tests) 416ms
+   ✓ the seed family is a function of (name, i) alone (§13.2) (5)
+     ✓ gives the same seed for the same (name, i) whatever ran before, in any order, under any global configuration 388ms
+ ✓ |testkit| test/fuzz/shapes.test.ts (33 tests) 3956ms
+   ✓ rings built simple are simple and counter-clockwise (5)
+     ✓ arb.large() 310ms
+ ✓ |testkit| test/edge/rows.test.ts (9 tests) 32382ms
+   ✓ §4.13's M0 rows beside EP-01 (B-EDGE, PLAT_EDGE_SEEDS = 10) (9)
+     ✓ EP-04/S5b 9283ms
+     ✓ EP-04/S5c 7259ms
+     ✓ EP-05/S5d 6973ms
+     ✓ EP-06/S6/single-face 453ms
+     ✓ EP-06/S6/degenerate-face 1281ms
+     ✓ EP-20/M0 6922ms
+ ✓ |testkit| test/edge/repins.test.ts (29 tests) 36805ms
+   ✓ every refused-safe cell, re-pinned on a named seed of the committed tree (B4, Q14) (18)
+     ✓ every named seed of every rare pin refuses with the pin's code on its first state, the arena put back (c2-1) 1748ms
+     ✓ EP-01/S3/zero-length at seed 2376620364: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 521ms
+     ✓ EP-01/S3/zero-area at seed 642402145: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 433ms
+     ✓ EP-01/S3/self-touching at seed 2065051154: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 406ms
+     ✓ EP-01/S3/collinear at seed 2401321442: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 380ms
+     ✓ EP-01/S5a/zero-length at seed 1924675773: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 1113ms
+     ✓ EP-01/S5a/zero-area at seed 2829448911: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1391ms
+     ✓ EP-01/S5a/self-touching at seed 3380957245: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1102ms
+     ✓ EP-01/S5a/collinear at seed 716606205: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1219ms
+     ✓ EP-01/S5b/zero-length at seed 3504584308: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 2198ms
+     ✓ EP-01/S5b/self-touching at seed 1745954339: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1892ms
+     ✓ EP-01/S6/zero-area at seed 3899199413: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1894ms
+   ✓ the outcomes the round names, re-pinned to the committed stages (N-56 (6), J267, Q22) (6)
+     ✓ EP-01/S6/self-touching at 2191303060 is absorbed (M0-e-04 s2: the collinear ring N-56 (2) read as a refusal) 1200ms
+     ✓ EP-01/S6/self-touching at 4101706098, 2461000155 and 3009257304 and EP-01/S6/coincident at 2708765650 and 14238338 — the seeds once pinned refused-safe — are absorbed on their first state (M0-e-04 S4's buffer rung C-0458; Q140, J691: both cells 1 000 of 1 000 on the landed tree) 9129ms
+     ✓ EP-01/S5a/coincident at the five seeds once pinned refused-safe is absorbed on its first state (M0-a-05 S9's declared shift, RQ3, item 130 (e); Q106) 4163ms
+     ✓ EP-01/S5a/coincident at Q22's seeds 3443032966 and 2300104848 is absorbed on its first state (M0-c-02 s3) 1361ms
+   ✓ bridge × frame where S4 builds a span (the hardening round S1, note 5) (3)
+     ✓ cell/bridge×frame at 22: a span built, both deck ends inside the frame, a site beyond it never spanned 519ms
+     ✓ cell/bridge×frame at 3418200249: a span built, both deck ends inside the frame, a site beyond it never spanned 469ms
+     ✓ cell/bridge×frame at 2148998138: a span built, both deck ends inside the frame, a site beyond it never spanned 2677ms
+   ✓ J264's census on the named lawful-input refusals (C-0342 (2), (3)) (2)
+     ✓ Q37's three seeds 957349493, 2306189499 and 4102748823: EP-01/S5a/coincident commits on its first state (M0-c-02 s5) 2108ms
+
+ Test Files  12 passed (12)
+      Tests  211 passed (211)
+   Start at  19:07:39
+   Duration  40.71s (tests 84%, transform 9%, import 7%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/related/chunk-21.json

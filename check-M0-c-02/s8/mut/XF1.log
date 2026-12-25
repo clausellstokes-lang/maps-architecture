@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/md/plat
+
+ ❯ |layout| test/enceinte/fwall.test.ts (14 tests | 1 failed) 20975ms
+   ✓ F-WALL's trace rungs (C-0085) (8)
+     ✓ a 60 m notch (narrower than twice the band) whose walls the pull brings together self-touches; the re-offset rung repairs it 2051ms
+     ✓ the same notch at 100 m (wider than twice the band) takes no rung: its walls stop 20 m apart 151ms
+     ✓ with a gate on the wall of a second, 70 m notch the re-offset would close over, the re-offset loses the gate and the union-simplify rung repairs the trace 2370ms
+     ✓ a trace crossing the core that neither rung repairs is refused, E_SELF_INTERSECT, nothing committed 3509ms
+     ✓ a boundary as given that touches itself (a slot 20 cm wide, a gate on its wall) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim (RL2; C-0474) 4622ms
+     ✓ the detection: a self-touch (sides within the attraction distance, or crossing) and a crossing of the core 1ms
+     ✓ the detection's fold-back clause alone: a sliver triangle (every pair of its sides adjacent) folds back on itself; a right triangle does not (N-4, M34) 0ms
+     ✓ a rung holds only within the band: a repaired trace departing more than 40 m from the boundary is not taken 9ms
+   ✓ the pull's own crossings undone (Q122, Q88 / Q46; C-0474) (4)
+     ✓ a 10 m notch whose walls the pull moves 8 m into it crosses itself; untangled, no two sides touch and every offset is the pull's halved or none 18ms
+     ✓ property: on a simple ring, any pull along the normals untangles to a line no two sides of which touch (fast-check) 1385ms
+     ✓ the smoothing kept simple where the smoothing as built makes the line cross: a free apex smoothed down onto a pinned spike is put back (C-0474) 1ms
+     ✓ property: the smoothing kept simple leaves a simple line simple, its pins exact (fast-check) 4941ms
+   ❯ the retries on our own intermediates (C-0474; N-67, N-68) (2)
+     × the pull untangled: both rungs lose the gate in a 9 m notch, and the trace commits on the pull with its own crossings undone 1913ms
+     ✓ near points merged: of a pair 20 cm apart the later goes, else the earlier, else both stay; the wrap likewise 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/fwall.test.ts > the retries on our own intermediates (C-0474; N-67, N-68) > the pull untangled: both rungs lose the gate in a 9 m notch, and the trace commits on the pull with its own crossings undone
+AssertionError: expected 0 to be greater than 0
+ ❯ test/enceinte/fwall.test.ts:234:28
+    232|       { rung: 'union_simplify', cause: 'self_touch', radiusCm: 0, held…
+    233|     ]);
+    234|     expect(rep.pull.moved).toBeGreaterThan(0);
+       |                            ^
+    235|     expect(selfTouches(closedChain(plat, { role: 'wall', entity: 'ence…
+    236|     for (const s of sites) expect(verticesWith(plat, 'gate', `gate:${S…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  15:28:54
+   Duration  24.31s (tests 87%, transform 11%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/XF1.json

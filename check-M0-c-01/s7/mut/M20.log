@@ -1,0 +1,263 @@
+applied M20 lattice.ts
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/s7/md/plat
+
+ ❯ |layout| test/siting/decks.test.ts (8 tests | 7 failed) 1625ms
+   ❯ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (7)
+     × the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 273ms
+     × the small river frame at seed 27 (M0-c-03 N-c1c-3) 143ms
+     × the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 915ms
+     × the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 61ms
+     × the small river frame at seed 765046355 (Q52 D) 47ms
+     × the small river frame at seed 914597522 (Q52 D) 53ms
+     × the small river frame at seed 3484178840 (Q52 D) 38ms
+   ✓ F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6)) (1)
+     ✓ smallSite(3), river at x 200–220 m, deck at y 100 m, N 6: one deck re-solve of gate 5, one re-draw, T the field of the standing routes, no second re-draw 94ms
+ ❯ |layout| test/siting/shore.test.ts (36 tests | 12 failed) 5108ms
+   ❯ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) (8)
+     × gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 218ms
+     × gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 95ms
+     × gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 81ms
+     × gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 78ms
+     × every gate of the site beside a pond of its own: each moves, and the outline holds them all 97ms
+     × a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands 61ms
+     × a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it 37ms
+     × the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge 38ms
+   ❯ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0566) (2)
+     × small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 130ms
+     × small site 7, gate 1: with clear points on that side alone, none holds and the route leaves by another edge 213ms
+   ❯ an edge that hugs the shore from end to end is shut and the route solved again (C-0566) (2)
+     ✓ small site 2, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it 1980ms
+     × every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved 421ms
+   ❯ every gate of a small site with a random pond beside a gate (C-0566) (1)
+     × stands clear of the shore, strictly between the nodes of its own edge, at one point in every record 1131ms
+   ✓ a slice with no gate beside a shore is the slice it was, byte for byte (C-0566) (23)
+     ✓ small site 1 52ms
+     ✓ small site 2 42ms
+     ✓ small site 3 35ms
+     ✓ small site 7 35ms
+     ✓ small site 11 37ms
+     ✓ small site 13 36ms
+     ✓ the capped site 4 27ms
+     ✓ small flat frame 81 5ms
+     ✓ small flat frame 136 6ms
+     ✓ small flat frame 1229 4ms
+     ✓ small flat frame 1484 5ms
+     ✓ small flat frame 1902 5ms
+     ✓ small flat frame 2402 5ms
+     ✓ small flat frame 2466 5ms
+     ✓ small flat frame 2643 5ms
+     ✓ small flat frame 3529 4ms
+     ✓ small flat frame 3716 5ms
+     ✓ small flat frame 19818 5ms
+     ✓ river site 3 51ms
+     ✓ river site 4 36ms
+     ✓ river site 21, deck at 0 36ms
+     ✓ river site 21, deck at 200 m 32ms
+     ✓ river site 25 49ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1406ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 670ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 325ms
+ ✓ |layout| test/siting/one-selection.test.ts (2 tests) 137ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C)
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 27 (M0-c-03 N-c1c-3)
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2)
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water)
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 765046355 (Q52 D)
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 914597522 (Q52 D)
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 3484178840 (Q52 D)
+TypeError: Cannot read properties of undefined (reading 'x')
+ ❯ distToSegment2 src/siting/geom.ts:160:16
+    158|  */
+    159| export function distToSegment2(p: XY, a: XY, b: XY): number {
+    160|   const dx = b.x - a.x;
+       |                ^
+    161|   const dy = b.y - a.y;
+    162|   const len2 = dx * dx + dy * dy;
+ ❯ nearShore src/siting/lattice.ts:359:50
+ ❯ src/siting/slice.ts:210:55
+ ❯ s3Slice src/siting/slice.ts:210:29
+ ❯ Object.run src/pipeline/base.ts:554:21
+ ❯ run src/pipeline/runner.ts:394:21
+ ❯ runBase src/pipeline/base.ts:1061:10
+ ❯ test/siting/decks.test.ts:54:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there
+TypeError: Cannot read properties of undefined (reading 'x')
+ ❯ distToSegment2 src/siting/geom.ts:160:16
+    158|  */
+    159| export function distToSegment2(p: XY, a: XY, b: XY): number {
+    160|   const dx = b.x - a.x;
+       |                ^
+    161|   const dy = b.y - a.y;
+    162|   const len2 = dx * dx + dy * dy;
+ ❯ nearShore src/siting/lattice.ts:359:50
+ ❯ clearPoint src/siting/gates.ts:146:12
+ ❯ pinGates src/siting/slice.ts:95:16
+ ❯ s3Slice src/siting/slice.ts:211:25
+ ❯ test/siting/shore.test.ts:115:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > every gate of the site beside a pond of its own: each moves, and the outline holds them all
+TypeError: Cannot read properties of undefined (reading 'x')
+ ❯ distToSegment2 src/siting/geom.ts:160:16
+    158|  */
+    159| export function distToSegment2(p: XY, a: XY, b: XY): number {
+    160|   const dx = b.x - a.x;
+       |                ^
+    161|   const dy = b.y - a.y;
+    162|   const len2 = dx * dx + dy * dy;
+ ❯ nearShore src/siting/lattice.ts:359:50
+ ❯ clearPoint src/siting/gates.ts:146:12
+ ❯ pinGates src/siting/slice.ts:95:16
+ ❯ s3Slice src/siting/slice.ts:211:25
+ ❯ test/siting/shore.test.ts:130:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands
+TypeError: Cannot read properties of undefined (reading 'x')
+ ❯ distToSegment2 src/siting/geom.ts:160:16
+    158|  */
+    159| export function distToSegment2(p: XY, a: XY, b: XY): number {
+    160|   const dx = b.x - a.x;
+       |                ^
+    161|   const dy = b.y - a.y;
+    162|   const len2 = dx * dx + dy * dy;
+ ❯ nearShore src/siting/lattice.ts:359:50
+ ❯ clearPoint src/siting/gates.ts:146:12
+ ❯ pinGates src/siting/slice.ts:95:16
+ ❯ s3Slice src/siting/slice.ts:211:25
+ ❯ at test/siting/shore.test.ts:142:44
+ ❯ test/siting/shore.test.ts:144:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it
+TypeError: Cannot read properties of undefined (reading 'x')
+ ❯ distToSegment2 src/siting/geom.ts:160:16
+    158|  */
+    159| export function distToSegment2(p: XY, a: XY, b: XY): number {
+    160|   const dx = b.x - a.x;
+       |                ^
+    161|   const dy = b.y - a.y;
+    162|   const len2 = dx * dx + dy * dy;
+ ❯ nearShore src/siting/lattice.ts:359:50
+ ❯ src/siting/slice.ts:210:55
+ ❯ s3Slice src/siting/slice.ts:210:29
+ ❯ test/siting/shore.test.ts:159:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge
+TypeError: Cannot read properties of undefined (reading 'x')
+ ❯ distToSegment2 src/siting/geom.ts:160:16
+    158|  */
+    159| export function distToSegment2(p: XY, a: XY, b: XY): number {
+    160|   const dx = b.x - a.x;
+       |                ^
+    161|   const dy = b.y - a.y;
+    162|   const len2 = dx * dx + dy * dy;
+ ❯ nearShore src/siting/lattice.ts:359:50
+ ❯ src/siting/slice.ts:210:55
+ ❯ s3Slice src/siting/slice.ts:210:29
+ ❯ test/siting/shore.test.ts:172:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0566) > small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds
+TypeError: Cannot read properties of undefined (reading 'x')
+ ❯ distToSegment2 src/siting/geom.ts:160:16
+    158|  */
+    159| export function distToSegment2(p: XY, a: XY, b: XY): number {
+    160|   const dx = b.x - a.x;
+       |                ^
+    161|   const dy = b.y - a.y;
+    162|   const len2 = dx * dx + dy * dy;
+ ❯ nearShore src/siting/lattice.ts:359:50
+ ❯ clearPoint src/siting/gates.ts:146:12
+ ❯ pinGates src/siting/slice.ts:95:16
+ ❯ s3Slice src/siting/slice.ts:211:25
+ ❯ test/siting/shore.test.ts:193:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0566) > small site 7, gate 1: with clear points on that side alone, none holds and the route leaves by another edge
+TypeError: Cannot read properties of undefined (reading 'x')
+ ❯ distToSegment2 src/siting/geom.ts:160:16
+    158|  */
+    159| export function distToSegment2(p: XY, a: XY, b: XY): number {
+    160|   const dx = b.x - a.x;
+       |                ^
+    161|   const dy = b.y - a.y;
+    162|   const len2 = dx * dx + dy * dy;
+ ❯ nearShore src/siting/lattice.ts:359:50
+ ❯ clearPoint src/siting/gates.ts:146:12
+ ❯ pinGates src/siting/slice.ts:95:16
+ ❯ s3Slice src/siting/slice.ts:211:25
+ ❯ test/siting/shore.test.ts:206:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > an edge that hugs the shore from end to end is shut and the route solved again (C-0566) > every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved
+TypeError: Cannot read properties of undefined (reading 'x')
+ ❯ distToSegment2 src/siting/geom.ts:160:16
+    158|  */
+    159| export function distToSegment2(p: XY, a: XY, b: XY): number {
+    160|   const dx = b.x - a.x;
+       |                ^
+    161|   const dy = b.y - a.y;
+    162|   const len2 = dx * dx + dy * dy;
+ ❯ nearShore src/siting/lattice.ts:359:50
+ ❯ clearPoint src/siting/gates.ts:146:12
+ ❯ pinGates src/siting/slice.ts:95:16
+ ❯ s3Slice src/siting/slice.ts:211:25
+ ❯ test/siting/shore.test.ts:252:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > every gate of a small site with a random pond beside a gate (C-0566) > stands clear of the shore, strictly between the nodes of its own edge, at one point in every record
+Error: Property failed after 2 tests
+{ seed: 20261223, path: "1:0:0:0:0:1:0:0", endOnFailure: true }
+Counterexample: [1,0,0,60,2,false]
+Shrunk 7 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/siting/shore.test.ts:268:8
+
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'x')
+ ❯ distToSegment2 src/siting/geom.ts:160:16
+ ❯ nearShore src/siting/lattice.ts:359:50
+ ❯ clearPoint src/siting/gates.ts:146:12
+ ❯ pinGates src/siting/slice.ts:95:16
+ ❯ s3Slice src/siting/slice.ts:211:25
+ ❯ test/siting/shore.test.ts:273:19
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  19 failed | 60 passed (79)
+   Start at  08:56:41
+   Duration  16.11s (tests 58%, transform 24%, import 16%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/s7/mut/M20.json

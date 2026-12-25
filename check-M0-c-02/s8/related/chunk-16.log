@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/scaffold/smoke.test.ts (3 tests) 15ms
+ ✓ |layout| test/siting/field.test.ts (8 tests) 575ms
+   ✓ the field T (6)
+     ✓ the water-pull term at weight 0 is byte-identical to the term absent; at a positive weight it lowers T 339ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 575ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 450ms
+ ✓ |layout| test/siting/fwall.test.ts (10 tests) 2356ms
+   ✓ F-WALL's gate rungs (C-0085) (10)
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 358ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3) 597ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 940ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1659ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 335ms
+     ✓ seed 7: N gates, each on the level set at its route's first point at T = t₁, none shared 340ms
+   ✓ destinations and gate sites (§4.2 S3 (13), C-0032) (2)
+     ✓ is deterministic: the same seed gives the same slice, byte for byte 333ms
+ ✓ |layout| test/pipeline/core/order.test.ts (13 tests) 361ms
+ ✓ |layout| test/pipeline/core/registry.test.ts (12 tests) 18ms
+ ✓ |layout| test/siting/clear.test.ts (20 tests) 19066ms
+   ✓ the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) (5)
+     ✓ Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza 5124ms
+     ✓ every slice of the item's small sites keeps its plaza inside and clear: no boundary point, no gate, inside the reservation 862ms
+   ✓ the clearing on the registered family's slices (C-0496's declared +1 node; round S5's pins of the s4 check's F1 / F2) (3)
+     ✓ the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ plus exactly one node, the plaza kept clear 6395ms
+     ✓ the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ plus exactly one node, the plaza kept clear 6095ms
+ ✓ |layout| test/pipeline/core/rows.test.ts (13 tests) 167ms
+ ✓ |layout| test/pipeline/core/runner.test.ts (52 tests) 668ms
+ ✓ |layout| test/pipeline/core/rows-base.test.ts (2 tests) 17943ms
+   ✓ the base table declares no row without an evaluator (Q32 walker) (2)
+     ✓ on the flat fixture every declared stage-end row of every base stage is reported at its end, and the guard refuses nothing 17930ms
+ ✓ |layout| test/siting/decks.test.ts (8 tests) 85429ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (7)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 8985ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 15327ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 30267ms
+     ✓ the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 6807ms
+     ✓ the small river frame at seed 765046355 (Q52 D) 9660ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 5538ms
+     ✓ the small river frame at seed 3484178840 (Q52 D) 8736ms
+
+ Test Files  12 passed (12)
+      Tests  174 passed (174)
+   Start at  19:00:45
+   Duration  88.64s (tests 89%, transform 6%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/related/chunk-16.json

@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/ways.test.ts (9 tests | 1 failed) 550ms
+   ❯ an arena way with no gate whose run ends inside a strip's band (Q131; N-52; the registered hand record) (3)
+     × outer, 20 m on the outer side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not 529ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (9)
+   Start at  12:19:06
+   Duration  6.14s (transform 79%, import 11%, tests 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.67s · 79% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 820923300 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=820923300 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/ways.test.ts > an arena way with no gate whose run ends inside a strip's band (Q131; N-52; the registered hand record) > outer, 20 m on the outer side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not
+AssertionError: -20400,0: expected 'wall_strip:1-outer' not to match /^wall_strip/
+
+- Expected:
+/^wall_strip/
+
++ Received:
+"wall_strip:1-outer"
+
+ ❯ test/enceinte/ways.test.ts:63:52
+     61|       for (const q of c.inCorridor) {
+     62|         expect(ownerAt(k, P(...q)), String(q)).not.toBe('edge');
+     63|         expect(ownerAt(k, P(...q)), String(q)).not.toMatch(/^wall_stri…
+       |                                                    ^
+     64|       }
+     65|       expect(ownerAt(k, P(...c.beside))).toBe(`wall_strip:1-${c.side}`…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

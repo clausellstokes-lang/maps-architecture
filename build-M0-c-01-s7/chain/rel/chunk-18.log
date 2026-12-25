@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/crosshost/digest.test.ts (5 tests) 8ms
+ ✓ |testkit| test/crosshost/fixture.test.ts (3 tests) 18ms
+ ✓ |testkit| test/crosshost/kat-anchor.test.ts (8 tests) 3851ms
+   ✓ the known-answer stages digest computed values, not the expected columns (8)
+     ✓ dmath.kat: every expected value altered leaves the digest unchanged and moves the expected-column digest 363ms
+     ✓ xoshiro.kat: each of its vector files altered alone, every line of it, leaves the digest unchanged 406ms
+     ✓ dmath.kat: each of its vector files altered alone, every line of it, leaves the digest unchanged 1358ms
+     ✓ on every Node leg here, workers off and on: the altered inputs give the clean cells, which differ from the altered expected digests 1487ms
+crosshost kernel: node-arm64/off:blocked node-arm64/on:blocked node-x64-rosetta/off:ran node-x64-rosetta/on:ran chromium/off:blocked chromium/on:blocked firefox/off:blocked firefox/on:blocked webkit/off:blocked webkit/on:blocked → incomplete
+ ✓ |testkit| test/crosshost/legs.test.ts (7 tests) 3885ms
+   ✓ the five legs × workers on / off on the kernel fixtures (7)
+     ✓ the runner's own Node (vitest's, in process) gives the same cells as the legs 853ms
+ ✓ |testkit| test/crosshost/plans.test.ts (6 tests) 7ms
+ ✓ |testkit| test/crosshost/planted.test.ts (2 tests) 774ms
+   ✓ a planted Math.random is detected and named by leg, stage and seed (2)
+     ✓ every run differs from the compared run first at stage planted, seed 7, in the model digest 375ms
+     ✓ the same table without the planted stage agrees on every run, and an error thrown alike on every leg agrees too 396ms
+ ✓ |testkit| test/crosshost/production.test.ts (5 tests) 4645ms
+   ✓ the cross-host bundler's production option (hardening round S2) (5)
+     ✓ (a) the production bundles hold no free PLAT_DEBUG_BUILD; the default bundles do 445ms
+     ✓ (a) the browser bundle observes its build: DEBUG_BUILD false in production, true by default 435ms
+     ✓ (a) every Node leg run here observes its build through the runner's bundles option, workers off and on 668ms
+     ✓ (b) the default call is byte-identical to the before image (no option, {}, { production: false }) 2110ms
+     ✓ (c) the production call is the before image plus the define PLAT_DEBUG_BUILD=false and nothing else 984ms
+ ✓ |testkit| test/crosshost/report.test.ts (11 tests) 10ms
+ ✓ |testkit| test/crosshost/stages.test.ts (15 tests) 519ms
+ ✓ |testkit| test/crosshost/timing.test.ts (1 test) 1683ms
+   ✓ the timing mode (1)
+     ✓ returns one figure per stage per seed on each leg with workers on, and changes no digest 1681ms
+ ✓ |testkit| test/crosshost/workers.test.ts (1 test) 875ms
+   ✓ workers on runs the stages off the main thread, observed from inside a stage (1)
+     ✓ every ran run's cells say 'main' with workers off and 'not main' with workers on 873ms
+ ✓ |testkit| test/determinism/dilation.test.ts (11 tests) 2598ms
+   ✓ the bar: time dilation × 10 and × 0.1 on the kernel fixtures gives byte-identical digests (§16 M0 (d)) (1)
+     ✓ every batch of every fixture: identical outcome digests, and the kernel read no clock 2473ms
+
+ Test Files  12 passed (12)
+      Tests  75 passed (75)
+   Start at  07:19:39
+   Duration  34.58s (tests 57%, import 25%, transform 17%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s7/chain/rel/chunk-18.json

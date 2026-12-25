@@ -1,0 +1,225 @@
+== chain: done True
+== gates: {'build': '0', 'install': '0', 'lint': '0', 'scan': '1', 'scantests': '0', 'verify': '0'}
+== store rc: {'city-ma': '0', 'city-mb': '0', 'dry-ma': '0', 'dry-mb': '0', 'hand-ma-a': '0', 'hand-ma-b': '0', 'hand-mb-a': '0', 'hand-mb-b': '0', 'hug-ma': '0', 'p1x-ma': '0', 'p1x-mb': '0', 'pins-mb': '1', 'river-ma': '0', 'river-mb': '0', 'riverc-ma': '0', 'riverc-mb': '0', 'town-ma-c239': '0', 'town-ma-c242': '0', 'town-ma-c91': '0', 'town-mb-c239': '0', 'town-mb-c242': '0', 'town-mb-c91': '0'}
+
+== LINE 1, the towns (S1-S3)
+  town-mb-c239 {"key": "town/relief-60/coarse/239", "s3": {"ok": false, "code": "E_INVARIANT", "detail": "trace: gate gate:2 is not on the committed trace at its point (\u00a74.2 S3 (9))"}, "bugs": [{"cls": "E_INVARIANT", "entity": "town:10bqcwtcw044g", "key": "S3@town:10bqcwtcw044g", "stage": "S3"}], "gates": {}, "secs": 43}
+  town-ma-c239 {"key": "town/relief-60/coarse/239", "s3": {"ok": true, "keys": ["s3", "s3.slice", "s3.commit", "reservations", "enceintes", "gates"]}, "bugs": [], "gates": {"0": [{"x": 12778, "y": 77086}], "1": [{"x": -10339, "y": -65929}], "2": [{"x": -82830, "y": 15020}], "3": [{"x": 75002, "y": -19498}], "4": [{"x": -66410, "y": -34686}], "5": [{"x": 71333, "y": 34461}], "6": [{"x": 32285, "y": -59309}]}, "secs": 46}
+  town-mb-c91 {"key": "town/relief-60/coarse/91", "s3": {"ok": true, "keys": ["s3", "s3.slice", "s3.commit", "reservations", "enceintes", "gates"]}, "bugs": [], "gates": {"0": [{"x": 19329, "y": -74651}], "1": [{"x": -24318, "y": 74321}], "2": [{"x": 66772, "y": 9665}], "3": [{"x": -72574, "y": -23427}], "4": [{"x": 26840, "y": 66042}], "5": [{"x": 67238, "y": -32522}], "6": [{"x": -69941, "y": 15367}]}, "secs": 83}
+  town-ma-c91 {"key": "town/relief-60/coarse/91", "s3": {"ok": true, "keys": ["s3", "s3.slice", "s3.commit", "reservations", "enceintes", "gates"]}, "bugs": [], "gates": {"0": [{"x": 19329, "y": -74651}], "1": [{"x": -24318, "y": 74321}], "2": [{"x": 66772, "y": 9665}], "3": [{"x": -72574, "y": -23427}], "4": [{"x": 26840, "y": 66042}], "5": [{"x": 67238, "y": -32522}], "6": [{"x": -69941, "y": 15367}]}, "secs": 80}
+  town-mb-c242 {"key": "town/relief-60/coarse/242", "s3": {"ok": false, "code": "E_SELF_INTERSECT", "detail": "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (\u00a75.2; C-0085)"}, "bugs": [{"cls": "E_SELF_INTERSECT", "entity": "town:10bqcwtcw044g", "key": "S3@town:10bqcwtcw044g", "stage": "S3"}], "gates": {}, "secs": 140}
+  town-ma-c242 {"key": "town/relief-60/coarse/242", "s3": {"ok": false, "code": "E_SELF_INTERSECT", "detail": "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (\u00a75.2; C-0085)"}, "bugs": [{"cls": "E_SELF_INTERSECT", "entity": "town:10bqcwtcw044g", "key": "S3@town:10bqcwtcw044g", "stage": "S3"}], "gates": {}, "secs": 128}
+
+== the pin construction on other seeds (p1, p1x)
+  ma 84 slices: {'committed': 83, 'E_INVARIANT trace: gate gate:1 is not on the committed trace at its po': 1}
+    not (at the own walk point, same edge, committed, vertex at the point): ['p1/9/1/1']
+    lattice moved by the pond (routes/T differ from dry; the pond met a lattice edge): ['p1/6/1/-1', 'p1/8/2/1', 'p1/12/2/-1']
+    shore distance after: min 27.02 max 28.23
+  mb 60 slices: {'E_SELF_INTERSECT F-WALL: the trace touches itself after the re-offset ': 18, 'E_INVARIANT trace: gate gate:1 is not on the committed trace at its po': 16, 'E_INVARIANT trace: gate gate:2 is not on the committed trace at its po': 14, 'E_INVARIANT trace: gate gate:0 is not on the committed trace at its po': 12}
+
+== own hand ponds (hand)
+  ma 60 slices, 48 with the gate within 27 cm: {'E_INVARIANT (wall, enceinte:1) branches: a linear role forms simple ch': 2, 'E_SELF_INTERSECT F-WALL: the trace touches itself after the re-offset ': 3, 'committed': 42, 'E_INVARIANT trace: gate gate:1 is not on the committed trace at its po': 1} | controls: {'committed': 12}
+     hand/3/0/c12out slice ok | atWant True tieInward False | eq True True True True | E_INVARIANT (wall, enceinte:1) branches: a linear role forms simple ch
+     hand/3/0/c20in slice ok | atWant True tieInward False | eq True True True True | E_SELF_INTERSECT F-WALL: the trace touches itself after the re-offset 
+     hand/3/0/c10wide slice ok | atWant True tieInward False | eq True True True True | E_SELF_INTERSECT F-WALL: the trace touches itself after the re-offset 
+     hand/5/2/r20out slice ok | atWant True tieInward False | eq True False True True | E_SELF_INTERSECT F-WALL: the trace touches itself after the re-offset 
+     hand/5/2/c10wide slice ok | atWant True tieInward False | eq False True True False | E_INVARIANT (wall, enceinte:1) branches: a linear role forms simple ch
+     hand/11/1/c10wide slice ok | atWant True tieInward False | eq False False True False | E_INVARIANT trace: gate gate:1 is not on the committed trace at its po
+    two-sided ties (want has two points): 0 taken inward: 0
+    min gap from a moved gate to another outline vertex (cm): 858.8
+    unmoved (control) slices equal to dry in the gate: True
+  mb 60 slices, 48 with the gate within 27 cm: {'E_SELF_INTERSECT F-WALL: the trace touches itself after the re-offset ': 33, 'E_INVARIANT trace: gate gate:0 is not on the committed trace at its po': 3, 'E_INVARIANT trace: gate gate:1 is not on the committed trace at its po': 7, 'E_INVARIANT trace: gate gate:2 is not on the committed trace at its po': 4, 'E_INVARIANT (wall, enceinte:1) branches: a linear role forms simple ch': 1} | controls: {'committed': 12}
+
+== hugging edges (hug, ma)
+  hug/3/0/0 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry False selEqDry True othersEqDry True holds True | committed | allClear True
+  hug/3/0/1 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry False selEqDry True othersEqDry True holds True | committed | allClear True
+  hug/3/0/2 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry False selEqDry True othersEqDry True holds True | not run | allClear True
+  hug/3/0/3 hugged True edgeNew False usesShut False gates 2 of n 3 unserved [[0, 'unserved']] dropped 1 TEqDry False selEqDry False othersEqDry True holds True | not run | allClear True
+  hug/3/1/0 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry True selEqDry True othersEqDry True holds True | E_SELF_INTERSECT F-WALL: the trace touches itself after the re-offset  | allClear True
+  hug/3/1/1 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry True selEqDry True othersEqDry True holds True | committed | allClear True
+  hug/3/1/2 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry False selEqDry True othersEqDry True holds True | not run | allClear True
+  hug/3/1/3 hugged True edgeNew False usesShut False gates 2 of n 3 unserved [[1, 'unserved']] dropped 1 TEqDry False selEqDry False othersEqDry True holds True | not run | allClear True
+  hug/3/2/0 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry True selEqDry True othersEqDry True holds True | committed | allClear True
+  hug/3/2/1 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry True selEqDry True othersEqDry True holds True | committed | allClear True
+  hug/3/2/2 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry True selEqDry True othersEqDry True holds True | not run | allClear True
+  hug/3/2/3 hugged True edgeNew False usesShut False gates 2 of n 3 unserved [[2, 'unserved']] dropped 1 TEqDry False selEqDry False othersEqDry True holds True | not run | allClear True
+  hug/11/0/0 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry True selEqDry True othersEqDry True holds True | committed | allClear True
+  hug/11/0/1 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry True selEqDry True othersEqDry True holds True | committed | allClear True
+  hug/11/0/2 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry True selEqDry True othersEqDry True holds True | not run | allClear True
+  hug/11/0/3 hugged True edgeNew False usesShut False gates 2 of n 3 unserved [[0, 'unserved']] dropped 1 TEqDry False selEqDry False othersEqDry True holds True | not run | allClear True
+  hug/11/1/0 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry True selEqDry True othersEqDry True holds True | committed | allClear True
+  hug/11/1/1 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry False selEqDry False othersEqDry True holds True | committed | allClear True
+  hug/11/1/2 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry False selEqDry False othersEqDry True holds True | not run | allClear True
+  hug/11/1/3 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry False selEqDry False othersEqDry True holds True | not run | allClear True
+  hug/11/1/4 hugged True edgeNew False usesShut False gates 2 of n 3 unserved [[1, 'unserved']] dropped 1 TEqDry False selEqDry False othersEqDry False holds True | not run | allClear True
+  hug/11/2/0 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry True selEqDry True othersEqDry True holds True | committed | allClear True
+  hug/11/2/1 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry True selEqDry True othersEqDry True holds True | committed | allClear True
+  hug/11/2/2 hugged True edgeNew True usesShut True gates 3 of n 3 unserved [] dropped 0 TEqDry False selEqDry False othersEqDry True holds True | not run | allClear True
+  hug/11/2/3 hugged True edgeNew True usesShut False gates 3 of n 3 unserved [] dropped 0 TEqDry False selEqDry False othersEqDry True holds True | not run | allClear True
+  hug/11/2/4 hugged True edgeNew True usesShut True gates 3 of n 3 unserved [] dropped 0 TEqDry False selEqDry False othersEqDry True holds True | not run | allClear True
+
+== NO SHIFT: digests ma vs mb
+  dry: ma 600 mb 600 records; digests differ on 0; throws []
+  river: ma 400 mb 400 records; digests differ on 0; throws []
+     slices with a gate within 27 cm of the shore: before [] after []; gate in water: before [] after []
+     after: every gate one point in every record: True | outline holds: True | n = gates + unserved + drops: True | min gap gate-outline vertex 735.5
+  riverc: ma 120 mb 120 records; digests differ on 0; throws []
+     slices with a gate within 27 cm of the shore: before [] after []; gate in water: before [] after []
+     after: every gate one point in every record: True | outline holds: True | n = gates + unserved + drops: True | min gap gate-outline vertex 834.5
+     census, commit outcomes before: {'committed': 120}
+     census, commit outcomes after : {'committed': 120} | gate vertices at their points: {'True': 120}
+  city: ma 8 mb 8 records; digests differ on 0; throws []
+
+== pins on the BEFORE side (shore, decks, one-selection, lattice-rows, lattice-rows-base on mb)
+   decks.test.ts passed 8 failed 0
+   lattice-rows-base.test.ts passed 11 failed 1
+      red: the river on rolling ground, seed 1, 900 ha: under a twentieth of the orientation tests every side takes | AssertionError: expected 156153 to be greater than 1000000
+   lattice-rows.test.ts passed 12 failed 0
+   one-selection.test.ts passed 0 failed 2
+      red: levelSet is called twice, in stageOneSet and on the pick field; boundaryOf and pinGates each call stageOneSet, | AssertionError: expected { imported: [ '{ levelSet }' ], …(6) } to deeply equal { …(7) }
+      red: the reading finds each planted fault: a selection of its own at either reader, the rings under a condition, a  | AssertionError: expected { imported: [ '{ levelSet }' ], …(6) } to deeply equal { …(7) }
+   shore.test.ts passed 23 failed 13
+      red: gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, commit | AssertionError: expected 'E_INVARIANT trace: gate gate:0 is not…' to be 'committed' // Object.is equality
+      red: gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, commit | AssertionError: expected 'E_INVARIANT trace: gate gate:1 is not…' to be 'committed' // Object.is equality
+      red: gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, commit | AssertionError: expected 'E_SELF_INTERSECT F-WALL: the trace to…' to be 'committed' // Object.is equality
+      red: gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committ | AssertionError: expected 'E_INVARIANT trace: gate gate:0 is not…' to be 'committed' // Object.is equality
+      red: every gate of the site beside a pond of its own: each moves, and the outline holds them all | AssertionError: expected [ { x: 21301, y: 17593 }, …(2) ] to deeply equal [ { x: 21619, y: 17578 }, …(2) ]
+      red: a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands | AssertionError: expected { x: 21301, y: 17593 } to not deeply equal { x: 21301, y: 17593 }
+      red: a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it | AssertionError: expected 24702 to be 24694 // Object.is equality
+      red: the same gate with a second shore along the dry part of its edge: never set in the water, its route solved aga | AssertionError: expected [ 3965, 3966 ] to not deeply equal [ 3965, 3966 ]
+      red: small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the nex | AssertionError: expected [ { x: 852, y: -27537 } ] to deep equally contain { x: 643, y: -26955 }
+      red: small site 7, gate 1: with clear points on that side alone, none holds and the route leaves by another edge | AssertionError: expected [ 2760, 2681 ] to not deeply equal [ 2760, 2681 ]
+      red: small site 2, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as ( | AssertionError: expected [ 4370, 4371 ] to not deeply equal [ 4370, 4371 ]
+      red: every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of thre | AssertionError: expected true to be false // Object.is equality
+      red: stands clear of the shore, strictly between the nodes of its own edge, at one point in every record | Error: Property failed after 2 tests
+
+== mutants
+  BASE               no mutation                                                            rc 0 79 passed 0 failed 
+  M0    slice.ts     pinGates moves no gate (the fix off in finish)                         rc 1 66 passed 13 failed KILLED
+           shore: gate 0, the pond's shore leaving the road outwards: the near
+           shore: gate 1, the pond's shore leaving the road outwards: the near
+           shore: gate 2, the pond's shore leaving the road outwards: the near
+           shore: gate 0, the pond's shore leaving the road inwards: the neare
+           … 9 more
+  M1    gates.ts     the distance compared with 25 cm                                       rc 1 66 passed 13 failed KILLED
+           shore: gate 0, the pond's shore leaving the road outwards: the near
+           shore: gate 1, the pond's shore leaving the road outwards: the near
+           shore: gate 2, the pond's shore leaving the road outwards: the near
+           shore: gate 0, the pond's shore leaving the road inwards: the neare
+           … 9 more
+  M2    gates.ts     the distance 26 cm (no +1)                                             rc 1 67 passed 12 failed KILLED
+           shore: gate 0, the pond's shore leaving the road outwards: the near
+           shore: gate 1, the pond's shore leaving the road outwards: the near
+           shore: gate 2, the pond's shore leaving the road outwards: the near
+           shore: gate 0, the pond's shore leaving the road inwards: the neare
+           … 8 more
+  M3    slice.ts     the outline's vertex left behind                                       rc 1 71 passed 8 failed KILLED
+           shore: gate 0, the pond's shore leaving the road outwards: the near
+           shore: gate 1, the pond's shore leaving the road outwards: the near
+           shore: gate 2, the pond's shore leaving the road outwards: the near
+           shore: gate 0, the pond's shore leaving the road inwards: the neare
+           … 4 more
+  M4    slice.ts     the gate site left behind                                              rc 1 71 passed 8 failed KILLED
+           shore: gate 0, the pond's shore leaving the road outwards: the near
+           shore: gate 1, the pond's shore leaving the road outwards: the near
+           shore: gate 2, the pond's shore leaving the road outwards: the near
+           shore: gate 0, the pond's shore leaving the road inwards: the neare
+           … 4 more
+  M5    slice.ts     the destination left behind                                            rc 1 71 passed 8 failed KILLED
+           shore: gate 0, the pond's shore leaving the road outwards: the near
+           shore: gate 1, the pond's shore leaving the road outwards: the near
+           shore: gate 2, the pond's shore leaving the road outwards: the near
+           shore: gate 0, the pond's shore leaving the road inwards: the neare
+           … 4 more
+  M6    gates.ts     the first direction only (inward)                                      rc 1 74 passed 5 failed KILLED
+           shore: gate 0, the pond's shore leaving the road outwards: the near
+           shore: gate 1, the pond's shore leaving the road outwards: the near
+           shore: gate 2, the pond's shore leaving the road outwards: the near
+           shore: every gate of the site beside a pond of its own: each moves,
+           … 1 more
+  M7    gates.ts     one direction only (outward)                                           rc 1 76 passed 3 failed KILLED
+           shore: gate 0, the pond's shore leaving the road inwards: the neare
+           shore: a dry gate on a deck edge, 20 cm short of the bank, moves aw
+           shore: the same gate with a second shore along the dry part of its 
+  M8    levelset.ts  the outline's check dropped (the fall-back to the next point)          rc 1 77 passed 2 failed KILLED
+           shore: small site 7, gate 1: the nearest clear point would carry a 
+           shore: small site 7, gate 1: with clear points on that side alone, 
+  M9    slice.ts     the hugging edge not blocked in the re-solve                           rc 1 76 passed 3 failed KILLED
+           shore: small site 7, gate 1: with clear points on that side alone, 
+           shore: small site 2, gate 0: the gate stands on another edge, no ga
+           shore: every edge shut for a route stays shut: hugging ponds laid b
+  M10   slice.ts     the shut edges not kept over the attempts                              rc 1 78 passed 1 failed KILLED
+           shore: every edge shut for a route stays shut: hugging ponds laid b
+  M11   slice.ts     the loop's question dropped (asked only in finish)                     rc 1 75 passed 4 failed KILLED
+           shore: the same gate with a second shore along the dry part of its 
+           shore: small site 7, gate 1: with clear points on that side alone, 
+           shore: small site 2, gate 0: the gate stands on another edge, no ga
+           shore: every edge shut for a route stays shut: hugging ponds laid b
+  M12   gates.ts     clearPoint without the water test                                      rc 1 78 passed 1 failed KILLED
+           shore: the same gate with a second shore along the dry part of its 
+  M13   routes.ts    the edge shut inwards only (its outward direction left open)           rc 1 76 passed 3 failed KILLED
+           shore: small site 7, gate 1: with clear points on that side alone, 
+           shore: small site 2, gate 0: the gate stands on another edge, no ga
+           shore: every edge shut for a route stays shut: hugging ponds laid b
+  M14   gates.ts     the tie taken outwards                                                 rc 0 79 passed 0 failed SURVIVED
+  M15   slice.ts     the moved outline without the plaza's rings                            rc 1 77 passed 2 failed KILLED
+           one-selection: levelSet is called twice, in stageOneSet and on the pick fie
+           one-selection: the reading finds each planted fault: a selection of its own
+  M16   slice.ts     a shore re-solve not counted against the cap of three                  rc 1 78 passed 1 failed KILLED
+           shore: every edge shut for a route stays shut: hugging ponds laid b
+  M17   lattice.ts   nearShore reads the first water face only                              rc 1 76 passed 3 failed KILLED
+           shore: every gate of the site beside a pond of its own: each moves,
+           shore: the same gate with a second shore along the dry part of its 
+           shore: every edge shut for a route stays shut: hugging ponds laid b
+  M18   gates.ts     the walk not kept between the nodes of the edge                        rc 0 79 passed 0 failed SURVIVED
+  M19   slice.ts     the shore asked before a gate in the water is dealt with (k overwritten) rc 0 79 passed 0 failed SURVIVED
+  M20   lattice.ts   nearShore skips the face's closing side                                rc 1 60 passed 19 failed KILLED
+           decks: the small river frame at seed 1409296145 (M0-x-06 cell/bridg
+           decks: the small river frame at seed 27 (M0-c-03 N-c1c-3)
+           decks: the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2)
+           decks: the small river frame at seed 396602230 (M0-x-06 cell/bridge
+           … 15 more
+  restore log: restored
+restored
+restored
+
+== NEAR
+  1 out/test/siting/levelset.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/one-selection.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/picks.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/plaza.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/selection.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/shore.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/threshold.test.ts
+
+== scan test
+  0
+
+== RELATED@1000
+  list rc 0; 295 files in 25 chunks; chunks with rc 25 ({'0': 19, '1': 6}); files seen 295; 3746 passed, 10 failed; seed 823190477; chunks without a report []; files not run []
+    red: bench/test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) the canary CITY record re-derived on this tree is the run's: a stage chang
+    red: packages/layout/test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL),
+    red: packages/layout/test/growth/s5ab/q173.test.ts > Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) relief-60 default seed 118 (the wall chain branch
+    red: packages/layout/test/growth/s5ab/q173.test.ts > Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) relief-3000 default seed 32 (gate:7's vertex leav
+    red: packages/layout/test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at 2 000 ha / 160 ha wa
+    red: packages/layout/test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at CITY (2 500 ha / 220
+    red: packages/layout/test/pipeline/base/run.test.ts > S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) the CITY frame with a river from the south at seed 5 (S8 left out): S4 build
+    red: packages/layout/test/pipeline/base/run.test.ts > S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) river at seed 5: S4 builds bridge:8 on a
+    red: packages/testkit/test/ladders/coverage.test.ts > the combined report (C-0109) every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered
+    red: packages/testkit/test/ladders/rungs-s8.test.ts > each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) cut/antenna — the small flat town (seed 6): a face whose ring carries a dead-end way
+
+== landed:verify
+  0 > plat-workspace@0.0.0 landed:verify /home/user/maps-architecture/plat
+> node tools/landed/verify.mjs -- flow-7 --item M0-c-01
+
+landed:verify flow-7 --item M0-c-01: ok (1 record)
+
+== scan
+  1 > plat-workspace@0.0.0 scan /home/user/maps-architecture/plat
+> tsx --conditions=plat-source scripts/bench.mjs scan
+
+scan: 2792 files (whole text 25, sources 1460, JSON strings 120, bytes only 1187); normalisationVersion 1
+scan: 120 hits (token 8, 3-gram 50, colour 0, file 0, list 62); 119 allowed, 1 unreviewed
+scan: unreviewed list hit at packages/layout/src/districts/s6.json:7 (list 154, a column from this line)
+scan: report /tmp/plat-bench/scan-report.json (19376 bytes)
+ ELIFECYCLE  Command failed with exit code 1.

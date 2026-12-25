@@ -1,0 +1,237 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -534833049 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-534833049 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/shore.test.ts (36 tests | 8 failed) 40574ms
+   ❯ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-CXXX) (8)
+     × gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 28188ms
+     × gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 2256ms
+     × gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1972ms
+     × gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 1960ms
+     × every gate of the site beside a pond of its own: each moves, and the outline holds them all 194ms
+     × a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it 105ms
+   ❯ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-CXXX) (2)
+     × small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 719ms
+   ❯ every gate of a small site with a random pond beside a gate (C-CXXX) (1)
+     × stands clear of the shore, strictly between the nodes of its own edge, at one point in every record 879ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-CXXX) > gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected { x: 21301, y: 17593 } to deeply equal { x: 21613, y: 17578 }
+
+- Expected
++ Received
+
+  {
+-   "x": 21613,
+-   "y": 17578,
++   "x": 21301,
++   "y": 17593,
+  }
+
+ ❯ expectOnePointEach test/siting/shore.test.ts:72:82
+     70|     expect(vertexIndex(s.levelSet.outline, g.at)).toBeGreaterThanOrEqu…
+     71|     expect(s.gateSites[i]).toMatchObject({ ordinal: g.ordinal, at: g.a…
+     72|     expect(s.destinations.find((d) => d.id === `gate:${String(g.ordina…
+       |                                                                                  ^
+     73|   }
+     74|   expect(s.gateSites.length).toBe(s.gates.length);
+ ❯ test/siting/shore.test.ts:123:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-CXXX) > gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected { x: -22367, y: -15254 } to deeply equal { x: -22670, y: -15337 }
+
+- Expected
++ Received
+
+  {
+-   "x": -22670,
+-   "y": -15337,
++   "x": -22367,
++   "y": -15254,
+  }
+
+ ❯ expectOnePointEach test/siting/shore.test.ts:72:82
+     70|     expect(vertexIndex(s.levelSet.outline, g.at)).toBeGreaterThanOrEqu…
+     71|     expect(s.gateSites[i]).toMatchObject({ ordinal: g.ordinal, at: g.a…
+     72|     expect(s.destinations.find((d) => d.id === `gate:${String(g.ordina…
+       |                                                                                  ^
+     73|   }
+     74|   expect(s.gateSites.length).toBe(s.gates.length);
+ ❯ test/siting/shore.test.ts:123:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-CXXX) > gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected { x: 21098, y: -17257 } to deeply equal { x: 21410, y: -17268 }
+
+- Expected
++ Received
+
+  {
+-   "x": 21410,
+-   "y": -17268,
++   "x": 21098,
++   "y": -17257,
+  }
+
+ ❯ expectOnePointEach test/siting/shore.test.ts:72:82
+     70|     expect(vertexIndex(s.levelSet.outline, g.at)).toBeGreaterThanOrEqu…
+     71|     expect(s.gateSites[i]).toMatchObject({ ordinal: g.ordinal, at: g.a…
+     72|     expect(s.destinations.find((d) => d.id === `gate:${String(g.ordina…
+       |                                                                                  ^
+     73|   }
+     74|   expect(s.gateSites.length).toBe(s.gates.length);
+ ❯ test/siting/shore.test.ts:123:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-CXXX) > gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected { x: 21301, y: 17593 } to deeply equal { x: 20987, y: 17608 }
+
+- Expected
++ Received
+
+  {
+-   "x": 20987,
+-   "y": 17608,
++   "x": 21301,
++   "y": 17593,
+  }
+
+ ❯ expectOnePointEach test/siting/shore.test.ts:72:82
+     70|     expect(vertexIndex(s.levelSet.outline, g.at)).toBeGreaterThanOrEqu…
+     71|     expect(s.gateSites[i]).toMatchObject({ ordinal: g.ordinal, at: g.a…
+     72|     expect(s.destinations.find((d) => d.id === `gate:${String(g.ordina…
+       |                                                                                  ^
+     73|   }
+     74|   expect(s.gateSites.length).toBe(s.gates.length);
+ ❯ test/siting/shore.test.ts:123:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-CXXX) > every gate of the site beside a pond of its own: each moves, and the outline holds them all
+AssertionError: expected { x: 21301, y: 17593 } to deeply equal { x: 21619, y: 17578 }
+
+- Expected
++ Received
+
+  {
+-   "x": 21619,
+-   "y": 17578,
++   "x": 21301,
++   "y": 17593,
+  }
+
+ ❯ expectOnePointEach test/siting/shore.test.ts:72:82
+     70|     expect(vertexIndex(s.levelSet.outline, g.at)).toBeGreaterThanOrEqu…
+     71|     expect(s.gateSites[i]).toMatchObject({ ordinal: g.ordinal, at: g.a…
+     72|     expect(s.destinations.find((d) => d.id === `gate:${String(g.ordina…
+       |                                                                                  ^
+     73|   }
+     74|   expect(s.gateSites.length).toBe(s.gates.length);
+ ❯ test/siting/shore.test.ts:133:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-CXXX) > a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it
+AssertionError: expected { x: 24702, y: 6545 } to deeply equal { x: 24694, y: 6545 }
+
+- Expected
++ Received
+
+  {
+-   "x": 24694,
++   "x": 24702,
+    "y": 6545,
+  }
+
+ ❯ expectOnePointEach test/siting/shore.test.ts:72:82
+     70|     expect(vertexIndex(s.levelSet.outline, g.at)).toBeGreaterThanOrEqu…
+     71|     expect(s.gateSites[i]).toMatchObject({ ordinal: g.ordinal, at: g.a…
+     72|     expect(s.destinations.find((d) => d.id === `gate:${String(g.ordina…
+       |                                                                                  ^
+     73|   }
+     74|   expect(s.gateSites.length).toBe(s.gates.length);
+ ❯ test/siting/shore.test.ts:165:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-CXXX) > small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds
+AssertionError: expected { x: 643, y: -26955 } to deeply equal { x: 852, y: -27537 }
+
+- Expected
++ Received
+
+  {
+-   "x": 852,
+-   "y": -27537,
++   "x": 643,
++   "y": -26955,
+  }
+
+ ❯ expectOnePointEach test/siting/shore.test.ts:72:82
+     70|     expect(vertexIndex(s.levelSet.outline, g.at)).toBeGreaterThanOrEqu…
+     71|     expect(s.gateSites[i]).toMatchObject({ ordinal: g.ordinal, at: g.a…
+     72|     expect(s.destinations.find((d) => d.id === `gate:${String(g.ordina…
+       |                                                                                  ^
+     73|   }
+     74|   expect(s.gateSites.length).toBe(s.gates.length);
+ ❯ test/siting/shore.test.ts:196:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > every gate of a small site with a random pond beside a gate (C-CXXX) > stands clear of the shore, strictly between the nodes of its own edge, at one point in every record
+Error: Property failed after 2 tests
+{ seed: -534833049, path: "1:0:0:0:0:0", endOnFailure: true }
+Counterexample: [1,0,0,60,1,false]
+Shrunk 5 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ Object.assert ../../tools/vitest/fuzz-seed.mjs:62:38
+     60|   const fc = real.default ?? real;
+     61|   const runners = {
+     62|     assert: (property, params) => fc.assert(property, withRunSeed(para…
+       |                                      ^
+     63|     check: (property, params) => fc.check(property, withRunSeed(params…
+     64|     sample: (generator, params) => fc.sample(generator, withRunSeed(pa…
+ ❯ test/siting/shore.test.ts:268:8
+
+Caused by: AssertionError: expected { x: -20008, y: 19821 } to deeply equal { x: -19980, y: 19822 }
+
+- Expected
++ Received
+
+  {
+-   "x": -19980,
+-   "y": 19822,
++   "x": -20008,
++   "y": 19821,
+  }
+
+ ❯ expectOnePointEach test/siting/shore.test.ts:72:82
+ ❯ test/siting/shore.test.ts:275:9
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ Object.assert ../../tools/vitest/fuzz-seed.mjs:62:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 28 passed (36)
+   Start at  06:15:49
+   Duration  45.82s (tests 89%, transform 9%, import 2%)
+

@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/corner.test.ts (8 tests | 7 skipped) 473010ms
+   ✓ relief-60 `default`, CITY, seed 42, stage 2: the town's own input, frozen (C-0567) (1)
+     ✓ commits, one simple closed wall with every gate on it, on the ring with its acute corner parted 473007ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 7 skipped (8)
+   Start at  12:17:23
+   Duration  476.33s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/out/full-corner.json

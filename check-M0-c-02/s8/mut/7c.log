@@ -1,0 +1,416 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/md/plat
+
+ ✓ |layout| test/enceinte/strips.test.ts (16 tests) 75921ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 2055ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1535ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 1391ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 1275ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 1059ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 912ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 1277ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 1906ms
+   ✓ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 25387ms
+     ✓ seed 1: no line loose, 4 inner and 7 outer strips (742 m loose in 7 runs before the round, 1 inner and 5 outer strips) 17123ms
+     ✓ seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 21725ms
+ ❯ |layout| test/enceinte/oneroad.test.ts (14 tests | 1 failed) 3850ms
+   ❯ one corridor a road: the whole route in the place of its window (Q244; C-0567) (11)
+     ✓ P2 a road that turns along the wall, its window up to the turn: the lines of the whole route given as the stop alone 548ms
+     ✓ P2 a road that turns along the wall, all turned by 0.37 rad, its window beyond the turn: the lines of the whole route given as the stop alone 321ms
+     ✓ P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone 316ms
+     ✓ P2 a road that weaves over the glacis line, a window of five: the lines of the whole route given as the stop alone 332ms
+     ✓ P2 a road that weaves over the glacis line, all turned by 0.37 rad, a window of five: the lines of the whole route given as the stop alone 318ms
+     ✓ P3 a road straight out of its gate: its route runs in no strip beyond the window, and the lines are the window's 255ms
+     × P4 two gates, one road straight, the other along the wall: the route stands for its own gate's window, never another's 285ms
+     ✓ P4, P6 two gates on one shared road, turned by 0 rad: both sides typed, no line loose 204ms
+     ✓ P4, P6 two gates on one shared road, turned by 0.37 rad: both sides typed, no line loose 195ms
+     ✓ P4, P6 two gates on one shared road, turned by 0.8 rad: both sides typed, no line loose 171ms
+     ✓ P4, P6 two gates on one shared road, turned by 1.2 rad: both sides typed, no line loose 178ms
+   ✓ the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) (3)
+     ✓ G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none 303ms
+     ✓ G5 two gaps: two runs, the longest first 151ms
+     ✓ G4 a clean wall round one with a gap: its own list is empty 268ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P4 two gates, one road straight, the other along the wall: the route stands for its own gate's window, never another's
+AssertionError: expected { inner: [ [ { …(2) }, …(7) ] ], …(1) } to deeply equal { inner: [ …(2) ], …(1) }
+
+- Expected
++ Received
+
+@@ -12,28 +12,10 @@
+        {
+          "x": -19200,
+          "y": -19200,
+        },
+        {
+-         "x": -700,
+-         "y": -19200,
+-       },
+-       {
+-         "x": -700,
+-         "y": -20000,
+-       },
+-     ],
+-     [
+-       {
+-         "x": 700,
+-         "y": -20000,
+-       },
+-       {
+-         "x": 700,
+-         "y": -19200,
+-       },
+-       {
+          "x": 19200,
+          "y": -19200,
+        },
+        {
+          "x": 19200,
+@@ -53,16 +35,140 @@
+        },
+      ],
+    ],
+    "outer": [
+      [
++       {
++         "x": -21250,
++         "y": -700,
++       },
++       {
++         "x": -21350,
++         "y": -693,
++       },
+        {
+-         "x": 700,
+-         "y": -20000,
++         "x": -21447,
++         "y": -672,
+        },
+        {
+-         "x": 700,
++         "x": -21491,
++         "y": -656,
++       },
++       {
++         "x": -21483,
++         "y": -19773,
++       },
++       {
++         "x": -21498,
++         "y": -19924,
++       },
++       {
++         "x": -21498,
++         "y": -20076,
++       },
++       {
++         "x": -21490,
++         "y": -20152,
++       },
++       {
++         "x": -21483,
++         "y": -20227,
++       },
++       {
++         "x": -21467,
++         "y": -20302,
++       },
++       {
++         "x": -21452,
++         "y": -20376,
++       },
++       {
++         "x": -21429,
++         "y": -20449,
++       },
++       {
++         "x": -21407,
++         "y": -20521,
++       },
++       {
++         "x": -21347,
++         "y": -20661,
++       },
++       {
++         "x": -21273,
++         "y": -20793,
++       },
++       {
++         "x": -21229,
++         "y": -20856,
++       },
++       {
++         "x": -21186,
++         "y": -20918,
++       },
++       {
++         "x": -21136,
++         "y": -20976,
++       },
++       {
++         "x": -21087,
++         "y": -21033,
++       },
++       {
++         "x": -21032,
++         "y": -21086,
++       },
++       {
++         "x": -20977,
++         "y": -21138,
++       },
++       {
++         "x": -20917,
++         "y": -21185,
++       },
++       {
++         "x": -20857,
++         "y": -21231,
++       },
++       {
++         "x": -20792,
++         "y": -21272,
++       },
++       {
++         "x": -20728,
++         "y": -21312,
++       },
++       {
++         "x": -20592,
++         "y": -21378,
++       },
++       {
++         "x": -20520,
++         "y": -21405,
++       },
++       {
++         "x": -20449,
++         "y": -21431,
++       },
++       {
++         "x": -20375,
++         "y": -21450,
++       },
++       {
++         "x": -20302,
++         "y": -21469,
++       },
++       {
++         "x": -20227,
++         "y": -21481,
++       },
++       {
++         "x": -20152,
++         "y": -21492,
++       },
++       {
++         "x": -20000,
+          "y": -21500,
+        },
+        {
+          "x": 20000,
+          "y": -21500,
+@@ -275,148 +381,70 @@
+          "x": -20550,
+          "y": 15000,
+        },
+        {
+          "x": -20550,
+-         "y": 700,
+-       },
+-       {
+-         "x": -20000,
+          "y": 700,
+        },
+      ],
+      [
+        {
+          "x": -20000,
+          "y": -700,
+-       },
+-       {
+-         "x": -21491,
+-         "y": -656,
+-       },
+-       {
+-         "x": -21483,
+-         "y": -19773,
+-       },
+-       {
+-         "x": -21498,
+-         "y": -19924,
+-       },
+-       {
+-         "x": -21498,
+-         "y": -20076,
+-       },
+-       {
+-         "x": -21490,
+-         "y": -20152,
+-       },
+-       {
+-         "x": -21483,
+-         "y": -20227,
+-       },
+-       {
+-         "x": -21467,
+-         "y": -20302,
+-       },
+-       {
+-         "x": -21452,
+-         "y": -20376,
+-       },
+-       {
+-         "x": -21429,
+-         "y": -20449,
+-       },
+-       {
+-         "x": -21407,
+-         "y": -20521,
+-       },
+-       {
+-         "x": -21347,
+-         "y": -20661,
+-       },
+-       {
+-         "x": -21273,
+-         "y": -20793,
+-       },
+-       {
+-         "x": -21229,
+-         "y": -20856,
+-       },
+-       {
+-         "x": -21186,
+-         "y": -20918,
+-       },
+-       {
+-         "x": -21136,
+-         "y": -20976,
+-       },
+-       {
+-         "x": -21087,
+-         "y": -21033,
+        },
+        {
+-         "x": -21032,
+-         "y": -21086,
+-       },
+-       {
+-         "x": -20977,
+-         "y": -21138,
+-       },
+-       {
+-         "x": -20917,
+-         "y": -21185,
+-       },
+-       {
+-         "x": -20857,
+-         "y": -21231,
+-       },
+-       {
+-         "x": -20792,
+-         "y": -21272,
+-       },
+-       {
+-         "x": -20728,
+-         "y": -21312,
++         "x": -19200,
++         "y": -700,
+        },
++     ],
++     [
+        {
+-         "x": -20592,
+-         "y": -21378,
++         "x": -19200,
++         "y": 700,
+        },
+        {
+-         "x": -20520,
+-         "y": -21405,
++         "x": -20000,
++         "y": 700,
+        },
++     ],
++     [
+        {
+-         "x": -20449,
+-         "y": -21431,
++         "x": -21250,
++         "y": -700,
+        },
+        {
+-         "x": -20375,
+-         "y": -21450,
++         "x": -20000,
++         "y": -700,
+        },
++     ],
++     [
+        {
+-         "x": -20302,
+-         "y": -21469,
++         "x": -20000,
++         "y": 700,
+        },
+        {
+-         "x": -20227,
+-         "y": -21481,
++         "x": -20550,
++         "y": 700,
+        },
++     ],
++     [
+        {
+-         "x": -20152,
+-         "y": -21492,
++         "x": -21250,
++         "y": -700,
+        },
+        {
+          "x": -20000,
+-         "y": -21500,
++         "y": -700,
+        },
++     ],
++     [
+        {
+-         "x": -700,
+-         "y": -21500,
++         "x": -20000,
++         "y": 700,
+        },
+        {
+-         "x": -700,
+-         "y": -20000,
++         "x": -20550,
++         "y": 700,
+        },
+      ],
+    ],
+  }
+
+ ❯ test/enceinte/oneroad.test.ts:86:24
+     84|     const both = strips(0, (at) => ({ stops: [road(at, SOUTH, straight…
+     85|     const once = strips(0, (at) => ({ stops: [road(at, SOUTH, straight…
+     86|     expect(both.lines).toEqual(once.lines);
+       |                        ^
+     87|     expect(both.faces).toEqual(once.faces);
+     88|   }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 29 passed (30)
+   Start at  15:52:24
+   Duration  84.73s (tests 94%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/7c.json

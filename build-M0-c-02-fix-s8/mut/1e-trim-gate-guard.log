@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/crossing.test.ts (16 tests | 1 failed) 164ms
+   ❯ LINE 1 — a settled bank never leaves the wall over the water (C-0567) (10)
+     × P1 as drawn: a gate among the walked points stays on the ring 35ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (16)
+   Start at  12:17:24
+   Duration  6.40s (transform 83%, import 13%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.04s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 316404591 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=316404591 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 as drawn: a gate among the walked points stays on the ring
+AssertionError: expected [ '-200,0', '10000,10000', …(4) ] to include '0,0'
+ ❯ test/enceinte/crossing.test.ts:75:29
+     73|       expect(r.crossings[0].clear).toBe(true);
+     74|       expect([r.crossings[0].entry.y, r.crossings[0].exit.y].sort((a, …
+     75|       expect(r.ring.map(k)).toContain(k(gate));
+       |                             ^
+     76|       expect(r.over).toBeLessThanOrEqual(2);
+     77|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,286 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 842763897 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=842763897 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/shore.test.ts (36 tests | 13 failed) 36188ms
+   ❯ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) (8)
+     × gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 646ms
+     × gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 17906ms
+     × gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 15653ms
+     × gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 220ms
+     × every gate of the site beside a pond of its own: each moves, and the outline holds them all 108ms
+     × a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands 79ms
+     × a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it 81ms
+     × the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge 106ms
+   ❯ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0566) (2)
+     × small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 138ms
+     × small site 7, gate 1: with clear points on that side alone, none holds and the route leaves by another edge 221ms
+   ❯ an edge that hugs the shore from end to end is shut and the route solved again (C-0566) (2)
+     × small site 2, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it 75ms
+     × every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved 60ms
+   ❯ every gate of a small site with a random pond beside a gate (C-0566) (1)
+     × stands clear of the shore, strictly between the nodes of its own edge, at one point in every record 395ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected 'E_INVARIANT trace: gate gate:0 is not…' to be 'committed' // Object.is equality
+
+Expected: "committed"
+Received: "E_INVARIANT trace: gate gate:0 is not on the committed trace at its point (§4.2 S3 (9))"
+
+ ❯ expectCommits test/siting/shore.test.ts:83:56
+     81|   const sets = faces.map((f, i) => handBuildWater(k, f, `pond:${String…
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+       |                                                        ^
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+     85| }
+ ❯ test/siting/shore.test.ts:116:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected 'E_INVARIANT trace: gate gate:1 is not…' to be 'committed' // Object.is equality
+
+Expected: "committed"
+Received: "E_INVARIANT trace: gate gate:1 is not on the committed trace at its point (§4.2 S3 (9))"
+
+ ❯ expectCommits test/siting/shore.test.ts:83:56
+     81|   const sets = faces.map((f, i) => handBuildWater(k, f, `pond:${String…
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+       |                                                        ^
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+     85| }
+ ❯ test/siting/shore.test.ts:116:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected 'E_SELF_INTERSECT F-WALL: the trace to…' to be 'committed' // Object.is equality
+
+Expected: "committed"
+Received: "E_SELF_INTERSECT F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)"
+
+ ❯ expectCommits test/siting/shore.test.ts:83:56
+     81|   const sets = faces.map((f, i) => handBuildWater(k, f, `pond:${String…
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+       |                                                        ^
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+     85| }
+ ❯ test/siting/shore.test.ts:116:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > every gate of the site beside a pond of its own: each moves, and the outline holds them all
+AssertionError: expected [ { x: 21301, y: 17593 }, …(2) ] to deeply equal [ { x: 21619, y: 17578 }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": 21619,
+-     "y": 17578,
++     "x": 21301,
++     "y": 17593,
+    },
+    {
+-     "x": -22675,
+-     "y": -15338,
++     "x": -22367,
++     "y": -15254,
+    },
+    {
+-     "x": 21416,
+-     "y": -17268,
++     "x": 21098,
++     "y": -17257,
+    },
+  ]
+
+ ❯ test/siting/shore.test.ts:131:38
+    129|     const ponds = dry.gates.map((g) => pondBeside(dry, g, -500, 300, 2…
+    130|     const s = s3Slice(wet(2, ponds));
+    131|     expect(s.gates.map((g) => g.at)).toEqual(dry.gates.map((g) => near…
+       |                                      ^
+    132|     expect(s.levelSet.outline).toEqual(dry.gates.reduce((o, g) => swap…
+    133|     expectOnePointEach(s, ponds);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands
+AssertionError: expected { x: 21301, y: 17593 } to not deeply equal { x: 21301, y: 17593 }
+
+Compared values have no visual difference.
+
+ ❯ test/siting/shore.test.ts:147:38
+    145|     expect(near.d).toBeGreaterThan(25);
+    146|     expect(near.d).toBeLessThanOrEqual(CLEAR_CM);
+    147|     expect(gateOf(near.s, 0).at).not.toEqual(g.at);
+       |                                      ^
+    148|     const far = at(29);
+    149|     expect(far.d).toBeGreaterThan(CLEAR_CM);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it
+AssertionError: expected 24702 to be 24694 // Object.is equality
+
+- Expected
++ Received
+
+- 24694
++ 24702
+
+ ❯ test/siting/shore.test.ts:164:20
+    162|     expect(P(Math.round((u.x + v.x) / 2), Math.round((u.y + v.y) / 2))…
+    163|     expect(insideRing(band, v, true)).toBe(true);
+    164|     expect(g.at.x).toBe(x0 - 28);
+       |                    ^
+    165|     expectOnePointEach(s, [band]);
+    166|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge
+AssertionError: expected [ 3965, 3966 ] to not deeply equal [ 3965, 3966 ]
+
+Compared values have no visual difference.
+
+ ❯ test/siting/shore.test.ts:177:35
+    175|     const pond = pondBeside(one, g, 17 - Math.hypot(g.at.x - u.x, g.at…
+    176|     const s = s3Slice(site([band, pond]), { requestedN: 3 });
+    177|     expect(gateOf(s, 0).edge).not.toEqual(g.edge);
+       |                                   ^
+    178|     expect(s.gates.length).toBe(3);
+    179|     expectOnePointEach(s, [band, pond]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0566) > small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds
+AssertionError: expected [ { x: 852, y: -27537 } ] to deep equally contain { x: 643, y: -26955 }
+
+- Expected:
+{
+  "x": 643,
+  "y": -26955,
+}
+
++ Received:
+[
+  {
+    "x": 852,
+    "y": -27537,
+  },
+]
+
+ ❯ test/siting/shore.test.ts:194:21
+    192|     expect(want.cm).toBeGreaterThan(first.cm);
+    193|     const s = s3Slice(wet(7, [pond]));
+    194|     expect(want.at).toContainEqual(gateOf(s, 1).at);
+       |                     ^
+    195|     expectOnlyMoved(dry, s, g);
+    196|     expectOnePointEach(s, [pond]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0566) > small site 7, gate 1: with clear points on that side alone, none holds and the route leaves by another edge
+AssertionError: expected [ 2760, 2681 ] to not deeply equal [ 2760, 2681 ]
+
+Compared values have no visual difference.
+
+ ❯ test/siting/shore.test.ts:208:35
+    206|     const s = s3Slice(wet(7, [pond]));
+    207|     expect(s.gates.length).toBe(dry.gates.length);
+    208|     expect(gateOf(s, 1).edge).not.toEqual(g.edge);
+       |                                   ^
+    209|     expectOnePointEach(s, [pond]);
+    210|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > an edge that hugs the shore from end to end is shut and the route solved again (C-0566) > small site 2, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it
+AssertionError: expected [ 4370, 4371 ] to not deeply equal [ 4370, 4371 ]
+
+Compared values have no visual difference.
+
+ ❯ test/siting/shore.test.ts:230:24
+    228|     expect(s.report.gatesDropped).toBe(0);
+    229|     const h = gateOf(s, 0);
+    230|     expect(h.edge).not.toEqual(g.edge);
+       |                        ^
+    231|     const route = s.routes.find((r) => r.ordinal === 0)?.nodes ?? [];
+    232|     expect(route.some((n, i) => i > 0 && route[i - 1] === g.edge[0] &&…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > an edge that hugs the shore from end to end is shut and the route solved again (C-0566) > every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/siting/shore.test.ts:255:53
+    253|       if (k < 3) {
+    254|         expect(s.gates.length).toBe(dry.gates.length);
+    255|         expect(edges.has(gateOf(s, 0).edge.join())).toBe(false);
+       |                                                     ^
+    256|         expectOnePointEach(s, ponds);
+    257|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > every gate of a small site with a random pond beside a gate (C-0566) > stands clear of the shore, strictly between the nodes of its own edge, at one point in every record
+Error: Property failed after 2 tests
+{ seed: 842763897, path: "1:0:0:0:0", endOnFailure: true }
+Counterexample: [1,0,0,60,1,false]
+Shrunk 4 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ Object.assert ../../tools/vitest/fuzz-seed.mjs:62:38
+     60|   const fc = real.default ?? real;
+     61|   const runners = {
+     62|     assert: (property, params) => fc.assert(property, withRunSeed(para…
+       |                                      ^
+     63|     check: (property, params) => fc.check(property, withRunSeed(params…
+     64|     sample: (generator, params) => fc.sample(generator, withRunSeed(pa…
+ ❯ test/siting/shore.test.ts:268:8
+
+Caused by: AssertionError: gate 0: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ expectOnePointEach test/siting/shore.test.ts:69:63
+ ❯ test/siting/shore.test.ts:275:9
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ Object.assert ../../tools/vitest/fuzz-seed.mjs:62:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 23 passed (36)
+   Start at  06:32:26
+   Duration  39.81s (tests 91%, transform 7%, import 2%)
+

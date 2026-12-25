@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/md/plat
+
+ ✓ |layout| test/growth/s5ab/second-try.test.ts (5 tests) 174871ms
+   ✓ a later stage's second try (C-0567) (5)
+     ✓ the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 38946ms
+     ✓ nothing beside the wall: the strategy runs once 20980ms
+     ✓ a trace refused for another reason is not tried again 19328ms
+     ✓ the second try refused too: the first refusal is the answer 38876ms
+     ✓ a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 56738ms
+ ❯ |layout| test/enceinte/bandslack.test.ts (8 tests | 1 failed) 118343ms
+   ✓ the band under the insertion (C-0567) (4)
+     ✓ the slack is the insertion's fidelity bound, 2 · √2 · attractCm, in whole centimetres up 2ms
+     ✓ a way 20 cm beyond a side 39.9 m from its boundary: refused with the tag, committed with the slack, no side past the band 22416ms
+     ✓ a second way beyond the side the second try lays: it commits past the smaller band, within the whole one 20628ms
+     ✓ only the tagged refusal counts as the band moved 0ms
+   ❯ stage 1's second try (`traceWithStrips`; C-0567) (4)
+     ✓ the round town with the way beside its wall commits, in three batches: the trace refused, the trace again, the strips 22541ms
+     ✓ without the way: one trace batch and the strips', the line that of the trace alone 21728ms
+     ✓ a trace refused for another reason is not tried again 10054ms
+     × the second try refused too: the first refusal is the answer 20969ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/bandslack.test.ts > stage 1's second try (`traceWithStrips`; C-0567) > the second try refused too: the first refusal is the answer
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/enceinte/bandslack.test.ts:154:28
+    152|     const t = town([FIRST.way], { n: 2, detail: 'planted: the second t…
+    153|     expect(t.r.ok).toBe(false);
+    154|     expect(bandMoved(t.r)).toBe(true);
+       |                            ^
+    155|     expect(t.batches).toBe(2);
+    156|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 12 passed (13)
+   Start at  15:40:51
+   Duration  329.62s (tests 89%, import 10%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/6e1.json

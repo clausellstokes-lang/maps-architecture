@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1327288467 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1327288467 draws the same cases (Q96, C-0057)
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  11:41:24
+   Duration  5.12s (transform 71%, import 22%, tests 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.48s · 71% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,10 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/s7/ma/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1231754868 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1231754868 draws the same cases (Q96, C-0057)
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 5 skipped (6)
+   Start at  09:02:11
+   Duration  202.29s (tests 98%, transform 1%)
+

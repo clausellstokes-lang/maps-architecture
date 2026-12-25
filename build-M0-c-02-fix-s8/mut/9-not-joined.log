@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/oneroad.test.ts (14 tests | 1 failed) 4324ms
+   ❯ the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) (3)
+     × G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none 393ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (14)
+   Start at  12:37:18
+   Duration  8.73s (tests 51%, transform 41%, import 8%)
+
+  Transform  |layout| transforming modules took 3.47s · 41% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1015993877 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1015993877 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) > G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none
+AssertionError: expected [ Array(81) ] to have a length of 1 but got 81
+
+- Expected
++ Received
+
+- 1
++ 81
+
+ ❯ test/enceinte/oneroad.test.ts:134:19
+    132|     expect(planted([]).s.loose).toEqual([]);
+    133|     const { loose } = planted([4]).s;
+    134|     expect(loose).toHaveLength(1);
+       |                   ^
+    135|     expect(loose[0].lengthCm).toBeGreaterThan(100_000);
+    136|     expect(loose[0].edges.length).toBeGreaterThan(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

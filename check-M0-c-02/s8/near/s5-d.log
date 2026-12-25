@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/s5seeds.test.ts (17 tests | 13 skipped) 433614ms
+   ✓ F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) (17)
+     ✓ the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 1: S1 – S5 commit, no bug 259149ms
+     ✓ the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 31: S1 – S5 commit, no bug 128199ms
+     ✓ RIVER from the north 900 ha (KI-10, R-30; Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 1: S1 – S5 commit, no bug 24156ms
+     ✓ RIVER from the north 900 ha (KI-10, R-30; Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 6: S1 – S5 commit, no bug 22106ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 13 skipped (17)
+   Start at  16:45:08
+   Duration  437.66s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/near/s5-d.json

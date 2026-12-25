@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/base/plat
+
+ ❯ |layout| test/growth/s5ab/held.test.ts (7 tests | 1 failed) 408141ms
+   ❯ the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) (7)
+     × relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 65200ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+AssertionError: expected 695 to be 700 // Object.is equality
+
+- Expected
++ Received
+
+- 700
++ 695
+
+ ❯ test/growth/s5ab/held.test.ts:151:48
+    149|         if (s3.boundary === null) return;
+    150|         expect(s3.boundary.threshold.t).toBe(T3_SEED13);
+    151|         expect(s3.boundary.set.outline.length).toBe(OUTLINE3_SEED13);
+       |                                                ^
+    152|         const wall2 = d.growth.stages[1].wall ?? [];
+    153|         expect(wall2.filter((p) => !insideOf(s3.boundary?.set.outline …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  13:49:09
+   Duration  411.64s (tests 99%, transform 1%)
+

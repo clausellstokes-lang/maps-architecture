@@ -1,0 +1,78 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/mc/plat
+
+ ❯ |layout| test/enceinte/corner.test.ts (8 tests | 1 failed) 421167ms
+   ❯ the corners parted, by hand (C-0567) (7)
+     ✓ (1) the later end is dropped 3ms
+     ✓ (2) else the earlier: the later end a pin 1ms
+     ✓ (3) else the free end is stepped back along its own side to the first centimetre more than 27 cm clear 3ms
+     ✓ neither end may move: nothing changes 0ms
+     × every place the end may step to lays a changed side over the water: nothing is stepped 9ms
+     ✓ a corner whose sides stand clear, and a short side whose sides run on, are left 0ms
+     ✓ a stepped shore pin stays pinned at its new place — in the mask, the pins and the pin points alike — and takes offset 0 2ms
+   ✓ relief-60 `default`, CITY, seed 42, stage 2: the town's own input, frozen (C-0567) (1)
+     ✓ commits, one simple closed wall with every gate on it, on the ring with its acute corner parted 421147ms
+ ✓ |layout| test/enceinte/fwall.test.ts (14 tests) 24849ms
+   ✓ F-WALL's trace rungs (C-0085) (8)
+     ✓ a 60 m notch (narrower than twice the band) whose walls the pull brings together self-touches; the re-offset rung repairs it 2173ms
+     ✓ with a gate on the wall of a second, 70 m notch the re-offset would close over, the re-offset loses the gate and the union-simplify rung repairs the trace 2539ms
+     ✓ a trace crossing the core that neither rung repairs is refused, E_SELF_INTERSECT, nothing committed 4627ms
+     ✓ a boundary as given that touches itself (a slot 20 cm wide, a gate on its wall) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim (RL2; C-0474) 6985ms
+   ✓ the pull's own crossings undone (Q122, Q88 / Q46; C-0474) (4)
+     ✓ property: on a simple ring, any pull along the normals untangles to a line no two sides of which touch (fast-check) 1537ms
+     ✓ property: the smoothing kept simple leaves a simple line simple, its pins exact (fast-check) 4473ms
+   ✓ the retries on our own intermediates (C-0474; N-67, N-68) (2)
+     ✓ the pull untangled: both rungs lose the gate in a 9 m notch, and the trace commits on the pull with its own crossings undone 2344ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) > every place the end may step to lays a changed side over the water: nothing is stepped
+AssertionError: expected [ Array(3) ] to deeply equal [ null, null, null ]
+
+- Expected
++ Received
+
+  [
+-   null,
+-   null,
+-   null,
++   Set {
++     "10000,0",
++     "33,0",
++     "20,24",
++     "10000,6000",
++     "15000,3000",
++   },
++   Set {
++     "15000,3000",
++     "10000,6000",
++     "20,24",
++     "33,0",
++     "10000,0",
++   },
++   Set {
++     "20,24",
++     "10000,6000",
++     "15000,3000",
++     "10000,0",
++     "33,0",
++   },
+  ]
+
+ ❯ test/enceinte/corner.test.ts:58:54
+     56|
+     57|   it('every place the end may step to lays a changed side over the wat…
+     58|     expect(passes([B], wetSides([POND, SLIVER], 0))).toEqual([null, nu…
+       |                                                      ^
+     59|   });
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 21 passed (22)
+   Start at  15:21:15
+   Duration  449.88s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/3c.json

@@ -1,0 +1,48 @@
+1a	LINE 1	KILLED	5 red	only the exit's land side read
+1b	LINE 1	KILLED	6 red	only the entry's land side read
+1c	LINE 1	KILLED	7 red	the contact condition left out of the route
+1d	LINE 1	KILLED	2 red	the spur kept (runStraight never called)
+1e	LINE 1	KILLED	2 red	the trimming's gate guard dropped
+1f	LINE 1	KILLED	2 red	the trimming's band test dropped
+1g	LINE 1	KILLED	2 red	the failed route handed on as clear (the unsettled crossing marked clear)
+1h	LINE 1	KILLED	2 red	the failed route handed on as settled (the settling not undone)
+2a	LINE 2	KILLED	1 red	only the entry's walk cut back
+2b	LINE 2	KILLED	2 red	only the exit's walk cut back
+2c	LINE 2	KILLED	3 red	the nearest repeated point taken
+2d	LINE 2	KILLED	3 red	only a route made by line 1 cut back
+2e	LINE 2	KILLED	3 red	the keep set left as it was
+2f	LINE 2	KILLED	2 red	cutBack's gate guard dropped
+3a	LINE 3	KILLED	1 red	the second pass left out
+3b	LINE 3	KILLED	3 red	step (3) left out
+3c	LINE 3	KILLED	1 red	step (3)'s dry test dropped
+3d	LINE 3	KILLED	2 red	the clearance taken at the touch itself (26 cm, not 27)
+X131b	LINE 4	KILLED	5 red	the arena's ways never read as stops
+X132c	LINE 4	KILLED	1 red	a side takes the narrowest value the profile reaches on it
+X132d	LINE 4	KILLED	1 red	a lost knot gives the profile's narrowest value
+XF1	LINE 4	KILLED	1 red	the untangle retry dropped
+XN1	LINE 4	KILLED	1 red	mergedNear's fixed guards dropped
+XD1	LINE 4	KILLED	1 red	any refusal of a setback chain's insertion skipped
+5a	LINE 5	KILLED	1 red	any other value of PLAT_SITE_SEEDS read as reduced, no error
+5b	LINE 5	KILLED	1 red	a seed file reads the environment itself (bracket form)
+6a	LINE 6	KILLED	1 red	the slack at 26 cm
+6b	LINE 6	KILLED	1 red	the proofs held to the smaller band
+6c	LINE 6	KILLED	3 red	the second try on the first seam
+6d	LINE 6	KILLED	3 red	the second try on any refusal
+6e1	LINE 6	KILLED	1 red	the second try's refusal returned (stage 1)
+6e2	LINE 6	KILLED	1 red	the second try's refusal returned (later stages)
+7a	LINE 7	KILLED	12 red	the window kept beside the whole route
+7b	LINE 7	KILLED	1 red	the stop's path left as the window's
+7c	LINE 7	KILLED	1 red	a corridor put in another gate's window's place
+8a	LINE 8	KILLED	9 red	the stub always
+8b	LINE 8	KILLED	36 red	the width not passed
+8c	LINE 8	KILLED	2 red	the end of a run taken
+8d	LINE 8	KILLED	2 red	(c) left out: a corridor a gate, not a run
+8e	LINE 8	KILLED	3 red	(d) left out: the cap's direction never turned
+8f	LINE 8	KILLED	8 red	half the width
+9a	LINE 9	KILLED	9 red	every setback edge listed (one direction looked up twice)
+9b	LINE 9	KILLED	3 red	runs not joined
+9c	LINE 9	KILLED	1 red	every enceinte's edges read
+9d	LINE 9	KILLED	1 red	the shortest first
+9e	LINE 9	KILLED	2 red	the bound dropped
+9f	LINE 9	KILLED	1 red	the count of S5a dropped
+9g	LINE 9	KILLED	1 red	OWN: the bound at the inner strip's width

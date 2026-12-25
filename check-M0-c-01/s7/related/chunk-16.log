@@ -1,0 +1,77 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 789ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 626ms
+ ✓ |layout| test/siting/field.test.ts (8 tests) 604ms
+   ✓ the field T (6)
+     ✓ the water-pull term at weight 0 is byte-identical to the term absent; at a positive weight it lowers T 411ms
+ ✓ |layout| test/siting/fwall.test.ts (10 tests) 2747ms
+   ✓ F-WALL's gate rungs (C-0085) (10)
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 369ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3) 791ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 936ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1878ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 414ms
+     ✓ seed 7: N gates, each on the level set at its route's first point at T = t₁, none shared 431ms
+   ✓ destinations and gate sites (§4.2 S3 (13), C-0032) (2)
+     ✓ is deterministic: the same seed gives the same slice, byte for byte 345ms
+ ✓ |layout| test/siting/levelset.test.ts (18 tests) 3237ms
+   ✓ the stage-1 level set (C-0017) (18)
+     ✓ seed 1: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 1148ms
+     ✓ seed 7: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 688ms
+     ✓ seed 20251005: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 780ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 1115ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 587ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 6399ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 439ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 591ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 3101ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1677ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 3246ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 2006ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 494ms
+     ✓ seed 20251005: the slice's plaza is at the nucleus and its vertices are the attach points 349ms
+ ✓ |layout| test/siting/selection.test.ts (9 tests) 18310ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (7)
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 5752ms
+   ✓ no source of the package writes what a kept selection stands on (2)
+     ✓ no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 6858ms
+     ✓ it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none 4894ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 892ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 632ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 51724ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 1198ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 455ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: under a tenth of the vertex reads that every side takes 49703ms
+ ✓ |layout| test/siting/shore.test.ts (36 tests) 51777ms
+   ✓ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) (8)
+     ✓ gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 21398ms
+     ✓ gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1766ms
+     ✓ gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1321ms
+     ✓ gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 1283ms
+     ✓ every gate of the site beside a pond of its own: each moves, and the outline holds them all 17511ms
+   ✓ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0566) (2)
+     ✓ small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 1861ms
+     ✓ small site 7, gate 1: with clear points on that side alone, none holds and the route leaves by another edge 724ms
+   ✓ an edge that hugs the shore from end to end is shut and the route solved again (C-0566) (2)
+     ✓ small site 2, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it 1472ms
+     ✓ every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved 322ms
+   ✓ every gate of a small site with a random pond beside a gate (C-0566) (1)
+     ✓ stands clear of the shore, strictly between the nodes of its own edge, at one point in every record 2950ms
+
+ Test Files  12 passed (12)
+      Tests  166 passed (166)
+   Start at  10:42:31
+   Duration  70.93s (tests 87%, transform 7%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/s7/related/chunk-16.json

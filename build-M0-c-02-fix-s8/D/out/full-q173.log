@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/q173sites.test.ts (8 tests) 1134655ms
+   ✓ Q173 / Q187 (a): the eight runs commit S5's stage-2 trace, every gate crossed at its floor or above (C-0556) (8)
+     ✓ relief-60 default seed 118 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 46333ms
+     ✓ relief-60 coarse seed 118 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 43817ms
+     ✓ relief-3000 default seed 32 (before the round: gate:7 off the trace): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 152542ms
+     ✓ relief-3000 coarse seed 32 (before the round: gate:7 off the trace): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 156271ms
+     ✓ relief-3000 default seed 81 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 165969ms
+     ✓ relief-3000 coarse seed 81 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 156482ms
+     ✓ relief-3000 default seed 188 (before the round: gate:9 off the trace): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 193766ms
+     ✓ relief-3000 coarse seed 188 (before the round: gate:9 off the trace): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 219468ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:31:37
+   Duration  1137.95s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/out/full-q173.json

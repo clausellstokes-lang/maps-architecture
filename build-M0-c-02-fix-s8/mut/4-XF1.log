@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/fwall.test.ts (14 tests | 1 failed) 26966ms
+   ❯ the retries on our own intermediates (C-0474; N-67, N-68) (2)
+     × the pull untangled: both rungs lose the gate in a 9 m notch, and the trace commits on the pull with its own crossings undone 2850ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (14)
+   Start at  12:19:30
+   Duration  32.56s (tests 83%, transform 14%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 793000185 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=793000185 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/fwall.test.ts > the retries on our own intermediates (C-0474; N-67, N-68) > the pull untangled: both rungs lose the gate in a 9 m notch, and the trace commits on the pull with its own crossings undone
+AssertionError: expected 0 to be greater than 0
+ ❯ test/enceinte/fwall.test.ts:234:28
+    232|       { rung: 'union_simplify', cause: 'self_touch', radiusCm: 0, held…
+    233|     ]);
+    234|     expect(rep.pull.moved).toBeGreaterThan(0);
+       |                            ^
+    235|     expect(selfTouches(closedChain(plat, { role: 'wall', entity: 'ence…
+    236|     for (const s of sites) expect(verticesWith(plat, 'gate', `gate:${S…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

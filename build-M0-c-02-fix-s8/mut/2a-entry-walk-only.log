@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/crossing.test.ts (16 tests | 1 failed) 237ms
+   ❯ LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) (4)
+     × P2 turned over: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the bank kept, every kept point on the ring 22ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (16)
+   Start at  12:17:48
+   Duration  6.17s (transform 83%, import 12%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.89s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -344392795 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-344392795 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) > P2 turned over: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the bank kept, every kept point on the ring
+AssertionError: expected 15 to be 17 // Object.is equality
+
+- Expected
++ Received
+
+- 17
++ 15
+
+ ❯ test/enceinte/crossing.test.ts:138:43
+    136|     it(`P2 ${name}: a plain bank route back over two followed vertices…
+    137|       const r = made(f(GRAZE), f(BACK));
+    138|       expect(new Set(r.ring.map(k)).size).toBe(r.ring.length);
+       |                                           ^
+    139|       expect(selfTouches(r.ring)).toBe(false);
+    140|       expect(r.over).toBeLessThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

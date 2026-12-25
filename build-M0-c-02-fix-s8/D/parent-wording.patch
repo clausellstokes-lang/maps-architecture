@@ -1,0 +1,24 @@
+--- a/packages/layout/test/enceinte/crossing.test.ts
++++ b/packages/layout/test/enceinte/crossing.test.ts
+@@ -49,7 +49,7 @@
+       const [c] = r.crossings;
+       expect(c.clear).toBe(true);
+       expect([c.entry.y, c.exit.y].sort((a, b) => a - b)).toEqual([0, 10000]);
+-      // The four corners of the boundary and the two banks: the few metres walked are no spur on the ring.
++      // Six vertices: the boundary's own four and one at either bank; what was walked to reach them leaves no spur.
+       expect(r.ring).toHaveLength(6);
+       expect([...r.keep].sort()).toEqual([k(c.entry), k(c.exit)].sort());
+     });
+--- a/packages/layout/test/enceinte/support.ts
++++ b/packages/layout/test/enceinte/support.ts
+@@ -386,8 +386,8 @@
+  * its whole length, run on to the frame's edge where it ends at the rim (the path the stage-1 strips are cut by); k ≥ 2 —
+  * the road that stands through the gate, end to end (`standingRoad`, this file's own reading of the arena; C-0567), else
+  * the stand-in along the trace's normal at the gate, the trace's own neighbours of the gate (the wall's vertices that end
+- * no setback line) giving the normal (M0-c-04's stageStops). Each side of a road is a path of its own, two points, the
+- * road's two ends alone marked as ends: the readers below take the first two points of a path.
++ * no setback line) giving the normal (M0-c-04's stageStops). A road counts once for each of its sides, as a pair of
++ * points in which only a true end of that road carries the end mark: every reader below uses a path's leading pair.
+  */
+ export function stopPaths(p: Plat, enceintes: readonly EnceinteRef[], slice: SliceRoutes, reachCm = 4 * (800 + 1500)): { stage: number; paths: { pts: LatticePoint[]; ends: [boolean, boolean] }[] }[] {
+   const key = (q: { x: number; y: number }): string => `${String(q.x)},${String(q.y)}`;

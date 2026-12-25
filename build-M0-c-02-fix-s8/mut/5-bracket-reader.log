@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/siteseeds.test.ts (3 tests | 1 failed) 889ms
+   ❯ PLAT_SITE_SEEDS (N-72; C-0567) (3)
+     × no test file of the folder but support.ts holds the process environment 829ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  12:21:12
+   Duration  8.12s (transform 70%, import 17%, tests 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.48s · 70% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1471369369 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1471369369 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/siteseeds.test.ts > PLAT_SITE_SEEDS (N-72; C-0567) > no test file of the folder but support.ts holds the process environment
+AssertionError: expected [ 'q173sites.test.ts', 'support.ts' ] to deeply equal [ 'support.ts' ]
+
+- Expected
++ Received
+
+  [
++   "q173sites.test.ts",
+    "support.ts",
+  ]
+
+ ❯ test/enceinte/siteseeds.test.ts:47:85
+     45|     const files = readdirSync(FOLDER, { recursive: true, encoding: 'ut…
+     46|     expect(files.length).toBeGreaterThan(20);
+     47|     expect(files.filter((f) => readsEnv(readFileSync(new URL(f, FOLDER…
+       |                                                                                     ^
+     48|   });
+     49| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

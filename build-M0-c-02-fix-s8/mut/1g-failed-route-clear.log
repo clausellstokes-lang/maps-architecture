@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/crossing.test.ts (16 tests | 1 failed) 79ms
+   ❯ LINE 1 — a settled bank never leaves the wall over the water (C-0567) (10)
+     × P1b as drawn: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on 38ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (16)
+   Start at  12:17:40
+   Duration  6.33s (transform 84%, import 13%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.07s · 84% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 268567644 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=268567644 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1b as drawn: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/enceinte/crossing.test.ts:61:23
+     59|       expect(r.crossings).toHaveLength(1);
+     60|       const [c] = r.crossings;
+     61|       expect(c.clear).toBe(false);
+       |                       ^
+     62|       expect([c.entry.y, c.exit.y].sort((a, b) => a - b)).toEqual([0, …
+     63|       expect(r.over).toBeLessThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/mb/plat
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:27:35
+   Duration  15.61s (tests 78%, transform 18%, import 3%)
+

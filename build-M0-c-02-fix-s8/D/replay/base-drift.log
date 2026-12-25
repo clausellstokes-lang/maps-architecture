@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/base/plat
+
+ ✓ |bench| test/fusion/drift.test.ts (27 tests) 131155ms
+   ✓ S8 ≡ S9 on the river fixture (N-59’s routed finding; C-0437 (3), (4)) (2)
+     ✓ base river seeds 2 and 4 (900 ha, 30 ha walled): no block beyond the bound — S9’s block read where L2 holds no record (the L1 face itself) and its faces’ pinched holes loop by loop 113395ms
+     ✓ flat fusion seed 5 (test size): a seedless stop part counted, never drift; the record’s counts are its blocks’ (C-0439 (3)) 16867ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  10:47:23
+   Duration  136.90s (tests 96%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/replay/base-drift.json

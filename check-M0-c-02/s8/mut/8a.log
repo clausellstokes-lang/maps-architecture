@@ -1,0 +1,335 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/mc/plat
+
+ ✓ |layout| test/enceinte/oneroad.test.ts (14 tests) 4087ms
+   ✓ one corridor a road: the whole route in the place of its window (Q244; C-0567) (11)
+     ✓ P2 a road that turns along the wall, its window up to the turn: the lines of the whole route given as the stop alone 598ms
+     ✓ P2 a road that turns along the wall, all turned by 0.37 rad, its window beyond the turn: the lines of the whole route given as the stop alone 346ms
+     ✓ P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone 319ms
+     ✓ P2 a road that weaves over the glacis line, a window of five: the lines of the whole route given as the stop alone 340ms
+     ✓ P2 a road that weaves over the glacis line, all turned by 0.37 rad, a window of five: the lines of the whole route given as the stop alone 364ms
+   ✓ the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) (3)
+     ✓ G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none 314ms
+ ✓ |layout| test/enceinte/ways.test.ts (9 tests) 1210ms
+   ✓ an arena way with no gate whose run ends inside a strip's band (Q131; N-52; the registered hand record) (3)
+     ✓ outer, 20 m on the outer side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not 363ms
+ ✓ |layout| test/enceinte/strips.test.ts (16 tests) 69402ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1780ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1441ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 1692ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 1159ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 915ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 737ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 1399ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 1620ms
+   ✓ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 24171ms
+     ✓ seed 1: no line loose, 4 inner and 7 outer strips (742 m loose in 7 runs before the round, 1 inner and 5 outer strips) 16357ms
+     ✓ seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 17890ms
+ ✓ |layout| test/growth/s5ab/span.test.ts (15 tests) 35236ms
+   ✓ S5a: a stage boundary crossing a bridge's span (N-54 (3)) (15)
+     ✓ the gate is the bridgehead on the stage's side, the span stays one edge between its deck ends 2997ms
+     ✓ a refused trace leaves the arena as it found it: no gate split, the span whole, the version unchanged 6304ms
+     ✓ a boundary crossing the span twice (no single deck end on the stage's side) is refused, nothing written 1355ms
+     ✓ a finger of the boundary across the span with neither deck end inside is refused, named verbatim, nothing written (carried: the trace beneath a deck is M3a's) 1295ms
+     ✓ a crossing in the water off every span is refused, nothing written 1301ms
+     ✓ a trace whose wall crosses a span over the water is refused in its own batch by the chord proof, nothing written 1433ms
+     ✓ a trace whose wall would put a vertex on a span is refused in its own batch by the span proof, nothing written (the pond withheld: a caller's miss) 1499ms
+     ✓ an outline crossing the dry approach edge 3 m before the bridgehead: the gate split at the crossing, the strips off the pond, the span whole 2394ms
+     ✓ an outline crossing the way 20 m before the bridge: the strips end at the banks, none in the pond 2321ms
+     ✓ the trace makes one callback batch and the strips one, after the gate plan; nothing else is opened 2334ms
+     ✓ two gates at one bridgehead are refused, named, nothing written 1253ms
+     ✓ a crossing 20 cm from the far deck end gates at that deck end (the vertex snap first), the span whole 2322ms
+     ✓ a crossing 40 cm from a way vertex takes that vertex as its gate; nothing split beside it 2315ms
+     ✓ a stage-3 trace over the water after stage 2's water gates commits with the lowest free ones, gate:w2 and gate:w3 3616ms
+     ✓ strips that would break a span are refused in their own batch, no setback line written (a line over the deck planted beside theirs) 2490ms
+ ❯ |layout| test/enceinte/corridor.test.ts (32 tests | 7 failed) 26706ms
+   ✓ the corridor clause up to the fidelity bound (N-56 (3) Q22; C-0311) (8)
+     ✓ the slack is N-43 B's fidelity bound, 2·√2·attractCm 2ms
+     ✓ a cap attracted onto a trace vertex 15 cm inside the corridor: the strips commit, each side's face holding that vertex typed wall_strip 365ms
+     ✓ a vertex deeper in the corridor than the bound is no cap's: the cap closes on the corridor's edge and the strips commit beside it 180ms
+     ✓ a face beyond the setback line is no strip however near the trace its vertices stand (RQ5, by area): the town inside a closed inner setback stays untyped 174ms
+     ✓ a way run along the trace (RQ5): the strips stop at its corridor along its whole length — the corridor's own face, holding the gate's vertex, is no strip's, and the strips on either side of it commit 150ms
+     ✓ a way along the trace 110 cm wide, off the trace's vertices (N-22 (b) under RQ5): the face that held a vertex 110 cm in is cut along the corridor's edge, the strips commit beside it 132ms
+     ✓ a gate whose way runs inward only (N-23): the outer side's one face holds the gate's vertex, so the outer side is refused, named, nothing written 131ms
+     ✓ a probe meeting open ground beyond the strip's width (N-24): the glacis line cut away by the frame on the west and no border laid, the outer side's one face is the open ground — refused, named 125ms
+   ✓ RQ5 on hand fixtures: each way's corridor stops the strips along its whole length (N-26; §4.8 as amended, item 130 (b)) (3)
+     ✓ a way along the wall's outside, its corridor over the trace (given as a corridor, no gate on it): the faces inside the corridor hold no vertex deeper than the slack, yet they are no strip's — membership by area 133ms
+     ✓ a gate's way read from the arena bends along the wall inside: the way chain through the gate's vertex is read whole, and the strips stop at its corridor there too 203ms
+     ✓ a way of the arena with no gate on it runs along the wall inside: read from the arena at `wayHalfWidthCm`, its corridor stops the strips there 124ms
+   ❯ the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) (7)
+     ✓ seed 3443032966: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 990ms
+     ✓ seed 3027099408: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 666ms
+     ✓ seed 1318978557: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 722ms
+     ✓ seed 3198053629: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 667ms
+     × seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1444ms
+     × seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1628ms
+     × seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1608ms
+   ✓ a strips chain below the insertion's floor is not laid (census R-31; Q52 F) (1)
+     ✓ seed 1933152649: S3 commits (refused E_DEGENERATE `empty` before the round — the insertion of a ~15 cm inner chain), both strips typed 3454ms
+   ❯ RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) (4)
+     × seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corridor point of a stop in a strip face, both sides of every enceinte typed 1144ms
+     × seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 1312ms
+     × seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 1181ms
+     × seed 1671642301 (stage 2's inner strip at the stand-in corridor's far end): no corridor point of a stop in a strip face, both sides of every enceinte typed 1350ms
+   ✓ every piece of the strip zone typed (N-28; N-22 (a); C-0311 (4)) (8)
+     ✓ seed 2704069009 (N-28 (146 cm)): no untyped face in the strip zone outside the stops' corridors 1196ms
+     ✓ seed 1793505783 (N-28 (200 cm)): no untyped face in the strip zone outside the stops' corridors 970ms
+     ✓ seed 3435165676 (N-28 (110 cm)): no untyped face in the strip zone outside the stops' corridors 1008ms
+     ✓ seed 671252167 (N-28 (163 cm)): no untyped face in the strip zone outside the stops' corridors 1025ms
+     ✓ seed 3568440702 (N-28 (102 cm)): no untyped face in the strip zone outside the stops' corridors 928ms
+     ✓ seed 3709170404 (N-28 (167 cm)): no untyped face in the strip zone outside the stops' corridors 1055ms
+     ✓ seed 1149953023 (N-22 (a): a stage-1 outer face holding a vertex 50.3 cm in): no untyped face in the strip zone outside the stops' corridors 965ms
+     ✓ seed 3436289613 (N-22 (a): a face holding a vertex 50.0 cm in): no untyped face in the strip zone outside the stops' corridors 891ms
+   ✓ a face holding a vertex inside a corridor between the attraction distance and the slack is typed (N-22 (a)) (1)
+     ✓ seed 3980833922: that face is wall_strip:2-outer 773ms
+ ❯ |layout| test/growth/s5ab/later-gates.test.ts (8 tests | 2 failed) 22604ms
+   ❯ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     × R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip 2581ms
+     ✓ R2: one road through the wall three times is one corridor: three strips a side, no setback line loose 2371ms
+     ✓ R3: a gate 10 m from the north frame, straight: the strips commit, no road in them 2340ms
+     ✓ R3: a gate 10 m from the south frame, straight: the strips commit, no road in them 2397ms
+     ✓ R3: a gate 10 m from the south frame, laid from the border in: the strips commit, no road in them 2380ms
+     × R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them 2341ms
+     ✓ R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round 6106ms
+     ✓ R4: a T at the gate whose ending road stands first in the arena: the road that passes is read 2085ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) > seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face
+AssertionError: expected [ [ 1, +0 ], [ 2, 183 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     183,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:272:86
+    270|       expect(owners.filter((o) => o === 'wall_strip:2-outer').length).…
+    271|       const encs = enceintesOf(r);
+    272|       expect([...coveredCorridorPoints(r.model.kernel, encs, sliceOf(r…
+       |                                                                                      ^
+    273|     }, 120_000);
+    274|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) > seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face
+AssertionError: expected [ [ 1, +0 ], [ 2, 156 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     156,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:272:86
+    270|       expect(owners.filter((o) => o === 'wall_strip:2-outer').length).…
+    271|       const encs = enceintesOf(r);
+    272|       expect([...coveredCorridorPoints(r.model.kernel, encs, sliceOf(r…
+       |                                                                                      ^
+    273|     }, 120_000);
+    274|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) > seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face
+AssertionError: expected [ [ 1, +0 ], [ 2, 223 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     223,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:272:86
+    270|       expect(owners.filter((o) => o === 'wall_strip:2-outer').length).…
+    271|       const encs = enceintesOf(r);
+    272|       expect([...coveredCorridorPoints(r.model.kernel, encs, sliceOf(r…
+       |                                                                                      ^
+    273|     }, 120_000);
+    274|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) > seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corridor point of a stop in a strip face, both sides of every enceinte typed
+AssertionError: expected [ [ 1, +0 ], [ 2, 100 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     100,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:324:38
+    322|       expect(encs.length).toBeGreaterThanOrEqual(stage);
+    323|       const covered = coveredCorridorPoints(r.model.kernel, encs, slic…
+    324|       expect([...covered.entries()]).toEqual(encs.map((e) => [e.stage,…
+       |                                      ^
+    325|       const v = r.model.kernel.view(GROUND, 1);
+    326|       const owners = new Set(v.faces().map((f) => v.owner(f) ?? ''));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) > seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed
+AssertionError: expected [ [ 1, +0 ], [ 2, 201 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     201,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:324:38
+    322|       expect(encs.length).toBeGreaterThanOrEqual(stage);
+    323|       const covered = coveredCorridorPoints(r.model.kernel, encs, slic…
+    324|       expect([...covered.entries()]).toEqual(encs.map((e) => [e.stage,…
+       |                                      ^
+    325|       const v = r.model.kernel.view(GROUND, 1);
+    326|       const owners = new Set(v.faces().map((f) => v.owner(f) ?? ''));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) > seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed
+AssertionError: expected [ [ 1, +0 ], [ 2, 46 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     46,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:324:38
+    322|       expect(encs.length).toBeGreaterThanOrEqual(stage);
+    323|       const covered = coveredCorridorPoints(r.model.kernel, encs, slic…
+    324|       expect([...covered.entries()]).toEqual(encs.map((e) => [e.stage,…
+       |                                      ^
+    325|       const v = r.model.kernel.view(GROUND, 1);
+    326|       const owners = new Set(v.faces().map((f) => v.owner(f) ?? ''));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) > seed 1671642301 (stage 2's inner strip at the stand-in corridor's far end): no corridor point of a stop in a strip face, both sides of every enceinte typed
+AssertionError: expected [ [ 1, +0 ], [ 2, 124 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     124,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:324:38
+    322|       expect(encs.length).toBeGreaterThanOrEqual(stage);
+    323|       const covered = coveredCorridorPoints(r.model.kernel, encs, slic…
+    324|       expect([...covered.entries()]).toEqual(encs.map((e) => [e.stage,…
+       |                                      ^
+    325|       const v = r.model.kernel.view(GROUND, 1);
+    326|       const owners = new Set(v.faces().map((f) => v.owner(f) ?? ''));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip
+AssertionError: expected 145.92979207628554 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 145.92979207628554
+
+ ❯ test/growth/s5ab/later-gates.test.ts:88:38
+     86|     expect(laid(l).strips.loose).toEqual([]);
+     87|     expect(l.gates).toBe(1);
+     88|     expect(roadInStrip(l.plat, l.k)).toBe(0);
+       |                                      ^
+     89|   });
+     90|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them
+AssertionError: expected 84.68458793646792 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 84.68458793646792
+
+ ❯ test/growth/s5ab/later-gates.test.ts:115:40
+    113|       expect(s.faces.inner).toBeGreaterThan(0);
+    114|       expect(s.faces.outer).toBeGreaterThan(0);
+    115|       expect(roadInStrip(l.plat, l.k)).toBe(0);
+       |                                        ^
+    116|     });
+    117|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  9 failed | 85 passed (94)
+   Start at  15:53:51
+   Duration  167.24s (tests 96%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/8a.json

@@ -1,0 +1,133 @@
+applied M7 gates.ts
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/s7/mc/plat
+
+ ❯ |layout| test/siting/shore.test.ts (36 tests | 3 failed) 72118ms
+   ❯ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) (8)
+     ✓ gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 22344ms
+     ✓ gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1870ms
+     ✓ gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1420ms
+     × gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 21687ms
+     ✓ every gate of the site beside a pond of its own: each moves, and the outline holds them all 18289ms
+     ✓ a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands 145ms
+     × a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it 93ms
+     × the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge 141ms
+   ✓ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0566) (2)
+     ✓ small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 1586ms
+     ✓ small site 7, gate 1: with clear points on that side alone, none holds and the route leaves by another edge 281ms
+   ✓ an edge that hugs the shore from end to end is shut and the route solved again (C-0566) (2)
+     ✓ small site 2, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it 1374ms
+     ✓ every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved 265ms
+   ✓ every gate of a small site with a random pond beside a gate (C-0566) (1)
+     ✓ stands clear of the shore, strictly between the nodes of its own edge, at one point in every record 2091ms
+   ✓ a slice with no gate beside a shore is the slice it was, byte for byte (C-0566) (23)
+     ✓ small site 1 33ms
+     ✓ small site 2 33ms
+     ✓ small site 3 45ms
+     ✓ small site 7 46ms
+     ✓ small site 11 30ms
+     ✓ small site 13 31ms
+     ✓ the capped site 4 26ms
+     ✓ small flat frame 81 5ms
+     ✓ small flat frame 136 5ms
+     ✓ small flat frame 1229 5ms
+     ✓ small flat frame 1484 4ms
+     ✓ small flat frame 1902 4ms
+     ✓ small flat frame 2402 8ms
+     ✓ small flat frame 2466 7ms
+     ✓ small flat frame 2643 7ms
+     ✓ small flat frame 3529 7ms
+     ✓ small flat frame 3716 8ms
+     ✓ small flat frame 19818 7ms
+     ✓ river site 3 74ms
+     ✓ river site 4 33ms
+     ✓ river site 21, deck at 0 34ms
+     ✓ river site 21, deck at 200 m 33ms
+     ✓ river site 25 39ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1614ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 20251005: N gates, each on the level set at its route's first point at T = t₁, none shared 341ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 752ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 377ms
+ ✓ |layout| test/siting/decks.test.ts (8 tests) 91329ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (7)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 8821ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 16793ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 30615ms
+     ✓ the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 6692ms
+     ✓ the small river frame at seed 765046355 (Q52 D) 9766ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 8246ms
+     ✓ the small river frame at seed 3484178840 (Q52 D) 10307ms
+ ✓ |layout| test/siting/one-selection.test.ts (2 tests) 136ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected { x: 21819, y: 17568 } to deeply equal { x: 20987, y: 17608 }
+
+- Expected
++ Received
+
+  {
+-   "x": 20987,
+-   "y": 17608,
++   "x": 21819,
++   "y": 17568,
+  }
+
+ ❯ test/siting/shore.test.ts:119:37
+    117|       const want = nearest(dry, g, [pond]);
+    118|       expect(want.at.length).toBe(1);
+    119|       expect(gateOf(s, ordinal).at).toEqual(want.at[0]);
+       |                                     ^
+    120|       const [u] = g.edge.map((i) => dry.lattice.points[i]);
+    121|       expect(Math.sign(Math.hypot(want.at[0].x - u.x, want.at[0].y - u…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it
+AssertionError: expected { x: 20745, y: 9817 } to deeply equal { x: 24702, y: 6545 }
+
+- Expected
++ Received
+
+  {
+-   "x": 24702,
+-   "y": 6545,
++   "x": 20745,
++   "y": 9817,
+  }
+
+ ❯ test/siting/shore.test.ts:162:73
+    160|     const g = gateOf(s, 0);
+    161|     const [u, v] = g.edge.map((i) => s.lattice.points[i]);
+    162|     expect(P(Math.round((u.x + v.x) / 2), Math.round((u.y + v.y) / 2))…
+       |                                                                         ^
+    163|     expect(insideRing(band, v, true)).toBe(true);
+    164|     expect(g.at.x).toBe(x0 - 28);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) > the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge
+AssertionError: expected [ 4044, 4125 ] to not deeply equal [ 4044, 4125 ]
+
+Compared values have no visual difference.
+
+ ❯ test/siting/shore.test.ts:177:35
+    175|     const pond = pondBeside(one, g, 17 - Math.hypot(g.at.x - u.x, g.at…
+    176|     const s = s3Slice(site([band, pond]), { requestedN: 3 });
+    177|     expect(gateOf(s, 0).edge).not.toEqual(g.edge);
+       |                                   ^
+    178|     expect(s.gates.length).toBe(3);
+    179|     expectOnePointEach(s, [band, pond]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  3 failed | 76 passed (79)
+   Start at  08:28:23
+   Duration  174.56s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/s7/mut/M7.json

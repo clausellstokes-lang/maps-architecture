@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/s3seeds.test.ts (123 tests | 115 skipped) 696650ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (123)
+     ✓ E_DEGENERATE — relief-3000 default (25 seeds) (25)
+       ✓ seed 50: S3 commits — no bug, the trace one simple closed run, both strips typed 70736ms
+       ✓ seed 58: S3 commits — no bug, the trace one simple closed run, both strips typed 81889ms
+       ✓ seed 60: S3 commits — no bug, the trace one simple closed run, both strips typed 87838ms
+       ✓ seed 69: S3 commits — no bug, the trace one simple closed run, both strips typed 102555ms
+       ✓ seed 78: S3 commits — no bug, the trace one simple closed run, both strips typed 105541ms
+       ✓ seed 91: S3 commits — no bug, the trace one simple closed run, both strips typed 80490ms
+       ✓ seed 100: S3 commits — no bug, the trace one simple closed run, both strips typed 72018ms
+       ✓ seed 127: S3 commits — no bug, the trace one simple closed run, both strips typed 95578ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed | 115 skipped (123)
+   Start at  20:15:08
+   Duration  699.63s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/r2/s3-edeg-r3000-default-1.json

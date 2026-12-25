@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/md/plat
+
+ ❯ |layout| test/enceinte/ways.test.ts (9 tests | 1 failed) 1020ms
+   ✓ an arena way with no gate whose run ends inside a strip's band (Q131; N-52; the registered hand record) (3)
+     ✓ outer, 20 m on the outer side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not 321ms
+     ✓ outer, 60 m on the outer side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not 165ms
+     ✓ inner, 20 m on the inner side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not 131ms
+   ✓ an arena way's corridor at its local width (Q132; N-56) (5)
+     ✓ the profile read along the run: the lane's stretch at 300 cm, the street's at 700 cm 6ms
+     ✓ a ramp from 600 to 1 400 cm: each side of the run takes the widest value the profile reaches on it (1 000, then 1 400 cm) 5ms
+     ✓ a run that lacks one knot's vertex: one stretch, whole, at the profile's widest 6ms
+     ✓ with the Way records given, the outer strip beside the lane stops at the lane's corridor (6 m outside the wall), not the street's width; beside the street it stops at the street's 134ms
+     ✓ without the records the way takes `wayHalfWidthCm` along its whole run, as before the round 121ms
+   ❯ a setback chain the kernel refuses refuses the strips (N-68) (1)
+     × the insertion's code and detail are the answer, whatever they are; only E_DEGENERATE `empty` is passed over 126ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/ways.test.ts > a setback chain the kernel refuses refuses the strips (N-68) > the insertion's code and detail are the answer, whatever they are; only E_DEGENERATE `empty` is passed over
+AssertionError: expected { ok: true, value: { …(5) }, …(1) } to match object { ok: false, code: 'E_KEPT', …(1) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "E_KEPT",
+-   "detail": "planted",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/enceinte/ways.test.ts:156:15
+    154|     } as Kernel;
+    155|     const r = layStrips(enceinte, row, planted, { stops: [] });
+    156|     expect(r).toMatchObject({ ok: false, code: 'E_KEPT', detail: 'plan…
+       |               ^
+    157|     expect(n).toBe(1);
+    158|   }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  15:29:20
+   Duration  4.14s (transform 63%, tests 26%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.50s · 63% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/XD1.json

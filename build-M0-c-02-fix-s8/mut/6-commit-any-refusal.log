@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/bandslack.test.ts (8 tests | 1 failed) 108530ms
+   ❯ stage 1's second try (`traceWithStrips`; C-0567) (4)
+     × a trace refused for another reason is not tried again 23417ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (8)
+   Start at  12:22:56
+   Duration  123.54s (tests 88%, import 8%, transform 3%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1431279384 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1431279384 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/bandslack.test.ts > stage 1's second try (`traceWithStrips`; C-0567) > a trace refused for another reason is not tried again
+AssertionError: expected { ok: true, value: { …(5) }, …(1) } to match object { Object (ok, code, ...) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "E_INVARIANT",
+-   "detail": "planted: another refusal",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/enceinte/bandslack.test.ts:147:17
+    145|   it('a trace refused for another reason is not tried again', () => {
+    146|     const t = town([FIRST.way], { n: 1, detail: 'planted: another refu…
+    147|     expect(t.r).toMatchObject({ ok: false, code: 'E_INVARIANT', detail…
+       |                 ^
+    148|     expect(t.batches).toBe(1);
+    149|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

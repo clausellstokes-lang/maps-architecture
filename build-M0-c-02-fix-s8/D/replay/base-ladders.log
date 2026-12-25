@@ -1,0 +1,64 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/base/plat
+
+ ❯ |testkit| test/ladders/coverage.test.ts (17 tests | 1 failed) 150628ms
+   ❯ the combined report (C-0109) (5)
+     × every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 150142ms
+ ❯ |testkit| test/ladders/rungs-s8.test.ts (12 tests | 1 failed) 16015ms
+   ❯ each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) (7)
+     × cut/antenna — the small flat town (seed 6): a face whose ring carries a dead-end way’s antenna is split from its tip 3998ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/ladders/coverage.test.ts > the combined report (C-0109) > every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered
+AssertionError: expected [ 'S8 F-CUT antenna', false ] to deeply equal [ 'S8 F-CUT antenna', true ]
+
+- Expected
++ Received
+
+  [
+    "S8 F-CUT antenna",
+-   true,
++   false,
+  ]
+
+ ❯ test/ladders/coverage.test.ts:33:74
+     31|     expect(built.length).toBe(28);
+     32|     for (const r of built) {
+     33|       expect([r.leaf, r.exercised !== null && r.exercised.fixture >= 1…
+       |                                                                          ^
+     34|       expect([r.leaf, r.exercised?.control]).toEqual([r.leaf, 0]);
+     35|       // §13.1 *`bugs` empty*: no fixture run left a bug, nor did a co…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |testkit| test/ladders/rungs-s8.test.ts > each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) > cut/antenna — the small flat town (seed 6): a face whose ring carries a dead-end way’s antenna is split from its tip
+AssertionError: expected { 'S8 F-CUT a@attempt>=1': 3, …(2) } to deeply equal { 'S8 F-CUT a@attempt>=1': 1, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "S8 F-CUT a@attempt>=1": 1,
+-   "S8 F-CUT antenna": 1,
++   "S8 F-CUT a@attempt>=1": 3,
++   "S8 F-CUT d": 2,
++   "S8 F-CUT pre": 1,
+  }
+
+ ❯ test/ladders/rungs-s8.test.ts:163:42
+    161|
+    162|   it('cut/antenna — the small flat town (seed 6): a face whose ring ca…
+    163|     expect(fixture('cut/antenna').run()).toEqual({ 'S8 F-CUT a@attempt…
+       |                                          ^
+    164|     const run = ladderChain({ blueprint: ladderSmallFlat(), seed: 6, u…
+    165|     const rep = (run.model.data.get('infill') as S8Output['infill']).r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 27 passed (29)
+   Start at  13:41:33
+   Duration  171.94s (tests 97%, transform 2%, import 1%)
+

@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/oneroad.test.ts (14 tests) 3683ms
+   ✓ one corridor a road: the whole route in the place of its window (Q244; C-0567) (11)
+     ✓ P2 a road that turns along the wall, its window up to the turn: the lines of the whole route given as the stop alone 467ms
+     ✓ P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone 350ms
+     ✓ P2 a road that weaves over the glacis line, a window of five: the lines of the whole route given as the stop alone 350ms
+   ✓ the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) (3)
+     ✓ G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none 370ms
+ ✓ |layout| test/enceinte/pull.test.ts (15 tests) 7063ms
+   ✓ pull and pin (5)
+     ✓ through the strategy: the committed trace moves toward the ridge, within 40 m of the boundary, every gate exactly on it 6618ms
+ ✓ |layout| test/enceinte/sides.test.ts (17 tests) 15191ms
+   ✓ through the strategy: no committed wall edge over water but a water gate's (the property, per edge) (5)
+     ✓ the synthetic river (water.test's seed 1): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 6330ms
+     ✓ the synthetic river (water.test's seed 4): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 4329ms
+     ✓ a graze along a bulged shore arc commits: the trace follows the shore, no wall edge midpoint more than 2 cm in the water, no gate 1095ms
+   ✓ the relief-60 CITY seed 9 stage-2 replay (N-54 (1) Q5): the ring and boundary beside a ~22 m river (1)
+     ✓ every committed wall edge is dry or a water gate's course edge; the four crossings are its four water gates 2738ms
+ ✓ |layout| test/enceinte/simplify.test.ts (8 tests) 4264ms
+   ✓ the trace's simplify and its refusals (5)
+     ✓ removes the spike's tip (interior angle 90° < 100°) when nothing refuses it 570ms
+     ✓ a removal that would make the trace touch itself is refused: with a notch reaching up under the spike, the tip stands and the trace stays simple 964ms
+     ✓ a removal that would enter a reservation (the core) is refused 364ms
+     ✓ a removal that would cross the water is refused 347ms
+     ✓ a pinned vertex is never removed: a gate on the spike's tip 591ms
+   ✓ the simplify held within the band (C-0226 (4), C-0232 (1)) (1)
+     ✓ a side of its input that leaves the band is not the simplify's to repair: it returns null (the line then refused), never a result with that side 1421ms
+ ✓ |layout| test/enceinte/siteseeds.test.ts (3 tests) 321ms
+   ✓ PLAT_SITE_SEEDS (N-72; C-0567) (3)
+     ✓ no test file of the folder but support.ts holds the process environment 316ms
+
+ Test Files  5 passed (5)
+      Tests  57 passed (57)
+   Start at  09:11:46
+   Duration  37.41s (tests 83%, transform 9%, import 7%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/out/near-02.json

@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 77486969 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=77486969 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/shore.test.ts (36 tests | 1 failed) 43461ms
+   ❯ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-CXXX) (8)
+     × every gate of the site beside a pond of its own: each moves, and the outline holds them all 256ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-CXXX) > every gate of the site beside a pond of its own: each moves, and the outline holds them all
+AssertionError: expected [ { x: 21416, y: -17268 }, …(142) ] to deeply equal [ { x: 21416, y: -17268 }, …(142) ]
+
+- Expected
++ Received
+
+@@ -130,12 +130,12 @@
+    {
+      "x": 20515,
+      "y": 16277,
+    },
+    {
+-     "x": 21619,
+-     "y": 17578,
++     "x": 21301,
++     "y": 17593,
+    },
+    {
+      "x": 20008,
+      "y": 19350,
+    },
+@@ -406,12 +406,12 @@
+    {
+      "x": -23153,
+      "y": -14108,
+    },
+    {
+-     "x": -22675,
+-     "y": -15338,
++     "x": -22367,
++     "y": -15254,
+    },
+    {
+      "x": -20569,
+      "y": -18174,
+    },
+
+ ❯ test/siting/shore.test.ts:132:32
+    130|     const s = s3Slice(wet(2, ponds));
+    131|     expect(s.gates.map((g) => g.at)).toEqual(dry.gates.map((g) => near…
+    132|     expect(s.levelSet.outline).toEqual(dry.gates.reduce((o, g) => swap…
+       |                                ^
+    133|     expectOnePointEach(s, ponds);
+    134|     expectCommits(s, ponds);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 35 passed (36)
+   Start at  06:14:42
+   Duration  47.38s (tests 92%, transform 6%, import 2%)
+

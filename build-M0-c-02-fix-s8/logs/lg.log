@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 922123393 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=922123393 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip 5569ms
+ ✓ |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R2: one road through the wall three times is one corridor: three strips a side, no setback line loose 4506ms
+ ✓ |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R3: a gate 10 m from the north frame, straight: the strips commit, no road in them 5091ms
+ ✓ |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R3: a gate 10 m from the south frame, straight: the strips commit, no road in them 5837ms
+ ✓ |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R3: a gate 10 m from the south frame, laid from the border in: the strips commit, no road in them 5543ms
+ ✓ |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them 5495ms
+ × |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round 12070ms
+   → expected '340eb388d0e1c5be' to be 'GOLDEN' // Object.is equality
+ ✓ |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R4: a T at the gate whose ending road stands first in the arena: the road that passes is read 3521ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round
+AssertionError: expected '340eb388d0e1c5be' to be 'GOLDEN' // Object.is equality
+
+Expected: "GOLDEN"
+Received: "340eb388d0e1c5be"
+
+ ❯ test/growth/s5ab/later-gates.test.ts:141:94
+    139|     }
+    140|     // The road that ends at its gate: every line equal to the tree's …
+    141|     expect(createHash('sha256').update(JSON.stringify(lines[0])).diges…
+       |                                                                                              ^
+    142|   });
+    143|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  11:52:11
+   Duration  52.73s (tests 91%, transform 7%, import 2%)
+

@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/growth/s5ab/second-try.test.ts (5 tests | 1 failed) 131756ms
+   ❯ a later stage's second try (C-0567) (5)
+     × a trace refused for another reason is not tried again 44775ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (5)
+   Start at  12:28:48
+   Duration  161.98s (tests 81%, import 16%, transform 3%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -764250522 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-764250522 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > a trace refused for another reason is not tried again
+AssertionError: expected { ok: true, value: { …(7) }, …(1) } to match object { Object (ok, code, ...) }
+(9 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "E_INVARIANT",
+-   "detail": "planted: another refusal",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/growth/s5ab/second-try.test.ts:106:17
+    104|   it('a trace refused for another reason is not tried again', { timeou…
+    105|     const t = lay([BESIDE], { n: 2, detail: 'planted: another refusal'…
+    106|     expect(t.r).toMatchObject({ ok: false, code: 'E_INVARIANT', detail…
+       |                 ^
+    107|     expect(extra.calls).toBe(1);
+    108|     expect(t.batches).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

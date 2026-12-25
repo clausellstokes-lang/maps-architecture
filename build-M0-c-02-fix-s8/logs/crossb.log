@@ -1,0 +1,187 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1625772583 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1625772583 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/crossing.test.ts (16 tests | 13 failed) 705ms
+   ❯ LINE 1 — a settled bank never leaves the wall over the water (C-0567) (10)
+     × P1 as drawn: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, once, no side over the water, no spur 16ms
+     × P1b as drawn: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on 8ms
+     × P1 as drawn: a gate among the walked points stays on the ring 5ms
+     × P1 turned over: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, once, no side over the water, no spur 2ms
+     × P1b turned over: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on 2ms
+     × P1 turned over: a gate among the walked points stays on the ring 3ms
+     × P1 with the ring rotated so that the crossing holds its start: the same crossing, no spur (the exit is the ring's first cut) 3ms
+     × P1 as drawn: a straight land side beyond the band — the walk along the shore stays on the ring 1ms
+     × P1 turned over: a straight land side beyond the band — the walk along the shore stays on the ring 5ms
+   ❯ LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) (4)
+     × P2 as drawn: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the bank kept, every kept point on the ring 46ms
+     × P2 turned over: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the bank kept, every kept point on the ring 21ms
+   ❯ the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) (2)
+     × seed 242, stage 1: four crossings, each clear, no side of the ring over the water 332ms
+     × seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear 219ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 as drawn: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, once, no side over the water, no spur
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 turned over: past the tip of a spit nearer the far bank the wall crosses from the near bank to the far one, once, no side over the water, no spur
+AssertionError: expected 2049.8878906325995 to be less than or equal to 2
+ ❯ test/enceinte/crossing.test.ts:47:22
+     45|     it(`P1 ${name}: past the tip of a spit nearer the far bank the wal…
+     46|       const r = made(f(LINE), f(SPIT));
+     47|       expect(r.over).toBeLessThanOrEqual(2);
+       |                      ^
+     48|       expect(r.crossings).toHaveLength(1);
+     49|       const [c] = r.crossings;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1b as drawn: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1b turned over: no route in a 1 m band — the crossing is not clear, and the ring over the water is not handed on
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/enceinte/crossing.test.ts:61:23
+     59|       expect(r.crossings).toHaveLength(1);
+     60|       const [c] = r.crossings;
+     61|       expect(c.clear).toBe(false);
+       |                       ^
+     62|       expect([c.entry.y, c.exit.y].sort((a, b) => a - b)).toEqual([0, …
+     63|       expect(r.over).toBeLessThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 as drawn: a gate among the walked points stays on the ring
+AssertionError: expected [ +0, 6490 ] to deeply equal [ +0, 10000 ]
+
+- Expected
++ Received
+
+  [
+    0,
+-   10000,
++   6490,
+  ]
+
+ ❯ test/enceinte/crossing.test.ts:74:85
+     72|       expect(r.crossings).toHaveLength(1);
+     73|       expect(r.crossings[0].clear).toBe(true);
+     74|       expect([r.crossings[0].entry.y, r.crossings[0].exit.y].sort((a, …
+       |                                                                                     ^
+     75|       expect(r.ring.map(k)).toContain(k(gate));
+     76|       expect(r.over).toBeLessThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 turned over: a gate among the walked points stays on the ring
+AssertionError: expected [ 3510, 10000 ] to deeply equal [ +0, 10000 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   3510,
+    10000,
+  ]
+
+ ❯ test/enceinte/crossing.test.ts:74:85
+     72|       expect(r.crossings).toHaveLength(1);
+     73|       expect(r.crossings[0].clear).toBe(true);
+     74|       expect([r.crossings[0].entry.y, r.crossings[0].exit.y].sort((a, …
+       |                                                                                     ^
+     75|       expect(r.ring.map(k)).toContain(k(gate));
+     76|       expect(r.over).toBeLessThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 with the ring rotated so that the crossing holds its start: the same crossing, no spur (the exit is the ring's first cut)
+AssertionError: expected 2049.8878906325995 to be less than or equal to 2
+ ❯ test/enceinte/crossing.test.ts:88:22
+     86|       const whole = made(ring, f(SPIT));
+     87|       const r = made(rotated, f(SPIT));
+     88|       expect(r.over).toBeLessThanOrEqual(2);
+       |                      ^
+     89|       expect(r.crossings).toHaveLength(1);
+     90|       expect(r.crossings[0]).toEqual(whole.crossings[0]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 as drawn: a straight land side beyond the band — the walk along the shore stays on the ring
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 1 — a settled bank never leaves the wall over the water (C-0567) > P1 turned over: a straight land side beyond the band — the walk along the shore stays on the ring
+AssertionError: expected 1049.889882952996 to be less than or equal to 2
+ ❯ test/enceinte/crossing.test.ts:104:22
+    102|     it(`P1 ${name}: a straight land side beyond the band — the walk al…
+    103|       const r = made(f(SLANT), f(TIP));
+    104|       expect(r.over).toBeLessThanOrEqual(2);
+       |                      ^
+    105|       // The river is crossed twice, once slantwise and once square on…
+    106|       expect(r.crossings).toHaveLength(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) > P2 as drawn: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the bank kept, every kept point on the ring
+ FAIL  |layout| test/enceinte/crossing.test.ts > LINE 2 — a walk back over shore the wall already follows is cut back (C-0567) > P2 turned over: a plain bank route back over two followed vertices — no vertex twice, no self-touch, the bank kept, every kept point on the ring
+AssertionError: expected 15 to be 17 // Object.is equality
+
+- Expected
++ Received
+
+- 17
++ 15
+
+ ❯ test/enceinte/crossing.test.ts:138:43
+    136|     it(`P2 ${name}: a plain bank route back over two followed vertices…
+    137|       const r = made(f(GRAZE), f(BACK));
+    138|       expect(new Set(r.ring.map(k)).size).toBe(r.ring.length);
+       |                                           ^
+    139|       expect(selfTouches(r.ring)).toBe(false);
+    140|       expect(r.over).toBeLessThanOrEqual(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) > seed 242, stage 1: four crossings, each clear, no side of the ring over the water
+AssertionError: expected 2033.8235339351127 to be less than or equal to 2
+ ❯ test/enceinte/crossing.test.ts:186:33
+    184|     expect(r.crossings.map((c) => c.clear)).toEqual(r.crossings.map(()…
+    185|     expect(r.crossings).toHaveLength(4);
+    186|     expect(deepest(r, r.rings)).toBeLessThanOrEqual(2);
+       |                                 ^
+    187|     // The third crossing, which ended 90 m back on the bank it left (…
+    188|     const c = r.crossings[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |layout| test/enceinte/crossing.test.ts > the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) > seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear
+AssertionError: expected 533 to be 535 // Object.is equality
+
+- Expected
++ Received
+
+- 535
++ 533
+
+ ❯ test/enceinte/crossing.test.ts:196:41
+    194|   it('seed 239, stage 2: no vertex of the ring twice, every kept point…
+    195|     const r = replay('relief60c-s239-stage2.json');
+    196|     expect(new Set(r.ring.map(k)).size).toBe(r.ring.length);
+       |                                         ^
+    197|     for (const c of r.crossings) expect(c.clear).toBe(true);
+    198|     const on = new Set(r.ring.map(k));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 3 passed (16)
+   Start at  11:35:52
+   Duration  4.73s (transform 72%, tests 16%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.25s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

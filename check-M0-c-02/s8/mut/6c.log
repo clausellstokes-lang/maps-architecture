@@ -1,0 +1,87 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/md/plat
+
+ ✓ |layout| test/enceinte/bandslack.test.ts (8 tests) 114131ms
+   ✓ the band under the insertion (C-0567) (4)
+     ✓ a way 20 cm beyond a side 39.9 m from its boundary: refused with the tag, committed with the slack, no side past the band 19907ms
+     ✓ a second way beyond the side the second try lays: it commits past the smaller band, within the whole one 20771ms
+   ✓ stage 1's second try (`traceWithStrips`; C-0567) (4)
+     ✓ the round town with the way beside its wall commits, in three batches: the trace refused, the trace again, the strips 21830ms
+     ✓ without the way: one trace batch and the strips', the line that of the trace alone 21487ms
+     ✓ a trace refused for another reason is not tried again 9793ms
+     ✓ the second try refused too: the first refusal is the answer 20338ms
+ ❯ |layout| test/growth/s5ab/second-try.test.ts (5 tests | 3 failed) 173788ms
+   ❯ a later stage's second try (C-0567) (5)
+     × the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 37826ms
+     ✓ nothing beside the wall: the strategy runs once 21437ms
+     ✓ a trace refused for another reason is not tried again 19661ms
+     × the second try refused too: the first refusal is the answer 37427ms
+     × a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 57435ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips'
+AssertionError: expected 'band: the inserted trace departs from…' to be 'ok' // Object.is equality
+
+Expected: "ok"
+Received: "band: the inserted trace departs from its boundary by more than 4000 cm from -6351,45701 (§4.2 S3 (9); C-0232) [band: moved by the insertion]"
+
+ ❯ test/growth/s5ab/second-try.test.ts:92:40
+     90|   it('the insertion moves the trace past its band: the strategy runs t…
+     91|     const t = lay([BESIDE]);
+     92|     expect(t.r.ok ? 'ok' : t.r.detail).toBe('ok');
+       |                                        ^
+     93|     expect(extra.calls).toBe(2);
+     94|     expect(t.batches).toBe(4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > the second try refused too: the first refusal is the answer
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ test/growth/s5ab/second-try.test.ts:117:23
+    115|     expect(t.r.detail).toMatch(TAG);
+    116|     expect(extra.calls).toBe(2);
+    117|     expect(t.batches).toBe(3);
+       |                       ^
+    118|   });
+    119|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14))
+AssertionError: expected { Object (ok, code, ...) } to match object { Object (ok, code, ...) }
+
+- Expected
++ Received
+
+  {
+    "code": "E_INVARIANT",
+-   "detail": "S5a: the trace committed through 2 batches of S5a's seam, not its one (C-0452 (14))",
++   "detail": "band: the inserted trace departs from its boundary by more than 4000 cm from -6351,45701 (§4.2 S3 (9); C-0232) [band: moved by the insertion]",
+    "ok": false,
+  }
+
+ ❯ test/growth/s5ab/second-try.test.ts:126:19
+    124|       extra.open = null;
+    125|       expect(extra.calls).toBe(tries);
+    126|       expect(t.r).toMatchObject({ ok: false, code: 'E_INVARIANT', deta…
+       |                   ^
+    127|     }
+    128|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 10 passed (13)
+   Start at  15:35:15
+   Duration  326.24s (tests 88%, import 11%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/6c.json

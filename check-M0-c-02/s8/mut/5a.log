@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/mc/plat
+
+ ❯ |layout| test/enceinte/siteseeds.test.ts (3 tests | 1 failed) 291ms
+   ❯ PLAT_SITE_SEEDS (N-72; C-0567) (3)
+     ✓ unset: the reduced cells; `full`: the whole lists; the fuzz size has no say 3ms
+     × any other value is an error naming the variable, the value and the one it takes 7ms
+     ✓ no test file of the folder but support.ts holds the process environment 279ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/siteseeds.test.ts > PLAT_SITE_SEEDS (N-72; C-0567) > any other value is an error naming the variable, the value and the one it takes
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/enceinte/siteseeds.test.ts:33:55
+     31|   it('any other value is an error naming the variable, the value and t…
+     32|     for (const v of ['', '1', 'FULL', 'reduced']) {
+     33|       expect(() => siteSeeds({ PLAT_SITE_SEEDS: v })).toThrow(`PLAT_SI…
+       |                                                       ^
+     34|     }
+     35|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  14:23:41
+   Duration  4.15s (transform 71%, import 21%, tests 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.82s · 71% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/5a.json

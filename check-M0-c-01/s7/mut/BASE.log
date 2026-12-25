@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-01/s7/md/plat
+
+ ✓ |layout| test/siting/shore.test.ts (36 tests) 47352ms
+   ✓ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566) (8)
+     ✓ gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 18474ms
+     ✓ gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1566ms
+     ✓ gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1429ms
+     ✓ gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 1321ms
+     ✓ every gate of the site beside a pond of its own: each moves, and the outline holds them all 17215ms
+   ✓ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0566) (2)
+     ✓ small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 1677ms
+     ✓ small site 7, gate 1: with clear points on that side alone, none holds and the route leaves by another edge 812ms
+   ✓ an edge that hugs the shore from end to end is shut and the route solved again (C-0566) (2)
+     ✓ small site 2, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it 1448ms
+   ✓ every gate of a small site with a random pond beside a gate (C-0566) (1)
+     ✓ stands clear of the shore, strictly between the nodes of its own edge, at one point in every record 2246ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1281ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 587ms
+ ✓ |layout| test/siting/decks.test.ts (8 tests) 73725ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (7)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 8774ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 14506ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 23307ms
+     ✓ the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 5092ms
+     ✓ the small river frame at seed 765046355 (Q52 D) 7769ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 5872ms
+     ✓ the small river frame at seed 3484178840 (Q52 D) 8320ms
+ ✓ |layout| test/siting/one-selection.test.ts (2 tests) 140ms
+
+ Test Files  5 passed (5)
+      Tests  79 passed (79)
+   Start at  08:23:09
+   Duration  130.29s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-01/s7/mut/BASE.json

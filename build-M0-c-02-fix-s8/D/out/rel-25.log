@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/runner/primitives.test.ts (31 tests) 13089ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (31)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 580ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2742ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2625ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1106ms
+     ✓ encodeArena: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 347ms
+     ✓ booleans: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 325ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1303ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 1560ms
+     ✓ the work quantiles per counter (C-0091): n, p50 ≤ p99 ≤ p999 ≤ max, the unit count, the unit of M0.md §2.2 335ms
+     ✓ a run is a function of (family, index): twice the same report, and [first, first + n) a slice of a longer run 350ms
+ ✓ |testkit| test/scaffold/smoke.test.ts (3 tests) 10ms
+ ✓ |testkit| test/scanner/scanner.test.ts (76 tests) 8508ms
+   ✓ a deny-list at the committed size (N-36: one load per run, every class a digest-keyed set) (1)
+     ✓ a synthetic list at the committed counts loads and the planted hits are found on it 8220ms
+
+ Test Files  3 passed (3)
+      Tests  110 passed (110)
+   Start at  11:24:28
+   Duration  27.79s (tests 79%, transform 14%, import 7%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/out/rel-25.json

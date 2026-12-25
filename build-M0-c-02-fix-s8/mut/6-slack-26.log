@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/bandslack.test.ts (8 tests | 1 failed) 36ms
+   ❯ the band under the insertion (C-0567) (4)
+     × the slack is the insertion's fidelity bound, 2 · √2 · attractCm, in whole centimetres up 20ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (8)
+   Start at  12:21:32
+   Duration  17.57s (import 70%, transform 30%)
+
+  Transform  |layout| transforming modules took 5.10s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1182336822 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1182336822 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) > the slack is the insertion's fidelity bound, 2 · √2 · attractCm, in whole centimetres up
+AssertionError: expected 26 to be 74 // Object.is equality
+
+- Expected
++ Received
+
+- 74
++ 26
+
+ ❯ test/enceinte/bandslack.test.ts:96:27
+     94| describe('the band under the insertion (C-0567)', () => {
+     95|   it('the slack is the insertion\'s fidelity bound, 2 · √2 · attractCm…
+     96|     expect(BAND_SLACK_CM).toBe(Math.ceil(2 * Math.SQRT2 * LATTICE.attr…
+       |                           ^
+     97|     expect(BAND_SLACK_CM).toBe(74);
+     98|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

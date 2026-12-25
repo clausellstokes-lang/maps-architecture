@@ -1,0 +1,212 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 148316667 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=148316667 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/corridor.test.ts (32 tests | 7 failed) 37631ms
+   ❯ the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) (7)
+     × seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 2226ms
+     × seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1938ms
+     × seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1599ms
+   ❯ RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) (4)
+     × seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corridor point of a stop in a strip face, both sides of every enceinte typed 1993ms
+     × seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 1912ms
+     × seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 1335ms
+     × seed 1671642301 (stage 2's inner strip at the stand-in corridor's far end): no corridor point of a stop in a strip face, both sides of every enceinte typed 1784ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) > seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face
+AssertionError: expected [ [ 1, +0 ], [ 2, 183 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     183,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:272:86
+    270|       expect(owners.filter((o) => o === 'wall_strip:2-outer').length).…
+    271|       const encs = enceintesOf(r);
+    272|       expect([...coveredCorridorPoints(r.model.kernel, encs, sliceOf(r…
+       |                                                                                      ^
+    273|     }, 120_000);
+    274|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) > seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face
+AssertionError: expected [ [ 1, +0 ], [ 2, 156 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     156,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:272:86
+    270|       expect(owners.filter((o) => o === 'wall_strip:2-outer').length).…
+    271|       const encs = enceintesOf(r);
+    272|       expect([...coveredCorridorPoints(r.model.kernel, encs, sliceOf(r…
+       |                                                                                      ^
+    273|     }, 120_000);
+    274|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) > seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face
+AssertionError: expected [ [ 1, +0 ], [ 2, 223 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     223,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:272:86
+    270|       expect(owners.filter((o) => o === 'wall_strip:2-outer').length).…
+    271|       const encs = enceintesOf(r);
+    272|       expect([...coveredCorridorPoints(r.model.kernel, encs, sliceOf(r…
+       |                                                                                      ^
+    273|     }, 120_000);
+    274|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) > seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corridor point of a stop in a strip face, both sides of every enceinte typed
+AssertionError: expected [ [ 1, +0 ], [ 2, 100 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     100,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:322:38
+    320|       expect(encs.length).toBeGreaterThanOrEqual(stage);
+    321|       const covered = coveredCorridorPoints(r.model.kernel, encs, slic…
+    322|       expect([...covered.entries()]).toEqual(encs.map((e) => [e.stage,…
+       |                                      ^
+    323|       const v = r.model.kernel.view(GROUND, 1);
+    324|       const owners = new Set(v.faces().map((f) => v.owner(f) ?? ''));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) > seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed
+AssertionError: expected [ [ 1, +0 ], [ 2, 201 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     201,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:322:38
+    320|       expect(encs.length).toBeGreaterThanOrEqual(stage);
+    321|       const covered = coveredCorridorPoints(r.model.kernel, encs, slic…
+    322|       expect([...covered.entries()]).toEqual(encs.map((e) => [e.stage,…
+       |                                      ^
+    323|       const v = r.model.kernel.view(GROUND, 1);
+    324|       const owners = new Set(v.faces().map((f) => v.owner(f) ?? ''));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) > seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed
+AssertionError: expected [ [ 1, +0 ], [ 2, 46 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     46,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:322:38
+    320|       expect(encs.length).toBeGreaterThanOrEqual(stage);
+    321|       const covered = coveredCorridorPoints(r.model.kernel, encs, slic…
+    322|       expect([...covered.entries()]).toEqual(encs.map((e) => [e.stage,…
+       |                                      ^
+    323|       const v = r.model.kernel.view(GROUND, 1);
+    324|       const owners = new Set(v.faces().map((f) => v.owner(f) ?? ''));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) > seed 1671642301 (stage 2's inner strip at the stand-in corridor's far end): no corridor point of a stop in a strip face, both sides of every enceinte typed
+AssertionError: expected [ [ 1, +0 ], [ 2, 124 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      0,
+    ],
+    [
+      2,
+-     0,
++     124,
+    ],
+  ]
+
+ ❯ test/enceinte/corridor.test.ts:322:38
+    320|       expect(encs.length).toBeGreaterThanOrEqual(stage);
+    321|       const covered = coveredCorridorPoints(r.model.kernel, encs, slic…
+    322|       expect([...covered.entries()]).toEqual(encs.map((e) => [e.stage,…
+       |                                      ^
+    323|       const v = r.model.kernel.view(GROUND, 1);
+    324|       const owners = new Set(v.faces().map((f) => v.owner(f) ?? ''));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 25 passed (32)
+   Start at  12:15:11
+   Duration  44.12s (tests 86%, transform 12%, import 2%)
+

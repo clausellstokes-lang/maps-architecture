@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/growth/s5ab/later-gates.test.ts (8 tests | 1 failed) 6530ms
+   ❯ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     × R2: one road through the wall three times is one corridor: three strips a side, no setback line loose 2736ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (8)
+   Start at  12:36:03
+   Duration  10.82s (tests 62%, transform 32%, import 6%)
+
+  Transform  |layout| transforming modules took 3.41s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1825604326 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1825604326 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R2: one road through the wall three times is one corridor: three strips a side, no setback line loose
+AssertionError: expected { inner: 3, outer: 2 } to deeply equal { inner: 3, outer: 3 }
+
+- Expected
++ Received
+
+  {
+    "inner": 3,
+-   "outer": 3,
++   "outer": 2,
+  }
+
+ ❯ test/growth/s5ab/later-gates.test.ts:97:21
+     95|     expect(l.gates).toBe(3);
+     96|     const s = laid(l).strips;
+     97|     expect(s.faces).toEqual({ inner: 3, outer: 3 });
+       |                     ^
+     98|     expect(s.loose).toEqual([]);
+     99|     expect(roadInStrip(l.plat, l.k)).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

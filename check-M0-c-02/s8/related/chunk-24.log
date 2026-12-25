@@ -1,0 +1,64 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/parity/ngfaces.test.ts (9 tests) 28ms
+ ✓ |testkit| test/parity/check.test.ts (16 tests) 82ms
+ ✓ |testkit| test/parity/metrics.test.ts (27 tests) 485ms
+   ✓ R4 on block OBB axes (C-0018) (3)
+     ✓ uniformly random orientations give ≈ 0 395ms
+ ✓ |testkit| test/parity/parity.test.ts (35 tests) 80ms
+ ✓ |testkit| test/runner/deferred.test.ts (9 tests) 7249ms
+   ✓ the report's deferred counts equal M0-k-02's tags (C-0038) (5)
+     ✓ the counts report and its summary carry the same deferred counts 503ms
+   ✓ the summary names each ladder fixture whole and reports the oracle draw guard (the hardening round S1: N-12, N-13) (2)
+     ✓ §13.1's ≥ 10⁵ unattracted draws are reported per oracle primitive (met at this size, projected to 10⁶), never asserted 5936ms
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 867ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 849ms
+ ✓ |testkit| test/runner/planted.test.ts (12 tests) 3784ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 570ms
+     ✓ a mandatory chain refused E_OUT_OF_RANGE in the real insertChain family is a bug abort: a `bugs` entry per such input, never an invalid output (N-4) 402ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 629ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 788ms
+     ✓ negative controls: nothing planted, nothing counted 511ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 332ms
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 23826ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 646ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 2484ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ insertChain: a mandatory chain refused E_BELOW_MIN_EDGE (planted, nothing committed) is invalid; an optional one is not 383ms
+     ✓ insertChain: a mandatory chain refused E_BELOW_MIN_ANGLE (planted, nothing committed) is invalid; an optional one is not 318ms
+     ✓ insertChain: a refusal returned after the batch committed (a refused batch that writes) is caught 480ms
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 3631ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 2147ms
+     ✓ a permutation divergence is caught on every sampled input 2265ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 5372ms
+     ✓ kerb (kerb planted) 2061ms
+     ✓ query (query planted) 422ms
+     ✓ encodeArena (encodeArena planted) 423ms
+     ✓ tileRings (tileRings planted) 543ms
+   ✓ insetRing empties monotonically on its collapsed branch too (N-18) (1)
+     ✓ a collapse planted at the smaller distance while the larger one is ok is caught as "collapsed but … did not" 408ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 488ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 21606ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 900ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 3185ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 17518ms
+ ✓ |testkit| test/runner/constructive.test.ts (154 tests) 57340ms
+   ✓ every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) (136)
+     ✓ limit/no-input-offsetface-empty 1873ms
+     ✓ limit/cap-rebuild-threshold 49181ms
+     ✓ the run over the whole set counts the known findings apart, none stale, none pending 804ms
+
+ Test Files  12 passed (12)
+      Tests  317 passed (317)
+   Start at  19:17:11
+   Duration  63.69s (tests 84%, transform 10%, import 6%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/related/chunk-24.json

@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/ways.test.ts (9 tests | 1 failed) 2204ms
+   ❯ a setback chain the kernel refuses refuses the strips (N-68) (1)
+     × the insertion's code and detail are the answer, whatever they are; only E_DEGENERATE `empty` is passed over 175ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  12:20:53
+   Duration  8.94s (transform 63%, tests 25%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.48s · 63% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 171156689 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=171156689 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/ways.test.ts > a setback chain the kernel refuses refuses the strips (N-68) > the insertion's code and detail are the answer, whatever they are; only E_DEGENERATE `empty` is passed over
+AssertionError: expected { ok: true, value: { …(5) }, …(1) } to match object { ok: false, code: 'E_KEPT', …(1) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "E_KEPT",
+-   "detail": "planted",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/enceinte/ways.test.ts:156:15
+    154|     } as Kernel;
+    155|     const r = layStrips(enceinte, row, planted, { stops: [] });
+    156|     expect(r).toMatchObject({ ok: false, code: 'E_KEPT', detail: 'plan…
+       |               ^
+    157|     expect(n).toBe(1);
+    158|   }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

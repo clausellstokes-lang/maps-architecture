@@ -1,0 +1,31 @@
+s3-fwall-r60-default-0	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-60 default .32 seeds. seed (16|19|20|21|31|33|35|41):
+s3-fwall-r60-default-1	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-60 default .32 seeds. seed (43|45|48|61|67|69|73|77):
+s3-fwall-r60-default-2	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-60 default .32 seeds. seed (82|85|86|90|112|116|117|121):
+s3-fwall-r60-default-3	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-60 default .32 seeds. seed (128|131|143|146|163|173|194|197):
+s3-fwall-r60-coarse-0	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-60 coarse .32 seeds. seed (16|19|20|21|33|35|41|44):
+s3-fwall-r60-coarse-1	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-60 coarse .32 seeds. seed (45|48|62|67|69|73|76|82):
+s3-fwall-r60-coarse-2	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-60 coarse .32 seeds. seed (84|85|86|90|112|116|117|121):
+s3-fwall-r60-coarse-3	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-60 coarse .32 seeds. seed (128|131|143|146|149|153|163|194):
+s3-edeg-r3000-default-0	packages/layout/test/enceinte/s3seeds.test.ts	E_DEGENERATE — relief-3000 default .25 seeds. seed (6|7|10|12|13|23|25|38):
+s3-edeg-r3000-default-1	packages/layout/test/enceinte/s3seeds.test.ts	E_DEGENERATE — relief-3000 default .25 seeds. seed (50|58|60|69|78|91|100|127):
+s3-edeg-r3000-default-2	packages/layout/test/enceinte/s3seeds.test.ts	E_DEGENERATE — relief-3000 default .25 seeds. seed (138|158|165|166|179|180|189|194):
+s3-edeg-r3000-default-3	packages/layout/test/enceinte/s3seeds.test.ts	E_DEGENERATE — relief-3000 default .25 seeds. seed (199):
+s3-edeg-r3000-coarse-0	packages/layout/test/enceinte/s3seeds.test.ts	E_DEGENERATE — relief-3000 coarse .25 seeds. seed (6|7|10|12|13|23|25|38):
+s3-edeg-r3000-coarse-1	packages/layout/test/enceinte/s3seeds.test.ts	E_DEGENERATE — relief-3000 coarse .25 seeds. seed (50|58|60|69|78|91|100|127):
+s3-edeg-r3000-coarse-2	packages/layout/test/enceinte/s3seeds.test.ts	E_DEGENERATE — relief-3000 coarse .25 seeds. seed (138|158|165|166|179|180|189|194):
+s3-edeg-r3000-coarse-3	packages/layout/test/enceinte/s3seeds.test.ts	E_DEGENERATE — relief-3000 coarse .25 seeds. seed (199):
+s3-fwall-r3000-default-0	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-3000 default .4 seeds. seed (4|49|54|168):
+s3-fwall-r3000-coarse-0	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-3000 coarse .4 seeds. seed (4|49|54|168):
+s3-fwall-r60-coarse-242-0	packages/layout/test/enceinte/s3seeds.test.ts	F-WALL — relief-60 coarse .1 seeds. seed (242):
+s5-a	packages/layout/test/enceinte/s5seeds.test.ts	RIVER 900 ha / 30 ha walled
+s5-b	packages/layout/test/enceinte/s5seeds.test.ts	RIVER_BLUEPRINT
+s5-c	packages/layout/test/enceinte/s5seeds.test.ts	N-33, Q88|Q88: seed 1|the S7 census|the site runs of 2026-12-22
+s5-d	packages/layout/test/enceinte/s5seeds.test.ts	default .Q202|RIVER from the north
+s5-e	packages/layout/test/enceinte/s5seeds.test.ts	coarse .Q202
+q173-r60	packages/layout/test/enceinte/q173sites.test.ts	relief-60 (default|coarse) seed
+q173-r3000-default	packages/layout/test/enceinte/q173sites.test.ts	relief-3000 default seed
+q173-r3000-coarse	packages/layout/test/enceinte/q173sites.test.ts	relief-3000 coarse seed
+chunk-000	packages/layout/test/enceinte/bandslack.test.ts packages/layout/test/enceinte/bend.test.ts packages/layout/test/enceinte/chord.test.ts packages/layout/test/enceinte/commit.test.ts packages/layout/test/enceinte/corner.test.ts packages/layout/test/enceinte/corridor.test.ts	
+chunk-001	packages/layout/test/enceinte/crossing.test.ts packages/layout/test/enceinte/frame.test.ts packages/layout/test/enceinte/fwall.test.ts packages/layout/test/enceinte/gatefloor.test.ts packages/layout/test/enceinte/oneroad.test.ts packages/layout/test/enceinte/pull.test.ts	
+chunk-002	packages/layout/test/enceinte/sides.test.ts packages/layout/test/enceinte/simplify.test.ts packages/layout/test/enceinte/siteseeds.test.ts packages/layout/test/enceinte/strips.test.ts packages/layout/test/enceinte/trace.test.ts packages/layout/test/enceinte/water.test.ts	
+chunk-003	packages/layout/test/enceinte/ways.test.ts packages/layout/test/growth/s5ab/later-gates.test.ts packages/layout/test/growth/s5ab/second-try.test.ts packages/layout/test/growth/s5ab/span.test.ts packages/layout/test/pipeline/base/loose.test.ts	

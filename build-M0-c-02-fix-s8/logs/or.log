@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -77259047 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-77259047 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P2 a road that turns along the wall, its window up to the turn: the lines of the whole route given as the stop alone 941ms
+ ✓ |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P2 a road that turns along the wall, all turned by 0.37 rad, its window beyond the turn: the lines of the whole route given as the stop alone 612ms
+ ✓ |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone 789ms
+ ✓ |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P2 a road that weaves over the glacis line, a window of five: the lines of the whole route given as the stop alone 958ms
+ ✓ |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P2 a road that weaves over the glacis line, all turned by 0.37 rad, a window of five: the lines of the whole route given as the stop alone 770ms
+ ✓ |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P3 a road straight out of its gate: its route runs in no strip beyond the window, and the lines are the window's 603ms
+ ✓ |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P4 two gates, one road straight, the other along the wall: the route stands for its own gate's window, never another's 362ms
+ ✓ |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P4, P6 two gates on one shared road, turned by 0 rad: both sides typed, no line loose 332ms
+ ✓ |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P4, P6 two gates on one shared road, turned by 0.37 rad: both sides typed, no line loose 280ms
+ ✓ |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P4, P6 two gates on one shared road, turned by 0.8 rad: both sides typed, no line loose 245ms
+ ✓ |layout| test/enceinte/oneroad.test.ts > one corridor a road: the whole route in the place of its window (Q244; C-0567) > P4, P6 two gates on one shared road, turned by 1.2 rad: both sides typed, no line loose 307ms
+ ✓ |layout| test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) > G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none 577ms
+ ✓ |layout| test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) > G5 two gaps: two runs, the longest first 166ms
+ ✓ |layout| test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) > G4 a clean wall round one with a gap: its own list is empty 421ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  12:09:58
+   Duration  13.85s (tests 55%, transform 37%, import 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.91s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

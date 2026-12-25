@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/second-try.test.ts (5 tests) 231529ms
+   ✓ a later stage's second try (C-0567) (5)
+     ✓ the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 54300ms
+     ✓ nothing beside the wall: the strategy runs once 25745ms
+     ✓ a trace refused for another reason is not tried again 25939ms
+     ✓ the second try refused too: the first refusal is the answer 50157ms
+     ✓ a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 75384ms
+ ✓ |layout| test/growth/s5ab/span.test.ts (15 tests) 39311ms
+   ✓ S5a: a stage boundary crossing a bridge's span (N-54 (3)) (15)
+     ✓ the gate is the bridgehead on the stage's side, the span stays one edge between its deck ends 3136ms
+     ✓ a refused trace leaves the arena as it found it: no gate split, the span whole, the version unchanged 6916ms
+     ✓ a boundary crossing the span twice (no single deck end on the stage's side) is refused, nothing written 1522ms
+     ✓ a finger of the boundary across the span with neither deck end inside is refused, named verbatim, nothing written (carried: the trace beneath a deck is M3a's) 1635ms
+     ✓ a crossing in the water off every span is refused, nothing written 1403ms
+     ✓ a trace whose wall crosses a span over the water is refused in its own batch by the chord proof, nothing written 2031ms
+     ✓ a trace whose wall would put a vertex on a span is refused in its own batch by the span proof, nothing written (the pond withheld: a caller's miss) 1615ms
+     ✓ an outline crossing the dry approach edge 3 m before the bridgehead: the gate split at the crossing, the strips off the pond, the span whole 2800ms
+     ✓ an outline crossing the way 20 m before the bridge: the strips end at the banks, none in the pond 3095ms
+     ✓ the trace makes one callback batch and the strips one, after the gate plan; nothing else is opened 2432ms
+     ✓ two gates at one bridgehead are refused, named, nothing written 1272ms
+     ✓ a crossing 20 cm from the far deck end gates at that deck end (the vertex snap first), the span whole 2601ms
+     ✓ a crossing 40 cm from a way vertex takes that vertex as its gate; nothing split beside it 2579ms
+     ✓ a stage-3 trace over the water after stage 2's water gates commits with the lowest free ones, gate:w2 and gate:w3 3740ms
+     ✓ strips that would break a span are refused in their own batch, no setback line written (a line over the deck planted beside theirs) 2528ms
+ ✓ |layout| test/growth/s5ab/later-gates.test.ts (8 tests) 24236ms
+   ✓ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     ✓ R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip 3087ms
+     ✓ R2: one road through the wall three times is one corridor: three strips a side, no setback line loose 2579ms
+     ✓ R3: a gate 10 m from the north frame, straight: the strips commit, no road in them 2749ms
+     ✓ R3: a gate 10 m from the south frame, straight: the strips commit, no road in them 2519ms
+     ✓ R3: a gate 10 m from the south frame, laid from the border in: the strips commit, no road in them 2375ms
+     ✓ R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them 2439ms
+     ✓ R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round 6339ms
+     ✓ R4: a T at the gate whose ending road stands first in the arena: the road that passes is read 2146ms
+ ✓ |layout| test/enceinte/ways.test.ts (9 tests) 1080ms
+   ✓ an arena way with no gate whose run ends inside a strip's band (Q131; N-52; the registered hand record) (3)
+     ✓ outer, 20 m on the outer side: the strips commit — its end vertex is no gate's — the strips beside its corridor typed, the corridor's own face not 325ms
+ ✓ |layout| test/pipeline/base/loose.test.ts (1 test) 4836ms
+   ✓ W_SETBACK_LOOSE (Q280; C-0567) (1)
+     ✓ runs of 16, 14 and 30 m on each of two walls: 2 counted in S3, 2 in S5 4834ms
+
+ Test Files  5 passed (5)
+      Tests  38 passed (38)
+   Start at  17:08:30
+   Duration  334.80s (tests 90%, import 9%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/near/chunk-003.json

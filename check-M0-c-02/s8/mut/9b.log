@@ -1,0 +1,106 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/md/plat
+
+ ✓ |layout| test/enceinte/strips.test.ts (16 tests) 65059ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1821ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1308ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 1237ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 1103ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 788ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 626ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 1086ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 1136ms
+   ✓ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 21169ms
+     ✓ seed 1: no line loose, 4 inner and 7 outer strips (742 m loose in 7 runs before the round, 1 inner and 5 outer strips) 16027ms
+     ✓ seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 18534ms
+ ❯ |layout| test/enceinte/oneroad.test.ts (14 tests | 3 failed) 3810ms
+   ✓ one corridor a road: the whole route in the place of its window (Q244; C-0567) (11)
+     ✓ P2 a road that turns along the wall, its window up to the turn: the lines of the whole route given as the stop alone 553ms
+     ✓ P2 a road that turns along the wall, all turned by 0.37 rad, its window beyond the turn: the lines of the whole route given as the stop alone 382ms
+     ✓ P2 a road that weaves over the glacis line, a window of four points: the lines of the whole route given as the stop alone 314ms
+     ✓ P2 a road that weaves over the glacis line, a window of five: the lines of the whole route given as the stop alone 301ms
+     ✓ P2 a road that weaves over the glacis line, all turned by 0.37 rad, a window of five: the lines of the whole route given as the stop alone 339ms
+     ✓ P3 a road straight out of its gate: its route runs in no strip beyond the window, and the lines are the window's 255ms
+     ✓ P4 two gates, one road straight, the other along the wall: the route stands for its own gate's window, never another's 299ms
+     ✓ P4, P6 two gates on one shared road, turned by 0 rad: both sides typed, no line loose 199ms
+     ✓ P4, P6 two gates on one shared road, turned by 0.37 rad: both sides typed, no line loose 178ms
+     ✓ P4, P6 two gates on one shared road, turned by 0.8 rad: both sides typed, no line loose 189ms
+     ✓ P4, P6 two gates on one shared road, turned by 1.2 rad: both sides typed, no line loose 203ms
+   ❯ the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) (3)
+     × G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none 299ms
+     × G5 two gaps: two runs, the longest first 158ms
+     × G4 a clean wall round one with a gap: its own list is empty 137ms
+ ✓ |layout| test/pipeline/base/loose.test.ts (1 test) 5085ms
+   ✓ W_SETBACK_LOOSE (Q280; C-0567) (1)
+     ✓ runs of 16, 14 and 30 m on each of two walls: 2 counted in S3, 2 in S5 5083ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) > G1 a line laid with a gap: one run, more than a kilometre long, its edges joined; laid whole: none
+AssertionError: expected [ Array(81) ] to have a length of 1 but got 81
+
+- Expected
++ Received
+
+- 1
++ 81
+
+ ❯ test/enceinte/oneroad.test.ts:134:19
+    132|     expect(planted([]).s.loose).toEqual([]);
+    133|     const { loose } = planted([4]).s;
+    134|     expect(loose).toHaveLength(1);
+       |                   ^
+    135|     expect(loose[0].lengthCm).toBeGreaterThan(100_000);
+    136|     expect(loose[0].edges.length).toBeGreaterThan(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) > G5 two gaps: two runs, the longest first
+AssertionError: expected [ Array(82) ] to have a length of 2 but got 82
+
+- Expected
++ Received
+
+- 2
++ 82
+
+ ❯ test/enceinte/oneroad.test.ts:142:19
+    140|   it('G5 two gaps: two runs, the longest first', () => {
+    141|     const { loose } = planted([4, 7]).s;
+    142|     expect(loose).toHaveLength(2);
+       |                   ^
+    143|     expect(loose[0].lengthCm).toBeGreaterThan(100_000);
+    144|     expect(loose[1].lengthCm).toBeLessThan(1000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/enceinte/oneroad.test.ts > the setback line that bounds nothing (`StripsLaid.loose`; Q280; C-0567) > G4 a clean wall round one with a gap: its own list is empty
+AssertionError: expected [ Array(81) ] to have a length of 1 but got 81
+
+- Expected
++ Received
+
+- 1
++ 81
+
+ ❯ test/enceinte/oneroad.test.ts:149:21
+    147|   it('G4 a clean wall round one with a gap: its own list is empty', ()…
+    148|     const { k, row, s } = planted([4]);
+    149|     expect(s.loose).toHaveLength(1);
+       |                     ^
+    150|     const outer = wall(k, SQUARE.map(([x, y]) => P(x * 3, y * 3)), 'en…
+    151|     const r = layStrips(outer, row, k, { stops: [] });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  3 failed | 28 passed (31)
+   Start at  16:02:13
+   Duration  79.06s (tests 94%, transform 4%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/9b.json

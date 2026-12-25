@@ -1,0 +1,196 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/determinism/spike.test.ts (7 tests) 48007ms
+   ✓ an un-instrumented run (1)
+     ✓ is runBase: the same roots at every stage, the same root and report 20598ms
+   ✓ the oracle after every batch (2)
+     ✓ compares every committed batch and finds the maintained root equal to the recomputed one; the run is unchanged 6275ms
+     ✓ misses at the batch after which a vertex was moved behind the digest's back (a negative control) 5955ms
+   ✓ op order (3)
+     ✓ permutes every declared batch of two ops or more and gives the same roots at every stage 5981ms
+     ✓ is seen when a switch really changes a batch (an op dropped: a negative control) 2827ms
+     ✓ renumbers the arena's slots before S1, derives on the renumbered arena, and gives the same roots 6360ms
+ ✓ |bench| test/determinism/stages.test.ts (5 tests) 18583ms
+   ✓ a seed through the table (2)
+     ✓ gives each stage the run's own digest there, derives each spike once, and leaves the switches to the carry 18573ms
+ ✓ |bench| test/fusion/derive.test.ts (12 tests) 46302ms
+   ✓ both runs (9)
+     ✓ the restart guard counts a registered stage the order never ran 5351ms
+ ❯ |bench| test/fusion/drift.test.ts (27 tests | 1 failed) 107117ms
+   ✓ the drift clause on the smoke’s drifted blocks (N-57 (4)) (6)
+     ✓ fusion 49 block:63rwxr8gm4j28 — a 0.8° needle of the working block: Hausdorff 1 593 cm (the old clause’s red), every stop vertex on the working ring; the slivers within the bound 78ms
+     ✓ fusion 30 block:8ern91wcr4p11 and fusion 49 block:dnzm4ncd3tdyf — the needle is the STOP kerb’s (its tip 199.6 / 74.0 cm past the working ring): the slivers within, the one-sided distance stop → working beyond (reported, C-0437 (1)) 70ms
+     ✓ fusion 30 block:6eppwwjg267pw — a through alley’s split: each child against the parent’s kerb less the spine’s band, within; the parent whole is beyond 92ms
+     ✓ river fusion 2 block:6as10njkpyf8c — the spine’s band cuts a 10 m crescent off the west child at a neck: the parts holding the seeds within, the seedless part counted, not drift (C-0437 (2)) 182ms
+     ✓ river integrated 2 block:223ebebtrn8m3 (Q60’s class, N-60 (b) (ii)) — a band added after the cut: a later lane’s start cap reaches across the zero-width boundary into the stopped block; the clause reads it beyond, S9 ≡ working 20ms
+     ✓ river integrated 4 block:a7rbrrfn5c1t9 (Q60’s class, N-60 (b) (ii)) — a band added after the cut: a later lane’s start cap reaches across the zero-width boundary into the stopped block; the clause reads it beyond, S9 ≡ working 19ms
+   ✓ the third continuation’s smoke: the new findings as measured (C-0438 (3)) (3)
+     ✓ fusion 21 block:b3xpcp1x3fad2 — a round bite (r ≈ 232 cm, centred 156 cm outside the stop kerb) after the cut: 75.13 cm, just beyond; S9 ≡ working 11ms
+     ✓ fusion 25 block:ebxh7bh5a96d2 — a split child’s kerb in two parts at the end (the seed’s and a seedless 172 m² one), joined in the stop region by a 13 cm neck: 776 cm beyond; without the seedless part the stop part is covered 88ms
+     ✓ fusion 1 block:3fhrnvq8q9jy0 — the stop kerb is the working block; S9’s face lacks the working kerb’s 171 cm needle at a corner: beyond 2ms
+   ✓ the fourth continuation’s smoke: its beyond and drift-beyond blocks as measured (C-0439 (2), (3)) (5)
+     ✓ integrated 11 block:frgdxgv5et5yr — the kerb at the cut and the working kerb keep a needle into way:c78mb5xyqc0ps’s band that S9’s block lacks: beyond (N-60 (b) (ii), M0-a-09) 17ms
+     ✓ integrated 36 block:9bfqve4sd4pf1 — the kerb at the cut and the working kerb keep a needle into way:ak690sgajnsgm’s band that S9’s block lacks: beyond (N-60 (b) (ii), M0-a-09) 1ms
+     ✓ fusion 23 block:6j7dap3athxnt — a split child’s working kerb 96 cm into way:4’s band where the kerb at the cut held 2 cm: an 80.74 cm sliver, beyond; S9 ≡ working (N-60 (b) (ii), M0-a-09) 45ms
+     ✓ integrated 38 block:4wrpx01r22ktq — Q102’s class: a split child’s kerb in two parts (the seed’s and a seedless one): 974.53 cm beyond; with the seedless part read the stop is covered (N-60 (b) (i), M0-b-03) 124ms
+     ✓ fusion 24 block:4f566g8549yp6 — the acute tip (N-65 (3)): S9’s block keeps a 16.7° tip on F’s edge that the S8 read folds: 87.32 cm beyond; the stop kerb ≡ the working block 1ms
+   ✓ the drift clause on synthetic blocks (9)
+     ✓ the same ring: 0 on every distance, not drifted 1ms
+     ✓ a chamber behind a neck: the widest disc lies far from the working piece the boundaries differ on, near only the stop kerb’s walls — found (3 m), beyond 2ms
+     ✓ a planted 1 m parallel shift of a whole edge fails, outward and inward (a 1 m wide sliver; the one-sided distance 1 m) 11ms
+     ✓ a 0.5° wedge: the working needle runs 30 m past the stop kerb’s tip — Hausdorff metres, one-sided 0, the sliver its tip’s width 22ms
+     ✓ a split block: two children inset by the spine’s half-width hold against the parent’s kerb less the band; a child shifted 1 m does not 13ms
+     ✓ regionLoops and seedComponents: a parent less two bands in three parts, the part with no seed counted and left out; a hole kept with its part 1ms
+     ✓ differing: the pieces of one boundary off the other — a shared piece only when both run the same way 1ms
+     ✓ cutRegion: the parent less a band — membership and boundary 1ms
+     ✓ directed, sliver and needle against brute force on the fixtures 87ms
+   ✓ S8 ≡ S9 boundaries loop by loop (C-0437 (3)) (2)
+     ✓ loopsOf cuts a ring at a repeated vertex; spurs and repeats give no loop 1ms
+     ✓ the walked face equals the kerb’s outer ring with its hole (0); without the hole it does not 0ms
+   ❯ S8 ≡ S9 on the river fixture (N-59’s routed finding; C-0437 (3), (4)) (2)
+     × base river seeds 2 and 4 (900 ha, 30 ha walled): no block beyond the bound — S9’s block read where L2 holds no record (the L1 face itself) and its faces’ pinched holes loop by loop 87275ms
+     ✓ flat fusion seed 5 (test size): a seedless stop part counted, never drift; the record’s counts are its blocks’ (C-0439 (3)) 18942ms
+fusion: seeds 1 – 2, runs fusion, integrated (test size: 900 ha frame, 30 ha walled); 1 worker(s)
+fusion: [fusion] 2 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 6
+fusion: [fusion] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [fusion] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 40
+fusion: [fusion] turns: 3390 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 4 windows p50 21.00° p90 22.00°, 0 above 90° (median descriptive below 20 windows)
+fusion: [fusion] roads leaving the walled stages: 0 of 4 off N; lanes in a wall strip 0 of 200
+fusion: [fusion] S8 ≡ S9: 0 of 20 beyond 73.54 cm (max 0.00 cm); exact 20 (100.00 %), within 1 cm 20, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [fusion] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":2,"corpusSpine":2,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 2 seed(s)
+fusion: [fusion] skeleton corpus on 600 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: [integrated] 2 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 6
+fusion: [integrated] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [integrated] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 40
+fusion: [integrated] turns: 3390 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 4 windows p50 21.00° p90 22.00°, 0 above 90° (median descriptive below 20 windows)
+fusion: [integrated] roads leaving the walled stages: 0 of 4 off N; lanes in a wall strip 0 of 200
+fusion: [integrated] S8 ≡ S9: 0 of 20 beyond 73.54 cm (max 0.00 cm); exact 20 (100.00 %), within 1 cm 20, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [integrated] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":2,"corpusSpine":2,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 2 seed(s)
+fusion: [integrated] skeleton corpus on 600 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: S4 + S5 + S8 per fusion seed p50 12.00 ms (contended, never judged here)
+fusion: bars HOLD {"restarts":true,"bugs":true,"cliff":true,"junction":true,"drift":true,"roads":true,"strips":true,"s8s9":true,"corpus":true,"sharedS5":true}; full report /tmp/fusion-entry-BU4Y7j/a/fusion/report.json (0 s)
+fusion: seeds 1 – 1, runs fusion (CITY); 1 worker(s)
+fusion: [fusion] 1 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 3
+fusion: [fusion] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [fusion] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 71.25°, median 90.50°, 4-way 5.00 % of 20
+fusion: [fusion] turns: 1695 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 2 windows p50 21.00° p90 21.80°, 0 above 90° (median descriptive below 20 windows)
+fusion: [fusion] roads leaving the walled stages: 0 of 2 off N; lanes in a wall strip 1 of 1
+fusion: [fusion] S8 ≡ S9: 0 of 10 beyond 73.54 cm (max 0.00 cm); exact 10 (100.00 %), within 1 cm 10, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [fusion] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":1,"corpusSpine":1,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 1 seed(s)
+fusion: [fusion] skeleton corpus on 300 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion:   fusion seed 1: 1 lane(s) cross a wall strip
+fusion: S4 + S5 + S8 per fusion seed p50 12.00 ms (contended, never judged here)
+fusion: bars FAIL {"restarts":true,"bugs":true,"cliff":true,"junction":null,"drift":null,"roads":true,"strips":false,"s8s9":true,"corpus":true,"sharedS5":null}; full report /tmp/fusion-entry-BU4Y7j/b/fusion/report.json (0 s)
+fusion: unknown argument "--nope"; usage: corepack pnpm bench -- fusion [--from N] [--seeds N] [--runs fusion,integrated] [--workers W] [--frame-ha N --walled-ha N] [--summary] | --timing [--timing-seeds N]
+fusion: seeds 1 – 1000, runs fusion, integrated (CITY); 1 worker(s)
+fusion: 200 / 2000 runs
+fusion: 400 / 2000 runs
+fusion: 600 / 2000 runs
+fusion: 800 / 2000 runs
+fusion: 1000 / 2000 runs
+fusion: 1200 / 2000 runs
+fusion: 1400 / 2000 runs
+fusion: 1600 / 2000 runs
+fusion: 1800 / 2000 runs
+fusion: 2000 / 2000 runs
+fusion: [fusion] 1000 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 3000
+fusion: [fusion] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [fusion] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 20000
+fusion: [fusion] turns: 1695000 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 2000 windows p50 21.00° p90 22.00°, 0 above 90°
+fusion: [fusion] roads leaving the walled stages: 0 of 2000 off N; lanes in a wall strip 0 of 100000
+fusion: [fusion] S8 ≡ S9: 0 of 10000 beyond 73.54 cm (max 0.00 cm); exact 10000 (100.00 %), within 1 cm 10000, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [fusion] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":1000,"corpusSpine":1000,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 1000 seed(s)
+fusion: [fusion] skeleton corpus on 300000 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: [integrated] 1000 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 3000
+fusion: [integrated] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [integrated] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 20000
+fusion: [integrated] turns: 1695000 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 2000 windows p50 21.00° p90 22.00°, 0 above 90°
+fusion: [integrated] roads leaving the walled stages: 0 of 2000 off N; lanes in a wall strip 0 of 100000
+fusion: [integrated] S8 ≡ S9: 0 of 10000 beyond 73.54 cm (max 0.00 cm); exact 10000 (100.00 %), within 1 cm 10000, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [integrated] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":1000,"corpusSpine":1000,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 1000 seed(s)
+fusion: [integrated] skeleton corpus on 300000 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: summary ../../../../tmp/fusion-entry-BU4Y7j/d-summary.json
+fusion: S4 + S5 + S8 per fusion seed p50 12.00 ms (contended, never judged here)
+fusion: bars HOLD {"restarts":true,"bugs":true,"cliff":true,"junction":true,"drift":true,"roads":true,"strips":true,"s8s9":true,"corpus":true,"sharedS5":true}; full report /tmp/fusion-entry-BU4Y7j/d/fusion/report.json (0 s)
+fusion: seeds 1 – 3, runs fusion, integrated (CITY); 1 worker(s)
+fusion: [fusion] 3 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 9
+fusion: [fusion] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [fusion] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 60
+fusion: [fusion] turns: 5085 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 6 windows p50 21.00° p90 22.00°, 0 above 90° (median descriptive below 20 windows)
+fusion: [fusion] roads leaving the walled stages: 0 of 6 off N; lanes in a wall strip 0 of 300
+fusion: [fusion] S8 ≡ S9: 0 of 30 beyond 73.54 cm (max 0.00 cm); exact 30 (100.00 %), within 1 cm 30, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [fusion] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":3,"corpusSpine":3,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 3 seed(s)
+fusion: [fusion] skeleton corpus on 900 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: [integrated] 3 seeds: restarts 0 (S5 sequence violations 0), bugs 0, ladder uses 9
+fusion: [integrated] faces per seed: districts p50 25.00 (≈ 25), cuts p50 1500.00 (≈ 1500), blocks p50 1400.00, S8 refusals 0
+fusion: [integrated] junctions: per seed p5 ≥ 60.00°, median 90.00 – 90.00°, 4-way ≤ 5.00 %; pooled p5 60.00°, median 90.50°, 4-way 5.00 % of 60
+fusion: [integrated] turns: 5085 steps of 10 m, 30.09 % above 15°, cliff on 0 seeds, pooled no cliff; drift 6 windows p50 21.00° p90 22.00°, 0 above 90° (median descriptive below 20 windows)
+fusion: [integrated] roads leaving the walled stages: 0 of 6 off N; lanes in a wall strip 0 of 300
+fusion: [integrated] S8 ≡ S9: 0 of 30 beyond 73.54 cm (max 0.00 cm); exact 30 (100.00 %), within 1 cm 30, distance quantiles of the misses {"n":0,"p50":0,"p99":0,"p999":0,"max":0}; stop kerb drifted on 0 (one-sided max 0.00 cm, sliver max 0.00 cm, 0 beyond; Hausdorff max 0.00 cm with a needle of 0.00 cm); S9 blocks left at L1 0; S9 unions refused 0, kerb reads refused 0
+fusion: [integrated] refusals: {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":3,"corpusSpine":3,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0} on 3 seed(s)
+fusion: [integrated] skeleton corpus on 900 district faces: roof 0.33 % downgrades, 0.00 % work-limit hits; spine 0.33 %, 0.00 %
+fusion: summary ../../../../tmp/fusion-entry-BU4Y7j/e-summary.json
+fusion: S4 + S5 + S8 per fusion seed p50 12.00 ms (contended, never judged here)
+fusion: bars HOLD {"restarts":true,"bugs":true,"cliff":true,"junction":true,"drift":true,"roads":true,"strips":true,"s8s9":true,"corpus":true,"sharedS5":true}; full report /tmp/fusion-entry-BU4Y7j/e/fusion/report.json (0 s)
+ ✓ |bench| test/fusion/entry.test.ts (8 tests) 146ms
+ ✓ |bench| test/fusion-ng/entry.test.ts (8 tests) 61ms
+ ✓ |bench| test/fusion-ng/gate.test.ts (3 tests) 39830ms
+   ✓ the gate re-run through M0-c-06's entry (3)
+     ✓ seed 1, both runs, the test size: M0-c-06's report shape as its entry wrote it, its bars, the tables loaded, nothing refused; M0-c-06's summary untouched (N-03) 39820ms
+ ✓ |bench| test/fusion-ng/phase-a.test.ts (3 tests) 23755ms
+   ✓ phase a on the fixture (seed 1, the test size) (3)
+     ✓ the seed's doc: every working block of S8 with its district, band, depth class and interior; the wall; the junction row equal to M0-c-06's measure 23620ms
+ ✓ |bench| test/fusion-ng/phase-b.test.ts (6 tests) 6587ms
+   ✓ phase b: S8 on synthetic hood outlines (5)
+     ✓ each hood runs as one district through S1 + S8: its blocks, its lanes, the outline as the arena holds it with every lane junction on it 3557ms
+     ✓ a recalibrated cut table reaches S8 in the real hood stage (S8Input.tables.cut, C-0442 (6)): the shipped table given explicitly changes nothing, settings.flattenM 30 changes the hood's lanes and blocks 2978ms
+ ✓ |bench| test/fusion-ng/planted.test.ts (4 tests) 744ms
+   ✓ a hood S8 refuses (the M0-c-07 notes' row 3) (1)
+     ✓ the real hood run records S8's refusal; the run clause fails, the hood is left out of the statistics, the census classes it LAWFUL / MAKE-IT-SUCCEED with its seed 717ms
+ ✓ |bench| test/fusion-ng/tables.test.ts (8 tests) 73ms
+ ✓ |bench| test/fusion-ng/verdicts.test.ts (10 tests) 69ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/fusion/drift.test.ts > S8 ≡ S9 on the river fixture (N-59’s routed finding; C-0437 (3), (4)) > base river seeds 2 and 4 (900 ha, 30 ha walled): no block beyond the bound — S9’s block read where L2 holds no record (the L1 face itself) and its faces’ pinched holes loop by loop
+AssertionError: expected { at: 'river seed 4', beyond: 1, …(4) } to deeply equal { Object (at, beyond, ...) }
+
+- Expected
++ Received
+
+  {
+    "at": "river seed 4",
+-   "beyond": 0,
++   "beyond": 1,
+    "driftBeyond": 0,
+-   "firstBeyond": null,
++   "firstBeyond": {
++     "beyond": true,
++     "block": "block:4cnwe2c26rwxd",
++     "cm": 186.27130750601393,
++     "why": "working → S9 186.27 cm; stop → working sliver 0.00 cm, one-sided 0.00 cm, Hausdorff 0.00 cm (needle 0 cm); loops working 1, S9 1; seed (5137, -24911)",
++   },
+    "kerbReads": 0,
+    "s9Refused": 0,
+  }
+
+ ❯ test/fusion/drift.test.ts:679:174
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |bench| test/fusion/drift.test.ts > S8 ≡ S9 on the river fixture (N-59’s routed finding; C-0437 (3), (4)) > base river seeds 2 and 4 (900 ha, 30 ha walled): no block beyond the bound — S9’s block read where L2 holds no record (the L1 face itself) and its faces’ pinched holes loop by loop
+AssertionError: river seed 4: expected 186.27130750601393 to be less than or equal to 73.53910524340094
+ ❯ test/fusion/drift.test.ts:680:27
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 100 passed (101)
+   Start at  09:29:56
+   Duration  306.94s (tests 95%, import 2%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/out/rel-02.json

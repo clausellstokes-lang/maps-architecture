@@ -1,0 +1,79 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s7/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2923087 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2923087 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/shore.test.ts (36 tests | 3 failed) 85112ms
+   ❯ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-CXXX) (8)
+     × gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 21063ms
+     × a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it 176ms
+     × the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge 384ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-CXXX) > gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected { x: 21819, y: 17568 } to deeply equal { x: 20987, y: 17608 }
+
+- Expected
++ Received
+
+  {
+-   "x": 20987,
+-   "y": 17608,
++   "x": 21819,
++   "y": 17568,
+  }
+
+ ❯ test/siting/shore.test.ts:119:37
+    117|       const want = nearest(dry, g, [pond]);
+    118|       expect(want.at.length).toBe(1);
+    119|       expect(gateOf(s, ordinal).at).toEqual(want.at[0]);
+       |                                     ^
+    120|       const [u] = g.edge.map((i) => dry.lattice.points[i]);
+    121|       expect(Math.sign(Math.hypot(want.at[0].x - u.x, want.at[0].y - u…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-CXXX) > a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it
+AssertionError: expected { x: 20745, y: 9817 } to deeply equal { x: 24702, y: 6545 }
+
+- Expected
++ Received
+
+  {
+-   "x": 24702,
+-   "y": 6545,
++   "x": 20745,
++   "y": 9817,
+  }
+
+ ❯ test/siting/shore.test.ts:162:73
+    160|     const g = gateOf(s, 0);
+    161|     const [u, v] = g.edge.map((i) => s.lattice.points[i]);
+    162|     expect(P(Math.round((u.x + v.x) / 2), Math.round((u.y + v.y) / 2))…
+       |                                                                         ^
+    163|     expect(insideRing(band, v, true)).toBe(true);
+    164|     expect(g.at.x).toBe(x0 - 28);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-CXXX) > the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge
+AssertionError: expected [ 4044, 4125 ] to not deeply equal [ 4044, 4125 ]
+
+Compared values have no visual difference.
+
+ ❯ test/siting/shore.test.ts:177:35
+    175|     const pond = pondBeside(one, g, 17 - Math.hypot(g.at.x - u.x, g.at…
+    176|     const s = s3Slice(site([band, pond]), { requestedN: 3 });
+    177|     expect(gateOf(s, 0).edge).not.toEqual(g.edge);
+       |                                   ^
+    178|     expect(s.gates.length).toBe(3);
+    179|     expectOnePointEach(s, [band, pond]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 33 passed (36)
+   Start at  06:17:02
+   Duration  92.49s (tests 92%, transform 7%, import 1%)
+

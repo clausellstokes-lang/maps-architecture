@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -390034572 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-390034572 draws the same cases (Q96, C-0057)
+ ↓ |layout| test/enceinte/strips.test.ts > the strips (C-0033) > seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace
+ ↓ |layout| test/enceinte/strips.test.ts > the strips (C-0033) > seed 3: the strips end at each gate's corridor — none enters it, each reaches it
+ ↓ |layout| test/enceinte/strips.test.ts > the strips (C-0033) > seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace
+ ↓ |layout| test/enceinte/strips.test.ts > the strips (C-0033) > seed 5: the strips end at each gate's corridor — none enters it, each reaches it
+ ↓ |layout| test/enceinte/strips.test.ts > the strips (C-0033) > the setback lines are L1 chains carrying the structural setback role on the enceinte; a strip cannot be merged away
+ ↓ |layout| test/enceinte/strips.test.ts > the strips (C-0033) > reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line
+ ↓ |layout| test/enceinte/strips.test.ts > the strips (C-0033) > a sealed town (N = 0): each strip is one ring face, the setback lines closed
+ ↓ |layout| test/enceinte/strips.test.ts > the strips at the map border and from the arena alone > a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor
+ ↓ |layout| test/enceinte/strips.test.ts > the strips at the map border and from the arena alone > a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border)
+ ↓ |layout| test/enceinte/strips.test.ts > the strips at the map border and from the arena alone > layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal
+ ↓ |layout| test/enceinte/strips.test.ts > the stops given merge with the arena's (Q27) > a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path
+ ↓ |layout| test/enceinte/strips.test.ts > the wall is a barrier (§4.6): kerb(F) beside the wall stops at the strip > the town face's kerb meets no strip and keeps the inner setback distance from the wall outside the gates' corridors
+ ↓ |layout| test/enceinte/strips.test.ts > the wall is a barrier (§4.6): kerb(F) beside the wall stops at the strip > a synthetic L1 lane planned through the strip is refused by the barrier; one inside the town is admitted
+ ✓ |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 39718ms
+ ✓ |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 1: no line loose, 4 inner and 7 outer strips (742 m loose in 7 runs before the round, 1 inner and 5 outer strips) 18226ms
+ ✓ |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 18236ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 13 skipped (16)
+   Start at  12:12:34
+   Duration  83.51s (tests 92%, transform 7%, import 1%)
+

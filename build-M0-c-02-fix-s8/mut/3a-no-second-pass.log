@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/corner.test.ts (8 tests | 1 failed | 7 skipped) 455032ms
+   ❯ relief-60 `default`, CITY, seed 42, stage 2: the town's own input, frozen (C-0567) (1)
+     × commits, one simple closed wall with every gate on it, on the ring with its acute corner parted 454977ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  12:38:12
+   Duration  459.53s (tests 99%, transform 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1540514325 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1540514325 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > relief-60 `default`, CITY, seed 42, stage 2: the town's own input, frozen (C-0567) > commits, one simple closed wall with every gate on it, on the ring with its acute corner parted
+AssertionError: expected 'F-WALL: the trace touches itself afte…' to be 'ok' // Object.is equality
+
+Expected: "ok"
+Received: "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)"
+
+ ❯ test/enceinte/corner.test.ts:127:36
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

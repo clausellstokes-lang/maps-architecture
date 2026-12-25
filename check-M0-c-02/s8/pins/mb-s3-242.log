@@ -1,0 +1,171 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/mb/plat
+
+ ❯ |layout| test/enceinte/s3seeds.test.ts (123 tests | 1 failed | 122 skipped) 118036ms
+   ❯ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (123)
+     ↓ F-WALL — relief-60 default (32 seeds) (32)
+       ↓ seed 16: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 19: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 20: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 21: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 31: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 33: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 35: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 41: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 43: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 45: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 48: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 61: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 67: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 69: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 73: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 77: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 82: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 85: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 86: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 90: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 112: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 116: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 117: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 121: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 128: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 131: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 143: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 146: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 163: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 173: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 194: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 197: S3 commits — no bug, the trace one simple closed run, both strips typed
+     ↓ F-WALL — relief-60 coarse (32 seeds) (32)
+       ↓ seed 16: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 19: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 20: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 21: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 33: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 35: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 41: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 44: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 45: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 48: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 62: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 67: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 69: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 73: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 76: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 82: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 84: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 85: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 86: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 90: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 112: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 116: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 117: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 121: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 128: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 131: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 143: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 146: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 149: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 153: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 163: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 194: S3 commits — no bug, the trace one simple closed run, both strips typed
+     ↓ F-WALL — relief-3000 default (4 seeds) (4)
+       ↓ seed 4: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 49: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 54: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 168: S3 commits — no bug, the trace one simple closed run, both strips typed
+     ↓ F-WALL — relief-3000 coarse (4 seeds) (4)
+       ↓ seed 4: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 49: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 54: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 168: S3 commits — no bug, the trace one simple closed run, both strips typed
+     ↓ E_DEGENERATE — relief-3000 default (25 seeds) (25)
+       ↓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 7: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 10: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 12: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 13: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 23: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 25: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 38: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 50: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 58: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 60: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 69: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 78: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 91: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 100: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 127: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 138: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 158: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 165: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 166: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 179: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 180: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 189: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 194: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 199: S3 commits — no bug, the trace one simple closed run, both strips typed
+     ↓ E_DEGENERATE — relief-3000 coarse (25 seeds) (25)
+       ↓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 7: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 10: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 12: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 13: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 23: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 25: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 38: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 50: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 58: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 60: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 69: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 78: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 91: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 100: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 127: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 138: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 158: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 165: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 166: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 179: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 180: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 189: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 194: S3 commits — no bug, the trace one simple closed run, both strips typed
+       ↓ seed 199: S3 commits — no bug, the trace one simple closed run, both strips typed
+     ❯ F-WALL — relief-60 coarse (1 seeds) (1)
+       × seed 242: S3 commits — no bug, the trace one simple closed run, both strips typed 118034ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/s3seeds.test.ts > Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) > F-WALL — relief-60 coarse (1 seeds) > seed 242: S3 commits — no bug, the trace one simple closed run, both strips typed
+AssertionError: expected [ { cls: 'E_SELF_INTERSECT', …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "cls": "E_SELF_INTERSECT",
++     "entity": "town:10bqcwtcw044g",
++     "key": "S3@town:10bqcwtcw044g",
++     "stage": "S3",
++   },
++ ]
+
+ ❯ test/enceinte/s3seeds.test.ts:89:35
+     87|         it.runIf(FULL || at === 0)(`seed ${String(seed)}: S3 commits —…
+     88|           const out = throughS3(cell.fixture, cell.config, seed);
+     89|           expect(out.report.bugs).toEqual([]);
+       |                                   ^
+     90|           const k = out.model.kernel;
+     91|           const wall = closedChain(k.plat(GROUND), { role: 'wall', ent…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 122 skipped (123)
+   Start at  14:37:50
+   Duration  121.27s (tests 97%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/pins/mb-s3-242.json

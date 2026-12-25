@@ -1,0 +1,95 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/determinism/renumber.test.ts (20 tests) 16450ms
+   ✓ renumberSlots(plat, seed): the same arena under other slot numbers (9)
+     ✓ permutes every slot table (vertex, pair, face per level, role row), moving slots (vertices, pairs, faces of some level), and leaves the original unchanged 453ms
+   ✓ the bar: renumbering + next op gives identical output on every constructive arena (§13.1, §16 M0 (a)) (5)
+     ✓ every M0 constructive case that builds an arena, two draws each: fresh, again, reversed and renumbered slots before every batch 10709ms
+     ✓ a case's later steps run whole under renumbering: removals, inserts after a rebuild, a query or an S9 step, district rebuilds (hardening round S1, N-4) 1284ms
+     ✓ geom/cut-through-vertex reaches its own refusal (the face found off the cut, N-5), and no constructive batch throws in the harness 1062ms
+     ✓ the constructive arenas commit: most next ops write, and none differs from its renumbered run 1088ms
+     ✓ with the stored starts re-drawn too (past the clause, C-0199 (2)): the arena after every batch is identical 667ms
+ ✓ |testkit| test/edge/cells.test.ts (5 tests) 36011ms
+   ✓ the frame column's cells (B-EDGE, PLAT_EDGE_SEEDS = 10) (5)
+     ✓ cell/cliff×frame 1009ms
+     ✓ cell/river×frame 679ms
+     ✓ cell/bridge×frame 26791ms
+     ✓ cell/wall×frame 7528ms
+ ✓ |testkit| test/edge/classes.test.ts (16 tests) 5334ms
+   ✓ §13.1's per-class degenerate inputs (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ class/F-WORK/zero-length 990ms
+     ✓ class/F-WORK/zero-area 889ms
+     ✓ class/F-WORK/self-touching 1197ms
+     ✓ class/F-WORK/collinear 799ms
+     ✓ class/F-WORK/coincident 707ms
+ ✓ |testkit| test/edge/control.test.ts (13 tests) 20149ms
+   ✓ the harness's pieces leave the base's run unchanged (the real stages, no mock stage) (2)
+     ✓ the S5 driver reproduces the registered S5 adapter: the same stage-end digests, report and S5 outputs 19296ms
+     ✓ an unplanted façade (a plant that never fires) leaves every stage-end digest as the plain chain 676ms
+ ✓ |testkit| test/edge/coverage.test.ts (8 tests) 68ms
+ ✓ |testkit| test/edge/ep01-s1-s3-s4.test.ts (16 tests) 43462ms
+   ✓ EP-01 at S1's L0 batch, the S3 slice's commits and S4 (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ EP-01/S1/zero-length 1159ms
+     ✓ EP-01/S1/zero-area 545ms
+     ✓ EP-01/S1/self-touching 2744ms
+     ✓ EP-01/S1/collinear 458ms
+     ✓ EP-01/S1/coincident 347ms
+     ✓ EP-01/S3/zero-length 4771ms
+     ✓ EP-01/S3/zero-area 4124ms
+     ✓ EP-01/S3/self-touching 4306ms
+     ✓ EP-01/S3/collinear 3864ms
+     ✓ EP-01/S3/coincident 3336ms
+     ✓ EP-01/S4/zero-length 3386ms
+     ✓ EP-01/S4/zero-area 3658ms
+     ✓ EP-01/S4/self-touching 3748ms
+     ✓ EP-01/S4/collinear 3436ms
+     ✓ EP-01/S4/coincident 3571ms
+ ✓ |testkit| test/edge/ep01-s5a.test.ts (6 tests) 57517ms
+   ✓ EP-01 at S5a (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5a/zero-length 14046ms
+     ✓ EP-01/S5a/zero-area 12115ms
+     ✓ EP-01/S5a/self-touching 11764ms
+     ✓ EP-01/S5a/collinear 11810ms
+     ✓ EP-01/S5a/coincident 7774ms
+ ✓ |testkit| test/edge/ep01-s5b.test.ts (6 tests) 77648ms
+   ✓ EP-01 at S5b (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5b/zero-length 24996ms
+     ✓ EP-01/S5b/zero-area 10488ms
+     ✓ EP-01/S5b/self-touching 20817ms
+     ✓ EP-01/S5b/collinear 9977ms
+     ✓ EP-01/S5b/coincident 11365ms
+ ✓ |testkit| test/edge/ep01-s5c.test.ts (6 tests) 55503ms
+   ✓ EP-01 at S5c (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5c/zero-length 13156ms
+     ✓ EP-01/S5c/zero-area 10798ms
+     ✓ EP-01/S5c/self-touching 10361ms
+     ✓ EP-01/S5c/collinear 10730ms
+     ✓ EP-01/S5c/coincident 10453ms
+ ✓ |testkit| test/edge/ep01-s5d.test.ts (6 tests) 145650ms
+   ✓ EP-01 at S5d (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5d/zero-length 32487ms
+     ✓ EP-01/S5d/zero-area 28136ms
+     ✓ EP-01/S5d/self-touching 27662ms
+     ✓ EP-01/S5d/collinear 28992ms
+     ✓ EP-01/S5d/coincident 28366ms
+ ✓ |testkit| test/edge/ep01-s6-s8.test.ts (11 tests) 70484ms
+   ✓ EP-01 at S6 and S8 (B-EDGE, PLAT_EDGE_SEEDS = 10) (11)
+     ✓ EP-01/S6/zero-length 11928ms
+     ✓ EP-01/S6/zero-area 20591ms
+     ✓ EP-01/S6/self-touching 12130ms
+     ✓ EP-01/S6/collinear 9338ms
+     ✓ EP-01/S6/coincident 11720ms
+     ✓ EP-01/S8/zero-length 1058ms
+     ✓ EP-01/S8/zero-area 1244ms
+     ✓ EP-01/S8/self-touching 1106ms
+     ✓ EP-01/S8/collinear 776ms
+     ✓ EP-01/S8/coincident 584ms
+ ✓ |testkit| test/edge/handling.test.ts (8 tests) 149ms
+
+ Test Files  12 passed (12)
+      Tests  121 passed (121)
+   Start at  10:59:47
+   Duration  545.49s (tests 97%, import 1%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-fix-s8/D/out/rel-20.json

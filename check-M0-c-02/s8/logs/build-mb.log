@@ -1,0 +1,32 @@
+
+> plat-workspace@0.0.0 build /home/user/maps-scratch/waves/check-M0-c-02/s8/mb/plat
+> node scripts/build.mjs
+
+packages/layout/test/enceinte/bandslack.test.ts(13,10): error TS2305: Module '"../../src/enceinte/trace.js"' has no exported member 'BAND_MOVED_TAG'.
+packages/layout/test/enceinte/bandslack.test.ts(13,26): error TS2305: Module '"../../src/enceinte/trace.js"' has no exported member 'BAND_SLACK_CM'.
+packages/layout/test/enceinte/bandslack.test.ts(13,41): error TS2305: Module '"../../src/enceinte/trace.js"' has no exported member 'bandMoved'.
+packages/layout/test/enceinte/corner.test.ts(12,10): error TS2305: Module '"../../src/enceinte/trace.js"' has no exported member 'baseOn'.
+packages/layout/test/enceinte/corner.test.ts(12,18): error TS2305: Module '"../../src/enceinte/trace.js"' has no exported member 'partedCorners'.
+packages/layout/test/enceinte/corner.test.ts(12,38): error TS2724: '"../../src/enceinte/trace.js"' has no exported member named 'TraceBaseline'. Did you mean 'traceBase'?
+packages/layout/test/enceinte/corner.test.ts(33,52): error TS7006: Parameter 'i' implicitly has an 'any' type.
+packages/layout/test/enceinte/fwall.test.ts(13,10): error TS2305: Module '"../../src/enceinte/trace.js"' has no exported member 'mergedNear'.
+packages/layout/test/enceinte/oneroad.test.ts(70,20): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/enceinte/oneroad.test.ts(70,40): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/enceinte/oneroad.test.ts(105,16): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/enceinte/oneroad.test.ts(129,33): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/enceinte/oneroad.test.ts(129,78): error TS7006: Parameter 'm' implicitly has an 'any' type.
+packages/layout/test/enceinte/oneroad.test.ts(129,82): error TS7031: Binding element 'a' implicitly has an 'any' type.
+packages/layout/test/enceinte/oneroad.test.ts(129,85): error TS7031: Binding element 'b' implicitly has an 'any' type.
+packages/layout/test/enceinte/oneroad.test.ts(132,26): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/enceinte/oneroad.test.ts(133,13): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/enceinte/oneroad.test.ts(141,13): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/enceinte/oneroad.test.ts(149,14): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/enceinte/oneroad.test.ts(153,30): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/enceinte/strips.test.ts(419,19): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/enceinte/strips.test.ts(426,19): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/enceinte/strips.test.ts(427,19): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/growth/s5ab/later-gates.test.ts(86,27): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/growth/s5ab/later-gates.test.ts(98,14): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+packages/layout/test/growth/s5ab/later-gates.test.ts(130,16): error TS2339: Property 'loose' does not exist on type 'StripsLaid'.
+build: tsc -b failed (exit 2)
+ ELIFECYCLE  Command failed with exit code 2.

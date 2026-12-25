@@ -1,0 +1,17 @@
+near rc=1: 0 of 16 files, 200 tests passed, 0 failed, seed 803348113, strength full
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/clear.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/decks.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/field.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/fixture.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/fwall.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/gates.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/geom.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/lattice-rows.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/lattice.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/levelset.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/one-selection.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/picks.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/plaza.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/selection.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/shore.test.ts
+  file not run: /home/user/maps-architecture/plat/packages/layout/test/siting/threshold.test.ts

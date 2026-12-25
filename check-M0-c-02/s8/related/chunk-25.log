@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/scaffold/smoke.test.ts (3 tests) 12ms
+ ✓ |testkit| test/scanner/scanner.test.ts (76 tests) 10678ms
+   ✓ a deny-list at the committed size (N-36: one load per run, every class a digest-keyed set) (1)
+     ✓ a synthetic list at the committed counts loads and the planted hits are found on it 10252ms
+ ✓ |testkit| test/runner/primitives.test.ts (31 tests) 14757ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (31)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 733ms
+     ✓ splitFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 318ms
+     ✓ warp: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 333ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2995ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2996ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1123ms
+     ✓ encodeArena: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 358ms
+     ✓ hexLattice: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 337ms
+     ✓ booleans: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 324ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1836ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 1576ms
+     ✓ the work quantiles per counter (C-0091): n, p50 ≤ p99 ≤ p999 ≤ max, the unit count, the unit of M0.md §2.2 393ms
+     ✓ a run is a function of (family, index): twice the same report, and [first, first + n) a slice of a longer run 354ms
+
+ Test Files  3 passed (3)
+      Tests  110 passed (110)
+   Start at  19:18:17
+   Duration  20.40s (tests 61%, transform 33%, import 6%)
+
+  Transform  |testkit| transforming modules took 13.65s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/related/chunk-25.json

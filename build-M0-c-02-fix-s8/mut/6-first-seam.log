@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/growth/s5ab/second-try.test.ts (5 tests | 1 failed) 41697ms
+   ❯ a later stage's second try (C-0567) (5)
+     × the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 41672ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (5)
+   Start at  12:27:34
+   Duration  72.11s (tests 58%, import 36%, transform 6%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1677250461 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1677250461 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips'
+AssertionError: expected 'band: the inserted trace departs from…' to be 'ok' // Object.is equality
+
+Expected: "ok"
+Received: "band: the inserted trace departs from its boundary by more than 4000 cm from -6351,45701 (§4.2 S3 (9); C-0232) [band: moved by the insertion]"
+
+ ❯ test/growth/s5ab/second-try.test.ts:92:40
+     90|   it('the insertion moves the trace past its band: the strategy runs t…
+     91|     const t = lay([BESIDE]);
+     92|     expect(t.r.ok ? 'ok' : t.r.detail).toBe('ok');
+       |                                        ^
+     93|     expect(extra.calls).toBe(2);
+     94|     expect(t.batches).toBe(4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

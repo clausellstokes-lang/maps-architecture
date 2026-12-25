@@ -1,0 +1,105 @@
+== 1 the five undeclared RELATED reds: ALONE in the tree (alone-*) and on the base mirror mb (mb-*), PLAT_FUZZ_RUNS=1000, seed 20261225
+  alone-drift: rc 1 26 passed, 1 failed
+      red: S8 ≡ S9 on the river fixture (N-59’s routed finding; C-0437 (3), (4)) base river seeds 2 and 4 (900 ha, 30 ha walled): no block beyond the bound — S9’
+           AssertionError: expected { at: 'river seed 4', beyond: 1, …(4) } to deeply equal { Object (at, beyond, ...) }
+  mb-drift: rc 0 27 passed, 0 failed
+  alone-trim: rc 1 12 passed, 2 failed
+      red: the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at 2 000 ha / 160 ha wa
+           AssertionError: expected [ 14, 11 ] to deeply equal [ 13, 11 ]
+      red: the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at CITY (2 500 ha / 220
+           AssertionError: expected [ 8, 6 ] to deeply equal [ 9, 9 ]
+  mb-trim: rc 1 12 passed, 2 failed
+      red: the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at 2 000 ha / 160 ha wa
+           AssertionError: expected [ 14, 11 ] to deeply equal [ 13, 11 ]
+      red: the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at CITY (2 500 ha / 220
+           AssertionError: expected [ 8, 6 ] to deeply equal [ 9, 9 ]
+  alone-run: rc 1 18 passed, 2 failed
+      red: S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) the CITY frame with a river from the south at seed 5 (S8 left out): S4 build
+           AssertionError: expected [ 'bridge:19/end:1' ] to deeply equal [ 'bridge:18/end:0', …(3) ]
+      red: S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) river at seed 5: S4 builds bridge:8 on a
+           AssertionError: expected [] to deeply equal [ 'bridge:8/end:0', 'bridge:8/end:1' ]
+  mb-run: rc 1 18 passed, 2 failed
+      red: S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) the CITY frame with a river from the south at seed 5 (S8 left out): S4 build
+           AssertionError: expected [ 'bridge:19/end:1' ] to deeply equal [ 'bridge:18/end:0', …(3) ]
+      red: S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) river at seed 5: S4 builds bridge:8 on a
+           AssertionError: expected [] to deeply equal [ 'bridge:8/end:0', 'bridge:8/end:1' ]
+  alone-coverage: rc 1 16 passed, 1 failed
+      red: the combined report (C-0109) every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered
+           AssertionError: expected [ 'S8 F-CUT antenna', false ] to deeply equal [ 'S8 F-CUT antenna', true ]
+  mb-coverage: rc 1 16 passed, 1 failed
+      red: the combined report (C-0109) every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered
+           AssertionError: expected [ 'S8 F-CUT antenna', false ] to deeply equal [ 'S8 F-CUT antenna', true ]
+  alone-rungs8: rc 1 11 passed, 1 failed
+      red: each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) cut/antenna — the small flat town (seed 6): a face whose ring carries a dead-end way
+           AssertionError: expected { 'S8 F-CUT a@attempt>=1': 2, …(2) } to deeply equal { 'S8 F-CUT a@attempt>=1': 1, …(1) }
+  mb-rungs8: rc 1 11 passed, 1 failed
+      red: each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) cut/antenna — the small flat town (seed 6): a face whose ring carries a dead-end way
+           AssertionError: expected { 'S8 F-CUT a@attempt>=1': 3, …(2) } to deeply equal { 'S8 F-CUT a@attempt>=1': 1, …(1) }
+   RULE: red on BOTH sides with the same message = the base's, a note; red alone and GREEN on mb = charged to the round (expected: drift only, the builder's N-96).
+== 2 s3seeds, the whole list (PLAT_SITE_SEEDS=full), cell by cell
+  s3-fwall-r60-coarse-242-0: rc 0 1 passed, 0 failed, 134 s
+  s3-fwall-r60-default-0: rc 0 8 passed, 0 failed, 324 s
+  s3-fwall-r60-default-1: rc 0 8 passed, 0 failed, 431 s
+  s3-fwall-r60-default-2: rc 0 8 passed, 0 failed, 390 s
+  s3-fwall-r60-default-3: rc 0 8 passed, 0 failed, 345 s
+  s3-fwall-r60-coarse-0: rc 0 8 passed, 0 failed, 352 s
+  s3-fwall-r60-coarse-1: rc 0 8 passed, 0 failed, 396 s
+  s3-fwall-r60-coarse-2: rc 0 8 passed, 0 failed, 404 s
+  s3-fwall-r60-coarse-3: rc 0 8 passed, 0 failed, 253 s
+  s3-edeg-r3000-default-0: rc 0 8 passed, 0 failed, 744 s
+  s3-edeg-r3000-default-1: rc 0 8 passed, 0 failed, 697 s
+  s3-edeg-r3000-default-2: rc 0 8 passed, 0 failed, 684 s
+  s3-edeg-r3000-default-3: rc 0 1 passed, 0 failed, 51 s
+  s3-edeg-r3000-coarse-0: rc 0 8 passed, 0 failed, 779 s
+  s3-edeg-r3000-coarse-1: rc 0 8 passed, 0 failed, 608 s
+  s3-edeg-r3000-coarse-2: rc 0 8 passed, 0 failed, 585 s
+  s3-edeg-r3000-coarse-3: rc 0 1 passed, 0 failed, 59 s
+  s3-fwall-r3000-default-0: rc 0 4 passed, 0 failed, 218 s
+  s3-fwall-r3000-coarse-0: rc 0 4 passed, 0 failed, 200 s
+  TOTAL 123 passed, 0 failed; cases run 123 of 123 registered (expected 123 of 123)
+== 3 the committed traces, read by traceLine before each layStrips call (store/ma2.jsonl AFTER, store/mb2.jsonl BEFORE)
+  r3000-default-1-S5: refused before False after False; bugs before [] after []; enceinte:1 trace EQUAL (145 -> 145 points); enceinte:2 trace EQUAL (189 -> 189 points)
+      enceinte:1 strips BEFORE faces {'inner': 7, 'outer': 13} longest side 9108 cm | AFTER faces {'inner': 10, 'outer': 16} longest side 7013 cm loose []; lines MOVED
+      enceinte:2 strips BEFORE faces {'inner': 7, 'outer': 10} longest side 7465 cm | AFTER faces {'inner': 8, 'outer': 7} longest side 6674 cm loose [136]; lines MOVED
+      warnings AFTER {}
+  r3000-default-3-S5: refused before False after False; bugs before [] after []; enceinte:1 trace EQUAL (139 -> 139 points); enceinte:2 trace EQUAL (210 -> 210 points)
+      enceinte:1 strips BEFORE faces {'inner': 9, 'outer': 11} longest side 6116 cm | AFTER faces {'inner': 11, 'outer': 14} longest side 6116 cm loose [2109, 130, 70, 59]; lines MOVED
+      enceinte:2 strips BEFORE faces {'inner': 12, 'outer': 11} longest side 5543 cm | AFTER faces {'inner': 11, 'outer': 12} longest side 5543 cm loose []; lines MOVED
+      warnings AFTER {'S3': {'W_SETBACK_LOOSE': 1}}
+  r3000-default-4-S5: refused before False after False; bugs before [] after []; enceinte:1 trace EQUAL (151 -> 151 points); enceinte:2 trace EQUAL (194 -> 194 points)
+      enceinte:1 strips BEFORE faces {'inner': 9, 'outer': 10} longest side 22921 cm | AFTER faces {'inner': 12, 'outer': 16} longest side 11350 cm loose [16945, 236]; lines MOVED
+      enceinte:2 strips BEFORE faces {'inner': 10, 'outer': 11} longest side 7833 cm | AFTER faces {'inner': 8, 'outer': 8} longest side 7833 cm loose []; lines MOVED
+      warnings AFTER {'S3': {'W_SETBACK_LOOSE': 1}}
+  r3000t-default-1-S3: refused before False after False; bugs before [] after []; enceinte:1 trace EQUAL (53 -> 53 points)
+      enceinte:1 strips BEFORE faces {'inner': 1, 'outer': 5} longest side 10106 cm | AFTER faces {'inner': 4, 'outer': 7} longest side 5837 cm loose []; lines MOVED
+      warnings AFTER {}
+  r3000t-default-13-S3: refused before False after False; bugs before [] after []; enceinte:1 trace EQUAL (47 -> 47 points)
+      enceinte:1 strips BEFORE faces {'inner': 3, 'outer': 7} longest side 24758 cm | AFTER faces {'inner': 4, 'outer': 12} longest side 4752 cm loose []; lines MOVED
+      warnings AFTER {}
+  r3000t-default-2-S5: refused before False after False; bugs before [] after []; enceinte:1 trace EQUAL (57 -> 57 points); enceinte:2 trace EQUAL (82 -> 82 points)
+      enceinte:1 strips BEFORE faces {'inner': 5, 'outer': 3} longest side 9779 cm | AFTER faces {'inner': 6, 'outer': 7} longest side 6103 cm loose [29]; lines MOVED
+      enceinte:2 strips BEFORE faces {'inner': 4, 'outer': 5} longest side 10524 cm | AFTER faces {'inner': 5, 'outer': 9} longest side 5315 cm loose [362, 66]; lines MOVED
+      warnings AFTER {}
+  r3000t-default-33-S3: refused before False after False; bugs before [] after []; enceinte:1 trace EQUAL (58 -> 58 points)
+      enceinte:1 strips BEFORE faces {'inner': 3, 'outer': 11} longest side 27894 cm | AFTER faces {'inner': 4, 'outer': 11} longest side 6686 cm loose [287, 220, 38]; lines MOVED
+      warnings AFTER {}
+  r60-coarse-201-S5: refused before False after False; bugs before [] after []; enceinte:1 trace EQUAL (155 -> 155 points); enceinte:2 trace EQUAL (208 -> 208 points)
+      enceinte:1 strips BEFORE faces {'inner': 7, 'outer': 7} longest side 7579 cm | AFTER faces {'inner': 7, 'outer': 7} longest side 7579 cm loose []; lines EQUAL
+      enceinte:2 strips BEFORE faces {'inner': 8, 'outer': 8} longest side 7354 cm | AFTER faces {'inner': 8, 'outer': 10} longest side 7354 cm loose []; lines MOVED
+      warnings AFTER {}
+  r60-default-1-S5: refused before False after False; bugs before [] after []; enceinte:1 trace EQUAL (154 -> 154 points); enceinte:2 trace EQUAL (316 -> 316 points)
+      enceinte:1 strips BEFORE faces {'inner': 12, 'outer': 9} longest side 7748 cm | AFTER faces {'inner': 12, 'outer': 9} longest side 7748 cm loose []; lines EQUAL
+      enceinte:2 strips BEFORE faces {'inner': 23, 'outer': 11} longest side 6504 cm | AFTER faces {'inner': 24, 'outer': 13} longest side 6504 cm loose [118]; lines MOVED
+      warnings AFTER {}
+  river-default-3-S5: refused before False after False; bugs before [] after []; enceinte:1 trace EQUAL (154 -> 154 points); enceinte:2 trace EQUAL (217 -> 217 points)
+      enceinte:1 strips BEFORE faces {'inner': 7, 'outer': 7} longest side 7624 cm | AFTER faces {'inner': 7, 'outer': 7} longest side 7624 cm loose [171, 86]; lines EQUAL
+      enceinte:2 strips BEFORE faces {'inner': 9, 'outer': 8} longest side 6485 cm | AFTER faces {'inner': 8, 'outer': 8} longest side 6784 cm loose [140]; lines MOVED
+      warnings AFTER {}
+  river900-default-8-S5: refused before False after False; bugs before [] after []; enceinte:1 trace EQUAL (55 -> 55 points); enceinte:2 trace EQUAL (82 -> 82 points)
+      enceinte:1 strips BEFORE faces {'inner': 3, 'outer': 3} longest side 6819 cm | AFTER faces {'inner': 3, 'outer': 3} longest side 6819 cm loose []; lines EQUAL
+      enceinte:2 strips BEFORE faces {'inner': 5, 'outer': 5} longest side 5317 cm | AFTER faces {'inner': 8, 'outer': 6} longest side 5148 cm loose []; lines MOVED
+      warnings AFTER {}
+   EXPECTED by the round's shift sentences: the first wall's trace EQUAL in every town here; a later wall's trace EQUAL where the first wall's strips are equal
+   (flat/river/relief-60: lines 1-3 move no trace that committed; line 8 moves strips, not traces); on relief-3000 the first wall's strips move (line 7), so stage 2
+   runs on other ground and its trace may move with it: a declared consequence, to be said. A first-wall trace MOVED, or a later trace MOVED on a town whose
+   first-wall strips are EQUAL, is NOT covered by the round's declaration: look into it before the verdict (replay the trace inputs on both sides).

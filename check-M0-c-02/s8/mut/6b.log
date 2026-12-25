@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s8/mc/plat
+
+ ✓ |layout| test/growth/s5ab/second-try.test.ts (5 tests) 182325ms
+   ✓ a later stage's second try (C-0567) (5)
+     ✓ the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 40294ms
+     ✓ nothing beside the wall: the strategy runs once 22883ms
+     ✓ a trace refused for another reason is not tried again 19973ms
+     ✓ the second try refused too: the first refusal is the answer 40419ms
+     ✓ a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 58753ms
+ ❯ |layout| test/enceinte/bandslack.test.ts (8 tests | 1 failed) 115234ms
+   ❯ the band under the insertion (C-0567) (4)
+     ✓ the slack is the insertion's fidelity bound, 2 · √2 · attractCm, in whole centimetres up 2ms
+     ✓ a way 20 cm beyond a side 39.9 m from its boundary: refused with the tag, committed with the slack, no side past the band 20675ms
+     × a second way beyond the side the second try lays: it commits past the smaller band, within the whole one 20658ms
+     ✓ only the tagged refusal counts as the band moved 0ms
+   ✓ stage 1's second try (`traceWithStrips`; C-0567) (4)
+     ✓ the round town with the way beside its wall commits, in three batches: the trace refused, the trace again, the strips 22340ms
+     ✓ without the way: one trace batch and the strips', the line that of the trace alone 21481ms
+     ✓ a trace refused for another reason is not tried again 9904ms
+     ✓ the second try refused too: the first refusal is the answer 20170ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/bandslack.test.ts > the band under the insertion (C-0567) > a second way beyond the side the second try lays: it commits past the smaller band, within the whole one
+Error: bandslack.test: E_INVARIANT band: the inserted trace departs from its boundary by more than 3926 cm from -22374,13386 (§4.2 S3 (9); C-0232) [band: moved by the insertion]
+ ❯ lineOf test/enceinte/bandslack.test.ts:54:22
+     52|
+     53| const lineOf = (t: ReturnType<typeof traced>): readonly LatticePoint[]…
+     54|   if (!t.r.ok) throw new Error(`bandslack.test: ${t.r.code} ${t.r.deta…
+       |                      ^
+     55|   return t.r.value.traced.line;
+     56| };
+ ❯ test/enceinte/bandslack.test.ts:116:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 12 passed (13)
+   Start at  15:35:15
+   Duration  334.20s (tests 89%, import 10%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s8/mut/6b.json

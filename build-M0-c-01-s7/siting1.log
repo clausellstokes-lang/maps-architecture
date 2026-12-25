@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1487743049 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1487743049 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/lattice-rows.test.ts (12 tests | 1 failed) 14985ms
+   ❯ what an edge reads (2)
+     × the river on rolling ground, seed 1, 900 ha: under a twentieth of the orientation tests every side takes 12325ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/lattice-rows.test.ts > what an edge reads > the river on rolling ground, seed 1, 900 ha: under a twentieth of the orientation tests every side takes
+AssertionError: expected 156153 to be greater than 1000000
+ ❯ test/siting/lattice-rows.test.ts:345:21
+    343|     const bySides = calls.orient2d;
+    344|     expect(edgesOf(L)).toEqual(every);
+    345|     expect(bySides).toBeGreaterThan(1_000_000);
+       |                     ^
+    346|     expect(byRows * 20).toBeLessThan(bySides);
+    347|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 15 passed (16)
+      Tests  1 failed | 197 passed (198)
+   Start at  06:00:12
+   Duration  253.51s (tests 93%, import 5%, transform 2%)
+

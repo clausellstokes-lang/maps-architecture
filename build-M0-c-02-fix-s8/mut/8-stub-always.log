@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/growth/s5ab/later-gates.test.ts (8 tests | 1 failed) 3352ms
+   ❯ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     × R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip 3346ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (8)
+   Start at  12:35:19
+   Duration  7.63s (transform 46%, tests 45%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.40s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 896181897 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=896181897 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip
+AssertionError: expected 145.92979207628554 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 145.92979207628554
+
+ ❯ test/growth/s5ab/later-gates.test.ts:88:38
+     86|     expect(laid(l).strips.loose).toEqual([]);
+     87|     expect(l.gates).toBe(1);
+     88|     expect(roadInStrip(l.plat, l.k)).toBe(0);
+       |                                      ^
+     89|   });
+     90|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

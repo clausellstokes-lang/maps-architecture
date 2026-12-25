@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/plat
+
+ ❯ |layout| test/enceinte/corner.test.ts (8 tests | 1 failed | 1 skipped) 36ms
+   ❯ the corners parted, by hand (C-0567) (7)
+     × every place the end may step to lays a changed side over the water: nothing is stepped 16ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 1 skipped (8)
+   Start at  12:18:43
+   Duration  6.47s (transform 86%, import 13%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 5.28s · 86% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 886797338 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=886797338 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/corner.test.ts > the corners parted, by hand (C-0567) > every place the end may step to lays a changed side over the water: nothing is stepped
+AssertionError: expected [ Array(3) ] to deeply equal [ null, null, null ]
+
+- Expected
++ Received
+
+  [
+-   null,
+-   null,
+-   null,
++   Set {
++     "10000,0",
++     "33,0",
++     "20,24",
++     "10000,6000",
++     "15000,3000",
++   },
++   Set {
++     "15000,3000",
++     "10000,6000",
++     "20,24",
++     "33,0",
++     "10000,0",
++   },
++   Set {
++     "20,24",
++     "10000,6000",
++     "15000,3000",
++     "10000,0",
++     "33,0",
++   },
+  ]
+
+ ❯ test/enceinte/corner.test.ts:58:54
+     56|
+     57|   it('every place the end may step to lays a changed side over the wat…
+     58|     expect(passes([B], wetSides([POND, SLIVER], 0))).toEqual([null, nu…
+       |                                                      ^
+     59|   });
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
