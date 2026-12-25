@@ -21,7 +21,7 @@
 // home unrefused, and — when the home refuses — the same state run unplanted not refused by the home too (else the
 // refusal is the state's, not the kind's); every lawful-input refusal met on the way is carried in the outcome
 // (J264's census, C-0342 (2)).
-import { simpleCcw, type S5cRecord, type S6Output, type S8Output, type StreetGrowOptions } from '@plat/layout';
+import { simpleCcw, type GrowthState, type S3Commit, type S5cRecord, type S6Output, type S8Output, type StreetGrowOptions, type Traced } from '@plat/layout';
 import { loadTable, type WorkLimitsTable } from '@plat/tables';
 import type { S1Output } from '@plat/site';
 import { s8Stage } from '@plat/layout';
@@ -161,6 +161,13 @@ export function plantedStepRung(rec: S5cRecord, plant: Pick<ChainRun['plant'], '
   return null;
 }
 
+/** The trace the planted stage left: stage 1's of S3's commit, stage 2's of S5a's growth state (where the cell stops). */
+function tracedOf(stage: 'S3' | 'S5a', run: ChainRun): Traced | null {
+  if (stage === 'S3') return (run.model.data.get('s3.commit') as S3Commit | undefined)?.traced ?? null;
+  const g = run.model.data.get('s5.growth') as GrowthState | undefined;
+  return g?.stages[(SITES.S5a.k ?? 2) - 1]?.trace?.traced ?? null;
+}
+
 /** How a chain stage handled its plant (see the header); exported for its unit tests. */
 export function chainHandling(stage: Exclude<Ep01Stage, 'S6' | 'S8'>, run: ChainRun, kind: DegenerateKind | null = null): { handling: EdgeHandling; rung: string; facts: Record<string, number | string | boolean>; problem?: string } {
   const name = SITES[stage].stage;
@@ -199,6 +206,14 @@ export function chainHandling(stage: Exclude<Ep01Stage, 'S6' | 'S8'>, run: Chain
       const own = insertRefused ? plantedStepRung(rec, run.plant) : null;
       if (own !== null) return { ...own, rung: `${stage}: ${own.rung}` };
       return { handling: 'off', rung: `${stage}: the plant was refused and the record names no rung for the planted step`, facts: {} };
+    }
+    case 'S3':
+    case 'S5a': {
+      // The wall's own line refused as a whole and the stage traced on its edge: the trace's report names it (M0-c-02 S10).
+      if (!refused) return { handling: 'absorbed', rung: `${stage}: the batch committed`, facts: {} };
+      const course = tracedOf(stage, run)?.report.course ?? null;
+      if (course !== null && !course.laid && (course.why ?? '') !== '') return { handling: 'laddered', rung: `${stage}: the wall's own line given up, the stage traced on its edge (report.course)`, facts: { courseWhy: course.why ?? '' } };
+      return { handling: 'off', rung: `${stage}: its batch was refused and no rung or refusal names it`, facts: {} };
     }
     default:
       if (!refused) return { handling: 'absorbed', rung: `${stage}: the batch committed`, facts: {} };
@@ -400,21 +415,9 @@ const PINNED: Readonly<Partial<Record<Ep01Stage, Partial<Record<DegenerateKind, 
     },
     collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded shore as one shared stretch and the water batch commits; S1's stage-end row references-resolve refuses (the crossings' deck_end references find no geometry)", share: '1 000 of 1 000', route: 'M0-e-03', rolledBack: true },
   },
-  S3: {
-    'zero-length': { codes: ['E_DEGENERATE'], cause: "the kernel refuses the zero-length trace (empty) and S3's slice commit refuses", share: '1 000 of 1 000', route: 'M0-c-01 / M0-c-02' },
-    'zero-area': { codes: ['E_INVARIANT'], cause: "the kernel takes the zero-area trace as one shared stretch and its batch commits; S3's check refuses: a gate is not on the committed trace at its point (§4.2 S3 (9))", share: '1 000 of 1 000', route: 'M0-c-01 / M0-c-02', rolledBack: true },
-    'self-touching': { codes: ['E_INVARIANT'], cause: "the self-touching trace's batch is refused at commit by §3.10 role consistency ((wall, enceinte:1) branches) and S3's slice commit refuses", share: '1 000 of 1 000', route: 'M0-c-01 / M0-c-02' },
-    collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded trace as one shared stretch and its batch commits; S3's check refuses: a gate is not on the committed trace at its point (§4.2 S3 (9))", share: '1 000 of 1 000', route: 'M0-c-01 / M0-c-02', rolledBack: true },
-  },
-  S5a: {
-    'zero-length': { codes: ['E_DEGENERATE'], cause: "the kernel refuses the zero-length trace (empty) and S5a refuses stage 2's trace", share: '1 000 of 1 000', route: 'M0-c-02 / M0-c-04' },
-    'zero-area': { codes: ['E_INVARIANT'], cause: "the kernel takes the zero-area trace as one shared stretch and its batch commits (999 seeds; 1 refused at commit); the stage's check refuses: a gate is not on the committed trace at its point (§4.2 S3 (9))", share: '1 000 of 1 000', route: 'M0-c-02 / M0-c-04', rolledBack: true },
-    'self-touching': { codes: ['E_INVARIANT'], cause: "the self-touching trace's batch is refused at commit by §3.10 role consistency ((wall, enceinte:2) branches) and S5a refuses stage 2's trace", share: '1 000 of 1 000', route: 'M0-c-02 / M0-c-04' },
-    collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded trace as one shared stretch and its batch commits (999 seeds; 1 refused at commit); the stage's check refuses: a gate is not on the committed trace at its point (§4.2 S3 (9))", share: '1 000 of 1 000', route: 'M0-c-02 / M0-c-04', rolledBack: true },
-    // coincident: no pin since the hardening round S1 (Q106) — M0-a-05 S9's declared shift (RQ3, item 130 (e), R-42): the
-    // doubled trace is absorbed as its run; at 1 000 seeds every one absorbed on its first state (the five once refused,
-    // 1658509524, 3650193777, 3114039644, 2262416935, 57196073, among them; repins.test.ts)
-  },
+  // S3 and S5a: no pin since M0-c-02 S10 — a planted wall is met on the wall's own line, which is given up whole with its
+  // batch, and the stage is traced on its edge (`report.course`): laddered (repins.test.ts). coincident is absorbed at
+  // both (M0-a-05 S9's declared shift, RQ3, item 130 (e), R-42; at S5a the five seeds once refused among them, Q106).
   S5b: {
     'zero-length': { codes: ['E_DEGENERATE'], cause: "the kernel refuses the zero-length main road (empty) and S5b refuses stage 2's main roads", share: '1 000 of 1 000', route: 'M0-c-04' },
     'self-touching': { codes: ['E_INVARIANT'], cause: "the self-touching main road's batch is refused at commit by §3.10 role consistency ((way, way:<n>) branches) and S5b refuses stage 2's main roads", share: '1 000 of 1 000', route: 'M0-c-04' },

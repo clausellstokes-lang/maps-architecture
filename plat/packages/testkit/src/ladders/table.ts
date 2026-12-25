@@ -98,7 +98,6 @@ export const STAGE_LADDERS: readonly LadderRung[] = Object.freeze([
   // ---- F-WALL (§4.2 S3 (7), §4.4 S5a *Trace*; M0-c-01's gate picks, M0-c-02's trace) ----
   built('F-WALL', 'S3', 'gates: two gate routes cross the stage-1 boundary at one point → re-draw the later gate pick (≤ 3)', 'redraw', 'wall/redraw'),
   built('F-WALL', 'S3', 'gates: … → drop it and report', 'drop', 'wall/drop'),
-  built('F-WALL', 'S3/S5a trace', 'trace: re-offset with a larger radius', 'reoffset', 'wall/reoffset'),
   built('F-WALL', 'S3/S5a trace', 'trace: topology-preserving union-simplify', 'union_simplify', 'wall/union-simplify'),
   later('F-WALL', 'S3/S5a trace', 'trace: anchor open ends on the nearest barrier edge or enceinte (an open stretch), adding water gates where the waterfront policy requires', 'anchor', 'open chains and the waterfront policy (§4.4; §4b)', 'M1'),
   later('F-WALL', 'S3/S5a trace', 'trace: divert excess arterials to the nearest gate as lanes', 'divert', 'S7 / S5a with the arterial roster (§4.4)', 'M1'),

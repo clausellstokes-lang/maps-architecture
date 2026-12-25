@@ -1240,7 +1240,7 @@ export function s5aStage(k: number): Stage<S5Input, GrowthStage, EnceinteEnv> {
     outputs: ['s5.growth', 'enceintes', 'gates'],
     streamKeys: [] as string[],
     invariants: [],
-    ladder: [{ failureClass: 'F-WALL', rungs: ['reoffset', 'union_simplify'] }],
+    ladder: [{ failureClass: 'F-WALL', rungs: ['union_simplify'] }],
     workLimits: laws(),
     budgetMs: BUDGET_MS,
     batch: { kind: 'stage' as const, stage: STAGES.S5 as StageId },

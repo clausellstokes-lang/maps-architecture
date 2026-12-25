@@ -532,7 +532,7 @@ function stageS3(opts: BaseOptions): PipelineStage<S3In | null, Record<string, u
     streamKeys: ['reserve.plaza', 'route', 'gate.pick'],
     invariants: [] as Invariant[],
     ladder: [
-      { failureClass: 'F-WALL', rungs: ['redraw', 'drop', 'reroute', 'reoffset', 'union_simplify'] },
+      { failureClass: 'F-WALL', rungs: ['redraw', 'drop', 'reroute', 'union_simplify'] },
       { failureClass: 'F-ROUTE', rungs: ['unserved'] },
     ] as unknown as Ladder,
     workLimits: lawsOf(s4Stage().workLimits.filter((l) => l.counter === 'route.nodes')),

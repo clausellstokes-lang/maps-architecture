@@ -6,9 +6,12 @@
 // stands 20 cm beyond the wall's deepest side.
 import { describe, expect, it, vi } from 'vitest';
 import { err, STAGES, type Kernel, type KernelTx, type LatticePoint, type Plat, type StageId } from '@plat/kernel';
-import { commitOuterRing, commitS3Slice, flatFixture, s3Slice, type CostField } from '../../../src/index.js';
+import { commitOuterRing, commitS3Slice, flatFixture, s3Slice } from '../../../src/index.js';
 import { boundaryCrossings, traceStage, wayLines } from '../../../src/growth/boundary.js';
 import { GROUND, kernelFor, P } from './support.js';
+
+/** A cost of the ground a wall is pulled down: the pull is gone since M0-c-02 S10; M0-c-04 S9 states these cases without it. */
+type CostField = (q: LatticePoint) => number;
 
 /**
  * What the mocked strategy opens before its own trace, through the kernel it is handed (a batch of its own, or nothing), and the

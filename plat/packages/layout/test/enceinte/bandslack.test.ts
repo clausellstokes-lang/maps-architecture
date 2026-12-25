@@ -96,7 +96,7 @@ function town(ways: readonly (readonly LatticePoint[])[], plant?: { n: number; d
   if (!s3.ok) throw new Error(`bandslack.test: ${s3.code} ${s3.detail}`);
   ways.forEach((w, i) => expect(k.tx(S4_L1, (o) => k.geom.insertChain(o, w, [{ role: 'way', entity: `way:${String(i)}` }], 'mandatory', {})).ok).toBe(true));
   const c = counted(k, plant);
-  return { r: traceWithStrips(slice, c.k, GROUND, { bodies: [], bridges: [] }, undefined, s3.value.plaza), plat, batches: c.batches() };
+  return { r: traceWithStrips(slice, c.k, GROUND, { bodies: [], bridges: [] }, s3.value.plaza), plat, batches: c.batches() };
 }
 
 describe('the band under the insertion (C-0567)', () => {

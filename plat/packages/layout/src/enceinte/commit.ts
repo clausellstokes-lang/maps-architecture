@@ -295,7 +295,7 @@ type Stage1Wall = Pick<S3Commit, 'enceinte' | 'gates' | 'waterGates' | 'traced' 
  * until growth/boundary.ts stops handing `undefined` for it. The warnings are the batch's, one entry a code, the trace's
  * first.
  */
-export function traceWithStrips(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet, _costField: undefined, plaza: Reservation): KernelResult<Stage1Wall> {
+export function traceWithStrips(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet, plaza: Reservation): KernelResult<Stage1Wall> {
   const form = (s: S3Slice, extra: TraceOptions): KernelResult<Stage1Wall> => {
     const r = k.tx(l1Spec(arena, STAGES.S5), (o) => wallOf(s, partsOfBatch(k, o), arena, water, plaza, extra));
     return r.ok ? { ok: true, value: r.value.value as Stage1Wall, warnings: r.warnings } : err(r.code, r.detail);
@@ -384,7 +384,7 @@ export function commitS3Slice(slice: S3Slice, k: Kernel, opts: CommitOptions = {
   }
   const s3 = commitS3Batch(slice, k, arena);
   if (!s3.ok) return err(s3.code, s3.detail);
-  const tail = traceWithStrips(slice, k, arena, water, undefined, s3.value.plaza);
+  const tail = traceWithStrips(slice, k, arena, water, s3.value.plaza);
   if (!tail.ok) return err(tail.code, tail.detail);
   return { ok: true, value: { margin, border: s3.value.border, plaza: s3.value.plaza, ...tail.value }, warnings: tail.warnings };
 }

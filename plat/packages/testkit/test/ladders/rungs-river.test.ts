@@ -2,8 +2,8 @@
 // (3), §5.2 F-RIVER and F-WORK; C-0085, C-0173, C-0269) — each on a test-side TerrainStrategy's analytic ground (a sink
 // carved deeper, a one-row ridge re-traced from the last good knot, ground falling east moving the inlet) or a low
 // hydro.cells floor (the coarser grid), each landing in the river report on S1's record and as a ladder use of S1 in the
-// generation report (§5.4); F-WALL's trace rungs on the registered EnceinteStrategy (a notch the pull closes: the
-// re-offset; a gate on a bent slot its own smoothing closes: the union-simplify); the kernel's own counter handing E_WORK_LIMIT to its caller.
+// generation report (§5.4); F-WALL's trace rungs on the registered EnceinteStrategy (a bent
+// slot its own smoothing closes, a gate on its wall: the union-simplify); the kernel's own counter handing E_WORK_LIMIT to its caller.
 // The plain valley, the plain square and the ample limit leave none of them.
 import type { RiverReport } from '@plat/site';
 import { describe, expect, it } from 'vitest';
@@ -88,10 +88,7 @@ describe('F-RIVER on S1’s RiverStrategy', () => {
 });
 
 describe('F-WALL’s trace rungs on the registered EnceinteStrategy', () => {
-  it('wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds', { timeout: 120_000 }, () => {
-    expect(fixture('wall/reoffset').run()).toEqual({ 'S3/S5a trace F-WALL reoffset': 1 });
-  });
-  it('wall/union-simplify — a bent slot whose walls the smoothing carries over each other, a gate on its wall: the re-offset loses the gate, the union-simplify holds', { timeout: 120_000 }, () => {
+  it('wall/union-simplify — a bent slot whose walls the smoothing carries over each other, a gate on its wall: the union-simplify holds', { timeout: 120_000 }, () => {
     expect(fixture('wall/union-simplify').run()).toEqual({ 'S3/S5a trace F-WALL union_simplify': 1 });
   });
   it('plain/trace — the square without a notch takes no rung', { timeout: 120_000 }, () => {

@@ -279,7 +279,7 @@ export interface Stage1Options {
 export function traceStage1(slice: S3Slice, s3: S3Batch, k: Kernel, opts: Stage1Options = {}): KernelResult<Stage1Trace> {
   const arena = opts.key ?? GROUND;
   const water: WaterSet = opts.water ?? { bodies: [], bridges: [] };
-  const tail = traceWithStrips(slice, k, arena, water, undefined, s3.plaza);
+  const tail = traceWithStrips(slice, k, arena, water, s3.plaza);
   if (!tail.ok) return err(tail.code, tail.detail);
   return ok(tail.value, tail.warnings);
 }

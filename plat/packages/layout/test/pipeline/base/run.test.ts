@@ -158,11 +158,10 @@ describe("the registered M0 stages run in §4.1's order through the façade with
         expect(b.level).toBe(1);
         expect(b.txStage).toBe('S5');
       }
-      // stage 1's trace and strips: S5a's at k = 1, committed inside S3 (C-0244 (10)); each later walled stage's its own.
-      expect(r.batches.filter((b) => b.stage === 'S3' && b.sub === 'S5a').map((b) => [b.k, b.committed])).toEqual([
-        [1, true],
-        [1, true],
-      ]);
+      // stage 1's trace and strips in one batch (M0-c-02 S10): S5a's at k = 1, committed inside S3 (C-0244 (10)); each form
+      // of the line refused before it is one more, undone; each later walled stage's its own.
+      expect((r.model.data.get('s3.commit') as S3Commit).traced.report.course?.laid).toBe(true);
+      expect(r.batches.filter((b) => b.stage === 'S3' && b.sub === 'S5a').map((b) => [b.k, b.committed])).toEqual([[1, true]]);
       // A batch's KernelTx.stage is its own stage's id but for S5a's at k = 1 (S5's rank, §4.1's S5 row).
       for (const b of r.batches) expect(b.txStage, `${b.stage}/${b.sub}`).toBe(b.sub.startsWith('S5') ? 'S5' : b.stage);
       expect(s6Outcome(r)).toBe('built');
