@@ -1,0 +1,64 @@
+// The pins (a), (b) and (d) of LINE 4 of M0-a-05 S22, as they were run (packages/kernel/test/tx/); (d2) is the lawful chain after (d).
+import { describe, expect, it } from 'vitest';
+import { indexOf, checkIndexState } from '../../src/index/index.js';
+import { tx } from '../../src/tx/index.js';
+import type { Plat } from '../../src/arena/index.js';
+import { decodeArena, encodeArena } from '../../src/io/index.js';
+import { framed, ins, spec, bits, state, commit, allProblems } from './support.js';
+
+const must = <T>(r: { ok: true; value: T } | { ok: false; code: string; detail: string }): T => { if (!r.ok) throw new Error(`${r.code} ${r.detail}`); return r.value; };
+const way = (o: never, pts: [number, number][], e: string) => ins(o, pts, [{ role: 'way', entity: e }]);
+const stand = (): Plat => {
+  const p = framed(4000);
+  commit(p, 1, (o) => ({ ok: true, value: must(way(o as never, [[0, 2000], [4000, 2000]], 'way:1')) as never, warnings: [] }) as never);
+  commit(p, 2, (o) => ({ ok: true, value: must(way(o as never, [[1000, 2000], [1000, 4000]], 'way:2')) as never, warnings: [] }) as never);
+  return p;
+};
+/** A copy through its saved bytes: its index is packed, so every item has a static home. */
+const packed = (p: Plat): Plat => must(decodeArena(encodeArena(p), p.key, { index: { gridCellCm: (p.index?.levels.map((l) => l.dynamic.cellCm) ?? []) as never } }) as never);
+const both = (p: Plat): string => `${bits(p)}\n${state(p)}`;
+describe('LINE 4', () => {
+  it('(a) the made case commits, the log after the refused chain is what it was', () => {
+    const p = stand();
+    let log: number[] = [];
+    const r = tx(p, spec(3), (o) => {
+      const n0 = indexOf(p).log?.writes.length as number;
+      expect(way(o as never, [[2000, 1000], [2000, -300]], 'way:3').ok).toBe(false);
+      log = [n0, indexOf(p).log?.writes.length as number];
+      return { ok: true, value: must(way(o as never, [[2000, 2000], [2000, 4000]], 'way:4')) as never, warnings: [] } as never;
+    });
+    expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe('ok');
+    expect(log[1]).toBe(log[0]);
+    expect([allProblems(p), checkIndexState(p)]).toEqual([[], []]);
+  });
+  it('(b) given up after the refused chain: bit for bit', () => {
+    const p = stand();
+    const before = both(p);
+    const r = tx(p, spec(3), (o) => {
+      expect(way(o as never, [[2000, 1000], [2000, -300]], 'way:3').ok).toBe(false);
+      return { ok: false, code: 'E_INVARIANT', detail: 'given up' } as never;
+    });
+    expect(r.ok).toBe(false);
+    expect(both(p)).toBe(before);
+  });
+  it('(d) a refused chain with a live item among its writes, then the batch given up: bit for bit', () => {
+    const p = packed(stand());
+    const before = both(p);
+    const r = tx(p, spec(1), (o) => {
+      // starts at the L2 vertex on the L1 way, which it promotes, and leaves the map
+      expect(way(o as never, [[1000, 2000], [1000, 500], [1000, -300]], 'way:3').ok).toBe(false);
+      return { ok: false, code: 'E_INVARIANT', detail: 'given up' } as never;
+    });
+    expect(r.ok).toBe(false);
+    expect(both(p)).toBe(before);
+  });
+  it('(d2) the same, then a lawful chain: the batch commits, no problem', () => {
+    const p = packed(stand());
+    const r = tx(p, spec(1), (o) => {
+      expect(way(o as never, [[1000, 2000], [1000, 500], [1000, -300]], 'way:3').ok).toBe(false);
+      return { ok: true, value: must(way(o as never, [[3000, 0], [3000, 2000]], 'way:4')) as never, warnings: [] } as never;
+    });
+    expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe('ok');
+    expect([allProblems(p), checkIndexState(p)]).toEqual([[], []]);
+  });
+});

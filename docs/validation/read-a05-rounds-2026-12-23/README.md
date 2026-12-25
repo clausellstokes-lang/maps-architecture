@@ -195,3 +195,13 @@ such vertex. What differs is one row, so the digest, for the same map made anoth
 `s21-oracle-rekey.diff` changes the oracle alone (shapeOracle.ts, `renamed`): after a rekey no row is asked for where no role of the entity is on two of
 the vertex's edges. With it the family is green at that seed at full strength in both projects (147 s), the oracle's own tests and `ownPoint.test.ts`
 84 of 84, eslint clean. A row lost by a rekey where ONE role passes the point is still reported.
+
+## A chain taken back leaves its writes in the batch's index log (2026-12-25, LINE 4 of M0-a-05 S22)
+
+Found when the bands' ladder run was recorded anew after the 133rd landing: main network 7988 of seed 20261112 is refused at the
+batch's end, 'an L3 batch wrote the L2 index (insert of face 5 (L2)) outside its promotions and demotions'. Nothing was written
+there: two passes of one chain had made an L2 face before they were refused E_LEVEL, the undo took it back, and the log kept both
+writes. `s22-line4-pins.test.ts.txt` holds the smallest made case (it is refused on the tree before the landing too, so the fault is
+older) and the undo's two pins; `s22-line4.diff` is the trial: three lines after the loop of `rollback`. Run on four forms of the
+source: as it stands, only (a) is red; with the trial, none; with the log cut back whole, only (d); with the inserts dropped and
+the deletes kept, (a), (b) and (d). With the trial the run of 10 000 networks commits every one and refuses none (before: one).
