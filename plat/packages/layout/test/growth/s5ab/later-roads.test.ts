@@ -4,7 +4,9 @@
 // stage takes nothing nearer than the floor and is short instead; its road may leave a standing road outside the edge and
 // never enter the town. A re-draw stands four lattice steps from every candidate that was routed and failed, and is
 // measured when it is taken. A place from which only a bridge leads to the frame is none. The search is replaced by itself
-// with a switch, by which a case makes a course fail.
+// with a switch, by which a case makes a course fail. An unwalled stage's road is first laid forked, out in the open (M0-c-04
+// S10; later-fork.test.ts): the cases here are about the road that leaves by its pick, laid where no fork is, so their forked
+// courses are switched off.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { STAGES, type KernelTx, type LatticePoint, type StageId } from '@plat/kernel';
 import { flatFixture, growthStart, mainRoadsStep, mainRoadStream, stageBoundary, traceStep, type GrowthStage, type GrowthState } from '../../../src/index.js';
@@ -17,10 +19,15 @@ interface Search {
   readonly what: string;
   readonly target: LatticePoint;
 }
-const router: { fail: (s: Search) => boolean; made: Search[] } = { fail: () => false, made: [] };
+const router: { fail: (s: Search) => boolean; made: Search[]; forks: boolean } = { fail: () => false, made: [], forks: true };
 afterEach(() => {
   router.fail = () => false;
   router.made = [];
+  router.forks = true;
+});
+vi.mock('../../../src/siting/wide.js', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../../src/siting/wide.js')>();
+  return { ...real, stepsOf: (l: Parameters<typeof real.stepsOf>[0]): number => (router.forks ? real.stepsOf(l) : 0) };
 });
 vi.mock('../../../src/backbone/route.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/backbone/route.js')>();
@@ -172,10 +179,10 @@ describe('a walled stage owes its gates (§4.4 S5b; the floor a preference, 100 
 
 describe('an unwalled stage keeps the floor (§4.4 S5b)', () => {
   it('where every place left stands beside a road the rest is short: nothing nearer than the floor is picked', { timeout: 120_000 }, () => {
-    const { contour, stage } = contourOf(3);
+    const { contour, stage } = contourOf(3, 1, 250);
     const n = stage.count.n;
     const floor = 18_000 / n;
-    const open = begins(3);
+    const open = begins(3, 1, 250);
     const [a] = stage.crossings;
     // Only places nearer than the floor to a standing road (10 degrees nearer: a place's outside node may have two edges).
     const c = open.slice.site.centre;
@@ -189,6 +196,7 @@ describe('an unwalled stage keeps the floor (§4.4 S5b)', () => {
   it('with its ring shut its roads leave standing roads outside the edge and never enter the town', { timeout: 120_000 }, () => {
     const { contour } = contourOf(3, 1, 250);
     const state = begins(3, 1, 250);
+    router.forks = false;
     for (const e of edgesAt(state, new Set(contour.map((c) => c.edge[0])))) state.slice.lattice.graph.weights[e] = Infinity;
     const st = step(state, 3);
     const b = st.boundary;
@@ -196,7 +204,7 @@ describe('an unwalled stage keeps the floor (§4.4 S5b)', () => {
     expect(st.roads.length).toBeGreaterThan(1);
     const ways = roleEdges(state.kernel.plat(state.key), 'way');
     for (const r of st.roads) {
-      expect(r.pick.outside).toBe(true);
+      expect([r.pick.outside, r.forked]).toEqual([true, false]);
       expect(r.pick.at).toEqual(state.slice.lattice.points[r.pick.edge[1]]);
       expect(r.points).toContainEqual(r.pick.at);
       expect(insideRing(b.set.outline, r.from.at)).toBe(false);
@@ -204,13 +212,16 @@ describe('an unwalled stage keeps the floor (§4.4 S5b)', () => {
       expect(new Set(r.nodes).size).toBe(r.nodes.length);
       expect(wayMeetings(ways.get(r.way.id) ?? [], b.set.outline)).toEqual([]);
     }
+    // Its bearing is read from where it leaves the town, its pick.
+    for (const { way, pick, points } of st.roads) expect(way.to).toEqual({ kind: 'bearing', bearingCdeg: (Math.round((Math.atan2(points[points.length - 1].x - pick.at.x, points[points.length - 1].y - pick.at.y) * 18_000) / Math.PI) + 36_000) % 36_000 });
     // No such place is a pin of the outline: the boundary is the one picked on.
     expect(b.set.outline).toEqual(stageBoundary(b.source, 3, state.slice.site.land, { enclosure: state.enclosure, spanReachCm: 15_000 }).set.outline);
   });
 
   it('a road that stays outside comes to its place by another way than it leaves: with one passage there it is unserved, not laid over itself', { timeout: 120_000 }, () => {
-    const { contour, stage } = contourOf(3);
-    const state = begins(3);
+    const { contour, stage } = contourOf(3, 1, 350);
+    const state = begins(3, 1, 350);
+    router.forks = false;
     const { lattice } = state.slice;
     const { weights, offsets, targets } = lattice.graph;
     // The one place left, the stage's own pick, its ring shut; from its outside node a passage one node wide, four long.
@@ -234,6 +245,7 @@ describe('an unwalled stage keeps the floor (§4.4 S5b)', () => {
     const floor = 18_000 / stage.count.n;
     const [first, second] = stage.picks;
     const state = begins(3, 1, 200);
+    router.forks = false;
     // Two rooms alone: a small one about the stage's first pick, and one about its second, narrower than the floor on either
     // side of it and a little steeper, so that the first pick falls into the small one and the second into the other.
     const { lattice, site } = state.slice;
@@ -295,8 +307,8 @@ describe('the re-draws', () => {
 
 describe('what a place reaches is read without the bridges, for these roads take none', () => {
   it('a side of the town from which only a bridge leads to the frame has no place: short, not a pick that fails', { timeout: 120_000 }, () => {
-    const { contour } = contourOf(3);
-    const made = begins(3);
+    const { contour } = contourOf(3, 1, 250);
+    const made = begins(3, 1, 250);
     const deckOf = made.rg.deckOf.slice();
     for (const e of edgesAt(made, new Set(contour.map((c) => c.edge[1])))) if (made.slice.lattice.graph.weights[e] < Infinity) deckOf[e] = 0;
     const deck = { id: 'deck:hand' } as (typeof made.rg.decks)[number];

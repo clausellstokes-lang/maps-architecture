@@ -145,8 +145,8 @@ describe('a later wall is laid by its course (§4.4 S5a *Trace*)', () => {
   });
 
   for (const [name, bp, seed, further] of [
-    ['relief-60 at the test size, seed 17: one road crosses the laid wall once more off its gate, counted and no gate', testSized(RELIEF_60), 17, 1],
-    ['relief-3000 at CITY, seed 12: the road that crosses it once more has no gate on this wall', RELIEF_3000, 12, 1],
+    ['relief-60 at the test size, seed 48: one road crosses the laid wall once more off its gate, counted and no gate', testSized(RELIEF_60), 48, 1],
+    ['relief-3000 at CITY, seed 8: the road that crosses it once more has no gate on this wall', RELIEF_3000, 8, 1],
     ['relief-60 at the test size, seed 36: a road that crosses the line as handed on, and the wall as the insertion laid it nowhere', testSized(RELIEF_60), 36, 0],
     ['relief-60 at the test size, seed 37: a road that ends along the wall passes it nowhere', testSized(RELIEF_60), 37, 0],
     ['relief-3000 at CITY, seed 1: a road runs 2.8 m along the wall into its gate, and is not counted', RELIEF_3000, 1, 0],
