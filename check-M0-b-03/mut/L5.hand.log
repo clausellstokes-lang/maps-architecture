@@ -1,0 +1,242 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1800277340 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1800277340 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/groups.test.ts (10 tests | 2 failed) 8744ms
+   ❯ the edge a block records is the finished net's (line 3) (4)
+     × the same from a later group's lane: read again on the finished map at the stage's end 12ms
+     × S8's result of a district has its faces as the stage's end left them, not as they were written (write.ts; round S12, line 1) 32ms
+ ❯ |layout| test/infill/plan/write.test.ts (9 tests | 3 failed) 5266ms
+   ❯ S8's output made of the plan is the arena ladder's (line 1) (6)
+     × two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1849ms
+     × two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1493ms
+   ❯ the layout's own two tests beside the kernel's proof (line 2) (3)
+     × every face is answered for: one left out, one named twice, a block the plan does not have 168ms
+ ❯ |layout| test/infill/plan/ladder.test.ts (14 tests | 1 failed) 4354ms
+   ❯ a face whose road edge stands in several parts (Q220) (5)
+     × every face is written down as it ended: its block, a spine's two halves theirs, or no land of its own; once unless a further part was cut (round S12, line 2) 179ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > the edge a block records is the finished net's (line 3) > the same from a later group's lane: read again on the finished map at the stage's end
+Error: district:ap1n478x1qdt7: 0 plans made again, plan faces: the face 1 is no block and is not said to have no land of its own
+ ❯ test/infill/plan/support.ts:63:50
+     61| export function firstPlans<J extends PlanJob>(planned: readonly Planne…
+     62|   return planned.map((x) => {
+     63|     if (x.plan === null || x.commit !== 0) throw new Error(`${x.job.di…
+       |                                                  ^
+     64|     return { ...x, plan: x.plan };
+     65|   });
+ ❯ firstPlans test/infill/plan/support.ts:62:18
+ ❯ inGroups test/infill/plan/groups.test.ts:56:10
+ ❯ run test/infill/plan/groups.test.ts:282:18
+ ❯ test/infill/plan/groups.test.ts:284:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > the edge a block records is the finished net's (line 3) > S8's result of a district has its faces as the stage's end left them, not as they were written (write.ts; round S12, line 1)
+Error: district:ap1n478x1qdt7: 0 plans made again, plan faces: the face 1 is no block and is not said to have no land of its own
+ ❯ test/infill/plan/support.ts:63:50
+     61| export function firstPlans<J extends PlanJob>(planned: readonly Planne…
+     62|   return planned.map((x) => {
+     63|     if (x.plan === null || x.commit !== 0) throw new Error(`${x.job.di…
+       |                                                  ^
+     64|     return { ...x, plan: x.plan };
+     65|   });
+ ❯ firstPlans test/infill/plan/support.ts:62:18
+ ❯ test/infill/plan/groups.test.ts:301:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > every face is written down as it ended: its block, a spine's two halves theirs, or no land of its own; once unless a further part was cut (round S12, line 2)
+AssertionError: expected [ +0, 1, 2, 3, 4, 5, 6, 8, 11, …(49) ] to deeply equal [ Array(97) ]
+
+- Expected
++ Received
+
+@@ -4,96 +4,57 @@
+    2,
+    3,
+    4,
+    5,
+    6,
+-   7,
+    8,
+-   9,
+-   10,
+    11,
+    12,
+-   13,
+-   14,
+    15,
+    16,
+    17,
+-   18,
+    19,
+-   20,
+-   21,
+    22,
+-   23,
+-   24,
+    25,
+    26,
+    27,
+-   28,
+-   29,
+    30,
+-   31,
+-   32,
+    33,
+    34,
+    35,
+    36,
+    37,
+-   38,
+-   39,
+    40,
+-   41,
+-   42,
+    43,
+    44,
+-   45,
+-   46,
+    47,
+    48,
+    49,
+    50,
+-   51,
+-   52,
+    53,
+-   54,
+-   55,
+    56,
+    57,
+-   58,
+    59,
+-   60,
+    61,
+    62,
+    63,
+    64,
+-   65,
+    66,
+    67,
+    68,
+    69,
+-   70,
+    71,
+-   72,
+    73,
+    74,
+-   75,
+-   76,
+    77,
+-   78,
+-   79,
+    80,
+    81,
+    82,
+-   83,
+-   84,
+    85,
+    86,
+    87,
+    88,
+    89,
+-   90,
+-   91,
+    92,
+    93,
+    94,
+-   95,
+-   96,
+  ]
+
+ ❯ once test/infill/plan/ladder.test.ts:359:64
+    357|       p.blockFaces.flatMap((b, i) => [...b.seeds, ...b.land.map((x) =>…
+    358|     const once = (p: DistrictPlan): void => {
+    359|       expect(p.ended.map((x) => x.face).sort((a, b) => a - b)).toEqual…
+       |                                                                ^
+    360|       for (const [face, block] of holders(p)) expect(p.ended).toContai…
+    361|     };
+ ❯ test/infill/plan/ladder.test.ts:365:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+AssertionError: expected { code: 'E_INVARIANT', …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "code": "E_INVARIANT",
+  "detail": "plan faces: the face 6 is no block and is not said to have no land of its own",
+  "lane": -1,
+}
+
+ ❯ Object.partition test/infill/plan/write.test.ts:24:44
+     22|     const plan = planDistrict(readDistrict(k.plat(ctx.key), ctx.key, d…
+     23|     const record = recordOfPlan(plan, PARTS);
+     24|     expect(provePlan(plan, record, PARTS)).toBeNull();
+       |                                            ^
+     25|     const w = LOAD([{ plan, record, input: ctx }], { k, key: ctx.key, …
+     26|     if (!w.ok) return err(w.code, w.detail);
+ ❯ runS8 src/infill/stage.ts:125:22
+ ❯ s8 test/infill/plan/write.test.ts:44:13
+ ❯ test/infill/plan/write.test.ts:66:48
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+AssertionError: expected { code: 'E_INVARIANT', …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "code": "E_INVARIANT",
+  "detail": "plan faces: the face 7 is no block and is not said to have no land of its own",
+  "lane": -1,
+}
+
+ ❯ Object.partition test/infill/plan/write.test.ts:24:44
+     22|     const plan = planDistrict(readDistrict(k.plat(ctx.key), ctx.key, d…
+     23|     const record = recordOfPlan(plan, PARTS);
+     24|     expect(provePlan(plan, record, PARTS)).toBeNull();
+       |                                            ^
+     25|     const w = LOAD([{ plan, record, input: ctx }], { k, key: ctx.key, …
+     26|     if (!w.ok) return err(w.code, w.detail);
+ ❯ runS8 src/infill/stage.ts:125:22
+ ❯ s8 test/infill/plan/write.test.ts:44:13
+ ❯ test/infill/plan/write.test.ts:66:48
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > the layout's own two tests beside the kernel's proof (line 2) > every face is answered for: one left out, one named twice, a block the plan does not have
+AssertionError: expected 'the face 6 is no block and is not sai…' to be null
+
+- Expected:
+null
+
++ Received:
+"the face 6 is no block and is not said to have no land of its own"
+
+ ❯ test/infill/plan/write.test.ts:127:27
+    125|     const p = plan();
+    126|     const said = (ended: DistrictPlan['ended'], cut = 0): string | nul…
+    127|     expect(said(p.ended)).toBeNull();
+       |                           ^
+    128|     const [first] = p.ended;
+    129|     expect(said(p.ended.slice(1))).toBe(`the face ${String(first.face)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  6 failed | 39 passed (45)
+   Start at  12:24:40
+   Duration  33.16s (tests 83%, transform 11%, import 6%)
+

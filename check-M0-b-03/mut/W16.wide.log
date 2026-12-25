@@ -1,0 +1,75 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 314384065 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=314384065 draws the same cases (Q96, C-0057)
+stdout | test/plan-first/switched.test.ts > twelve towns with every switch on, in groups > none of it empty
+plan-first, switched: {"towns":10,"groups":6,"late":69,"pieces":1558,"halves":364,"spines":182}
+
+ ❯ |bench| test/plan-first/switched.test.ts (13 tests | 3 failed) 199427ms
+   ❯ twelve towns with every switch on, in groups (13)
+     × integrated 1 5869ms
+     × integrated 6 30235ms
+     × none of it empty 7ms
+ ❯ |bench| test/plan-first/written-integrated.test.ts (13 tests | 4 failed) 181272ms
+   ❯ integrated: a plan loaded is the plan written by the arena's doors (13)
+     × seed 1 17646ms
+     × seed 3 15169ms
+     × seed 6 14307ms
+     × seed 10 15211ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/switched.test.ts > twelve towns with every switch on, in groups > integrated 1
+ FAIL  |bench| test/plan-first/switched.test.ts > twelve towns with every switch on, in groups > integrated 6
+TypeError: d.model.data.get is not a function or its return value is not iterable
+ ❯ finishedParts test/plan-first/finished.ts:14:93
+     12| export function finishedParts(d: Derivation): (q: LatticePoint) => Rin…
+     13|   const p = d.model.kernel.plat(GROUND);
+     14|   const ways = [...((d.model.data.get('s5.growth') as GrowthState).way…
+       |                                                                                             ^
+     15|   const widths = spineWidthsOf(new Map(ways.map((w) => [w.id, wayWidth…
+     16|   const read = new Map<FaceId, readonly Rings[]>();
+ ❯ test/plan-first/switched.test.ts:33:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |bench| test/plan-first/switched.test.ts > twelve towns with every switch on, in groups > none of it empty
+AssertionError: expected 10 to be 12 // Object.is equality
+
+- Expected
++ Received
+
+- 12
++ 10
+
+ ❯ test/plan-first/switched.test.ts:59:23
+     57|   it('none of it empty', () => {
+     58|     console.log(`plan-first, switched: ${JSON.stringify(met)}`);
+     59|     expect(met.towns).toBe(12);
+       |                       ^
+     60|     expect(met.groups).toBeGreaterThan(2);
+     61|     for (const k of ['late', 'halves', 'spines'] as const) expect(met[…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 1
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 3
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 6
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 10
+TypeError: Cannot destructure property 'blockFaces' of 'town.out.infill' as it is undefined.
+ ❯ test/plan-first/writtenTowns.ts:41:25
+     39|     const twin = run({ ...AT_THE_SWITCH, settled: false }, CHAINS);
+     40|     expect(town.root).toBe(twin.root);
+     41|     const { blockFaces: _a, ...rest } = town.out.infill;
+       |                         ^
+     42|     const { blockFaces: _b, ...also } = twin.out.infill;
+     43|     expect(differences({ ...town.out, infill: rest }, { ...twin.out, i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 19 passed (26)
+   Start at  12:29:13
+   Duration  386.60s (tests 99%, transform 1%)
+

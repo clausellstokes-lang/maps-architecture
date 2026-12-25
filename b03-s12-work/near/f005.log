@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/town-fusion-river.test.ts > fusion, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first fusion river: {"districts":227,"replayed":227,"faces":1978,"lines":2866,"farLines":398,"ends":5732,"junctionEnds":4973,"levelZeroEnds":21,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":2866,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":4066,"cuts":1529,"refusedBoth":1,"takenOut":4,"lanes":1524,"slits":0,"lanePortals":0,"crossroads":0,"sequences":3632,"sequenceCuts":20814,"sequenceArms":5186}; stopped []
+
+ ✓ |bench| test/plan-first/town-fusion-river.test.ts (13 tests) 356143ms
+   ✓ fusion, with a river: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 35875ms
+     ✓ seed 2 40384ms
+     ✓ seed 3 36381ms
+     ✓ seed 4 35016ms
+     ✓ seed 5 24929ms
+     ✓ seed 6 33297ms
+     ✓ seed 7 30671ms
+     ✓ seed 8 25235ms
+     ✓ seed 9 18520ms
+     ✓ seed 10 26289ms
+     ✓ seed 11 29811ms
+     ✓ seed 12 19728ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  10:55:14
+   Duration  360.49s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/near/f005.json

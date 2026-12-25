@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1054880042 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1054880042 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/commit.test.ts (10 tests | 1 failed) 2880ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 567ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 500ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, alone 251ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 456ms
+   ✓ a group whose plans all hold is one batch, and so is a district alone 188ms
+   ❯ today's form at the end (line 2) (4)
+     × a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 905ms
+     · a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three
+     · a proof that refuses and names no edge: no plan is made again, today's form at once, alone
+     · a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three
+   ↓ the bar list (ladder.ts) (1)
+     · a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > today's form at the end (line 2) > a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone
+AssertionError: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ test/infill/plan/commit.test.ts:239:26
+    237|     });
+    238|     const x = firstOf(r);
+    239|     expect(MOST_COMMITS).toBe(8);
+       |                          ^
+    240|     expect([x.commit, x.plan, x.refused]).toEqual([8, null, null]);
+    241|     expect(x.today).toMatchObject({ code: 'E_INVARIANT', lane: 0, deta…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed | 5 passed (10)
+   Start at  10:31:46
+   Duration  6.01s (tests 49%, transform 42%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.45s · 42% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L2-4.json

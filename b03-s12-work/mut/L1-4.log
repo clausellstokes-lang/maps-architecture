@@ -1,0 +1,446 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -251021219 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-251021219 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/write.test.ts (8 tests | 1 failed) 2576ms
+   ❯ S8's output made of the plan is the arena ladder's (line 1) (6)
+     × two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2540ms
+     · two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+     · the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+     · a plan without a lane writes nothing: no batch, and its records all the same
+     · the batch is the one `partition` asks for, through the runner's door where the context has one: of a district its own, of several the stage's, the limits summed
+     · a seam the plan was not handed is not passed over
+   ↓ the layout's own two tests beside the kernel's proof (line 2) (2)
+     · every face is answered for: one left out, one named twice, a block the plan does not have
+     · the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+AssertionError: expected { …(4) } to strictly equal { …(4) }
+
+- Expected
++ Received
+
+@@ -38454,399 +38454,7 @@
+      ],
+      [
+        "way:art",
+        1000,
+      ],
+-     [
+-       "way:f5aq4mcksb8zs",
+-       454.7010551081613,
+-     ],
+-     [
+-       "way:d7x8egs6c96pv",
+-       406.61885663226496,
+-     ],
+-     [
+-       "way:0gcbk7zcrxtg3",
+-       393.205623815191,
+-     ],
+-     [
+-       "way:8xxrkqdedew04",
+-       374.39396947328225,
+-     ],
+-     [
+-       "way:1xwmb8hx5gwm8",
+-       353.20847095398415,
+-     ],
+-     [
+-       "way:0bq609erepd6x",
+-       353.20847095398415,
+-     ],
+-     [
+-       "way:807preg7qdwnj",
+-       353.20847095398415,
+-     ],
+-     [
+-       "way:d7rm6f8zj0hvs",
+-       367.8199703977721,
+-     ],
+-     [
+-       "way:dsmgffe7satg1",
+-       367.8199703977721,
+-     ],
+-     [
+-       "way:195gnsdkfvxwt",
+-       350.9727451631112,
+-     ],
+-     [
+-       "way:c4feetya17kk4",
+-       350.9727451631112,
+-     ],
+-     [
+-       "way:3y41wck61e103",
+-       365.227426511806,
+-     ],
+-     [
+-       "way:0jrhg5h8whj4f",
+-       361.17986755587646,
+-     ],
+-     [
+-       "way:92f8817fnjnbt",
+-       350.13680583175545,
+-     ],
+-     [
+-       "way:111x81jwjjq49",
+-       360.57093148898355,
+-     ],
+-     [
+-       "way:358m4ap3qfqv8",
+-       360.57093148898355,
+-     ],
+-     [
+-       "way:4w38xfawawj5b",
+-       406.61885663226496,
+-     ],
+-     [
+-       "way:3xdvpw7mskvs5",
+-       384.99932144536103,
+-     ],
+-     [
+-       "way:567evwgkfm2r7",
+-       374.1150724415974,
+-     ],
+-     [
+-       "way:1vvjvakb76z8s",
+-       363.4381265790596,
+-     ],
+-     [
+-       "way:fg59y951bxj8r",
+-       354.2605256973866,
+-     ],
+-     [
+-       "way:db3d43nr72j12",
+-       354.2605256973866,
+-     ],
+-     [
+-       "way:1thb3pekc8f15",
+-       374.1150724415974,
+-     ],
+-     [
+-       "way:67gp87xzzbkbw",
+-       365.62111386257146,
+-     ],
+-     [
+-       "way:0p3vfzy01rv2x",
+-       356.982370215167,
+-     ],
+-     [
+-       "way:0v4bz6a56ssaz",
+-       353.4729149941592,
+-     ],
+-     [
+-       "way:24gnr1ny3kpj9",
+-       353.4729149941592,
+-     ],
+-     [
+-       "way:dqqt09vsa2frj",
+-       359.4708119694093,
+-     ],
+-     [
+-       "way:5c2mq0azm2e6j",
+-       359.4708119694093,
+-     ],
+-     [
+-       "way:1ja0j660199ee",
+-       358.7731848715004,
+-     ],
+-     [
+-       "way:9mb59tvb6p70c",
+-       359.4708119694093,
+-     ],
+-     [
+-       "way:0b2b6dtxbdfe6",
+-       453.26337502428174,
+-     ],
+-     [
+-       "way:bn5jvw1rzys27",
+-       397.3819728027313,
+-     ],
+-     [
+-       "way:0b6gvx7fpp4et",
+-       397.3819728027313,
+-     ],
+-     [
+-       "way:eeqy722jkym7a",
+-       372.5305838709979,
+-     ],
+-     [
+-       "way:axdjbaza911aa",
+-       368.2619251323789,
+-     ],
+-     [
+-       "way:f4cc15rj0w748",
+-       351.70508749673144,
+-     ],
+-     [
+-       "way:4h70x4qjn9cw3",
+-       351.70508749673144,
+-     ],
+-     [
+-       "way:042dghg9rzytv",
+-       358.89618209068743,
+-     ],
+-     [
+-       "way:e2fzst4hg31cv",
+-       352.1098047320351,
+-     ],
+-     [
+-       "way:fmh2v01a6bejz",
+-       352.1098047320351,
+-     ],
+-     [
+-       "way:7pbr1d503cb4r",
+-       365.9348134824175,
+-     ],
+-     [
+-       "way:edek90ahjd8qh",
+-       365.9348134824175,
+-     ],
+-     [
+-       "way:3m7r8bktnrjwe",
+-       351.5279393457369,
+-     ],
+-     [
+-       "way:dzbs0dmzmh7mm",
+-       351.5279393457369,
+-     ],
+-     [
+-       "way:bcv81rzn10v1h",
+-       355.3175478559672,
+-     ],
+-     [
+-       "way:65zymxwrqkge5",
+-       351.6009370341986,
+-     ],
+-     [
+-       "way:cwgzrnvkbqy4h",
+-       397.34934947186576,
+-     ],
+-     [
+-       "way:9vexwf1mycx7g",
+-       361.9575790744236,
+-     ],
+-     [
+-       "way:ftxm6rzjjkfmj",
+-       361.9575790744236,
+-     ],
+-     [
+-       "way:6ek8e0mvkszkj",
+-       361.9575790744236,
+-     ],
+-     [
+-       "way:btm86mn72dc70",
+-       361.93025321623094,
+-     ],
+-     [
+-       "way:amq31e20q3grk",
+-       361.93025321623094,
+-     ],
+-     [
+-       "way:a550h817gq623",
+-       365.192347254177,
+-     ],
+-     [
+-       "way:dapsncfjy4tkm",
+-       365.192347254177,
+-     ],
+-     [
+-       "way:asq3mm82xzbap",
+-       365.192347254177,
+-     ],
+-     [
+-       "way:9248f5x2mx6sp",
+-       361.60164609806804,
+-     ],
+-     [
+-       "way:4fgqhpjn5xzvs",
+-       361.60164609806804,
+-     ],
+-     [
+-       "way:38wnhmkprr4j7",
+-       407.2338493323236,
+-     ],
+-     [
+-       "way:ftnbawwnfncwb",
+-       395.61521227578766,
+-     ],
+-     [
+-       "way:b4f5czrnxpaxs",
+-       372.40077371137716,
+-     ],
+-     [
+-       "way:bwzhbrzhwvp1v",
+-       357.76309748367004,
+-     ],
+-     [
+-       "way:7ff1j3eb10sth",
+-       357.76309748367004,
+-     ],
+-     [
+-       "way:8nvj9r3rbve75",
+-       366.9812244003581,
+-     ],
+-     [
+-       "way:b3cpmk46c6fam",
+-       347.87386276448143,
+-     ],
+-     [
+-       "way:53nrgf88na39v",
+-       347.87386276448143,
+-     ],
+-     [
+-       "way:65f78ptgzhxbz",
+-       366.9812244003581,
+-     ],
+-     [
+-       "way:9gxzepqfx2c07",
+-       368.2195213120172,
+-     ],
+-     [
+-       "way:crv2ygaazxxqh",
+-       356.4672261204888,
+-     ],
+-     [
+-       "way:8ah3f19rgdfat",
+-       356.4672261204888,
+-     ],
+-     [
+-       "way:38zhpkb9q2hs3",
+-       368.16012327516813,
+-     ],
+-     [
+-       "way:ap03eeb6th80q",
+-       368.16012327516813,
+-     ],
+-     [
+-       "way:32yemxb4g33aa",
+-       407.2338493323236,
+-     ],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+    ],
+  }
+
+ ❯ test/infill/plan/write.test.ts:66:41
+     64|     const tables = { interior: drawing(treatment) };
+     65|     const [a, b] = [s8(make(), false, tables), s8(make(), true, tables…
+     66|     expect({ ...b, out: plain(b.out) }).toStrictEqual(a);
+       |                                         ^
+     67|     // Something of each was there.
+     68|     const { infill, lanes, blocks } = b.out;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed (8)
+   Start at  10:25:56
+   Duration  5.59s (tests 47%, transform 44%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.39s · 44% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L1-4.json

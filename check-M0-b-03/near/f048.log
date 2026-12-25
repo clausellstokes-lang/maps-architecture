@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/write.test.ts (9 tests) 6432ms
+   ✓ S8's output made of the plan is the arena ladder's (line 1) (6)
+     ✓ two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2340ms
+     ✓ two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2040ms
+     ✓ the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1223ms
+   ✓ the layout's own two tests beside the kernel's proof (line 2) (3)
+     ✓ the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named 395ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  13:42:51
+   Duration  10.45s (tests 63%, transform 32%, import 5%)
+
+  Transform  |layout| transforming modules took 3.31s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/near/f048.json

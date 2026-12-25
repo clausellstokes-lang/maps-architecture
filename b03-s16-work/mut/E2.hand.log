@@ -1,0 +1,7203 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s16/plat
+
+ ❯ |layout| test/infill/plan/commit.test.ts (16 tests | 4 failed | 12 skipped) 10259ms
+   ❯ what a grouped run hands on (line 1) (4)
+     × two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts 1013ms
+     × two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on 615ms
+     × today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 4428ms
+     × today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 4200ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 12 skipped (16)
+   Start at  14:40:57
+   Duration  14.64s (tests 71%, transform 25%, import 4%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1817421592 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1817421592 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts
+AssertionError: expected [ 'way:art primary', …(1) ] to deeply equal [ 'way:001bn229qe3cb lane', …(175) ]
+
+- Expected
++ Received
+
+  [
+-   "way:001bn229qe3cb lane",
+-   "way:00zzysm7gv2ck lane",
+-   "way:023d7nkdajf1x lane",
+-   "way:051hzzhgt8d10 lane",
+-   "way:07ycsr80wrcdk lane",
+-   "way:08kf1e42n0n44 lane",
+-   "way:0bq609erepd6x lane",
+-   "way:0gcbk7zcrxtg3 lane",
+-   "way:0jfzg2czadrc8 lane",
+-   "way:0rcgsje75c0hf lane",
+-   "way:0tk2xpvghkw61 lane",
+-   "way:0vsrd39tg746b lane",
+-   "way:0w335m10v0kqr lane",
+-   "way:0wcve3f391hm9 lane",
+-   "way:0xcwsrj1krctf lane",
+-   "way:0y7b6d03926nz lane",
+-   "way:0yr97c8fzrgwp lane",
+-   "way:12hsgmtk1f809 lane",
+-   "way:153mqz581aw9m lane",
+-   "way:1a4p9k542xd2c lane",
+-   "way:1ar196c8ypf30 lane",
+-   "way:1azkmtyd65amk lane",
+-   "way:1ccw7c4nk3jda lane",
+-   "way:1ce9tb9p1xh4r lane",
+-   "way:1dhephz2t771p lane",
+-   "way:1g7gspa4ty4b1 lane",
+-   "way:1gargn87e867s lane",
+-   "way:1pg7gphdab1vk lane",
+-   "way:1x57dsr2e9q6v lane",
+-   "way:1xwmb8hx5gwm8 lane",
+-   "way:1y1sv66r80bbb lane",
+-   "way:1zsydq2f95vg9 lane",
+-   "way:276dt3tzqn8nd lane",
+-   "way:2864j6pczrnqh lane",
+-   "way:2ckhd4q5xpmhm lane",
+-   "way:2mzjyjy4f1r1t lane",
+-   "way:2t6d5sqgr889w lane",
+-   "way:2vswrwkrphj2z lane",
+-   "way:2w9h9p9bm4nnx lane",
+-   "way:32yemxb4g33aa lane",
+-   "way:38zhpkb9q2hs3 lane",
+-   "way:3b8jvsvw3cnk6 lane",
+-   "way:3dz8ced9z4cff lane",
+-   "way:3fpa5s8xrgjks lane",
+-   "way:3n4gk5tvkvcj1 lane",
+-   "way:3s8rn9zxedg77 lane",
+-   "way:3vh1sa97pkx13 lane",
+-   "way:3w4g9tf2p65c8 lane",
+-   "way:40cf13mxs6tqk lane",
+-   "way:44c84r3an53tq lane",
+-   "way:46vsgjp9yrkbs lane",
+-   "way:48zrdm0rkkfaq lane",
+-   "way:4ck92ph0np8q8 lane",
+-   "way:4jh1593cadd3f lane",
+-   "way:4mhq21rfyv4nw lane",
+-   "way:4x6skbqqnmfxb lane",
+-   "way:4y31g6c4ye2yr lane",
+-   "way:53nrgf88na39v lane",
+-   "way:55t88ctgz8hqb lane",
+-   "way:56q4e00dtgdvm lane",
+-   "way:57067xsfwp5gx lane",
+-   "way:57xsfpzx7gjnk lane",
+-   "way:59jkrfzmeq1hg lane",
+-   "way:59r3zs3pvwxhy lane",
+-   "way:5a0tt614v36rn lane",
+-   "way:5fwzsmqgj9pgz lane",
+-   "way:5n50z9rvm5rze lane",
+-   "way:5yqsn7teg4feb lane",
+-   "way:60xq5583160kw lane",
+-   "way:63kwydxg63g3q lane",
+-   "way:6fj6t6b3rxpez lane",
+-   "way:6hg9j8snwnm7v lane",
+-   "way:6pb7dmmyn14qr lane",
+-   "way:6rpxwntxt8zq7 lane",
+-   "way:6tm7jgf6acdrf lane",
+-   "way:739faywcg8v3a lane",
+-   "way:74r52gefsctp3 lane",
+-   "way:76k59tjrthhx4 lane",
+-   "way:79hrfe34v7thg lane",
+-   "way:7aenabyben9f4 lane",
+-   "way:7ff1j3eb10sth lane",
+-   "way:7fsmjarp6vwbs lane",
+-   "way:7h98rqtbcwc2t lane",
+-   "way:7p0rp2xrbnj4t lane",
+-   "way:7pqw6xzdrbp17 lane",
+-   "way:7vrffpcmjtrme lane",
+-   "way:7ws4bcbyyd01d lane",
+-   "way:7xr74rays01n4 lane",
+-   "way:82t77vfrpvzss lane",
+-   "way:882112656f24h lane",
+-   "way:88b8wv6et6382 lane",
+-   "way:8az54vxw1vf7x lane",
+-   "way:8e1xhfjn722tw lane",
+-   "way:8hpstd41exxr6 lane",
+-   "way:8m0qrb2r15ttx lane",
+-   "way:8qdz0bs7m0e73 lane",
+-   "way:8xxrkqdedew04 lane",
+-   "way:8y91qwpzjyx2j lane",
+-   "way:95y4d5zr5zfdk lane",
+-   "way:9cq27b8a5reyc lane",
+-   "way:9ctz7fxy4d6gr lane",
+-   "way:9m5rh5a6c3e92 lane",
+-   "way:9sb45xb3x64vp lane",
+-   "way:9zxwh7kq86egy lane",
+-   "way:a0new2t52mqv7 lane",
+-   "way:a5ayczd9ftzjj lane",
+-   "way:a9zqrzj30pqh7 lane",
+-   "way:abs8p60fwtshg lane",
+-   "way:acdbfs43kg9fg lane",
+-   "way:adby9m0m6ef03 lane",
+-   "way:adh8kvqha19pt lane",
+-   "way:ag3vyj9q2v7yc lane",
+-   "way:ap03eeb6th80q lane",
+-   "way:ars07mbjafmax lane",
+    "way:art primary",
+-   "way:atv647tacyez6 lane",
+-   "way:ayc9hkwt8h18f lane",
+-   "way:azwgvra9nk63p lane",
+-   "way:b00ja655dyhfd lane",
+-   "way:b21jw28458gm7 lane",
+-   "way:b4395bm1e7jj9 lane",
+-   "way:bkcadeyqxv666 lane",
+-   "way:bmjrcd22kvf7g lane",
+-   "way:br2tqn143t9sa lane",
+-   "way:bt7hdfdqzjb34 lane",
+-   "way:bw885jdzdsrr9 lane",
+-   "way:bxhqaxeezjz0z lane",
+-   "way:byffmkjttyy72 lane",
+-   "way:c320zty9z9w32 lane",
+-   "way:casnjk9ypp1se lane",
+-   "way:cewza0089m8hg lane",
+-   "way:cfmfefehq2qmm lane",
+-   "way:cgdcb741xhed3 lane",
+-   "way:cm4ws7b13s99m lane",
+-   "way:cp5av3aakxj9c lane",
+-   "way:cpf0f8zax19w4 lane",
+-   "way:crb1k8zqerrdj lane",
+-   "way:cyb27y2g23v9v lane",
+-   "way:d07b6jhaydrzg lane",
+-   "way:d7sr7n1ad8j05 lane",
+-   "way:d7x8egs6c96pv lane",
+-   "way:d942vgyxtce3g lane",
+-   "way:dae92h75w4be3 lane",
+-   "way:db55kd3s0yxz5 lane",
+-   "way:dgc9rkaqk672s lane",
+-   "way:dgwqs6nx0dgtq lane",
+-   "way:djmhdrhym7jrj lane",
+-   "way:dmxp8vwsn2z75 lane",
+-   "way:dp1fwpj356yjg lane",
+-   "way:dqsj0jjsfnspt lane",
+-   "way:dqx97s1t5jbvf lane",
+-   "way:dx1y11qv1m66d lane",
+-   "way:dyz24yf40f9g4 lane",
+-   "way:e6b697xc9h0wd lane",
+-   "way:e7a77w6w7qrsy lane",
+-   "way:ee9mrejcj8p0r lane",
+-   "way:eh9pvpffzx8xv lane",
+-   "way:ehca9t8n44sv4 lane",
+-   "way:ep95228v9bm1m lane",
+-   "way:epshk27k8732s lane",
+-   "way:f2dsexyjd8hth lane",
+-   "way:f2vs93312k9kt lane",
+-   "way:f5aq4mcksb8zs lane",
+-   "way:f85p2kffv9wkj lane",
+-   "way:f91bp2ykb2gjq lane",
+-   "way:ffrpab37cfr18 lane",
+-   "way:fh1v54qxmeqr4 lane",
+-   "way:fjaw4er4tda49 lane",
+-   "way:fn1hs37wr044b lane",
+-   "way:fqh2ymbe00rep lane",
+-   "way:fr9avg9hr7vwm lane",
+-   "way:frkzqzf0vg0he lane",
+-   "way:fs3ef8vgfn8sg lane",
+-   "way:fvs0qphpybbh0 lane",
+-   "way:fzfhz64ghzrwn lane",
+    "way:ring secondary",
+  ]
+
+ ❯ test/infill/plan/commit.test.ts:311:81
+    309|     const lanes = plans.flatMap((p) => p.lanes);
+    310|     expect([...r.shared.widths].sort()).toEqual([...widths, ...lanes.m…
+    311|     expect([...r.shared.ways.values()].map((w) => `${w.id} ${w.class}`…
+       |                                                                                 ^
+    312|   });
+    313|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on
+AssertionError: expected [ 'way:art primary', …(1) ] to deeply equal [ 'way:00b4ayv5wjh8g lane', …(177) ]
+
+- Expected
++ Received
+
+  [
+-   "way:00b4ayv5wjh8g lane",
+-   "way:00s1d5bb8vbds lane",
+-   "way:04j8yjzjz10b7 lane",
+-   "way:0djqgmtkg7tbc lane",
+-   "way:0g6h39j61tr1m lane",
+-   "way:0gcezdty52791 lane",
+-   "way:0rq8ry8byb2my lane",
+-   "way:0syf62sh38nfz lane",
+-   "way:0wefnpfn4s1ht lane",
+-   "way:0ybeczczdgcrd lane",
+-   "way:11x3b208cxyyz lane",
+-   "way:1amkf4zw0chm8 lane",
+-   "way:1bz5119a5a1k9 lane",
+-   "way:1dp8kkjywtt64 lane",
+-   "way:1g19fx3ptx5zr lane",
+-   "way:1hnpazbnzt34j lane",
+-   "way:1p4h1xxhf7sj7 lane",
+-   "way:1wjc0yeae9qrt lane",
+-   "way:1wndhd2gb3f5j lane",
+-   "way:1xzb7rr70ekx3 lane",
+-   "way:20b6nm3zaqqc1 lane",
+-   "way:28h7kz14pm2wq lane",
+-   "way:2b1fvjqmckh7v lane",
+-   "way:2f0zwrnagnmmg lane",
+-   "way:2fa32caqhwxf6 lane",
+-   "way:2fnrhs050wb7c lane",
+-   "way:2gj93xcb8y5re lane",
+-   "way:2pbvdpha950rt lane",
+-   "way:2tctkfzz2a1yh lane",
+-   "way:2txvnvs25pbyh lane",
+-   "way:2vzynkkf2y9ae lane",
+-   "way:2z2hm27dnyevz lane",
+-   "way:3dr8zcyzryw86 lane",
+-   "way:3j7pk0ndea506 lane",
+-   "way:3jzngwabxnx67 lane",
+-   "way:3nc9sttsr7hdt lane",
+-   "way:3pd3va15y6ag8 lane",
+-   "way:3qyzbp1c8w0pf lane",
+-   "way:3rwx34ed5emex lane",
+-   "way:3te7ex14spj5k lane",
+-   "way:3vqthbe0p0qjs lane",
+-   "way:3wrjp3kd2bjts lane",
+-   "way:3wt7bjjp6vt06 lane",
+-   "way:3yadebhj6ydsc lane",
+-   "way:42x1y5x1j3c4w lane",
+-   "way:43npjkd3h4qtr lane",
+-   "way:48yqjzq7n9h2h lane",
+-   "way:4bbvh2aqf96bm lane",
+-   "way:4c9tvw4y9s4b2 lane",
+-   "way:4dzdve4e3gkzz lane",
+-   "way:4gvzr24k7d6e7 lane",
+-   "way:4kmy10z8vdqx0 lane",
+-   "way:4p384hp3g1pgm lane",
+-   "way:4szyrx7xas2f7 lane",
+-   "way:4vchb7spakjj4 lane",
+-   "way:4vqv1aw4y282c lane",
+-   "way:5107beerbrtzq lane",
+-   "way:5bnxq0ysvmeca lane",
+-   "way:5dgfvmy8cvz14 lane",
+-   "way:5fnpc7cq4m8hv lane",
+-   "way:5jmx2vfrshxpz lane",
+-   "way:5k1f66266445q lane",
+-   "way:5m5hv59exese9 lane",
+-   "way:5n7tvvgctszxp lane",
+-   "way:5sxd4c6x6d8xm lane",
+-   "way:5wsryqxj4ds6s lane",
+-   "way:601wmy6m3tbdz lane",
+-   "way:61577c95qb88r lane",
+-   "way:61etg01k5pbys lane",
+-   "way:62jp1yj8fmef7 lane",
+-   "way:64gy8jmxc8s6t lane",
+-   "way:6a0ry9gvz73tt lane",
+-   "way:6c6ky61hy716b lane",
+-   "way:6hvb2p9pfzb6d lane",
+-   "way:6qtbnep4y1zyz lane",
+-   "way:6txbj6qwtg480 lane",
+-   "way:6xqzbc9426hcy lane",
+-   "way:6xrtafwywp07s lane",
+-   "way:6xx62d2kqc8pa lane",
+-   "way:6y1xawxww9mdz lane",
+-   "way:6y7wtm1qma1pm lane",
+-   "way:6z3pp8qwxryte lane",
+-   "way:70mhsee40xcq5 lane",
+-   "way:74jtgj426sdmy lane",
+-   "way:74pfvy763bbv5 lane",
+-   "way:76v82fgcpqrgm lane",
+-   "way:7ah3nc0ev55e2 lane",
+-   "way:7gg8hjs09mn4b lane",
+-   "way:7ggdarm9hncjz lane",
+-   "way:7n57zg86qrpcs lane",
+-   "way:7nvtbbabp2fas lane",
+-   "way:7v3nqfqvfsz2a lane",
+-   "way:7z7mhz2sbsv5e lane",
+-   "way:80f3f7vz5q8f5 lane",
+-   "way:81tav09ddv304 lane",
+-   "way:842b4r6aptz4w lane",
+-   "way:866kx9pgwfsa9 lane",
+-   "way:86c832xkn5gma lane",
+-   "way:8714sgnm3ac76 lane",
+-   "way:8abftsmqcvxyy lane",
+-   "way:8cb83ht2t6snz lane",
+-   "way:8fsg1pypph858 lane",
+-   "way:8ggat2s07hqx0 lane",
+-   "way:8hr3bdw9trfsx lane",
+-   "way:8hxbnbws68mmg lane",
+-   "way:8jhhea2pms4we lane",
+-   "way:8p7d16xnhaepq lane",
+-   "way:8sbw99pevbmmm lane",
+-   "way:8w5rceb6wegg1 lane",
+-   "way:8wkxythv9ww38 lane",
+-   "way:903apgfrp9gwp lane",
+-   "way:9a7cpgwvgbtgn lane",
+-   "way:9a8d0ksxg930q lane",
+-   "way:9b7zvwv1vtbzs lane",
+-   "way:9bp4aag07wx9j lane",
+-   "way:9d3b727qgpa48 lane",
+-   "way:9dczx1v50vbp5 lane",
+-   "way:9wg8y7yaf8t4r lane",
+-   "way:9xf61aht0s62h lane",
+-   "way:a0adcx4rhfdzr lane",
+-   "way:a214666337y0w lane",
+-   "way:abmee94pnags1 lane",
+-   "way:aj1gt2912py12 lane",
+-   "way:aknex6gg2p1j7 lane",
+    "way:art primary",
+-   "way:avgsht299eenj lane",
+-   "way:aw1hg20f60bya lane",
+-   "way:axm4p6d1xs7wq lane",
+-   "way:ayvtwjxgvq4q7 lane",
+-   "way:azjzgnqp788vx lane",
+-   "way:b41bfhnb4h84y lane",
+-   "way:b9x93dqfehq8q lane",
+-   "way:bankpp7qk5mx0 lane",
+-   "way:bbszn3wheg2ae lane",
+-   "way:bcfvjcwtsjh71 lane",
+-   "way:bghckdxwxpb35 lane",
+-   "way:bgyf0tj9efkkp lane",
+-   "way:bhk71vqbxjk20 lane",
+-   "way:bhs1jtsmhd8jy lane",
+-   "way:bm0f388rxbxr9 lane",
+-   "way:bpzz78kw5ngrf lane",
+-   "way:c0aqy59bppz9n lane",
+-   "way:c456rm4chp0bz lane",
+-   "way:c5ewyvdvg0ne9 lane",
+-   "way:c6sqhzahxn4b6 lane",
+-   "way:cmb90nr31xs9a lane",
+-   "way:cmrfe1a60exyd lane",
+-   "way:cpyd8k6ar1fyy lane",
+-   "way:cwd1xhbbmjwgf lane",
+-   "way:cxzfbg7akhjxt lane",
+-   "way:d29bfn03akgwr lane",
+-   "way:d8mb88f5c4ry9 lane",
+-   "way:d8negb2qmerea lane",
+-   "way:d9kjpmtqstehg lane",
+-   "way:dfrzvwtw4hd2c lane",
+-   "way:dj82taa6t36gf lane",
+-   "way:dzxebcdzvzetc lane",
+-   "way:e0er489n8a1hg lane",
+-   "way:e26z1h0ag6kb6 lane",
+-   "way:e4g6vs9hn4rrs lane",
+-   "way:e6bt18g2s7vgr lane",
+-   "way:e78gtc24p4s4s lane",
+-   "way:e7s98rmp7sv3w lane",
+-   "way:e7svb2q01epa5 lane",
+-   "way:ehqbfm8r0kqeh lane",
+-   "way:ekmx7ncz4vwv5 lane",
+-   "way:entg8d7y2gfsj lane",
+-   "way:erzqs2fstp3q9 lane",
+-   "way:ew407pzpybap5 lane",
+-   "way:ew44m8vxh6z2t lane",
+-   "way:ezsqr52macgcs lane",
+-   "way:f0bmw0p0wt7rk lane",
+-   "way:f1wtfz9y9fqeq lane",
+-   "way:f2rfw51pw1at2 lane",
+-   "way:fbw477j56ka2f lane",
+-   "way:fhw3aaxeen33z lane",
+-   "way:fxp24ghwnd6b9 lane",
+    "way:ring secondary",
+  ]
+
+ ❯ test/infill/plan/commit.test.ts:311:81
+    309|     const lanes = plans.flatMap((p) => p.lanes);
+    310|     expect([...r.shared.widths].sort()).toEqual([...widths, ...lanes.m…
+    311|     expect([...r.shared.ways.values()].map((w) => `${w.id} ${w.class}`…
+       |                                                                                 ^
+    312|   });
+    313|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them
+AssertionError: expected Map{ 'way:ring' => { …(10) }, …(89) } to deeply equal Map{ 'way:ring' => { …(10) }, …(175) }
+
+- Expected
++ Received
+
+@@ -96,43 +96,10 @@
+        "id": "junction:9ncfpxjj152a9",
+        "kind": "junction",
+      },
+      "width": 337.0718778961045,
+    },
+-   "way:07ycsr80wrcdk" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:a10e19998hymx",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:07ycsr80wrcdk",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:07ycsr80wrcdk",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:bsxvems2yx0p2",
+-       "kind": "junction",
+-     },
+-     "width": 316.01320166513483,
+-   },
+    "way:08kf1e42n0n44" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:f3m33z2ck19zd",
+@@ -227,209 +194,11 @@
+      "to": {
+        "id": "junction:2jd6svq1pjmvh",
+        "kind": "junction",
+      },
+      "width": 379.5832553203922,
+-   },
+-   "way:0jfzg2czadrc8" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:cqz6b8w9s5b5y",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:0jfzg2czadrc8",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:0jfzg2czadrc8",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:3qyerjba6nm06",
+-       "kind": "junction",
+-     },
+-     "width": 320.5909596400729,
+-   },
+-   "way:0rcgsje75c0hf" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:2jha872vkrk65",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:0rcgsje75c0hf",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:0rcgsje75c0hf",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:8yqzbakcdmsvr",
+-       "kind": "junction",
+-     },
+-     "width": 321.90002277900624,
+-   },
+-   "way:0tk2xpvghkw61" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:6y3sb7vaer3qe",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:0tk2xpvghkw61",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:0tk2xpvghkw61",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:37mt1m3at4hxm",
+-       "kind": "junction",
+-     },
+-     "width": 317.13265347490704,
+-   },
+-   "way:0vsrd39tg746b" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:0e3z59j3zbnag",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:0vsrd39tg746b",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:0vsrd39tg746b",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:73qhc63kqm0j2",
+-       "kind": "junction",
+-     },
+-     "width": 329.556691982932,
+-   },
+-   "way:0w335m10v0kqr" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:dj5se50ryjdv8",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:0w335m10v0kqr",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:0w335m10v0kqr",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:0xrq6kc2w7h6y",
+-       "kind": "junction",
+-     },
+-     "width": 326.08018226943364,
+-   },
+-   "way:0wcve3f391hm9" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:4x0d7p0chkprp",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:0wcve3f391hm9",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:0wcve3f391hm9",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:5hcvt25zr5zqe",
+-       "kind": "junction",
+    },
+-     "width": 334.8111436978353,
+-   },
+    "way:0xcwsrj1krctf" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:e40v8cddtf1sp",
+@@ -458,176 +227,11 @@
+      "to": {
+        "id": "junction:24gnr1ny3kpj9",
+        "kind": "junction",
+      },
+      "width": 339.644746277301,
+-   },
+-   "way:0y7b6d03926nz" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:76gyqb9snad9v",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:0y7b6d03926nz",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:0y7b6d03926nz",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:c21kka2nc62kh",
+-       "kind": "junction",
+-     },
+-     "width": 314.4944629210448,
+-   },
+-   "way:0yr97c8fzrgwp" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:c5w7dpbn8d6me",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:0yr97c8fzrgwp",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:0yr97c8fzrgwp",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:2zj4k0dgxp9md",
+-       "kind": "junction",
+-     },
+-     "width": 361.542526613212,
+-   },
+-   "way:12hsgmtk1f809" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:djw95ewm40w63",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:12hsgmtk1f809",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:12hsgmtk1f809",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:ctxwk2txdn8k9",
+-       "kind": "junction",
+-     },
+-     "width": 316.44867257213366,
+-   },
+-   "way:153mqz581aw9m" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:c8hncv637jkna",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:153mqz581aw9m",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:153mqz581aw9m",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:910kqxb9m2ryk",
+-       "kind": "junction",
+-     },
+-     "width": 316.99395193152657,
+-   },
+-   "way:1a4p9k542xd2c" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:bz1pzzkcqx886",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:1a4p9k542xd2c",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:1a4p9k542xd2c",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:9mcwxfjps1c0g",
+-       "kind": "junction",
+-     },
+-     "width": 319.56191036222964,
+-   },
+    "way:1ar196c8ypf30" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:btm86mn72dc70",
+@@ -722,44 +326,11 @@
+      "to": {
+        "id": "junction:1ja0j660199ee",
+        "kind": "junction",
+      },
+      "width": 343.02101734396655,
+-   },
+-   "way:1ce9tb9p1xh4r" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:4194d9bg68jzk",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:1ce9tb9p1xh4r",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:1ce9tb9p1xh4r",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:bdvn9qd6h1anm",
+-       "kind": "junction",
+-     },
+-     "width": 313.5462220995325,
+-   },
+    "way:1dhephz2t771p" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:e05psmedye352",
+@@ -789,76 +360,10 @@
+        "id": "junction:2z6anzj8bq3e3",
+        "kind": "junction",
+      },
+      "width": 348.1577629751589,
+    },
+-   "way:1g7gspa4ty4b1" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:a2jh13rqprsys",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:1g7gspa4ty4b1",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:1g7gspa4ty4b1",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:0q9dje2knwhc7",
+-       "kind": "junction",
+-     },
+-     "width": 318.84899928342026,
+-   },
+-   "way:1pg7gphdab1vk" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:7sb67cvtayjg4",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:1pg7gphdab1vk",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:1pg7gphdab1vk",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:78sf8050vzt66",
+-       "kind": "junction",
+-     },
+-     "width": 345.58792417364526,
+-   },
+    "way:1x57dsr2e9q6v" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:deq11jy74s82r",
+@@ -920,142 +425,10 @@
+      "to": {
+        "id": "junction:e6s120pxy0ctg",
+        "kind": "junction",
+      },
+      "width": 351.85707005120065,
+-   },
+-   "way:1y1sv66r80bbb" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:77t17zjna3m71",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:1y1sv66r80bbb",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:1y1sv66r80bbb",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:0tpwjb6ft7mdv",
+-       "kind": "junction",
+-     },
+-     "width": 329.5098116835954,
+-   },
+-   "way:1zsydq2f95vg9" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:dp2wksbz447bp",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:1zsydq2f95vg9",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:1zsydq2f95vg9",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:6v800tawwr3cc",
+-       "kind": "junction",
+-     },
+-     "width": 333.29589229865894,
+-   },
+-   "way:276dt3tzqn8nd" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:50d9vmz5t693d",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:276dt3tzqn8nd",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:276dt3tzqn8nd",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:5cb1xwp7edqwr",
+-       "kind": "junction",
+-     },
+-     "width": 329.48772944729325,
+-   },
+-   "way:2864j6pczrnqh" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:6v699wgm2pgxb",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:2864j6pczrnqh",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:2864j6pczrnqh",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:3n2bej1fsa24m",
+-       "kind": "junction",
+-     },
+-     "width": 314.6154204092608,
+    },
+    "way:2ckhd4q5xpmhm" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -1086,109 +459,10 @@
+        "id": "junction:5c2mq0azm2e6j",
+        "kind": "junction",
+      },
+      "width": 348.8104941024567,
+    },
+-   "way:2mzjyjy4f1r1t" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:c6ezddk1ekr6h",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:2mzjyjy4f1r1t",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:2mzjyjy4f1r1t",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:c5178qr1gsm0t",
+-       "kind": "junction",
+-     },
+-     "width": 408.81064809225205,
+-   },
+-   "way:2t6d5sqgr889w" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:8y6degw2jm55n",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:2t6d5sqgr889w",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:2t6d5sqgr889w",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:3a78wfsy2hew4",
+-       "kind": "junction",
+-     },
+-     "width": 324.8794392668019,
+-   },
+-   "way:2vswrwkrphj2z" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:0k7bzacvk2s0m",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:2vswrwkrphj2z",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:2vswrwkrphj2z",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:2dayrytv1pm4h",
+-       "kind": "junction",
+-     },
+-     "width": 316.27952947340077,
+-   },
+    "way:32yemxb4g33aa" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:1791t28vart4d",
+@@ -1283,77 +557,11 @@
+      "to": {
+        "id": "junction:2c8xkdefekfzm",
+        "kind": "junction",
+      },
+      "width": 354.37127321384145,
+-   },
+-   "way:3dz8ced9z4cff" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:b0rzbf92gyppm",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:3dz8ced9z4cff",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:3dz8ced9z4cff",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:f7qd6ywwewphx",
+-       "kind": "junction",
+-     },
+-     "width": 314.43412140886653,
+-   },
+-   "way:3fpa5s8xrgjks" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:5w50zt2p0mwv0",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:3fpa5s8xrgjks",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+    },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:3fpa5s8xrgjks",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:cqz6b8w9s5b5y",
+-       "kind": "junction",
+-     },
+-     "width": 320.74574053878985,
+-   },
+    "way:3n4gk5tvkvcj1" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:e2fzst4hg31cv",
+@@ -1514,110 +722,11 @@
+      "to": {
+        "id": "junction:5eebzyzxy9pm3",
+        "kind": "junction",
+      },
+      "width": 341.92167489165223,
+-   },
+-   "way:44c84r3an53tq" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:a7qzcbwwd3yk0",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:44c84r3an53tq",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:44c84r3an53tq",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:cbwqxnx9kez3b",
+-       "kind": "junction",
+-     },
+-     "width": 319.1030148092555,
+-   },
+-   "way:46vsgjp9yrkbs" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:4tfdcxbt7af4w",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:46vsgjp9yrkbs",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:46vsgjp9yrkbs",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:d0fgqzhqjm696",
+-       "kind": "junction",
+-     },
+-     "width": 320.17405385834616,
+-   },
+-   "way:48zrdm0rkkfaq" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:7ag9ef9x0w6j2",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:48zrdm0rkkfaq",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:48zrdm0rkkfaq",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:3dvcmpdpejh21",
+-       "kind": "junction",
+    },
+-     "width": 327.40907422893156,
+-   },
+    "way:4ck92ph0np8q8" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:4fgqhpjn5xzvs",
+@@ -1679,77 +788,11 @@
+      "to": {
+        "id": "junction:exfzh1cgeq4gm",
+        "kind": "junction",
+      },
+      "width": 338.11621663158013,
+-   },
+-   "way:4mhq21rfyv4nw" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:dawkcs8j235x0",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:4mhq21rfyv4nw",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:4mhq21rfyv4nw",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:3dvcmpdpejh21",
+-       "kind": "junction",
+-     },
+-     "width": 321.9889616678779,
+-   },
+-   "way:4y31g6c4ye2yr" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:0smnrm6z9y4vx",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:4y31g6c4ye2yr",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+    },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:4y31g6c4ye2yr",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:5jb1fed87z2nn",
+-       "kind": "junction",
+-     },
+-     "width": 347.6160115343723,
+-   },
+    "way:53nrgf88na39v" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:bx5wxn3xn7xrw",
+@@ -1844,44 +887,11 @@
+      "to": {
+        "id": "junction:5btzdrn29gsa1",
+        "kind": "junction",
+      },
+      "width": 360.51590476719076,
+-   },
+-   "way:57067xsfwp5gx" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:6n51kb3gb1p1z",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:57067xsfwp5gx",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:57067xsfwp5gx",
+-       "role": "way",
+    },
+-     "to": {
+-       "id": "junction:9q0w78f0s21as",
+-       "kind": "junction",
+-     },
+-     "width": 324.8468087454944,
+-   },
+    "way:57xsfpzx7gjnk" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:3rmvm6twe9yne",
+@@ -1976,143 +986,11 @@
+      "to": {
+        "id": "junction:ap2jhefknmrxq",
+        "kind": "junction",
+      },
+      "width": 341.04402496097805,
+-   },
+-   "way:59r3zs3pvwxhy" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:0j4f0qxrk567d",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:59r3zs3pvwxhy",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:59r3zs3pvwxhy",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:6hyjzb7jar0ey",
+-       "kind": "junction",
+-     },
+-     "width": 347.1023569837844,
+-   },
+-   "way:5a0tt614v36rn" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:fjd8pw2hc87wc",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:5a0tt614v36rn",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:5a0tt614v36rn",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:32p2c0wgrqse7",
+-       "kind": "junction",
+-     },
+-     "width": 318.6195509840515,
+-   },
+-   "way:5fwzsmqgj9pgz" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:4gq51qnc935qs",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:5fwzsmqgj9pgz",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:5fwzsmqgj9pgz",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:a4h4z3gg17s2e",
+-       "kind": "junction",
+-     },
+-     "width": 326.05232470931446,
+-   },
+-   "way:5n50z9rvm5rze" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:f5d3n38fptygq",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:5n50z9rvm5rze",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:5n50z9rvm5rze",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:9vh8xms9dzwpa",
+-       "kind": "junction",
+-     },
+-     "width": 320.68479693014064,
+-   },
+    "way:5yqsn7teg4feb" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:4c7snbdpfe89x",
+@@ -2141,209 +1019,11 @@
+      "to": {
+        "id": "junction:c3gh4k92d96w8",
+        "kind": "junction",
+      },
+      "width": 338.879059550884,
+-   },
+-   "way:60xq5583160kw" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:fqt31rpke2rdx",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:60xq5583160kw",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:60xq5583160kw",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:7yx95tzajr899",
+-       "kind": "junction",
+-     },
+-     "width": 320.966339271021,
+-   },
+-   "way:63kwydxg63g3q" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:6gw4cjp4x7y7c",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:63kwydxg63g3q",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:63kwydxg63g3q",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:d6x0n5fygysc1",
+-       "kind": "junction",
+-     },
+-     "width": 331.88370322683227,
+-   },
+-   "way:6fj6t6b3rxpez" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:f06ckk2e3p9vx",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:6fj6t6b3rxpez",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:6fj6t6b3rxpez",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:dpv3ccp1wjx4v",
+-       "kind": "junction",
+-     },
+-     "width": 325.57812848655647,
+-   },
+-   "way:6hg9j8snwnm7v" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:bwysmmqazt0bp",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:6hg9j8snwnm7v",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+    },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:6hg9j8snwnm7v",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:azbwvzxanzvfx",
+-       "kind": "junction",
+-     },
+-     "width": 320.10288208374027,
+-   },
+-   "way:6pb7dmmyn14qr" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:5x8x5rycm6vad",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:6pb7dmmyn14qr",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:6pb7dmmyn14qr",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:24568zxjxtqjn",
+-       "kind": "junction",
+-     },
+-     "width": 320.7501078834132,
+-   },
+-   "way:6rpxwntxt8zq7" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:48cs9ja4qjr0z",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:6rpxwntxt8zq7",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:6rpxwntxt8zq7",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:29ny79a58f50m",
+-       "kind": "junction",
+-     },
+-     "width": 319.0856361218345,
+-   },
+    "way:6tm7jgf6acdrf" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:2cwagp0qt0xc1",
+@@ -2372,109 +1052,10 @@
+      "to": {
+        "id": "junction:0kv5ff9vc6fkd",
+        "kind": "junction",
+      },
+      "width": 346.7694217967024,
+-   },
+-   "way:739faywcg8v3a" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:8h0z2w38fj4rk",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:739faywcg8v3a",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:739faywcg8v3a",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:9jf9ck1gxabnz",
+-       "kind": "junction",
+-     },
+-     "width": 319.99722389652413,
+-   },
+-   "way:74r52gefsctp3" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:fx5648x1qyxv9",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:74r52gefsctp3",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:74r52gefsctp3",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:e204f44pvsne9",
+-       "kind": "junction",
+-     },
+-     "width": 316.03030877690856,
+-   },
+-   "way:76k59tjrthhx4" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:2z36he209ymhp",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:76k59tjrthhx4",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:76k59tjrthhx4",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:a78w5taf61fwr",
+-       "kind": "junction",
+-     },
+-     "width": 335.6389814987123,
+    },
+    "way:79hrfe34v7thg" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -2570,43 +1151,10 @@
+      "to": {
+        "id": "junction:art3dzhxw1cjk",
+        "kind": "junction",
+      },
+      "width": 348.8018169588116,
+-   },
+-   "way:7fsmjarp6vwbs" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:0b18c78e44v33",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:7fsmjarp6vwbs",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:7fsmjarp6vwbs",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:4z67g599wk7x7",
+-       "kind": "junction",
+-     },
+-     "width": 316.31340671439057,
+    },
+    "way:7h98rqtbcwc2t" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -2735,77 +1283,11 @@
+      "to": {
+        "id": "junction:5wz343f5kjm63",
+        "kind": "junction",
+      },
+      "width": 341.36244044387087,
+-   },
+-   "way:7xr74rays01n4" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:1kdx75zwd455d",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:7xr74rays01n4",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+    },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:7xr74rays01n4",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:fndhsfzvfa2tg",
+-       "kind": "junction",
+-     },
+-     "width": 328.99096225852344,
+-   },
+-   "way:82t77vfrpvzss" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:fv4k8yrv64try",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:82t77vfrpvzss",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:82t77vfrpvzss",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:82zdzcwtm8c2c",
+-       "kind": "junction",
+-     },
+-     "width": 331.20433966122994,
+-   },
+    "way:86hb57t3namgy" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:e5mg0mtzdcn6t",
+@@ -2867,44 +1349,11 @@
+      "to": {
+        "id": "junction:2w9h9p9bm4nnx",
+        "kind": "junction",
+      },
+      "width": 363.02857681821007,
+-   },
+-   "way:882112656f24h" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:7g4r5qzg45np1",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:882112656f24h",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+    },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:882112656f24h",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:a0rvry4pt7xpp",
+-       "kind": "junction",
+-     },
+-     "width": 314.4428091554948,
+-   },
+    "way:88b8wv6et6382" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:eqqb7cth6r5v4",
+@@ -2966,44 +1415,11 @@
+      "to": {
+        "id": "junction:4jq21g7ywrbnd",
+        "kind": "junction",
+      },
+      "width": 385.29776927365816,
+-   },
+-   "way:8e1xhfjn722tw" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:55e7ta9ph4s3b",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:8e1xhfjn722tw",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:8e1xhfjn722tw",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:1327yy7w7jagr",
+-       "kind": "junction",
+-     },
+-     "width": 339.1713071783303,
+-   },
+    "way:8hpstd41exxr6" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:9pa33mafkdr1n",
+@@ -3065,43 +1481,10 @@
+      "to": {
+        "id": "junction:chqx6tfm2wd6n",
+        "kind": "junction",
+      },
+      "width": 363.52259995358173,
+-   },
+-   "way:8qdz0bs7m0e73" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:b15c4mxnexf2m",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:8qdz0bs7m0e73",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:8qdz0bs7m0e73",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:1zxac2rz2be3a",
+-       "kind": "junction",
+-     },
+-     "width": 316.9451692672303,
+    },
+    "way:8xxrkqdedew04" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -3362,43 +1745,10 @@
+      "to": {
+        "id": "junction:fpsf1b0e3bnrh",
+        "kind": "junction",
+      },
+      "width": 353.81623501793797,
+-   },
+-   "way:9zxwh7kq86egy" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:8m66g3jj17r1t",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:9zxwh7kq86egy",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:9zxwh7kq86egy",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:fjd8pw2hc87wc",
+-       "kind": "junction",
+-     },
+-     "width": 315.96973768657216,
+    },
+    "way:a0new2t52mqv7" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -3428,143 +1778,11 @@
+      "to": {
+        "id": "junction:f0wy3j0stp48e",
+        "kind": "junction",
+      },
+      "width": 340.1673090468816,
+-   },
+-   "way:a5ayczd9ftzjj" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:1tqvjc9dxhbns",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:a5ayczd9ftzjj",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:a5ayczd9ftzjj",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:37w3313w0dk65",
+-       "kind": "junction",
+-     },
+-     "width": 367.4746506068074,
+-   },
+-   "way:a9zqrzj30pqh7" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:33vtd5fpy1m6w",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:a9zqrzj30pqh7",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:a9zqrzj30pqh7",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:fdt5pj77r6an6",
+-       "kind": "junction",
+-     },
+-     "width": 320.4746032956086,
+-   },
+-   "way:abs8p60fwtshg" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:9tkvaqr8gx17p",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:abs8p60fwtshg",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:abs8p60fwtshg",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:b36mwccbf7d28",
+-       "kind": "junction",
+-     },
+-     "width": 320.48877980030915,
+-   },
+-   "way:acdbfs43kg9fg" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:8120yc99mxh06",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:acdbfs43kg9fg",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:acdbfs43kg9fg",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:8bpqx1vkes58g",
+-       "kind": "junction",
+-     },
+-     "width": 315.5038512856632,
+-   },
+    "way:adby9m0m6ef03" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:195gnsdkfvxwt",
+@@ -3626,44 +1844,11 @@
+      "to": {
+        "id": "junction:52g45fwt7snee",
+        "kind": "junction",
+      },
+      "width": 350.56675974894364,
+-   },
+-   "way:ag3vyj9q2v7yc" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:7fbdfa6hm4g0p",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:ag3vyj9q2v7yc",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+    },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:ag3vyj9q2v7yc",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:306tywvmqvmhv",
+-       "kind": "junction",
+-     },
+-     "width": 319.6572091909597,
+-   },
+    "way:ap03eeb6th80q" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:06kx1gvr6kbrx",
+@@ -3791,77 +1976,11 @@
+      "to": {
+        "id": "junction:b",
+        "kind": "junction",
+      },
+      "width": 1000,
+-   },
+-   "way:atv647tacyez6" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:42nbetc85q70t",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:atv647tacyez6",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:atv647tacyez6",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:6d5yv68cemfr5",
+-       "kind": "junction",
+-     },
+-     "width": 329.53164808166093,
+-   },
+-   "way:ayc9hkwt8h18f" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:1jdswfcmv4mfm",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:ayc9hkwt8h18f",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:ayc9hkwt8h18f",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:cm1d09t0ah3z8",
+-       "kind": "junction",
+-     },
+-     "width": 314.4493828255972,
+-   },
+    "way:azwgvra9nk63p" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:67d82rq3q95jv",
+@@ -3890,43 +2009,10 @@
+      "to": {
+        "id": "junction:53vmtkr676cgt",
+        "kind": "junction",
+      },
+      "width": 345.1198248452157,
+-   },
+-   "way:b00ja655dyhfd" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:3x02eebdgk7sp",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:b00ja655dyhfd",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:b00ja655dyhfd",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:b3ax8t4fq9vx6",
+-       "kind": "junction",
+-     },
+-     "width": 316.61710818817,
+    },
+    "way:b21jw28458gm7" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -3957,43 +2043,10 @@
+        "id": "junction:aer98h9dmj9nh",
+        "kind": "junction",
+      },
+      "width": 378.7459028020769,
+    },
+-   "way:b4395bm1e7jj9" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:d866h2rnf0011",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:b4395bm1e7jj9",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:b4395bm1e7jj9",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:e0zzg19z8ypg7",
+-       "kind": "junction",
+-     },
+-     "width": 318.0607371197762,
+-   },
+    "way:bkcadeyqxv666" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:dapsncfjy4tkm",
+@@ -4022,44 +2075,11 @@
+      "to": {
+        "id": "junction:742e2zv4z7n6a",
+        "kind": "junction",
+      },
+      "width": 353.25026257776335,
+-   },
+-   "way:bmjrcd22kvf7g" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:aevd57dck9v0b",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:bmjrcd22kvf7g",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:bmjrcd22kvf7g",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:ams94yky7tn7m",
+-       "kind": "junction",
+    },
+-     "width": 319.1123661046605,
+-   },
+    "way:br2tqn143t9sa" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:8w3d7r5ms4jgc",
+@@ -4121,77 +2141,11 @@
+      "to": {
+        "id": "junction:7cd2eqenx201r",
+        "kind": "junction",
+      },
+      "width": 338.11621663158013,
+-   },
+-   "way:bw885jdzdsrr9" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:29mfhpmpedjgt",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:bw885jdzdsrr9",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:bw885jdzdsrr9",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:22nr4xa7bh20k",
+-       "kind": "junction",
+-     },
+-     "width": 320.92800875426497,
+-   },
+-   "way:bxhqaxeezjz0z" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:a054k55p818x1",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:bxhqaxeezjz0z",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:bxhqaxeezjz0z",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:a7na4srnsntw3",
+-       "kind": "junction",
+    },
+-     "width": 313.5392587858008,
+-   },
+    "way:byffmkjttyy72" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:bwzhbrzhwvp1v",
+@@ -4220,77 +2174,11 @@
+      "to": {
+        "id": "junction:9h24g7sk7986m",
+        "kind": "junction",
+      },
+      "width": 350.8904630774498,
+-   },
+-   "way:c320zty9z9w32" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:3rpsrfr379mfw",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:c320zty9z9w32",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+    },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:c320zty9z9w32",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:69g6yd3yq8t38",
+-       "kind": "junction",
+-     },
+-     "width": 324.8970826251748,
+-   },
+-   "way:casnjk9ypp1se" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:c4sz2jz05048e",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:casnjk9ypp1se",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:casnjk9ypp1se",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:94424v3xcvm3t",
+-       "kind": "junction",
+-     },
+-     "width": 331.45513934814574,
+-   },
+    "way:cewza0089m8hg" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:ep64nd2v1cwya",
+@@ -4352,44 +2240,11 @@
+      "to": {
+        "id": "junction:6t3c4asqspe91",
+        "kind": "junction",
+      },
+      "width": 353.25026257776335,
+-   },
+-   "way:cgdcb741xhed3" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:7971kxj117syy",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:cgdcb741xhed3",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:cgdcb741xhed3",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:8qsh41smqtjzk",
+-       "kind": "junction",
+    },
+-     "width": 355.72814832918436,
+-   },
+    "way:cm4ws7b13s99m" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:bb7vkp18v5zvy",
+@@ -4418,176 +2273,11 @@
+      "to": {
+        "id": "junction:9gxzepqfx2c07",
+        "kind": "junction",
+      },
+      "width": 363.3838314216971,
+-   },
+-   "way:cp5av3aakxj9c" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:3w9e564bz9kgd",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:cp5av3aakxj9c",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:cp5av3aakxj9c",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:1a1n1mrj1apyv",
+-       "kind": "junction",
+-     },
+-     "width": 339.315642597486,
+-   },
+-   "way:cpf0f8zax19w4" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:79s3wkgd3fzqt",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:cpf0f8zax19w4",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:cpf0f8zax19w4",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:3m125rz4j8kaj",
+-       "kind": "junction",
+-     },
+-     "width": 317.11545908360085,
+-   },
+-   "way:cyb27y2g23v9v" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:6e6c0kqwy39mt",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:cyb27y2g23v9v",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:cyb27y2g23v9v",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:7y5psxm086961",
+-       "kind": "junction",
+-     },
+-     "width": 423.5523415939784,
+-   },
+-   "way:d07b6jhaydrzg" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:cxjdrsx104kpy",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:d07b6jhaydrzg",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:d07b6jhaydrzg",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:b6789014d0p9f",
+-       "kind": "junction",
+-     },
+-     "width": 323.6291582445057,
+-   },
+-   "way:d7sr7n1ad8j05" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:daze3ds9byzry",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:d7sr7n1ad8j05",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:d7sr7n1ad8j05",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:2tf6dm55bmmxk",
+-       "kind": "junction",
+    },
+-     "width": 320.4993385286989,
+-   },
+    "way:d7x8egs6c96pv" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:6arbb1r49r115",
+@@ -4616,77 +2306,11 @@
+      "to": {
+        "id": "junction:c97yq38sxx8sc",
+        "kind": "junction",
+      },
+      "width": 430.8659560034531,
+-   },
+-   "way:d942vgyxtce3g" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:a7d6bfbxnxhz5",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:d942vgyxtce3g",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:d942vgyxtce3g",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:6efm184zqj8xj",
+-       "kind": "junction",
+-     },
+-     "width": 318.303960362423,
+-   },
+-   "way:dae92h75w4be3" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:4g3e1x47vxby8",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:dae92h75w4be3",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:dae92h75w4be3",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:dqffedbb059zh",
+-       "kind": "junction",
+    },
+-     "width": 320.5020067452951,
+-   },
+    "way:db55kd3s0yxz5" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:5eprp42e9pfx5",
+@@ -4715,44 +2339,11 @@
+      "to": {
+        "id": "junction:8ah3f19rgdfat",
+        "kind": "junction",
+      },
+      "width": 348.18394854518885,
+-   },
+-   "way:dgc9rkaqk672s" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:c2xrp8sq1zepq",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:dgc9rkaqk672s",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+    },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:dgc9rkaqk672s",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:bxc6s2zx6rek4",
+-       "kind": "junction",
+-     },
+-     "width": 320.5172407967475,
+-   },
+    "way:dgwqs6nx0dgtq" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:d7rm6f8zj0hvs",
+@@ -4814,44 +2405,11 @@
+      "to": {
+        "id": "junction:67gp87xzzbkbw",
+        "kind": "junction",
+      },
+      "width": 374.15954361975287,
+-   },
+-   "way:dmxp8vwsn2z75" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:64n8zz53sk7z0",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:dmxp8vwsn2z75",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:dmxp8vwsn2z75",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:bxjmjmywdx499",
+-       "kind": "junction",
+    },
+-     "width": 316.2784955353062,
+-   },
+    "way:dp1fwpj356yjg" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:2gypzsjhfge1e",
+@@ -4913,44 +2471,11 @@
+      "to": {
+        "id": "junction:4g48t6dk21maf",
+        "kind": "junction",
+      },
+      "width": 347.2547872151753,
+-   },
+-   "way:dqx97s1t5jbvf" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:72w036nad8wd2",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:dqx97s1t5jbvf",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:dqx97s1t5jbvf",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:73z9v9t9xs0dn",
+-       "kind": "junction",
+-     },
+-     "width": 321.6420868560235,
+-   },
+    "way:dx1y11qv1m66d" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:fydhrftyy7vm1",
+@@ -4979,43 +2504,10 @@
+      "to": {
+        "id": "junction:6e8jdzkvte136",
+        "kind": "junction",
+      },
+      "width": 348.8018169588116,
+-   },
+-   "way:dyz24yf40f9g4" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:53fjbvh5xgqhc",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:dyz24yf40f9g4",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:dyz24yf40f9g4",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:11qhaxq7c3ahh",
+-       "kind": "junction",
+-     },
+-     "width": 317.0656672991781,
+    },
+    "way:e6b697xc9h0wd" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -5078,76 +2570,10 @@
+      "to": {
+        "id": "junction:epn080b3jkbjp",
+        "kind": "junction",
+      },
+      "width": 346.7694217967024,
+-   },
+-   "way:ee9mrejcj8p0r" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:eyws03kwdr4b0",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:ee9mrejcj8p0r",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:ee9mrejcj8p0r",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:3vk2jy9qhy36b",
+-       "kind": "junction",
+-     },
+-     "width": 329.57579498679456,
+-   },
+-   "way:eh9pvpffzx8xv" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:09nyxyps5dta6",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:eh9pvpffzx8xv",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:eh9pvpffzx8xv",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:dv0cevr074cx2",
+-       "kind": "junction",
+-     },
+-     "width": 314.3782183009925,
+    },
+    "way:ehca9t8n44sv4" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -5277,43 +2703,10 @@
+        "id": "junction:812csx71e8czc",
+        "kind": "junction",
+      },
+      "width": 342.07951347140875,
+    },
+-   "way:f2vs93312k9kt" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:ectpvbnfaf5vn",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:f2vs93312k9kt",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:f2vs93312k9kt",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:dyp414wfn8b7d",
+-       "kind": "junction",
+-     },
+-     "width": 321.0792062641336,
+-   },
+    "way:f5aq4mcksb8zs" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:bp3e107gq8zsq",
+@@ -5342,110 +2735,11 @@
+      "to": {
+        "id": "junction:d52z0f8accep0",
+        "kind": "junction",
+      },
+      "width": 447.03332828055136,
+-   },
+-   "way:f85p2kffv9wkj" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:16w0a542f3k2f",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:f85p2kffv9wkj",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:f85p2kffv9wkj",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:403q9xrb0j8x6",
+-       "kind": "junction",
+-     },
+-     "width": 352.73667985157147,
+-   },
+-   "way:f91bp2ykb2gjq" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:6xy8mq7yxqaxx",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:f91bp2ykb2gjq",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+    },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:f91bp2ykb2gjq",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:16tmwwgqqk3jd",
+-       "kind": "junction",
+-     },
+-     "width": 316.8540294920294,
+-   },
+-   "way:ffrpab37cfr18" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:a390xf5rcmdk5",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:ffrpab37cfr18",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:ffrpab37cfr18",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:7erh152y1bn7h",
+-       "kind": "junction",
+-     },
+-     "width": 373.9806335815467,
+-   },
+    "way:fh1v54qxmeqr4" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:4d5703gs8wvx4",
+@@ -5606,44 +2900,11 @@
+      "to": {
+        "id": "junction:5ys8rv1kp8t24",
+        "kind": "junction",
+      },
+      "width": 352.72347634842566,
+-   },
+-   "way:fr9avg9hr7vwm" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:8ytx4j4f5tw9c",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:fr9avg9hr7vwm",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+    },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:fr9avg9hr7vwm",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:btb1w9rrraz2h",
+-       "kind": "junction",
+-     },
+-     "width": 315.96059714958847,
+-   },
+    "way:frkzqzf0vg0he" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:202rqtvy3xynf",
+@@ -5672,109 +2933,10 @@
+      "to": {
+        "id": "junction:by87t869k405y",
+        "kind": "junction",
+      },
+      "width": 346.335085911992,
+-   },
+-   "way:fs3ef8vgfn8sg" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:92wajtdh1cafk",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:fs3ef8vgfn8sg",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:fs3ef8vgfn8sg",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:49sjt8n0yvg6t",
+-       "kind": "junction",
+-     },
+-     "width": 314.3462841552749,
+-   },
+-   "way:fvs0qphpybbh0" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:5k0e9rqspc99z",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:fvs0qphpybbh0",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:fvs0qphpybbh0",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:9n3ka9x57096d",
+-       "kind": "junction",
+-     },
+-     "width": 337.6279993873633,
+-   },
+-   "way:fzfhz64ghzrwn" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:6043tz65c6bk2",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:fzfhz64ghzrwn",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:fzfhz64ghzrwn",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:9j0p334y44m2t",
+-       "kind": "junction",
+-     },
+-     "width": 352.279770759129,
+    },
+    "way:ring" => {
+      "class": "secondary",
+      "epoch": 0,
+      "from": {
+
+ ❯ test/infill/plan/commit.test.ts:359:27
+    357|     });
+    358|     expect(r.shared.seams).toEqual(seams);
+    359|     expect(r.shared.ways).toEqual(ways);
+       |                           ^
+    360|     expect(r.live).toEqual(live);
+    361|     expect([...f.widths].sort()).toEqual([...g.widths].sort());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them
+AssertionError: expected Map{ 'way:ring' => { …(10) }, …(92) } to deeply equal Map{ 'way:ring' => { …(10) }, …(180) }
+
+- Expected
++ Received
+
+@@ -30,175 +30,10 @@
+        "id": "junction:dj5se50ryjdv8",
+        "kind": "junction",
+      },
+      "width": 332.6077532225369,
+    },
+-   "way:001bn229qe3cb" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:879c55nd9kypc",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:001bn229qe3cb",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:001bn229qe3cb",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:1sykfgxb6g5yc",
+-       "kind": "junction",
+-     },
+-     "width": 346.00589896024525,
+-   },
+-   "way:00zzysm7gv2ck" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:edek90ahjd8qh",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:00zzysm7gv2ck",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:00zzysm7gv2ck",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:7pz20tf3yw7ps",
+-       "kind": "junction",
+-     },
+-     "width": 359.79728203233117,
+-   },
+-   "way:023d7nkdajf1x" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:28xxy74bt0bqy",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:023d7nkdajf1x",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:023d7nkdajf1x",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:9mb59tvb6p70c",
+-       "kind": "junction",
+-     },
+-     "width": 337.6493435306481,
+-   },
+-   "way:051hzzhgt8d10" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:47xwcref84y8g",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:051hzzhgt8d10",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:051hzzhgt8d10",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:9ncfpxjj152a9",
+-       "kind": "junction",
+-     },
+-     "width": 337.0718778961045,
+-   },
+-   "way:08kf1e42n0n44" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:f3m33z2ck19zd",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:08kf1e42n0n44",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:08kf1e42n0n44",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:bj5wb4zkc0sxd",
+-       "kind": "junction",
+-     },
+-     "width": 347.2547872151753,
+-   },
+    "way:0b18c78e44v33" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:4z67g599wk7x7",
+@@ -228,43 +63,10 @@
+        "id": "junction:atv647tacyez6",
+        "kind": "junction",
+      },
+      "width": 333.10893063766497,
+    },
+-   "way:0bq609erepd6x" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:exfxr5q1y8mr6",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:0bq609erepd6x",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:0bq609erepd6x",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:082vzjc3y5741",
+-       "kind": "junction",
+-     },
+-     "width": 350.4638979318043,
+-   },
+    "way:0e3z59j3zbnag" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:73qhc63kqm0j2",
+@@ -293,44 +95,11 @@
+      "to": {
+        "id": "junction:70kg4g9as62b4",
+        "kind": "junction",
+      },
+      "width": 316.8843928310735,
+-   },
+-   "way:0gcbk7zcrxtg3" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:9pr59kewc5x51",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:0gcbk7zcrxtg3",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:0gcbk7zcrxtg3",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:2jd6svq1pjmvh",
+-       "kind": "junction",
+    },
+-     "width": 379.5832553203922,
+-   },
+    "way:0jfzg2czadrc8" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:cqz6b8w9s5b5y",
+@@ -425,44 +194,11 @@
+      "to": {
+        "id": "junction:5hcvt25zr5zqe",
+        "kind": "junction",
+      },
+      "width": 334.8098225869376,
+-   },
+-   "way:0xcwsrj1krctf" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:e40v8cddtf1sp",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:0xcwsrj1krctf",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:0xcwsrj1krctf",
+-       "role": "way",
+    },
+-     "to": {
+-       "id": "junction:24gnr1ny3kpj9",
+-       "kind": "junction",
+-     },
+-     "width": 339.644746277301,
+-   },
+    "way:0y7b6d03926nz" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:76gyqb9snad9v",
+@@ -557,109 +293,10 @@
+      "to": {
+        "id": "junction:40bnpq8qkb7d7",
+        "kind": "junction",
+      },
+      "width": 329.366180723629,
+-   },
+-   "way:1ar196c8ypf30" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:btm86mn72dc70",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:1ar196c8ypf30",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:1ar196c8ypf30",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:5qba9eg591jsf",
+-       "kind": "junction",
+-     },
+-     "width": 349.4420634279033,
+-   },
+-   "way:1azkmtyd65amk" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:6syx2vb0ngk4s",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:1azkmtyd65amk",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:1azkmtyd65amk",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:crv2ygaazxxqh",
+-       "kind": "junction",
+-     },
+-     "width": 359.5595202584815,
+-   },
+-   "way:1ccw7c4nk3jda" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:8wpd4ye1cecfm",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:1ccw7c4nk3jda",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:1ccw7c4nk3jda",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:1ja0j660199ee",
+-       "kind": "junction",
+-     },
+-     "width": 343.02101734396655,
+    },
+    "way:1ce9tb9p1xh4r" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -689,44 +326,11 @@
+      "to": {
+        "id": "junction:bdvn9qd6h1anm",
+        "kind": "junction",
+      },
+      "width": 313.5864561072221,
+-   },
+-   "way:1dhephz2t771p" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:e05psmedye352",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:1dhephz2t771p",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+    },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:1dhephz2t771p",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:2z6anzj8bq3e3",
+-       "kind": "junction",
+-     },
+-     "width": 348.1577629751589,
+-   },
+    "way:1g7gspa4ty4b1" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:a2jh13rqprsys",
+@@ -755,43 +359,10 @@
+      "to": {
+        "id": "junction:0q9dje2knwhc7",
+        "kind": "junction",
+      },
+      "width": 318.8486081066293,
+-   },
+-   "way:1gargn87e867s" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:36b4jtdx3s7bc",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:1gargn87e867s",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:1gargn87e867s",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:ap0gb7m7z23nw",
+-       "kind": "junction",
+-     },
+-     "width": 350.60057497215763,
+    },
+    "way:1h547dzmshd1x" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -887,77 +458,11 @@
+      "to": {
+        "id": "junction:bs1wj128f262e",
+        "kind": "junction",
+      },
+      "width": 317.0655682075538,
+-   },
+-   "way:1x57dsr2e9q6v" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:deq11jy74s82r",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:1x57dsr2e9q6v",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:1x57dsr2e9q6v",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:3xdvpw7mskvs5",
+-       "kind": "junction",
+-     },
+-     "width": 348.1577629751589,
+-   },
+-   "way:1xwmb8hx5gwm8" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:6fq0pr86qvx20",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:1xwmb8hx5gwm8",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:1xwmb8hx5gwm8",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:e6s120pxy0ctg",
+-       "kind": "junction",
+-     },
+-     "width": 351.85707005120065,
+-   },
+    "way:1zsydq2f95vg9" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:dp2wksbz447bp",
+@@ -1118,44 +623,11 @@
+      "to": {
+        "id": "junction:c8hncv637jkna",
+        "kind": "junction",
+      },
+      "width": 329.3956807387056,
+-   },
+-   "way:2ckhd4q5xpmhm" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:1ky18kg8yfxnv",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:2ckhd4q5xpmhm",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:2ckhd4q5xpmhm",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:5c2mq0azm2e6j",
+-       "kind": "junction",
+    },
+-     "width": 348.8104941024567,
+-   },
+    "way:2mzjyjy4f1r1t" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:c6ezddk1ekr6h",
+@@ -1217,44 +689,11 @@
+      "to": {
+        "id": "junction:2dayrytv1pm4h",
+        "kind": "junction",
+      },
+      "width": 316.2771238447448,
+-   },
+-   "way:2w9h9p9bm4nnx" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:5a4e2w1qadvse",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:2w9h9p9bm4nnx",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:2w9h9p9bm4nnx",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:cpsps5ea1q8j9",
+-       "kind": "junction",
+    },
+-     "width": 338.5612311366306,
+-   },
+    "way:2z36he209ymhp" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:a78w5taf61fwr",
+@@ -1316,44 +755,11 @@
+      "to": {
+        "id": "junction:6ddfd4b874r1w",
+        "kind": "junction",
+      },
+      "width": 316.65599458479835,
+-   },
+-   "way:32yemxb4g33aa" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:1791t28vart4d",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:32yemxb4g33aa",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:32yemxb4g33aa",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:1ew0gpd3bhyep",
+-       "kind": "junction",
+    },
+-     "width": 348.18394854518885,
+-   },
+    "way:33t6g7wajy3s3" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:7ndexjd6gtzdw",
+@@ -1382,76 +788,10 @@
+      "to": {
+        "id": "junction:dae92h75w4be3",
+        "kind": "junction",
+      },
+      "width": 319.33818623692315,
+-   },
+-   "way:38zhpkb9q2hs3" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:6djvqbw1ftmqf",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:38zhpkb9q2hs3",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:38zhpkb9q2hs3",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:86rh7sqkccnqp",
+-       "kind": "junction",
+-     },
+-     "width": 337.34643093866885,
+-   },
+-   "way:3b8jvsvw3cnk6" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:bb0rwr99w1r4p",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:3b8jvsvw3cnk6",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:3b8jvsvw3cnk6",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:2c8xkdefekfzm",
+-       "kind": "junction",
+-     },
+-     "width": 354.37127321384145,
+    },
+    "way:3dz8ced9z4cff" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -1547,44 +887,11 @@
+      "to": {
+        "id": "junction:bwysmmqazt0bp",
+        "kind": "junction",
+      },
+      "width": 329.337725514287,
+-   },
+-   "way:3n4gk5tvkvcj1" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:e2fzst4hg31cv",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:3n4gk5tvkvcj1",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+    },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:3n4gk5tvkvcj1",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:em993371azvva",
+-       "kind": "junction",
+-     },
+-     "width": 341.36244044387087,
+-   },
+    "way:3n8mbbsq7bpmd" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:ekn39wwv649zw",
+@@ -1646,143 +953,11 @@
+      "to": {
+        "id": "junction:d7sr7n1ad8j05",
+        "kind": "junction",
+      },
+      "width": 316.5246368828266,
+-   },
+-   "way:3s8rn9zxedg77" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:0b6gvx7fpp4et",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:3s8rn9zxedg77",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:3s8rn9zxedg77",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:b3qt8y6xzvxy0",
+-       "kind": "junction",
+-     },
+-     "width": 352.2195608790884,
+-   },
+-   "way:3vh1sa97pkx13" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:7kx6ck3qj177w",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:3vh1sa97pkx13",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:3vh1sa97pkx13",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:6kf4st1w2ccbw",
+-       "kind": "junction",
+-     },
+-     "width": 385.20328473878135,
+-   },
+-   "way:3w4g9tf2p65c8" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:db3d43nr72j12",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:3w4g9tf2p65c8",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:3w4g9tf2p65c8",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:ayf3tjd6v65bp",
+-       "kind": "junction",
+-     },
+-     "width": 399.4521566957681,
+-   },
+-   "way:40cf13mxs6tqk" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:embnc8ekzt33d",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:40cf13mxs6tqk",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:40cf13mxs6tqk",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:5eebzyzxy9pm3",
+-       "kind": "junction",
+-     },
+-     "width": 341.92167489165223,
+-   },
+    "way:42nbetc85q70t" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:6d5yv68cemfr5",
+@@ -1877,77 +1052,11 @@
+      "to": {
+        "id": "junction:bswt9aayrstjv",
+        "kind": "junction",
+      },
+      "width": 334.4735247660693,
+-   },
+-   "way:4ck92ph0np8q8" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:4fgqhpjn5xzvs",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:4ck92ph0np8q8",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:4ck92ph0np8q8",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:ddbcrvgstntgp",
+-       "kind": "junction",
+-     },
+-     "width": 336.57930956532596,
+-   },
+-   "way:4jh1593cadd3f" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:dq0ek2brk3sem",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:4jh1593cadd3f",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:4jh1593cadd3f",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:exfzh1cgeq4gm",
+-       "kind": "junction",
+    },
+-     "width": 338.11621663158013,
+-   },
+    "way:4mhq21rfyv4nw" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:dawkcs8j235x0",
+@@ -1976,44 +1085,11 @@
+      "to": {
+        "id": "junction:3dvcmpdpejh21",
+        "kind": "junction",
+      },
+      "width": 319.2938708969128,
+-   },
+-   "way:4x6skbqqnmfxb" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:ar8qxg82pj75j",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:4x6skbqqnmfxb",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:4x6skbqqnmfxb",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:3w81z9vcxqb5e",
+-       "kind": "junction",
+    },
+-     "width": 337.0227542045452,
+-   },
+    "way:4y31g6c4ye2yr" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:0smnrm6z9y4vx",
+@@ -2075,44 +1151,11 @@
+      "to": {
+        "id": "junction:0rcgsje75c0hf",
+        "kind": "junction",
+      },
+      "width": 319.6232650806076,
+-   },
+-   "way:53nrgf88na39v" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:bx5wxn3xn7xrw",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:53nrgf88na39v",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:53nrgf88na39v",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:dw2f5t8q18dwz",
+-       "kind": "junction",
+    },
+-     "width": 394.26549373422665,
+-   },
+    "way:55e7ta9ph4s3b" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:1327yy7w7jagr",
+@@ -2141,110 +1184,11 @@
+      "to": {
+        "id": "junction:58dhk5y9r7cr8",
+        "kind": "junction",
+      },
+      "width": 352.15924610646687,
+-   },
+-   "way:55t88ctgz8hqb" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:ftnbawwnfncwb",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:55t88ctgz8hqb",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:55t88ctgz8hqb",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:7fsmrz0b87y4b",
+-       "kind": "junction",
+-     },
+-     "width": 353.81623501793797,
+-   },
+-   "way:56q4e00dtgdvm" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:5ays7w0zyqg1j",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:56q4e00dtgdvm",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:56q4e00dtgdvm",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:5btzdrn29gsa1",
+-       "kind": "junction",
+-     },
+-     "width": 360.51590476719076,
+-   },
+-   "way:57xsfpzx7gjnk" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:3rmvm6twe9yne",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:57xsfpzx7gjnk",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+    },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:57xsfpzx7gjnk",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:cf6sd1ysb0dj9",
+-       "kind": "junction",
+-     },
+-     "width": 345.1108347395613,
+-   },
+    "way:58xhjjbxc38kb" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:5fwzsmqgj9pgz",
+@@ -2273,43 +1217,10 @@
+      "to": {
+        "id": "junction:4gq51qnc935qs",
+        "kind": "junction",
+      },
+      "width": 367.45871049678334,
+-   },
+-   "way:59jkrfzmeq1hg" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:8ckaksw6wgpka",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:59jkrfzmeq1hg",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:59jkrfzmeq1hg",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:bd8nr326ngaee",
+-       "kind": "junction",
+-     },
+-     "width": 352.2195608790884,
+    },
+    "way:59r3zs3pvwxhy" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -2505,43 +1416,10 @@
+        "id": "junction:70ce69nyjpksj",
+        "kind": "junction",
+      },
+      "width": 316.70987350779205,
+    },
+-   "way:5yqsn7teg4feb" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:4c7snbdpfe89x",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:5yqsn7teg4feb",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:5yqsn7teg4feb",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:c3gh4k92d96w8",
+-       "kind": "junction",
+-     },
+-     "width": 338.879059550884,
+-   },
+    "way:60xq5583160kw" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:fqt31rpke2rdx",
+@@ -2669,43 +1547,10 @@
+      "to": {
+        "id": "junction:24568zxjxtqjn",
+        "kind": "junction",
+      },
+      "width": 320.7409734676922,
+-   },
+-   "way:6tm7jgf6acdrf" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:2cwagp0qt0xc1",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:6tm7jgf6acdrf",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:6tm7jgf6acdrf",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:0kv5ff9vc6fkd",
+-       "kind": "junction",
+-     },
+-     "width": 346.7694217967024,
+    },
+    "way:6x6kqgv16am7d" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -2768,44 +1613,11 @@
+      "to": {
+        "id": "junction:e204f44pvsne9",
+        "kind": "junction",
+      },
+      "width": 325.3437794297509,
+-   },
+-   "way:79hrfe34v7thg" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:5zd86k2jvzh5q",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:79hrfe34v7thg",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:79hrfe34v7thg",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:0b2b6dtxbdfe6",
+-       "kind": "junction",
+-     },
+-     "width": 337.6493435306481,
+-   },
+    "way:79s3wkgd3fzqt" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:3m125rz4j8kaj",
+@@ -2834,44 +1646,11 @@
+      "to": {
+        "id": "junction:evpg5wz0cszwb",
+        "kind": "junction",
+      },
+      "width": 319.5949430406692,
+-   },
+-   "way:7aenabyben9f4" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:3m7r8bktnrjwe",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:7aenabyben9f4",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:7aenabyben9f4",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:9vcd24avgxq5g",
+-       "kind": "junction",
+-     },
+-     "width": 352.72347634842566,
+-   },
+    "way:7fbdfa6hm4g0p" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:306tywvmqvmhv",
+@@ -2900,44 +1679,11 @@
+      "to": {
+        "id": "junction:c5151j9agcfht",
+        "kind": "junction",
+      },
+      "width": 326.86193609133335,
+-   },
+-   "way:7ff1j3eb10sth" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:ew62ev9stbgkz",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:7ff1j3eb10sth",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:7ff1j3eb10sth",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:art3dzhxw1cjk",
+-       "kind": "junction",
+    },
+-     "width": 348.8018169588116,
+-   },
+    "way:7g4r5qzg45np1" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:a0rvry4pt7xpp",
+@@ -2966,176 +1712,11 @@
+      "to": {
+        "id": "junction:fjd8pw2hc87wc",
+        "kind": "junction",
+      },
+      "width": 315.96984538435396,
+-   },
+-   "way:7h98rqtbcwc2t" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:5s5f5q7h58ddx",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:7h98rqtbcwc2t",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:7h98rqtbcwc2t",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:4w38xfawawj5b",
+-       "kind": "junction",
+-     },
+-     "width": 348.1577629751589,
+-   },
+-   "way:7p0rp2xrbnj4t" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:0w7a0nsjgcj44",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:7p0rp2xrbnj4t",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:7p0rp2xrbnj4t",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:59mc9qt7jt6vm",
+-       "kind": "junction",
+-     },
+-     "width": 343.71653134549143,
+-   },
+-   "way:7pqw6xzdrbp17" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:2k2t7na5zna80",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:7pqw6xzdrbp17",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:7pqw6xzdrbp17",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:am3aevxy8avve",
+-       "kind": "junction",
+-     },
+-     "width": 348.8018169588116,
+-   },
+-   "way:7vrffpcmjtrme" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:3951s1dr3jx97",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:7vrffpcmjtrme",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:7vrffpcmjtrme",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:0v4bz6a56ssaz",
+-       "kind": "junction",
+-     },
+-     "width": 339.644746277301,
+-   },
+-   "way:7ws4bcbyyd01d" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:042dghg9rzytv",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:7ws4bcbyyd01d",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+    },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:7ws4bcbyyd01d",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:5wz343f5kjm63",
+-       "kind": "junction",
+-     },
+-     "width": 341.36244044387087,
+-   },
+    "way:7xr74rays01n4" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:1kdx75zwd455d",
+@@ -3230,77 +1811,11 @@
+      "to": {
+        "id": "junction:3xbe9q2trqmhk",
+        "kind": "junction",
+      },
+      "width": 332.1993693143023,
+-   },
+-   "way:88b8wv6et6382" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:eqqb7cth6r5v4",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:88b8wv6et6382",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:88b8wv6et6382",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:19pz70k5fte0a",
+-       "kind": "junction",
+-     },
+-     "width": 349.8983302894869,
+-   },
+-   "way:8az54vxw1vf7x" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:dw2f5t8q18dwz",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:8az54vxw1vf7x",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+    },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:8az54vxw1vf7x",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:4jq21g7ywrbnd",
+-       "kind": "junction",
+-     },
+-     "width": 385.29776927365816,
+-   },
+    "way:8h0z2w38fj4rk" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:9jf9ck1gxabnz",
+@@ -3329,77 +1844,11 @@
+      "to": {
+        "id": "junction:ee9mrejcj8p0r",
+        "kind": "junction",
+      },
+      "width": 316.51394043893134,
+-   },
+-   "way:8hpstd41exxr6" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:9pa33mafkdr1n",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:8hpstd41exxr6",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:8hpstd41exxr6",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:f466czq1x2014",
+-       "kind": "junction",
+-     },
+-     "width": 354.13962891077074,
+-   },
+-   "way:8m0qrb2r15ttx" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:5mng0njkwefpy",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:8m0qrb2r15ttx",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:8m0qrb2r15ttx",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:chqx6tfm2wd6n",
+-       "kind": "junction",
+-     },
+-     "width": 363.52259995358173,
+-   },
+    "way:8mjk9hmyabcgd" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:41agjwj6c3r2w",
+@@ -3461,77 +1910,11 @@
+      "to": {
+        "id": "junction:6hg9j8snwnm7v",
+        "kind": "junction",
+      },
+      "width": 319.40891277615174,
+-   },
+-   "way:8xxrkqdedew04" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:63ahxae93cvmj",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:8xxrkqdedew04",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:8xxrkqdedew04",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:1g5j6nm490vf8",
+-       "kind": "junction",
+-     },
+-     "width": 379.5832553203922,
+-   },
+-   "way:8y91qwpzjyx2j" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:b4f5czrnxpaxs",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:8y91qwpzjyx2j",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:8y91qwpzjyx2j",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:0a71389zatmka",
+-       "kind": "junction",
+    },
+-     "width": 350.8904630774498,
+-   },
+    "way:92wajtdh1cafk" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:49sjt8n0yvg6t",
+@@ -3560,176 +1943,11 @@
+      "to": {
+        "id": "junction:4hj7hj9ts2vmq",
+        "kind": "junction",
+      },
+      "width": 325.7616671887899,
+-   },
+-   "way:95y4d5zr5zfdk" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:eeqy722jkym7a",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:95y4d5zr5zfdk",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:95y4d5zr5zfdk",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:ak1c4h9d40wc1",
+-       "kind": "junction",
+-     },
+-     "width": 352.2195608790884,
+-   },
+-   "way:9cq27b8a5reyc" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:51tm6bvtcpw0d",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:9cq27b8a5reyc",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:9cq27b8a5reyc",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:7ad6pjc5q9zh0",
+-       "kind": "junction",
+-     },
+-     "width": 346.00589896024525,
+-   },
+-   "way:9ctz7fxy4d6gr" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:38wnhmkprr4j7",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:9ctz7fxy4d6gr",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:9ctz7fxy4d6gr",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:6sqf840e3nndw",
+-       "kind": "junction",
+-     },
+-     "width": 370.9223446888981,
+-   },
+-   "way:9m5rh5a6c3e92" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:c4feetya17kk4",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:9m5rh5a6c3e92",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:9m5rh5a6c3e92",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:0yegm6npn1816",
+-       "kind": "junction",
+-     },
+-     "width": 345.1198248452157,
+-   },
+-   "way:9sb45xb3x64vp" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:39d7fq2w851hj",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:9sb45xb3x64vp",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+    },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:9sb45xb3x64vp",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:fpsf1b0e3bnrh",
+-       "kind": "junction",
+-     },
+-     "width": 353.81623501793797,
+-   },
+    "way:9zxwh7kq86egy" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:8m66g3jj17r1t",
+@@ -3791,43 +2009,10 @@
+      "to": {
+        "id": "junction:casnjk9ypp1se",
+        "kind": "junction",
+      },
+      "width": 332.86800316239237,
+-   },
+-   "way:a0new2t52mqv7" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:amq31e20q3grk",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:a0new2t52mqv7",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:a0new2t52mqv7",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:f0wy3j0stp48e",
+-       "kind": "junction",
+-     },
+-     "width": 340.1673090468816,
+    },
+    "way:a2p3kh0bgfg72" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -3891,142 +2076,10 @@
+        "id": "junction:fdt5pj77r6an6",
+        "kind": "junction",
+      },
+      "width": 319.390903340322,
+    },
+-   "way:adby9m0m6ef03" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:195gnsdkfvxwt",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:adby9m0m6ef03",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:adby9m0m6ef03",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:bkerngkhfm8mx",
+-       "kind": "junction",
+-     },
+-     "width": 345.1198248452157,
+-   },
+-   "way:adh8kvqha19pt" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:efc775x9ygyy8",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:adh8kvqha19pt",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:adh8kvqha19pt",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:52g45fwt7snee",
+-       "kind": "junction",
+-     },
+-     "width": 363.02857681821007,
+-   },
+-   "way:ap03eeb6th80q" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:06kx1gvr6kbrx",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:ap03eeb6th80q",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:ap03eeb6th80q",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:8rvzvv3ryjzbv",
+-       "kind": "junction",
+-     },
+-     "width": 337.34643093866885,
+-   },
+-   "way:ars07mbjafmax" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:f158qdt53466c",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:ars07mbjafmax",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:ars07mbjafmax",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:dqqt09vsa2frj",
+-       "kind": "junction",
+-     },
+-     "width": 339.644746277301,
+-   },
+    "way:art" => {
+      "class": "primary",
+      "epoch": 0,
+      "from": {
+        "id": "junction:a",
+@@ -4121,44 +2174,11 @@
+      "to": {
+        "id": "junction:4edj1y32erjn2",
+        "kind": "junction",
+      },
+      "width": 332.4924793705871,
+-   },
+-   "way:azwgvra9nk63p" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:67d82rq3q95jv",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:azwgvra9nk63p",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:azwgvra9nk63p",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:53vmtkr676cgt",
+-       "kind": "junction",
+    },
+-     "width": 345.1198248452157,
+-   },
+    "way:b00ja655dyhfd" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:3x02eebdgk7sp",
+@@ -4187,44 +2207,11 @@
+      "to": {
+        "id": "junction:b3ax8t4fq9vx6",
+        "kind": "junction",
+      },
+      "width": 316.6145965921151,
+-   },
+-   "way:b21jw28458gm7" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:400j0g4xzpbg6",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:b21jw28458gm7",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:b21jw28458gm7",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:aer98h9dmj9nh",
+-       "kind": "junction",
+    },
+-     "width": 378.7459028020769,
+-   },
+    "way:b4395bm1e7jj9" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:d866h2rnf0011",
+@@ -4253,44 +2240,11 @@
+      "to": {
+        "id": "junction:e0zzg19z8ypg7",
+        "kind": "junction",
+      },
+      "width": 317.77626375230506,
+-   },
+-   "way:bkcadeyqxv666" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:dapsncfjy4tkm",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:bkcadeyqxv666",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:bkcadeyqxv666",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:742e2zv4z7n6a",
+-       "kind": "junction",
+    },
+-     "width": 353.25026257776335,
+-   },
+    "way:bmjrcd22kvf7g" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:aevd57dck9v0b",
+@@ -4319,44 +2273,11 @@
+      "to": {
+        "id": "junction:ams94yky7tn7m",
+        "kind": "junction",
+      },
+      "width": 314.822643977148,
+-   },
+-   "way:br2tqn143t9sa" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:8w3d7r5ms4jgc",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:br2tqn143t9sa",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+    },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:br2tqn143t9sa",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:4m2vz37qka2dy",
+-       "kind": "junction",
+-     },
+-     "width": 410.801618480823,
+-   },
+    "way:breb13ndc4tk9" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:e1s2ar1ewg720",
+@@ -4418,43 +2339,10 @@
+      "to": {
+        "id": "junction:77t17zjna3m71",
+        "kind": "junction",
+      },
+      "width": 316.7992742446604,
+-   },
+-   "way:bt7hdfdqzjb34" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:91p3cms5raj4x",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:bt7hdfdqzjb34",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:bt7hdfdqzjb34",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:7cd2eqenx201r",
+-       "kind": "junction",
+-     },
+-     "width": 338.11621663158013,
+    },
+    "way:bxhqaxeezjz0z" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -4484,44 +2372,11 @@
+      "to": {
+        "id": "junction:a7na4srnsntw3",
+        "kind": "junction",
+      },
+      "width": 313.53932146900434,
+-   },
+-   "way:byffmkjttyy72" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:bwzhbrzhwvp1v",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:byffmkjttyy72",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+    },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:byffmkjttyy72",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:9h24g7sk7986m",
+-       "kind": "junction",
+-     },
+-     "width": 350.8904630774498,
+-   },
+    "way:bz1pzzkcqx886" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:9mcwxfjps1c0g",
+@@ -4649,77 +2504,11 @@
+      "to": {
+        "id": "junction:9g76g62q3xtmy",
+        "kind": "junction",
+      },
+      "width": 329.4437886139514,
+-   },
+-   "way:cewza0089m8hg" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:ep64nd2v1cwya",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:cewza0089m8hg",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:cewza0089m8hg",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:4ffkves5tt5gx",
+-       "kind": "junction",
+-     },
+-     "width": 349.4420634279033,
+    },
+-   "way:cfmfefehq2qmm" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:asq3mm82xzbap",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:cfmfefehq2qmm",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:cfmfefehq2qmm",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:6t3c4asqspe91",
+-       "kind": "junction",
+-     },
+-     "width": 353.25026257776335,
+-   },
+    "way:cgdcb741xhed3" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:7971kxj117syy",
+@@ -4748,43 +2537,10 @@
+      "to": {
+        "id": "junction:8qsh41smqtjzk",
+        "kind": "junction",
+      },
+      "width": 355.7153287632126,
+-   },
+-   "way:cm4ws7b13s99m" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:bb7vkp18v5zvy",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:cm4ws7b13s99m",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:cm4ws7b13s99m",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:9gxzepqfx2c07",
+-       "kind": "junction",
+-     },
+-     "width": 363.3838314216971,
+    },
+    "way:cp5av3aakxj9c" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -4814,44 +2570,11 @@
+      "to": {
+        "id": "junction:1a1n1mrj1apyv",
+        "kind": "junction",
+      },
+      "width": 347.13153645771405,
+-   },
+-   "way:crb1k8zqerrdj" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:dxw3pysfya60t",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:crb1k8zqerrdj",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:crb1k8zqerrdj",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:0f12verfvhbh5",
+-       "kind": "junction",
+-     },
+-     "width": 341.13779178744346,
+-   },
+    "way:cryjv8ky1zkqw" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:3x2mj6416n40d",
+@@ -5012,208 +2735,10 @@
+      "to": {
+        "id": "junction:cnjbdkyc2jbb5",
+        "kind": "junction",
+      },
+      "width": 316.38632306896693,
+-   },
+-   "way:d7x8egs6c96pv" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:6arbb1r49r115",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:d7x8egs6c96pv",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:d7x8egs6c96pv",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:c97yq38sxx8sc",
+-       "kind": "junction",
+-     },
+-     "width": 430.8659560034531,
+-   },
+-   "way:db55kd3s0yxz5" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:5eprp42e9pfx5",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:db55kd3s0yxz5",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:db55kd3s0yxz5",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:8ah3f19rgdfat",
+-       "kind": "junction",
+-     },
+-     "width": 348.18394854518885,
+-   },
+-   "way:dgwqs6nx0dgtq" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:d7rm6f8zj0hvs",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:dgwqs6nx0dgtq",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:dgwqs6nx0dgtq",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:ev1bb269x1m3r",
+-       "kind": "junction",
+-     },
+-     "width": 350.4638979318043,
+-   },
+-   "way:djmhdrhym7jrj" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:8k0kjrkjx6p75",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:djmhdrhym7jrj",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:djmhdrhym7jrj",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:67gp87xzzbkbw",
+-       "kind": "junction",
+-     },
+-     "width": 374.15954361975287,
+-   },
+-   "way:dp1fwpj356yjg" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:2gypzsjhfge1e",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:dp1fwpj356yjg",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:dp1fwpj356yjg",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:0p3vfzy01rv2x",
+-       "kind": "junction",
+-     },
+-     "width": 367.73694367040014,
+-   },
+-   "way:dqsj0jjsfnspt" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:9bm2xn4cge351",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:dqsj0jjsfnspt",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:dqsj0jjsfnspt",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:4g48t6dk21maf",
+-       "kind": "junction",
+-     },
+-     "width": 347.2547872151753,
+    },
+    "way:dqx97s1t5jbvf" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+@@ -5243,110 +2768,11 @@
+      "to": {
+        "id": "junction:73z9v9t9xs0dn",
+        "kind": "junction",
+      },
+      "width": 314.6862934829222,
+-   },
+-   "way:dx1y11qv1m66d" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:fydhrftyy7vm1",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:dx1y11qv1m66d",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:dx1y11qv1m66d",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:6e8jdzkvte136",
+-       "kind": "junction",
+-     },
+-     "width": 348.8018169588116,
+-   },
+-   "way:e6b697xc9h0wd" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:9248f5x2mx6sp",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:e6b697xc9h0wd",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:e6b697xc9h0wd",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:evgtac9jv5skt",
+-       "kind": "junction",
+-     },
+-     "width": 336.57930956532596,
+    },
+-   "way:e7a77w6w7qrsy" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:f52nsxbq4x9k1",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:e7a77w6w7qrsy",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:e7a77w6w7qrsy",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:epn080b3jkbjp",
+-       "kind": "junction",
+-     },
+-     "width": 346.7694217967024,
+-   },
+    "way:eh9pvpffzx8xv" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:09nyxyps5dta6",
+@@ -5375,110 +2801,11 @@
+      "to": {
+        "id": "junction:dv0cevr074cx2",
+        "kind": "junction",
+      },
+      "width": 316.466943493944,
+-   },
+-   "way:ehca9t8n44sv4" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:426tqzr836htc",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:ehca9t8n44sv4",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:ehca9t8n44sv4",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:f4kcn8129xpfx",
+-       "kind": "junction",
+-     },
+-     "width": 352.2195608790884,
+-   },
+-   "way:ep95228v9bm1m" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:dv7trt9ev7yxk",
+-       "kind": "junction",
+    },
+-     "growthStage": 0,
+-     "id": "way:ep95228v9bm1m",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:ep95228v9bm1m",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:8p4sw87x9vbbr",
+-       "kind": "junction",
+-     },
+-     "width": 348.42803894698403,
+-   },
+-   "way:epshk27k8732s" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:9rf6vvceeqcwq",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:epshk27k8732s",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:epshk27k8732s",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:2bx1ymd53n5jb",
+-       "kind": "junction",
+-     },
+-     "width": 370.99565083418753,
+-   },
+    "way:ept0xyrbmgscy" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:c64a9e24vmp9p",
+@@ -5540,44 +2867,11 @@
+      "to": {
+        "id": "junction:23xk65rrp9bcv",
+        "kind": "junction",
+      },
+      "width": 348.0154608872111,
+-   },
+-   "way:f2dsexyjd8hth" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:7pbr1d503cb4r",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:f2dsexyjd8hth",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:f2dsexyjd8hth",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:812csx71e8czc",
+-       "kind": "junction",
+    },
+-     "width": 342.07951347140875,
+-   },
+    "way:f2vs93312k9kt" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:ectpvbnfaf5vn",
+@@ -5606,44 +2900,11 @@
+      "to": {
+        "id": "junction:dyp414wfn8b7d",
+        "kind": "junction",
+      },
+      "width": 317.36026196010306,
+-   },
+-   "way:f5aq4mcksb8zs" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:bp3e107gq8zsq",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:f5aq4mcksb8zs",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:f5aq4mcksb8zs",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:d52z0f8accep0",
+-       "kind": "junction",
+    },
+-     "width": 447.03332828055136,
+-   },
+    "way:f85p2kffv9wkj" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:16w0a542f3k2f",
+@@ -5705,143 +2966,11 @@
+      "to": {
+        "id": "junction:7erh152y1bn7h",
+        "kind": "junction",
+      },
+      "width": 315.95325140228715,
+-   },
+-   "way:fh1v54qxmeqr4" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:0w7a0nsjgcj44",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:fh1v54qxmeqr4",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:fh1v54qxmeqr4",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:4d5703gs8wvx4",
+-       "kind": "junction",
+-     },
+-     "width": 341.10967186001034,
+-   },
+-   "way:fjaw4er4tda49" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:dzbs0dmzmh7mm",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:fjaw4er4tda49",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:fjaw4er4tda49",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:dtnm6h0q0dvrw",
+-       "kind": "junction",
+-     },
+-     "width": 352.72347634842566,
+-   },
+-   "way:fn1hs37wr044b" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:9z5t1564v0c56",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:fn1hs37wr044b",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:fn1hs37wr044b",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:cws0wbxjax9gn",
+-       "kind": "junction",
+-     },
+-     "width": 338.5612311366306,
+-   },
+-   "way:fqh2ymbe00rep" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:bcv81rzn10v1h",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:fqh2ymbe00rep",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+    },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:fqh2ymbe00rep",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:5ys8rv1kp8t24",
+-       "kind": "junction",
+-     },
+-     "width": 352.72347634842566,
+-   },
+    "way:fr9avg9hr7vwm" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+        "id": "junction:8ytx4j4f5tw9c",
+@@ -5870,43 +2999,10 @@
+      "to": {
+        "id": "junction:btb1w9rrraz2h",
+        "kind": "junction",
+      },
+      "width": 325.37330559076736,
+-   },
+-   "way:frkzqzf0vg0he" => {
+-     "class": "lane",
+-     "epoch": 0,
+-     "from": {
+-       "id": "junction:202rqtvy3xynf",
+-       "kind": "junction",
+-     },
+-     "growthStage": 0,
+-     "id": "way:frkzqzf0vg0he",
+-     "lifecycle": {
+-       "existence": "generated",
+-       "flags": {
+-         "assigned": false,
+-         "edited": false,
+-         "locked": false,
+-         "pinned": false,
+-       },
+-       "since": {
+-         "epoch": 0,
+-         "seq": 0,
+-       },
+-     },
+-     "provisional": false,
+-     "spine": {
+-       "entity": "way:frkzqzf0vg0he",
+-       "role": "way",
+-     },
+-     "to": {
+-       "id": "junction:by87t869k405y",
+-       "kind": "junction",
+-     },
+-     "width": 346.335085911992,
+    },
+    "way:fzfhz64ghzrwn" => {
+      "class": "lane",
+      "epoch": 0,
+      "from": {
+
+ ❯ test/infill/plan/commit.test.ts:359:27
+    357|     });
+    358|     expect(r.shared.seams).toEqual(seams);
+    359|     expect(r.shared.ways).toEqual(ways);
+       |                           ^
+    360|     expect(r.live).toEqual(live);
+    361|     expect([...f.widths].sort()).toEqual([...g.widths].sort());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

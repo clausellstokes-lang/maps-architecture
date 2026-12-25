@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1261173453 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1261173453 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/plan/groups.test.ts (9 tests) 8850ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 576ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 453ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2130ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 2601ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3028ms
+ ✓ |layout| test/infill/plan/commit.test.ts (10 tests) 6868ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 582ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 522ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 472ms
+   ✓ today's form at the end (line 2) (4)
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 1395ms
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 1322ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, alone 784ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 968ms
+   ✓ the bar list (ladder.ts) (1)
+     ✓ a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id 337ms
+ ❯ |layout| test/infill/plan/write.test.ts (8 tests | 1 failed) 5736ms
+   ✓ S8's output made of the plan is the arena ladder's (line 1) (6)
+     ✓ two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2266ms
+     ✓ two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1894ms
+     ✓ the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1191ms
+     ✓ a plan without a lane writes nothing: no batch, and its records all the same 4ms
+     ✓ the batch is the one `partition` asks for, through the runner's door where the context has one: of a district its own, of several the stage's, the limits summed 80ms
+     ✓ a seam the plan was not handed is not passed over 109ms
+   ❯ the layout's own two tests beside the kernel's proof (line 2) (2)
+     × every face is answered for: one left out, one named twice, a block the plan does not have 174ms
+     · the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > the layout's own two tests beside the kernel's proof (line 2) > every face is answered for: one left out, one named twice, a block the plan does not have
+AssertionError: expected null to match object { code: 'E_INVARIANT', lane: -1 }
+
+- Expected:
+{
+  "code": "E_INVARIANT",
+  "lane": -1,
+}
+
++ Received:
+null
+
+ ❯ test/infill/plan/write.test.ts:135:89
+    133|     expect(said([...p.ended, { face: p.town.net.faces.length, block: 0…
+    134|     // In the proof it comes first and names no lane.
+    135|     expect(provePlan({ ...p, ended: p.ended.slice(1) }, recordOfPlan(p…
+       |                                                                                         ^
+    136|   });
+    137|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (5)
+      Tests  1 failed | 25 passed (27)
+   Start at  10:34:07
+   Duration  26.24s (tests 83%, transform 11%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L2-13.json

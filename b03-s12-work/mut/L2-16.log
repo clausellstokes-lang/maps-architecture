@@ -1,0 +1,67 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 677083200 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=677083200 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/plan/commit.test.ts (12 tests) 8917ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 623ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 568ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 504ms
+   ✓ today's form at the end (line 2) (4)
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 1496ms
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 1329ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, alone 796ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 954ms
+   ✓ a record the door refuses (2)
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, alone 807ms
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, in a group of three 974ms
+   ✓ the bar list (ladder.ts) (1)
+     ✓ a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id 371ms
+ ✓ |layout| test/infill/plan/groups.test.ts (10 tests) 9004ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 569ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 447ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2090ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 2601ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3230ms
+ ❯ |layout| test/infill/plan/write.test.ts (9 tests | 1 failed) 6155ms
+   ✓ S8's output made of the plan is the arena ladder's (line 1) (6)
+     ✓ two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2475ms
+     ✓ two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1868ms
+     ✓ the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1107ms
+     ✓ a plan without a lane writes nothing: no batch, and its records all the same 5ms
+     ✓ the batch is the one `partition` asks for, through the runner's door where the context has one: of a district its own, of several the stage's, the limits summed 78ms
+     ✓ a seam the plan was not handed is not passed over 106ms
+   ❯ the layout's own two tests beside the kernel's proof (line 2) (3)
+     ✓ every face is answered for: one left out, one named twice, a block the plan does not have 163ms
+     ✓ the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named 337ms
+     × of several lanes that end on one point the last laid, of several points the first; a lane that only passes a point does not end there 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > the layout's own two tests beside the kernel's proof (line 2) > of several lanes that end on one point the last laid, of several points the first; a lane that only passes a point does not end there
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/infill/plan/write.test.ts:177:113
+    175|     const [A, B, C, D, E] = [0, 1, 2, 3, 4];
+    176|     const r = { x: [0, 100, 200, 300, 200], y: [0, 0, 0, 100, -100], o…
+    177|     expect(laneOf(r, 'clearance: the vertex (100, 0) stands within min…
+       |                                                                                                                 ^
+    178|     expect(laneOf(r, 'clearance: the edge (0, 0)–(300, 100) stands wit…
+    179|     expect(laneOf(r, 'clearance: the vertex (200, 0) stands within min…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (5)
+      Tests  1 failed | 30 passed (31)
+   Start at  10:45:41
+   Duration  29.16s (tests 84%, transform 11%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L2-16.json

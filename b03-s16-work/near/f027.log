@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/ladder.test.ts (19 tests) 31ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  15:16:05
+   Duration  4.24s (transform 84%, import 14%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 3.43s · 84% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s16-work/near/f027.json

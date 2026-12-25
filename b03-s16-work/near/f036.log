@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/seeds.test.ts (4 tests) 4169ms
+   ✓ a block’s seed is the pole of its L1 face’s kerb, split or not (N-57 (3)) (4)
+     ✓ property (two districts, seed 7): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them 2556ms
+     ✓ property (two districts, seed 11): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them 1453ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:17:35
+   Duration  7.91s (tests 54%, transform 39%, import 7%)
+
+  Transform  |layout| transforming modules took 3.04s · 39% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s16-work/near/f036.json

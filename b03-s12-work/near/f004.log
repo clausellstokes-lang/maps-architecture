@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, integrated: {"districts":96,"lanes":2153,"groups":5,"late":70,"pieces":2300,"moved":4,"seeds":1,"since":0}
+
+ ✓ |bench| test/plan-first/written-integrated.test.ts (13 tests) 190654ms
+   ✓ integrated: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 21263ms
+     ✓ seed 2 14246ms
+     ✓ seed 3 15109ms
+     ✓ seed 4 15331ms
+     ✓ seed 5 15428ms
+     ✓ seed 6 14720ms
+     ✓ seed 7 18804ms
+     ✓ seed 8 13580ms
+     ✓ seed 9 13272ms
+     ✓ seed 10 15470ms
+     ✓ seed 11 16248ms
+     ✓ seed 12 17171ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  10:51:57
+   Duration  195.52s (tests 98%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/near/f004.json

@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/continuation.test.ts (4 tests) 5210ms
+   ✓ step 10 through S8: a crossroads at an interior junction (notes N-6) (2)
+     ✓ collinear (B due north): the antenna’s cut continues across L at J — admitted, a lane ends at J 1745ms
+     ✓ 9° off the arrival (beyond 6°, inside 12° and 60°): refused continuation-angle, and the face is cut by a later rung 1618ms
+   ✓ step 10 never crosses a district-boundary edge (notes N-6, N-23 (a)) (2)
+     ✓ L bounds the district (its east half the second district’s): refused continuation-boundary 984ms
+     ✓ L in no seam, but B — through J — the district’s seam: the end read on the interior spine L is refused continuation-boundary all the same 859ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  13:40:03
+   Duration  8.51s (tests 62%, transform 31%, import 6%)
+
+  Transform  |layout| transforming modules took 2.60s · 31% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/near/f022.json

@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1132214437 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1132214437 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/plan/groups.test.ts (9 tests) 8803ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 530ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 436ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2139ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 2773ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 2872ms
+ ❯ |layout| test/infill/plan/commit.test.ts (10 tests | 1 failed) 1643ms
+   ❯ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 579ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 506ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, alone 276ms
+     × a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 264ms
+   · a group whose plans all hold is one batch, and so is a district alone
+   ↓ today's form at the end (line 2) (4)
+     · a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone
+     · a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three
+     · a proof that refuses and names no edge: no plan is made again, today's form at once, alone
+     · a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three
+   ↓ the bar list (ladder.ts) (1)
+     · a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > a plan refused is made again without its lane (line 2) > a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three
+AssertionError: expected [ true, true, true, true ] to have a length of 7 but got 4
+
+- Expected
++ Received
+
+- 7
++ 4
+
+ ❯ test/infill/plan/commit.test.ts:187:19
+    185|     // The proof and the door pass it: the refusal is the commit's. In…
+    186|     expect([proofs.every((x) => x), doors.every((x) => x)]).toEqual([t…
+    187|     expect(doors).toHaveLength(lefts.length === 1 ? 2 : 3 + 3 + 1);
+       |                   ^
+    188|     expect(s.records(), 'one record a plan, proved, loaded with the gr…
+    189|     plannedAgain(r, make, plan.lanes[s.lane()].chain);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (5)
+      Tests  1 failed | 12 passed (19)
+   Start at  10:34:49
+   Duration  14.72s (tests 73%, transform 20%, import 7%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L2-15.json

@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1053136854 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1053136854 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/write.test.ts (8 tests | 1 failed) 2314ms
+   ❯ S8's output made of the plan is the arena ladder's (line 1) (6)
+     × two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2290ms
+     · two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+     · the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+     · a plan without a lane writes nothing: no batch, and its records all the same
+     · the batch is the one `partition` asks for, through the runner's door where the context has one: of a district its own, of several the stage's, the limits summed
+     · a seam the plan was not handed is not passed over
+   ↓ the layout's own two tests beside the kernel's proof (line 2) (2)
+     · every face is answered for: one left out, one named twice, a block the plan does not have
+     · the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+Error: seam-portals: 36 problem(s) at S8's end: unresolved (seam seam:3304104345, portal portal:36ps20e4a6aq7); unresolved (seam seam:3304104345, portal portal:fknw2adtkcz84); unresolved (seam seam:3304104345, portal portal:d3qh8a1qf9tqp); unresolved (seam seam:3304104345, portal portal:c3b51hr26hsmq); unresolved (seam seam:3304104345, portal portal:91b8zkp2nfjxc); unresolved (seam seam:3304104345, portal portal:df21frk8cjpnt); unresolved (seam seam:3304104345, portal portal:73z2mbz4wvadm); unresolved (seam seam:3304104345, portal portal:87zh9neacx1cx); …
+ ❯ s8 test/infill/plan/write.test.ts:44:20
+     42|   const districts = f.input.districts.map((d) => ({ ...d, bands: BANDS…
+     43|   const r = runS8({ ...f.input, districts, tables, ...(plan ? { fabric…
+     44|   if (!r.ok) throw new Error(r.detail);
+       |                    ^
+     45|   return { out: r.value, widths: [...f.widths], told, root: String(rec…
+     46| }
+ ❯ test/infill/plan/write.test.ts:65:48
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed (8)
+   Start at  10:26:09
+   Duration  5.48s (transform 47%, tests 43%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.52s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L1-6.json

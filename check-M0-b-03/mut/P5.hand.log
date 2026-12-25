@@ -1,0 +1,57 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -65376360 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-65376360 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/write.test.ts (9 tests | 1 failed) 5827ms
+   ❯ the layout's own two tests beside the kernel's proof (line 2) (3)
+     × every face is answered for: one left out, one named twice, a block the plan does not have 158ms
+ ❯ |layout| test/infill/plan/ladder.test.ts (14 tests | 1 failed) 4487ms
+   ❯ a face whose road edge stands in several parts (Q220) (5)
+     × every face is written down as it ended: its block, a spine's two halves theirs, or no land of its own; once unless a further part was cut (round S12, line 2) 224ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > a face whose road edge stands in several parts (Q220) > every face is written down as it ended: its block, a spine's two halves theirs, or no land of its own; once unless a further part was cut (round S12, line 2)
+AssertionError: expected 'the face 0 ended twice, and no furthe…' to be null
+
+- Expected:
+null
+
++ Received:
+"the face 0 ended twice, and no further part was cut"
+
+ ❯ test/infill/plan/ladder.test.ts:380:33
+    378|     expect(new Set(cut.ended.map((x) => x.face))).toEqual(new Set(cut.…
+    379|     expect(cut.ended.filter((x) => x.face === 0).length).toBeGreaterTh…
+    380|     expect(faceUnanswered(cut)).toBeNull();
+       |                                 ^
+    381|     // A child face of that cut whose land is all recorded has none of…
+    382|     const wide = planOf(joined(20_000, 2300, 9000, 9000), ALL, REAR);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > the layout's own two tests beside the kernel's proof (line 2) > every face is answered for: one left out, one named twice, a block the plan does not have
+AssertionError: after a further part's cut: expected 'the face 0 ended twice, and no furthe…' to be null
+
+- Expected:
+null
+
++ Received:
+"the face 0 ended twice, and no further part was cut"
+
+ ❯ test/infill/plan/write.test.ts:131:73
+    129|     expect(said(p.ended.slice(1))).toBe(`the face ${String(first.face)…
+    130|     expect(said([...p.ended, first])).toBe(`the face ${String(first.fa…
+    131|     expect(said([...p.ended, first], 1), 'after a further part\'s cut'…
+       |                                                                         ^
+    132|     expect(said([{ ...first, block: -1 }, ...p.ended.slice(1)]), 'no l…
+    133|     expect(said([{ ...first, block: p.blockFaces.length }, ...p.ended.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  2 failed | 43 passed (45)
+   Start at  12:20:08
+   Duration  32.74s (tests 85%, transform 10%, import 5%)
+

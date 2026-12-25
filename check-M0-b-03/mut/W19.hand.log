@@ -1,0 +1,335 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1541993908 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1541993908 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/commit.test.ts (12 tests | 4 failed) 8297ms
+   ❯ a plan refused is made again without its lane (line 2) (4)
+     × a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, alone 240ms
+     × a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 265ms
+   ❯ a record the door refuses (2)
+     × after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, alone 859ms
+     × after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, in a group of three 140ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > a plan refused is made again without its lane (line 2) > a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, alone
+AssertionError: expected [ 'way:4be17e3xkdx8x', …(24) ] to deeply equal [ 'way:74jtgj426sdmy', …(24) ]
+
+- Expected
++ Received
+
+  [
+-   "way:74jtgj426sdmy",
+-   "way:62jp1yj8fmef7",
+-   "way:903apgfrp9gwp",
+-   "way:6qtbnep4y1zyz",
+-   "way:8714sgnm3ac76",
++   "way:4be17e3xkdx8x",
++   "way:640a3c02c38vx",
++   "way:54c4h4sdtjxfc",
++   "way:3xg99kr6xnpym",
++   "way:1zpyr5fjz4530",
+    "way:6hvb2p9pfzb6d",
+    "way:5wsryqxj4ds6s",
+-   "way:8jhhea2pms4we",
+-   "way:aw1hg20f60bya",
++   "way:7kcj3tw5mqh34",
++   "way:dnc4hzm23kcqe",
+    "way:3yadebhj6ydsc",
+-   "way:e78gtc24p4s4s",
+-   "way:7gg8hjs09mn4b",
+-   "way:bbszn3wheg2ae",
+-   "way:8cb83ht2t6snz",
+-   "way:0rq8ry8byb2my",
++   "way:4dzkbv8pww9h2",
++   "way:88fy7j6n65yjd",
++   "way:4sydt5zst759g",
++   "way:174dkxaamxbcd",
++   "way:4efzy9gfjnb3e",
+    "way:e7svb2q01epa5",
+    "way:11x3b208cxyyz",
+-   "way:9d3b727qgpa48",
++   "way:6sjvpbrerr49d",
+    "way:76v82fgcpqrgm",
+    "way:2gj93xcb8y5re",
+-   "way:a214666337y0w",
+-   "way:cpyd8k6ar1fyy",
++   "way:12ecs3gtfesjh",
++   "way:bqxwc5bhd9mne",
+    "way:00s1d5bb8vbds",
+-   "way:7nvtbbabp2fas",
++   "way:5xk7q7wzc6j5r",
+    "way:43npjkd3h4qtr",
+  ]
+
+ ❯ plannedAgain test/infill/plan/commit.test.ts:81:41
+     79|   const want = barring(make(), [chain]);
+     80|   if (x.plan === null) throw new Error('no plan');
+     81|   expect(x.plan.lanes.map((l) => l.id)).toEqual(want.lanes.map((l) => …
+       |                                         ^
+     82|   expect(lanePoints(x.plan)).toEqual(lanePoints(want));
+     83|   expect(x.plan.report).toEqual(want.report);
+ ❯ test/infill/plan/commit.test.ts:192:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > a plan refused is made again without its lane (line 2) > a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three
+RangeError: mint: the live id way:cgd5ew93bxafj is given twice
+ ❯ mint ../model/src/identity/mint.ts:190:35
+    188|     checkLive(e);
+    189|     // Each live id once (Q93): `takenIds` holds only live ids here (t…
+    190|     if (takenIds.has(e.id)) throw new RangeError(`mint: the live id ${…
+       |                                   ^
+    191|     takenIds.add(e.id);
+    192|     if (e.retired === true) retiredIds.add(e.id);
+ ❯ Alive.mint src/infill/plan/ladder.ts:337:17
+ ❯ Run.mint src/infill/plan/ladder.ts:475:23
+ ❯ Run.tryOn src/infill/plan/ladder.ts:669:23
+ ❯ Run.ladder src/infill/plan/ladder.ts:969:26
+ ❯ Run.plan src/infill/plan/ladder.ts:1090:51
+ ❯ planDistrict src/infill/plan/ladder.ts:1172:58
+ ❯ again src/infill/plan/groups.ts:157:31
+ ❯ src/infill/plan/groups.ts:113:139
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > a record the door refuses > after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, alone
+AssertionError: expected [ Array(54) ] to deeply equal [ Array(27) ]
+
+- Expected
++ Received
+
+@@ -6,10 +6,14 @@
+    [
+      "way:0gcbk7zcrxtg3",
+      404.96250890036595,
+    ],
+    [
++     "way:0rq8ry8byb2my",
++     373.3878955618626,
++   ],
++   [
+      "way:0xcwsrj1krctf",
+      365.8735533138166,
+    ],
+    [
+      "way:0yegm6npn1816",
+@@ -22,54 +26,150 @@
+    [
+      "way:1xwmb8hx5gwm8",
+      366.68148259511446,
+    ],
+    [
++     "way:3nc9sttsr7hdt",
++     364.53132039817547,
++   ],
++   [
++     "way:3qyzbp1c8w0pf",
++     407.9620652292233,
++   ],
++   [
++     "way:3rwx34ed5emex",
++     364.402150518012,
++   ],
++   [
+      "way:3w4g9tf2p65c8",
+      367.5834077451925,
++   ],
++   [
++     "way:42x1y5x1j3c4w",
++     361.427395073445,
+    ],
+    [
+      "way:53vmtkr676cgt",
+      362.78478343572914,
+    ],
+    [
+      "way:5c2mq0azm2e6j",
+      357.82976008032347,
+    ],
+    [
++     "way:5dgfvmy8cvz14",
++     407.9620652292233,
++   ],
++   [
+      "way:5s5f5q7h58ddx",
+      371.09730666007164,
++   ],
++   [
++     "way:62jp1yj8fmef7",
++     427.88795354095646,
++   ],
++   [
++     "way:64gy8jmxc8s6t",
++     378.4545085440659,
++   ],
++   [
++     "way:6qtbnep4y1zyz",
++     383.13467934078676,
++   ],
++   [
++     "way:6xrtafwywp07s",
++     364.402150518012,
++   ],
++   [
++     "way:6xx62d2kqc8pa",
++     407.9620652292233,
++   ],
++   [
++     "way:74jtgj426sdmy",
++     494.79908833975753,
++   ],
++   [
++     "way:7gg8hjs09mn4b",
++     369.7318253730678,
++   ],
++   [
++     "way:7nvtbbabp2fas",
++     367.7098054455873,
+    ],
+    [
+      "way:7vrffpcmjtrme",
+      370.7673730795535,
++   ],
++   [
++     "way:8714sgnm3ac76",
++     376.53908282794583,
++   ],
++   [
++     "way:8cb83ht2t6snz",
++     380.46601714613445,
++   ],
++   [
++     "way:8jhhea2pms4we",
++     362.40664063481717,
++   ],
++   [
++     "way:8w5rceb6wegg1",
++     371.09730666007164,
+    ],
+    [
+      "way:8xxrkqdedew04",
+      377.7172818284691,
++   ],
++   [
++     "way:903apgfrp9gwp",
++     416.5476857853198,
+    ],
+    [
++     "way:9d3b727qgpa48",
++     370.7673730795535,
++   ],
++   [
++     "way:a214666337y0w",
++     372.5191398774141,
++   ],
++   [
+      "way:aer98h9dmj9nh",
+      364.11468736195854,
++   ],
++   [
++     "way:aw1hg20f60bya",
++     362.3775099978024,
+    ],
+    [
+      "way:b3gqeqrzwy3wk",
+      360.8835946927228,
+    ],
+    [
++     "way:bbszn3wheg2ae",
++     420.38820271541624,
++   ],
++   [
+      "way:bkerngkhfm8mx",
+      372.9676740898157,
+    ],
+    [
+      "way:cd4q9h8bm9fgy",
+      407.9620652292233,
+    ],
+    [
+      "way:cf6sd1ysb0dj9",
+      427.88795354095646,
++   ],
++   [
++     "way:cpyd8k6ar1fyy",
++     372.5191398774141,
+    ],
+    [
++     "way:cxzfbg7akhjxt",
++     363.898708373208,
++   ],
++   [
+      "way:d7x8egs6c96pv",
+      427.88795354095646,
+    ],
+    [
+      "way:deq11jy74s82r",
+@@ -92,10 +192,18 @@
+      365.8735533138166,
+    ],
+    [
+      "way:e05psmedye352",
+      384.1557240058452,
++   ],
++   [
++     "way:e78gtc24p4s4s",
++     369.7318253730678,
++   ],
++   [
++     "way:ekmx7ncz4vwv5",
++     383.6969486298924,
+    ],
+    [
+      "way:embnc8ekzt33d",
+      382.2751877777339,
+    ],
+
+ ❯ asToday test/infill/plan/commit.test.ts:221:34
+    219|   expect(root(r.f)).toBe(root(f));
+    220|   // Entered once: by `partition` itself.
+    221|   expect([...r.f.widths].sort()).toEqual([...f.widths].sort());
+       |                                  ^
+    222|   expect(r.live.map((e) => e.id).sort()).toEqual(twin.live.map((e) => …
+    223|   expect(new Set(r.live.map((e) => e.id)).size).toBe(r.live.length);
+ ❯ test/infill/plan/commit.test.ts:290:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > a record the door refuses > after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, in a group of three
+Error: tx 11/L1/callback/fn: mint: the live id way:cgd5ew93bxafj is given twice
+ ❯ rethrown ../kernel/src/tx/tx.ts:617:10
+    615| function rethrown(t: OpenTx, form: 'declared' | 'callback' | 'dry', e:…
+    616|   const message = e instanceof Error ? e.message : String(e);
+    617|   return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t…
+       |          ^
+    618| }
+    619|
+ ❯ tx ../kernel/src/tx/tx.ts:575:11
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+ ❯ Object.partition src/infill/bentCutFabric.ts:1754:40
+ ❯ Object.today src/infill/plan/write.ts:190:31
+ ❯ again src/infill/plan/groups.ts:163:19
+ ❯ src/infill/plan/groups.ts:113:139
+ ❯ src/infill/plan/groups.ts:111:11
+
+Caused by: RangeError: mint: the live id way:cgd5ew93bxafj is given twice
+ ❯ mint ../model/src/identity/mint.ts:190:35
+ ❯ new Run src/infill/bentCutFabric.ts:594:5
+ ❯ fn src/infill/bentCutFabric.ts:1677:17
+ ❯ ../kernel/src/facade/kernel.ts:351:98
+ ❯ within ../kernel/src/facade/kernel.ts:154:14
+ ❯ call ../kernel/src/facade/kernel.ts:351:82
+ ❯ run ../kernel/src/tx/tx.ts:647:15
+ ❯ tx ../kernel/src/tx/tx.ts:565:12
+ ❯ Object.runTx [as tx] ../kernel/src/facade/kernel.ts:356:11
+ ❯ Object.partition src/infill/bentCutFabric.ts:1754:40
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  4 failed | 41 passed (45)
+   Start at  12:17:19
+   Duration  33.99s (tests 84%, transform 10%, import 5%)
+

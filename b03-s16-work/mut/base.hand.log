@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s16/plat
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 12 skipped (16)
+   Start at  14:38:18
+   Duration  14.11s (tests 70%, transform 25%, import 4%)
+
+  Transform  |layout| transforming modules took 3.56s · 25% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -666634793 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-666634793 draws the same cases (Q96, C-0057)

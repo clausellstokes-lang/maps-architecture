@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/width.test.ts (8 tests) 58ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  11:23:31
+   Duration  6.02s (transform 54%, import 44%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.19s · 54% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/near/f041.json

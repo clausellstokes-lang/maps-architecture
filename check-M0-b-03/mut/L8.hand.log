@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1200800536 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1200800536 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/ladder.test.ts (14 tests | 2 failed) 4459ms
+   ❯ the seed of a piece whose edge is read again (`record`) (2)
+     × a block's own: a cut of the neighbour moves the edge after the piece stopped, and its seed is the pole of the finished part, not the old one 31ms
+     × one of its further parts of land: a cut of the neighbour moves the edge after the piece stopped, and its seed is the pole of the finished part, not the old one 57ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the seed of a piece whose edge is read again (`record`) > a block's own: a cut of the neighbour moves the edge after the piece stopped, and its seed is the pole of the finished part, not the old one
+AssertionError: expected { x: +0, y: 3000 } to deeply equal { x: 2, y: 2972 }
+
+- Expected
++ Received
+
+  {
+-   "x": 2,
+-   "y": 2972,
++   "x": 0,
++   "y": 3000,
+  }
+
+ ❯ test/infill/plan/ladder.test.ts:465:28
+    463|     if (part === undefined) throw new Error('no part of the finished e…
+    464|     expect(piece(on).kerb).toEqual(part.rings[0]);
+    465|     expect(piece(on).seed).toEqual(poleOf(part.rings));
+       |                            ^
+    466|     expect(piece(on).seed).not.toEqual(piece(off).seed);
+    467|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/ladder.test.ts > the seed of a piece whose edge is read again (`record`) > one of its further parts of land: a cut of the neighbour moves the edge after the piece stopped, and its seed is the pole of the finished part, not the old one
+AssertionError: expected { x: 2, y: 2679 } to deeply equal { x: -29, y: 2662 }
+
+- Expected
++ Received
+
+  {
+-   "x": -29,
+-   "y": 2662,
++   "x": 2,
++   "y": 2679,
+  }
+
+ ❯ test/infill/plan/ladder.test.ts:465:28
+    463|     if (part === undefined) throw new Error('no part of the finished e…
+    464|     expect(piece(on).kerb).toEqual(part.rings[0]);
+    465|     expect(piece(on).seed).toEqual(poleOf(part.rings));
+       |                            ^
+    466|     expect(piece(on).seed).not.toEqual(piece(off).seed);
+    467|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 43 passed (45)
+   Start at  12:25:14
+   Duration  33.36s (tests 84%, transform 10%, import 5%)
+

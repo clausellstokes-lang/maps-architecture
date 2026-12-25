@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/judge-towns.test.ts > every judgement of twelve towns is its original to the bit > all five asked
+plan-first, the judge on towns: {"interiorOf":1674,"judgeCut":2684,"shortSide":3328,"needleSuspected":3322,"poleOf":200}
+
+ ✓ |bench| test/plan-first/judge-towns.test.ts (13 tests) 37190ms
+   ✓ every judgement of twelve towns is its original to the bit (13)
+     ✓ fusion 1 3951ms
+     ✓ fusion 2 2748ms
+     ✓ fusion 3 2792ms
+     ✓ fusion 4 2776ms
+     ✓ fusion 5 2757ms
+     ✓ fusion 6 2876ms
+     ✓ integrated 1 3522ms
+     ✓ integrated 2 2967ms
+     ✓ integrated 3 3086ms
+     ✓ integrated 4 3177ms
+     ✓ integrated 5 3215ms
+     ✓ integrated 6 3313ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  11:10:36
+   Duration  40.73s (tests 92%, transform 7%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/near/f013.json

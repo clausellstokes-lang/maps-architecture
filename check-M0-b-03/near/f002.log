@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/written-fusion.test.ts > fusion: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, fusion: {"districts":94,"lanes":1449,"groups":6,"late":69,"pieces":1540,"moved":1,"seeds":0,"since":0}
+
+ ✓ |bench| test/plan-first/written-fusion.test.ts (13 tests) 151928ms
+   ✓ fusion: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 15756ms
+     ✓ seed 2 11926ms
+     ✓ seed 3 12462ms
+     ✓ seed 4 12504ms
+     ✓ seed 5 12661ms
+     ✓ seed 6 12530ms
+     ✓ seed 7 13089ms
+     ✓ seed 8 11307ms
+     ✓ seed 9 11438ms
+     ✓ seed 10 13074ms
+     ✓ seed 11 12923ms
+     ✓ seed 12 12251ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  13:11:02
+   Duration  157.30s (tests 97%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/near/f002.json

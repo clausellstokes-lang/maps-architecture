@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 423806351 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=423806351 draws the same cases (Q96, C-0057)
+stdout | test/infill/plan/zz-stage-probe.test.ts > a grouped run over two districts with a seam hands on what its plans hold
+PROBE stage seed 7 backLane: groups 2; minted 662, on the live list 662; warnings of the plans {"W_DEEP_SPINE_REFUSED":73,"W_CUT_SLID":111}, told {"W_DEEP_SPINE_REFUSED":73,"W_CUT_SLID":111}; new portals 20, in the stage's seams 20
+PROBE stage seed 3 throughAlley: groups 2; minted 775, on the live list 775; warnings of the plans {"W_DEEP_SPINE_REFUSED":49}, told {"W_DEEP_SPINE_REFUSED":49}; new portals 19, in the stage's seams 19
+PROBE stage seed 5 backLane: groups 2; minted 675, on the live list 675; warnings of the plans {"W_DEEP_SPINE_REFUSED":73}, told {"W_DEEP_SPINE_REFUSED":73}; new portals 16, in the stage's seams 16
+PROBE stage seed 11 throughAlley: groups 2; minted 800, on the live list 800; warnings of the plans {"W_DEEP_SPINE_REFUSED":49}, told {"W_DEEP_SPINE_REFUSED":49}; new portals 20, in the stage's seams 20
+
+ ✓ |layout| test/infill/plan/zz-stage-probe.test.ts > a grouped run over two districts with a seam hands on what its plans hold 2168ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:49:13
+   Duration  6.27s (transform 54%, tests 36%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.31s · 54% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

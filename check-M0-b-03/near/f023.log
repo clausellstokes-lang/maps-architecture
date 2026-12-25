@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 576ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 537ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  13:40:13
+   Duration  6.17s (transform 51%, import 39%, tests 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.04s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/near/f023.json

@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1375438534 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1375438534 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/groups.test.ts (10 tests | 1 failed) 9145ms
+   ❯ the edge a block records is the finished net's (line 3) (4)
+     × S8's result of a district has its faces as the stage's end left them, not as they were written (write.ts; round S12, line 1) 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > the edge a block records is the finished net's (line 3) > S8's result of a district has its faces as the stage's end left them, not as they were written (write.ts; round S12, line 1)
+AssertionError: expected [ { …(6) }, { …(6) } ] to deeply equal [ { …(6) }, { …(6) } ]
+
+- Expected
++ Received
+
+@@ -6,28 +6,12 @@
+        {
+          "x": 50,
+          "y": 50,
+        },
+        {
+-         "x": 7757,
++         "x": 7950,
+          "y": 50,
+-       },
+-       {
+-         "x": 7761,
+-         "y": 74,
+-       },
+-       {
+-         "x": 7786,
+-         "y": 129,
+-       },
+-       {
+-         "x": 7823,
+-         "y": 177,
+-       },
+-       {
+-         "x": 7950,
+-         "y": 304,
+        },
+        {
+          "x": 7950,
+          "y": 5950,
+        },
+
+ ❯ test/infill/plan/groups.test.ts:306:20
+    304|       return r.ok ? r.value.blockFaces : [];
+    305|     });
+    306|     expect(result).toEqual(planned.flatMap((x) => x.plan.blockFaces));
+       |                    ^
+    307|     expect(result.map((b) => b.block).sort()).toEqual(written.map((b) …
+    308|     expect(result.filter((b) => !written.includes(b)), 'the west field…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 44 passed (45)
+   Start at  12:15:25
+   Duration  36.63s (tests 83%, transform 11%, import 5%)
+

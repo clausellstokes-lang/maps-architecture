@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/partSeeds.test.ts (5 tests) 618ms
+   ✓ S8 on a face whose back lane cuts one child’s kerb in two (Q102) (1)
+     ✓ three seeds: one in each of the two parts, one in the other child; each strictly inside its own part and the block, outside the spine’s band, and every part of a child’s kerb inside the block holds exactly one 482ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  16:50:38
+   Duration  4.60s (transform 70%, import 14%, tests 14%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.09s · 70% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03-s16/near/f031.json

@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/portals.test.ts (7 tests) 97ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  16:50:41
+   Duration  6.91s (transform 57%, import 41%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.76s · 57% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03-s16/near/f032.json

@@ -1,0 +1,56 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2026565178 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2026565178 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/plan/write.test.ts (8 tests) 6101ms
+   ✓ S8's output made of the plan is the arena ladder's (line 1) (6)
+     ✓ two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2344ms
+     ✓ two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1860ms
+     ✓ the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1173ms
+   ✓ the layout's own two tests beside the kernel's proof (line 2) (2)
+     ✓ the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named 351ms
+ ❯ |layout| test/infill/plan/groups.test.ts (9 tests | 1 failed) 3251ms
+   ❯ districts in groups (line 2) (6)
+     ✓ each goes into the first group that holds none it shares an outline vertex with: a shared corner is enough 3ms
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 563ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 442ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2095ms
+     × a district planned again after a refusal keeps them too (round S12, line 2) 137ms
+     · at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map
+   ↓ the edge a block records is the finished net's (line 3) (3)
+     · a street that ends at a stopped block's corner later in the same district: read again when the net is complete, no draw and no cut more
+     · the same from a later group's lane: read again on the finished map at the stage's end
+     · a district no later lane reaches is not read again
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/groups.test.ts > districts in groups (line 2) > a district planned again after a refusal keeps them too (round S12, line 2)
+AssertionError: expected [ +0, +0 ] to deeply equal [ 1, 1 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   1,
++   0,
++   0,
+  ]
+
+ ❯ test/infill/plan/groups.test.ts:204:44
+    202|       };
+    203|       const planned = grouped(f, { byTree: true }, REAR, (j) => j, f.s…
+    204|       expect(planned.map((x) => x.commit)).toEqual([1, 1]);
+       |                                            ^
+    205|       for (const x of planned) {
+    206|         expect(x.plan?.report.lRefCm).toBe(before[x.job.i].lRefCm);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (5)
+      Tests  1 failed | 12 passed (17)
+   Start at  10:34:34
+   Duration  13.59s (tests 70%, transform 22%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L2-14.json

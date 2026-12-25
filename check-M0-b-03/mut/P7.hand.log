@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1776550665 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1776550665 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/write.test.ts (9 tests | 1 failed) 5866ms
+   ❯ the layout's own two tests beside the kernel's proof (line 2) (3)
+     × every face is answered for: one left out, one named twice, a block the plan does not have 157ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > the layout's own two tests beside the kernel's proof (line 2) > every face is answered for: one left out, one named twice, a block the plan does not have
+AssertionError: expected null to be 'the face 0 is no block and is not sai…' // Object.is equality
+
+- Expected:
+"the face 0 is no block and is not said to have no land of its own"
+
++ Received:
+null
+
+ ❯ test/infill/plan/write.test.ts:129:36
+    127|     expect(said(p.ended)).toBeNull();
+    128|     const [first] = p.ended;
+    129|     expect(said(p.ended.slice(1))).toBe(`the face ${String(first.face)…
+       |                                    ^
+    130|     expect(said([...p.ended, first])).toBe(`the face ${String(first.fa…
+    131|     expect(said([...p.ended, first], 1), 'after a further part\'s cut'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 44 passed (45)
+   Start at  12:20:42
+   Duration  32.61s (tests 85%, transform 10%, import 5%)
+

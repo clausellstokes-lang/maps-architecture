@@ -1,0 +1,106 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2022548853 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2022548853 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/write.test.ts (9 tests | 3 failed) 6922ms
+   ❯ S8's output made of the plan is the arena ladder's (line 1) (6)
+     × two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2571ms
+     × two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2188ms
+     × the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1366ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+AssertionError: expected { …(4) } to strictly equal { …(4) }
+
+- Expected
++ Received
+
+@@ -38440,11 +38440,11 @@
+          },
+          "width": 343.65722350638254,
+        },
+      ],
+    },
+-   "root": "1799117921,2219853870,2092335676,1658583141",
++   "root": "2969073697,779701703,1424739668,2484612762",
+    "told": {
+      "W_CUT_SLID": 111,
+      "W_DEEP_SPINE_REFUSED": 73,
+    },
+    "widths": [
+
+ ❯ test/infill/plan/write.test.ts:67:41
+     65|     const tables = { interior: drawing(treatment) };
+     66|     const [a, b] = [s8(make(), false, tables), s8(make(), true, tables…
+     67|     expect({ ...b, out: plain(b.out) }).toStrictEqual(a);
+       |                                         ^
+     68|     // Something of each was there.
+     69|     const { infill, lanes, blocks } = b.out;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+AssertionError: expected { …(4) } to strictly equal { …(4) }
+
+- Expected
++ Received
+
+@@ -38562,9 +38562,9 @@
+        [Object],
+        [Object],
+        [Object],
+      ],
+    },
+-   "root": "4214929278,2850359577,2681083289,1497996555",
++   "root": "4153452962,76348354,2161505446,438978607",
+    "told": [Object],
+    "widths": [Array],
+  }
+
+ ❯ test/infill/plan/write.test.ts:67:41
+     65|     const tables = { interior: drawing(treatment) };
+     66|     const [a, b] = [s8(make(), false, tables), s8(make(), true, tables…
+     67|     expect({ ...b, out: plain(b.out) }).toStrictEqual(a);
+       |                                         ^
+     68|     // Something of each was there.
+     69|     const { infill, lanes, blocks } = b.out;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+AssertionError: expected { …(4) } to strictly equal { …(4) }
+
+- Expected
++ Received
+
+@@ -24804,11 +24804,11 @@
+          },
+          "width": 354.4267031006156,
+        },
+      ],
+    },
+-   "root": "2982034821,363117649,3891844908,4152446911",
++   "root": "1574233484,4118678649,1500318731,735978679",
+    "told": {},
+    "widths": [
+      [
+        "way:ring",
+        600,
+
+ ❯ test/infill/plan/write.test.ts:67:41
+     65|     const tables = { interior: drawing(treatment) };
+     66|     const [a, b] = [s8(make(), false, tables), s8(make(), true, tables…
+     67|     expect({ ...b, out: plain(b.out) }).toStrictEqual(a);
+       |                                         ^
+     68|     // Something of each was there.
+     69|     const { infill, lanes, blocks } = b.out;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  3 failed | 42 passed (45)
+   Start at  12:17:54
+   Duration  37.58s (tests 83%, transform 11%, import 5%)
+

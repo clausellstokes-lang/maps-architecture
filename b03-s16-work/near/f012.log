@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/ladder-faces.test.ts > stress faces: the plan is the arena ladder's > none of it empty
+plan-first, the ladder, 500 faces a kind: {"districts":3000,"refused":0,"blocks":32853,"lanes":32507,"slits":261,"portals":0,"crossings":0,"courts":209,"stopped":0,"holed":500,"spines":2393,"tries":50272,"live":133183,"why":{"E_NOT_TWO_CROSSINGS":63,"angle":68,"contact":967,"crossing":2,"floor":31,"holes":1,"kerb-arrival":3239,"landing":361,"needle":219,"slit":34,"width":12343}}
+
+ ✓ |bench| test/plan-first/ladder-faces.test.ts (7 tests) 466317ms
+   ✓ stress faces: the plan is the arena ladder's (7)
+     ✓ curved 103494ms
+     ✓ round-joined 78612ms
+     ✓ triangular 38412ms
+     ✓ C-shaped 98111ms
+     ✓ holed 77098ms
+     ✓ concave 70579ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  15:05:11
+   Duration  471.91s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s16-work/near/f012.json

@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 756063933 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=756063933 draws the same cases (Q96, C-0057)
+stdout | test/plan-first/zz-city-probe.test.ts > CITY towns of the checker's choice > integrated 21 river=false
+PROBE line1 integrated 21: differences 0; {"districts":19,"refused":0,"blocks":1337,"lanes":1374,"slits":0,"portals":265,"crossings":0,"courts":7,"stopped":0,"holed":0,"spines":88,"tries":2597,"live":5682,"why":{"E_NOT_TWO_CROSSINGS":5,"angle":9,"contact":51,"kerb-arrival":294,"landing":63,"needle":4,"none":17,"width":702}}
+PROBE groups integrated 21: {"districts":19,"lanes":1559,"pieces":1610,"moved":0,"seeds":0,"since":0,"groups":6}; refused 0; rung uses []; one map true; output differences 0; live 6224; wrong []
+
+ ✓ |bench| test/plan-first/zz-city-probe.test.ts > CITY towns of the checker's choice > integrated 21 river=false 112223ms
+stdout | test/plan-first/zz-city-probe.test.ts > CITY towns of the checker's choice > fusion 22 river=false
+PROBE line1 fusion 22: differences 0; {"districts":29,"refused":0,"blocks":1043,"lanes":1191,"slits":0,"portals":0,"crossings":0,"courts":1,"stopped":0,"holed":0,"spines":177,"tries":1628,"live":4587,"why":{"E_NOT_TWO_CROSSINGS":3,"angle":4,"contact":17,"kerb-arrival":81,"landing":60,"needle":2,"width":260}}
+PROBE groups fusion 22: {"districts":29,"lanes":1205,"pieces":1235,"moved":3,"seeds":1,"since":0,"groups":5}; refused 0; rung uses []; one map true; output differences 0; live 4623; wrong []
+
+ ✓ |bench| test/plan-first/zz-city-probe.test.ts > CITY towns of the checker's choice > fusion 22 river=false 89110ms
+stdout | test/plan-first/zz-city-probe.test.ts > CITY towns of the checker's choice > integrated 31 river=true
+PROBE line1 integrated 31 river: differences 0; {"districts":19,"refused":0,"blocks":1392,"lanes":1417,"slits":0,"portals":267,"crossings":0,"courts":6,"stopped":0,"holed":0,"spines":108,"tries":2427,"live":5869,"why":{"E_NOT_TWO_CROSSINGS":5,"angle":6,"contact":44,"kerb-arrival":364,"landing":73,"needle":4,"none":13,"width":426}}
+PROBE groups integrated 31 river: {"districts":19,"lanes":1667,"pieces":1747,"moved":5,"seeds":2,"since":0,"groups":5}; refused 0; rung uses []; one map true; output differences 0; live 6667; wrong []
+
+ ✓ |bench| test/plan-first/zz-city-probe.test.ts > CITY towns of the checker's choice > integrated 31 river=true 561466ms
+stdout | test/plan-first/zz-city-probe.test.ts > CITY towns of the checker's choice > fusion 32 river=true
+PROBE line1 fusion 32 river: differences 0; {"districts":46,"refused":0,"blocks":1060,"lanes":1207,"slits":0,"portals":0,"crossings":0,"courts":2,"stopped":0,"holed":0,"spines":193,"tries":1690,"live":4681,"why":{"E_NOT_TWO_CROSSINGS":1,"contact":12,"kerb-arrival":111,"landing":83,"needle":5,"width":257}}
+PROBE groups fusion 32 river: {"districts":46,"lanes":1223,"pieces":1262,"moved":6,"seeds":2,"since":0,"groups":6}; refused 0; rung uses []; one map true; output differences 0; live 4720; wrong []
+
+ ✓ |bench| test/plan-first/zz-city-probe.test.ts > CITY towns of the checker's choice > fusion 32 river=true 438172ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  12:50:45
+   Duration  1207.83s (tests 99%)
+

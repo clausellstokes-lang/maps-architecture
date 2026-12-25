@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/ladder-faces-calls.test.ts > stress faces, the kernel calls limited: the plan is the arena ladder's > none of it empty
+plan-first, the ladder, 500 faces a kind, cut.kernelCalls 6: {"districts":3000,"refused":0,"blocks":11672,"lanes":9126,"slits":141,"portals":0,"crossings":0,"courts":112,"stopped":1080,"holed":500,"spines":313,"tries":16583,"live":42035,"why":{"E_NOT_TWO_CROSSINGS":10,"angle":37,"contact":313,"crossing":1,"floor":16,"holes":1,"kerb-arrival":2075,"landing":104,"needle":133,"none":1242,"slit":31,"width":3325,"work_cut":1078}}
+
+ ✓ |bench| test/plan-first/ladder-faces-calls.test.ts (7 tests) 153418ms
+   ✓ stress faces, the kernel calls limited: the plan is the arena ladder's (7)
+     ✓ curved 32228ms
+     ✓ round-joined 23260ms
+     ✓ triangular 15721ms
+     ✓ C-shaped 39535ms
+     ✓ holed 23091ms
+     ✓ concave 19576ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  16:33:33
+   Duration  159.14s (tests 97%, transform 3%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03-s16/near/f009.json

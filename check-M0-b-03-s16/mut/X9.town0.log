@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1055950476 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1055950476 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/plan-first/written-integrated.test.ts (13 tests | 1 failed | 12 skipped) 22596ms
+   ❯ integrated: a plan loaded is the plan written by the arena's doors (13)
+     × seed 4 22589ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > seed 4
+TypeError: Cannot destructure property 'blockFaces' of 'town.out.infill' as it is undefined.
+ ❯ test/plan-first/writtenTowns.ts:50:25
+     48|     const twin = run({ ...AT_THE_SWITCH, settled: false }, CHAINS);
+     49|     expect(town.root).toBe(twin.root);
+     50|     const { blockFaces: _a, ...rest } = town.out.infill;
+       |                         ^
+     51|     const { blockFaces: _b, ...also } = twin.out.infill;
+     52|     expect(differences({ ...town.out, infill: rest }, { ...twin.out, i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  16:11:30
+   Duration  29.48s (tests 77%, transform 19%, import 3%)
+

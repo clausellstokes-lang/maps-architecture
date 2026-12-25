@@ -1,0 +1,97 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 704465126 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=704465126 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/commit.test.ts (16 tests | 2 failed) 25801ms
+   ❯ what a grouped run hands on (line 1) (4)
+     × today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 4748ms
+     × today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 6016ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them
+AssertionError: expected [ …(11) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   "seam:3304104345 portal:36ps20e4a6aq7",
+-   "seam:3304104345 portal:fknw2adtkcz84",
+-   "seam:3304104345 portal:d3qh8a1qf9tqp",
+-   "seam:3304104345 portal:c3b51hr26hsmq",
+-   "seam:3304104345 portal:91b8zkp2nfjxc",
+-   "seam:3304104345 portal:df21frk8cjpnt",
+-   "seam:3304104345 portal:73z2mbz4wvadm",
+-   "seam:3304104345 portal:87zh9neacx1cx",
+-   "seam:3304104345 portal:fjy12nn154aa8",
+-   "seam:3304104345 portal:3r24fpma1ynze",
+-   "seam:3304104345 portal:cj77ch6sm5jz9",
++ [
++   "seam:3304104345 portal:5spstc78nnjxs",
++   "seam:3304104345 portal:andvqs4kc2t55",
++   "seam:3304104345 portal:8ha8e3m5rzxms",
++   "seam:3304104345 portal:a7btsatr8ryjp",
++   "seam:3304104345 portal:303bt200z2px7",
++   "seam:3304104345 portal:epcbs1tkzcb1f",
++   "seam:3304104345 portal:bbv34jm9czmnp",
++   "seam:3304104345 portal:bc2t8gasny3h1",
++   "seam:3304104345 portal:eb43dp5bzzh0c",
++   "seam:3304104345 portal:bzpg5e1hbgpgk",
++   "seam:3304104345 portal:9jewc14fxn23v",
+  ]
+
+ ❯ test/infill/plan/commit.test.ts:341:37
+    339|         expect([made.portals.length > 0, made.ways.length > 8]).toEqua…
+    340|         // What the stage holds of it, read off the stage's records al…
+    341|         expect(portalsIn(r.shared)).toEqual(expect.arrayContaining(mad…
+       |                                     ^
+    342|         for (const w of made.ways) expect(r.shared.ways.get(w.id)).toE…
+    343|       } else {
+ ❯ test/infill/plan/commit.test.ts:331:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them
+AssertionError: expected [ …(10) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   "seam:3304104345 portal:5spstc78nnjxs",
+-   "seam:3304104345 portal:andvqs4kc2t55",
+-   "seam:3304104345 portal:8ha8e3m5rzxms",
+-   "seam:3304104345 portal:a7btsatr8ryjp",
+-   "seam:3304104345 portal:303bt200z2px7",
+-   "seam:3304104345 portal:epcbs1tkzcb1f",
++ [
++   "seam:3304104345 portal:36ps20e4a6aq7",
++   "seam:3304104345 portal:fknw2adtkcz84",
++   "seam:3304104345 portal:d3qh8a1qf9tqp",
++   "seam:3304104345 portal:c3b51hr26hsmq",
++   "seam:3304104345 portal:91b8zkp2nfjxc",
++   "seam:3304104345 portal:df21frk8cjpnt",
++   "seam:3304104345 portal:73z2mbz4wvadm",
++   "seam:3304104345 portal:87zh9neacx1cx",
++   "seam:3304104345 portal:fjy12nn154aa8",
++   "seam:3304104345 portal:3r24fpma1ynze",
+  ]
+
+ ❯ test/infill/plan/commit.test.ts:341:37
+    339|         expect([made.portals.length > 0, made.ways.length > 8]).toEqua…
+    340|         // What the stage holds of it, read off the stage's records al…
+    341|         expect(portalsIn(r.shared)).toEqual(expect.arrayContaining(mad…
+       |                                     ^
+    342|         for (const w of made.ways) expect(r.shared.ways.get(w.id)).toE…
+    343|       } else {
+ ❯ test/infill/plan/commit.test.ts:331:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 47 passed (49)
+   Start at  16:05:26
+   Duration  59.24s (tests 88%, transform 8%, import 4%)
+

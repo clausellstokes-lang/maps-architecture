@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 258ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  13:42:45
+   Duration  4.45s (transform 81%, import 12%, tests 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.44s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/near/f046.json

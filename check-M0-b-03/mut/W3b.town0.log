@@ -1,0 +1,85 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m1
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -6919264 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-6919264 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/plan-first/ladder-integrated.test.ts (13 tests | 1 failed | 12 skipped) 9218ms
+   ❯ integrated: the plan is the arena ladder's town (13)
+     × seed 1 9216ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/ladder-integrated.test.ts > integrated: the plan is the arena ladder's town > seed 1
+AssertionError: expected [ …(45) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "integrated 1, district 0.minted.0: {\"id\":\"way:4v92p24mcn8r6\",\"lineage\":[684368646,1302615569]} | undefined",
++   "integrated 1, district 0.minted.1: {\"id\":\"junction:bbb4vxxsv6cw7\",\"lineage\":[1941123975,3047988207]} | undefined",
++   "integrated 1, district 0.minted.2: {\"id\":\"junction:ch87bf82k6403\",\"lineage\":[87232515,3365989242]} | undefined",
++   "integrated 1, district 0.minted.3: {\"id\":\"portal:814zh1y1bhsvk\",\"lineage\":[2193155955,2157179151]} | undefined",
++   "integrated 1, district 0.minted.4: {\"id\":\"way:4m5agw6pk0060\",\"lineage\":[2905604288,1242910945]} | undefined",
++   "integrated 1, district 1.minted.0: {\"id\":\"way:9twc6zj39jrr5\",\"lineage\":[2258199301,2641463036]} | undefined",
++   "integrated 1, district 1.minted.1: {\"id\":\"junction:3v8ecwmypft91\",\"lineage\":[1030220065,1034013925]} | undefined",
++   "integrated 1, district 1.minted.2: {\"id\":\"junction:7jfrd33whs3d6\",\"lineage\":[4179398054,2034175256]} | undefined",
++   "integrated 1, district 1.minted.3: {\"id\":\"way:d16gy3cstjbcf\",\"lineage\":[866725263,3499761179]} | undefined",
++   "integrated 1, district 1.minted.4: {\"id\":\"junction:86xpftjbd9rhy\",\"lineage\":[2530533950,2205601748]} | undefined",
++   "integrated 1, district 2.minted.0: {\"id\":\"way:ak690sgajnsgm\",\"lineage\":[355132948,2845384908]} | undefined",
++   "integrated 1, district 2.minted.1: {\"id\":\"junction:chsyrw1gegrcc\",\"lineage\":[1625842060,3370637536]} | undefined",
++   "integrated 1, district 2.minted.2: {\"id\":\"junction:0w68wmwmbqf7a\",\"lineage\":[683392234,236526759]} | undefined",
++   "integrated 1, district 2.minted.3: {\"id\":\"way:85ya622g3x7ze\",\"lineage\":[2688458734,2197374480]} | undefined",
++   "integrated 1, district 2.minted.4: {\"id\":\"junction:13jvkad46gxht\",\"lineage\":[1214805562,298546003]} | undefined",
++   "integrated 1, district 3.minted.0: {\"id\":\"way:c78mb5xyqc0ps\",\"lineage\":[2104885977,3282209583]} | undefined",
++   "integrated 1, district 3.minted.1: {\"id\":\"junction:edz6cwkw95s6s\",\"lineage\":[4170376409,3875327204]} | undefined",
++   "integrated 1, district 3.minted.2: {\"id\":\"junction:awnz975f259h8\",\"lineage\":[1579329064,2924996921]} | undefined",
++   "integrated 1, district 3.minted.3: {\"id\":\"way:1g2qk7kz2ftn8\",\"lineage\":[4264028840,403370812]} | undefined",
++   "integrated 1, district 3.minted.4: {\"id\":\"junction:5vm7y8wbn0tep\",\"lineage\":[391145942,1573977671]} | undefined",
++   "integrated 1, district 4.minted.0: {\"id\":\"way:1jcbazyhr9p6t\",\"lineage\":[2743392474,422669055]} | undefined",
++   "integrated 1, district 4.minted.1: {\"id\":\"junction:141qsfay4dr2j\",\"lineage\":[3158761554,302446970]} | undefined",
++   "integrated 1, district 4.minted.2: {\"id\":\"junction:0cr6he0ap2hfk\",\"lineage\":[358696435,107008368]} | undefined",
++   "integrated 1, district 4.minted.3: {\"id\":\"way:dd4g6jvka1p2n\",\"lineage\":[3869300821,3599894166]} | undefined",
++   "integrated 1, district 4.minted.4: {\"id\":\"junction:0b8a7x7t3nvwm\",\"lineage\":[4097503124,94455785]} | undefined",
++   "integrated 1, district 5.minted.0: {\"id\":\"way:8ag6s6799pb43\",\"lineage\":[3533384835,2235619633]} | undefined",
++   "integrated 1, district 5.minted.1: {\"id\":\"junction:4att17zf8sa42\",\"lineage\":[3733760130,1164656959]} | undefined",
++   "integrated 1, district 5.minted.2: {\"id\":\"junction:cax7jmzkdy34d\",\"lineage\":[3873377421,3312775847]} | undefined",
++   "integrated 1, district 5.minted.3: {\"id\":\"way:dh9cv8qkrpvke\",\"lineage\":[3884674670,3634731845]} | undefined",
++   "integrated 1, district 5.minted.4: {\"id\":\"junction:2w0djqxzgawt0\",\"lineage\":[2131063616,771863231]} | undefined",
++   "integrated 1, district 6.minted.0: {\"id\":\"way:cxrpfvd8xrw1a\",\"lineage\":[1373401130,3470970843]} | undefined",
++   "integrated 1, district 6.minted.1: {\"id\":\"junction:7xrgdctdyqkyt\",\"lineage\":[2615922650,2128743782]} | undefined",
++   "integrated 1, district 6.minted.2: {\"id\":\"portal:35s7t4dxfchp5\",\"lineage\":[2062960325,853867043]} | undefined",
++   "integrated 1, district 6.minted.3: {\"id\":\"junction:f3xssk24wf9tm\",\"lineage\":[2311563092,4059511192]} | undefined",
++   "integrated 1, district 6.minted.4: {\"id\":\"way:4c4c95vdj2ee1\",\"lineage\":[3676387777,1175554350]} | undefined",
++   "integrated 1, district 7.minted.0: {\"id\":\"way:4wdca72tg1vxt\",\"lineage\":[3036737466,1312131640]} | undefined",
++   "integrated 1, district 7.minted.1: {\"id\":\"junction:7s60wn8a8v4tr\",\"lineage\":[344822616,2090343594]} | undefined",
++   "integrated 1, district 7.minted.2: {\"id\":\"junction:cg86jas2b9vkh\",\"lineage\":[1152708209,3357594198]} | undefined",
++   "integrated 1, district 7.minted.3: {\"id\":\"portal:dz25m10aba4tq\",\"lineage\":[347411287,3750278152]} | undefined",
++   "integrated 1, district 7.minted.4: {\"id\":\"way:72aqbdpft7199\",\"lineage\":[2678293801,1898638189]} | undefined",
++   "integrated 1, S8's output.infill.live.0: {\"id\":\"way:4v92p24mcn8r6\",\"lineage\":[684368646,1302615569]} | undefined",
++   "integrated 1, S8's output.infill.live.1: {\"id\":\"junction:bbb4vxxsv6cw7\",\"lineage\":[1941123975,3047988207]} | undefined",
++   "integrated 1, S8's output.infill.live.2: {\"id\":\"junction:ch87bf82k6403\",\"lineage\":[87232515,3365989242]} | undefined",
++   "integrated 1, S8's output.infill.live.3: {\"id\":\"portal:814zh1y1bhsvk\",\"lineage\":[2193155955,2157179151]} | undefined",
++   "integrated 1, S8's output.infill.live.4: {\"id\":\"way:4m5agw6pk0060\",\"lineage\":[2905604288,1242910945]} | undefined",
++ ]
+
+ ❯ test/plan-first/sameTowns.ts:15:46
+     13|   it.each(SEEDS)('seed %i', { timeout: 1_800_000 }, (seed) => {
+     14|     const districts = met.districts;
+     15|     expect(sameTown(kind, seed, river, met)).toEqual([]);
+       |                                              ^
+     16|     expect(met.districts).toBeGreaterThan(districts);
+     17|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  12:13:34
+   Duration  13.72s (tests 68%, transform 27%, import 5%)
+
+  Transform  |bench| transforming modules took 3.65s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

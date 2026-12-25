@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/ladder-integrated-river.test.ts > integrated, with a river: the plan is the arena ladder's town > none of it empty
+plan-first, the ladder, integrated river: {"districts":96,"refused":0,"blocks":2147,"lanes":1993,"slits":0,"portals":317,"crossings":0,"courts":31,"stopped":0,"holed":0,"spines":64,"tries":3522,"live":8428,"why":{"E_NOT_TWO_CROSSINGS":5,"angle":9,"contact":78,"crossing":2,"kerb-arrival":479,"landing":75,"needle":11,"none":15,"width":691}}
+
+ ✓ |bench| test/plan-first/ladder-integrated-river.test.ts (13 tests) 394647ms
+   ✓ integrated, with a river: the plan is the arena ladder's town (13)
+     ✓ seed 1 36070ms
+     ✓ seed 2 49350ms
+     ✓ seed 3 46561ms
+     ✓ seed 4 36890ms
+     ✓ seed 5 27534ms
+     ✓ seed 6 33819ms
+     ✓ seed 7 33291ms
+     ✓ seed 8 26556ms
+     ✓ seed 9 10691ms
+     ✓ seed 10 34100ms
+     ✓ seed 11 35351ms
+     ✓ seed 12 24427ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  13:35:48
+   Duration  399.62s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/near/f017.json

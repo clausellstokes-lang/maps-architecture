@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/written-integrated-river.test.ts > integrated, with a river: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, integrated river: {"districts":96,"lanes":2105,"groups":5,"late":65,"pieces":2303,"moved":7,"seeds":1,"since":0}
+
+ ✓ |bench| test/plan-first/written-integrated-river.test.ts (13 tests) 1032560ms
+   ✓ integrated, with a river: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 128874ms
+     ✓ seed 2 137970ms
+     ✓ seed 3 108686ms
+     ✓ seed 4 97535ms
+     ✓ seed 5 67319ms
+     ✓ seed 6 84565ms
+     ✓ seed 7 78840ms
+     ✓ seed 8 61894ms
+     ✓ seed 9 23748ms
+     ✓ seed 10 87202ms
+     ✓ seed 11 96333ms
+     ✓ seed 12 59586ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  10:48:14
+   Duration  1041.70s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/near/f003.json

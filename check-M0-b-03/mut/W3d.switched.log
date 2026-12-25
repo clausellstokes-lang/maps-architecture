@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -469205037 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-469205037 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/plan-first/switched.test.ts (13 tests | 1 failed | 11 skipped) 19574ms
+   ❯ twelve towns with every switch on, in groups (13)
+     × integrated 2 5474ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/switched.test.ts > twelve towns with every switch on, in groups > integrated 2
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "block:echat13pe2k0z block at (-2271, 7162)",
++ ]
+
+ ❯ test/plan-first/switched.test.ts:47:20
+     45|       met.spines += plan.report.rungs.filter((r) => r.rung === 'deep' …
+     46|     }
+     47|     expect(beyond).toEqual([]);
+       |                    ^
+     48|     if (seed <= 2) {
+     49|       const shuffled = asked.map((_, i) => asked[(i * 7 + 3) % asked.l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 11 skipped (13)
+   Start at  12:46:08
+   Duration  24.46s (tests 81%, transform 16%, import 3%)
+

@@ -1,0 +1,350 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -29387068 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-29387068 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/commit.test.ts (16 tests | 2 failed) 21266ms
+   ❯ what a grouped run hands on (line 1) (4)
+     × two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts 512ms
+     × two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on 579ms
+ ❯ |layout| test/infill/plan/write.test.ts (9 tests | 3 failed) 8730ms
+   ❯ S8's output made of the plan is the arena ladder's (line 1) (6)
+     × two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 3177ms
+     × two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2757ms
+     × the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1817ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts
+AssertionError: expected [ Array(664) ] to deeply equal [ Array(666) ]
+
+- Expected
++ Received
+
+@@ -4394,17 +4394,10 @@
+        4008468914,
+        3425448775,
+      ],
+    },
+    {
+-     "id": "way:cyb27y2g23v9v",
+-     "lineage": [
+-       2686577979,
+-       3475785712,
+-     ],
+-   },
+-   {
+      "id": "way:d07b6jhaydrzg",
+      "lineage": [
+        1441194992,
+        3491587732,
+      ],
+@@ -4566,17 +4559,10 @@
+    {
+      "id": "way:f2vs93312k9kt",
+      "lineage": [
+        3257509498,
+        4050594072,
+-     ],
+-   },
+-   {
+-     "id": "way:f5aq4mcksb8zs",
+-     "lineage": [
+-       664118265,
+-       4071285923,
+      ],
+    },
+    {
+      "id": "way:f85p2kffv9wkj",
+      "lineage": [
+
+ ❯ test/infill/plan/commit.test.ts:298:45
+    296|     expect(minted.length).toBeGreaterThan(100);
+    297|     expect(r.live.slice(0, live.length)).toEqual(live);
+    298|     expect(byId(r.live.slice(live.length))).toEqual(byId(minted));
+       |                                             ^
+    299|
+    300|     const warned: Record<string, number> = {};
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > what a grouped run hands on (line 1) > two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on
+AssertionError: expected [ Array(659) ] to deeply equal [ Array(661) ]
+
+- Expected
++ Received
+
+@@ -3855,17 +3855,10 @@
+        1682367705,
+        1583816383,
+      ],
+    },
+    {
+-     "id": "way:601wmy6m3tbdz",
+-     "lineage": [
+-       2822581695,
+-       1611109617,
+-     ],
+-   },
+-   {
+      "id": "way:61577c95qb88r",
+      "lineage": [
+        1266000152,
+        1620371298,
+      ],
+@@ -3971,17 +3964,10 @@
+    {
+      "id": "way:70mhsee40xcq5",
+      "lineage": [
+        2282664677,
+        1884436851,
+-     ],
+-   },
+-   {
+-     "id": "way:74jtgj426sdmy",
+-     "lineage": [
+-       74233502,
+-       1917538449,
+      ],
+    },
+    {
+      "id": "way:74pfvy763bbv5",
+      "lineage": [
+
+ ❯ test/infill/plan/commit.test.ts:298:45
+    296|     expect(minted.length).toBeGreaterThan(100);
+    297|     expect(r.live.slice(0, live.length)).toEqual(live);
+    298|     expect(byId(r.live.slice(live.length))).toEqual(byId(minted));
+       |                                             ^
+    299|
+    300|     const warned: Record<string, number> = {};
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+AssertionError: expected { …(4) } to strictly equal { …(4) }
+
+- Expected
++ Received
+
+@@ -18175,17 +18175,10 @@
+              974894919,
+              2869339194,
+            ],
+          },
+          {
+-           "id": "way:f5aq4mcksb8zs",
+-           "lineage": [
+-             664118265,
+-             4071285923,
+-           ],
+-         },
+-         {
+            "id": "junction:bp3e107gq8zsq",
+            "lineage": [
+              3782508343,
+              3138240769,
+            ],
+@@ -20492,17 +20485,10 @@
+              249829625,
+              405475498,
+            ],
+          },
+          {
+-           "id": "way:cyb27y2g23v9v",
+-           "lineage": [
+-             2686577979,
+-             3475785712,
+-           ],
+-         },
+-         {
+            "id": "junction:6e6c0kqwy39mt",
+            "lineage": [
+              4192315034,
+              1729724573,
+            ],
+@@ -38746,15 +38732,30 @@
+      ],
+      [
+        "way:32yemxb4g33aa",
+        407.2338493323236,
+      ],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
+-     [Array],
++     [
++       "way:2c8xkdefekfzm",
++       369.82579645401376,
++     ],
++     [
++       "way:exfzh1cgeq4gm",
++       369.82579645401376,
++     ],
++     [
++       "way:7cd2eqenx201r",
++       369.82579645401376,
++     ],
++     [
++       "way:9ncfpxjj152a9",
++       369.82579645401376,
++     ],
++     [
++       "way:5yqsn7teg4feb",
++       369.23191167315076,
++     ],
+      [Array],
+      [Array],
+      [Array],
+      [Array],
+      [Array],
+
+ ❯ test/infill/plan/write.test.ts:67:41
+     65|     const tables = { interior: drawing(treatment) };
+     66|     const [a, b] = [s8(make(), false, tables), s8(make(), true, tables…
+     67|     expect({ ...b, out: plain(b.out) }).toStrictEqual(a);
+       |                                         ^
+     68|     // Something of each was there.
+     69|     const { infill, lanes, blocks } = b.out;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+AssertionError: expected { …(4) } to strictly equal { …(4) }
+
+- Expected
++ Received
+
+@@ -20563,17 +20563,10 @@
+              974894919,
+              2869339194,
+            ],
+          },
+          {
+-           "id": "way:f5aq4mcksb8zs",
+-           "lineage": [
+-             664118265,
+-             4071285923,
+-           ],
+-         },
+-         {
+            "id": "junction:bp3e107gq8zsq",
+            "lineage": [
+              3782508343,
+              3138240769,
+            ],
+@@ -23164,17 +23157,10 @@
+          {
+            "id": "junction:52vf94d69x0wy",
+            "lineage": [
+              1285456798,
+              1366157603,
+-           ],
+-         },
+-         {
+-           "id": "way:cyb27y2g23v9v",
+-           "lineage": [
+-             2686577979,
+-             3475785712,
+            ],
+          },
+          {
+            "id": "junction:6e6c0kqwy39mt",
+            "lineage": [
+@@ -38405,11 +38391,43 @@
+            "id": "junction:av89qmv85e5wp",
+            "kind": "junction",
+          },
+          "width": 215.09119381617407,
+        },
+-       [Object],
++       {
++         "class": "alley",
++         "epoch": 0,
++         "from": {
++           "id": "junction:btm86mn72dc70",
++           "kind": "junction",
++         },
++         "growthStage": 0,
++         "id": "way:1ar196c8ypf30",
++         "lifecycle": {
++           "existence": "generated",
++           "flags": {
++             "assigned": false,
++             "edited": false,
++             "locked": false,
++             "pinned": false,
++           },
++           "since": {
++             "epoch": 0,
++             "seq": 0,
++           },
++         },
++         "provisional": false,
++         "spine": {
++           "entity": "way:1ar196c8ypf30",
++           "role": "way",
++         },
++         "to": {
++           "id": "junction:5qba9eg591jsf",
++           "kind": "junction",
++         },
++         "width": 216.71209230680623,
++       },
+        [Object],
+        [Object],
+        [Object],
+        [Object],
+        [Object],
+
+ ❯ test/infill/plan/write.test.ts:67:41
+     65|     const tables = { interior: drawing(treatment) };
+     66|     const [a, b] = [s8(make(), false, tables), s8(make(), true, tables…
+     67|     expect({ ...b, out: plain(b.out) }).toStrictEqual(a);
+       |                                         ^
+     68|     // Something of each was there.
+     69|     const { infill, lanes, blocks } = b.out;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/infill/plan/write.test.ts > S8's output made of the plan is the arena ladder's (line 1) > the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map
+AssertionError: expected { …(4) } to strictly equal { …(4) }
+
+- Expected
++ Received
+
+@@ -13308,17 +13308,10 @@
+              407299095,
+              2316559702,
+            ],
+          },
+          {
+-           "id": "way:f5aq4mcksb8zs",
+-           "lineage": [
+-             664118265,
+-             4071285923,
+-           ],
+-         },
+-         {
+            "id": "junction:bp3e107gq8zsq",
+            "lineage": [
+              3782508343,
+              3138240769,
+            ],
+
+ ❯ test/infill/plan/write.test.ts:67:41
+     65|     const tables = { interior: drawing(treatment) };
+     66|     const [a, b] = [s8(make(), false, tables), s8(make(), true, tables…
+     67|     expect({ ...b, out: plain(b.out) }).toStrictEqual(a);
+       |                                         ^
+     68|     // Something of each was there.
+     69|     const { infill, lanes, blocks } = b.out;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  5 failed | 44 passed (49)
+   Start at  16:12:00
+   Duration  55.73s (tests 87%, transform 9%, import 4%)
+

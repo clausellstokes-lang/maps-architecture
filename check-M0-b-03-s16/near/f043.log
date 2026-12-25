@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/groups.test.ts (10 tests) 10688ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 701ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 659ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2609ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 3050ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3584ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  16:51:43
+   Duration  15.76s (tests 68%, transform 27%, import 4%)
+
+  Transform  |layout| transforming modules took 4.19s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03-s16/near/f043.json

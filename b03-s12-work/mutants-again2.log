@@ -1,0 +1,4 @@
+36 mutants, every old text found once
+L2-9 | today's form handed a test's faults | KILLED | ["commit.test.ts 'a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone' :: AssertionError: expected { Object (blocks, ways, ...) } to deeply equal { blocks: [ { …(8) }, …(26) ], …(8) }"]
+L2-16 | the first laid of the lanes that end on a point | KILLED | ["write.test.ts 'of several lanes that end on one point the last laid, of several points the first; a lane that only passes a point does not end there' :: AssertionError: expected +0 to be 1 // Object.is equality"]
+done

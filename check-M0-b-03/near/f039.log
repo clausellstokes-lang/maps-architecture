@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/stage.test.ts (8 tests) 2471ms
+   ✓ S8 over two districts sharing an arterial (7)
+     ✓ each lane’s width reaches the kerb: the width map holds it, and every block’s kerb keeps half of it off the lane’s centreline 857ms
+     ✓ two runs of one input give equal outputs and equal arenas 1042ms
+   ✓ a district whose fabric no strategy is registered for (1)
+     ✓ is refused, reported not_built, and the others are cut 474ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  13:42:16
+   Duration  7.63s (transform 36%, tests 33%, import 30%)
+
+  Transform  |layout| transforming modules took 2.69s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/near/f039.json

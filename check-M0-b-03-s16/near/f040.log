@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/strips.test.ts (4 tests) 360ms
+   ✓ S8 inside the wall’s strips (M0-c-02’s committed strips, the small flat site) (4)
+     ✓ every lane end on the setback line stays there, square to it (85–95°) 334ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:51:31
+   Duration  11.68s (import 67%, transform 29%, tests 3%)
+
+  Transform  |layout| transforming modules took 3.34s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03-s16/near/f040.json

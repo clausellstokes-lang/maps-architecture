@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > curved
+plan-first, the judge, curved: 16667 faces, {"split":22247,"crossing":3038,"suspected":8872,"width":5147,"contact":2278,"angle":624}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > round-joined
+plan-first, the judge, round-joined: 16667 faces, {"split":18376,"width":9249,"suspected":11086,"contact":4638,"angle":453,"crossing":618}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > triangular
+plan-first, the judge, triangular: 16667 faces, {"split":17342,"crossing":6066,"suspected":11859,"width":7184,"contact":2017,"angle":725}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > C-shaped
+plan-first, the judge, C-shaped: 16667 faces, {"crossing":20569,"suspected":20510,"width":2489,"split":7496,"contact":2203,"angle":577}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > holed
+plan-first, the judge, holed: 16667 faces, {"split":3780,"width":1213,"suspected":19261,"slit":6279,"crossing":19205,"contact":1106,"holes":1622,"angle":129}
+
+stdout | test/plan-first/judge.test.ts > each judgement on a stress face is its original to the bit > concave
+plan-first, the judge, concave: 16667 faces, {"split":20760,"suspected":10930,"width":5778,"angle":1449,"crossing":4981,"contact":366}
+
+ ✓ |bench| test/plan-first/judge.test.ts (6 tests) 200374ms
+   ✓ each judgement on a stress face is its original to the bit (6)
+     ✓ curved 11613ms
+     ✓ round-joined 7362ms
+     ✓ triangular 4454ms
+     ✓ C-shaped 167211ms
+     ✓ holed 5172ms
+     ✓ concave 4559ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  11:10:41
+   Duration  206.05s (tests 97%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/near/f014.json

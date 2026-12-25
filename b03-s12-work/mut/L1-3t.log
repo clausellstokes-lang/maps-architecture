@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1744524732 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1744524732 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/plan-first/ladder-fusion.test.ts (13 tests | 1 failed) 7844ms
+   ❯ fusion: the plan is the arena ladder's town (13)
+     × seed 1 7826ms
+     · seed 2
+     · seed 3
+     · seed 4
+     · seed 5
+     · seed 6
+     · seed 7
+     · seed 8
+     · seed 9
+     · seed 10
+     · seed 11
+     · seed 12
+     · none of it empty
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/ladder-fusion.test.ts > fusion: the plan is the arena ladder's town > seed 1
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "fusion 1, S8's output.infill.live.7: {\"id\":\"block:38e8rame7fcd9\",\"lineage\":[477606313,876157013]} | undefined",
++   "fusion 1, S8's output.infill.live.8: {\"id\":\"way:9twc6zj39jrr5\",\"lineage\":[2258199301,2641463036]} | undefined",
++   "fusion 1, S8's output.infill.live.9: {\"id\":\"junction:3v8ecwmypft91\",\"lineage\":[1030220065,1034013925]} | undefined",
++   "fusion 1, S8's output.infill.live.10: {\"id\":\"junction:7jfrd33whs3d6\",\"lineage\":[4179398054,2034175256]} | undefined",
++   "fusion 1, S8's output.infill.live.11: {\"id\":\"way:d16gy3cstjbcf\",\"lineage\":[866725263,3499761179]} | undefined",
++ ]
+
+ ❯ test/plan-first/sameTowns.ts:15:46
+     13|   it.each(SEEDS)('seed %i', { timeout: 1_800_000 }, (seed) => {
+     14|     const districts = met.districts;
+     15|     expect(sameTown(kind, seed, river, met)).toEqual([]);
+       |                                              ^
+     16|     expect(met.districts).toBeGreaterThan(districts);
+     17|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (13)
+   Start at  10:38:40
+   Duration  11.99s (tests 66%, transform 28%, import 6%)
+
+  Transform  |bench| transforming modules took 3.29s · 28% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L1-3t.json

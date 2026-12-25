@@ -1,0 +1,98 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s12/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 724933754 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=724933754 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/plan-first/ladder-integrated.test.ts (13 tests | 1 failed) 9749ms
+   ❯ integrated: the plan is the arena ladder's town (13)
+     × seed 1 9740ms
+     · seed 2
+     · seed 3
+     · seed 4
+     · seed 5
+     · seed 6
+     · seed 7
+     · seed 8
+     · seed 9
+     · seed 10
+     · seed 11
+     · seed 12
+     · none of it empty
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/ladder-integrated.test.ts > integrated: the plan is the arena ladder's town > seed 1
+AssertionError: expected [ …(45) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "integrated 1, district 0.seams.13.portals.0.bearing: 4966 | 3421",
++   "integrated 1, district 0.seams.13.portals.1.bearing: 4166 | 3576",
++   "integrated 1, district 0.seams.13.portals.2.bearing: 34875 | 34025",
++   "integrated 1, district 0.seams.13.portals.3.bearing: 5675 | 6691",
++   "integrated 1, district 0.seams.13.portals.4.bearing: 5889 | 6389",
++   "integrated 1, district 1.seams.13.portals.0.bearing: 4966 | 3421",
++   "integrated 1, district 1.seams.13.portals.1.bearing: 4166 | 3576",
++   "integrated 1, district 1.seams.13.portals.2.bearing: 34875 | 34025",
++   "integrated 1, district 1.seams.13.portals.3.bearing: 5675 | 6691",
++   "integrated 1, district 1.seams.13.portals.4.bearing: 5889 | 6389",
++   "integrated 1, district 2.seams.13.portals.0.bearing: 4966 | 3421",
++   "integrated 1, district 2.seams.13.portals.1.bearing: 4166 | 3576",
++   "integrated 1, district 2.seams.13.portals.2.bearing: 34875 | 34025",
++   "integrated 1, district 2.seams.13.portals.3.bearing: 5675 | 6691",
++   "integrated 1, district 2.seams.13.portals.4.bearing: 5889 | 6389",
++   "integrated 1, district 3.seams.13.portals.0.bearing: 4966 | 3421",
++   "integrated 1, district 3.seams.13.portals.1.bearing: 4166 | 3576",
++   "integrated 1, district 3.seams.13.portals.2.bearing: 34875 | 34025",
++   "integrated 1, district 3.seams.13.portals.3.bearing: 5675 | 6691",
++   "integrated 1, district 3.seams.13.portals.4.bearing: 5889 | 6389",
++   "integrated 1, district 4.seams.13.portals.0.bearing: 4966 | 3421",
++   "integrated 1, district 4.seams.13.portals.1.bearing: 4166 | 3576",
++   "integrated 1, district 4.seams.13.portals.2.bearing: 34875 | 34025",
++   "integrated 1, district 4.seams.13.portals.3.bearing: 5675 | 6691",
++   "integrated 1, district 4.seams.13.portals.4.bearing: 5889 | 6389",
++   "integrated 1, district 5.seams.13.portals.0.bearing: 4966 | 3421",
++   "integrated 1, district 5.seams.13.portals.1.bearing: 4166 | 3576",
++   "integrated 1, district 5.seams.13.portals.2.bearing: 34875 | 34025",
++   "integrated 1, district 5.seams.13.portals.3.bearing: 5675 | 6691",
++   "integrated 1, district 5.seams.13.portals.4.bearing: 5889 | 6389",
++   "integrated 1, district 6.seams.13.portals.0.bearing: 4966 | 3421",
++   "integrated 1, district 6.seams.13.portals.1.bearing: 4166 | 3576",
++   "integrated 1, district 6.seams.13.portals.2.bearing: 34875 | 34025",
++   "integrated 1, district 6.seams.13.portals.3.bearing: 5675 | 6691",
++   "integrated 1, district 6.seams.13.portals.4.bearing: 5889 | 6389",
++   "integrated 1, district 7.seams.13.portals.0.bearing: 4966 | 3421",
++   "integrated 1, district 7.seams.13.portals.1.bearing: 4166 | 3576",
++   "integrated 1, district 7.seams.13.portals.2.bearing: 34875 | 34025",
++   "integrated 1, district 7.seams.13.portals.3.bearing: 5675 | 6691",
++   "integrated 1, district 7.seams.13.portals.4.bearing: 5889 | 6389",
++   "integrated 1, S8's output.infill.seams.13.portals.0.bearing: 4966 | 3421",
++   "integrated 1, S8's output.infill.seams.13.portals.1.bearing: 4166 | 3576",
++   "integrated 1, S8's output.infill.seams.13.portals.2.bearing: 34875 | 34025",
++   "integrated 1, S8's output.infill.seams.13.portals.3.bearing: 5675 | 6691",
++   "integrated 1, S8's output.infill.seams.13.portals.4.bearing: 5889 | 6389",
++ ]
+
+ ❯ test/plan-first/sameTowns.ts:15:46
+     13|   it.each(SEEDS)('seed %i', { timeout: 1_800_000 }, (seed) => {
+     14|     const districts = met.districts;
+     15|     expect(sameTown(kind, seed, river, met)).toEqual([]);
+       |                                              ^
+     16|     expect(met.districts).toBeGreaterThan(districts);
+     17|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (6)
+      Tests  1 failed (13)
+   Start at  10:26:32
+   Duration  14.14s (tests 70%, transform 25%, import 5%)
+
+  Transform  |bench| transforming modules took 3.50s · 25% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/b03-s12-work/mut/L1-9.json

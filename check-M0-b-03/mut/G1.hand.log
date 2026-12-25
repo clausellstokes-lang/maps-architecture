@@ -1,0 +1,130 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -293219687 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-293219687 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/infill/plan/commit.test.ts (12 tests | 6 failed) 7349ms
+   ❯ a plan refused is made again without its lane (line 2) (4)
+     × two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 458ms
+     × two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 353ms
+     × a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, alone 211ms
+     × a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 365ms
+   ❯ today's form at the end (line 2) (4)
+     × a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 926ms
+     × a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 901ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > a plan refused is made again without its lane (line 2) > two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone
+ FAIL  |layout| test/infill/plan/commit.test.ts > a plan refused is made again without its lane (line 2) > two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three
+AssertionError: expected [ 'way:74jtgj426sdmy', …(22) ] to deeply equal [ 'way:74jtgj426sdmy', …(23) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,10 @@
+    "way:74jtgj426sdmy",
+    "way:62jp1yj8fmef7",
+    "way:903apgfrp9gwp",
+    "way:6qtbnep4y1zyz",
+    "way:8714sgnm3ac76",
+-   "way:6hvb2p9pfzb6d",
+    "way:8jhhea2pms4we",
+    "way:bankpp7qk5mx0",
+    "way:bbszn3wheg2ae",
+    "way:8cb83ht2t6snz",
+    "way:9d3b727qgpa48",
+
+ ❯ plannedAgain test/infill/plan/commit.test.ts:81:41
+     79|   const want = barring(make(), [chain]);
+     80|   if (x.plan === null) throw new Error('no plan');
+     81|   expect(x.plan.lanes.map((l) => l.id)).toEqual(want.lanes.map((l) => …
+       |                                         ^
+     82|   expect(lanePoints(x.plan)).toEqual(lanePoints(want));
+     83|   expect(x.plan.report).toEqual(want.report);
+ ❯ test/infill/plan/commit.test.ts:156:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > a plan refused is made again without its lane (line 2) > a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, alone
+ FAIL  |layout| test/infill/plan/commit.test.ts > a plan refused is made again without its lane (line 2) > a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three
+AssertionError: expected [ 'way:74jtgj426sdmy', …(26) ] to deeply equal [ 'way:74jtgj426sdmy', …(24) ]
+
+- Expected
++ Received
+
+@@ -2,26 +2,28 @@
+    "way:74jtgj426sdmy",
+    "way:62jp1yj8fmef7",
+    "way:903apgfrp9gwp",
+    "way:6qtbnep4y1zyz",
+    "way:8714sgnm3ac76",
+-   "way:6hvb2p9pfzb6d",
+-   "way:5wsryqxj4ds6s",
+    "way:8jhhea2pms4we",
+    "way:aw1hg20f60bya",
+-   "way:3yadebhj6ydsc",
+    "way:e78gtc24p4s4s",
+    "way:7gg8hjs09mn4b",
+    "way:bbszn3wheg2ae",
+    "way:8cb83ht2t6snz",
+    "way:0rq8ry8byb2my",
+-   "way:e7svb2q01epa5",
+-   "way:11x3b208cxyyz",
+    "way:9d3b727qgpa48",
+-   "way:76v82fgcpqrgm",
+-   "way:2gj93xcb8y5re",
+    "way:a214666337y0w",
+    "way:cpyd8k6ar1fyy",
+-   "way:00s1d5bb8vbds",
+    "way:7nvtbbabp2fas",
+-   "way:43npjkd3h4qtr",
++   "way:5dgfvmy8cvz14",
++   "way:6xx62d2kqc8pa",
++   "way:64gy8jmxc8s6t",
++   "way:8w5rceb6wegg1",
++   "way:3qyzbp1c8w0pf",
++   "way:6xrtafwywp07s",
++   "way:42x1y5x1j3c4w",
++   "way:3rwx34ed5emex",
++   "way:ekmx7ncz4vwv5",
++   "way:cxzfbg7akhjxt",
++   "way:3nc9sttsr7hdt",
+  ]
+
+ ❯ plannedAgain test/infill/plan/commit.test.ts:81:41
+     79|   const want = barring(make(), [chain]);
+     80|   if (x.plan === null) throw new Error('no plan');
+     81|   expect(x.plan.lanes.map((l) => l.id)).toEqual(want.lanes.map((l) => …
+       |                                         ^
+     82|   expect(lanePoints(x.plan)).toEqual(lanePoints(want));
+     83|   expect(x.plan.report).toEqual(want.report);
+ ❯ test/infill/plan/commit.test.ts:192:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |layout| test/infill/plan/commit.test.ts > today's form at the end (line 2) > a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone
+ FAIL  |layout| test/infill/plan/commit.test.ts > today's form at the end (line 2) > a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three
+AssertionError: expected 1 to be 9 // Object.is equality
+
+- Expected
++ Received
+
+- 9
++ 1
+
+ ❯ test/infill/plan/commit.test.ts:246:34
+    244|     expect(x.today).toMatchObject({ code: 'E_INVARIANT', lane: 0, deta…
+    245|     expect(firsts).toHaveLength(9);
+    246|     expect(new Set(firsts).size).toBe(9);
+       |                                  ^
+    247|     asToday(r, make);
+    248|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  6 failed | 39 passed (45)
+   Start at  12:21:49
+   Duration  31.66s (tests 84%, transform 10%, import 6%)
+

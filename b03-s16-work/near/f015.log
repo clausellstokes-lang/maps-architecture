@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/ladder-fusion-river.test.ts > fusion, with a river: the plan is the arena ladder's town > none of it empty
+plan-first, the ladder, fusion river: {"districts":227,"refused":0,"blocks":1631,"lanes":1537,"slits":0,"portals":0,"crossings":0,"courts":7,"stopped":0,"holed":0,"spines":133,"tries":2486,"live":6458,"why":{"E_NOT_TWO_CROSSINGS":3,"contact":71,"kerb-arrival":292,"landing":75,"needle":7,"width":466}}
+
+ ✓ |bench| test/plan-first/ladder-fusion-river.test.ts (13 tests) 403309ms
+   ✓ fusion, with a river: the plan is the arena ladder's town (13)
+     ✓ seed 1 35533ms
+     ✓ seed 2 47051ms
+     ✓ seed 3 49854ms
+     ✓ seed 4 36964ms
+     ✓ seed 5 31164ms
+     ✓ seed 6 37263ms
+     ✓ seed 7 35325ms
+     ✓ seed 8 27413ms
+     ✓ seed 9 11446ms
+     ✓ seed 10 35825ms
+     ✓ seed 11 35651ms
+     ✓ seed 12 19809ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  15:06:32
+   Duration  407.99s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s16-work/near/f015.json

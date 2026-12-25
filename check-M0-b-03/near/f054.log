@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 310ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  13:43:07
+   Duration  4.11s (transform 78%, import 13%, tests 8%, setup 1%)
+
+  Transform  |testkit| transforming modules took 3.09s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/near/f054.json

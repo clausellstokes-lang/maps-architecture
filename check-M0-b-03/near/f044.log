@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 8140ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 8017ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  13:42:33
+   Duration  12.60s (tests 65%, transform 30%, import 4%)
+
+  Transform  |layout| transforming modules took 3.70s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-b-03/near/f044.json

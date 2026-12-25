@@ -1,0 +1,169 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/plan-first/town-fusion.test.ts > fusion: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first fusion: {"districts":94,"replayed":94,"faces":1525,"lines":2491,"farLines":218,"ends":4982,"junctionEnds":4321,"levelZeroEnds":0,"levelZeroWays":0,"seams":0,"twoSeamLines":0,"portals":0,"runs":2491,"runPortals":0,"bounding":0,"seamAt":0,"seamByFarSide":0,"junctionRows":3657,"cuts":1340,"refusedBoth":2,"takenOut":1,"lanes":1337,"slits":0,"lanePortals":0,"crossroads":0,"sequences":1504,"sequenceCuts":8813,"sequenceArms":1594}; stopped []
+
+ ✓ |bench| test/plan-first/town-fusion.test.ts (13 tests) 202293ms
+   ✓ fusion: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 20350ms
+     ✓ seed 2 17781ms
+     ✓ seed 3 16938ms
+     ✓ seed 4 15606ms
+     ✓ seed 5 17757ms
+     ✓ seed 6 17762ms
+     ✓ seed 7 21359ms
+     ✓ seed 8 13433ms
+     ✓ seed 9 15144ms
+     ✓ seed 10 14598ms
+     ✓ seed 11 15937ms
+     ✓ seed 12 15621ms
+stdout | test/plan-first/town-integrated.test.ts > integrated: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated: {"districts":96,"replayed":96,"faces":2278,"lines":3146,"farLines":320,"ends":6292,"junctionEnds":5580,"levelZeroEnds":0,"levelZeroWays":0,"seams":1092,"twoSeamLines":214,"portals":2112,"runs":3146,"runPortals":2386,"bounding":1466,"seamAt":39625,"seamByFarSide":150,"junctionRows":4849,"cuts":1990,"refusedBoth":5,"takenOut":3,"lanes":1982,"slits":0,"lanePortals":370,"crossroads":0,"sequences":1536,"sequenceCuts":9086,"sequenceArms":1334}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated.test.ts (13 tests) 257335ms
+   ✓ integrated: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 26747ms
+     ✓ seed 2 24318ms
+     ✓ seed 3 21123ms
+     ✓ seed 4 23220ms
+     ✓ seed 5 22903ms
+     ✓ seed 6 19330ms
+     ✓ seed 7 21814ms
+     ✓ seed 8 17987ms
+     ✓ seed 9 21015ms
+     ✓ seed 10 22005ms
+     ✓ seed 11 18937ms
+     ✓ seed 12 17928ms
+stdout | test/plan-first/written-fusion.test.ts > fusion: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, fusion: {"districts":94,"lanes":1449,"groups":6,"late":69,"pieces":1540,"moved":1,"seeds":0,"since":0,"minted":5679,"seams":0,"portals":0}
+
+ ✓ |bench| test/plan-first/written-fusion.test.ts (13 tests) 168332ms
+   ✓ fusion: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 16467ms
+     ✓ seed 2 12749ms
+     ✓ seed 3 14056ms
+     ✓ seed 4 14006ms
+     ✓ seed 5 14235ms
+     ✓ seed 6 14011ms
+     ✓ seed 7 14055ms
+     ✓ seed 8 11698ms
+     ✓ seed 9 12500ms
+     ✓ seed 10 15018ms
+     ✓ seed 11 14277ms
+     ✓ seed 12 15252ms
+stdout | test/plan-first/town-integrated-river.test.ts > integrated, with a river: a district read once is the arena's, before its lanes and after > none of it empty
+plan-first integrated river: {"districts":96,"replayed":96,"faces":2414,"lines":2948,"farLines":272,"ends":5896,"junctionEnds":5310,"levelZeroEnds":45,"levelZeroWays":0,"seams":734,"twoSeamLines":108,"portals":1353,"runs":2948,"runPortals":1644,"bounding":1110,"seamAt":40006,"seamByFarSide":296,"junctionRows":4722,"cuts":1985,"refusedBoth":4,"takenOut":3,"lanes":1978,"slits":0,"lanePortals":313,"crossroads":0,"sequences":1536,"sequenceCuts":9156,"sequenceArms":1444}; stopped []
+
+ ✓ |bench| test/plan-first/town-integrated-river.test.ts (13 tests) 457706ms
+   ✓ integrated, with a river: a district read once is the arena's, before its lanes and after (13)
+     ✓ seed 1 48564ms
+     ✓ seed 2 52870ms
+     ✓ seed 3 50591ms
+     ✓ seed 4 37020ms
+     ✓ seed 5 34785ms
+     ✓ seed 6 39393ms
+     ✓ seed 7 33833ms
+     ✓ seed 8 32277ms
+     ✓ seed 9 23647ms
+     ✓ seed 10 32128ms
+     ✓ seed 11 36863ms
+     ✓ seed 12 35725ms
+stdout | test/plan-first/written-integrated.test.ts > integrated: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, integrated: {"districts":96,"lanes":2153,"groups":5,"late":70,"pieces":2300,"moved":4,"seeds":1,"since":0,"minted":8890,"seams":503,"portals":374}
+
+ ✓ |bench| test/plan-first/written-integrated.test.ts (13 tests) 220649ms
+   ✓ integrated: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 22144ms
+     ✓ seed 2 16979ms
+     ✓ seed 3 19140ms
+     ✓ seed 4 19395ms
+     ✓ seed 5 19446ms
+     ✓ seed 6 17420ms
+     ✓ seed 7 21133ms
+     ✓ seed 8 14928ms
+     ✓ seed 9 15106ms
+     ✓ seed 10 19066ms
+     ✓ seed 11 18207ms
+     ✓ seed 12 17674ms
+ ✓ |layout| test/infill/plan/commit.test.ts (16 tests) 20705ms
+   ✓ a plan refused is made again without its lane (line 2) (4)
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, alone 692ms
+     ✓ two new points of a lane drawn within the attraction: the proof names the lane by its edge, in a group of three 586ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, alone 344ms
+     ✓ a lane's end 24 cm from a way outside the district: refused at the commit, whose row names points alone, in a group of three 596ms
+   ✓ today's form at the end (line 2) (4)
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, alone 1833ms
+     ✓ a proof that refuses every record by an edge of its first lane: eight plans made again, nine first lanes on nine chains, then today's form, in a group of three 1950ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, alone 962ms
+     ✓ a proof that refuses and names no edge: no plan is made again, today's form at once, in a group of three 1329ms
+   ✓ what a grouped run hands on (line 1) (4)
+     ✓ two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, as the arena's ladder cuts 597ms
+     ✓ two districts with a seam, back lanes: the live list, the sink, the widths, the ways and the seams hold what the plans hold, once, with every switch on 670ms
+     ✓ today's form cuts the first of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 3951ms
+     ✓ today's form cuts the second of two districts with a seam: the stage holds its portals and ways beside the other's, and the other is planned from them 4612ms
+   ✓ a record the door refuses (2)
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, alone 970ms
+     ✓ after the others of its batch: the batch is rolled back whole, no lane is named, today's form cuts it, in a group of three 1040ms
+   ✓ the bar list (ladder.ts) (1)
+     ✓ a try on a barred chain, laid either way round, is charged as a candidate and refused `barred`; the lane in its place takes its id 340ms
+ ✓ |layout| test/infill/plan/groups.test.ts (10 tests) 9845ms
+   ✓ districts in groups (line 2) (6)
+     ✓ three districts round one vertex make three groups; two that share a corner alone are never in one 580ms
+     ✓ the town is one and the same for the districts handed over in lineage order, turned round and shuffled 580ms
+     ✓ L_ref and the work limits are those of the district as the stage began, though a neighbour's lane end stands proud of its outline since 2310ms
+     ✓ a district planned again after a refusal keeps them too (round S12, line 2) 2997ms
+     ✓ at each district's turn, in lineage order, the pair is the arena ladder's: L_ref among its records, and the map 3310ms
+ ✓ |layout| test/infill/plan/judge.test.ts (6 tests) 1205ms
+   ✓ each judgement is its original to the bit (2)
+     ✓ the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test 1103ms
+ ✓ |layout| test/infill/plan/ladder.test.ts (14 tests) 4929ms
+   ✓ the count of a face (line 1) (2)
+     ✓ the needle wedge's first face: 3 calls as the arena counts them, 1 by the lanes written for it; the same cut 2480ms
+     ✓ Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87 430ms
+   ✓ what is read, and what is named (2)
+     ✓ a child whose edge cannot be read refuses its cut as `kerb-unread`, a face whose own cannot stands unresolved 453ms
+   ✓ the keys of the cutting tree (Q241) (3)
+     ✓ a face's key is its parent's and its place; a block is its face; a lane, its junctions and its portals have places of their own in the face's cut 412ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 205ms
+stdout | test/plan-first/written-fusion-river.test.ts > fusion, with a river: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, fusion river: {"districts":227,"lanes":1623,"groups":6,"late":137,"pieces":1821,"moved":3,"seeds":1,"since":0,"minted":6460,"seams":0,"portals":0}
+
+ ✓ |bench| test/plan-first/written-fusion-river.test.ts (13 tests) 995004ms
+   ✓ fusion, with a river: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 90897ms
+     ✓ seed 2 119827ms
+     ✓ seed 3 129710ms
+     ✓ seed 4 95807ms
+     ✓ seed 5 70744ms
+     ✓ seed 6 82314ms
+     ✓ seed 7 84827ms
+     ✓ seed 8 71076ms
+     ✓ seed 9 23992ms
+     ✓ seed 10 90082ms
+     ✓ seed 11 93177ms
+     ✓ seed 12 42539ms
+stdout | test/plan-first/written-integrated-river.test.ts > integrated, with a river: a plan loaded is the plan written by the arena's doors > none of it empty
+plan-first, written, integrated river: {"districts":96,"lanes":2105,"groups":5,"late":65,"pieces":2303,"moved":7,"seeds":1,"since":0,"minted":8761,"seams":443,"portals":350}
+
+ ✓ |bench| test/plan-first/written-integrated-river.test.ts (13 tests) 1034862ms
+   ✓ integrated, with a river: a plan loaded is the plan written by the arena's doors (13)
+     ✓ seed 1 102893ms
+     ✓ seed 2 134502ms
+     ✓ seed 3 118054ms
+     ✓ seed 4 92065ms
+     ✓ seed 5 74922ms
+     ✓ seed 6 89352ms
+     ✓ seed 7 85482ms
+     ✓ seed 8 64503ms
+     ✓ seed 9 23918ms
+     ✓ seed 10 90061ms
+     ✓ seed 11 99843ms
+     ✓ seed 12 59257ms
+
+ Test Files  12 passed (12)
+      Tests  146 passed (146)
+   Start at  15:34:11
+   Duration  1467.45s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/b03-s16-work/related/c.01.json

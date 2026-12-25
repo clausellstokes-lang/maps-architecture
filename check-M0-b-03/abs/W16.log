@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-b-03/m2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 349588859 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=349588859 draws the same cases (Q96, C-0057)
+ ❯ |bench| test/plan-first/zz-grouped-abs.test.ts (4 tests | 2 failed) 23986ms
+   ❯ a grouped run hands on what its plans hold (4)
+     × integrated 1 7494ms
+     × integrated 3 5595ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/plan-first/zz-grouped-abs.test.ts > a grouped run hands on what its plans hold > integrated 1
+ FAIL  |bench| test/plan-first/zz-grouped-abs.test.ts > a grouped run hands on what its plans hold > integrated 3
+TypeError: Cannot read properties of undefined (reading 'live')
+ ❯ test/plan-first/zz-grouped-abs.test.ts:18:42
+     16|     expect(plans).toHaveLength(asked.length);
+     17|     const minted = plans.flatMap((p) => p.minted.map((m) => m.id));
+     18|     const live = new Set(town.out.infill.live.map((e) => e.id));
+       |                                          ^
+     19|     const portals = plans.flatMap((p) => p.lanes.flatMap((l) => l.port…
+     20|     const inSeams = new Set(town.out.infill.seams.flatMap((s) => s.por…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  12:28:26
+   Duration  27.35s (tests 88%, transform 10%, import 2%)
+
