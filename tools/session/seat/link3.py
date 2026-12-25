@@ -35,7 +35,7 @@ def resolve(theirs_records=()):
 assert git('status','--porcelain').stdout=='','worktree not clean'
 git('checkout','-q','-f','--detach',GJ,ok=True); print('on',GJ[:9])
 r=git('merge','--no-commit','--no-ff',HD); print('head:',r.returncode); resolve()
-git('commit','-q','-m','The wall group, arm A: the managing branch joined into M0-c-01 S15 as built'+TR,ok=True)
+git('commit','-q','-m',os.environ.get('MSG','The wall group, arm A: the managing branch joined into M0-c-01 S15 as built')+TR,ok=True)
 if GL!='-':
     r=git('merge','--no-commit','--no-ff',GL); print('GL:',r.returncode); resolve(('check-M0-c-01-notes.json',))
     git('commit','-q','-m',"The wall group, arm A: the closing check of M0-c-01 S9 joined (two tests owed, built in S11)"+TR,ok=True)
