@@ -8,20 +8,18 @@ import { wayLines } from '@plat/layout';
 import { describe, expect, it } from 'vitest';
 import { quantile7, type MetricWay } from '../../../src/metrics/index.js';
 import { handGrown } from './hand.js';
-import { GROUND, measured } from './support.js';
+import { fromOrigin, GROUND, measured } from './support.js';
 
 /** The drift windows of the hand area's grown streets, each read from its origin. */
 function windows(regime: 'dense_core' | 'ribbon', seeds: readonly number[]): number[] {
   const out: number[] = [];
   for (const seed of seeds) {
     const g = handGrown(regime, seed);
-    const origin = new Map(g.rec.streets.map((s) => [s.way.id, s.points[0]]));
+    const street = new Map(g.rec.streets.map((s) => [s.way.id, s.way]));
     const ways: MetricWay[] = [];
     for (const l of wayLines(g.k, g.rec.streets.map((s) => s.way.id), GROUND)) {
-      const o = origin.get(l.way)!;
       l.runs.forEach((run, i) => {
-        const z = run.points[run.points.length - 1];
-        ways.push({ id: `${l.way}#${String(i)}`, class: 'secondary', line: z.x === o.x && z.y === o.y ? run.points.slice().reverse() : run.points, grown: true, organic: true });
+        ways.push({ id: `${l.way}#${String(i)}`, class: 'secondary', line: fromOrigin(g.k, street.get(l.way)!, run.points), grown: true, organic: true });
       });
     }
     out.push(...((measured('growth.drift600m', { ways }) as readonly number[] | null) ?? []));

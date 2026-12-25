@@ -134,7 +134,9 @@ describe('S5c on a walled hand case', () => {
     }
   });
 
-  it('at growthArea’s own spacing — seeds half a seed spacing apart, the sides alternating — every seed’s street grows, on both sides (C-0260 (1))', () => {
+  // Sixteen hand areas each, their time all growth's: 5 to 7 s on a loaded container, over vitest's default limit of 5 s. The
+  // 60 s of this row and of the bent arterial's is a guard, no measure of speed (Q229 (a)).
+  it('at growthArea’s own spacing — seeds half a seed spacing apart, the sides alternating — every seed’s street grows, on both sides (C-0260 (1))', { timeout: 60_000 }, () => {
     for (const regime of ['dense_core', 'ribbon'] as const) {
       const rules = handCase(regime).area.rules;
       const half = rules.seedSpacingCm / 2;
@@ -178,7 +180,7 @@ describe('S5c on a walled hand case', () => {
     }
   });
 
-  it('on a bent arterial at growthArea’s spacing — 8° (walled) and 6° (ribbon) per seed spacing, short segments — every seed’s street grows, on its own side (C-0262 (1))', () => {
+  it('on a bent arterial at growthArea’s spacing — 8° (walled) and 6° (ribbon) per seed spacing, short segments — every seed’s street grows, on its own side (C-0262 (1))', { timeout: 60_000 }, () => {
     for (const regime of ['dense_core', 'ribbon'] as const) {
       const rules = handCase(regime).area.rules;
       const half = rules.seedSpacingCm / 2;

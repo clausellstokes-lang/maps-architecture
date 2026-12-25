@@ -151,4 +151,15 @@ describe("S5d's rim: a street of several steps keeps the part on its main road (
     const v = from !== null && from.view === 'vertices' ? from.vertices[0] : -1;
     expect.soft([g.k.plat(GROUND).vertices.x[v], g.k.plat(GROUND).vertices.y[v]]).toEqual([st.points[0].x, st.points[0].y]);
   });
+
+  it('seed 31: `way:55`, a lane that the trim cuts to 32 cm, stays: for their length secondaries alone are pruned (N-s8c-4)', { timeout: 240_000 }, () => {
+    const bandsCm2 = fixtureGrown(31, SMALL).run.capacity[2].check.landByBand.map((l) => l * 4);
+    const g = grownRun(flatFixture(31, SMALL), { demandOf: (k) => (k === 3 ? { bandsCm2 } : undefined) });
+    const d = g.run.capacity[2];
+    expect.soft(d.rimPrune?.refused).toEqual({});
+    expect.soft(d.rimPrune?.trimmed.find((q) => q.way === 'way:55')?.cutAt).toEqual({ x: 61_851, y: -7_252 });
+    expect.soft(d.rimPrune?.pruned.map((q) => q.way)).toEqual(['way:54', 'way:46', 'way:37', 'way:29', 'way:26']);
+    const st = d.rim?.streets.find((s) => s.way.id === 'way:55');
+    expect.soft([st?.way.class, st?.ends, st?.provisional, Math.round(polyLength(st?.points ?? []))]).toEqual(['lane', 'dead', false, 32]);
+  });
 });

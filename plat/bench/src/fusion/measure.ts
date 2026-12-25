@@ -197,9 +197,20 @@ function count(m: Record<string, number>, k: string, by = 1): void {
 // ---- the street network ------------------------------------------------------------------------------------------------
 
 /**
+ * Where a grown street starts in the arena: the vertex of its `from` junction. The record's first point is the point asked
+ * for, which the insertion may have laid elsewhere (§3.6), so a line's direction is never read from it.
+ */
+function originOf(d: Derivation, way: Way): LatticePoint {
+  const r = way.from.kind === 'junction' ? d.model.kernel.resolve({ role: 'junction', entity: way.from.id, ordinal: 0 }, GROUND) : null;
+  if (r === null || r.view !== 'vertices' || r.vertices.length !== 1) throw new Error(`fusion: ${way.id} has no from junction on one vertex`);
+  const { x, y } = d.model.kernel.plat(GROUND).vertices;
+  return { x: x[r.vertices[0]], y: y[r.vertices[0]] } as LatticePoint;
+}
+
+/**
  * The run's street network as M0-k-05's MetricDoc: every way of S4 / S5 (the growth state's) and every S8 lane, each
- * run of its committed spine; S5c's streets marked grown and organic and read from their origin (C-0258 (5)); the
- * outermost wall line closed.
+ * run of its committed spine; S5c's streets marked grown and organic and read from their origin, the vertex of their
+ * `from` junction (C-0258 (5)); the outermost wall line closed.
  */
 export function metricDocOf(d: Derivation): MetricDoc {
   const data = d.model.data;
@@ -208,7 +219,7 @@ export function metricDocOf(d: Derivation): MetricDoc {
   const lanes = (data.get('lanes') as readonly Way[] | undefined) ?? [];
   if (state === undefined) return { ways: [] };
   const streets = s5 === undefined ? [] : [...s5.growth.flatMap((g) => g.streets), ...s5.capacity.flatMap((c) => (c.rim === null ? [] : c.rim.streets))];
-  const origin = new Map(streets.map((s) => [s.way.id, s.points[0]]));
+  const origin = new Map(streets.map((s) => [s.way.id, originOf(d, s.way)]));
   const all: Way[] = [...state.ways, ...lanes];
   const cls = new Map(all.map((w) => [w.id, w.class]));
   const ways: MetricWay[] = [];

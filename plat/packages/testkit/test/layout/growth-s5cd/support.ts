@@ -2,8 +2,9 @@
 // the run read back from the arena into M0-k-05's MetricDoc (every way's committed line; S5c's streets marked grown
 // and organic; the outermost curtain wall), so M0-k-05's METRICS measure our output — one metricVersion, never a second
 // measurement (N-08). The package is reached only through `@plat/layout` (C-0122).
-import { attachIndex, createKernel, createPlat, type Kernel, type Plat, type PlatKey } from '@plat/kernel';
+import { attachIndex, createKernel, createPlat, type Kernel, type LatticePoint, type Plat, type PlatKey } from '@plat/kernel';
 import { commitS3Slice, flatFixture, runS4, runS5, s3Slice, wayLines, type FlatFixtureOptions, type S5Run } from '@plat/layout';
+import type { Way } from '@plat/model';
 import { metricById, type MetricDoc, type MetricWay } from '../../../src/metrics/index.js';
 
 export const GROUND: PlatKey = { layer: 'ground', part: 0 };
@@ -30,23 +31,41 @@ export function fixtureRun(seed: number, fx: FlatFixtureOptions = {}): FixtureRu
   return { plat, k, run: run.value };
 }
 
+/** The arena point a way's end junction stands on (null: a bearing, or a row on no single vertex). */
+export function vertexOf(k: Kernel, end: Way['from']): LatticePoint | null {
+  const r = end.kind === 'junction' ? k.resolve({ role: 'junction', entity: end.id, ordinal: 0 }, GROUND) : null;
+  if (r === null || r.view !== 'vertices' || r.vertices.length !== 1) return null;
+  const { x, y } = k.plat(GROUND).vertices;
+  return { x: x[r.vertices[0]], y: y[r.vertices[0]] } as LatticePoint;
+}
+
 /**
- * The run as M0-k-05's MetricDoc: every way's committed runs, S5c's streets grown and organic, the outermost wall. A grown
- * street's line reads from its origin, as it grew (C-0254 (13), C-0258): the arena stores a run in either direction, and
- * the growth-drift windows count from a line's start.
+ * A grown street's run, read from its origin as it grew (C-0254 (13), C-0258): the arena stores a run in either direction,
+ * and the growth-drift windows count from a line's start. That origin is its `from` junction's vertex, never the record's
+ * first point: that is the point asked for, which the insertion may have laid elsewhere (§3.6).
+ */
+export function fromOrigin(k: Kernel, way: Way, run: readonly LatticePoint[]): readonly LatticePoint[] {
+  const o = vertexOf(k, way.from);
+  if (o === null) throw new Error(`fromOrigin: ${way.id} has no from junction on one vertex`);
+  const z = run[run.length - 1];
+  return z.x === o.x && z.y === o.y ? run.slice().reverse() : run;
+}
+
+/**
+ * The run as M0-k-05's MetricDoc: every way's committed runs, S5c's streets grown and organic and read from their origin,
+ * the outermost wall.
  */
 export function metricDoc(r: FixtureRun, opts: { readonly arenaOrder?: boolean } = {}): MetricDoc {
   const st = r.run.state;
   const streets = [...r.run.growth.flatMap((g) => g.streets), ...r.run.capacity.flatMap((d) => (d.rim === null ? [] : d.rim.streets))];
-  const origin = new Map(streets.map((s) => [s.way.id, s.points[0]]));
+  const street = new Map(streets.map((s) => [s.way.id, s.way]));
   const cls = new Map(st.ways.map((w) => [w.id, w.class]));
   const ways: MetricWay[] = [];
   for (const l of wayLines(r.k, st.ways.map((w) => w.id), GROUND)) {
-    const o = origin.get(l.way);
+    const grown = street.get(l.way);
     l.runs.forEach((run, i) => {
-      const z = run.points[run.points.length - 1];
-      const line = o !== undefined && opts.arenaOrder !== true && z.x === o.x && z.y === o.y ? run.points.slice().reverse() : run.points;
-      ways.push({ id: l.runs.length === 1 ? l.way : `${l.way}#${String(i)}`, class: cls.get(l.way) ?? 'secondary', line, grown: o !== undefined, organic: true });
+      const line = grown !== undefined && opts.arenaOrder !== true ? fromOrigin(r.k, grown, run.points) : run.points;
+      ways.push({ id: l.runs.length === 1 ? l.way : `${l.way}#${String(i)}`, class: cls.get(l.way) ?? 'secondary', line, grown: grown !== undefined, organic: true });
     });
   }
   let wall: MetricDoc['wall'];

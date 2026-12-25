@@ -373,6 +373,13 @@ describe('the trim asks what else stands on the part it removes, just beyond the
     expect.soft(c.rec.streets.map((s) => s.provisional)).toEqual(short ? [] : [false]);
   });
 
+  it('two other chains on the part to go, 20 and 50 cm beyond the boundary: the cut lands on the nearer (N-s8c-1)', () => {
+    const c = byHand(6_500, [[-3_500, 5_020], [0, 5_020]], 5_000, null);
+    layRows(c.k, [P(3_500, 5_050), P(0, 5_050)], 'way:8', []);
+    expect.soft(trimmed(c)).toEqual([{}, [['way:20', 0, 5_020]], []]);
+    expect.soft(chain(c.k, 'way:8').flat()).toContainEqual([0, 5_050]);
+  });
+
   it("control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways", () => {
     const c = byHand(3_250, [[0, 2_000], [3_500, 2_000]], 2_010, 'junction:2');
     expect.soft(trimmed(c)).toEqual([{}, [['way:20', 0, 2_000]], []]);

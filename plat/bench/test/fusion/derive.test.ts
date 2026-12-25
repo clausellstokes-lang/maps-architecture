@@ -10,20 +10,28 @@ import type { District, Way } from '@plat/model';
 import { bandOf, defaultBandCuts, loadWorkLimits } from '@plat/tables';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { derive, measure, metricDocOf, ringCentroid, roadsLeaving, stripFaces, wallLines, type Derivation, type SeedRecord } from '../../src/fusion/index.js';
-import { faceInside } from '../../src/fusion/runs.js';
+import { faceInside, GROUND } from '../../src/fusion/runs.js';
 import { TEST_SIZE } from './support.js';
 
 const runs: Record<'fusion' | 'integrated', { d: Derivation; r: SeedRecord }> = {} as never;
 
 beforeAll(() => {
   for (const kind of ['fusion', 'integrated'] as const) {
-    const d = derive(kind, 1, TEST_SIZE);
+    const d = derive(kind, 2, TEST_SIZE);
     runs[kind] = { d, r: measure(d) };
   }
 }, 600_000);
 
 function state(d: Derivation): GrowthState {
   return d.model.data.get('s5.growth') as GrowthState;
+}
+
+/** The point of the arena a way's end junction stands on. */
+function vertexOf(d: Derivation, end: Way['from']): { x: number; y: number } | null {
+  if (end.kind !== 'junction') return null;
+  const r = d.model.kernel.resolve({ role: 'junction', entity: end.id, ordinal: 0 }, GROUND);
+  const { x, y } = d.model.kernel.plat(GROUND).vertices;
+  return r.view === 'vertices' && r.vertices.length === 1 ? { x: x[r.vertices[0]], y: y[r.vertices[0]] } : null;
 }
 
 function lanes(d: Derivation): readonly Way[] {
@@ -130,23 +138,23 @@ describe('both runs', () => {
           if (runsOf.length !== 1) continue;
           grown += 1;
           expect(runsOf[0].grown).toBe(true);
-          expect(runsOf[0].line[0]).toEqual(s.points[0]);
+          expect(runsOf[0].line[0]).toEqual(vertexOf(d, s.way.from));
         }
       }
       expect(grown).toBeGreaterThan(0);
       expect(doc.wall).toEqual(wallLines(state(d)).at(-1)?.ring);
       // A street whose committed run ends at its origin is read reversed (C-0258 (5)): plant one by recording the
-      // first single-run street's points end-first, so its origin is the run's last vertex.
+      // first single-run street's two end junctions the other way round, so its origin is the run's last vertex.
       const one = s5.growth.flatMap((g) => g.streets).find((s) => doc.ways.filter((w) => w.id.split('#')[0] === s.way.id).length === 1);
       expect(one).toBeDefined();
       if (one === undefined) return;
-      const flipped = { ...s5, growth: s5.growth.map((g) => ({ ...g, streets: g.streets.map((s) => (s === one ? { ...s, points: s.points.slice().reverse() } : s)) })) };
+      const flipped = { ...s5, growth: s5.growth.map((g) => ({ ...g, streets: g.streets.map((s) => (s === one ? { ...s, way: { ...s.way, from: s.way.to, to: s.way.from } } : s)) })) };
       const data = new Map(d.model.data);
       data.set('s5', flipped);
       const doc2 = metricDocOf({ ...d, model: { ...d.model, data, kernel: d.model.kernel } as typeof d.model });
       const w2 = doc2.ways.find((w) => w.id === one.way.id);
       const w1 = doc.ways.find((w) => w.id === one.way.id);
-      expect(w2?.line[0]).toEqual(one.points[one.points.length - 1]);
+      expect(w2?.line[0]).toEqual(vertexOf(d, one.way.to));
       expect(w2?.line).toEqual(w1?.line.slice().reverse());
     });
 

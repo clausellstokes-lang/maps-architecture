@@ -559,4 +559,103 @@ describe('an unwalled stage’s boundary', () => {
     expect(v.provisional).toBe(true);
     expect(v.to).toEqual(P(3_000, 0));
   });
+
+  it('met twice by one step (a bay narrower than it), it is left in the bay: midway between the two meetings, never beyond the second', () => {
+    const at = (x: number): Feature => ({ a: P(x, -50_000), b: P(x, 50_000), kind: 'boundary' });
+    const to = (xs: readonly number[]): unknown => {
+      const v = legal(step(0), ctxOf(xs.map(at), { ...ribbon, bias: false }));
+      return v.verdict === 'accept' ? [v.ends, v.provisional, v.to.x, v.to.y] : v;
+    };
+    expect.soft(to([1_000, 1_600])).toEqual(['boundary', true, 1_300, 0]);
+    // out, in again and out: it ends in the nearest bay (halfway to the last meeting lies inside)
+    expect.soft(to([1_000, 1_200, 2_600])).toEqual(['boundary', true, 1_100, 0]);
+    // the bay's far side stands at the step's own end, where a later street could end on it
+    expect.soft(to([1_000, 3_000])).toEqual(['boundary', true, 2_000, 0]);
+    // out exactly through a vertex of the outline (two of its sides met at one point): the step ends on it
+    const corner = [{ a: P(3_000, -50_000), b: P(2_000, 0) }, { a: P(2_000, 0), b: P(3_000, 50_000) }].map((f): Feature => ({ ...f, kind: 'boundary' }));
+    const v = legal(step(0), ctxOf(corner, { ...ribbon, bias: false }));
+    expect.soft(v.verdict === 'accept' && [v.ends, v.provisional, v.to.x, v.to.y]).toEqual(['boundary', true, 2_000, 0]);
+    // shortened to the bay's middle and put on the lattice, (1 300, 2), the step turns over another tip, (700, 1): asked again, it ends there
+    const tip = [{ a: P(200, 2_001), b: P(700, 1) }, { a: P(700, 1), b: P(1_200, 2_001) }].map((f): Feature => ({ ...f, kind: 'boundary' }));
+    const w = legal(step(Math.atan2(3.8, 3_000)), ctxOf([at(1_000), at(1_600), ...tip], { ...ribbon, bias: false }));
+    expect.soft(w.verdict === 'accept' && [w.ends, w.provisional, w.to.x, w.to.y]).toEqual(['boundary', true, 700, 1]);
+  });
+});
+
+describe('the exact side of a line no street passes (a setback line, a shore, a reservation, a stage’s boundary)', () => {
+  const kinds = ['band', 'shore', 'reservation', 'boundary'] as const;
+  const read = (c: StepCandidate, f: Feature): unknown => {
+    const v = legal(c, ctxOf([f], f.kind === 'boundary' ? { ...ribbon, bias: false } : noBias));
+    return v.verdict === 'accept' ? [v.ends, v.to.x, v.to.y] : v.why;
+  };
+
+  it('the last knot half a centimetre before it: the step meets it', () => {
+    for (const kind of kinds) {
+      // the line passes x = 0.5 at y = 0; the start (0, 0) stands before it
+      const got = read(step(0), { a: P(0, -50_000), b: P(1, 50_000), kind });
+      expect.soft(got, kind).toEqual(kind === 'boundary' ? ['boundary', 3_000, 0] : 'short');
+    }
+  });
+
+  it('from that knot a step back into the stage goes on, as from one 20 m inside, whose step out is provisional', () => {
+    const edge: Feature = { a: P(0, -50_000), b: P(1, 50_000), kind: 'boundary' };
+    expect(legal(step(Math.PI), ctxOf([edge], ribbon))).toMatchObject({ verdict: 'accept', ends: null, provisional: false });
+    expect(legal(step(0, { at: P(-2_000, 0) }), ctxOf([edge], ribbon))).toMatchObject({ verdict: 'accept', ends: 'boundary', provisional: true });
+  });
+
+  it('the step’s end rounded across it: the step ends there, on the near side; the boundary’s is provisional, beyond it', () => {
+    for (const kind of kinds) {
+      // the step ends at x = 2 999.6, before the line (x = 2 999.8 at y = 0); on the lattice it ends at x = 3 000, beyond it
+      const got = read(step(0, { stepCm: 2_999.6 }), { a: P(2_999, -40_000), b: P(3_000, 10_000), kind });
+      expect.soft(got, kind).toEqual(kind === 'boundary' ? ['boundary', 3_000, 0] : [kind, 2_999, 0]);
+    }
+  });
+
+  it('a corner of it that the path as laid alone touches: the step ends at the corner, not at its own end', () => {
+    for (const kind of kinds) {
+      // at x = 2 200 the path asked for passes y = 1.03, over the corner (2 200, 1); the path as laid, to (3 000, 1), passes 0.73
+      const lines = [{ a: P(1_700, -2_000), b: P(2_200, 1) }, { a: P(2_200, 1), b: P(2_700, -2_000) }].map((f): Feature => ({ ...f, kind }));
+      const v = legal(step(Math.atan2(1.4, 3_000)), ctxOf(lines, kind === 'boundary' ? { ...ribbon, bias: false } : noBias));
+      expect.soft(v.verdict === 'accept' && [v.ends, v.provisional, v.to.x, v.to.y], kind).toEqual([kind, kind === 'boundary', 2_200, 1]);
+    }
+  });
+
+  it('a line that the step runs along is not met but run beside, and refused; out through a corner of the boundary whose next side it runs along, the step ends at the corner', () => {
+    for (const kind of kinds) expect.soft(read(step(0), { a: P(2_000, 0), b: P(9_000, 0), kind }), kind).toBe('parallel');
+    const sides = [{ a: P(1_000, -50_000), b: P(2_000, 0) }, { a: P(2_000, 0), b: P(9_000, 0) }].map((f): Feature => ({ ...f, kind: 'boundary' }));
+    for (const ring of [sides, sides.map((f) => ({ ...f, a: f.b, b: f.a })).reverse()]) {
+      const v = legal(step(0), ctxOf(ring, { ...ribbon, bias: false }));
+      expect.soft(v.verdict === 'accept' && [v.ends, v.provisional, v.to.x, v.to.y]).toEqual(['boundary', true, 2_000, 0]);
+    }
+  });
+
+  it('a T is bent to its square foot, and a near miss joined at its foot, only where none stands before the foot', () => {
+    // way:3 stands 10° off square: its square foot from (0, 0) is (2 424.6, −427.5)
+    const way3 = way(P(-6_316, -50_000), P(11_316, 50_000), 'primary', 'way:3');
+    const ends = (stepCm: number, before: Feature[]): unknown => {
+      const v = legal(step(0, { stepCm }), ctxOf([way3, ...before], noBias));
+      return v.verdict === 'accept' && [v.ends, v.via, v.to.x, v.to.y];
+    };
+    const wall: Feature = { a: P(1_500, -150), b: P(1_500, -400), kind: 'reservation' };
+    expect.soft(ends(3_000, [])).toEqual(['T', 'hit', 2_424, -428]);
+    expect.soft(ends(3_000, [wall])).toEqual(['T', 'hit', 2_500, 0]);
+    expect.soft(ends(2_400, [])).toEqual(['T', 'nearMiss', 2_424, -428]);
+    expect.soft(ends(2_400, [wall])).toEqual([null, null, 2_400, 0]);
+    // a tip that the path to the foot touches as laid alone (299.7 asked, 300.05 laid at x = 1 700) stands before it too
+    const tip = [{ a: P(1_600, -900), b: P(1_700, -300) }, { a: P(1_700, -300), b: P(1_800, -900) }].map((f): Feature => ({ ...f, kind: 'reservation' }));
+    expect.soft(ends(3_000, tip)).toEqual(['T', 'hit', 2_500, 0]);
+    expect.soft(ends(2_400, tip)).toEqual([null, null, 2_400, 0]);
+  });
+
+  it('a near miss on a corner of a way: the way’s other piece, which starts at that corner, does not stand before it', () => {
+    const v = legal(step(0), ctxOf([way(P(5_000, -3_000), P(3_400, 100), 'primary', 'way:3'), way(P(3_400, 100), P(5_000, 3_200), 'primary', 'way:3')], noBias));
+    expect(v.verdict === 'accept' && [v.ends, v.via, v.to.x, v.to.y]).toEqual(['T', 'nearMiss', 3_400, 100]);
+  });
+
+  it('a way is met from one centimetre on: the way the step leaves is none it meets', () => {
+    for (const x of [0, 1]) {
+      const v = legal(step(0), ctxOf([{ ...way(P(0, -50_000), P(x, 50_000), 'primary', 'way:3') }], noBias));
+      expect.soft(v.verdict === 'accept' && [v.ends, v.to.x, v.to.y], `${String(x)}`).toEqual([null, 3_000, 0]);
+    }
+  });
 });

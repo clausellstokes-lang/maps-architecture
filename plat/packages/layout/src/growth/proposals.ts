@@ -25,7 +25,9 @@
 // Ways are `way:<n>` after every standing way (no mint, as S4's and S5b's, C-0244 (7)), each keyed by the growth stage in
 // acceptance order (its lineage: the stage's unit, S5, the acceptance index); junctions `junction:<n>` likewise: a `T`
 // where a street leaves its arterial or parent and where it ends on a way, an `X` where it crosses one, an `end` at a
-// dead end (the setback line, a shore, a reservation, a rejected step).
+// dead end (the setback line, a shore, a reservation, a rejected step). A row's kind is read off the arena, where the
+// insertion laid its vertex: a street that stops on another way ends there in a `T`, and an `X` where one of its two ways
+// starts or stops is a `T` (Q276).
 import {
   BinaryHeap,
   compareKeys,
@@ -34,6 +36,9 @@ import {
   dmath,
   err,
   ok,
+  outgoing,
+  rowKey,
+  rowsOn,
   STAGES,
   type HalfEdgeId,
   type Kernel,
@@ -46,6 +51,7 @@ import {
   type PlatKey,
   type StageId,
   type Stream,
+  type VertexId,
 } from '@plat/kernel';
 import { lineageHash, TOWN_ROOT, type Cdeg, type Cm, type Id, type Junction, type Rung, type Scope, type Stage, type StageContext, type Way, type WayClass, type WorkLimitLaw } from '@plat/model';
 import { TOWN_ROOT as TOWN_HANDLE } from '@plat/site';
@@ -102,7 +108,7 @@ export interface GrownStreet {
    */
   side?: 1 | -1;
   readonly points: LatticePoint[];
-  /** How it ends: as `legal` ended it, `dead` (a rejected step, its segments run out, the queue closed). */
+  /** How it ends: as `legal` ended it; where its walk stops (a rejected step, its segments run out, the queue closed) `dead`, or `T` on a way that stands there. */
   ends: EndKind | 'dead' | null;
   /** The way or junction it ends on (a T, a snap), and how its last step reached it. */
   meets: Id | null;
@@ -283,6 +289,78 @@ export function idNumber(id: Id, prefix: string): number {
 /** The growth stage k's lineage (§6.3: the unit of S5's ways): the town's unit, S5, creation index k. */
 export function growthStageLineage(key: PlatKey, k: number, reroll = 0): LineageHash {
   return lineageHash({ arena: key, unit: lineageHash(TOWN_ROOT), stage: STAGES.S5 as StageId, epoch: 0, index: k, reroll });
+}
+
+/** A street's line as the arena holds it, read from its origin: its points, its half-edges and its vertices, in order. */
+export interface StreetLine {
+  readonly points: LatticePoint[];
+  readonly halfEdges: HalfEdgeId[];
+  readonly vertices: VertexId[];
+}
+
+/**
+ * The arena's run of a street, read from the street's origin (a chain's run order is the arena's, not the insert's): the end
+ * that stands on the vertex of its `from` junction. The street's first step laid that junction's row on its first point, and
+ * the row goes where the insertion carries the point — onto a standing vertex, or onto the lattice point beside it on an
+ * oblique way (§3.6) — while the record keeps the points asked for, which need be no vertices at all. Null where the way has
+ * no single run, or the row stands on neither of its ends.
+ */
+export function streetLine(kernel: Kernel, key: PlatKey, way: Way): StreetLine | null {
+  const runs = wayLines(kernel, [way.id], key)[0].runs;
+  if (runs.length !== 1 || way.from.kind !== 'junction') return null;
+  const at = kernel.resolve({ role: 'junction', entity: way.from.id, ordinal: 0 }, key);
+  const origin = at.view === 'vertices' && at.vertices.length === 1 ? at.vertices[0] : -1;
+  const points = runs[0].points.slice();
+  const halfEdges = runs[0].halfEdges.map((h) => h as HalfEdgeId);
+  const p = kernel.plat(key);
+  const vertices = [...halfEdges, halfEdges[halfEdges.length - 1] ^ 1].map((h) => p.halfEdges.origin[h] as VertexId);
+  if (vertices[0] !== origin) for (const list of [points, halfEdges, vertices]) list.reverse();
+  return vertices[0] === origin ? { points, halfEdges, vertices } : null;
+}
+
+/** The ways that stand on a vertex, one entry a half-edge: twice where a way runs through, once where it starts or stops. */
+function waysAt(kernel: Kernel, key: PlatKey, v: VertexId): Id[] {
+  const p = kernel.plat(key);
+  return outgoing(p, v)
+    .flatMap((h) => rowsOn(p, 'edge', h).map((r) => rowKey(p, r)))
+    .filter((r) => r.role === 'way')
+    .map((r) => r.entity);
+}
+
+/**
+ * The crossings that are none: on the vertex of each one of its two ways starts or stops, so they meet there in a T (an X
+ * of four arms is one by count). Read when S5c's batch closes, since a street whose tip is crossed may still go on, and
+ * after the trim, whose cut may land on one.
+ */
+export function falseCrossings(kernel: Kernel, key: PlatKey, junctions: readonly Junction[]): Junction[] {
+  return junctions.filter((j) => {
+    const at = j.kind === 'X' && j.arms.length === 2 ? kernel.resolve(j.vertex, key) : null;
+    if (at?.view !== 'vertices') return false;
+    const ways = waysAt(kernel, key, at.vertices[0]);
+    return j.arms.some((a) => ways.indexOf(a) === ways.lastIndexOf(a));
+  });
+}
+
+/**
+ * The ends that are none: where another way stands on the vertex of a street's `end` and no junction there joins the two
+ * (the insertion laid the end on it, or the trim's cut), they meet there in a T, and the street ends in it as in every other.
+ * Read when the trim and the prune are done, street by street, so that two ends on one vertex give one T.
+ */
+export function joinEnds(kernel: Kernel, key: PlatKey, rec: Pick<S5cRecord, 'streets' | 'junctions'>, set: (j: Junction) => void): void {
+  for (const st of rec.streets) {
+    const to = st.way.to;
+    const j = to.kind === 'junction' ? rec.junctions.find((x) => x.id === to.id && x.kind === 'end') : undefined;
+    const at = j === undefined ? null : kernel.resolve(j.vertex, key);
+    if (j === undefined || at?.view !== 'vertices' || at.vertices.length !== 1) continue;
+    const p = kernel.plat(key);
+    const rows = rowsOn(p, 'vertex', at.vertices[0]).map((r) => rowKey(p, r).entity);
+    const joined = rec.junctions.filter((x) => rows.includes(x.id) && x.arms.includes(st.way.id)).flatMap((x) => x.arms);
+    const met = waysAt(kernel, key, at.vertices[0]).filter((w) => !joined.includes(w)).sort(compareKeys).at(0);
+    if (met === undefined) continue;
+    set({ ...j, arms: [met, st.way.id].sort(compareKeys), kind: 'T' });
+    st.ends = 'T';
+    st.meets = met;
+  }
 }
 
 /** The segments of a polyline (closed: its closing side too). */
@@ -606,39 +684,42 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
 
     const insertDefault = (points: readonly LatticePoint[], wayId: Id, knots: readonly Knot[]): KernelResult<unknown> =>
       kernel.geom.insertChain(o, points, [{ role: 'way', entity: wayId }], 'optional', { pinned: points.map((_, i) => i), knots });
-    /** A vertex of the way at `at` given a junction row (the doors' way to add a vertex row: splitThrough, §3.4). */
-    const mark = (wayId: Id, at: LatticePoint, jId: Id): boolean => {
-      const res = kernel.resolve({ role: 'way', entity: wayId }, key);
-      if (res.view !== 'edges') return false;
-      const p = kernel.plat(key);
-      for (const run of res.runs) {
-        for (const h of run) {
-          for (const e of [h, h ^ 1]) {
-            const v = p.halfEdges.origin[e];
-            if (p.vertices.x[v] !== at.x || p.vertices.y[v] !== at.y) continue;
-            const s = kernel.geom.splitThrough(o, e as HalfEdgeId, at, { role: 'junction', entity: jId, ordinal: 0 });
-            return s.ok;
-          }
-        }
-      }
-      return false;
-    };
     /**
-     * The street's end at a dead end: an `end` junction at its last vertex — or, where the kernel will not mark that
-     * vertex, a bearing for its `to`, counted among the record's intermediates (never a refusal: the street stands).
+     * The street's end where its walk stops (a rejected step, its segments run out, the queue closed): the last vertex of its
+     * line in the arena, not the point its last step asked for, which the insertion may have laid elsewhere (§3.6) — on the
+     * wall's setback line, or back on the way the step had just crossed. Where that vertex holds a crossing of the street's
+     * own, it never crossed: the crossing is the T it ends in (its kind is read when the batch closes). Where another way
+     * stands there that no junction of its own joins to it, it ends on that way in a T; else on an `end` junction. An end the
+     * kernel will not mark (its work limit) leaves a bearing for the street's `to`, counted among the record's intermediates
+     * (never a refusal: the street stands).
      */
     const deadEnd = (P: Proposal): void => {
       const st = P.street;
       if (st === null || st.ends !== null) return;
       st.ends = 'dead';
-      const j = newJunction(P.at, [st.way.id], 'end');
-      if (!mark(st.way.id, P.at, j.id)) {
-        rec.junctions.pop();
-        st.way.to = { kind: 'bearing', bearingCdeg: bearingCdeg(dmath.cos(P.heading), dmath.sin(P.heading)) as Cdeg };
-        rec.intermediates['W_END_UNMARKED'] = (rec.intermediates['W_END_UNMARKED'] ?? 0) + 1;
-        return;
+      const line = streetLine(kernel, key, st.way);
+      if (line !== null) {
+        const p = kernel.plat(key);
+        const v = line.vertices[line.vertices.length - 1];
+        const at = line.points[line.points.length - 1];
+        const rows = rowsOn(p, 'vertex', v).map((r) => rowKey(p, r).entity);
+        const own = rec.junctions.filter((j) => j.arms.includes(st.way.id) && rows.includes(j.id));
+        const crossing = own.find((j) => j.kind === 'X');
+        const joined = [st.way.id, ...own.flatMap((j) => j.arms)];
+        const met = crossing?.arms.find((a) => a !== st.way.id) ?? waysAt(kernel, key, v).filter((w) => !joined.includes(w)).sort(compareKeys).at(0);
+        const row = { role: 'junction', entity: `junction:${String(nextJunction)}`, ordinal: 0 } as const;
+        if (crossing !== undefined || kernel.geom.splitThrough(o, line.halfEdges[line.halfEdges.length - 1], at, row).ok) {
+          const j = crossing ?? newJunction(at, met === undefined ? [st.way.id] : [met, st.way.id], met === undefined ? 'end' : 'T');
+          if (met !== undefined) {
+            st.ends = 'T';
+            st.meets = met;
+          }
+          st.way.to = { kind: 'junction', id: j.id };
+          return;
+        }
       }
-      st.way.to = { kind: 'junction', id: j.id };
+      st.way.to = { kind: 'bearing', bearingCdeg: bearingCdeg(dmath.cos(P.heading), dmath.sin(P.heading)) as Cdeg };
+      rec.intermediates['W_END_UNMARKED'] = (rec.intermediates['W_END_UNMARKED'] ?? 0) + 1;
     };
     /** One attempt's insert of an accepted step: the knots its points take; the way id it would take. */
     const tryInsert = (P: Proposal, v: Accepted, attempt: number): { res: KernelResult<unknown>; wayId: Id; points: LatticePoint[]; knotOf: Map<number, { kind: Junction['kind']; arms: Id[] }> } => {
@@ -648,13 +729,13 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
       if (!same(points[points.length - 1], v.to)) points.push(v.to);
       const knotOf = new Map<number, { kind: Junction['kind']; arms: Id[] }>();
       if (P.street === null) knotOf.set(0, { kind: 'T', arms: [P.origin.way, wayId] });
+      const last = points.length - 1;
+      // A crossing is a knot of its own, on the step's last point too where the lattice puts it there and the walk goes on.
       v.crossings.forEach((c) => {
         const i = points.findIndex((q) => same(q, c.at));
-        if (i > 0 && i < points.length - 1) knotOf.set(i, { kind: 'X', arms: [c.way, wayId] });
+        if (i > 0 && (i < last || v.ends === null)) knotOf.set(i, { kind: 'X', arms: [c.way, wayId] });
       });
-      const last = points.length - 1;
-      const willEnd = v.ends !== null || P.remainingSegments <= 1;
-      if (willEnd && v.ends !== 'snap') {
+      if (v.ends !== null && v.ends !== 'snap') {
         const meets = v.ends === 'T' ? v.meets : null;
         knotOf.set(last, meets === null ? { kind: 'end', arms: [wayId] } : { kind: 'T', arms: [meets, wayId] });
       }
@@ -805,8 +886,7 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
         continue;
       }
       if (P.remainingSegments <= 0) {
-        st.ends = 'dead';
-        st.way.to = { kind: 'junction', id: jIds.get(lastIdx) ?? '' };
+        deadEnd(P);
         continue;
       }
       // The walk advances the heading over the step laid (a deflected or biased step restarts its curvature at 0).
@@ -829,6 +909,7 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
     }
     // The queue closed (empty, or F-WORK): every street still growing ends where it stands.
     for (const P of all) if (P.street !== null && P.street.ends === null) deadEnd(P);
+    for (const j of falseCrossings(kernel, key, rec.junctions)) j.kind = 'T';
     rec.proposalsMade = all.length;
     return ok(rec);
   };
