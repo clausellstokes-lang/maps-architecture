@@ -667,6 +667,38 @@
     "build/M0-c-01-fix-s14",
     "check/M0-c-01-close-s14"
    ]
+  },
+  {
+   "letter": "GP",
+   "session": "session_01FE9mEupstSaMprqQKWx4hV",
+   "branch": "wip/child-b03s12",
+   "created": "2026-12-25T10:02Z",
+   "round": "M0-b-03 S12 (planned blocks written in one step; the commit rung; base 5c9f75da = the head + S11's build, fable; NEXT 16); lands with S11",
+   "lanes": [
+    "build/M0-b-03-fix-s12",
+    "check/M0-b-03-close-s12"
+   ]
+  },
+  {
+   "letter": "GM",
+   "session": "session_01FE9mEwesBsc4KAznwnHrfT",
+   "branch": "wip/child-c02s10",
+   "created": "2026-12-25T10:05Z",
+   "round": "M0-c-02 S10, BUILDONLY (the walls' switch; arm B of the wall chain, base ce5126ca; NEXT 15)",
+   "lanes": [
+    "build/M0-c-02-fix-s10"
+   ]
+  },
+  {
+   "letter": "GQ",
+   "session": "session_01FE9mEvsWAK9xToyPuKtmZ2",
+   "branch": "wip/child-a08s7",
+   "created": "2026-12-25T10:05Z",
+   "round": "M0-a-08 S7 (one exact engine, the overlay deleted; base ce5126ca, fable; NEXT 8); lands with the one change",
+   "lanes": [
+    "build/M0-a-08-fix-s7",
+    "check/M0-a-08-close-s7"
+   ]
   }
  ],
  "runs": [
