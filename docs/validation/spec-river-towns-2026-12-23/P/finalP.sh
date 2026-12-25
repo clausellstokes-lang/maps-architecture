@@ -1,0 +1,5 @@
+cd /home/user/maps-scratch; T=$(cat fr/k.tag); F=$(sed 's/SIX=1/FULL=1/' fr/k.tag); Q=REACH=1200,LEASTHA=3
+for s in $(seq 1 10); do for k in flat river relief-60; do for x in "0:" "1:,LOTS=1,LOTSHARE=8" "2:,LOTS=1,LOTSHARE=8,CLUSTERS=1"; do echo "$k $s 150 $PWD/out/F${x%%:*}.jsonl $T,SH0=25,SH1=45,$Q${x#*:}"; done; done; done > fr/jF; rm -f out/F?.jsonl; fr/sweep.sh $PWD/fr/jF 4 > /tmp/jF.log 2>&1; grep -E "ERROR|THROWN" /tmp/jF.log | head -2
+python3 fr/astray.py out/F?.jsonl; python3 fr/pstat.py out/F0.jsonl out/F1.jsonl out/F2.jsonl; python3 fr/pfig.py out/F0.jsonl out/F2.jsonl
+for s in 45 25; do rm -f out/C$s.jsonl; for t in "flat 2" "river 4" "flat 10" "flat 3" "river 8" "relief-60 7" "relief-60 3" "river 1" "relief-60 5" "river 2"; do echo "$t 150 $PWD/out/C$s.jsonl $F,OUTS=$s,$Q,LOTS=1,LOTSHARE=8,CLUSTERS=1"; done; done > fr/jC; nice fr/sweep.sh $PWD/fr/jC 4 > /tmp/jC.log 2>&1
+for s in 25 45; do echo "== blocks at $s"; python3 fr/eight.py b=out/C$s.jsonl | grep -v "^  b"; python3 fr/noroad.py out/C$s.jsonl | cut -c1-120; python3 fr/uncut.py out/C$s.jsonl | tail -6; python3 fr/pfig.py out/C$s.jsonl; done

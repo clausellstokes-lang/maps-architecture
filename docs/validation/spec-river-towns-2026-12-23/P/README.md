@@ -2,69 +2,65 @@
 
 The owner, 25 December: plots "around the outside of a wall in uneven patches just more condensed along the roads", and at least a quarter of the town outside the walls.
 
-## What was built
+## The three lines
 
-On subject L's trial tree (`joint-with-clusters.diff`, on cdfba8c5; the new file alone is `clusters.ts.txt`):
+| line | where | file |
+|---|---|---|
+| a street does not walk out of its stage | M0-c-05 S10, bound to wip/wall-joined-2 @ ccc53f28 | `c05-s10/` (round, cure, test) |
+| a suburb ends at a reach of its own | M0-c-04 S15, after its LINE 1 | `cap/` |
+| loose clusters of plots | M0-c-04 S15, its last line, with one edit of M0-e-04 S8 | `line-loose.json`, `clusters.ts.txt` |
 
-- **Loose clusters.** 2 to 8 a town, 0.4 to 2 ha each and now and then one of 3 to 5, with 60 to 250 m of open land before them. Half stand on a main road, half on a lane of their own, which may leave its road inside a suburb and come out through its flank. One side of the town in three has none.
-- **A cap on the reach of a suburb,** 600 to 1 200 m by its rank. What does not fit goes into width and to the other roads.
-- **Nothing for wide suburbs:** S5c's own side streets fill them, at every share.
+The whole trial tree is `joint-with-clusters.diff`, on cdfba8c5.
 
-Each cluster is a ring of its own beside the stage's edge. A first form joined it to the edge by a strip along the road. That failed twice: the district stage threw the thin land away as scraps, and strips on two roads could close a ring that streets then filled.
+## The clusters
+
+2 to 8 a town, 0.4 to 2 ha each and one or two of 3 to 5 where much land is asked, with 60 to 250 m of open land before them. They stand on a main road, or on a lane of their own that may leave its road inside a suburb and come out through its flank. One side of the town in three has none. No two are alike: each side of the lane has its own depth, length and beginning, a quarter of the small ones is built on one side alone, and the lane bends twice.
+
+Each is a ring of its own beside the stage's edge. Joining it to the edge by a strip along the road was tried and fails: the district stage threw the thin land away as scraps, and strips on two roads can close a ring that streets then fill.
 
 ## Figures
 
-Thirty towns (flat, river, relief-60, 1 to 10), the share outside drawn over [0.25, 0.45]; medians, range in brackets:
+Thirty towns (flat, river, relief-60, 1 to 10), the share outside drawn over [0.25, 0.45], `outsideLeastHa` 3, the cap on; medians, range in brackets:
 
 | | suburbs alone | with rows and clusters |
 |---|---|---|
 | refused | 0 | 0 |
-| land outside, ha | 135 (106 to 176) | 133 (105 to 176) |
-| farthest house from its gate, m | 1 206 (969 to 1 213) | 1 303 (1 107 to 1 380) |
-| part within 100 m of a main road | 0.56 (0.43 to 0.73) | 0.58 (0.47 to 0.72) |
-| clusters, % of the land outside | | 9 (5 to 12) |
-| with the rows, % | | 11 (7 to 18) |
+| land outside, ha | 135 (106 to 176) | 135 (105 to 176) |
+| farthest house from its gate, m | 1 206 (993 to 1 213) | 1 285 (1 198 to 1 392) |
+| part within 100 m of a main road | 0.55 (0.43 to 0.72) | 0.57 (0.46 to 0.71) |
+| clusters, % of the land outside | | 8 (5 to 12) |
+| with the rows, % | | 10 (6 to 17) |
 
-Walls, gates, bare gates and the count of districts inside are the same in all forms, on all thirty.
+Walls, gates and bare gates are the same in all forms on all thirty; the count of districts inside too, but for relief-60 2 with 17 in place of 16, which the law allows.
 
-To blocks at fixed shares. The first two columns were cut before the rule of the large ones was added, the third with it:
+Ten towns to blocks, all three kinds of land outside:
 
-| share outside | 0.25, ten towns | 0.35, ten towns | 0.45, eight towns |
-|---|---|---|---|
-| refused; short of land | 0; 0 | 0; 0 | 0; 0 |
-| land outside, ha | 76 | 121 | 182 |
-| reach of the farthest suburb, m | 1 034 (to 1 211) | 1 200 (to 1 213) | 1 209 (to 1 213) |
-| part within 100 m of a main road | 0.70 | 0.62 | 0.53 |
-| districts outside; the largest, ha | 13; 17 | 18; 22 | 20; 23 |
-| streets outside | 104 | 158 | 200 |
-| S5, s | 4.6 | 5.7 | 6.3 |
-| S8, s | 96 | 112 | 125 |
-| clusters, % of the land outside | 8.8 | 8.0 | 7.7 |
-| blocks over 7 000 m2, all towns; the largest | 10; 9 047 | 9; 9 517 | 14; 9 517 |
-| blocks with no road within 15 m | 0 | 0 | 0 |
+| share outside | 0.25 | 0.45 |
+|---|---|---|
+| refused; short of land | 0; 0 | 0; 0 |
+| land outside, ha | 76 | 182 |
+| farthest suburb; farthest house, m | 1 034; 1 210 | 1 207; 1 305 (1 433 at the most) |
+| part within 100 m of a main road | 0.67 | 0.52 |
+| districts outside; the largest, ha | 12; 17 | 18; 24 |
+| streets outside | 97 | 206 |
+| S5; S8, s | 4.3; 100 | 5.8; 145 |
+| blocks over 7 000 m2, all ten; the largest | 5; 9 890 | 17; 12 160 |
+| blocks with no road within 15 m | 0 | 0 |
+| clusters' land with blocks on it, streets apart | 0.99 | 1.00 |
 
-**The upper end is 0.45.** Nothing above it was tried.
+The cap alone, at five shares up to 0.55: `cap/figures.txt`. An earlier form of the clusters (square, alike) at 0.25, 0.35 and 0.45: `results-first/`.
 
 ## What it does not do
 
-- **S8's bar of 8 s is not met at any share,** and cannot be read here: this tree carries the old, slow S8, four towns ran side by side, and its time grows with the land and no faster.
-- **The large blocks are mostly the clusters' own rows:** one side of a cluster stays one block, as a row along the wall does.
-- **At 0.45 the clusters hold less than 8 % in some towns** (5.8 at the least): the number stops at 8.
-- **2 % of the clusters' land gets no block,** most likely scraps under 1 000 m2 that a side street cuts off; not followed up.
-- Four of 233 clusters fell away because a later road crossed them; their land went to the suburbs.
-- **No test was run.** The lines' pins are written from the figures above.
+- **S8's bar of 8 s is not met at any share** and cannot be read here: this tree carries the old, slow S8 and four towns ran side by side.
+- **A cluster's side stays one block,** as a row along the wall does; some of the large blocks are such.
+- **At 0.45 the clusters may hold as little as 5 %:** their number stops at 8.
+- Ten of 229 clusters fell away because a later road crossed them; their land went to the suburbs.
+- **Tests were run for the first line alone.** The pins of the other two are written from the figures.
 
-## A fault found on the way, in the street stage itself
+**Stream:** `growth.weight`, one block of 536 uniforms after the 65 of the shares and the 193 of the rows.
 
-With the suburbs alone, 2 of 30 towns (flat 2, river 10) had over 200 km of streets in the open fields. When a street's step ends within 1 cm of the stage's edge, the next step does not see that edge, and outside nothing stops the street or its branches. The code is the same in the managing branch at a29ae0edf. The cure is five lines in growth/legality.ts: such a step is refused when it leads outward. `astray.py` measures it: none left in any run since.
-
-## For the orders
-
-`p-lines.json`, made by `p_lines.py`: LINE 5 for round-c04-s10.json; a line for the item that owns growth/legality.ts; four edits of round-c04-s10.json (the reach in LINE 3, the rows' share 0.08, the cells, the range of the share) and one of round-e04-s8.json (the rings).
-
-- **Stream:** `growth.weight`, one block of 200 uniforms after LINE 3's 65 and LINE 4's 193.
-- **Seams:** walls.json's `gateLaw` cells, named in the edit; ladder.json's `stageRows.outsideShare` [0.25, 0.45]; the quota in growth/capacity.ts; pipeline/base.ts hands S6 the rings.
-- **The design's sentence** (S5a): "Beyond the suburbs a few loose clusters of plots stand on the main roads or on lanes of their own, each a ring of its own with open land before it, 2 to 8 a town and none on some sides of it; their land is part of the stage's drawn share."
+**The design's sentence** (S5a): "Beyond the suburbs a few loose clusters of plots stand on the main roads or on lanes of their own, each a ring of its own with open land before it, 2 to 8 a town and none on some sides of it; their land is part of the stage's drawn share."
 
 Later milestones: a reason for each cluster (church, mill, inn, hospital); one plot in three left as a garden; single farms from 900 m out; clusters that fade after about 1350.
 
