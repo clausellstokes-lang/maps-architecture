@@ -10,6 +10,7 @@ r(R,C,"after its boundary B0 has been made by S10's LINE 3 and LINE 1;","after i
 r(R,C,"byte-identical to LINE 1. THE LANES","byte-identical to LINE 2. THE LANES"); r(R,C,"or `lotsChance` [0, 0]: byte-identical to LINE 1;","or `lotsChance` [0, 0]: byte-identical to LINE 2;")
 cap['line']=cap['line'].replace('LINE —','LINE 2 —'); loose['line']=loose['line'].replace('LINE —','LINE 4 —')
 br['line']=br['line'].replace('LINE 4','LINE 5'); r(br,C,"(the ribbon's line on the weights: THE RANK)","(LINE 1, THE RANK)"); r(br,C,"(not where LINE 3 bars it from the far bank, its crossing wider than 300 m)","(not where M0-c-04 S14's LINE 3 bars it from the far bank, its crossing wider than 300 m)")
+r(R,'evidence',"The old towns read for it (the history study of 2026-12-25): rows on one side of a lane that leaves a gate road just outside the gate and follows the ditch, one plot deep, 220 to 410 m long at the most, never a ring; about 3 % of the land outside at York, over 10 % unusual.","Such rows are documented in single towns, on a lane that leaves a gate road just outside the gate and follows the ditch; nowhere as a ring. Length, depth and share are our own choice.")
 J['lines']=[W,cap,R,loose,br]
 T=dict(t=J['this'])
 def t(a,b,n=1): r(T,'t',a,b,n)
