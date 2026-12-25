@@ -1,0 +1,10 @@
+import json,glob,sys,re
+for f in sorted(glob.glob(sys.argv[1]+'/*.json')):
+    if not re.search(sys.argv[2],f): continue
+    d=json.load(open(f))
+    for t in d['testResults']:
+        for a in t['assertionResults']:
+            if a['status']=='failed':
+                m=re.sub(r'\x1b\[[0-9;]*m','',a['failureMessages'][0] if a['failureMessages'] else '')
+                at=re.search(r'test/[^ )]*\.ts:\d+',m)
+                print(f"* {f.split('/')[-1][:-13][-40:]} | {a['title'][:90]} | {' '.join(m.split())[:230]} | {at.group(0) if at else ''}")

@@ -1,0 +1,6 @@
+import { PADDED_YARD } from '../../../packages/testkit/src/ladders/fixtures.ts';
+import { districtOf } from '../../../packages/testkit/src/ladders/support.ts';
+import { s8Stage } from '@plat/layout';
+const run = (rings: any) => { const st = s8Stage(); const r: any = st.run(st.inputsOf(districtOf(rings, 1).input as never, { kind: 'all' }), { report: undefined } as never); const d = r.value.infill.report.districts[0]; return `${JSON.stringify(d.warnings)} ${d.rungs.map((x: any) => `${x.rung}${x.attempt}:${x.outcome}${x.why ? '/' + x.why : ''}${x.slide ? '*' + x.slide : ''}`).join(' ').slice(0, 400)}`; };
+const P: any = PADDED_YARD; const rings = Array.isArray(P[0]) ? P : [P];
+for (const f of [1, 1.2, 1.4, 1.5, 1.6]) console.log(f, run(rings.map((r: any) => r.map((q: any) => ({ x: Math.round(q.x * f), y: Math.round(q.y * f) })))));
