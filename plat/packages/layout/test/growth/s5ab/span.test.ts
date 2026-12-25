@@ -478,11 +478,28 @@ describe('S5a: a stage boundary crossing a bridge\'s span (N-54 (3))', () => {
     for (const id of ['gate:w0', 'gate:w1', 'gate:w2', 'gate:w3']) expect(verticesWith(f.plat, 'gate_end', id), id).toHaveLength(2);
   });
 
-  it('strips that would break a span are refused in their own batch, no setback line written (the pond withheld: a caller\'s miss)', { timeout: 120_000 }, () => {
+  // A setback line over the deck, planted: the strips stop at the road that stands through the gate and at the pond, so no
+  // line of theirs meets the deck any more (C-0567; before it, the pond withheld was enough).
+  it('strips that would break a span are refused in their own batch, no setback line written (a line over the deck planted beside theirs)', { timeout: 120_000 }, () => {
     const f = fixture();
     const xs = boundaryCrossings(slanted(49_700), wayLines(f.k, f.ways), f.site.centre);
-    // The bridge given, its pond not: the strips get no water stop and their lines run over the deck.
-    const t = traceStage(2, slanted(49_700), xs, f.slice, f.commit.plaza, f.commit.traced.line, f.k, { water: { bodies: [], bridges: f.water.bridges }, firstOrdinal: 100 });
+    let planted = 0;
+    const k = Object.freeze({
+      ...f.k,
+      geom: {
+        ...f.k.geom,
+        insertChain: (...a: Parameters<Kernel['geom']['insertChain']>) => {
+          if (planted === 0 && a[2].some((row) => row.role === 'setback')) {
+            planted += 1;
+            const r = f.k.geom.insertChain(a[0], [P(51_000, -1_000), P(51_000, 1_000)], a[2], 'mandatory', {});
+            if (!r.ok) return r;
+          }
+          return f.k.geom.insertChain(...a);
+        },
+      },
+    }) as Kernel;
+    const t = traceStage(2, slanted(49_700), xs, f.slice, f.commit.plaza, f.commit.traced.line, k, { water: f.water, firstOrdinal: 100 });
+    expect(planted).toBe(1);
     expect(t.ok).toBe(false);
     if (t.ok) return;
     expect(t.code).toBe('E_INVARIANT');

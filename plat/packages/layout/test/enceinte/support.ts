@@ -48,6 +48,21 @@ export function smallSite(seed: number, opts: FlatFixtureOptions = {}): Site {
   return flatFixture(seed, { frameAreaHa: 400, walledHa: 30, ...opts });
 }
 
+/** The variable that sets how much of the three long seed files runs (s3seeds, s5seeds, q173sites; N-72, C-0567). */
+export const SITE_SEEDS_VAR = 'PLAT_SITE_SEEDS';
+
+/**
+ * How much of the three long seed files runs: `full`, their whole lists (about three and a half hours at one worker), or,
+ * with the variable unset, `reduced` (one derivation a cell). Read here and nowhere else in the folder
+ * (siteseeds.test.ts); the fuzz size PLAT_FUZZ_RUNS has no say in it. Any other value is an error.
+ */
+export function siteSeeds(env: Readonly<Record<string, string | undefined>> = process.env): 'full' | 'reduced' {
+  const v = env[SITE_SEEDS_VAR];
+  if (v === undefined) return 'reduced';
+  if (v === 'full') return 'full';
+  throw new Error(`${SITE_SEEDS_VAR} is '${v}': set it to 'full' for the whole seed lists, or leave it unset for the reduced cells`);
+}
+
 /** A committed slice: the site, the slice, the arena, the kernel and the commit. */
 export interface Committed {
   site: Site;
@@ -369,8 +384,10 @@ export interface SliceRoutes {
 /**
  * The stops' corridors along their actual paths (N-26's P4), per enceinte: stage 1 — each gate's route as S3 planned it,
  * its whole length, run on to the frame's edge where it ends at the rim (the path the stage-1 strips are cut by); k ≥ 2 —
+ * the road that stands through the gate, end to end (`standingRoad`, this file's own reading of the arena; C-0567), else
  * the stand-in along the trace's normal at the gate, the trace's own neighbours of the gate (the wall's vertices that end
- * no setback line) giving the normal (M0-c-04's stageStops).
+ * no setback line) giving the normal (M0-c-04's stageStops). Each side of a road is a path of its own, two points, the
+ * road's two ends alone marked as ends: the readers below take the first two points of a path.
  */
 export function stopPaths(p: Plat, enceintes: readonly EnceinteRef[], slice: SliceRoutes, reachCm = 4 * (800 + 1500)): { stage: number; paths: { pts: LatticePoint[]; ends: [boolean, boolean] }[] }[] {
   const key = (q: { x: number; y: number }): string => `${String(q.x)},${String(q.y)}`;
@@ -424,10 +441,16 @@ export function stopPaths(p: Plat, enceintes: readonly EnceinteRef[], slice: Sli
       }
       return cur;
     };
+    const roads = roadsOf(p);
     for (const g of enc.gates) {
       const at = verticesWith(p, 'gate', g);
       if (at.length !== 1) continue;
       const q = at[0];
+      const road = standingRoad(roads, q);
+      if (road !== null) {
+        for (let i = 0; i + 1 < road.length; i += 1) paths.push({ pts: [road[i], road[i + 1]], ends: [i === 0, i + 2 === road.length] });
+        continue;
+      }
       const nb = (adj.get(key(q)) ?? []).map((w) => along(q, w));
       if (nb.length !== 2) continue;
       const dx = nb[1].x - nb[0].x;
@@ -438,6 +461,49 @@ export function stopPaths(p: Plat, enceintes: readonly EnceinteRef[], slice: Sli
     }
     return { stage: enc.stage, paths };
   });
+}
+
+/** Each way of the arena as its vertices' neighbours along it, the ways in the order of the arena's edges. */
+function roadsOf(p: Plat): Map<string, Map<string, LatticePoint[]>> {
+  const out = new Map<string, Map<string, LatticePoint[]>>();
+  for (const e of edgesWith(p, 'way')) {
+    for (const r of e.rows) {
+      if (r.role !== 'way') continue;
+      const m = out.get(r.entity) ?? new Map<string, LatticePoint[]>();
+      out.set(r.entity, m);
+      for (const [u, v] of [[e.a, e.b], [e.b, e.a]] as const) {
+        const l = m.get(`${String(u.x)},${String(u.y)}`) ?? [];
+        l.push(v);
+        m.set(`${String(u.x)},${String(u.y)}`, l);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * The road that stands through q, end to end: the first way of which exactly two edges meet at q, walked from there both
+ * ways as far as it runs on without branching; null when no way passes q (one that ends there does not).
+ */
+function standingRoad(roads: ReadonlyMap<string, ReadonlyMap<string, readonly LatticePoint[]>>, q: LatticePoint): LatticePoint[] | null {
+  const at = (z: LatticePoint): string => `${String(z.x)},${String(z.y)}`;
+  for (const m of roads.values()) {
+    const nb = m.get(at(q)) ?? [];
+    if (nb.length !== 2) continue;
+    const walk = (first: LatticePoint): LatticePoint[] => {
+      const out = [first];
+      let prev = q;
+      for (;;) {
+        const cur = out[out.length - 1];
+        const on = (m.get(at(cur)) ?? []).filter((z) => at(z) !== at(prev));
+        if (on.length !== 1 || at(on[0]) === at(q)) return out;
+        prev = cur;
+        out.push(on[0]);
+      }
+    };
+    return [...walk(nb[0]).reverse(), q, ...walk(nb[1])];
+  }
+  return null;
 }
 
 /**

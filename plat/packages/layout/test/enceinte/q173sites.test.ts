@@ -9,17 +9,18 @@
 // handed to the kernel at 100° or above. Each run derives the base registration through S4, S5's growth start, stage 2's
 // S5a / S5b (`mainRoadsStep`) and its trace (`traceStep`), as packages/layout/test/growth/s5ab/q173.test.ts's
 // `stage2Trace` does (that file is M0-c-04's reproduction; read, not imported). THE COST (named): eight derivations
-// through stage 2's trace, about 0.6 – 2.5 min each at one worker on this machine; at reduced strength (PLAT_FUZZ_RUNS
-// set, RELATED) only relief-60 default 118 runs.
+// through stage 2's trace, about 0.6 – 2.5 min each at one worker on this machine, 19 min in all. All eight run where
+// PLAT_SITE_SEEDS is `full` (N-72, C-0567); else relief-60 default 118 alone, the others registered as skipped.
 import { describe, expect, it } from 'vitest';
 import { ok, stageText, type Cm, type Seed } from '@plat/kernel';
 import type { WaterSet } from '@plat/model';
 import { riverStrategy, type RiverStrategy } from '@plat/site';
 import { loadWorkLimits } from '@plat/tables';
 import { baseArena, createRegistry, growthStart, hydroCellsLimit, mainRoadsStep, mainRoadStream, registerBase, RIVER_BLUEPRINT, run, traceStep, type BaseBlueprint, type S3Commit, type S3Slice, type S4Output } from '../../src/index.js';
-import { closedChain, GROUND } from './support.js';
+import { closedChain, GROUND, siteSeeds } from './support.js';
 
-const FULL = process.env.PLAT_FUZZ_RUNS === undefined;
+/** All eight runs, or the first (support.ts). */
+const FULL = siteSeeds() === 'full';
 
 const RELIEF_60: BaseBlueprint = { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null }, terrain: 'base' };
 const RELIEF_3000: BaseBlueprint = {

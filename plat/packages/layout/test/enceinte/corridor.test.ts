@@ -302,7 +302,9 @@ function enceintesOf(r: ReturnType<typeof throughS5>): EnceinteRef[] {
 // RQ5 (N-26; inventory Q9; §4.8 as amended by item 130 (b)): a wall-strip face never overlaps a way's corridor — the strips
 // stop at a way's corridor wherever it runs inside their width, along its whole length there, and a face is a strip's by
 // area. Measured by N-26's probe P4 (the stops' corridors along their actual paths: stage 1 the slice's route through the
-// gate, whole, run on to the frame; k ≥ 2 the stand-in along the trace's normal; points every 25 cm at five offsets, deeper than the slack + 5 cm,
+// gate, whole, run on to the frame; k ≥ 2 the road that stands through the gate, whole, else the stand-in along the trace's
+// normal — this read by support.ts's own walk of the arena since C-0567: with the stand-in alone read, seven cases of this
+// file held 46 to 223 points of a road's corridor inside a strip and none of them was red; points every 25 cm at five offsets, deeper than the slack + 5 cm,
 // located on L1): 0 such points in a strip face. On the four seeds below a strip face covered them before the round.
 const RQ5_SEEDS: readonly [number, number, string][] = [
   [1842059696, 1, 'stage 1, the arterial bending along the wall 10 – 47 m from its gate'],

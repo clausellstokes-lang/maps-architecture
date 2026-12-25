@@ -10,6 +10,7 @@ import type { CostField, GateSite, Pulled } from '../../src/index.js';
 import { commitOuterRing, defectOf, outwardNormals, rungVerdict, selfTouches, siteContext, traceBase, wetSides } from '../../src/index.js';
 import { touchPairs } from '../../src/enceinte/plane.js';
 import { smoothKeptSimple, smoothPinned, untangle } from '../../src/enceinte/pull.js';
+import { mergedNear } from '../../src/enceinte/trace.js';
 import { closedChain, densify, kernelFor, maxDeparture, P, smallSite, verticesWith } from './support.js';
 
 type Corner = readonly [number, number];
@@ -212,4 +213,36 @@ describe('the pull\'s own crossings undone (Q122, Q88 / Q46; C-0474)', () => {
       { numRuns: 40 },
     );
   }, 600_000);
+});
+
+describe('the retries on our own intermediates (C-0474; N-67, N-68)', () => {
+  it('the pull untangled: both rungs lose the gate in a 9 m notch, and the trace commits on the pull with its own crossings undone', () => {
+    // The gate on the notch's wall 5 m below its mouth; high ground down the notch, whose walls the pull brings together,
+    // and along the west side, which the untangled pull still takes.
+    const gate: Corner = [450, 25000];
+    const cost: CostField = (q) => (Math.abs(q.x) < 6000 && q.y > 15000 ? Math.abs(q.x) / 100 : Math.abs(q.x + 30000) < 5000 ? (q.x + 30000) / 100 : 0);
+    const { r, plat, sites } = run(square(TOP(900)), [[0, -30000], [30000, 0], gate], cost);
+    expect(r.ok ? 'ok' : r.detail).toBe('ok');
+    if (!r.ok) return;
+    const rep = r.value.traced.report;
+    // M0-c-02 S10, the wall's switch, takes the pull, the re-offset and the retries out, and this case with them: the
+    // rungs' list is asserted here and in no other case of the retries.
+    expect(rep.rungs).toEqual([
+      { rung: 'reoffset', cause: 'self_touch', radiusCm: 4000, held: false, why: 'pin_lost' },
+      { rung: 'union_simplify', cause: 'self_touch', radiusCm: 0, held: false, why: 'pin_lost' },
+    ]);
+    expect(rep.pull.moved).toBeGreaterThan(0);
+    expect(selfTouches(closedChain(plat, { role: 'wall', entity: 'enceinte:1' }))).toBe(false);
+    for (const s of sites) expect(verticesWith(plat, 'gate', `gate:${String(s.ordinal)}`)).toEqual([s.at]);
+  }, 60_000);
+
+  it('near points merged: of a pair 20 cm apart the later goes, else the earlier, else both stay; the wrap likewise', () => {
+    // Three pairs: indices 1 and 2, 3 and 4, and the wrap's 6 and 0.
+    const ring = [P(0, 0), P(10000, 0), P(10020, 0), P(10000, 10000), P(9980, 10000), P(0, 10000), P(0, 20)];
+    const fixed = (...at: number[]): Set<string> => new Set(at.map((i) => `${String(ring[i].x)},${String(ring[i].y)}`));
+    const dry = wetSides([], 0);
+    expect(mergedNear(ring, fixed(), dry)).toEqual([0, 1, 3, 5]);
+    expect(mergedNear(ring, fixed(1, 4, 6), dry)).toEqual([1, 4, 5, 6]);
+    expect(mergedNear(ring, fixed(0, 1, 2, 3, 4, 6), dry)).toEqual([0, 1, 2, 3, 4, 5, 6]);
+  });
 });

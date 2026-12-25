@@ -5,7 +5,8 @@
 //   (3) smooth and simplify: 3 pinned Laplacian passes, F-WALL's trace rungs where the smoothed trace self-touches or
 //       crosses the core (re-offset, then union-simplify) — where neither holds, steps (2) – (3) again with the pull's
 //       own crossings undone (the pull untangled, then the boundary unpulled, each smoothed kept simple, then on the ring
-//       with its points closer than the attraction distance merged; C-0474) and the rungs once more —, the kernel's
+//       with its points closer than the attraction distance merged, C-0474, then with that ring's acute corners parted,
+//       C-0567) and the rungs once more —, the kernel's
 //       topology-preserving Visvalingam (20 m, no
 //       interior angle < 100°; a removal that would touch the trace itself, cross the water, enter a reservation or the
 //       core, or move a pin is refused), then `insertChain` on L1 as a `mandatory` chain carrying `wall` on the
@@ -13,7 +14,9 @@
 //       ('gate_end', gate, 0 | 1), the wall's edge between them taking ('wall_gate', gate) (C-0226 (1)).
 // §4.2 S3 (9)'s band (40 m from the boundary as given, never the ring after the water splice) is held on every side by
 // the smoothing and the simplify and proved before the commit and again on the line the insertion placed; a trace not
-// proved within it is refused E_INVARIANT `band`, never committed (C-0232). So is the water (N-54 (1); §4.4 *Water and
+// proved within it is refused E_INVARIANT `band`, never committed (C-0232); where it is the insertion that moved a side
+// past the band, onto a line that stood beside it, the refusal ends in a tag and the caller calls once more with a slack
+// (`bandSlackCm`), the line then made that much inside the band (C-0567). So is the water (N-54 (1); §4.4 *Water and
 // the waterfront*: the trace crosses water only at a water gate): every SIDE, not only every vertex, is kept off the
 // water and the reservations by the pull, the smoothing, F-WALL's verdict and the simplify (`wet.ts`), and proved
 // before the commit (no side over water or a reservation unless it is a water gate's chord between its two bank pins)
@@ -28,8 +31,9 @@
 // written: the profile is M2b's). The batch is S5a's for k = 1 (§4.1's S5 row commits S3's trace; C-0226 (2)).
 import { err, simplify, STAGES, type Cm, type Kernel, type KernelResult, type KernelTx, type LatticePoint, type PlatKey, type Polygon, type StageId, type VertexRef } from '@plat/kernel';
 import type { Enceinte, Gate, GateSite, Id, Reservation, Terrain, WaterSet } from '@plat/model';
+import { quot } from '../siting/geom.js';
 import { classifyArcs } from './closure.js';
-import { bandBreaches, bandLimit, ccw, d2, departure, distToRing, footOn, lat, openRing, sideDeparture, sideHolds, TOUCH_CM } from './plane.js';
+import { bandBreaches, bandLimit, ccw, d2, departure, distToRing, footOn, lat, openRing, segD2, sideDeparture, sideHolds, TOUCH_CM } from './plane.js';
 import { keepsFloor, pinFloors, pullAndPin, smoothKeptSimple, smoothPinned, terrainCost, untangle, type Pulled } from './pull.js';
 import { defectOf, placePins, reoffset, rungVerdict, unionOuter } from './rungs.js';
 import type { EnceinteContext, EnceinteStrategy, TraceOptions, TracePolicy, Traced, TraceReport, WallRung, WaterGate, XY } from './types.js';
@@ -44,6 +48,23 @@ export const ENCEINTE_STRATEGY_ID = 'base';
  * (3)): the refusal's detail ends with it in brackets, so a reader matches the tag, never the coordinates (N-19).
  */
 export const LOOSE_GATE_TAG = 'water: loose-gate';
+
+/**
+ * The stable tag of the refusal of a trace the INSERTION moved past its band (C-0567): the line was made within it, and
+ * §3.6's attraction laid a side on a line that stands already. The one refusal a caller answers with a second try.
+ */
+export const BAND_MOVED_TAG = 'band: moved by the insertion';
+
+/**
+ * The second try's slack (cm): the insertion's fidelity bound, 2 · √2 · `attractCm` (73.54 cm), in whole centimetres — the
+ * farthest the insertion moves a point of the line, so a line made in the band less this keeps the whole band (C-0567).
+ */
+export const BAND_SLACK_CM = Math.ceil(Math.sqrt(8 * TOUCH_CM * TOUCH_CM));
+
+/** Was the trace refused because the insertion moved it past its band (`BAND_MOVED_TAG`), and for nothing else? */
+export function bandMoved(r: KernelResult<unknown>): boolean {
+  return !r.ok && r.detail.endsWith(`[${BAND_MOVED_TAG}]`);
+}
 
 /** walls.json's trace row and era row as the strategy reads them (cm, count, cdeg). */
 export interface WallCells {
@@ -137,7 +158,10 @@ export function traceBase(
   const stage = opts.stage ?? 1;
   const encId: Id = opts.enceinteId ?? `enceinte:${String(stage)}`;
   const cells = wallCells(ctx);
-  const band = cells.bandCm;
+  // Every step that makes the line works in `band`, the search band less the caller's slack (the second try's; C-0567);
+  // the two proofs, before the batch and inside it, hold the whole search band.
+  const proofBand = cells.bandCm;
+  const band = proofBand - (opts.bandSlackCm ?? 0);
   const epoch = ctx.epoch;
 
   // (1) Barrier closure: every arc open at M0 (the barrier table's rows are V11's).
@@ -196,7 +220,7 @@ export function traceBase(
   };
   const accept = (cand: LatticePoint[]): 'self_touch' | 'core' | 'water' | 'band' | 'pin_lost' | null => rungVerdict(cand, ring0, band, core, wet) ?? (breaksFloor(cand) ? 'pin_lost' : null);
   // F-WALL's two M0 rungs on a line with a defect, in order, each reported: the repaired line, or null when neither holds.
-  const rungsOn = (l: LatticePoint[], cause: 'self_touch' | 'core', on: readonly LatticePoint[] = pinPoints): LatticePoint[] | null => {
+  const rungsOn = (l: LatticePoint[], cause: 'self_touch' | 'core', on: readonly LatticePoint[] = pinPoints, held: ReadonlySet<string> = pins): LatticePoint[] | null => {
     const re = reoffset(l, band, on, core);
     const reWhy = re.ok ? accept(re.value) : re.detail === 'fixed' ? 'pin_lost' : 'empty';
     rungs.push(reWhy === null ? { rung: 'reoffset', cause, radiusCm: band, held: true } : { rung: 'reoffset', cause, radiusCm: band, held: false, why: reWhy });
@@ -205,13 +229,15 @@ export function traceBase(
     let unWhy: WallRung['why'] | null = un.ok ? null : un.detail === 'fixed' ? 'pin_lost' : 'empty';
     let cand: LatticePoint[] | null = null;
     if (un.ok) {
-      cand = simplifyInBand(un.value, ring0, band, cells, barred, pins, floorAt) ?? un.value;
+      cand = simplifyInBand(un.value, ring0, band, cells, barred, held, floorAt) ?? un.value;
       unWhy = accept(cand);
     }
     rungs.push(unWhy === null ? { rung: 'union_simplify', cause, radiusCm: 0, held: true } : { rung: 'union_simplify', cause, radiusCm: 0, held: false, why: unWhy });
     return unWhy === null && cand !== null ? cand : null;
   };
   const defect = defectOf(line, core);
+  // The pins the line's own ring holds (a third base may have stepped one, below).
+  let linePins: ReadonlySet<string> = pins;
   if (defect !== null) {
     let fixed = rungsOn(line, defect);
     // Neither rung holds on the line the pull and the smoothing gave. A self-touch our own steps made on a boundary that
@@ -223,24 +249,20 @@ export function traceBase(
     // cut point beside the shore vertex it meets, both kept: the side between them shorter than the touch, so the sides
     // either side of it read as touching), the same on the ring with those points merged (`mergedNear`: the later dropped,
     // else the earlier, never a gate or a water crossing's bank point nor a point whose side would then lie over the water
-    // — the insertion would attract them together, §3.6 step 2). The first line that passes every check of a rung's trace (`rungVerdict`) is
-    // taken; a boundary as given that itself fails them keeps the refusal below, the later rungs' class (M1, C-0085).
+    // — the insertion would attract them together, §3.6 step 2), and last on that merged ring with its acute corners parted
+    // (`partedCorners`; C-0567) where that pass changes something. The first line that passes every check of a rung's trace
+    // (`rungVerdict`) is taken; a boundary as given that itself fails them keeps the refusal below, the later rungs' class
+    // (M1, C-0085).
     const fixedKeys = new Set<string>([...gatePins, ...crossed.crossings.flatMap((c) => [c.entry, c.exit, ...c.course].map((q) => key(q)))]);
-    const idx = fixed === null ? mergedNear(ring, fixedKeys, wet) : [];
-    const bases: { ring: LatticePoint[]; mask: Uint8Array; pinPoints: LatticePoint[]; pulled: Pulled; floors: Float64Array }[] = [];
+    const bases: TraceBaseline[] = [];
     if (fixed === null) {
-      bases.push({ ring, mask, pinPoints, pulled, floors });
-      if (idx.length < ring.length) {
-        const r2 = idx.map((i) => ring[i]);
-        const offs = idx.map((i) => pulled.offsetsCm[i]);
-        bases.push({
-          ring: r2,
-          mask: Uint8Array.from(idx.map((i) => mask[i])),
-          pinPoints: r2.filter((q) => pins.has(key(q))),
-          pulled: { line: idx.map((i) => pulled.line[i]), offsetsCm: offs, moved: offs.filter((o) => o !== 0).length, maxOffsetCm: Math.max(0, ...offs.map((o) => Math.abs(o))) },
-          floors: pinFloors(r2, pinMask(r2, gatePins), cells.minAngleCdeg),
-        });
-      }
+      const own: TraceBaseline = { ring, mask, pins, pinPoints, pulled, floors };
+      bases.push(own);
+      const idx = mergedNear(ring, fixedKeys, wet);
+      const merged = idx.length < ring.length ? baseOn(own, idx, new Map(), gatePins, cells.minAngleCdeg) : own;
+      if (merged !== own) bases.push(merged);
+      const parted = partedCorners(merged.ring, fixedKeys, wet);
+      if (parted !== null) bases.push(baseOn(merged, parted.kept, parted.at, gatePins, cells.minAngleCdeg));
     }
     for (const b of bases) {
       if (fixed !== null) break;
@@ -249,10 +271,11 @@ export function traceBase(
       for (const { p, smooth } of retries) {
         const again = smooth ? openRing(smoothKeptSimple(p.line, b.mask, cells.smoothPasses, ring0, band, barred, wet, b.floors)) : openRing([...b.ring]);
         const why = accept(again);
-        const cand = why === null ? again : why === 'self_touch' || why === 'core' ? rungsOn(again, why, b.pinPoints) : null;
+        const cand = why === null ? again : why === 'self_touch' || why === 'core' ? rungsOn(again, why, b.pinPoints, b.pins) : null;
         if (cand !== null) {
           fixed = cand;
           pull = p;
+          linePins = b.pins;
           break;
         }
       }
@@ -266,7 +289,7 @@ export function traceBase(
   // The topology-preserving simplify: the water and the reservations its obstacles, the pins kept, and held within the
   // band (C-0226 (4)); its result unused only when it still shows a defect.
   const before = line.length;
-  const simp = simplifyInBand(line, ring0, band, cells, barred, pins, floorAt);
+  const simp = simplifyInBand(line, ring0, band, cells, barred, linePins, floorAt);
   let skipped = true;
   if (simp !== null && defectOf(simp, core) === null && wet.firstOver(simp) < 0) {
     line = simp;
@@ -274,10 +297,10 @@ export function traceBase(
   }
   // §4.2 S3 (9)'s band, proved on every side of the line before it is committed (C-0232 (2)): a trace that leaves it is
   // refused, never committed (the smoothing and the simplify hold it; this is the last word).
-  const limit = bandLimit(band);
+  const limit = bandLimit(proofBand);
   const over = bandBreaches(line, ring0, limit);
   if (over.length > 0) {
-    return { ok: false, code: 'E_INVARIANT', detail: `band: the trace departs from its boundary by more than ${String(band)} cm on ${String(over.length)} side(s), first from ${key(line[over[0]])} (§4.2 S3 (9); C-0232)` };
+    return { ok: false, code: 'E_INVARIANT', detail: `band: the trace departs from its boundary by more than ${String(proofBand)} cm on ${String(over.length)} side(s), first from ${key(line[over[0]])} (§4.2 S3 (9); C-0232)` };
   }
   // The water and the reservations, proved on every side before the commit (N-54 (1)): a side over either that is no
   // side of a water gate's course refuses the trace, nothing written.
@@ -311,7 +334,7 @@ export function traceBase(
   const knots: { index: number; role: string; ordinal: number; entity: Id }[] = [];
   const pinned: number[] = [];
   line.forEach((p, i) => {
-    if (pins.has(key(p))) pinned.push(i);
+    if (linePins.has(key(p))) pinned.push(i);
     gateSites.forEach((g, j) => {
       if (g.at.x === p.x && g.at.y === p.y) knots.push({ index: i, role: 'gate', ordinal: 0, entity: mains[j].id });
     });
@@ -336,9 +359,9 @@ export function traceBase(
     const run = wallRun.view === 'edges' && wallRun.runs.length === 1 ? wallRun.runs[0].map((h) => ({ x: pl.vertices.x[pl.halfEdges.origin[h]], y: pl.vertices.y[pl.halfEdges.origin[h]] })) : [];
     const placed = run.length >= 3 ? run : ins.value.placed.map((v) => ({ x: pl.vertices.x[v], y: pl.vertices.y[v] }));
     const outAt = run.length >= 3
-      ? placed.findIndex((q, i) => sideDeparture(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, band) > band)
-      : placed.findIndex((q, i) => !sideHolds(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, band));
-    if (outAt >= 0) return err('E_INVARIANT', `band: the inserted trace departs from its boundary by more than ${String(band)} cm from ${key(placed[outAt])} (§4.2 S3 (9); C-0232)`);
+      ? placed.findIndex((q, i) => sideDeparture(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, proofBand) > proofBand)
+      : placed.findIndex((q, i) => !sideHolds(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, proofBand));
+    if (outAt >= 0) return err('E_INVARIANT', `band: the inserted trace departs from its boundary by more than ${String(proofBand)} cm from ${key(placed[outAt])} (§4.2 S3 (9); C-0232) [${BAND_MOVED_TAG}]`);
     for (const w of wgs) {
       const banks = w.banks as [VertexRef, VertexRef];
       const r = k.geom.retypeEdges(o, { chain, from: banks[0], to: banks[1] }, [{ role: 'wall_gate', entity: w.id }], []);
@@ -400,7 +423,7 @@ export function traceBase(
  * whose dropping would lay the side that replaces it over a barred ring (`wet`; a graze's shore vertex kept) — else both
  * stay; the wrap (the last against the first) likewise. Returns the kept indices, in ring order.
  */
-function mergedNear(ring: readonly LatticePoint[], fixed: ReadonlySet<string>, wet: WetSides): number[] {
+export function mergedNear(ring: readonly LatticePoint[], fixed: ReadonlySet<string>, wet: WetSides): number[] {
   const n = ring.length;
   const out: number[] = [];
   const t2 = TOUCH_CM * TOUCH_CM;
@@ -425,6 +448,86 @@ function mergedNear(ring: readonly LatticePoint[], fixed: ReadonlySet<string>, w
     else break;
   }
   return out;
+}
+
+/** A ring the retries of F-WALL run on: its points, which of them are pinned, its pulled line and its gates' floors. */
+export interface TraceBaseline {
+  readonly ring: LatticePoint[];
+  readonly mask: Uint8Array;
+  /** The keys of the pinned points (the gates, the banks, the shore points kept), and those points in ring order. */
+  readonly pins: ReadonlySet<string>;
+  readonly pinPoints: LatticePoint[];
+  readonly pulled: Pulled;
+  readonly floors: Float64Array;
+}
+
+/**
+ * A baseline on the points `idx` of another's (C-0474, C-0567), those in `at` standing at the places given there: a moved
+ * point takes offset 0 in the pulled line and, where it was pinned, stays so at its new place.
+ */
+export function baseOn(b: TraceBaseline, idx: readonly number[], at: ReadonlyMap<number, LatticePoint>, gatePins: ReadonlySet<string>, minAngleCdeg: number): TraceBaseline {
+  const ring = idx.map((i) => at.get(i) ?? b.ring[i]);
+  const offs = idx.map((i) => (at.has(i) ? 0 : b.pulled.offsetsCm[i]));
+  const pins = new Set(b.pins);
+  for (const [i, q] of at) if (pins.delete(key(b.ring[i]))) pins.add(key(q));
+  return {
+    ring,
+    mask: Uint8Array.from(idx.map((i) => b.mask[i])),
+    pins,
+    pinPoints: ring.filter((q) => pins.has(key(q))),
+    pulled: { line: idx.map((i) => at.get(i) ?? b.pulled.line[i]), offsetsCm: offs, moved: offs.filter((o) => o !== 0).length, maxOffsetCm: Math.max(0, ...offs.map((o) => Math.abs(o))) },
+    floors: pinFloors(ring, pinMask(ring, gatePins), minAngleCdeg),
+  };
+}
+
+/** The farthest a corner's free end is stepped back along its own side (cm): four attraction distances (C-0567). */
+const PART_STEP_CM = 4 * TOUCH_CM;
+
+/**
+ * The ring's acute corners parted (C-0567): where a side shorter than twice the attraction distance joins two sides that
+ * touch each other — a corner cut a hand's breadth from its tip, which `mergedNear`, comparing points, does not see —
+ * (1) its later end is dropped, else (2) its earlier end, under `mergedNear`'s guards (never a point `fixed` holds, no side
+ * laid over a barred ring), else (3) an end `fixed` does not hold is stepped back along its own other side by whole
+ * centimetres, the later end first, at most `PART_STEP_CM`, to the first place where the two sides stand more than the
+ * attraction distance and a centimetre apart and both changed sides are dry. An end is stepped once at the most, so the
+ * pass ends. Returns the kept indices in ring order and the stepped points' places by index, or null when nothing changes.
+ */
+export function partedCorners(ring: readonly LatticePoint[], fixed: ReadonlySet<string>, wet: WetSides): { kept: number[]; at: Map<number, LatticePoint> } | null {
+  const kept = ring.map((_q, i) => i);
+  const at = new Map<number, LatticePoint>();
+  const pt = (i: number): LatticePoint => at.get(i) ?? ring[i];
+  const t2 = TOUCH_CM * TOUCH_CM;
+  const clear2 = (TOUCH_CM + 1) * (TOUCH_CM + 1);
+  // The end v stepped towards `away`, the vertex its own other side runs to; `pin` the short side's other end, `far` the one beyond.
+  const step = (v: number, away: number, pin: number, far: number): boolean => {
+    if (fixed.has(key(ring[v])) || at.has(v)) return false;
+    const from = pt(v);
+    const to = pt(away);
+    const l = Math.sqrt(d2(from, to));
+    for (let c = 1; c <= PART_STEP_CM && c < l; c += 1) {
+      const w = lat({ x: from.x + quot((to.x - from.x) * c, l, 'length', 'corner step'), y: from.y + quot((to.y - from.y) * c, l, 'length', 'corner step') });
+      if (segD2(to, w, pt(pin), pt(far)) <= clear2 || wet.over(to, w) || wet.over(w, pt(pin))) continue;
+      at.set(v, w);
+      return true;
+    }
+    return false;
+  };
+  for (let i = 0; i < kept.length && kept.length > 3; ) {
+    const m = kept.length;
+    const [p, a, b, q] = [0, 1, 2, 3].map((d) => kept[(i + d) % m]);
+    if (d2(pt(a), pt(b)) < 4 * t2 && segD2(pt(p), pt(a), pt(b), pt(q)) <= t2) {
+      let changed = true;
+      if (!fixed.has(key(pt(b))) && !wet.over(pt(a), pt(q))) kept.splice((i + 2) % m, 1);
+      else if (!fixed.has(key(pt(a))) && !wet.over(pt(p), pt(b))) kept.splice((i + 1) % m, 1);
+      else changed = step(b, q, a, p) || step(a, p, b, q);
+      if (changed) {
+        i = 0;
+        continue;
+      }
+    }
+    i += 1;
+  }
+  return kept.length === ring.length && at.size === 0 ? null : { kept, at };
 }
 
 /**

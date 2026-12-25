@@ -55,6 +55,12 @@ export interface TraceOptions {
    * C-0226 (2)).
    */
   readonly batchStage?: number;
+  /**
+   * How far inside the search band the line is made (cm, default 0): the crossings' routes, the pull, the smoothing, the
+   * rungs and the simplify work in the band less this, and both proofs hold the whole band. The second try of a caller
+   * whose first trace the insertion moved past the band (`BAND_SLACK_CM`, trace.ts; C-0567).
+   */
+  readonly bandSlackCm?: number;
 }
 
 /** F-WALL's trace rungs as they ran (§5.2; C-0085): each reported with what triggered it and whether it held. */
@@ -155,4 +161,16 @@ export interface StripsLaid {
   readonly lines: { readonly inner: readonly (readonly LatticePoint[])[]; readonly outer: readonly (readonly LatticePoint[])[] };
   /** The strip widths read from the era row (cm): band half + inner setback, band half + outer setback and glacis. */
   readonly widthsCm: { readonly inner: number; readonly outer: number };
+  /**
+   * The setback line that bounds nothing (Q280): every run of this enceinte's setback edges that has one L1 face on both
+   * sides — edges sharing a vertex are one run —, as its edges and its length (cm), the longest first. A tip, where the
+   * line meets a corridor at a very sharp angle, is in it like any other run (the module comment of strips.ts).
+   */
+  readonly loose: readonly LooseRun[];
+}
+
+/** One run of a setback line with the same L1 face on both sides: its edges and its length (cm). */
+export interface LooseRun {
+  readonly edges: readonly (readonly [LatticePoint, LatticePoint])[];
+  readonly lengthCm: number;
 }

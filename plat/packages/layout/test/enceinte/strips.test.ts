@@ -5,9 +5,9 @@
 // kerb(F) beside the wall stops at the strip, and a lane planned through the strip is refused by that barrier. The
 // "0 lanes cross a strip" bar on real cuts is M0-b-03's and M0-c-06's.
 import { describe, expect, it } from 'vitest';
-import { booleans, buffer, roleNamed, STAGES, type KernelTx, type LatticePoint, type StageId } from '@plat/kernel';
+import { booleans, buffer, roleNamed, STAGES, type KernelTx, type LatticePoint, type Seed, type StageId } from '@plat/kernel';
 import type { GateSite } from '@plat/model';
-import { commitOuterRing, commitS3Batch, flatFixture, layStrips, s3Slice, siteContext, stripWidths, traceBase, WAY_SPAN_NODES } from '../../src/index.js';
+import { baseArena, commitOuterRing, commitS3Batch, createRegistry, flatFixture, layStrips, registerBase, RIVER_BLUEPRINT, run, s3Slice, siteContext, stripWidths, traceBase, WAY_SPAN_NODES, type BaseBlueprint, type PipelineStage, type S3Commit } from '../../src/index.js';
 import { closedChain, commitSite, densify, edgesWith, GROUND, insideRing, kernelFor, ringDist, segDist, smallCommitted, smallSite, WALL, wallsWith, type Committed } from './support.js';
 
 /** The faces an owner holds at L1 and their outer rings. */
@@ -382,4 +382,49 @@ describe('the wall is a barrier (§4.6): kerb(F) beside the wall stops at the st
     expect(end.on).toBe('face');
     if (end.on === 'face') expect(c.k.view(GROUND, 1).owner(end.face)).toBe('wall_strip:1-inner');
   });
+});
+
+// Rows Q244 and Q280 on the steep site they were met on (M0-e-06's relief-3000 fixture at the test size, 900 ha with 30 ha
+// walled, rebuilt here from bench/src/site/fixtures.ts), S1 to S3: the roads wind down the hill and run inside the strips
+// beyond their windows. With each road's corridor given twice the strips were closed by straight chords, or not at all.
+describe('steep towns: one corridor a road (Q244, Q280; C-0567)', () => {
+  const STEEP = {
+    ...RIVER_BLUEPRINT,
+    size: { ...RIVER_BLUEPRINT.size, areaHa: 900 },
+    walledHa: 30,
+    site: { relief: 'hilly', primitives: [{ kind: 'hill', at: { x: 0, y: 0 }, radiusM: 1200, heightM: 3000 }], river: RIVER_BLUEPRINT.site.river ?? null },
+    terrain: 'base',
+  } as unknown as BaseBlueprint;
+  const throughS3 = (seed: number): { strips: S3Commit['strips']; warnings: Record<string, number> } => {
+    const registry = createRegistry();
+    registerBase(registry);
+    const stages = registry.products.get('base')?.stages ?? [];
+    // Every later stage stubbed, not dropped: the batches' ranks are the product's own order.
+    const kept = stages.map((s) => ((s.id as number) <= (STAGES.S3 as number) ? s : (Object.freeze({ ...s, run: () => ({ ok: true, value: {}, warnings: [] }) }) as unknown as PipelineStage)));
+    stages.splice(0, stages.length, ...kept);
+    const out = run(registry, { ...STEEP, seed: seed as Seed }, { kind: 'all' }, { arenas: () => [baseArena(STEEP)] });
+    expect(out.report.bugs).toEqual([]);
+    return { strips: (out.model.data.get('s3.commit') as S3Commit).strips, warnings: { ...out.report.stages.find((s) => s.name === 'S3')?.warnings } };
+  };
+
+  it('seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round)', () => {
+    const { strips } = throughS3(13);
+    const sides = [...strips.lines.inner, ...strips.lines.outer].flatMap((l) => l.slice(1).map((q, i) => Math.hypot(q.x - l[i].x, q.y - l[i].y)));
+    expect(sides.length).toBeGreaterThan(20);
+    expect(Math.max(...sides)).toBeLessThan(10_000);
+  }, 300_000);
+
+  it('seed 1: no line loose, 4 inner and 7 outer strips (742 m loose in 7 runs before the round, 1 inner and 5 outer strips)', () => {
+    const { strips, warnings } = throughS3(1);
+    expect(strips.loose).toEqual([]);
+    expect(strips.faces).toEqual({ inner: 4, outer: 7 });
+    expect(warnings).not.toHaveProperty('W_SETBACK_LOOSE');
+  }, 300_000);
+
+  it('seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report', () => {
+    const { strips, warnings } = throughS3(3);
+    expect(strips.loose).toHaveLength(1);
+    expect(strips.loose[0].lengthCm).toBeLessThan(100);
+    expect(warnings).not.toHaveProperty('W_SETBACK_LOOSE');
+  }, 300_000);
 });
