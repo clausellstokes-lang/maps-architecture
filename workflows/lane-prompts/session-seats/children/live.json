@@ -703,7 +703,8 @@
    "lanes": [
     "build/M0-a-08-fix-s7",
     "check/M0-a-08-close-s7"
-   ]
+   ],
+   "state": "done: M0-a-08 S7 and S8 PASSED (wip/child-a08s7 @ 1249368bc), joined on wip/wall-joined-3"
   },
   {
    "letter": "GR",
@@ -787,7 +788,8 @@
    "lanes": [
     "build/M0-c-02-fix-s16",
     "check/M0-c-02-close-s16"
-   ]
+   ],
+   "state": "done: M0-c-02 S16 and S17 PASSED (wip/child-c02s16 @ db21deccb), joined on wip/wall-joined-3"
   },
   {
    "letter": "G24",
@@ -796,7 +798,8 @@
    "created": "2026-12-25T16:16:45Z",
    "round": "gate main8, part 1 of 3, on 2f2502071 (landings 130 to 133 with their seams); pushes its summary at the end",
    "lanes": [],
-   "silent_minutes": 600
+   "silent_minutes": 600,
+   "state": "done: gate main8 part 1 read"
   },
   {
    "letter": "G25",
@@ -806,7 +809,7 @@
    "round": "gate main8, part 2 of 3, on 2f2502071 (landings 130 to 133 with their seams); pushes its summary at the end",
    "lanes": [],
    "silent_minutes": 600,
-   "state": "done: gate main8 part 2, declared reds and Q346"
+   "state": "done: gate main8 part 2 read"
   },
   {
    "letter": "G26",
@@ -816,7 +819,7 @@
    "round": "gate main8, part 3 of 3, on 2f2502071 (landings 130 to 133 with their seams); pushes its summary at the end",
    "lanes": [],
    "silent_minutes": 600,
-   "state": "done: gate main8 part 3, declared reds only"
+   "state": "done: gate main8 part 3 read"
   },
   {
    "letter": "GY",

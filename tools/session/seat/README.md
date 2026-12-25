@@ -24,5 +24,9 @@ They lie here so that a new container has them. They run from `/home/user/maps-s
 | `riverdraw.py`, `gapwalls.py` | the picture of walls at a river from a child's raw lines; how much room lies between two walls and what a rule of 150 m would merge |
 | `walldraw.py` | the picture of 25 December 18:35Z: shared walls above, suburbs, rows and loose groups below |
 | `join_j2.sh`, `j2-check.sh`, `j2-land.sh`, `near-j2.sh` | the chain's second common base: the joins, install/build/lint/verify/scan, the records landed anew in the order of the lanes, its neighbour folders at 10 runs |
+| `join_j3.py <worktree> <head>`, `j3-check.sh`, `j3-land.sh`, `j3row.py`, `near-j3.sh`, `reds.py <near folder> <out> <tree>` | the integration tree J3: the joins with their hand settlements, install/build/lint/verify/scan, the records, its neighbour folders at 10 runs, and the list of red tests one line each |
+| `profbuild.mjs <plat dir> <drv.ts> <out.mjs>` | the bundle builder of the S5 profile for the present enceinte/commit.ts (the profile tool's own build.mjs looks for a field that is gone) |
+| `sides/{patch.py,hook.mts,run.sh,whole.mts}` | counts, on real towns, the standing vertices a line leaves on its other side (Q357) |
+| `loosedraw.py`, `draw84.py` | the picture of 25 December 19:37Z (loose groups); the wall that runs in the river (river 84) |
 | `filehist.py` | the history check's result as two pages of the studies |
 | `j2towns.sh`, `town.mts`, `ends.py`, `astray.py` | towns S1 to S5 on a tree of the chain: copy `town.mts` to plat/bench/fr/ of the worktree, then `j2towns.sh <worktree> <out> <processes> "kind seed" …`, one JSON line a town; `ends.py` counts road ends at the map's edge, `astray.py` the streets that stand outside the last stage's land (needs shapely) |
