@@ -1,0 +1,9 @@
+import { derived, planFabric, arenaFabric } from './fabric.js';
+import { differences } from './same.js';
+import { TEST_SIZE } from '../fusion/support.js';
+for (const [kind, seed, river] of [['fusion', 1, false], ['integrated', 1, false], ['integrated', 2, true]] as const) {
+  const size = { ...TEST_SIZE, river }; const a = derived(kind, seed, size, arenaFabric), b = derived(kind, seed, size, planFabric());
+  const dat = (r: any) => { const i = r.run.model.data.get('infill'); return { lanes: r.run.model.data.get('lanes'), blocks: r.run.model.data.get('blocks'), infill: { ...i, blockFaces: i.blockFaces.map(({ land, ...x }: any) => x) } }; };
+  const lands = (b.run.model.data.get('infill') as any).blockFaces.filter((x: any) => x.land.length > 0).length;
+  console.log(kind, seed, a.root === b.root, 'differences', differences(dat(a), dat(b)), 'with land', lands, 'keys', Object.keys(dat(a).infill).join(','));
+}

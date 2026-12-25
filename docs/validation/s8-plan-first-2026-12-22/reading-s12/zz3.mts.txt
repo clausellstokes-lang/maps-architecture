@@ -1,0 +1,34 @@
+import { STAGES, recomputeLevelDigest, ok, err } from '@plat/kernel';
+import { loadSubdivision, proveSubdivision } from '../../../../kernel/src/faces/loadSubdivision.js';
+import { recordOf } from '../../../../kernel/src/faces/net.js';
+import { AS_THE_ARENA, AT_THE_SWITCH, planDistrict } from '../../../src/infill/plan/ladder.js';
+import { groupsOf, outlineOf } from '../../../src/infill/plan/groups.js';
+import { BentCutFabric } from '../../../src/infill/bentCutFabric.js';
+import { inputOf, townOf, planOf, BANDS } from './support.js';
+import { fixture, GROUND, P } from '../fabric/support.js';
+const S8 = STAGES.S8 as never;
+const rows = (plan: any) => plan.lanes.flatMap((l: any) => l.on.ends.flatMap((end: any, e: number) => [...(end.fresh ? [{ v: end.vertex, row: { role: 'junction', entity: l.junctions[e] } }] : []), ...(l.portals[e] === null ? [] : [{ v: end.vertex, row: { role: 'portal', entity: l.portals[e] } }])]));
+const ring = (id: string, x: number, y: number) => ({ id, cls: 'secondary' as const, widthCm: 600, points: [P(x, y), P(x + 12000, y), P(x + 12000, y + 12000), P(x, y + 12000)], closed: true });
+const make = (near = false) => fixture(60_000, [ring('way:a', 0, 0), ring('way:b', 20000, 0), ring('way:c', 0, 20000), ...(near ? [{ id: 'way:n', cls: 'lane' as const, widthCm: 300, points: [P(500, -27), P(11500, -27)] }] : [])], [{ seeds: [P(3000, 3000)], prosperity: .3, density: .5 }, { seeds: [P(23000, 3000)], prosperity: .3, density: .5 }, { seeds: [P(3000, 23000)], prosperity: .3, density: .5 }], { seed: 3 });
+const tx = (f: any, recs: any[]) => f.k.tx({ key: GROUND, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: S8 }, stage: S8, rederivesFrom: S8, workLimit: 100_000_000 }, (o: any) => { for (const r of recs) { const x = loadSubdivision(o, r); if (!x.ok) return err(x.code, x.detail); } return ok(null); });
+{
+  const f = make(); const towns = [0, 1, 2].map((i) => townOf(f, i)); console.log('groups', groupsOf(towns.map(outlineOf)));
+  const plans = [0, 1, 2].map((i) => planOf(f, {}, {}, i));
+  const recs = plans.map((p) => recordOf(p.town.net, rows(p) as never));
+  console.log('prove', recs.map((r) => proveSubdivision(r).ok));
+  // attract
+  const net = plans[0].town.net; const l = plans[0].lanes.find((x) => x.on.cut.vertices.length >= 4)!; const [a, b] = [l.on.cut.vertices[1], l.on.cut.vertices[2]];
+  const r = JSON.parse(JSON.stringify(recs[0])); const at = (v: number) => r.x.findIndex((x: number, i: number) => x === net.x[v] && r.y[i] === net.y[v]);
+  const [ia, ib] = [at(a), at(b)]; r.x[ib] = r.x[ia] + Math.sign(r.x[ib] - r.x[ia] || 1) * 25; r.y[ib] = r.y[ia];
+  const p = proveSubdivision(r); console.log('attract', p.ok ? 'ok' : p.detail, 'sets', JSON.stringify(r.rowSets[plans[0].lanes.indexOf(l)]), l.id);
+  const before = String(recomputeLevelDigest(f.plat, 1)); const bad = tx(f, [recs[1], r, recs[2]]); console.log('batch', bad.ok ? 'ok' : bad.code + ' ' + bad.detail, before === String(recomputeLevelDigest(f.plat, 1)));
+  const good = tx(f, recs); console.log('three in one batch', good.ok, good.ok ? '' : good.detail);
+}
+{
+  const f = make(true); const plan = planOf(f, {}, {}, 0); const rec = JSON.parse(JSON.stringify(recordOf(plan.town.net, rows(plan) as never)));
+  let i = -1; for (let v = rec.standing.length; v < rec.x.length; v += 1) if (Math.abs(rec.y[v]) <= 1 && rec.x[v] > 600 && rec.x[v] < 11400) { i = v; break; }
+  console.log('split vertex', rec.x[i], rec.y[i]); rec.y[i] = -3;
+  const p = proveSubdivision(rec); console.log('proof', p.ok ? 'ok' : p.detail); const before = String(recomputeLevelDigest(f.plat, 1)); const r = tx(f, [rec]); console.log('tx', r.ok ? 'ok' : r.code + ' ' + r.detail, before === String(recomputeLevelDigest(f.plat, 1)));
+  // today's form
+  const seams = f.seams; const sc = {}; const x = BentCutFabric.partition(f.districts[0].district, seams, inputOf(f, 0) as never, sc as never, f.k); console.log('today', x.ok ? `${x.value.blocks.length} blocks ${x.value.ways.length} lanes` : x.detail);
+}
