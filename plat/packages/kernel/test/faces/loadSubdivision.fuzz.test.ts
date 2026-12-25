@@ -18,7 +18,7 @@ import { openTx } from '../../src/tx/state.js';
 import { allProblems, bits, readable } from '../tx/support.js';
 import { generator, intIn, TIMEOUT } from '../insert/step3-5/support.js';
 import { commit, faceArea2Big, faceAt, facesAt, framed, healthy, pt, spec } from './support.js';
-import { doorsRecord, loadAfterDoors, sameAsOracle } from './planned.js';
+import { doorsRecord, loadAfterDoors, marksIn, sameAsOracle } from './planned.js';
 
 const RUNS = fc.readConfigureGlobal().numRuns ?? 10_000;
 /** A few times the contended cost of a case at 10⁴ (each runs the doors, three loads and every oracle). */
@@ -63,6 +63,8 @@ function drawOne(o: Overlay, parts: readonly FaceId[], rnd: Rnd, k: number): Ker
   const f = parts[intIn(rnd, 0, parts.length - 1)];
   const rings = faceWalk(p, 1, f);
   const rows: RoleRow[] = rnd() < 0.3 ? [{ role: 'way', entity: `way:${100 + k}` }, { role: 'district_bound', entity: `d:${k}` }] : [{ role: 'way', entity: `way:${100 + k}` }];
+  // Every other line bounds one lot too: where two of them end at one split vertex, the insertion marks the lot's own point.
+  if (k % 2 === 0) rows.push({ role: 'plot_line', entity: 'lot:1' });
   const a = onRing(p, rings[0], rnd);
   const kind = rnd();
   if (kind < 0.55) {
@@ -139,7 +141,7 @@ function corrupt(r: SubdivisionRecord, rnd: Rnd): void {
 
 describe('random planned faces', () => {
   it('a record read off the doors\' result is proved, loaded, and leaves the same arena: 0 refusals', () => {
-    const seen = { drawn: 0, loaded: 0, holes: 0, slits: 0, coarse: 0, level1: 0, spurs: 0, inner: 0, finer: 0, rows: 0, two: 0 };
+    const seen = { drawn: 0, loaded: 0, holes: 0, slits: 0, coarse: 0, level1: 0, spurs: 0, inner: 0, finer: 0, rows: 0, two: 0, marked: 0 };
     fc.assert(fc.property(fc.integer({ min: 0, max: 0x7fffffff }), (seed) => {
       const rnd = generator(seed);
       const p = arenaOf(rnd);
@@ -170,9 +172,11 @@ describe('random planned faces', () => {
       if (p.slots.face[2].live > 0) seen.finer++;
       if (record.vertexRows.length > 0) seen.rows++;
       if (record.sources.length > 1) seen.two++;
+      if (marksIn(p) > 0) seen.marked++;
     }));
     console.log(`loadSubdivision on random planned faces: ${JSON.stringify(seen)}`);
-    if (RUNS >= 100) for (const [k, n] of Object.entries(seen)) expect(n, k).toBeGreaterThan(0);
+    // About one case in fifty has a marked point (18 to 21 in 1 000).
+    if (RUNS >= 100) for (const [k, n] of Object.entries(seen)) if (k !== 'marked' || RUNS >= 1000) expect(n, k).toBeGreaterThan(0);
     expect(seen.loaded).toBeGreaterThan(seen.drawn / 2);
   }, HARD);
 

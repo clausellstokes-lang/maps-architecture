@@ -4,18 +4,21 @@
 // A planner that cuts faces on a plain net knows every vertex, edge, link and face of its result. Handing the result over
 // line by line makes the insertion find all of it again; the splice writes it as it is — vertices, edge pairs, links, role
 // rows, face records, index items and the journal, exactly what `insertChain`, `splitFace`, `connectHole` and
-// `splitThrough` leave for the same lines (the tests' oracle, test/faces/loadSubdivision.test.ts).
+// `splitThrough` leave for the same lines (the tests' oracle, test/faces/loadSubdivision.test.ts). Among the role rows are
+// the kernel-internal vertex rows `(shape, entity)` that the insertion puts on a line's own points on split vertices (§2.2
+// rule 3): no record names one, `writeShapeRows` reads them off the lines. For that a row set of the record is ONE line, the
+// sets stand in the order the lines are drawn, and a line meets an earlier edge at its two ends alone, as a cut of one face does.
 //
 // §3.4 *The doors* names `insertChain` the one door for new edges; this is a second (C-0557), and it makes none of the
 // insertion's tests. So the record is PROVED before a word is written, in two parts:
-// * `proveSubdivision` reads the record alone, on integers: its arrays are whole (`shape`), a vertex put into a standing
-//   edge stands on it (`bend`), no half-edge lies on two rings (`twice`), outer rings turn left and holes do not (`sign`),
-//   the faces of a source add up to its outline (`area`), no side is left over (`open`) or crosses into another source
-//   (`source`), no two edges meet but at a shared vertex (`meet`), consecutive new points of one line lie farther apart
-//   than `attractCm` (`attract`), nothing new stands within `minEdge` of what it does not meet (`clearance`), the links
-//   turn round each vertex in its clockwise order (`rotation`), and each hole lies in its own face (`nesting`). One class
-//   of `clearance` is the door's: a standing vertex beside an end part of a split standing edge, for an edge outside the
-//   sources, which the record does not hold, may join the two.
+// * `proveSubdivision` reads the record alone, on integers: its arrays are whole and no line meets an earlier edge between
+//   its ends (`shape`), a vertex put into a standing edge stands on it (`bend`), no half-edge lies on two rings (`twice`),
+//   outer rings turn left and holes do not (`sign`), the faces of a source add up to its outline (`area`), no side is left
+//   over (`open`) or crosses into another source (`source`), no two edges meet but at a shared vertex (`meet`),
+//   consecutive new points of one line lie farther apart than `attractCm` (`attract`), nothing new stands within `minEdge`
+//   of what it does not meet (`clearance`), the links turn round each vertex in its clockwise order (`rotation`), and each
+//   hole lies in its own face (`nesting`). One class of `clearance` is the door's: a standing vertex beside an end part of
+//   a split standing edge, for an edge outside the sources, which the record does not hold, may join the two.
 // * the door reads the arena: the outline stands as it was read (`outline`), a vertex put into a coarser edge keeps
 //   within the hot pixel of its route and no vertex put into an edge passes an edge that leaves the edge's end (`bend`),
 //   a vertex the proof left is joined to its part by an edge that stays whole (`clearance`), no finer record lies in a
@@ -115,8 +118,12 @@ export interface SubdivisionRecord {
   readonly origin: ArrayLike<number>;
   /** The half-edge after each one round the face on its left; −1 on the far side of the outline. */
   readonly next: ArrayLike<number>;
-  /** Per record edge: its row set (one set per line of the plan, and one per stretch lines share); −1 on a piece of a standing edge, which keeps that edge's rows. */
+  /** Per record edge: its line, as the place of the line's row set; −1 on a piece of a standing edge, which keeps that edge's rows. */
   readonly rows: ArrayLike<number>;
+  /**
+   * The rows of each line of the plan, one set a line, in the order the lines are drawn. A line meets a standing edge or an
+   * earlier line at its ends alone (the vertices on one of its edges); a later line may end anywhere on it.
+   */
   readonly rowSets: readonly (readonly RoleRow[])[];
   readonly outline: readonly OutlineEdge[];
   readonly faces: readonly PlannedFace[];
@@ -137,6 +144,8 @@ const MIN_EDGE = LATTICE.minEdgeCm;
 const MIN_EDGE_SQ = MIN_EDGE * MIN_EDGE;
 const ATTRACT_SQ = LATTICE.attractCm * LATTICE.attractCm;
 const REACH_SQ = WALK_REACH_CM * WALK_REACH_CM;
+/** The kernel-internal vertex role that marks a line's own point on a split vertex (§2.2 rule 3, item 997). */
+const SHAPE = 'shape';
 /** 2⁵²: a partial sum is flushed there, so every addition of doubled areas is exact (num's `area2`). */
 const FLUSH = 4_503_599_627_370_496;
 
@@ -202,6 +211,8 @@ function shapeFault(r: SubdivisionRecord): KernelResult<never> | null {
     const keys = new Set(set.map(rowKeyText));
     if (set.length === 0 || keys.size !== set.length || !set.every((w) => rowFits(w, 'edge'))) return bad(-1, 'a row set holds no row, one twice, or one no edge can take');
   }
+  const across = lineAcross(r);
+  if (across >= 0) return bad(across, 'a line meets an earlier edge between its ends');
   for (let h = 0; h < 2 * nE; h++) if (r.next[h] !== -1 && (!isIndex(r.next[h], 2 * nE) || O[r.next[h]] !== O[h ^ 1])) return bad(h >> 1, 'a link does not leave the vertex its edge reaches');
   const keepers = r.sources.map(() => 0);
   for (const f of r.faces) {
@@ -211,6 +222,31 @@ function shapeFault(r: SubdivisionRecord): KernelResult<never> | null {
   }
   if (!keepers.every((k) => k === 1)) return bad(-1, 'a source\'s record is not kept by exactly one of its parts');
   return null;
+}
+
+/** The edges of each line — a row set — in the order of the lines. */
+function linesOf(r: SubdivisionRecord): number[][] {
+  const lines = r.rowSets.map((): number[] => []);
+  for (let e = 0; e < r.rows.length; e++) if (r.rows[e] >= 0) lines[r.rows[e]].push(e);
+  return lines;
+}
+
+/**
+ * An edge of a line that meets a standing edge or an earlier line at a vertex on two or more of the line's own edges, or −1.
+ * The record cannot tell whether a line was given a point there or merely crosses, and the insertion marks its given points
+ * alone (`writeShapeRows`). A cut lies inside one face, so no planner's record holds one (netLand.ts `judge`).
+ */
+function lineAcross(r: SubdivisionRecord): number {
+  const O = r.origin;
+  const met = new Uint8Array(r.x.length); // the vertices of the standing edges and of the lines so far
+  const own = new Int32Array(r.x.length); // the edges of the line in hand at each vertex
+  for (let e = 0; e < r.rows.length; e++) if (r.rows[e] < 0) met[O[2 * e]] = met[O[2 * e + 1]] = 1;
+  for (const line of linesOf(r)) {
+    for (const e of line) for (const v of [O[2 * e], O[2 * e + 1]]) own[v] += 1;
+    for (const e of line) for (const v of [O[2 * e], O[2 * e + 1]]) if (own[v] > 1 && met[v] !== 0) return e;
+    for (const e of line) for (const v of [O[2 * e], O[2 * e + 1]]) [own[v], met[v]] = [0, 1];
+  }
+  return -1;
 }
 
 /** A row's key as text (role, ordinal, entity). */
@@ -223,7 +259,7 @@ function rowFits(w: RoleRow, kind: 'edge' | 'vertex'): boolean {
   const id = roleIdOf(w.role);
   if (id < 0 || typeof w.entity !== 'string' || w.entity.length === 0) return false;
   const info = roleInfo(id);
-  if (info.kind !== kind || info.name === 'shape') return false; // `shape` is the kernel's own (§2.2 rule 3): no caller names it
+  if (info.kind !== kind || info.name === SHAPE) return false; // `shape` is the kernel's own (§2.2 rule 3): no caller names it
   if (w.ordinal === undefined) return !info.indexed;
   return Number.isInteger(w.ordinal) && w.ordinal >= 0 && w.ordinal <= MAX_ORDINAL && (info.indexed || w.ordinal === 0);
 }
@@ -731,6 +767,39 @@ function ringTakes(r: SubdivisionRecord, start: number): boolean {
   return false;
 }
 
+/**
+ * The `shape` rows the insertion writes for the plan's lines drawn one after another (insert/insertChain.ts, the function of
+ * this name). Of a line's own points only its two ends can stand where another entity's edge does (`lineAcross`). At an end
+ * whose vertex carries the split flag, each entity of the line's rows that are not indexed takes the row, unless the vertex
+ * has it, where it lies on exactly two of the vertex's edges and another entity is on any of them. The edges are those of
+ * the batch's level or coarser that stand by then: a later line's are left out. The insertion asks besides that it laid one
+ * of the two or gave it the entity; here one of them is always the line's own.
+ */
+function writeShapeRows(p: Plat, n: Level, r: SubdivisionRecord, V: readonly VertexId[], along: Int32Array): void {
+  const O = r.origin;
+  const R = p.roles;
+  const lineOf = new Map<number, number>(); // a new edge's arena pair → its line
+  for (let e = 0; e < r.rows.length; e++) if (r.rows[e] >= 0) lineOf.set(along[e] >> 1, r.rows[e]);
+  const own = new Int32Array(r.x.length);
+  linesOf(r).forEach((line, k) => {
+    for (const e of line) for (const i of [O[2 * e], O[2 * e + 1]]) own[i] += 1;
+    const entities = new Set(r.rowSets[k].filter((w) => !roleInfo(roleIdOf(w.role)).indexed).map((w) => w.entity));
+    for (const i of line.flatMap((e) => [O[2 * e], O[2 * e + 1]])) {
+      const v = V[i];
+      if (own[i] !== 1 || (p.vertices.flags[v] & VERTEX_SPLIT) === 0) continue;
+      const round = outgoing(p, v)
+        .filter((h) => edgeLevel(p, h) <= n && (lineOf.get(h >> 1) ?? -1) <= k)
+        .map((h) => rowsOn(p, 'edge', h).filter((w) => R.level[w] <= n).map((w) => R.entity[w]));
+      for (const entity of entities) {
+        const e = handleOf(p, entity);
+        if (round.filter((on) => on.includes(e)).length !== 2 || !round.some((on) => on.some((f) => f !== e))) continue;
+        if (!carriesRow(p, v, roleIdOf(SHAPE), e, 0)) addRole(p, v, { role: SHAPE, entity }, n);
+      }
+    }
+    for (const e of line) own[O[2 * e]] = own[O[2 * e + 1]] = 0;
+  });
+}
+
 /** The write: nothing here refuses. */
 function splice(t: OpenTx, r: SubdivisionRecord, beyond: Beyond): SubdivisionLoaded {
   const p = t.plat;
@@ -839,6 +908,7 @@ function splice(t: OpenTx, r: SubdivisionRecord, beyond: Beyond): SubdivisionLoa
     if (g < 0 || p.halfEdges.origin[g] !== v) setVerticesOut(p, v, H(h));
   }
   for (const w of r.vertexRows) addRole(p, V[w.vertex], w.row, n);
+  writeShapeRows(p, n, r, V, along);
 
   // The face records. A source the plan drew nothing in and put no vertex on (a record of rows alone) stays as it is.
   const touched = new Set<number>();

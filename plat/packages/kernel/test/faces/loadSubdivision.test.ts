@@ -2,7 +2,7 @@
 // splitFace and connectHole for the lines, splitThrough with a role for each vertex row (planned.ts holds the comparison).
 import { describe, expect, it } from 'vitest';
 import { setTinyTables } from '../../src/arena/debug.js';
-import { idOf, type FaceId, type Plat, type RoleRow } from '../../src/arena/index.js';
+import { idOf, rowKey, rowsOn, type FaceId, type Plat, type RoleRow } from '../../src/arena/index.js';
 import { connectHole, splitFace } from '../../src/faces/index.js';
 import { rebuildDirty } from '../../src/index/index.js';
 import { insertChain, splitThrough } from '../../src/insert/index.js';
@@ -124,6 +124,29 @@ describe('a loaded record leaves what the doors leave', () => {
       expect(record.outline.filter((q) => q.pieces.length > 1).length).toBeGreaterThan(2);
     });
   }
+
+  it('two lines of one lot from one point of a way take the insertion\'s `shape` row there, one does not: a finer level\'s edges and rows do not count, an indexed role\'s entity takes none', () => {
+    const lot: RoleRow = { role: 'plot_line', entity: 'a:1' };
+    const marks = (p: Plat): string[] => rowsOn(p, 'vertex', vertexAtPoint(p, 2000, 2000)).map((r) => rowKey(p, r)).filter((w) => w.role === 'shape').map((w) => w.entity);
+    // What stands of the lot at the point, at level 2: nothing; an edge of its own; a row on the way's edge; a line through the point, which marks it itself.
+    const finer: readonly (readonly [readonly (readonly [number, number])[], readonly string[]])[] = [
+      [[], []],
+      [[[2000, 2000], [2000, 3000]], []],
+      [[[2000, 2000], [3000, 2000]], []],
+      [[[1500, 3000], [2000, 2000], [2500, 3000]], ['a:1']],
+    ];
+    for (const [pts, before] of finer) for (const ends of [[1000], [1000, 3000]]) {
+      const p = halves();
+      if (pts.length > 0) {
+        commit(p, 2, (o) => insertChain(o, pts.map(([x, y]) => pt(x, y)), [lot], 'mandatory'));
+        expect(marks(p)).toEqual(before);
+      }
+      loads(p, [faceAt(p, 1, 1000, 1000)], (o) => {
+        for (const x of ends) must(insertChain(o, [pt(2000, 2000), pt(x, 0)], [...line(x), lot, { role: 'gate_opening', entity: 'gate:1', ordinal: 0 }], 'mandatory'));
+      }, `a lot's corner, ${ends.length} lines, ${pts.length} finer points`);
+      expect(marks(p)).toEqual(ends.length === 2 ? ['a:1'] : before);
+    }
+  });
 
   it('an open line inside a face, no side split and no face made: the source\'s record gains a hole, and is written and re-indexed', () => {
     const p = halves();
