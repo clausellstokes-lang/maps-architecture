@@ -1,7 +1,7 @@
 {
   "$comment": "The concern registry of §6.1 (G-P6) — versioned data inside @plat/kernel (C-0005), append-only: each row keeps the u16 id it was appended with; ids are never renumbered or reused; a new concern is a reviewed change appended at the end (C-0020). Rows in §6.1's table order, one per concern; `row` is the table row it shares; `cap` the attempt cap as the table writes it (\"default\" or a number; null for a retired id); `keyedBy` the table cell verbatim, the one statement of how its draws are keyed; `readers` the reader stages or programs the cell names; `reservedUntil` the milestone whose item lands the first reader (no field: read at M0). ConcernId constants are generated from this file into ids.ts (test/rng/gen-registry.ts). Item M0-d-01.",
   "registry": "concerns",
-  "version": 2,
+  "version": 3,
   "rows": [
     {
       "id": 0,
@@ -1219,6 +1219,18 @@
         "S2"
       ],
       "keyedBy": "S2's enclosing rings (§1.1's stage rows), keyed by the root's key — two uniforms once, always both and in this order: the first says one ring or two, the second how much the enclosed land grew between them; neither reads the size. The site fixture draws them at M0 under S2's stage id"
+    },
+    {
+      "id": 95,
+      "name": "growth.weight",
+      "row": 68,
+      "cap": "default",
+      "rerollable": false,
+      "retired": false,
+      "readers": [
+        "S5"
+      ],
+      "keyedBy": "S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each course that leaves it draws the stage's land, keyed by the root's key — 65 uniforms at once, the first the root's and number i course i's, so that one course more moves no other's number; then 193 at once, the first the root's and three for each stretch between two of those courses: where the stage's land lies along the enclosure too"
     }
   ]
 }

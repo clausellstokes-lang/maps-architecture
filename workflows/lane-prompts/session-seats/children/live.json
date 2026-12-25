@@ -425,9 +425,9 @@
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC, subject L: lots along the wall between the gates (Q314): the trial, a picture for the owner, LINE 4 of M0-c-04 S10",
+   "round": "subject M: the towns the hunt finds without a map (Q316, Q317, Q318; class 1): a line for M0-c-01 S11 first",
    "lanes": [],
-   "silent_minutes": 240
+   "silent_minutes": 90
   },
   {
    "letter": "FT",
@@ -636,11 +636,12 @@
   {
    "letter": "GJ",
    "session": "session_01FE9mEtSRV4kgnWYY121hxC",
-   "branch": "wip/child-c01s9",
+   "branch": "wip/child-c01s15",
    "created": "2026-12-23T10:27Z",
-   "round": "M0-c-01 S9, first link of the wall chain (BUILDONLY; base wip/wall-group @ bc285321)",
+   "round": "M0-c-01 S15, called S10 in the chain (a road leaves along its own radius, a street that doubles back is laid again): second link of the wall chain (BUILDONLY; base wip/wall-group @ f526b721); before it M0-c-01 S9, built @ 59ccc3c5",
    "lanes": [
-    "build/M0-c-01-fix-s9"
+    "build/M0-c-01-fix-s15",
+    "check/M0-c-01-close-s15"
    ]
   },
   {
@@ -652,6 +653,51 @@
    "lanes": [
     "build/M0-c-03-fix-s6",
     "check/M0-c-03-close-s6"
+   ]
+  },
+  {
+   "letter": "GL",
+   "session": "session_01FE9mEtpoeLqgJQVU8HyoZc",
+   "branch": "wip/child-c01s9-check",
+   "created": "2026-12-25T09:29Z",
+   "round": "closing check of M0-c-01 S9 (CHECKONLY; base wip/wall-group @ f526b721; checker fable; a further round is s14)",
+   "lanes": [
+    "check/M0-c-01-close-s9",
+    "build/M0-c-01-fix-s14",
+    "check/M0-c-01-close-s14"
+   ],
+   "state": "done: the check of M0-c-01 S9 handed back 10:42Z (32835418): FAIL for want of two tests alone (F1, F2), built in M0-c-01 S11 LINE 4 (J890); its notes, row L-1150 and verdict join arm A at the next link"
+  },
+  {
+   "letter": "GP",
+   "session": "session_01FE9mEupstSaMprqQKWx4hV",
+   "branch": "wip/child-b03s12",
+   "created": "2026-12-25T10:02Z",
+   "round": "M0-b-03 S12 (planned blocks written in one step; the commit rung; base 5c9f75da = the head + S11's build, fable; NEXT 16); lands with S11",
+   "lanes": [
+    "build/M0-b-03-fix-s12",
+    "check/M0-b-03-close-s12"
+   ]
+  },
+  {
+   "letter": "GM",
+   "session": "session_01FE9mEwesBsc4KAznwnHrfT",
+   "branch": "wip/child-c02s10",
+   "created": "2026-12-25T10:05Z",
+   "round": "M0-c-02 S10, BUILDONLY (the walls' switch; arm B of the wall chain, base ce5126ca; NEXT 15)",
+   "lanes": [
+    "build/M0-c-02-fix-s10"
+   ]
+  },
+  {
+   "letter": "GQ",
+   "session": "session_01FE9mEvsWAK9xToyPuKtmZ2",
+   "branch": "wip/child-a08s7",
+   "created": "2026-12-25T10:05Z",
+   "round": "M0-a-08 S7 (one exact engine, the overlay deleted; base ce5126ca, fable; NEXT 8); lands with the one change",
+   "lanes": [
+    "build/M0-a-08-fix-s7",
+    "check/M0-a-08-close-s7"
    ]
   }
  ],

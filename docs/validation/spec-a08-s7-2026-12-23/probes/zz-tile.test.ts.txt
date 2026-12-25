@@ -1,0 +1,16 @@
+import fc from 'fast-check'; import { it } from 'vitest'; import { tileRings, area2 } from '@plat/kernel';
+import { loadOracles } from '../../../src/oracles/index.js'; import { snapRoundRings, SHARD_CM } from '../arr-booleans-buffers/support.js';
+import { tileCaseArb, zzTile, zzHole } from './support.js';
+import { readFileSync } from 'node:fs';
+const per = (r: any[]) => r.reduce((s, p, i) => s + Math.hypot(r[(i + 1) % r.length].x - p.x, r[(i + 1) % r.length].y - p.y), 0);
+it('tiles', { timeout: 3_600_000 }, async () => { await loadOracles();
+  const E = ['clipper2', 'polygon-clipping'] as const;
+  for (const seed of (process.env.ZS ?? '1').split(',').map(Number)) { const st: any = { n: 0, refused: 0, refusedOther: 0, refNoHoleBoth: 0, refNoHoleSnapToo: 0, refSome: 0, laid: 0, laidOracleHole: 0, laidBigHole: 0, laidSnapHole: 0, laidBoth: 0 }; const ex: string[] = [];
+    fc.assert(fc.property(tileCaseArb, (c: any) => { st.n++; const r: any = tileRings(c.rings);
+      if (!r.ok) { if (r.detail !== 'overlap') { st.refusedOther++; return; } st.refused++; const os = E.map((e) => zzTile(c.rings, r.ring, e)).filter((o: any) => o.ok) as any[];
+        const h = os.map((o) => zzHole(o.rings)); if (h.every((x) => !x)) { st.refNoHoleBoth++; if (!os.some((o) => zzHole(snapRoundRings(o.rings)))) { st.refNoHoleSnapToo++; ex.push(JSON.stringify([r.ring, c.rings]).slice(0, 500)); } } else if (h.some((x) => !x)) st.refSome++; return; }
+      r.value.forEach((_: any, i: number) => { for (const e of E) { const o: any = zzTile(c.rings, i, e); if (!o.ok) continue; st.laid++; if (!zzHole(o.rings)) continue; st.laidOracleHole++; const big = o.rings.some((q: any) => area2(q) < 0 && -area2(q) / 2 > SHARD_CM * per(q)); const sn = zzHole(snapRoundRings(o.rings)); if (big) st.laidBigHole++; if (sn) st.laidSnapHole++; if (big && sn) { st.laidBoth++; ex.push('laid ' + JSON.stringify([i, c.rings]).slice(0, 500)); } } });
+    }), { seed, numRuns: Number(process.env.ZN ?? 1000) });
+    console.log(seed, JSON.stringify(st), ex.slice(0, 3).join('\n')); }
+  const { rings } = JSON.parse(process.env.ZC ?? '{"rings":null}'); if (rings) for (const e of E) { const o: any = zzTile(rings, 2, e); console.log('case', e, zzHole(o.rings), zzHole(snapRoundRings(o.rings)), JSON.stringify(snapRoundRings(o.rings).map((q) => [q.length, area2(q)]))); }
+});

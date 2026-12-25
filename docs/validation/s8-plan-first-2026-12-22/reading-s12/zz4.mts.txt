@@ -1,0 +1,11 @@
+import { planOf } from './support.js';
+import { fixture, P } from '../fabric/support.js';
+const key = (c: readonly { x: number; y: number }[]) => c.map((q) => `${q.x},${q.y}`).join(' ');
+let twin = 0, all = 0, rounds: number[] = [];
+for (const how of [{}, { byTree: true, ownCount: true }]) for (let seed = 1; seed <= 20; seed += 1) {
+  const f = fixture(60_000, [{ id: 'way:ring', cls: 'secondary', widthCm: 600, points: [P(0, 0), P(12000, 0), P(12000, 12000), P(0, 12000)], closed: true }], [{ seeds: [P(3000, 3000)], prosperity: .3, density: .5 }], { seed });
+  const barred = new Set<string>(); const landed = new Set<string>(); let n = 0;
+  for (; n < 9; n += 1) { const plan = planOf(f, how, { barred } as never); if (plan.lanes.length === 0) break; const l = plan.lanes[0]; barred.add(key(l.chain)); const at = l.on.cut.vertices.map((v) => `${plan.town.net.x[v]},${plan.town.net.y[v]}`).join(' '); all += 1; if (landed.has(at)) twin += 1; landed.add(at); }
+  rounds.push(n);
+}
+console.log({ twin, all, rounds: rounds.join(' ') });

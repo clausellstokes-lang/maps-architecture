@@ -1,0 +1,22 @@
+import { planOf, PARTS, BANDS } from './support.js';
+import { fixture, P, type Fixture } from '../fabric/support.js';
+const ring = (pts: number[][], w = 600) => ({ id: 'way:ring', cls: 'secondary' as const, widthCm: w, points: pts.map(([x, y]) => P(x, y)), closed: true });
+const box = (w: number, h: number, seed: number): Fixture => fixture(60_000, [ring([[0, 0], [w, 0], [w, h], [0, h]])], [{ seeds: [P(w / 4, h / 4)], prosperity: 0.3, density: 0.5 }], { seed });
+const key = (c: readonly { x: number; y: number }[]) => c.map((q) => `${q.x},${q.y}`).join(' ');
+for (const how of [{}, { byTree: true, ownCount: true }]) for (const [w, h] of [[10000, 10000], [12000, 12000], [16000, 12000], [20000, 16000], [30000, 20000]]) {
+  const out: string[] = [];
+  for (let seed = 1; seed <= 6; seed += 1) {
+    const f = box(w, h, seed);
+    const barred = new Set<string>(); const ids = new Set<string>(); const lens: number[] = [];
+    let n = 0; let bent = 0;
+    for (; n <= 9; n += 1) {
+      const plan = planOf(f, how, { barred } as never);
+      if (n === 0) bent = plan.lanes.filter((l) => l.on.cut.vertices.length >= 4).length;
+      lens.push(plan.lanes.length);
+      if (plan.lanes.length === 0) break;
+      ids.add(plan.lanes[0].id); barred.add(key(plan.lanes[0].chain));
+    }
+    out.push(`${lens.join('>')} ids ${ids.size} bent ${bent}`);
+  }
+  console.log(JSON.stringify(how), w, h, out.join(' | '));
+}

@@ -1,0 +1,14 @@
+import { proveSubdivision } from '../../../../kernel/src/faces/loadSubdivision.js';
+import { recordOf } from '../../../../kernel/src/faces/net.js';
+import { planOf } from './support.js';
+import { fixture, P } from '../fabric/support.js';
+const tally: Record<string, number> = {}; let right = 0, all = 0;
+for (let seed = 1; seed <= 6; seed += 1) {
+  const f = fixture(60_000, [{ id: 'way:ring', cls: 'secondary', widthCm: 600, points: [P(0, 0), P(12000, 0), P(12000, 12000), P(0, 12000)], closed: true }], [{ seeds: [P(3000, 3000)], prosperity: .3, density: .5 }], { seed });
+  const plan = planOf(f); const rec = recordOf(plan.town.net, []); const nS = rec.standing.length;
+  const O = rec.origin as number[];
+  for (let e = 0; e < O.length / 2; e += 1) { const s = (rec.rows as number[])[e]; const [a, b] = [O[2 * e], O[2 * e + 1]]; if (s < 0 || a < nS || b < nS || (rec.split as number[])[a - nS] || (rec.split as number[])[b - nS]) continue;
+    const r = JSON.parse(JSON.stringify(rec)); r.x[b] = r.x[a] + (r.x[b] < r.x[a] ? -25 : 25); r.y[b] = r.y[a]; const p = proveSubdivision(r); const t = p.ok ? 'ok' : p.detail.split(':')[0]; tally[t] = (tally[t] ?? 0) + 1; all += 1;
+    const m = p.ok ? null : /\((-?[\d.]+), (-?[\d.]+)\)–\((-?[\d.]+), (-?[\d.]+)\)$/.exec(p.detail); if (m) { const g = O.findIndex((_, h) => h % 2 === 0 && r.x[O[h]] === +m[1] && r.y[O[h]] === +m[2] && r.x[O[h + 1]] === +m[3] && r.y[O[h + 1]] === +m[4]); if (rec.rows[g >> 1] === s) right += 1; } }
+}
+console.log(tally, 'named the moved lane', right, 'of', all);

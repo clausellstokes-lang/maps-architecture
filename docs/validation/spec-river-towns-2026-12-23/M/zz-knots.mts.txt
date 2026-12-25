@@ -1,0 +1,31 @@
+// scratch: S1 to S3 of many towns, the edge with and without the cure: does it move, does S3 refuse, how narrow is the narrowest fold of the edge
+import { baseArena, createRegistry, registerBase, run, type BaseBlueprint } from '@plat/layout';
+import { stageText } from '@plat/kernel';
+import { appendFileSync, readFileSync, existsSync } from 'node:fs';
+import { RELIEF_60, RELIEF_3000, riverOn } from './src/site/fixtures.ts';
+import { RIVER_BLUEPRINT } from '@plat/layout';
+const [kind, from, to, out, only] = process.argv.slice(2);
+const G = globalThis as any;
+const done = new Set(existsSync(out) ? readFileSync(out, 'utf8').split('\n').filter(Boolean).map((l) => { const d = JSON.parse(l); return `${d.kind}:${d.seed}`; }) : []);
+const base = { ...(kind === 'river' ? RIVER_BLUEPRINT : riverOn(kind.startsWith('relief-60') ? RELIEF_60 : RELIEF_3000)), ...(kind.endsWith('c') ? { river: 'coarse' } : {}) } as unknown as BaseBlueprint;
+const xy = (p: any): [number, number] => [p.x, p.y];
+function fold(o: any[]): { gap: number; at: [number, number] | null } {
+  // the least distance between two sides of the edge that stand at least 200 m apart along it both ways... read at 60 m arc
+  const n = o.length; const c = [0]; for (let i = 0; i < n; i += 1) c.push(c[i] + Math.hypot(o[(i + 1) % n].x - o[i].x, o[(i + 1) % n].y - o[i].y)); const L = c[n]; let best = Infinity; let at: any = null;
+  const sd = (p: any, a: any, b: any): number => { const dx = b.x - a.x, dy = b.y - a.y, l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l)) : 0; return Math.hypot(a.x + t * dx - p.x, a.y + t * dy - p.y); };
+  for (let i = 0; i < n; i += 1) for (let j = 0; j < n; j += 1) { if (j === i || (j + 1) % n === i) continue; const mid = (c[j] + c[j + 1]) / 2; let arc = Math.abs(mid - c[i]); arc = Math.min(arc, L - arc) - (c[j + 1] - c[j]) / 2; const d = sd(o[i], o[j], o[(j + 1) % n]); if (arc > 3 * d && arc > 3000 && d < best) { best = d; at = xy(o[i]); } }
+  return { gap: Math.round(best), at };
+}
+for (let seed = Number(from); seed <= Number(to); seed += 1) {
+  if (done.has(`${kind}:${seed}`)) continue;
+  const row: any = { kind, seed };
+  for (const cure of only === 'cure' ? [1] : [0, 1]) {
+    G.__CURE = cure; G.__CURED = []; G.__SLICE = undefined; const log: string[] = [];
+    const registry = createRegistry(); registerBase(registry); const stages = registry.products.get('base')?.stages ?? [];
+    stages.forEach((s: any, i) => { const id = stageText(s.id); if (Number(id.slice(1)) > 3) (stages as any)[i] = { ...s, inputsOf: () => null }; else (stages as any)[i] = { ...s, run: (inp: any, ctx: any) => { const key = `${kind}:${seed}:${id}`; if (id === 'S1' && G.__S1?.[key]) return G.__S1[key]; const o = s.run(inp, ctx); if (!o.ok) log.push(`${id} ${o.code} ${String(o.detail).slice(0, 200)}`); return o; } }; });
+    let thrown = ''; try { run(registry, { ...base, seed } as never, { kind: 'all' }, { arenas: () => [baseArena(base)] }); } catch (e) { thrown = String((e as any)?.message).slice(0, 200); }
+    const o = G.__SLICE?.levelSet?.outline ?? []; row[cure ? 'new' : 'old'] = { log, thrown, n: o.length, fold: o.length ? fold(o) : null, cured: G.__CURED, passes: G.__SLICE?.levelSet?.smoothPasses, gates: (G.__SLICE?.gateSites ?? []).length, key: o.reduce((h: number, p: any) => (h * 31 + p.x * 7 + p.y) % 2147483647, 7) };
+    if (cure === 0 && !only) { /* the cure touches nothing where no node is fresh */ }
+  }
+  row.moved = row.old && row.new ? row.old.key !== row.new.key : null; appendFileSync(out, JSON.stringify(row) + '\n');
+}
