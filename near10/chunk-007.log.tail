@@ -1,0 +1,15 @@
+    101|       const below = faces.filter((f) => f.value < d2.check.cuts.cuts[i…
+    102|       expect(Math.abs(below - cum * total)).toBeLessThanOrEqual(larges…
+       |                                             ^
+    103|     }
+    104|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 40 passed (41)
+   Start at  12:39:38
+   Duration  704.10s (tests 99%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s9/near10/chunk-007.json

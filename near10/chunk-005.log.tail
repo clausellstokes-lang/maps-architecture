@@ -1,0 +1,15 @@
+    131|     const got = g.growth.stages.flatMap((s) => s.roads.map((r) => `${r…
+    132|     expect(got).toEqual(FROM_SEED_2);
+       |                 ^
+    133|   });
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 44 passed (46)
+   Start at  12:32:01
+   Duration  456.54s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s9/near10/chunk-005.json

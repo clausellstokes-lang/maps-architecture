@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/moved-gates.test.ts > withGatesAt: a slice takes its gates' new places (C-0602) > each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was

@@ -1,0 +1,15 @@
+    207|       simpleWays(t);
+    208|       expect([...alongWall(t)]).toEqual([id]);
+       |                                 ^
+    209|       // Against its direction: every edge a way shares with the wall …
+    210|       const own = new Set(halfEdges(t, t.commit.enceinte.trace));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  12 failed | 38 passed (50)
+   Start at  12:29:55
+   Duration  20.20s (tests 79%, transform 11%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s9/near10/chunk-001.json

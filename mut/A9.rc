@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there

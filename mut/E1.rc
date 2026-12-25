@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the river at CITY, seed 62: gate 5 stands in the river as (5) solves its route

@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/moved-gates.test.ts > withGatesAt: a slice takes its gates' new places (C-0602) > on a node of the route the point stands on two edges: the lower index is taken

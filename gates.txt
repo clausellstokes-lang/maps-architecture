@@ -1,0 +1,5 @@
+`install --frozen-lockfile` 0; `lint` 0 (eslint 1429 files, 0 errors, 0 warnings; probe-red ok, every planted line reported; 9 whole-tree
+checks); `build` 0. NEAR (`packages/layout/test/siting` with `packages/tables/test`, full strength, `tools/session/near.sh`, three workers): 32
+files, 563 / 563 (`siting/` 292), exit 0, seed 69879539. The scan tests (J812; `one-selection.test.ts` and `selection.test.ts`, which reads
+through `kept-arrays.ts`) at 1000: 14 / 14. `corepack pnpm scan`: 120 hits, 120 allowed, 0 unreviewed. RELATED@1000 is not run by this round's
+seats (its entry); the four neighbour folders at 10 runs stand above. They ran on these sources: only `span-water.test.ts` changed after them.

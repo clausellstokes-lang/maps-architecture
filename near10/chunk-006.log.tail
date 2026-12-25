@@ -1,0 +1,15 @@
+     65|       // The plain boundary (over stage 1's selection alone) leaves po…
+     66|       expect(line.filter((p) => !insideOf(plain.set.outline, p)).lengt…
+       |                                                                          ^
+     67|       expect(m.ok).toBe(true);
+     68|       if (!m.ok) return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  3 failed | 20 passed | 6 skipped (29)
+   Start at  12:36:24
+   Duration  906.63s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s9/near10/chunk-006.json

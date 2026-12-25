@@ -1,0 +1,15 @@
+   ✓ the trace's simplify and its refusals (5)
+     ✓ removes the spike's tip (interior angle 90° < 100°) when nothing refuses it 391ms
+     ✓ a removal that would make the trace touch itself is refused: with a notch reaching up under the spike, the tip stands and the trace stays simple 987ms
+     ✓ a removal that would enter a reservation (the core) is refused 633ms
+     ✓ a removal that would cross the water is refused 608ms
+     ✓ a pinned vertex is never removed: a gate on the spike's tip 361ms
+   ✓ the simplify held within the band (C-0226 (4), C-0232 (1)) (1)
+     ✓ a side of its input that leaves the band is not the simplify's to repair: it returns null (the line then refused), never a result with that side 823ms
+
+ Test Files  6 passed (6)
+      Tests  60 passed | 7 skipped (67)
+   Start at  12:30:16
+   Duration  103.75s (tests 96%, transform 2%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s9/near10/chunk-003.json

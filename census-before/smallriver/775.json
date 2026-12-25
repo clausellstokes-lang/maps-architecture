@@ -1,0 +1,1 @@
+{"family":"smallriver","seed":775,"until":"S3","bugs":[],"slice":{"n":2,"gates":[[0,-11412,160,27119,3],[1,13872,36,8866,3]],"rungs":[],"unserved":0,"dropped":0,"capped":false,"landCells":69,"askedCells":69,"rings":1,"passes":0,"corners":{"n":6,"worst":101.2,"at":[13872,36]},"contourCorners":{"n":8,"worst":99.5,"at":[13872,36]},"level":null},"digest":"822566f327702a3a","ms":202}

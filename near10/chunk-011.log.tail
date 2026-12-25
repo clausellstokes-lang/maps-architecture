@@ -1,0 +1,15 @@
+     ✓ the river with an estuary, seed 2: the same array, no point located, one walk a face 2473ms
+     ✓ the river on rolling ground, seed 1: the same array, no point located, one walk a face 2433ms
+     ✓ the river and a tributary on hilly ground, seed 3: the same array, no point located, one walk a face 5075ms
+ ✓ |layout| test/pipeline/core/order.test.ts (13 tests) 59ms
+ ✓ |layout| test/pipeline/core/registry.test.ts (12 tests) 11ms
+ ✓ |layout| test/pipeline/core/rows-base.test.ts (2 tests) 10005ms
+   ✓ the base table declares no row without an evaluator (Q32 walker) (2)
+     ✓ on the flat fixture every declared stage-end row of every base stage is reported at its end, and the guard refuses nothing 9996ms
+
+ Test Files  6 passed (6)
+      Tests  101 passed (101)
+   Start at  12:55:36
+   Duration  31.32s (tests 82%, transform 11%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s9/near10/chunk-011.json

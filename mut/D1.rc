@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > a river 60 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside

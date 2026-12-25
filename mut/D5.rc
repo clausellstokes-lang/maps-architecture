@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > the triangles near a ring kept clear stay, over water too

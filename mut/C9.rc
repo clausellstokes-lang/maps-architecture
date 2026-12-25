@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/moved-gates.test.ts > withGatesAt: a slice takes its gates' new places (C-0602) > beside the route the nearest edge is taken within 60 cm; farther off it refuses, by type and with no throw

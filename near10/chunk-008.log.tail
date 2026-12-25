@@ -1,0 +1,15 @@
+     ✓ seed 9: S5c seeds stage 1 and draws from the growth stage's own streams 14518ms
+     ✓ seed 10: S5c seeds stage 1 and draws from the growth stage's own streams 16504ms
+     ✓ seed 11: S5c seeds stage 1 and draws from the growth stage's own streams 15149ms
+     ✓ seed 12: S5c seeds stage 1 and draws from the growth stage's own streams 18522ms
+   ✓ Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for (3)
+     ✓ seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 4980ms
+     ✓ seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 10911ms
+     ✓ seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 4733ms
+
+ Test Files  6 passed (6)
+      Tests  105 passed (105)
+   Start at  12:51:23
+   Duration  251.94s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s9/near10/chunk-008.json

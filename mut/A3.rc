@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/clear.test.ts > a rounded selection holds the triangles near a ring kept clear (C-0602) > rings laid outside the rounded line, where the rounding alone takes the nodes away: held, the land asked still the threshold's

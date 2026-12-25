@@ -1,0 +1,1 @@
+1 FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > flat, seed 1: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line
