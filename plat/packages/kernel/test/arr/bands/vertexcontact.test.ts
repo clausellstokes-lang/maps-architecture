@@ -27,7 +27,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { Plat } from '../../../src/arena/index.js';
 import { insertChain } from '../../../src/insert/index.js';
-import { clearOf, DRY_MOVE_CM, kerb, kerbParts, readFace, readKerb, UNLAID_DEEP, type KerbRead, type Spine } from '../../../src/arr/kerb.js';
+import { clearOf, DRY_MOVE_CM, kerb, kerbParts, KEPT_DEEP, readFace, readKerb, type KerbRead, type Spine } from '../../../src/arr/kerb.js';
 import { canonicalRing, compareRings, overlayRegion, type Ring } from '../../../src/arr/winding.js';
 import { ok, type KernelResult } from '../../../src/num/index.js';
 import { LATTICE } from '../../../src/num/index.js';
@@ -624,13 +624,17 @@ describe('C-0380 (2): the census’s two promises — a refused edge spines’ k
   // commit F as `wholeBand` while much of F lies outside every band (a built block silently erased, N-45 (a)).
   // Round S9 (C-0417), the declared shift: B-FUZZ seed 20261011 draws 1000 (face 1) and 4776 (face 0), which pinned it
   // before the round (the edge spines' kerb found no route, insertChain's class), are read by the dry-run on the real
-  // arena and succeed (the drain): kerb(F) clear of the vertex-only band, corridorUnion commits. The promise is pinned on
-  // draw 1525 (face 1), whose edge spines' kerb the dry-run refuses (UNLAID_DEEP) with a vertex-only contact present.
+  // arena and succeed (the drain): kerb(F) clear of the vertex-only band, corridorUnion commits. Draw 1525 (face 1), which
+  // held the promise after them, reads since round S18 of M0-a-05: the gate route lays the run that had no route. The
+  // promise is pinned on seed 11 draw 2404 (face 0), one of the four among 160 000 networks (seeds 20261011, 1 to 3, 11
+  // to 13, 21 to 23, 31 to 33, 41 to 43) whose edge spines' kerb is refused (KEPT_DEEP) with a vertex-only contact
+  // present; the others are 13 draw 5228 (face 1), 22 draw 7815 (face 0) and 31 draw 3992 (face 1).
   for (const [draw, chords, face, vertexOnly] of [
     [1000, [chord(13_701, 8004, 366, [71, 13]), chord(10_997, 7981, 27, [432, 490], 'square'), chord(7687, 8005, 419, null)], 1, 'way:way:1'],
     [4776, [chord(15_998, 8039, 194, [6, 138], 'square'), chord(15_994, 7978, 1, [563, 528]), chord(14_167, 6, 8, [26, 170])], 0, 'way:way:1'],
+    [1525, [chord(10_550, 7964, 3, [75, 14], 'square'), chord(9525, 7966, 595, [580, 270], 'square'), chord(14_872, 8030, 26, [549, 567], 'square')], 1, 'way:way:1'],
   ] as const) {
-    it(`B-FUZZ seed 20261011 draw ${String(draw)} face ${String(face)} (pre-S9: the edge spines’ kerb refused 'no route'): read now, kerb(F) clear of the vertex-only band, corridorUnion commits`, () => {
+    it(`B-FUZZ seed 20261011 draw ${String(draw)} face ${String(face)} (the edge spines’ kerb refused 'no route' once): read now, kerb(F) clear of the vertex-only band, corridorUnion commits`, () => {
       const { p, faces, table } = network(chords);
       const ws = widthsOf(table);
       expect(faces).toContain(face);
@@ -650,21 +654,21 @@ describe('C-0380 (2): the census’s two promises — a refused edge spines’ k
     });
   }
 
-  it('B-FUZZ seed 20261011 draw 1525 face 1: the edge spines’ kerb refuses, so kerb(F) refuses with it (never ok([])) and corridorUnion refuses, nothing written (never F all band)', () => {
-    const { p, faces, table } = network([chord(10_550, 7964, 3, [75, 14], 'square'), chord(9525, 7966, 595, [580, 270], 'square'), chord(14_872, 8030, 26, [549, 567], 'square')]);
+  it('B-FUZZ seed 11 draw 2404 face 0: the edge spines’ kerb refuses, so kerb(F) refuses with it (never ok([])) and corridorUnion refuses, nothing written (never F all band)', () => {
+    const { p, faces, table } = network([chord(3540, 8007, 26, [67, 16], 'square'), chord(3792, 7990, 16, [339, 562], 'square'), chord(12_668, 8039, 126, [339, 309])]);
     const ws = widthsOf(table);
-    const face = 1;
+    const face = 0;
     expect(faces).toContain(face);
     // the census meets a vertex-only contact of declared width (it bounds no route edge of F)
     const read = readFace(p, face, ws);
     expect(read.through.length).toBeGreaterThan(0);
     const bounding = new Set(read.edges.flat().flatMap((e) => e.spines));
     for (const s of read.through) expect(bounding.has(s.key)).toBe(false);
-    // the edge spines' kerb refuses (a run the insertion could not lay, deeper in a face than its move: UNLAID_DEEP)
+    // the edge spines' kerb refuses (a part's point lies deeper in a kept face than the insertion moves one: KEPT_DEEP)
     const base = readIn(p, 1, (o) => readKerb(o, face, ws, undefined, false));
     expect(base.ok).toBe(false);
     const detail = base.ok ? '' : base.detail;
-    expect(detail).toBe(UNLAID_DEEP);
+    expect(detail).toBe(KEPT_DEEP);
     // kerb(F) refuses with the edge spines' kerb's refusal — never an empty kerb
     const k = kerbRead(p, face, ws);
     expect(k.ok).toBe(false);
@@ -672,7 +676,7 @@ describe('C-0380 (2): the census’s two promises — a refused edge spines’ k
     // corridorUnion (S9) refuses typed, the arena put back — never a commit of F as wholeBand
     const before = state(p);
     const r = txn(p, spec(2, AT_S9), (o) => corridorUnion(o, faces, ws));
-    expect(r.ok ? `committed ${JSON.stringify(r.value.value)}` : `${r.code} ${r.detail}`).toBe(`E_INVARIANT ${UNLAID_DEEP}`);
+    expect(r.ok ? `committed ${JSON.stringify(r.value.value)}` : `${r.code} ${r.detail}`).toBe(`E_INVARIANT ${KEPT_DEEP}`);
     expect(state(p)).toBe(before);
   });
 

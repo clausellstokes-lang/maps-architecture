@@ -6,12 +6,11 @@
 import { describe, expect, it } from 'vitest';
 import { outgoing, type FaceId, type Plat } from '../../../src/arena/index.js';
 import type { OpenTx } from '../../../src/tx/state.js';
-import { kerb, readFace, readKerb, splitsOn, UNLAID_DEEP, type KerbRead } from '../../../src/arr/kerb.js';
+import { kerb, readFace, readKerb, splitsOn, type KerbRead } from '../../../src/arr/kerb.js';
 import { corridorUnion } from '../../../src/arr/corridorUnion.js';
 import { bandUnion, closeEnds, outlinePieces, pinContact, runVertex, type BandResult, type Closing } from '../../../src/arr/bandUnion.js';
 import { setOwner, tx } from '../../../src/tx/index.js';
-import { classify, causeOf, replayKerb } from './replay.js';
-import { AT_S9, childrenOf, closingsBeyond, commit, spursOf, edgesWithRole, faceAt, firstBand, framed, hausdorffCm, healthy, network, normals, own, pt, readIn, ringsOf, spec, state, tilesExactly, way, widthsOf, type Chord } from './support.js';
+import { AT_S9, childrenOf, closingsBeyond, commit, spursOf, edgesWithRole, faceAt, firstBand, framed, hausdorffCm, healthy, network, normals, own, pt, readIn, ringsOf, state, tilesExactly, way, widthsOf, type Chord } from './support.js';
 import { insertChain } from '../../../src/insert/index.js';
 
 /** corridorUnion over every face of the network at L2 (and bandUnion along its first chain at L3 where `band`): healthy, tiling. */
@@ -241,32 +240,17 @@ describe('Q58 / Q59 (the census’s MAKE-IT-SUCCEED classes; C-0349 (4), J348 (4
     );
   });
 
-  it('Q58’s partner: seed 20261011 draw 1524 (0-based; 1525 1-based) refuses UNLAID_DEEP, insertChain’s by cause (a run with no route), nothing written', () => {
-    const { p, faces, table } = network([
-      { a: 10_550, b: 7964, hw: 3, knots: [75, 14], ends: 'square' },
-      { a: 9525, b: 7966, hw: 595, knots: [580, 270], ends: 'square' },
-      { a: 14_872, b: 8030, hw: 26, knots: [549, 567], ends: 'square' },
-    ]);
-    const ws = widthsOf(table);
-    const b0 = state(p);
-    const r = tx(p, spec(2, AT_S9), (o) => corridorUnion(o, faces, ws));
-    expect(r.ok).toBe(false);
-    if (r.ok) return;
-    expect(r.detail).toBe(UNLAID_DEEP);
-    expect(state(p)).toBe(b0);
-    let cause = '';
-    readIn(p, 1, (o) => {
-      for (const f of faces) {
-        const k = readKerb(o, f, ws);
-        if (k.ok) continue;
-        const rp = replayKerb(o, f, ws);
-        expect(classify(k, rp)).toBe('insertChain');
-        cause = causeOf(rp);
-        break;
-      }
-      return null;
-    });
-    expect(cause).toMatch(/^no-route /);
+  it('Q58’s partner: seed 20261011 draw 1524 (0-based; 1525 1-based), refused UNLAID_DEEP until M0-a-05’s round S18 (a run with no route): the gate route lays the run, corridorUnion and bandUnion commit, no spur left', () => {
+    const { p, faces } = committed(
+      [
+        { a: 10_550, b: 7964, hw: 3, knots: [75, 14], ends: 'square' },
+        { a: 9525, b: 7966, hw: 595, knots: [580, 270], ends: 'square' },
+        { a: 14_872, b: 8030, hw: 26, knots: [549, 567], ends: 'square' },
+      ],
+      true,
+    );
+    expect(spursOf(p, 2, faces)).toEqual([]);
+    expect(spursOf(p, 3, faces)).toEqual([]);
   });
 });
 
