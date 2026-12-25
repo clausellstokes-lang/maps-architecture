@@ -1,0 +1,37 @@
+diff --git a/plat/packages/kernel/test/insert/step3-5/shapeOracle.ts b/plat/packages/kernel/test/insert/step3-5/shapeOracle.ts
+index 4f7c1fc55..c8a876ccb 100644
+--- a/plat/packages/kernel/test/insert/step3-5/shapeOracle.ts
++++ b/plat/packages/kernel/test/insert/step3-5/shapeOracle.ts
+@@ -219,11 +219,30 @@ export function watchInsertion(p: Plat, level: Level, rows: readonly Row[]): (pl
+   };
+ }
+ 
+-/** A rekey of the entity `from` to `to`: the points due a row are the new entity's. */
++/** Has one role of the point's entity rows on two of its vertex's edges, in the point's level view? A point that is no vertex is asked for elsewhere. */
++function passesInOneRole(p: Plat, d: Due): boolean {
++  const R = p.roles;
++  for (let v = 0; v < p.slots.vertex.top; v++) {
++    if (!isVertexLive(p, v) || p.vertices.x[v] !== d.x || p.vertices.y[v] !== d.y) continue;
++    const roles = outgoing(p, v)
++      .filter((h) => p.halfEdges.level[h >> 1] <= d.level)
++      .flatMap((h) => [...new Set(rowsOn(p, 'edge', h).filter((r) => R.level[r] <= d.level && idOf(p, R.entity[r]) === d.entity).map((r) => R.kind[r]))]);
++    return new Set(roles).size < roles.length;
++  }
++  return true;
++}
++
++/**
++ * A rekey of the entity `from` to `to`: the points due a row are the new entity's. But a rekey moves one role at a time, and
++ * where the entity's roles meet end to end — none of them on two of the vertex's edges — each step leaves either entity on
++ * one edge (M1), so the row ends on the way: none is asked for. Nothing is lost by it: the two edges carry different roles,
++ * and rule 3 dissolves no such vertex.
++ */
+ export function renamed(p: Plat, from: string, to: string): void {
+   const ledger = ledgerOf(p);
+   ledger.exact = false;
+-  ledger.due = new Map([...ledger.due.values()].map((d) => (d.entity === from ? { ...d, entity: to } : d)).map((d) => [keyOf(d), d]));
++  const due = [...ledger.due.values()].map((d) => (d.entity === from ? { ...d, entity: to } : d)).filter((d) => d.entity !== to || passesInOneRole(p, d));
++  ledger.due = new Map(due.map((d) => [keyOf(d), d]));
+ }
+ 
+ /** A warp step or a `clearFiner`: the ledger starts anew from the rows that stand. */

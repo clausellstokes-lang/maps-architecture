@@ -764,6 +764,21 @@
     "build/M0-c-04-fix-s9",
     "check/M0-c-04-close-s9"
    ]
+  },
+  {
+   "letter": "GO",
+   "session": "session_01FE9mEwYjakgofZimxbiSXJ",
+   "branch": "wip/child-a07s5",
+   "created": "2026-12-25T14:45:28Z",
+   "round": "M0-a-07 S5 (entry 244, NEXT 6, handed back by itself), then M0-a-06 S13 (entry 242, NEXT 15) with M0-a-13 S4 (entry 243, NEXT 5), on wip/child-a05s21-build @ 9a167e5d (fable checks)",
+   "lanes": [
+    "build/M0-a-07-fix-s5",
+    "check/M0-a-07-close-s5",
+    "build/M0-a-06-fix-s13",
+    "check/M0-a-06-close-s13",
+    "build/M0-a-13-fix-s4",
+    "check/M0-a-13-close-s4"
+   ]
   }
  ],
  "runs": [
