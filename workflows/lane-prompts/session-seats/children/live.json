@@ -647,7 +647,8 @@
    "round": "M0-c-03 S7 built and checked (two missing tests alone); writes them as S9, hands back without a second check (J890)",
    "lanes": [
     "build/M0-c-03-fix-s7"
-   ]
+   ],
+   "state": "done: M0-c-03 S7 checked, S9 (two tests) laid and read; wip/child-c03s7 @ 343570b1f, joined on J3"
   },
   {
    "letter": "GK",
