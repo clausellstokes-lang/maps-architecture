@@ -14,6 +14,9 @@
 //   long run beside the edge begins (`toEdge`, c-03 S7);
 // * the route's lattice nodes within `WAY_SPAN_NODES` of its gate edge are held (the way's corridor the strips stop
 //   at, C-0226 (10)), so smoothing never carries the way across a strip line;
+//   An outward corridor ends at the latest at the bank before the road's first bridge beyond the gate, and the approach to a bridge is
+//   read back over the whole road, through the gate: a gate on a quay stands a few metres from its bridge (c-01 S18). Where the wall's
+//   course has slid the gate onto the very edge the deck begins on, the outward part goes from the gate to the deck's end and over;
 // * a route's run of edges along a deck becomes the deck's span through its two deck ends (C-0076), the end the route
 //   reaches first first; the deck end `a` is ('deck_end', bridge, 0) and `b` is 1; an approach that cannot meet the
 //   class radius takes F-ROUTE's ladder (./route.ts) on the stretch beyond the gate's corridor, inside the walled stage
@@ -356,11 +359,13 @@ export function routesFromSlice(
     for (const n of except) m[n] = 0;
     return m;
   };
-  // A part's nodes cut to a simple path; null when the cut leaves a crossing whose approach cannot meet the radius.
-  const simple = (nodes: readonly number[], cls: RouteClass, name: string): number[] | null => {
+  // A part's nodes cut to a simple path; null when the cut leaves a crossing whose approach, read over the road's nodes `lead` before
+  // the part too, cannot meet the radius.
+  const simple = (nodes: readonly number[], cls: RouteClass, name: string, lead: readonly number[] = []): number[] | null => {
     const cut = simpleCourse(nodes);
     if (cut.length === nodes.length) return cut;
-    if (crossingsOf(rg, cut).some((c) => !approachUsable(rg, cut, c, radius(cls)))) {
+    const road = [...lead, ...cut];
+    if (crossingsOf(rg, road).some((c) => c.after >= lead.length && !approachUsable(rg, road, c, radius(cls)))) {
       rungs.push({ route: name, rung: 'unserved', held: true, why: 'approach' });
       return null;
     }
@@ -386,10 +391,15 @@ export function routesFromSlice(
     // A re-solve keeps out of the part's held corridor (C-0250).
     const keepIn = Math.max(0, gi - WAY_SPAN_NODES);
     const inward = laddered(r.nodes.slice(0, keepIn + 1), [r.nodes[0]], [r.nodes[keepIn]], without(inside, r.nodes.slice(keepIn + 1, gi + 1)), 'primary', `${gate.id}/in`, rungs);
-    const outFrom = Math.min(r.nodes.length - 1, gi + 1 + WAY_SPAN_NODES);
-    const outward = outwardCourse(r.nodes.slice(outFrom), without(outside, r.nodes.slice(gi + 1, outFrom)), `${gate.id}/out`);
+    // No held stretch ends on a deck: it stops at the dry node before the road's first crossing beyond the gate; where that crossing
+    // begins on the gate's own edge, it is held whole.
+    const crossings = crossingsOf(rg, r.nodes);
+    const atGate = crossings.find((c) => c.before === gi && approachUsable(rg, r.nodes, c, radius('through')));
+    const bank = crossings.find((c) => c.before >= gi + 1)?.before ?? Infinity;
+    const outFrom = Math.min(r.nodes.length - 1, atGate?.after ?? Math.min(gi + 1 + WAY_SPAN_NODES, bank));
+    const outward = outwardCourse(r.nodes.slice(outFrom), without(outside, r.nodes.slice(gi + 1, outFrom)), `${gate.id}/out`, r.nodes.slice(0, outFrom));
     const inNodes = inward === null ? null : simple([...inward.nodes, ...r.nodes.slice(keepIn + 1, gi + 1)], inward.class, `${gate.id}/in`);
-    const outer = outward === null ? null : simple([...r.nodes.slice(gi + 1, outFrom), ...outward.nodes], outward.class, `${gate.id}/out`);
+    const outer = outward === null ? null : simple([...r.nodes.slice(gi + 1, outFrom), ...outward.nodes], outward.class, `${gate.id}/out`, r.nodes.slice(0, gi + 1));
     const outNodes = outer === null ? null : cutAtEdge(outer);
     if (inward !== null && inNodes !== null) {
       const nodes = inNodes;
@@ -413,8 +423,11 @@ export function routesFromSlice(
     } else unserved.push(`${gate.id}/in`);
     if (outward !== null && outNodes !== null) {
       const nodes = outNodes;
-      const made = pointsOf(rg, nodes, crossingsOf(rg, nodes), heldNode);
-      const raw: RoutePoint[] = [{ at: g.at, pin: 'gate', pinId: gate.id }, ...made.points];
+      // Over a deck that begins on the gate's own edge the gate stands for the dry node inside it.
+      const from = atGate === undefined ? [] : [r.nodes[gi]];
+      const course = [...from, ...nodes];
+      const made = pointsOf(rg, course, crossingsOf(rg, course), heldNode);
+      const raw: RoutePoint[] = [{ at: g.at, pin: 'gate', pinId: gate.id }, ...made.points.slice(from.length)];
       const last = raw[raw.length - 1];
       const prev = raw[raw.length - 2];
       raw[raw.length - 1] = { ...last, pin: 'frame' };
@@ -424,7 +437,7 @@ export function routesFromSlice(
         if (end.beyond) raw.splice(raw.length - 1, 1, last, { at: end.at, pin: 'frame' });
         else if (!meetsWaterOff(prev.at, end.at, sides, prev.pin === 'deck_end' ? [prev.at] : [])) raw[raw.length - 1] = { ...last, at: end.at, pin: 'frame' };
       }
-      const held = onGateSide(raw, made.spans.map((s) => ({ at: s.at + 1, bridge: s.bridge })), wall, false);
+      const held = onGateSide(raw, made.spans.map((s) => ({ at: s.at + 1 - from.length, bridge: s.bridge })), wall, false);
       const points = held.points;
       const endAt = points[points.length - 1].at;
       const part: S4Route = {
@@ -446,8 +459,8 @@ export function routesFromSlice(
   });
   return { routes, outward: outwards, rungs, work: work.n, unserved, wallCrossings };
 
-  function laddered(given: number[], sources: number[], targets: number[], mask: Uint8Array, cls: RouteClass, name: string, taken: RouteRung[], excludedDecks?: ReadonlySet<string>): Laddered | null {
-    const out = routeLadder(rg, sources, targets, { class: cls, radiusCm: radius, searchBandCm: band, route: name, mask, nodeLimit: limit, ...(excludedDecks === undefined ? {} : { excludedDecks }), ...(opts.gradeLimits === undefined ? {} : { gradeLimits: opts.gradeLimits }) }, taken, work, given);
+  function laddered(given: number[], sources: number[], targets: number[], mask: Uint8Array, cls: RouteClass, name: string, taken: RouteRung[], excludedDecks?: ReadonlySet<string>, lead: readonly number[] = []): Laddered | null {
+    const out = routeLadder(rg, sources, targets, { class: cls, lead, radiusCm: radius, searchBandCm: band, route: name, mask, nodeLimit: limit, ...(excludedDecks === undefined ? {} : { excludedDecks }), ...(opts.gradeLimits === undefined ? {} : { gradeLimits: opts.gradeLimits }) }, taken, work, given);
     if (!out.ok || out.value === null) return null;
     return out.value;
   }
@@ -464,14 +477,15 @@ export function routesFromSlice(
    * rung serves that, to the rim node nearest to it that the ground alone reaches, one with dry ground before the frame
    * first, over no deck: a road whose end lies across a river with no usable bridge goes down along the river. Where that fails too, to any rim node. The rungs of the
    * target that served it are recorded, with that target, after those on the way to its own end; where none does, the
-   * latter alone, `unserved` their last. A search cut at route.nodes ends the ladder (C-0085).
+   * latter alone, `unserved` their last. A search cut at route.nodes ends the ladder (C-0085). `lead`: the road's nodes before the
+   * stretch, from the plaza through the gate, over which each approach to a bridge is read back.
    */
-  function outwardCourse(given: number[], mask: Uint8Array, name: string): Laddered | null {
+  function outwardCourse(given: number[], mask: Uint8Array, name: string, lead: readonly number[]): Laddered | null {
     const from = given[0];
     const own = given[given.length - 1];
     const cutShort = (l: readonly RouteRung[]): boolean => l.some((x) => x.rung === 'work_cut');
     const first: RouteRung[] = [];
-    const served = laddered(given, [from], [own], mask, 'through', name, first);
+    const served = laddered(given, [from], [own], mask, 'through', name, first, undefined, lead);
     if (served !== null || cutShort(first)) {
       rungs.push(...first);
       return served;
@@ -484,7 +498,7 @@ export function routesFromSlice(
     ] as const) {
       if (targets.length === 0) continue;
       const taken: RouteRung[] = [];
-      const other = laddered(given, [from], [...targets], mask, 'through', name, taken, excludedDecks);
+      const other = laddered(given, [from], [...targets], mask, 'through', name, taken, excludedDecks, lead);
       if (other === null && !cutShort(taken)) continue;
       rungs.push(...first.filter((x) => x.rung !== 'unserved'), ...taken.map((x) => ({ ...x, target })));
       return other;

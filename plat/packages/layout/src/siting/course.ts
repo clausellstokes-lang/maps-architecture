@@ -295,6 +295,8 @@ export interface LayOptions {
   readonly picks: readonly GatePick[];
   readonly nearCm: number;
   readonly limit?: number;
+  /** The ordinal of the route whose course stands as it is: the bridge's (bank.ts), found such that S4 can lay its approaches. */
+  readonly stands?: number | undefined;
 }
 
 /**
@@ -342,6 +344,12 @@ export function layCourses(lattice: Lattice, routes: readonly GateRoute[], gates
   for (const { gate, i } of order) {
     const at = routes.findIndex((r) => r.ordinal === gate.ordinal);
     const r = routes[at];
+    if (gate.ordinal === opts.stands) {
+      both(r.nodes, (e) => {
+        standing[e] = 1;
+      });
+      continue;
+    }
     const [u, v] = gate.edge;
     const outside = r.nodes.slice(gate.routeIndex + 1);
     const inside = r.nodes.slice(0, gate.routeIndex + 1);

@@ -69,7 +69,7 @@ describe("a walled stage 1 stands on its rounded edge (C-0602)", () => {
     expect(walls.num('trace', 'edgeReachM')).toBe(150);
     const cell = (value: number, unit: string): unknown => ({ value, unit, provenance: 'own', calibratable: false });
     const reachOf = (reachM: number): Site => {
-      const patched = parseTable('walls', { table: 'walls', version: 1, section: '§4.8', rows: { trace: { edgeReachM: cell(reachM, 'm') }, gateLaw: { intercept: cell(1, 'count'), coefficient: cell(0.47, 'ratio'), apartM: cell(100, 'm'), joinM: cell(60, 'm') } } });
+      const patched = parseTable('walls', { table: 'walls', version: 1, section: '§4.8', rows: { trace: { edgeReachM: cell(reachM, 'm') }, gateLaw: { intercept: cell(1, 'count'), coefficient: cell(0.47, 'ratio'), apartM: cell(100, 'm'), joinM: cell(60, 'm'), riverLimitM: { value: [15, 40], unit: 'm', provenance: 'own', calibratable: false } } } });
       return smallSite(3, { tables: { ...shipped, table: (id: string) => (id === 'walls' ? patched : shipped.table(id as never)) } as never });
     };
     const s = s3Slice(smallSite(3));

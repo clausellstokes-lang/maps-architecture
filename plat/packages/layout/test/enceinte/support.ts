@@ -336,8 +336,11 @@ export function handBuildWater(k: Kernel, ring: readonly LatticePoint[], id = 'r
   return { bodies: [body], bridges: [] };
 }
 
-/** The flat fixture with a river band through the town at x 300–340 m and a deck at y 0 (C-0087's test site). */
-export const RIVER = riverRing(30000, 34000, -200000, 200000);
+/**
+ * The flat fixture with a river band through the town at x 300–340 m and a deck at y 0 (C-0087's test site). It runs out of the frame at
+ * both ends: round the end of one that stopped inside it the far bank would be the town's own, and the river its moat (Q339).
+ */
+export const RIVER = riverRing(30000, 34000, -252000, 252000);
 export const RIVER_DECK = { id: 'bridge:1', a: P(30000, 0), b: P(34000, 0) };
 
 /** The river site's slice committed (cached per seed): the outer ring, the hand-built water, then the slice's commits. */
@@ -345,7 +348,9 @@ export function riverCommitted(seed: number): Committed & { water: WaterSet } {
   const key = `river:${String(seed)}`;
   let c = CACHE.get(key) as (Committed & { water: WaterSet }) | undefined;
   if (c === undefined) {
-    const site = flatFixture(seed, { water: { faces: [RIVER], decks: [RIVER_DECK] } });
+    const drawn = flatFixture(seed, { water: { faces: [RIVER], decks: [RIVER_DECK] } });
+    // No river stops this town's walls (Q339): they cross it at water gates, which is what the site is for.
+    const site = { ...drawn, land: { ...drawn.land, riverLimitM: 1_000 } };
     const slice = s3Slice(site);
     const { plat, k } = kernelFor(site);
     const m = commitOuterRing(site, k);

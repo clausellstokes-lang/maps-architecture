@@ -80,7 +80,9 @@ const FAR = { id: 'bridge:1', a: P(40_000, 26_000), b: P(44_000, 26_000) };
 
 describe("F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3)", { timeout: 120_000 }, () => {
   it('seed 2: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path', () => {
-    const site = smallSite(2, { faces: [U, POND], decks: [SITE, FAR] }, waysWith('through', 'minRadiusM', 100_000, LEVEL));
+    // 24 ha, not 30: a wall that came within 80 m of the U would find no land of its own beyond it and stop there (Q339).
+    const drawn = smallSite(2, { faces: [U, POND], decks: [SITE, FAR] }, waysWith('through', 'minRadiusM', 100_000, LEVEL));
+    const site = { ...drawn, land: { ...drawn.land, stagesHa: [24, ...drawn.land.stagesHa.slice(1)] } };
     const run = runSite(site, {
       prepare: (k) => {
         const a = handBuildRiver(k, U, [SITE], 'river:1');

@@ -20,13 +20,13 @@ const SRC = fileURLToPath(new URL('../../src/', import.meta.url));
 /** The arrays' own properties, by the interface that declares each. */
 const KEPT: Readonly<Record<string, readonly string[]>> = {
   Field: ['T'],
-  Lattice: ['points', 'adjacency', 'water', 'interior', 'rim', 'reservedNodes', 'attachNodes'],
+  Lattice: ['points', 'adjacency', 'water', 'interior', 'rim', 'reservedNodes', 'attachNodes', 'room'],
   PlannedReservation: ['ring'],
   Plaza: ['ring'],
   LevelSet: ['selected', 'contour', 'contourEdges'],
   Selection: ['selected', 'obstacles'],
   RoundAsked: ['keep'],
-  Rounded: ['share'],
+  Rounded: ['share', 'room'],
 };
 
 const MUTATORS = new Set(['push', 'pop', 'shift', 'unshift', 'splice', 'sort', 'reverse', 'fill', 'set', 'copyWithin']);

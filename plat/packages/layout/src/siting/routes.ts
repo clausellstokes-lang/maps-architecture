@@ -91,14 +91,14 @@ export function rimAtBearing(lattice: Lattice, x: number, y: number, bearing: nu
 }
 
 /** The frame's rim nodes in lattice order: the outward A*'s targets when no single rim node is requested. */
-function rimNodes(lattice: Lattice): number[] {
+export function rimNodes(lattice: Lattice): number[] {
   const rim: number[] = [];
   for (let i = 0; i < lattice.points.length; i += 1) if (lattice.rim[i] === 1) rim.push(i);
   return rim;
 }
 
 /** An outward A*'s heuristic and the count of the nodes it has labelled (route.nodes' charge, §5.1 (5), C-0085). */
-interface OutwardSearch {
+export interface OutwardSearch {
   readonly h: (v: number) => number;
   count: number;
 }
@@ -108,7 +108,7 @@ interface OutwardSearch {
  * requested bearing), or with no target to the rim band (the distance to the frame less `rimInsetCm`, never below 0).
  * Every call counts one labelled node; at `limit` it throws WorkLimitReached with the count (F-WORK).
  */
-function outwardHeuristic(lattice: Lattice, target: XY | null, limit: number): OutwardSearch {
+export function outwardHeuristic(lattice: Lattice, target: XY | null, limit: number): OutwardSearch {
   const perCm = leastPerCm(lattice);
   const search: OutwardSearch = {
     count: 0,
@@ -157,9 +157,9 @@ function wayIn(tree: PlazaTree, roots: readonly number[], pick: number, limit: n
  * the pick, to the one rim node there, the inward nodes before the pick closed. Null, and `first` stands, where `first` (the
  * cheapest way out) ends under `RADIUS_ROOM_CM` from the pick; where the radius has no way or its search reaches `limit`; and
  * where it costs more than `RADIUS_DEARER` times as much as `first` for each metre of straight distance. `charged`: the nodes
- * its search labelled.
+ * its search labelled. `closed`: the nodes it may not take, where they are more than the inward ones.
  */
-function alongRadius(lattice: Lattice, inward: readonly number[], first: Course, centre: XY, limit: number): { way: Course | null; charged: number } {
+export function alongRadius(lattice: Lattice, inward: readonly number[], first: Course, centre: XY, limit: number, closed: Uint8Array = marked(lattice, inward)): { way: Course | null; charged: number } {
   const pick = inward[inward.length - 1];
   const p = lattice.points[pick];
   const room = distance(p, lattice.points[first.nodes[first.nodes.length - 1]]);
@@ -168,7 +168,7 @@ function alongRadius(lattice: Lattice, inward: readonly number[], first: Course,
   const search = outwardHeuristic(lattice, lattice.points[end], limit);
   let out;
   try {
-    out = leastCourse(lattice, [pick], [end], search.h, shutAt(marked(lattice, inward)));
+    out = leastCourse(lattice, [pick], [end], search.h, shutAt(closed));
   } catch (e) {
     if (e instanceof WorkLimitReached) return { way: null, charged: e.count };
     throw e;

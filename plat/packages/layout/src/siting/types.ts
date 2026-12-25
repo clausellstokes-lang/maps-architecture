@@ -3,6 +3,7 @@
 import type { ConcernId, Frame, Hash128, LatticePoint, SearchGraph, Stream } from '@plat/kernel';
 import type { Destination, GateSite, Terrain } from '@plat/model';
 import type { BaseRung, RungProfile, TableView } from '@plat/tables';
+import type { Bank, RiverReport } from './bank.js';
 import type { Rounded } from './rounded.js';
 
 /**
@@ -54,6 +55,9 @@ export interface Site {
     /** Stage k's land, k = 1 … K (the ribbon last). */
     stagesHa: number[];
     regimes: string[];
+    /** The width (m) from which a river stops the town's walls (bank.ts; Q339), and whether town is to stand between two walls that end there. */
+    riverLimitM: number;
+    between: boolean;
   };
   /** The town root's entity key (§6.1): every S3 stream is keyed by it. */
   townKey: Hash128;
@@ -100,6 +104,11 @@ export interface Lattice {
   /** 1 where the node lies inside a planned water face: never the town's land, reached by the level set only across
    * the water from its banks (C-0201 (8)). */
   water: Uint8Array;
+  /**
+   * On a walled stage's view alone (bank.ts `walledView`): how far (cm) a node stands inside the line the stage keeps from a
+   * bounding river. At 0 or less the node is CLOSED: no land, never chosen but in a pocket. Absent: no river bounds the stage.
+   */
+  room?: Float64Array | undefined;
   /** Per node, the terrain's slope there (rise over run, the TerrainSampler's): the pick score's terrain term. */
   slope: Float64Array;
   /** The nominal cell area of a node (s²·√3 ÷ 2, cm²): what the level set accumulates. */
@@ -219,7 +228,7 @@ export interface LevelSet {
   /** The Chaikin passes the outline kept (a pass that would move a node across it is not applied, C-0201). */
   smoothPasses: number;
   /** A walled stage's rounding, as its line is laid by it: the values and the level (rounded.ts). Absent: not rounded. */
-  rounded?: Pick<Rounded, 'share' | 'level' | 'rimAt'>;
+  rounded?: Pick<Rounded, 'share' | 'level' | 'rimAt' | 'room'>;
 }
 
 /**
@@ -279,9 +288,14 @@ export interface S3Slice {
   routes: GateRoute[];
   /** `field`'s road set: the routes as (5) solved them, a rerouted one as rerouted. Whoever recomputes `field` reads these. */
   solvedRoutes: GateRoute[];
+  /** T over every deck. */
   field: Field;
   threshold: Threshold;
+  /** Stage 1's level set. Its field is `field` itself, or where a river bounds stage 1 the one of the stage's own view (bank.ts). */
   levelSet: LevelSet;
+  /** The rivers that bound stage 1 (null: none), and those that bound the walled stages after it, the same object where none bounds stage 1 alone. */
+  bank: Bank | null;
+  bankLater: Bank | null;
   gates: Gate[];
   gateSites: GateSite[];
   destinations: Destination[];
@@ -303,4 +317,6 @@ export interface S3Report {
   nearCm: number[];
   /** The pairs of routes that meet, part and meet again: S4 joins them where they meet. */
   meetAgain: number;
+  /** What the town made of its rivers (Q339); absent on a site without water. */
+  river?: RiverReport;
 }

@@ -4,7 +4,7 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { angularGap, bearingCdeg, flatFixture, pickCandidates, RIVER_BLUEPRINT, s3Slice, type GatePick, type S3Slice, type Site } from '../../src/index.js';
-import { derived, digestOf, EVEN, EVEN_GROUND, onGround, smallSite, tablesWith, tilted } from './support.js';
+import { derived, digestOf, EVEN, EVEN_GROUND, onGround, smallSite, tablesWith, tilted, unbounded } from './support.js';
 
 /** The least distance (cm) between two gates. */
 function least(s: S3Slice): number {
@@ -88,7 +88,7 @@ describe('where no two gates stand so near the rule moves nothing (C-0603)', () 
       const { slice } = derived(RIVER_BLUEPRINT, seed);
       if (slice === undefined) throw new Error(`river ${String(seed)}: no slice`);
       // The run's own streams go on from call to call: each slice here starts them afresh.
-      const site = { ...slice.site, stream: flatFixture(seed).stream };
+      const site = unbounded({ ...slice.site, stream: flatFixture(seed).stream });
       if (same((cell0) => (cell0 ? { ...site, tables: tablesWith({ 'walls/gateLaw/apartM': 0 }, site.tables) } : site))) compared += 1;
     }
     expect(compared).toBe(20);

@@ -100,9 +100,10 @@ export function cityRun(seed: number): Run {
   return r;
 }
 
-/** A small flat site: a 4 km² frame with a 30 ha walled area. */
+/** A small flat site: a 4 km² frame with a 30 ha walled area; its limit is above every river a test makes, so none stops its walls (Q339). */
 export function smallSite(seed: number, water?: WaterPlan, tables?: TableView): Site {
-  return flatFixture(seed, { frameAreaHa: 400, walledHa: 30, ...(water === undefined ? {} : { water }), ...(tables === undefined ? {} : { tables }) });
+  const site = flatFixture(seed, { frameAreaHa: 400, walledHa: 30, ...(water === undefined ? {} : { water }), ...(tables === undefined ? {} : { tables }) });
+  return { ...site, land: { ...site.land, riverLimitM: 1_000 } };
 }
 
 // ---- readers of the committed arena (its own tables) ------------------------------------------------------------------

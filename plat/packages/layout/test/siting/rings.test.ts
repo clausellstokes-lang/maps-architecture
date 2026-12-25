@@ -1,18 +1,19 @@
 // The town's walls (Q293; §1.1's CITY row; C-0016): one wall in one town of three, else two between which the walled land
 // grew two to five times. The option gives them; `drawn`, the default, draws them by the town's key.
+import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { entityKey, seedKey } from '@plat/kernel';
+import { CONCERNS, createRng, entityKey, seedKey, STAGES } from '@plat/kernel';
 import { GROUND_KEY } from '@plat/site';
 import { rungProfile } from '@plat/tables';
 import { drawRings, ringStages, type Rings } from '../../src/fixtures/flat.js';
-import { baseArena, createRegistry, FLAT_BLUEPRINT, flatFixture, registerBase, run, type S3Slice } from '../../src/index.js';
+import { baseArena, createRegistry, FLAT_BLUEPRINT, flatFixture, registerBase, run, type S3Slice, type Site } from '../../src/index.js';
 
 const ROWS = rungProfile('CITY').stageRows;
 const keyOf = (seed: number) => entityKey(seedKey(seed), [0, 0], GROUND_KEY);
 
 describe('the walls of a town by the option', () => {
   it('without it the walls are drawn; two walls and a growth of 1.6 give the split of the CITY row', () => {
-    expect(flatFixture(1, { rings: { walls: 2, growth: 1.6 } }).land).toEqual({ walledHa: 220, stagesHa: [137.5, 82.5, 30], regimes: ['dense_core', 'walled_rings', 'ribbon'] });
+    expect(flatFixture(1, { rings: { walls: 2, growth: 1.6 } }).land).toMatchObject({ walledHa: 220, stagesHa: [137.5, 82.5, 30], regimes: ['dense_core', 'walled_rings', 'ribbon'] });
     for (const walledHa of [6, 30, 40, 58, 60, 100, 220, 333.3]) {
       const { stagesHa } = flatFixture(1, { walledHa, rings: { walls: 2, growth: 1.6 } }).land;
       [...ROWS.walledShares, ROWS.ribbonShare].forEach((share, i) => expect(stagesHa[i]).toBeCloseTo((share * walledHa) / 0.88, 5));
@@ -21,7 +22,7 @@ describe('the walls of a town by the option', () => {
   });
 
   it('one wall: the core is all the walled land and the ribbon follows it', () => {
-    expect(flatFixture(1, { rings: { walls: 1 } }).land).toEqual({ walledHa: 220, stagesHa: [220, 30], regimes: ['dense_core', 'ribbon'] });
+    expect(flatFixture(1, { rings: { walls: 1 } }).land).toMatchObject({ walledHa: 220, stagesHa: [220, 30], regimes: ['dense_core', 'ribbon'] });
   });
 
   it('the walled stages hold the walled land and all of them the whole, whatever the growth; a growth of 1 or less is refused', () => {
@@ -97,6 +98,57 @@ describe("the walls drawn by the town's key", () => {
       const bp = { ...FLAT_BLUEPRINT, size: { ...FLAT_BLUEPRINT.size, areaHa: 400 }, walledHa: 30, rings: 'drawn' as const, seed };
       const { model } = run(registry, bp as never, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
       expect((model.data.get('s3.slice') as S3Slice).site.land).toEqual(flatFixture(seed, { walledHa: 30, rings: 'drawn' }).land);
+    }
+  });
+
+  it('the limit from which a river stops the walls, and whether town stands between two walls there: a fourth and a fifth number (Q339)', { timeout: 60_000 }, () => {
+    const RANGE = [15, 40] as const;
+    expect(flatFixture(1).tables.table('walls').pair('gateLaw', 'riverLimitM')).toEqual(RANGE);
+    const N = 3_000;
+    let [low, between] = [0, 0];
+    for (let seed = 1; seed <= N; seed += 1) {
+      const r = drawRings(keyOf(seed), ROWS, RANGE);
+      const limit = r.riverLimitM as number;
+      expect(limit >= 15 && limit < 40).toBe(true);
+      if (limit <= 17.8) low += 1;
+      if (r.between === true) between += 1;
+      // Without the range no limit; every other number is the same.
+      const { riverLimitM: _limit, ...rest } = r;
+      expect(drawRings(keyOf(seed), ROWS)).toEqual(rest);
+    }
+    // A third of the towns by the law lie under 15 + 25 / 9 m.
+    expect(low / N).toBeGreaterThan(0.29);
+    expect(low / N).toBeLessThan(0.37);
+    expect(between / N).toBeGreaterThan(0.29);
+    expect(between / N).toBeLessThan(0.37);
+    // The fourth and the fifth of the stream's own numbers, whatever the walls.
+    for (let seed = 1; seed <= 60; seed += 1) {
+      const s = createRng().stream(keyOf(seed), STAGES.S2, CONCERNS['stages.rings'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
+      const [one, growth, outside, u, v] = [0, 0, 0, 0, 0].map(() => s.float01());
+      const wall = one < (ROWS.oneWallShare as number);
+      expect(drawRings(keyOf(seed), ROWS, RANGE)).toEqual({ ...(wall ? { walls: 1 } : { walls: 2, growth: 2 + 3 * growth }), outside: 0.25 + (0.45 - 0.25) * outside, riverLimitM: 15 + 25 * u * u, between: v < 1 / 3 });
+    }
+  });
+
+  it('the older three numbers are those of the towns before it, to the last bit', () => {
+    const digest = createHash('sha256');
+    for (let seed = 1; seed <= 60; seed += 1) {
+      const { riverLimitM: _limit, between: _between, ...older } = drawRings(keyOf(seed), ROWS, [15, 40]);
+      digest.update(JSON.stringify(older));
+    }
+    expect(digest.digest('hex').slice(0, 16)).toBe('60afd903a6173823');
+  });
+
+  it('walls given by hand keep the town\'s own limit and its own draw for the town between, but where they name them', () => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const own = drawRings(keyOf(seed), ROWS, [15, 40]);
+      const land = (rings: Rings): Site['land'] => flatFixture(seed, { rings }).land;
+      for (const rings of [{ walls: 1 }, { walls: 2, growth: 3 }] as Rings[]) {
+        expect(land(rings)).toMatchObject({ riverLimitM: own.riverLimitM, between: own.between });
+        expect(land({ ...rings, riverLimitM: 20 })).toMatchObject({ riverLimitM: 20, between: own.between });
+        expect(land({ ...rings, between: !(own.between as boolean) })).toMatchObject({ riverLimitM: own.riverLimitM, between: !(own.between as boolean) });
+      }
+      expect(flatFixture(seed).land).toMatchObject({ riverLimitM: own.riverLimitM, between: own.between });
     }
   });
 

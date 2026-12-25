@@ -1,12 +1,14 @@
 // Gate picks and gates (§4.2 S3 (4), (7); MFP-4; M0-c-01). The land law N₁ = round(1 + 0.47 · √A_ha), A the stage-1
-// land, its two constants walls.json's `gateLaw` cells (the waterfront and closed-arc reductions are M1's: no water on
-// the flat fixture, C-0032). Picks are sequential nested picks from the `gate.pick` stream on the pick contour (the
+// land, its two constants walls.json's `gateLaw` cells (its reduction by the water is bank.ts's `gatesByWater`, for a river that
+// bounds the stage; the other waterfronts' and the closed arcs' are M1's, C-0032). Picks are sequential nested picks from the `gate.pick` stream on the pick contour (the
 // level set of stage 1's land in the terrain-only field, a = 1): pick i scores every candidate — the contour's inside
 // land nodes, never the water its selection reaches (C-0204) — by its angular gap to the earlier picks (seen from the
 // nucleus), its nearness to a requested bearing, the terrain (steep ground down) and a jitter: each pick draws one
 // uniform per whole degree of bearing from the nucleus (`bearingDraws`), 360 always, and a candidate takes the number of
 // its own bearing's degree. So a candidate's number hangs on where it stands and not on how many others there are, the
 // draws of pick i never depend on N, and a smaller N is always a prefix of a larger one (C-0602).
+// Where a river bounds the stage (bank.ts; Q339) no land gate opens on its front, nor within `gateLaw.apartM` of it, where the wall
+// turns away; the bridge's gate is no pick of these: they see it as one already made.
 // Each gate is the first point at which its solved route, walked outward from the plaza, leaves the stage-1 selection:
 // the contour's own crossing on that route edge (`crossingPoint`: its midpoint, C-0017, or on a walled stage's rounded
 // selection where the share passes the level, C-0602), so a gate is a contour vertex — but for one beside a shore: the insertion lays a wall vertex that stands within the attraction
@@ -17,6 +19,7 @@ import type { TableView } from '@plat/tables';
 import { angularGap, bearingCdeg, latticeAt, quot } from './geom.js';
 import { inWater, nearShore } from './lattice.js';
 import { crossingPoint } from './levelset.js';
+import { isClosed } from './rounded.js';
 import type { Gate, GatePick, GateRoute, Lattice, LevelSet } from './types.js';
 
 /** The jitter's weight in a pick's score (an own pick, C-0201 (2)): at most 900 cdeg of angular gap. */
@@ -53,10 +56,15 @@ export function bearingDraws(stream: Stream): (bearing: number) => number {
   return (bearing) => u[Math.floor(bearing * 0.01)];
 }
 
-/** The pick options: requested bearings (cdeg) in pick order, and the nucleus the gaps are seen from. */
+/**
+ * The pick options: requested bearings (cdeg) in pick order, the nucleus the gaps are seen from, the nodes of the gates made
+ * already, and how far (cm) a pick keeps from a river that bounds the stage.
+ */
 export interface PickOptions {
   requestedBearingsCdeg?: readonly number[];
   centre?: LatticePoint;
+  made?: readonly number[];
+  cornerCm?: number;
 }
 
 /**
@@ -64,14 +72,18 @@ export interface PickOptions {
  * are interior and not water), by index. The water the selection reaches over a river (C-0201 (8)) is never a pick: S3
  * (4) picks on stage 1's land, a river takes water gates (C-0087), and the plaza tree never reaches a water node
  * (C-0204). Nor is a node inside a reservation (C-0604): where the ground beside the plaza is dear the contour can run past its
- * very side, and no route leads out of the plaza but from its attach nodes.
+ * very side, and no route leads out of the plaza but from its attach nodes. Nor is one whose crossed edges all end on the front of a
+ * river that bounds the stage, nor, where any other is left, one with less room than `cornerCm` beside it.
  */
-export function pickCandidates(contour: LevelSet): number[] {
-  const { interior, water, reservedNodes } = contour.field.lattice;
+export function pickCandidates(contour: LevelSet, cornerCm = 0): number[] {
+  const { lattice } = contour.field;
+  const { interior, water, reservedNodes, room } = lattice;
   const inside = new Set(reservedNodes);
   const set = new Set<number>();
-  for (const [u] of contour.contourEdges) if (interior[u] === 1 && water[u] === 0 && !inside.has(u)) set.add(u);
-  return [...set].sort((a, b) => a - b);
+  for (const [u, v] of contour.contourEdges) if (interior[u] === 1 && water[u] === 0 && !inside.has(u) && !isClosed(lattice, v)) set.add(u);
+  const all = [...set].sort((a, b) => a - b);
+  const clear = room === undefined ? all : all.filter((u) => room[u] >= cornerCm);
+  return clear.length > 0 ? clear : all;
 }
 
 /**
@@ -84,20 +96,21 @@ export function gatePicks(contour: LevelSet, n: number, stream: Stream, opts: Pi
   const lattice = contour.field.lattice;
   const pts = lattice.points;
   const centre = opts.centre ?? { x: 0, y: 0 };
-  const cands = pickCandidates(contour);
+  const cands = pickCandidates(contour, opts.cornerCm);
+  const made = [...(opts.made ?? [])];
   const bearing = cands.map((i) => bearingCdeg(pts[i].x - centre.x, pts[i].y - centre.y));
   const slope = cands.map((i) => lattice.slope[i]);
   const picks: GatePick[] = [];
-  const taken = new Set<number>();
+  const taken = new Set<number>(made);
   for (let k = 0; k < n; k += 1) {
     const req = opts.requestedBearingsCdeg?.[k];
     const draw = bearingDraws(stream);
     const scored: { c: number; score: number }[] = [];
     for (let c = 0; c < cands.length; c += 1) {
       let gap = 1;
-      if (picks.length > 0) {
+      if (made.length > 0) {
         let g = 18_000;
-        for (const p of picks) g = Math.min(g, angularGap(bearing[c], bearingCdeg(pts[p.node].x - centre.x, pts[p.node].y - centre.y)));
+        for (const v of made) g = Math.min(g, angularGap(bearing[c], bearingCdeg(pts[v].x - centre.x, pts[v].y - centre.y)));
         gap = g / 18_000;
       }
       let score = gap + PICK_JITTER * draw(bearing[c]) - PICK_SLOPE_WEIGHT * slope[c];
@@ -110,6 +123,7 @@ export function gatePicks(contour: LevelSet, n: number, stream: Stream, opts: Pi
     const ranked = scored.slice(0, PICK_RANKED).filter((s) => s.score > -Infinity).map((s) => cands[s.c]);
     const node = ranked[0];
     taken.add(node);
+    made.push(node);
     const pick: GatePick = { ordinal: k, node, at: pts[node], ranked, forced: false };
     if (req !== undefined) pick.requestedBearingCdeg = req;
     picks.push(pick);

@@ -8,10 +8,11 @@
 // moves by more than 30 cm (60 on relief-60 `coarse` 242). A solver stopped early, or one whose whole cost counts a term
 // twice, moves it by half a metre to many metres. Every figure a hand case is held to was measured on the prototype the
 // round names.
+import { createHash } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import type { LatticePoint } from '@plat/kernel';
 import { heightAt, layCourse, type Course, type CourseInput, type HeightGrid } from '../../src/enceinte/course.js';
-import { distToRing, sideDeparture } from '../../src/enceinte/plane.js';
+import { distToRing, segD2, sideDeparture } from '../../src/enceinte/plane.js';
 import { along, apart, DEG, FOUR, gap, indexOf, input, isCrossing, laid, longestSide, nudged, onRay, outwardTurn, point, RING, ringOf, river, same, shapeOf, sidesOf, stored, STORED, street, TAU, type Pt, type Stored } from './courses.js';
 import { depthOf, P, segDist } from './support.js';
 
@@ -274,12 +275,32 @@ describe('the stored CITY edges', () => {
     'relief-60-coarse-242-wall1': [{ x: 18779, y: -55314 }, { x: 43169, y: -45695 }],
   };
 
+  /** The eight courses of each edge as they were before `apart` (M0-c-01 S18): a course told of no line to stand off from is what it was. */
+  const EIGHT: Record<(typeof STORED)[number], string> = {
+    'flat-1-wall1': 'b8f5e8365a648305',
+    'relief-3000-7-wall1': '8fe2553a10a45cf1',
+    'relief-3000-8-wall1': '55cbc3d3bbdf3883',
+    'relief-60-1-wall2': 'bcd158b90d8efbe1',
+    'relief-60-5-wall2': '8dd3ebecef35bba1',
+    'relief-60-42-wall2': '183ef6b064640cb5',
+    'relief-60-156-wall2': '601ef7ddeff12a64',
+    'relief-60-coarse-197-wall1': '5f1792a8b194fc2e',
+    'relief-60-coarse-242-wall1': '72887a51fff9a79c',
+    'river-9-wall2': '546e2f72efadc95c',
+  };
+
   it.each(STORED)('P6: %s: no place of the wall moves by more than 30 cm when the edge moves by a centimetre', (name) => {
     const c = stored(name);
     const ref = laid(c);
     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
     for (const place of PASSES[name] ?? []) expect(distToRing(place, ref.line)).toBeLessThanOrEqual(50);
-    for (let q = 1; q <= 8; q += 1) expect(apart(ref.line, laid({ ...c, edge: nudged(c.edge, q) }).line), `draw ${String(q)}`).toBeLessThanOrEqual(name === 'relief-60-coarse-242-wall1' ? 60 : 30);
+    const digest = createHash('sha256');
+    for (let q = 1; q <= 8; q += 1) {
+      const moved = laid({ ...c, edge: nudged(c.edge, q) });
+      expect(apart(ref.line, moved.line), `draw ${String(q)}`).toBeLessThanOrEqual(name === 'relief-60-coarse-242-wall1' ? 60 : 30);
+      digest.update(JSON.stringify([moved.line, moved.gates, moved.crossings, moved.held]));
+    }
+    expect(digest.digest('hex').slice(0, 16)).toBe(EIGHT[name]);
   }, 600_000);
 
   it.each(STORED)('P7, P9, P12, P14: %s: in few steps, every outward turn told, no end beside a corner of its shore', (name) => {
@@ -505,6 +526,78 @@ describe('P10: why there is no course, and what is left as it was', () => {
     expect(c.crossings.map((x) => x.clear)).toEqual([false, false]);
     expect(c.held).toEqual([{ at: 'water', index: 0, why: 'unslid' }, { at: 'water', index: 1, why: 'unslid' }]);
     expect(c.counts.layings).toHaveLength(2);
+  });
+});
+
+/** The least distance (cm) between the sides of two closed lines. */
+const between = (a: readonly Pt[], b: readonly Pt[]): number => Math.sqrt(Math.min(...sidesOf(a).flatMap(([p, q]) => sidesOf(b).map(([u, v]) => segD2(p, q, u, v)))));
+
+describe('a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339)', () => {
+  // A bank that waves by 20 m to either side each 120 m, and an edge with a round back that follows it.
+  const bankAt = (y: number): number => 20_000 + 2_000 * Math.sin((TAU * y) / 12_000);
+  const ys = (half: number, n: number): number[] => Array.from({ length: n + 1 }, (_, i) => -half + (2 * half * i) / n);
+  const bank = [...ys(60_000, 240).map((y) => point(bankAt(y), y)), point(50_000, 60_000), point(50_000, -60_000)];
+  const follows = (off: number): LatticePoint[] => [
+    ...ys(45_000, 180).map((y) => point(bankAt(y) - off, y)),
+    ...Array.from({ length: 61 }, (_, i) => Math.PI / 2 + (Math.PI * (i + 1)) / 62).map((a) => point(bankAt(45_000) - off + 60_000 * Math.cos(a), 45_000 * Math.sin(a))),
+  ];
+  const GATES = [0.2, 2.2, 4.1];
+  const rises = (p: Pt): number => Math.max(0, Math.min(10, (p.x - 14_000) / 600));
+
+  it('an edge 30 m behind a waving bank: 15 m at the least, on level ground and on ground that rises 10 m to the bank; without it 3 m and none', () => {
+    const edge = follows(3_000);
+    expect(between(edge, bank)).toBeGreaterThan(2_000);
+    for (const [height, was] of [[(): number => 0, 400], [rises, 1]] as const) {
+      expect(between(laid(input(edge, GATES, { height })).line, bank)).toBeLessThan(was);
+      const c = laid(input(edge, GATES, { height, apart: [{ ring: bank, cm: 1_500 }] }));
+      expect(between(c.line, bank)).toBeGreaterThan(1_490);
+      for (const g of c.gates) expect(c.line.some((p) => same(p, g))).toBe(true);
+    }
+  });
+
+  it('an edge that stands nearer than asked: the wall keeps what the edge keeps, less half a metre, and a course is given', () => {
+    const edge = follows(800);
+    const own = between(edge, bank);
+    expect(own).toBeLessThan(800);
+    expect(own).toBeGreaterThan(300);
+    expect(between(laid(input(edge, GATES, { height: rises })).line, bank)).toBeLessThan(1);
+    expect(between(laid(input(edge, GATES, { height: rises, apart: [{ ring: bank, cm: 1_500 }] })).line, bank)).toBeGreaterThan(own - 60);
+    // Asked for the whole 15 m no side could hold it: every one would be cut to the edge's own corners, and the gates knocked out of line.
+    const c = laid(input(edge, GATES, { apart: [{ ring: bank, cm: 1_500 }] }));
+    expect(c.line.length).toBeLessThan(80);
+    expect(c.held).toEqual([]);
+  });
+
+  it('a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course', () => {
+    const elsewhere = [{ ring: [P(90_000, -60_000), P(99_000, -60_000), P(99_000, 60_000), P(90_000, 60_000)], cm: 1_500 }];
+    // A round edge with a finger to the east, 5 m wide at its neck.
+    const fingered = (long: number, tip: number): LatticePoint[] => {
+      const half = Math.asin(250 / 60_000);
+      const round = Array.from({ length: 179 }, (_, i) => half + ((TAU - 2 * half) * (i + 1)) / 180);
+      return [half, ...round, -half].map((a) => point(60_000 * Math.cos(a), 60_000 * Math.sin(a))).concat([P(60_000 + long, -tip / 2), P(60_000 + long, tip / 2)]);
+    };
+    const [a, b] = [1.5, 3.4];
+    // 60 m long it touches nothing, and stands as it is.
+    const short = fingered(6_000, 1_500);
+    expect(laid(input(short, [a, b], { apart: elsewhere }))).toEqual(laid(input(short, [a, b])));
+    const long = fingered(9_000, 1_500);
+    expect(layCourse(input(long, [a, b]))).toEqual({ why: 'touches itself' });
+    const c = laid(input(long, [a, b], { apart: elsewhere }));
+    expect(Math.max(...c.line.map((p) => p.x))).toBeLessThan(60_500);
+    expect(c.gates.every((g) => c.line.some((p) => same(p, g)))).toBe(true);
+    // The longer way round stays: the wall goes about the whole town.
+    expect(c.line.length).toBeGreaterThan(50);
+    expect(Math.min(...c.line.map((p) => p.x))).toBeLessThan(-59_000);
+    // So it does with no gate on it to say which way is which.
+    expect(laid(input(long, [], { apart: elsewhere })).line.length).toBeGreaterThan(50);
+    const farther = fingered(12_000, 500);
+    expect(laid(input(farther, [a, b], { apart: elsewhere })).line.length).toBeGreaterThan(50);
+    const atTip = [...input(farther, [a, b]).streets, { at: P(72_000, 0), line: [P(45_000, 0), P(87_000, 0)] }];
+    expect(layCourse(input(farther, [], { streets: atTip, apart: elsewhere }))).toEqual({ why: 'touches itself' });
+  });
+
+  it('told of none, the course is that without the word', () => {
+    for (const name of ['flat-1-wall1', 'relief-60-42-wall2'] as const) expect(laid({ ...stored(name), apart: [] })).toEqual(laid(stored(name)));
   });
 });
 

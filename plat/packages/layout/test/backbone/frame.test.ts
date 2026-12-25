@@ -135,7 +135,8 @@ describe('S4 on the small river town where the frame cuts the band (Q24; N-54 (2
   // §4.3 *Test*'s second clause (the hardening note 6): every deck a way spans runs within ± 10° of the channel normal —
   // the normal to the river's course at the crossing, the course's direction there its chord between the course
   // vertices either side of the one nearest the deck's midpoint (read from S1's water body, not from the site).
-  for (const seed of [22, 3418200249]) {
+  // (100 since c-01 S18: its wall stops at the river and its gate opens on the bridge; 22's road is no longer read as coming to its deck in time.)
+  for (const seed of [100, 3418200249]) {
     it(`${String(seed)}: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*)`, () => {
       const { s4, water } = throughS4(seed);
       const spans = s4.graph.chains.filter((c) => c.span !== null);
