@@ -528,7 +528,7 @@ function stageS3(opts: BaseOptions): PipelineStage<S3In | null, Record<string, u
     version: '1',
     inputs: ['blueprint', 'terrain', 'water', 's1'],
     outputs: ['s3', 's3.slice', 's3.commit', 'reservations', 'enceintes', 'gates'],
-    streamKeys: ['reserve.plaza', 'route', 'gate.pick'],
+    streamKeys: ['reserve.plaza', 'route', 'gate.pick', 'site.land'],
     invariants: [] as Invariant[],
     ladder: [
       { failureClass: 'F-WALL', rungs: ['redraw', 'drop', 'reroute', 'reoffset', 'union_simplify'] },

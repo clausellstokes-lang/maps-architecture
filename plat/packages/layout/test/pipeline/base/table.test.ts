@@ -153,7 +153,7 @@ describe("every stage's op form matches §4.1's statement (M0.md §5 item 25)", 
     expect([...s1.streamKeys].sort()).toEqual(['terrain.noise', 'water.river']);
     const s3 = byName('S3');
     expect(s3.id).toBe(STAGES.S3);
-    expect([...s3.streamKeys].sort()).toEqual(['gate.pick', 'reserve.plaza', 'route']);
+    expect([...s3.streamKeys].sort()).toEqual(['gate.pick', 'reserve.plaza', 'route', 'site.land']);
     expect(s3.workLimits.map((l) => l.counter)).toEqual(['route.nodes']);
     expect(s3.ladder.map((l) => l.failureClass)).toEqual(['F-WALL', 'F-ROUTE']);
     const s4 = byName('S4');
