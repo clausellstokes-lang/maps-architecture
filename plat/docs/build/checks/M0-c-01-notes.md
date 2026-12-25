@@ -1088,3 +1088,15 @@ checks); `build` 0. NEAR (`packages/layout/test/siting` with `packages/tables/te
 files, 563 / 563 (`siting/` 292), exit 0, seed 69879539. The scan tests (J812; `one-selection.test.ts` and `selection.test.ts`, which reads
 through `kept-arrays.ts`) at 1000: 14 / 14. `corepack pnpm scan`: 120 hits, 120 allowed, 0 unreviewed. RELATED@1000 is not run by this round's
 seats (its entry); the four neighbour folders at 10 runs stand above. They ran on these sources: only `span-water.test.ts` changed after them.
+
+## Closing check of hardening round S9 (lane `check/M0-c-01-close-s9`, 2026-12-25) — the two failing lines in the verdict, the notes here
+
+Verdict in `checks/M0-c-01-s9.md` (F1, F2: two promises of the lines without a pin that bites; no source at fault). Stores and
+logs: `/home/user/maps-scratch/waves/check-M0-c-01/` (`mut/`, `mutant-table.md`, `census/`, `own.log`, `span.log`, `steady.log`,
+`filled.log`, `d07-tree.log`, `d07-mutant.log`; the probes in `probe/`).
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s9c-1 | **For the session (the picks).** LINE 2's rule stands as written and its pins bite (mutants B01 – B05 red). The picks are steadier, not steady: flat CITY 1 – 10 with the walled land at 220 and at 222 ha, 22 of 70 picks stand at another bearing by more than 3 degrees (by ordinal), and 18 of 70 gates stand farther than 3 degrees from every gate of the other town. Two causes seen (`steady.log`): 176 to 183 candidates stand in 174 to 183 of the 360 degrees, so about half the degrees hold no candidate, and 7 to 16 of the degrees that hold one differ between the two contours — where the winning degree loses its candidate the pick goes elsewhere (seed 2: the first pick moves by 94 degrees) and every later pick follows it through the gap term; and two gaps nearly as wide are taken in the other order (differences near 90 and 180 degrees by ordinal on seeds 1, 8, 10: the same places, other ordinals). | The session's call whether this is steady enough for what leg 2 builds on; no rule is proposed here. | the chain, or M4 |
+| N-s9c-2 | **For the session (a lawful town, our own intermediate, no refusal).** Small river frame (30 ha, 6 ha walled) seed 386: gate 0's route re-enters the stage after its gate, the reroute rung finds no way outside (`reroute`, attempt 1, `to` −1) and the route stays as (5) solved it; the slice reports the rung, S1 to S5 build with no bug. Before the round the town had no reroute (the builder's store). It is the one such town of the 1 000 (seed 923 reroutes and is served), and of the 560 test-size towns read at S3 none has it. §13.2's "roads leaving the walled stage = N" is not held on that slice. | A further re-solve or a typed outcome where the reroute finds none; the seed to M0-c-01 S10 / S11's lists. | the chain, or M4 |
+| N-s9c-3 | The census' BEFORE side could not be derived on this container (no tree of the round's base; no git in a seat): the builder's store was read for it. | For the session: a base mirror kept beside a round's build lets the closing check derive both sides. | — |
