@@ -8,10 +8,11 @@
 import type { LatticePoint } from '@plat/kernel';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { commitOuterRing, commitS3Slice, insideRing, levelSet, ringIsSimple, s3Slice, type Gate, type S3Slice, type Site, type SliceOptions } from '../../src/index.js';
+import { buildLattice, commitOuterRing, commitS3Slice, insideRing, levelSet, ringIsSimple, s3Slice, siteCosts, type Gate, type Lattice, type S3Slice, type Site, type SliceOptions } from '../../src/index.js';
+import { clearPoint } from '../../src/siting/gates.js';
 import { crossingPoint } from '../../src/siting/levelset.js';
 import { handBuildWater, kernelFor, ringDist, verticesWith } from '../enceinte/support.js';
-import { digestOf, P, smallSite, vertexIndex } from './support.js';
+import { digestOf, EVEN, P, smallSite as onLand, tablesWith, vertexIndex } from './support.js';
 
 /** §3.6's attraction distance (26 cm) and the lattice's centimetre: a gate stands farther than this from a shore. */
 const CLEAR_CM = 27;
@@ -40,6 +41,8 @@ function pondAlong(s: S3Slice, g: Gate, off: number): Ring {
   return pondBeside(s, g, 17 - Math.hypot(g.at.x - u.x, g.at.y - u.y), Math.hypot(g.at.x - v.x, g.at.y - v.y) - 17, off);
 }
 
+/** The small sites of this file are level ground with no land on it: a pond beside a gate then moves no road. */
+const smallSite = (seed: number, opts: Parameters<typeof onLand>[1] = {}): Site => onLand(seed, { tables: EVEN, ...opts });
 const gateOf = (s: S3Slice, ordinal: number): Gate => s.gates.find((g) => g.ordinal === ordinal) as Gate;
 const wet = (seed: number, faces: Ring[]): Site => smallSite(seed, { water: { faces, decks: [] } });
 const isClear = (p: LatticePoint, faces: readonly Ring[]): boolean => faces.every((f) => ringDist(p, f) > CLEAR_CM && !insideRing(f, p, true));
@@ -97,22 +100,22 @@ function expectOnlyMoved(dry: S3Slice, s: S3Slice, g: Gate): void {
 }
 
 describe('a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601)', () => {
-  // Each gate of the small site at seed 100 (all three stand amid their edges, so that a pond meets no other), a pond's corner 20 – 24 cm beside it, its shore leaving the road on the side
-  // named: the nearest clear point lies that way. Before the round the trace refused all three (two with seed 239's own
+  // Each gate of the small site at seed 16 (a pond meets no other gate and closes no step its road takes), a pond's corner 20 – 24 cm
+  // beside it, its shore leaving the road on the side named: the nearest clear point lies that way. Before the round the trace refused all three (two with seed 239's own
   // message, one with F-WALL's).
   for (const [ordinal, side] of [
     [0, 1],
     [1, 1],
     [2, 1],
-    [0, -1],
+    [1, -1],
   ] as const) {
     it(`gate ${String(ordinal)}, the pond's shore leaving the road ${side === 1 ? 'outwards' : 'inwards'}: the nearest clear point, one point in every record, committed there`, { timeout: 120_000 }, () => {
-      const dry = s3Slice(smallSite(100));
+      const dry = s3Slice(smallSite(16));
       const g = gateOf(dry, ordinal);
       const pond = [beside(dry, g, side * -500, 20), beside(dry, g, side * 300, 24), beside(dry, g, side * 500, 800), beside(dry, g, side * -400, 700)];
       if (side === -1) pond.reverse();
       expect(ringDist(g.at, pond)).toBeLessThan(24);
-      const s = s3Slice(wet(100, [pond]));
+      const s = s3Slice(wet(16, [pond]));
       expectCommits(s, [pond]);
       const want = nearest(dry, g, [pond]);
       expect(want.at.length).toBe(1);
@@ -154,18 +157,18 @@ describe('a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7),
 
   it('a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it', () => {
     // picks.test.ts's dry deck-edge gate (small site 4, N 3), the river's west bank drawn in until it stands 20 cm past the gate.
-    const x0 = 23_889;
+    const x0 = 24_132;
     const band = [P(x0, -100_000), P(x0 + 4_000, -100_000), P(x0 + 4_000, 100_000), P(x0, 100_000)];
     const s = s3Slice(smallSite(4, { water: { faces: [band], decks: [{ id: 'bridge:0', a: P(x0, 5_000), b: P(x0 + 4_000, 5_000) }] } }), { requestedN: 3 });
     const g = gateOf(s, 1);
-    expect(crossingPoint(s.lattice.points, g.edge[0], g.edge[1], s.levelSet.rounded)).toEqual(P(23_869, 4_447));
+    expect(crossingPoint(s.lattice.points, g.edge[0], g.edge[1], s.levelSet.rounded)).toEqual(P(24_112, 4_445));
     expect(insideRing(band, s.lattice.points[g.edge[1]], true)).toBe(true);
     expect(g.at.x).toBe(x0 - 28);
     expectOnePointEach(s, [band]);
   });
 
   it('the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge', () => {
-    const x0 = 23_889;
+    const x0 = 24_132;
     const band = [P(x0, -100_000), P(x0 + 4_000, -100_000), P(x0 + 4_000, 100_000), P(x0, 100_000)];
     const site = (faces: Ring[]): Site => smallSite(4, { water: { faces, decks: [{ id: 'bridge:0', a: P(x0, 5_000), b: P(x0 + 4_000, 5_000) }] } });
     const one = s3Slice(site([band]), { requestedN: 3 });
@@ -176,6 +179,49 @@ describe('a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7),
     expect(gateOf(s, 1).edge).not.toEqual(g.edge);
     expect(s.gates.length).toBe(3);
     expectOnePointEach(s, [band, pond]);
+  });
+});
+
+describe('the step of a gate along its edge (gates.ts `clearPoint`; C-0601)', () => {
+  // A regular lattice: the edge from u due east to v is 2 500 cm long, and every point of it a whole centimetre.
+  const site = onLand(2, { frameAreaHa: 100, tables: tablesWith({ 'lattice/route/jitterM': 0 }, EVEN) });
+  const L = buildLattice(site, siteCosts(site));
+  const u = L.points.reduce((best, p, i) => (Math.hypot(p.x, p.y) < Math.hypot(L.points[best].x, L.points[best].y) ? i : best), 0);
+  const v = L.adjacency[6 * u];
+  const [a, b] = [L.points[u], L.points[v]];
+  const beside = (pond: Ring): Lattice => ({ ...L, costs: { ...L.costs, water: { faces: [pond], decks: [] } } });
+  const gate = (edge: [number, number], x: number): Gate => ({ ordinal: 0, at: P(x, a.y), edge, routeIndex: 0, bearingCdeg: 0 });
+  const any = (): boolean => true;
+
+  it('a gate 10 cm short of either node, the nearest clear point of its line past that node: the point given lies between the two, and none is given where none does', () => {
+    expect([b.x - a.x, b.y]).toEqual([2_500, a.y]);
+    for (const [node, inwards] of [[b, 1], [a, -1]] as const) {
+      const x = node.x - inwards * 10;
+      // A sliver 10 cm north of the road, from 60 cm on the edge's side of the gate to 5 cm past the gate, short of the node.
+      const [from, to] = [x - inwards * 60, x + inwards * 5].sort((p, q) => p - q);
+      const l = beside([P(from, a.y + 10), P(to, a.y + 10), P((from + to) / 2, a.y + 200)]);
+      const clear = (at: number): boolean => ringDist(P(at, a.y), l.costs.water.faces[0]) > CLEAR_CM;
+      const steps = Array.from({ length: 300 }, (_, s) => s + 1);
+      const [past, back] = [steps.find((s) => clear(x + inwards * s)) ?? NaN, steps.find((s) => clear(x - inwards * s)) ?? NaN];
+      expect(past).toBeGreaterThan(10);
+      expect(past).toBeLessThan(back);
+      for (const edge of [[u, v], [v, u]] as [number, number][]) expect(clearPoint(l, gate(edge, x), any)).toEqual(P(x - inwards * back, a.y));
+      // The whole edge along the shore: no point of it holds, though the line past either node does.
+      const whole = beside([P(a.x - 5, a.y + 10), P(b.x + 5, a.y + 10), P(a.x + 1_250, a.y + 900)]);
+      expect(ringDist(P(b.x + 40, a.y), whole.costs.water.faces[0])).toBeGreaterThan(CLEAR_CM);
+      expect(clearPoint(whole, gate([u, v], x), any)).toBeNull();
+    }
+  });
+
+  it('a pond whose corner stands abeam of the gate: of two clear points equally far the one towards the inside node', () => {
+    for (const off of [15, 18, 20]) {
+      const x = a.x + 1_200;
+      const l = beside([P(x, a.y + off), P(x + 700, a.y + 900), P(x - 700, a.y + 900)]);
+      const s = Array.from({ length: 300 }, (_, k) => k + 1).find((k) => ringDist(P(x + k, a.y), l.costs.water.faces[0]) > CLEAR_CM) ?? NaN;
+      expect(ringDist(P(x - s, a.y), l.costs.water.faces[0])).toBeGreaterThan(CLEAR_CM);
+      expect(clearPoint(l, gate([u, v], x), any)).toEqual(P(x - s, a.y));
+      expect(clearPoint(l, gate([v, u], x), any)).toEqual(P(x + s, a.y));
+    }
   });
 });
 
@@ -263,13 +309,14 @@ describe('an edge that hugs the shore from end to end is shut and the route solv
 });
 
 describe('every gate of a small site with a random pond beside a gate (C-0601)', () => {
-  it('stands clear of the shore, strictly between the nodes of its own edge, at one point in every record', () => {
+  it('stands clear of the shore, strictly between the nodes of its own edge, at one point in every record', { timeout: 120_000 }, () => {
     fc.assert(
       fc.property(fc.integer({ min: 1, max: 2_000_000 }), fc.nat(20), fc.integer({ min: -900, max: 300 }), fc.integer({ min: 60, max: 900 }), fc.integer({ min: 1, max: 30 }), fc.boolean(), (seed, pick, from, length, off, left) => {
-        const dry = s3Slice(smallSite(seed));
+        // With the land's grain and quality on, as every town has them.
+        const dry = s3Slice(onLand(seed));
         const g = dry.gates[pick % dry.gates.length];
         const pond = pondBeside(dry, g, from, from + length, left ? off : -off);
-        const s = s3Slice(wet(seed, [pond]));
+        const s = s3Slice(onLand(seed, { water: { faces: [pond], decks: [] } }));
         expect(s.gates.length + s.report.unserved.length + s.report.gateRungs.filter((r) => r.rung === 'drop').length).toBe(s.n);
         expectOnePointEach(s, [pond]);
         expect(outlineHolds(s, s.levelSet.outline)).toBe(true);
@@ -296,16 +343,16 @@ const river = (x0: number, width: number, deckY: number): Site['water'] => ({
 });
 const SMALL = { frameAreaHa: 30, walledHa: 6 };
 
-/** The folder's small-site slices, dry and on a river, with their digests: recorded by round S15, whose roads moved every one (C-0603). */
+/** The folder's small-site slices, dry and on a river, with their digests: recorded by round S11, whose land and courses moved every one (C-0604). */
 const RECORDED: readonly { name: string; site: () => Site; opts?: SliceOptions; digest: string }[] = [
-  ...([[1, 'cfcd43db81dbcd2f'], [2, 'e27b6736a9cddcfb'], [3, 'bed2f99212272230'], [7, '65b272c2d4f1d835'], [11, '1b311277ac2fb4c3'], [13, '1e08a19001cecf9e']] as const).map(([seed, digest]) => ({ name: `small site ${String(seed)}`, site: () => smallSite(seed), digest })),
-  { name: 'the capped site 4', site: () => smallSite(4, { frameAreaHa: 100, walledHa: 220 }), opts: { requestedN: 3 }, digest: '9d6b19751b414804' },
-  ...([[81, '343570052faba0a6'], [136, '355dc713d358bf8c'], [1229, 'bcf2e55cb588d944'], [1484, '95d7413f44bf7493'], [1902, '53588370bea6487c'], [2402, 'def1dbef75a5b29a'], [2466, 'e4b279ca7d78a30d'], [2643, 'fc6c0fa2508a6977'], [3529, '5d02b6b5bd9ad7f4'], [3716, '7f61def4203e4400'], [19818, '86c8b7a5611618b7']] as const).map(([seed, digest]) => ({ name: `small flat frame ${String(seed)}`, site: () => smallSite(seed, SMALL), digest })),
-  { name: 'river site 3', site: () => smallSite(3, { water: river(20_000, 2_000, 10_000) }), opts: { requestedN: 6 }, digest: 'd8a7c317ada4294b' },
-  { name: 'river site 4', site: () => smallSite(4, { water: river(25_000, 4_000, 5_000) }), opts: { requestedN: 3 }, digest: 'b9a8ae02dc22994d' },
-  { name: 'river site 21, deck at 0', site: () => smallSite(21, { water: river(10_000, 4_000, 0) }), opts: { requestedN: 3 }, digest: '1aeccb0e478eb8ff' },
-  { name: 'river site 21, deck at 200 m', site: () => smallSite(21, { water: river(10_000, 4_000, 20_000) }), opts: { requestedN: 3 }, digest: '3d8a9ef4844f15dd' },
-  { name: 'river site 25', site: () => smallSite(25, { water: river(20_000, 4_000, 0) }), opts: { requestedN: 3 }, digest: '40bde1313f74b952' },
+  ...([[1, 'b2cd2ddc70d495bc'], [2, '78dfdef8920b9122'], [3, '97686d730e85bdc0'], [7, '6d6cd00cbdede741'], [11, 'b631cdad7bd24b9a'], [13, 'a651ffe8689fda76']] as const).map(([seed, digest]) => ({ name: `small site ${String(seed)}`, site: () => onLand(seed), digest })),
+  { name: 'the capped site 4', site: () => onLand(4, { frameAreaHa: 100, walledHa: 220 }), opts: { requestedN: 3 }, digest: '0b28ded31dfdef20' },
+  ...([[81, '60379ac109874ee3'], [136, 'f0f7327047a72a89'], [1229, '5a349590a8550041'], [1484, '101c99c36e4dc1ec'], [1902, 'e981a536badba6d8'], [2402, '9be2a93cc15f7f0a'], [2466, '7dc82fe27869d207'], [2643, 'e3632e56582c3810'], [3529, '31a1a4ebde776efd'], [3716, 'e029ace8ee9b5fd7'], [19818, 'f2aa4347ddf84dbc']] as const).map(([seed, digest]) => ({ name: `small flat frame ${String(seed)}`, site: () => onLand(seed, SMALL), digest })),
+  { name: 'river site 3', site: () => onLand(3, { water: river(20_000, 2_000, 10_000) }), opts: { requestedN: 6 }, digest: 'a6eb73c62ed0a599' },
+  { name: 'river site 4', site: () => onLand(4, { water: river(25_000, 4_000, 5_000) }), opts: { requestedN: 3 }, digest: '5dc5b9edadfae135' },
+  { name: 'river site 21, deck at 0', site: () => onLand(21, { water: river(10_000, 4_000, 0) }), opts: { requestedN: 3 }, digest: '641b4f0c009f5ccb' },
+  { name: 'river site 21, deck at 200 m', site: () => onLand(21, { water: river(10_000, 4_000, 20_000) }), opts: { requestedN: 3 }, digest: '371b3d1b5b5a7202' },
+  { name: 'river site 25', site: () => onLand(25, { water: river(20_000, 4_000, 0) }), opts: { requestedN: 3 }, digest: 'a6d4d03056e902d5' },
 ];
 
 describe('a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602)', () => {

@@ -23,10 +23,10 @@ vi.mock('../../src/siting/geom.js', async (importOriginal) => {
 
 const { stageText } = await import('@plat/kernel');
 const { terrainSampler } = await import('@plat/site');
-const { baseArena, buildLattice, createRegistry, registerBase, RIVER_BLUEPRINT, run, siteCosts } = await import('../../src/index.js');
+const { baseArena, buildLattice, createRegistry, flatFixture, registerBase, RIVER_BLUEPRINT, run, s3Slice, siteCosts } = await import('../../src/index.js');
 const { distToSegment, insideRing, quot, segmentMeetsRing } = await import('../../src/siting/geom.js');
 const { boxOf, COS30 } = await import('../../src/siting/lattice.js');
-const { P, sliceOf, smallSite } = await import('./support.js');
+const { EVEN, P, sliceOf, smallSite, unlaid } = await import('./support.js');
 type Costs = import('../../src/index.js').Costs;
 type Lattice = import('../../src/index.js').Lattice;
 type Site = import('../../src/index.js').Site;
@@ -152,9 +152,10 @@ const NORTH_BAND = [P(-60_000, 20_000), P(60_000, 20_000), P(60_000, 24_000), P(
 
 describe("the lattice's edges by rows equal the reading of every side: the item's fixtures", () => {
   it('the flat fixture with its plaza (a reservation inside the frame)', () => {
-    const s = sliceOf(1);
-    expect(s.lattice.costs.reservations.length).toBeGreaterThan(0);
-    expect(edgesOf(s.lattice)).toEqual(present(s.site, s.lattice));
+    const s = s3Slice(flatFixture(1, { tables: EVEN }));
+    const L = unlaid(s);
+    expect(L.costs.reservations.length).toBeGreaterThan(0);
+    expect(edgesOf(L)).toEqual(present(s.site, L));
   });
 
   it('the river band with its deck, at both penalties; the band wholly north of the nucleus', () => {
@@ -164,14 +165,14 @@ describe("the lattice's edges by rows equal the reading of every side: the item'
       [{ faces: [NORTH_BAND], decks: [{ id: 'bridge:0', a: P(1000, 20_000), b: P(1000, 24_000) }] }, 1],
     ];
     for (const [water, deckPenalty] of cases) {
-      const site = smallSite(9, { frameAreaHa: 100, water });
+      const site = smallSite(9, { frameAreaHa: 100, water, tables: EVEN });
       const L = same(site, { ...siteCosts(site), deckPenalty });
       expect(L.graph.weights.some((w) => w === Infinity)).toBe(true);
     }
   });
 
   it('a tilted plane under the river band: the slope term on every dry edge', () => {
-    const site = smallSite(2, { frameAreaHa: 25, water: { faces: [RIVER_BAND], decks: [] } });
+    const site = smallSite(2, { frameAreaHa: 25, water: { faces: [RIVER_BAND], decks: [] }, tables: EVEN });
     const t = site.terrain;
     for (let j = 0; j < t.rows; j += 1) for (let i = 0; i < t.cols; i += 1) t.heightCm[j * t.cols + i] = Math.round(0.05 * (t.originX + (i + 0.5) * t.cellCm));
     expect(same(site, siteCosts(site)).minCostPerCm).toBeGreaterThan(1);
@@ -181,7 +182,7 @@ describe("the lattice's edges by rows equal the reading of every side: the item'
 // ---- hand-laid shores -----------------------------------------------------------------------------------------------------
 
 /** A 500 m square site; its lattice's nodes do not depend on its water. */
-const small = (water: WaterPlan): Site => smallSite(9, { frameAreaHa: 25, water });
+const small = (water: WaterPlan): Site => smallSite(9, { frameAreaHa: 25, water, tables: EVEN });
 const DRY_SITE = small({ faces: [], decks: [] });
 const DRY = buildLattice(DRY_SITE, siteCosts(DRY_SITE));
 const NODES = DRY.points;
@@ -323,7 +324,8 @@ describe('what an edge reads', () => {
       if (!['S1', 'S3'].includes(stageText(s.id))) stages[i] = { ...s, run: () => ({ ok: true, value: {}, warnings: [] }) } as never;
     });
     const { model } = run(registry, { ...bp, seed: 1 } as never, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
-    const { lattice, site } = model.data.get('s3.slice') as S3Slice;
+    const { lattice, site: rolling } = model.data.get('s3.slice') as S3Slice;
+    const site = { ...rolling, tables: EVEN };
     expect(lattice.costs.water.faces.length).toBeGreaterThan(0);
     // The rings hand out their vertices through a count: a side skipped by its box (`insideRing`, `segmentsMeet`) is read too.
     let reads = 0;

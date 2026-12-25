@@ -9,10 +9,11 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { levelSet, s3Slice, stageThreshold, type LevelSet, type S3Slice } from '../../src/index.js';
 import type { XY } from '../../src/siting/geom.js';
 import type { LevelSetOptions } from '../../src/siting/levelset.js';
+import { landShare, spannedWater } from '../../src/siting/rounded.js';
 import type { Field } from '../../src/siting/types.js';
 import { fixtureGrown, SMALL } from '../growth/s5cd/support.js';
 import { readKeptArrays, type Reading } from './kept-arrays.js';
-import { P, smallSite } from './support.js';
+import { EVEN, P, smallSite, solvedField } from './support.js';
 
 /** A field nobody asked before: the same costs, on a lattice object of its own. */
 const copyOf = (f: Field): Field => ({ ...f, lattice: { ...f.lattice }, T: Float64Array.from(f.T) });
@@ -149,6 +150,20 @@ describe('levelSet answers as on a fresh field, whatever it was asked before', {
     expect(want[4]).toEqual(want[5]);
   });
 
+  it('beside the rounding the reach over water changes nothing, on a town where the two rules differ', () => {
+    // The check of round S9's town (its F2), on level ground with no land on it: 60 m of river 150 m east of the plaza, one bridge.
+    const water = { faces: [[P(15_000, -200_000), P(21_000, -200_000), P(21_000, 200_000), P(15_000, 200_000)]], decks: [{ id: 'bridge:0', a: P(15_000, 0), b: P(21_000, 0) }] };
+    const town = s3Slice(smallSite(4, { frameAreaHa: 900, walledHa: 30, water, tables: EVEN }), { requestedN: 3 });
+    const field = solvedField(town);
+    const ask = { keepClear: town.lattice.costs.reservations.map((r) => r.ring), round: { reachCm: 15_000, first: true } };
+    const plain = fresh(field, town.threshold.t, ask);
+    expect(fresh(field, town.threshold.t, { ...ask, spanReachCm: 15_000 })).toEqual(plain);
+    // The premise: of the water the rounding takes, the unwalled stage's rule would leave some out.
+    const [spanned, share] = [spannedWater(field, plain.selected, 15_000), landShare(field, plain.selected, 15_000)];
+    const out = [...plain.selected.keys()].filter((i) => plain.selected[i] === 1 && field.lattice.water[i] === 1 && field.T[i] !== 0 && !(spanned[i] === 1 && share[i] >= 0.5));
+    expect(out.length).toBeGreaterThan(5);
+  });
+
   it('an empty selection, asked twice', () => {
     const f = copyOf(s.field);
     for (let k = 0; k < 2; k += 1) expect(record(levelSet(f, -1))).toEqual(fresh(s.field, -1));
@@ -182,7 +197,9 @@ describe('levelSet answers as on a fresh field, whatever it was asked before', {
     const rings = g.slice.lattice.costs.reservations.map((r) => r.ring);
     let sets = 0;
     const plain = (set: LevelSet, opts: LevelSetOptions = {}): void => {
-      const { selected, contour, contourEdges, filled, landCm2 } = fresh(set.field, set.t, opts);
+      // Stage 1's was read before the roads' middle nodes were laid onto their lines (C-0604), a later stage's after.
+      const read = set === g.slice.levelSet ? solvedField(g.slice) : set.field;
+      const { selected, contour, contourEdges, filled, landCm2 } = fresh(read, set.t, opts);
       expect({ selected: set.selected, contour: set.contour, contourEdges: set.contourEdges, filled: set.filled, landCm2: set.landCm2 }).toEqual({ selected, contour, contourEdges, filled, landCm2 });
       sets += 1;
     };
