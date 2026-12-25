@@ -1,0 +1,175 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/clear.test.ts (25 tests) 8484ms
+   ✓ the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) (5)
+     ✓ Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza 813ms
+     ✓ every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land 2260ms
+   ✓ a rounded selection holds the triangles near a ring kept clear (C-0602) (1)
+     ✓ rings laid outside the rounded line, where the rounding alone takes the nodes away: held, the land asked still the threshold's 653ms
+   ✓ the clearing on the registered family's slices (C-0496; round S5's pins of the s4 check's F1 / F2) (4)
+     ✓ the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none 2166ms
+     ✓ the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none 1527ms
+     ✓ the small river frame's seed 103: T's own set holds every node near the plaza, and the rounding alone would drop one: the slice holds it 443ms
+ ✓ |layout| test/siting/gates.test.ts (25 tests) 1648ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (13)
+     ✓ seed 1: N gates, each on the level set where its route first leaves the stage, none shared 414ms
+ ✓ |layout| test/siting/fwall.test.ts (10 tests) 3037ms
+   ✓ F-WALL's gate rungs (C-0085) (10)
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 532ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3) 1084ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 846ms
+ ❯ |layout| test/siting/decks.test.ts (9 tests | 8 failed) 7859ms
+   ❯ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (8)
+     × the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 648ms
+     × the small river frame at seed 27 (M0-c-03 N-c1c-3) 425ms
+     × the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 1267ms
+     × the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 262ms
+     × the small river frame at seed 765046355 (Q52 D) 293ms
+     × the small river frame at seed 914597522 (Q52 D) 199ms
+     × the small river frame at seed 3484178840 (Q52 D) 234ms
+     × the river at CITY, seed 62: gate 5 stands in the river as (5) solves its route 4354ms
+   ✓ F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6)) (1)
+     ✓ smallSite(2), river at x 200–220 m, deck at y 100 m, N 6: one deck re-solve of gate 5, one re-draw, T the field of the standing routes, no second re-draw 175ms
+ ✓ |layout| test/siting/field.test.ts (8 tests) 420ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 586ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 494ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C)
+AssertionError: expected 'c1a23a96bbf9a4a7' to be 'efd5619df1a6f1de' // Object.is equality
+
+Expected: "efd5619df1a6f1de"
+Received: "c1a23a96bbf9a4a7"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 27 (M0-c-03 N-c1c-3)
+AssertionError: expected '8541a8631113e917' to be '5187f311016e3df0' // Object.is equality
+
+Expected: "5187f311016e3df0"
+Received: "8541a8631113e917"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2)
+AssertionError: expected 'c02249190a6b028c' to be '7697d423dc775c29' // Object.is equality
+
+Expected: "7697d423dc775c29"
+Received: "c02249190a6b028c"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water)
+AssertionError: expected 'f68e205f3f1b405b' to be '3ef7c6423c4fb295' // Object.is equality
+
+Expected: "3ef7c6423c4fb295"
+Received: "f68e205f3f1b405b"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 765046355 (Q52 D)
+AssertionError: expected '20573df18a97c442' to be 'a699b9f778f35159' // Object.is equality
+
+Expected: "a699b9f778f35159"
+Received: "20573df18a97c442"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 914597522 (Q52 D)
+AssertionError: expected 'dae6e6716bed95a2' to be '70d7bbf394a9de49' // Object.is equality
+
+Expected: "70d7bbf394a9de49"
+Received: "dae6e6716bed95a2"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 3484178840 (Q52 D)
+AssertionError: expected 'e6ea759b104f5829' to be 'a804a0ed038a629e' // Object.is equality
+
+Expected: "a804a0ed038a629e"
+Received: "e6ea759b104f5829"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the river at CITY, seed 62: gate 5 stands in the river as (5) solves its route
+AssertionError: expected '776eb01c1951da88' to be '53b1afb2aecf520f' // Object.is equality
+
+Expected: "53b1afb2aecf520f"
+Received: "776eb01c1951da88"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  8 failed | 80 passed (88)
+   Start at  16:55:24
+   Duration  29.87s (tests 76%, import 12%, transform 11%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/neigh/chunk-010.json

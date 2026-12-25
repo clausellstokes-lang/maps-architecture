@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (58 tests | 1 failed) 11388ms
+   ❯ the shape on hand rings (18)
+     × two ways that cross a side less than a metre apart are one crossing: the side is not moved for them (N-109) 353ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (58)
+   Start at  15:39:03
+   Duration  15.15s (tests 76%, transform 20%, import 3%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1251735960 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1251735960 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > two ways that cross a side less than a metre apart are one crossing: the side is not moved for them (N-109)
+AssertionError: expected { x: 59402, y: +0 } to deeply equal { x: 59340, y: +0 }
+
+- Expected
++ Received
+
+  {
+-   "x": 59340,
++   "x": 59402,
+    "y": 0,
+  }
+
+ ❯ test/enceinte/course.test.ts:213:24
+    211|     const i = input(RING, [0, 3]);
+    212|     const c = laid({ ...i, ways: [...i.ways, [P(59400, 0), P(49340, 10…
+    213|     expect(c.gates[0]).toEqual(P(59340, 0));
+       |                        ^
+    214|     expect(c.line[(indexOf(c.line, c.gates[0]) + 1) % c.line.length]).…
+    215|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

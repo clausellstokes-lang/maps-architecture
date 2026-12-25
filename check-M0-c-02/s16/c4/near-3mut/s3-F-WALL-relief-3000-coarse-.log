@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mB
+
+ ✓ |layout| test/enceinte/s3seeds.test.ts (127 tests | 126 skipped) 4710ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (127)
+     ✓ F-WALL — relief-3000 coarse (4 seeds) (4)
+       ✓ seed 4: S3 commits — no bug, the trace one simple closed run, both strips typed 4708ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 126 skipped (127)
+   Start at  17:39:13
+   Duration  8.58s (tests 56%, transform 38%, import 5%)
+
+  Transform  |layout| transforming modules took 3.25s · 38% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/c4/near-3mut/s3-F-WALL-relief-3000-coarse-.json

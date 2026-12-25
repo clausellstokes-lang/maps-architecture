@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/s3seeds.test.ts (127 tests | 94 skipped) 131174ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (127)
+     ✓ F-WALL — relief-60 default (32 seeds) (32)
+       ✓ seed 16: S3 commits — no bug, the trace one simple closed run, both strips typed 5008ms
+       ✓ seed 19: S3 commits — no bug, the trace one simple closed run, both strips typed 3056ms
+       ✓ seed 20: S3 commits — no bug, the trace one simple closed run, both strips typed 6236ms
+       ✓ seed 21: S3 commits — no bug, the trace one simple closed run, both strips typed 3395ms
+       ✓ seed 31: S3 commits — no bug, the trace one simple closed run, both strips typed 4442ms
+       ✓ seed 33: S3 commits — no bug, the trace one simple closed run, both strips typed 3940ms
+       ✓ seed 35: S3 commits — no bug, the trace one simple closed run, both strips typed 3067ms
+       ✓ seed 41: S3 commits — no bug, the trace one simple closed run, both strips typed 2343ms
+       ✓ seed 43: S3 commits — no bug, the trace one simple closed run, both strips typed 4032ms
+       ✓ seed 45: S3 commits — no bug, the trace one simple closed run, both strips typed 1748ms
+       ✓ seed 48: S3 commits — no bug, the trace one simple closed run, both strips typed 2434ms
+       ✓ seed 61: S3 commits — no bug, the trace one simple closed run, both strips typed 4739ms
+       ✓ seed 67: S3 commits — no bug, the trace one simple closed run, both strips typed 4665ms
+       ✓ seed 69: S3 commits — no bug, the trace one simple closed run, both strips typed 3410ms
+       ✓ seed 73: S3 commits — no bug, the trace one simple closed run, both strips typed 2000ms
+       ✓ seed 77: S3 commits — no bug, the trace one simple closed run, both strips typed 2707ms
+       ✓ seed 82: S3 commits — no bug, the trace one simple closed run, both strips typed 3373ms
+       ✓ seed 85: S3 commits — no bug, the trace one simple closed run, both strips typed 8801ms
+       ✓ seed 86: S3 commits — no bug, the trace one simple closed run, both strips typed 2976ms
+       ✓ seed 90: S3 commits — no bug, the trace one simple closed run, both strips typed 3670ms
+       ✓ seed 112: S3 commits — no bug, the trace one simple closed run, both strips typed 3614ms
+       ✓ seed 116: S3 commits — no bug, the trace one simple closed run, both strips typed 9991ms
+       ✓ seed 117: S3 commits — no bug, the trace one simple closed run, both strips typed 2576ms
+       ✓ seed 121: S3 commits — no bug, the trace one simple closed run, both strips typed 2464ms
+       ✓ seed 128: S3 commits — no bug, the trace one simple closed run, both strips typed 2452ms
+       ✓ seed 131: S3 commits — no bug, the trace one simple closed run, both strips typed 2963ms
+       ✓ seed 143: S3 commits — no bug, the trace one simple closed run, both strips typed 2748ms
+       ✓ seed 146: S3 commits — no bug, the trace one simple closed run, both strips typed 2073ms
+       ✓ seed 163: S3 commits — no bug, the trace one simple closed run, both strips typed 2721ms
+       ✓ seed 173: S3 commits — no bug, the trace one simple closed run, both strips typed 5437ms
+       ✓ seed 194: S3 commits — no bug, the trace one simple closed run, both strips typed 2431ms
+       ✓ seed 197: S3 commits — no bug, the trace one simple closed run, both strips typed 7897ms
+     ✓ F-WALL — relief-60 default (1 seeds) (1)
+       ✓ seed 156: S3 commits — no bug, the trace one simple closed run, both strips typed 7744ms
+
+ Test Files  1 passed (1)
+      Tests  33 passed | 94 skipped (127)
+   Start at  15:23:31
+   Duration  135.19s (tests 97%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-s16/near/s3-F-WALL-relief-60-default-.json

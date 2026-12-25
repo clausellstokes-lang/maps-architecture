@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/s3seeds.test.ts (127 tests | 91 skipped) 121603ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (127)
+     ✓ F-WALL — relief-60 coarse (32 seeds) (32)
+       ✓ seed 16: S3 commits — no bug, the trace one simple closed run, both strips typed 4368ms
+       ✓ seed 19: S3 commits — no bug, the trace one simple closed run, both strips typed 2484ms
+       ✓ seed 20: S3 commits — no bug, the trace one simple closed run, both strips typed 5136ms
+       ✓ seed 21: S3 commits — no bug, the trace one simple closed run, both strips typed 3008ms
+       ✓ seed 33: S3 commits — no bug, the trace one simple closed run, both strips typed 3202ms
+       ✓ seed 35: S3 commits — no bug, the trace one simple closed run, both strips typed 1834ms
+       ✓ seed 41: S3 commits — no bug, the trace one simple closed run, both strips typed 1670ms
+       ✓ seed 44: S3 commits — no bug, the trace one simple closed run, both strips typed 7041ms
+       ✓ seed 45: S3 commits — no bug, the trace one simple closed run, both strips typed 1500ms
+       ✓ seed 48: S3 commits — no bug, the trace one simple closed run, both strips typed 1382ms
+       ✓ seed 62: S3 commits — no bug, the trace one simple closed run, both strips typed 5130ms
+       ✓ seed 67: S3 commits — no bug, the trace one simple closed run, both strips typed 4271ms
+       ✓ seed 69: S3 commits — no bug, the trace one simple closed run, both strips typed 2557ms
+       ✓ seed 73: S3 commits — no bug, the trace one simple closed run, both strips typed 1686ms
+       ✓ seed 76: S3 commits — no bug, the trace one simple closed run, both strips typed 3063ms
+       ✓ seed 82: S3 commits — no bug, the trace one simple closed run, both strips typed 2307ms
+       ✓ seed 84: S3 commits — no bug, the trace one simple closed run, both strips typed 3911ms
+       ✓ seed 85: S3 commits — no bug, the trace one simple closed run, both strips typed 5446ms
+       ✓ seed 86: S3 commits — no bug, the trace one simple closed run, both strips typed 2202ms
+       ✓ seed 90: S3 commits — no bug, the trace one simple closed run, both strips typed 4962ms
+       ✓ seed 112: S3 commits — no bug, the trace one simple closed run, both strips typed 2178ms
+       ✓ seed 116: S3 commits — no bug, the trace one simple closed run, both strips typed 1899ms
+       ✓ seed 117: S3 commits — no bug, the trace one simple closed run, both strips typed 1855ms
+       ✓ seed 121: S3 commits — no bug, the trace one simple closed run, both strips typed 1821ms
+       ✓ seed 128: S3 commits — no bug, the trace one simple closed run, both strips typed 2111ms
+       ✓ seed 131: S3 commits — no bug, the trace one simple closed run, both strips typed 1755ms
+       ✓ seed 143: S3 commits — no bug, the trace one simple closed run, both strips typed 2082ms
+       ✓ seed 146: S3 commits — no bug, the trace one simple closed run, both strips typed 1825ms
+       ✓ seed 149: S3 commits — no bug, the trace one simple closed run, both strips typed 4601ms
+       ✓ seed 153: S3 commits — no bug, the trace one simple closed run, both strips typed 3045ms
+       ✓ seed 163: S3 commits — no bug, the trace one simple closed run, both strips typed 1971ms
+       ✓ seed 194: S3 commits — no bug, the trace one simple closed run, both strips typed 2037ms
+     ✓ F-WALL — relief-60 coarse (1 seeds) (1)
+       ✓ seed 242: S3 commits — no bug, the trace one simple closed run, both strips typed 5352ms
+     ✓ F-WALL — relief-60 coarse (3 seeds) (3)
+       ✓ seed 305: S3 commits — no bug, the trace one simple closed run, both strips typed 7593ms
+       ✓ seed 197: S3 commits — no bug, the trace one simple closed run, both strips typed 10003ms
+       ✓ seed 330: S3 commits — no bug, the trace one simple closed run, both strips typed 4301ms
+
+ Test Files  1 passed (1)
+      Tests  36 passed | 91 skipped (127)
+   Start at  16:23:04
+   Duration  125.43s (tests 97%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/near/s3-F-WALL-relief-60-coarse-.json

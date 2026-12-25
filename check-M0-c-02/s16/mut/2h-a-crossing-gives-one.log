@@ -1,0 +1,520 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2h-a-crossing-gives-one.json packages/layout/test/enceinte/banks.test.ts packages/layout/test/enceinte/trace.test.ts
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mA
+
+ ✓ |layout| test/enceinte/banks.test.ts (8 tests) 15623ms
+   ✓ a river as wide as the band: the course and the plain line both commit (3)
+     ✓ river-190-2: the wall stands on the town's bank, over 40 m from the edge 4837ms
+     ✓ river-239-1: the wall stands on the town's bank, over 40 m from the edge 2628ms
+     ✓ river-413-1: the wall stands on the town's bank, over 40 m from the edge 1740ms
+   ✓ a made river 60 m wide, the edge in it 45 m from the town's bank for 200 m (2)
+     ✓ laid on the bank, by the course and by the plain line 1782ms
+     ✓ the band is 40 m from the bank as it is from the edge: a wall 39 m inland commits, one 41 m inland is refused 1532ms
+   ✓ F-WALL's rung reads the same rule (1)
+     ✓ a boundary with a slot in one side and a lake 100 m deep across another: the union is taken, and goes round the lake 455ms
+   ✓ through S1 to S3: commit.ts hands the course's stretches on (1)
+     ✓ relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest 2462ms
+ ❯ |layout| test/enceinte/trace.test.ts (18 tests | 1 failed) 9152ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 2347ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 1780ms
+   ❯ §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) (2)
+     ✓ a boundary grazing a lake whose shore lies 100 m off it: the shore stands for the boundary there (C-0700), and the trace goes round it, thinned 259ms
+     × a trace that cannot keep the band is refused E_INVARIANT `band`, nothing committed: a round boundary of 600 m radius across a river 600 m wide, whose chord runs 80 m inside it (a crossing's chord stands for nothing) 407ms
+   ✓ the departure measure (N-7): the exact largest distance, to a stated tolerance (1)
+     ✓ reads a side's farthest point between metre samples: never above the exact value, never more than DEPARTURE_TOL_CM below it 1ms
+   ✓ the barred rings proved again on the wall as committed (N-11, N-18: the in-commit edge proof; §4.4 *Water and the waterfront*) (2)
+     ✓ a way's vertex in the core 20 cm off the side: the wall routed through it lies over the core, so the batch is refused E_INVARIANT `water`, nothing written 95ms
+     ✓ without the way the same trace commits, its south side 10 cm off the core 89ms
+   ✓ the band measured from the boundary as given, never the ring after the water splice (C-0232 (3); N-9) (1)
+     ✓ on flat ground the trace keeps the chord and the report reads its departure from the boundary as given: 16 m and more 182ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 639ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 605ms
+     ✓ writes the minimal Enceinte and one main Gate per gate site, in order, not counting water gates (none here) 1ms
+   ✓ the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3)) (2)
+     ✓ the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100° 393ms
+     ✓ reads the smoothing passes and the simplify's minimum segment from walls.json (a changed cell changes the trace) 220ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ is registered as `base` and is the trace the commits run 0ms
+     ✓ refuses the waterfront policies and placements M1 builds, notBuilt('M1') 61ms
+     ✓ a gate site off its boundary is a caller's error (§4.4: every gate lies on the boundary it was picked on) 64ms
+     ✓ commits the trace and its strips in S5a's one batch (§4.1's S5 row, k = 1; C-0650) after S3's 680ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 1325ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/trace.test.ts > §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) > a trace that cannot keep the band is refused E_INVARIANT `band`, nothing committed: a round boundary of 600 m radius across a river 600 m wide, whose chord runs 80 m inside it (a crossing's chord stands for nothing)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/enceinte/trace.test.ts:80:18
+     78|     const gates: GateSite[] = [0, 90].map((i, ordinal) => ({ ordinal, …
+     79|     const r = traceBase(ring, gates, [], site.terrain, water, { waterf…
+     80|     expect(r.ok).toBe(false);
+       |                  ^
+     81|     if (r.ok) return;
+     82|     expect(r.code).toBe('E_INVARIANT');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 25 passed (26)
+   Start at  17:19:44
+   Duration  29.44s (tests 85%, transform 12%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2h-a-crossing-gives-one.json
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2h-a-crossing-gives-one.1.json packages/layout/test/enceinte/repair.test.ts packages/layout/test/enceinte/course.test.ts -t LINE 2|a wide river|out of the band: a river 600 m wide|passed round its end
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mA
+
+ ❯ |layout| test/enceinte/course.test.ts (58 tests | 2 failed | 55 skipped) 1079ms
+   ❯ the shape on hand rings (18)
+     ↓ P1: on level ground the points keep their places on the edge, and no side is over 77 m
+     ↓ P1b: a steady slope moves the wall uphill, by at most 17 m at 30 %
+     ↓ P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn
+     ↓ P3: a gate on a tip of 25 degrees slides along its street to the straight side
+     ↓ P4: a slanting river is crossed by the shortest chord the slides allow
+     × a wide river: the ends slide only as far as the whole chord keeps the band 572ms
+     ↓ a crossing whose neighbours are drawn inward has them pushed out until it turns by at most 10 degrees
+     ↓ P14: every point keeps the clearance inside the map's border
+     ↓ a slid crossing keeps the clearance too: a river that narrows outward
+     ↓ P12: a gate with a river's bank inside its arm turns outward, and is told with its angle
+     ↓ P5: between a crossing and a gate 28 m from it stands no point
+     ↓ a street that ends just outside the edge draws its side out to it
+     ↓ P11: two streets that change places between the edge and the side: the gates stand in the side's order
+     ↓ two ways that cross a side less than a metre apart are one crossing: the side is not moved for them (N-109)
+     ↓ a point the ground draws inward stops 2 m short of the core (N-111)
+     ↓ gates at one place, alone on the ring, leave the whole ring to its points
+     ↓ a ring of four points keeps its places: a pair of corners is read once
+     ↓ a pond across the edge is passed on dry land
+   ↓ the stored CITY edges (22)
+     ↓ P6: flat-1-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-3000-8-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-5-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-coarse-197-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-3000-7-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-5-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: river-9-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P15: a gate whose street meets its side far along the wall stands there, on its street
+     ↓ P8: the input is unchanged, two calls and the edge the other way round give the same bytes
+   ❯ P10: why there is no course, and what is left as it was (16)
+     ↓ few points: a ring of 20 m radius with two gates, and an edge that is no ring
+     ↓ turned inside out: a ring of 40 m radius with two gates
+     ↓ a street in a crossing
+     ↓ touches itself: two rounds joined by a neck 6 m wide
+     ↓ over the core: a core that reaches farther across the edge than the wall can go round it
+     ✓ a river that ends 16 m outside the edge, where the map ends, is passed round its end 104ms
+     ↓ over water: a pond lies across the edge, and a gate in it stays where it was
+     × out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 398ms
+     ↓ a gate whose street misses its side keeps its place, and the reason is given
+     ↓ no gate stands within 54 cm of water
+     ↓ a side stands half a metre clear of water
+     ↓ a gate whose street meets its side more than 120 m away keeps its place, told once with its turn
+     ↓ a gate whose street cuts its side beyond the band keeps its place, and the reason is given
+     ↓ a crossing whose cheapest chord cannot be cleared takes the next
+     ↓ the second laying is not kept where its list of reasons is the longer
+     ↓ a crossing no pair of ends clears stays as it was found, and the reason is given
+   ↓ P13: heightAt (2)
+     ↓ has one slope on both sides of a line through cells' centres where the ground's slope changes
+     ↓ gives a plane its own height in metres, each cell's value at its centre, and stays finite off the grid
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 1 failed | 30 skipped) 1536ms
+   ↓ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     ↓ river-190-2: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ river-239-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ river-413-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch
+     ↓ an edge that keeps off the water, or on level ground without any: not a byte moves
+   ❯ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ✓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank 1032ms
+     × a crossing gives none: neither its chord nor an edge without water 503ms
+   ↓ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     ↓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+     ↓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+     ↓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+     ↓ relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight
+     ↓ TWO: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ BETWEEN: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ THREE: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ SHORT: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place
+     ↓ the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut
+     ↓ flat-1-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ river-9-wall2: no side is cut beside a gate, and not a byte moves
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > a wide river: the ends slide only as far as the whole chord keeps the band
+AssertionError: expected 4021.27714845701 to be less than or equal to 4000
+ ❯ test/enceinte/course.test.ts:113:124
+    111|     expect(c.crossings).toHaveLength(2);
+    112|     for (const { entry: a, exit: b } of c.crossings) {
+    113|       for (let t = 0; t <= 1; t += 0.005) expect(distToRing({ x: a.x +…
+       |                                                                                                                            ^
+    114|     }
+    115|     expect(c.held).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid
+AssertionError: expected { line: [ …(42) ], gates: [], …(4) } to deeply equal { why: 'out of the band' }
+
+- Expected
++ Received
+
+  {
+-   "why": "out of the band",
++   "counts": {
++     "layings": [
++       {
++         "newtonSteps": 9,
++         "pass": 0,
++         "unslid": [],
++       },
++       {
++         "newtonSteps": 9,
++         "pass": 1,
++         "unslid": [],
++       },
++     ],
++   },
++   "crossings": [
++     {
++       "body": "w",
++       "chord": true,
++       "clear": true,
++       "course": [
++         {
++           "x": 30000,
++           "y": 51962,
++         },
++         {
++           "x": -30000,
++           "y": 51962,
++         },
++       ],
++       "entry": {
++         "x": 30000,
++         "y": 51962,
++       },
++       "exit": {
++         "x": -30000,
++         "y": 51962,
++       },
++     },
++     {
++       "body": "w",
++       "chord": true,
++       "clear": true,
++       "course": [
++         {
++           "x": -30000,
++           "y": -51962,
++         },
++         {
++           "x": 30000,
++           "y": -51962,
++         },
++       ],
++       "entry": {
++         "x": -30000,
++         "y": -51962,
++       },
++       "exit": {
++         "x": 30000,
++         "y": -51962,
++       },
++     },
++   ],
++   "gates": [],
++   "held": [],
++   "line": [
++     {
++       "x": 30000,
++       "y": 51962,
++     },
++     {
++       "x": -30000,
++       "y": 51962,
++     },
++     {
++       "x": -34104,
++       "y": 51629,
++     },
++     {
++       "x": -38208,
++       "y": 51296,
++     },
++     {
++       "x": -43793,
++       "y": 46386,
++     },
++     {
++       "x": -47514,
++       "y": 39850,
++     },
++     {
++       "x": -50684,
++       "y": 33322,
++     },
++     {
++       "x": -53649,
++       "y": 26933,
++     },
++     {
++       "x": -56256,
++       "y": 20468,
++     },
++     {
++       "x": -58270,
++       "y": 13805,
++     },
++     {
++       "x": -59532,
++       "y": 6956,
++     },
++     {
++       "x": -59963,
++       "y": 0,
++     },
++     {
++       "x": -59540,
++       "y": -6957,
++     },
++     {
++       "x": -58282,
++       "y": -13808,
++     },
++     {
++       "x": -56260,
++       "y": -20470,
++     },
++     {
++       "x": -53620,
++       "y": -26919,
++     },
++     {
++       "x": -50581,
++       "y": -33255,
++     },
++     {
++       "x": -47307,
++       "y": -39677,
++     },
++     {
++       "x": -43547,
++       "y": -46126,
++     },
++     {
++       "x": -38202,
++       "y": -51288,
++     },
++     {
++       "x": -34101,
++       "y": -51625,
++     },
++     {
++       "x": -30000,
++       "y": -51962,
++     },
++     {
++       "x": 30000,
++       "y": -51962,
++     },
++     {
++       "x": 34104,
++       "y": -51629,
++     },
++     {
++       "x": 38208,
++       "y": -51296,
++     },
++     {
++       "x": 43793,
++       "y": -46386,
++     },
++     {
++       "x": 47514,
++       "y": -39850,
++     },
++     {
++       "x": 50684,
++       "y": -33322,
++     },
++     {
++       "x": 53649,
++       "y": -26933,
++     },
++     {
++       "x": 56256,
++       "y": -20468,
++     },
++     {
++       "x": 58270,
++       "y": -13805,
++     },
++     {
++       "x": 59532,
++       "y": -6956,
++     },
++     {
++       "x": 59963,
++       "y": 0,
++     },
++     {
++       "x": 59540,
++       "y": 6957,
++     },
++     {
++       "x": 58282,
++       "y": 13808,
++     },
++     {
++       "x": 56260,
++       "y": 20470,
++     },
++     {
++       "x": 53620,
++       "y": 26919,
++     },
++     {
++       "x": 50581,
++       "y": 33255,
++     },
++     {
++       "x": 47307,
++       "y": 39677,
++     },
++     {
++       "x": 43547,
++       "y": 46126,
++     },
++     {
++       "x": 38202,
++       "y": 51288,
++     },
++     {
++       "x": 34101,
++       "y": 51625,
++     },
++   ],
++   "shores": [
++     [
++       {
++         "x": 30000,
++         "y": 51962,
++       },
++       {
++         "x": -30000,
++         "y": 51962,
++       },
++     ],
++     [
++       {
++         "x": -30000,
++         "y": -51962,
++       },
++       {
++         "x": 30000,
++         "y": -51962,
++       },
++     ],
++   ],
+  }
+
+ ❯ test/enceinte/course.test.ts:408:71
+    406|
+    407|   it('out of the band: a river 600 m wide, whose chord runs 80 m insid…
+    408|     expect(layCourse(input(RING, [], { waters: [river(0, 30000)] }))).…
+       |                                                                       ^
+    409|   });
+    410|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 2: a bank the edge comes back to stands for the edge in the band > a crossing gives none: neither its chord nor an edge without water
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     {
++       "x": 35000,
++       "y": 48728,
++     },
++     {
++       "x": -3000,
++       "y": 59916,
++     },
++   ],
++   [
++     {
++       "x": -3000,
++       "y": -59916,
++     },
++     {
++       "x": 35000,
++       "y": -48728,
++     },
++   ],
++ ]
+
+ ❯ test/enceinte/repair.test.ts:89:77
+     87|
+     88|   it('a crossing gives none: neither its chord nor an edge without wat…
+     89|     expect(laid(input(RING, [], { waters: [river(16000, 19000)] })).sh…
+       |                                                                             ^
+     90|     expect(laid(input(RING, [])).shores).toEqual([]);
+     91|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 2 passed | 85 skipped (90)
+   Start at  17:20:14
+   Duration  7.45s (transform 48%, tests 37%, import 14%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.44s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2h-a-crossing-gives-one.1.json

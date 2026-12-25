@@ -1,0 +1,1123 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/base-f5983c63/plat
+
+ ❯ |layout| test/growth/s5cd/trim.test.ts (42 tests | 3 failed) 35882ms
+   ✓ the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) (6)
+     ✓ a real trim beside it (the end 10 m beyond the boundary): cut at the exit, a new `end` row there, the old one dropped 44ms
+     ✓ a trim of 30 cm (the exit beyond attractCm of the end): cut at the exit, a new `end` row 14ms
+     ✓ the exit 0.4 cm short of the end (on the lattice, the end itself): no stretch removed, no refusal, the street final with its own `end` row 7ms
+     ✓ the exit 2 cm short of the end (way:65's case: within attractCm, the cut lands on the end vertex): no stretch removed, no refusal, the street final with its own `end` row 5ms
+     ✓ the exit 26 cm short of the end (attractCm, inclusive): no stretch removed, no refusal, the street final with its own `end` row 5ms
+     ✓ a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8) 7ms
+   ✓ the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) (6)
+     ✓ its `to` names no row: `E_DEGENERATE` counted, the street left provisional, nothing written 20ms
+     ✓ its `to` is a bearing (an end the kernel would not mark): `E_DEGENERATE` counted, the street left provisional, nothing written 8ms
+     ✓ its end row holds a second arm: `E_DEGENERATE` counted, the street left provisional, nothing written 9ms
+     ✓ its end row is of another kind (a T): `E_DEGENERATE` counted, the street left provisional, nothing written 8ms
+     ✓ its end row is another street's: `E_DEGENERATE` counted, the street left provisional, nothing written 6ms
+     ✓ a street whose step ends within the snap reach of a dead end does not snap to it: the `end` row keeps its one arm 21ms
+   ✓ the trim asks what else stands on the part it removes, just beyond the boundary (Q243) (15)
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond 22ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, the street running south (the trim reads its run in reverse) 15ms
+     ✓ an arterial across the provisional end, 45 degrees, 35 cm beyond 11ms
+     ✓ an arterial across the provisional end, 42 degrees, 27 cm beyond 12ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, on the end vertex itself: nothing to trim 9ms
+     ✓ an arterial across the provisional end, control: 45 degrees, 6 m beyond: the cut stays at the exit 20ms
+     ✓ an arterial across the provisional end, control: 90 degrees, 60 cm beyond, the street ending on it: the cut stays at the exit 16ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the straight one first: both end on the vertex they share 19ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 9ms
+     ✓ two provisional ends that cross, 35 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 13ms
+     ✓ by hand: a way that ends on its end vertex, 30 cm beyond the boundary: nothing to trim 6ms
+     ✓ by hand: control: an arterial across the part that stays, 40 cm inside: the cut stays at the exit 11ms
+     ✓ by hand: control: a way that ends on the street 10 cm inside the boundary: the cut lands on its vertex 7ms
+     ✓ by hand: a way that ends on the street within reach of the street's own T, the exit 10 cm beyond that T 4ms
+     ✓ control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways 4ms
+   ✓ the trim reads a street from the vertex its `from` junction stands on (Q247) (12)
+     ✓ north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept 5ms
+     ✓ north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept 4ms
+     ✓ south, the same as the first: cut at the boundary, the part on the main road kept 4ms
+     ✓ north, the first point on the bend itself: cut at the boundary, the part on the main road kept 6ms
+     ✓ south, the first point on the bend itself: cut at the boundary, the part on the main road kept 4ms
+     ✓ goes whole, with its T and its end row: 9 m inside, 50 m outside: the inner part is shorter than a block 3ms
+     ✓ goes whole, with its T and its end row: the exit 20 cm beyond its own T, on which the cut lands: nothing of it is inside 4ms
+     ✓ goes whole, with its T and its end row: the same, its first point on the bend itself 3ms
+     ✓ goes whole, with its T and its end row: the same, a lane 5ms
+     ✓ goes whole, with its T and its end row: the same, a lane whose first point the bend took 6ms
+     ✓ a street that comes back beside its own T: the end nearer to the recorded point is the wrong one 6ms
+     ✓ its `from` row on neither end: counted `E_RUNS`, nothing written, still provisional 5ms
+   ❯ the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) (2)
+     × the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand 11985ms
+     × the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand 12595ms
+   ❯ the trim on a town whose street it read from the wrong end (Q247) (1)
+     × flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more 10912ms
+ ❯ |layout| test/siting/shore.test.ts (36 tests | 6 failed) 10944ms
+   ❯ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) (8)
+     × gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1252ms
+     × gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 981ms
+     × gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 816ms
+     × gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 786ms
+     × every gate of the site beside a pond of its own: each moves, and the outline holds them all 841ms
+     ✓ a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands 124ms
+     ✓ a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it 72ms
+     ✓ the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge 163ms
+   ❯ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0601) (2)
+     × small site 3, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 903ms
+     ✓ small site 3, gate 1: with clear points on that side alone, none holds and the route leaves by another edge 188ms
+   ✓ an edge that hugs the shore from end to end is shut and the route solved again (C-0601) (2)
+     ✓ small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it 930ms
+     ✓ every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved 460ms
+   ✓ every gate of a small site with a random pond beside a gate (C-0601) (1)
+     ✓ stands clear of the shore, strictly between the nodes of its own edge, at one point in every record 2767ms
+   ✓ a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) (23)
+     ✓ small site 1 41ms
+     ✓ small site 2 39ms
+     ✓ small site 3 40ms
+     ✓ small site 7 39ms
+     ✓ small site 11 44ms
+     ✓ small site 13 40ms
+     ✓ the capped site 4 31ms
+     ✓ small flat frame 81 6ms
+     ✓ small flat frame 136 6ms
+     ✓ small flat frame 1229 6ms
+     ✓ small flat frame 1484 6ms
+     ✓ small flat frame 1902 6ms
+     ✓ small flat frame 2402 6ms
+     ✓ small flat frame 2466 6ms
+     ✓ small flat frame 2643 12ms
+     ✓ small flat frame 3529 6ms
+     ✓ small flat frame 3716 6ms
+     ✓ small flat frame 19818 6ms
+     ✓ river site 3 81ms
+     ✓ river site 4 47ms
+     ✓ river site 21, deck at 0 55ms
+     ✓ river site 21, deck at 200 m 46ms
+     ✓ river site 25 79ms
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 2 failed) 70348ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 34206ms
+     ✓ the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 177ms
+     ✓ the S5b roads: ways after S4's, a T junction on a standing way, an end at the frame, rows in the arena 17ms
+     ✓ T is one field: stage 2 reads S3's field itself, stage 3 the field S5b re-settled, never a new one 3ms
+     × pins the junction each S5b road leaves on seed 2 8ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 3916ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 8400ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad stream 7741ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 3759ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 3337ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     ✓ N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 3832ms
+     ✓ a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 1) 3362ms
+     × a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (400 ha, seed 3) 1580ms
+ ❯ |layout| test/backbone/water.test.ts (7 tests | 1 failed) 3949ms
+   ✓ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     ✓ seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1384ms
+     ✓ seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 932ms
+   ❯ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     × seed 1: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 861ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ simpleCourse cuts each loop at its first repeated node, keeping both ends 1ms
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 739ms
+   ✓ the commit never lays a course across water off a deck (C-0250; integration g12 B-2) (2)
+     ✓ a lattice course through a water face is refused (E_INVARIANT), and nothing is committed 15ms
+     ✓ a route over two decks makes one way per deck, each built bridge named by its own way (§2.4 Way.bridge) 14ms
+ ❯ |layout| test/growth/s5cd/city.test.ts (11 tests | 1 failed) 41296ms
+   ✓ S5 on the flat fixture (5)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 3342ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 2766ms
+     ✓ seed 1 {}: streets in their stage, no wall crossed, records = arena 14149ms
+     ✓ is deterministic: two runs give the same records and the same level digests 4644ms
+     ✓ the growth stage keys its ways in acceptance order (§6.3): the stage’s lineage unit, S5, the acceptance index 1ms
+   ❯ the seeds (C-0254 (3)) (4)
+     × lie on the arterials inside stage 1’s wall, half a seed spacing apart along each, their sides alternating, clear of the bands 1020ms
+     ✓ each seed’s side follows its position along its run — left at an even n, right at an odd one — never the count of seeds kept (C-0260 (2)) 4914ms
+     ✓ seed 1 {}: S5c's streets leave their arterials on both sides 7ms
+     ✓ seed 2 {}: S5c's streets leave their arterials on both sides 10442ms
+   ✓ the Stage declarations (2)
+     ✓ S5c: callback form under S5, the three growth concerns, F-NUM and F-WORK, the growth counters’ laws 1ms
+     ✓ S5d: under S5, F-BUDGET-STAGE’s two rungs 0ms
+ ❯ |layout| test/growth/s5ab/held.test.ts (7 tests | 2 failed) 97098ms
+   ❯ the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) (7)
+     ✓ relief-60 default at the test size, seed 12 (Q88's class; seed 2 until M0-e-02 S2 moved its river): stage 2's boundary holds stage 1's wall (was nine points up to 5.4 m outside), the handed boundary clear of it 3897ms
+     × relief-60 default at CITY, seed 1 (Q88's CITY reading): stage 2's boundary holds stage 1's wall (was nine points up to 2.3 m outside), the handed boundary clear of it 10729ms
+     × a boundary that already holds the wall before it is the plain one (the repair's trigger): RIVER 900 ha / 30 ha seed 2, its wall 6.6 m inside 1971ms
+     ✓ relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 20195ms
+     ✓ relief-60 default seed 84 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 17922ms
+     ✓ relief-60 default seed 156 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 24597ms
+     ✓ relief-60 default seed 162 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 17784ms
+ ❯ |layout| test/growth/s5cd/rim.test.ts (4 tests | 4 failed) 14594ms
+   ❯ S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for four times its land) (2)
+     × the trim runs on the rim's record, which holds provisional streets, each on its own one-armed `end` row 9ms
+     × the trim cuts each at the GROWN boundary and leaves none provisional; the prune then takes the short dangling ones 6ms
+   ❯ S5d's rim: a street of several steps keeps the part on its main road (Q247) (2)
+     × seed 28: way:23 4723ms
+     × seed 54: way:23 3904ms
+ ❯ |layout| test/growth/s5ab/later-gates.test.ts (8 tests | 1 failed) 12598ms
+   ❯ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     ✓ R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip 1744ms
+     ✓ R2: one road through the wall three times is one corridor: three strips a side, no setback line loose 1357ms
+     ✓ R3: a gate 10 m from the north frame, straight: the strips commit, no road in them 1292ms
+     ✓ R3: a gate 10 m from the south frame, straight: the strips commit, no road in them 1253ms
+     ✓ R3: a gate 10 m from the south frame, laid from the border in: the strips commit, no road in them 1200ms
+     ✓ R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them 1196ms
+     × R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round 3341ms
+     ✓ R4: a T at the gate whose ending road stands first in the arena: the road that passes is read 1204ms
+ ❯ |layout| test/siting/decks.test.ts (9 tests | 8 failed) 7386ms
+   ❯ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (8)
+     × the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 544ms
+     × the small river frame at seed 27 (M0-c-03 N-c1c-3) 419ms
+     × the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 1159ms
+     × the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 250ms
+     × the small river frame at seed 765046355 (Q52 D) 203ms
+     × the small river frame at seed 914597522 (Q52 D) 184ms
+     × the small river frame at seed 3484178840 (Q52 D) 162ms
+     × the river at CITY, seed 62: gate 5 stands in the river as (5) solves its route 4268ms
+   ✓ F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6)) (1)
+     ✓ smallSite(2), river at x 200–220 m, deck at y 100 m, N 6: one deck re-solve of gate 5, one re-draw, T the field of the standing routes, no second re-draw 194ms
+ ❯ |layout| test/growth/s5ab/second-try.test.ts (5 tests | 3 failed) 6346ms
+   ❯ a later stage's second try (C-0567) (5)
+     × the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 1533ms
+     ✓ nothing beside the wall: the strategy runs once 1323ms
+     ✓ a trace refused for another reason is not tried again 662ms
+     × the second try refused too: the first refusal is the answer 744ms
+     × a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 2078ms
+ ❯ |layout| test/siting/stage-edge.test.ts (12 tests | 6 failed) 29376ms
+   ❯ a walled stage 1 stands on its rounded edge (C-0602) (12)
+     ✓ flat, seed 1: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 519ms
+     ✓ flat, seed 7: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 306ms
+     ✓ flat, seed 20251005: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 286ms
+     × a river, seed 1 at CITY: the same 3256ms
+     × a river, seed 9 at CITY: the same 3020ms
+     × a river, seed 23 at CITY: the same 3411ms
+     × rolling ground with a river, seed 1 at CITY: the same 10040ms
+     × rolling ground with a river, seed 2 at CITY: the same 2762ms
+     × rolling ground with a river, seed 12 at CITY: the same 5387ms
+     ✓ the reach is the table's: 150 m as shipped, and another where a view gives another 138ms
+     ✓ an unwalled stage 1 is not rounded: its edge is T's own, the crossings the edges' midpoints 46ms
+     ✓ the pick contour is not rounded: it is the terrain's own, with no road in it 200ms
+ ❯ |layout| test/growth/s5cd/draws.test.ts (15 tests | 1 failed) 41880ms
+   ✓ Q150: the growth stage draws at every seed of the site fixture from the sweep's boundary frame (1 100 ha, 50 ha walled) (12)
+     ✓ seed 1: S5c seeds stage 1 and draws from the growth stage's own streams 4113ms
+     ✓ seed 2: S5c seeds stage 1 and draws from the growth stage's own streams 3996ms
+     ✓ seed 3: S5c seeds stage 1 and draws from the growth stage's own streams 2451ms
+     ✓ seed 4: S5c seeds stage 1 and draws from the growth stage's own streams 3060ms
+     ✓ seed 5: S5c seeds stage 1 and draws from the growth stage's own streams 2839ms
+     ✓ seed 6: S5c seeds stage 1 and draws from the growth stage's own streams 2746ms
+     ✓ seed 7: S5c seeds stage 1 and draws from the growth stage's own streams 2522ms
+     ✓ seed 8: S5c seeds stage 1 and draws from the growth stage's own streams 2037ms
+     ✓ seed 9: S5c seeds stage 1 and draws from the growth stage's own streams 2463ms
+     ✓ seed 10: S5c seeds stage 1 and draws from the growth stage's own streams 2807ms
+     ✓ seed 11: S5c seeds stage 1 and draws from the growth stage's own streams 4689ms
+     ✓ seed 12: S5c seeds stage 1 and draws from the growth stage's own streams 4206ms
+   ❯ Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for (3)
+     ✓ seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 1051ms
+     × seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 2172ms
+     ✓ seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 722ms
+ ❯ |layout| test/growth/s5ab/held-coarse.test.ts (5 tests | 4 failed) 83037ms
+   ❯ the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) (5)
+     × relief-60 coarse seed 88: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 12712ms
+     × relief-60 coarse seed 178: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 11664ms
+     ✓ relief-60 coarse seed 188: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 17773ms
+     × relief-60 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 25696ms
+     × relief-60 coarse seed 197: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 15188ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 42 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/water.test.ts > F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) > seed 1: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path
+AssertionError: expected 33716 to be greater than 36000
+ ❯ test/backbone/water.test.ts:104:58
+    102|     // The given route crossed the U's east arm at the site: the pocke…
+    103|     expect(insideRing(U, run.slice.lattice.points[r.nodes[outFrom]])).…
+    104|     expect(run.slice.lattice.points[r.nodes[outFrom]].x).toBeGreaterTh…
+       |                                                          ^
+    105|     const out = run.s4.routes.find((q) => q.id === id);
+    106|     expect(out).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/49]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C)
+AssertionError: expected 'c1a23a96bbf9a4a7' to be 'efd5619df1a6f1de' // Object.is equality
+
+Expected: "efd5619df1a6f1de"
+Received: "c1a23a96bbf9a4a7"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/49]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 27 (M0-c-03 N-c1c-3)
+AssertionError: expected '8541a8631113e917' to be '5187f311016e3df0' // Object.is equality
+
+Expected: "5187f311016e3df0"
+Received: "8541a8631113e917"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/49]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2)
+AssertionError: expected 'c02249190a6b028c' to be '7697d423dc775c29' // Object.is equality
+
+Expected: "7697d423dc775c29"
+Received: "c02249190a6b028c"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/49]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water)
+AssertionError: expected 'f68e205f3f1b405b' to be '3ef7c6423c4fb295' // Object.is equality
+
+Expected: "3ef7c6423c4fb295"
+Received: "f68e205f3f1b405b"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/49]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 765046355 (Q52 D)
+AssertionError: expected '20573df18a97c442' to be 'a699b9f778f35159' // Object.is equality
+
+Expected: "a699b9f778f35159"
+Received: "20573df18a97c442"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/49]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 914597522 (Q52 D)
+AssertionError: expected 'dae6e6716bed95a2' to be '70d7bbf394a9de49' // Object.is equality
+
+Expected: "70d7bbf394a9de49"
+Received: "dae6e6716bed95a2"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/49]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 3484178840 (Q52 D)
+AssertionError: expected 'e6ea759b104f5829' to be 'a804a0ed038a629e' // Object.is equality
+
+Expected: "a804a0ed038a629e"
+Received: "e6ea759b104f5829"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/49]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the river at CITY, seed 62: gate 5 stands in the river as (5) solves its route
+AssertionError: expected '776eb01c1951da88' to be '53b1afb2aecf520f' // Object.is equality
+
+Expected: "53b1afb2aecf520f"
+Received: "776eb01c1951da88"
+
+ ❯ test/siting/decks.test.ts:71:31
+     69|       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet…
+     70|       expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i…
+     71|       expect(digestOf(slice)).toBe(digest);
+       |                               ^
+     72|     });
+     73|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/49]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected [ { x: -8161, y: -22552 } ] to deeply equal [ { x: -9464, y: -25290 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -9464,
+-     "y": -25290,
++     "x": -8161,
++     "y": -22552,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:84:92
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     85| }
+     86|
+ ❯ test/siting/shore.test.ts:116:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/49]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected [ { x: -8059, y: -22438 } ] to deeply equal [ { x: -9376, y: -24988 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -9376,
+-     "y": -24988,
++     "x": -8059,
++     "y": -22438,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:84:92
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     85| }
+     86|
+ ❯ test/siting/shore.test.ts:116:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/49]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected [ { x: -8061, y: -22441 } ] to deeply equal [ { x: -9376, y: -24988 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -9376,
+-     "y": -24988,
++     "x": -8061,
++     "y": -22441,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:84:92
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     85| }
+     86|
+ ❯ test/siting/shore.test.ts:116:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/49]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected [ { x: -8112, y: -22498 } ] to deeply equal [ { x: -9290, y: -24690 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -9290,
+-     "y": -24690,
++     "x": -8112,
++     "y": -22498,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:84:92
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     85| }
+     86|
+ ❯ test/siting/shore.test.ts:116:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/49]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > every gate of the site beside a pond of its own: each moves, and the outline holds them all
+AssertionError: expected [ { x: -8107, y: -22493 } ] to deeply equal [ { x: -9465, y: -25293 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -9465,
+-     "y": -25293,
++     "x": -8107,
++     "y": -22493,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:84:92
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     85| }
+     86|
+ ❯ test/siting/shore.test.ts:134:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/49]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0601) > small site 3, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds
+AssertionError: expected [ { x: -7044, y: 22525 } ] to deeply equal [ { x: -7434, y: 25457 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -7434,
+-     "y": 25457,
++     "x": -7044,
++     "y": 22525,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:84:92
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     85| }
+     86|
+ ❯ test/siting/shore.test.ts:196:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/49]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > a river, seed 1 at CITY: the same
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > rolling ground with a river, seed 2 at CITY: the same
+AssertionError: expected 30 to be 29 // Object.is equality
+
+- Expected
++ Received
+
+- 29
++ 30
+
+ ❯ expectLandAndGates test/siting/stage-edge.test.ts:30:62
+     28|   for (const g of s.gates) {
+     29|     const r = s.routes.find((q) => q.ordinal === g.ordinal);
+     30|     expect(r?.nodes.findIndex((v) => set.selected[v] === 0)).toBe(g.ro…
+       |                                                              ^
+     31|     expect(r?.nodes.slice(g.routeIndex, g.routeIndex + 2)).toEqual(g.e…
+     32|     expect(g.at).toEqual(crossingPoint(lattice.points, g.edge[0], g.ed…
+ ❯ test/siting/stage-edge.test.ts:61:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/49]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > a river, seed 9 at CITY: the same
+AssertionError: expected 28 to be 27 // Object.is equality
+
+- Expected
++ Received
+
+- 27
++ 28
+
+ ❯ expectLandAndGates test/siting/stage-edge.test.ts:30:62
+     28|   for (const g of s.gates) {
+     29|     const r = s.routes.find((q) => q.ordinal === g.ordinal);
+     30|     expect(r?.nodes.findIndex((v) => set.selected[v] === 0)).toBe(g.ro…
+       |                                                              ^
+     31|     expect(r?.nodes.slice(g.routeIndex, g.routeIndex + 2)).toEqual(g.e…
+     32|     expect(g.at).toEqual(crossingPoint(lattice.points, g.edge[0], g.ed…
+ ❯ test/siting/stage-edge.test.ts:61:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/49]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > a river, seed 23 at CITY: the same
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > rolling ground with a river, seed 12 at CITY: the same
+AssertionError: expected 31 to be 30 // Object.is equality
+
+- Expected
++ Received
+
+- 30
++ 31
+
+ ❯ expectLandAndGates test/siting/stage-edge.test.ts:30:62
+     28|   for (const g of s.gates) {
+     29|     const r = s.routes.find((q) => q.ordinal === g.ordinal);
+     30|     expect(r?.nodes.findIndex((v) => set.selected[v] === 0)).toBe(g.ro…
+       |                                                              ^
+     31|     expect(r?.nodes.slice(g.routeIndex, g.routeIndex + 2)).toEqual(g.e…
+     32|     expect(g.at).toEqual(crossingPoint(lattice.points, g.edge[0], g.ed…
+ ❯ test/siting/stage-edge.test.ts:61:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/49]⎯
+
+ FAIL  |layout| test/siting/stage-edge.test.ts > a walled stage 1 stands on its rounded edge (C-0602) > rolling ground with a river, seed 1 at CITY: the same
+AssertionError: expected 32 to be 31 // Object.is equality
+
+- Expected
++ Received
+
+- 31
++ 32
+
+ ❯ expectLandAndGates test/siting/stage-edge.test.ts:30:62
+     28|   for (const g of s.gates) {
+     29|     const r = s.routes.find((q) => q.ordinal === g.ordinal);
+     30|     expect(r?.nodes.findIndex((v) => set.selected[v] === 0)).toBe(g.ro…
+       |                                                              ^
+     31|     expect(r?.nodes.slice(g.routeIndex, g.routeIndex + 2)).toEqual(g.e…
+     32|     expect(g.at).toEqual(crossingPoint(lattice.points, g.edge[0], g.ed…
+ ❯ test/siting/stage-edge.test.ts:61:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/city.test.ts > the seeds (C-0254 (3)) > lie on the arterials inside stage 1’s wall, half a seed spacing apart along each, their sides alternating, clear of the bands
+AssertionError: expected 0 to be greater than or equal to 1
+ ❯ test/growth/s5cd/city.test.ts:112:35
+    110|     const right = area.seeds.filter((s) => s.side === -1).length;
+    111|     expect(left + right).toBe(area.seeds.length);
+    112|     expect(Math.min(left, right)).toBeGreaterThanOrEqual(Math.floor(ar…
+       |                                   ^
+    113|   });
+    114|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for > seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's)
+AssertionError: expected '32b38d0ca274e4046aef02e195663768' not to be '32b38d0ca274e4046aef02e195663768' // Object.is equality
+ ❯ test/growth/s5cd/draws.test.ts:53:26
+     51|       const r = throughS5(sized(RIVER_BLUEPRINT, TEST_FRAME.areaHa, TE…
+     52|       expect(r.draws).toBe(0);
+     53|       expect(r.root).not.toBe(t.root);
+       |                          ^
+     54|     });
+     55|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for four times its land) > the trim runs on the rim's record, which holds provisional streets, each on its own one-armed `end` row
+AssertionError: expected [ 'way:18', 'way:19', 'way:20', …(2) ] to deeply equal [ 'way:22', 'way:23', 'way:24', …(4) ]
+
+- Expected
++ Received
+
+  [
++   "way:18",
++   "way:19",
++   "way:20",
+    "way:22",
+    "way:23",
+-   "way:24",
+-   "way:27",
+-   "way:28",
+-   "way:29",
+-   "way:30",
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:69:52
+     67|     expect(calls.map((c) => c.k)).toEqual([1, 2, 3, 3]);
+     68|     expect(calls[3].record).toBe(rim);
+     69|     expect(calls[3].provisional.map((p) => p.way)).toEqual(['way:22', …
+       |                                                    ^
+     70|     for (const p of calls[3].provisional) expect(p).toEqual(onOwnEndRo…
+     71|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for four times its land) > the trim cuts each at the GROWN boundary and leaves none provisional; the prune then takes the short dangling ones
+AssertionError: expected [ …(5) ] to deeply equal [ …(7) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "way:22",
++     "way:18",
+      "cut, then pruned",
+    ],
+    [
+-     "way:23",
++     "way:19",
+      "cut, then pruned",
+    ],
+    [
+-     "way:24",
+-     "cut and kept",
++     "way:20",
++     "cut, then pruned",
+    ],
+    [
+-     "way:27",
+-     "cut and kept",
+-   ],
+-   [
+-     "way:28",
++     "way:22",
+      "cut, then pruned",
+    ],
+    [
+-     "way:29",
+-     "cut and kept",
+-   ],
+-   [
+-     "way:30",
++     "way:23",
+      "cut and kept",
+    ],
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:115:19
+    113|       fates.push([t.way, 'cut and kept']);
+    114|     }
+    115|     expect(fates).toEqual([
+       |                   ^
+    116|       ['way:22', 'cut, then pruned'],
+    117|       ['way:23', 'cut, then pruned'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 28: way:23
+AssertionError: expected [ undefined, undefined ] to deeply equal [ 59826, 9609 ]
+
+- Expected
++ Received
+
+  [
+-   59826,
+-   9609,
++   undefined,
++   undefined,
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:139:43
+    137|     const t = d.rimPrune?.trimmed.find((q) => q.way === id);
+    138|     expect.soft(d.rimPrune?.refused).toEqual({});
+    139|     expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+       |                                           ^
+    140|     expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 28: way:23
+AssertionError: expected undefined to be close to 910.724, received difference is NaN, but expected 0.005
+ ❯ test/growth/s5cd/rim.test.ts:140:31
+    138|     expect.soft(d.rimPrune?.refused).toEqual({});
+    139|     expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+    140|     expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+       |                               ^
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+    142|     const st = d.rim?.streets.find((s) => s.way.id === id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 28: way:23
+AssertionError: expected 10529.280248516936 to be close to 7749.8, received difference is 2779.4802485169357, but expected 0.5
+ ❯ test/growth/s5cd/rim.test.ts:145:40
+    143|     if (st === undefined) throw new Error(`rim.test: ${id} is lost`);
+    144|     expect.soft([st.points.length - 1, st.provisional, st.ends]).toEqu…
+    145|     expect.soft(polyLength(st.points)).toBeCloseTo(kept, 0);
+       |                                        ^
+    146|     // Its record is the arena's chain, and its T stands on its first …
+    147|     const text = (l: readonly { x: number; y: number }[]): string => l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 54: way:23
+AssertionError: expected [ undefined, undefined ] to deeply equal [ -55601, 19040 ]
+
+- Expected
++ Received
+
+  [
+-   -55601,
+-   19040,
++   undefined,
++   undefined,
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:139:43
+    137|     const t = d.rimPrune?.trimmed.find((q) => q.way === id);
+    138|     expect.soft(d.rimPrune?.refused).toEqual({});
+    139|     expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+       |                                           ^
+    140|     expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 54: way:23
+AssertionError: expected undefined to be close to 1241.364, received difference is NaN, but expected 0.005
+ ❯ test/growth/s5cd/rim.test.ts:140:31
+    138|     expect.soft(d.rimPrune?.refused).toEqual({});
+    139|     expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+    140|     expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+       |                               ^
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+    142|     const st = d.rim?.streets.find((s) => s.way.id === id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 54: way:23
+AssertionError: expected [ 1, false, 'T' ] to deeply equal [ 2, false, 'dead' ]
+
+- Expected
++ Received
+
+  [
+-   2,
++   1,
+    false,
+-   "dead",
++   "T",
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:144:66
+    142|     const st = d.rim?.streets.find((s) => s.way.id === id);
+    143|     if (st === undefined) throw new Error(`rim.test: ${id} is lost`);
+    144|     expect.soft([st.points.length - 1, st.provisional, st.ends]).toEqu…
+       |                                                                  ^
+    145|     expect.soft(polyLength(st.points)).toBeCloseTo(kept, 0);
+    146|     // Its record is the arena's chain, and its T stands on its first …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 54: way:23
+AssertionError: expected 1998.244479536976 to be close to 5917.1, received difference is 3918.8555204630243, but expected 0.5
+ ❯ test/growth/s5cd/rim.test.ts:145:40
+    143|     if (st === undefined) throw new Error(`rim.test: ${id} is lost`);
+    144|     expect.soft([st.points.length - 1, st.provisional, st.ends]).toEqu…
+    145|     expect.soft(polyLength(st.points)).toBeCloseTo(kept, 0);
+       |                                        ^
+    146|     // Its record is the arena's chain, and its T stands on its first …
+    147|     const text = (l: readonly { x: number; y: number }[]): string => l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 2, 2 ] to deeply equal [ 13, 11 ]
+
+- Expected
++ Received
+
+  [
+-   13,
+-   11,
++   2,
++   2,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:504:55
+    502|       ]);
+    503|       const pr3 = s5.prune[2];
+    504|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    505|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    506|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 2, 2 ] to deeply equal [ 9, 9 ]
+
+- Expected
++ Received
+
+  [
+-   9,
+-   9,
++   2,
++   2,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:504:55
+    502|       ]);
+    503|       const pr3 = s5.prune[2];
+    504|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    505|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    506|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) > flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+AssertionError: expected 1760.5557360338832 to be close to 3013.81, received difference is 1253.2542639661167, but expected 0.05
+ ❯ test/growth/s5cd/trim.test.ts:534:73
+    532|     const pr = t.s5?.prune[2];
+    533|     expect.soft(pr?.refused).toEqual({});
+    534|     expect.soft(pr?.trimmed.find((x) => x.way === 'way:83')?.removedCm…
+       |                                                                         ^
+    535|     expect.soft(pr?.pruned.find((x) => x.way === 'way:83')?.lengthCm).…
+    536|     const state = t.model.data.get('s5.growth' as never) as GrowthStat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) > flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+AssertionError: expected 1712.4724815307252 to be close to 922.61, received difference is 789.8624815307252, but expected 0.05
+ ❯ test/growth/s5cd/trim.test.ts:535:71
+    533|     expect.soft(pr?.refused).toEqual({});
+    534|     expect.soft(pr?.trimmed.find((x) => x.way === 'way:83')?.removedCm…
+    535|     expect.soft(pr?.pruned.find((x) => x.way === 'way:83')?.lengthCm).…
+       |                                                                       ^
+    536|     const state = t.model.data.get('s5.growth' as never) as GrowthStat…
+    537|     expect.soft(state.ways.some((w) => w.id === 'way:83')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/49]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) > flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+AssertionError: expected [ 81, 158 ] to deeply equal [ 82, 157 ]
+
+- Expected
++ Received
+
+  [
+-   82,
+-   157,
++   81,
++   158,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:540:62
+    538|     expect.soft(t.s5?.growth[2].streets.some((s) => s.way.id === 'way:…
+    539|     expect.soft([...state.junctions, ...(t.s5?.growth[2].junctions ?? …
+    540|     expect.soft([state.ways.length, state.junctions.length]).toEqual([…
+       |                                                              ^
+    541|     expect.soft(chain(state.kernel, 'way:83')).toEqual([]);
+    542|     // (`throughS5` has asked the arms of every junction of the town: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/49]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > pins the junction each S5b road leaves on seed 2
+AssertionError: expected [ 'way:14 way:3 48864,-50217', …(6) ] to deeply equal [ 'way:14 way:13 -7422,77862', …(6) ]
+
+- Expected
++ Received
+
+  [
+-   "way:14 way:13 -7422,77862",
+-   "way:15 way:11 12015,-94144",
+-   "way:16 way:7 77028,49706",
+-   "way:17 way:13 -10717,95941",
+-   "way:18 way:1 84997,-41209",
+-   "way:19 way:15 -33425,-79288",
+-   "way:20 way:15 -10662,-85885",
++   "way:14 way:3 48864,-50217",
++   "way:15 way:9 9434,94037",
++   "way:16 way:7 -81815,-43308",
++   "way:17 way:14 -3888,-75932",
++   "way:18 way:5 82044,43450",
++   "way:19 way:18 56129,71878",
++   "way:20 way:15 -33732,75327",
+  ]
+
+ ❯ test/growth/s5ab/growth.test.ts:132:17
+    130|     const g = cityGrown(2);
+    131|     const got = g.growth.stages.flatMap((s) => s.roads.map((r) => `${r…
+    132|     expect(got).toEqual(FROM_SEED_2);
+       |                 ^
+    133|   });
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/49]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (400 ha, seed 3)
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "seed 3: stage 3: 0 primaries added for N_k 5 − c 4 (unserved [])",
++   "seed 3: stage 3: 1 destinations short on an uncapped stage",
+  ]
+
+ ❯ test/growth/s5ab/growth.test.ts:308:27
+    306|     const g = grow(flatFixture(3, { frameAreaHa: 400, walledHa: 30 }));
+    307|     // Every promise but the one this destination breaks by design: ea…
+    308|     expect(violations(g)).toEqual([`seed 3: stage 3: 0 primaries added…
+       |                           ^
+    309|     const s3 = g.growth.stages[2];
+    310|     expect(s3.unserved).toEqual([{ stage: 3, pick: 0, why: 'invalid', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/49]⎯
+
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) > relief-60 coarse seed 88: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) > relief-60 coarse seed 178: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) > relief-60 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) > relief-60 coarse seed 197: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+AssertionError: expected [ 'S5 E_SELF_INTERSECT' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "S5 E_SELF_INTERSECT",
++ ]
+
+ ❯ test/growth/s5ab/held-coarse.test.ts:14:22
+     12|     it(`relief-60 coarse seed ${String(seed)}: S5 commits (was E_SELF_…
+     13|       const d = deriveThroughS5(RELIEF_60, seed, 'coarse');
+     14|       expect(d.bugs).toEqual([]);
+       |                      ^
+     15|       expect(d.growth).toBeDefined();
+     16|       if (d.growth === undefined) return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/49]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default at CITY, seed 1 (Q88's CITY reading): stage 2's boundary holds stage 1's wall (was nine points up to 2.3 m outside), the handed boundary clear of it
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5ab/held.test.ts:66:74
+     64|       const { line, selection, state, plain, m } = stage2(bp, seed);
+     65|       // The plain boundary (over stage 1's selection alone) leaves po…
+     66|       expect(line.filter((p) => !insideOf(plain.set.outline, p)).lengt…
+       |                                                                          ^
+     67|       expect(m.ok).toBe(true);
+     68|       if (!m.ok) return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/49]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > a boundary that already holds the wall before it is the plain one (the repair's trigger): RIVER 900 ha / 30 ha seed 2, its wall 6.6 m inside
+AssertionError: expected [ { x: -17809, y: 16858 } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "x": -17809,
++     "y": 16858,
++   },
++ ]
+
+ ❯ test/growth/s5ab/held.test.ts:90:65
+     88|     const bp: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_B…
+     89|     const { line, plain, m } = stage2(bp, 2);
+     90|     expect(line.filter((p) => !insideOf(plain.set.outline, p))).toEqua…
+       |                                                                 ^
+     91|     expect(m.ok).toBe(true);
+     92|     if (!m.ok) return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/49]⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round
+AssertionError: expected [ 'b18156ebde0cb1f6', …(2) ] to deeply equal [ '340eb388d0e1c5be', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "340eb388d0e1c5be",
+-   "340eb388d0e1c5be",
+-   "340eb388d0e1c5be",
++   "b18156ebde0cb1f6",
++   "b18156ebde0cb1f6",
++   "b18156ebde0cb1f6",
+  ]
+
+ ❯ test/growth/s5ab/later-gates.test.ts:143:31
+    141|     // there; the two that meet there (two gates on one vertex) take t…
+    142|     const digest = (v: unknown): string => createHash('sha256').update…
+    143|     expect(lines.map(digest)).toEqual(['340eb388d0e1c5be', '340eb388d0…
+       |                               ^
+    144|   });
+    145|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/49]⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips'
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/growth/s5ab/second-try.test.ts:101:25
+     99|     const t = lay([BESIDE]);
+    100|     expect(t.r.ok ? 'ok' : t.r.detail).toBe('ok');
+    101|     expect(extra.calls).toBe(2);
+       |                         ^
+    102|     expect(t.batches).toBe(4);
+    103|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/49]⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > the second try refused too: the first refusal is the answer
+AssertionError: expected 'planted: the second try' to match /\[band: moved by the insertion\]$/
+
+- Expected:
+/\[band: moved by the insertion\]$/
+
++ Received:
+"planted: the second try"
+
+ ❯ test/growth/s5ab/second-try.test.ts:123:24
+    121|     expect(t.r.ok).toBe(false);
+    122|     if (t.r.ok) return;
+    123|     expect(t.r.detail).toMatch(TAG);
+       |                        ^
+    124|     expect(extra.calls).toBe(2);
+    125|     expect(t.batches).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/49]⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14))
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/growth/s5ab/second-try.test.ts:133:27
+    131|       const t = lay(ways);
+    132|       extra.open = null;
+    133|       expect(extra.calls).toBe(tries);
+       |                           ^
+    134|       expect(t.r).toMatchObject({ ok: false, code: 'E_INVARIANT', deta…
+    135|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/49]⎯
+
+
+ Test Files  13 failed (13)
+      Tests  42 failed | 132 passed (174)
+   Start at  17:09:09
+   Duration  469.45s (tests 97%, import 2%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/neigh-base.json

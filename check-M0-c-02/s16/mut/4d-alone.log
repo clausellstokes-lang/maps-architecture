@@ -1,0 +1,48 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/4d-alone.json packages/layout/test/enceinte/words.test.ts -t pin_lost
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mB
+
+ ❯ |layout| test/enceinte/words.test.ts (8 tests | 1 failed | 7 skipped) 247ms
+   ↓ every call of the enceinte asks for the exact engine (C-0650 line 2) (2)
+     ↓ a CITY town's S3 and its stage 2's wall: `buffer`, by the exact engine, from both of its places
+     ↓ the bent slot: `booleans`, by the exact engine
+   ❯ a refusal keeps its own words (C-0650 line 5) (6)
+     ↓ the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands
+     ↓ an empty region, and it alone, is 'empty' under the rung
+     × a union whose outer line leaves a gate out is 'pin_lost', not 'empty' (N-102) 246ms
+     ↓ the strips: the engine's refusal of either line comes out of S3 with its code and text
+     ↓ through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer
+     ↓ the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or beside the rung it ran in
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/words.test.ts > a refusal keeps its own words (C-0650 line 5) > a union whose outer line leaves a gate out is 'pin_lost', not 'empty' (N-102)
+AssertionError: expected { ok: false, …(2) } to match object { ok: false, …(2) }
+
+- Expected
++ Received
+
+  {
+    "code": "E_SELF_INTERSECT",
+-   "detail": "F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (pin_lost); the later rungs are notBuilt('M1') (§5.2; C-0085)",
++   "detail": "F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (empty); the later rungs are notBuilt('M1') (§5.2; C-0085)",
+    "ok": false,
+  }
+
+ ❯ test/enceinte/words.test.ts:120:17
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  17:22:05
+   Duration  3.58s (transform 78%, import 13%, tests 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.69s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/4d-alone.json

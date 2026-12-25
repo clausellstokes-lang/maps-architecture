@@ -1,0 +1,6 @@
+{"deg":10,"pond":0,"points":52,"first":{"x":39692,"y":37475},"gate0":{"x":39692,"y":37475},"firstIsGate":true,"held":[{"at":"gate","index":0,"why":"outward","turnCdeg":1013}],"bytes":"61429037afdfcc98","sameRing":"4df0ab13e88c02e5","onPond":0}
+10 1 why over water
+{"deg":20,"pond":0,"points":52,"first":{"x":39027,"y":37738},"gate0":{"x":39027,"y":37738},"firstIsGate":true,"held":[{"at":"gate","index":0,"why":"outward","turnCdeg":1037}],"bytes":"905be8f3f3f9991f","sameRing":"2bd88af5330660a6","onPond":0}
+20 1 why over water
+{"deg":30,"pond":0,"points":51,"first":{"x":42196,"y":40000},"gate0":{"x":42196,"y":40000},"firstIsGate":true,"held":[{"at":"gate","index":0,"why":"far","turnCdeg":7082}],"bytes":"3461187bdcdf911a","sameRing":"5af2f05d3f3171dc","onPond":0}
+30 1 why over water

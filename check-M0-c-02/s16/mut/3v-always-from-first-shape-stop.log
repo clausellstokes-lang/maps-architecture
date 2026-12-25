@@ -1,0 +1,28 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3v-always-from-first-shape-stop.json packages/layout/test/enceinte/repair.test.ts -t LINE 3
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mA
+
+ ✓ |layout| test/enceinte/repair.test.ts (32 tests | 13 skipped) 62470ms
+   ✓ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     ✓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 8328ms
+     ✓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 25098ms
+     ✓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 7251ms
+     ✓ relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight 5569ms
+     ✓ the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut 309ms
+     ✓ flat-1-wall1: no side is cut beside a gate, and not a byte moves 711ms
+     ✓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves 359ms
+     ✓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves 914ms
+     ✓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves 2360ms
+     ✓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves 2049ms
+     ✓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves 3061ms
+     ✓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves 2225ms
+     ✓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves 1193ms
+     ✓ river-9-wall2: no side is cut beside a gate, and not a byte moves 1989ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed | 13 skipped (32)
+   Start at  17:11:08
+   Duration  66.34s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3v-always-from-first-shape-stop.json

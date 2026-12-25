@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 1 failed | 13 skipped) 46956ms
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     × the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut 177ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed | 13 skipped (32)
+   Start at  15:33:12
+   Duration  50.34s (tests 94%, transform 5%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 156671114 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=156671114 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut
+AssertionError: expected [ …(2) ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": "gate",
+-     "index": 1,
++     "index": 0,
+      "why": "missed",
+    },
+    {
+      "at": "gate",
+-     "index": 0,
++     "index": 1,
+      "why": "missed",
+    },
+  ]
+
+ ❯ test/enceinte/repair.test.ts:212:24
+    210|     const beyond = (x: number): Street => ({ at: P(x * 40000, 0), line…
+    211|     const order = laid(made(400, 120, [beyond(1), beyond(-1)]));
+    212|     expect(order.held).toEqual([{ at: 'gate', index: 1, why: 'missed' …
+       |                        ^
+    213|     expect(bytes(order)).toBe('730684124d5e41d4');
+    214|     const hairpin = laid(made(400, 120, [{ at: P(40000, 8000), line: […
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

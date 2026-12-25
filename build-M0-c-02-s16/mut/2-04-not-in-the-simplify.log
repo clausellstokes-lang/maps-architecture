@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/trace.test.ts (18 tests | 1 failed) 4984ms
+   ❯ §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) (2)
+     × a boundary grazing a lake whose shore lies 100 m off it: the shore stands for the boundary there (C-0700), and the trace goes round it, thinned 174ms
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 2 passed (18)
+   Start at  15:37:11
+   Duration  9.09s (tests 56%, transform 37%, import 6%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.28s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -143110641 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-143110641 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/trace.test.ts > §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) > a boundary grazing a lake whose shore lies 100 m off it: the shore stands for the boundary there (C-0700), and the trace goes round it, thinned
+AssertionError: expected 235 to be less than 40
+ ❯ test/enceinte/trace.test.ts:62:25
+     60|     expect(report.departureCm).toBeGreaterThan(9000);
+     61|     // The lake's own corners stay, those of the square's straight sid…
+     62|     expect(line.length).toBeLessThan(40);
+       |                         ^
+     63|     expect(report.simplify.before).toBeGreaterThan(200);
+     64|     for (const [i, a] of line.entries()) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

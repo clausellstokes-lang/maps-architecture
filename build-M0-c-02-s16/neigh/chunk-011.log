@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 28062ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 735ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: under a tenth of the vertex reads that every side takes 26881ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 3686ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 1785ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1097ms
+ ✓ |layout| test/siting/levelset.test.ts (36 tests) 2918ms
+   ✓ the level set (C-0017) (36)
+     ✓ seed 1, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 723ms
+     ✓ seed 7, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 376ms
+     ✓ seed 20251005, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 303ms
+ ✓ |layout| test/siting/one-selection.test.ts (2 tests) 174ms
+ ✓ |layout| test/siting/moved-gates.test.ts (7 tests) 2174ms
+   ✓ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     ✓ each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was 549ms
+     ✓ the gates' own points give a slice equal to the one given 575ms
+     ✓ small sites, each gate slid by up to 40 m either way: as many gates, each on its route at the point given 947ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 300ms
+
+ Test Files  6 passed (6)
+      Tests  77 passed (77)
+   Start at  15:59:39
+   Duration  44.62s (tests 85%, transform 8%, import 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-s16/neigh/chunk-011.json

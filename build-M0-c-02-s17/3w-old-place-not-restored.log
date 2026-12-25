@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s17/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1286546051 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1286546051 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/repair.test.ts (34 tests | 2 failed | 13 skipped) 69351ms
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (21)
+     × SENT BACK: a gate the first putting places, no lawful cut on the sides that are there: it goes back to its old place, told as missed 193ms
+     × SENT BACK: a gate the first putting places, its nearest cut there over three bands off: it goes back to its old place, told as far 177ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > SENT BACK: a gate the first putting places, no lawful cut on the sides that are there: it goes back to its old place, told as missed
+AssertionError: expected { x: 32098, y: 39116 } to deeply equal { x: 38100, y: 35094 }
+
+- Expected
++ Received
+
+  {
+-   "x": 38100,
+-   "y": 35094,
++   "x": 32098,
++   "y": 39116,
+  }
+
+ ❯ test/enceinte/repair.test.ts:228:24
+    226|   ] as const)('SENT BACK: a gate the first putting places, %s: it goes…
+    227|     const c = laid(i);
+    228|     expect(c.gates[0]).toEqual(i.streets[0].at);
+       |                        ^
+    229|     expect(c.line.filter((p) => same(p, i.streets[0].at))).toHaveLengt…
+    230|     expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual([['gate'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > SENT BACK: a gate the first putting places, its nearest cut there over three bands off: it goes back to its old place, told as far
+AssertionError: expected { x: 32334, y: 38958 } to deeply equal { x: 38100, y: 35094 }
+
+- Expected
++ Received
+
+  {
+-   "x": 38100,
+-   "y": 35094,
++   "x": 32334,
++   "y": 38958,
+  }
+
+ ❯ test/enceinte/repair.test.ts:228:24
+    226|   ] as const)('SENT BACK: a gate the first putting places, %s: it goes…
+    227|     const c = laid(i);
+    228|     expect(c.gates[0]).toEqual(i.streets[0].at);
+       |                        ^
+    229|     expect(c.line.filter((p) => same(p, i.streets[0].at))).toHaveLengt…
+    230|     expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual([['gate'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 19 passed | 13 skipped (34)
+   Start at  17:54:03
+   Duration  73.10s (tests 95%, transform 4%, import 1%)
+

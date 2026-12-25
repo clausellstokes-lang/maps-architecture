@@ -1,0 +1,74 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/repair.test.ts (32 tests) 149309ms
+   ✓ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     ✓ river-190-2: an edge along a river has its course, no side over water, none shorter than a metre 4039ms
+     ✓ river-239-1: an edge along a river has its course, no side over water, none shorter than a metre 1740ms
+     ✓ river-413-1: an edge along a river has its course, no side over water, none shorter than a metre 826ms
+     ✓ cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 8475ms
+     ✓ relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre 3143ms
+     ✓ relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre 1463ms
+     ✓ relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre 2917ms
+     ✓ relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 8402ms
+     ✓ relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre 43475ms
+     ✓ a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch 626ms
+     ✓ an edge that keeps off the water, or on level ground without any: not a byte moves 626ms
+   ✓ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ✓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank 1432ms
+     ✓ a crossing gives none: neither its chord nor an edge without water 1098ms
+   ✓ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     ✓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 8063ms
+     ✓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 28026ms
+     ✓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 9833ms
+     ✓ relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight 7449ms
+     ✓ the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut 316ms
+     ✓ flat-1-wall1: no side is cut beside a gate, and not a byte moves 803ms
+     ✓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves 395ms
+     ✓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves 961ms
+     ✓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves 2896ms
+     ✓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves 1835ms
+     ✓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves 3625ms
+     ✓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves 3092ms
+     ✓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves 1126ms
+     ✓ river-9-wall2: no side is cut beside a gate, and not a byte moves 1490ms
+ ✓ |layout| test/enceinte/laid.test.ts (32 tests) 42584ms
+   ✓ stage 1 on its course (`traceWithStrips`) (10)
+     ✓ flat 1: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 3380ms
+     ✓ flat 1: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 7830ms
+     ✓ river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street 5416ms
+     ✓ river 13: the strips refuse the course once, after their own part is written — the stage is the one traced on its edge, digest for digest, its gates where they were, the reason told 12108ms
+     ✓ trace and strips are one batch, each form of the line a batch of its own; the slice given is not written 3994ms
+     ✓ a course whose gate its street does not cross, or whose gate stands off its route, is not taken 1519ms
+     ✓ a street that crosses the line off every gate is counted, once a place, and is no ground to fall back 597ms
+     ✓ the insertion's refusal of the laid line is the reason, its code and its text 710ms
+     ✓ its numbers are walls.json's, its clearance the outer strip's width 1452ms
+     ✓ on a cone the line leaves the edge for the ground above it and keeps the band, every gate on it 2012ms
+   ✓ the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) (12)
+     ✓ seed 1: no vertex of the wall nearer to it than the outer strip's width 301ms
+     ✓ seed 3675333415: no vertex of the wall nearer to it than the outer strip's width 303ms
+ ✓ |layout| test/enceinte/sides.test.ts (13 tests) 10068ms
+   ✓ through the strategy: no committed wall edge over water but a water gate's (the property, per edge) (4)
+     ✓ the synthetic river (water.test's seed 1): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 3762ms
+     ✓ the synthetic river (water.test's seed 5): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 3209ms
+   ✓ the relief-60 CITY seed 9 stage-2 replay (N-54 (1) Q5): the ring and boundary beside a ~22 m river (1)
+     ✓ every committed wall edge is dry or a water gate's course edge; the four crossings are its four water gates 2685ms
+ ✓ |layout| test/enceinte/oneroad.test.ts (14 tests) 1286ms
+ ✓ |layout| test/enceinte/q173sites.test.ts (8 tests) 141011ms
+   ✓ Q173 / Q187 (a): the eight runs commit S5's stage-2 trace, every gate crossed at its floor or above (C-0556) (8)
+     ✓ relief-60 default seed 118 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 14119ms
+     ✓ relief-60 coarse seed 118 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 13174ms
+     ✓ relief-3000 default seed 32 (before the round: gate:7 off the trace): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 17270ms
+     ✓ relief-3000 coarse seed 32 (before the round: gate:7 off the trace): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 17669ms
+     ✓ relief-3000 default seed 81 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 22283ms
+     ✓ relief-3000 coarse seed 81 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 22204ms
+     ✓ relief-3000 default seed 188 (before the round: gate:9 off the trace): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 17916ms
+     ✓ relief-3000 coarse seed 188 (before the round: gate:9 off the trace): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 16370ms
+ ✓ |layout| test/enceinte/pull.test.ts (6 tests) 82ms
+
+ Test Files  6 passed (6)
+      Tests  105 passed (105)
+   Start at  15:34:58
+   Duration  352.31s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-s16/near/chunk-002.json

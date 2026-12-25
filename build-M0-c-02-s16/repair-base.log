@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-02-s16/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -843666518 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-843666518 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 2 failed | 21 skipped) 14607ms
+   ❯ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     × an edge that keeps off the water, or on level ground without any: not a byte moves 931ms
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     × the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut 392ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > an edge that keeps off the water, or on level ground without any: not a byte moves
+AssertionError: expected 'eba53460dfb4a9cd' to be '@FAR@' // Object.is equality
+
+Expected: "@FAR@"
+Received: "eba53460dfb4a9cd"
+
+ ❯ test/enceinte/repair.test.ts:65:117
+     63|     expect(bytes(laid(input(RING, FOUR)))).toBe('eba53460dfb4a9cd');
+     64|     // The pond 100 m outside the edge.
+     65|     expect(bytes(laid(input(RING, FOUR, { waters: [{ body: 'w', ring: …
+       |                                                                                                                     ^
+     66|   });
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut
+AssertionError: expected '7021e5d73463d589' to be '@HAIRPIN@' // Object.is equality
+
+Expected: "@HAIRPIN@"
+Received: "7021e5d73463d589"
+
+ ❯ test/enceinte/repair.test.ts:215:28
+    213|     const hairpin = laid(made(400, 120, [{ at: P(40000, 8000), line: […
+    214|     expect(hairpin.gates[0].y).toBe(8000);
+    215|     expect(bytes(hairpin)).toBe('@HAIRPIN@');
+       |                            ^
+    216|   });
+    217|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed | 21 skipped (32)
+   Start at  15:11:33
+   Duration  19.15s (tests 77%, transform 20%, import 3%)
+

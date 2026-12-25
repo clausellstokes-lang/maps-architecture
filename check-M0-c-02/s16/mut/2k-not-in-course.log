@@ -1,0 +1,171 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2k-not-in-course.json packages/layout/test/enceinte/banks.test.ts packages/layout/test/enceinte/trace.test.ts
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mA
+
+ ❯ |layout| test/enceinte/banks.test.ts (8 tests | 6 failed) 7040ms
+   ❯ a river as wide as the band: the course and the plain line both commit (3)
+     × river-190-2: the wall stands on the town's bank, over 40 m from the edge 1687ms
+     × river-239-1: the wall stands on the town's bank, over 40 m from the edge 922ms
+     × river-413-1: the wall stands on the town's bank, over 40 m from the edge 385ms
+   ❯ a made river 60 m wide, the edge in it 45 m from the town's bank for 200 m (2)
+     × laid on the bank, by the course and by the plain line 459ms
+     × the band is 40 m from the bank as it is from the edge: a wall 39 m inland commits, one 41 m inland is refused 404ms
+   ✓ a headland 120 m wide and 50 m deep, the edge in the water 5 m off its shore (1)
+     ✓ a line round it commits; one straight across its neck is refused, for the chord of the stretch stands for nothing 202ms
+   ✓ F-WALL's rung reads the same rule (1)
+     ✓ a boundary with a slot in one side and a lake 100 m deep across another: the union is taken, and goes round the lake 503ms
+   ❯ through S1 to S3: commit.ts hands the course's stretches on (1)
+     × relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest 2475ms
+ ✓ |layout| test/enceinte/trace.test.ts (18 tests) 8347ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 2043ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 1731ms
+   ✓ §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) (2)
+     ✓ a trace that cannot keep the band is refused E_INVARIANT `band`, nothing committed: a round boundary of 600 m radius across a river 600 m wide, whose chord runs 80 m inside it (a crossing's chord stands for nothing) 307ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 581ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 584ms
+   ✓ the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3)) (2)
+     ✓ the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100° 371ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ commits the trace and its strips in S5a's one batch (§4.1's S5 row, k = 1; C-0650) after S3's 644ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 1169ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > a river as wide as the band: the course and the plain line both commit > river-190-2: the wall stands on the town's bank, over 40 m from the edge
+ FAIL  |layout| test/enceinte/banks.test.ts > a river as wide as the band: the course and the plain line both commit > river-239-1: the wall stands on the town's bank, over 40 m from the edge
+ FAIL  |layout| test/enceinte/banks.test.ts > a river as wide as the band: the course and the plain line both commit > river-413-1: the wall stands on the town's bank, over 40 m from the edge
+Error: course.test: no course: out of the band
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ test/enceinte/banks.test.ts:34:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > a made river 60 m wide, the edge in it 45 m from the town's bank for 200 m > laid on the bank, by the course and by the plain line
+Error: course.test: no course: out of the band
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ test/enceinte/banks.test.ts:64:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > a made river 60 m wide, the edge in it 45 m from the town's bank for 200 m > the band is 40 m from the bank as it is from the edge: a wall 39 m inland commits, one 41 m inland is refused
+Error: course.test: no course: out of the band
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ on test/enceinte/banks.test.ts:61:158
+ ❯ test/enceinte/banks.test.ts:75:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > through S1 to S3: commit.ts hands the course's stretches on > relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest
+AssertionError: expected 3998.083954010449 to be greater than 4000
+ ❯ test/enceinte/banks.test.ts:123:34
+    121|     const { traced: t } = out.model.data.get('s3.commit') as S3Commit;
+    122|     expect(t.report.course).toMatchObject({ laid: true, why: null });
+    123|     expect(t.report.departureCm).toBeGreaterThan(4000);
+       |                                  ^
+    124|     expect(t.report.departureCm).toBeLessThan(4060);
+    125|     expect(t.line).toHaveLength(32);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  6 failed | 20 passed (26)
+   Start at  17:22:47
+   Duration  19.68s (tests 79%, transform 16%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2k-not-in-course.json
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2k-not-in-course.1.json packages/layout/test/enceinte/repair.test.ts packages/layout/test/enceinte/course.test.ts -t LINE 2|a wide river|out of the band: a river 600 m wide|passed round its end
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mA
+
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 1 failed | 30 skipped) 1298ms
+   ↓ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     ↓ river-190-2: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ river-239-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ river-413-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch
+     ↓ an edge that keeps off the water, or on level ground without any: not a byte moves
+   ❯ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     × the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank 519ms
+     ✓ a crossing gives none: neither its chord nor an edge without water 777ms
+   ↓ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     ↓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+     ↓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+     ↓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+     ↓ relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight
+     ↓ TWO: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ BETWEEN: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ THREE: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ SHORT: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place
+     ↓ the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut
+     ↓ flat-1-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ river-9-wall2: no side is cut beside a gate, and not a byte moves
+ ✓ |layout| test/enceinte/course.test.ts (58 tests | 55 skipped) 1728ms
+   ✓ the shape on hand rings (18)
+     ✓ a wide river: the ends slide only as far as the whole chord keeps the band 1299ms
+   ✓ P10: why there is no course, and what is left as it was (16)
+     ✓ out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 332ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 2: a bank the edge comes back to stands for the edge in the band > the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank
+Error: course.test: no course: out of the band
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ test/enceinte/repair.test.ts:76:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 4 passed | 85 skipped (90)
+   Start at  17:23:08
+   Duration  7.04s (tests 45%, transform 42%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.87s · 42% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2k-not-in-course.1.json

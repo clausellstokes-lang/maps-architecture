@@ -1,0 +1,377 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/4b-alone.json packages/layout/test/enceinte/course.test.ts -t P15: a gate whose street
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mB
+
+ ❯ |layout| test/enceinte/course.test.ts (58 tests | 1 failed | 57 skipped) 948ms
+   ↓ the shape on hand rings (18)
+     ↓ P1: on level ground the points keep their places on the edge, and no side is over 77 m
+     ↓ P1b: a steady slope moves the wall uphill, by at most 17 m at 30 %
+     ↓ P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn
+     ↓ P3: a gate on a tip of 25 degrees slides along its street to the straight side
+     ↓ P4: a slanting river is crossed by the shortest chord the slides allow
+     ↓ a wide river: the ends slide only as far as the whole chord keeps the band
+     ↓ a crossing whose neighbours are drawn inward has them pushed out until it turns by at most 10 degrees
+     ↓ P14: every point keeps the clearance inside the map's border
+     ↓ a slid crossing keeps the clearance too: a river that narrows outward
+     ↓ P12: a gate with a river's bank inside its arm turns outward, and is told with its angle
+     ↓ P5: between a crossing and a gate 28 m from it stands no point
+     ↓ a street that ends just outside the edge draws its side out to it
+     ↓ P11: two streets that change places between the edge and the side: the gates stand in the side's order
+     ↓ two ways that cross a side less than a metre apart are one crossing: the side is not moved for them (N-109)
+     ↓ a point the ground draws inward stops 2 m short of the core (N-111)
+     ↓ gates at one place, alone on the ring, leave the whole ring to its points
+     ↓ a ring of four points keeps its places: a pair of corners is read once
+     ↓ a pond across the edge is passed on dry land
+   ❯ the stored CITY edges (22)
+     ↓ P6: flat-1-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-3000-8-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-5-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-coarse-197-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-3000-7-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-5-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: river-9-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     × P15: a gate whose street meets its side far along the wall stands there, on its street 947ms
+     ↓ P8: the input is unchanged, two calls and the edge the other way round give the same bytes
+   ↓ P10: why there is no course, and what is left as it was (16)
+     ↓ few points: a ring of 20 m radius with two gates, and an edge that is no ring
+     ↓ turned inside out: a ring of 40 m radius with two gates
+     ↓ a street in a crossing
+     ↓ touches itself: two rounds joined by a neck 6 m wide
+     ↓ over the core: a core that reaches farther across the edge than the wall can go round it
+     ↓ a river that ends 16 m outside the edge, where the map ends, is passed round its end
+     ↓ over water: a pond lies across the edge, and a gate in it stays where it was
+     ↓ out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid
+     ↓ a gate whose street misses its side keeps its place, and the reason is given
+     ↓ no gate stands within 54 cm of water
+     ↓ a side stands half a metre clear of water
+     ↓ a gate whose street meets its side more than 120 m away keeps its place, told once with its turn
+     ↓ a gate whose street cuts its side beyond the band keeps its place, and the reason is given
+     ↓ a crossing whose cheapest chord cannot be cleared takes the next
+     ↓ the second laying is not kept where its list of reasons is the longer
+     ↓ a crossing no pair of ends clears stays as it was found, and the reason is given
+   ↓ P13: heightAt (2)
+     ↓ has one slope on both sides of a line through cells' centres where the ground's slope changes
+     ↓ gives a plane its own height in metres, each cell's value at its centre, and stays finite off the grid
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P15: a gate whose street meets its side far along the wall stands there, on its street
+AssertionError: expected [ { x: 45260, y: -48937 }, …(67) ] to deep equally contain { x: 64648, y: 10812 }
+
+- Expected:
+{
+  "x": 64648,
+  "y": 10812,
+}
+
++ Received:
+[
+  {
+    "x": 45260,
+    "y": -48937,
+  },
+  {
+    "x": 48776,
+    "y": -44124,
+  },
+  {
+    "x": 51671,
+    "y": -38842,
+  },
+  {
+    "x": 54483,
+    "y": -33486,
+  },
+  {
+    "x": 57420,
+    "y": -28214,
+  },
+  {
+    "x": 60289,
+    "y": -22913,
+  },
+  {
+    "x": 62622,
+    "y": -17391,
+  },
+  {
+    "x": 64135,
+    "y": -10643,
+  },
+  {
+    "x": 65001,
+    "y": -6781,
+  },
+  {
+    "x": 65866,
+    "y": -2919,
+  },
+  {
+    "x": 65855,
+    "y": 3985,
+  },
+  {
+    "x": 64647,
+    "y": 10812,
+  },
+  {
+    "x": 62572,
+    "y": 17349,
+  },
+  {
+    "x": 59861,
+    "y": 23733,
+  },
+  {
+    "x": 56884,
+    "y": 30057,
+  },
+  {
+    "x": 53695,
+    "y": 36264,
+  },
+  {
+    "x": 50556,
+    "y": 41095,
+  },
+  {
+    "x": 48020,
+    "y": 44998,
+  },
+  {
+    "x": 45483,
+    "y": 48901,
+  },
+  {
+    "x": 40833,
+    "y": 53730,
+  },
+  {
+    "x": 35438,
+    "y": 57816,
+  },
+  {
+    "x": 29615,
+    "y": 61302,
+  },
+  {
+    "x": 23493,
+    "y": 64208,
+  },
+  {
+    "x": 17116,
+    "y": 66360,
+  },
+  {
+    "x": 10495,
+    "y": 67589,
+  },
+  {
+    "x": 3729,
+    "y": 67801,
+  },
+  {
+    "x": -2275,
+    "y": 67060,
+  },
+  {
+    "x": -6768,
+    "y": 66506,
+  },
+  {
+    "x": -11261,
+    "y": 65952,
+  },
+  {
+    "x": -17836,
+    "y": 64317,
+  },
+  {
+    "x": -24312,
+    "y": 62254,
+  },
+  {
+    "x": -30693,
+    "y": 59904,
+  },
+  {
+    "x": -36658,
+    "y": 56819,
+  },
+  {
+    "x": -39599,
+    "y": 54318,
+  },
+  {
+    "x": -42539,
+    "y": 51817,
+  },
+  {
+    "x": -47857,
+    "y": 47293,
+  },
+  {
+    "x": -51457,
+    "y": 42433,
+  },
+  {
+    "x": -54291,
+    "y": 37027,
+  },
+  {
+    "x": -56758,
+    "y": 31419,
+  },
+  {
+    "x": -59126,
+    "y": 25775,
+  },
+  {
+    "x": -61540,
+    "y": 20122,
+  },
+  {
+    "x": -63842,
+    "y": 14432,
+  },
+  {
+    "x": -65409,
+    "y": 8528,
+  },
+  {
+    "x": -65463,
+    "y": 4470,
+  },
+  {
+    "x": -65517,
+    "y": 411,
+  },
+  {
+    "x": -65599,
+    "y": -5704,
+  },
+  {
+    "x": -63609,
+    "y": -11732,
+  },
+  {
+    "x": -60212,
+    "y": -17305,
+  },
+  {
+    "x": -56369,
+    "y": -22649,
+  },
+  {
+    "x": -52640,
+    "y": -28094,
+  },
+  {
+    "x": -49117,
+    "y": -33665,
+  },
+  {
+    "x": -45572,
+    "y": -39163,
+  },
+  {
+    "x": -41725,
+    "y": -44439,
+  },
+  {
+    "x": -37467,
+    "y": -49359,
+  },
+  {
+    "x": -32761,
+    "y": -53910,
+  },
+  {
+    "x": -27563,
+    "y": -57896,
+  },
+  {
+    "x": -21899,
+    "y": -60783,
+  },
+  {
+    "x": -14637,
+    "y": -62623,
+  },
+  {
+    "x": -7308,
+    "y": -64479,
+  },
+  {
+    "x": -1239,
+    "y": -65130,
+  },
+  {
+    "x": 4855,
+    "y": -65171,
+  },
+  {
+    "x": 10897,
+    "y": -64719,
+  },
+  {
+    "x": 16939,
+    "y": -63867,
+  },
+  {
+    "x": 22942,
+    "y": -62703,
+  },
+  {
+    "x": 28807,
+    "y": -61036,
+  },
+  {
+    "x": 34208,
+    "y": -58403,
+  },
+  {
+    "x": 39062,
+    "y": -54246,
+  },
+  {
+    "x": 42161,
+    "y": -51592,
+  },
+]
+
+ ❯ test/enceinte/course.test.ts:323:22
+    321|     // N-110: a cut in the first or last 2 % of the side is no place f…
+    322|     // centres the second a hair off, and this point stands at x 646.4…
+    323|     expect(ref.line).toContainEqual(P(64648, 10812));
+       |                      ^
+    324|     const { line } = c.streets[i];
+    325|     expect(distToRing(ref.gates[i], [...line, ...line.slice(1, -1).rev…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 57 skipped (58)
+   Start at  17:21:34
+   Duration  4.28s (transform 66%, tests 23%, import 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.73s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/4b-alone.json

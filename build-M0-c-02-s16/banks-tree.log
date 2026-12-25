@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 283669344 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=283669344 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/banks.test.ts (7 tests | 1 failed) 13901ms
+   ❯ a headland 120 m wide and 50 m deep, the edge in the water 5 m off its shore (1)
+     × a line round it commits; one straight across its neck is refused, for the chord of the stretch stands for nothing 139ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > a headland 120 m wide and 50 m deep, the edge in the water 5 m off its shore > a line round it commits; one straight across its neck is refused, for the chord of the stretch stands for nothing
+AssertionError: expected 32749 to be greater than 33000
+ ❯ test/enceinte/banks.test.ts:90:49
+     88|     const on = (line: readonly LatticePoint[], gate: LatticePoint) => …
+     89|     expect(on(c.line, c.gates[0])).toBe('ok');
+     90|     expect(Math.max(...c.line.map((p) => p.x))).toBeGreaterThan(33000);
+       |                                                 ^
+     91|     const neck = [WEST, ...[[-30000, -30000], [29900, -30000], [29900,…
+     92|     expect(on(neck, WEST)).toBe('E_INVARIANT band: the trace departs f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  15:14:30
+   Duration  17.08s (tests 82%, transform 15%, import 3%)
+

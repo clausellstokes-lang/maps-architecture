@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 31683ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 975ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 309ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: under a tenth of the vertex reads that every side takes 30112ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 3704ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 1739ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1072ms
+ ✓ |layout| test/siting/levelset.test.ts (36 tests) 2547ms
+   ✓ the level set (C-0017) (36)
+     ✓ seed 1, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 573ms
+     ✓ seed 7, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 333ms
+     ✓ seed 20251005, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 303ms
+ ✓ |layout| test/siting/one-selection.test.ts (2 tests) 172ms
+ ✓ |layout| test/siting/moved-gates.test.ts (7 tests) 2174ms
+   ✓ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     ✓ each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was 513ms
+     ✓ the gates' own points give a slice equal to the one given 490ms
+     ✓ small sites, each gate slid by up to 40 m either way: as many gates, each on its route at the point given 1099ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 326ms
+
+ Test Files  6 passed (6)
+      Tests  77 passed (77)
+   Start at  16:54:35
+   Duration  47.78s (tests 86%, transform 7%, import 6%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/neigh/chunk-011.json

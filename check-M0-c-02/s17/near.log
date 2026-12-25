@@ -1,0 +1,8 @@
+near rc=1: 27 of 27 files, 535 tests passed, 7 failed, seed 650575334, strength full
+  red: packages/layout/test/enceinte/s5seeds.test.ts > F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) the relief-60 site spike, coarse (Q88: seed 1; e-06 S5 F-WALL) — seed 1: S1 – S5 commit, no bug
+  red: packages/layout/test/enceinte/s5seeds.test.ts > F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 1: S1 – S5 commit, no bug
+  red: packages/layout/test/enceinte/s5seeds.test.ts > F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) the relief-60 site spike, default (the S7 census, its one F-WALL refusal, an acute corner) — seed 42: S1 – S5 commit, no bug
+  red: packages/layout/test/enceinte/s5seeds.test.ts > F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) the relief-60 site spike, coarse (the site runs of 2026-12-22: S5 F-WALL, a walk back over followed shore) — seed 239: S1 – S5 commit, no bug
+  red: packages/layout/test/enceinte/s5seeds.test.ts > F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) the relief-60 site spike, coarse (S3 F-WALL: 305; S5 `water`: 343; 307, 330, 197) — seed 197: S1 – S5 commit, no bug
+  red: packages/layout/test/enceinte/s5seeds.test.ts > F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 1: S1 – S5 commit, no bug
+  red: packages/layout/test/enceinte/corridor.test.ts > a face holding a vertex inside a corridor between the attraction distance and the slack is typed (N-22 (a)) seed 3980833922: that face is wall_strip:2-outer

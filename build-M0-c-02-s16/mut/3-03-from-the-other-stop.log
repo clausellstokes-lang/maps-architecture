@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 1 failed | 13 skipped) 1142ms
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     × relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 1131ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 skipped (32)
+   Start at  15:23:12
+   Duration  4.85s (transform 64%, tests 24%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.97s · 64% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1250275916 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1250275916 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+AssertionError: expected [ { at: 'gate', index: 3, …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "at": "gate",
++     "index": 3,
++     "turnCdeg": 2781,
++     "why": "outward",
++   },
++ ]
+
+ ❯ test/enceinte/repair.test.ts:153:20
+    151|     expect(bent(c)).toEqual([]);
+    152|     expect(c.line).toHaveLength(points);
+    153|     expect(c.held).toEqual(held);
+       |                    ^
+    154|     expect(corners(c, i.edge)).toEqual([]);
+    155|     for (let q = 1; q <= 8; q += 1) expect(apart(c.line, laid({ ...i, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

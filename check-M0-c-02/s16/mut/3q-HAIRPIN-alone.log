@@ -1,0 +1,74 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3q-HAIRPIN-alone.json packages/layout/test/enceinte/repair.test.ts -t a street that doubles back has its gate at the nearer cut
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mB
+
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 1 failed | 31 skipped) 439ms
+   ↓ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     ↓ river-190-2: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ river-239-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ river-413-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch
+     ↓ an edge that keeps off the water, or on level ground without any: not a byte moves
+   ↓ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ↓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank
+     ↓ a crossing gives none: neither its chord nor an edge without water
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     ↓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+     ↓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+     ↓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+     ↓ relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight
+     ↓ TWO: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ BETWEEN: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ THREE: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ SHORT: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place
+     × the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut 437ms
+     ↓ flat-1-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ river-9-wall2: no side is cut beside a gate, and not a byte moves
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut
+AssertionError: expected 3000 to be 8000 // Object.is equality
+
+- Expected
++ Received
+
+- 8000
++ 3000
+
+ ❯ test/enceinte/repair.test.ts:215:32
+    213|     expect(bytes(order)).toBe('730684124d5e41d4');
+    214|     const hairpin = laid(made(400, 120, [{ at: P(40000, 8000), line: […
+    215|     expect(hairpin.gates[0].y).toBe(8000);
+       |                                ^
+    216|     expect(bytes(hairpin)).toBe('7021e5d73463d589');
+    217|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 31 skipped (32)
+   Start at  17:22:09
+   Duration  3.86s (transform 75%, import 12%, tests 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.77s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3q-HAIRPIN-alone.json

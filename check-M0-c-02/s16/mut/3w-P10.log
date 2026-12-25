@@ -1,0 +1,19 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3w-P10.json packages/layout/test/enceinte/course.test.ts -t over water: a pond lies across
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mB
+
+ ✓ |layout| test/enceinte/course.test.ts (58 tests | 57 skipped) 698ms
+   ✓ P10: why there is no course, and what is left as it was (16)
+     ✓ over water: a pond lies across the edge, and a gate in it stays where it was 696ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 57 skipped (58)
+   Start at  17:38:41
+   Duration  4.39s (transform 72%, tests 16%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.08s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3w-P10.json

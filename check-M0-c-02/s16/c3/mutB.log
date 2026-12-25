@@ -1,0 +1,26 @@
+3b-middle-beside-gate rc 1 passed 12 failed 7
+3d-no-24m rc 1 passed 14 failed 5
+3f-own-side-alone rc 1 passed 18 failed 1
+3h-band-asked rc 1 passed 18 failed 1
+3j1-beyond-first-only rc 1 passed 16 failed 3
+3k-beyond-however-short rc 1 passed 18 failed 1
+3m-keeps-its-place-along-edge rc 1 passed 17 failed 2
+3o-entries-before-loop rc 1 passed 18 failed 1
+3q-first-lawful-cut rc 1 passed 17 failed 2
+3r-nearest-to-where-it-stands rc 1 passed 18 failed 1
+3t-old-place-gate-first-side rc 0 passed 19 failed 0
+3w-old-place-not-restored rc 0 passed 19 failed 0
+4b-alone rc 1 passed 0 failed 1
+4d-always-empty rc 1 passed 7 failed 1
+4d-alone rc 1 passed 0 failed 1
+3q-HAIRPIN-alone rc 1 passed 0 failed 1
+3q2-HAIRPIN-alone rc 0 passed 1 failed 0
+3p-ORDER-alone rc 1 passed 0 failed 1
+1b-nearest-corner-only rc 1 passed 11 failed 2
+1d-no-100cm rc 1 passed 9 failed 4
+2b-not-in-proof-before rc 1 passed 23 failed 8
+2c2-not-in-proof-inserted-placed taken in the other mirror
+2e-commit-hands-none done already
+2g-far-bank done already
+2i-not-in-simplify done already
+2k-not-in-course done already

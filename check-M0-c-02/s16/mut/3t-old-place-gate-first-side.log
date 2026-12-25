@@ -1,0 +1,28 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3t-old-place-gate-first-side.json packages/layout/test/enceinte/repair.test.ts -t LINE 3
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mB
+
+ ✓ |layout| test/enceinte/repair.test.ts (32 tests | 13 skipped) 59978ms
+   ✓ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     ✓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 7833ms
+     ✓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 24451ms
+     ✓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 7070ms
+     ✓ relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight 5605ms
+     ✓ the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut 333ms
+     ✓ flat-1-wall1: no side is cut beside a gate, and not a byte moves 828ms
+     ✓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves 375ms
+     ✓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves 918ms
+     ✓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves 2117ms
+     ✓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves 1638ms
+     ✓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves 3211ms
+     ✓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves 2198ms
+     ✓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves 868ms
+     ✓ river-9-wall2: no side is cut beside a gate, and not a byte moves 1521ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed | 13 skipped (32)
+   Start at  17:19:23
+   Duration  63.80s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3t-old-place-gate-first-side.json

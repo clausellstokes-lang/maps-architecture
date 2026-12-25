@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 1 failed | 13 skipped) 52176ms
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     × AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place 203ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed | 13 skipped (32)
+   Start at  15:35:41
+   Duration  56.13s (tests 93%, transform 6%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -872308868 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-872308868 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place
+AssertionError: expected 8135.768187454704 to be less than or equal to 5
+ ❯ test/enceinte/repair.test.ts:205:53
+    203|     expect(bent(c)).toEqual([]);
+    204|     expect(c.held).toEqual([]);
+    205|     expect(gap(c.gates[0], { x: 36077, y: 41500 })).toBeLessThanOrEqua…
+       |                                                     ^
+    206|   });
+    207|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

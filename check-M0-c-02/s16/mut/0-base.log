@@ -1,0 +1,368 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/0-base.json packages/layout/test/enceinte/repair.test.ts packages/layout/test/enceinte/banks.test.ts
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mA
+
+ ❯ |layout| test/enceinte/banks.test.ts (8 tests | 8 failed) 12496ms
+   ❯ a river as wide as the band: the course and the plain line both commit (3)
+     × river-190-2: the wall stands on the town's bank, over 40 m from the edge 5051ms
+     × river-239-1: the wall stands on the town's bank, over 40 m from the edge 2453ms
+     × river-413-1: the wall stands on the town's bank, over 40 m from the edge 1037ms
+   ❯ a made river 60 m wide, the edge in it 45 m from the town's bank for 200 m (2)
+     × laid on the bank, by the course and by the plain line 503ms
+     × the band is 40 m from the bank as it is from the edge: a wall 39 m inland commits, one 41 m inland is refused 508ms
+   ❯ a headland 120 m wide and 50 m deep, the edge in the water 5 m off its shore (1)
+     × a line round it commits; one straight across its neck is refused, for the chord of the stretch stands for nothing 151ms
+   ❯ F-WALL's rung reads the same rule (1)
+     × a boundary with a slot in one side and a lake 100 m deep across another: the union is taken, and goes round the lake 265ms
+   ❯ through S1 to S3: commit.ts hands the course's stretches on (1)
+     × relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest 2525ms
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 21 failed) 78554ms
+   ❯ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     × river-190-2: an edge along a river has its course, no side over water, none shorter than a metre 4791ms
+     × river-239-1: an edge along a river has its course, no side over water, none shorter than a metre 2387ms
+     × river-413-1: an edge along a river has its course, no side over water, none shorter than a metre 1017ms
+     × cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 6594ms
+     × relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre 1633ms
+     × relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre 2054ms
+     × relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre 4463ms
+     × relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 8904ms
+     × relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre 27175ms
+     × a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch 197ms
+     ✓ an edge that keeps off the water, or on level ground without any: not a byte moves 574ms
+   ❯ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     × the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank 447ms
+     × a crossing gives none: neither its chord nor an edge without water 468ms
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     × relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 689ms
+     × relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 2305ms
+     × relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 697ms
+     × relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight 1083ms
+     × TWO: straight, the outward turns told with their angles, no corner beside a gate 224ms
+     × BETWEEN: straight, the outward turns told with their angles, no corner beside a gate 193ms
+     × THREE: straight, the outward turns told with their angles, no corner beside a gate 208ms
+     × SHORT: straight, the outward turns told with their angles, no corner beside a gate 168ms
+     × AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place 221ms
+     ✓ the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut 287ms
+     ✓ flat-1-wall1: no side is cut beside a gate, and not a byte moves 790ms
+     ✓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves 336ms
+     ✓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves 768ms
+     ✓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves 1865ms
+     ✓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves 1477ms
+     ✓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves 2752ms
+     ✓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves 1797ms
+     ✓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves 784ms
+     ✓ river-9-wall2: no side is cut beside a gate, and not a byte moves 1200ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 29 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > a river as wide as the band: the course and the plain line both commit > river-190-2: the wall stands on the town's bank, over 40 m from the edge
+ FAIL  |layout| test/enceinte/banks.test.ts > a river as wide as the band: the course and the plain line both commit > river-239-1: the wall stands on the town's bank, over 40 m from the edge
+ FAIL  |layout| test/enceinte/banks.test.ts > a river as wide as the band: the course and the plain line both commit > river-413-1: the wall stands on the town's bank, over 40 m from the edge
+Error: course.test: no course: over water
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ test/enceinte/banks.test.ts:34:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/29]⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > a made river 60 m wide, the edge in it 45 m from the town's bank for 200 m > laid on the bank, by the course and by the plain line
+Error: course.test: no course: out of the band
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ test/enceinte/banks.test.ts:64:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/29]⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > a made river 60 m wide, the edge in it 45 m from the town's bank for 200 m > the band is 40 m from the bank as it is from the edge: a wall 39 m inland commits, one 41 m inland is refused
+Error: course.test: no course: out of the band
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ on test/enceinte/banks.test.ts:61:158
+ ❯ test/enceinte/banks.test.ts:75:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/29]⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > a headland 120 m wide and 50 m deep, the edge in the water 5 m off its shore > a line round it commits; one straight across its neck is refused, for the chord of the stretch stands for nothing
+AssertionError: Target cannot be null or undefined.
+ ❯ test/enceinte/banks.test.ts:87:22
+     85|   it('a line round it commits; one straight across its neck is refused…
+     86|     const c = laid(i);
+     87|     expect(c.shores).toHaveLength(1);
+       |                      ^
+     88|     const on = (line: readonly LatticePoint[], gate: LatticePoint) => …
+     89|     expect(on(c.line, c.gates[0])).toBe('ok');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/29]⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > F-WALL's rung reads the same rule > a boundary with a slot in one side and a lake 100 m deep across another: the union is taken, and goes round the lake
+AssertionError: expected 'E_SELF_INTERSECT F-WALL: the trace to…' to be 'ok' // Object.is equality
+
+Expected: "ok"
+Received: "E_SELF_INTERSECT F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (band); the later rungs are notBuilt('M1') (§5.2; C-0085)"
+
+ ❯ test/enceinte/banks.test.ts:104:21
+    102|     const i = input(bentSlot(), [], { waters: [{ body: 'lake:1', ring:…
+    103|     const t = traced(smallSite(2), i, P(30000, 0), [WEST]);
+    104|     expect(t.words).toBe('ok');
+       |                     ^
+    105|     expect(t.report?.rungs).toEqual([{ rung: 'union_simplify', cause: …
+    106|     expect(t.report?.departureCm).toBeGreaterThan(9000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/29]⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > through S1 to S3: commit.ts hands the course's stretches on > relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest
+AssertionError: expected 3998.083954010449 to be greater than 4000
+ ❯ test/enceinte/banks.test.ts:123:34
+    121|     const { traced: t } = out.model.data.get('s3.commit') as S3Commit;
+    122|     expect(t.report.course).toMatchObject({ laid: true, why: null });
+    123|     expect(t.report.departureCm).toBeGreaterThan(4000);
+       |                                  ^
+    124|     expect(t.report.departureCm).toBeLessThan(4060);
+    125|     expect(t.line).toHaveLength(32);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/29]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > river-190-2: an edge along a river has its course, no side over water, none shorter than a metre
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > river-239-1: an edge along a river has its course, no side over water, none shorter than a metre
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > river-413-1: an edge along a river has its course, no side over water, none shorter than a metre
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+Error: course.test: no course: over water
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ test/enceinte/repair.test.ts:44:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/29]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch
+Error: course.test: no course: over water
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ test/enceinte/repair.test.ts:56:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/29]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 2: a bank the edge comes back to stands for the edge in the band > the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank
+Error: course.test: no course: out of the band
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ test/enceinte/repair.test.ts:76:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/29]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 2: a bank the edge comes back to stands for the edge in the band > a crossing gives none: neither its chord nor an edge without water
+AssertionError: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ test/enceinte/repair.test.ts:89:77
+     87|
+     88|   it('a crossing gives none: neither its chord nor an edge without wat…
+     89|     expect(laid(input(RING, [], { waters: [river(16000, 19000)] })).sh…
+       |                                                                             ^
+     90|     expect(laid(input(RING, [])).shores).toEqual([]);
+     91|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/29]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+AssertionError: expected [ 3 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   3,
++ ]
+
+ ❯ test/enceinte/repair.test.ts:151:21
+    149|     const i = stored(name);
+    150|     const c = laid(i);
+    151|     expect(bent(c)).toEqual([]);
+       |                     ^
+    152|     expect(c.line).toHaveLength(points);
+    153|     expect(c.held).toEqual(held);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/29]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+AssertionError: expected [ 4 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   4,
++ ]
+
+ ❯ test/enceinte/repair.test.ts:151:21
+    149|     const i = stored(name);
+    150|     const c = laid(i);
+    151|     expect(bent(c)).toEqual([]);
+       |                     ^
+    152|     expect(c.line).toHaveLength(points);
+    153|     expect(c.held).toEqual(held);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/29]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+AssertionError: expected [ 6 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   6,
++ ]
+
+ ❯ test/enceinte/repair.test.ts:151:21
+    149|     const i = stored(name);
+    150|     const c = laid(i);
+    151|     expect(bent(c)).toEqual([]);
+       |                     ^
+    152|     expect(c.line).toHaveLength(points);
+    153|     expect(c.held).toEqual(held);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/29]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight
+Error: course.test: no course: out of the band
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ test/enceinte/repair.test.ts:159:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/29]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > TWO: straight, the outward turns told with their angles, no corner beside a gate
+AssertionError: expected [ 1 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   1,
++ ]
+
+ ❯ test/enceinte/repair.test.ts:195:21
+    193|   it.each(MADE)('%s: straight, the outward turns told with their angle…
+    194|     const c = laid(i);
+    195|     expect(bent(c)).toEqual([]);
+       |                     ^
+    196|     outward(c, turns);
+    197|     for (const h of c.held) expect(h.turnCdeg).toBe(Math.round(100 * o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/29]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > BETWEEN: straight, the outward turns told with their angles, no corner beside a gate
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > SHORT: straight, the outward turns told with their angles, no corner beside a gate
+AssertionError: expected [ +0, 1 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   0,
++   1,
++ ]
+
+ ❯ test/enceinte/repair.test.ts:195:21
+    193|   it.each(MADE)('%s: straight, the outward turns told with their angle…
+    194|     const c = laid(i);
+    195|     expect(bent(c)).toEqual([]);
+       |                     ^
+    196|     outward(c, turns);
+    197|     for (const h of c.held) expect(h.turnCdeg).toBe(Math.round(100 * o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/29]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > THREE: straight, the outward turns told with their angles, no corner beside a gate
+AssertionError: expected [ +0, 1, 2 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   0,
++   1,
++   2,
++ ]
+
+ ❯ test/enceinte/repair.test.ts:195:21
+    193|   it.each(MADE)('%s: straight, the outward turns told with their angle…
+    194|     const c = laid(i);
+    195|     expect(bent(c)).toEqual([]);
+       |                     ^
+    196|     outward(c, turns);
+    197|     for (const h of c.held) expect(h.turnCdeg).toBe(Math.round(100 * o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/29]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place
+AssertionError: expected 8135.768187454704 to be less than or equal to 5
+ ❯ test/enceinte/repair.test.ts:205:53
+    203|     expect(bent(c)).toEqual([]);
+    204|     expect(c.held).toEqual([]);
+    205|     expect(gap(c.gates[0], { x: 36077, y: 41500 })).toBeLessThanOrEqua…
+       |                                                     ^
+    206|   });
+    207|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/29]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  29 failed | 11 passed (40)
+   Start at  17:21:01
+   Duration  96.00s (tests 95%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/0-base.json

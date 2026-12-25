@@ -1,0 +1,130 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/proof.test.ts (3 tests) 3653ms
+   ✓ S5a's strips with the pond's stop withheld (N-16) (3)
+     ✓ handed every stop, the strips are laid and keep off the pond and the puddle 1411ms
+     ✓ the puddle's stop withheld: a setback edge crossing it between two dry vertices refuses the strips' batch, nothing written 1112ms
+     ✓ the pond's stop withheld: a setback vertex in the pond refuses the strips' batch, nothing written 1127ms
+ ❯ |layout| test/growth/s5ab/later-gates.test.ts (8 tests | 1 failed) 12456ms
+   ❯ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     ✓ R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip 1440ms
+     ✓ R2: one road through the wall three times is one corridor: three strips a side, no setback line loose 1231ms
+     ✓ R3: a gate 10 m from the north frame, straight: the strips commit, no road in them 1589ms
+     ✓ R3: a gate 10 m from the south frame, straight: the strips commit, no road in them 1280ms
+     ✓ R3: a gate 10 m from the south frame, laid from the border in: the strips commit, no road in them 1219ms
+     ✓ R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them 1234ms
+     × R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round 3372ms
+     ✓ R4: a T at the gate whose ending road stands first in the arena: the road that passes is read 1083ms
+ ❯ |layout| test/growth/s5ab/second-try.test.ts (5 tests | 3 failed) 6154ms
+   ❯ a later stage's second try (C-0567) (5)
+     × the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 1343ms
+     ✓ nothing beside the wall: the strategy runs once 1543ms
+     ✓ a trace refused for another reason is not tried again 744ms
+     × the second try refused too: the first refusal is the answer 773ms
+     × a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 1750ms
+ ✓ |layout| test/growth/s5ab/resettle.test.ts (5 tests) 2426ms
+   ✓ resettleT (5)
+     ✓ equals a full recompute over the extended road set, lowering exactly the nodes whose T falls (60 road sets) 2331ms
+ ✓ |layout| test/growth/s5ab/q173.test.ts (8 tests | 6 skipped) 29236ms
+   ✓ Q173: the boundary S5a hands the stage-2 trace is clean, and the trace commits with every gate of it at its point (8)
+     ✓ relief-60 default seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 13817ms
+     ✓ relief-3000 default seed 32 (was E_INVARIANT trace: gate gate:7 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 15416ms
+ ✓ |layout| test/growth/s5ab/site.test.ts (4 tests) 104810ms
+   ✓ the gate squares that folded against each other: the seeds commit S5 (relief-3000, CITY; C-0475 (1)) (4)
+     ✓ relief-3000 default seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 26808ms
+     ✓ relief-3000 default seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 26215ms
+     ✓ relief-3000 coarse seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 24603ms
+     ✓ relief-3000 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 27180ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round
+AssertionError: expected [ 'b18156ebde0cb1f6', …(2) ] to deeply equal [ '340eb388d0e1c5be', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "340eb388d0e1c5be",
+-   "340eb388d0e1c5be",
+-   "340eb388d0e1c5be",
++   "b18156ebde0cb1f6",
++   "b18156ebde0cb1f6",
++   "b18156ebde0cb1f6",
+  ]
+
+ ❯ test/growth/s5ab/later-gates.test.ts:143:31
+    141|     // there; the two that meet there (two gates on one vertex) take t…
+    142|     const digest = (v: unknown): string => createHash('sha256').update…
+    143|     expect(lines.map(digest)).toEqual(['340eb388d0e1c5be', '340eb388d0…
+       |                               ^
+    144|   });
+    145|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips'
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/growth/s5ab/second-try.test.ts:101:25
+     99|     const t = lay([BESIDE]);
+    100|     expect(t.r.ok ? 'ok' : t.r.detail).toBe('ok');
+    101|     expect(extra.calls).toBe(2);
+       |                         ^
+    102|     expect(t.batches).toBe(4);
+    103|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > the second try refused too: the first refusal is the answer
+AssertionError: expected 'planted: the second try' to match /\[band: moved by the insertion\]$/
+
+- Expected:
+/\[band: moved by the insertion\]$/
+
++ Received:
+"planted: the second try"
+
+ ❯ test/growth/s5ab/second-try.test.ts:123:24
+    121|     expect(t.r.ok).toBe(false);
+    122|     if (t.r.ok) return;
+    123|     expect(t.r.detail).toMatch(TAG);
+       |                        ^
+    124|     expect(extra.calls).toBe(2);
+    125|     expect(t.batches).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/second-try.test.ts > a later stage's second try (C-0567) > a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14))
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/growth/s5ab/second-try.test.ts:133:27
+    131|       const t = lay(ways);
+    132|       extra.open = null;
+    133|       expect(extra.calls).toBe(tries);
+       |                           ^
+    134|       expect(t.r).toMatchObject({ ok: false, code: 'E_INVARIANT', deta…
+    135|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  4 failed | 23 passed | 6 skipped (33)
+   Start at  17:00:25
+   Duration  167.83s (tests 95%, import 3%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/neigh/chunk-004.json

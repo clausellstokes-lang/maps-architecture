@@ -1,0 +1,91 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2e-commit-hands-none.json packages/layout/test/enceinte/banks.test.ts packages/layout/test/enceinte/trace.test.ts
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mA
+
+ ❯ |layout| test/enceinte/banks.test.ts (8 tests | 1 failed) 14709ms
+   ✓ a river as wide as the band: the course and the plain line both commit (3)
+     ✓ river-190-2: the wall stands on the town's bank, over 40 m from the edge 4370ms
+     ✓ river-239-1: the wall stands on the town's bank, over 40 m from the edge 2543ms
+     ✓ river-413-1: the wall stands on the town's bank, over 40 m from the edge 1357ms
+   ✓ a made river 60 m wide, the edge in it 45 m from the town's bank for 200 m (2)
+     ✓ laid on the bank, by the course and by the plain line 1697ms
+     ✓ the band is 40 m from the bank as it is from the edge: a wall 39 m inland commits, one 41 m inland is refused 1526ms
+   ✓ a headland 120 m wide and 50 m deep, the edge in the water 5 m off its shore (1)
+     ✓ a line round it commits; one straight across its neck is refused, for the chord of the stretch stands for nothing 162ms
+   ✓ F-WALL's rung reads the same rule (1)
+     ✓ a boundary with a slot in one side and a lake 100 m deep across another: the union is taken, and goes round the lake 484ms
+   ❯ through S1 to S3: commit.ts hands the course's stretches on (1)
+     × relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest 2568ms
+ ✓ |layout| test/enceinte/trace.test.ts (18 tests) 8496ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 2176ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 1898ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 594ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 573ms
+   ✓ the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3)) (2)
+     ✓ the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100° 357ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ commits the trace and its strips in S5a's one batch (§4.1's S5 row, k = 1; C-0650) after S3's 587ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 1138ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > through S1 to S3: commit.ts hands the course's stretches on > relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest
+AssertionError: expected { laid: false, …(3) } to match object { laid: true, why: null }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "laid": true,
+-   "why": null,
++   "laid": false,
++   "why": "E_INVARIANT band: the trace departs from its boundary by more than 4000 cm on 1 side(s), first from 625,-21463 (§4.2 S3 (9); C-0232)",
+  }
+
+ ❯ test/enceinte/banks.test.ts:122:29
+    120|     expect(out.report.bugs).toEqual([]);
+    121|     const { traced: t } = out.model.data.get('s3.commit') as S3Commit;
+    122|     expect(t.report.course).toMatchObject({ laid: true, why: null });
+       |                             ^
+    123|     expect(t.report.departureCm).toBeGreaterThan(4000);
+    124|     expect(t.report.departureCm).toBeLessThan(4060);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 25 passed (26)
+   Start at  17:24:25
+   Duration  27.67s (tests 85%, transform 12%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2e-commit-hands-none.json
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2e-commit-hands-none.1.json packages/layout/test/enceinte/repair.test.ts packages/layout/test/enceinte/course.test.ts -t LINE 2|a wide river|out of the band: a river 600 m wide|passed round its end
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mA
+
+ ✓ |layout| test/enceinte/repair.test.ts (32 tests | 30 skipped) 1667ms
+   ✓ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ✓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank 921ms
+     ✓ a crossing gives none: neither its chord nor an edge without water 743ms
+ ✓ |layout| test/enceinte/course.test.ts (58 tests | 55 skipped) 1751ms
+   ✓ the shape on hand rings (18)
+     ✓ a wide river: the ends slide only as far as the whole chord keeps the band 1365ms
+   ✓ P10: why there is no course, and what is left as it was (16)
+     ✓ out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 306ms
+
+ Test Files  2 passed (2)
+      Tests  5 passed | 85 skipped (90)
+   Start at  17:24:53
+   Duration  7.57s (tests 47%, transform 41%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.00s · 41% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2e-commit-hands-none.1.json

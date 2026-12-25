@@ -1,0 +1,237 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/rounded.test.ts (24 tests) 5576ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (5)
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 502ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1146ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 1833ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 1595ms
+ ❯ |layout| test/siting/shore.test.ts (36 tests | 6 failed) 10260ms
+   ❯ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) (8)
+     × gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1169ms
+     × gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 818ms
+     × gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 870ms
+     × gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 775ms
+     × every gate of the site beside a pond of its own: each moves, and the outline holds them all 708ms
+     ✓ a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands 120ms
+     ✓ a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it 74ms
+     ✓ the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge 190ms
+   ❯ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0601) (2)
+     × small site 3, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 945ms
+     ✓ small site 3, gate 1: with clear points on that side alone, none holds and the route leaves by another edge 202ms
+   ✓ an edge that hugs the shore from end to end is shut and the route solved again (C-0601) (2)
+     ✓ small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it 783ms
+     ✓ every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved 400ms
+   ✓ every gate of a small site with a random pond beside a gate (C-0601) (1)
+     ✓ stands clear of the shore, strictly between the nodes of its own edge, at one point in every record 2527ms
+   ✓ a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) (23)
+     ✓ small site 1 38ms
+     ✓ small site 2 40ms
+     ✓ small site 3 42ms
+     ✓ small site 7 40ms
+     ✓ small site 11 40ms
+     ✓ small site 13 43ms
+     ✓ the capped site 4 32ms
+     ✓ small flat frame 81 7ms
+     ✓ small flat frame 136 7ms
+     ✓ small flat frame 1229 8ms
+     ✓ small flat frame 1484 6ms
+     ✓ small flat frame 1902 6ms
+     ✓ small flat frame 2402 6ms
+     ✓ small flat frame 2466 6ms
+     ✓ small flat frame 2643 6ms
+     ✓ small flat frame 3529 6ms
+     ✓ small flat frame 3716 6ms
+     ✓ small flat frame 19818 6ms
+     ✓ river site 3 103ms
+     ✓ river site 4 48ms
+     ✓ river site 21, deck at 0 51ms
+     ✓ river site 21, deck at 200 m 48ms
+     ✓ river site 25 77ms
+ ✓ |layout| test/siting/picks.test.ts (14 tests) 795ms
+   ✓ nested picks (§4.2 S3 (4)) (10)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 336ms
+ ✓ |layout| test/siting/selection.test.ts (12 tests) 14624ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (10)
+     ✓ with another reach, other nodes held (by the array handed in) and a later stage between 492ms
+     ✓ with an unwalled stage's reach over water between, on a town with a river 356ms
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 2835ms
+   ✓ no source of the package writes what a kept selection stands on (2)
+     ✓ no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 5249ms
+     ✓ it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 4894ms
+ ✓ |layout| test/siting/rings.test.ts (7 tests) 2509ms
+   ✓ the walls drawn by the town's key (4)
+     ✓ is the town's own whatever its size and its frame, and the run's as the bare fixture's 2190ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 2261ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1284ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 454ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected [ { x: -8161, y: -22552 } ] to deeply equal [ { x: -9464, y: -25290 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -9464,
+-     "y": -25290,
++     "x": -8161,
++     "y": -22552,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:84:92
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     85| }
+     86|
+ ❯ test/siting/shore.test.ts:116:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected [ { x: -8059, y: -22438 } ] to deeply equal [ { x: -9376, y: -24988 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -9376,
+-     "y": -24988,
++     "x": -8059,
++     "y": -22438,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:84:92
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     85| }
+     86|
+ ❯ test/siting/shore.test.ts:116:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected [ { x: -8061, y: -22441 } ] to deeply equal [ { x: -9376, y: -24988 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -9376,
+-     "y": -24988,
++     "x": -8061,
++     "y": -22441,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:84:92
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     85| }
+     86|
+ ❯ test/siting/shore.test.ts:116:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > gate 0, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected [ { x: -8112, y: -22498 } ] to deeply equal [ { x: -9290, y: -24690 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -9290,
+-     "y": -24690,
++     "x": -8112,
++     "y": -22498,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:84:92
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     85| }
+     86|
+ ❯ test/siting/shore.test.ts:116:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > every gate of the site beside a pond of its own: each moves, and the outline holds them all
+AssertionError: expected [ { x: -8107, y: -22493 } ] to deeply equal [ { x: -9465, y: -25293 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -9465,
+-     "y": -25293,
++     "x": -8107,
++     "y": -22493,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:84:92
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     85| }
+     86|
+ ❯ test/siting/shore.test.ts:134:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0601) > small site 3, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds
+AssertionError: expected [ { x: -7044, y: 22525 } ] to deeply equal [ { x: -7434, y: 25457 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -7434,
+-     "y": 25457,
++     "x": -7044,
++     "y": 22525,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:84:92
+     82|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     83|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     84|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     85| }
+     86|
+ ❯ test/siting/shore.test.ts:196:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  6 failed | 95 passed (101)
+   Start at  16:00:24
+   Duration  43.84s (tests 84%, transform 9%, import 7%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-s16/neigh/chunk-012.json

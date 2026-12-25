@@ -1,0 +1,8 @@
+121. **N-121 the gates, on the final files (2026-12-25).** Install, lint (`probe-red ok`), build exit 0; the content scan 0
+    unreviewed. NEAR, `test/enceinte` whole at full strength with PLAT_SITE_SEEDS=full (seed 319041299): 27 files, 533 passed, 7
+    red, N-97's seven: `s5seeds` relief-60 `default` 1 (read by two jobs) and 42, `coarse` 1, 197 and 239 (the second wall on
+    an edge that is not rounded, M0-c-04 S9); `corridor`, seed 3980833922. The files that read sources from disk at 1 000 runs: 8
+    files, 89 passed. **The neighbours at 10 runs (`siting`, `backbone`, `growth`, `pipeline`; seed 553005306): 81 files, 830
+    passed, 67 red in 19 files, and not one of them is this round's:** the 19 files run on the base mirror at the same seed
+    give the same 67 cases, each with the same message. 20 stand in `siting/` (`decks` 8, `shore` 6, `stage-edge` 6), which no
+    list of the launch message holds. RELATED@1000 was not run (the round's rule).

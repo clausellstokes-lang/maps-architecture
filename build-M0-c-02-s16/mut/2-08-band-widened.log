@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/laid.test.ts (32 tests | 1 failed) 496ms
+   ❯ traceBase takes a laid line as it is (7)
+     × refused: a side past 40 m of the edge — measured from the edge handed over, never from the line 46ms
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 3 passed (32)
+   Start at  15:38:26
+   Duration  4.93s (transform 77%, import 12%, tests 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.67s · 77% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1794817118 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1794817118 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/laid.test.ts > traceBase takes a laid line as it is > refused: a side past 40 m of the edge — measured from the edge handed over, never from the line
+AssertionError: expected 'E_INVARIANT band: the inserted trace …' to match /^E_INVARIANT band: the trace departs …/
+
+- Expected:
+/^E_INVARIANT band: the trace departs from its boundary by more than 4000 cm on 2 side\(s\)/
+
++ Received:
+"E_INVARIANT band: the inserted trace departs from its boundary by more than 4000 cm from 0,-34100 (§4.2 S3 (9); C-0232) [band: moved by the insertion]"
+
+ ❯ test/enceinte/laid.test.ts:124:62
+    122|
+    123|   it('refused: a side past 40 m of the edge — measured from the edge h…
+    124|     expect(wordsOf(laid(withPoints({ 5: [P(0, -34100)] })))).toMatch(/…
+       |                                                              ^
+    125|     expect(wordsOf(laid(withPoints({ 5: [P(0, -33900)] })))).toBe('ok'…
+    126|     // The edge, not the boundary argument: with an edge that lies 50 …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

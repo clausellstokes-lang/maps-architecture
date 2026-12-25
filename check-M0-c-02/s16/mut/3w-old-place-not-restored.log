@@ -1,0 +1,27 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3w-old-place-not-restored.json packages/layout/test/enceinte/repair.test.ts -t LINE 3
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mB
+
+ ✓ |layout| test/enceinte/repair.test.ts (32 tests | 13 skipped) 61458ms
+   ✓ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     ✓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 8427ms
+     ✓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 25326ms
+     ✓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 8059ms
+     ✓ relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight 6053ms
+     ✓ flat-1-wall1: no side is cut beside a gate, and not a byte moves 749ms
+     ✓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves 353ms
+     ✓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves 823ms
+     ✓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves 1845ms
+     ✓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves 1514ms
+     ✓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves 2802ms
+     ✓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves 2060ms
+     ✓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves 890ms
+     ✓ river-9-wall2: no side is cut beside a gate, and not a byte moves 1351ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed | 13 skipped (32)
+   Start at  17:20:28
+   Duration  65.43s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3w-old-place-not-restored.json

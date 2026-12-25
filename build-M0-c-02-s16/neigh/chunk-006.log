@@ -1,0 +1,62 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5cd/legality.test.ts (40 tests) 49ms
+ ✓ |layout| test/growth/s5cd/growth.test.ts (22 tests) 6788ms
+   ✓ S5c on a walled hand case (9)
+     ✓ every junction it made has its arms ≥ 30° apart (the 30° rule) 488ms
+     ✓ both sides of the arterial grow streets: the seeds alternate sides along it (C-0254 (3)), walled and ribbon 506ms
+     ✓ at growthArea’s own spacing — seeds half a seed spacing apart, the sides alternating — every seed’s street grows, on both sides (C-0260 (1)) 1888ms
+     ✓ walled, at growthArea’s spacing and at 0.9 of it, no street leaving the arterial dead-ends after one or two steps: every later step reads the far side of the way its street left (C-0263 (1)) 723ms
+     ✓ on a bent arterial at growthArea’s spacing — 8° (walled) and 6° (ribbon) per seed spacing, short segments — every seed’s street grows, on its own side (C-0262 (1)) 2258ms
+ ✓ |layout| test/growth/s5cd/prune.test.ts (6 tests) 26393ms
+   ✓ the prune and trim on the CITY town (frame 900 ha) (5)
+     ✓ seed 1: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 6949ms
+     ✓ seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 7308ms
+     ✓ seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 6733ms
+     ✓ an arterial handed to the trim as a provisional street is never trimmed 5395ms
+ ✓ |layout| test/growth/s5cd/locator.test.ts (8 tests) 32937ms
+   ✓ faceLocator equals pointLocate on the CITY fixture (2)
+     ✓ for every cell and its three neighbour points 29861ms
+     ✓ every vertex of level 1 or coarser lies on an edge of level 1 or coarser 2829ms
+ ✓ |layout| test/growth/s5cd/heading.test.ts (9 tests) 119ms
+ ❯ |layout| test/growth/s5cd/draws.test.ts (15 tests | 1 failed) 41920ms
+   ✓ Q150: the growth stage draws at every seed of the site fixture from the sweep's boundary frame (1 100 ha, 50 ha walled) (12)
+     ✓ seed 1: S5c seeds stage 1 and draws from the growth stage's own streams 4064ms
+     ✓ seed 2: S5c seeds stage 1 and draws from the growth stage's own streams 4393ms
+     ✓ seed 3: S5c seeds stage 1 and draws from the growth stage's own streams 2521ms
+     ✓ seed 4: S5c seeds stage 1 and draws from the growth stage's own streams 2926ms
+     ✓ seed 5: S5c seeds stage 1 and draws from the growth stage's own streams 3040ms
+     ✓ seed 6: S5c seeds stage 1 and draws from the growth stage's own streams 2526ms
+     ✓ seed 7: S5c seeds stage 1 and draws from the growth stage's own streams 2249ms
+     ✓ seed 8: S5c seeds stage 1 and draws from the growth stage's own streams 1969ms
+     ✓ seed 9: S5c seeds stage 1 and draws from the growth stage's own streams 2597ms
+     ✓ seed 10: S5c seeds stage 1 and draws from the growth stage's own streams 2802ms
+     ✓ seed 11: S5c seeds stage 1 and draws from the growth stage's own streams 3892ms
+     ✓ seed 12: S5c seeds stage 1 and draws from the growth stage's own streams 4605ms
+   ❯ Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for (3)
+     ✓ seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 1233ms
+     × seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 2362ms
+     ✓ seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 733ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for > seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's)
+AssertionError: expected '32b38d0ca274e4046aef02e195663768' not to be '32b38d0ca274e4046aef02e195663768' // Object.is equality
+ ❯ test/growth/s5cd/draws.test.ts:53:26
+     51|       const r = throughS5(sized(RIVER_BLUEPRINT, TEST_FRAME.areaHa, TE…
+     52|       expect(r.draws).toBe(0);
+     53|       expect(r.root).not.toBe(t.root);
+       |                          ^
+     54|     });
+     55|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 99 passed (100)
+   Start at  15:51:40
+   Duration  117.44s (tests 93%, transform 4%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-s16/neigh/chunk-006.json

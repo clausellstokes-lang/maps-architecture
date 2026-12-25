@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mB
+
+ ✓ |layout| test/enceinte/words.test.ts (8 tests) 24726ms
+   ✓ every call of the enceinte asks for the exact engine (C-0650 line 2) (2)
+     ✓ a CITY town's S3 and its stage 2's wall: `buffer`, by the exact engine, from both of its places 19872ms
+     ✓ the bent slot: `booleans`, by the exact engine 462ms
+   ✓ a refusal keeps its own words (C-0650 line 5) (6)
+     ✓ the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands 1253ms
+     ✓ the strips: the engine's refusal of either line comes out of S3 with its code and text 383ms
+     ✓ through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer 1451ms
+     ✓ the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or beside the rung it ran in 980ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  17:34:59
+   Duration  28.45s (tests 87%, transform 10%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/c4/near-4mut/chunk-004.json

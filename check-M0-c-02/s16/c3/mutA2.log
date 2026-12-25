@@ -1,0 +1,16 @@
+2k-not-in-course rc 1 passed 24 failed 7
+2i-not-in-simplify rc 1 passed 30 failed 1
+2g-far-bank rc 1 passed 25 failed 6
+2e-commit-hands-none rc 1 passed 30 failed 1
+2c2-not-in-proof-inserted-placed rc 0 passed 31 failed 0
+2b-not-in-proof-before done already
+1d-no-100cm done already
+1b-nearest-corner-only done already
+3p-ORDER-alone done already
+3q2-HAIRPIN-alone done already
+3q-HAIRPIN-alone done already
+4d-alone done already
+4d-always-empty done already
+4b-alone done already
+3w-old-place-not-restored done already
+3t-old-place-gate-first-side done already

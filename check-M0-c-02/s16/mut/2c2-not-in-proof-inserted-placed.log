@@ -1,0 +1,62 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2c2-not-in-proof-inserted-placed.json packages/layout/test/enceinte/banks.test.ts packages/layout/test/enceinte/trace.test.ts
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mA
+
+ ✓ |layout| test/enceinte/banks.test.ts (8 tests) 14942ms
+   ✓ a river as wide as the band: the course and the plain line both commit (3)
+     ✓ river-190-2: the wall stands on the town's bank, over 40 m from the edge 4443ms
+     ✓ river-239-1: the wall stands on the town's bank, over 40 m from the edge 2481ms
+     ✓ river-413-1: the wall stands on the town's bank, over 40 m from the edge 1617ms
+   ✓ a made river 60 m wide, the edge in it 45 m from the town's bank for 200 m (2)
+     ✓ laid on the bank, by the course and by the plain line 1788ms
+     ✓ the band is 40 m from the bank as it is from the edge: a wall 39 m inland commits, one 41 m inland is refused 1673ms
+   ✓ F-WALL's rung reads the same rule (1)
+     ✓ a boundary with a slot in one side and a lake 100 m deep across another: the union is taken, and goes round the lake 485ms
+   ✓ through S1 to S3: commit.ts hands the course's stretches on (1)
+     ✓ relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest 2287ms
+ ✓ |layout| test/enceinte/trace.test.ts (18 tests) 8075ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 1922ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 1652ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 547ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 541ms
+   ✓ the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3)) (2)
+     ✓ the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100° 348ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ commits the trace and its strips in S5a's one batch (§4.1's S5 row, k = 1; C-0650) after S3's 600ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 1286ms
+
+ Test Files  2 passed (2)
+      Tests  26 passed (26)
+   Start at  17:25:01
+   Duration  27.48s (tests 85%, transform 12%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2c2-not-in-proof-inserted-placed.json
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2c2-not-in-proof-inserted-placed.1.json packages/layout/test/enceinte/repair.test.ts packages/layout/test/enceinte/course.test.ts -t LINE 2|a wide river|out of the band: a river 600 m wide|passed round its end
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mA
+
+ ✓ |layout| test/enceinte/course.test.ts (58 tests | 55 skipped) 1656ms
+   ✓ the shape on hand rings (18)
+     ✓ a wide river: the ends slide only as far as the whole chord keeps the band 1238ms
+   ✓ P10: why there is no course, and what is left as it was (16)
+     ✓ out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 332ms
+ ✓ |layout| test/enceinte/repair.test.ts (32 tests | 30 skipped) 1717ms
+   ✓ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ✓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank 974ms
+     ✓ a crossing gives none: neither its chord nor an edge without water 741ms
+
+ Test Files  2 passed (2)
+      Tests  5 passed | 85 skipped (90)
+   Start at  17:25:30
+   Duration  7.16s (tests 49%, transform 39%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.72s · 39% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2c2-not-in-proof-inserted-placed.1.json

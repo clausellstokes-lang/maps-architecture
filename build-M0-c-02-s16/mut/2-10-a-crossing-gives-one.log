@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (58 tests | 1 failed) 6936ms
+   ❯ the shape on hand rings (18)
+     × a wide river: the ends slide only as far as the whole chord keeps the band 421ms
+
+ Test Files  1 failed (2)
+      Tests  1 failed | 5 passed (58)
+   Start at  15:38:43
+   Duration  11.20s (tests 63%, transform 32%, import 5%)
+
+  Transform  |layout| transforming modules took 3.48s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 785112185 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=785112185 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > a wide river: the ends slide only as far as the whole chord keeps the band
+AssertionError: expected 4021.27714845701 to be less than or equal to 4000
+ ❯ test/enceinte/course.test.ts:113:124
+    111|     expect(c.crossings).toHaveLength(2);
+    112|     for (const { entry: a, exit: b } of c.crossings) {
+    113|       for (let t = 0; t <= 1; t += 0.005) expect(distToRing({ x: a.x +…
+       |                                                                                                                            ^
+    114|     }
+    115|     expect(c.held).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

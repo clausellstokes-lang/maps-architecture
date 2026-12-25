@@ -1,0 +1,186 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/1d-no-100cm.json packages/layout/test/enceinte/repair.test.ts packages/layout/test/enceinte/course.test.ts -t LINE 1|passed round its end|over water: a pond
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mB
+
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 3 failed | 21 skipped) 73243ms
+   ❯ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     ✓ river-190-2: an edge along a river has its course, no side over water, none shorter than a metre 3387ms
+     ✓ river-239-1: an edge along a river has its course, no side over water, none shorter than a metre 1675ms
+     ✓ river-413-1: an edge along a river has its course, no side over water, none shorter than a metre 699ms
+     × cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 8376ms
+     ✓ relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre 3381ms
+     ✓ relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre 1581ms
+     ✓ relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre 2865ms
+     × relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 8649ms
+     ✓ relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre 41756ms
+     × a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch 234ms
+     ✓ an edge that keeps off the water, or on level ground without any: not a byte moves 635ms
+   ↓ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ↓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank
+     ↓ a crossing gives none: neither its chord nor an edge without water
+   ↓ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     ↓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+     ↓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+     ↓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+     ↓ relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight
+     ↓ TWO: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ BETWEEN: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ THREE: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ SHORT: straight, the outward turns told with their angles, no corner beside a gate
+     ↓ AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place
+     ↓ the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut
+     ↓ flat-1-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves
+     ↓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves
+     ↓ river-9-wall2: no side is cut beside a gate, and not a byte moves
+ ❯ |layout| test/enceinte/course.test.ts (58 tests | 1 failed | 56 skipped) 516ms
+   ↓ the shape on hand rings (18)
+     ↓ P1: on level ground the points keep their places on the edge, and no side is over 77 m
+     ↓ P1b: a steady slope moves the wall uphill, by at most 17 m at 30 %
+     ↓ P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn
+     ↓ P3: a gate on a tip of 25 degrees slides along its street to the straight side
+     ↓ P4: a slanting river is crossed by the shortest chord the slides allow
+     ↓ a wide river: the ends slide only as far as the whole chord keeps the band
+     ↓ a crossing whose neighbours are drawn inward has them pushed out until it turns by at most 10 degrees
+     ↓ P14: every point keeps the clearance inside the map's border
+     ↓ a slid crossing keeps the clearance too: a river that narrows outward
+     ↓ P12: a gate with a river's bank inside its arm turns outward, and is told with its angle
+     ↓ P5: between a crossing and a gate 28 m from it stands no point
+     ↓ a street that ends just outside the edge draws its side out to it
+     ↓ P11: two streets that change places between the edge and the side: the gates stand in the side's order
+     ↓ two ways that cross a side less than a metre apart are one crossing: the side is not moved for them (N-109)
+     ↓ a point the ground draws inward stops 2 m short of the core (N-111)
+     ↓ gates at one place, alone on the ring, leave the whole ring to its points
+     ↓ a ring of four points keeps its places: a pair of corners is read once
+     ↓ a pond across the edge is passed on dry land
+   ↓ the stored CITY edges (22)
+     ↓ P6: flat-1-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-3000-8-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-5-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-coarse-197-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre
+     ↓ P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-3000-7-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-5-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P7, P9, P12, P14: river-9-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+     ↓ P15: a gate whose street meets its side far along the wall stands there, on its street
+     ↓ P8: the input is unchanged, two calls and the edge the other way round give the same bytes
+   ❯ P10: why there is no course, and what is left as it was (16)
+     ↓ few points: a ring of 20 m radius with two gates, and an edge that is no ring
+     ↓ turned inside out: a ring of 40 m radius with two gates
+     ↓ a street in a crossing
+     ↓ touches itself: two rounds joined by a neck 6 m wide
+     ↓ over the core: a core that reaches farther across the edge than the wall can go round it
+     ✓ a river that ends 16 m outside the edge, where the map ends, is passed round its end 224ms
+     × over water: a pond lies across the edge, and a gate in it stays where it was 289ms
+     ↓ out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid
+     ↓ a gate whose street misses its side keeps its place, and the reason is given
+     ↓ no gate stands within 54 cm of water
+     ↓ a side stands half a metre clear of water
+     ↓ a gate whose street meets its side more than 120 m away keeps its place, told once with its turn
+     ↓ a gate whose street cuts its side beyond the band keeps its place, and the reason is given
+     ↓ a crossing whose cheapest chord cannot be cleared takes the next
+     ↓ the second laying is not kept where its list of reasons is the longer
+     ↓ a crossing no pair of ends clears stays as it was found, and the reason is given
+   ↓ P13: heightAt (2)
+     ↓ has one slope on both sides of a line through cells' centres where the ground's slope changes
+     ↓ gives a plane its own height in metres, each cell's value at its centre, and stays finite off the grid
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > P10: why there is no course, and what is left as it was > over water: a pond lies across the edge, and a gate in it stays where it was
+AssertionError: expected { why: 'touches itself' } to deeply equal { why: 'over water' }
+
+- Expected
++ Received
+
+  {
+-   "why": "over water",
++   "why": "touches itself",
+  }
+
+ ❯ test/enceinte/course.test.ts:402:84
+    400|     const ring = ringOf(6000, 75).map((p) => P(p.x + 62200, p.y));
+    401|     const streets = [{ at: P(60000, 0), line: [P(72000, 0), P(87000, 0…
+    402|     expect(layCourse(input(RING, [], { waters: [{ body: 'w', ring }], …
+       |                                                                                    ^
+    403|     // Without the street the wall goes round it.
+    404|     expect(laid(input(RING, [], { waters: [{ body: 'w', ring }] })).cr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+AssertionError: expected [ { x: 66949, y: 33094 }, …(101) ] to have a length of 101 but got 102
+
+- Expected
++ Received
+
+- 101
++ 102
+
+ ❯ test/enceinte/repair.test.ts:45:20
+     43|     const i = shoreEdge(name);
+     44|     const c = laid(i);
+     45|     expect(c.line).toHaveLength(POINTS[name]);
+       |                    ^
+     46|     expect(shortest(c)).toBeGreaterThanOrEqual(100);
+     47|     expect(deepest(c, i.waters)).toBeLessThanOrEqual(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+AssertionError: expected [ { x: 66949, y: 33094 }, …(102) ] to have a length of 101 but got 103
+
+- Expected
++ Received
+
+- 101
++ 103
+
+ ❯ test/enceinte/repair.test.ts:45:20
+     43|     const i = shoreEdge(name);
+     44|     const c = laid(i);
+     45|     expect(c.line).toHaveLength(POINTS[name]);
+       |                    ^
+     46|     expect(shortest(c)).toBeGreaterThanOrEqual(100);
+     47|     expect(deepest(c, i.waters)).toBeLessThanOrEqual(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch
+Error: course.test: no course: touches itself
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ test/enceinte/repair.test.ts:56:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 9 passed | 77 skipped (90)
+   Start at  17:23:27
+   Duration  78.19s (tests 95%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/1d-no-100cm.json

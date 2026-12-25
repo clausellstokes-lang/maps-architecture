@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/banks.test.ts (8 tests | 1 failed) 15300ms
+   ❯ a headland 120 m wide and 50 m deep, the edge in the water 5 m off its shore (1)
+     × a line round it commits; one straight across its neck is refused, for the chord of the stretch stands for nothing 202ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (8)
+   Start at  15:37:41
+   Duration  19.83s (tests 78%, transform 19%, import 3%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1643847319 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1643847319 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/banks.test.ts > a headland 120 m wide and 50 m deep, the edge in the water 5 m off its shore > a line round it commits; one straight across its neck is refused, for the chord of the stretch stands for nothing
+AssertionError: expected 'ok' to be 'E_INVARIANT band: the trace departs f…' // Object.is equality
+
+Expected: "E_INVARIANT band: the trace departs from its boundary by more than 4000 cm on 1 side(s), first from 29900,-7000 (§4.2 S3 (9); C-0232)"
+Received: "ok"
+
+ ❯ test/enceinte/banks.test.ts:92:28
+     90|     expect(Math.max(...c.line.map((p) => p.x))).toBeGreaterThan(32000);
+     91|     const neck = [WEST, ...[[-30000, -30000], [29900, -30000], [29900,…
+     92|     expect(on(neck, WEST)).toBe('E_INVARIANT band: the trace departs f…
+       |                            ^
+     93|   });
+     94| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

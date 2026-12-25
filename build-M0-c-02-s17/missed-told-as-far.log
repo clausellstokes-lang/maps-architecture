@@ -1,0 +1,73 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s17/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1539005576 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1539005576 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/repair.test.ts (34 tests | 2 failed | 13 skipped) 70542ms
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (21)
+     × SENT BACK: a gate the first putting places, no lawful cut on the sides that are there: it goes back to its old place, told as missed 212ms
+     × the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut 160ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > SENT BACK: a gate the first putting places, no lawful cut on the sides that are there: it goes back to its old place, told as missed
+AssertionError: expected [ [ 'gate', +0, 'far' ] ] to deeply equal [ [ 'gate', +0, 'missed' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "gate",
+      0,
+-     "missed",
++     "far",
+    ],
+  ]
+
+ ❯ test/enceinte/repair.test.ts:230:55
+    228|     expect(c.gates[0]).toEqual(i.streets[0].at);
+    229|     expect(c.line.filter((p) => same(p, i.streets[0].at))).toHaveLengt…
+    230|     expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual([['gate'…
+       |                                                       ^
+    231|     expect(nearest(c.line)).toBeGreaterThan(26);
+    232|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": "gate",
+      "index": 1,
+-     "why": "missed",
++     "why": "far",
+    },
+    {
+      "at": "gate",
+      "index": 0,
+-     "why": "missed",
++     "why": "far",
+    },
+  ]
+
+ ❯ test/enceinte/repair.test.ts:238:24
+    236|     const beyond = (x: number): Street => ({ at: P(x * 40000, 0), line…
+    237|     const order = laid(made(400, 120, [beyond(1), beyond(-1)]));
+    238|     expect(order.held).toEqual([{ at: 'gate', index: 1, why: 'missed' …
+       |                        ^
+    239|     expect(bytes(order)).toBe('730684124d5e41d4');
+    240|     const hairpin = laid(made(400, 120, [{ at: P(40000, 8000), line: […
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 19 passed | 13 skipped (34)
+   Start at  17:57:56
+   Duration  74.65s (tests 95%, transform 4%, import 1%)
+

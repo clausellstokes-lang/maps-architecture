@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/course.test.ts (58 tests | 1 failed) 22046ms
+   ❯ the shape on hand rings (18)
+     × a point the ground draws inward stops 2 m short of the core (N-111) 11307ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (58)
+   Start at  15:43:14
+   Duration  26.15s (tests 85%, transform 13%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1698451041 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1698451041 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the shape on hand rings > a point the ground draws inward stops 2 m short of the core (N-111)
+AssertionError: 400 cm, 3000 cm: expected 48.83646178829912 to be greater than or equal to 199
+ ❯ test/enceinte/course.test.ts:226:76
+    224|         expect(moved.length).toBeGreaterThan(40);
+    225|         const least = Math.min(...moved.map((p) => distToRing(p, core)…
+    226|         expect(least, `${String(depth)} cm, ${String(pointSpacingCm)} …
+       |                                                                            ^
+    227|         expect(least).toBeLessThan(201);
+    228|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

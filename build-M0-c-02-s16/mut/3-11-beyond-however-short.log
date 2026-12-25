@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 1 failed | 13 skipped) 45583ms
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     × SHORT: straight, the outward turns told with their angles, no corner beside a gate 167ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed | 13 skipped (32)
+   Start at  15:29:08
+   Duration  49.47s (tests 92%, transform 6%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1415365167 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1415365167 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > SHORT: straight, the outward turns told with their angles, no corner beside a gate
+AssertionError: gate 0: expected 3.1300000000000026 to be less than or equal to 0.5
+ ❯ test/enceinte/repair.test.ts:114:123
+    112| function outward(c: Course, want: readonly (readonly [number, number])…
+    113|   expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual(want.map((…
+    114|   want.forEach(([, deg], i) => expect(Math.abs((c.held[i].turnCdeg as …
+       |                                                                                                                           ^
+    115| }
+    116|
+ ❯ outward test/enceinte/repair.test.ts:114:8
+ ❯ test/enceinte/repair.test.ts:196:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

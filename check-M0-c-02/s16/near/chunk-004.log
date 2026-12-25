@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/words.test.ts (8 tests) 25534ms
+   ✓ every call of the enceinte asks for the exact engine (C-0650 line 2) (2)
+     ✓ a CITY town's S3 and its stage 2's wall: `buffer`, by the exact engine, from both of its places 19827ms
+     ✓ the bent slot: `booleans`, by the exact engine 405ms
+   ✓ a refusal keeps its own words (C-0650 line 5) (6)
+     ✓ the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands 1526ms
+     ✓ the strips: the engine's refusal of either line comes out of S3 with its code and text 476ms
+     ✓ through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer 2022ms
+     ✓ the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or beside the rung it ran in 889ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  16:32:12
+   Duration  30.02s (tests 86%, transform 12%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/near/chunk-004.json

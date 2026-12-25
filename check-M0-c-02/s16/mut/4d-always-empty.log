@@ -1,0 +1,44 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/4d-always-empty.json packages/layout/test/enceinte/words.test.ts
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mB
+
+ ❯ |layout| test/enceinte/words.test.ts (8 tests | 1 failed) 20945ms
+   ✓ every call of the enceinte asks for the exact engine (C-0650 line 2) (2)
+     ✓ a CITY town's S3 and its stage 2's wall: `buffer`, by the exact engine, from both of its places 16069ms
+     ✓ the bent slot: `booleans`, by the exact engine 439ms
+   ❯ a refusal keeps its own words (C-0650 line 5) (6)
+     ✓ the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands 1016ms
+     ✓ an empty region, and it alone, is 'empty' under the rung 124ms
+     × a union whose outer line leaves a gate out is 'pin_lost', not 'empty' (N-102) 218ms
+     ✓ the strips: the engine's refusal of either line comes out of S3 with its code and text 327ms
+     ✓ through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer 1760ms
+     ✓ the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or beside the rung it ran in 992ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/words.test.ts > a refusal keeps its own words (C-0650 line 5) > a union whose outer line leaves a gate out is 'pin_lost', not 'empty' (N-102)
+AssertionError: expected { ok: false, …(2) } to match object { ok: false, …(2) }
+
+- Expected
++ Received
+
+  {
+    "code": "E_SELF_INTERSECT",
+-   "detail": "F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (pin_lost); the later rungs are notBuilt('M1') (§5.2; C-0085)",
++   "detail": "F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (empty); the later rungs are notBuilt('M1') (§5.2; C-0085)",
+    "ok": false,
+  }
+
+ ❯ test/enceinte/words.test.ts:120:17
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  17:21:40
+   Duration  24.69s (tests 85%, transform 12%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/4d-always-empty.json

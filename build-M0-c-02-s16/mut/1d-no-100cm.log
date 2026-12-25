@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 1 failed | 21 skipped) 17664ms
+   ❯ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     × cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 11190ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 21 skipped (32)
+   Start at  15:22:36
+   Duration  21.71s (tests 82%, transform 15%, import 3%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1328727324 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1328727324 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+AssertionError: expected [ { x: 66949, y: 33094 }, …(101) ] to have a length of 101 but got 102
+
+- Expected
++ Received
+
+- 101
++ 102
+
+ ❯ test/enceinte/repair.test.ts:45:20
+     43|     const i = shoreEdge(name);
+     44|     const c = laid(i);
+     45|     expect(c.line).toHaveLength(POINTS[name]);
+       |                    ^
+     46|     expect(shortest(c)).toBeGreaterThanOrEqual(100);
+     47|     expect(deepest(c, i.waters)).toBeLessThanOrEqual(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

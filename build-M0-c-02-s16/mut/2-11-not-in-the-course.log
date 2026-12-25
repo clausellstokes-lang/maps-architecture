@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 1 failed | 19 skipped) 2294ms
+   ❯ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     × river-190-2: an edge along a river has its course, no side over water, none shorter than a metre 2281ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 skipped (32)
+   Start at  15:38:55
+   Duration  6.58s (transform 55%, tests 36%, import 9%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.48s · 55% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1467117655 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1467117655 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > river-190-2: an edge along a river has its course, no side over water, none shorter than a metre
+Error: course.test: no course: out of the band
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ test/enceinte/repair.test.ts:44:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

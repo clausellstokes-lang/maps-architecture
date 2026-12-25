@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 1 failed | 13 skipped) 46797ms
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     × relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight 3495ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 13 skipped (32)
+   Start at  15:23:18
+   Duration  50.60s (tests 93%, transform 6%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -437758588 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-437758588 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight
+AssertionError: expected [ { x: 61763, y: 12561 }, …(75) ] to have a length of 81 but got 76
+
+- Expected
++ Received
+
+- 81
++ 76
+
+ ❯ test/enceinte/repair.test.ts:161:20
+    159|     const c = laid(stored('relief-60-233-wall1'));
+    160|     expect(bent(c)).toEqual([]);
+    161|     expect(c.line).toHaveLength(81);
+       |                    ^
+    162|     outward(c, [[5, 41.4]]);
+    163|     const d = laid(stored('relief-60-coarse-242-wall1'));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

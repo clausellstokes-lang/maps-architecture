@@ -1,0 +1,19 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3q2-HAIRPIN-alone.json packages/layout/test/enceinte/repair.test.ts -t a street that doubles back has its gate at the nearer cut
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mB
+
+ ✓ |layout| test/enceinte/repair.test.ts (32 tests | 31 skipped) 401ms
+   ✓ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     ✓ the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut 399ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 31 skipped (32)
+   Start at  17:22:14
+   Duration  3.72s (transform 75%, import 12%, tests 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.71s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3q2-HAIRPIN-alone.json

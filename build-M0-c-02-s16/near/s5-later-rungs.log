@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/enceinte/s5seeds.test.ts (26 tests | 1 failed | 19 skipped) 106553ms
+   ❯ F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) (26)
+     ↓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 8: S1 – S5 commit, no bug
+     ↓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 12: S1 – S5 commit, no bug
+     ↓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 14: S1 – S5 commit, no bug
+     ↓ RIVER_BLUEPRINT (Q46: 3, 4 S5 F-WALL; 5 S3 F-WALL) — seed 3: S1 – S5 commit, no bug
+     ↓ RIVER_BLUEPRINT (Q46: 3, 4 S5 F-WALL; 5 S3 F-WALL) — seed 4: S1 – S5 commit, no bug
+     ↓ RIVER_BLUEPRINT (Q46: 3, 4 S5 F-WALL; 5 S3 F-WALL) — seed 5: S1 – S5 commit, no bug
+     ↓ the relief-60 site spike, default (N-33, Q88: seed 2) — seed 2: S1 – S5 commit, no bug
+     ↓ the relief-60 site spike, coarse (Q88: seed 1; e-06 S5 F-WALL) — seed 1: S1 – S5 commit, no bug
+     × the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 1: S1 – S5 commit, no bug 16648ms
+     ✓ the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 31: S1 – S5 commit, no bug 19747ms
+     ✓ the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 20: S1 – S5 commit, no bug 14190ms
+     ✓ the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 44: S1 – S5 commit, no bug 23981ms
+     ✓ the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 67: S1 – S5 commit, no bug 25197ms
+     ✓ RIVER from the north 900 ha (KI-10, R-30; Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 1: S1 – S5 commit, no bug 3806ms
+     ✓ RIVER from the north 900 ha (KI-10, R-30; Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 6: S1 – S5 commit, no bug 2977ms
+     ↓ the relief-60 site spike, default (the S7 census, its one F-WALL refusal, an acute corner) — seed 42: S1 – S5 commit, no bug
+     ↓ the relief-60 site spike, coarse (the site runs of 2026-12-22: S5 F-WALL, a walk back over followed shore) — seed 239: S1 – S5 commit, no bug
+     ↓ the small river frame (testkit's SMALL_RIVER; S5 F-WALL, the core) — seed 6: S1 – S5 commit, no bug
+     ↓ the relief-3000 site spike, default (S5 `branches`) — seed 307: S1 – S5 commit, no bug
+     ↓ the relief-3000 site spike, coarse (S5 `branches`) — seed 307: S1 – S5 commit, no bug
+     ↓ the relief-60 site spike, coarse (S3 F-WALL: 305; S5 `water`: 343; 307, 330, 197) — seed 305: S1 – S5 commit, no bug
+     ↓ the relief-60 site spike, coarse (S3 F-WALL: 305; S5 `water`: 343; 307, 330, 197) — seed 343: S1 – S5 commit, no bug
+     ↓ the relief-60 site spike, coarse (S3 F-WALL: 305; S5 `water`: 343; 307, 330, 197) — seed 307: S1 – S5 commit, no bug
+     ↓ the relief-60 site spike, coarse (S3 F-WALL: 305; S5 `water`: 343; 307, 330, 197) — seed 330: S1 – S5 commit, no bug
+     ↓ the relief-60 site spike, coarse (S3 F-WALL: 305; S5 `water`: 343; 307, 330, 197) — seed 197: S1 – S5 commit, no bug
+     ↓ the relief-60 site spike, default (S5 F-WALL, the core) — seed 156: S1 – S5 commit, no bug
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/s5seeds.test.ts > F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) > the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 1: S1 – S5 commit, no bug
+AssertionError: expected { code: 'E_SELF_INTERSECT', …(1) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "code": "E_SELF_INTERSECT",
+  "detail": "F-WALL: the trace touches itself after the union-simplify rung on the smoothed boundary (self_touch); the later rungs are notBuilt('M1') (§5.2; C-0085)",
+}
+
+ ❯ test/enceinte/s5seeds.test.ts:109:29
+    107|       it.runIf(FULL || cell.reduced)(`${cell.name} — seed ${String(see…
+    108|         const out = throughS5(cell.bp, seed, cell.coarse === true);
+    109|         expect(out.refusal).toBeNull();
+       |                             ^
+    110|         expect(out.report.bugs).toEqual([]);
+    111|         const v = out.model.kernel.view({ layer: 'ground', part: 0 }, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed | 19 skipped (26)
+   Start at  15:29:03
+   Duration  110.95s (tests 96%, transform 3%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-02-s16/near/s5-later-rungs.json

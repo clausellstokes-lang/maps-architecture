@@ -1,0 +1,17 @@
+120. **N-120 the mutants: 38, all red**, each in a mirror, the file restored by copy and compared.
+
+    | mutant | red in |
+    |---|---|
+    | the middle on a short stretch; the corners of the edge as given | `repair`: river 190 'over water' |
+    | the nearest corner alone; the 100 cm left out | `repair`: 100 and 102 points for 101 on `cure-relief-60-95-1` |
+    | the gates not put again; the point at the middle; its place from the other stop (3) | `repair`: relief-60 67 |
+    | the 24 m left out; put again once after the loop; a gate on its own side alone; the band asked again; its old place along the edge kept (5) | `repair`: relief-60 233 |
+    | only the gate beside the set point; the side's gates in the list's order; an entry that stays; the entries before the loop (4) | `repair`: TWO |
+    | a point between two gates; beyond on one side alone; beyond however short (3) | `repair`: BETWEEN, BETWEEN, SHORT |
+    | the entries in the streets' order; the first cut; the first cut in the putting again; the cut nearest where the gate stands (4) | `repair`: ORDER; AGAIN for the other three (the run stops at its first red) |
+    | the whole crossed edge for the grazes; a crossing's chord as a stretch (2) | `course`: the wide river |
+    | the stretches unread in the course; in the proof before the batch; in the one inside it (3) | `repair`, `banks`, `banks`: river 190 |
+    | unread in the simplify; in the rung (2) | `trace`: the lake, 235 points; `banks`: slot and lake |
+    | a stretch as a closed ring; the far bank's; none handed on by `commit.ts` (3) | `banks`: the headland; river 239; relief-60 121 |
+    | the band widened for every side | `laid`: the 41 m side |
+    | LINE 4's four | `course` (3), `words` |

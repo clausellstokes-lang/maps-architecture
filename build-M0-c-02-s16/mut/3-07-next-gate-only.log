@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s16/plat
+
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 1 failed | 13 skipped) 46658ms
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     × TWO: straight, the outward turns told with their angles, no corner beside a gate 244ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 13 skipped (32)
+   Start at  15:25:50
+   Duration  51.01s (tests 92%, transform 7%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -77251130 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-77251130 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > TWO: straight, the outward turns told with their angles, no corner beside a gate
+AssertionError: expected [ [ 'gate', +0, 'missed' ] ] to deeply equal [ [ 'gate', +0, 'outward' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "gate",
+      0,
+-     "outward",
++     "missed",
+    ],
+  ]
+
+ ❯ outward test/enceinte/repair.test.ts:113:53
+    111| /** The gates told as outward with their angles in degrees, to half a …
+    112| function outward(c: Course, want: readonly (readonly [number, number])…
+    113|   expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual(want.map((…
+       |                                                     ^
+    114|   want.forEach(([, deg], i) => expect(Math.abs((c.held[i].turnCdeg as …
+    115| }
+ ❯ test/enceinte/repair.test.ts:196:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

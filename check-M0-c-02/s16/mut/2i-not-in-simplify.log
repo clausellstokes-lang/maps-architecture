@@ -1,0 +1,92 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2i-not-in-simplify.json packages/layout/test/enceinte/banks.test.ts packages/layout/test/enceinte/trace.test.ts
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mA
+
+ ✓ |layout| test/enceinte/banks.test.ts (8 tests) 14221ms
+   ✓ a river as wide as the band: the course and the plain line both commit (3)
+     ✓ river-190-2: the wall stands on the town's bank, over 40 m from the edge 4133ms
+     ✓ river-239-1: the wall stands on the town's bank, over 40 m from the edge 2292ms
+     ✓ river-413-1: the wall stands on the town's bank, over 40 m from the edge 1350ms
+   ✓ a made river 60 m wide, the edge in it 45 m from the town's bank for 200 m (2)
+     ✓ laid on the bank, by the course and by the plain line 1762ms
+     ✓ the band is 40 m from the bank as it is from the edge: a wall 39 m inland commits, one 41 m inland is refused 1723ms
+   ✓ F-WALL's rung reads the same rule (1)
+     ✓ a boundary with a slot in one side and a lake 100 m deep across another: the union is taken, and goes round the lake 394ms
+   ✓ through S1 to S3: commit.ts hands the course's stretches on (1)
+     ✓ relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest 2422ms
+ ❯ |layout| test/enceinte/trace.test.ts (18 tests | 1 failed) 8669ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 2210ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 1715ms
+   ❯ §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) (2)
+     × a boundary grazing a lake whose shore lies 100 m off it: the shore stands for the boundary there (C-0700), and the trace goes round it, thinned 164ms
+     ✓ a trace that cannot keep the band is refused E_INVARIANT `band`, nothing committed: a round boundary of 600 m radius across a river 600 m wide, whose chord runs 80 m inside it (a crossing's chord stands for nothing) 309ms
+   ✓ the departure measure (N-7): the exact largest distance, to a stated tolerance (1)
+     ✓ reads a side's farthest point between metre samples: never above the exact value, never more than DEPARTURE_TOL_CM below it 0ms
+   ✓ the barred rings proved again on the wall as committed (N-11, N-18: the in-commit edge proof; §4.4 *Water and the waterfront*) (2)
+     ✓ a way's vertex in the core 20 cm off the side: the wall routed through it lies over the core, so the batch is refused E_INVARIANT `water`, nothing written 103ms
+     ✓ without the way the same trace commits, its south side 10 cm off the core 80ms
+   ✓ the band measured from the boundary as given, never the ring after the water splice (C-0232 (3); N-9) (1)
+     ✓ on flat ground the trace keeps the chord and the report reads its departure from the boundary as given: 16 m and more 133ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 617ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 606ms
+     ✓ writes the minimal Enceinte and one main Gate per gate site, in order, not counting water gates (none here) 1ms
+   ✓ the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3)) (2)
+     ✓ the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100° 463ms
+     ✓ reads the smoothing passes and the simplify's minimum segment from walls.json (a changed cell changes the trace) 242ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ is registered as `base` and is the trace the commits run 0ms
+     ✓ refuses the waterfront policies and placements M1 builds, notBuilt('M1') 46ms
+     ✓ a gate site off its boundary is a caller's error (§4.4: every gate lies on the boundary it was picked on) 79ms
+     ✓ commits the trace and its strips in S5a's one batch (§4.1's S5 row, k = 1; C-0650) after S3's 579ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 1314ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/trace.test.ts > §4.2 S3 (9)'s band held on every side, measured from the arena (C-0232; check B-1) > a boundary grazing a lake whose shore lies 100 m off it: the shore stands for the boundary there (C-0700), and the trace goes round it, thinned
+AssertionError: expected 235 to be less than 40
+ ❯ test/enceinte/trace.test.ts:62:25
+     60|     expect(report.departureCm).toBeGreaterThan(9000);
+     61|     // The lake's own corners stay, those of the square's straight sid…
+     62|     expect(line.length).toBeLessThan(40);
+       |                         ^
+     63|     expect(report.simplify.before).toBeGreaterThan(200);
+     64|     for (const [i, a] of line.entries()) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 25 passed (26)
+   Start at  17:23:15
+   Duration  26.90s (tests 86%, transform 11%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2i-not-in-simplify.json
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2i-not-in-simplify.1.json packages/layout/test/enceinte/repair.test.ts packages/layout/test/enceinte/course.test.ts -t LINE 2|a wide river|out of the band: a river 600 m wide|passed round its end
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mA
+
+ ✓ |layout| test/enceinte/repair.test.ts (32 tests | 30 skipped) 1944ms
+   ✓ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ✓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank 1000ms
+     ✓ a crossing gives none: neither its chord nor an edge without water 942ms
+ ✓ |layout| test/enceinte/course.test.ts (58 tests | 55 skipped) 1726ms
+   ✓ the shape on hand rings (18)
+     ✓ a wide river: the ends slide only as far as the whole chord keeps the band 1306ms
+   ✓ P10: why there is no course, and what is left as it was (16)
+     ✓ out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 322ms
+
+ Test Files  2 passed (2)
+      Tests  5 passed | 85 skipped (90)
+   Start at  17:23:43
+   Duration  8.20s (tests 46%, transform 41%, import 12%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.25s · 41% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/2i-not-in-simplify.1.json

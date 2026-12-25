@@ -1,0 +1,149 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s17/mirror
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1396666071 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1396666071 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/repair.test.ts (34 tests | 2 failed) 112223ms
+   ✓ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     ✓ river-190-2: an edge along a river has its course, no side over water, none shorter than a metre 2710ms
+     ✓ river-239-1: an edge along a river has its course, no side over water, none shorter than a metre 1273ms
+     ✓ river-413-1: an edge along a river has its course, no side over water, none shorter than a metre 579ms
+     ✓ cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 7319ms
+     ✓ relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre 2846ms
+     ✓ relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre 1186ms
+     ✓ relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre 2621ms
+     ✓ relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 6587ms
+     ✓ relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre 28986ms
+     ✓ a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch 390ms
+     ✓ an edge that keeps off the water, or on level ground without any: not a byte moves 603ms
+   ✓ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ✓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank 880ms
+     ✓ a crossing gives none: neither its chord nor an edge without water 698ms
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (21)
+     ✓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 6729ms
+     ✓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 23158ms
+     ✓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 6926ms
+     ✓ relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight 5065ms
+     ✓ TWO: straight, the outward turns told with their angles, no corner beside a gate 227ms
+     ✓ BETWEEN: straight, the outward turns told with their angles, no corner beside a gate 203ms
+     ✓ THREE: straight, the outward turns told with their angles, no corner beside a gate 174ms
+     ✓ SHORT: straight, the outward turns told with their angles, no corner beside a gate 149ms
+     ✓ AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place 180ms
+     × SENT BACK: a gate the first putting places, no lawful cut on the sides that are there: it goes back to its old place, told as missed 205ms
+     × SENT BACK: a gate the first putting places, its nearest cut there over three bands off: it goes back to its old place, told as far 180ms
+     ✓ the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut 262ms
+     ✓ flat-1-wall1: no side is cut beside a gate, and not a byte moves 676ms
+     ✓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves 320ms
+     ✓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves 757ms
+     ✓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves 1786ms
+     ✓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves 1530ms
+     ✓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves 2686ms
+     ✓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves 2074ms
+     ✓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves 883ms
+     ✓ river-9-wall2: no side is cut beside a gate, and not a byte moves 1364ms
+ ✓ |layout| test/enceinte/course.test.ts (58 tests) 204941ms
+   ✓ the shape on hand rings (18)
+     ✓ P1: on level ground the points keep their places on the edge, and no side is over 77 m 705ms
+     ✓ P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 683ms
+     ✓ P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 2915ms
+     ✓ P3: a gate on a tip of 25 degrees slides along its street to the straight side 1013ms
+     ✓ P4: a slanting river is crossed by the shortest chord the slides allow 448ms
+     ✓ a wide river: the ends slide only as far as the whole chord keeps the band 1264ms
+     ✓ a slid crossing keeps the clearance too: a river that narrows outward 1053ms
+     ✓ P12: a gate with a river's bank inside its arm turns outward, and is told with its angle 477ms
+     ✓ P5: between a crossing and a gate 28 m from it stands no point 473ms
+     ✓ a street that ends just outside the edge draws its side out to it 310ms
+     ✓ a point the ground draws inward stops 2 m short of the core (N-111) 11190ms
+     ✓ gates at one place, alone on the ring, leave the whole ring to its points 313ms
+     ✓ a pond across the edge is passed on dry land 408ms
+   ✓ the stored CITY edges (22)
+     ✓ P6: flat-1-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 6990ms
+     ✓ P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 3693ms
+     ✓ P6: relief-3000-8-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 7944ms
+     ✓ P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 17451ms
+     ✓ P6: relief-60-5-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 17516ms
+     ✓ P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 30156ms
+     ✓ P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 19206ms
+     ✓ P6: relief-60-coarse-197-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 7689ms
+     ✓ P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 35741ms
+     ✓ P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 12088ms
+     ✓ P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore 673ms
+     ✓ P7, P9, P12, P14: relief-3000-7-wall1: in few steps, every outward turn told, no end beside a corner of its shore 309ms
+     ✓ P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore 865ms
+     ✓ P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1826ms
+     ✓ P7, P9, P12, P14: relief-60-5-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1664ms
+     ✓ P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 2713ms
+     ✓ P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore 2065ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 885ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore 3974ms
+     ✓ P7, P9, P12, P14: river-9-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1393ms
+     ✓ P15: a gate whose street meets its side far along the wall stands there, on its street 841ms
+     ✓ P8: the input is unchanged, two calls and the edge the other way round give the same bytes 1466ms
+   ✓ P10: why there is no course, and what is left as it was (16)
+     ✓ over the core: a core that reaches farther across the edge than the wall can go round it 661ms
+     ✓ over water: a pond lies across the edge, and a gate in it stays where it was 655ms
+     ✓ out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 344ms
+     ✓ a gate whose street misses its side keeps its place, and the reason is given 334ms
+     ✓ no gate stands within 54 cm of water 855ms
+     ✓ a side stands half a metre clear of water 605ms
+     ✓ a crossing whose cheapest chord cannot be cleared takes the next 948ms
+     ✓ a crossing no pair of ends clears stays as it was found, and the reason is given 420ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > SENT BACK: a gate the first putting places, no lawful cut on the sides that are there: it goes back to its old place, told as missed
+AssertionError: expected [ [ 'gate', +0, 'outward' ] ] to deeply equal [ [ 'gate', +0, 'missed' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "gate",
+      0,
+-     "missed",
++     "outward",
+    ],
+  ]
+
+ ❯ test/enceinte/repair.test.ts:230:55
+    228|     expect(c.gates[0]).toEqual(i.streets[0].at);
+    229|     expect(c.line.filter((p) => same(p, i.streets[0].at))).toHaveLengt…
+    230|     expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual([['gate'…
+       |                                                       ^
+    231|     expect(nearest(c.line)).toBeGreaterThan(26);
+    232|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > SENT BACK: a gate the first putting places, its nearest cut there over three bands off: it goes back to its old place, told as far
+AssertionError: expected [ [ 'gate', +0, 'outward' ] ] to deeply equal [ [ 'gate', +0, 'far' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "gate",
+      0,
+-     "far",
++     "outward",
+    ],
+  ]
+
+ ❯ test/enceinte/repair.test.ts:230:55
+    228|     expect(c.gates[0]).toEqual(i.streets[0].at);
+    229|     expect(c.line.filter((p) => same(p, i.streets[0].at))).toHaveLengt…
+    230|     expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual([['gate'…
+       |                                                       ^
+    231|     expect(nearest(c.line)).toBeGreaterThan(26);
+    232|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 90 passed (92)
+   Start at  18:33:33
+   Duration  208.06s (tests 98%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s17/mut/e-sent-back-untold.json

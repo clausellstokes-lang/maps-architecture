@@ -1,0 +1,109 @@
+
+### corepack pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=/home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3i-point-between-two-gates.json packages/layout/test/enceinte/repair.test.ts -t LINE 3
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s16/mA
+
+ ❯ |layout| test/enceinte/repair.test.ts (32 tests | 3 failed | 13 skipped) 56981ms
+   ↓ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     ↓ river-190-2: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ river-239-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ river-413-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+     ↓ a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch
+     ↓ an edge that keeps off the water, or on level ground without any: not a byte moves
+   ↓ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ↓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank
+     ↓ a crossing gives none: neither its chord nor an edge without water
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (19)
+     ✓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 8162ms
+     ✓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 22856ms
+     ✓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 6979ms
+     ✓ relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight 5077ms
+     ✓ TWO: straight, the outward turns told with their angles, no corner beside a gate 179ms
+     × BETWEEN: straight, the outward turns told with their angles, no corner beside a gate 195ms
+     × THREE: straight, the outward turns told with their angles, no corner beside a gate 206ms
+     × SHORT: straight, the outward turns told with their angles, no corner beside a gate 165ms
+     ✓ AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place 193ms
+     ✓ the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut 313ms
+     ✓ flat-1-wall1: no side is cut beside a gate, and not a byte moves 842ms
+     ✓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves 396ms
+     ✓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves 1014ms
+     ✓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves 2204ms
+     ✓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves 1694ms
+     ✓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves 2685ms
+     ✓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves 1838ms
+     ✓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves 741ms
+     ✓ river-9-wall2: no side is cut beside a gate, and not a byte moves 1237ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > BETWEEN: straight, the outward turns told with their angles, no corner beside a gate
+AssertionError: gate 0: expected 74.92 to be less than or equal to 0.5
+ ❯ test/enceinte/repair.test.ts:114:123
+    112| function outward(c: Course, want: readonly (readonly [number, number])…
+    113|   expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual(want.map((…
+    114|   want.forEach(([, deg], i) => expect(Math.abs((c.held[i].turnCdeg as …
+       |                                                                                                                           ^
+    115| }
+    116|
+ ❯ outward test/enceinte/repair.test.ts:114:8
+ ❯ test/enceinte/repair.test.ts:196:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > THREE: straight, the outward turns told with their angles, no corner beside a gate
+AssertionError: gate 0: expected 24.75 to be less than or equal to 0.5
+ ❯ test/enceinte/repair.test.ts:114:123
+    112| function outward(c: Course, want: readonly (readonly [number, number])…
+    113|   expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual(want.map((…
+    114|   want.forEach(([, deg], i) => expect(Math.abs((c.held[i].turnCdeg as …
+       |                                                                                                                           ^
+    115| }
+    116|
+ ❯ outward test/enceinte/repair.test.ts:114:8
+ ❯ test/enceinte/repair.test.ts:196:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > SHORT: straight, the outward turns told with their angles, no corner beside a gate
+AssertionError: expected [ [ 'gate', +0, 'outward' ], …(1) ] to deeply equal [ [ 'gate', +0, 'outward' ] ]
+
+- Expected
++ Received
+
+@@ -2,6 +2,11 @@
+    [
+      "gate",
+      0,
+      "outward",
+    ],
++   [
++     "gate",
++     1,
++     "outward",
++   ],
+  ]
+
+ ❯ outward test/enceinte/repair.test.ts:113:53
+    111| /** The gates told as outward with their angles in degrees, to half a …
+    112| function outward(c: Course, want: readonly (readonly [number, number])…
+    113|   expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual(want.map((…
+       |                                                     ^
+    114|   want.forEach(([, deg], i) => expect(Math.abs((c.held[i].turnCdeg as …
+    115| }
+ ❯ test/enceinte/repair.test.ts:196:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 16 passed | 13 skipped (32)
+   Start at  17:03:52
+   Duration  60.31s (tests 95%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s16/mut/3i-point-between-two-gates.json
