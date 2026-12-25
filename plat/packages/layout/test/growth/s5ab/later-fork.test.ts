@@ -6,7 +6,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { dijkstra, graphFromEdges, STAGES, type KernelTx, type LatticePoint, type StageId } from '@plat/kernel';
 import type { Way } from '@plat/model';
-import { commitS3Slice, flatFixture, growthStart, mainRoadsStep, mainRoadStream, s3Slice, type GrowthStage, type GrowthState, type Lattice, type S4Output } from '../../../src/index.js';
+import { commitS3Slice, flatFixture, growthStart, mainRoadsStep, mainRoadStream, s3Slice, traceStep, type GrowthStage, type GrowthState, type Lattice, type S4Output } from '../../../src/index.js';
 import { drawRings } from '../../../src/fixtures/flat.js';
 import { forkCourse } from '../../../src/growth/mainRoads.js';
 import { bendsOf } from '../../../src/siting/course.js';
@@ -389,5 +389,27 @@ describe('a later road that doubles back is laid again, its gate kept', () => {
     const at = laid.road.nodes.indexOf(laid.road.pick.edge[0]);
     for (const v of laid.road.nodes.slice(at - 3, at + 5)) expect(laid.road.points).toContainEqual(laid.state.slice.lattice.points[v]);
     expect(laid.bends.nearCm + 10_000 * laid.bends.turnBacks).toBeLessThan(first.bends.nearCm + 10_000 * first.bends.turnBacks);
+  });
+
+  it('relief-3000 CITY 2, the last stage: a road that parts out in the open is laid again too, whole, and comes less near itself', { timeout: 300_000 }, () => {
+    const [laid, first] = [true, false].map((on) => {
+      const state = deriveToS5(RELIEF_3000, 2, 'default');
+      const stream = mainRoadStream(state.slice);
+      for (const r of [mainRoadsStep(state, 2, stream), traceStep(state, 2)]) expect(r.ok).toBe(true);
+      // The second wall stands as the town has it; the switch is thrown for the last stage's roads alone.
+      calm.on = on;
+      calm.asked = [];
+      const m = mainRoadsStep(state, 3, stream);
+      if (!m.ok) throw new Error(`later-fork.test: ${m.code} ${m.detail}`);
+      const near = state.slice.site.tables.table('ways').num('primary', 'separationM') * 100;
+      const forked = m.value.roads.filter((r) => r.forked);
+      // Each course was handed to `calmCourse` from its first node on, no neighbour held at either end.
+      for (const r of forked) expect(calm.asked.some((q) => q.after === -1 && q.nodes[0] === r.nodes[0])).toBe(true);
+      const bends = forked.map((r) => bendsOf(r.nodes.map((v) => state.slice.lattice.points[v]), near));
+      return { forked, measure: bends.reduce((s, b) => s + b.nearCm + 10_000 * b.turnBacks, 0) };
+    });
+    expect(laid.forked.length).toBeGreaterThan(0);
+    expect(laid.forked.map((r) => r.nodes)).not.toEqual(first.forked.map((r) => r.nodes));
+    expect(laid.measure).toBeLessThan(first.measure);
   });
 });
