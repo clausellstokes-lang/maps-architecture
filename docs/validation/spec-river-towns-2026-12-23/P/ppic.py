@@ -16,11 +16,12 @@ def load(fs,tag=None):
 A,B=load(bf),load(af); A2=A; K=2; S=640*K; M=28*K; T=86*K; C=74*K; n=len(sel); W=M+(S+M)*n; H=T+2*(S+C)+10*K
 fn=lambda z,b=False: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf'%('-Bold' if b else ''),z*K)
 im=Image.new('RGB',(W,H),'#ffffff'); g=ImageDraw.Draw(im); g.text((M,20*K),'Houses outside the walls (red-brown): only along the roads at the gates (above), and with a few rows of plots along the wall as well (below, dark red)',fill='#222',font=fn(23,True))
-R=1500 # metres shown from the middle
+R=1700 # metres shown from the middle
 def town(d,x0,y0,cap,sub):
     cx,cy=d['centre']; s=Image.new('RGB',(S,S),'#e9efdc'); h=ImageDraw.Draw(s); q=lambda p:((S/2+(p[0]-cx)/100/R*S/2),(S/2-(p[1]-cy)/100/R*S/2))
     e=d['stages'][-1].get('outline'); 
     if e: h.polygon([q(p) for p in e],fill='#c9705a')
+    for r in d['stages'][-1].get('loose') or []: h.polygon([q(p) for p in r],fill='#c9705a')
     h.polygon([q(p) for p in d['walls'][-1]['ring']],fill='#e6d3b1')
     for w in d['water']: h.polygon([q(p) for p in w],fill='#7fb2d6')
     for w in d.get('net') or []:

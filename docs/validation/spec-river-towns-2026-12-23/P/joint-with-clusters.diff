@@ -15,7 +15,7 @@ index 00000000..92f4bd05
 +export function stats(r: P[]): { len: number; area: number; v: number; sharp: number; minSide: number } { let len = 0, area = 0, sharp = 0, ms = Infinity; const n = r.length; for (let i = 0; i < n; i++) { const o = r[(i + n - 1) % n], p = r[i], q = r[(i + 1) % n]; const l = Math.hypot(q.x - p.x, q.y - p.y); len += l; ms = Math.min(ms, l); area += p.x * q.y - q.x * p.y; const ux = p.x - o.x, uy = p.y - o.y, vx = q.x - p.x, vy = q.y - p.y; if (Math.abs(Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)) > (80 * Math.PI) / 180) sharp++; } return { len: Math.round(len), area: Math.round(area / 2e4), v: n, sharp, minSide: Math.round(ms) }; }
 diff --git a/plat/bench/fr/town.mts b/plat/bench/fr/town.mts
 new file mode 100644
-index 00000000..1f81fc03
+index 00000000..c8293654
 --- /dev/null
 +++ b/plat/bench/fr/town.mts
 @@ -0,0 +1,69 @@
@@ -72,7 +72,7 @@ index 00000000..1f81fc03
 +      walls.push({ stage: e.stage, ring, main: mine.filter((g: any) => g.kind === 'main').flatMap(gateAt).map(xy), water: mine.filter((g: any) => g.kind !== 'main').map((g: any) => gateAt(g).map(xy)), off, offAt });
 +    }
 +    const g = get('s5.growth'); const s3 = get('s3.slice') ?? g?.slice;
-+    const st = (g?.stages ?? []).map((s: any) => { const b = s.boundary; return { k: s.k, walled: s.walled, n: s.count.n, short: s.short, picks: s.picks.map((q: any) => Math.round(q.bearingCdeg / 100)), pickN: s.picks.map((q: any) => q.alternatives.length), crossings: s.crossings.map((c: any) => Math.round(c.bearingCdeg / 100)), roads: s.roads.map((q: any) => ({ id: q.way.id, pick: Math.round(q.pick.bearingCdeg / 100) })), unserved: s.unserved.map((q: any) => q.why), outline: b?.set.outline.map((q: Q) => [q.x, q.y]), rings: b?.set.rings, passes: b?.set.smoothPasses, landHa: b ? +(b.landCm2 / 1e10 * 100).toFixed(2) / 1 : null, selHa: b ? b.set.landCm2 / 1e8 : null, askHa: b ? b.askedCm2 / 1e8 : null, capped: b?.capped }; });
++    const st = (g?.stages ?? []).map((s: any) => { const b = s.boundary; return { loose: b?.loose?.map((r: any) => r.map((p: any) => [p.x, p.y])), k: s.k, walled: s.walled, n: s.count.n, short: s.short, picks: s.picks.map((q: any) => Math.round(q.bearingCdeg / 100)), pickN: s.picks.map((q: any) => q.alternatives.length), crossings: s.crossings.map((c: any) => Math.round(c.bearingCdeg / 100)), roads: s.roads.map((q: any) => ({ id: q.way.id, pick: Math.round(q.pick.bearingCdeg / 100) })), unserved: s.unserved.map((q: any) => q.why), outline: b?.set.outline.map((q: Q) => [q.x, q.y]), rings: b?.set.rings, passes: b?.set.smoothPasses, landHa: b ? +(b.landCm2 / 1e10 * 100).toFixed(2) / 1 : null, selHa: b ? b.set.landCm2 / 1e8 : null, askHa: b ? b.askedCm2 / 1e8 : null, capped: b?.capped }; });
 +    if (g) { const hh = heightAt(g.slice.site.terrain); const wr = g.slice.lattice.costs.water.faces.map((f: any) => ({ ring: f })); const Qs = (l: any[]) => { const q = l.map((a: any) => ({ x: a[0], y: a[1] })); return area2(q) < 0 ? q.reverse() : q; }; for (const w of walls) { const e = st.find((x: any) => x.k === w.stage)?.outline; w.g = groundOf(Qs(w.ring), hh, wr); w.ge = e ? groundOf(Qs(e), hh, wr) : null; } }
 +    const water = (g?.slice.lattice.costs.water.faces ?? []).map((f: Q[]) => f.map((q) => [q.x, q.y]));
 +
@@ -290,7 +290,7 @@ index 6c2354c8..f857c7a0 100644
    if (!b.ok) return err(b.code, b.detail);
    const u = k.geom.booleans('union', [boundary.slice()], b.value, 'nonzero');
 diff --git a/plat/packages/layout/src/districts/stage.ts b/plat/packages/layout/src/districts/stage.ts
-index 88d6e829..43bb56b6 100644
+index 88d6e829..f602b83a 100644
 --- a/plat/packages/layout/src/districts/stage.ts
 +++ b/plat/packages/layout/src/districts/stage.ts
 @@ -75,7 +75,7 @@ import { countLaw, quarterCount, wardLimit } from './law.js';
@@ -302,21 +302,20 @@ index 88d6e829..43bb56b6 100644
  import { districtCells, mergeCells, minBarrierClass, rosterBuildings, s6TableIn, typingCells } from './table.js';
  import { typeDistricts, type TypingDistrict } from './typing.js';
  import type { Grown, S6Output, S6Report, SeedFeature, WallLine, XY } from './types.js';
-@@ -280,8 +280,11 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
+@@ -280,8 +280,10 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
      };
      // 1. The perimeter.
      const hinterland = mintOne('hinterland', null, HINTERLAND_INDEX).id;
 -    const per = insertChain(o, perimeter, [{ role: 'district_bound', entity: hinterland }], 'mandatory', { closed: true });
 -    if (!per.ok) return err(per.code, `S6: the perimeter: ${per.detail}`);
-+    const rings = (globalThis as { __S6RINGS?: LatticePoint[][] | null }).__S6RINGS;
-+    for (const ring of rings ?? [perimeter]) {
++    for (const ring of [perimeter, ...((globalThis as { __S6RINGS?: LatticePoint[][] }).__S6RINGS ?? [])]) {
 +      const per = insertChain(o, ring, [{ role: 'district_bound', entity: hinterland }], 'mandatory', { closed: true });
 +      if (!per.ok) return err(per.code, `S6: the perimeter: ${per.detail}`);
 +    }
      // 2. The graph and the land.
      const ways = new Map(input.ways.map((w) => [w.id, w]));
      let g: FaceGraph;
-@@ -291,15 +294,32 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
+@@ -291,15 +293,32 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
        return err('E_INVARIANT', (e as Error).message);
      }
      const claimable = g.faces.map((f) => s6Takes(f, 'inside'));
@@ -351,7 +350,7 @@ index 88d6e829..43bb56b6 100644
      const turnStream = (lineage: Readonly<LineageHash>, turn: number) => {
        const tl = lineageHash({ arena: key, unit: lineage, stage: S6, epoch, index: turn, reroll });
        return rng.stream(entityKey(input.seedKey, tl, key), S6, CONCERNS['district.seed'], { reroll, attempt: 0, epoch, salt: 0 });
-@@ -312,8 +332,30 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
+@@ -312,8 +331,30 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
        count: law.n,
        scrapWidthCm: small.scrapWidthCm,
        stripOf: (i) => stripOwnerOf(g.faces[i]),
@@ -382,7 +381,7 @@ index 88d6e829..43bb56b6 100644
      const grownOf = new Map(grown.grown.map((d) => [d.seed.order, d]));
      // 4. The districts' ids and owners.
      const ids = new Map<number, { id: Id; lineage: LineageHash }>();
-@@ -333,7 +375,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
+@@ -333,7 +374,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
        scraps[s.acrossWall ? 'acrossWall' : 'toStrips'] += 1;
        scraps[s.acrossWall ? 'acrossWallFaces' : 'faces'] += faces.length;
      }
@@ -391,7 +390,7 @@ index 88d6e829..43bb56b6 100644
      if (outside.length > 0) {
        const own = setOwner(o, outside, hinterland);
        if (!own.ok) return err(own.code, `S6: the hinterland's owner: ${own.detail}`);
-@@ -344,7 +386,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
+@@ -344,7 +385,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
      const districtIds = new Set([...ids.values()].map((x) => x.id));
      const sideOf = (i: number): Id | null => {
        if (sideIdx[i] >= 0) return (ids.get(sideIdx[i]) as { id: Id }).id;
@@ -1669,7 +1668,7 @@ index 1fc9511e..ce940057 100644
    const w = frame.value.widthCm;
    const h = frame.value.heightCm;
 diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
-index f8d807ff..6651f9d1 100644
+index f8d807ff..03390f09 100644
 --- a/plat/packages/layout/src/growth/boundary.ts
 +++ b/plat/packages/layout/src/growth/boundary.ts
 @@ -1,3 +1,5 @@
@@ -1695,7 +1694,16 @@ index f8d807ff..6651f9d1 100644
  }
  
  /** A stage's boundary (§4.4 S5a *Boundary*). */
-@@ -119,6 +124,8 @@ export interface StageBoundary {
+@@ -104,6 +109,8 @@ export interface StageBoundary {
+   /** The union field the threshold and the level set read (T held at 0 on the enclosure). */
+   readonly field: Field;
+   readonly threshold: Threshold;
++  /** Subject P: the rings of the loose clusters, beside the outline. */
++  readonly loose?: readonly (readonly LatticePoint[])[];
+   /** The selection, the exact contour and the outline (C-0017). */
+   readonly set: LevelSet;
+   /** The land of stages 1 … k asked (cm²). */
+@@ -119,6 +126,8 @@ export interface StageBoundary {
    readonly shortfallCm2: number;
    /** A capped stage that adds no land: folded into the last stage that holds land, its quota with it (reported). */
    readonly folded: boolean;
@@ -1704,7 +1712,7 @@ index f8d807ff..6651f9d1 100644
  }
  
  /**
-@@ -133,7 +140,8 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
+@@ -133,7 +142,8 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
    for (let j = 0; j < k; j += 1) asked += quotas.stagesHa[j] * HA_CM2;
    const field = unionField(T, k >= 2 ? enclosure : null);
    const threshold = stageThreshold(field, asked);
@@ -1714,7 +1722,7 @@ index f8d807ff..6651f9d1 100644
    const enclosureCm2 = enclosure === null || k === 1 ? 0 : landOf(T, enclosure);
    const added = threshold.landCm2 - enclosureCm2;
    return {
-@@ -145,6 +153,7 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
+@@ -145,6 +155,7 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
      askedCm2: asked,
      landCm2: threshold.landCm2,
      enclosureCm2,
@@ -1722,7 +1730,7 @@ index f8d807ff..6651f9d1 100644
      addedCm2: added,
      capped: threshold.capped,
      shortfallCm2: threshold.shortfallCm2,
-@@ -152,9 +161,15 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
+@@ -152,9 +163,15 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
    };
  }
  
@@ -1739,7 +1747,7 @@ index f8d807ff..6651f9d1 100644
  }
  
  /** The re-settled field and the nodes the new roads lowered. */
-@@ -508,6 +523,7 @@ export function traceStage(
+@@ -508,6 +525,7 @@ export function traceStage(
    previousLine: readonly LatticePoint[],
    kernel: Kernel,
    opts: StageTraceOptions,
@@ -1747,7 +1755,7 @@ index f8d807ff..6651f9d1 100644
  ): KernelResult<StageTraceResult> {
    const site = slice.site;
    const arena = opts.key ?? GROUND;
-@@ -530,7 +546,9 @@ export function traceStage(
+@@ -530,7 +548,9 @@ export function traceStage(
    // The outline with the gate vertices in it, each crossed square to its way over the outer strip's width on both sides
    // (the outline's vertices within that reach replaced), so the wall meets the way at its gate and nowhere beside it.
    const reach = stripWidths(site.tables.table('walls').row('era.default')).outer;
@@ -1758,7 +1766,7 @@ index f8d807ff..6651f9d1 100644
      insertOnOutline(
        outline,
        crossings.map((c, i) => ({ at: placed[i], side: c.side, u: c.u })),
-@@ -552,7 +570,7 @@ export function traceStage(
+@@ -552,7 +572,7 @@ export function traceStage(
      forced: false,
    }));
    const spans = standingSpans(kernel, arena, water);
@@ -1767,7 +1775,7 @@ index f8d807ff..6651f9d1 100644
      const again = placeGateVertices(kernel, arena, o, crossings, outline, wet);
      if (!again.ok) return err(again.code, `S5a: the gate vertices could not be put on their ways: ${again.detail}`);
      const moved = again.value.placed.findIndex((q, i) => q.x !== placed[i].x || q.y !== placed[i].y);
-@@ -560,7 +578,7 @@ export function traceStage(
+@@ -560,7 +580,7 @@ export function traceStage(
      return ok(null);
    }, () => brokenSpan(kernel, arena, spans), 'S5a: the trace');
    const ctx = siteContext(site);
@@ -1776,7 +1784,7 @@ index f8d807ff..6651f9d1 100644
      boundary,
      sites,
      [plaza],
-@@ -575,8 +593,22 @@ export function traceStage(
+@@ -575,8 +595,22 @@ export function traceStage(
        enceinteId: opts.enceinteId ?? `enceinte:${String(k)}`,
        core: [previousLine],
        batchStage: STAGES.S5,
@@ -1799,7 +1807,7 @@ index f8d807ff..6651f9d1 100644
    if (!traced.ok) return err(traced.code, traced.detail);
    // The trace committed through the armed batch and no other (C-0452 (14)): the splits and the span proof ran there.
    if (host.batches() !== 1) return err('E_INVARIANT', `S5a: the trace committed through ${String(host.batches())} batches of S5a's seam, not its one (C-0452 (14))`);
-@@ -943,3 +975,92 @@ export const MAINROAD_CONCERN = CONCERNS['growth.mainroad'];
+@@ -943,3 +977,98 @@ export const MAINROAD_CONCERN = CONCERNS['growth.mainroad'];
  export const S5_STAGE = STAGES.S5 as StageId;
  
  export { PLAZA_ID };
@@ -1884,6 +1892,12 @@ index f8d807ff..6651f9d1 100644
 +      const t = dijkstraTree(graph, q.at.slice().sort((x, y) => x - y)).dist;
 +      for (let u = 0; u < g.n; u += 1) if (t[u] / w[i] < best[u]) { best[u] = t[u] / w[i]; gate[u] = i; }
 +    });
++    // Subject P: a road's suburb ends at a reach of its own from its gate, by its weight; what it cannot take there the others take.
++    const cap = (globalThis as { __REACH?: number }).__REACH;
++    if (cap !== undefined) {
++      const least = (globalThis as { __REACH0?: number }).__REACH0 ?? 600;
++      gates.forEach((q, i) => { const R = (least + (cap - least) * w[i]) * 100; const p = lattice.points[q.at[0]]; for (let u = 0; u < g.n; u += 1) if (gate[u] === i && (lattice.points[u].x - p.x) ** 2 + (lattice.points[u].y - p.y) ** 2 > R * R) best[u] = Infinity; });
++    }
 +    for (let u = 0; u < g.n; u += 1) if (enclosure[u] === 1) best[u] = 0;
 +    return { lattice, T: best, road, a, gate, gateU: old >= 0 ? w.map((x) => x * x) : gates.map((_, i) => draws[i]), gateOn: on, gateAt: gates.map((q) => q.at[0]) } as Field;
 +  }
@@ -1929,13 +1943,13 @@ index 32efe2e0..d8d1c66e 100644
    const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });
 diff --git a/plat/packages/layout/src/growth/clusters.ts b/plat/packages/layout/src/growth/clusters.ts
 new file mode 100644
-index 00000000..6e935798
+index 00000000..136604ec
 --- /dev/null
 +++ b/plat/packages/layout/src/growth/clusters.ts
-@@ -0,0 +1,225 @@
+@@ -0,0 +1,243 @@
 +// Trial (subject P): loose clusters of plots outside the last wall, besides the gate roads' suburbs and the rows along the wall. Each
 +// stands on a main road beyond the end of its suburb, or on a side lane of its own that leaves such a road; between it and the town
-+// lies open land, and only the road's own strip joins the two, so the stage's edge stays one ring. Their land comes out of the stage's
++// lies open land, so each has a ring of its own beside the stage's edge. Their land comes out of the stage's
 +// drawn share. Shapes are exact, not the lattice's: a band one plot deep along the road or the lane.
 +import type { Kernel, LatticePoint, Stream } from '@plat/kernel';
 +import { insideRing } from '../siting/geom.js';
@@ -1943,7 +1957,9 @@ index 00000000..6e935798
 +
 +type XY = { readonly x: number; readonly y: number };
 +export interface Cluster {
-+  readonly kind: 'road' | 'lane';
++  /** `gate`: on a lane by the gate; `fork`: on the road near it; `road`, `wedge`: a hamlet on the road, or on a lane into the open land between two roads. */
++  readonly kind: 'gate' | 'fork' | 'road' | 'wedge';
++  readonly large: boolean;
 +  readonly way: string;
 +  /** Along the road from the wall: where the suburb ends, and where the cluster (or its lane) begins; the cluster's length (cm). */
 +  readonly fromCm: number;
@@ -1952,19 +1968,19 @@ index 00000000..6e935798
 +  readonly sides: number;
 +  readonly depthCm: number;
 +  readonly areaCm2: number;
-+  readonly lane: LatticePoint[] | null;
-+  /** The land: convex pieces, counter-clockwise; and the strip of the road that joins it to the town. */
++  readonly lanes: LatticePoint[][];
++  /** The land: convex pieces, counter-clockwise. */
 +  readonly pieces: LatticePoint[][];
-+  readonly neck: LatticePoint[][];
 +}
 +export interface Clusters { readonly list: Cluster[]; readonly areaCm2: number; readonly wanted: number; readonly failed: string[] }
-+const G = globalThis as { __CLN0?: number; __CLN1?: number; __CLSHARE?: number; __CLLANE?: number; __CLL0?: number; __CLL1?: number; __CLG0?: number; __CLG1?: number; __CLR0?: number; __CLR1?: number; __CLFAR?: number };
++const G = globalThis as { __CLSHARE?: number; __CLHA?: number; __CLBIG?: number };
 +const dist = (a: XY, b: XY): number => Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2);
 +const lat = (p: XY): LatticePoint => ({ x: Math.round(p.x), y: Math.round(p.y) }) as LatticePoint;
-+/** Half the width of the strip that joins a cluster to the town (cm): inside a main road's own 8 m. */
++/** How far a one-sided cluster's ring reaches over its road to the bare side (cm): inside a main road's own 8 m. */
 +const NECK_CM = 350;
-+export const CLUSTER_ROWS = 16;
-+export const CLUSTER_DRAWS = 4 + 8 * CLUSTER_ROWS;
++export const CLUSTER_ROWS = 24;
++export const CLUSTER_SIDES = 6;
++export const CLUSTER_DRAWS = 2 + CLUSTER_SIDES + 8 * CLUSTER_ROWS;
 +
 +function segGap(p: XY, a: XY, b: XY): number {
 +  const l2 = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
@@ -2017,12 +2033,15 @@ index 00000000..6e935798
 + */
 +export function drawClusters(lattice: Lattice, wall: readonly XY[], outline: readonly XY[], askedCm2: number, roads: readonly { way: string; points: readonly XY[] }[], waters: readonly (readonly XY[])[], stream: Stream): Clusters {
 +  const d = Array.from({ length: CLUSTER_DRAWS }, () => stream.float01());
-+  const [n0, n1] = [G.__CLN0 ?? 2, G.__CLN1 ?? 8];
-+  const wanted = n0 + Math.floor(d[0] * (n1 - n0 + 1));
-+  const lean = d[1] * 2 * Math.PI;
++  // One for every 13.5 ha outside, 2 to 8.
++  const wanted = Math.max(2, Math.min(8, Math.round(askedCm2 / 1e8 / (G.__CLHA ?? 13.5))));
++  // The sides of the town: about one in three has none, the others differ. The sixths begin at a drawn bearing.
++  const turnBy = d[0] * 2 * Math.PI;
++  const side = Array.from({ length: CLUSTER_SIDES }, (_, k) => Math.max(0, d[2 + k] - 1 / 3) * 1.5);
++  if (side.every((v) => v === 0)) side[Math.floor(d[1] * CLUSTER_SIDES)] = 1;
 +  const c = wall.reduce((s, p) => ({ x: s.x + p.x / wall.length, y: s.y + p.y / wall.length }), { x: 0, y: 0 });
 +  // The roads that leave the wall, outward from their last crossing to where another main road comes near.
-+  const out: { way: string; line: ReturnType<typeof lineOf>; end: number; from: number; share: number; inner: XY[] }[] = [];
++  const out: { way: string; line: ReturnType<typeof lineOf>; end: number; from: number; share: number; }[] = [];
 +  for (const r of roads) {
 +    const pts = insideRing(wall, r.points[r.points.length - 1], true) ? [...r.points].reverse() : [...r.points];
 +    let last = -1;
@@ -2034,7 +2053,7 @@ index 00000000..6e935798
 +    let from = 0;
 +    for (let s = 0; s < line.L; s += 1_000) if (insideRing(outline, line.at(s), true)) from = s; else if (s > from + 20_000) break;
 +    const bear = Math.atan2(b.y - c.y, b.x - c.x);
-+    out.push({ way: r.way, line, end: line.L, from, share: 0.15 + 0.85 * ((1 + Math.cos(bear - lean)) / 2) ** 2, inner: lineOf([b, ...pts.slice(0, last + 1).reverse()]).cut(0, 10_000).reverse() });
++    out.push({ way: r.way, line, end: line.L, from, share: side[Math.floor((((bear - turnBy) / (2 * Math.PI)) % 1 + 1) % 1 * CLUSTER_SIDES) % CLUSTER_SIDES], });
 +  }
 +  // A road is asked as far as the place where another that leaves the wall comes near.
 +  for (const r of out) for (let s = 12_000; s < r.line.L; s += 2_000) {
@@ -2055,61 +2074,78 @@ index 00000000..6e935798
 +  const cores: XY[][] = [];
 +  const failed: string[] = [];
 +  let area = 0;
-+  const most = ((G.__CLSHARE ?? 12) / 100) * askedCm2;
-+  const far = (G.__CLFAR ?? 1300) * 100;
-+  for (let i = 0; i < CLUSTER_ROWS && list.length < wanted && out.length > 0; i += 1) {
-+    const [uRoad, uGap, uKind, uLen, uSide, uDepth, uTurn, uBend] = d.slice(4 + 8 * i, 12 + 8 * i);
++  const most = ((G.__CLSHARE ?? 15) / 100) * askedCm2;
++  const far = 140_000;
++  for (let i = 0; i < CLUSTER_ROWS && list.length < wanted; i += 1) {
++    const [uKind, uRoad, uSize, uSide, uDepth, uAt, uTurn, uGap] = d.slice(2 + CLUSTER_SIDES + 8 * i, 10 + CLUSTER_SIDES + 8 * i);
 +    const no = (why: string): void => { failed.push(`row ${String(i)}: ${why}`); };
-+    const lane = uKind < (G.__CLLANE ?? 60) / 100;
-+    const open = out.filter((q) => lane || q.from + ((G.__CLG0 ?? 50) + 70) * 100 <= Math.min(q.end, far));
-+    if (open.length === 0) { no('no road with room'); break; }
++    const kind = uKind < 0.25 ? 'gate' : uKind < 0.5 ? 'fork' : uKind < 0.75 ? 'road' : 'wedge';
++    const lane = kind === 'gate' || kind === 'wedge';
++    const gap = 6_000 + 19_000 * uGap * uGap;
++    const open = out.filter((q) => q.share > 0 && (lane || q.from + 12_000 <= Math.min(q.end, far)));
++    if (open.length === 0) { no('no road with room'); continue; }
 +    const sum = open.reduce((s, r) => s + r.share, 0);
 +    let x = uRoad * sum;
 +    let r = open[0];
 +    for (const q of open) { r = q; x -= q.share; if (x < 0) break; }
-+    const sides = uSide < 0.6 ? 3 : uSide < 0.8 ? 1 : 2; // 1 left, 2 right, 3 both
++    // The size: one in ten large, 3 to 5 ha; the others 0.4 to 2 ha, in the middle 1.2.
++    const big = uSize < (G.__CLBIG ?? 10) / 100;
++    const v = big ? uSize / ((G.__CLBIG ?? 10) / 100) : (uSize - (G.__CLBIG ?? 10) / 100) / (1 - (G.__CLBIG ?? 10) / 100);
++    const want = (big ? 3 + 2 * v : 0.4 + 1.6 * v) * 1e8;
++    const sides = big || want > 1.2e8 ? 3 : uSide < 0.6 ? 3 : uSide < 0.8 ? 1 : 2; // 1 left, 2 right, 3 both
 +    const depth = 3_000 + uDepth * 1_500;
-+    const most1 = (sides === 3 ? 0.5 : 1) * ((12_000 * 10_000) / depth); // no cluster over 1.2 ha
++    const wide = sides === 3 ? 2 * depth : depth;
++    const reach = Math.max(4_000, Math.min(28_000, (big ? want * 0.5 : want) / wide));
++    const lay = (turnTo: 1 | -1): boolean => {
 +    let at: number;
 +    let road: XY[];
-+    let laneLine: XY[] | null = null;
++    const lanes: XY[][] = [];
++    const arms: XY[][] = [];
 +    let access: XY[] = [];
-+    let len: number;
++    let len = reach;
++    const way = (s0: number): XY => { const [q0, q1] = [r.line.at(s0 - 1_500), r.line.at(s0 + 1_500)]; const l = dist(q0, q1); return { x: (q1.x - q0.x) / l, y: (q1.y - q0.y) / l }; };
++    /** A direction 60 to 120 degrees from the road's way out, to its left (1) or right (−1). */
++    const off = (t: XY, s: 1 | -1, u: number): XY => { const a = ((60 + 60 * u) * Math.PI) / 180; return { x: t.x * Math.cos(a) - s * t.y * Math.sin(a), y: t.y * Math.cos(a) + s * t.x * Math.sin(a) }; };
 +    if (lane) {
-+      // The lane leaves its road 100 to 700 m from the gate, through the suburb where one stands there; the plots begin beyond the suburb.
-+      at = (G.__CLA0 ?? 100) * 100 + ((G.__CLA1 ?? 700) - (G.__CLA0 ?? 100)) * 100 * uGap;
-+      len = Math.min(most1, ((G.__CLL0 ?? 80) + ((G.__CLL1 ?? 200) - (G.__CLL0 ?? 80)) * uLen) * 100);
-+      if (at + 3_000 > Math.min(r.end, far)) { no('past the road'); continue; }
++      at = kind === 'gate' ? 3_000 + 12_000 * uAt : 50_000 + 60_000 * uAt;
++      if (at + 3_000 > Math.min(r.end, far)) { no('past the road'); return false; }
 +      const p = r.line.at(at);
-+      const [q0, q1] = [r.line.at(at - 1_500), r.line.at(at + 1_500)];
-+      const l = dist(q0, q1);
-+      const t = { x: (q1.x - q0.x) / l, y: (q1.y - q0.y) / l };
-+      const s = uTurn < 0.5 ? 1 : -1;
-+      const turn = ((60 + 60 * ((2 * uTurn) % 1)) * Math.PI) / 180; // 60 to 120 degrees from the road's way out
-+      const dir = { x: t.x * Math.cos(turn) - s * t.y * Math.sin(turn), y: t.y * Math.cos(turn) + s * t.x * Math.sin(turn) };
++      const dir = off(way(at), (uTurn < 0.5) === (turnTo === 1) ? 1 : -1, (2 * uTurn) % 1);
 +      const on = (v: number): XY => ({ x: p.x + dir.x * v, y: p.y + dir.y * v });
 +      let edge = 0;
-+      for (let v = 500; v <= 40_000; v += 500) if (insideRing(outline, on(v), true)) edge = v;
-+      const start = edge === 0 ? 0 : edge + 4_000 + 8_000 * uBend;
-+      if (start + len > (G.__CLREACH ?? 400) * 100) { no('the lane too long'); continue; }
-+      const bend = ((((uBend * 7) % 1) - 0.5) * 50 * Math.PI) / 180;
++      for (let v = 500; v <= 50_000; v += 500) if (insideRing(outline, on(v), true)) edge = v;
++      let start = edge === 0 ? 0 : edge + gap;
++      // A hamlet in the wedge stands 200 to 500 m off its road.
++      if (kind === 'wedge') start = Math.max(start, 20_000 + 30_000 * uGap - len / 2);
++      if (start > 0 && start + len > 65_000) { no('the lane too long'); return false; }
++      const bend = ((((uGap * 7) % 1) - 0.5) * 50 * Math.PI) / 180;
 +      const mid = on(start + len * 0.5);
 +      const dir2 = { x: dir.x * Math.cos(bend) - dir.y * Math.sin(bend), y: dir.y * Math.cos(bend) + dir.x * Math.sin(bend) };
 +      const end = { x: mid.x + dir2.x * len * 0.5, y: mid.y + dir2.y * len * 0.5 };
 +      road = [on(start), mid, end];
-+      laneLine = [p, mid, end];
++      lanes.push([p, mid, end]);
 +      access = start === 0 ? [] : [p, on(start + 200)];
 +      let clear = true;
-+      for (let v = 1_000; v <= start && clear; v += 1_000) clear = sound(on(v)) && !insideRing(wall, on(v), true) && ringGap(on(v), wall) >= 3_000 && !out.some((o) => o !== r && lineGap(on(v), o.line.cut(0, o.line.L)) < 3_000) && (v < 3_000 || lineGap(on(v), r.line.cut(0, r.line.L)) > 2_000);
-+      if (!clear) { no('the lane barred'); continue; }
++      for (let v = 1_000; v <= start && clear; v += 1_000) clear = sound(on(v)) && !insideRing(wall, on(v), true) && ringGap(on(v), wall) >= 2_500 && !out.some((o) => o !== r && lineGap(on(v), o.line.cut(0, o.line.L)) < 3_000) && !cores.some((k) => k.some((q) => dist(q, on(v)) < 3_000)) && (v < 3_000 || lineGap(on(v), r.line.cut(0, r.line.L)) > 2_000);
++      if (!clear) { no('the lane barred'); return false; }
 +    } else {
-+      const room = Math.min(r.end, far) - r.from;
-+      const [g0, g1] = [(G.__CLG0 ?? 50) * 100, (G.__CLG1 ?? 250) * 100];
-+      if (room < g0 + 7_000) { no('past the road'); continue; }
-+      at = r.from + Math.min(room - 7_000, g0 + (g1 - g0) * uGap * uGap);
-+      len = ((G.__CLR0 ?? 60) + ((G.__CLR1 ?? 180) - (G.__CLR0 ?? 60)) * uLen) * 100;
-+      len = Math.min(len, most1, Math.min(r.end, far) - at);
++      const lead = r.from === 0 ? 0 : r.from + gap;
++      at = Math.max(lead, kind === 'fork' ? 15_000 + 20_000 * uAt : 70_000 + 55_000 * uAt);
++      if (at + 6_000 > Math.min(r.end, far)) { no('past the road'); return false; }
++      len = Math.min(len, Math.min(r.end, far) - at);
 +      road = r.line.cut(at, at + len);
++      if (big) {
++        // The large one has one or two lanes of its own out of its middle, plots on both sides.
++        const rest = Math.max(0, want - len * wide);
++        const each = Math.min(24_000, rest / wide / 2);
++        const p = r.line.at(at + len / 2);
++        for (const s of [1, -1] as const) if (each > 6_000) {
++          const dir = off(way(at + len / 2), s, (uTurn + (s < 0 ? 0.5 : 0)) % 1);
++          const q = (v: number): XY => ({ x: p.x + dir.x * v, y: p.y + dir.y * v });
++          arms.push([q(0), q(depth + each)]);
++          lanes.push([q(0), q(depth + each)]);
++        }
++      }
 +    }
 +    const [L, R] = [(sides & 1) !== 0 ? depth : lane ? 200 : NECK_CM, (sides & 2) !== 0 ? depth : lane ? 200 : NECK_CM];
 +    // The ground asked by points 10 m apart over the band, and what stands near it.
@@ -2123,43 +2159,53 @@ index 00000000..6e935798
 +      const m = { x: -(q.y - o.y) / l, y: (q.x - o.x) / l };
 +      for (const v of [-R, -R / 2, 0, L / 2, L]) if (!lane || access.length > 0 || s > 500) probe.push({ x: p.x + m.x * v, y: p.y + m.y * v });
 +    }
-+    if (probe.some((p) => !sound(p))) { no('ground'); continue; }
-+    if (probe.some((p) => insideRing(wall, p, true) || ringGap(p, wall) < 6_000)) { no('at the wall'); continue; }
-+    if (probe.some((p) => insideRing(outline, p, true) || ringGap(p, outline) < 4_000)) { no('at a suburb'); continue; }
-+    if (cores.some((k) => probe.some((p) => k.some((q) => dist(p, q) < 6_000)))) { no('at another'); continue; }
-+    if (out.some((o) => o !== r && probe.some((p) => lineGap(p, o.line.cut(0, o.line.L)) < 3_000))) { no('at a road'); continue; }
-+    const pieces = band(road, L, R);
-+    const size = (lane ? len : core.L) * (((sides & 1) !== 0 ? depth : 0) + ((sides & 2) !== 0 ? depth : 0));
-+    if (area + size > most) { no('over the share'); continue; }
-+    if (lane && r.line.cut(0, r.line.L).length > 0 && probe.some((p, q) => q > 14 && lineGap(p, r.line.cut(0, r.line.L)) < 1_500)) { no('at its own road'); continue; }
-+    const neck = [...(access.length > 0 ? band(access, 140, 140) : []), ...band([...r.inner.slice(0, -1), ...r.line.cut(0, at + 300)], NECK_CM, NECK_CM)];
-+    list.push({ kind: lane ? 'lane' : 'road', way: r.way, fromCm: r.from, atCm: at, lengthCm: len, sides, depthCm: depth, areaCm2: size, lane: laneLine === null ? null : laneLine.map(lat), pieces, neck });
++    for (const a of arms) { const k = lineOf(a); for (let s = 0; s <= k.L; s += 1_000) { const p = k.at(s); const m = { x: -(a[1].y - a[0].y) / k.L, y: (a[1].x - a[0].x) / k.L }; for (const w of [-depth, 0, depth]) probe.push({ x: p.x + m.x * w, y: p.y + m.y * w }); } }
++    if (probe.some((p) => !sound(p))) { no('ground'); return false; }
++    if (probe.some((p) => insideRing(wall, p, true) || ringGap(p, wall) < 6_000)) { no('at the wall'); return false; }
++    if (probe.some((p) => insideRing(outline, p, true) || ringGap(p, outline) < 6_000)) { no('at a suburb'); return false; }
++    if (cores.some((k) => probe.some((p) => k.some((q) => dist(p, q) < 8_000)))) { no('at another'); return false; }
++    if (out.some((o) => o !== r && probe.some((p) => lineGap(p, o.line.cut(0, o.line.L)) < 3_000))) { no('at a road'); return false; }
++    const pieces = [...band(road, L, R), ...arms.flatMap((a) => band(a, depth, depth))];
++    const size = core.L * wide + arms.reduce((s, a) => s + (dist(a[0], a[1]) - depth) * 2 * depth, 0);
++    if (size < 0.39e8) { no('too small'); return false; }
++    if (area + size > most) { no('over the share'); return false; }
++    if (probe.some((p) => out.every((o) => dist(p, o.line.at(0)) > 150_000))) { no('too far out'); return false; }
++    if (lane && probe.some((p, q) => q > 14 && lineGap(p, r.line.cut(0, r.line.L)) < 1_500)) { no('at its own road'); return false; }
++    list.push({ kind, large: big, way: r.way, fromCm: r.from, atCm: at, lengthCm: len, sides, depthCm: depth, areaCm2: size, lanes: lanes.map((q) => q.map(lat)), pieces });
 +    area += size;
 +    cores.push(probe);
 +    if (!lane) r.from = at + len;
++    return true;
++    };
++    // A lane that finds no room on its side of the road is tried on the other.
++    if (!lay(1) && lane) lay(-1);
 +  }
 +  return { list, areaCm2: area, wanted, failed };
 +}
 +
-+/** The stage's edge with its clusters, one ring: null where the union gives no ring that holds the edge. */
-+export function edgeWith(kernel: Kernel, outline: readonly LatticePoint[], list: readonly Cluster[]): { ring: LatticePoint[]; rings: number } | string {
-+  const area2 = (r: readonly XY[]): number => r.reduce((s, q, i) => { const z = r[(i + 1) % r.length]; return s + q.x * z.y - z.x * q.y; }, 0);
-+  const u = kernel.geom.booleans('union', [outline.slice()], list.flatMap((c) => [...c.neck, ...c.pieces]), 'nonzero', { by: 'exact' });
-+  if (!u.ok) return `${u.code} ${u.detail}`;
-+  const rings = u.value.filter((r) => area2(r) > 0).sort((a, b) => area2(b) - area2(a));
-+  if (rings.length > 1) ((globalThis as any).__CLREC ??= {}).lost = rings.slice(1).map((r) => [Math.round(area2(r) / 2e4), r.slice(0, 3)]);
-+  return rings.length === 0 ? 'no ring' : { ring: rings[0].slice() as LatticePoint[], rings: rings.length };
-+}
-+
-+/** What the districts read: the town's own ring without the strips, and a ring for each cluster that stands apart. */
++/** The stage's rings: the town's own first, then one for each cluster (a cluster that a suburb grew into is part of the town's). */
 +export function ringsOf(kernel: Kernel, outline: readonly LatticePoint[], list: readonly Cluster[]): LatticePoint[][] | null {
 +  const u = kernel.geom.booleans('union', [outline.slice()], list.flatMap((c) => c.pieces), 'nonzero', { by: 'exact' });
 +  if (!u.ok) return null;
 +  const area2 = (r: readonly XY[]): number => r.reduce((s, q, i) => { const z = r[(i + 1) % r.length]; return s + q.x * z.y - z.x * q.y; }, 0);
 +  return u.value.filter((r) => area2(r) > 2e7).sort((a, b) => area2(b) - area2(a)).map((r) => r.slice() as LatticePoint[]);
 +}
+diff --git a/plat/packages/layout/src/growth/legality.ts b/plat/packages/layout/src/growth/legality.ts
+index 2f9fed89..6142d929 100644
+--- a/plat/packages/layout/src/growth/legality.ts
++++ b/plat/packages/layout/src/growth/legality.ts
+@@ -595,6 +595,9 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+   const hits: { t: number; i: number }[] = [];
+   for (const i of ctx.index.near(Math.min(at.x, q.x) - 1, Math.min(at.y, q.y) - 1, Math.max(at.x, q.x) + 1, Math.max(at.y, q.y) + 1)) {
+     const f = F[i];
++    // Subject P: a step that starts within a centimetre of the stage's boundary and leaves its land is no step: `ignored` passes that
++    // boundary over, and outside nothing would stop the street or its branches. The ring runs counter-clockwise: outside is on the right.
++    if (f.kind === 'boundary' && footOn(at, f.a, f.b).d2 < 1 && (f.b.x - f.a.x) * seg.y - (f.b.y - f.a.y) * seg.x < 0) return reject('angle', deflected, f);
+     if (ignored(f, c)) continue;
+     const x = crossParams(at, q, f.a, f.b);
+     if (x === null || x.t * Math.sqrt(seg.x * seg.x + seg.y * seg.y) < 1) continue;
 diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
-index 3a8a8ea3..7ad92a09 100644
+index 3a8a8ea3..8340b6fd 100644
 --- a/plat/packages/layout/src/growth/mainRoads.ts
 +++ b/plat/packages/layout/src/growth/mainRoads.ts
 @@ -41,18 +41,24 @@ import { routeGraph, routeLadder, type RouteGraph } from '../backbone/route.js';
@@ -2186,7 +2232,7 @@ index 3a8a8ea3..7ad92a09 100644
 +import { GATE_REDRAWS, roundRadius } from '../siting/slice.js';
  import { angularGap, bearingCdeg, distToSegment2, insideRing, quot, segmentsMeet } from '../siting/geom.js';
  import type { Field, Lattice, S3Slice } from '../siting/types.js';
-+import { drawClusters, edgeWith, ringsOf, type Cluster } from './clusters.js';
++import { drawClusters, ringsOf, type Cluster } from './clusters.js';
 +import { wallLots } from './wallside.js';
  import {
    boundaryCrossings,
@@ -2698,7 +2744,7 @@ index 3a8a8ea3..7ad92a09 100644
 +    const lines = wayLines(state.kernel, state.ways.filter((w) => w.class === 'primary' || w.class === 'through').map((w) => w.id), state.key).flatMap((l) => l.runs.map((q) => ({ way: l.way as string, points: q.points })));
 +    const cl = drawClusters(state.slice.lattice, lastWall(state) as readonly LatticePoint[], plain.set.outline, land.stagesHa[k - 1] * HA_CM2, lines, state.slice.lattice.costs.water.faces, s);
 +    (state as { clusters?: unknown }).clusters = cl.list.length === 0 ? undefined : { k, list: cl.list };
-+    (globalThis as { __CLREC?: unknown }).__CLREC = { wanted: cl.wanted, failed: cl.failed, areaHa: cl.areaCm2 / HA_CM2, askHa: land.stagesHa[k - 1], list: cl.list.map(({ pieces, neck, ...c }) => c) };
++    (globalThis as { __CLREC?: unknown }).__CLREC = { wanted: cl.wanted, failed: cl.failed, areaHa: cl.areaCm2 / HA_CM2, askHa: land.stagesHa[k - 1], list: cl.list.map(({ pieces, ...c }) => c) };
 +    if (cl.list.length > 0) {
 +      const stagesHa = land.stagesHa.slice();
 +      stagesHa[k - 1] -= cl.areaCm2 / HA_CM2;
@@ -2782,7 +2828,7 @@ index 3a8a8ea3..7ad92a09 100644
    }
    state.enclosure = b.set.selected;
    state.lastWithLand = k;
-@@ -1253,3 +1536,19 @@ export function s5aStage(k: number): Stage<S5Input, GrowthStage, EnceinteEnv> {
+@@ -1253,3 +1536,18 @@ export function s5aStage(k: number): Stage<S5Input, GrowthStage, EnceinteEnv> {
      },
    });
  }
@@ -2793,17 +2839,16 @@ index 3a8a8ea3..7ad92a09 100644
 +  const near = (c: Cluster): boolean => lines.some((l) => l.some((p, i) => i > 0 && c.pieces.some((r) => r.some((q) => { const [a, z] = [l[i - 1], p]; const l2 = (z.x - a.x) ** 2 + (z.y - a.y) ** 2; const t = l2 > 0 ? Math.max(0, Math.min(1, ((q.x - a.x) * (z.x - a.x) + (q.y - a.y) * (z.y - a.y)) / l2)) : 0; return (q.x - a.x - t * (z.x - a.x)) ** 2 + (q.y - a.y - t * (z.y - a.y)) ** 2 < 1_500 ** 2; }))));
 +  const stay = cs.list.filter((c) => !near(c));
 +  const rec = (globalThis as { __CLREC?: { crossed?: number; union?: unknown } }).__CLREC;
-+  if (rec !== undefined) { rec.crossed = (rec.crossed ?? 0) + cs.list.length - stay.length; (rec as { list?: unknown }).list = stay.map(({ pieces, neck, ...c }) => c); (rec as { areaHa?: number }).areaHa = stay.reduce((q, c) => q + c.areaCm2, 0) / HA_CM2; }
++  if (rec !== undefined) { rec.crossed = (rec.crossed ?? 0) + cs.list.length - stay.length; (rec as { list?: unknown }).list = stay.map(({ pieces, ...c }) => c); (rec as { areaHa?: number }).areaHa = stay.reduce((q, c) => q + c.areaCm2, 0) / HA_CM2; }
 +  cs.list = stay;
 +  if (stay.length === 0) return b;
-+  const e = edgeWith(state.kernel, b.set.outline, stay);
-+  if (rec !== undefined) rec.union = typeof e === 'string' ? e : e.rings;
-+  if (typeof e === 'string') { cs.list = []; return b; }
-+  (globalThis as { __S6RINGS?: unknown }).__S6RINGS = ringsOf(state.kernel, b.set.outline, stay);
-+  return { ...b, set: { ...b.set, outline: e.ring } };
++  const rings = ringsOf(state.kernel, b.set.outline, stay);
++  if (rec !== undefined) rec.union = rings === null ? 'refused' : rings.length - 1;
++  if (rings === null) { cs.list = []; return b; }
++  return { ...b, set: { ...b.set, outline: rings[0] }, loose: rings.slice(1) };
 +}
 diff --git a/plat/packages/layout/src/growth/proposals.ts b/plat/packages/layout/src/growth/proposals.ts
-index e55c716f..279bcb41 100644
+index e55c716f..15f0bebf 100644
 --- a/plat/packages/layout/src/growth/proposals.ts
 +++ b/plat/packages/layout/src/growth/proposals.ts
 @@ -271,6 +271,8 @@ export interface GrowthArea {
@@ -2815,20 +2860,48 @@ index e55c716f..279bcb41 100644
  }
  
  /** The number after an id's prefix (`way:12` → 12), −1 when it has another form. */
-@@ -459,6 +461,12 @@ export function growthArea(state: GrowthState, k: number, opts: GrowthAreaOption
+@@ -371,7 +373,8 @@ export function growthArea(state: GrowthState, k: number, opts: GrowthAreaOption
+       else if (s.boundary !== null) inner = s.boundary.set.outline;
+     }
+   }
+-  const inRegion = (p: XY): boolean => insideRing(outer, p) && (inner === null || !insideRing(inner, p, true));
++  const loose = ownWall === null ? (boundary.loose ?? []) : [];
++  const inRegion = (p: XY): boolean => loose.some((r) => insideRing(r, p)) || insideRing(outer, p) && (inner === null || !insideRing(inner, p, true));
+ 
+   const features: Feature[] = [];
+   // Every enceinte's wall and setback lines: a band never crossed.
+@@ -388,7 +391,7 @@ export function growthArea(state: GrowthState, k: number, opts: GrowthAreaOption
+   for (const ring of state.slice.lattice.costs.water.faces) for (const [a, b] of segments(ring, true)) features.push({ a, b, kind: 'shore' });
+   for (const [a, b] of segments(state.slice.plaza.ring, true)) features.push({ a, b, kind: 'reservation' });
+   // An unwalled stage's boundary: crossed only provisionally.
+-  if (ownWall === null) for (const [a, b] of segments(boundary.set.outline, true)) features.push({ a, b, kind: 'boundary' });
++  if (ownWall === null) for (const ring of [boundary.set.outline, ...loose]) for (const [a, b] of segments(ring, true)) features.push({ a, b, kind: 'boundary' });
+ 
+   // The junction vertices standing (T, X and Y: a gate, a square or an end is no place to join).
+   const p = kernel.plat(key);
+@@ -432,7 +435,7 @@ export function growthArea(state: GrowthState, k: number, opts: GrowthAreaOption
+   let y0 = Infinity;
+   let x1 = -Infinity;
+   let y1 = -Infinity;
+-  for (const q of outer) {
++  for (const q of [outer, ...loose].flat()) {
+     x0 = Math.min(x0, q.x);
+     y0 = Math.min(y0, q.y);
+     x1 = Math.max(x1, q.x);
+@@ -459,6 +462,12 @@ export function growthArea(state: GrowthState, k: number, opts: GrowthAreaOption
      unit: growthStageLineage(key, k, reroll),
      reroll,
      firstIndex: opts.firstIndex ?? 0,
 +    ...(((): { lanes?: { way: Id; points: LatticePoint[] }[] } => {
-+      const q = state as unknown as { lots?: { k: number; lanes: { way: Id; points: LatticePoint[] }[] }; clusters?: { k: number; list: { way: string; lane: LatticePoint[] | null }[] } };
++      const q = state as unknown as { lots?: { k: number; lanes: { way: Id; points: LatticePoint[] }[] }; clusters?: { k: number; list: { way: string; lanes: LatticePoint[][] }[] } };
 +      if (opts.firstIndex !== undefined) return {};
-+      const lanes = [...(q.lots?.k === k ? q.lots.lanes : []), ...(q.clusters?.k === k ? q.clusters.list.flatMap((c) => (c.lane === null ? [] : [{ way: c.way as Id, points: c.lane }])) : [])];
++      const lanes = [...(q.lots?.k === k ? q.lots.lanes : []), ...(q.clusters?.k === k ? q.clusters.list.flatMap((c) => c.lanes.map((points) => ({ way: c.way as Id, points }))) : [])];
 +      return lanes.length === 0 ? {} : { lanes };
 +    })()),
    };
  }
  
-@@ -572,7 +580,7 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
+@@ -572,7 +581,7 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
          origin,
          heading: wrapAngle(heading),
          curvature: initialCurvature(rules.model, streams.curvature),
@@ -2837,7 +2910,7 @@ index e55c716f..279bcb41 100644
          class: cls,
          remainingSegments: remaining,
          branchCounter: 0,
-@@ -590,7 +598,10 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
+@@ -590,7 +599,10 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
      // The seeds' proposals, in seed order: one each, square to its arterial on the seed's side (C-0254 (3)).
      for (const s of area.seeds) {
        const base = dmath.atan2(s.along.y, s.along.x);
@@ -2849,7 +2922,7 @@ index e55c716f..279bcb41 100644
      }
      const widthOf = (c: GrowthClass): number => rules.widthCm(c);
      /** The way a proposal's street left and its side there, once its first step has read it (C-0263 (1)). */
-@@ -680,6 +691,27 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
+@@ -680,6 +692,27 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
        return true;
      };
  
@@ -2877,7 +2950,7 @@ index e55c716f..279bcb41 100644
      while (queue.size > 0) {
        if (!charge('growth.proposals')) break;
        const P = all[queue.pop()];
-@@ -789,6 +821,7 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
+@@ -789,6 +822,7 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
        P.heading = v.heading;
        if (v.deflected) P.goalHeading = v.heading;
        P.at = v.to;
@@ -2885,7 +2958,7 @@ index e55c716f..279bcb41 100644
        if (v.provisional) {
          st.provisional = true;
          st.way.provisional = true;
-@@ -1023,3 +1056,12 @@ export function s5cStage(k: number, opts: StreetGrowOptions = {}): Stage<S5cInpu
+@@ -1023,3 +1057,12 @@ export function s5cStage(k: number, opts: StreetGrowOptions = {}): Stage<S5cInpu
  }
  
  export type { GrowthStage };
@@ -2898,6 +2971,20 @@ index e55c716f..279bcb41 100644
 +  const k = Math.round((heading - t) / (PI / 2));
 +  return wrapAngle(t + (k * PI) / 2);
 +}
+diff --git a/plat/packages/layout/src/growth/prune.ts b/plat/packages/layout/src/growth/prune.ts
+index 5f04592a..39b28ddf 100644
+--- a/plat/packages/layout/src/growth/prune.ts
++++ b/plat/packages/layout/src/growth/prune.ts
+@@ -145,7 +145,8 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
+             refuse('E_RUNS');
+             continue;
+           }
+-          const first = firstExit(pts, boundary.set.outline);
++          const exits = [boundary.set.outline, ...(boundary.loose ?? [])].map((ring) => firstExit(pts, ring)).filter((x) => x !== null).sort((x, y) => x.seg - y.seg || lengthOf([pts[x.seg], x.at]) - lengthOf([pts[y.seg], y.at]));
++          const first = exits.length === 0 ? null : exits[0];
+           if (first === null) continue;
+           const endAt = pts[pts.length - 1];
+           // Another chain may stand on the part to be removed: S5c judges a step no further than the boundary, so a
 diff --git a/plat/packages/layout/src/growth/wallside.ts b/plat/packages/layout/src/growth/wallside.ts
 new file mode 100644
 index 00000000..358d58c2
@@ -3120,7 +3207,7 @@ index 00000000..358d58c2
 +  return { mask, lanes, patches: patches.map(({ from, to, depthCm, nodes, face: f }) => ({ from, to, depthCm, nodes, faceCm: f })), ...info };
 +}
 diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
-index d44cf730..eeb95746 100644
+index d44cf730..8ab34bba 100644
 --- a/plat/packages/layout/src/pipeline/base.ts
 +++ b/plat/packages/layout/src/pipeline/base.ts
 @@ -168,7 +168,7 @@ export const RIVER_BLUEPRINT: BaseBlueprint = Object.freeze({
@@ -3141,6 +3228,14 @@ index d44cf730..eeb95746 100644
      invariants: [] as Invariant[],
      ladder: [
        { failureClass: 'F-WALL', rungs: ['redraw', 'drop', 'reroute', 'reoffset', 'union_simplify'] },
+@@ -699,6 +699,7 @@ function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: Latti
+   const last = state.stages[state.lastWithLand - 1]?.boundary ?? null;
+   if (last === null) return null;
+   const walls: WallLine[] = state.stages.filter((st) => st.wall !== null).map((st) => ({ enceinte: st.trace === null ? commit.enceinte.id : st.trace.enceinte.id, line: (st.wall as LatticePoint[]).slice() }));
++  (globalThis as { __S6RINGS?: unknown }).__S6RINGS = last.loose;
+   return { outlines, boundary: last.set.outline.slice(), walls };
+ }
+ 
 diff --git a/plat/packages/layout/src/siting/course.ts b/plat/packages/layout/src/siting/course.ts
 new file mode 100644
 index 00000000..f8b1a8f3

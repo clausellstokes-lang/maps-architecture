@@ -8,9 +8,9 @@ for l in open(sys.argv[1]):
     d=json.loads(l); 
     if not d.get('s8'): continue
     B=unary_union([P(b['kerb']).buffer(8) for b in d['s8']['blocks'] if len(b['kerb'])>2]); w=P(d['walls'][-1]['ring']); D=unary_union([P(r) for x in d['six']['dis'] for r in x['rings'] if len(r)>2])
-    o=P(d['stages'][-1]['outline']).difference(w); W={x.get('id'):[(p[0]/100,p[1]/100) for p in x['pts']] for x in d['ways']}
+    o=unary_union([P(q) for q in [d['stages'][-1]['outline']]+(d['stages'][-1].get('loose') or [])]).difference(w); W={x.get('id'):[(p[0]/100,p[1]/100) for p in x['pts']] for x in d['ways']}
     for c in d['clusters']['list']:
-        if c['kind']=='lane': ln=LineString([(p['x']/100,p['y']/100) for p in c['lane']]); L=ln.length; seg=LineString([ln.interpolate(L-c['lengthCm']/100+i*2) for i in range(int(c['lengthCm']/200)+1)])
+        if c['lanes'] and c['kind'] in('gate','wedge'): ln=LineString([(p['x']/100,p['y']/100) for p in c['lanes'][0]]); L=ln.length; seg=LineString([ln.interpolate(L-c['lengthCm']/100+i*2) for i in range(int(c['lengthCm']/200)+1)])
         else:
             pts=W[c['way']]; r=LineString(pts); 
             if w.contains(__import__('shapely').geometry.Point(pts[-1])): r=LineString(pts[::-1])
