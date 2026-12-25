@@ -5,11 +5,13 @@
   "lanes": ["check/M0-c-04-close-r1", "check/M0-c-04-close-s1", "check/M0-c-04-close-s2", "check/M0-c-04-close-s3", "check/M0-c-04-consolidate-close-1", "check/M0-c-04-close-s4", "check/M0-c-04-close-s5", "check/M0-c-04-close-s6", "check/M0-c-04-close-s7", "check/M0-c-04-close-s9", "check/M0-c-04-close-s10"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T23:30:14.225Z",
+  "date": "2026-12-25T23:32:14.969Z",
   "ownsSource": "declared",
-  "owns": [],
-  "counts": { "created": 0, "changed": 0, "unchanged": 0, "deleted": 0 },
-  "files": [],
+  "owns": ["plat/docs/build/checks/M0-c-04-notes.md"],
+  "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/docs/build/checks/M0-c-04-notes.md", "status": "created", "sha256": "2fe964c4be38947d8a3368517f16b1c2668e0c9bb60901c079bb3024697ef39e", "size": 199048 }
+  ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
