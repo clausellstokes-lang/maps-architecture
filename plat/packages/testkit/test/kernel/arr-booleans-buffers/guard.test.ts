@@ -1,11 +1,15 @@
 // M0-a-08's vacuity guard pinned (§13.1: "the harness … drawing ≥ 10⁵ unattracted cases per operation"; C-0196 (7);
 // the spec note N-14): the agreement test asserts min(10⁵, ⌈⅒ × runs⌉) unattracted draws per operation, so the nightly
 // 10⁶ run asserts §13.1's 10⁵ exactly and the PR's 10⁴ a floor of 1 000. This file holds the guard's arithmetic, which
-// the agreement test reads but cannot check by itself, and the judge's split on a case attraction emptied.
-import { booleans, type Cm, type LatticePoint } from '@plat/kernel';
-import { describe, expect, it } from 'vitest';
-import { UNATTRACTED_DRAW_MIN } from '../../../src/oracles/index.js';
-import { guardFor, MIN_UNATTRACTED_SHARE, warningsOf } from './support.js';
+// the agreement test reads but cannot check by itself, and that every judged draw is one it counts.
+import type { Cm, LatticePoint } from '@plat/kernel';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { loadOracles, UNATTRACTED_DRAW_MIN } from '../../../src/oracles/index.js';
+import { guardFor, judgeBoolean, MIN_UNATTRACTED_SHARE, newHarness } from './support.js';
+
+beforeAll(async () => {
+  await loadOracles();
+});
 
 const pt = (x: number, y: number): LatticePoint => ({ x: x as Cm, y: y as Cm });
 
@@ -21,9 +25,11 @@ describe('the vacuity guard (§13.1, C-0196 (7))', () => {
     expect(guardFor(1, UNATTRACTED_DRAW_MIN)).toBe(1);
   });
 
-  it('the judge reads an empty result’s warnings, so a result attraction emptied is an attracted case (C-0196 (4))', () => {
-    const sliver = booleans('intersection', [[pt(0, 0), pt(1000, 0), pt(1000, 1000), pt(0, 1000)]], [[pt(990, 0), pt(2000, 0), pt(2000, 1000), pt(990, 1000)]], 'nonzero');
-    expect(sliver.ok).toBe(false);
-    expect(warningsOf(sliver).some((w) => w.code === 'W_ATTRACTED' || w.code === 'W_STRETCH_SHARED' || w.code === 'W_PLACED' || w.code === 'W_WEDGE_ROUTED')).toBe(true);
+  it('every judged draw is one the guard counts: a result thinner than the attraction distance among them, an empty one too (hardening round S7)', () => {
+    const h = newHarness();
+    const square = [pt(0, 0), pt(1000, 0), pt(1000, 1000), pt(0, 1000)];
+    for (const x of [990, 2000]) judgeBoolean(h, { op: 'intersection', fill: 'nonzero', a: [square], b: [square.map((q) => pt(q.x + x, q.y))], source: 'guard' });
+    expect(h.report.line('intersection')).toMatchObject({ draws: 2, unattracted: 2, attracted: 0, unattractedPass: 2 });
+    expect([h.failures, h.invalid]).toEqual([[], []]);
   });
 });

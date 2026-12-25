@@ -1,6 +1,6 @@
-// M0-a-08's exact pass, `cutRegion` (arr/onePass.ts; §3.7 *Decision*; hardening round S6, Q222), called directly: the
-// scratch overlay answers first in every operation, so nothing here goes through one but where a case says so. The
-// checks are written from the definitions, never with the module's own functions:
+// M0-a-08's one region engine, `cutRegion` (arr/onePass.ts; §3.7 *Decision*; hardening rounds S6 and S7), called directly
+// (regions.test.ts holds that every operation reads it, and what it does where one of its own checks fails). The checks
+// here are written from the definitions, never with the module's own functions:
 //  - a crossing is the exact quotient of integers (BigInt), rounded to the nearest integer, a half away from zero;
 //  - a segment meets a cell where some point of it rounds to the cell's centre: one interval of its parameter per axis,
 //    each end open or closed as `snap` rounds there, on exact fractions;
@@ -11,7 +11,7 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { booleans, type Ring } from '../../../src/arr/index.js';
-import { cutRegion, meetsCell, roundedCrossing, type StraightRule, type WindingReader } from '../../../src/arr/onePass.js';
+import { cutRegion, meetsCell, piecesCross, roundedCrossing, type StraightRule, type WindingReader } from '../../../src/arr/onePass.js';
 import type { LatticePoint } from '../../../src/types/index.js';
 import { area2Exact, distToSegment, pt, R, rect, regionProblems, TIMEOUT } from './support.js';
 
@@ -24,8 +24,8 @@ function region(operands: readonly (readonly (readonly LatticePoint[])[])[], kee
   return r.value[0];
 }
 
-const either: WindingReader = (w) => w.some((x) => x !== 0);
-const both: WindingReader = (w) => w.every((x) => x !== 0);
+const either: WindingReader = (w) => Array.from(w).some((x) => x !== 0);
+const both: WindingReader = (w) => Array.from(w).every((x) => x !== 0);
 const first: WindingReader = (w) => w[0] !== 0;
 const less: WindingReader = (w) => w[0] !== 0 && w[1] === 0;
 
@@ -186,7 +186,7 @@ describe('the exact pass on cases worked by hand', () => {
   });
 
   it('a crossing on a half that doubles misround: the union ends at (−5, −4)', () => {
-    const r = booleans('union', [R([0, 5], [4, 6], [-8, -8])], [R([-12, -9], [-7, -7], [4, 4])], 'nonzero', { by: 'exact' });
+    const r = booleans('union', [R([0, 5], [4, 6], [-8, -8])], [R([-12, -9], [-7, -7], [4, 4])], 'nonzero');
     expect(r).toEqual({ ok: true, value: [R([-12, -9], [-8, -8], [-8, -7], [-7, -7], [4, 4], [-2, -1], [4, 6], [0, 5], [-5, -4])], warnings: [] });
   });
 
@@ -248,7 +248,7 @@ describe('the exact pass on cases worked by hand', () => {
   it('an empty region: an empty set here, E_DEGENERATE empty through the callers, with no warning', () => {
     expect(cutRegion([], [first])).toEqual({ ok: true, value: [[]], warnings: [] });
     expect(cutRegion([[], []], [either, both])).toEqual({ ok: true, value: [[], []], warnings: [] });
-    const r = booleans('intersection', [rect(0, 0, 100, 100)], [rect(200, 0, 300, 100)], 'nonzero', { by: 'exact' });
+    const r = booleans('intersection', [rect(0, 0, 100, 100)], [rect(200, 0, 300, 100)], 'nonzero');
     expect(r).toEqual({ ok: false, code: 'E_DEGENERATE', detail: 'empty', warnings: [] });
   });
 
@@ -258,6 +258,51 @@ describe('the exact pass on cases worked by hand', () => {
     // wound alike, the nested rings count 1, 2, 3 and 4
     const nested = [rect(0, 0, 1000, 1000), rect(100, 100, 900, 900), rect(200, 200, 800, 800), rect(300, 300, 700, 700)];
     expect(region([nested], (w) => w[0] === 3)).toEqual([rect(200, 200, 800, 800), R([300, 300], [300, 700], [700, 700], [700, 300])]);
+  });
+});
+
+// ── the check on the pieces ──
+
+describe('piecesCross: no two rounded pieces cross, checked before any walk (hardening round S7; R-14)', () => {
+  /** The cut of the segments as given: vertices by x and then y, each piece from its lower vertex, the pieces by their ends. */
+  function planted(...segs: [number, number, number, number][]): Parameters<typeof piecesCross>[0] {
+    const at = [...new Set(segs.flatMap(([a, b, c, d]) => [`${String(a)},${String(b)}`, `${String(c)},${String(d)}`]))].map((t) => t.split(',').map(Number)).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    const id = (x: number, y: number): number => at.findIndex((p) => p[0] === x && p[1] === y);
+    const pieces = segs.map(([a, b, c, d]) => [id(a, b), id(c, d)].sort((p, q) => p - q)).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    return { x: Float64Array.from(at, (p) => p[0]), y: Float64Array.from(at, (p) => p[1]), from: Int32Array.from(pieces, (p) => p[0]), to: Int32Array.from(pieces, (p) => p[1]) };
+  }
+
+  it('a crossing inside both is one, whichever way each runs, a vertical piece among them; it stands wherever the sweep meets it', () => {
+    expect(piecesCross(planted([0, 0, 10, 10], [0, 10, 10, 0]))).toBe(true);
+    expect(piecesCross(planted([5, -5, 5, 5], [0, 0, 10, 1]))).toBe(true);
+    // one cell apart: the pieces cross between the lattice points
+    expect(piecesCross(planted([0, 0, 1, 1], [0, 1, 1, 0]))).toBe(true);
+    // the crossing pair stands apart in the order: the first piece is long, others begin and end between
+    expect(piecesCross(planted([0, 0, 1000, 0], [10, 5, 20, 5], [30, -9, 40, -2], [500, 3, 600, 9], [990, 1, 995, -1]))).toBe(true);
+  });
+
+  it('a touch, a shared end, a piece along another’s line and one beside it are none', () => {
+    expect(piecesCross(planted([0, 0, 10, 10], [5, 5, 9, 0]))).toBe(false); // an end on the other's inside
+    expect(piecesCross(planted([5, 0, 5, 10], [5, 5, 9, 5]))).toBe(false); // the same on a vertical
+    expect(piecesCross(planted([0, 0, 10, 10], [0, 0, 10, 0], [10, 0, 10, 10]))).toBe(false); // a triangle's corners
+    expect(piecesCross(planted([0, 0, 10, 0], [4, 0, 20, 0]))).toBe(false); // along one line
+    expect(piecesCross(planted([0, 0, 10, 0], [0, 1, 10, 1], [0, 2, 10, 3]))).toBe(false);
+    expect(piecesCross(planted())).toBe(false);
+  });
+
+  it('agrees with every pair tried in turn, on random pieces', () => {
+    const seg = fc.tuple(fc.integer({ min: -9, max: 9 }), fc.integer({ min: -9, max: 9 }), fc.integer({ min: -9, max: 9 }), fc.integer({ min: -9, max: 9 })).filter(([a, b, c, d]) => a !== c || b !== d);
+    let [crossed, clean] = [0, 0];
+    fc.assert(
+      fc.property(fc.array(seg, { minLength: 1, maxLength: 5 }), (segs) => {
+        const want = segs.some(([a, b, c, d], i) => segs.slice(i + 1).some(([e, f, g, h]) => crossingByDefinition(pt(a, b), pt(c, d), pt(e, f), pt(g, h)) !== null));
+        if (want) crossed += 1;
+        else clean += 1;
+        expect(piecesCross(planted(...segs))).toBe(want);
+      }),
+      { numRuns: 2_000 },
+    );
+    expect(Math.min(crossed, clean)).toBeGreaterThan(100);
   });
 });
 
@@ -298,7 +343,7 @@ describe('the region is what the operands’ own winding numbers say, and its ri
           for (const fill of ['nonzero', 'evenodd'] as const) {
             const inside = (w: number): boolean => (fill === 'nonzero' ? w !== 0 : w % 2 !== 0);
             for (const [op, says] of Object.entries(OPS)) {
-              const r = booleans(op as 'union', a, b, fill, { by: 'exact' });
+              const r = booleans(op as 'union', a, b, fill);
               const rings = r.ok ? r.value : [];
               if (!r.ok) expect(r).toEqual({ ok: false, code: 'E_DEGENERATE', detail: 'empty', warnings: [] });
               else expect(r.warnings).toEqual([]);
@@ -331,7 +376,7 @@ describe('the operands’ order: rings permuted or started elsewhere give the sa
               return [...r.slice(s), ...r.slice(0, s)];
             });
           };
-          const keeps = [either, both, less, (w: readonly number[]) => (w[0] & 1) !== 0];
+          const keeps = [either, both, less, (w: ArrayLike<number>) => (w[0] & 1) !== 0];
           expect(cutRegion([moved(a), moved(b)], keeps)).toEqual(cutRegion([a, b], keeps));
         }),
         { numRuns: 200 },
@@ -361,7 +406,7 @@ describe('one operand, two, five; one reader, several', () => {
     fc.assert(
       fc.property(fc.constantFrom(25, 400, 30_000).chain((m) => fc.array(ringIn(m), { minLength: 5, maxLength: 5 })), (rings) => {
         const ops = rings.map((r) => [r]);
-        const tiles = ops.map((_, i): WindingReader => (w) => w[i] !== 0 && w.slice(0, i).every((x) => x === 0));
+        const tiles = ops.map((_, i): WindingReader => (w) => w[i] !== 0 && ops.slice(0, i).every((_r, j) => w[j] === 0));
         const r = cutRegion(ops, [either, ...tiles], 'thirdEdge');
         expect(r.ok).toBe(true);
         if (!r.ok) return;

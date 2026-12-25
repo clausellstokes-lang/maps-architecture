@@ -5,8 +5,7 @@
 // incremental identity MEASURED — beside the construction, which serves every read as before (nothing calls X).
 //
 // THE MOCKS (dryrun.test.ts's form: each module spread `...real`, one function wrapped): createPlat (arena/index.js —
-// the door a scratch Plat is built through) and buildOverlay (arr/winding.js) are counted, so X is shown to build no
-// Plat; opSave (faces/common.js) is counted, so a read's dry runs are told apart; insertChain (insert/insertChain.js,
+// the door a scratch Plat is built through) is counted, so X is shown to build no Plat; opSave (faces/common.js) is counted, so a read's dry runs are told apart; insertChain (insert/insertChain.js,
 // which kerb.ts imports and faces/split.ts reaches through insert/index.js) is counted and, for the calls whose rows
 // carry the role `invisible` (the dry run's, kerb.ts DRY_ROLE) made between this file's marks round a read, RECORDED:
 // the points given, the coordinates placed (read from the arena right after the call), a refusal and the move warnings
@@ -41,7 +40,6 @@ import { describe, expect, it, vi } from 'vitest';
 
 const rec = vi.hoisted(() => ({
   createPlat: 0,
-  buildOverlay: 0,
   insertChain: 0,
   opSave: 0,
   /** Record the dry run's calls (between the marks round a read). */
@@ -53,10 +51,6 @@ const rec = vi.hoisted(() => ({
 vi.mock('../../../src/arena/index.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/arena/index.js')>();
   return { ...real, createPlat: (...a: Parameters<typeof real.createPlat>) => { rec.createPlat += 1; return real.createPlat(...a); } };
-});
-vi.mock('../../../src/arr/winding.js', async (importOriginal) => {
-  const real = await importOriginal<typeof import('../../../src/arr/winding.js')>();
-  return { ...real, buildOverlay: (...a: Parameters<typeof real.buildOverlay>) => { rec.buildOverlay += 1; return real.buildOverlay(...a); } };
 });
 vi.mock('../../../src/faces/common.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/faces/common.js')>();
@@ -87,7 +81,8 @@ vi.mock('../../../src/insert/insertChain.js', async (importOriginal) => {
 });
 
 import { idOf, isHalfEdgeLive, roleInfo, rowsOn, type FaceId, type Plat } from '../../../src/arena/index.js';
-import { bridgesOf, DRY_MOVE_CM, exactKey, exactKeyContent, exactRegion, exactRegionOfFace, exactRegionOfKey, kerbCensus, kerbParts, readFace, readKerb, ringCrosses, roundQuotientHalfAway, type KerbRead, type SpineWidths } from '../../../src/arr/kerb.js';
+import { bridgesOf, DRY_MOVE_CM, exactKey, exactKeyContent, exactRegion, exactRegionOfFace, exactRegionOfKey, kerbCensus, kerbParts, readFace, readKerb, ringCrosses, type KerbRead, type SpineWidths } from '../../../src/arr/kerb.js';
+import { roundedCrossing } from '../../../src/arr/onePass.js';
 import { canonicalRing, compareRings, type Ring } from '../../../src/arr/winding.js';
 import { connectHole, splitFace } from '../../../src/faces/index.js';
 import { HOT_PIXEL_CM } from '../../../src/index/index.js';
@@ -430,11 +425,11 @@ function readAll(n: Net, f: FaceId, tag: string, fig: Figures): ReadOut {
     const b0 = bits(p);
     const s0 = state(p);
     const w0 = JSON.stringify({ work: o.work.total, counts: [...o.work.counts], warnings: o.warnings, journal: o.journal });
-    const n0 = { createPlat: rec.createPlat, buildOverlay: rec.buildOverlay, insertChain: rec.insertChain, opSave: rec.opSave };
+    const n0 = { createPlat: rec.createPlat, insertChain: rec.insertChain, opSave: rec.opSave };
     const x0 = performance.now();
     const ex = exactRegionOfFace(p, f, ws);
     const xMs = performance.now() - x0;
-    const n1 = { createPlat: rec.createPlat, buildOverlay: rec.buildOverlay, insertChain: rec.insertChain, opSave: rec.opSave };
+    const n1 = { createPlat: rec.createPlat, insertChain: rec.insertChain, opSave: rec.opSave };
     const wrote = bits(p) !== b0 || state(p) !== s0 || JSON.stringify({ work: o.work.total, counts: [...o.work.counts], warnings: o.warnings, journal: o.journal }) !== w0 || JSON.stringify(n0) !== JSON.stringify(n1);
     if (wrote) {
       fig.writes += 1;
@@ -1314,32 +1309,36 @@ function permuted(rings: readonly (readonly LatticePoint[])[], parts: readonly (
 }
 
 describe('line 3: exactRegion — one arrangement, the half-away rounding without division, order-free', () => {
-  it('(d) the rounding\'s own pins: exact halves of both signs away from zero, and next to them (x.5 ± 1⁄D)', () => {
-    // +x.5 → up, −x.5 → down (away from zero); XR2 (truncation) and XR4 (Math.round, half up) are red here
-    expect(roundQuotientHalfAway(5n, 2n)).toBe(3);
-    expect(roundQuotientHalfAway(-5n, 2n)).toBe(-3);
-    expect(roundQuotientHalfAway(5n, -2n)).toBe(-3);
-    expect(roundQuotientHalfAway(-5n, -2n)).toBe(3);
-    expect(roundQuotientHalfAway(1n, 2n)).toBe(1);
-    expect(roundQuotientHalfAway(-1n, 2n)).toBe(-1);
-    expect(roundQuotientHalfAway(4_000_001n, 2n)).toBe(2_000_001);
-    expect(roundQuotientHalfAway(-4_000_001n, 2n)).toBe(-2_000_001);
-    // next to the halves: 2.5 ± 1⁄1000, −2.5 ± 1⁄1000
-    expect(roundQuotientHalfAway(2501n, 1000n)).toBe(3);
-    expect(roundQuotientHalfAway(2499n, 1000n)).toBe(2);
-    expect(roundQuotientHalfAway(-2499n, 1000n)).toBe(-2);
-    expect(roundQuotientHalfAway(-2501n, 1000n)).toBe(-3);
-    // a numerator past 2⁵³ (the exact crossing's, S18R-9): 2⁴⁰ · 1 234 567 + 2³⁹ over 2⁴⁰ — an exact half the double
-    // estimate cannot see — and one unit below it
-    const D40 = 2n ** 40n;
-    expect(roundQuotientHalfAway(D40 * 1_234_567n + D40 / 2n, D40)).toBe(1_234_568);
-    expect(roundQuotientHalfAway(D40 * 1_234_567n + D40 / 2n - 1n, D40)).toBe(1_234_567);
-    expect(roundQuotientHalfAway(-(D40 * 1_234_567n + D40 / 2n), D40)).toBe(-1_234_568);
-    expect(roundQuotientHalfAway(-(D40 * 1_234_567n + D40 / 2n - 1n), D40)).toBe(-1_234_567);
-    expect(roundQuotientHalfAway(7_000_001n * 3n + 2n, 3n)).toBe(7_000_002);
-    expect(roundQuotientHalfAway(7_000_001n * 3n + 1n, 3n)).toBe(7_000_001);
-    // the identity on every quotient of small numbers, both signs
-    for (let n = -40n; n <= 40n; n += 1n) for (const d of [1n, 2n, 3n, 4n, 7n, -2n, -5n]) expect(BigInt(roundQuotientHalfAway(n, d)), `${String(n)}/${String(d)}`).toBe(halfAwayTest(n, d));
+  it('(d) the rounding\'s own pins: exact halves in x and in y away from zero in each quadrant, and next to them (x.5 ± 1⁄D)', () => {
+    // a crossing at (2.5, 3.5) and beside it, mirrored into the four quadrants: the half goes away from zero in each
+    const at = (a: XY, b: XY, c: XY, d: XY): (string | null)[] =>
+      QUADRANTS.map(([sx, sy]) => {
+        const q = roundedCrossing(sx * a.x, sy * a.y, sx * b.x, sy * b.y, sx * c.x, sy * c.y, sx * d.x, sy * d.y);
+        return q === null ? null : `${String(sx * q.x)},${String(sy * q.y)}`;
+      });
+    const all = (v: string): string[] => QUADRANTS.map(() => v);
+    expect(at(P(2, 3), P(3, 4), P(2, 4), P(3, 3))).toEqual(all('3,4'));
+    // far out, where the double estimate of a share cannot see the half: (4 000 000.5, 2 000 000.5)
+    expect(at(P(0, -2_000_000), P(8_000_001, 6_000_001), P(4_000_000, 2_000_001), P(4_000_001, 2_000_000))).toEqual(all('4000001,2000001'));
+    // just under a half and just over it, in x and in y: at 93⁄187 and at 103⁄205 of the way along
+    expect(at(P(2, 3), P(3, 4), P(-47, 43), P(57, -40))).toEqual(all('2,3'));
+    expect(at(P(2, 3), P(3, 4), P(-57, 51), P(57, -40))).toEqual(all('3,4'));
+    // and against this file's own quotient, on random proper crossings up to the lattice's edge
+    const c = fc.integer({ min: -8_388_607, max: 8_388_607 });
+    let crossed = 0;
+    fc.assert(
+      fc.property(c, c, c, c, c, c, c, c, (ax, ay, bx, by, cx, cy, dx, dy) => {
+        const q = roundedCrossing(ax, ay, bx, by, cx, cy, dx, dy);
+        const [rx, ry, sx, sy] = [BigInt(bx - ax), BigInt(by - ay), BigInt(dx - cx), BigInt(dy - cy)];
+        const D = rx * sy - ry * sx;
+        if (q === null || D === 0n) return;
+        const t = BigInt(cx - ax) * sy - BigInt(cy - ay) * sx;
+        crossed += 1;
+        expect([q.x + 0, q.y + 0]).toEqual([Number(halfAwayTest(BigInt(ax) * D + rx * t, D)), Number(halfAwayTest(BigInt(ay) * D + ry * t, D))]);
+      }),
+      { numRuns: 2_000 },
+    );
+    expect(crossed).toBeGreaterThan(100);
   });
 
   it('(a) – (c) on random part sets on random rings: every permutation drawn byte-identical; every vertex an input vertex or a rounded crossing; simple, well-nested rings', { timeout: HARD }, () => {
@@ -1640,7 +1639,7 @@ describe('line 2: X is a pure function — writes nothing, builds no Plat, its d
     expect(regionFaults(rf.rings, [], X, exemptOf(d.p, g, d.ws))).toEqual([]);
   });
 
-  it('X writes nothing: the arena bit for bit, its state, the batch, and no createPlat, buildOverlay, insertChain or opSave (dryrun.test.ts\'s form)', () => {
+  it('X writes nothing: the arena bit for bit, its state, the batch, and no createPlat, insertChain or opSave (dryrun.test.ts\'s form)', () => {
     for (const [name, make] of Object.entries(FIX)) {
       const fx = make();
       for (const face of Object.keys(fx.at)) {
@@ -1649,10 +1648,10 @@ describe('line 2: X is a pure function — writes nothing, builds no Plat, its d
           const b0 = bits(fx.p);
           const s0 = state(fx.p);
           const w0 = JSON.stringify({ work: o.work.total, warnings: o.warnings, journal: o.journal });
-          const n0 = [rec.createPlat, rec.buildOverlay, rec.insertChain, rec.opSave];
+          const n0 = [rec.createPlat, rec.insertChain, rec.opSave];
           exactRegionOfFace(fx.p, f, fx.ws);
           exactKey(fx.p, f, fx.ws, false);
-          expect([rec.createPlat, rec.buildOverlay, rec.insertChain, rec.opSave], `${name}.${face}`).toEqual(n0);
+          expect([rec.createPlat, rec.insertChain, rec.opSave], `${name}.${face}`).toEqual(n0);
           expect(bits(fx.p) === b0 && state(fx.p) === s0 && JSON.stringify({ work: o.work.total, warnings: o.warnings, journal: o.journal }) === w0, `${name}.${face}`).toBe(true);
           return ok(null);
         });

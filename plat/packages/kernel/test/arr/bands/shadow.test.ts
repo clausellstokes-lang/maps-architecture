@@ -10,21 +10,20 @@
 //     PIN (the caller's widths callback asked as often with the shadow on as off, read for read);
 //   * LINES 4 – 5 — the shadow (shadow.ts `setShadow`, round S22's test-side form of S20's `setExactShadow`): each read made
 //     TWICE on equal arenas — shadow off, then on with a recording observer — and asserted EQUAL: readKerb's and kerb()'s
-//     results (warnings included), the census, the createPlat / buildOverlay / insertChain / opSave counts, the widths
+//     results (warnings included), the census, the createPlat / insertChain / opSave counts, the widths
 //     calls, the arena bit for bit and its state after; shadow on, one record per read, its served outcome the read's and
 //     its X exactRegionOfFace's; a planted throw inside X (`exactRegionOfRead`, as shadow.ts imports it from kerb.js,
 //     wrapped to throw on one face's rings — kerb.ts's own calls stay real, so the construction is untouched) and an
 //     observer that throws each propagate out of readKerb; after setShadow(null), no record.
 // THE CORPUS: every live L1 face of line 8's fixtures (derived.test.ts's, rebuilt here) and a slice of B-FUZZ's chord
 // networks (max(10, RUNS ÷ 100) networks: every live L1 face, and the children of three S8-style cuts per network).
-// THE MOCKS (dryrun.test.ts's form, each module spread `...real`): createPlat, buildOverlay, opSave and insertChain
+// THE MOCKS (dryrun.test.ts's form, each module spread `...real`): createPlat, opSave and insertChain
 // counted (the lanes' placed points recorded, line 8's fixtures read them); exactRegionOfRead of arr/kerb.js armed to throw.
 import fc from 'fast-check';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const rec = vi.hoisted(() => ({
   createPlat: 0,
-  buildOverlay: 0,
   insertChain: 0,
   opSave: 0,
   lanes: [] as { entity: string; placed: { x: number; y: number }[] | null }[],
@@ -35,10 +34,6 @@ const rec = vi.hoisted(() => ({
 vi.mock('../../../src/arena/index.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/arena/index.js')>();
   return { ...real, createPlat: (...a: Parameters<typeof real.createPlat>) => { rec.createPlat += 1; return real.createPlat(...a); } };
-});
-vi.mock('../../../src/arr/winding.js', async (importOriginal) => {
-  const real = await importOriginal<typeof import('../../../src/arr/winding.js')>();
-  return { ...real, buildOverlay: (...a: Parameters<typeof real.buildOverlay>) => { rec.buildOverlay += 1; return real.buildOverlay(...a); } };
 });
 vi.mock('../../../src/faces/common.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/faces/common.js')>();
@@ -318,7 +313,7 @@ function readBoth(b: Built, f: FaceId): Out {
     return b.ws(c);
   };
   const widthsCalls: number[] = [];
-  const c0 = { createPlat: rec.createPlat, buildOverlay: rec.buildOverlay, insertChain: rec.insertChain, opSave: rec.opSave };
+  const c0 = { createPlat: rec.createPlat, insertChain: rec.insertChain, opSave: rec.opSave };
   const got = readIn(b.p, 1, (o) => {
     const r1 = readKerb(o, f, ws);
     widthsCalls.push(calls);
@@ -327,7 +322,7 @@ function readBoth(b: Built, f: FaceId): Out {
     widthsCalls.push(calls - widthsCalls[0]);
     return { r1, r2, census };
   });
-  const c1 = { createPlat: rec.createPlat - c0.createPlat, buildOverlay: rec.buildOverlay - c0.buildOverlay, insertChain: rec.insertChain - c0.insertChain, opSave: rec.opSave - c0.opSave };
+  const c1 = { createPlat: rec.createPlat - c0.createPlat, insertChain: rec.insertChain - c0.insertChain, opSave: rec.opSave - c0.opSave };
   return { kerbRead: text(got.r1), kerbResult: text(got.r2), census: got.census, counts: text(c1), widthsCalls, bits: bits(b.p), state: state(b.p), region: got.r1 };
 }
 
@@ -373,7 +368,7 @@ function offOn(build: () => Built, faces: (b: Built) => readonly FaceId[], label
     expect(b.kerbRead, `${at}: readKerb's result`).toBe(a.kerbRead);
     expect(b.kerbResult, `${at}: kerb()'s result`).toBe(a.kerbResult);
     expect(b.census, `${at}: kerbCensus`).toBe(a.census);
-    expect(b.counts, `${at}: createPlat / buildOverlay / insertChain / opSave`).toBe(a.counts);
+    expect(b.counts, `${at}: createPlat / insertChain / opSave`).toBe(a.counts);
     expect(b.widthsCalls, `${at}: the widths calls, read for read (line 3 (ii))`).toEqual(a.widthsCalls);
     expect(b.bits === a.bits, `${at}: the arena bit for bit after the reads`).toBe(true);
     expect(b.state === a.state, `${at}: the arena's state after the reads`).toBe(true);

@@ -111,6 +111,46 @@ describe('tileRings (§3.4 the seed clip)', () => {
     }
   });
 
+  it('a T of three tiles that share one vertex: it is a vertex of all three, straight on in the one below it', () => {
+    const below = rect(0, 0, 2000, 1000);
+    const left = rect(0, 1000, 900, 2000);
+    const right = rect(900, 1000, 2000, 2000);
+    for (const order of [[below, left, right], [right, below, left], [left, right, below]]) {
+      const r = tileRings(order);
+      expect(r).toMatchObject({ ok: true, warnings: [] });
+      if (!r.ok) return;
+      const of = (tile: LatticePoint[]): LatticePoint[][] => r.value[order.indexOf(tile)];
+      expect(of(below)).toEqual([[P(0, 0), P(2000, 0), P(2000, 1000), P(900, 1000), P(0, 1000)]]);
+      expect(of(left)).toEqual([left]);
+      expect(of(right)).toEqual([right]);
+    }
+  });
+
+  it('2 rings and 40: the same rule at every number of rings, each side the first ring’s that holds it', () => {
+    for (const n of [2, 40]) {
+      // steps of 250 × 160 cm, each ring lying over the corner of the one before it alone
+      const rs = Array.from({ length: n }, (_, i) => [250 * i, 160 * i, 250 * i + 400, 160 * i + 300] as const);
+      const r = tileRings(rs.map(([a, b, c, d]) => rect(a, b, c, d)));
+      expect(r).toMatchObject({ ok: true, warnings: [] });
+      if (!r.ok) return;
+      expect(r.value.map((ps) => ps.length)).toEqual(rs.map(() => 1));
+      const grid = compress(rs);
+      expect(r.value.map((ps) => area2Of(ps))).toEqual(rs.map((_, i) => 2n * grid.minus(i)));
+      expect(r.value[0][0]).toHaveLength(6); // the first ring whole, with the two vertices its neighbour's crossings put on its sides
+      expect(r.value[n - 1][0]).toHaveLength(6); // the last less its neighbour: an L
+    }
+  });
+
+  it('nothing is drawn together: a gap of 10 cm stays between two rings, and a strip of 3 cm is a piece', () => {
+    expect(tileRings([rect(0, 0, 1000, 1000), rect(1010, 0, 2000, 1000), rect(0, 0, 1003, 1000)])).toEqual({ ok: true, value: [[rect(0, 0, 1000, 1000)], [rect(1010, 0, 2000, 1000)], [rect(1000, 0, 1003, 1000)]], warnings: [] });
+  });
+
+  it('a coordinate off the lattice is E_OUT_OF_RANGE: a fraction, NaN, 2²³', () => {
+    for (const [bad, axis] of [[P(0.5, 0), 'x'], [P(0, Number.NaN), 'y'], [P(8_388_608, 0), 'x']] as const) {
+      expect(tileRings([rect(0, 0, 10, 10), [P(0, 0), bad, P(0, 10)]])).toEqual({ ok: false, code: 'E_OUT_OF_RANGE', detail: axis });
+    }
+  });
+
   it('random rectangles: each ring’s pieces are it less every earlier ring, exactly; the pieces never overlap', { timeout: TIMEOUT }, () => {
     const box = fc.tuple(fc.integer({ min: 0, max: 20 }), fc.integer({ min: 0, max: 20 }), fc.integer({ min: 1, max: 12 }), fc.integer({ min: 1, max: 12 }));
     fc.assert(

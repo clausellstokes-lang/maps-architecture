@@ -10,15 +10,12 @@
 // where the replay holds that part exactly as given. Any other refusal is the item's own and is held to 1 per 10⁴ cases
 // per operation.
 //
-// Three replays, one per place a band operation inserts:
+// Two replays, one per place a band operation inserts (tileRings inserts nothing: M0-a-08's round S7):
 //  - kerb's dry-run on the real arena (session round S9, C-0417; kerb.ts's module comment): on a shell of the open
 //    batch's arena at the read's level, under the op's savepoint and rolled back after, F's parts — its edge spines'
 //    buffer parts in key order, then the parts of the vertex-only spines the read's census added (`kerbCensus`) — each
 //    one closed mandatory chain under its own `invisible` row, every index pinned; written here from the dry-run's
 //    contract, with no call into kerb.ts's engine (the parts are kerb.ts's reading, `readFace` and `kerbParts`);
-//  - the scratch overlay (tileRings' rings; M0-a-08's `buildOverlay`): a fresh L0 arena, the frame 4096 cm beyond the
-//    inputs, then every distinct input segment as a two-point mandatory chain in input order — `buildOverlay`'s
-//    insertion loop, written here from its contract (C-0196 (1)), with no arrangement code in it;
 //  - the commit (corridorUnion at L2, bandUnion at L3): a fresh copy of the arena, every face's kerb read first in the
 //    op's own batch (a refused read replayed on its dry-run there), then per face in canonical order its outline pieces and its corridor_split chains, each through `insertChain` directly —
 //    an open piece's end left a dangling tip closed as the engine closes it (N-57 (2)): its contact placed on F's
@@ -116,7 +113,7 @@ export function wellFormed(pts: readonly LatticePoint[], closed: boolean): boole
   return true;
 }
 
-/** The ring without consecutive repeats (the closing repeat included) — the overlay's reading of a ring. */
+/** The ring without consecutive repeats (the closing repeat included). */
 function distinct(ring: readonly LatticePoint[]): LatticePoint[] {
   const out: LatticePoint[] = [];
   for (const q of ring) {
@@ -125,57 +122,6 @@ function distinct(ring: readonly LatticePoint[]): LatticePoint[] {
   }
   while (out.length > 1 && out[0].x === out[out.length - 1].x && out[0].y === out[out.length - 1].y) out.pop();
   return out;
-}
-
-/**
- * The scratch overlay's insertions on insertChain alone: a fresh L0 arena, its frame, every distinct segment of the
- * operands as a two-point mandatory chain in input order. The first refusal other than a segment's collapse, or null.
- */
-export function replayOverlay(operands: readonly (readonly (readonly LatticePoint[])[])[]): Replay | null {
-  const segs: [LatticePoint, LatticePoint][] = [];
-  const seen = new Set<string>();
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-  for (const op of operands) {
-    for (const ringIn of op) {
-      const ring = distinct(ringIn);
-      const n = ring.length;
-      if (n < 2) continue;
-      for (let i = 0; i < n; i += 1) {
-        const a = ring[i];
-        const b = ring[(i + 1) % n];
-        minX = Math.min(minX, a.x);
-        minY = Math.min(minY, a.y);
-        maxX = Math.max(maxX, a.x);
-        maxY = Math.max(maxY, a.y);
-        const fw = a.x < b.x || (a.x === b.x && a.y < b.y);
-        const k = fw ? `${String(a.x)},${String(a.y)},${String(b.x)},${String(b.y)}` : `${String(b.x)},${String(b.y)},${String(a.x)},${String(a.y)}`;
-        if (seen.has(k)) continue;
-        seen.add(k);
-        segs.push([a, b]);
-      }
-    }
-  }
-  if (segs.length === 0) return null;
-  const q = createPlat({ layer: 'ground', part: 0 } as PlatKey, { widthCm: (2 * LATTICE.rangeCm) as Cm, heightCm: (2 * LATTICE.rangeCm) as Cm, aspect: 1, marginShare: 0 });
-  const area = (maxX - minX + 1) * (maxY - minY + 1);
-  let cell = 64;
-  while (cell < 1_048_576 && cell * cell * Math.max(1, segs.length) < area) cell *= 2;
-  attachIndex(q, { gridCellCm: cell });
-  const t = insertTx(q, 0);
-  const lim = LATTICE.rangeCm - 1;
-  const P = (x: number, y: number): LatticePoint => ({ x: x as Cm, y: y as Cm });
-  const frame = [P(Math.max(-lim, minX - 4096), Math.max(-lim, minY - 4096)), P(Math.min(lim, maxX + 4096), Math.max(-lim, minY - 4096)), P(Math.min(lim, maxX + 4096), Math.min(lim, maxY + 4096)), P(Math.max(-lim, minX - 4096), Math.min(lim, maxY + 4096))];
-  const f = insertChain(t, frame, [{ role: 'invisible', entity: 'arr:frame' }], 'mandatory', { closed: true });
-  if (!f.ok) return { where: 'overlay', code: f.code, detail: f.detail, chain: frame, closed: true, wellFormed: true };
-  for (let s = 0; s < segs.length; s += 1) {
-    const [a, b] = segs[s];
-    const r = insertChain(t, [a, b], [{ role: 'invisible', entity: `arr:s${String(s)}` }], 'mandatory');
-    if (!r.ok && !(r.code === 'E_DEGENERATE' && r.detail === 'empty')) return { where: 'overlay', code: r.code, detail: r.detail, chain: [a, b], closed: false, wellFormed: wellFormed([a, b], false) };
-  }
-  return null;
 }
 
 /** A clip window's half-plane: the points left of the directed line a → c (or on it), a and c lattice points. */
@@ -576,11 +522,6 @@ export function causeOf(replay: Replay | null): string {
   if (replay === null) return 'no replay';
   if (replay.held === undefined) return `replays ${replay.code} ${replay.detail.slice(0, 60)}`;
   return `${replay.held.reading} part ${String(replay.held.part)}${replay.held.all.length > 0 ? `: ${replay.held.all.join('; ')}` : ''}`;
-}
-
-/** tileRings' overlay on insertChain alone: every ring its own operand. */
-export function replayTile(rings: readonly (readonly LatticePoint[])[]): Replay | null {
-  return replayOverlay(rings.map((r) => [r]));
 }
 
 /** A band commit to replay: the arena builder (a fresh copy each call), the batch, the widths, the outline's row and entity. */

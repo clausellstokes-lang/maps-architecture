@@ -88,7 +88,7 @@ describe('the perimeter is invariant under collinear splitting (N-56 (2); Q21)',
     expect(b.value).toEqual(a.value);
     // the golden: the perimeter S6 commits on this seed (310 points; sha256 of its JSON)
     expect(a.value.length).toBe(310);
-    expect(sha(a.value).slice(0, 16)).toBe('6455a8e440db8202');
+    expect(sha(a.value).slice(0, 16)).toBe('2420422761a4cc91');
     // the cause, held: the overlay's ring passes the sum check against the collinear outline as against the clean one
     const d = 5000;
     const u = k.geom.booleans('union', [deg.slice()], [convolution(deg, d, 'arc') as LatticePoint[]], 'nonzero');

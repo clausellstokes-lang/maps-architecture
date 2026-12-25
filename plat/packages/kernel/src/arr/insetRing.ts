@@ -9,18 +9,15 @@
 // The path: the face's outer ring (counter-clockwise) is convex when every turn is a left turn or straight (exact
 // `orient2d`); a face with a hole is not convex. Each edge's line is moved inward by dCm (outward for a negative dCm)
 // and the half-planes are intersected by successive clipping in doubles (Sutherland–Hodgman; from the ring itself
-// inward, from a box enclosing the lattice outward), the result's points snapped to the lattice and the ring passed
-// through the scratch arrangement (`winding.ts`). Where nothing is left the inset has collapsed: the refusal carries the
-// largest whole distance below dCm whose inset is not empty (`lastCm`, found by bisection on the same path; 0 is the
-// face itself) and that inset as its `partial`, and the warnings of the inset at dCm (C-0196 (5)).
+// inward, from a box enclosing the lattice outward), the result's points snapped to the lattice and the ring cut in one
+// exact pass (onePass.ts), which drops what the rounding folded. Where nothing is left the inset has collapsed: the
+// refusal carries the largest whole distance below dCm whose inset is not empty (`lastCm`, found by bisection on the same
+// path; 0 is the face itself) and that inset as its `partial` (C-0196 (5)).
 //
-// WHAT A RESULT IS (hardening round S6): a set of lattice rings, exact within the hot pixel. Where the scratch overlay
-// refuses E_INVARIANT, at dCm or at a trial of the bisection, the exact pass gives that inset (winding.ts's second try;
-// no option here names an engine, for no caller needs one), and then IT MAY HOLD AN EDGE SHORTER THAN `minEdge` and
-// carries no warning. What enters an arena goes through `insertChain`, which alone holds attraction, placement, `minEdge`
-// and clearance. A trial's refusal that the second try does not answer (E_OUT_OF_RANGE) is no empty inset: §3.7 names
-// emptiness only as the collapse past the inradius, so that refusal is the operation's result, its code and detail
-// unchanged, and never lowers `lastCm` (KI-7; the refusal census R-16).
+// WHAT A RESULT IS: a set of lattice rings, exact within the hot pixel. IT MAY HOLD AN EDGE SHORTER THAN `minEdge` and
+// carries no warning, nothing being attracted: an inset thinner than the attraction distance is a ring, and `lastCm` is the
+// last distance whose inset keeps an area on the lattice. What enters an arena goes through `insertChain`, which alone
+// holds attraction, placement, `minEdge` and clearance.
 // Readings (C-0196 (5)): like `offsetFace` it takes the open transaction first and reads the face at its level;
 // a dCm that is not a whole number of centimetres is the caller's error (a RangeError). §3.11's row lists `insetRing`
 // among the operations whose empty result is `empty`; §3.7 and this item name the inset past the inradius — the one
@@ -32,7 +29,8 @@ import { divScaled } from '../num/exact.js';
 import type { Cm, LatticePoint } from '../types/index.js';
 import { unitOf, type XY } from '../geom/common.js';
 import { canonicalFaceRings } from './offsetFace.js';
-import { overlayRegion, type Ring } from './winding.js';
+import { regionOf } from './onePass.js';
+import { type Ring } from './winding.js';
 
 /** The collapsed inset's refusal: E_DEGENERATE `collapsed`, the last non-empty distance and its inset (§3.7). */
 export type InsetCollapsed = Extract<KernelResult<Ring[]>, { ok: false }> & {
@@ -41,10 +39,7 @@ export type InsetCollapsed = Extract<KernelResult<Ring[]>, { ok: false }> & {
   readonly lastCm: Cm;
   /** That inset's rings. */
   readonly partial: Ring[];
-  /**
-   * The warnings of the inset at dCm on its way to nothing (C-0196 (5)): a half-plane inset that is not empty in doubles
-   * but thinner than the insertion rules keep is emptied by attraction (W_ATTRACTED), an attracted case of §3.7's split.
-   */
+  /** Always []: nothing is attracted (hardening round S7). */
   readonly warnings: Warning[];
 };
 
@@ -125,13 +120,13 @@ function insetAt(ring: readonly LatticePoint[], dCm: number): KernelResult<Ring[
   }
   while (pts.length > 1 && pts[0].x === pts[pts.length - 1].x && pts[0].y === pts[pts.length - 1].y) pts.pop();
   if (pts.length < 3) return ok([]);
-  return overlayRegion([[pts]], (w) => w[0] !== 0);
+  return regionOf([[pts]], (w) => w[0] !== 0);
 }
 
 /**
  * §3.4's `insetRing`: the face's uniform inset by dCm on the half-plane path — the face's ring at 0, outward below 0 —
- * E_NON_CONVEX for a face that is not convex, E_DEGENERATE `collapsed` past the inradius (an `InsetCollapsed`); a
- * refusal that reaches it — none of E_INVARIANT, which the second try answers —, at dCm or at a trial distance of the
+ * E_NON_CONVEX for a face that is not convex, E_DEGENERATE `collapsed` past the inradius (an `InsetCollapsed`),
+ * E_OUT_OF_RANGE for an outward inset that leaves the lattice; the engine's refusal, at dCm or at a trial distance of the
  * bisection, passed on as it came.
  */
 export function insetRing(tx: InsertTx, face: FaceId, dCm: Cm | number): KernelResult<Ring[]> {
@@ -141,8 +136,7 @@ export function insetRing(tx: InsertTx, face: FaceId, dCm: Cm | number): KernelR
   if (rings.length > 1 || !isConvexRing(ring)) return err('E_NON_CONVEX', 'face');
   if (dCm === 0) return ok([ring.slice()]);
   const r = insetAt(ring, dCm);
-  if (!r.ok) return r;
-  if (r.value.length > 0) return ok(r.value, r.warnings);
+  if (!r.ok || r.value.length > 0) return r;
   // Collapsed: the largest whole distance below dCm with a non-empty inset, by bisection (0 is the face itself).
   let lo = 0;
   let hi = dCm;
@@ -161,7 +155,7 @@ export function insetRing(tx: InsertTx, face: FaceId, dCm: Cm | number): KernelR
     detail: 'collapsed',
     lastCm: lo as Cm,
     partial: lastRings,
-    warnings: r.warnings.map((w) => ({ ...w })),
+    warnings: [],
   };
   return collapsed;
 }

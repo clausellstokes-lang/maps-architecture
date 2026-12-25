@@ -40,8 +40,9 @@ describe('the band files hold no private copy of a shared rule (hardening round 
     expect(crossingCopies('arr/bandUnion.ts')).toEqual([]);
   });
 
-  it('N-c1-1: tileRings.ts traces with winding.ts’s simpleLoops and dropStraight, with no copy of either', () => {
-    expect(importedFrom('arr/tileRings.ts', './winding.js')).toEqual(expect.arrayContaining(['dropStraight', 'simpleLoops']));
+  it('N-c1-1: tileRings.ts’s pieces are traced by the one engine, onePass.ts, with winding.ts’s simpleLoops and dropStraight, and it holds no copy of either', () => {
+    expect(importedFrom('arr/tileRings.ts', './onePass.js')).toEqual(expect.arrayContaining(['cutRegion']));
+    expect(importedFrom('arr/onePass.ts', './winding.js')).toEqual(expect.arrayContaining(['dropStraight', 'simpleLoops']));
     expect(declaredFunctions('arr/tileRings.ts').filter((n) => n === 'simpleLoops' || n === 'dropStraight')).toEqual([]);
   });
 

@@ -19,7 +19,7 @@ import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { FaceId, Plat } from '../../../src/arena/index.js';
 import { exactRegionOfRecord, roundedAlong, type RegionRecord, type RegionSpine } from '../../../src/arr/exactPlain.js';
-import { exactKeyContentOfRead, exactRegionOfRead, readFace, roundQuotientHalfAway, type Spine, type SpineWidths } from '../../../src/arr/kerb.js';
+import { exactKeyContentOfRead, exactRegionOfRead, readFace, type Spine, type SpineWidths } from '../../../src/arr/kerb.js';
 import { insertChain } from '../../../src/insert/index.js';
 import type { KernelResult } from '../../../src/num/index.js';
 import { tx } from '../../../src/tx/index.js';
@@ -374,7 +374,10 @@ describe('LINE 1: the refusals and the small cases', () => {
     }
   });
 
-  it('roundedAlong: a half goes away from zero on either side, a hair next to it does not, and it is the older form’s quotient', () => {
+  /** N ÷ D (D > 0) to the nearest whole number, a half away from zero, in whole numbers. */
+  const halfAway = (N: bigint, D: bigint): bigint => (N < 0n ? -((2n * -N + D) / (2n * D)) : (2n * N + D) / (2n * D));
+
+  it('roundedAlong: a half goes away from zero on either side, a hair next to it does not, and it is the quotient in whole numbers', () => {
     expect([roundedAlong(0, 5, 1, 2), roundedAlong(0, -5, 1, 2), roundedAlong(-3, 5, 1, 2), roundedAlong(3, -7, 1, 2)]).toEqual([3, -3, -1, -1]);
     // 2²³ − 1 along 2²⁴ − 2 at a share next to a half: 0.5 ∓ 1⁄(2q)
     const q = 1_000_000_007;
@@ -385,7 +388,7 @@ describe('LINE 1: the refusals and the small cases', () => {
       fc.property(big, big, fc.oneof(fc.integer({ min: 1, max: 2_000 }), fc.integer({ min: 1, max: 562_949_953_421_311 })), fc.double({ min: 0, max: 1, noNaN: true }), fc.boolean(), (c, e, den, share, minus) => {
         const n = Math.min(den, Math.round(share * den));
         const sign = minus ? -1 : 1;
-        expect(roundedAlong(c, e - c, sign * n, sign * den)).toBe(roundQuotientHalfAway(BigInt(c) * BigInt(den) + BigInt(e - c) * BigInt(n), BigInt(den)) + 0);
+        expect(roundedAlong(c, e - c, sign * n, sign * den)).toBe(Number(halfAway(BigInt(c) * BigInt(den) + BigInt(e - c) * BigInt(n), BigInt(den))));
       }),
       { numRuns: RUNS },
     );

@@ -1,28 +1,28 @@
 {
   "schema": "plat-landed-record/1",
   "item": "build-M0-a-08-notes",
-  "lane": "build/M0-a-08-fix-s6",
-  "lanes": ["build/M0-a-08-consolidate-1", "build/M0-a-08-fix-s4", "build/M0-a-08-fix-s5", "build/M0-a-08-fix-s6"],
+  "lane": "build/M0-a-08-fix-s8",
+  "lanes": ["build/M0-a-08-consolidate-1", "build/M0-a-08-fix-s4", "build/M0-a-08-fix-s5", "build/M0-a-08-fix-s6", "build/M0-a-08-fix-s7", "build/M0-a-08-fix-s8"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T06:51:10.803Z",
+  "date": "2026-12-25T18:27:26.900Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-a-08-notes.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-a-08-notes.md", "status": "created", "sha256": "6a1af1f0da7518f6624879122c521fd0e01a2b436ef7070e58c1b6f47af03f14", "size": 87267 }
+    { "path": "plat/docs/build/checks/M0-a-08-notes.md", "status": "created", "sha256": "e0969f4296d8c0553f02cf54cba94be011a8eca761e125c14067a87179623b11", "size": 124338 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0458", "L-0562", "L-0720", "L-0970", "P-0036"],
-      "lines": ["0f0f26757cf4d3dd", "dbb0db9199f76ae4", "4a5a45692957fe64", "ff092c2ee603f81c", "1e1384776dc02415"],
+      "ids": ["L-0458", "L-0562", "L-0720", "L-0970", "L-1190", "L-1192", "P-0036"],
+      "lines": ["0f0f26757cf4d3dd", "dbb0db9199f76ae4", "4a5a45692957fe64", "ff092c2ee603f81c", "83c1a6c7f6091170", "a9ac433db01ddb59", "1e1384776dc02415"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0331", "C-0376", "C-0459", "C-0568"],
-      "lines": ["e8359972fe7e3284", "6d684321893fda74", "7aae7cd853baf6ff", "87402baea08f9071"],
+      "ids": ["C-0331", "C-0376", "C-0459", "C-0568", "C-0660", "C-0661"],
+      "lines": ["e8359972fe7e3284", "6d684321893fda74", "7aae7cd853baf6ff", "87402baea08f9071", "83eaaa654f976851", "a7ca1aa31682d8b3"],
       "removed": []
     }
   ]

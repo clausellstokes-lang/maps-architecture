@@ -19,7 +19,7 @@ import { bandUnion } from '../../../src/arr/bandUnion.js';
 import { insertChain } from '../../../src/insert/index.js';
 import { setOwner } from '../../../src/tx/index.js';
 import { AT_S9, commit, firstBand, framed, network, P, profile, pt, spec, state, widthsOf, type Chord, type ChordWidth } from './support.js';
-import { causeOf, classify, replayCommit, replayKerb, replayTile, type RefusalClass, type Replay } from './replay.js';
+import { causeOf, classify, replayCommit, replayKerb, type RefusalClass, type Replay } from './replay.js';
 
 const K = { knots: [{ index: 0, role: 'width_knot', ordinal: 0 }, { index: 1, role: 'width_knot', ordinal: 1 }] };
 
@@ -113,10 +113,10 @@ describe('the refusal register (N-44 (4)): each case refuses cleanly, and every 
     });
   }
   for (const c of CLIPS) {
-    it(`${c.id} (seed ${c.seed}): tileRings — typed, no throw, insertChain's`, () => {
+    it(`${c.id} (seed ${c.seed}): tileRings — its pieces, or the overlap answer`, () => {
       const rings = c.rings.map((ring) => ring.map(([x, y]) => P(x, y)));
       const r = tileRings(rings);
-      if (!r.ok) expect(classify(r, replayTile(rings))).toBe('insertChain');
+      if (!r.ok) expect(r).toMatchObject({ code: 'E_DEGENERATE', detail: 'overlap' });
       console.info(`register ${c.id}: tileRings ${r.ok ? 'committed' : r.code}`);
     });
   }
@@ -132,7 +132,7 @@ describe('the refusal register (N-44 (4)): each case refuses cleanly, and every 
       if (c.op === 'tileRings') {
         const rings = (c.input as { x: number; y: number }[][]).map((ring) => ring.map((q) => P(q.x, q.y)));
         const r = tileRings(rings);
-        if (!r.ok) met = [classify(r, replayTile(rings))];
+        if (!r.ok) expect(r).toMatchObject({ code: 'E_DEGENERATE', detail: 'overlap' });
       } else met = rerun(c.op, () => network(c.input as Chord[]), mine);
       for (const line of c.op === 'kerb' ? mine.slice(0, 1) : mine) causes.push(`case ${String(i)} ${line}`);
       // a kerb refusal is counted once per case, as B-FUZZ counts it

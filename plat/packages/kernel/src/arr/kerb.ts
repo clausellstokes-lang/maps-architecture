@@ -160,6 +160,7 @@ import type { Overlay } from '../tx/index.js';
 import type { ChainProfile, ChainRef, Cm, Level, LatticePoint } from '../types/index.js';
 import { layOne } from './bandUnion.js';
 import { bufferParts, SAGITTA_CM } from './buffer.js';
+import { cutRegion, ENGINE_REFUSALS } from './onePass.js';
 import { canonicalRing, compareRings, dropStraight, simpleLoops, type Ring } from './winding.js';
 
 /** The build flag (invariants/debug.ts): spelt out at `kerb`'s guard so that a production bundle drops what it guards. */
@@ -2282,26 +2283,16 @@ export function kerb(tx: Overlay, face: FaceId, widths: SpineWidths): KernelResu
 // build's one-arena switch that serves the ladder there. A production build drops all of it.
 
 /**
- * The refusals the exact read types (N-45 (a); J264): the message of every `check` of the exact region's code that a read
- * reaches, verbatim. `exactRegion` itself throws them (its unit pins read them so); `exactRead` returns E_INVARIANT with the
- * message as its detail. Any other throw — a width callback's, a programming error's — propagates.
+ * Runs a step of the exact read, a throw of `exactRegion`'s made the typed refusal it names (N-45 (a); J264): E_INVARIANT
+ * with the engine's own text as its detail (onePass.ts `ENGINE_REFUSALS`, verbatim). Any other throw — a width callback's,
+ * a programming error's — propagates.
  */
-export const EXACT_REFUSALS: readonly string[] = [
-  'exactRegion: a crossing with a zero denominator',
-  'exactRegion: a rounded crossing outside the lattice',
-  'exactRegion: a face cycle that does not close',
-  'exactRegion: the kept boundary does not close',
-  'exactRegion: two rounded pieces cross at no vertex (a crossing rounded to a hot pixel it does not pass)',
-  'exactRegion: two rounded pieces still cross after the snap-rounding pass',
-];
-
-/** Runs a step of the exact read, a listed `check`'s throw made the typed refusal it names (`EXACT_REFUSALS`). */
 function exactTyped<T>(run: () => KernelResult<T>): KernelResult<T> {
   try {
     return run();
   } catch (e) {
     const message = e instanceof Error ? e.message : '';
-    const listed = EXACT_REFUSALS.find((m) => message === `tx: ${m}`);
+    const listed = ENGINE_REFUSALS.find((m) => message === `tx: ${m}`);
     if (listed === undefined) throw e;
     return err('E_INVARIANT', listed);
   }
@@ -2313,17 +2304,16 @@ function exactTyped<T>(run: () => KernelResult<T>): KernelResult<T> {
  * F's edge spines and the vertex-only ones that reach X_E (so a face with a reaching vertex-only spine and no edge spine is
  * laid, never skipped); the splits are `splitsOn` over X; `census` is given where F has vertex-only contacts. It opens no
  * savepoint and inserts nothing, and the arena's last-read diagnostic (`kerbCensus`) is left as it was. It refuses where
- * readFace's callees, bufferParts or `splitsOn` refuse, and typed where the exact code's own checks fail. `withheld`: a
- * test's plant (`exactRegion`).
+ * readFace's callees, bufferParts or `splitsOn` refuse, and typed where the engine's own checks fail (`exactTyped`).
  */
-export function exactRead(o: Overlay, face: FaceId, widths: SpineWidths, cache?: Map<string, Spine | null>, vertexContacts = true, withheld: LatticePoint | null = null): KernelResult<KerbRead> {
+export function exactRead(o: Overlay, face: FaceId, widths: SpineWidths, cache?: Map<string, Spine | null>, vertexContacts = true): KernelResult<KerbRead> {
   const p = openTx(o).plat;
   LADDER.get(p)?.count('exactReads');
   const f = readFace(p, face, widths, cache, vertexContacts);
   const key = exactTyped(() => exactKeyContentOfRead(f, vertexContacts));
   if (!key.ok) return err(key.code, key.detail);
   const c = key.value;
-  const x = exactTyped(() => ok(withheld === null ? exactRegionOfKey(c) : exactRegion(c.rings, c.spines.flatMap((s) => s.parts), withheld)));
+  const x = exactTyped(() => ok(exactRegionOfKey(c)));
   if (!x.ok) return err(x.code, x.detail);
   const spines = new Map(f.spines);
   for (const s of f.through) if (c.reaching.includes(s.key)) spines.set(s.key, s);
@@ -2869,548 +2859,48 @@ export function entersRegion(rings: readonly LatticePoint[][], chain: readonly L
 // A face whose key holds no part reads its own route rings verbatim (kerb.ts `ownRings`: the construction's reading (4) of
 // its module comment, and its `d.laid.length === 0` branch); a face wholly within its bands reads ok([]); X refuses only
 // where readFace or bufferParts refuse (their own codes and checks). X writes nothing: no arena, index, batch state,
-// savepoint or insertion — no Plat is built (buildOverlay and createPlat are never called); the only state the module
-// touches is kerb.ts's PART_GROUP, the WeakMap `spineParts` keys by the fresh parts it returns.
+// savepoint or insertion — no Plat is built (createPlat is never called); the only state the module touches is kerb.ts's
+// PART_GROUP, the WeakMap `spineParts` keys by the fresh parts it returns.
 //
 // exactRegion(rings, parts): the region inside `rings` (non-zero winding of the rings) and inside no part (the parts'
-// windings SUMMED are 0 — so a ring set with holes may stand as one part set), as canonical rings:
-//   * ONE arrangement of all the original segments, the rings' and every part's, at once: every pair of original
-//     segments that cross properly is found with exact predicates (`orient2d`), their crossing an exact rational N / D
-//     computed in BigInt; a touch or a collinear overlap meets at an input vertex;
-//   * THE ROUNDING RULE (§3.2: `snap` rounds each coordinate to the nearest centimetre, a half AWAY FROM ZERO,
-//     num/snap.ts and num/lattice.ts `roundHalfAway`): every output vertex is an input vertex or the ONE half-away
-//     rounding of the exact crossing of two ORIGINAL segments, computed WITHOUT DIVISION — a double estimate of N / D
-//     through ratio() corrected by BigInt multiply-compares until (2k − 1)·|D| ≤ 2·|N| < (2k + 1)·|D| for the
-//     sign-adjusted k (num/exact.ts settles its ties in BigInt the same way), then snap's range check — never a rounding
-//     of a point computed from a rounded point. THE TIE: an exact x.5 rounds to x + 1 and −x.5 to −x − 1 (half away);
+// windings SUMMED are 0 — so a ring set with holes may stand as one part set), as canonical rings, cut by THE ONE REGION
+// ENGINE (onePass.ts `cutRegion`, M0-a-08; the arrangement that stood here gave the same bytes and went with that item's
+// hardening round S7). What X rests on, all of it onePass.ts's:
+//   * ONE arrangement of all the original segments, the rings' and every part's, at once, their proper crossings found with
+//     exact predicates; a touch or a collinear overlap meets at an input vertex;
+//   * THE ROUNDING RULE (§3.2: `snap` rounds each coordinate to the nearest centimetre, a half AWAY FROM ZERO): every output
+//     vertex is an input vertex or the ONE rounding of the exact crossing of two ORIGINAL segments (`roundedCrossing`) —
+//     never a rounding of a point computed from a rounded point. THE TIE: an exact x.5 rounds to x + 1 and −x.5 to −x − 1;
 //     the construction's crossing is placed by the insertion's own rule (insert/placement.ts `nearestLatticePoint`, its
 //     ties y then x toward the smaller coordinate), so the two may differ by 1 cm at an exact half — the insertion's tie,
 //     not X's;
-//   * THE RESOLUTION where that rounding would leave a ring non-simple: ONE pass of SNAP ROUNDING over the whole
-//     arrangement — the HOT PIXELS are every vertex of exactRegion's own input (the rings and parts it is given) and every
-//     rounded crossing, each THE PIXEL ITS ROUNDING RULE GIVES: the unit square of the points that round half away to its
-//     lattice point, per axis [c − ½, c + ½) for c > 0, (c − ½, c + ½] for c < 0 and (−½, ½) for c = 0 (`exactPixelEntry`,
-//     round S19's F1: a pixel half-open the same way for every sign left the exact crossing (−a − ½, −b − ½), which rounds
-//     to (−a − 1, −b − 1), outside that point's pixel, so a segment through it was never routed through it). The pixels
-//     so partition the plane as `roundHalfAway` does, every exact crossing lies in its rounded point's pixel, and the
-//     rule is symmetric under reflection through the origin (num/lattice.ts), where every frame is centred; every
-//     original segment is routed through the centre of every hot pixel it meets, in its own order (Hobby's snap rounding:
-//     the rounded segments meet only at hot-pixel centres); each rounded piece is cut again at any hot-pixel centre lying
-//     on it (exact), coincident pieces merged with their windings summed, and the pieces whose summed windings are 0
-//     dropped. The hot pixels, the pieces and their windings are SETS of the input's geometry, so the result depends on
-//     no order of the spines, of their parts, of a ring's start or of the holes; a crossing left between two rounded
-//     pieces (never on snap rounding's own law) is rounded as a hot pixel and the pass run once more over the original
-//     segments, at most four times, and a proper crossing of two pieces still left after them — or one that rounds to a
-//     pixel already hot — is a `check` failure (tx/state.ts), never a traced region (the trace below needs a planar
-//     arrangement);
-//   * the cells classed by winding — each face cycle of the rounded arrangement read once, its left side's winding of the
-//     rings and of the parts by an exact ray from its first edge's midpoint (doubled coordinates) — and the kept region's
-//     boundary traced as kerb.ts's dryRegion traces it: from its half-edges in lattice order, cut into simple loops at
-//     repeated vertices (`simpleLoops`), straight-through vertices dropped but where the boundary meets itself
-//     (`dropStraight`), each ring canonical (`canonicalRing`), its spikes dropped (`unspiked`), rings of no area dropped,
-//     the rings in `compareRings` order (KerbRead.region's normal form).
+//   * SNAP ROUNDING over the whole arrangement: every segment led through the centre of every hot pixel it meets, a pixel
+//     the points that round to its centre (`meetsCell`: the pixels partition the plane as the rounding does, in every
+//     quadrant alike, round S19's F1), coincident pieces merged with their windings summed. The result depends on no order
+//     of the spines, of their parts, of a ring's start or of the holes. That no two rounded pieces cross is checked in
+//     every build (`piecesCross`), before the trace;
+//   * the kept side's boundary in KerbRead.region's normal form: simple loops, straight-through vertices dropped but where
+//     the boundary meets itself, each ring canonical, rings of no area dropped, the rings in `compareRings` order.
 // TWO SUB-CENTIMETRE NOTES (the review of round 2B, R-20): `reaches` compares against the DECLARED half-width while a
 // part's snapped vertices stand up to 0.71 cm (`HOT_PIXEL_CM`) beyond it, so a vertex-only band that enters X_E by less than
 // that may be left out of the key; and `coveredBy`, the ring rule's test, is exact for convex parts, while a round join's or
 // end's snapped arc may be slightly reflex, so a run may be judged held where the snapped arc bends in by under a centimetre.
 // Neither moves a boundary by a centimetre.
 
-// ---- exactRegion: the one arrangement, snap-rounded --------------------------------------------------------------------
-
-/** An original segment of exactRegion's input: its ends, its operand (0 the rings, 1 the parts). */
-interface ExactSeg {
-  readonly ax: number;
-  readonly ay: number;
-  readonly bx: number;
-  readonly by: number;
-  readonly op: 0 | 1;
-}
-
-/** 2²³: a lattice coordinate's bound (snap's range, num/snap.ts). */
-const LATTICE_SPAN = 8_388_608;
-/** 2²⁴: the key's stride (a lattice coordinate plus 2²³ lies in [0, 2²⁴)). */
-const KEY_STRIDE = 16_777_216;
-
-/** A lattice point's integer key (exact: below 2⁴⁸). */
-function exactPointKey(x: number, y: number): number {
-  return (x + LATTICE_SPAN) * KEY_STRIDE + (y + LATTICE_SPAN);
-}
-
-/** The original segments of the operands, each ring closed (a zero-length edge, which no input carries, is skipped). */
-function exactSegmentsOf(rings: readonly (readonly LatticePoint[])[], op: 0 | 1, out: ExactSeg[]): void {
-  for (const r of rings) {
-    const n = r.length;
-    if (n < 2) continue;
-    for (let i = 0; i < n; i += 1) {
-      const a = r[i];
-      const b = r[(i + 1) % n];
-      if (a.x === b.x && a.y === b.y) continue;
-      out.push({ ax: a.x, ay: a.y, bx: b.x, by: b.y, op });
-    }
-  }
-}
+// ---- exactRegion: the engine's region of F and its parts ----------------------------------------------------------------
 
 /**
- * N / D rounded to the nearest integer, a half AWAY FROM ZERO (§3.2's `snap` rule), without a division: a double estimate
- * through ratio() corrected by BigInt multiply-compares until (2k − 1)·|D| ≤ 2·|N| < (2k + 1)·|D| (D ≠ 0).
+ * §3.7's region on the rings' coordinates, exactly (the module comment): inside `rings` (non-zero winding) and inside no
+ * part (the parts' windings summed 0), cut by the one region engine (onePass.ts `cutRegion`). No part: the rings verbatim
+ * (`ownRings`), where the engine would drop their straight vertices. A refusal of the engine is thrown through `check`, its
+ * detail the text; `exactRead` types it.
  */
-export function roundQuotientHalfAway(N: bigint, D: bigint): number {
-  let n = N;
-  let d = D;
-  if (d < 0n) {
-    n = -n;
-    d = -d;
-  }
-  const negative = n < 0n;
-  if (negative) n = -n;
-  const est = ratio(Number(n), Number(d), 'area');
-  check(est.ok, 'exactRegion: a crossing with a zero denominator');
-  let k = BigInt(Math.max(0, Math.round(est.value)));
-  const two = 2n;
-  while (two * n >= (two * k + 1n) * d) k += 1n;
-  while (k > 0n && two * n < (two * k - 1n) * d) k -= 1n;
-  const v = Number(k);
-  return negative ? -v : v;
-}
-
-/**
- * The exact crossing of two original segments that cross properly, rounded half away per coordinate (BigInt; snap's
- * range check after): a + t (b − a), t = ((c − a) × (d − c)) / ((b − a) × (d − c)).
- */
-function exactCrossingRounded(s: ExactSeg, u: ExactSeg): LatticePoint {
-  const ax = BigInt(s.ax);
-  const ay = BigInt(s.ay);
-  const rx = BigInt(s.bx - s.ax);
-  const ry = BigInt(s.by - s.ay);
-  const qx = BigInt(u.bx - u.ax);
-  const qy = BigInt(u.by - u.ay);
-  const D = rx * qy - ry * qx;
-  const T = (BigInt(u.ax) - ax) * qy - (BigInt(u.ay) - ay) * qx;
-  const x = roundQuotientHalfAway(ax * D + rx * T, D);
-  const y = roundQuotientHalfAway(ay * D + ry * T, D);
-  const sn = snap(x, y);
-  check(sn.ok, 'exactRegion: a rounded crossing outside the lattice');
-  return sn.value;
-}
-
-/** Do the two segments cross properly — each one's ends strictly either side of the other's line (exact)? */
-function exactProperCross(ax: number, ay: number, bx: number, by: number, cx: number, cy: number, dx: number, dy: number): boolean {
-  const o1 = orient2d(ax, ay, bx, by, cx, cy);
-  const o2 = orient2d(ax, ay, bx, by, dx, dy);
-  if (!((o1 > 0 && o2 < 0) || (o1 < 0 && o2 > 0))) return false;
-  const o3 = orient2d(cx, cy, dx, dy, ax, ay);
-  const o4 = orient2d(cx, cy, dx, dy, bx, by);
-  return (o3 > 0 && o4 < 0) || (o3 < 0 && o4 > 0);
-}
-
-/** Every pair of segments whose boxes overlap, by a sweep in x (the visit order is irrelevant to every caller: sets). */
-function exactBoxPairs<S extends { readonly ax: number; readonly ay: number; readonly bx: number; readonly by: number }>(segs: readonly S[], visit: (a: S, b: S) => void): void {
-  const order = segs.map((_, i) => i).sort((i, j) => Math.min(segs[i].ax, segs[i].bx) - Math.min(segs[j].ax, segs[j].bx) || i - j);
-  for (let k = 0; k < order.length; k += 1) {
-    const s = segs[order[k]];
-    const sx1 = Math.max(s.ax, s.bx);
-    const sy0 = Math.min(s.ay, s.by);
-    const sy1 = Math.max(s.ay, s.by);
-    for (let m = k + 1; m < order.length; m += 1) {
-      const u = segs[order[m]];
-      if (Math.min(u.ax, u.bx) > sx1) break;
-      if (Math.max(u.ay, u.by) < sy0 || Math.min(u.ay, u.by) > sy1) continue;
-      visit(s, u);
-    }
-  }
-}
-
-/** A fraction num / den (den > 0) with whether the bound it is includes its value. */
-interface Bound {
-  readonly n: number;
-  readonly d: number;
-  readonly closed: boolean;
-}
-
-/** a < b, a = b, a > b for two fractions (exact: every product below 2⁵²). */
-function compareBounds(a: Bound, b: Bound): number {
-  const l = a.n * b.d;
-  const r = b.n * a.d;
-  return l < r ? -1 : l > r ? 1 : 0;
-}
-
-/**
- * The parameter interval of the segment A → B (doubled coordinates) inside the pixel of the lattice point C (doubled):
- * the points whose half-away rounding (num/lattice.ts `roundHalfAway`) is C, per axis — [C − 1, C + 1) for a positive
- * centre, (C − 1, C + 1] for a negative one, (−1, 1) for 0 — so the pixels partition the plane exactly as the rounding
- * rule does and a rounded crossing's pixel holds the exact crossing in every quadrant (round S19, F1). Its lower bound, or
- * null where the segment does not meet the pixel. Exact (integers below 2²⁶, products below 2⁵²).
- */
-function exactPixelEntry(Ax: number, Ay: number, Bx: number, By: number, Cx: number, Cy: number): Bound | null {
-  let lo: Bound = { n: 0, d: 1, closed: true };
-  let hi: Bound = { n: 1, d: 1, closed: true };
-  const axis = (A: number, B: number, C: number): boolean => {
-    // the pixel's sides on this axis: C − 1 closed where C > 0, C + 1 closed where C < 0 (a half rounds away from zero)
-    const loIn = C > 0;
-    const hiIn = C < 0;
-    const dd = B - A;
-    if (dd === 0) return (loIn ? C - 1 <= A : C - 1 < A) && (hiIn ? A <= C + 1 : A < C + 1);
-    // x(t) = A + t·dd: x ≥ C − 1 (closed where loIn) and x ≤ C + 1 (closed where hiIn)
-    let l: Bound;
-    let h: Bound;
-    if (dd > 0) {
-      l = { n: C - 1 - A, d: dd, closed: loIn };
-      h = { n: C + 1 - A, d: dd, closed: hiIn };
-    } else {
-      l = { n: A - C - 1, d: -dd, closed: hiIn };
-      h = { n: A - C + 1, d: -dd, closed: loIn };
-    }
-    const cl = compareBounds(l, lo);
-    if (cl > 0 || (cl === 0 && !l.closed)) lo = l;
-    const ch = compareBounds(h, hi);
-    if (ch < 0 || (ch === 0 && !h.closed)) hi = h;
-    return true;
-  };
-  if (!axis(Ax, Bx, Cx) || !axis(Ay, By, Cy)) return null;
-  const c = compareBounds(lo, hi);
-  if (c < 0 || (c === 0 && lo.closed && hi.closed)) return lo;
-  return null;
-}
-
-/** The hot pixels, sorted by x then y, for the range scans. */
-interface HotPixels {
-  readonly xs: number[];
-  readonly ys: number[];
-}
-
-/** The hot pixels from their set, in lattice order x then y. */
-function exactHotPixels(hot: ReadonlyMap<number, LatticePoint>): HotPixels {
-  const pts = [...hot.values()].sort((a, b) => a.x - b.x || a.y - b.y);
-  return { xs: pts.map((q) => q.x), ys: pts.map((q) => q.y) };
-}
-
-/** The first index of the sorted xs at or above x. */
-function exactLowerIndex(xs: readonly number[], x: number): number {
-  let lo = 0;
-  let hi = xs.length;
-  while (lo < hi) {
-    const mid = (lo + hi) >> 1;
-    if (xs[mid] < x) lo = mid + 1;
-    else hi = mid;
-  }
-  return lo;
-}
-
-/** The centres of the hot pixels the segment meets, in its own order (Hobby's snap rounding of one segment). */
-function exactSnapSegment(s: ExactSeg, hp: HotPixels): LatticePoint[] {
-  const x0 = Math.min(s.ax, s.bx) - 1;
-  const x1 = Math.max(s.ax, s.bx) + 1;
-  const y0 = Math.min(s.ay, s.by) - 1;
-  const y1 = Math.max(s.ay, s.by) + 1;
-  const met: { x: number; y: number; at: Bound }[] = [];
-  for (let i = exactLowerIndex(hp.xs, x0); i < hp.xs.length && hp.xs[i] <= x1; i += 1) {
-    const cy = hp.ys[i];
-    if (cy < y0 || cy > y1) continue;
-    const cx = hp.xs[i];
-    const at = exactPixelEntry(2 * s.ax, 2 * s.ay, 2 * s.bx, 2 * s.by, 2 * cx, 2 * cy);
-    if (at !== null) met.push({ x: cx, y: cy, at });
-  }
-  // the pixels partition the plane, so their intervals along the segment are disjoint: by entry, a closed entry first
-  met.sort((a, b) => compareBounds(a.at, b.at) || (a.at.closed === b.at.closed ? 0 : a.at.closed ? -1 : 1));
-  return met.map((m) => ({ x: m.x, y: m.y }) as LatticePoint);
-}
-
-/** A rounded piece: its ends (lattice points) and its windings of the rings and of the parts, along a → b. */
-interface ExactPiece {
-  readonly ax: number;
-  readonly ay: number;
-  readonly bx: number;
-  readonly by: number;
-  readonly c0: number;
-  readonly c1: number;
-}
-
-/** Is the lattice point a before b in lattice order (y, then x: §3.3's vertex key)? */
-function exactBefore(ax: number, ay: number, bx: number, by: number): boolean {
-  return ay < by || (ay === by && ax < bx);
-}
-
-/**
- * The snap-rounded arrangement: every original segment through the hot pixels it meets, each rounded piece cut at every
- * hot-pixel centre on it, coincident pieces merged (their windings summed, oriented from the lattice-lower end), the
- * pieces of no winding dropped — in lattice order of their ends.
- */
-function exactPieces(segs: readonly ExactSeg[], hp: HotPixels): ExactPiece[] {
-  const sum = new Map<string, { ax: number; ay: number; bx: number; by: number; c0: number; c1: number }>();
-  const add = (ax: number, ay: number, bx: number, by: number, op: 0 | 1): void => {
-    const fwd = exactBefore(ax, ay, bx, by);
-    const [px, py, qx, qy] = fwd ? [ax, ay, bx, by] : [bx, by, ax, ay];
-    const k = `${String(px)},${String(py)},${String(qx)},${String(qy)}`;
-    let e = sum.get(k);
-    if (e === undefined) {
-      e = { ax: px, ay: py, bx: qx, by: qy, c0: 0, c1: 0 };
-      sum.set(k, e);
-    }
-    const w = fwd ? 1 : -1;
-    if (op === 0) e.c0 += w;
-    else e.c1 += w;
-  };
-  for (const s of segs) {
-    const cs = exactSnapSegment(s, hp);
-    for (let i = 0; i + 1 < cs.length; i += 1) {
-      const a = cs[i];
-      const b = cs[i + 1];
-      // every hot-pixel centre lying on the rounded piece, strictly between its ends, in its order
-      const inner: { x: number; y: number; t: number }[] = [];
-      const x0 = Math.min(a.x, b.x);
-      const x1 = Math.max(a.x, b.x);
-      const y0 = Math.min(a.y, b.y);
-      const y1 = Math.max(a.y, b.y);
-      const dx = b.x - a.x;
-      const dy = b.y - a.y;
-      for (let j = exactLowerIndex(hp.xs, x0); j < hp.xs.length && hp.xs[j] <= x1; j += 1) {
-        const cx = hp.xs[j];
-        const cy = hp.ys[j];
-        if (cy < y0 || cy > y1) continue;
-        if ((cx === a.x && cy === a.y) || (cx === b.x && cy === b.y)) continue;
-        if (orient2d(a.x, a.y, b.x, b.y, cx, cy) !== 0) continue;
-        inner.push({ x: cx, y: cy, t: (cx - a.x) * dx + (cy - a.y) * dy });
-      }
-      inner.sort((u, v) => u.t - v.t);
-      let px: number = a.x;
-      let py: number = a.y;
-      for (const q of inner) {
-        add(px, py, q.x, q.y, s.op);
-        px = q.x;
-        py = q.y;
-      }
-      add(px, py, b.x, b.y, s.op);
-    }
-  }
-  const out: ExactPiece[] = [];
-  for (const e of sum.values()) if (e.c0 !== 0 || e.c1 !== 0) out.push(e);
-  out.sort((u, v) => u.ay - v.ay || u.ax - v.ax || u.by - v.by || u.bx - v.bx);
-  return out;
-}
-
-/** The half-plane of a direction (0: up, or along +x; 1: down, or along −x), for the angular order. */
-function exactHalfOf(dx: number, dy: number): number {
-  return dy > 0 || (dy === 0 && dx > 0) ? 0 : 1;
-}
-
-/**
- * The kept region of the rounded arrangement as rings (KerbRead.region's normal form; see the module comment): the face
- * cycles' left windings by an exact ray each, the kept region inside the rings and in no part, its boundary traced.
- */
-function exactTraceKept(pieces: readonly ExactPiece[]): Ring[] {
-  // the vertices, in lattice order (ids follow the geometry)
-  const vkeys = new Map<number, number>();
-  const vx: number[] = [];
-  const vy: number[] = [];
-  const pts: { x: number; y: number }[] = [];
-  for (const e of pieces) {
-    pts.push({ x: e.ax, y: e.ay });
-    pts.push({ x: e.bx, y: e.by });
-  }
-  pts.sort((a, b) => a.y - b.y || a.x - b.x);
-  for (const q of pts) {
-    const k = exactPointKey(q.x, q.y);
-    if (vkeys.has(k)) continue;
-    vkeys.set(k, vx.length);
-    vx.push(q.x);
-    vy.push(q.y);
-  }
-  const m = pieces.length;
-  // half-edge 2i runs a → b of piece i, 2i + 1 back; its winding counts along it
-  const org = new Int32Array(2 * m);
-  const c0 = new Int32Array(2 * m);
-  const c1 = new Int32Array(2 * m);
-  for (let i = 0; i < m; i += 1) {
-    const e = pieces[i];
-    const a = vkeys.get(exactPointKey(e.ax, e.ay)) as number;
-    const b = vkeys.get(exactPointKey(e.bx, e.by)) as number;
-    org[2 * i] = a;
-    org[2 * i + 1] = b;
-    c0[2 * i] = e.c0;
-    c0[2 * i + 1] = -e.c0;
-    c1[2 * i] = e.c1;
-    c1[2 * i + 1] = -e.c1;
-  }
-  const dest = (h: number): number => org[h ^ 1];
-  // each vertex's outgoing half-edges counter-clockwise (exact: half-plane, then the cross product's sign)
-  const out: number[][] = vx.map(() => []);
-  for (let h = 0; h < 2 * m; h += 1) out[org[h]].push(h);
-  const dirX = (h: number): number => vx[dest(h)] - vx[org[h]];
-  const dirY = (h: number): number => vy[dest(h)] - vy[org[h]];
-  for (const list of out) {
-    list.sort((g, h) => {
-      const hg = exactHalfOf(dirX(g), dirY(g));
-      const hh = exactHalfOf(dirX(h), dirY(h));
-      if (hg !== hh) return hg - hh;
-      const o = orient2d(0, 0, dirX(g), dirY(g), dirX(h), dirY(h));
-      return o > 0 ? -1 : o < 0 ? 1 : 0;
-    });
-  }
-  const slot = new Int32Array(2 * m);
-  for (const list of out) list.forEach((h, i) => (slot[h] = i));
-  // next(h): at h's end, the outgoing half-edge clockwise after h's twin (the face on h's left goes on along it)
-  const next = new Int32Array(2 * m);
-  for (let h = 0; h < 2 * m; h += 1) {
-    const list = out[dest(h)];
-    const i = slot[h ^ 1];
-    next[h] = list[(i + list.length - 1) % list.length];
-  }
-  // the face cycles and each one's left winding (an exact ray from its first half-edge's midpoint, doubled coordinates)
-  const cyc = new Int32Array(2 * m).fill(-1);
-  const keptCycle: boolean[] = [];
-  for (let h0 = 0; h0 < 2 * m; h0 += 1) {
-    if (cyc[h0] >= 0) continue;
-    const id = keptCycle.length;
-    let h = h0;
-    let guard = 0;
-    do {
-      cyc[h] = id;
-      h = next[h];
-      guard += 1;
-      check(guard <= 2 * m, 'exactRegion: a face cycle that does not close');
-    } while (h !== h0);
-    const [w0, w1] = exactLeftWinding(h0, org, c0, c1, vx, vy, m);
-    keptCycle.push(w0 !== 0 && w1 === 0);
-  }
-  const bnd = (h: number): boolean => keptCycle[cyc[h]] && !keptCycle[cyc[h ^ 1]];
-  const B: number[] = [];
-  for (let h = 0; h < 2 * m; h += 1) if (bnd(h)) B.push(h);
-  B.sort((u, w) => vy[org[u]] - vy[org[w]] || vx[org[u]] - vx[org[w]] || vy[dest(u)] - vy[dest(w)] || vx[dest(u)] - vx[dest(w)]);
-  const leaving = new Map<number, number>();
-  for (const h of B) leaving.set(org[h], (leaving.get(org[h]) ?? 0) + 1);
-  const touch = new Set<string>();
-  for (const [v, k] of leaving) if (k > 1) touch.add(`${String(vx[v])},${String(vy[v])}`);
-  const done = new Uint8Array(2 * m);
-  const rings: Ring[] = [];
-  for (const h0 of B) {
-    if (done[h0] === 1) continue;
-    const vs: number[] = [];
-    let h = h0;
-    let guard = 0;
-    do {
-      done[h] = 1;
-      vs.push(org[h]);
-      let g = next[h];
-      while (!bnd(g)) {
-        g = next[g ^ 1];
-        guard += 1;
-        check(guard <= 8 * m, 'exactRegion: the kept boundary does not close');
-      }
-      h = g;
-      guard += 1;
-      check(guard <= 8 * m, 'exactRegion: the kept boundary does not close');
-    } while (h !== h0);
-    for (const loop of simpleLoops(vs)) {
-      const ring = dropStraight(
-        loop.map((v) => ({ x: vx[v], y: vy[v] }) as LatticePoint),
-        (q) => touch.has(`${String(q.x)},${String(q.y)}`),
-      );
-      if (ring.length < 3 || area2(ring) === 0) continue;
-      rings.push(canonicalRing(ring));
-    }
-  }
-  return rings.map(unspiked).filter((q) => q.length >= 3 && area2(q) !== 0).sort(compareRings);
-}
-
-/**
- * The windings of the rings and of the parts on the left of half-edge h: an exact ray from h's midpoint towards +x over
- * every other piece (doubled coordinates; the half-open rule reads a point at a vertex's height as just above it), then
- * h's own winding added where its left side is the side the ray does not see (an upward h, a horizontal h running −x).
- */
-function exactLeftWinding(h: number, org: Int32Array, c0: Int32Array, c1: Int32Array, vx: readonly number[], vy: readonly number[], m: number): [number, number] {
-  const a = org[h];
-  const b = org[h ^ 1];
-  const mx = vx[a] + vx[b];
-  const my = vy[a] + vy[b];
-  let w0 = 0;
-  let w1 = 0;
-  const self = h >> 1;
-  for (let i = 0; i < m; i += 1) {
-    if (i === self) continue;
-    const p = org[2 * i];
-    const q = org[2 * i + 1];
-    const py = 2 * vy[p];
-    const qy = 2 * vy[q];
-    if (py <= my && my < qy) {
-      if (orient2d(2 * vx[p], py, 2 * vx[q], qy, mx, my) > 0) {
-        w0 += c0[2 * i];
-        w1 += c1[2 * i];
-      }
-    } else if (qy <= my && my < py) {
-      if (orient2d(2 * vx[p], py, 2 * vx[q], qy, mx, my) < 0) {
-        w0 -= c0[2 * i];
-        w1 -= c1[2 * i];
-      }
-    }
-  }
-  const up = vy[b] > vy[a];
-  const leftward = vy[b] === vy[a] && vx[b] < vx[a];
-  if (up || leftward) {
-    w0 += c0[h];
-    w1 += c1[h];
-  }
-  return [w0, w1];
-}
-
-/** The hot pixels of a planted run (`exactRegion`'s `withheld`): one lattice point is never entered. */
-class WithheldPixel extends Map<number, LatticePoint> {
-  constructor(private readonly at: LatticePoint) {
-    super();
-  }
-
-  override set(k: number, q: LatticePoint): this {
-    return q.x === this.at.x && q.y === this.at.y ? this : super.set(k, q);
-  }
-}
-
-/** The rounded crossings of every two pieces that still cross properly (none, on snap rounding's own law). */
-function exactPieceCrossings(pieces: readonly ExactPiece[]): LatticePoint[] {
-  const found: LatticePoint[] = [];
-  exactBoxPairs(pieces, (s, u) => {
-    if (exactProperCross(s.ax, s.ay, s.bx, s.by, u.ax, u.ay, u.bx, u.by)) found.push(exactCrossingRounded({ ...s, op: 0 }, { ...u, op: 0 }));
-  });
-  return found;
-}
-
-/**
- * §3.7's region on the rings' coordinates, exactly (see the module comment): inside `rings` (non-zero winding) and inside
- * no part (the parts' windings summed 0), one arrangement of every original segment, snap-rounded by the half-away rule;
- * the normal form KerbRead.region's. No part: the rings verbatim (`ownRings`); no ring: []. `withheld` (a test's plant, round
- * S22): a rounded crossing never made a hot pixel, so that the planarity checks are reached.
- */
-export function exactRegion(rings: readonly (readonly LatticePoint[])[], parts: readonly (readonly LatticePoint[])[], withheld: LatticePoint | null = null): Ring[] {
+export function exactRegion(rings: readonly (readonly LatticePoint[])[], parts: readonly (readonly LatticePoint[])[]): Ring[] {
   if (rings.length === 0) return [];
   if (parts.length === 0) return ownRings(rings);
-  const segs: ExactSeg[] = [];
-  exactSegmentsOf(rings, 0, segs);
-  exactSegmentsOf(parts, 1, segs);
-  const hot = withheld === null ? new Map<number, LatticePoint>() : new WithheldPixel(withheld);
-  for (const s of segs) {
-    hot.set(exactPointKey(s.ax, s.ay), { x: s.ax, y: s.ay } as LatticePoint);
-    hot.set(exactPointKey(s.bx, s.by), { x: s.bx, y: s.by } as LatticePoint);
-  }
-  // every proper crossing of two original segments, rounded half away (a touch or an overlap meets at an input vertex)
-  exactBoxPairs(segs, (s, u) => {
-    if (exactProperCross(s.ax, s.ay, s.bx, s.by, u.ax, u.ay, u.bx, u.by)) {
-      const q = exactCrossingRounded(s, u);
-      hot.set(exactPointKey(q.x, q.y), q);
-    }
-  });
-  let pieces = exactPieces(segs, exactHotPixels(hot));
-  // (never on snap rounding's law: a crossing left between rounded pieces is a hot pixel too, and the pass is run again;
-  // a crossing still left after the repeats, or one that rounds to a pixel already hot, is a planarity failure — a
-  // `check`, never a traced region: round S19, F1)
-  let crossing = exactPieceCrossings(pieces);
-  for (let round = 0; round < 4 && crossing.length > 0; round += 1) {
-    const left = crossing.filter((q) => !hot.has(exactPointKey(q.x, q.y)));
-    check(left.length > 0, 'exactRegion: two rounded pieces cross at no vertex (a crossing rounded to a hot pixel it does not pass)');
-    for (const q of left) hot.set(exactPointKey(q.x, q.y), q);
-    pieces = exactPieces(segs, exactHotPixels(hot));
-    crossing = exactPieceCrossings(pieces);
-  }
-  check(crossing.length === 0, 'exactRegion: two rounded pieces still cross after the snap-rounding pass');
-  if (pieces.length === 0) return [];
-  return exactTraceKept(pieces);
+  const r = cutRegion([rings, parts], [(w) => w[0] !== 0 && w[1] === 0]);
+  check(r.ok, r.ok ? '' : r.detail);
+  return r.value[0];
 }
 
 // ---- the exact kerb and its content key --------------------------------------------------------------------------------

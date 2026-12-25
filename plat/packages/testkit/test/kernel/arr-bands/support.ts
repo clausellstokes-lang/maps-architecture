@@ -2,7 +2,7 @@
 // `tileRings` and the band operations; the placement of C-0122): the cases — M0-k-01's arbitraries (the face set, the
 // polygon families) and M0-k-02's band and seed-clip cases — and the judges that run our operation (reached only
 // through @plat/kernel's export: the arr/index.ts lines M0-a-09 appends, C-0123), each oracle (M0-k-03), the split
-// comparison and the report. Every case records its verdict against each oracle in an `OracleReport`, so the report
+// comparison of the band operations, the region judge of `tileRings` (M0-a-08's hardening round S7) and the report. Every case records its verdict against each oracle in an `OracleReport`, so the report
 // carries both shares per operation and the unattracted draw count §13.1's vacuity guard reads (N-14: asserted at
 // min(10⁵, ⌈⅒ × runs⌉), so the nightly 10⁶ run asserts the guard exactly and the PR's 10⁴ a floor of 1 000).
 import fc from 'fast-check';
@@ -50,6 +50,7 @@ import {
   type Verdict,
 } from '../../../src/oracles/index.js';
 import { dedupe, ringProblems } from '../../../src/oracles/rings.js';
+import { hasHole, judgeRegion, neckCap, regionProblems, snapRoundTogether } from '../../../src/invariants/regionJudge.js';
 import { ORACLE_ENGINES, type OracleEngine, type Ring } from '../../../src/oracles/types.js';
 
 /** The size of an agreement run: PLAT_FUZZ_RUNS cases per operation (10⁴ on a PR, 10⁶ nightly; C-0057). */
@@ -95,33 +96,52 @@ function keep(h: Harness, s: string): void {
   if (h.failures.length < MAX_KEPT) h.failures.push(s);
 }
 
-/** Our rings' own faults that need no oracle (§3.7 (i): "0 invalid outputs"), on every case. */
-function own(rings: readonly Ring[]): string[] {
-  return ringProblems(rings.map(dedupe));
-}
-
-/** One case under `op`: our rings against each oracle's, by our warnings (§3.7's split); our own faults on every case. */
-export function judge(h: Harness, op: string, source: string, ours: readonly Ring[], oracle: (e: OracleEngine) => OracleResult, warnings: readonly Warning[], input: unknown = null): void {
+/**
+ * One case under `op`: our rings against each oracle's by `compare`, our own faults (`bad`: no oracle needed, §3.7 (i): "0
+ * invalid outputs") on every case.
+ */
+function record(h: Harness, op: string, source: string, bad: readonly string[], oracle: (e: OracleEngine) => OracleResult, compare: (res: OracleResult, at: string) => Verdict, input: unknown): void {
   h.sources[source] = (h.sources[source] ?? 0) + 1;
-  const bad = own(ours);
   // a failure carries its input (truncated), so an unseeded run's failure can be replayed
   const at = input === null ? '' : ` INPUT ${JSON.stringify(input).slice(0, 2000)}`;
   if (bad.length > 0) keep(h, `${op} ${source}: ours invalid: ${bad.join('; ')}${at}`);
   const verdicts: Verdict[] = ORACLE_ENGINES.map((e) => {
     const res = oracle(e);
-    const v = compareSplit(ours, res, warnings);
+    const v = compare(res, at);
     if (v.pass || v.refused || !res.ok) return v;
     // an oracle whose own output crosses itself judges nothing (round S9, notes row 56: polygon-clipping's band of a
     // needle tip, its intersection rounded 0.012 cm across F's edge, read as a second face): its verdict is the
     // oracle's refusal, counted per engine (`refusals`, the unjudged bound) and settled `oracle-invalid`; the other
     // oracle judges the case
-    const bad = ringProblems(res.rings.map(dedupe)).filter((q) => q === 'crossing edges');
-    if (bad.length === 0) return v;
+    const crossed = ringProblems(res.rings.map(dedupe)).filter((q) => q === 'crossing edges');
+    if (crossed.length === 0) return v;
     settle(h, 'oracle-invalid');
-    return compareSplit(ours, { ok: false, engine: e, error: `oracle output invalid: ${bad.join(', ')}`, refused: true }, warnings);
+    return compare({ ok: false, engine: e, error: `oracle output invalid: ${crossed.join(', ')}`, refused: true }, at);
   });
   for (const v of verdicts) if (!v.pass && !v.refused) keep(h, `${op} ${source} [${v.engine}, ${v.split}]: ${v.failures.join(', ')}${at}`);
   h.report.record(op, verdicts);
+}
+
+/** A band operation's case: our rings, which insertChain laid, by our warnings (§3.7's split); an edge under minEdge is a fault. */
+export function judge(h: Harness, op: string, source: string, ours: readonly Ring[], oracle: (e: OracleEngine) => OracleResult, warnings: readonly Warning[], input: unknown = null): void {
+  record(h, op, source, ringProblems(ours.map(dedupe)), oracle, (res) => compareSplit(ours, res, warnings), input);
+}
+
+/**
+ * A region's case (`tileRings`' pieces): cut exactly by M0-a-08's engine, so judged as that item's operations are, on the
+ * strict side by the one region judge (testkit/src/invariants/regionJudge.ts); an edge under minEdge is lawful. A neck is a
+ * note by its oracle, printed with its input, at most `neckCap` a run (`verdict`).
+ */
+export function judgePieces(h: Harness, op: string, source: string, ours: readonly Ring[], oracle: (e: OracleEngine) => OracleResult, input: unknown = null): void {
+  const compare = (res: OracleResult, at: string): Verdict => {
+    const { verdict: v, count } = judgeRegion(ours, res);
+    if (count === 'neck') {
+      h.notes[`neck ${v.engine}`] = (h.notes[`neck ${v.engine}`] ?? 0) + 1;
+      console.info(`arr-bands/${op} ${source}: a neck against ${v.engine}, ${String(v.faces.ours)} faces to ${String(v.faces.oracle)}${at}`);
+    }
+    return v;
+  };
+  record(h, op, source, regionProblems(ours.map(dedupe)), oracle, compare, input);
 }
 
 /** Records a case judged without a draw. */
@@ -139,6 +159,8 @@ export function verdict(h: Harness, op: string, runs: number = RUNS): void {
   expect(h.failures).toEqual([]);
   expect(line.failures).toEqual({});
   expect(line.unattractedPass + line.attractedPass).toBe(line.draws);
+  // a region's necks (`judgePieces`), at every seed
+  for (const e of ORACLE_ENGINES) expect(h.notes[`neck ${e}`] ?? 0).toBeLessThanOrEqual(neckCap(runs));
   // an oracle's refusal judges nothing; it may never be what most cases end in
   expect(line.unjudged).toBeLessThanOrEqual(Math.ceil(0.01 * runs));
   // N-44 (3) as amended (J203/J207/J208; C-0212 (10) as amended): a refusal is excluded from the comparison only as a
@@ -878,157 +900,52 @@ export const tileCaseArb: fc.Arbitrary<TileCase> = fc.oneof(
   },
 );
 
-/** Is any of the rings a hole (clockwise)? */
-function hasHole(rings: readonly Ring[]): boolean {
-  return rings.some((r) => {
-    let a = 0;
-    for (let i = 0; i < r.length; i += 1) a += r[i].x * r[(i + 1) % r.length].y - r[(i + 1) % r.length].x * r[i].y;
-    return a < 0;
-  });
-}
-
 /** The oracle's piece of ring i: the ring less every earlier ring (§3.4's seed clip). */
 export function oracleTile(rings: readonly LatticePoint[][], i: number, e: OracleEngine): OracleResult {
   if (i === 0) return oracleBoolean('union', [rings[0]], [], 'nonzero', e);
   return oracleBoolean('difference', [rings[i]], rings.slice(0, i), 'nonzero', e);
 }
 
-/** attractCm (§3.2 (2)): how close two boundary parts of a result may lie for attraction to join them (§13.1, §3.7). */
-const ATTRACT_CM = 26;
-
-/** The least distance between the segments a–b and c–d (doubles; 0 where they meet). */
-function segDist(a: LatticePoint, b: LatticePoint, c: LatticePoint, d: LatticePoint): number {
-  const cross = (o: LatticePoint, p: LatticePoint, q: LatticePoint): number => (p.x - o.x) * (q.y - o.y) - (p.y - o.y) * (q.x - o.x);
-  const d1 = cross(c, d, a);
-  const d2 = cross(c, d, b);
-  const d3 = cross(a, b, c);
-  const d4 = cross(a, b, d);
-  if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return 0;
-  const to = (q: LatticePoint, s: LatticePoint, e: LatticePoint): number => {
-    const l2 = (e.x - s.x) ** 2 + (e.y - s.y) ** 2;
-    const t = l2 === 0 ? 0 : Math.max(0, Math.min(1, ((q.x - s.x) * (e.x - s.x) + (q.y - s.y) * (e.y - s.y)) / l2));
-    return Math.hypot(q.x - s.x - t * (e.x - s.x), q.y - s.y - t * (e.y - s.y));
-  };
-  return Math.min(to(a, c, d), to(b, c, d), to(c, a, b), to(d, a, b));
-}
-
 /**
- * Do two boundary parts of the result lie within attractCm of each other (§13.1: "two of its boundary parts lie within
- * attractCm of each other, which attraction may join")? Two edges of different rings, or two edges of one ring that
- * share no vertex (a neck, a spike), within `ATTRACT_CM`.
- */
-export function partsWithinAttract(rings: readonly Ring[]): boolean {
-  const edges: { a: LatticePoint; b: LatticePoint; ring: number; i: number; n: number }[] = [];
-  rings.forEach((r, ri) => {
-    for (let i = 0; i < r.length; i += 1) edges.push({ a: r[i], b: r[(i + 1) % r.length], ring: ri, i, n: r.length });
-  });
-  for (let u = 0; u < edges.length; u += 1) {
-    for (let w = u + 1; w < edges.length; w += 1) {
-      const e = edges[u];
-      const f = edges[w];
-      // two edges of one ring that share a vertex are one boundary part there
-      if (e.ring === f.ring && (Math.abs(e.i - f.i) <= 1 || Math.abs(e.i - f.i) === e.n - 1)) continue;
-      if (segDist(e.a, e.b, f.a, f.b) <= ATTRACT_CM) return true;
-    }
-  }
-  return false;
-}
-
-/**
- * THE ATTRACTED INPUT of ring i (round S22, Q206; §3.6 'existing geometry wins'): ring i with every vertex of an earlier ring
- * that stands OUTSIDE it within attractCm of one of its edges inserted into that edge — the edge as the overlay routes it
- * through the vertex already there — each edge's vertices in their order along it. The edge can so close the mouth of a bay the
- * earlier rings leave open by less than attractCm: a hole of the attracted ring's piece that the piece as drawn has not.
- */
-export function attractedInput(rings: readonly LatticePoint[][], i: number): LatticePoint[] {
-  const ring = rings[i];
-  const inside = (q: LatticePoint): boolean => {
-    let w = 0;
-    for (let k = 0; k < ring.length; k += 1) {
-      const a = ring[k];
-      const b = ring[(k + 1) % ring.length];
-      const s = (b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x);
-      if (s === 0 && Math.min(a.x, b.x) <= q.x && q.x <= Math.max(a.x, b.x) && Math.min(a.y, b.y) <= q.y && q.y <= Math.max(a.y, b.y)) return true;
-      if (a.y <= q.y) {
-        if (b.y > q.y && s > 0) w += 1;
-      } else if (b.y <= q.y && s < 0) w -= 1;
-    }
-    return w !== 0;
-  };
-  const earlier = rings.slice(0, i).flat().filter((q) => !inside(q));
-  const out: LatticePoint[] = [];
-  for (let k = 0; k < ring.length; k += 1) {
-    const a = ring[k];
-    const b = ring[(k + 1) % ring.length];
-    out.push(a);
-    const l2 = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
-    const along = (q: LatticePoint): number => ((q.x - a.x) * (b.x - a.x) + (q.y - a.y) * (b.y - a.y)) / l2;
-    const met = earlier.filter((q) => along(q) > 0 && along(q) < 1 && segDist(a, b, q, q) <= ATTRACT_CM).sort((p, q) => along(p) - along(q));
-    for (const q of met) if (out[out.length - 1].x !== q.x || out[out.length - 1].y !== q.y) out.push(q);
-  }
-  return out;
-}
-
-/** Why an attracted overlap refusal at ring i is allowed (`judgeTileResult`), or null: the clause, on either oracle's piece. */
-function allowedBy(rings: readonly LatticePoint[][], i: number): 'the piece' | 'the attracted input' | 'no oracle' | null {
-  const read = (rs: readonly LatticePoint[][]): (boolean | null)[] => ORACLE_ENGINES.map((e) => {
-    const r = oracleTile(rs, i, e);
-    return r.ok ? hasHole(r.rings) || partsWithinAttract(r.rings) : null;
-  });
-  const drawn = read(rings);
-  if (drawn.some((x) => x === true)) return 'the piece';
-  if (read(rings.map((r, k) => (k === i ? attractedInput(rings, i) : r))).some((x) => x === true)) return 'the attracted input';
-  return drawn.every((x) => x === false) ? null : 'no oracle';
-}
-
-/**
- * Judges one seed clip case: each ring's pieces against the oracle's ring less every earlier ring (one draw each); a
- * refusal (detail `overlap`) only where the oracle's result for that ring has a hole — on an unattracted case exactly
- * there, and an unattracted success never where the oracle's result has one (§13.1).
+ * Judges one seed clip case: each ring's pieces against the oracle's ring less every earlier ring (one draw each), and the
+ * overlap refusal (§3.4: a piece with a hole) by `judgeTileResult`'s rule.
  */
 export function judgeTile(h: Harness, c: TileCase): void {
   judgeTileResult(h, c, tileRings(c.rings));
 }
 
 /**
- * `judgeTile` on a result of ours (a test plants one): a refusal (detail `overlap`) on an attracted case only where the
- * oracle's result for that ring has a hole or two of its boundary parts lie within attractCm (§13.1; hardening round
- * S14, notes row 6: an attracted overlap refusal was settled with neither condition read) — or, round S22 (Q206), where
- * the oracle's piece of the ATTRACTED INPUT has (`attractedInput`: an earlier ring's vertex standing outside the ring
- * within attractCm of an edge, the edge routed through it — §3.6 — closing a bay into a hole). The clause that allowed a
- * refusal is counted in the harness's notes.
+ * `judgeTile` on a result of ours (a test plants one). WHEN `overlap` IS RIGHT (§13.1; M0-a-08's hardening round S7): a
+ * refusal only where an oracle's piece of that ring has a hole, as drawn or cut from the snap-rounded rings; pieces laid
+ * without it are wrong only where the SNAP-ROUNDED rings leave one, for a hole under a centimetre in the piece as drawn may
+ * be one our engine closes. The rings are rounded TOGETHER and then cut (`snapRoundTogether`), as our engine does. A hole
+ * that touches its outer ring at two points may be written as two pieces, so a laid piece is wrong only where every oracle
+ * that answers has the hole. Nothing is attracted, so no nearness allows a refusal. Any other refusal is a failure.
  */
 export function judgeTileResult(h: Harness, c: TileCase, ours: KernelResult<Ring[][]>): void {
   if (!ours.ok) {
     if (!(ours.code === 'E_DEGENERATE' && ours.detail === 'overlap')) {
-      // a typed refusal other than the design's overlap answer (N-44 (1)): counted by its class, logged for the register
-      refused(h, 'tileRings', ours.code, ours.detail, c.rings);
+      keep(h, `tileRings ${c.source}: refused ${ours.code} ${ours.detail} INPUT ${JSON.stringify(c.rings)}`);
+      settle(h, 'refused');
       return;
     }
     const o = ours as TileOverlap;
+    if (o.warnings.length > 0) keep(h, `tileRings ${c.source}: a warning where nothing is attracted INPUT ${JSON.stringify(c.rings)}`);
     const holed = ORACLE_ENGINES.map((e) => {
-      const r = oracleTile(c.rings, o.ring, e);
-      return r.ok ? hasHole(r.rings) : null;
+      const [drawn, snapped] = [oracleTile(c.rings, o.ring, e), oracleTile(snapRoundTogether(c.rings), o.ring, e)];
+      if (!drawn.ok && !snapped.ok) return null;
+      return (drawn.ok && hasHole(drawn.rings)) || (snapped.ok && hasHole(snapped.rings));
     });
-    const split = splitOf(o.warnings);
-    if (holed.every((x) => x === false) && split === 'unattracted') keep(h, `tileRings ${c.source}: overlap refused at ring ${String(o.ring)} with no hole in either oracle's result INPUT ${JSON.stringify(c.rings)}`);
-    if (split === 'attracted') {
-      // §13.1 on any other case: a refusal only where that result, or the attracted input's, has a hole or two of its
-      // boundary parts within attractCm
-      const clause = allowedBy(c.rings, o.ring);
-      if (clause === null) keep(h, `tileRings ${c.source}: overlap refused at ring ${String(o.ring)} on an attracted case with neither a hole nor two boundary parts within attractCm in either oracle's result INPUT ${JSON.stringify(c.rings)}`);
-      else h.notes[`overlap allowed by ${clause}`] = (h.notes[`overlap allowed by ${clause}`] ?? 0) + 1;
-    }
-    settle(h, `overlap-${split}`);
+    if (holed.every((x) => x === null)) h.notes['overlap no oracle answers'] = (h.notes['overlap no oracle answers'] ?? 0) + 1;
+    else if (!holed.includes(true)) keep(h, `tileRings ${c.source}: overlap refused at ring ${String(o.ring)} with no hole in either oracle's piece INPUT ${JSON.stringify(c.rings)}`);
+    settle(h, 'overlap');
     return;
   }
+  if (ours.warnings.length > 0) keep(h, `tileRings ${c.source}: a warning where nothing is attracted INPUT ${JSON.stringify(c.rings)}`);
+  const snapped = snapRoundTogether(c.rings);
   ours.value.forEach((pieces, i) => {
-    if (splitOf(ours.warnings) === 'unattracted') {
-      for (const e of ORACLE_ENGINES) {
-        const r = oracleTile(c.rings, i, e);
-        if (r.ok && hasHole(r.rings)) keep(h, `tileRings ${c.source}: ring ${String(i)} cut without the overlap refusal where ${e}'s result has a hole INPUT ${JSON.stringify(c.rings)}`);
-      }
-    }
-    judge(h, 'tileRings', c.source, pieces, (e) => oracleTile(c.rings, i, e), ours.warnings, { ring: i, rings: c.rings });
+    const answers = ORACLE_ENGINES.map((e) => oracleTile(snapped, i, e)).filter((r) => r.ok);
+    if (answers.length > 0 && answers.every((r) => hasHole(r.rings))) keep(h, `tileRings ${c.source}: ring ${String(i)} cut without the overlap refusal where the oracles' piece has a hole INPUT ${JSON.stringify(c.rings)}`);
+    judgePieces(h, 'tileRings', c.source, pieces, (e) => oracleTile(c.rings, i, e), { ring: i, rings: c.rings });
   });
 }

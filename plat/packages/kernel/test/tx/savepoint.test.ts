@@ -9,7 +9,7 @@ import * as kernel from '../../src/index.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTinyTables } from '../../src/arena/debug.js';
-import { assertStamp, isCurrent, setDebugAssertions, setFaceHoles, type Plat } from '../../src/arena/index.js';
+import { assertStamp, createPlat, isCurrent, setDebugAssertions, setFaceHoles, type Plat } from '../../src/arena/index.js';
 import { stamp } from '../../src/arena/resolve.js';
 import { entryCounts, forEachEntry, hasRecorder, markArena, ROLE_HEAD_BASE, setUndoFaultHook } from '../../src/arena/write.js';
 import { attachIndex, beginIndexBatch, indexChange, indexOf, ITEM_FACE } from '../../src/index/index.js';
@@ -18,12 +18,11 @@ import { frameObserver, mark, setFrameObserver, setIndexUndoFaultHook, undoTo, t
 import { imagesTaken } from '../../src/tx/savepoint.js';
 import { TINY_TABLES } from '../arena/tiny.js';
 import { SCENARIOS } from './s9scenarios.js';
-import { buildOverlay } from '../../src/arr/index.js';
 import { kerb } from '../../src/arr/kerb.js';
 import { attachLevelDigests, levelDigest, levelDigestBuilds, recomputeLevelDigest, updateLevelDigests } from '../../src/digest/index.js';
 import { opSave, rollback } from '../../src/faces/common.js';
 import { splitFace } from '../../src/faces/index.js';
-import { insertChain } from '../../src/insert/index.js';
+import { insertChain, insertTx } from '../../src/insert/index.js';
 import { compactSlots as compact, decodeArena, encodeArena } from '../../src/io/index.js';
 import { err, type KernelResult } from '../../src/num/index.js';
 import { opInsertChain, removeEdges, restoreGeneration, restoreSavepoint, setOwner, takeSavepoint, tx, type Overlay, type TxEnv } from '../../src/tx/index.js';
@@ -670,8 +669,10 @@ describe('S8 line 4 (d): the frame observer over named frame shapes (observer on
         return err('E_INVARIANT', 'pin: the inner batch rejected');
       });
       expect(inner.ok).toBe(false);
-      const ov = buildOverlay([[[pt(0, 0), pt(100, 0), pt(100, 100), pt(0, 100)]]]);
-      expect(ov.ok).toBe(true);
+      // a scratch arena beside the open batch, as a caller may build one: its own index and an insertion with no batch
+      const scratch = createPlat({ layer: 'ground', part: 0 }, { widthCm: (1 << 24) as Cm, heightCm: (1 << 24) as Cm, aspect: 1, marginShare: 0 });
+      attachIndex(scratch, { gridCellCm: 64 });
+      expect(insertChain(insertTx(scratch, 0), [pt(0, 0), pt(100, 0), pt(100, 100), pt(0, 100)], [{ role: 'invisible', entity: 'scratch' }], 'mandatory', { closed: true }).ok).toBe(true);
       expect(entryCounts(p, m)).toEqual({ column: 0, replacement: 0 });
       expect(hasRecorder(q)).toBe(false);
       return way(o, 'way:p', [1000, 0], [1000, 4000]);

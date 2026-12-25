@@ -3,23 +3,21 @@
 // that contains it and each ring's faces united"; §3.4's signature; §13.1's fixtures and oracle comparison). M0-a-09;
 // built at M0 inside the arrangement though its reader, the transient arena, is M6-P's (C-0041).
 //
-// One overlay of every ring (each ring its own operand, M0-a-08's scratch arrangement), every face labelled with each
-// ring's winding number, each face given to the first ring whose winding there is not 0, and each ring's faces traced
-// into its pieces: outer rings counter-clockwise, each from its lowest-leftmost vertex, in that vertex order. "Each ring
-// is thereby minus every ring before it — a ring the earlier ones cover has no piece, one they cut in two has two — and
-// every ring, an earlier one included, carries each crossing vertex the overlay placed on its sides, so the joints are
-// shared sides vertex for vertex": a straight-through vertex of a piece is dropped unless the overlay has a third edge
-// there (a crossing, or another ring's vertex on the side) — such a vertex stays a vertex of every piece through it.
-// "A piece left with a hole — earlier rings lying inside a later one without reaching its sides — is refused (detail
-// `overlap`, naming a vertex of the hole)": `TileOverlap` names the ring (its index) and the hole's lowest-leftmost
-// vertex, and carries the overlay's warnings. No rings → []. A ring whose pieces the overlay left with no area has none. The warnings are the overlay's
-// (§13.1's split). The trace cuts its walks into simple loops and drops their straight-through vertices by winding.ts's
-// own `simpleLoops` and `dropStraight` (the scratch overlay's trace, one copy of each; N-c1-1, J270 (b)), with this
-// file's `keep` (a vertex where the overlay has a third edge). Readings: C-0212.
-import { isHalfEdgeLive, type FaceId, type Plat, type VertexId } from '../arena/index.js';
+// One exact pass over every ring (onePass.ts; each ring its own operand), one reader a ring — 'the first ring whose winding
+// here is not 0' —, so each ring's pieces come out of the one cut: outer rings counter-clockwise, each from its
+// lowest-leftmost vertex, in that vertex order. "Each ring is thereby minus every ring before it — a ring the earlier ones
+// cover has no piece, one they cut in two has two — and every ring, an earlier one included, carries each crossing vertex
+// the overlay placed on its sides, so the joints are shared sides vertex for vertex": a straight-through vertex of a piece
+// is dropped unless a third edge of the cut meets there (a crossing, or another ring's vertex on the side; the engine's
+// `thirdEdge`) — such a vertex stays a vertex of every piece through it. "A piece left with a hole — earlier rings lying
+// inside a later one without reaching its sides — is refused (detail `overlap`, naming a vertex of the hole)":
+// `TileOverlap` names the ring (its index) and the hole's lowest-leftmost vertex. No rings → []. A ring whose pieces the
+// rounding left with no area has none. A piece is exact within the hot pixel and may hold an edge shorter than `minEdge`;
+// nothing is attracted, so no result carries a warning. Readings: C-0212.
 import { area2, err, ok, type KernelResult, type Warning } from '../num/index.js';
-import type { Cm, LatticePoint } from '../types/index.js';
-import { buildOverlay, canonicalRing, compareRings, dropStraight, simpleLoops, windingLabels, type Ring } from './winding.js';
+import type { LatticePoint } from '../types/index.js';
+import { cutRegion, type WindingReader } from './onePass.js';
+import { type Ring } from './winding.js';
 
 /** tileRings' refusal of a piece with a hole: E_DEGENERATE `overlap`, the ring and a vertex of the hole (§3.4). */
 export type TileOverlap = Extract<KernelResult<Ring[][]>, { ok: false }> & {
@@ -28,99 +26,34 @@ export type TileOverlap = Extract<KernelResult<Ring[][]>, { ok: false }> & {
   readonly ring: number;
   /** The hole's lowest-leftmost vertex. */
   readonly at: LatticePoint;
-  /** The overlay's warnings (§3.7's split reads a refusal's case by them, as an empty boolean's, C-0196 (4)). */
+  /** Always []: nothing is attracted (M0-a-08's hardening round S7). */
   readonly warnings: Warning[];
 };
 
-/** The outgoing live half-edges' count at each vertex of the overlay. */
-function degrees(p: Plat): Map<VertexId, number> {
-  const d = new Map<VertexId, number>();
-  const O = p.halfEdges.origin;
-  const half = 2 * p.slots.pair.top;
-  for (let h = 0; h < half; h += 1) if (isHalfEdgeLive(p, h)) d.set(O[h], (d.get(O[h]) ?? 0) + 1);
-  return d;
-}
-
-/**
- * The boundary of the faces `mine` selects, as rings (outer counter-clockwise, holes clockwise), keeping every vertex
- * of degree three or more (`deg`) and every vertex where the boundary meets itself.
- */
-function trace(p: Plat, faceOf: Int32Array, mine: (f: FaceId) => boolean, deg: ReadonlyMap<VertexId, number>): Ring[] {
-  const half = faceOf.length;
-  const boundary = (h: number): boolean => faceOf[h] >= -1 && mine(faceOf[h]) && !mine(faceOf[h ^ 1]);
-  const next = p.halfEdges.next;
-  const O = p.halfEdges.origin;
-  const X = p.vertices.x;
-  const Y = p.vertices.y;
-  const leaving = new Map<VertexId, number>();
-  for (let h = 0; h < half; h += 1) if (boundary(h)) leaving.set(O[h], (leaving.get(O[h]) ?? 0) + 1);
-  const keepAt = new Set<string>();
-  for (const [v, k] of deg) if (k >= 3) keepAt.add(`${String(X[v])},${String(Y[v])}`);
-  for (const [v, k] of leaving) if (k > 1) keepAt.add(`${String(X[v])},${String(Y[v])}`);
-  const seen = new Uint8Array(half);
-  const rings: Ring[] = [];
-  for (let h0 = 0; h0 < half; h0 += 1) {
-    if (seen[h0] === 1 || !boundary(h0)) continue;
-    const cycle: VertexId[] = [];
-    let h = h0;
-    let guard = 0;
-    do {
-      seen[h] = 1;
-      cycle.push(O[h]);
-      let g = next[h];
-      while (!boundary(g)) {
-        g = next[g ^ 1];
-        if (++guard > half * 4) throw new Error('tileRings: a piece\'s boundary does not close');
-      }
-      h = g;
-      if (++guard > half * 4) throw new Error('tileRings: a piece\'s boundary does not close');
-    } while (h !== h0);
-    for (const loop of simpleLoops(cycle)) {
-      const pts = dropStraight(
-        loop.map((v) => ({ x: X[v] as Cm, y: Y[v] as Cm })),
-        (q) => keepAt.has(`${String(q.x)},${String(q.y)}`),
-      );
-      if (pts.length < 3 || area2(pts) === 0) continue;
-      rings.push(canonicalRing(pts));
-    }
-  }
-  return rings.sort(compareRings);
+/** Keeps the sides whose first ring is ring i: the ring winds there and none before it does. */
+function firstIs(i: number): WindingReader {
+  return (w) => {
+    for (let j = 0; j < i; j += 1) if (w[j] !== 0) return false;
+    return w[i] !== 0;
+  };
 }
 
 /**
  * §3.4's `tileRings`: per input ring, in the order passed, its pieces — counter-clockwise, none where the rings before
  * it cover it; no rings → []. A piece with a hole is refused E_DEGENERATE `overlap` (a `TileOverlap`); a coordinate off
- * the lattice E_OUT_OF_RANGE.
+ * the lattice E_OUT_OF_RANGE; the engine's own refusal is passed on.
  */
 export function tileRings(rings: readonly (readonly LatticePoint[])[]): KernelResult<Ring[][]> {
   if (rings.length === 0) return ok([]);
-  const ov = buildOverlay(rings.map((r) => [r]));
-  if (!ov.ok) return err(ov.code, ov.detail);
-  const labels = windingLabels(ov.value);
-  if (!labels.consistent) return err('E_INVARIANT', 'winding');
-  // Each face's ring: the first whose winding there is not 0 (−1: none).
-  const first = new Map<FaceId, number>();
-  for (const [f, w] of labels.winding) {
-    let i = -1;
-    for (let j = 0; j < w.length; j += 1) {
-      if (w[j] !== 0) {
-        i = j;
-        break;
-      }
-    }
-    first.set(f, i);
-  }
-  const deg = degrees(ov.value.plat);
-  const pieces: Ring[][] = [];
+  const r = cutRegion(rings.map((ring) => [ring]), rings.map((_, i) => firstIs(i)), 'thirdEdge');
+  if (!r.ok) return err(r.code, r.detail);
   for (let i = 0; i < rings.length; i += 1) {
-    const mine = trace(ov.value.plat, labels.faceOf, (f) => first.get(f) === i, deg);
-    const hole = mine.find((r) => area2(r) < 0);
+    const hole = r.value[i].find((piece) => area2(piece) < 0);
     if (hole !== undefined) {
-      const at = canonicalRing(hole)[0];
-      const refusal: TileOverlap = { ok: false, code: 'E_DEGENERATE', detail: 'overlap', ring: i, at: { x: at.x, y: at.y }, warnings: ov.value.warnings.map((w) => ({ ...w })) };
+      // a ring of a region starts at its lowest-leftmost vertex
+      const refusal: TileOverlap = { ok: false, code: 'E_DEGENERATE', detail: 'overlap', ring: i, at: { x: hole[0].x, y: hole[0].y }, warnings: [] };
       return refusal;
     }
-    pieces.push(mine);
   }
-  return ok(pieces, ov.value.warnings);
+  return r;
 }

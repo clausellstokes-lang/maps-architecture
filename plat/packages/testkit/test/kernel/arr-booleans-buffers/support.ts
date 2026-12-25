@@ -1,26 +1,24 @@
 // Support for M0-a-08's oracle-agreement tests (§3.7 "Oracles, not fallbacks", §13.1's differential agreement; the
 // placement of C-0122): the cases — M0-k-01's arbitraries and the booleans, buffer, offsetFace and inset cases of
 // M0-k-02's constructive set — and the judge that runs our operation (reached only through @plat/kernel's export, the
-// arr/index.ts lines of M0-a-08), each oracle (M0-k-03), the split comparison and the report. Every case records its
-// verdict against each oracle in an `OracleReport`, so the report carries both shares per operation and the
-// unattracted draw count §13.1's vacuity guard reads. Our output is also held to the hard ring checks on EVERY case
-// (§3.7 (i): "0 invalid outputs"), not only on the attracted side the comparison checks.
+// arr/index.ts lines of M0-a-08), each oracle (M0-k-03), the region judge and the report. Every case records its verdict
+// against each oracle in an `OracleReport`. Our output is also held to the hard ring checks on EVERY case (§3.7 (i): "0
+// invalid outputs"), no oracle asked: simple rings, no two edges crossing or overlapping, every hole inside an outer ring;
+// an edge under `minEdge` is lawful (§3.7), and a warning is a fault, for nothing is attracted.
 //
-// OUR ENGINE'S REFUSALS (hardening round S6; J264; N-44 (3) and N-46 (5) before it, C-0231). Since the second try — where
-// the scratch overlay refuses E_INVARIANT the exact pass gives the region — no E_INVARIANT or E_BELOW_MIN_EDGE may reach
-// a caller: one that does is a failure with its case, AT EVERY SEED AND SIZE. The callers no longer see an overlay's
-// refusal, so this harness looks for it: every case whose result carries no warning is run on the overlay alone too (`by: 'overlay'`, or the same overlay
-// through `booleans` for the face services), and where that refuses, the case's result is A SECOND TRY'S. For such a
-// result only, an edge under `minEdge` is lawful (it is exact within the hot pixel, and no insertion's), and a face
-// count that differs from an oracle's is judged by the shard rule (`largeFaceCount`); a committed overlay is held to
-// `minEdge` and to the plain count. The second tries are counted by the refusal's class — insertChain's when the
-// overlay's insertions, fed straight to `insertChain` on a fresh arena in `buildOverlay`'s order, meet the same refusal
-// (code and detail), this item's own otherwise — and printed in the verdict's line. ONE OF THE CLASS `own` IS A FAILURE
-// with its case: that is where a defect of the arrangement shows now that no caller meets it. The face services' setup
-// refusals (`arenaFaceOr`: the test's own insertion of a face) are no result of ours: counted and reported apart.
+// HOW A CASE IS JUDGED (hardening round S7): by testkit/src/invariants/regionJudge.ts, the one home of the rules — the area
+// within the perimeter × 1 cm, every face larger than a shard within its own perimeter × √2 cm, and the face count in the
+// order that file states —, on §3.7's strict side at every seed: our engine attracts nothing, so every draw is an
+// unattracted one, and §13.1's vacuity guard counts them all. A count no step settles is a NECK, counted and printed with
+// its input: at most `neckCap` a run, per operation and oracle, at every seed.
+//
+// OUR ENGINE'S REFUSALS. A refusal is judged like a result: `empty` and `collapsed` as no rings, E_NON_CONVEX on a face the
+// exact check calls so, E_OUT_OF_RANGE where an outward inset leaves the lattice; any other — E_INVARIANT, the engine's own
+// check, among them — is a failure with its case. The face services' setup refusals (`arenaFaceOr`: the test's own
+// insertion of a face) are no result of ours: counted and reported apart.
 //
 // WHAT BINDS WHERE (Q212). Asserted at every seed and size: no failure, no invalid output, every case accounted for, the
-// two zeros above, the vacuity guard. Asserted on the FAMILY'S OWN DRAW only (`ownDraw`), and reported at any other seed
+// necks' cap, the vacuity guard. Asserted on the FAMILY'S OWN DRAW only (`ownDraw`), and reported at any other seed
 // with the words 'not asserted: a replay seed': the two counts that were measured on one draw and hold on no other by
 // right — the oracles' counted refusals (`agreementRefusalCap`) and N-40's 1 % condition.
 import { appendFileSync } from 'node:fs';
@@ -30,8 +28,6 @@ import {
   attachIndex,
   booleans,
   buffer,
-  bufferParts,
-  canonicalFaceRings,
   createPlat,
   faceEdges,
   faceHoles,
@@ -42,10 +38,7 @@ import {
   isFaceLive,
   LATTICE,
   offsetFace,
-  ringEdgeParts,
-  SAGITTA_CM,
   snap,
-  UNION_FAN_IN,
   type Cm,
   type FaceId,
   type InsertTx,
@@ -58,20 +51,17 @@ import { arb, fuzzParams, fuzzRuns, seedFamily } from '../../../src/fuzz/index.j
 import { constructiveCase } from '../../../src/constructive/index.js';
 import type { ConstructiveInput } from '../../../src/constructive/types.js';
 import {
-  ATTRACTED_CM,
-  compareSplit,
   isOracleRefusal,
   oracleBoolean,
   oracleBuffer,
   OracleReport,
-  splitOf,
   UNATTRACTED_DRAW_MIN,
   symDiffArea,
   type OracleResult,
   type Verdict,
 } from '../../../src/oracles/index.js';
-import { polygonClippingRaw } from '../../../src/oracles/polygon-clipping.js';
-import { dedupe, ringProblems, perimeterOf } from '../../../src/oracles/rings.js';
+import { dedupe, perimeterOf } from '../../../src/oracles/rings.js';
+import { judgeRegion, neckCap, regionProblems } from '../../../src/invariants/regionJudge.js';
 import { ORACLE_ENGINES, type BooleanOp, type EndKind, type FillRule, type JoinKind, type OracleEngine, type Ring } from '../../../src/oracles/types.js';
 
 /** Every generated coordinate lies in ±2¹⁶ cm (M0-k-01's smallest range), so two operands meet often. */
@@ -80,7 +70,7 @@ export const LIMIT_CM = 65_536;
 /**
  * At every size the unattracted cases must make at least this share of an operation's draws (C-0196 (7)): with
  * `min(10⁵, ⌈share × runs⌉)` asserted, the nightly 10⁶ run asserts §13.1's 10⁵ guard exactly and the PR's 10⁴ a floor
- * of 1 000; the families are weighted so every operation's share stands well above it (each run reports it).
+ * of 1 000. Since hardening round S7 every judged draw is an unattracted one, so the guard holds the draw count alone.
  */
 export const MIN_UNATTRACTED_SHARE = 0.1;
 
@@ -544,205 +534,6 @@ export function oracleInset(ring: Ring, dCm: number, engine: OracleEngine): Orac
   return { ...res, rings: back, perimeterCm: perimeterOf([ring]) + perimeterOf(back) };
 }
 
-// ── snapping the oracle's rings (§3.7: "equal face counts after both are snapped") ──
-
-/** Does the segment p → q meet the closed unit pixel centred on (cx, cy)? (Liang–Barsky against the pixel's box.) */
-function meetsPixel(px: number, py: number, qx: number, qy: number, cx: number, cy: number): number | null {
-  let t0 = 0;
-  let t1 = 1;
-  const dx = qx - px;
-  const dy = qy - py;
-  const clip = (p: number, q: number): boolean => {
-    if (p === 0) return q >= 0;
-    const r = q / p;
-    if (p < 0) {
-      if (r > t1) return false;
-      if (r > t0) t0 = r;
-    } else {
-      if (r < t0) return false;
-      if (r < t1) t1 = r;
-    }
-    return true;
-  };
-  const h = 0.5;
-  if (!clip(-dx, px - (cx - h)) || !clip(dx, cx + h - px) || !clip(-dy, py - (cy - h)) || !clip(dy, cy + h - py)) return null;
-  return (t0 + t1) / 2;
-}
-
-/**
- * The oracle's rings snap-rounded (C-0196 (7)): the hot pixels are the unit pixels centred on every vertex of the rings and
- * on every crossing of two of their edges, rounded to the nearest lattice point; each edge is replaced by the path
- * through the centres of the hot pixels it meets, in order along it (Hobby's snap rounding). The oracle's doubles are
- * rounded point by point, so where the exact result has two pieces touching at a point inside an edge the rounded
- * rings may cross or overlap that point by a fraction of a centimetre, and the face count reads one face where the
- * region has two. Our engine's rings are snap-rounded by the insertion rules, so this is the oracle's half of "after
- * both are snapped". A rounded ring that passes one lattice point twice — two pieces touching there, which Clipper2 may
- * write as one ring — is cut into its simple loops there, as our engine's trace cuts its own; hot pixels that are
- * lattice neighbours are one cluster, routed through its lowest-leftmost pixel, as our engine makes crossings under a
- * centimetre apart one vertex without a reported move. The area is unchanged within 1½ cm × the perimeter.
- */
-export function snapRoundRings(rings: readonly Ring[]): Ring[] {
-  const route = hotPixelRouter(rings);
-  const out: Ring[] = [];
-  for (const r of rings) {
-    // a ring that passes one lattice point twice (two pieces touching there, written as one ring) is cut into its
-    // simple loops there, as our engine's trace cuts its own; zero-area loops dropped
-    for (const loop of simpleLoopsOf(route(r))) if (loop.length >= 3 && signedArea2(loop) !== 0) out.push(loop);
-  }
-  return out;
-}
-
-/**
- * Hobby's snap rounding of a ring set as a router: the hot pixels are the unit pixels centred on every vertex of the
- * rings and on every crossing of two of their edges, rounded to the nearest lattice point, hot pixels that are lattice
- * neighbours clustered through their lowest-leftmost pixel (C-0196 (7)); a ring is routed edge by edge through the
- * centres of the hot pixels each edge meets, in order along it, consecutive repeats and the closing repeat dropped.
- */
-function hotPixelRouter(rings: readonly Ring[]): (r: Ring) => Ring {
-  const segs: [LatticePoint, LatticePoint][] = [];
-  for (const r of rings) for (let i = 0; i < r.length; i += 1) segs.push([r[i], r[(i + 1) % r.length]]);
-  const hot = new Map<string, LatticePoint>();
-  const addHot = (x: number, y: number): void => {
-    const rx = Math.round(x);
-    const ry = Math.round(y);
-    hot.set(`${String(rx)},${String(ry)}`, { x: rx as Cm, y: ry as Cm });
-  };
-  for (const r of rings) for (const p of r) addHot(p.x, p.y);
-  for (let i = 0; i < segs.length; i += 1) {
-    const [a, b] = segs[i];
-    for (let j = i + 1; j < segs.length; j += 1) {
-      const [c, d] = segs[j];
-      const den = (b.x - a.x) * (d.y - c.y) - (b.y - a.y) * (d.x - c.x);
-      if (den === 0) continue;
-      const t = ((c.x - a.x) * (d.y - c.y) - (c.y - a.y) * (d.x - c.x)) / den;
-      const u = ((c.x - a.x) * (b.y - a.y) - (c.y - a.y) * (b.x - a.x)) / den;
-      if (t > 0 && t < 1 && u > 0 && u < 1) addHot(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y));
-    }
-  }
-  const pixels = [...hot.values()];
-  // hot pixels that are lattice neighbours (|dx|, |dy| ≤ 1) are one cluster, routed through its lowest-leftmost pixel:
-  // two crossings under a centimetre apart are one vertex in our engine without any move beyond the hot pixel, so the
-  // oracle's two pieces meeting there touch at that point instead of sharing a 1 cm stretch
-  const rep = new Map<string, LatticePoint>();
-  const keyOf = (p: LatticePoint): string => `${String(p.x)},${String(p.y)}`;
-  const parent = new Map<string, string>();
-  const find = (k: string): string => {
-    let r = k;
-    while (parent.get(r) !== r) r = parent.get(r) as string;
-    return r;
-  };
-  for (const h of pixels) parent.set(keyOf(h), keyOf(h));
-  for (const h of pixels) {
-    for (let dx = -1; dx <= 1; dx += 1) {
-      for (let dy = -1; dy <= 1; dy += 1) {
-        const k = `${String(h.x + dx)},${String(h.y + dy)}`;
-        if (!parent.has(k)) continue;
-        const a = find(keyOf(h));
-        const b = find(k);
-        if (a !== b) parent.set(a, b);
-      }
-    }
-  }
-  for (const h of pixels) {
-    const root = find(keyOf(h));
-    const cur = rep.get(root);
-    if (cur === undefined || h.y < cur.y || (h.y === cur.y && h.x < cur.x)) rep.set(root, h);
-  }
-  const repOf = (h: LatticePoint): LatticePoint => rep.get(find(keyOf(h))) as LatticePoint;
-  return (r: Ring): Ring => {
-    const ring: LatticePoint[] = [];
-    for (let i = 0; i < r.length; i += 1) {
-      const a = r[i];
-      const b = r[(i + 1) % r.length];
-      const on: [number, LatticePoint][] = [];
-      for (const h of pixels) {
-        const t = meetsPixel(a.x, a.y, b.x, b.y, h.x, h.y);
-        if (t !== null) on.push([t, h]);
-      }
-      on.sort((x, y) => x[0] - y[0]);
-      for (const [, h0] of on) {
-        const h = repOf(h0);
-        const last = ring[ring.length - 1];
-        if (last === undefined || last.x !== h.x || last.y !== h.y) ring.push(h);
-      }
-    }
-    while (ring.length > 1 && ring[0].x === ring[ring.length - 1].x && ring[0].y === ring[ring.length - 1].y) ring.pop();
-    return ring;
-  };
-}
-
-/**
- * The face count with faces that touch at a point counted as one (C-0206 (8)), or null when the canonicalising union
- * refuses: the region's faces as polygon-clipping's non-zero union writes them (C-0144 (3)), joined wherever two of them
- * share a boundary point — a vertex of one on the other's boundary, exactly. A sub-centimetre overlap of two operands is
- * a face's neck the oracle keeps and snapping may close to a point (our engine moving nothing beyond the hot pixel), so
- * the count read this way is the same on both sides.
- */
-export function touchMergedFaceCount(rings: readonly Ring[]): number | null {
-  const rs = rings.map(dedupe).filter((r) => r.length >= 3);
-  if (rs.length === 0) return 0;
-  let mp: [number, number][][][];
-  try {
-    mp = polygonClippingRaw('union', rs, [], 'nonzero');
-  } catch {
-    return null;
-  }
-  const faces = mp.filter((poly) => poly[0] !== undefined && signedArea2(poly[0].map(([x, y]) => ({ x: x as Cm, y: y as Cm }))) > 0);
-  const parent = faces.map((_, i) => i);
-  const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));
-  const ringsOf = (poly: [number, number][][]): [number, number][][] => poly;
-  for (let i = 0; i < faces.length; i += 1) {
-    for (let j = i + 1; j < faces.length; j += 1) {
-      if (find(i) === find(j)) continue;
-      if (touches(ringsOf(faces[i]), ringsOf(faces[j]))) parent[find(i)] = find(j);
-    }
-  }
-  return new Set(faces.map((_, i) => find(i))).size;
-}
-
-/** The shard rule's width (cm): what the rounding of both sides — a cell's half-diagonal each, along both sides of a face — can close. */
-export const SHARD_CM = Math.SQRT2;
-
-/**
- * The SHARD RULE's face count (hardening round S6), or null when the canonicalising union refuses: the region's faces as
- * polygon-clipping's non-zero union writes them, those of area ≤ √2 cm × their perimeter (holes counted in both) left
- * out. Such a face is one the rounding of our side and of the oracle's can close or part, so an exact result's count is
- * compared without them; a face larger than that is on both sides or the count differs.
- */
-export function largeFaceCount(rings: readonly Ring[]): number | null {
-  const rs = rings.map(dedupe).filter((r) => r.length >= 3);
-  if (rs.length === 0) return 0;
-  try {
-    return polygonClippingRaw('union', rs, [], 'nonzero').filter((poly) => {
-      // about the outline's first point: the union is in doubles, and a face of a few nanometres far from the origin
-      // would read an area of its coordinates' rounding
-      const [ox, oy] = poly[0][0];
-      const face = poly.map((r) => r.map(([x, y]) => ({ x: (x - ox) as Cm, y: (y - oy) as Cm })));
-      return Math.abs(face.reduce((a, r) => a + signedArea2(r), 0)) / 2 > SHARD_CM * perimeterOf(face);
-    }).length;
-  } catch {
-    return null;
-  }
-}
-
-/** Do two polygons' boundaries share a point — a vertex of either on an edge (or vertex) of the other, exactly? */
-function touches(p: readonly [number, number][][], q: readonly [number, number][][]): boolean {
-  const onBoundary = (x: number, y: number, poly: readonly [number, number][][]): boolean => {
-    for (const r of poly) {
-      for (let i = 0; i < r.length; i += 1) {
-        const [ax, ay] = r[i];
-        const [bx, by] = r[(i + 1) % r.length];
-        if ((bx - ax) * (y - ay) - (by - ay) * (x - ax) !== 0) continue;
-        if (Math.min(ax, bx) <= x && x <= Math.max(ax, bx) && Math.min(ay, by) <= y && y <= Math.max(ay, by)) return true;
-      }
-    }
-    return false;
-  };
-  for (const r of p) for (const [x, y] of r) if (onBoundary(x, y, q)) return true;
-  for (const r of q) for (const [x, y] of r) if (onBoundary(x, y, p)) return true;
-  return false;
-}
-
 /** Twice the signed area of a ring. */
 function signedArea2(r: readonly LatticePoint[]): number {
   let a = 0;
@@ -753,41 +544,28 @@ function signedArea2(r: readonly LatticePoint[]): number {
   return a;
 }
 
-/** A closed walk of lattice points cut into simple loops at every point it visits twice (each loop in walk order). */
-function simpleLoopsOf(ring: readonly LatticePoint[]): LatticePoint[][] {
-  const loops: LatticePoint[][] = [];
-  const stack: LatticePoint[] = [];
-  const at = new Map<string, number>();
-  for (const p of ring) {
-    const k = `${String(p.x)},${String(p.y)}`;
-    const i = at.get(k);
-    if (i !== undefined) {
-      const loop = stack.splice(i);
-      for (const u of loop) at.delete(`${String(u.x)},${String(u.y)}`);
-      loops.push(loop);
-    }
-    at.set(k, stack.length);
-    stack.push(p);
-  }
-  if (stack.length > 0) loops.push(stack);
-  return loops;
-}
-
 // ── the judge ──
 
-/** The hard ring checks' line on an edge under `minEdge` (M0-k-03's `ringProblems`). */
-const SHORT_EDGE = 'edge below minEdge';
+/** The holes (clockwise rings) inside no outer ring: none in a valid set, whose edges meet at vertices only. */
+export function strayHoles(rings: readonly Ring[]): number {
+  const outer = rings.filter((r) => signedArea2(r) > 0);
+  // a hole's edge meets the outer ring at vertices at most, so its middle is off every ring: the crossings of a ray to +x
+  const inside = (r: Ring, x2: number, y2: number): boolean =>
+    r.reduce((odd, a, i) => {
+      const b = r[(i + 1) % r.length];
+      if (2 * a.y > y2 === 2 * b.y > y2) return odd;
+      return (b.x - a.x) * (y2 - 2 * a.y) - (b.y - a.y) * (x2 - 2 * a.x) > 0 === b.y > a.y ? !odd : odd;
+    }, false);
+  return rings.filter((h) => signedArea2(h) < 0 && !outer.some((r) => inside(r, h[0].x + h[1].x, h[0].y + h[1].y))).length;
+}
 
-/**
- * Faults of ours found on any case, attracted or not: an invalid ring set. `exact` — a second try's result, or the exact
- * pass's own — may hold an edge under `minEdge` (hardening round S6); no committed overlay's may.
- */
-export function ownProblems(ours: KernelResult<Ring[]> | readonly Ring[], exact = false): string[] {
-  const r = Array.isArray(ours) ? { ok: true as const, value: ours as Ring[] } : (ours as KernelResult<Ring[]>);
-  if (!r.ok) return [];
-  return ringProblems(r.value)
-    .filter((p) => !(exact && p === SHORT_EDGE))
-    .map((p) => `invalid: ${p}`);
+/** Faults of ours no oracle is needed to see: an invalid ring set, a hole in no outer ring, a warning. */
+export function ownProblems(ours: KernelResult<Ring[]> | readonly Ring[]): string[] {
+  const r = Array.isArray(ours) ? { ok: true as const, value: ours as Ring[], warnings: [] } : (ours as KernelResult<Ring[]>);
+  const out = r.ok ? regionProblems(r.value).map((p) => `invalid: ${p}`) : [];
+  if (r.ok && out.length === 0 && strayHoles(r.value) > 0) out.push('invalid: a hole in no outer ring');
+  if (warningsOf(r).length > 0) out.push('a warning where nothing is attracted');
+  return out;
 }
 
 /** The warnings of our result (an empty result's refusal carries them, C-0196 (4)). */
@@ -803,14 +581,6 @@ export function warningsOf(ours: KernelResult<Ring[]>): Warning[] {
  */
 export type RefusalStep = 'own' | 'measure' | 'cross-check';
 
-/** A tally of cases of one kind and how many of them failed against some oracle. */
-export interface CaseTally {
-  cases: number;
-  failed: number;
-  /** The largest distance seen (cm): for `stretchFar` the farthest vertex of ours from the oracle's boundary. */
-  maxCm: number;
-}
-
 /** A harness run's tallies besides the report: invalid outputs, crashes, and the cases a typed refusal settled. */
 export interface Harness {
   report: OracleReport;
@@ -819,12 +589,10 @@ export interface Harness {
   /** Cases settled without an oracle (E_NON_CONVEX on a face the exact check calls non-convex; an arena refusal of the setup). */
   settled: Record<string, number>;
   sources: Record<string, number>;
-  /**
-   * Per oracle, the unattracted cases judged again on its rings snap-rounded after failing on the face count alone
-   * (C-0196 (7)); under `<engine>/touch`, those whose counts agree only once faces touching at a point are counted as one
-   * (C-0206 (8)); under `<engine>/shard`, those of an exact result whose counts agree by the shard rule (round S6).
-   */
-  snapRounded: Record<string, number>;
+  /** Per `<engine>/<step>`, the cases whose face counts were found equal past the plain step (regionJudge.ts). */
+  counted: Record<string, number>;
+  /** Per oracle, the necks: counts no step settles, all of them, and the first few with their inputs. */
+  necks: Record<OracleEngine, { cases: number; kept: string[] }>;
   /** Refused verdicts by `<engine>/<step>` (N-39). */
   refusalSteps: Record<string, number>;
   /** Refused verdicts that count against C-0150's 0.1 % allowance: every measurement and cross-check refusal, and an own-operand refusal the three conditions of N-40 do not exclude. */
@@ -833,35 +601,14 @@ export interface Harness {
   refusalsExcluded: number;
   /** Per source (family), the cases every oracle refused on its own operands — N-40's third condition caps them at 1 %. */
   allOwnRefused: Record<string, number>;
-  /** Cases reporting W_PLACED (an endpoint-route landing among them, N-37 / N-40), measured on the attracted bound. */
-  placed: CaseTally;
-  /** Cases reporting W_STRETCH_SHARED with a vertex of ours more than √2 · attractCm from the oracle's boundary (N-41 (2)). */
-  stretchFar: CaseTally;
-  /** Our engine's refusals that reached a caller, and the overlays refused that a second try answered (round S6). */
-  engineRefusals: EngineRefusals;
-  /** The exact pass's cases (`judge`'s `exact`) whose face count the shard rule does not settle either: exact.test.ts's. */
-  shardMisses: { engine: OracleEngine; ours: number | null; oracle: number | null; input: string }[];
+  /** The face services' setup refusals (the face's rings entered through insertChain, `arenaFaceOr`), by code: no result of ours. */
+  setup: Record<string, number>;
   /**
    * The run's replay seed (L18; Q97): the seed handed to `fc.assert` (`agreementParams`), printed in the verdict's line
    * and its every assertion message and carried by every refused case logged (`PLAT_REFUSALS_OUT`); null for a harness
    * no seeded run drives (a register case, a planted meta-test).
    */
   seed: number | null;
-}
-
-/** A run's refusals by our engine: those that reached a caller, the setup's, and the overlays a second try answered. */
-export interface EngineRefusals {
-  /** Results that were an E_INVARIANT or E_BELOW_MIN_EDGE refusal: 0 at every seed and size (J264). */
-  reached: number;
-  /** The face services' setup refusals (the face's rings entered through insertChain, `arenaFaceOr`): no result of ours. */
-  setup: number;
-  /** The overlays refused whose case a second try gave, by the refusal's class; `own` is 0 at every seed and size. */
-  secondTries: Record<RefusalClass, number>;
-  /** Per `reached/<code>`, `setup/<code>` and `second/<class>/<code>`. */
-  byCode: Record<string, number>;
-  /** The refusals that reached a caller and the second tries of the class `own` (the first few), with their cases. */
-  reachedCases: string[];
-  ownCases: string[];
 }
 
 export function newHarness(seed: number | null = null): Harness {
@@ -872,15 +619,13 @@ export function newHarness(seed: number | null = null): Harness {
     failures: [],
     settled: {},
     sources: {},
-    snapRounded: {},
+    counted: {},
+    necks: { clipper2: { cases: 0, kept: [] }, 'polygon-clipping': { cases: 0, kept: [] } },
     refusalSteps: {},
     refusalsCounted: 0,
     refusalsExcluded: 0,
     allOwnRefused: {},
-    placed: { cases: 0, failed: 0, maxCm: 0 },
-    stretchFar: { cases: 0, failed: 0, maxCm: 0 },
-    engineRefusals: { reached: 0, setup: 0, secondTries: { insertChain: 0, own: 0 }, byCode: {}, reachedCases: [], ownCases: [] },
-    shardMisses: [],
+    setup: {},
   };
 }
 
@@ -907,83 +652,26 @@ function measureRefuses(mine: readonly Ring[], rings: readonly Ring[], e: Oracle
   }
 }
 
-/** The distance from p to the segment a–b (doubles). */
-function distToSegment(px: number, py: number, a: LatticePoint, b: LatticePoint): number {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const len2 = dx * dx + dy * dy;
-  const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - a.x) * dx + (py - a.y) * dy) / len2));
-  return Math.hypot(px - (a.x + t * dx), py - (a.y + t * dy));
-}
-
 /**
- * The farthest any vertex of ours lies from the oracle's boundary (cm; Infinity when ours has a vertex and the oracle's
- * result is empty, 0 when ours is empty): N-41 (2)'s measure of how far a shared stretch carried our boundary.
+ * Records one case: our result against each oracle by the region judge (the module comment), and our output's own faults. A
+ * refused verdict is classified by the step that refused (N-39; a face's part that the oracle's engine would not measure is
+ * its measurement's) and counted against C-0150's allowance unless it is an own-operand refusal that N-40's conditions
+ * exclude: every oracle that answered still judges the case, and our result passes the hard ring checks (C-0150 (4)); the
+ * third condition — cases every oracle refused on its own operands stay ≤ 1 % per family — is the caller's assertion on
+ * `allOwnRefused`.
  */
-export function farthestVertexCm(mine: readonly Ring[], theirs: readonly Ring[]): number {
-  let worst = 0;
-  const segs: [LatticePoint, LatticePoint][] = [];
-  for (const r of theirs) for (let i = 0; i < r.length; i += 1) segs.push([r[i], r[(i + 1) % r.length]]);
-  for (const r of mine) {
-    for (const p of r) {
-      let best = Infinity;
-      for (const [a, b] of segs) {
-        const d = distToSegment(p.x, p.y, a, b);
-        if (d < best) best = d;
-        if (best <= worst) break;
-      }
-      if (best > worst) worst = best;
-    }
-  }
-  return worst;
-}
-
-/**
- * Records one case: our result against each oracle, and our output's validity on either side of the split. A refused
- * verdict is classified by the step that refused (N-39) and counted against C-0150's allowance unless it is an
- * own-operand refusal that N-40's conditions exclude: every oracle that answered still judges the case, and our result
- * passes the hard ring checks (C-0150 (4)); the third condition — cases every oracle refused on its own operands stay
- * ≤ 1 % per family — is the caller's assertion on `allOwnRefused`.
- *
- * `by` says which engine gave the result: `overlay` (a committed overlay: `minEdge` and the plain face count bind),
- * `second` (a second try's: the edge rule lifted, a face count that still differs judged by the shard rule), or `exact`
- * (the exact pass asked for by name, exact.test.ts's: as `second`, and a count the shard rule does not settle is kept in
- * `shardMisses` for the caller to judge, for that count binds on one draw only).
- */
-export function judge(
-  h: Harness,
-  op: string,
-  source: string,
-  ours: KernelResult<Ring[]> | Ring[],
-  oracle: (e: OracleEngine) => OracleResult,
-  warnings: readonly Warning[],
-  what: () => string,
-  by: 'overlay' | 'second' | 'exact' = 'overlay',
-): void {
+export function judge(h: Harness, op: string, source: string, ours: KernelResult<Ring[]> | Ring[], oracle: (e: OracleEngine) => OracleResult, what: () => string): void {
   h.sources[source] = (h.sources[source] ?? 0) + 1;
-  const own = ownProblems(ours, by !== 'overlay');
+  const own = ownProblems(ours);
   if (own.length > 0) keep(h.invalid, `${op} [${source}]: ${own.join(', ')} — ${what()}`);
   const results = ORACLE_ENGINES.map((e) => {
     const or = oracle(e);
-    const v0 = compareSplit(ours, or, warnings);
-    // an unattracted case that fails on the face count alone is judged again on the oracle's rings snap-rounded (C-0196 (7))
-    if (!or.ok || v0.split !== 'unattracted' || v0.failures.length !== 1 || v0.failures[0] !== 'faces') return { e, or, v: v0 };
-    h.snapRounded[e] = (h.snapRounded[e] ?? 0) + 1;
-    const v1 = compareSplit(ours, { ...or, rings: snapRoundRings(or.rings) }, warnings);
-    if (v1.pass || v1.failures.length !== 1 || v1.failures[0] !== 'faces') return { e, or, v: v1 };
-    // still the face count alone: equal once faces touching at a point are counted as one on both sides (C-0206 (8))
-    const mineTouch = touchMergedFaceCount(oursRings(ours));
-    if (mineTouch !== null && mineTouch === touchMergedFaceCount(or.rings)) {
-      h.snapRounded[`${e}/touch`] = (h.snapRounded[`${e}/touch`] ?? 0) + 1;
-      return { e, or, v: { ...v1, pass: true, faces: { ours: mineTouch, oracle: mineTouch }, failures: [] } };
-    }
-    if (by === 'overlay') return { e, or, v: v1 };
-    // an exact result: equal once the faces that both sides' rounding can close are left out on both (round S6)
-    const large = largeFaceCount(oursRings(ours));
-    const settled = large !== null && large === largeFaceCount(or.rings);
-    if (settled) h.snapRounded[`${e}/shard`] = (h.snapRounded[`${e}/shard`] ?? 0) + 1;
-    else if (by === 'exact') h.shardMisses.push({ engine: e, ours: large, oracle: largeFaceCount(or.rings), input: what() });
-    return settled || by === 'exact' ? { e, or, v: { ...v1, pass: true, failures: [] } } : { e, or, v: v1 };
+    const j = judgeRegion(ours, or);
+    if (j.count === 'neck') {
+      h.necks[e].cases += 1;
+      keep(h.necks[e].kept, `${op} [${source}] vs ${e}: ${String(j.verdict.faces.ours)} faces against ${String(j.verdict.faces.oracle)} — ${what()}`);
+    } else if (j.count !== null && j.count !== 'plain') h.counted[`${e}/${j.count}`] = (h.counted[`${e}/${j.count}`] ?? 0) + 1;
+    return { e, or, j, v: j.verdict };
   });
   const verdicts: Verdict[] = results.map((r) => r.v);
   h.report.record(op, verdicts);
@@ -994,343 +682,56 @@ export function judge(
   let ownRefusals = 0;
   for (const r of results) {
     if (!r.v.refused) continue;
-    const step: RefusalStep = !r.or.ok ? 'own' : measureRefuses(mine, r.or.rings, r.e) ? 'measure' : 'cross-check';
+    const step: RefusalStep = !r.or.ok ? 'own' : r.j.partRefused || measureRefuses(mine, r.or.rings, r.e) ? 'measure' : 'cross-check';
     h.refusalSteps[`${r.e}/${step}`] = (h.refusalSteps[`${r.e}/${step}`] ?? 0) + 1;
     if (step === 'own') ownRefusals += 1;
     if (step === 'own' && excludable) h.refusalsExcluded += 1;
     else h.refusalsCounted += 1;
   }
   if (ownRefusals === results.length) h.allOwnRefused[source] = (h.allOwnRefused[source] ?? 0) + 1;
-  const bad = verdicts.find((v) => !v.pass && !v.refused);
-  // N-40 (W_PLACED: the endpoint route's landings) and N-41 (2) (a shared stretch leaving far from the input): tallied
-  // on the attracted bound the verdicts above already apply
-  if (splitOf(warnings) === 'attracted') {
-    const failed = bad !== undefined ? 1 : 0;
-    if (warnings.some((w) => w.code === 'W_PLACED' && w.count > 0)) {
-      h.placed.cases += 1;
-      h.placed.failed += failed;
-    }
-    const answer = results.find((r) => r.or.ok)?.or;
-    if (answer !== undefined && answer.ok && warnings.some((w) => w.code === 'W_STRETCH_SHARED' && w.count > 0)) {
-      const far = farthestVertexCm(mine, answer.rings);
-      if (far > ATTRACTED_CM) {
-        h.stretchFar.cases += 1;
-        h.stretchFar.failed += failed;
-        if (far > h.stretchFar.maxCm) h.stretchFar.maxCm = far;
-      }
-    }
-  }
+  const bad = results.find((r) => !r.v.pass && !r.v.refused);
   if (bad !== undefined) {
-    keep(
-      h.failures,
-      `${op} [${source}] ${bad.split} vs ${bad.engine}: ${bad.failures.join(', ')} (faces ${String(bad.faces.ours)}/${String(bad.faces.oracle)}, |Δ| ${bad.symDiffCm2.toFixed(1)} ≤ ${bad.boundCm2.toFixed(1)}?) — ${what()}`,
-    );
+    const { v, j } = bad;
+    const part = j.part === null ? '' : `, a face of ${j.part.side === 'ours' ? 'ours' : 'the oracle’s'} ${j.part.outsideCm2.toFixed(1)} ≤ ${j.part.boundCm2.toFixed(1)}?`;
+    keep(h.failures, `${op} [${source}] vs ${v.engine}: ${v.failures.join(', ')} (faces ${String(v.faces.ours)}/${String(v.faces.oracle)}, |Δ| ${v.symDiffCm2.toFixed(1)} ≤ ${v.boundCm2.toFixed(1)}?${part}) — ${what()}`);
   }
 }
 
-// ── the refusals our engine gives, and the overlays refused that a second try answered, classed by replay (N-44 (3), N-46 (5); round S6) ──
+// ── the setup's refusals ──
 
-/** The refusal codes taken out of the oracle comparison: insertChain's bound class (N-46 (3)) and the overlay's invariant. */
-export const SEPARATED_CODES: ReadonlySet<string> = new Set(['E_INVARIANT', 'E_BELOW_MIN_EDGE']);
+/** The refusal codes of insertChain's own on a lawful ring: counted apart where the test's insertion of a face meets one. */
+const SETUP_CODES: ReadonlySet<string> = new Set(['E_INVARIANT', 'E_BELOW_MIN_EDGE']);
 
-/** What a replay on insertChain alone met: the refusal and the chain refused. */
-export interface OverlayReplay {
-  readonly code: string;
-  readonly detail: string;
-  readonly chain: LatticePoint[];
-  readonly closed: boolean;
-}
-
-/** A refused case's class: insertChain's (it replays on insertChain alone) or this item's own. */
-export type RefusalClass = 'insertChain' | 'own';
-
-/** The ring without consecutive repeats (the closing repeat included) — the overlay's reading of a ring. */
-function distinctRing(ring: readonly LatticePoint[]): LatticePoint[] {
-  const out: LatticePoint[] = [];
-  for (const q of ring) {
-    const l = out[out.length - 1];
-    if (l === undefined || l.x !== q.x || l.y !== q.y) out.push(q);
-  }
-  while (out.length > 1 && out[0].x === out[out.length - 1].x && out[0].y === out[out.length - 1].y) out.pop();
-  return out;
-}
-
-/**
- * The scratch overlay's insertions on insertChain alone, written from `buildOverlay`'s contract (C-0196 (1)) with no
- * arrangement code in it, as M0-a-09's replay.ts writes its overlay part: a fresh L0 arena 2²⁴ cm wide, its index cell
- * about one segment per cell over the inputs' box (64 cm … 2²⁰ cm), the frame 4 096 cm beyond the inputs as one closed
- * mandatory chain, then every distinct segment of the operands (either direction) as a two-point mandatory chain in
- * input order, each under its own `arr:s<i>` row; then the bridges: for every ring's walk (its segments in order, a
- * segment that collapsed left out), where the vertex one kept segment ends on and the vertex the next starts on differ
- * by `minEdge` or more, one more two-point mandatory chain between them (`arr:s<i>` numbering on). The first refusal
- * other than a chain's collapse (E_DEGENERATE `empty`), or null.
- */
-export function replayOverlay(operands: readonly (readonly (readonly LatticePoint[])[])[]): OverlayReplay | null {
-  const segs: [LatticePoint, LatticePoint][] = [];
-  const byKey = new Map<string, number>();
-  /** Every ring's walk: its segments in order, signed (+ along the segment's first point → its second). */
-  const walks: number[][] = [];
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-  for (const op of operands) {
-    for (const ringIn of op) {
-      const ring = distinctRing(ringIn);
-      const n = ring.length;
-      if (n < 2) continue;
-      const steps: number[] = [];
-      walks.push(steps);
-      for (let i = 0; i < n; i += 1) {
-        const a = ring[i];
-        const b = ring[(i + 1) % n];
-        minX = Math.min(minX, a.x);
-        minY = Math.min(minY, a.y);
-        maxX = Math.max(maxX, a.x);
-        maxY = Math.max(maxY, a.y);
-        const fw = a.x < b.x || (a.x === b.x && a.y < b.y);
-        const k = fw ? `${String(a.x)},${String(a.y)},${String(b.x)},${String(b.y)}` : `${String(b.x)},${String(b.y)},${String(a.x)},${String(a.y)}`;
-        const at = byKey.get(k);
-        if (at === undefined) {
-          byKey.set(k, segs.length);
-          steps.push(segs.length + 1);
-          segs.push([a, b]);
-        } else {
-          const same = segs[at][0].x === a.x && segs[at][0].y === a.y;
-          steps.push(same ? at + 1 : -(at + 1));
-        }
-      }
-    }
-  }
-  if (segs.length === 0) return null;
-  const q = createPlat(KEY, { widthCm: (2 * LATTICE.rangeCm) as Cm, heightCm: (2 * LATTICE.rangeCm) as Cm, aspect: 1, marginShare: 0 });
-  const area = (maxX - minX + 1) * (maxY - minY + 1);
-  let cell = 64;
-  while (cell < 1_048_576 && cell * cell * Math.max(1, segs.length) < area) cell *= 2;
-  attachIndex(q, { gridCellCm: cell });
-  const t = insertTx(q, 0);
-  const lim = LATTICE.rangeCm - 1;
-  const P = (x: number, y: number): LatticePoint => ({ x: x as Cm, y: y as Cm });
-  const x0 = Math.max(-lim, minX - 4096);
-  const y0 = Math.max(-lim, minY - 4096);
-  const x1 = Math.min(lim, maxX + 4096);
-  const y1 = Math.min(lim, maxY + 4096);
-  const frame = [P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)];
-  const f = insertChain(t, frame, [{ role: 'invisible', entity: 'arr:frame' }], 'mandatory', { closed: true });
-  if (!f.ok) return { code: f.code, detail: f.detail, chain: frame, closed: true };
-  const starts: number[] = [];
-  const ends: number[] = [];
-  for (let s = 0; s < segs.length; s += 1) {
-    const [a, b] = segs[s];
-    const r = insertChain(t, [a, b], [{ role: 'invisible', entity: `arr:s${String(s)}` }], 'mandatory');
-    if (r.ok) {
-      starts.push(r.value.placed[0]);
-      ends.push(r.value.placed[r.value.placed.length - 1]);
-    } else if (r.code === 'E_DEGENERATE' && r.detail === 'empty') {
-      starts.push(-1);
-      ends.push(-1);
-    } else return { code: r.code, detail: r.detail, chain: [a, b], closed: false };
-  }
-  // the bridges, walk after walk
-  let id = segs.length;
-  const X = q.vertices.x;
-  const Y = q.vertices.y;
-  const minSq = LATTICE.minEdgeCm * LATTICE.minEdgeCm;
-  for (const steps of walks) {
-    const kept = steps.filter((st) => starts[Math.abs(st) - 1] >= 0);
-    const m = kept.length;
-    for (let i = 0; i < m; i += 1) {
-      const st = kept[i];
-      const nx = kept[(i + 1) % m];
-      const from = st > 0 ? ends[st - 1] : starts[-st - 1];
-      const to = nx > 0 ? starts[nx - 1] : ends[-nx - 1];
-      if (from === to) continue;
-      const dx = X[to] - X[from];
-      const dy = Y[to] - Y[from];
-      if (dx * dx + dy * dy < minSq) continue;
-      const a = P(X[from], Y[from]);
-      const b = P(X[to], Y[to]);
-      const r = insertChain(t, [a, b], [{ role: 'invisible', entity: `arr:s${String(id)}` }], 'mandatory');
-      id += 1;
-      if (r.ok) {
-        starts.push(r.value.placed[0]);
-        ends.push(r.value.placed[r.value.placed.length - 1]);
-      } else if (r.code === 'E_DEGENERATE' && r.detail === 'empty') {
-        starts.push(-1);
-        ends.push(-1);
-      } else return { code: r.code, detail: r.detail, chain: [a, b], closed: false };
-    }
-  }
-  return null;
-}
-
-/** A boolean's one overlay (its two operands) on insertChain alone. */
-export function replayBoolean(c: BooleanCase): OverlayReplay | null {
-  return replayOverlay([c.a, c.b]);
-}
-
-/**
- * A buffer's overlays on insertChain alone, in `unionParts`' order (C-0196 (6)): its parts (`bufferParts`) taken
- * UNION_FAN_IN at a time, level after level, a lone group above the first level passed up; each group's overlay
- * replayed, the first that refuses returned. A group's union, the next level's input, is read from `booleans`' union
- * of the group with nothing (the same overlay: the same segments, frame and cell); if that refuses where the replay did
- * not, the refusal is not insertChain's (null).
- */
-export function replayBuffer(c: BufferCase): OverlayReplay | null {
-  const parts = bufferParts(c.chains, c.w, c.joins, c.ends);
-  if (!parts.ok) return null;
-  let level: LatticePoint[][][] = parts.value.map((p) => [p]);
-  for (let depth = 0; ; depth += 1) {
-    const next: LatticePoint[][][] = [];
-    for (let i = 0; i < level.length; i += UNION_FAN_IN) {
-      const group = level.slice(i, i + UNION_FAN_IN);
-      if (group.length === 1 && level.length > 1 && depth > 0) {
-        next.push(group[0]);
-        continue;
-      }
-      const rings: LatticePoint[][] = [];
-      for (const g of group) for (const r of g) rings.push(r);
-      const rp = replayOverlay([rings]);
-      if (rp !== null) return rp;
-      const u = booleans('union', rings, [], 'nonzero');
-      if (u.ok) {
-        if (u.value.length > 0) next.push(u.value);
-      } else if (!(u.code === 'E_DEGENERATE' && u.detail === 'empty')) return null;
-    }
-    if (next.length <= 1) return null;
-    level = next;
-  }
-}
-
-/**
- * offsetFace's one overlay on insertChain alone: the face's rings as offsetFace reads them (`canonicalFaceRings`: the
- * ring split decides each vertex's two edges, so a ring read back from `faceEdges` alone may differ at a pinch), then
- * every edge's parts (`ringEdgeParts`, C-0196 (3)).
- */
-export function replayOffset(tx: InsertTx, face: FaceId, d: readonly number[]): OverlayReplay | null {
-  const rings = canonicalFaceRings(tx, face);
-  const parts = ringEdgeParts(rings, d);
-  if (!parts.ok) return null;
-  return replayOverlay([rings, parts.value]);
-}
-
-/**
- * The ring insetRing's overlay reads, written here from §3.7's half-plane inset (C-0196 (5)): the convex ring — from a box
- * beyond the lattice, outward — cut by each edge's line moved by dCm in the ring's order, the corners in doubles, each
- * rounded to the lattice; [] when nothing is left, null when a corner leaves the lattice.
- */
-export function insetOutline(ring: readonly LatticePoint[], dCm: number): LatticePoint[] | null {
-  const far = 2 * LATTICE.rangeCm;
-  let poly = dCm > 0 ? ring.map((p) => ({ x: p.x as number, y: p.y as number })) : [{ x: -far, y: -far }, { x: far, y: -far }, { x: far, y: far }, { x: -far, y: far }];
-  ring.forEach((a, i) => {
-    const b = ring[(i + 1) % ring.length];
-    const len = Math.sqrt((b.x - a.x) ** 2 + (b.y - a.y) ** 2);
-    if (len === 0) return;
-    const depth = (p: { x: number; y: number }): number => ((p.x - a.x) * -(b.y - a.y)) / len + ((p.y - a.y) * (b.x - a.x)) / len - dCm;
-    poly = poly.flatMap((p, k) => {
-      const q = poly[(k + 1) % poly.length];
-      const [dp, dq] = [depth(p), depth(q)];
-      const cut = { x: p.x + ((q.x - p.x) * dp) / (dp - dq), y: p.y + ((q.y - p.y) * dp) / (dp - dq) };
-      return [...(dp >= 0 ? [p] : []), ...(dp >= 0 !== dq >= 0 ? [cut] : [])];
-    });
-  });
-  const out: LatticePoint[] = [];
-  for (const q of poly) {
-    const at = snap(q.x, q.y);
-    if (!at.ok) return null;
-    out.push(at.value);
-  }
-  const outline = distinctRing(out);
-  return outline.length < 3 ? [] : outline;
-}
-
-/** insetRing's one overlay at dCm on insertChain alone: the inset's ring (the bisection's trials past the inradius are not replayed). */
-export function replayInset(ring: readonly LatticePoint[], dCm: number): OverlayReplay | null {
-  const outline = insetOutline(ring, dCm);
-  return outline === null || outline.length === 0 ? null : replayOverlay([[outline]]);
-}
-
-/** The class of a refusal: insertChain's when the replay met the same code and detail on a chain of distinct points. */
-export function classifyRefusal(r: { code: string; detail: string }, replay: OverlayReplay | null): RefusalClass {
-  if (replay === null || replay.code !== r.code || replay.detail !== r.detail) return 'own';
-  return new Set(replay.chain.map((p) => `${String(p.x)},${String(p.y)}`)).size === replay.chain.length ? 'insertChain' : 'own';
-}
-
-/** One refused case, as the register keeps it (`PLAT_REFUSALS_OUT`, one JSON line each). */
-export interface RefusedCase {
+/** One setup refusal, as logged (`PLAT_REFUSALS_OUT`, one JSON line each). */
+export interface SetupRefusal {
   op: string;
   source: string;
-  cls: RefusalClass;
-  /** Where the refusal ended: at a caller, in the case's setup, or in a second try, which gave the case its result. */
-  ended: 'reached' | 'setup' | 'second';
   code: string;
   detail: string;
   seed: string | null;
   input: unknown;
 }
 
-function logRefused(entry: RefusedCase): void {
+/** Tallies a setup refusal — the arena would not lay the case's face —, and logs it. */
+function tallyRefusal(h: Harness, op: string, source: string, r: { code: string; detail: string }, input: unknown): void {
+  h.setup[r.code] = (h.setup[r.code] ?? 0) + 1;
   const file = process.env.PLAT_REFUSALS_OUT;
   if (file === undefined || file === '') return;
+  const entry: SetupRefusal = { op, source, code: r.code, detail: r.detail, seed: h.seed === null ? (process.env.PLAT_FUZZ_SEED ?? null) : String(h.seed), input };
   appendFileSync(file, `${JSON.stringify(entry)}\n`);
-}
-
-/** Tallies one refusal by where it ended, and logs it. */
-function tallyRefusal(h: Harness, op: string, source: string, r: { code: string; detail: string }, cls: RefusalClass, ended: RefusedCase['ended'], input: unknown): void {
-  const t = h.engineRefusals;
-  const line = (): string => `${op} [${source}]: ${r.code} '${r.detail}' — ${JSON.stringify(input).slice(0, 600)}`;
-  if (ended === 'second') {
-    t.secondTries[cls] += 1;
-    if (cls === 'own') keep(t.ownCases, line());
-  } else {
-    t[ended] += 1;
-    if (ended === 'reached') keep(t.reachedCases, line());
-  }
-  const k = ended === 'second' ? `second/${cls}/${r.code}` : `${ended}/${r.code}`;
-  t.byCode[k] = (t.byCode[k] ?? 0) + 1;
-  logRefused({ op, source, cls, ended, code: r.code, detail: r.detail, seed: h.seed === null ? (process.env.PLAT_FUZZ_SEED ?? null) : String(h.seed), input });
-}
-
-/**
- * Takes a refusal that reached the caller out of the oracle comparison (N-44 (3)): when our result is a refusal in
- * SEPARATED_CODES it is classed by `replay` (run only then) and tallied — the verdict fails on it —; true when the case
- * was taken out. Any other result goes to `judge`.
- */
-export function separateRefusal(h: Harness, op: string, source: string, ours: KernelResult<Ring[]>, replay: () => OverlayReplay | null, input: unknown): boolean {
-  if (ours.ok || !SEPARATED_CODES.has(ours.code)) return false;
-  tallyRefusal(h, op, source, ours, classifyRefusal(ours, replay()), 'reached', input);
-  return true;
-}
-
-/**
- * Is the case's result `ours` a second try's? `overlay` is the case on the scratch overlay alone (null where the operation
- * runs none): where that refuses E_INVARIANT, the exact pass gave the result, and the refusal is classed by `replay` (run
- * only then) and tallied. The engine that judge() is told, either way. A second try carries no warning (the kernel's
- * second-try.test.ts pins it), so a result with one is a committed overlay's and its overlay, which is most of a case's
- * time, is not run again; were a second try ever to carry one, it would be held to a committed overlay's rules.
- */
-export function engineOf(h: Harness, op: string, source: string, ours: KernelResult<Ring[]>, overlay: () => KernelResult<Ring[]> | null, replay: () => OverlayReplay | null, input: unknown): 'overlay' | 'second' {
-  const alone = warningsOf(ours).length > 0 ? null : overlay();
-  if (alone === null || alone.ok || alone.code !== 'E_INVARIANT') return 'overlay';
-  tallyRefusal(h, op, source, alone, classifyRefusal(alone, replay()), 'second', input);
-  return 'second';
 }
 
 /** One boolean case judged; our result. */
 export function judgeBoolean(h: Harness, c: BooleanCase): KernelResult<Ring[]> {
   const ours = booleans(c.op, c.a, c.b, c.fill);
-  if (separateRefusal(h, c.op, c.source, ours, () => replayBoolean(c), c)) return ours;
-  const by = engineOf(h, c.op, c.source, ours, () => booleans(c.op, c.a, c.b, c.fill, { by: 'overlay' }), () => replayBoolean(c), c);
-  judge(h, c.op, c.source, ours, (e) => oracleBoolean(c.op, c.a, c.b, c.fill, e), warningsOf(ours), () => JSON.stringify({ op: c.op, fill: c.fill, a: c.a, b: c.b }), by);
+  judge(h, c.op, c.source, ours, (e) => oracleBoolean(c.op, c.a, c.b, c.fill, e), () => JSON.stringify({ op: c.op, fill: c.fill, a: c.a, b: c.b }));
   return ours;
 }
 
 /** One buffer case judged; our result. */
 export function judgeBuffer(h: Harness, c: BufferCase): KernelResult<Ring[]> {
   const ours = buffer(c.chains, c.w, c.joins, c.ends);
-  if (separateRefusal(h, 'buffer', c.source, ours, () => replayBuffer(c), c)) return ours;
-  const by = engineOf(h, 'buffer', c.source, ours, () => buffer(c.chains, c.w, c.joins, c.ends, { by: 'overlay' }), () => replayBuffer(c), c);
-  judge(h, 'buffer', c.source, ours, (e) => oracleBuffer(c.chains, c.w, c.joins, c.ends, e), warningsOf(ours), () => JSON.stringify(c), by);
+  judge(h, 'buffer', c.source, ours, (e) => oracleBuffer(c.chains, c.w, c.joins, c.ends, e), () => JSON.stringify(c));
   return ours;
 }
 
@@ -1340,30 +741,15 @@ function settle(h: Harness, why: string): void {
 
 /**
  * The face of a face-service case, or false when the case is settled or counted without one: the arena refused the
- * rings — counted apart as the setup's when the refusal is in SEPARATED_CODES (insertChain alone on a fresh arena: no
+ * rings — counted apart as the setup's when the code is one of SETUP_CODES (insertChain alone on a fresh arena: no
  * result of ours), settled otherwise — or no bounded face holds them (settled).
  */
 function faceOf(h: Harness, op: string, c: FaceCase): { tx: InsertTx; face: FaceId } | false {
   const af = arenaFaceOr(c.rings);
   if (af !== null && !('refusal' in af)) return af;
-  if (af !== null && SEPARATED_CODES.has(af.refusal.code)) tallyRefusal(h, op, c.source, af.refusal, 'insertChain', 'setup', c);
+  if (af !== null && SETUP_CODES.has(af.refusal.code)) tallyRefusal(h, op, c.source, af.refusal, c);
   else settle(h, 'arena refused the face');
   return false;
-}
-
-/**
- * offsetFace's one overlay alone, or null where it runs none — an edge set back past the face's reach empties it before
- * any overlay (C-0196 (3)). `booleans`' difference of the face's rings and the parts is that overlay: the same operands
- * in the same order, the same reader.
- */
-function offsetOverlay(tx: InsertTx, face: FaceId, d: readonly number[]): KernelResult<Ring[]> | null {
-  const rings = canonicalFaceRings(tx, face);
-  const xs = rings.flat().map((p) => p.x);
-  const ys = rings.flat().map((p) => p.y);
-  const reach = Math.ceil(Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)));
-  if (d.some((di) => di >= reach + SAGITTA_CM + 2)) return null;
-  const parts = ringEdgeParts(rings, d);
-  return parts.ok ? booleans('difference', rings, parts.value, 'nonzero', { by: 'overlay' }) : null;
 }
 
 /** One offsetFace case judged (the face as the arena holds it; the distances cycled over its edges); our result, null where the setup gave no face. */
@@ -1374,9 +760,7 @@ export function judgeOffset(h: Harness, c: FaceCase): KernelResult<Ring[]> | nul
   const rings = ringsOfEdges(edges);
   const d = edges.map((_, i) => c.dists[i % c.dists.length]);
   const ours = offsetFace(af.tx, af.face, d);
-  if (separateRefusal(h, 'offsetFace', c.source, ours, () => replayOffset(af.tx, af.face, d), c)) return ours;
-  const by = engineOf(h, 'offsetFace', c.source, ours, () => offsetOverlay(af.tx, af.face, d), () => replayOffset(af.tx, af.face, d), c);
-  judge(h, 'offsetFace', c.source, ours, (e) => oracleOffset(rings, edges, d, e), warningsOf(ours), () => JSON.stringify({ rings, d }), by);
+  judge(h, 'offsetFace', c.source, ours, (e) => oracleOffset(rings, edges, d, e), () => JSON.stringify({ rings, d }));
   return ours;
 }
 
@@ -1404,7 +788,6 @@ export function judgeInset(h: Harness, c: FaceCase, inset: typeof insetRing = in
     return ours;
   }
   const ring = rings[0];
-  if (separateRefusal(h, 'insetRing', c.source, ours, () => replayInset(ring, dCm), c)) return ours;
   let mine: KernelResult<Ring[]> | Ring[] = ours;
   if (!ours.ok && ours.code === 'E_OUT_OF_RANGE' && dCm < 0) {
     // an outward inset of a face near the lattice's edge leaves the lattice (§3.2 (1), (7)): settled when the exact
@@ -1419,17 +802,12 @@ export function judgeInset(h: Harness, c: FaceCase, inset: typeof insetRing = in
       const last = (ours as { lastCm?: number }).lastCm;
       if (typeof last !== 'number' || !(last >= 0 && last < dCm)) keep(h.failures, `insetRing [${c.source}]: collapsed without a last distance below dCm — ${JSON.stringify({ rings, dCm, last })}`);
       mine = [];
+      if (warningsOf(ours).length > 0) keep(h.invalid, `insetRing [${c.source}]: a warning where nothing is attracted — ${JSON.stringify({ rings, dCm })}`);
     } else {
       keep(h.failures, `insetRing [${c.source}]: ${ours.code} ${ours.detail} on a convex face — ${JSON.stringify({ rings, dCm })}`);
     }
   }
-  // the inset's own overlay: its outline united with nothing (none at 0, where the face's ring is returned)
-  const alone = (): KernelResult<Ring[]> | null => {
-    const outline = dCm === 0 ? null : insetOutline(ring, dCm);
-    return outline === null || outline.length === 0 ? null : booleans('union', [outline], [], 'nonzero', { by: 'overlay' });
-  };
-  const by = engineOf(h, 'insetRing', c.source, ours, alone, () => replayInset(ring, dCm), c);
-  judge(h, 'insetRing', c.source, mine, (e) => oracleInset(ring, dCm, e), warningsOf(ours), () => JSON.stringify({ rings, dCm }), by);
+  judge(h, 'insetRing', c.source, mine, (e) => oracleInset(ring, dCm, e), () => JSON.stringify({ rings, dCm }));
   return ours;
 }
 
@@ -1511,16 +889,15 @@ export function ownDraw(op: string, seed: number | null): boolean {
 function recordCounts(op: string, runs: number, h: Harness, drawn: number): void {
   const file = process.env.PLAT_FUZZ_COUNTS;
   if (file === undefined || file === '') return;
-  const t = h.engineRefusals;
-  appendFileSync(file, `${JSON.stringify({ op, seed: h.seed === null ? (process.env.PLAT_FUZZ_SEED ?? null) : String(h.seed), runs, drawn, reached: t.reached, secondTries: t.secondTries, setup: t.setup, byCode: t.byCode, failures: h.failures.length })}\n`);
+  const necks = { clipper2: h.necks.clipper2.cases, 'polygon-clipping': h.necks['polygon-clipping'].cases };
+  appendFileSync(file, `${JSON.stringify({ op, seed: h.seed === null ? (process.env.PLAT_FUZZ_SEED ?? null) : String(h.seed), runs, drawn, counted: h.counted, necks, setup: h.setup, refusals: h.refusalSteps, failures: h.failures.length, invalid: h.invalid.length })}\n`);
 }
 
 /**
- * An operation's verdict after its run: the report line printed (both shares, the unattracted count against the
- * guard, the refusals by step, the W_PLACED and far-stretch tallies, our engine's refusals and the second tries by
- * class), then what binds. AT EVERY SEED AND SIZE: §3.7 (i)'s bar — 0 crashes (a throw fails the property before this), 0
- * invalid outputs, every judged case passing, every case accounted for (a refused case among them) —; no refusal of our
- * engine that reached a caller and no second try of the class `own` (J264; hardening round S6), each named with its case;
+ * An operation's verdict after its run: the report line printed (the draws, the refusals by step, the face counts by the
+ * step that settled them, the necks and the setup's refusals), then what binds. AT EVERY SEED AND SIZE: §3.7 (i)'s bar — 0
+ * crashes (a throw fails the property before this), 0 invalid outputs, every judged case passing (a refusal of our engine
+ * that is no lawful answer among the failures), every case accounted for —; at most `neckCap` necks against each oracle;
  * and §13.1's vacuity guard (C-0196 (7)). ON THE FAMILY'S OWN DRAW (`ownDraw`; Q212), reported elsewhere: the oracles'
  * counted refusals within C-0150's allowance (`agreementRefusalCap`) and N-40's 1 % per source. The line and every
  * assertion's message carry the run's seed and its replay command (L18; Q97: `replayTag`), so a red always says how to
@@ -1531,31 +908,30 @@ export function verdict(h: Harness, op: string, runs: number = RUNS): void {
   const tag = replayTag(h.seed);
   const said = (what: string): string => `arr/${op} (${tag}): ${what}`;
   const oracleCap = agreementRefusalCap(runs);
-  const settled = Object.values(h.settled).reduce((s, n) => s + n, 0);
+  const cap = neckCap(runs);
+  const total = (r: Record<string, number>): number => Object.values(r).reduce((s, n) => s + n, 0);
   const guard = guardFor(runs, UNATTRACTED_DRAW_MIN);
-  const ref = h.engineRefusals;
   const own = ownDraw(op, h.seed);
   recordCounts(op, runs, h, line.draws);
+  const necks = ORACLE_ENGINES.map((e) => `${e} ${String(h.necks[e].cases)}`).join(', ');
+  const kept = ORACLE_ENGINES.flatMap((e) => h.necks[e].kept);
   console.info(
-    `arr/${op}: ${h.seed === null ? 'seed none' : `seed ${String(h.seed)}`} — ${String(runs)} cases — drawn ${String(line.draws)} (unattracted ${String(line.unattracted)}, share ${line.unattractedShare.toFixed(3)}; attracted ${String(line.attracted)}, share ${line.attractedShare.toFixed(3)}); passed ${String(line.unattractedPass)} + ${String(line.attractedPass)}; refusals ${JSON.stringify(line.refusals)} by step ${JSON.stringify(h.refusalSteps)} (counted ${String(h.refusalsCounted)} of cap ${String(oracleCap)}${own ? '' : ', not asserted: a replay seed'}, excluded ${String(h.refusalsExcluded)}, every oracle on its own operands ${JSON.stringify(h.allOwnRefused)}); unjudged ${String(line.unjudged)}; settled ${JSON.stringify(h.settled)}; W_PLACED cases ${String(h.placed.cases)} (failed ${String(h.placed.failed)}); stretch beyond √2·attractCm ${String(h.stretchFar.cases)} (failed ${String(h.stretchFar.failed)}, farthest ${h.stretchFar.maxCm.toFixed(1)} cm); snap-rounded ${JSON.stringify(h.snapRounded)}; sources ${JSON.stringify(h.sources)}; guard ${String(guard)}; our engine: refusals that reached a caller ${String(ref.reached)}, second tries insertChain's ${String(ref.secondTries.insertChain)}, own ${String(ref.secondTries.own)}; setup refusals ${String(ref.setup)} (not asserted: the test's own insertion) ${JSON.stringify(ref.byCode)}${ref.reachedCases.length > 0 ? `; reached: ${ref.reachedCases.join(' | ')}` : ''}${ref.ownCases.length > 0 ? `; own: ${ref.ownCases.join(' | ')}` : ''} (${tag})`,
+    `arr/${op}: ${h.seed === null ? 'seed none' : `seed ${String(h.seed)}`} — ${String(runs)} cases — drawn ${String(line.draws)}, passed ${String(line.unattractedPass)}; refusals ${JSON.stringify(line.refusals)} by step ${JSON.stringify(h.refusalSteps)} (counted ${String(h.refusalsCounted)} of cap ${String(oracleCap)}${own ? '' : ', not asserted: a replay seed'}, excluded ${String(h.refusalsExcluded)}, every oracle on its own operands ${JSON.stringify(h.allOwnRefused)}); unjudged ${String(line.unjudged)}; settled ${JSON.stringify(h.settled)}; face counts settled past the plain step ${JSON.stringify(h.counted)}; necks ${necks} (cap ${String(cap)} each); sources ${JSON.stringify(h.sources)}; guard ${String(guard)}; setup refusals ${JSON.stringify(h.setup)} (not asserted: the test's own insertion)${kept.length > 0 ? `; necks: ${kept.join(' | ')}` : ''} (${tag})`,
   );
-  // our engine's refusals first: a run of them is no other failure's shadow (J264; round S6)
-  expect(ref.reached, said(`our engine's refusals that reached a caller: ${ref.reachedCases.join(' | ')}`)).toBe(0);
-  expect(ref.secondTries.own, said(`overlays refused by a fault of the arrangement's own, answered by a second try: ${ref.ownCases.join(' | ')}`)).toBe(0);
   expect(h.failures, said('failures')).toEqual([]);
   expect(h.invalid, said('invalid outputs')).toEqual([]);
   expect(line.failures, said('the report’s failures')).toEqual({});
-  expect(line.unattractedPass + line.attractedPass, said('every judged case passes')).toBe(line.draws);
-  expect(line.draws + line.unjudged + settled + ref.reached + ref.setup, said('every case accounted for')).toBe(runs);
+  expect(line.unattractedPass, said('every judged case passes')).toBe(line.draws);
+  expect(line.draws + line.unjudged + total(h.settled) + total(h.setup), said('every case accounted for')).toBe(runs);
+  for (const e of ORACLE_ENGINES) expect(h.necks[e].cases, said(`necks against ${e}: ${h.necks[e].kept.join(' | ')}`)).toBeLessThanOrEqual(cap);
   if (own) {
     expect(h.refusalsCounted, said(`counted oracle refusals against the cap ${String(oracleCap)} at ${String(runs)} cases`)).toBeLessThanOrEqual(oracleCap);
     for (const [source, n] of Object.entries(h.allOwnRefused)) {
       expect(n, said(`cases every oracle refused on its own operands in ${source}`)).toBeLessThanOrEqual(Math.ceil(MAX_ALL_OWN_REFUSED_SHARE * (h.sources[source] ?? 0)));
     }
   }
-  expect(h.placed.failed, said('failed W_PLACED cases')).toBe(0);
-  expect(h.stretchFar.failed, said('failed far-stretch cases')).toBe(0);
-  // §13.1's vacuity guard (C-0196 (7)): 10⁵ unattracted draws at the nightly size, a tenth of the draws below it
+  // §13.1's vacuity guard (C-0196 (7)): every draw is an unattracted one, so it holds the draw count alone — 10⁵ at the
+  // nightly size, a tenth of the cases below it
   expect(line.unattracted, said('the vacuity guard')).toBeGreaterThanOrEqual(guard);
   expect(h.report.meetsDrawCount(op, guard), said('the draw count')).toBe(true);
 }

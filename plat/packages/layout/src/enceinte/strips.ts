@@ -125,7 +125,7 @@ export function traceLine(enceinte: Pick<Enceinte, 'trace'>, k: Kernel, key: Pla
 
 /** A way's corridor as a region: the buffer of the way's centreline by its half-width (flat ends). */
 function corridorRings(s: Extract<StripStop, { kind: 'way' }>): KernelResult<XY[][]> {
-  const b = buffer([s.path.map((q) => lat(q))], s.halfWidthCm, 'round', 'flat', { by: 'exact' });
+  const b = buffer([s.path.map((q) => lat(q))], s.halfWidthCm, 'round', 'flat');
   if (!b.ok) return err(b.code, b.detail);
   return { ok: true, value: b.value.map((r) => openRing(r)), warnings: [] };
 }
@@ -503,7 +503,7 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
   // An empty region or an empty side is 'collapsed'; any other refusal of the engine keeps its own words (C-0650).
   const collapsed = { ok: false, code: 'E_DEGENERATE', detail: 'collapsed' } as const;
   const lines = (w: number): KernelResult<{ inner: XY[][]; outer: XY[][] }> => {
-    const b = buffer([closedTrace], w, 'round', 'round', { by: 'exact' });
+    const b = buffer([closedTrace], w, 'round', 'round');
     if (!b.ok) return b.code === 'E_DEGENERATE' && b.detail === 'empty' ? collapsed : err(b.code, b.detail);
     const inner: XY[][] = [];
     const outer: XY[][] = [];

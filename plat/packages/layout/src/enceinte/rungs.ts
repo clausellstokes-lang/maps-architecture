@@ -107,7 +107,7 @@ export function thinned(ring: readonly LatticePoint[], pins: readonly LatticePoi
  * refusal is the engine's own (C-0650).
  */
 export function unionOuter(line: readonly LatticePoint[], pins: readonly LatticePoint[], core: readonly (readonly XY[])[]): KernelResult<LatticePoint[]> {
-  const region = booleans('union', [ccw(line)], [], 'nonzero', { by: 'exact' });
+  const region = booleans('union', [ccw(line)], [], 'nonzero');
   if (!region.ok) return err(region.code, region.detail);
   const outer = outerOf(region.value, core);
   if (outer === null) return { ok: false, code: 'E_DEGENERATE', detail: 'empty' };
