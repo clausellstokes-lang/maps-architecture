@@ -426,12 +426,12 @@ export function capacityStep(state: GrowthState, k: number, streams: GrowthStrea
     return ok({ ...base, topUp: 'skipped_walled', shortfallCm2: check.shortfallCm2, rungs: [{ cause: 'F-BUDGET-STAGE', rung: 'accept_shortfall', shortfallCm2: check.shortfallCm2, why: 'walled' }] });
   }
   // The level set grown by the shortfall at the stage's measured built share (§5.2's "at the stage's measured plot
-  // density"), nested on the stage's own selection.
+  // density"), nested on the stage's own selection and taking the water by the same reach (or the river strip grows back).
   const extra = check.builtCm2 >= 1 ? quot(check.shortfallCm2 * check.landCm2, check.builtCm2, 'area', 'top-up land') : check.shortfallCm2;
   const site = state.slice.site;
   const stagesHa = site.land.stagesHa.slice();
   stagesHa[k - 1] += quot(extra, HA_CM2, 'count', 'top-up ha');
-  const grown = stageBoundary(state.field, k, { stagesHa }, { enclosure: b.set.selected });
+  const grown = stageBoundary(state.field, k, { stagesHa }, { enclosure: b.set.selected, ...(b.spanReachCm === undefined ? {} : { spanReachCm: b.spanReachCm }) });
   const rungs: BudgetRung[] = [{ cause: 'F-BUDGET-STAGE', rung: 'top_up', shortfallCm2: check.shortfallCm2 }];
   // The rim's streets continue the stage's acceptance index (§6.3; no lineage key reused).
   const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });
