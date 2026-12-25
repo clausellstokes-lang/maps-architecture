@@ -1,0 +1,14 @@
+part 3 of 3: every 3th file of the lists below, from the 3th
+lint rc= part 1 runs it
+content-scan rc= part 1 runs it
+verify rc= part 1 runs it
+near ( part 1 runs it
+install rc=0
+build rc=0
+related@1000 (workers=3, in chunks of 12 files, seed 1798215476: packages/kernel/src/faces/loadSubdivision.ts packages/kernel/src/faces/netLand.ts packages/kernel/src/faces/split.ts packages/kernel/src/insert/insertChain.ts packages/kernel/src/insert/rewalk.ts packages/kernel/src/insert/snapRound.ts packages/kernel/src/insert/stretch.ts packages/kernel/src/invariants/rows.ts packages/kernel/src/invariants/whole.ts packages/kernel/src/registry/concerns.json packages/kernel/src/registry/ids.ts packages/kernel/src/tx/relevel.ts packages/layout/src/backbone/commit.ts packages/layout/src/backbone/graph.ts packages/layout/src/backbone/stage.ts packages/layout/src/backbone/types.ts packages/tables/data/walls.json packages/tables/data/ways.json packages/tables/src/loader/table.ts) rc=1 Test Files 1 failed | 207 passed (208 results for 192 of 192 listed files); Tests 2 failed | 3600 passed (3609);
+  related red: packages/kernel/test/arr/bands/closing.test.ts > an along-run closing’s run vertex is a vertex kerb(F) holds after the commit (C-0421; B-CLOSE, N-57 (2)) — round S16: the faithful read leaves these four with n
+  related red: packages/kernel/test/arr/bands/closing.test.ts > C-0421’s mechanism on round S15’s outline planted (bandCore’s `pieces` seam): an along closing only to a run vertex kerb(F) holds after the op, else pinned firs
+scans@1000 (the source-reading tests RELATED did not run: 6 of the tree's 66; workers=3, chunks of 12, seed 1798215476) rc=1 Test Files 1 failed | 5 passed (6 of 6 listed); Tests 2 failed | 34 passed (36);
+  scans red: bench/test/host/host.test.ts > the host record (§12.1) names this machine: Apple M1, 8 cores (4P + 4E), 16 GB, macOS 14.7.8, Node 24.12.0, arm64 native
+  scans red: bench/test/host/host.test.ts > the host record (§12.1) names the same machine with arch x64 and kind rosetta under Rosetta 2 (the universal binary's x86_64 slice)
+full-only (FULL strength, by cell, three at a time; the strength-gated files RELATED reached): s3-fwall-3000-default rc=0 [0 failed | 4 passed of 4 run]; s3-degenerate-3000-coarse rc=0 [0 failed | 25 passed of 25 run]; representation rc=0 [0 failed | 2 passed of 2 run];
