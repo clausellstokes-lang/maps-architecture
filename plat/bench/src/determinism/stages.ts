@@ -18,7 +18,7 @@ import { BASE_ORDER } from '@plat/layout';
 import { recordsRun, type RecordsRun } from './records.js';
 import { SPIKES, spikeRun, type SpikeName, type SpikeRun, type SpikeRunOptions, type SpikeSize } from './spike.js';
 
-/** The fixture input naming the spike's size (a JSON object { areaHa?, walledHa? }); absent: CITY. */
+/** The fixture input naming the spike's size (a JSON object { areaHa?, walledHa?, rings? }); absent: CITY. */
 export const SIZE_INPUT = 'spike/size.json';
 /** The carry key of the in-process switches. */
 export const OPTIONS_KEY = 'determinism.options';
@@ -35,9 +35,23 @@ export function spikeStageIds(spike: SpikeName): string[] {
 /** Every stage id of the table, in the spike city's order. */
 export const SPIKE_STAGE_IDS: readonly string[] = Object.freeze([...SPIKES.flatMap((s) => spikeStageIds(s)), 'records']);
 
-const SIZE_KEYS = new Set(['areaHa', 'walledHa', '$comment']);
+const SIZE_KEYS = new Set(['areaHa', 'walledHa', 'rings', '$comment']);
 
-/** The size a fixture's input names (checked: positive finite numbers only). */
+/** The walls a size names: `{ "walls": 1 }`, or `{ "walls": 2, "growth": g }` with g above 1; either with `"outside"`, a share between 0 and 1. */
+function ringsOf(x: unknown): NonNullable<SpikeSize['rings']> {
+  if (typeof x === 'object' && x !== null && !Array.isArray(x)) {
+    const { walls, growth, outside, ...rest } = x as Record<string, unknown>;
+    const inRange = outside === undefined || (typeof outside === 'number' && outside > 0 && outside < 1);
+    if (Object.getOwnPropertyNames(rest).length === 0 && inRange) {
+      const share = outside === undefined ? {} : { outside };
+      if (walls === 1 && growth === undefined) return { walls: 1, ...share };
+      if (walls === 2 && typeof growth === 'number' && Number.isFinite(growth) && growth > 1) return { walls: 2, growth, ...share };
+    }
+  }
+  throw new Error(`spike: ${SIZE_INPUT}'s rings are not one wall, or two and a growth above 1, with a share outside between 0 and 1 or none`);
+}
+
+/** The size a fixture's input names (checked: positive finite numbers, and `ringsOf`). */
 export function sizeOf(inputs: Readonly<Record<string, string>>): SpikeSize {
   const text = inputs[SIZE_INPUT];
   if (text === undefined) return {};
@@ -52,7 +66,7 @@ export function sizeOf(inputs: Readonly<Record<string, string>>): SpikeSize {
   };
   const areaHa = num('areaHa');
   const walledHa = num('walledHa');
-  return { ...(areaHa === undefined ? {} : { areaHa }), ...(walledHa === undefined ? {} : { walledHa }) };
+  return { ...(areaHa === undefined ? {} : { areaHa }), ...(walledHa === undefined ? {} : { walledHa }), ...(v.rings === undefined ? {} : { rings: ringsOf(v.rings) }) };
 }
 
 /** The spike's run for this seed: the carry's, else derived now (with the carry's switches) and kept. */

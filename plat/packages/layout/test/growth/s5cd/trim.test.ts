@@ -527,7 +527,7 @@ describe('the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR
 // first point was asked for 19 cm from the bend that took it. 9.2 m of it lie inside the boundary, less than a block.
 describe('the trim on a town whose street it read from the wrong end (Q247)', () => {
   it('flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more', { timeout: 600_000 }, () => {
-    const t = throughS5(FLAT_BLUEPRINT, 2);
+    const t = throughS5({ ...FLAT_BLUEPRINT, rings: { walls: 2, growth: 1.6 } }, 2);
     expect(t.model.refusals.size).toBe(0);
     const pr = t.s5?.prune[2];
     expect.soft(pr?.refused).toEqual({});

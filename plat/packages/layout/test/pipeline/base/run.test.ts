@@ -46,15 +46,16 @@ import {
 } from '../../../src/index.js';
 import { maskByLocate } from './support.js';
 
-const SIZE = { areaHa: 900, walledHa: 30 } as const;
+/** The test size, two walls whatever the seed draws (Q293): on 30 ha a smaller first wall than this one grows no side street. */
+const SIZE = { areaHa: 900, walledHa: 30, rings: { walls: 2, growth: 1.6 } } as const;
 /**
  * The tables view the runner gives every stage by default (runner.ts, M0-x-02 S3: Q99, C-0454): M0's shipped tables and
  * layout's own `s6`. The base's S3 site carries it (`baseSite` hands `ctx.tables` to the fixture), so the composition's
  * fixture is built on it (Q138; x-04 S2, C-0464).
  */
 const REGISTERED = tableView(TABLE_IDS, [s6Table()]);
-const FLAT: BaseBlueprint = { ...FLAT_BLUEPRINT, size: { ...FLAT_BLUEPRINT.size, areaHa: SIZE.areaHa }, walledHa: SIZE.walledHa };
-const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: SIZE.areaHa }, walledHa: SIZE.walledHa };
+const FLAT: BaseBlueprint = { ...FLAT_BLUEPRINT, size: { ...FLAT_BLUEPRINT.size, areaHa: SIZE.areaHa }, walledHa: SIZE.walledHa, rings: SIZE.rings };
+const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: SIZE.areaHa }, walledHa: SIZE.walledHa, rings: SIZE.rings };
 
 interface Run {
   readonly model: PipelineModel;
@@ -209,7 +210,7 @@ describe("the composition equals the items' own through S5 (M0-c-01 … M0-c-05)
     const r = runOf('flat:1', FLAT, 1);
     // the fixture on the run's view (Q138, x-04 S2): since M0-x-02 S3 the S3 site carries the runner's registered view,
     // which the bare `tableView()` (the fixture's own default, fixtures/flat.ts) is not — the two differ in the view alone
-    const fixture = flatFixture(1, { frameAreaHa: SIZE.areaHa, walledHa: SIZE.walledHa, tables: REGISTERED });
+    const fixture = flatFixture(1, { frameAreaHa: SIZE.areaHa, walledHa: SIZE.walledHa, rings: SIZE.rings, tables: REGISTERED });
     const site = (r.model.data.get('s3') as S3Record).site;
     expect(site.tables.hash).toEqual(REGISTERED.hash);
     expect(site.tables.hash).not.toEqual(tableView().hash);

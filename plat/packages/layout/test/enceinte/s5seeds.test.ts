@@ -32,9 +32,9 @@ import { siteSeeds } from './support.js';
 /** Every cell, or those marked `reduced` (support.ts). */
 const FULL = siteSeeds() === 'full';
 
-const RIVER900: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30 } as BaseBlueprint;
+const RIVER900: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30, rings: { walls: 2, growth: 1.6 } } as BaseBlueprint;
 const RIVER_N: BaseBlueprint = { ...RIVER900, site: { ...RIVER_BLUEPRINT.site, river: { inflowBearingCdeg: 0, mouth: 'none' } } } as BaseBlueprint;
-const RELIEF_60: BaseBlueprint = { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null }, terrain: 'base' } as BaseBlueprint;
+const RELIEF_60: BaseBlueprint = { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null }, terrain: 'base', rings: { walls: 2, growth: 1.6 } } as BaseBlueprint;
 
 const RELIEF_3000: BaseBlueprint = {
   ...RIVER_BLUEPRINT,

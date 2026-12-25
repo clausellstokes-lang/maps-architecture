@@ -54,7 +54,7 @@ describe('stageBoundary', () => {
       const s = slice(seed);
       const cell = s.lattice.cellAreaCm2;
       let enclosure = s.levelSet.selected;
-      for (const k of [2, 3]) {
+      for (let k = 2; k <= s.site.land.stagesHa.length; k += 1) {
         const b = stageBoundary(s.field, k, s.site.land, { enclosure });
         let asked = 0;
         for (let j = 0; j < k; j += 1) asked += s.site.land.stagesHa[j] * HA_CM2;

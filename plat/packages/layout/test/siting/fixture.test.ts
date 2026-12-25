@@ -33,14 +33,16 @@ describe('the flat fixture (C-0016, C-0032)', () => {
     expect(raised.terrain.heightCm.every((v) => v === 1234)).toBe(true);
   });
 
-  it("splits §12.2's 220 ha by the CITY shares: 137.5 / 82.5 / 30 ha (C-0016's quota test)", () => {
+  it("splits §12.2's 220 ha between two walls grown 1.6 times as the CITY shares do: 137.5 / 82.5 / 30 ha (C-0016's quota test)", () => {
+    const two = flatFixture(1, { rings: { walls: 2, growth: 1.6 } });
     expect(CITY_MATCHED_WALLED_HA).toBe(220);
     expect(site.land.walledHa).toBe(220);
-    expect(site.land.stagesHa).toEqual([137.5, 82.5, 30]);
-    expect(site.land.regimes).toEqual(['dense_core', 'walled_rings', 'ribbon']);
+    expect(two.land.stagesHa).toEqual([137.5, 82.5, 30]);
+    expect(two.land.regimes).toEqual(['dense_core', 'walled_rings', 'ribbon']);
     // The walled stages hold the walled area; the ribbon is 0.12 of the whole.
-    expect(site.land.stagesHa[0] + site.land.stagesHa[1]).toBeCloseTo(220, 9);
-    const other = flatFixture(1, { walledHa: 58 });
+    expect(two.land.stagesHa[0] + two.land.stagesHa[1]).toBeCloseTo(220, 9);
+    expect(site.land.stagesHa.slice(0, -1).reduce((a, b) => a + b, 0)).toBeCloseTo(220, 5);
+    const other = flatFixture(1, { walledHa: 58, rings: { walls: 2, growth: 1.6 } });
     expect(other.land.stagesHa[0]).toBeCloseTo((58 / 0.88) * 0.55, 6);
   });
 
@@ -87,9 +89,10 @@ describe('the land law (§4.2 S3 (4))', () => {
     expect([58, 220, 548, 1274].map((a) => gateCount(a, tables))).toEqual([5, 8, 12, 18]);
   });
 
-  it("takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many", () => {
+  it("takes stage 1's land: 7 gates at 137.5 ha, and the slice draws as many as its own land asks", () => {
     expect(gateCount(137.5, tables)).toBe(7);
-    expect(sliceOf(1).n).toBe(7);
+    const s = sliceOf(1);
+    expect(s.n).toBe(gateCount(s.site.land.stagesHa[0], tables));
   });
 
   it('reads its two constants from walls.json `gateLaw` cells, never from code', () => {

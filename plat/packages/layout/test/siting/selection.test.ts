@@ -7,6 +7,7 @@
 import type { LatticePoint } from '@plat/kernel';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { levelSet, s3Slice, stageThreshold, type LevelSet, type S3Slice } from '../../src/index.js';
+import { setAsked } from '../../src/growth/boundary.js';
 import type { XY } from '../../src/siting/geom.js';
 import type { LevelSetOptions } from '../../src/siting/levelset.js';
 import { landShare, spannedWater } from '../../src/siting/rounded.js';
@@ -204,7 +205,7 @@ describe('levelSet answers as on a fresh field, whatever it was asked before', {
       sets += 1;
     };
     plain(g.slice.levelSet, { keepClear: rings, round: { reachCm: 15_000, first: true } });
-    for (const st of g.run.state.stages) if (st.boundary !== null && st.boundary.set !== g.slice.levelSet) plain(st.boundary.set);
+    for (const st of g.run.state.stages) if (st.boundary !== null && st.boundary.set !== g.slice.levelSet) plain(st.boundary.set, setAsked(st.boundary));
     expect(sets).toBeGreaterThanOrEqual(3);
   });
 });

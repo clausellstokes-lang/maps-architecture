@@ -22,7 +22,7 @@ describe('the field T', () => {
   it('is a function of the lattice and routes alone: every permutation of the route order gives the same field, byte for byte', () => {
     const base = bytes(S.field.T);
     const r = S.solvedRoutes;
-    const orders = [[...r].reverse(), [r[3], r[0], r[6], r[1], r[5], r[2], r[4]], [...r.slice(2), ...r.slice(0, 2)]];
+    const orders = [[...r].reverse(), [...r.slice(1).filter((_, i) => i % 2 === 0), r[0], ...r.slice(1).filter((_, i) => i % 2 === 1)], [...r.slice(2), ...r.slice(0, 2)]];
     for (const o of orders) expect(bytes(fieldT(L, o, 1.3).T).equals(base)).toBe(true);
     // A route given twice adds nothing either (the road set is a set of edges).
     expect(bytes(fieldT(L, [...r, r[0]], 1.3).T).equals(base)).toBe(true);

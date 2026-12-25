@@ -194,7 +194,7 @@ describe('the strips (C-0033)', () => {
 
 describe('the strips at the map border and from the arena alone', () => {
   it('a capped boundary near the border (EP-20\'s too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate\'s corridor', () => {
-    const c = commitSite(flatFixture(3, { frameAreaHa: 20, walledHa: 60 }));
+    const c = commitSite(flatFixture(3, { frameAreaHa: 20, walledHa: 60, rings: { walls: 2, growth: 1.6 } }));
     expect(c.slice.threshold.capped).toBe(true);
     const n = c.slice.gates.length;
     expect(n).toBeGreaterThan(1);

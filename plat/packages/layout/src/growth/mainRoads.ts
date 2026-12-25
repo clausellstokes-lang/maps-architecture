@@ -47,12 +47,12 @@ import { S4_COUNTERS } from '../backbone/commit.js';
 import { classGeometryCm, widthBandCm } from '../backbone/classify.js';
 import { routeGraph, routeLadder, type RouteGraph } from '../backbone/route.js';
 import { finishChain, simplifyChain } from '../backbone/smooth.js';
-import { heightsOf, type S4Output } from '../backbone/stage.js';
+import { frameEnds, heightsOf, toEdge, type S4Output } from '../backbone/stage.js';
 import type { RouteRung } from '../backbone/types.js';
 import { OWN_CROSSING_CM, partsOfBatch, streetAbout, streetCrossings, WAY_SPAN_NODES, type S3Commit } from '../enceinte/commit.js';
 import { heightAt, layCourse } from '../enceinte/course.js';
 import { d2, distToRing, TOUCH_CM, unitOf } from '../enceinte/plane.js';
-import { stripWidths, toFrame, traceLine } from '../enceinte/strips.js';
+import { stripWidths, traceLine } from '../enceinte/strips.js';
 import { BAND_SLACK_CM, bandMoved, courseCells, l1Spec } from '../enceinte/trace.js';
 import type { CourseReport, EnceinteEnv, XY } from '../enceinte/types.js';
 import { arenaVertices, generated, GROUND, waterRings } from '../enceinte/water.js';
@@ -61,7 +61,7 @@ import { bearingDraws, PICK_JITTER, PICK_RANKED, PICK_SLOPE_WEIGHT, gateCount } 
 import { boxOf } from '../siting/lattice.js';
 import { rimAtBearing } from '../siting/routes.js';
 import { GATE_REDRAWS } from '../siting/slice.js';
-import { angularGap, bearingCdeg, distToSegment2, insideRing, quot, segmentsMeet } from '../siting/geom.js';
+import { angularGap, bearingCdeg, distToSegment2, insideRing, quot, segmentMeetsRing, segmentsMeet } from '../siting/geom.js';
 import type { Field, Lattice, S3Slice } from '../siting/types.js';
 import {
   boundaryCrossings,
@@ -873,7 +873,10 @@ function courses(
       return r.ok && r.value !== null ? [...r.value.nodes] : null;
     };
     // Outward at the radial bearing, else to the nearest frame (S3 (5)'s least-cost outward direction).
-    const outward = (): number[] | null => search([v], [rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg)], outside, 'out') ?? search([v], rims, outside, 'out-frame');
+    const outward = (): number[] | null => {
+      const r = search([v], [rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg)], outside, 'out') ?? search([v], rims, outside, 'out-frame');
+      return r === null ? null : toEdge(r, lattice, WAY_SPAN_NODES);
+    };
     let inNodes: number[] | null;
     let outNodes: number[] | null;
     if (pick.outside) {
@@ -919,12 +922,12 @@ function courses(
     }
     const last = line[line.length - 1];
     const prev = line[line.length - 2];
-    const d = unitOf({ x: last.x - prev.x, y: last.y - prev.y });
-    const f = d === null ? null : toFrame(last, d, site.frameRing);
-    if (f !== null && (Math.abs(f.x - last.x) >= 100 || Math.abs(f.y - last.y) >= 100)) {
-      line.push({ x: Math.round(f.x), y: Math.round(f.y) } as LatticePoint);
+    // The frame's point as S4 takes it (c-03 S7): straight on where that is near, else on the side nearest to the node.
+    const end = frameEnds(prev, last, site.frameRing, lattice.spacingCm).find((e) => !lattice.costs.water.faces.some((r) => segmentMeetsRing(r, last, e.at)));
+    if (end?.beyond === true) {
+      line.push(end.at);
       held.push(true);
-    }
+    } else if (end !== undefined) line[line.length - 1] = end.at;
     // Consecutive duplicates dropped (the junction vertex may stand on its node).
     const lat0: LatticePoint[] = [];
     const held0: boolean[] = [];
@@ -1322,7 +1325,7 @@ function stageCourse(state: GrowthState, edge: readonly LatticePoint[], lines: r
   if (far >= 0) return not(`the vertex of gate ${String(state.nextGateOrdinal + far)} lies more than ${String(OWN_CROSSING_CM)} cm from its point on the course`);
   const line = c.line.map((q) => placed[c.gates.findIndex((g) => same(g, q))] ?? q);
   // What the trace takes of the course beside its line stands here alone.
-  return { laid: { line, crossings, extra: { plan: plan.value, course: { edge, crossings: c.crossings } } }, report };
+  return { laid: { line, crossings, extra: { plan: plan.value, course: { edge, crossings: c.crossings, shores: c.shores } } }, report };
 }
 
 /**

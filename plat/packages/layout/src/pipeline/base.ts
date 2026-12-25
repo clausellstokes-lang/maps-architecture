@@ -147,7 +147,7 @@ export interface BaseBlueprint {
   readonly terrain?: string;
   readonly river?: string;
   readonly walledHa?: number;
-  /** The town's walls (the flat fixture's `rings`: given, or drawn by the town's key); absent, the rung's row. */
+  /** The town's walls (the flat fixture's `rings`: given, or drawn by the town's key); absent, drawn. */
   readonly rings?: Rings | 'drawn';
 }
 

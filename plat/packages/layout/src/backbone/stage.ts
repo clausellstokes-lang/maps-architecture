@@ -8,14 +8,18 @@
 //   where the context margin begins (§4.3 *Result*: "through-roads continue to the context margin with their
 //   bearings"; the item's "gate ↔ frame edge at the bearing"; the strips' corridor runs there too, C-0226 (10)) — its
 //   end a `bearing` NodeRef. A last node less than 1 m short of the edge is brought onto it, one beyond the edge goes to
-//   its foot there (`frameEnd`, c-03 S7);
+//   its foot there; where the edge lies farther along that last edge than two lattice steps, the road turns to the side
+//   nearest to it (`frameEnds`, c-03 S7);
+// * a road that has come to the map's edge leaves the map there: its course is cut at its first rim node, or where a
+//   long run beside the edge begins (`toEdge`, c-03 S7);
 // * the route's lattice nodes within `WAY_SPAN_NODES` of its gate edge are held (the way's corridor the strips stop
 //   at, C-0226 (10)), so smoothing never carries the way across a strip line;
 // * a route's run of edges along a deck becomes the deck's span through its two deck ends (C-0076), the end the route
 //   reaches first first; the deck end `a` is ('deck_end', bridge, 0) and `b` is 1; an approach that cannot meet the
 //   class radius takes F-ROUTE's ladder (./route.ts) on the stretch beyond the gate's corridor, inside the walled stage
 //   for the inward part and outside it for the outward part; an outward part solved again keeps its own end at the frame,
-//   else ends at the rim node nearest to it that the ground alone reaches, else at any (`outwardCourse`, c-03 S7);
+//   else ends at the rim node nearest to it that the ground alone reaches (one with dry ground before the edge first),
+//   else at any (`outwardCourse`, c-03 S7);
 // * each gate part keeps to its side of the committed wall at its gate (c-03 S3; Q52 A): a corridor node next to the
 //   gate that the trace left beyond the wall is dropped, the gate joined to the node before it where that segment
 //   meets the wall at the gate only and keeps `attractCm` clear of it beyond the gate (c-03 S4: §3.6's insertion would
@@ -42,7 +46,7 @@ import { TOUCH_CM, unitOf } from '../enceinte/plane.js';
 import { toFrame } from '../enceinte/strips.js';
 import type { EnceinteEnv } from '../enceinte/types.js';
 import { bearingCdeg, distToSegment2, insideRing, segmentMeetsRing, segmentsMeet } from '../siting/geom.js';
-import type { Gate as SliceGate, GateRoute, S3Slice, Site } from '../siting/types.js';
+import type { Gate as SliceGate, GateRoute, Lattice, S3Slice, Site } from '../siting/types.js';
 import { classGeometryCm } from './classify.js';
 import { withoutCrossings } from './graph.js';
 import { commitRoutes, GROUND_PART0, meetsWaterOff, S4_COUNTERS, waterSides, type Seg } from './commit.js';
@@ -72,7 +76,7 @@ export interface S4Options {
 export interface OutwardCourse {
   /** The gate's ordinal. */
   readonly ordinal: number;
-  /** Its lattice nodes, the last node inside the edge first, so that the gate's own edge is one of the course's. */
+  /** Its lattice nodes, as cut at the map's edge (`toEdge`), the last node inside the edge first, so that the gate's own edge is one of the course's. */
   readonly nodes: readonly number[];
 }
 
@@ -231,29 +235,58 @@ export function onGateSide(points: readonly RoutePoint[], spans: readonly { at: 
 /** Nearer to the frame than this in both axes (cm), a through-road's last point is brought onto it. */
 const FRAME_REACH_CM = 100;
 
+/** A road so many lattice steps from the frame or nearer runs beside it (see `toEdge`). */
+const BESIDE_STEPS = 2;
+/** More nodes than this beside the frame at a road's end are a run along the map's border, not the way out. */
+const BESIDE_NODES = 8;
+
 /**
- * Where a through-road that comes from `prev` to its last lattice node `last` ends at the frame (c-03 S7): `at` on the
- * frame, and whether that is a point `beyond` the node (1 m or more on along its last edge) or takes the node's place (nearer,
- * or the foot of a node that lies outside the frame). Null where the road ends at the node as it is.
+ * A road that has come to the map's edge leaves the map there (c-03 S7): an outer course up to its first rim node; or, where its
+ * end runs beside the frame for more than `BESIDE_NODES` nodes, up to the first of them. Else a road whose own end lies
+ * farther along the border would run to it along the border. The first `keep` nodes, the gate's held corridor, always stay.
  */
-export function frameEnd(prev: LatticePoint, last: LatticePoint, frame: readonly LatticePoint[]): { readonly at: LatticePoint; readonly beyond: boolean } | null {
+export function toEdge(nodes: readonly number[], lattice: Lattice, keep: number): number[] {
+  const { points, rim, frame: f, spacingCm } = lattice;
+  const beside = (n: number): boolean => Math.min(points[n].x - f.minX, f.maxX - points[n].x, points[n].y - f.minY, f.maxY - points[n].y) <= BESIDE_STEPS * spacingCm;
+  let run = nodes.length;
+  while (run > 0 && beside(nodes[run - 1])) run -= 1;
+  const first = nodes.findIndex((n) => rim[n] === 1);
+  const at = nodes.length - run > BESIDE_NODES ? Math.min(run, first === -1 ? run : first) : first;
+  return at === -1 ? [...nodes] : nodes.slice(0, Math.max(at + 1, keep));
+}
+
+/** Farther than this many lattice steps along its last edge a road does not run on to the frame: it turns to the side nearest to it. */
+const FRAME_RUN_STEPS = 2;
+
+/**
+ * The places where a road that comes from `prev` to its last lattice node `last` may end at the frame, the first choice first
+ * (c-03 S7): `at` on the frame, and whether that is a point `beyond` the node (1 m or more on) or takes the node's place
+ * (nearer, or the foot of a node that lies outside the frame). First the point straight on along its last edge, where that is at
+ * most `FRAME_RUN_STEPS` lattice steps away (an edge nearly along the frame would lead the road along the map's border, 4 km on
+ * one town), then the foot on the side nearest to it. None where the node stands on the frame.
+ */
+export function frameEnds(prev: LatticePoint, last: LatticePoint, frame: readonly LatticePoint[], spacingCm: number): { readonly at: LatticePoint; readonly beyond: boolean }[] {
   const xs = frame.map((p) => p.x);
   const ys = frame.map((p) => p.y);
   const foot = { x: Math.min(Math.max(last.x, Math.min(...xs)), Math.max(...xs)), y: Math.min(Math.max(last.y, Math.min(...ys)), Math.max(...ys)) } as LatticePoint;
-  if (foot.x !== last.x || foot.y !== last.y) return { at: foot, beyond: false };
+  if (foot.x !== last.x || foot.y !== last.y) return [{ at: foot, beyond: false }];
+  const sides = [{ x: Math.min(...xs), y: last.y }, { x: Math.max(...xs), y: last.y }, { x: last.x, y: Math.min(...ys) }, { x: last.x, y: Math.max(...ys) }] as LatticePoint[];
+  const far = (p: LatticePoint): number => Math.sqrt((p.x - last.x) * (p.x - last.x) + (p.y - last.y) * (p.y - last.y));
+  const side = sides.reduce((a, b) => (far(b) < far(a) ? b : a));
+  if (far(side) === 0) return [];
   const d = unitOf({ x: last.x - prev.x, y: last.y - prev.y });
   const f = d === null ? null : toFrame(last, d, frame);
-  if (f === null) return null;
-  const at = { x: Math.round(f.x), y: Math.round(f.y) } as LatticePoint;
-  if (at.x === last.x && at.y === last.y) return null;
-  return { at, beyond: Math.abs(at.x - last.x) >= FRAME_REACH_CM || Math.abs(at.y - last.y) >= FRAME_REACH_CM };
+  const on = f === null ? null : ({ x: Math.round(f.x), y: Math.round(f.y) } as LatticePoint);
+  const ends = on === null || far(on) === 0 || far(on) > FRAME_RUN_STEPS * spacingCm || (on.x === side.x && on.y === side.y) ? [side] : [on, side];
+  return ends.map((at) => ({ at, beyond: Math.abs(at.x - last.x) >= FRAME_REACH_CM || Math.abs(at.y - last.y) >= FRAME_REACH_CM }));
 }
 
 /**
  * The rim node nearest to the node `end` among those that the ground alone reaches from `from` (c-03 S7): over open edges
- * inside `mask`, none of them along a deck. On a tie the lower index; −1 where it reaches none.
+ * inside `mask`, none of them along a deck. A node from which the last metres to the frame are `dry` goes before one from
+ * which they are water, where the road would end short of the map's edge. On a tie the lower index; −1 where it reaches none.
  */
-export function rimByGround(rg: RouteGraph, from: number, end: number, mask: Uint8Array): number {
+export function rimByGround(rg: RouteGraph, from: number, end: number, mask: Uint8Array, dry: (node: number) => boolean = () => true): number {
   const { graph: g, points, rim } = rg.lattice;
   if (mask[from] !== 1) return -1;
   const seen = new Uint8Array(g.n);
@@ -261,15 +294,18 @@ export function rimByGround(rg: RouteGraph, from: number, end: number, mask: Uin
   const queue = [from];
   let best = -1;
   let bd = Infinity;
+  let bestDry = false;
   for (let q = 0; q < queue.length; q += 1) {
     const u = queue[q];
     if (rim[u] === 1) {
+      const onLand = dry(u);
       const dx = points[u].x - points[end].x;
       const dy = points[u].y - points[end].y;
       const d = dx * dx + dy * dy;
-      if (d < bd || (d === bd && u < best)) {
+      if (onLand === bestDry ? d < bd || (d === bd && u < best) : onLand) {
         bd = d;
         best = u;
+        bestDry = onLand;
       }
     }
     for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
@@ -353,7 +389,8 @@ export function routesFromSlice(
     const outFrom = Math.min(r.nodes.length - 1, gi + 1 + WAY_SPAN_NODES);
     const outward = outwardCourse(r.nodes.slice(outFrom), without(outside, r.nodes.slice(gi + 1, outFrom)), `${gate.id}/out`);
     const inNodes = inward === null ? null : simple([...inward.nodes, ...r.nodes.slice(keepIn + 1, gi + 1)], inward.class, `${gate.id}/in`);
-    const outNodes = outward === null ? null : simple([...r.nodes.slice(gi + 1, outFrom), ...outward.nodes], outward.class, `${gate.id}/out`);
+    const outer = outward === null ? null : simple([...r.nodes.slice(gi + 1, outFrom), ...outward.nodes], outward.class, `${gate.id}/out`);
+    const outNodes = outer === null ? null : cutAtEdge(outer);
     if (inward !== null && inNodes !== null) {
       const nodes = inNodes;
       const made = pointsOf(rg, nodes, crossingsOf(rg, nodes), heldNode);
@@ -382,8 +419,8 @@ export function routesFromSlice(
       const prev = raw[raw.length - 2];
       raw[raw.length - 1] = { ...last, pin: 'frame' };
       // The road runs on to the frame on dry ground only: across water it ends at its last lattice node (C-0250).
-      const end = frameEnd(prev.at, last.at, site.frameRing);
-      if (end !== null && !faces.some((ring) => segmentMeetsRing(ring, last.at, end.at))) {
+      const end = frameEnds(prev.at, last.at, site.frameRing, lattice.spacingCm).find((e) => !faces.some((ring) => segmentMeetsRing(ring, last.at, e.at)));
+      if (end !== undefined) {
         if (end.beyond) raw.splice(raw.length - 1, 1, last, { at: end.at, pin: 'frame' });
         else if (!meetsWaterOff(prev.at, end.at, sides, prev.pin === 'deck_end' ? [prev.at] : [])) raw[raw.length - 1] = { ...last, at: end.at, pin: 'frame' };
       }
@@ -415,10 +452,17 @@ export function routesFromSlice(
     return out.value;
   }
 
+  /** `toEdge` for an outer course; a cut that falls in the middle of a bridge moves on to the bridge's far bank, for a road ends on no deck. */
+  function cutAtEdge(outer: readonly number[]): number[] {
+    const cut = toEdge(outer, lattice, WAY_SPAN_NODES);
+    const deck = crossingsOf(rg, outer).find((c) => c.before < cut.length - 1 && cut.length - 1 < c.after);
+    return deck === undefined ? cut : outer.slice(0, deck.after + 1);
+  }
+
   /**
    * An outward part beyond its gate's corridor (c-03 S7): the stretch as given, or solved again to its OWN last node. Where no
-   * rung serves that, to the rim node nearest to it that the ground alone reaches, over no deck: a road whose end lies across
-   * a river with no usable bridge goes down along the river. Where that fails too, to any rim node. The rungs of the
+   * rung serves that, to the rim node nearest to it that the ground alone reaches, one with dry ground before the frame
+   * first, over no deck: a road whose end lies across a river with no usable bridge goes down along the river. Where that fails too, to any rim node. The rungs of the
    * target that served it are recorded, with that target, after those on the way to its own end; where none does, the
    * latter alone, `unserved` their last. A search cut at route.nodes ends the ladder (C-0085).
    */
@@ -432,7 +476,8 @@ export function routesFromSlice(
       rungs.push(...first);
       return served;
     }
-    const bank = rimByGround(rg, from, own, mask);
+    const dryAt = (u: number): boolean => frameEnds(pts[u], pts[u], site.frameRing, lattice.spacingCm).every((e) => !faces.some((ring) => segmentMeetsRing(ring, pts[u], e.at)));
+    const bank = rimByGround(rg, from, own, mask, dryAt);
     for (const [target, targets, excludedDecks] of [
       ['bank', bank === -1 ? [] : [bank], new Set(rg.decks.map((d) => d.id))],
       ['rim', rim, undefined],

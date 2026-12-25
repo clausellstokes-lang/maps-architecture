@@ -8,7 +8,7 @@ import { STAGES, type StageId } from '@plat/kernel';
 import { lineageHash } from '@plat/model';
 import { loadTable } from '@plat/tables';
 import { flatFixture } from '../../../src/index.js';
-import { capacityCheck, capacityStep, stageOneReach, syntheticRamp, type CapacityDemand } from '../../../src/growth/capacity.js';
+import { capacityCheck, capacityStep, stageReach, syntheticRamp, type CapacityDemand } from '../../../src/growth/capacity.js';
 import { growthStart, mainRoadsStep, mainRoadStream, traceStep, type GrowthState } from '../../../src/growth/index.js';
 import { acceptedStreets, growthRecord, growthStageLineage, growthStep, growthStreams, keepRecord, type GrownStreet, type GrowthStreams } from '../../../src/growth/proposals.js';
 import { pruneAndTrim } from '../../../src/growth/prune.js';
@@ -17,12 +17,12 @@ import { baseRun, fixtureGrown, SMALL } from './support.js';
 const SHARES = ['squalid', 'poor', 'modest', 'comfortable', 'prosperous', 'rich'].map((b) => loadTable('bands').num(b, 'share'));
 
 /**
- * S5 up to stage `upTo`'s prune (its S5d not run), on the CITY town in a 900 ha frame; with each stage's streets as S5c
+ * S5 up to stage `upTo`'s prune (its S5d not run), on the CITY town in a 900 ha frame, two walls whatever the seed draws; with each stage's streets as S5c
  * accepted them (before the prune took any).
  */
 function upToPrune(seed: number, upTo: number): { state: GrowthState; streams: GrowthStreams; accepted: GrownStreet[][] } {
   const accepted: GrownStreet[][] = [];
-  const b = baseRun(flatFixture(seed, { frameAreaHa: 900 }));
+  const b = baseRun(flatFixture(seed, { frameAreaHa: 900, rings: { walls: 2, growth: 1.6 } }));
   const state = growthStart({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k });
   const mainroad = mainRoadStream(b.slice);
   const streams = growthStreams(b.slice);
@@ -66,8 +66,8 @@ describe('the plain fixture takes no top-up (the stand-in demand, C-0016)', () =
 
   it('faces: built land = land − reserve, floored at 0; a reservation or a wall strip holds none; the bands from the centroid', { timeout: 240_000 }, () => {
     const g = fixtureGrown(1, SMALL);
-    const field = syntheticRamp(g.site.centre, stageOneReach(g.run.state));
     for (const d of g.run.capacity) {
+      const field = syntheticRamp(g.site.centre, stageReach(g.run.state, d.k));
       let built = 0;
       for (const f of d.check.faces) {
         expect(f.builtCm2).toBeGreaterThanOrEqual(0);
@@ -89,10 +89,30 @@ describe('the plain fixture takes no top-up (the stand-in demand, C-0016)', () =
     expect(g.run.capacity[1].check.faces.some((f) => f.reserved === 'strip')).toBe(true);
   });
 
+  it('the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293)', { timeout: 240_000 }, () => {
+    const g = fixtureGrown(1, { ...SMALL, rings: { walls: 2, growth: 4 } });
+    const { state } = g.run;
+    const far = (edge: readonly { x: number; y: number }[]): number => Math.max(...edge.map((q) => Math.hypot(q.x - g.site.centre.x, q.y - g.site.centre.y)));
+    expect(stageReach(state, 1)).toBeCloseTo(far(g.slice.levelSet.outline), 6);
+    for (const k of [2, 3]) {
+      expect(stageReach(state, k)).toBeCloseTo(far(state.stages[k - 1].boundary!.set.outline), 6);
+      expect(stageReach(state, k)).toBeGreaterThan(stageReach(state, k - 1));
+    }
+    // Stage 3 has no wall: its faces run on to the frame, and their centroids with them, so nothing is said of it.
+    const built = g.run.capacity[1].check.faces.filter((f) => f.builtCm2 > 0);
+    expect(built.length).toBeGreaterThan(2);
+    for (const f of built) expect(f.value).toBeGreaterThan(0);
+    expect(() => stageReach(state, 0)).toThrow(RangeError);
+    expect(() => stageReach(state, 4)).toThrow(RangeError);
+  });
+
   it('stage 2’s cut points split the built land of stages 1 and 2 together by the shares (over the land grown so far)', { timeout: 240_000 }, () => {
+    // seed 1's own walls: the land inside the second is twice the first's, where a ramp over the first alone is 0 on most of it
     const g = fixtureGrown(1, {});
     const [d1, d2] = g.run.capacity;
-    const faces = [...d1.check.faces, ...d2.check.faces].filter((f) => f.builtCm2 > 0);
+    // stage 1's record prices its faces over its own reach: here all of them over stage 2's, as its cut points do
+    const field = syntheticRamp(g.site.centre, stageReach(g.run.state, 2));
+    const faces = [...d1.check.faces, ...d2.check.faces].filter((f) => f.builtCm2 > 0).map((f) => ({ ...f, value: field.prosperityAt(f.centroid) }));
     const total = faces.reduce((a, f) => a + f.builtCm2, 0);
     const largest = Math.max(...faces.map((f) => f.builtCm2));
     let cum = 0;

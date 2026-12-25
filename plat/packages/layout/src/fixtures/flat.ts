@@ -1,10 +1,11 @@
 // The flat fixture (M0-c-01; §16 M0 (c) "a flat synthetic site at CITY face counts"; C-0016, C-0032): a CITY frame of
 // 25 km² at aspect 1 with the 30 % margin (§1.1's rung row, through @plat/site's `siteFrame` over ladder.json), flat
 // terrain — a constant height raster through M0-m-01's Terrain record (@plat/site's `flatTerrain`), no water — the
-// land of §12.2's CITY matched walled area, 220 ha, split by §1.1's CITY shares (C-0016: stage 1 0.55, stage 2 0.33,
-// ribbon 0.12 of the walled 0.88 → 137.5 / 82.5 / 30 ha), and a single nucleus at the frame's centre (C-0032). The
-// fixture writes no arena; S3's streams are keyed by the town root (§6.1) under S3's stage id. Its tables view is, by
-// default, the registered one the runner gives every stage — M0's shipped tables and layout's own `s6`,
+// land of §12.2's CITY matched walled area, 220 ha, inside one wall or two as the town's key draws them (Q293; `rings` sets
+// them by hand; two walls grown 1.6 times are §1.1's CITY shares, C-0016: 137.5 / 82.5 ha), and a ribbon outside
+// them, a share of the whole drawn with the walls — 0.12, §1.1's, where `rings` names none —, and a single nucleus at the
+// frame's centre (C-0032). The fixture writes no arena; S3's streams are keyed by the town root (§6.1) under S3's stage
+// id. Its tables view is, by default, the registered one the runner gives every stage — M0's shipped tables and layout's own `s6`,
 // `tableView(TABLE_IDS, [s6Table()])` (Q99, RL8; C-0496) — so a bare fixture and a run read one view.
 import { CONCERNS, createRng, entityKey, ratio, seedKey, STAGES, type ConcernId, type Hash128, type LatticePoint, type Stream } from '@plat/kernel';
 import { flatTerrain, GROUND_KEY, siteFrame, terrainParams, TERRAIN_ID } from '@plat/site';
@@ -19,8 +20,11 @@ import type { Site, WaterPlan } from '../siting/types.js';
  */
 export const CITY_MATCHED_WALLED_HA = 220;
 
-/** A town's walls: one, or two with the factor by which the walled land grew from the first to the second. */
-export type Rings = { readonly walls: 1 } | { readonly walls: 2; readonly growth: number };
+/**
+ * A town's walls: one, or two with the factor by which the walled land grew from the first to the second; and the share of
+ * the whole town that stands outside the last of them (absent: the rung's `ribbonShare`).
+ */
+export type Rings = ({ readonly walls: 1 } | { readonly walls: 2; readonly growth: number }) & { readonly outside?: number };
 
 /** The flat fixture's options: a smaller frame (§4.13 EP-20's capped case), another walled area, an empty water plan. */
 export interface FlatFixtureOptions {
@@ -29,8 +33,8 @@ export interface FlatFixtureOptions {
   /** The walled area the stage shares split (ha); default §12.2's 220. */
   walledHa?: number;
   /**
-   * The town's walls: given, or `drawn` for the town's own (`drawRings`: one wall or two, by the rung's row). Absent, the
-   * rung's row as it stands: two walls, 0.55 and 0.33 of the whole at CITY — what `{ walls: 2, growth: 1.6 }` gives too.
+   * The town's walls: given, or `drawn` — the default — for the town's own (`drawRings`: one wall or two, by the rung's
+   * row). `{ walls: 2, growth: 1.6 }` gives 0.55 and 0.33 of the whole, the split of `walledShares`.
    */
   rings?: Rings | 'drawn';
   /** Planned water and crossing sites (default none: the flat fixture has no water). */
@@ -47,26 +51,35 @@ function hectares(v: number): number {
 }
 
 /**
- * A town's walls drawn (Q293): two uniforms of the concern `stages.rings` under S2 and the town's key, always both and in
- * this order — the first below the row's `oneWallShare` is one wall, the second the growth, even over `wallGrowth`. The
- * draw reads the key alone, so a town keeps its walls whatever its size and its frame.
+ * A town's walls drawn (Q293): three uniforms of the concern `stages.rings` under S2 and the town's key, always all and
+ * in this order — the first below the row's `oneWallShare` is one wall, the second the growth, even over `wallGrowth`, the
+ * third the share outside the last wall, even over `outsideShare`. The draw reads the key alone, so a town keeps its walls
+ * whatever its size and its frame.
  */
 export function drawRings(townKey: Hash128, rows: StageRowRef): Rings {
-  const { oneWallShare, wallGrowth } = rows;
-  if (oneWallShare === undefined || wallGrowth === undefined) throw new RangeError('drawRings: the rung\'s row draws no walls (CITY\'s alone does)');
+  const { oneWallShare, wallGrowth, outsideShare } = rows;
+  if (oneWallShare === undefined || wallGrowth === undefined || outsideShare === undefined) throw new RangeError('drawRings: the rung\'s row draws no walls (CITY\'s alone does)');
   const s = createRng().stream(townKey, STAGES.S2, CONCERNS['stages.rings'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
   const one = s.float01() < oneWallShare;
   const growth = wallGrowth[0] + (wallGrowth[1] - wallGrowth[0]) * s.float01();
-  return one ? { walls: 1 } : { walls: 2, growth };
+  const outside = outsideShare[0] + (outsideShare[1] - outsideShare[0]) * s.float01();
+  return one ? { walls: 1, outside } : { walls: 2, growth, outside };
+}
+
+/** a ÷ b for a share b in (0, 1), through the kernel's checked division (both sides × 10⁶). */
+function ratioOf(a: number, b: number): number {
+  return quot(a * 1_000_000, b * 1_000_000, 'count', 'the land outside the last wall');
 }
 
 /**
  * The stage lands and regimes of a town with these walls, `walledHa` inside the last of them and `totalHa` in all: with one
  * wall the core is the whole walled land; with two it is that land ÷ the growth, and the second wall takes the rest. The
- * ribbon keeps its share of the whole.
+ * ribbon keeps its share of the whole, or with `outside` = s takes `walledHa` × s ÷ (1 − s): the walled land never moves.
  */
 export function ringStages(rings: Rings, walledHa: number, totalHa: number, rows: StageRowRef): { stagesHa: number[]; regimes: string[] } {
-  const ribbon = hectares(rows.ribbonShare * totalHa);
+  const s = rings.outside;
+  if (s !== undefined && !(s > 0 && s < 1)) throw new RangeError(`ringStages: the share outside the last wall lies between 0 and 1, got ${String(s)}`);
+  const ribbon = hectares(s === undefined ? rows.ribbonShare * totalHa : ratioOf(walledHa * s, 1 - s));
   const last = rows.regimes[rows.regimes.length - 1];
   if (rings.walls === 1) return { stagesHa: [hectares(walledHa), ribbon], regimes: [rows.regimes[0], last] };
   if (!(Number.isFinite(rings.growth) && rings.growth > 1)) throw new RangeError(`ringStages: the walled land grows by a factor above 1, got ${String(rings.growth)}`);
@@ -76,7 +89,7 @@ export function ringStages(rings: Rings, walledHa: number, totalHa: number, rows
 
 /**
  * The flat fixture at `seed` (C-0016, C-0032): CITY, a 25 km² frame at aspect 1 with the 30 % margin, a constant height
- * raster, no water, 220 ha walled split 137.5 / 82.5 / 30 ha (another way with `rings`), one nucleus at the frame's centre.
+ * raster, no water, 220 ha walled inside the walls the town draws (others with `rings`), one nucleus at the frame's centre.
  */
 export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
   if (!Number.isSafeInteger(seed)) throw new RangeError(`flatFixture: the seed is a safe integer, got ${String(seed)}`);
@@ -98,9 +111,8 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
   if (!whole.ok) throw new RangeError('flatFixture: the walled shares sum below one basis point');
   const totalHa = whole.value;
   const townKey = entityKey(seedKey(seed), [0, 0], GROUND_KEY);
-  let land: { stagesHa: number[]; regimes: string[] };
-  if (opts.rings === undefined) land = { stagesHa: [...rows.walledShares, rows.ribbonShare].map((s) => hectares(s * totalHa)), regimes: [...rows.regimes] };
-  else land = ringStages(opts.rings === 'drawn' ? drawRings(townKey, rows) : opts.rings, walledHa, totalHa, rows);
+  const rings = opts.rings ?? 'drawn';
+  const land = ringStages(rings === 'drawn' ? drawRings(townKey, rows) : rings, walledHa, totalHa, rows);
 
   const w = frame.value.widthCm;
   const h = frame.value.heightCm;

@@ -11,7 +11,7 @@ import { GROUND } from './support.js';
 
 /** The small town's arena before S5c of stage 1 (as chunks), its area and its slice. */
 function before(seed: number): { chunks: ReturnType<typeof encodeArena>; area: GrowthArea; slice: S3Slice } {
-  const site = flatFixture(seed, { frameAreaHa: 400, walledHa: 60 });
+  const site = flatFixture(seed, { frameAreaHa: 400, walledHa: 60, rings: { walls: 2, growth: 1.6 } });
   const slice = s3Slice(site);
   const plat = createPlat(GROUND, site.frame);
   attachIndex(plat, { gridCellCm: 5000 });

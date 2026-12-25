@@ -17,7 +17,7 @@ const REACH_CM = 15_000;
 
 /** The state as stage 2 begins, stage 1's wall replaced by the hand ring; stage 2's edge over the selection alone. */
 function handWall(): { state: GrowthState; ring: LatticePoint[]; plain: StageBoundary; step: () => StageBoundary } {
-  const b = baseRun(flatFixture(1, { frameAreaHa: 400, walledHa: 30 }));
+  const b = baseRun(flatFixture(1, { frameAreaHa: 400, walledHa: 30, rings: { walls: 2, growth: 1.6 } }));
   const state = growthStart({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k });
   const plain = stageBoundary(state.field, 2, b.slice.site.land, { enclosure: state.enclosure, roundReachCm: REACH_CM });
   const c = b.slice.site.centre;

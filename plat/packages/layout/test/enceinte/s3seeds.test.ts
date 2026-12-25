@@ -34,12 +34,14 @@ type Fixture = 'relief-60' | 'relief-3000';
 type Config = 'default' | 'coarse';
 
 /** The e-06 fixtures' blueprints (bench/src/site/fixtures.ts `riverOn`). */
+/** Two walls between which the land grew 1.6 times, whatever the seed draws (Q293): the first walls the seeds were found on. */
 const BLUEPRINTS: Record<Fixture, BaseBlueprint> = {
-  'relief-60': { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null }, terrain: 'base' } as BaseBlueprint,
+  'relief-60': { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null }, terrain: 'base', rings: { walls: 2, growth: 1.6 } } as BaseBlueprint,
   'relief-3000': {
     ...RIVER_BLUEPRINT,
     site: { relief: 'hilly', primitives: [{ kind: 'hill', at: { x: 0, y: 0 }, radiusM: 1200, heightM: 3000 }], river: RIVER_BLUEPRINT.site.river ?? null },
     terrain: 'base',
+    rings: { walls: 2, growth: 1.6 },
   } as unknown as BaseBlueprint,
 };
 

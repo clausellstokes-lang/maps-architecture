@@ -310,7 +310,7 @@ describe('the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled 
   // Before the round stage 2's strips left a setback vertex of enceinte:2 at (-319.71, -107.22) m in the river and S5a's
   // check refused the batch ("S5a's strips: a setback vertex of enceinte:2 … lies in water:river:0"), S6 and S8 idle
   // (M0-c-01's census row KI-10). With the strips stopping at every corridor by area (RQ5) the run commits.
-  const RIVER_N: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30, site: { ...RIVER_BLUEPRINT.site, river: { inflowBearingCdeg: 0, mouth: 'none' } } } as BaseBlueprint;
+  const RIVER_N: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30, rings: { walls: 2, growth: 1.6 }, site: { ...RIVER_BLUEPRINT.site, river: { inflowBearingCdeg: 0, mouth: 'none' } } } as BaseBlueprint;
 
   it('runBase commits every stage with no bug; no setback vertex of either enceinte lies in the water', () => {
     const r = runBase(RIVER_N, 5, { kind: 'all' });
@@ -328,7 +328,7 @@ describe('the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled 
 });
 
 describe('the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the replay of M0-x-02 s2 finding (b))', () => {
-  const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30 };
+  const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30, rings: { walls: 2, growth: 1.6 } };
 
   it('runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run', () => {
     const r = runBase(RIVER, 2, { kind: 'all' });

@@ -26,13 +26,13 @@ export const RELIEF_3000: SiteRequest = Object.freeze({
 /** The sizes the harness derives at: §12.2's CITY (the bars') and the test size (C-0264 (10); C-0271 (3)). */
 export type SpikeSize = 'city' | 'test';
 
-/** The test size: a 900 ha frame with 30 ha walled (M0-x-04's run tests). */
-export const TEST_SIZE = Object.freeze({ areaHa: 900, walledHa: 30 });
+/** The test size: a 900 ha frame with 30 ha walled (M0-x-04's run tests), two walls whatever the seed draws (Q293). */
+export const TEST_SIZE = Object.freeze({ areaHa: 900, walledHa: 30, rings: { walls: 2, growth: 1.6 } } as const);
 
 /** A fixture's blueprint at a size: the CITY frame law's, or the test size's frame and walled land. */
 export function sized(bp: BaseBlueprint, size: SpikeSize): BaseBlueprint {
   if (size === 'city') return bp;
-  return { ...bp, size: { ...bp.size, areaHa: TEST_SIZE.areaHa }, walledHa: TEST_SIZE.walledHa };
+  return { ...bp, size: { ...bp.size, areaHa: TEST_SIZE.areaHa }, walledHa: TEST_SIZE.walledHa, rings: TEST_SIZE.rings };
 }
 
 /** The river fixture on a relief: RIVER_BLUEPRINT's river (from the west, no mouth) on the site request given. */

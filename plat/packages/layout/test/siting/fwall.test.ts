@@ -6,7 +6,7 @@ import { dijkstraTree } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
 import { angularGap, bearingCdeg, fieldT, flatFixture, GATE_REDRAWS, gateRoutes, pickCandidates, plazaTree, s3Slice, type GatePick, type GateRoute, type S3Slice, type Site } from '../../src/index.js';
 import { bendsOf } from '../../src/siting/course.js';
-import { EVEN, off, searched, smallSite, tilted, twelve, unlaid } from './support.js';
+import { EVEN, EVEN_GROUND, off, searched, smallSite, tablesWith, tilted, twelve, unlaid } from './support.js';
 
 const SITE = smallSite(11, { tables: EVEN });
 const PLAIN = s3Slice(SITE);
@@ -59,6 +59,17 @@ describe("F-WALL's gate rungs (C-0085)", () => {
     expect(s.report.gatesDropped).toBe(0);
     // T and the boundary are those of the routes that stand (the re-drawn route among them).
     expect(Buffer.from(s.field.T.buffer).equals(Buffer.from(fieldT(unlaid(s), s.solvedRoutes, 1.3).T.buffer))).toBe(true);
+  });
+
+  it('with the distance of two gates set to 0, two routes at one point still coincide: the bound itself is inside the rule', () => {
+    const site = smallSite(11, { tables: tablesWith({ ...EVEN_GROUND, 'walls/gateLaw/apartM': 0 }) });
+    const plain = s3Slice(site);
+    const a = plain.picks[0].node;
+    const c = farFrom(plain, a);
+    const s = s3Slice(site, { requestedN: 2, picks: [pick(0, a, [a], plain), pick(1, a, [a, c], plain)] });
+    expect(s.report.gateRungs).toEqual([{ rung: 'redraw', ordinal: 1, with: 0, attempt: 1, from: a, to: c }]);
+    expect(s.gates.length).toBe(2);
+    expect(Math.hypot(s.gates[0].at.x - s.gates[1].at.x, s.gates[0].at.y - s.gates[1].at.y)).toBeGreaterThan(10_000);
   });
 
   it(`a pick whose ${String(GATE_REDRAWS)} re-draws all coincide is dropped and reported; main gates fall below N`, () => {

@@ -34,7 +34,7 @@ import {
   run,
   runS8,
   s8Stage,
-  stageOneReach,
+  stageReach,
   wayWidthCm,
   type BaseBlueprint,
   type FieldsPass1,
@@ -66,7 +66,7 @@ export interface FixtureSize {
   readonly frameHa?: number;
   /** The walled land (ha); default §12.2's 220. */
   readonly walledHa?: number;
-  /** The town's walls; default the rung's row (`BaseBlueprint.rings`). */
+  /** The town's walls; default drawn by the town's key (`BaseBlueprint.rings`). */
   readonly rings?: BaseBlueprint['rings'];
   /** The base's river fixture (M0-x-04's RIVER_BLUEPRINT site and terrain) in place of the flat one — a probe's and a
    * test's reading of the harness on water and bridge faces (N-59; C-0437 (4)); the gate's runs are flat (C-0264 (3)). */
@@ -327,7 +327,8 @@ export function fusionS8Stage(ins: Instruments): PipelineStage<{ state: GrowthSt
       faces.sort((a, b) => compareFaces(p, 1, a, b));
       const centre = state.slice.site.centre;
       const plaza = state.slice.plaza.ring.length >= 3 ? ringCentroid(state.slice.plaza.ring) : centre;
-      const R = stageOneReach(state);
+      // The ramp over the land its faces stand on: inside the last wall (C-0034, Q293).
+      const R = stageReach(state, walls[walls.length - 1].k);
       const cuts: BandCuts = defaultBandCuts();
       const live: LiveEntry[] = [];
       const regimes = state.slice.site.tables.table('regimes');

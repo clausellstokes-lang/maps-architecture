@@ -44,10 +44,10 @@ describe('the level set (C-0017)', () => {
         expect(set.filled).toBe(0);
       });
 
-      it(`seed ${String(seed)}, ${name}: its land equals stage 1's share (137.5 ha) within one cell, and the threshold's land exactly`, () => {
+      it(`seed ${String(seed)}, ${name}: its land equals stage 1's share within one cell, and the threshold's land exactly`, () => {
         const s = sliceOf(seed);
         const { set } = read(s);
-        expect(Math.abs(set.landCm2 - 137.5e8)).toBeLessThanOrEqual(s.lattice.cellAreaCm2);
+        expect(Math.abs(set.landCm2 - s.site.land.stagesHa[0] * 1e8)).toBeLessThanOrEqual(s.lattice.cellAreaCm2);
         expect(set.landCm2).toBe(s.threshold.landCm2);
         // Counted from the nodes themselves.
         let nodes = 0;
@@ -73,11 +73,12 @@ describe('the level set (C-0017)', () => {
       });
 
       it(`seed ${String(seed)}, ${name}: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates`, () => {
-        const { set, gates } = read(sliceOf(seed));
+        const s = sliceOf(seed);
+        const { set, gates } = read(s);
         expect(ringIsSimple(set.outline)).toBe(true);
         expect(wrongSide(set, set.outline)).toBe(0);
         expect(set.outline).not.toEqual(set.contour);
-        expect(gates.length).toBe(7);
+        expect(gates.length).toBe(s.routes.length);
         for (const g of gates) expect(set.outline.some((q) => q.x === g.at.x && q.y === g.at.y)).toBe(true);
       });
     }
@@ -139,7 +140,7 @@ describe('the level set (C-0017)', () => {
 
   it('caps t₁ at the reachable land and still closes inside the frame (§4.2 S3 (6) capped; EP-20)', () => {
     // A 1 km² frame (100 ha) cannot hold 137.5 ha: t₁ is the largest T over the land nodes, the shortfall reported.
-    const site = smallSite(4, { frameAreaHa: 100, walledHa: 220 });
+    const site = smallSite(4, { frameAreaHa: 100, walledHa: 220, rings: { walls: 2, growth: 1.6 } });
     const s = s3Slice(site, { requestedN: 3 });
     expect(s.threshold.capped).toBe(true);
     expect(s.threshold.shortfallCm2).toBeGreaterThan(0);

@@ -307,3 +307,22 @@ describe('what a place reaches is read without the bridges, for these roads take
     expect([st.picks, st.unserved, st.roads]).toEqual([[], [], []]);
   });
 });
+
+describe('a later road leaves the map where it comes to it (c-03 S7: `frameEnds`)', () => {
+  // Straight on along its last lattice edge, one nearly along the frame, the road ran 392 m (seed 43) and 602 m (47) beside the map's border.
+  for (const seed of [43, 47]) it(`seed ${String(seed)}: its end is on the frame, and it runs at most 150 m within 60 m of it`, { timeout: 120_000 }, () => {
+    const site = flatFixture(seed, { frameAreaHa: 400, walledHa: 30, rings: { walls: 2, growth: 1.6 } });
+    const b = baseRun(site);
+    const { roads } = step(growthStart({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k }), 2);
+    const [xs, ys] = [site.frameRing.map((p) => p.x), site.frameRing.map((p) => p.y)];
+    const toEdge = (p: LatticePoint): number => Math.min(p.x - Math.min(...xs), Math.max(...xs) - p.x, p.y - Math.min(...ys), Math.max(...ys) - p.y);
+    expect(roads.length).toBeGreaterThan(0);
+    for (const r of roads) {
+      const back = r.points.slice().reverse();
+      expect(toEdge(back[0])).toBe(0);
+      let beside = 0;
+      for (let i = 0; i + 1 < back.length && toEdge(back[i + 1]) <= 6000; i += 1) beside += dist(back[i], back[i + 1]);
+      expect(beside).toBeLessThanOrEqual(15_000);
+    }
+  });
+});
