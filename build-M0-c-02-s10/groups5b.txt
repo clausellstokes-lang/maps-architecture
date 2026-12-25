@@ -1,0 +1,28 @@
+flat default 1 2 3 4 5 6
+flat default 7 8 9 10 11 12
+flat default 13 14 15 16 17 18
+flat default 19 20 21 22 23
+river default 1 2 3 4 5 6
+river default 7 8 9 10 11 12
+river default 13 14 15 16 17 18
+river default 19 20 21 22 23
+relief-60 default 1 2 3 4 5 6
+relief-60 default 7 8 9 10 11 12
+relief-60 default 13 14 15 16 17 18
+relief-60 default 19 20 21 22 23 24
+relief-60 default 25 26 27 28 29 30
+relief-60 default 31 32 33 34 35 36
+relief-60 default 37 38 39 40 41 42
+relief-60 default 43 44 45 46 47 48
+relief-60 default 49 50 51 52 53 54
+relief-60 default 55 56 57 58 59 60
+relief-3000 default 1 2 3 4 5 6
+relief-3000 default 7 8 9 10 11 12
+relief-3000 default 13 14 15 16 17 18
+relief-3000 default 19 20 21 22 23 24
+relief-3000 default 25 26 27 28 29 30
+relief-3000 default 31 32 33 34 35 36
+relief-3000 default 37 38 39 40 41 42
+relief-3000 default 43 44 45 46 47 48
+relief-3000 default 49 50 51 52 53 54
+relief-3000 default 55 56 57 58 59 60

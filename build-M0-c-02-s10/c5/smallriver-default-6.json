@@ -1,0 +1,1 @@
+{"fam":"smallriver","config":"default","seed":6,"refused":{},"bugs":[],"walls":[null,[],null],"course":{"laid":true,"why":null,"held":[{"at":"gate","index":0,"why":"outward","turnCdeg":1861},{"at":"water","index":0,"why":"outward","turnCdeg":3192},{"at":"water","index":1,"why":"outward","turnCdeg":1531}],"furtherCrossings":0}}
