@@ -81,6 +81,7 @@ describe('the oracles of the `shape` row', () => {
   it('an idle row: of an entity that is not at the vertex, on a vertex without the flag, and of one alone there', () => {
     plant(p, V, 'gone');
     expect(idleRows(p)).toEqual(['an idle shape row: gone at (1800, 2915) L2: its entity is on 0 of the vertex\'s edges']);
+    expect(shapeProblems(p)).toEqual(expect.arrayContaining(idleRows(p)));
     const v = vertexAtPoint(p, ...V);
     p.vertices.flags[v] &= ~VERTEX_SPLIT;
     expect(idleRows(p).filter((l) => l.includes(' C at '))).toEqual(['an idle shape row: C at (1800, 2915) L2: the vertex carries no split flag']);
@@ -98,6 +99,7 @@ describe('the oracles of the `shape` row', () => {
     expect(idleRows(p)).toEqual([]);
     expect(missingRows(p)).toEqual([]);
     expect(extraRows(p)).toEqual([`one shape row too many: C at (${at[0]}, ${at[1]}) L2`]);
+    expect(shapeProblems(p)).toEqual(extraRows(p));
   });
 
   it('one too many is asked of an exact ledger alone: not after an entity\'s second insertion, a rekey or a new start', () => {

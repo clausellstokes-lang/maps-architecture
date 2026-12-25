@@ -951,6 +951,24 @@ describe('a vertex put into an outline edge, and what stands beyond it (line 5)'
     }
   });
 
+  it('a twice-split edge whose FIRST vertex passes an edge that leaves its start: the mirror of the case before, at the end a (N-s5c-2)', () => {
+    const strip = (from: number, to: number): Drawn => ({ outer: [[from, 0], [to, 0], [to, 2000], [from, 2000]] });
+    const cut = (y: number): [Plat, Draft] => {
+      const p = halves();
+      commit(p, 1, (o) => insertChain(o, [pt(4000, 2000), pt(3000, 2087)], [{ role: 'way', entity: 'way:5' }], 'mandatory'));
+      return [p, move(plan(p, [faceAt(p, 1, 2000, 1000)], [strip(0, 1000), strip(1000, 3974), strip(3974, 4000)]), [3974, 2000], [3974, y])];
+    };
+    const [p, r] = cut(2003);
+    const q = r.outline.find((x) => x.pieces.length === 3 && r.y[r.origin[2 * x.pieces[0]]] === 2000);
+    expect(q?.pieces.map((e) => r.x[r.origin[2 * e]])).toEqual([4000, 3974, 1000]);
+    expect(refusedInArena(p, r)).toContain(PASSES);
+    for (const y of [2002, 2000]) {
+      const [near, clear] = cut(y);
+      expect(load(near, clear).code).toBe('ok');
+      content(near);
+    }
+  });
+
   it('bend: beside the same edge the door\'s own cut loads and equals splitFace\'s', () => {
     const steep: readonly P[] = [[2000, 2000], [1000, 2087]];
     const [p, bent] = drawn(steep, 1970, 2003);

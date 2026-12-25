@@ -201,6 +201,15 @@ describe('a line\'s own point on a split vertex that another entity meets: the l
     }
   });
 
+  it('a line ends on an earlier line of its own entity, a second ends there after it: no mark, loaded and doors alike (the order read forwards)', () => {
+    const lot: RoleRow[] = [{ role: 'plot_line', entity: 'a:1' }];
+    const A = { in: [1000, 1000] as Pt, cut: [[1500, 0], [1500, 2000]] as Pt[], rows: [{ role: 'plot_line', entity: 'a:1' }, { role: 'district_bound', entity: 'q:0' }] as RoleRow[] };
+    const B = { in: [100, 100] as Pt, cut: [[1500, 1000], [0, 1000]] as Pt[], rows: [{ role: 'plot_line', entity: 'a:1' }, { role: 'invisible', entity: 'y:1' }] as RoleRow[] };
+    const C = { in: [3900, 100] as Pt, cut: [[1500, 1000], [4000, 1000]] as Pt[], rows: lot };
+    const { one, two } = record(halves, [[2000, 1000]], [A, B, C]);
+    expect([shapes(one, 1500, 1000), shapes(two, 1500, 1000)]).toEqual([[], []]);
+  });
+
   it('no mark at a corner that splits no edge, nor where a line ends on an earlier one of its own entities', () => {
     const rows: RoleRow[] = [{ role: 'plot_line', entity: 'a:1' }, { role: 'invisible', entity: 'b:1' }];
     const { one, two } = record(halves, [[2000, 1000]], [
