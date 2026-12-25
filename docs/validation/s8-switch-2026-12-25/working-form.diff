@@ -12,7 +12,7 @@ index d3f31531..433ce987 100644
  export { runTasks } from './pool.js';
  export {
 diff --git a/plat/bench/src/bentcut/signature.ts b/plat/bench/src/bentcut/signature.ts
-index 76808a5d..bfc97e9b 100644
+index 76808a5d..39c97400 100644
 --- a/plat/bench/src/bentcut/signature.ts
 +++ b/plat/bench/src/bentcut/signature.ts
 @@ -40,50 +40,9 @@
@@ -134,7 +134,7 @@ index 76808a5d..bfc97e9b 100644
  /** The largest distance from a vertex of `a` to the polyline `b` (cm). */
  function reach(a: readonly XY[], b: readonly XY[]): number {
    let worst = 0;
-@@ -439,152 +349,44 @@ export function lands(planned: readonly XY[], committed: readonly XY[]): boolean
+@@ -439,152 +349,46 @@ export function lands(planned: readonly XY[], committed: readonly XY[]): boolean
    return planned.length >= 2 && committed.length >= 2 && reach(planned, committed) <= LAND_TOL_CM && reach(committed, planned) <= LAND_TOL_CM;
  }
  
@@ -304,6 +304,7 @@ index 76808a5d..bfc97e9b 100644
 +    missed += 1;
 +    if (misses.length < 4) misses.push(why);
 +  };
++  const planner = made.filter((x) => x.rung === 'a').length;
 +  lanes.forEach((lane, i) => {
 +    const x = heard.get(lane.id);
 +    if (x === undefined) return;
@@ -316,7 +317,8 @@ index 76808a5d..bfc97e9b 100644
 +    cuts.push(measureCut(kind, sampleOf(x.plan, x.g, lineOf(f0.value), wMinCm)));
    });
 -  return result;
-+  const planner = heard.size;
++  // A cut of rung (a) the stage did not tell of is missed too: a stage that runs another ladder never passes in silence.
++  for (let k = matched + missed; k < planner; k += 1) miss('a planned cut the stage did not tell of');
 +  const deep = made.filter((x) => x.rung === 'deep').length;
 +  const arrivals = committedArrivals(p, lanes.map((l) => l.id), lanes.map((l) => heard.has(l.id)));
 +  return { report, partition: { blocks, blockFaces: infill.blockFaces }, cuts, counts: { cuts: lanes.length, planner, fallback: lanes.length - planner - deep, deep, matched, missed, misses }, arrivals, overLimit: false, facesAfter: districtFaces(p, d.district.id) };
@@ -398,7 +400,7 @@ index ac12898c..4be7faf8 100644
  export { corridorUnion, opCorridorUnion } from './corridorUnion.js';
  export { bandUnion, opBandUnion, type BandChain, type BandResult } from './bandUnion.js';
 diff --git a/plat/packages/kernel/src/faces/index.ts b/plat/packages/kernel/src/faces/index.ts
-index ce7425eb..518d7958 100644
+index ce7425eb..6fcc6d2a 100644
 --- a/plat/packages/kernel/src/faces/index.ts
 +++ b/plat/packages/kernel/src/faces/index.ts
 @@ -2,6 +2,9 @@
@@ -406,7 +408,7 @@ index ce7425eb..518d7958 100644
  // pinVertices, each through the doors (insertChain, the removal's re-levelling, setOwner), and their declared ops.
  // Readings: C-0192.
 +export { cutNet, insideNetRing, pointAt, readNet, recordOf, ringFrom, ringsOfNet, undoCut, type FaceNet, type NetCut, type NetRow } from './net.js';
-+export { ACROSS_TIP, judge as judgeNetCut, OFF_RINGS, type NetCutPlan, type NetLanding } from './netLand.js';
++export { ACROSS_TIP, judge as judgeNetCut, OFF_RINGS } from './netLand.js';
 +export { loadSubdivision, proveSubdivision, type SubdivisionLoaded, type SubdivisionRecord } from './loadSubdivision.js';
  export { connectHole, splitFace, type CutOpts } from './split.js';
  export { absorbSliver, FACE_KIND_RESIDUE, mergeFaces } from './merge.js';
@@ -489,7 +491,7 @@ index e193b95f..82afbced 100644
 +  return p.ok ? Math.max(0, Math.min(1, p.value)) : 0.5;
 +}
 diff --git a/plat/packages/layout/src/fields/pass1.ts b/plat/packages/layout/src/fields/pass1.ts
-index 82f234bc..0748e64d 100644
+index 82f234bc..8e1f5a0c 100644
 --- a/plat/packages/layout/src/fields/pass1.ts
 +++ b/plat/packages/layout/src/fields/pass1.ts
 @@ -28,7 +28,7 @@ import { coveringGrid, terrainSampler, type SiteResources } from '@plat/site';
@@ -512,6 +514,19 @@ index 82f234bc..0748e64d 100644
      // the oracle's per-term rasters, computed on first read (each term weighted and smoothed alone)
      const cache = new Map<DriverTerm, Float64Array>();
      const termRaster = (t: TermCells): Float64Array => {
+@@ -661,6 +663,12 @@ export function fieldsDigest(r: FieldsPass1): Hash128 {
+     b.text(f.bands.middle);
+     b.text(f.bands.source);
+     b.f64(f.bands.epoch);
++    b.f64(f.bands.order?.length ?? 0);
++    for (const q of f.bands.order ?? []) {
++      b.text(q.district);
++      b.f64(q.mean);
++      b.f64(q.land);
++    }
+   }
+   return H128(b.bytes());
+ }
 diff --git a/plat/packages/layout/src/infill/bentCutFabric.ts b/plat/packages/layout/src/infill/bentCutFabric.ts
 index 47428155..8b18d657 100644
 --- a/plat/packages/layout/src/infill/bentCutFabric.ts
@@ -702,7 +717,7 @@ index 00000000..dcf2f3ec
 +  },
 +} satisfies FabricStrategy);
 diff --git a/plat/packages/layout/src/infill/plan/groups.ts b/plat/packages/layout/src/infill/plan/groups.ts
-index 9c250770..44ca3ed1 100644
+index 9c250770..1668ed7e 100644
 --- a/plat/packages/layout/src/infill/plan/groups.ts
 +++ b/plat/packages/layout/src/infill/plan/groups.ts
 @@ -61,6 +61,10 @@ export interface Planned<J extends PlanJob> {
@@ -752,7 +767,7 @@ index 9c250770..44ca3ed1 100644
  }
  
  /** The recorded land of a plan at one of whose corners the map has another number of streets than the plan left there. */
-@@ -182,8 +188,8 @@ export function reachedLater(plan: DistrictPlan, plat: Plat, key: PlatKey): Stop
+@@ -182,18 +188,18 @@ export function reachedLater(plan: DistrictPlan, plat: Plat, key: PlatKey): Stop
  }
  
  /** Reads the land a later lane reached again, on a fresh copy of the district; how many pieces were read and how many had changed. */
@@ -763,18 +778,21 @@ index 9c250770..44ca3ed1 100644
    const late = reachedLater(plan, plat, key);
    if (late.length === 0) return done;
    const town = read();
-@@ -193,7 +199,8 @@ export function settleOnMap(plan: DistrictPlan, plat: Plat, key: PlatKey, read:
-     if (face < 0) continue;
+   const edgeOf = edgeReader(parts, how.necks);
+   for (const s of late) {
+     const face = faceWith(town, parts, s.seed, -1);
+-    if (face < 0) continue;
      done.read += 1;
-     const now = edgeOf(town, face);
+-    const now = edgeOf(town, face);
 -    if (now.ok && record(plan.blockFaces, s, now.value)) done.moved += 1;
-+    const was = now.ok ? record(plan.blockFaces, s, now.value) : 'lost';
++    const now = face < 0 ? null : edgeOf(town, face);
++    const was = now?.ok === true ? record(plan.blockFaces, s, now.value) : 'lost';
 +    if (was !== 'same') done[was] += 1;
    }
    return done;
  }
 diff --git a/plat/packages/layout/src/infill/plan/ladder.ts b/plat/packages/layout/src/infill/plan/ladder.ts
-index aa32c783..a298e7a2 100644
+index aa32c783..001c5ae8 100644
 --- a/plat/packages/layout/src/infill/plan/ladder.ts
 +++ b/plat/packages/layout/src/infill/plan/ladder.ts
 @@ -21,6 +21,8 @@
@@ -877,9 +895,9 @@ index aa32c783..a298e7a2 100644
  
 +/**
 + * A child's largest circle is at least this share of the class floor, beside its box's short side: a box reads a bent sliver as wide
-+ * as its bend. Below 2/3, the least the circle of a triangle is of its box, so no triangle the box passes is refused for it.
++ * as its bend. Below 2 - √2 = 0.586, the least the circle of a triangle is of its box (half a square), so no triangle the box passes is refused for it.
 + */
-+const LEAST_CIRCLE = 0.6;
++const LEAST_CIRCLE = 0.58;
 +
 +/** The two cuts the copy refuses and the arena makes (netLand.ts), by name in the report. */
 +const COPY_ONLY: ReadonlyMap<string, string> = new Map([[OFF_RINGS, 'off-rings'], [ACROSS_TIP, 'across-tip']]);
@@ -945,18 +963,24 @@ index aa32c783..a298e7a2 100644
            rung({ rung: 'a', attempt, outcome: 'refused', why: t.why, ...key });
            if (t.why === 'kerb-arrival') planned.push(cand);
          }
-@@ -1073,7 +1086,9 @@ class Run {
-       if (face < 0) continue;
+@@ -1070,11 +1083,12 @@ class Run {
+     for (const s of this.stopped) {
+       if (!s.recut && s.corners.every((c) => edgesAt(this.town, c.vertex) === c.edges)) continue;
+       const face = faceWith(this.town, this.parts, s.seed, s.face);
+-      if (face < 0) continue;
        this.settledCount.read += 1;
-       const now = this.edgeOf(this.town, face);
+-      const now = this.edgeOf(this.town, face);
 -      if (now.ok && record(this.blockFaces, s, now.value)) this.settledCount.moved += 1;
-+      const was = now.ok ? record(this.blockFaces, s, now.value) : 'lost';
+-      s.corners = this.corners(face);
++      const now = face < 0 ? null : this.edgeOf(this.town, face);
++      const was = now?.ok === true ? record(this.blockFaces, s, now.value) : 'lost';
 +      if (was !== 'same') this.settledCount[was] += 1;
 +      if (was === 'lost') this.warn('W_BLOCK_SEED_LOST');
-       s.corners = this.corners(face);
++      if (face >= 0) s.corners = this.corners(face);
      }
    }
-@@ -1140,12 +1155,12 @@ export function faceWith(town: Town, parts: Pick<PlanParts, 'ringsOfNet' | 'poin
+ 
+@@ -1140,12 +1154,12 @@ export function faceWith(town: Town, parts: Pick<PlanParts, 'ringsOfNet' | 'poin
    return town.net.faces.findIndex((_, f) => holds(f));
  }
  
@@ -973,7 +997,7 @@ index aa32c783..a298e7a2 100644
    const seed = poleOf(part.rings) ?? s.seed;
    s.rings = part.rings;
    s.seed = seed;
-@@ -1160,7 +1175,7 @@ export function record(blockFaces: PlannedBlockFaces[], s: Stopped, edge: Rings)
+@@ -1160,7 +1174,7 @@ export function record(blockFaces: PlannedBlockFaces[], s: Stopped, edge: Rings)
        land: b.land.map((x, i) => (i === s.land ? { ...x, seed, kerb } : x)),
      };
    }
@@ -1025,7 +1049,7 @@ index 369db6e5..1eaa3658 100644
 +/** The kernel's functions a plan runs on (the module comment). */
 +export type PlanParts = typeof PARTS;
 diff --git a/plat/packages/layout/src/infill/plan/write.ts b/plat/packages/layout/src/infill/plan/write.ts
-index 421c475e..581a998b 100644
+index 421c475e..4d7f7f38 100644
 --- a/plat/packages/layout/src/infill/plan/write.ts
 +++ b/plat/packages/layout/src/infill/plan/write.ts
 @@ -16,7 +16,8 @@ import { err, ok, sortedKeys, STAGES, type Kernel, type KernelResult, type Kerne
@@ -1038,16 +1062,19 @@ index 421c475e..581a998b 100644
  import { blockDepthRange } from '../granularityBands.js';
  import { M_TO_CM } from '../planner.js';
  import type { PlanJob, PlanStage, Planned, Proved } from './groups.js';
-@@ -24,6 +25,8 @@ import type { DistrictPlan, PlanInput } from './ladder.js';
+@@ -24,7 +25,11 @@ import type { DistrictPlan, PlanInput } from './ladder.js';
  import type { PlanParts } from './parts.js';
  import { readDistrict } from './town.js';
  
 +export type { AskedDistrict, SharedRecords };
 +
  const { S8 } = STAGES;
++/** A piece of land whose seed no part of the finished edge holds (ladder.ts `record`). */
++const LOST = 'W_BLOCK_SEED_LOST';
  
  /** Where plans are written: the façade, the arena, the stage's context. */
-@@ -134,21 +137,6 @@ export function handOn(result: PartitionResult, ctx: Pick<DistrictContext, 'widt
+ export interface WriteTo {
+@@ -134,21 +139,6 @@ export function handOn(result: PartitionResult, ctx: Pick<DistrictContext, 'widt
  
  // ---- the stage of a grouped run ----------------------------------------------------------------------------------------------
  
@@ -1069,7 +1096,7 @@ index 421c475e..581a998b 100644
  /** A grouped run's stage (groups.ts), and each district's result once the run is through. */
  export interface TownStage extends PlanStage<AskedDistrict> {
    /** Of a planned district, its faces as the stage's end left them; the seams as the whole town left them. */
-@@ -166,7 +154,7 @@ export function townStage(to: WriteTo, shared: SharedRecords, parts: PlanParts,
+@@ -166,7 +156,7 @@ export function townStage(to: WriteTo, shared: SharedRecords, parts: PlanParts,
      delete ctx.faults;
      return ctx;
    };
@@ -1078,14 +1105,23 @@ index 421c475e..581a998b 100644
    const enter = (job: AskedDistrict, r: PartitionResult): void => {
      shared.seams = r.seams;
      for (const w of r.ways) ways.set(w.id, w);
-@@ -196,7 +184,9 @@ export function townStage(to: WriteTo, shared: SharedRecords, parts: PlanParts,
+@@ -196,7 +186,18 @@ export function townStage(to: WriteTo, shared: SharedRecords, parts: PlanParts,
      result(x) {
        const r = results.get(x.job.district);
        if (r === undefined) throw new RangeError(`plan/write: the district ${x.job.district} is none of this stage's run`);
 -      return r.ok ? ok({ ...r.value, seams: shared.seams, ...(x.plan === null ? {} : { blockFaces: [...x.plan.blockFaces] }) }) : r;
 +      if (!r.ok) return r;
 +      const commits = x.refusals.map((why, i): RungUse => ({ face: '', rung: 'commit', attempt: i + 1, outcome: i < x.commit ? 'cut' : 'none', why: `${why.code} ${why.detail}` }));
-+      return ok({ ...r.value, seams: shared.seams, ...(x.plan === null ? {} : { blockFaces: [...x.plan.blockFaces] }), ...(commits.length === 0 && x.lost === 0 ? {} : { report: { ...r.value.report, rungs: [...r.value.report.rungs, ...commits], warnings: x.lost === 0 ? r.value.report.warnings : { ...r.value.report.warnings, W_BLOCK_SEED_LOST: (r.value.report.warnings['W_BLOCK_SEED_LOST'] ?? 0) + x.lost } } }) });
++      // What the stage's end finds is told to the sink here: the district's own warnings went to it at the write.
++      const { report } = r.value;
++      const warnings = x.lost === 0 ? report.warnings : { ...report.warnings, [LOST]: (report.warnings[LOST] ?? 0) + x.lost };
++      if (x.lost > 0) (sc.report as { warning?: (code: string, count?: number) => void } | undefined)?.warning?.(LOST, x.lost);
++      return ok({
++        ...r.value,
++        seams: shared.seams,
++        ...(x.plan === null ? {} : { blockFaces: [...x.plan.blockFaces] }),
++        ...(commits.length === 0 && x.lost === 0 ? {} : { report: { ...report, rungs: [...report.rungs, ...commits], warnings }, warningList: sortedKeys(warnings).map((code) => [code, warnings[code]] as const) }),
++      });
      },
    };
  }
@@ -1364,6 +1400,19 @@ index 4b39f1f8..bc9b430a 100644
  }
  
  /**
+diff --git a/plat/packages/model/src/schema/order.ts b/plat/packages/model/src/schema/order.ts
+index 6687e85c..e70d0bf2 100644
+--- a/plat/packages/model/src/schema/order.ts
++++ b/plat/packages/model/src/schema/order.ts
+@@ -143,7 +143,7 @@ export const SCHEMA_ORDER = Object.freeze({
+   ],
+   reservation: ['kind', 'rank', 'face', 'areaBandM2', 'compactnessMin', 'owner', 'handedFrom', 'attach', 'stage'],
+   allocation: ['level', 'target', 'rows'],
+-  fieldBands: ['field', 'cuts', 'hysteresis', 'bands', 'middle', 'source', 'epoch'],
++  fieldBands: ['field', 'cuts', 'hysteresis', 'bands', 'middle', 'source', 'epoch', 'order'],
+   enceinte: ['trace', 'strips', 'thicknessCm', 'setbackCm', 'gates', 'stage'],
+   gate: ['enceinte', 'junction', 'way', 'kind', 'plaza', 'banks', 'mouth'],
+   bridge: ['state', 'way', 'deck', 'over', 'spanCm', 'deckCm', 'kind', 'piers'],
 diff --git a/plat/packages/tables/data/cut.json b/plat/packages/tables/data/cut.json
 index 8a4b0461..09f208c2 100644
 --- a/plat/packages/tables/data/cut.json

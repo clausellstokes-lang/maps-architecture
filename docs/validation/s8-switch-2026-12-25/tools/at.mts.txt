@@ -24,3 +24,14 @@ const R: Record<string, any> = { recorded: rec, exact: e0, exactClosed: e1, serv
 console.log(kind, seed, 'block', b.block, 'how', b.how, 'seeds', b.seeds.length, 'land', (b.land ?? []).map((z: any) => z.kind).join(), 's9 ok', u.ok, 'face m2', A(faceRings(p, 1, at.face)[0] as any));
 for (const [n, r] of Object.entries(R)) console.log(' ', n, r.length, 'pts', A(r), 'm2', Object.entries(R).map(([m, s]) => `${m}:${r.length > 2 && s.length > 2 ? compareRings(r, s).cm.toFixed(0) : '-'}`).join(' '));
 if (process.env.RINGS) console.log(JSON.stringify(R));
+
+{ // the farthest corner of the exact edge from the served one, and back
+  const far = (a: any[], b: any[]): [number, number, number] => { let w: [number, number, number] = [0, 0, 0]; for (const p0 of a) { let m = 1e18; for (let i = 0; i < b.length; i += 1) { const u = b[i], v = b[(i + 1) % b.length]; const dx = v.x - u.x, dy = v.y - u.y, l = dx * dx + dy * dy; const t = l === 0 ? 0 : Math.max(0, Math.min(1, ((p0.x - u.x) * dx + (p0.y - u.y) * dy) / l)); m = Math.min(m, Math.hypot(u.x + t * dx - p0.x, u.y + t * dy - p0.y)); } if (m > w[0]) w = [m, p0.x, p0.y]; } return w; };
+  if (s9.length > 2) console.log('  TIP exact beyond s9 (cm, x, y)', far(e0, s9).map(Math.round).join(' '), '| s9 beyond exact', far(s9, e0).map(Math.round).join(' '), '| district', d, '| l1 face corners', faceRings(p, 1, at.face)[0].length);
+}
+if (process.env.LOOPS) {
+  const all = a2.on === 'face' ? faceRings(p, a2.level, a2.face) : []; let sv: any[] = []; k.tx(spec(1), (o: any) => { const r: any = kerb(o, at.face, W); sv = r.ok ? r.value : [String(r.detail)]; return { ok: true, value: undefined, warnings: [] }; });
+  for (const [n, rs] of [['exact', ex.value.region], ['served', sv], ['s9', all], ['l1 face', faceRings(p, 1, at.face)]] as [string, any[]][]) console.log('  LOOPS', n, rs.map((r: any) => `${r.length}pts ${A(r)}m2 at ${r[0].x},${r[0].y}`).join(' ; '));
+  const near = (a: any, r: any[]): number => { let m = 1e18; for (let i = 0; i < r.length; i += 1) { const u = r[i], v = r[(i + 1) % r.length]; const dx = v.x - u.x, dy = v.y - u.y, l = dx * dx + dy * dy; const t = l === 0 ? 0 : Math.max(0, Math.min(1, ((a.x - u.x) * dx + (a.y - u.y) * dy) / l)); m = Math.min(m, Math.hypot(u.x + t * dx - a.x, u.y + t * dy - a.y)); } return m; };
+  for (const [n, A1, B1] of [['served to s9', sv, all], ['s9 to served', all, sv], ['exact to s9', ex.value.region, all], ['s9 to exact', all, ex.value.region]] as [string, any[], any[]][]) { let w: any = [0]; for (const r of A1) for (const q0 of r) { const m = Math.min(...B1.map((b: any) => near(q0, b))); if (m > w[0]) w = [m, q0.x, q0.y]; } console.log('  ', n, w.map(Math.round).join(' ')); }
+}

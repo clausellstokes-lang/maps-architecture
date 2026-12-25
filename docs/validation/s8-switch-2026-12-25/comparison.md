@@ -1,0 +1,39 @@
+# The comparison with the reference, first reading on the built form (2026-12-25)
+
+Working form with all cells of M0-s-02 S2. Never `--apply`. **No clause misses that asks for a street to be moved, once the upper ends of the depth rows are lowered (below).**
+
+## Before anything else: the harness judged the old cutter
+`bentcut-ng` replays a district by the ARENA's ladder (bench/src/bentcut/signature.ts, `districtBatch`), not by the stage. After the switch it would have gone on passing or failing on a cutter that no longer runs. All figures here are taken with M0-b-03 S13 LINE 6 in: phases a and b both read `runS8`, 0 of about 3 600 planner cuts missed.
+
+## The clauses
+| run | clause | wanted | built form | verdict |
+|---|---|---|---|---|
+| bentcut a, 5 seeds | spread of the start, ring | 0.074 to 0.114 | 0.068, 0.075, 0.073, 0.083, 0.078 (mean 0.075) | two of five miss: chance. About 70 cuts a run |
+| bentcut b, 5 seeds | the same | 0.074 to 0.114 | 0.070, 0.113, 0.103, 0.105, 0.103 (mean 0.099) | one of five misses: chance |
+| bentcut a, b | spread, plain | 0.064 to 0.104 | 0.085 to 0.087 | pass |
+| bentcut b | rounded corners | 0.488 to 0.588 as coded; 0.414 to 0.514 as ruled (Q271) | 0.462 to 0.488 | the harness fails four of five; as ruled all pass. THE BAR is wrong, not the corners |
+| bentcut b | one-bend share, search for `flattenM` | 0.702 +- 0.027 | best value 1.7, 1.7, 1.5, 1.5, 1.6 m | pass; 1.6 m confirmed |
+| bentcut b | cut length, all templates | limits by template | 0.14 (all), 0.20 (street) | pass |
+| bentcut b | T34-1 to T41-1, corner, arrival | - | 0 failed | pass |
+| fusion b, 100 hoods | block area; four arms; angles | - | 0.13; 0.047; 90.8 / 86.9 | pass, 0 refused |
+| fusion a, 10 cities | blocks a hectare | 1.83 to 3.48 | 2.99 | pass |
+| fusion a | court share of deep blocks | 0.266 to 0.596 | 0.542 | pass |
+| fusion a | four arms; angles median / p5 | 0.023 to 0.085 | 0.040; 91.5 / 83.8 | pass |
+| fusion a | T share; dead ends a km | 0.454; 1.43 | 0.975; 3.74 | miss: two different things are compared (Q272: reported at M0, gate at M1) |
+
+WHICH CELLS EACH ROW HAD. The five seeds of bentcut a and b: upper ends 56 and 84 m; fusion a: 49 and 67.5 m; fusion b as given and one seed of bentcut a and b again: the FINAL 48.5 and 66.5 m, every verdict the same (ring 0.068 and 0.070, corners 0.473, block area 0.043, hoods' area 0.135, four arms 0.046). Fusion a was not run again for the last half metre.
+
+The clause on block area cannot fail (its limit is above 1), so the next section is read by hand.
+
+## Blocks over 7 000 m2 (Q250): the one miss that moves a street
+The same input, thirty whole cities (flat 1 to 6, river 1 to 6, relief-60 2 to 9, relief-60 coarse 18, 39, 89, 100, relief-3000 1, 3, 7, 16, 26, 98) on the trial tree; upper ends of prosperous and rich changed, all else as it is. The first four rows are over 29 of them, without relief-60 9. No refusal anywhere. Rows along a wall do not exist on that tree yet.
+| prosperous, rich (m) | share of blocks | of the land | blocks a ha of block land | middle block, m2 | lanes, km | area distance, two seeds |
+|---|---|---|---|---|---|---|
+| 56, 84 (step 2/3) | 1.99 % | 6.93 % | 3.99 | 2 130 | 2 098 | 0.067, 0.055 |
+| 53, 77 | 1.79 % | 6.23 % | 4.03 | 2 125 | 2 115 | |
+| 50, 70 | 1.52 % | 5.35 % | 4.08 | 2 102 | 2 131 | 0.046, 0.044 |
+| 46, 60 | 1.10 % | 3.88 % | 4.17 | 2 084 | 2 163 | 0.037, 0.040 |
+| 49, 67.5 (30 cities) | 1.42 % | 5.03 % | 4.11 | 2 099 | 2 214 | 0.044, 0.043 |
+| **48.5, 66.5 (30 cities)** | **1.37 %** | **4.87 %** | 4.12 | 2 096 | 2 218 | 0.043 (one seed) |
+TAKEN: 48.5 and 66.5 m, the first pair tried that is at or under 5 %. The areas come nearer to the reference with every step down, so nothing is paid for it.
+Above 5 % at 49 and 67.5 m stand eleven cities, highest relief-3000 1 (9.3 %) and 7 (7.7 %). What is left lies half in rich quarters, a quarter in prosperous ones.

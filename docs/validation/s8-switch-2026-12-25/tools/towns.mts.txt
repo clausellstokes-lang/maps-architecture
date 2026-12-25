@@ -1,7 +1,7 @@
 // Whole towns through S8: one JSON line a town. node --conditions=plat-source --import tsx bench/test/zz/towns.mts <kind> <seeds> <out.jsonl> [today|new] [s9]
 // kinds: flat, river, relief-60, relief-60c, relief-3000, relief-3000c (all CITY through S6), fusion (the stand-in districts); a trailing @t: the test size.
 import * as L from '@plat/layout';
-import { stageText } from '@plat/kernel';
+import { obb, stageText } from '@plat/kernel';
 import { appendFileSync } from 'node:fs';
 import { coarseRiverStrategy } from '../../src/site/compose.ts';
 import { RELIEF_60, RELIEF_3000, riverOn } from '../../src/site/fixtures.ts';
@@ -56,9 +56,10 @@ for (const seed of seeds) {
       big: big.length, bigHa: +(big.reduce((s: number, a: number) => s + a, 0) / 1e4).toFixed(2), byHow: Object.fromEntries(Object.entries(byHow).map(([k, [n, a]]) => [k, [n, +(a / 1e4).toFixed(2)]])), noEdge: inf.blockFaces.filter((b: any) => b.kerb.length < 3).length, noSeed: inf.blockFaces.filter((b: any) => b.seeds.length === 0).length, farRoad: far.map(({ b, i }: any) => [Math.round(area[i]), b.kerb[0].x, b.kerb[0].y]),
       lanes: lanes.length, laneKm: +laneKm.toFixed(2), inner, refused: inf.report.refused, why, took, calls, cand, most, tx, cuts: { ...tries }, commit: took.commit ?? 0,
       nodes: g.nodes.filter((n: any) => n.degree >= 3).length, four: g.nodes.filter((n: any) => n.degree === 4).length, five: g.nodes.filter((n: any) => n.degree > 4).length, dead: g.nodes.filter((n: any) => n.degree === 1).length, bugs: report.bugs.map((b: any) => `${b.stage}:${b.cls} ${String(b.detail ?? '').slice(0, 200)}`), warn: (report.warnings ?? []).map((w: any) => [w.code, w.count]),
+      bigs: inf.blockFaces.map((b: any, i: number) => ({ b, i })).filter(({ i }: any) => area[i] > 7000).map(({ b, i }: any) => { const o: any = obb(b.kerb); return [Math.round(area[i]), ins.bandOf.get(blocks[i].district) ?? '', b.how, o.ok ? Math.round(o.value.minorCm / 100) : 0, o.ok ? Math.round(o.value.majorCm / 100) : 0, o.ok ? +(m2(b.kerb) / ((o.value.minorCm * o.value.majorCm) / 1e4)).toFixed(2) : 0, blocks[i].interior, b.kerb[0].x, b.kerb[0].y]; }),
       unresolved: inf.blockFaces.map((b: any, i: number) => [b, i]).filter(([b]: any) => b.how === 'unresolved').map(([b, i]: any) => [Math.round(area[i]), b.kerb[0]?.x, b.kerb[0]?.y]),
     };
-    if (s9 === 's9') { const h = s8s9(D); rec.s9 = { blocks: h.blocks, compared: h.compared, zero: h.zero, beyond: h.beyond, driftBeyond: h.driftBeyond, refused: h.s9Refused, kerbReads: h.kerbReads, maxCm: h.maxCm, misses: h.misses.filter((x: any) => x.beyond).map((x: any) => `${x.block} ${x.why.slice(0, 260)}`) }; }
+    if (s9 === 's9') { const h = s8s9(D); rec.s9 = { missesAll: h.misses.slice(0, 3).map((x: any) => `${x.block} ${x.why.slice(0, 400)}`), blocks: h.blocks, compared: h.compared, zero: h.zero, beyond: h.beyond, driftBeyond: h.driftBeyond, refused: h.s9Refused, kerbReads: h.kerbReads, maxCm: h.maxCm, misses: h.misses.filter((x: any) => x.beyond).map((x: any) => `${x.block} ${x.why.slice(0, 260)}`) }; }
     if (process.env.DUMP) appendFileSync(process.env.DUMP, JSON.stringify({ kind: kindAt, seed, form, blocks: inf.blockFaces.map((b: any, i: number) => ({ r: b.kerb.map((q: any) => [q.x, q.y]), in: blocks[i].interior, how: b.how })), ways: doc.ways.map((w: any) => ({ c: w.class, l: w.line.map((q: any) => [q.x, q.y]) })) }) + '\n');
     appendFileSync(out, JSON.stringify(rec) + '\n');
     console.log(kindAt, seed, form, `S8 ${rec.s8}s total ${((performance.now() - t0) / 1000).toFixed(0)}s blocks ${rec.blocks} /ha ${rec.perHa} med ${rec.median} big ${rec.big} how ${JSON.stringify(rec.byHow)} ref ${rec.refused.length} commit ${rec.commit} far ${rec.farRoad.length} noEdge ${rec.noEdge} dead ${rec.dead} bugs ${rec.bugs.join(';')} ${rec.s9 === undefined ? '' : JSON.stringify({ ...rec.s9, misses: undefined })}`);
