@@ -1,0 +1,56 @@
+{
+ "note": "Study of houses along the wall between two gates, 2026-12-25 (two readers, one checker). The proposal is what the checker suggested; what is ruled stands in README.md, section 10.",
+ "numbers": {
+  "howCommon": "31 towns looked at (30 from the readers, Colchester added). A row or group of houses along the wall while it was in use: 9 (London, York, Oxford, Gloucester, Colchester, Toulouse, Vienna, Florence, Leipzig). Single plots or yards: 3 (Pistoia, Milan, Edinburgh; Edinburgh read only in Wikipedia). Only open ground or a ban found on the stretch described: 3 (Exeter, Newcastle, Dubrovnik). Unclear, after the wall's use, or not checked again: 16. The sample was picked for likely cases, so this is no frequency. Brno (known before) is not counted.",
+  "rowLengthM": "Middle about 325 m, range about 220 to 410 m, 6 lanes: Colchester 220, York 285, Oxford 320, Toulouse 330 (between two gate sites), London 400, Florence 410. All measured by us in straight lines on OpenStreetMap; they are modern street lengths or gate distances, so upper bounds for the built row. Vienna at most about 540 m, kept out of the middle. No source states a built length. Shortest hints: 13 houses at Gloucester (perhaps 65 to 130 m at 5 to 10 m a house, our guess).",
+  "fromWallM": "Usual case, beyond the ditch: far edge of the ditch about 21 m at Newcastle (9.5 + 11.3 m; figures from section 6, only the ditch width was seen again) and about 28 m at London (berm about 8 m estimated, ditch about 20 m). York: street centre 35 to 84 m from the wall walk, middle 55 m, with plots between street and ditch; the empty lane next to it mostly 31 to 36 m (our measurement). Slack defence: 0 m at Colchester (1329) and Pistoia (1283); directly before the wall at Toulouse. Only written minimum found: three fathoms, about 6 m, at Dubrovnik.",
+  "depth": "One plot deep and on one side of the lane at London (field side), York (wall side, backs to the ditch) and Oxford (far side). Toulouse was denser: 66 households on about 330 m, or one for every 5 m of wall, and streets on both sides of the outer ditch. Plot sizes: Colchester 93 by 16 ft (28 by 5 m) in 1430, a plot 'probably' between the wall and the lane outside it. Two plots deep: not found.",
+  "shareOfOutside": "No source gives it for a whole town. Counted: 66 of 121 households outside the wall (55 %) in ONE tax district of Toulouse in 1335. Bounded: York's row of 285 m with plots about 30 m deep is about 0.9 ha, or about 3 % of the roughly 29 ha outside (135 minus 106.4 ha, section 3). A usual 325 m row with 30 m plots is about 1 ha. Several per cent of the land outside is therefore plausible, and more than about 10 % would be unusual (our judgement).",
+  "barePart": "Not known for any whole wall. York, from Bootham Bar to near Monk Bar: about 285 m lined on one side and about 400 m of the next lane almost without houses, so roughly 60 % bare on that part (our measurement). London about 1559: the whole ditch side of Houndsditch open. No source describes an even ring.",
+  "whichStretches": "Nearly always starting at a gate or its suburb: York, Florence, Leipzig, Gloucester, Vienna. Between two gates or gate roads: London (about 400 m apart), Toulouse (about 330 m), Colchester's south side. By a river: Vienna; by a canal ditch: Milan. By a castle: Gloucester. On land of a priory or a lord, or land let by the town: London, Vienna, Toulouse, Pistoia. Empty stretches: friary land (Newcastle), fair green (Exeter), farmland (York)."
+ },
+ "proposal": [
+  "1. Towns with such rows: about two in three (GUESS; the record only shows that it was no rarity, 9 of 31 in a sample picked for it).",
+  "2. Patches a town: 1 to 3 on different stretches, never on all; with eight gates at least half of the stretches stay bare (GUESS; York shows one of two neighbouring stretches lined).",
+  "3. Length: 60 to 400 m, mostly 100 to 300 m (upper end MEASURED on six modern lanes of 220 to 410 m; lower end a GUESS from 13 houses at Gloucester).",
+  "4. Depth: one plot, 25 to 35 m, on one side of the lane (one side ATTESTED at London, York, Oxford; depth from one 28 m plot at Colchester, otherwise a GUESS).",
+  "5. Distance: lane or plot backs begin 20 to 30 m from the wall, beyond the ditch (BOUNDED by Newcastle 21 m and London 28 m).",
+  "6. Reached by a narrow lane that leaves the gate road just outside the gate and follows the ditch (ATTESTED); 3 to 4 m wide (one lane MEASURED at Toulouse, 2.8 m; the rest a GUESS).",
+  "7. Most patches start at a gate; a few run through to the next gate if it is within about 400 m (BOUNDED by London and Toulouse).",
+  "8. Share: 3 to 10 % of the land outside, taken from the drawn share and not added (York about 3 %, BOUNDED; upper end a GUESS).",
+  "9. A few single lots or gardens may lie loose between patches, with gaps (GUESS, for the uneven look the owner asks for; single plots at Pistoia support it weakly).",
+  "10. Rare variant: houses leaning on the wall or in a filled ditch, only for a wall no longer kept up or an old inner wall (ATTESTED at Colchester and Pistoia).",
+  "11. None in cannon-age towns with a clear field, on abbey or friary land, fair greens or wet meadow."
+ ],
+ "corrected": [
+  "Gloucester: Brook Street's 10 houses are not a row along the wall. The street led from a postern out to a mill. The readers' 15 % share is therefore dropped. Houses along the ditch are attested on two lanes only (13 on Shipsters Lane about 1100, 'a few' tenants on the later Parker's Row in 1455); for the later Dog Lane the source gives the lane but no houses.",
+  "Colchester was missing and has been added: houses against the wall by 1329, houses outside a small south gate by 1337, houses and gardens between the south wall and the next street in 1443. By then much of the ditch there was filled in, though the wall was repaired around 1312 and between 1381 and about 1413.",
+  "London: the street is recorded in 1275, but the houses are first described from Stow's youth, before about 1540. 'A row since 1275' is not shown.",
+  "Toulouse: the 601 m of the modern avenue is not the length of the settled strip. The two gates that bound the 66 households are about 330 m apart (our measurement from the courthouse to the south end of rue Ozenne). The same article gives the 66 once under 1335 and once under 1336. The clearing for defence is the author's hypothesis.",
+  "Pistoia: only one of the two plots touching the wall (11.8 m along it) was certainly outside; the other may have been inside. The author says the wall was still in use but already being outgrown. The readers' plot depths are not used.",
+  "York: the length of Lord Mayor's Walk could be measured after all, about 397 m, and so could the distances of both lanes from the wall. Gillygate also carried traffic north from the gate, so it was not purely a lane along the wall.",
+  "Oxford: Holywell Street is left out as a row; the source shows houses at a site in Holywell suburb, not a row on that street. Broad Street measures about 320 m.",
+  "Leicester: moved out of the table. The house is real, but by the mid-12th century a large part of the wall had fallen and the outer ditch was largely filled. The 22 m quoted for the ditches is a Roman measurement. No medieval houses were confirmed on Church Gate.",
+  "Prague and Winterthur: the row faced an old inner ditch, with the newer quarter's own defences beyond. This is not a row outside the last wall.",
+  "Milan: these were merchants' yards with quays, not a row of houses, and at least one was reached from the town side.",
+  "Dubrovnik: the source itself gives a fathom as four ells of roughly 0.5 m, so three fathoms are about 6 m; it no longer rests on memory.",
+  "Canterbury: confirmed for 1800 only; the statement about 1640 was not checked again.",
+  "Winchester: letting the ditch as pasture (14th and 16th c.) says nothing about the ground beyond the ditch, so it no longer counts as an empty stretch.",
+  "Edinburgh's order of 1472 was read only in Wikipedia, not in the charter.",
+  "Not checked again or not confirmed: Norwich (page did not load), Southampton, Hereford, Coventry's plots, Blois, Kampen, Basel, Moorfields in London (the page came without the chapter text). Leipzig's scholarly paper again refused; only the state archaeology brochure was read. Orleans and Ypres were confirmed as cleared suburbs, but neither source mentions houses along the ditch.",
+  "Looked for and not found: house counts for London, York or Oxford along these lanes; streets along the ditch at Winchester with houses named; any such row at Montpellier; any count for a whole town."
+ ],
+ "mustNotSay": [
+  "That medieval towns had a ring or belt of houses all round the wall as the usual case.",
+  "That 9 of 31 towns, or any percentage, is how common such rows were.",
+  "That the rows were 220 to 410 m long. These are modern lane lengths or gate distances, not built lengths.",
+  "That 55 % of Toulouse's suburb stood along the wall. It is one tax district.",
+  "That about 3 % at York, or 3 to 10 % in the proposal, comes from a source. Both are our estimates.",
+  "That Houndsditch had houses in 1275. Only the street is recorded then.",
+  "That streets named after a ditch prove medieval houses there. Many of those houses stand in the ditch and came later, and some such lanes ran inside the wall.",
+  "That building along the wall was generally forbidden, or generally allowed. One written distance rule was found (Dubrovnik) and one order of 1472 (Edinburgh, read in an encyclopedia).",
+  "That houses leaned on well-kept walls as a rule. At Colchester and Pistoia the defences were slack or being outgrown.",
+  "That Gloucester's Brook Street ran along the wall, or that 15 % of Gloucester's suburban houses stood along it.",
+  "That the number of patches, the share of towns or the loose single lots in the proposal are historical findings."
+ ]
+}

@@ -2,7 +2,7 @@
 
 **The question.** The program draws a walled town and then puts a fixed part of it outside the last wall: 12 % for a city, 10 % for a town. In the trial towns this land lies in strips along every road that leaves a gate, and all strips look much alike. Should buildings grow beyond the walls? Should they gather at the gates? How much, how far, and how evenly?
 
-**The answer in six lines**
+**The answer in seven lines**
 
 1. Yes. A wall was often not the end of a town, and the houses outside mostly followed the roads from the gates.
 2. The gates were not alike. In five English towns that can be counted, one suburb held 37 to 61 % of everything outside, and the first two together held 65 to 86 %.
@@ -10,6 +10,7 @@
 4. Lesser suburbs ran about 100 to 350 m from the gate and main ones about 300 to 600 m. A great road could carry one for 1 to 1.5 km.
 5. Houses could begin at the gate or just beyond the ditch. A wide empty belt round the wall belongs to the age of cannon.
 6. For the program: make the gates unequal now, and let the share vary from town to town. Leave lanes, gaps between houses and burnt suburbs for later.
+7. Some houses also stood along the wall itself, away from the roads: short one-sided rows that leave a gate and follow the ditch, on one stretch and not on the next, never as a ring (section 10, added on 25 December).
 
 ## 1. How the study was made
 
@@ -243,10 +244,10 @@ The upper end is therefore a present limit of the program and not a finding of h
 ### What is ruled (ledger row J881, vetoable)
 
 - **The gates share unevenly**, by rank as above, with the fall drawn between 0.40 and 0.75 (the counted towns' first and second suburbs lie inside what that gives at four gates: 38 to 60 % and 65 to 85 %). The old roads, those that led to the town before its first wall, come first in the order, the later main roads after them: York's four main gates all had a suburb, of its lesser gates two at most. A part under 1 ha falls away and goes to the others.
-- **The share outside is drawn** between 5 and 25 % for every city, one wall or two. What is inside the wall stays as it is.
+- **The share outside is drawn** between 5 and 25 % for every city, one wall or two. What is inside the wall stays as it is. (Ledger row J884 of the same day: the upper end is 30 %, after ten trial towns were built whole at that share.)
 - Both go into the one-time change and are tried on whole trial towns before anything is built (docs/validation/spec-river-towns-2026-12-23/). Where the trial and this page differ, the trial's text is the order.
 
-## 9. Not confirmed, or not found
+## 9. Not confirmed, or not found (sections 1 to 8)
 
 **Collected but not confirmed, and not used**
 
@@ -263,6 +264,67 @@ The upper end is therefore a present limit of the program and not a finding of h
 - a split by gate for any town outside England, or for any town with more than four main gates;
 - the density of houses against distance from the gate;
 - a general study of the ground kept clear before a wall.
+
+## 10. Along the wall, between the gates
+
+Sections 4 and 5 describe fingers along the roads. Did houses also stand along the wall itself, between two gates? Yes, on single stretches. Two readers collected cases from 30 towns. A checker opened the sources of the towns below again and added Colchester. The bare counts need care, because most sources describe one street and say nothing about the rest of the wall.
+
+**Houses along the wall while the town wall still stood in use**
+
+| Town | Date | What stood there | Length of the lane | Distance from the wall | How reached |
+|---|---|---|---|---|---|
+| [London, Houndsditch](https://www.british-history.ac.uk/no-series/survey-of-london-stow/1603/pp120-129) | street by 1275; cottages before about 1540 | cottages with small gardens, field side only; [ditch side empty about 1559](https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-4072-1/dissemination/pdf/LAMAS_Vol67_99-132_HeronTower.pdf) | about 400 m* | beyond the ditch, whose far edge lay about 28 m out | road along the ditch between two gate roads |
+| [York, Gillygate](https://www.york.gov.uk/downloads/file/1060/area-5-gillygate) | mid-12th to 17th c. | plots on the wall side only, backing on the ditch | 285 m* | street 35 to 84 m, middle 55 m* | side street from the gate |
+| [Oxford, Broad Street](https://www.oxford.gov.uk/downloads/file/930/huca-21--former-northern-city-ditch--broad-street) | 13th c. | houses on the far side; [the ditch edge was built up only after the Middle Ages](https://www.oxford.gov.uk/downloads/file/705/medieval-oxford-1205---1540) | 320 m* | beyond the ditch | road past the north gate |
+| [Gloucester](https://www.british-history.ac.uk/vch/glos/vol4/pp63-72) | about 1100; 1455 | 13 houses on one lane; "a few" tenants on another | not known | outer edge of the ditch | lanes from two gates |
+| [Colchester](https://www.british-history.ac.uk/vch/essex/vol9/pp248-251) | 1329 to 1443 | houses against the wall and on the filled ditch; houses and gardens between the south wall and the next street | 220 m* | 0 m; the strip is at most about 25 m wide* | street outside the wall |
+| [Toulouse](https://societearcheologiquedumidi.fr/_samf/memoires/t_72/175-199_Catalo.pdf) | 1307 to about 1400 | plots let by the king's officers, then by the town; 66 households in 1335 | about 330 m between two gates* | straight before the wall | small streets, one 2.8 m wide |
+| [Vienna, Scheffstrasse](https://www.geschichtewiki.wien.gv.at/Scheffstra%C3%9Fe) | 1281/96 to after 1529 | gardeners and river trades between wall and river | at most about 540 m* | chapel on the edge of the ditch | own street from a gate |
+| [Florence](https://www.edizionicaracol.it/wordpress/wp-content/uploads/2023/07/03-Belli.pdf) | 1256 | two house plots on a new street along the ditch | street 410 m* | across the ditch | from a gate |
+| [Leipzig](https://archaeologie.sachsen.de/download/II_22_city_tunnel.pdf) | picture of 1547 | one line of buildings along the ditch, one along the road | not known | across the ditch | from the gate |
+
+*Our measurement on [OpenStreetMap](https://nominatim.openstreetmap.org/): straight lines, modern streets and gate sites. They show how long a row could be, not how much was built.
+
+Two more kinds:
+
+- **Single plots.** In 1283 [Pistoia](https://amsdottorato.unibo.it/id/eprint/5968/1/leporatti_silvia_tesi.pdf) sold land touching its wall. Buyers could lean a house on the wall but not cut through it.
+- **Trade yards.** In the 15th century [Milan's](https://www.college-de-france.fr/media/patrick-boucheron/UPL8930040168590131421_Milano_e_i_suoi_sobborghi.pdf) duke licensed merchants' yards on the ditch, which was also a canal.
+
+**Stretches without houses**
+
+- York: [the next lane along the same wall](https://www.york.gov.uk/downloads/file/1061/area-6-lord-mayors-walk), about 400 m long* and mostly 31 to 36 m from the wall*, ran through farmland.
+- Exeter: an [open green](https://exetermemories.co.uk/em/_streets/southernhay.php), used for a fair in 1278.
+- Newcastle: a [friary's close](https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-3433-1/dissemination/AAseries5/AA517new/archael517-000-000-PDFs/archael517-029-078-nolan.pdf), let undivided until 1765.
+- Dubrovnik: a [town rule](https://hrcak.srce.hr/file/151796) forbade building within three fathoms, about 6 m, of the new wall.
+
+**The pattern**
+
+- **Short and one-sided.** Six lanes that can be measured are 220 to 410 m long, with a middle of about 325 m. At London, York and Oxford one side was built and the other open, one plot deep.
+- **It usually starts at a gate.** A lane leaves the gate road and follows the ditch. No source opened here describes an even ring of houses.
+- **Two distances.** Usually the row lay beyond the ditch, some 20 to 30 m from the wall or more. Where the defence had grown slack, houses stood in the old ditch or against the wall.
+- **Someone gained from it.** A prior at London, royal officers at Toulouse, a ducal estate at Vienna and a town in debt at Pistoia made the ground available.
+- **Such houses were at risk.** Gloucester lost six of its 13 to a wider ditch in the 1260s. Colchester removed at least one during repairs between 1381 and about 1413. Vienna pulled down what the siege of 1529 had left.
+- **A small part of the whole.** York's row covered about 1 ha, some 3 % of the land outside in section 3 (our estimate, with plots about 30 m deep). In one tax district of Toulouse it was 66 of 121 households outside the wall. That is one district, not the town.
+
+**Not to be mixed up.** Many streets named after a ditch have houses standing in the ditch itself. At [Aachen](https://digital.ub.uni-paderborn.de/download/pdf/8216550.pdf), [Canterbury](https://www.british-history.ac.uk/survey-kent/vol11/pp69-74) and on Oxford's ditch side these belong mostly to the time after the wall had lost its use. At [Leicester](https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-416-1/dissemination/pdf/universi1-166194_1.pdf) a house of 1250 to 1400 stood just outside the wall line, but much of the wall had already fallen.
+
+**How the sample is skewed**
+
+- The readers looked for such rows, so towns with one are over-represented. Of 31 towns, nine had a row or group of houses while the wall was in use and three had single plots or yards. One of these three, Edinburgh, was checked only in an encyclopedia. In three, only open ground or a ban was found. Sixteen stay unclear, came too late or were not checked again. **This is not a frequency.**
+- York is the only town where two neighbouring stretches could be compared.
+- No source gives the share of a wall that was bare, or the share of all houses that stood along it.
+
+### What is ruled (ledger row J888, vetoable)
+
+The numbers are choices for the program, held inside what the sources allow. None of them is a historical count.
+
+- **The stretch between two neighbouring gates is the unit.** A town draws one chance between 0.1 and 0.6, and every stretch then carries a row or none by that chance. One town gets no row or one, another four or five, and as a rule more than half of the wall stays bare.
+- **A row starts at a gate road** and runs along the wall for 60 to 400 m, or to the next gate's houses if they are nearer. It is one plot deep (30 to 45 m), on the field side of its own lane; the ground between lane and wall stays open.
+- **All rows together take at most 12 % of the land outside**, out of the drawn share and not on top of it.
+- **Later:** loose single lots and gardens between the rows; houses in the ditch or against a wall that is no longer kept up; bare stretches where an abbey, a fair green or guns stood.
+- **Never:** a ring of houses round the wall.
+
+The trial on whole towns stands in docs/validation/spec-river-towns-2026-12-23/L/. Where the trial and this page differ, the trial's text is the order.
 
 [app]: https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0162678.s002
 [pmc]: https://pmc.ncbi.nlm.nih.gov/articles/PMC5051806/
