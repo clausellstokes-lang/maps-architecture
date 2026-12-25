@@ -155,18 +155,25 @@ describe('S10 line 1: the shape rows, kept, stripped and settled by one rule (M1
     expect(shapes(p, own[3])).toEqual([]);
   });
 
-  it('(e) a stretch of C ending at v removed: M1 at the end — the row goes', () => {
+  it('(e) a stretch of C ending at v removed: M1 at the end — the row goes, the flag stays (A runs on; round S13); C\'s rest removed: equal to A alone', () => {
     const p = guarded();
     commit(p, L2, (o) => removeEdges(o, stretchOf('base:C', V, C[2])));
     valid(p);
     expect(shapes(p)).toEqual([]);
+    expect(split(p)).toBe(true);
+    drop(p, 'base:C');
+    expect(snapshot(p)).toEqual(alone([[A, 'base:A']]));
   });
 
-  it('(f) C rekeyed from v on: M1 at the cut — the row goes', () => {
+  it('(f) C rekeyed from v on: M1 at the cut — the row goes, the flag stays (round S13); C and K removed: equal to A alone', () => {
     const p = guarded();
     commit(p, L2, (o) => retypeEdges(o, stretchOf('base:C', V, C[2]) as never, [], [], { from: 'base:C', to: 'base:K' }));
     valid(p);
     expect(shapes(p)).toEqual([]);
+    expect(split(p)).toBe(true);
+    drop(p, 'base:C');
+    drop(p, 'base:K');
+    expect(snapshot(p)).toEqual(alone([[A, 'base:A']]));
   });
 
   it('(g) one role of C\'s two removed: C still passes on its other role — the row is kept; the other removed: equal to A alone', () => {
@@ -311,11 +318,10 @@ describe('S10 line 1: the rule is read in the row\'s level view — a finer leve
   }
 });
 
-describe('S10 line 1: the on-stretch reading looks through the shape rows that leave with the batch', () => {
+describe('S10 line 1: a split off its neighbours\' segment, under shape rows that leave with the batch', () => {
   it('three junctions on A, the middle one first, C\'s own points on all three: the outer chains gone, C removed — the middle vertex keeps its flag (its run is A\'s), and A is restored when its chain goes', () => {
-    // The middle vertex (2404, 2491) splits A itself and stands 0.83 cm off its neighbours' segment (beyond the hot pixel,
-    // C-0223): it lies on A only as read past them, to A's ends — through two vertices whose (shape, C) rows are still
-    // there when the flags are read, and gone before the dissolution takes them.
+    // The middle vertex (2404, 2491) splits A itself and stands 0.83 cm off its neighbours' segment (beyond the hot pixel):
+    // it carries C's `shape` row and none of A's, so the rows say that it split A (round S13).
     const LINE: readonly XY[] = [[200, 1766], [3800, 2951]];
     const at: readonly XY[] = [[1563, 2215], [2404, 2491], [3264, 2775]];
     const roads: readonly (readonly XY[])[] = [[[1582, 3800], [1563, 2216]], [[2442, 3800], [2404, 2491]], [[3217, 3800], [3264, 2776]]];
