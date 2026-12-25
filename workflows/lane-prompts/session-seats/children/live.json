@@ -205,7 +205,8 @@
    "lanes": [
     "build/M0-a-05-fix-s18",
     "check/M0-a-05-close-s18"
-   ]
+   ],
+   "state": "done: M0-a-05 S18 landed c9993a748, the 133rd, with session/a05s18-seam-1; its missing test is LINE 3 of M0-a-05 S22; archived"
   },
   {
    "letter": "EW",
@@ -635,7 +636,7 @@
    "created": "2026-12-23T08:38Z",
    "round": "READER, done @ d1543517 (docs/validation/read-a05-rounds-2026-12-23/): M0-a-05 S21 and S22, M0-a-06 S13 with M0-a-13 S4, and the order of M0-a-07 S5",
    "lanes": [],
-   "state": "rests as a seat; its machine runs the near tests on its prototype over the pause (named.txt on wip/child-kernel-reader-runs); archived when M0-a-05 S18 has landed"
+   "state": "done: the kernel orders’ reader; all filed in docs/validation/read-a05-rounds-2026-12-23; archived"
   },
   {
    "letter": "GJ",
@@ -678,7 +679,7 @@
    "session": "session_01FE9mEupstSaMprqQKWx4hV",
    "branch": "wip/child-b03s12",
    "created": "2026-12-25T10:02Z",
-   "round": "M0-b-03 S12 (planned blocks written in one step; the commit rung; base 5c9f75da = the head + S11's build, fable; NEXT 16); lands with S11",
+   "round": "M0-b-03 S12 (planned blocks written in one step; the commit rung; base 5c9f75da = the head + S11's build, fable; NEXT 16); lands with S11; 14:28Z: checked, one missing test and no fault; its further round (16) writes it",
    "lanes": [
     "build/M0-b-03-fix-s12",
     "check/M0-b-03-close-s12"
@@ -758,7 +759,7 @@
    "session": "session_01FE9mExMCadm3skYdWnCY1V",
    "branch": "wip/child-c04s9",
    "created": "2026-12-25T13:28:43Z",
-   "round": "M0-c-04 S9 (later walls by the course, rounded edges, later main roads' picks; five lines): first a fresh reading in its own container, then the build (BUILDONLY, NEXT 12) on wip/wall-joined @ 60930ffb9",
+   "round": "M0-c-04 S9 (entry 245, five lines), read from the text alone and built since 14:27Z on wip/wall-joined @ 60930ffb9, build only (NEXT 12)",
    "lanes": [
     "build/M0-c-04-fix-s9",
     "check/M0-c-04-close-s9"

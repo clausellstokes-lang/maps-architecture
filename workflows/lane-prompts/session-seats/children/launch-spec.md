@@ -39,7 +39,7 @@ M0-c-01 S6 and M0-c-05 S6 as the pattern (python3: the `rounds` list; read both 
   Q282 — seed-dependent, testkit's arr-bands/agreement-corridor.test.ts 'the built blocks and the bands, by attraction' (seed
   20261223) and 'a dead-end spine on a spine-less boundary' (seed 177365909; both M0-a-09 S23); on a base older than f5edbc58 also derived.test.ts 'straight lanes …' and testkit's
   arr-bands/agreement-tilerings.test.ts; on a base older than e7a78d2d also two seed-dependent tests of M0-a-08's
-  (kernel's arr/booleans-buffers/buffer.test.ts, testkit's arr-booleans-buffers/agreement-buffer.test.ts); Q226 —
+  (kernel's arr/booleans-buffers/buffer.test.ts, testkit's arr-booleans-buffers/agreement-buffer.test.ts); on a base older than c9993a748 also Q226 —
   seed-dependent, kernel/test/insert/step3-5/bfuzz.test.ts's mandatory chains (the test's judge, not the router); Q263 —
   seed-dependent, kernel/test/warp/bfuzz.test.ts (seed 1797976715; M0-a-13 S4 fixes it); J176 — bench/test/calibrate, host and
   timing (the owner's MacBook Air as the reference machine); bench/test/site/summary.test.ts's canary (J772 (7): no seat re-runs
