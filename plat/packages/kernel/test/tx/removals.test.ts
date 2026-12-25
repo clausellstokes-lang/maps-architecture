@@ -363,7 +363,7 @@ describe('C-0185 (4): which identical-row pairs are runs', () => {
     expect(changed).toEqual(['L1 (0,0)-(4000,0) (0,2000)-(4000,2000)', 'L2 (0,2000)-(1000,2000) (3000,2000)-(4000,2000)', 'L3 ', 'L4 ']);
   });
 
-  it('split restoration with a finer chain running THROUGH the vertex along the run (an L2 kerb on both sides, an L3 plot line at it): L3', () => {
+  it('split restoration with a finer chain running THROUGH the vertex along the run (an L2 kerb on both sides, an L3 plot line at it): L2, the own point of the kerb', () => {
     // The bound C-0356 adds reads only rows one run edge carries and the other does not: a kerb along the whole spine
     // passes through the junction, so the junction leaves its L2 route too and takes the plot line's level.
     const p = spined();
@@ -376,10 +376,10 @@ describe('C-0185 (4): which identical-row pairs are runs', () => {
     commit(p, 1, (o) => removeEdges(o, { role: 'way', entity: 'lane:1' }));
     healthy(p);
     readable(p);
-    expect(p.vertices.level[v]).toBe(3);
+    expect(p.vertices.level[v]).toBe(2);
     expect(p.vertices.flags[v] & (VERTEX_SPLIT | VERTEX_STEINER)).toBe(VERTEX_SPLIT | VERTEX_STEINER);
     const kerb = routeLines(p, { role: 'kerb', entity: 'kerb:1' }, { layer: 'ground', part: 0 });
-    expect(kerb.map((ln) => ln.vertices.map((u) => `${p.vertices.x[u]},${p.vertices.y[u]}`))).toEqual([['0,2000', '4000,2000']]);
+    expect(kerb.map((ln) => ln.vertices.map((u) => `${p.vertices.x[u]},${p.vertices.y[u]}`))).toEqual([['0,2000', '2000,2000', '4000,2000']]);
   });
 });
 

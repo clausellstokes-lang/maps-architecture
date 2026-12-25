@@ -6,6 +6,7 @@
 // PLAT_FUZZ_RUNS / 10 fuzz faces of netSupport.ts (10³ in the PR tier) cut 1 to 20 times.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
+import { dropShape, shapeRows } from './planned.js';
 import { outgoing, type FaceId, type Plat, type RoleRow } from '../../src/arena/index.js';
 import { connectHole, splitFace } from '../../src/faces/index.js';
 import { loadSubdivision, proveSubdivision, type SubdivisionRecord } from '../../src/faces/loadSubdivision.js';
@@ -33,6 +34,7 @@ interface Made {
 function byOperations(p: Plat, net: FaceNet, made: readonly Made[]): void {
   const records: FaceId[] = [...net.faceRef];
   commit<null>(p, 1, (o) => {
+    const stood = shapeRows(p);
     for (const m of made) {
       if (m.parts.kind === 'join') {
         const r = connectHole(o, records[m.face], lattice(m.cut), { rows: m.rows });
@@ -51,6 +53,7 @@ function byOperations(p: Plat, net: FaceNet, made: readonly Made[]): void {
         expect(r.value).toBe(at);
       }
     }
+    dropShape(p, stood);
     return ok(null);
   });
 }
