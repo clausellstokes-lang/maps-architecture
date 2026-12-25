@@ -625,3 +625,111 @@ D is the lane's scratch folder `/home/user/maps-scratch/waves/check-M0-a-07/s4`.
 | N-s4c-4 | `tools/session/near.sh` reads file names after `/plat/`; run on a mirror whose folder has another name its last line is `near rc=1: 0 of N files` and `file not run:` for every file, though each chunk is green. | This check's NEAR: three chunks exit 0, 282 / 282 by the JSON reports, the script's exit code 1. | The session's tool (outside plat/): name the mirror `…/plat`, or split on the mirror's own path. |
 | N-s4c-5 | Where line 2 finds no standing half-edge on the part of the smaller key the record stays on the larger one and nothing says so. Not met: 0 in the builder's 103 056 family cuts and 62 430 town cuts, 0 in this check's two family seeds, four towns and 368 corner cuts at the ring's lowest vertex (the one place reasoning leaves for it; there `keeperHalf` foretells the part and no second insertion is needed). | `D/corner.txt`, `D/corner2.txt`, `D/fam.jsonl`, the towns' counters. | M4: a counter or a `check` on that branch, so that a family that meets it is red and not silent. |
 | N-s4c-6 | **Six reds of RELATED stand on no declared list of this round**: `layout/test/districts/q133.test.ts` (3: the overlay rung where the pin says buffer, and the long run's seeds), `layout/test/growth/s5cd/trim.test.ts` (2: [14, 11] for [13, 11]; [8, 6] for [9, 9]) and `layout/test/siting/lattice-rows.test.ts` (1: 156 153 orientation tests where the pin asks for more than 1 000 000). None is the round's. | RELATED at 1 000, seed 31072, 446 files in 38 chunks: 6 072 passed, 11 red. Each of the three files run again ALONE, one worker, the same seed and strength, in a mirror of the tree and in the same mirror with the base's `split.ts`, `loadSubdivision.ts` and `netLand.ts`: every test gives the same answer and the same first line of failure on both sides (`D/reds/*.json`, `D/reds/cmp.py`). The other five reds are named by the brief: the summary's canary (J772 (7)), Q173's old pins (`q173.test.ts` 2, `held.test.ts` seed 13), and `bench/test/ladder-coverage/entry.test.ts`, red only for the mirror's folder name (green 6 / 6 in a copy under a folder named `plat`). The builder's N-s4-4 reports the same six from its own run. Their cause was not looked for here. | The session: the head's declared list gains the six; `q133.test.ts` is C-0568's declared move (M0-a-08 S6), for M0-e-04 to re-pin; the owners of `test/growth/s5cd` and `test/siting` read the other three. |
+
+## Hardening round S5 (lane `build/M0-a-07-fix-s5`, flow flow-7, 2026-12-25)
+
+The session's round on queue row Q298 (the ruling J876) and on the rows N-s4c-1 and N-s4c-2 of S4's closing check: two lines,
+the first **FIXED** and **PINNED**, the second **PINNED** (no source). Source: `loadSubdivision.ts`; in `net.ts` one comment. The
+choices row is C-0740. D is the lane's scratch folder `/home/user/maps-scratch/waves/build-M0-a-07-fix-s5`.
+
+### Line by line
+
+| line | outcome | what changed | the pin | mutants |
+|---|---|---|---|---|
+| 1, Q298: a loaded plan carries no mark on its lines' own points | **FIXED**, **PINNED** | `splice` ends its role rows with `writeShapeRows`: the lines in the order of their row sets; at each end of a line (a vertex on exactly one of its edges) that carries the split flag, each entity of the line's rows that are not indexed takes `(shape, entity)` at the batch's level, unless the vertex has it, where it is on exactly two of the vertex's edges standing by then and another entity is on any. `shapeFault` refuses a line that meets a standing edge or an earlier line at a vertex on two of its own edges (`lineAcross`): `subdivision shape: a line meets an earlier edge between its ends`, with the line's edge there. A record still names no `shape` row. | the two oracles with the rows compared (the loan of M0-a-05 S21 is taken back: `shapeRows` and `dropShape` are gone); `netRecord.test.ts` 'three cuts of the same two entities …', 'no mark at a corner that splits no edge …', 'a lot's side drawn from both sides of a way …: the way removed, the lot keeps its own point'; `loadSubdivision.test.ts` 'two lines of one lot …' (what a finer level holds, an indexed role's entity); `proveSubdivision.test.ts` 'shape: a line that meets a standing edge or an earlier line between its ends; a later line may end there' | L1-M1 to L1-M13, L1-E1 below |
+| 2 (a), N-s4c-1 | **PINNED**, no source change | — | `proveSubdivision.test.ts` 'clearance: a new edge with a standing end …': (0, 0)–(3900, 2000) refused by `proveSubdivision` itself; to (3800, 2000) proved and loaded | L2-Ma: this test alone red |
+| 2 (b), N-s4c-2 | **PINNED**, no source change | — | the same file, 'bend: a twice-split edge whose last vertex passes …': refused at y = 2003, the arena's bits unchanged; loaded and sound at 2002 and 2000 | L2-Mb: this test alone red |
+
+### The mutants (J183), in the lane's mirror
+
+`PLAT_FUZZ_SEED=7`, 1 000 cases, `proveSubdivision`, `netRecord`, `loadSubdivision` and `loadSubdivision.fuzz` (without '10³ loads …'); the
+mirror's file restored and compared after each; the table is `D/mutants/table.txt`.
+
+| mutant | result |
+|---|---|
+| L1-M1 no write | killed: 5 red, both oracles among them |
+| L1-M2 every point of the line, not its ends | killed: 3 red (both oracles, 'no mark …') |
+| L1-M3 the flag not read | killed: the same 3 |
+| L1-M4 `exactly two` dropped; L1-M4b two or more | killed: 34 red; the same 3 |
+| L1-M5 the first entity alone | killed: 4 red |
+| L1-M6 the lines' order not read | killed: 'three cuts …', and the doors' oracle since its family has a lot (below) |
+| L1-M7 the refusal off; L1-M8 without the standing edges; L1-M9 without the earlier lines | killed: the `shape` test, each |
+| L1-M11 the rows of a finer level counted; L1-M12 an indexed role's entity marked; L1-M13 a mark that stands written again | killed: 'two lines of one lot …', each |
+| L1-M10 the edges of a finer level counted | survives, **equivalent**: a row is never coarser than its edge (§2.2 rule 3), so with the rows filtered such an edge holds none |
+| L1-E1 another entity not asked | survives, **equivalent**, as the round says: a split vertex lies on an edge that stood, and both its halves count for that edge's entities |
+| L2-Ma `r.rows[e] === -1` dropped; L2-Mb the wedge at b asked with the first vertex put in | killed, each by its own pin alone |
+
+### What the round adds to the line's letter
+
+* The random family of `loadSubdivision.fuzz.test.ts` met no mark once batches with a line through an earlier edge gave no record: a line's
+  entities were its own. Every other line bounds one lot now (`plot_line`, `lot:1`; no draw of the generator moves), and both families
+  count the cases with a mark and ask for one: 20, 21 and 18 of 1 000 at seeds 7, 8 and 9 here, 23, 21 and 8 of 110 in `netRecord.test.ts`.
+* The pin of the lot's side across a way shows what the row is for: its two cuts, one in each face, bend by less than the hot pixel at the way. The
+  way removed, their point stands in the tree and in the doors' arena; under L1-M1 it dissolves in the loaded one (shown in the mirror, Q236's defect).
+  A corner that bends by more keeps its point either way, for the removal clears its split flag.
+* M0-a-05 S21 as built writes a row also where a chain's path bends off the line between two of its points (`addBends`). No cut of the net has
+  such a bend: S4's `insertCut` makes a cut only by its own edges, each from one of its points to the next. So the reading above, of the ends
+  alone, holds under the wider write; the two oracles are the evidence.
+
+### Refusals (J264 / N-58)
+
+| family | before | after |
+|---|---|---|
+| records of the net's random cuts (`netRecord.test.ts`), refused | 0 of 110 (759 cuts, seed 7) | 0 of 330 (2 376 cuts, seeds 7, 8, 9) |
+| records read off the doors (`loadSubdivision.fuzz.test.ts`), refused | 0 (seed 7) | 0 (seeds 7, 8, 9) |
+| of 931 batches of the doors at seed 7, those that give a record | 750 | 602 |
+
+The last row is the tests' reading, no refusal of the kernel: of 2 797 batches at the three seeds the oracle's `recordOf` gives none for 256
+that put a row on a standing edge (as before), for 196 with two lines on one stretch and for 432 with a line across an earlier edge. No plan of
+the net holds either: a cut lies inside one face, and `judge` (`netLand.ts`) refuses a cut whose two ends land on one vertex and a cut with a
+point within `attractCm` of the boundary. The new refusal is so of a record no lawful plan gives (UNLAWFUL, REFUSE; a planner that wants
+such a line gives it as one line on each side, and it loads: the `shape` test's second half). The partitioners' own families are untouched: no code
+of `split.ts`, `net.ts` or `netLand.ts` changed.
+
+### The cost of a load
+
+'10³ loads …' alone, one worker, whole test: 24.4, 24.1 and 26.3 s before (the base's files in the mirror), 26.1, 25.9 and 24.6 s after,
+the machine otherwise idle. The
+loads alone, the same 1 000 records given to the base's source and to the round's in turn: 215, 204 and 222 ms before, 224, 209 and 222 ms after,
+so 0.2 ms a load and 2 % more over the three runs, within their scatter. Informative only (this machine is no timing reference).
+
+### No town moves
+
+The loader has no caller under any `src/`; `net.ts` changed in a comment. The four plan-first towns of `bench/test/plan-first/` and
+`layout/test/infill/plan/town.test.ts`, which read the net, are in RELATED below.
+
+### Gates (in the tree, 2026-12-25)
+
+| gate | command | result |
+|---|---|---|
+| install | `corepack pnpm install --frozen-lockfile` | exit 0 |
+| lint | `corepack pnpm lint` | exit 0: `eslint 1434 files, 0 errors, 0 warnings`, `probe-red ok`, `9 whole-tree checks` |
+| build | `corepack pnpm build` | exit 0 |
+| NEAR (full strength, 10⁴, seed 20261225) | `tools/session/near.sh` over `packages/kernel/test/faces` | exit 0: 17 files, 289 tests (`proveSubdivision` 48, `netLand` 46, `loadSubdivision` 22, `netRecord` 13) |
+| the two oracles (1 000, seeds 7, 8, 9) | `loadSubdivision.fuzz`, `netRecord`, `loadSubdivision` | exit 0, three times |
+| scans (PLAT_FUZZ_RUNS=1000) | the folder's files that read sources: two | exit 0: 22 tests |
+| RELATED (PLAT_FUZZ_RUNS=1000, seed 20261225) | the 12 files `vitest related` finds for `loadSubdivision.ts` and `net.ts`, one a process | exit 0, twelve times: 202 passed, 0 red |
+| content scan | `corepack pnpm scan` | exit 0, 0 unreviewed (two comments of the round reworded after a first run) |
+
+At full strength the doors' oracle loaded 6 019 records (221 with a mark), the net's 1 083 (210 with a mark; 8 168 cuts): 0 refused.
+One pin of `netRecord.test.ts` was replaced while NEAR ran, so its chunk ran again whole after the change; the row gives that run.
+After the two comments were reworded lint, build and the folder's four loader files (1 000, seed 20261225) ran once more: exit 0.
+
+### Notes (round S5; none fails the item)
+
+| # | finding | evidence | handling |
+|---|---|---|---|
+| N-s5-1 | **A row set of a record may still be no single chain** (a closed line beside an open one, two dead ends): the proof refuses only a line that meets an earlier edge between its ends. Such a set loads as before, each of its ends read by itself. | `proveSubdivision.test.ts`'s own records (`threeFaces`: a line and a ring in one set) | None needed: the net gives one set a cut. A planner that writes records by hand gives a set a line (C-0740 (2)). |
+
+## Hardening round S5 — the closing check's notes (lane `check/M0-a-07-close-s5`, flow flow-7, 2026-12-25)
+
+None of these notes fails the item; the verdict is in `checks/M0-a-07-s5.md` (PASS), whose mutant ids (A1 – A24, B1 – B4) these are, and
+which asks the session's ruling on N-s5c-2. Seeds: NEAR 2512255 at full strength; RELATED at 1 000 under 2512255; the mutants and the
+census at 1 000 under seed 7, the survivors again at full strength under seed 7. D is the lane's scratch folder
+`/home/user/maps-scratch/waves/check-M0-a-07/s5`.
+
+| # | finding | evidence | handling |
+|---|---|---|---|
+| N-s5c-1 | **The DIRECTION of 'the edges that stand by then' is held by the two random oracles at full strength alone** (`loadSubdivision.ts` `writeShapeRows`, `(lineOf.get(h >> 1) ?? -1) <= k`). The named mutant (the order not read) dies on 'three cuts …'; read backwards (mutant A24: the earlier lines left out, the later ones read) the four loader files are green at 1 000 cases, seed 7. Where every line ENDS at the point the two readings give the same marks; they part where an earlier line of the entity PASSES it. The source is right. | The built case (`D/probe/zz-chk-s5b.test.ts`): on `halves()`, the cut A (1500, 0)–(1500, 2000) with `plot_line` a:1 and `district_bound` q:0; B (1500, 1000)–(0, 1000) with a:1 and `invisible` y:1; C (1500, 1000)–(4000, 1000) with a:1. No mark at (1500, 1000) by the doors and by the loader (`D/chain2/probe-b-clean.log`); under A24 the loader writes `(shape, a:1)` there (`D/chain2/probe-b-A24.log`). At full strength A24 is killed by both oracles (`D/chain2/full-A24.log`: the doors' family at its 2 086th batch, the net's at its 192nd face). | A hand pin in `netRecord.test.ts` beside 'three cuts …': the case above, the marks at (1500, 1000) of both arenas `[]`, so that the direction is held at every size. The item's next hardening round, else M4. |
+| N-s5c-2 | **No test holds 'the FIRST vertex put in' at the end a of the wedge of `outlineFault`** (`[a, b, q.pieces[1]]`): the mirror of N-s4c-2, which this round pins at the end b. Asked with the last vertex put in (mutant B3) the four loader files are green at 1 000 cases, and the two random oracles at full strength. The source is right: the piece that leaves the end a runs to the first vertex put in. | The built case (`D/probe/zz-chk-s5c.test.ts`), pin (b) of this round mirrored: on `halves()` the chain (4000, 2000)–(3000, 2087) at level 1, the lower half cut at x = 1000 and x = 3974 (pieces from 4000, 3974, 1000), the vertex (3974, 2000) moved to y = 2003: refused `bend`, 'a vertex put into a standing edge passes an edge that leaves its end'; at 2002 and 2000 it loads and the health check is green (`D/chain2/probe-c-clean.log`). Under B3 the load at 2003 answers `ok` (`D/chain2/probe-c-B3.log`). `D/chain2/full-B3.log`, `D/chain3/full-B3-net.log`. | The mirrored pin beside 'bend: a twice-split edge whose last vertex passes …' in `proveSubdivision.test.ts` (the probe's text is ready to take). For the session's ruling: read here as a further hardening test on a word of round S4, as N-s4c-2 was; the item's next hardening round, else M4. |
+| N-s5c-3 | The builder's ledger row L-1270 discloses one `git --version` against the lane's rule that no seat runs git; it read nothing of the repository. No clean-room matter: no path outside rule 1 was read. | `plat/CLEAN-ROOM.md` L-1270 | For the session: none needed beyond the disclosure. |
