@@ -7,7 +7,8 @@
 // first chain is not its highest, the junction kinds after a fallback to the lattice courses, and a spur cut before the
 // graph (Q52 A). And c-03 S5's: the spur kept where its shortcut would cut the plaza (N-c3-1), a shortcut that crosses
 // the part's own course, a smoothed course that crosses itself. And c-03 S6's (Q274): the guard of that cut's new join, a
-// deck span after a cut spur, and the towns the kernel refused because a course passed itself within `attractCm`.
+// deck span after a cut spur, and the towns the kernel refused because a course passed itself within `attractCm`. And
+// c-03 S7's: a town whose streets part 27 cm short of a gate.
 import { describe, expect, it } from 'vitest';
 import { err, STAGES, type Kernel, type KernelTx, type LatticePoint } from '@plat/kernel';
 import type { Cdeg } from '@plat/model';
@@ -460,4 +461,39 @@ describe('a town whose street would pass itself within attractCm is committed (c
       expect(run(straight, below(-27))).toEqual({ batches: 1, unsmoothed: 0 });
     });
   });
+});
+
+// Relief-3000 CITY 96 (Q318): a gate moved along its street to where the wall crosses it stands 27 cm from the node where two
+// old streets part. The way between the two lands on one vertex, and on both courses the batch was refused ('insertChain … empty').
+describe('streets that part less than 1 m from a gate part at the gate (c-03 S7; Q318)', () => {
+  const inward = (n: number, order: number, course: readonly (readonly [number, number])[], gate: readonly [number, number]): S4Route => ({
+    id: `gate:${String(n)}/in`,
+    order,
+    part: 'inward',
+    class: 'primary',
+    points: [{ at: P(0, 0), pin: 'attach', pinId: 'plaza:0', pinOrdinal: 0 }, ...course.map(([x, y]) => ({ at: P(x, y) })), { at: P(gate[0], gate[1]), pin: 'gate', pinId: `gate:${String(n)}` }],
+    spans: [],
+    from: { kind: 'plaza', id: 'plaza:0' },
+    to: { kind: 'gate', id: `gate:${String(n)}` },
+  });
+  for (const first of [0, 1]) {
+    it(`the part of gate:${String(first)} first: one merge into the gate, no chain under 1 m, the batch commits`, { timeout: 60_000 }, () => {
+      const site = smallSite(1);
+      const { plat, k } = kernelFor(site);
+      expect(commitOuterRing(site, k).ok).toBe(true);
+      // The fork on the town's side of gate:0.
+      const short: [number, number][] = [[10_000, 0], [17_500, 0], [19_973, 0]];
+      const routes = [inward(0, first, short, [20_000, 0]), inward(1, 1 - first, [...short, [19_000, 3000], [18_000, 6000]], [20_000, 9000])];
+      const r = commitRoutes(routes, k, { tables: tableView(), rung: 'CITY', spacingCm: 2500 });
+      expect(r.ok, r.ok ? '' : r.detail).toBe(true);
+      if (!r.ok) return;
+      expect(r.value.report.merges).toEqual([{ kept: P(20_000, 0), merged: P(19_973, 0), distanceCm: 27 }]);
+      for (const c of r.value.graph.chains) expect(c.lengthCm).toBeGreaterThanOrEqual(100);
+      // Every way one open path; the way to gate:1 leaves from gate:0 where the one to gate:0 comes first.
+      for (const [id, edges] of wayEdges(plat)) expect(() => wayLine(edges), id).not.toThrow();
+      const at = r.value.network.junctions.filter((j) => j.kind === 'gate').map((j) => j.arms.length);
+      expect(at.sort()).toEqual(first === 0 ? [1, 2] : [1, 1]);
+      if (first === 0) expect(r.value.network.ways.map((w) => [w.from, w.to])).toContainEqual([{ kind: 'gate', id: 'gate:0' }, { kind: 'gate', id: 'gate:1' }]);
+    });
+  }
 });

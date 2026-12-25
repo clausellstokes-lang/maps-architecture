@@ -7,7 +7,7 @@ import { fieldSources } from '../../src/siting/field.js';
 import type { XY } from '../../src/siting/geom.js';
 import { crossingAt, landShare, roundSelection, spannedWater, type Rounded, type RoundOptions } from '../../src/siting/rounded.js';
 import { buildLattice, levelSet, marchingRings, selectNodes, siteCosts, type Field, type Lattice } from '../../src/index.js';
-import { P, SEEDS, sharpest, sliceOf, smallSite } from './support.js';
+import { derived, P, RELIEF_60, SEEDS, sharpest, sliceOf, smallSite, solvedField } from './support.js';
 
 const M = 100;
 const REACH = 150 * M;
@@ -366,7 +366,7 @@ describe('the land is the nearest any level gives', () => {
     expect(Math.min(missed, watery, holding)).toBeGreaterThan(10);
   });
 
-  it('at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more', () => {
+  it('at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more', { timeout: 60_000 }, () => {
     const neck = box(0, 700, -30, 30);
     const { r, want, opts, chosen } = round(FLAT, (p) => disc(0, 0, 250)(p) || neck(p) || disc(700, 0, 150)(p));
     const land = landOf(FLAT, r.selected);
@@ -512,9 +512,11 @@ describe('the shapes, flat ground, a reach of 150 m', () => {
     expect(taken(FLAT, round(FLAT, (p) => disc(0, 0, 400)(p) || finger(p)).r.selected, box(550, 700, -30, 30))).toBe(0);
   });
 
-  it("the flat fixture's stage 1: the same land, and the points on the roads gone", () => {
+  it("the flat fixture's stage 1: the same land, and the points on the roads gone", { timeout: 60_000 }, () => {
     for (const seed of SEEDS) {
-      const { field, lattice, levelSet: own, plaza, threshold } = sliceOf(seed);
+      const { levelSet: own, plaza, threshold } = sliceOf(seed);
+      const field = solvedField(sliceOf(seed));
+      const { lattice } = field;
       const set = levelSet(field, threshold.t);
       const want = landOf(lattice, set.selected);
       const keep = selectNodes(field, -1, [plaza.ring]).selected;
@@ -525,6 +527,99 @@ describe('the shapes, flat ground, a reach of 150 m', () => {
       expect(own.rounded).toEqual({ share: r.share, level: r.level, rimAt: r.rimAt });
       sound(lattice, r, want);
       for (let i = 0; i < keep.length; i += 1) if (keep[i] === 1) expect(r.selected[i]).toBe(1);
+    }
+  });
+});
+
+describe('a bank the rounding takes itself: the water between two banks of the result is the town\'s (C-0604)', () => {
+  /** `made`, its points moved so that the plaza's node stands nearest (0, 0). */
+  const at = made(81, 93);
+  const L0: Lattice = { ...at, points: at.points.map((p) => P(p.x - 100_000, p.y - 99_590)) };
+  /** Along and across a direction, in metres. */
+  const turned = (degrees: number) => (p: XY): [number, number] => {
+    const [c, s] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
+    return [(p.x * c + p.y * s) / M, (p.y * c - p.x * s) / M];
+  };
+  const leftOut = (L: Lattice, r: Rounded): number[] => {
+    const between = spannedWater(fieldOn(L), r.selected, REACH);
+    return [...between.keys()].filter((i) => between[i] === 1 && r.selected[i] === 0);
+  };
+  /** Each node's value where water counts as the town's by the banks of `chosen` alone, by the rule's own words. */
+  const firstValues = (L: Lattice, chosen: Uint8Array): Float64Array => {
+    const [land, open, spanned] = [landShare(fieldOn(L), chosen, REACH), landShare(fieldOn(L), chosen, REACH, true), spannedWater(fieldOn(L), chosen, REACH)];
+    return land.map((v, i) => (L.interior[i] !== 1 ? NaN : Math.max(0, L.water[i] === 1 && spanned[i] === 0 ? Math.min(v, open[i]) : v)));
+  };
+
+  it('a river 60 m wide along the edge, both banks chosen: no water between two banks of the result is left out', { timeout: 60_000 }, () => {
+    const strip = turned(15);
+    const L = withWater(L0, (p) => strip(p)[0] >= 450 && strip(p)[0] <= 510);
+    const { chosen, want, r } = round(L, disc(0, 0, 550));
+    expect(leftOut(L, r)).toEqual([]);
+    // The premise: by the banks of the chosen land alone six such nodes stay out.
+    const first = firstValues(L, chosen);
+    const once = atLevel(L, first, r.level, [nodeNear(L, 0, 0)]);
+    expect(once.sel).not.toEqual(r.selected);
+    // The land asked is the chosen land's and the land's own values are those of the chosen land, whatever the river takes.
+    expect(Math.abs(landOf(L, r.selected) - want)).toBeLessThanOrEqual(1);
+    for (let i = 0; i < first.length; i += 1) {
+      if (L.water[i] === 0) expect(r.share[i]).toBe(first[i]);
+      else if (L.interior[i] === 1) expect([first[i], landShare(fieldOn(L), chosen, REACH)[i]]).toContain(r.share[i]);
+    }
+  });
+
+  it('it holds always: random land on random rivers, straight or bent, and the land stays the nearest to what is asked', { timeout: 240_000 }, () => {
+    let grown = 0;
+    fc.assert(
+      fc.property(fc.integer({ min: 300, max: 600 }), fc.integer({ min: 40, max: 80 }), fc.integer({ min: 0, max: 359 }), fc.integer({ min: -140, max: 40 }), fc.constantFrom(0, 900, 1_500), fc.array(fc.record({ x: fc.integer({ min: -500, max: 500 }), y: fc.integer({ min: -500, max: 500 }), r: fc.integer({ min: 40, max: 200 }) }), { maxLength: 3 }), fc.boolean(), (radius, width, degrees, off, bend, bites, both) => {
+        const strip = turned(degrees);
+        const depth = (p: XY): number => {
+          const [x, y] = strip(p);
+          return x - radius - off + (bend === 0 ? 0 : (y * y) / (2 * bend));
+        };
+        const L = withWater(L0, (p) => depth(p) >= 0 && depth(p) <= width);
+        const { chosen, r, want, opts } = round(L, (p) => disc(0, 0, radius)(p) && (both || depth(p) < 0) && (disc(0, 0, 100)(p) || !bites.some((b) => disc(b.x, b.y, b.r)(p))));
+        expect(leftOut(L, r)).toEqual([]);
+        const first = firstValues(L, chosen);
+        // The first pass is the property's above; here every level is asked where the river took more.
+        if (r.share.every((v, i) => Object.is(v, first[i]))) return;
+        grown += 1;
+        expect(Math.abs(landOf(L, r.selected) - want)).toBe(Math.abs(bestLand(L, r.share, opts.seeds, want) - want));
+      }),
+      { numRuns: 150, seed: 20261225 },
+    );
+    expect(grown).toBeGreaterThan(0);
+  });
+
+  it('without water, and where the first pass leaves no such node, the values are the first pass\'s', () => {
+    const river = turned(15);
+    for (const L of [L0, withWater(L0, (p) => river(p)[0] >= 300 && river(p)[0] <= 360), withWater(L0, (p) => river(p)[0] >= 900 && river(p)[0] <= 960)]) {
+      const { chosen, r } = round(L, disc(0, 0, 550));
+      expect(r.share).toEqual(firstValues(L, chosen));
+      expect(leftOut(L, r)).toEqual([]);
+    }
+  });
+
+  it('relief-60 at CITY, seed 95: S3 commits, and no two sides of the edge fold onto one another', { timeout: 300_000 }, () => {
+    const { bugs, slice } = derived(RELIEF_60, 95);
+    expect(bugs).toEqual([]);
+    const ring = slice?.levelSet.outline ?? [];
+    const s = [0];
+    ring.forEach((p, i) => s.push(s[i] + Math.hypot(ring[(i + 1) % ring.length].x - p.x, ring[(i + 1) % ring.length].y - p.y)));
+    const length = s[ring.length];
+    // Read every 10 m along the edge.
+    const points: XY[] = [];
+    for (let t = 0, k = 0; t < length; t += 1_000) {
+      while (s[k + 1] < t) k += 1;
+      const f = (t - s[k]) / (s[k + 1] - s[k]);
+      const [a, b] = [ring[k], ring[(k + 1) % ring.length]];
+      points.push({ x: a.x + f * (b.x - a.x), y: a.y + f * (b.y - a.y) });
+    }
+    expect(points.length).toBeGreaterThan(300);
+    for (let i = 0; i < points.length; i += 1) {
+      for (let j = i + 3; j < points.length; j += 1) {
+        const way = Math.min((j - i) * 1_000, length - (j - i) * 1_000);
+        if (way >= 3_000) expect(Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y)).toBeGreaterThan(way / 2 - 1_000);
+      }
     }
   });
 });

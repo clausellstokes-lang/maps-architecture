@@ -30,19 +30,24 @@
 // and T are read before the rounding. An unwalled stage 1 has no reach and stays as T gives it.
 // A route that doubles back on itself is laid again when all this has settled (course.ts, called in `finish`; C-0603): `routes` are
 // the courses S4 commits, `solvedRoutes` the list T was last derived from. T, the boundary and the gates are the latter's.
+// The courses are searched over twelve directions (wide.ts; C-0604). Two that have met stay one to the plaza, and in the land to
+// the frame (join.ts). Last of all, when the boundary, the gates and the courses have been read, the middle nodes of the courses' long
+// steps are laid onto their lines (`straighten`): the slice's lattice is that one, in every field it hands on.
 // The wall's course may slide a gate along its route (§4.4 S5a *Trace*): `withGatesAt` gives the slice that names the new
 // points, for every later stage to read.
 import { CONCERNS, err, ok, STAGES, type KernelResult, type LatticePoint } from '@plat/kernel';
 import type { Destination, GateSite } from '@plat/model';
 import { workLimitOf, loadWorkLimits } from '@plat/tables';
-import { layCourses, meetAgain } from './course.js';
+import { bendsOf, layCourses, meetAgain } from './course.js';
 import { fieldT, stageThreshold, type FieldOptions } from './field.js';
 import { clearPoint, GATE_CLEAR_CM, gateCount, gatePicks, gatesOnBoundary } from './gates.js';
 import { angularGap, bearingCdeg, distToSegment2, HA_CM2, quot } from './geom.js';
+import { joinCourses } from './join.js';
 import { buildLattice, inWater, nearShore, siteCosts } from './lattice.js';
 import { levelSet, movedOutline, type LevelSetOptions } from './levelset.js';
 import { plaza as drawPlaza } from './plaza.js';
 import { gateRoutes, plazaTree, rerouteOutside, resolveOffDecks } from './routes.js';
+import { straighten } from './wide.js';
 import type { Field, Gate, GatePick, GateRoute, GateRung, Lattice, LevelSet, S3Slice, Site, Threshold, UnservedRoute } from './types.js';
 
 /** The slice's options: a requested N₁, requested bearings, the water pull, route.nodes' limit, F-WALL's attempts. */
@@ -310,10 +315,10 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
 function finish(
   site: Site,
   thePlaza: ReturnType<typeof drawPlaza>,
-  lattice: Lattice,
+  solvedOn: Lattice,
   pickSet: LevelSet,
   n: number,
-  picks: GatePick[],
+  settledPicks: GatePick[],
   settledRoutes: GateRoute[],
   solvedRoutes: GateRoute[],
   b: ReturnType<typeof boundaryOf>,
@@ -325,11 +330,17 @@ function finish(
 ): S3Slice {
   // The gates (a route that never leaves the selection gives none: reported with the unserved).
   // The boundary's outline keeps the gates as its vertices (the trace pins them, M0-c-02), a gate beside a shore moved.
-  const pinned = pinGates(lattice, b.field, b.threshold.t, round, b.gates.filter((g) => g !== null));
-  // The courses S4 commits: each gate's lattice edge stays, so do the boundary and T.
+  const pinned = pinGates(solvedOn, b.field, b.threshold.t, round, b.gates.filter((g) => g !== null));
+  // The courses S4 commits: each gate's lattice edge stays, so do the boundary and T. Then those that have met are one.
   const nearCm = site.tables.table('ways').num('primary', 'separationM') * 100;
-  const laid = layCourses(lattice, settledRoutes, pinned.gates, { selected: b.set.selected, picks, nearCm, limit });
-  const { routes, gates } = laid;
+  const joinCm = site.tables.table('walls').num('gateLaw', 'joinM') * 100;
+  const { selected } = b.set;
+  const laid = layCourses(solvedOn, settledRoutes, pinned.gates, { selected, picks: settledPicks, nearCm, limit });
+  const { routes, gates } = joinCourses(solvedOn, laid.routes, laid.gates, { selected, picks: settledPicks, joinCm });
+  // The lattice the roads lie on. What was read of the one they were solved on stands: no node beside the boundary moves.
+  const lattice = straighten(solvedOn, routes, selected);
+  const field: Field = { ...b.field, lattice };
+  const picks = settledPicks.map((p) => ({ ...p, at: lattice.points[p.node] }));
   const gateSites: GateSite[] = gates.map((g) => ({ ordinal: g.ordinal, at: g.at, bearingCdeg: g.bearingCdeg as GateSite['bearingCdeg'], kind: 'main', forced: false }));
   const destinations: Destination[] = [];
   thePlaza.ring.forEach((p: LatticePoint, i: number) => destinations.push({ id: `plaza:0/attach:${String(i)}`, kind: 'plaza_attach', at: p }));
@@ -338,14 +349,14 @@ function finish(
     site,
     plaza: thePlaza,
     lattice,
-    pickSet,
+    pickSet: { ...pickSet, field: { ...pickSet.field, lattice } },
     n,
     picks,
     routes,
     solvedRoutes,
-    field: b.field,
+    field,
     threshold: b.threshold,
-    levelSet: pinned.set,
+    levelSet: { ...pinned.set, field },
     gates,
     gateSites,
     destinations,
@@ -356,7 +367,7 @@ function finish(
       unserved,
       shortfallCm2: b.threshold.shortfallCm2,
       gatesDropped: Math.max(0, n - gates.length),
-      nearCm: laid.nearCm,
+      nearCm: gates.map((g) => Math.round(bendsOf((routes.find((r) => r.ordinal === g.ordinal) as GateRoute).nodes.map((v) => lattice.points[v]), nearCm).nearCm)),
       meetAgain: meetAgain(routes),
     },
   };

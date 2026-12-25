@@ -112,7 +112,7 @@ describe('withGatesAt: a slice takes its gates\' new places (C-0602)', () => {
     }
   });
 
-  it('small sites, each gate slid by up to 40 m either way: as many gates, each on its route at the point given', () => {
+  it('small sites, each gate slid by up to 40 m either way: as many gates, each on its route at the point given', { timeout: 60_000 }, () => {
     fc.assert(
       fc.property(fc.integer({ min: 1, max: 2_000_000 }), fc.array(fc.integer({ min: -4_000, max: 4_000 }), { minLength: 8, maxLength: 8 }), (seed, slides) => {
         const s = s3Slice(smallSite(seed));

@@ -71,6 +71,21 @@ export interface Costs {
   deckPenalty: number;
 }
 
+/**
+ * The long steps of a lattice (C-0604; wide.ts), by 6·i + d for the one from node i between its directions d and d + 1: to its
+ * second neighbour there, across the short edge between the two nodes it passes.
+ */
+export interface LongSteps {
+  /** The node it leads to, −1 where there is none: one of the four short edges beside it is closed or takes a deck. */
+  readonly to: Int32Array;
+  /** The §4.3 cost of the straight segment (+∞ where there is none). */
+  readonly weight: Float64Array;
+  /** The one of the two nodes it passes through which a course writes it as two short steps; the same both ways. */
+  readonly middle: Int32Array;
+  /** The least a long step costs per cm. */
+  readonly minCostPerCm: number;
+}
+
 /** §4.3's candidate lattice with its edge costs (§4.2 S3 (3)). */
 export interface Lattice {
   spacingCm: number;
@@ -97,6 +112,8 @@ export interface Lattice {
   length: Float64Array;
   /** The least cost per cm of any passable edge (the A* heuristic's factor). */
   minCostPerCm: number;
+  /** The long steps the roads' courses may take beside the edges (C-0604). Absent: courses are searched over the six directions. */
+  long?: LongSteps | undefined;
   /** The largest distance of a rim node from the frame's edge (cm): the heuristic's slack. */
   rimInsetCm: number;
   /** The frame rectangle the lattice covers. */
@@ -138,12 +155,15 @@ export interface GateRoute {
   attachIndex: number;
   /** The lattice nodes from the attach node through the pick to the rim. */
   nodes: number[];
+  /** Those of `nodes` that are the middle nodes of its long steps (C-0604), which the slice lays onto their lines (wide.ts). */
+  middles: number[];
   /** Index of the pick within `nodes`; on a route that no longer passes it, at most the gate's inside node's. */
   pickAt: number;
   /** The direction from the pick to the rim node the route ends at (cdeg; after a reroute, from its gate), or the requested bearing. */
   bearingCdeg: number;
+  /** The lattice's own cost along `nodes`. */
   cost: number;
-  /** route.nodes charged by the route's searches beyond the pick. */
+  /** route.nodes charged by the route's own searches. */
   charged: number;
 }
 
@@ -245,13 +265,17 @@ export interface Plaza {
 export interface S3Slice {
   site: Site;
   plaza: Plaza;
+  /** The lattice as the roads lie on it: the middle nodes of their long steps moved onto their lines (C-0604). Every field here has it. */
   lattice: Lattice;
   /** The pick contour (the a = 1 field's level set of stage 1's land). */
   pickSet: LevelSet;
   /** N₁ by the land law (or the request). */
   n: number;
   picks: GatePick[];
-  /** The routes in the courses S4 commits and the strips are cut along: those of (5) to (7), each laid again where it doubles back (C-0603). */
+  /**
+   * The routes in the courses S4 commits and the strips are cut along: those of (5) to (7), each laid again where it doubles back
+   * (C-0603), those that meet joined (C-0604).
+   */
   routes: GateRoute[];
   /** `field`'s road set: the routes as (5) solved them, a rerouted one as rerouted. Whoever recomputes `field` reads these. */
   solvedRoutes: GateRoute[];

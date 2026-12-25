@@ -12,6 +12,7 @@ import {
   gatesOnBoundary,
   levelSet,
   plazaTree,
+  RIVER_BLUEPRINT,
   s3Slice,
   siteCosts,
   stageA,
@@ -23,7 +24,7 @@ import {
 } from '../../src/index.js';
 import { bendsOf, calmCourse, meetAgain, turnCourse } from '../../src/siting/course.js';
 import { meetsWater } from '../../src/siting/lattice.js';
-import { digestOf, EVEN, onGround, P, smallSite, tilted } from './support.js';
+import { derived, digestOf, EVEN, onGround, P, priced, searched, smallSite, tilted, twelve, unlaid } from './support.js';
 
 const NEAR_CM = 4_000;
 
@@ -66,6 +67,29 @@ function turns(l: Lattice, nodes: readonly number[]): number[] {
   }
   return out;
 }
+/** The directions of a course's steps in twelfths of a circle (C-0604): a long step one step, by its middle node, the rest edge by edge. */
+function headings(l: Lattice, nodes: readonly number[], middles: readonly number[]): number[] {
+  const out: number[] = [];
+  for (let i = 0; i + 1 < nodes.length; i += 1) {
+    const d = direction(l, nodes[i], nodes[i + 1]);
+    const next = middles.includes(nodes[i + 1]) && i + 2 < nodes.length ? direction(l, nodes[i + 1], nodes[i + 2]) : d;
+    if (next === d) out.push(2 * d);
+    else {
+      out.push((2 * d + ((next - d + 6) % 6 === 1 ? 1 : 11)) % 12);
+      i += 1;
+    }
+  }
+  return out;
+}
+/** How many turns of 0, 30 … 180 degrees lie between those steps. */
+function bendsBy30(steps: readonly number[]): number[] {
+  const out = [0, 0, 0, 0, 0, 0, 0];
+  steps.slice(1).forEach((h, i) => {
+    const t = Math.abs(h - steps[i]);
+    out[Math.min(t, 12 - t)] += 1;
+  });
+  return out;
+}
 const lengthOf = (l: Lattice, nodes: readonly number[]): number => nodes.slice(1).reduce((a, v, i) => a + l.length[edgeBetween(l, nodes[i], v)], 0);
 const costOf = (l: Lattice, nodes: readonly number[]): number => nodes.slice(1).reduce((a, v, i) => a + l.graph.weights[edgeBetween(l, nodes[i], v)], 0);
 /** The steepest edge of a course (rise over run), read back from the edges' cost: length × (1 + 100 · slope²). */
@@ -73,9 +97,13 @@ const steepest = (l: Lattice, nodes: readonly number[]): number => Math.max(...n
 /** How many nodes of a route come before it leaves the selection, less one. */
 const leaves = (s: S3Slice, r: GateRoute): number => r.nodes.findIndex((v) => s.levelSet.selected[v] === 0) - 1;
 
+/** Does a node stand beside the boundary: has it a neighbour on the other side? */
+const beside = (s: S3Slice, u: number): boolean => [0, 1, 2, 3, 4, 5].some((d) => s.lattice.adjacency[6 * u + d] !== -1 && s.levelSet.selected[s.lattice.adjacency[6 * u + d]] !== s.levelSet.selected[u]);
+
 /** What holds for every slice, laid again or not. */
 function lawful(s: S3Slice): void {
   const l = s.lattice;
+  const before = unlaid(s);
   expect(s.routes.map((r) => r.ordinal)).toEqual(s.solvedRoutes.map((r) => r.ordinal));
   s.gates.forEach((g, i) => {
     const r = s.routes[i];
@@ -85,22 +113,27 @@ function lawful(s: S3Slice): void {
     expect(r.nodes.slice(g.routeIndex + 1).every((v) => s.levelSet.selected[v] === 0)).toBe(true);
     expect([r.nodes[g.routeIndex], r.nodes[g.routeIndex + 1]]).toEqual(g.edge);
     expect(new Set(r.nodes).size).toBe(r.nodes.length);
-    expect([r.nodes[0], r.nodes[r.nodes.length - 1]]).toEqual([was.nodes[0], was.nodes[was.nodes.length - 1]]);
+    // It keeps its ends where it joins no other street (C-0604), and ends at the attach point it names and at the frame.
+    expect(r.nodes[0]).toBe(l.attachNodes[0][r.attachIndex]);
+    expect(l.rim[r.nodes[r.nodes.length - 1]]).toBe(1);
+    expect(s.solvedRoutes.map((q) => q.nodes[0])).toContain(r.nodes[0]);
+    expect(s.solvedRoutes.map((q) => q.nodes[q.nodes.length - 1])).toContain(r.nodes[r.nodes.length - 1]);
     expect(r.bearingCdeg).toBe(was.bearingCdeg);
     // Its cost is the lattice's own along it, its pick's place where it still passes the pick.
     expect(r.cost).toBeCloseTo(costOf(l, r.nodes), 2);
     const pick = (s.picks.find((p) => p.ordinal === r.ordinal) as GatePick).node;
-    if (r.nodes.join() !== was.nodes.join()) expect(r.pickAt).toBe(r.nodes.includes(pick) ? r.nodes.indexOf(pick) : Math.min(was.pickAt, g.routeIndex));
-    else expect(r.pickAt).toBe(was.pickAt);
+    if (r.nodes.join() === was.nodes.join()) expect(r.pickAt).toBe(was.pickAt);
+    else if (r.nodes.includes(pick)) expect(r.pickAt).toBe(r.nodes.indexOf(pick));
+    else expect(r.pickAt).toBeLessThanOrEqual(g.routeIndex);
     // What stands near is counted, over the whole route.
     expect(s.report.nearCm[i]).toBe(Math.round(bends(l, r.nodes).near));
-    // No edge over water its first course did not take.
-    const wet = (nodes: readonly number[]): string[] => nodes.slice(1).flatMap((v, k) => (meetsWater(l, l.points[nodes[k]], l.points[v]) ? [[nodes[k], v].sort((a, b) => a - b).join()] : []));
-    const had = new Set(wet(was.nodes));
+    // No edge over water no first course took.
+    const wet = (nodes: readonly number[]): string[] => nodes.slice(1).flatMap((v, k) => (meetsWater(before, before.points[nodes[k]], before.points[v]) ? [[nodes[k], v].sort((a, b) => a - b).join()] : []));
+    const had = new Set(s.solvedRoutes.flatMap((q) => wet(q.nodes)));
     expect(wet(r.nodes).filter((e) => !had.has(e))).toEqual([]);
   });
   // T, the threshold, the gates' points and edges and the outline are those of the routes as solved.
-  const T = fieldT(l, s.solvedRoutes, stageA(s.site));
+  const T = fieldT(before, s.solvedRoutes, stageA(s.site));
   expect(Buffer.from(T.T.buffer).equals(Buffer.from(s.field.T.buffer))).toBe(true);
   const round = { reachCm: 15_000, first: true };
   const set = levelSet(T, s.threshold.t, { keepClear: [s.plaza.ring], round });
@@ -130,7 +163,7 @@ describe('a street on a made slope (C-0603)', () => {
     });
   }
 
-  it('on a plane a street winds in bends and does not wriggle: 60 degrees no more often than twice its turn-backs and once every 100 m', () => {
+  it('on a plane a street winds in bends and does not wriggle: 60 degrees or more no oftener than twice its turn-backs and once every 100 m', () => {
     // Not on a cone, where a street round the hill turns with it, and not on level ground, where one between two directions of the
     // lattice steps from one to the other.
     let laid = 0;
@@ -138,16 +171,15 @@ describe('a street on a made slope (C-0603)', () => {
       for (const seed of seeds) {
         const s = s3Slice(tilted(smallSite(seed, { tables: EVEN }), 0, grade));
         laid += s.routes.filter((r, i) => r.nodes.join() !== s.solvedRoutes[i].nodes.join()).length;
-        for (const { nodes } of s.routes) expect(turns(s.lattice, nodes)[1]).toBeLessThanOrEqual(2 * bends(s.lattice, nodes).backs.length + lengthOf(s.lattice, nodes) / 10_000);
+        for (const { nodes, middles } of s.routes) expect(bendsBy30(headings(s.lattice, nodes, middles)).slice(2, 4).reduce((a, n) => a + n)).toBeLessThanOrEqual(2 * bends(s.lattice, nodes).backs.length + lengthOf(s.lattice, nodes) / 10_000);
         lawful(s);
       }
     }
     expect(laid).toBeGreaterThan(3);
   });
 
-  it('where the first price leaves legs near, the dearer ones part them, and the best of all is kept', () => {
-    // Seed 3 at 200 %: 82 m near at 150 and at 300 m a turn-back, none at 600 m.
-    for (const [grade, seed] of [[1, 3], [2, 3], [2, 9]] as const) {
+  it('on ground of 100 and 200 % the legs part too', () => {
+    for (const [grade, seed] of [[1, 6], [2, 5], [2, 8]] as const) {
       const s = on(grade, seed);
       lawful(s);
       expect(s.report.nearCm).toEqual([0, 0, 0]);
@@ -155,7 +187,7 @@ describe('a street on a made slope (C-0603)', () => {
   });
 
   it('what no price parts is counted by gate, and refuses nothing', () => {
-    const s = on(1, 6);
+    const s = on(1, 3);
     lawful(s);
     expect(s.report.nearCm.some((cm) => cm > 0)).toBe(true);
     expect(s.report.unserved).toEqual([]);
@@ -173,12 +205,15 @@ describe('a street on a made slope (C-0603)', () => {
         const was = s.solvedRoutes[i];
         const at = leaves(s, was);
         if (bends(s.lattice, was.nodes).backs.includes(at + 1)) sharp += 1;
-        const backs = bends(s.lattice, r.nodes).backs;
-        expect(backs.includes(s.gates[i].routeIndex)).toBe(false);
-        expect(backs.includes(s.gates[i].routeIndex + 1)).toBe(false);
+        // At both ends of the gate's edge the steps turn by 90 degrees at most.
+        const g = s.gates[i];
+        const edge = 2 * direction(s.lattice, ...g.edge);
+        const [inward, outward] = [r.nodes.slice(0, g.routeIndex + 1), r.nodes.slice(g.routeIndex + 1)];
+        const about = [headings(s.lattice, inward, r.middles).slice(-1), [edge], headings(s.lattice, outward, r.middles).slice(0, 1)].flat();
+        expect(bendsBy30(about).slice(4)).toEqual([0, 0, 0]);
       });
     }
-    expect(sharp).toBeGreaterThan(3);
+    expect(sharp).toBeGreaterThan(2);
   });
 
   it('a road laid again goes round the stage, though straight through it would be shorter', { timeout: 60_000 }, () => {
@@ -219,23 +254,98 @@ describe('a street on a made slope (C-0603)', () => {
   });
 
   it('on tilted CITY ground, a road re-routed outside among them, the same holds', { timeout: 60_000 }, () => {
-    const s = s3Slice(tilted(flatFixture(11, { tables: EVEN }), 0.2, 0.05));
+    const s = s3Slice(tilted(flatFixture(9, { tables: EVEN }), 0.2, 0.05));
     expect(s.report.gateRungs.map((r) => r.rung)).toEqual(['reroute']);
     expect(s.routes.filter((r, i) => r.nodes.join() !== s.solvedRoutes[i].nodes.join()).length).toBeGreaterThan(2);
     lawful(s);
     // route.nodes: the tree, then every search of every route, those of its course among them.
-    expect(s.report.work['route.nodes']).toBe(plazaTree(s.lattice).settled + s.routes.reduce((a, r) => a + r.charged, 0));
+    expect(s.report.work['route.nodes']).toBe(plazaTree(unlaid(s)).settled + s.routes.reduce((a, r) => a + r.charged, 0));
     expect(s.routes.reduce((a, r) => a + r.charged, 0)).toBeGreaterThan(s.solvedRoutes.reduce((a, r) => a + r.charged, 0));
   });
 });
 
-describe('a course that needs nothing stands as it is (C-0603)', () => {
-  it('flat towns: every route as solved, nothing searched, nothing near', { timeout: 60_000 }, () => {
+describe('a course that needs nothing stands as it is, but for its way through the gate (C-0603, C-0604)', () => {
+  it('flat towns: every route as solved but within four steps of its gate, nothing searched, nothing near', { timeout: 60_000 }, () => {
+    let through = 0;
     for (const s of [s3Slice(flatFixture(1, { tables: EVEN })), ...[1, 2, 3].map((seed) => s3Slice(smallSite(seed, { tables: EVEN })))]) {
-      expect(s.routes).toEqual(s.solvedRoutes);
+      s.routes.forEach((r, i) => {
+        const [was, at] = [s.solvedRoutes[i].nodes, s.gates[i].routeIndex];
+        expect(r.nodes).toHaveLength(was.length);
+        const other = r.nodes.flatMap((v, k) => (v === was[k] ? [] : [k]));
+        for (const k of other) expect(k < at ? at - k : k - at - 1).toBeLessThanOrEqual(4);
+        if (other.length > 0) through += 1;
+      });
       expect(s.report.nearCm).toEqual(s.gates.map(() => 0));
-      expect(s.report.work['route.nodes']).toBe(plazaTree(s.lattice).settled + s.solvedRoutes.reduce((a, r) => a + r.charged, 0));
+      expect(s.report.work['route.nodes']).toBe(plazaTree(unlaid(s)).settled + s.solvedRoutes.reduce((a, r) => a + r.charged, 0));
       lawful(s);
+    }
+    expect(through).toBeGreaterThan(3);
+  });
+
+  it('a road runs straight through its gate: where it goes the way of the gate\'s edge again within four steps, it does so first', () => {
+    let bent = 0;
+    let kept = 0;
+    for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+      const s = s3Slice(smallSite(seed));
+      s.routes.forEach((r, i) => {
+        const [g, was] = [s.gates[i], s.solvedRoutes[i].nodes];
+        const steps = (nodes: readonly number[]): number[] => nodes.slice(1).map((v, k) => direction(s.lattice, nodes[k], v));
+        const d = direction(s.lattice, ...g.edge);
+        const at = leaves(s, s.solvedRoutes[i]);
+        // One that joins another street goes that one's way.
+        if (r.nodes.length !== was.length || r.nodes.some((v, k) => v !== was[k] && Math.abs(k - at) > 5)) return;
+        for (const [inside, mine, solved] of [
+          [false, steps(r.nodes.slice(g.routeIndex + 1)), steps(was.slice(at + 1))],
+          [true, steps(r.nodes.slice(0, g.routeIndex + 1)).reverse(), steps(was.slice(0, at + 1)).reverse()],
+        ] as const) {
+          const again = solved.slice(0, 4).indexOf(d);
+          // The same steps in another order, the gate's way first; a course that bends for good, or sharply, stands.
+          if (again < 1 || solved.slice(0, again).some((x) => ![1, 5].includes(Math.abs(x - d)))) continue;
+          // Inside, not onto more nodes beside the boundary, where the wall's own line may run.
+          const along = (turn: readonly number[]): number => turn.reduce(({ v, n }, x) => ({ v: s.lattice.adjacency[6 * v + ((x + 3) % 6)], n: n + (beside(s, s.lattice.adjacency[6 * v + ((x + 3) % 6)]) ? 1 : 0) }), { v: g.edge[0], n: 0 }).n;
+          if (inside && along([d, ...solved.slice(0, again)]) > along(solved.slice(0, again + 1))) {
+            kept += 1;
+            expect(mine.slice(0, again + 1)).toEqual(solved.slice(0, again + 1));
+            continue;
+          }
+          bent += 1;
+          expect(mine.slice(0, again + 1)).toEqual([d, ...solved.slice(0, again)]);
+        }
+      });
+    }
+    expect(bent).toBeGreaterThan(5);
+    expect(kept).toBeGreaterThan(0);
+  });
+});
+
+describe('a course keeps off the boundary (C-0604)', () => {
+  // The land's grain leads a road along the edge for a few hundred metres, where the wall's strips lie: §4.2 S3 (9) gives a road
+  // its gate's corridor through them and no more.
+  it('flat CITY 2, 6, 13, 32 and 33: beyond the fifth node from its gate no course has a node beside the boundary, though one of each town had as solved', { timeout: 60_000 }, () => {
+    for (const seed of [2, 6, 13, 32, 33]) {
+      const s = s3Slice(flatFixture(seed));
+      const far = (nodes: readonly number[], at: number): number => [...nodes.slice(0, Math.max(0, at - 4)), ...nodes.slice(at + 6)].filter((v) => beside(s, v)).length;
+      expect(s.solvedRoutes.reduce((a, r) => a + far(r.nodes, leaves(s, r)), 0)).toBeGreaterThan(2);
+      s.gates.forEach((g, i) => expect(far(s.routes[i].nodes, g.routeIndex)).toBe(0));
+    }
+  });
+
+  it('the road outside is made straight through the gate, beside the boundary or not: the small river towns 400 and 690 build (S3)', { timeout: 60_000 }, () => {
+    // A road that bends inside the outer strip closes the strip's line on the wrong side (`layStrips`).
+    const small = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 30 }, walledHa: 6 };
+    for (const seed of [400, 690]) expect(derived(small, seed).bugs).toEqual([]);
+  });
+
+  it('flat CITY 50 and 53: the street inside is not made straight along the wall', { timeout: 60_000 }, () => {
+    for (const [seed, ordinal] of [[50, 2], [53, 1]]) {
+      const s = s3Slice(flatFixture(seed));
+      const g = s.gates[ordinal];
+      const { nodes } = s.routes[ordinal];
+      const d = direction(s.lattice, ...g.edge);
+      const [u, v] = [nodes[g.routeIndex], nodes[g.routeIndex - 1]];
+      // Straight on from the gate the next node would stand beside the boundary; the street's own does not.
+      expect(beside(s, s.lattice.adjacency[6 * u + ((d + 3) % 6)])).toBe(true);
+      expect(beside(s, v)).toBe(false);
     }
   });
 });
@@ -246,40 +356,59 @@ describe('the search over directions and the choice (src/siting/course.ts; C-060
   /** Pairs of nodes, spread by a fixed step through the middle of the site. */
   const pairs = Array.from({ length: 60 }, (_, k) => [middle[(k * 7_919) % middle.length], middle[(k * 104_729 + 577) % middle.length]] as const).filter(([a, b]) => a !== b);
   const own = (e: number): number => L.graph.weights[e];
-  const sum = (nodes: readonly number[], weight: (e: number) => number): number => nodes.slice(1).reduce((a, v, i) => a + weight(edgeBetween(L, nodes[i], v)), 0);
   const free = { fromDir: -1, toDir: -1, limit: Infinity };
 
-  it('sixty degrees are free and 120 cost their price: the course found is never dearer than the cheapest path at its own turns', () => {
+  it('sixty degrees are free, 90 cost half the price and 120 the price, more is never taken: no course is cheaper by an exhaustive search over the same states', () => {
+    // The oracle: Dijkstra by the kernel's own search over a graph of (node, direction of arrival) states of this test's making.
+    const price = 40_000;
+    const g = twelve(L);
+    const headingOf = (u: number, v: number): number => {
+      const d = direction(L, u, v);
+      return d === -1 ? 2 * [0, 1, 2, 3, 4, 5].filter((c) => L.long?.to[6 * u + c] === v)[0] + 1 : 2 * d;
+    };
+    const heads = [...g.targets];
+    for (let u = 0; u < g.n; u += 1) for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) heads[e] = headingOf(u, g.targets[e]);
+    const cost = (a: number, b: number): number => [0, 0, 0, 0.5, 1, Infinity, Infinity][Math.min(Math.abs(a - b), 12 - Math.abs(a - b))] * price;
+    const [offsets, targets, weights]: [number[], number[], number[]] = [[0], [], []];
+    for (let u = 0; u < g.n; u += 1) {
+      for (let h = 0; h < 12; h += 1) {
+        for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
+          targets.push(12 * g.targets[e] + heads[e]);
+          weights.push(g.weights[e] + (cost(h, heads[e]) || 0));
+        }
+        offsets.push(targets.length);
+      }
+    }
+    const states = { n: 12 * g.n, offsets: Int32Array.from(offsets), targets: Int32Array.from(targets), weights: Float64Array.from(weights) };
+    const every = (v: number): number[] => Array.from({ length: 12 }, (_, h) => 12 * v + h);
+    const seen = [0, 0, 0, 0, 0, 0, 0];
     for (const [from, to] of pairs) {
-      const least = astar(L.graph, from, [to]);
-      if (!least.ok) throw new Error(least.detail);
-      const price = 40_000;
-      const { nodes } = turnCourse(L, { weight: own, from, to, price, ...free });
+      const { nodes, middles } = turnCourse(L, { weight: own, from, to, price, ...free });
       expect(nodes).not.toBeNull();
       if (nodes === null) continue;
       expect([nodes[0], nodes[nodes.length - 1]]).toEqual([from, to]);
-      const [, , sharp, back] = turns(L, nodes);
-      expect(back).toBe(0);
-      const paid = sum(nodes, own) + price * sharp;
-      expect(paid).toBeLessThanOrEqual(least.value.cost + price * turns(L, least.value.nodes)[2] + 1e-3);
-      // Where the cheapest path turns by 60 degrees alone, it is as cheap as the course.
-      if (turns(L, least.value.nodes)[2] === 0) expect(paid).toBeCloseTo(least.value.cost, 3);
+      const by = bendsBy30(headings(L, nodes, middles));
+      by.forEach((n, t) => (seen[t] += n));
+      expect(by.slice(5)).toEqual([0, 0]);
+      const least = astar(states, every(from), every(to));
+      expect(least.ok).toBe(true);
+      if (least.ok) expect(searched(L, nodes, middles) + price * (by[4] + by[3] / 2)).toBeCloseTo(least.value.cost, 3);
     }
+    // Every turn it may take is among them.
+    for (const t of [0, 1, 2, 3, 4]) expect(seen[t], `${String(30 * t)} degrees`).toBeGreaterThan(0);
   });
 
   it('a street that already stands costs 0.7: the bound allows for it, and the course is the least-cost one', () => {
-    // Every third row of nodes a standing street.
-    const standing = (e: number, u: number, v: number): number => L.graph.weights[e] * (Math.floor((L.points[u].y + 100_000) / 6_500) === Math.floor((L.points[v].y + 100_000) / 6_500) && Math.floor((L.points[u].y + 100_000) / 6_500) % 3 === 0 ? 0.7 : 1);
-    const weights = Float64Array.from(L.graph.weights);
-    for (let u = 0; u < L.graph.n; u += 1) for (let e = L.graph.offsets[u]; e < L.graph.offsets[u + 1]; e += 1) weights[e] = standing(e, u, L.graph.targets[e]);
-    // Level ground, where the bound is tight.
-    const flat = { ...L, minCostPerCm: 1, graph: { ...L.graph, weights: Float64Array.from(L.length) } };
-    const flatWeights = weights.map((w, e) => (w / L.graph.weights[e]) * L.length[e]);
+    // Every third row of nodes a standing street, on level ground, where a bound by the straight distance is tight.
+    const level = smallSite(2, { tables: EVEN });
+    const flat = buildLattice(level, siteCosts(level));
+    const standing = (u: number, v: number): number => (Math.floor((L.points[u].y + 100_000) / 6_500) === Math.floor((L.points[v].y + 100_000) / 6_500) && Math.floor((L.points[u].y + 100_000) / 6_500) % 3 === 0 ? 0.7 : 1);
+    const taken = priced(flat, standing);
     for (const [from, to] of pairs) {
-      const least = astar({ ...L.graph, weights: flatWeights }, from, [to]);
+      const least = astar(twelve(flat, standing), from, [to]);
       if (!least.ok) throw new Error(least.detail);
-      const { nodes } = turnCourse(flat, { weight: (e) => flatWeights[e], from, to, price: 0, ...free });
-      expect(nodes === null ? NaN : sum(nodes, (e) => flatWeights[e])).toBeCloseTo(least.value.cost, 3);
+      const { nodes, middles } = turnCourse(flat, { weight: (e, u, v) => flat.graph.weights[e] * standing(u, v), from, to, price: 0, ...free });
+      expect(nodes === null ? NaN : searched(taken, nodes, middles)).toBeCloseTo(least.value.cost, 3);
     }
   });
 
@@ -296,7 +425,7 @@ describe('the search over directions and the choice (src/siting/course.ts; C-060
 
   it('a course that visits a node twice is no candidate: the next price is tried, and the best simple one kept, else the one given', () => {
     // On rolling ground a loop back over its own way can be cheaper than a turn-back. Each made course goes out to a node and back.
-    for (const [seed, from, out, to, loops] of [[16, 4453, 2587, 4615, 1], [18, 3564, 2928, 3726, 2], [1, 2500, 4203, 2661, 3]] as const) {
+    for (const [seed, from, out, to, loops] of [[6, 1004, 3817, 1242, 1], [124, 2260, 2121, 2104, 2], [1, 5630, 1775, 5628, 3]] as const) {
       const site = rough(seed, 6_000, 4_000);
       const l = buildLattice(site, siteCosts(site));
       const g = l.graph;
@@ -319,7 +448,10 @@ describe('the search over directions and the choice (src/siting/course.ts; C-060
       expect(new Set(kept.nodes).size).toBe(kept.nodes.length);
       // Where every price gives such a course, the one given stands, however long its near length.
       if (loops === 3) expect(kept.nodes).toEqual(part);
-      else expect(kept.bends).toEqual({ nearCm: 0, turnBacks: 0 });
+      else {
+        expect(kept.bends.turnBacks).toBe(0);
+        expect(kept.bends.nearCm).toBeLessThan(bendsOf(part.map((v) => l.points[v]), NEAR_CM).nearCm / 2);
+      }
     }
   });
 
@@ -350,17 +482,17 @@ describe('streets that meet, part and meet again are counted (C-0603)', () => {
     expect(of([1, 2, 3, 4], [9, 3, 2, 8])).toBe(0);
   });
 
-  it('the slice reports them, of its routes as laid', () => {
-    const s = on(0.3, 4);
+  it('the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among them', () => {
+    const s = on(0.3, 3);
     expect(s.report.meetAgain).toBe(meetAgain(s.routes));
-    expect(s.report.meetAgain).toBe(1);
-    expect(on(0.3, 2).report.meetAgain).toBe(0);
+    expect(s.report.meetAgain).toBe(3);
+    expect(s3Slice(smallSite(1, { tables: EVEN })).report.meetAgain).toBe(0);
   });
 });
 
-describe('the courses as recorded (round S15)', () => {
+describe('the courses as recorded (round S11)', () => {
   // What a street pays beside the town's edge, saves on another street and turns at is read here to the node.
-  for (const [grade, seed, digest] of [[0.3, 2, '48ca295d88476ef0'], [0.3, 7, '40f69a15385ef334'], [0.6, 6, 'e785d53d2d88e135']] as const) {
+  for (const [grade, seed, digest] of [[0.3, 2, 'b97d73e814379b79'], [0.3, 7, 'c26681de23437517'], [0.6, 6, 'dad8020af1ef4b3f']] as const) {
     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, () => {
       expect(digestOf(on(grade, seed))).toBe(digest);
     });

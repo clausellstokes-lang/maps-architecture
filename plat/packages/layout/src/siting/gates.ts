@@ -63,12 +63,14 @@ export interface PickOptions {
  * The pick contour's candidates: the selection's land nodes on its contour (the inside ends of the crossed edges that
  * are interior and not water), by index. The water the selection reaches over a river (C-0201 (8)) is never a pick: S3
  * (4) picks on stage 1's land, a river takes water gates (C-0087), and the plaza tree never reaches a water node
- * (C-0204).
+ * (C-0204). Nor is a node inside a reservation (C-0604): where the ground beside the plaza is dear the contour can run past its
+ * very side, and no route leads out of the plaza but from its attach nodes.
  */
 export function pickCandidates(contour: LevelSet): number[] {
-  const { interior, water } = contour.field.lattice;
+  const { interior, water, reservedNodes } = contour.field.lattice;
+  const inside = new Set(reservedNodes);
   const set = new Set<number>();
-  for (const [u] of contour.contourEdges) if (interior[u] === 1 && water[u] === 0) set.add(u);
+  for (const [u] of contour.contourEdges) if (interior[u] === 1 && water[u] === 0 && !inside.has(u)) set.add(u);
   return [...set].sort((a, b) => a - b);
 }
 

@@ -25,7 +25,7 @@ import {
 } from '../../src/index.js';
 import { inWater, meetsWater } from '../../src/siting/lattice.js';
 import { resolveOffDecks } from '../../src/siting/routes.js';
-import { derived, digestOf, EVEN, P, smallSite } from './support.js';
+import { derived, digestOf, EVEN, P, smallSite, unlaid } from './support.js';
 
 /** M0-x-06's small river frame (CITY, 30 ha frame, 6 ha walled, the river from the west, no mouth, the base terrain). */
 const SMALL_RIVER: BaseBlueprint = {
@@ -38,16 +38,16 @@ const SMALL_RIVER: BaseBlueprint = {
 /** M0-x-04's river test frame (900 ha, 30 ha walled; C-0264 (10)). */
 const RIVER_900: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30 };
 
-/** Per town, the ordinals of the gates that (5)'s own routes put in the water, and the slice's digest (recorded by round S15). */
+/** Per town, the ordinals of the gates that (5)'s own routes put in the water, and the slice's digest (recorded by round S11). */
 const CASES: readonly { name: string; bp: BaseBlueprint; seed: number; wet?: readonly number[]; digest: string }[] = [
-  { name: 'the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C)', bp: SMALL_RIVER, seed: 1409296145, digest: 'a1fd64bdba8505b1' },
-  { name: 'the small river frame at seed 27 (M0-c-03 N-c1c-3)', bp: SMALL_RIVER, seed: 27, digest: 'd6031f64721a004c' },
-  { name: 'the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2)', bp: RIVER_900, seed: 12, digest: 'f31557e006651bd7' },
-  { name: 'the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water)', bp: SMALL_RIVER, seed: 396602230, digest: '0e02e9557576a1d7' },
-  { name: 'the small river frame at seed 765046355 (Q52 D)', bp: SMALL_RIVER, seed: 765046355, digest: '7735faa77fbc158a' },
-  { name: 'the small river frame at seed 914597522 (Q52 D)', bp: SMALL_RIVER, seed: 914597522, digest: '6a8b5c0d7e70f578' },
-  { name: 'the small river frame at seed 3484178840 (Q52 D)', bp: SMALL_RIVER, seed: 3484178840, digest: 'fd7003ad59029a04' },
-  { name: 'the river at CITY, seed 62: gates 1 and 5 stand in the river as (5) solves their routes', bp: RIVER_BLUEPRINT, seed: 62, wet: [1, 5], digest: '3be0103a7d45788e' },
+  { name: 'the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C)', bp: SMALL_RIVER, seed: 1409296145, digest: 'e6fdc549170fc38f' },
+  { name: 'the small river frame at seed 27 (M0-c-03 N-c1c-3)', bp: SMALL_RIVER, seed: 27, digest: '4b6a270a5622fa55' },
+  { name: 'the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2)', bp: RIVER_900, seed: 12, digest: '1d4098342351ab16' },
+  { name: 'the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water)', bp: SMALL_RIVER, seed: 396602230, digest: '05cfb37dc0756b84' },
+  { name: 'the small river frame at seed 765046355 (Q52 D)', bp: SMALL_RIVER, seed: 765046355, digest: '4a81a4f38879f181' },
+  { name: 'the small river frame at seed 914597522 (Q52 D)', bp: SMALL_RIVER, seed: 914597522, digest: '8cdd1a155f234fc0' },
+  { name: 'the small river frame at seed 3484178840 (Q52 D)', bp: SMALL_RIVER, seed: 3484178840, digest: '6a76a6c1420adb98' },
+  { name: 'the 900 ha river frame at seed 290: gate 1 stands in the river as (5) solves its route', bp: RIVER_900, seed: 290, wet: [1], digest: 'ef755395ed9e0af8' },
 ];
 
 describe("§4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397)", () => {
@@ -57,7 +57,7 @@ describe("§4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on th
       expect(bugs).toEqual([]);
       expect(slice).toBeDefined();
       if (slice === undefined) return;
-      const L = slice.lattice;
+      const L = unlaid(slice);
       expect(L.costs.water.faces.length).toBeGreaterThan(0);
       expect(slice.gates.length).toBe(slice.n);
       for (const g of slice.gates) {
@@ -68,7 +68,8 @@ describe("§4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on th
       // Does the rule act here? (5)'s own routes, solved again, against the slice's.
       const solved = gateRoutes(plazaTree(L), slice.picks, { nodeLimit: slice.report.routeNodesLimit }).routes;
       expect(gatesOnBoundary(solved, slice.threshold.t, slice.levelSet).filter((g) => g !== null && inWater(L, g.at)).map((g) => g?.ordinal)).toEqual(wet);
-      expect(slice.routes.filter((r, i) => r.nodes.join() !== solved[i].nodes.join()).map((r) => r.ordinal)).toEqual(wet);
+      const edges = gatesOnBoundary(solved, slice.threshold.t, slice.levelSet).map((g) => g?.edge);
+      expect(slice.gates.filter((g, i) => g.edge.join() !== edges[i]?.join()).map((g) => g.ordinal)).toEqual(wet);
       // T is the field of the routes as (5) solved them, the re-solved one among them as it was (C-0397, C-0603).
       expect(slice.solvedRoutes.map((r) => r.nodes)).toEqual(solved.map((r) => r.nodes));
       expect(Buffer.from(slice.field.T.buffer).equals(Buffer.from(fieldT(L, slice.solvedRoutes, stageA(slice.site)).T.buffer))).toBe(true);
@@ -90,7 +91,7 @@ describe("F-WALL's re-draw of a route the deck rule re-solved: the re-draw repla
     const band = [P(x0, -100_000), P(x0 + w, -100_000), P(x0 + w, 100_000), P(x0, 100_000)];
     const water = { faces: [band], decks: [{ id: 'bridge:0', a: P(x0, deckY), b: P(x0 + w, deckY) }] };
     const site = smallSite(3, { water, tables: EVEN });
-    const L = s3Slice(site, { requestedN: 3 }).lattice;
+    const L = unlaid(s3Slice(site, { requestedN: 3 }));
     const [DECK, FAR] = [2918, 3724];
     const firstPicks: GatePick[] = [[4593], [3464], [2835], [DECK, FAR]].map((ranked, ordinal) => ({ ordinal, node: ranked[0], at: L.points[ranked[0]], ranked, forced: false }));
     const s = s3Slice(site, { requestedN: 4, picks: firstPicks });
@@ -122,7 +123,6 @@ describe("F-WALL's re-draw of a route the deck rule re-solved: the re-draw repla
     // The re-draw replaces the route T reads: the standing routes are (5)'s routes of the standing picks, the re-drawn
     // route as (5) solves it, and T is their field byte for byte (not the dropped pick's stored route).
     const standing = gateRoutes(tree, s.picks, { nodeLimit: limit }).routes;
-    expect(s.routes).toEqual(standing);
     expect(s.solvedRoutes).toEqual(standing);
     expect(Buffer.from(s.field.T.buffer).equals(Buffer.from(fieldT(L, standing, a1).T.buffer))).toBe(true);
     // Four gates, all on ground, none unserved.
