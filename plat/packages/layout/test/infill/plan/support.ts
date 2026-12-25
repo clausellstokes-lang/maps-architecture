@@ -5,16 +5,18 @@ import { loadTable, type Table } from '@plat/tables';
 import { exactRegionOfRecord } from '../../../../kernel/src/arr/exactPlain.js';
 import { exactRegionOfFace } from '../../../../kernel/src/arr/kerb.js';
 import { closeNecks } from '../../../../kernel/src/arr/necks.js';
+import { loadSubdivision, proveSubdivision } from '../../../../kernel/src/faces/loadSubdivision.js';
 import * as net from '../../../../kernel/src/faces/net.js';
 import { judge } from '../../../../kernel/src/faces/netLand.js';
 import type { GranularityBands } from '../../../src/index.js';
 import type { KerbRead } from '../../../src/infill/bentCutFabric.js';
+import type { Planned, PlanJob, WrittenPlan } from '../../../src/infill/plan/groups.js';
 import { AS_THE_ARENA, planDistrict, type DistrictPlan, type PlanHow, type PlanInput } from '../../../src/infill/plan/ladder.js';
 import type { PlanParts } from '../../../src/infill/plan/parts.js';
 import { readDistrict, type Town } from '../../../src/infill/plan/town.js';
 import { GROUND, type Fixture } from '../fabric/support.js';
 
-export const PARTS: PlanParts = { ...net, judge, exactRegionOfRecord, closeNecks };
+export const PARTS: PlanParts = { ...net, judge, proveSubdivision, loadSubdivision, exactRegionOfRecord, closeNecks };
 
 /** The kerb's reader of the arena's ladder in every comparison: the exact region, a refusal handed on. */
 export const exactEdge: KerbRead = (o, face, widths) => {
@@ -53,6 +55,14 @@ export function townOf(f: Fixture, i = 0): Town {
 /** District `i` of a fixture planned; `how` over the arena's way. */
 export function planOf(f: Fixture, how: Partial<PlanHow> = {}, patch: Partial<PlanInput> = {}, i = 0, parts: PlanParts = PARTS): DistrictPlan {
   return planDistrict(townOf(f, i), inputOf(f, i, patch), parts, { ...AS_THE_ARENA, ...how });
+}
+
+/** The districts of a grouped run, each with its first plan written: none planned again, none cut by today's form. */
+export function firstPlans<J extends PlanJob>(planned: readonly Planned<J>[]): WrittenPlan<J>[] {
+  return planned.map((x) => {
+    if (x.plan === null || x.commit !== 0) throw new Error(`${x.job.district}: ${String(x.commit)} plans made again, ${x.today?.detail ?? 'then written'}`);
+    return { ...x, plan: x.plan };
+  });
 }
 
 /** The lanes of a plan as the points they run through, from their first end. */

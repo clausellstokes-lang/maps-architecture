@@ -4,10 +4,13 @@
 import { err, ok, pointLocate, splitThrough, STAGES, type LatticePoint, type LineageHash } from '@plat/kernel';
 import { addressOf, lineageHash, mint, type Id } from '@plat/model';
 import { describe, expect, it } from 'vitest';
-import type { S8Output } from '../../../src/index.js';
+import type { GranularityBands, S8Output } from '../../../src/index.js';
 import { edgeReader, insidePart, partsOf, type Rings } from '../../../src/infill/plan/edge.js';
-import { crossesPart, PLACE, type DistrictPlan, type PlanHow } from '../../../src/infill/plan/ladder.js';
+import { crossesPart, faceWith, PLACE, type DistrictPlan, type PlanHow } from '../../../src/infill/plan/ladder.js';
+import { poleOf } from '../../../src/infill/plan/judge.js';
 import type { PlanParts } from '../../../src/infill/plan/parts.js';
+import { faceUnanswered } from '../../../src/infill/plan/prove.js';
+import type { SpineRule } from '../../../src/infill/plan/refused.js';
 import type { Town } from '../../../src/infill/plan/town.js';
 import { starFixture } from '../fabric/star.js';
 import { fixture, GROUND, needleWedge, P, runFixture, twoDistricts, type Fixture, type FixtureWay } from '../fabric/support.js';
@@ -348,6 +351,39 @@ describe('a face whose road edge stands in several parts (Q220)', () => {
     expect(heldOnce(q, [P(10_000, 1150), P(22_300, 1550), P(-2000, 1200)])).toEqual([1, 1, 0]);
   });
 
+  it('every face is written down as it ended: its block, a spine\'s two halves theirs, or no land of its own; once unless a further part was cut (round S12, line 2)', { timeout: 300_000 }, () => {
+    /** The faces of a plan that hold a seed, each with the block that seed is recorded for. */
+    const holders = (p: DistrictPlan): [number, number][] =>
+      p.blockFaces.flatMap((b, i) => [...b.seeds, ...b.land.map((x) => x.seed)].map((q): [number, number] => [faceWith(p.town, PARTS, q, -1), i]));
+    const once = (p: DistrictPlan): void => {
+      expect(p.ended.map((x) => x.face).sort((a, b) => a - b)).toEqual([...p.town.net.faces.keys()]);
+      for (const [face, block] of holders(p)) expect(p.ended).toContainEqual({ face, block });
+    };
+    // Back lanes: each half of a split block is that block.
+    const g = twoDistricts();
+    const lanes = planOf(g, { byTree: true }, { tables: { interior: drawing('backLane') } });
+    once(lanes);
+    const split = lanes.blockFaces.findIndex((b) => b.seeds.length === 2);
+    expect(split).toBeGreaterThanOrEqual(0);
+    expect(lanes.ended.filter((x) => x.block === split)).toHaveLength(2);
+    // A further part that goes with a child, and one that stops: each face once.
+    once(planOf(joined(15_000, 2300, 5600, 5600), ALL, REAR));
+    const stops = planOf(joined(20_000, 2300, 3100, 3100), ALL, { tables: { interior: drawing('backLane') } });
+    expect(stops.counts.further).toMatchObject({ stopped: 1, cut: 0 });
+    once(stops);
+    // The strip stops and the field beside it is cut: the face ends as the strip's, and is taken up again.
+    const cut = planOf(joined(20_000, 2300, 5600, 5600), ALL, REAR);
+    expect(cut.counts.further.cut).toBe(1);
+    expect(cut.ended[0]).toEqual({ face: 0, block: 0 });
+    expect(new Set(cut.ended.map((x) => x.face))).toEqual(new Set(cut.town.net.faces.keys()));
+    expect(cut.ended.filter((x) => x.face === 0).length).toBeGreaterThan(1);
+    expect(faceUnanswered(cut)).toBeNull();
+    // A child face of that cut whose land is all recorded has none of its own.
+    const wide = planOf(joined(20_000, 2300, 9000, 9000), ALL, REAR);
+    expect(wide.ended.filter((x) => x.block === -1).length).toBeGreaterThan(0);
+    expect(faceUnanswered(wide)).toBeNull();
+  });
+
   it('a cut that would cross land recorded already is refused `part`', { timeout: 300_000 }, () => {
     const part = [[P(0, 0), P(100, 0), P(100, 100), P(0, 100)]];
     expect(crossesPart([P(-10, 50), P(110, 50)], part), 'through it').toBe(true);
@@ -367,5 +403,66 @@ describe('a face whose road edge stands in several parts (Q220)', () => {
     expect(p.report.rungs.filter((r) => r.why === 'part').length).toBeGreaterThan(0);
     expect(p.lanes).toEqual([]);
     expect(p.blockFaces.map((x) => [x.kerb, x.land.map((y) => y.kerb)])).toEqual([[block, [other]]]);
+  });
+});
+
+// ---- the seed of an edge read again (round S12, line 3) ----------------------------------------------------------------------------------
+
+describe('the seed of a piece whose edge is read again (`record`)', () => {
+  /** Bands of these cases: a face under 40 m stops, one over 62 m is cut, one between them by its draw; a half is 20 m wide or more. */
+  const bands: GranularityBands = { frontageM: [6, 10], depthM: [20, 31] };
+  const V = P(0, 5000);
+  /** A corner of a field of twelve sides whose top corner is V, by its angle at the centre. */
+  const corner = (r: number, deg: number): LatticePoint => P(Math.round(r * Math.cos((deg * Math.PI) / 180)), V.y - r + Math.round(r * Math.sin((deg * Math.PI) / 180)));
+  const thin = (id: Id, ...points: LatticePoint[]): FixtureWay => ({ id, cls: 'lane', widthCm: 100, points });
+  /**
+   * The field of twelve sides, streets 1 m wide round it, and above it a second field that has V as a corner: a hand rule lays its
+   * back lane from V straight up. Two streets end at V, so the lane keeps its round end there, which reaches into the corner of the first
+   * field, near its largest circle. With `strip` the first field is a part of a larger face: a strip lies below it, joined to
+   * it by a passage no wider than the bands of its two streets.
+   */
+  const fields = (r: number, seed: number, strip: boolean): Fixture => {
+    const [right, left] = [corner(r, 60), corner(r, 120)];
+    const [down, up] = [[30, 0, -30, -60], [240, 210, 180, 150]].map((angles) => angles.map((a) => corner(r, a)));
+    const bottom = V.y - 2 * r;
+    const above = thin('way:above', right, P(5000, right.y), P(5000, 8700), P(-5000, 8700), P(-5000, left.y), left);
+    const round = strip
+      ? [
+          thin('way:right', V, right, ...down, P(250, bottom)),
+          thin('way:left', P(-250, bottom), ...up, left, V),
+          { ...thin('way:gateRight', P(250, bottom), P(250, bottom - 800)), widthCm: 600 },
+          { ...thin('way:gateLeft', P(-250, bottom - 800), P(-250, bottom)), widthCm: 600 },
+          thin('way:strip', P(250, bottom - 800), P(8000, bottom - 800), P(8000, bottom - 3100), P(-8000, bottom - 3100), P(-8000, bottom - 800), P(-250, bottom - 800)),
+        ]
+      : [thin('way:right', V, right, ...down, P(0, bottom)), thin('way:left', P(0, bottom), ...up, left, V)];
+    return fixture(60_000, [...round, above], [{ seeds: [P(0, strip ? bottom - 2000 : V.y - r), P(0, 7000)], prosperity: 0.3, density: 0.5 }], { seed });
+  };
+  const fromV: SpineRule = (b) => ({
+    next: (refused) => (refused === null && b.centre.y > V.y ? [{ origin: { x: V.x, y: V.y + 1500 }, dir: { x: 0, y: 1 }, as: b.drawn }] : []),
+    refused: 'rear_plots', lands: () => true,
+  });
+
+  it.each([['a block\'s own', false, 2000], ['one of its further parts of land', true, 2400]] as const)('%s: a cut of the neighbour moves the edge after the piece stopped, and its seed is the pole of the finished part, not the old one', { timeout: 300_000 }, (_, strip, r) => {
+    const plan = (seed: number, settled: boolean): DistrictPlan => planOf(fields(r, seed, strip), { spines: fromV, allLand: strip, settled }, { bands, tables: { interior: drawing('backLane') } });
+    // As a further part the field is between the two depths: the first seed whose draw stops it.
+    let seed = 1;
+    while (strip && seed < 40 && plan(seed, false).counts.further.stopped !== 1) seed += 1;
+    const [off, on] = [plan(seed, false), plan(seed, true)];
+    const centre = P(0, V.y - r);
+    const piece = (p: DistrictPlan): { readonly seed: LatticePoint; readonly kerb: readonly LatticePoint[] } => {
+      const all = p.blockFaces.flatMap((b) => (strip ? b.land.filter((x) => x.kind === 'further') : [{ seed: b.seeds[0], kerb: b.kerb }]));
+      const held = all.filter((x) => insidePart([x.kerb], centre));
+      expect(held).toHaveLength(1);
+      return held[0];
+    };
+    expect(on.lanes.map((l) => [l.chain[0], l.chain[l.chain.length - 1].x])).toEqual([[V, 0]]);
+    expect(on.report).toEqual(off.report);
+    expect(piece(on).kerb).not.toEqual(piece(off).kerb);
+    const { town } = on;
+    const part = [...town.net.faces.keys()].flatMap((face) => partsOf(readEdge(town, face))).find((x) => insidePart(x.rings, piece(off).seed));
+    if (part === undefined) throw new Error('no part of the finished edge holds the old seed');
+    expect(piece(on).kerb).toEqual(part.rings[0]);
+    expect(piece(on).seed).toEqual(poleOf(part.rings));
+    expect(piece(on).seed).not.toEqual(piece(off).seed);
   });
 });

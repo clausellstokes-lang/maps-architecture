@@ -1,5 +1,5 @@
 // The ladder of §4.6 (steps 1 – 11, *The deep-interior rule*, *Holes*; §5.1 (5); §6.3) on the copy of a district (town.ts)
-// in place of the arena (M0-b-03, hardening round S11). `planDistrict` plans every lane and block of a district and writes
+// in place of the arena (M0-b-03, hardening rounds S11 and S12). `planDistrict` plans every lane and block of a district and writes
 // nothing to the arena, to the width map or to the live list. In the dark: only tests call it.
 //
 // WITH EVERY SWITCH OFF (`AS_THE_ARENA`) it is bentCutFabric.ts's ladder, statement for statement: the same rungs in the
@@ -29,6 +29,9 @@
 // (no draw of an interior, no spine), or it is cut. A cut may cross no part that is recorded already (`part`), and a child
 // face leaves recorded parts out of its reading: the largest of the rest is its land. A further part of rank r is a node of
 // the cutting tree of its own, under the face's key at index 6 + r. A smaller part is counted, not recorded.
+//
+// FOR THE WRITE (prove.ts, groups.ts). As a face ends, the plan writes down the block it is (`DistrictPlan.ended`). A plan made
+// again after a refusal is handed the chains it may not lay (`barred`); a try on one is charged as a candidate and refused.
 import {
   CONCERNS,
   createRng,
@@ -153,6 +156,17 @@ export interface Stopped {
   corners: readonly { readonly vertex: number; readonly edges: number }[];
 }
 
+/** A face as the ladder ended it. */
+export interface FaceEnd {
+  /** Its number on the copy as it ended; a further part's cut can take the face up again, and it then ends a second time. */
+  readonly face: number;
+  /** The block it is (a spine's halves: their block), its place in `blockFaces`; −1 where it has no land of its own. */
+  readonly block: number;
+}
+
+/** The lanes a plan may not lay, by their chains (`PlannedLane.chain`): never by their ids, for the lane laid in the place of one takes its id. */
+export type Barred = readonly (readonly LatticePoint[])[];
+
 /** A district planned. */
 export interface DistrictPlan {
   readonly town: Town;
@@ -177,6 +191,8 @@ export interface DistrictPlan {
   };
   /** `settled`: what a later group's lane can still change (groups.ts). */
   readonly stopped: readonly Stopped[];
+  /** Every face of the copy, as it ended; each once unless a further part was cut. */
+  readonly ended: readonly FaceEnd[];
 }
 
 /** A face waiting in the recursion: its number on the copy, its key and what that key is made of, its depth and cell. */
@@ -267,6 +283,13 @@ export function crossesPart(chain: readonly LatticePoint[], part: Rings): boolea
     }
   }
   return false;
+}
+
+/** Does a chain run through a barred one's points, in either direction? */
+function isBarred(chain: readonly LatticePoint[], barred: Barred): boolean {
+  const n = chain.length;
+  const same = (a: LatticePoint, b: LatticePoint): boolean => a.x === b.x && a.y === b.y;
+  return barred.some((b) => b.length === n && (b.every((q, i) => same(q, chain[i])) || b.every((q, i) => same(q, chain[n - 1 - i]))));
 }
 
 /** The plan's start and far side (rung (b)'s inputs) from any plan kind. */
@@ -366,6 +389,7 @@ class Run {
   private readonly junctionIds = new Map<TownJunction, Id>();
   private readonly junctions: { readonly id: Id; readonly at: TownJunction }[] = [];
   private readonly stopped: Stopped[] = [];
+  private readonly ended: FaceEnd[] = [];
   private residueArea = 0;
   private builtArea = 0;
   private readonly cellKeys: LineageHash[] = [];
@@ -385,6 +409,7 @@ class Run {
     private readonly parts: PlanParts,
     private readonly how: PlanHow,
     private readonly entry: PlanEntry,
+    private readonly barred: Barred,
   ) {
     this.alive = new Alive(input.live, input.seedKey);
     const { bands, tables } = input;
@@ -627,6 +652,7 @@ class Run {
     const { town, parts } = this;
     const no = (why: string): Tried => ({ ok: false, why });
     if (!this.charge('candidates')) return no('work_cut');
+    if (isBarred(cand.chain, this.barred)) return no('barred');
     const j = judgeCut(view.rings1, cand.chain, this.floor, 2 * LATTICE.unitCm, this.how.cutOnLeft);
     if (!j.ok) return no(j.why);
     if (j.kind === 'slit' && spine !== null) return no('slit');
@@ -833,23 +859,35 @@ class Run {
     const rung = (r: Omit<RungUse, 'face' | 'attempt'> & { readonly attempt?: number }): void => {
       this.rungs.push({ face: address, attempt: 0, ...r });
     };
+    const before = this.town.net.faces.length;
+    /** The face has ended, and with it the face its own spine cut from it. A further part's turn is at a face that ended before. */
+    const end = (block: number): void => {
+      if (turn !== null) return;
+      this.ended.push({ face: item.face, block });
+      for (let half = before; half < this.town.net.faces.length; half += 1) this.ended.push({ face: half, block });
+    };
     const view = this.view(item.face, turn);
     if ('empty' in view) {
-      if (view.recorded) return []; // every part of it is recorded, or is counted: no land of its own
+      if (view.recorded) {
+        end(-1); // every part of it is recorded, or is counted: no land of its own
+        return [];
+      }
       const at = this.makeBlock({ face: item.face, kf: { rings: [], spines: [] }, rings1: [], lines: [], further: [] }, item, 'empty', null);
+      end(at);
       check(this.blockFaces[at].seeds.length === 0, 'an empty kerb has no seed');
       done('empty', 1);
       return [];
     }
     if ('error' in view) {
       rung({ rung: 'unresolved', outcome: 'block', why: view.error });
-      this.makeBlock(null, item, 'unresolved', null);
+      end(this.makeBlock(null, item, 'unresolved', null));
       done('unresolved', 1);
       return [];
     }
     /** The face stops: its record, its ladder's line, and then the turn of each further part. */
     const stopHere = (how: BlockFaces['how'], outcome: FaceLadder['outcome'], stop: StopUse | null): Pending[] => {
       const block = this.stopLand(view, item, turn, how, stop);
+      end(block);
       done(outcome, 1);
       return turn === null && this.how.allLand ? this.furtherParts(view, item, block) : [];
     };
@@ -1090,6 +1128,7 @@ class Run {
       },
       counts: { most: this.most, further: { ...this.further }, settled: { ...this.settledCount }, edges: this.edges, renamed: this.alive.renamed },
       stopped: this.stopped,
+      ended: this.ended,
     };
   }
 }
@@ -1127,7 +1166,8 @@ export function record(blockFaces: PlannedBlockFaces[], s: Stopped, edge: Rings)
 /**
  * Plans a district on its copy, which then holds the lanes (the module comment). `entry` is what was read of the district
  * as the stage began; without it the copy is read as it stands, as the arena's ladder reads the arena at the district's turn.
+ * `barred` holds the lanes the arena has refused of this district before (groups.ts).
  */
-export function planDistrict(town: Town, input: PlanInput, parts: PlanParts, how: PlanHow, entry: PlanEntry = readEntry(town, parts, input)): DistrictPlan {
-  return new Run(town, input, parts, how, entry).plan();
+export function planDistrict(town: Town, input: PlanInput, parts: PlanParts, how: PlanHow, entry: PlanEntry = readEntry(town, parts, input), barred: Barred = []): DistrictPlan {
+  return new Run(town, input, parts, how, entry, barred).plan();
 }
