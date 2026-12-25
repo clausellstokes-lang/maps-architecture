@@ -4,14 +4,16 @@
 import { err, insertChain, ok, outgoing, recomputeLevelDigest, splitThrough, STAGES, type KernelResult, type LatticePoint } from '@plat/kernel';
 import type { Id, Seam } from '@plat/model';
 import { describe, expect, it } from 'vitest';
-import { vertexAt } from '../../../src/index.js';
-import { groupsOf, outlineOf, planInGroups, type Planned, type PlanJob } from '../../../src/infill/plan/groups.js';
+import { vertexAt, type PartitionResult } from '../../../src/index.js';
+import { groupsOf, outlineOf, planInGroups, type Planned, type PlanJob, type WrittenPlan } from '../../../src/infill/plan/groups.js';
 import { AS_THE_ARENA, planDistrict, readEntry, type DistrictPlan, type PlanHow, type PlanInput } from '../../../src/infill/plan/ladder.js';
 import { edgeReader, insidePart, partsOf } from '../../../src/infill/plan/edge.js';
+import type { PlanParts } from '../../../src/infill/plan/parts.js';
 import { readDistrict, type Town } from '../../../src/infill/plan/town.js';
 import { todaysSpines, type SpineRule } from '../../../src/infill/plan/refused.js';
+import { townStage, type AskedDistrict } from '../../../src/infill/plan/write.js';
 import { fixture, GROUND, P, runFixture, type Fixture, type FixtureWay } from '../fabric/support.js';
-import { BANDS, drawing, exactEdge, inputOf, lanePoints, PARTS, ringText } from './support.js';
+import { BANDS, drawing, exactEdge, firstPlans, inputOf, lanePoints, PARTS, ringText } from './support.js';
 
 /** Writes a plan's lanes with their rows and hands the widths, the seams' portals and the names on. */
 function write(f: Fixture, plan: DistrictPlan, state: { seams: Seam[]; live: PlanInput['live'] }): KernelResult<unknown> {
@@ -49,8 +51,11 @@ function write(f: Fixture, plan: DistrictPlan, state: { seams: Seam[]; live: Pla
 interface Job extends PlanJob {
   readonly i: number;
 }
-/** A fixture's districts planned in groups and written, handed over in the order `order` gives. */
-function inGroups(f: Fixture, how: Partial<PlanHow>, patch: Partial<PlanInput>, order: (jobs: Job[]) => Job[] = (jobs) => jobs, seams: readonly Seam[] = f.seams): Planned<Job>[] {
+/** A fixture's districts planned in groups and written, handed over in the order `order` gives; each with its first plan. */
+function inGroups(f: Fixture, how: Partial<PlanHow>, patch: Partial<PlanInput>, order: (jobs: Job[]) => Job[] = (jobs) => jobs, seams: readonly Seam[] = f.seams): WrittenPlan<Job>[] {
+  return firstPlans(grouped(f, how, patch, order, seams));
+}
+function grouped(f: Fixture, how: Partial<PlanHow>, patch: Partial<PlanInput>, order: (jobs: Job[]) => Job[], seams: readonly Seam[], parts: PlanParts = PARTS): Planned<Job>[] {
   const state = { seams: seams.map((s) => ({ ...s, portals: [...s.portals] })), live: [...(f.input.live ?? [])] };
   const jobs = f.districts.map((d, i): Job => ({ district: d.district.id, lineage: d.lineage, i }));
   return planInGroups(order(jobs), {
@@ -58,8 +63,15 @@ function inGroups(f: Fixture, how: Partial<PlanHow>, patch: Partial<PlanInput>, 
     plat: () => f.plat,
     read: (j) => readDistrict(f.plat, GROUND, j.district, f.widths, state.seams, PARTS),
     input: (j) => inputOf(f, j.i, { ...patch, live: state.live.slice() }),
-    write: (_j, plan) => write(f, plan, state),
-  }, PARTS, { ...AS_THE_ARENA, ...how });
+    write: (items) => {
+      for (const { plan } of items) {
+        const r = write(f, plan, state);
+        if (!r.ok) return r;
+      }
+      return ok(null);
+    },
+    today: () => err('E_INVARIANT', 'not asked for here'),
+  }, parts, { ...AS_THE_ARENA, ...how });
 }
 
 /** The part of a district's finished road edge, read from the arena, that holds a point. */
@@ -74,7 +86,7 @@ function finished(town: Town, q: LatticePoint): readonly LatticePoint[] | undefi
   return undefined;
 }
 /** Every recorded edge of a town's plans against the arena as it stands: how many were held. */
-function heldToMap(f: Fixture, planned: readonly Planned<Job>[]): number {
+function heldToMap(f: Fixture, planned: readonly WrittenPlan<Job>[]): number {
   let n = 0;
   for (const { job, plan } of planned) {
     const town = readDistrict(f.plat, GROUND, job.district, f.widths, [], PARTS);
@@ -162,13 +174,42 @@ describe('districts in groups (line 2)', () => {
         expect(x.plan.report.limits).toEqual(before[x.job.i].limits);
       });
       // The later district as it stood at its group, with its neighbour's lane ends and none of its own.
-      const [first, late] = [planned.find((x) => x.group === 0), planned.find((x) => x.group === 1)] as Planned<Job>[];
+      const [first, late] = [planned.find((x) => x.group === 0), planned.find((x) => x.group === 1)] as WrittenPlan<Job>[];
       const g = pair(seed);
       expect(write(g, first.plan, { seams: g.seams.map((s) => ({ ...s, portals: [] })), live: [] }).ok).toBe(true);
       const turn = readEntry(readDistrict(g.plat, GROUND, late.job.district, g.widths, [], PARTS), PARTS, inputOf(g, late.job.i));
       if (turn.lRefCm !== before[late.job.i].lRefCm) bulged += 1;
     }
     expect(bulged, 'towns where L_ref read at the group would be another').toBeGreaterThan(0);
+  });
+
+  it('a district planned again after a refusal keeps them too (round S12, line 2)', { timeout: 300_000 }, () => {
+    let bulged = 0;
+    for (let seed = 1; seed <= 12; seed += 1) {
+      const f = pair(seed);
+      const read = (i: number): Town => readDistrict(f.plat, GROUND, f.districts[i].district.id, f.widths, f.seams, PARTS);
+      const before = [0, 1].map((i) => readEntry(read(i), PARTS, inputOf(f, i)));
+      // The proof refuses the first record of each district by an edge of its first lane.
+      const sources = new Set<number>();
+      const once: PlanParts = {
+        ...PARTS,
+        proveSubdivision: (r) => {
+          if (sources.has(r.sources[0])) return PARTS.proveSubdivision(r);
+          sources.add(r.sources[0]);
+          const e = Array.from(r.rows).indexOf(0);
+          const [a, b] = [2 * e, 2 * e + 1].map((h) => `(${String(r.x[r.origin[h]])}, ${String(r.y[r.origin[h]])})`);
+          return err('E_INVARIANT', `subdivision meet: refused by the test at the edge ${a}–${b}`);
+        },
+      };
+      const planned = grouped(f, { byTree: true }, REAR, (j) => j, f.seams, once);
+      expect(planned.map((x) => x.commit)).toEqual([1, 1]);
+      for (const x of planned) {
+        expect(x.plan?.report.lRefCm).toBe(before[x.job.i].lRefCm);
+        expect(x.plan?.report.limits).toEqual(before[x.job.i].limits);
+        if (readEntry(read(x.job.i), PARTS, inputOf(f, x.job.i)).lRefCm !== before[x.job.i].lRefCm) bulged += 1;
+      }
+    }
+    expect(bulged, 'districts whose L_ref read later would be another').toBeGreaterThan(0);
   });
 
   it('at each district\'s turn, in lineage order, the pair is the arena ladder\'s: L_ref among its records, and the map', { timeout: 300_000 }, () => {
@@ -232,11 +273,11 @@ describe('the edge a block records is the finished net\'s (line 3)', () => {
     expect(westOf(off)?.kerb.length, 'a plain corner before').toBe(4);
     const written = write(f, on, { seams: [], live: [] });
     expect(written.ok).toBe(true);
-    expect(heldToMap(f, [{ job: { district: f.districts[0].district.id, lineage: f.districts[0].lineage, i: 0 }, group: 0, plan: on, refused: null }])).toBe(3);
+    expect(heldToMap(f, [{ job: { district: f.districts[0].district.id, lineage: f.districts[0].lineage, i: 0 }, group: 0, plan: on, commit: 0, today: null, refused: null }])).toBe(3);
   });
 
   it('the same from a later group\'s lane: read again on the finished map at the stage\'s end', () => {
-    const run = (settled: boolean): [Fixture, Planned<Job>[]] => {
+    const run = (settled: boolean): [Fixture, WrittenPlan<Job>[]] => {
       const f = fields([seedAt(4000, 3000), seedAt(12_000, 1000)]);
       return [f, inGroups(f, { spines: fromV, settled }, patch, (j) => j, [])];
     };
@@ -251,6 +292,22 @@ describe('the edge a block records is the finished net\'s (line 3)', () => {
     expect(heldToMap(f, on)).toBe(3);
   });
 
+  it('S8\'s result of a district has its faces as the stage\'s end left them, not as they were written (write.ts; round S12, line 1)', () => {
+    const f = fields([seedAt(4000, 3000), seedAt(12_000, 1000)]);
+    const asked = f.districts.map((d, i): AskedDistrict => ({ district: d.district.id, lineage: d.lineage, record: d.district, ctx: inputOf(f, i, patch) }));
+    const written: PartitionResult['blockFaces'] = [];
+    const stage = townStage({ k: f.k, key: GROUND, sc: {} }, { ways: new Map(f.ways.map((w) => [w.id, w])), widths: f.widths, live: [...(f.input.live ?? [])], seams: [] }, PARTS, {});
+    const watched = { ...stage, write: (items: Parameters<typeof stage.write>[0]) => (written.push(...items.flatMap((x) => x.plan.blockFaces)), stage.write(items)) };
+    const planned = firstPlans(planInGroups(asked, watched, PARTS, { ...AS_THE_ARENA, spines: fromV, settled: true }));
+    const result = planned.flatMap((x) => {
+      const r = stage.result(x);
+      return r.ok ? r.value.blockFaces : [];
+    });
+    expect(result).toEqual(planned.flatMap((x) => x.plan.blockFaces));
+    expect(result.map((b) => b.block).sort()).toEqual(written.map((b) => b.block).sort());
+    expect(result.filter((b) => !written.includes(b)), 'the west field\'s, read again').toHaveLength(1);
+  });
+
   it('a district no later lane reaches is not read again', () => {
     const f = fields([seedAt(4000, 3000), seedAt(12_000, 1000)]);
     let reads = 0;
@@ -258,7 +315,7 @@ describe('the edge a block records is the finished net\'s (line 3)', () => {
     const jobs = f.districts.map((d, i): Job => ({ district: d.district.id, lineage: d.lineage, i }));
     planInGroups(jobs, {
       key: GROUND, plat: () => f.plat, read: (j) => readDistrict(f.plat, GROUND, j.district, f.widths, [], counted),
-      input: (j) => inputOf(f, j.i, { ...patch, tables: { interior: drawing('rearPlots') } }), write: () => ok(null),
+      input: (j) => inputOf(f, j.i, { ...patch, tables: { interior: drawing('rearPlots') } }), write: () => ok(null), today: () => err('E_INVARIANT', 'not asked for here'),
     }, PARTS, { ...AS_THE_ARENA, settled: true, spines: todaysSpines });
     expect(reads, 'each once at the start, the second group again').toBe(3);
   });

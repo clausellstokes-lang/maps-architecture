@@ -1,4 +1,4 @@
-// The districts of a town planned side by side (§4.6; M0-b-03, hardening round S11). A plan reads what a neighbour's lanes
+// The districts of a town planned side by side (§4.6; M0-b-03, hardening rounds S11 and S12). A plan reads what a neighbour's lanes
 // left on a street the two share: a portal within the gap, a vertex. So districts that share a vertex of their outlines
 // are never planned from the same state:
 //   * districts in lineage order, each into the first group that holds no district it shares an outline vertex with;
@@ -8,11 +8,22 @@
 //   * at the end, land recorded at whose corner a later group's lane has ended is read once more on the finished map
 //     (`PlanHow.settled`).
 // All of it hangs on the town alone: not on the order the districts are handed over in, a worker, a clock or a slot.
-import { compareKeys, outgoing, pointLocate, type KernelResult, type LineageHash, type Plat, type PlatKey } from '@plat/kernel';
+//
+// THE COMMIT RUNG (§5.2 F-CUT). A plan is proved before it is written (prove.ts), on the one record made of it, and that
+// record is loaded. The proved plans of a group are written in one batch; where the arena refuses the batch, each in a
+// batch of its own. A plan refused, by the proof or by the arena (its door, or its commit), has left nothing in the arena:
+//   * the lane the refusal belongs to is barred, and the district is planned again whole on a fresh copy, with what was
+//     read of it as the stage began, and without every lane barred so far; `Planned.commit` counts the plans made again,
+//     `MOST_COMMITS` at most;
+//   * where no lane can be named, or the last of those plans is refused too, today's form cuts the district whole
+//     (`PlanStage.today`), and `Planned.today` says after what refusal.
+// This comes after the other plans of the group are written, district by district in lineage order.
+import { compareKeys, outgoing, pointLocate, type KernelResult, type LatticePoint, type LineageHash, type Plat, type PlatKey } from '@plat/kernel';
 import { compareLineage, type Id } from '@plat/model';
 import { edgeReader } from './edge.js';
-import { faceWith, planDistrict, readEntry, record, type DistrictPlan, type PlanHow, type PlanInput, type Stopped } from './ladder.js';
-import type { PlanParts } from './parts.js';
+import { faceWith, planDistrict, readEntry, record, type DistrictPlan, type PlanEntry, type PlanHow, type PlanInput, type Stopped } from './ladder.js';
+import type { PlanParts, SubdivisionRecord } from './parts.js';
+import { laneOf, provePlan, recordOfPlan, type PlanRefusal } from './prove.js';
 import type { Town } from './town.js';
 
 /** A district to plan. */
@@ -29,17 +40,38 @@ export interface PlanStage<J extends PlanJob> {
   read(job: J): Town;
   /** S8's context of the district as it stands. */
   input(job: J): PlanInput;
-  /** Writes a plan to the arena and to the stage's records. */
-  write(job: J, plan: DistrictPlan): KernelResult<unknown>;
+  /** Writes proved plans to the arena in one batch, in the order given, and then to the stage's records; refused, both stand as they did. */
+  write(items: readonly Proved<J>[]): KernelResult<unknown>;
+  /** Cuts the district by today's form whole: its own batch, its widths and its live list entered by itself. */
+  today(job: J): KernelResult<unknown>;
 }
 
-/** A district planned and written, or planned and refused by the write. */
+/** A plan that holds its proof, with the record that was proved: null for a plan without a lane. */
+export interface Proved<J extends PlanJob> {
+  readonly job: J;
+  readonly plan: DistrictPlan;
+  readonly record: SubdivisionRecord | null;
+}
+
+/** What became of a district. */
 export interface Planned<J extends PlanJob> {
   readonly job: J;
   readonly group: number;
-  readonly plan: DistrictPlan;
+  /** The plan that was written; null where today's form cut the district, whose blocks have no list of land and are not read again. */
+  readonly plan: DistrictPlan | null;
+  /** The commit rung: how many plans were made again after a refusal. */
+  readonly commit: number;
+  /** The refusal after which today's form cut the district; null where a plan was written. */
+  readonly today: PlanRefusal | null;
+  /** Today's form refused it too: the district stays uncut. */
   readonly refused: { readonly code: string; readonly detail: string } | null;
 }
+
+/** A district whose plan was written. */
+export type WrittenPlan<J extends PlanJob> = Planned<J> & { readonly plan: DistrictPlan };
+
+/** How often a district is planned again at most (the module comment). */
+export const MOST_COMMITS = 8;
 
 /** The arena's vertices on the rings of a copy's faces. */
 export function outlineOf(town: Town): Set<number> {
@@ -74,14 +106,62 @@ export function planInGroups<J extends PlanJob>(jobs: readonly J[], stage: PlanS
   const planned = new Array<Planned<J>>(order.length);
   groupsOf(atEntry.map(outlineOf)).forEach((group, g) => {
     // The whole group first, then the writes: no plan of it reads another's.
-    const plans = group.map((i) => planDistrict(g === 0 ? atEntry[i] : stage.read(order[i]), stage.input(order[i]), parts, how, entries[i]));
-    group.forEach((i, k) => {
-      const r = stage.write(order[i], plans[k]);
-      planned[i] = { job: order[i], group: g, plan: plans[k], refused: r.ok ? null : { code: r.code, detail: r.detail } };
+    const items = group.map((i) => prepare(order[i], planDistrict(g === 0 ? atEntry[i] : stage.read(order[i]), stage.input(order[i]), parts, how, entries[i]), parts));
+    const refused = writeGroup(items, stage);
+    items.forEach((item, k) => {
+      const why = refused.get(item);
+      planned[group[k]] = { group: g, ...(why === undefined ? { job: item.job, plan: item.plan, commit: 0, today: null, refused: null } : again(item, why, entries[group[k]], stage, parts, how)) };
     });
   });
-  if (how.settled) for (const x of planned) if (x.refused === null) settleOnMap(x.plan, stage.plat(), stage.key, () => stage.read(x.job), parts, how);
+  if (how.settled) for (const { job, plan } of planned) if (plan !== null) settleOnMap(plan, stage.plat(), stage.key, () => stage.read(job), parts, how);
   return planned;
+}
+
+/** A plan with the one record made of it, and what its proof says. */
+interface Prepared<J extends PlanJob> extends Proved<J> {
+  readonly fault: PlanRefusal | null;
+}
+
+function prepare<J extends PlanJob>(job: J, plan: DistrictPlan, parts: PlanParts): Prepared<J> {
+  const made = recordOfPlan(plan, parts);
+  return { job, plan, record: made, fault: provePlan(plan, made, parts) };
+}
+
+/** Writes one plan alone: null, or why it was refused. */
+function writeOne<J extends PlanJob>(item: Prepared<J>, stage: PlanStage<J>): PlanRefusal | null {
+  if (item.fault !== null) return item.fault;
+  const r = stage.write([item]);
+  return r.ok ? null : { code: r.code, detail: r.detail, lane: item.record === null ? -1 : laneOf(item.record, r.detail) };
+}
+
+/** Writes the plans of a group that hold their proof, in one batch or, where it is refused, each alone; the plans not written, with the reason. */
+function writeGroup<J extends PlanJob>(items: readonly Prepared<J>[], stage: PlanStage<J>): Map<Prepared<J>, PlanRefusal> {
+  const refused = new Map<Prepared<J>, PlanRefusal>();
+  const proved = items.filter((item) => item.fault === null);
+  const together = proved.length > 1 && stage.write(proved).ok;
+  for (const item of items) {
+    const why = item.fault === null && together ? null : writeOne(item, stage);
+    if (why !== null) refused.set(item, why);
+  }
+  return refused;
+}
+
+/** The commit rung for one refused plan (the module comment). */
+function again<J extends PlanJob>(first: Prepared<J>, why: PlanRefusal, entry: PlanEntry, stage: PlanStage<J>, parts: PlanParts, how: PlanHow): Omit<Planned<J>, 'group'> {
+  const { job } = first;
+  const barred: (readonly LatticePoint[])[] = [];
+  let { plan } = first;
+  let refusal = why;
+  while (refusal.lane >= 0 && barred.length < MOST_COMMITS) {
+    barred.push(plan.lanes[refusal.lane].chain);
+    const item = prepare(job, planDistrict(stage.read(job), stage.input(job), parts, how, entry, barred), parts);
+    const next = writeOne(item, stage);
+    if (next === null) return { job, plan: item.plan, commit: barred.length, today: null, refused: null };
+    plan = item.plan;
+    refusal = next;
+  }
+  const r = stage.today(job);
+  return { job, plan: null, commit: barred.length, today: refusal, refused: r.ok ? null : { code: r.code, detail: r.detail } };
 }
 
 /** The recorded land of a plan at one of whose corners the map has another number of streets than the plan left there. */
