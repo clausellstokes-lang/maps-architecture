@@ -1,0 +1,21 @@
+diff --git a/plat/packages/layout/test/siting/rounded.test.ts b/plat/packages/layout/test/siting/rounded.test.ts
+index a768d3b5..553a92ff 100644
+--- a/plat/packages/layout/test/siting/rounded.test.ts
++++ b/plat/packages/layout/test/siting/rounded.test.ts
+@@ -528,3 +528,16 @@ describe('the shapes, flat ground, a reach of 150 m', () => {
+     }
+   });
+ });
++
++describe('roundSelection: a bank the rounding takes itself', () => {
++  it('takes the water between two banks of the result', () => {
++    const c = Math.cos(Math.PI / 12);
++    const s = Math.sin(Math.PI / 12);
++    const at = made(81, 93);
++    const L0 = { ...at, points: at.points.map((p) => P(p.x - 100_000, p.y - 99_590)) } as unknown as Lattice;
++    const L = withWater(L0, (p) => { const x = p.x * c + p.y * s; return x >= 450 * M && x <= 510 * M; });
++    const { r } = round(L, disc(0, 0, 550));
++    const between = spannedWater(fieldOn(L), r.selected, REACH);
++    expect([...between.keys()].filter((i) => between[i] === 1 && r.selected[i] === 0)).toEqual([]);
++  });
++});

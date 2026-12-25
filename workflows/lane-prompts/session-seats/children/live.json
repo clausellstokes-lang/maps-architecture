@@ -636,12 +636,12 @@
   {
    "letter": "GJ",
    "session": "session_01FE9mEtSRV4kgnWYY121hxC",
-   "branch": "wip/child-c01s15",
-   "created": "2026-12-23T10:27Z",
-   "round": "M0-c-01 S15, called S10 in the chain (a road leaves along its own radius, a street that doubles back is laid again): second link of the wall chain (BUILDONLY; base wip/wall-group @ f526b721); before it M0-c-01 S9, built @ 59ccc3c5",
+   "branch": "wip/child-c01s11",
+   "created": "2026-12-25T11:18:51Z",
+   "round": "M0-c-01 S11 (five lines, entry 234), then M0-c-03 S7 (two lines, entry 235): BUILDONLY, on wip/wall-group",
    "lanes": [
-    "build/M0-c-01-fix-s15",
-    "check/M0-c-01-close-s15"
+    "build/M0-c-01-fix-s11",
+    "build/M0-c-03-fix-s7"
    ]
   },
   {
@@ -698,6 +698,16 @@
    "lanes": [
     "build/M0-a-08-fix-s7",
     "check/M0-a-08-close-s7"
+   ]
+  },
+  {
+   "letter": "GR",
+   "session": "session_01FE9mEvUU58zvhUstPKBN9E",
+   "branch": "wip/child-c01s15-check",
+   "created": "2026-12-25T11:14:29Z",
+   "round": "closing check of M0-c-01 S15 (CHECKONLY; base wip/wall-group @ 10aaf49c; fable; NEXT 16)",
+   "lanes": [
+    "check/M0-c-01-close-s15"
    ]
   }
  ],

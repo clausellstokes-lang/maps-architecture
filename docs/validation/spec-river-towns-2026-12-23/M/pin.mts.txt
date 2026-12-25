@@ -1,0 +1,27 @@
+import { crossingAt, roundSelection, spannedWater } from '../../packages/layout/src/siting/rounded.ts';
+const G = globalThis as any;
+const cols = 81, rows = 93;
+const at = (i: number, j: number): number => (i < 0 || i >= cols || j < 0 || j >= rows ? -1 : j * cols + i);
+const points: any[] = []; const adj: number[] = [];
+for (let j = 0; j < rows; j += 1) { const odd = j % 2; for (let i = 0; i < cols; i += 1) { points.push({ x: 2500 * i + 1250 * odd - 100000, y: 2165 * j - 99590 }); adj.push(at(i + 1, j), at(i + odd, j + 1), at(i + odd - 1, j + 1), at(i - 1, j), at(i + odd - 1, j - 1), at(i + odd, j - 1)); } }
+const interior = Uint8Array.from(points, (_, k) => (adj.slice(6 * k, 6 * k + 6).includes(-1) ? 0 : 1));
+const L0: any = { spacingCm: 2500, points, adjacency: Int32Array.from(adj), interior, rim: interior.map((v) => 1 - v) };
+let seed = 0; points.forEach((p, i) => { if (p.x ** 2 + p.y ** 2 < points[seed].x ** 2 + points[seed].y ** 2) seed = i; });
+let red = 0, n = 0, max = 0, still = 0; const hits: any[] = [];
+for (const r of [350, 450, 550]) for (const w of [40, 60, 80]) for (let deg = 0; deg < 60; deg += 5) for (let off = r - 120; off <= r + 20; off += 10) for (const bend of [0, 1500]) {
+  // a river w metres wide whose near shore passes `off` m from the plaza, bent round the town with radius `bend` (0: straight)
+  const c = Math.cos((deg * Math.PI) / 180), s = Math.sin((deg * Math.PI) / 180);
+  const wet = (p: any): boolean => { const x = (p.x * c + p.y * s) / 100; const y = (-p.x * s + p.y * c) / 100; const d = bend === 0 ? x - off : x - off + (y * y) / (2 * bend); return d >= 0 && d <= w; };
+  const water = Uint8Array.from(points, (p) => (wet(p) ? 1 : 0)); const L = { ...L0, water }; const f: any = { lattice: L };
+  // chosen: the disc on the town's side only
+  const near = (p: any): boolean => { const x = (p.x * c + p.y * s) / 100; const y = (-p.x * s + p.y * c) / 100; return (bend === 0 ? x - off : x - off + (y * y) / (2 * bend)) < 0; };
+  for (const far of [0, 1]) {
+    const chosen = Uint8Array.from(points, (p, i) => (interior[i] === 1 && water[i] === 0 && Math.hypot(p.x, p.y) <= r * 100 && (far === 1 || near(p)) ? 1 : 0));
+    const want = chosen.reduce((a, b) => a + b, 0); const o = { reachCm: 15000, seeds: [seed], wantNodes: want, first: true }; n += 1;
+    G.__CURE = 0; const a = roundSelection(f, chosen, o); const sa = spannedWater(f, a.selected, 15000); let m = 0; for (let i = 0; i < sa.length; i += 1) if (sa[i] === 1 && a.selected[i] === 0) m += 1;
+    if (m === 0) continue; red += 1;
+    G.__CURE = 1; G.__CURED = []; const b = roundSelection(f, chosen, o); const sb = spannedWater(f, b.selected, 15000); let k = 0; for (let i = 0; i < sb.length; i += 1) if (sb[i] === 1 && b.selected[i] === 0) k += 1;
+    if (k > 0) still += 1; max = Math.max(max, G.__CURED.length); hits.push([m, r, w, deg, off, bend, far, JSON.stringify(G.__CURED), k]);
+  }
+}
+hits.sort((a, b) => b[0] - a[0]); console.log('cases', n, 'red before', red, 'still open after', still, 'most rounds', max); console.log(hits.slice(0, 6).map(String).join('\n')); console.log(hits.filter((h) => JSON.parse(h[7]).length > 2).slice(0, 4).map(String).join('\n')); console.log('straight', hits.filter((h) => h[5] === 0).slice(0, 4).map(String).join(' | '));

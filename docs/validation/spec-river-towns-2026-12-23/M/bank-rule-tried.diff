@@ -1,0 +1,92 @@
+diff --git a/plat/packages/layout/src/siting/rounded.ts b/plat/packages/layout/src/siting/rounded.ts
+index 5ed30e4c..b5a410d2 100644
+--- a/plat/packages/layout/src/siting/rounded.ts
++++ b/plat/packages/layout/src/siting/rounded.ts
+@@ -184,6 +184,71 @@ function widest(adjacency: Int32Array, sources: readonly number[], value: Float6
+  * part that the rounding cut off joins again, whole, as the level falls past the neck that led to it.
+  */
+ export function roundSelection(field: Field, chosen: Uint8Array, opts: RoundOptions): Rounded {
++  const V = (globalThis as any).__CURE as number;
++  if (V === 0) return roundOnce(field, chosen, opts, null, null);
++  const cure = V !== 3;
++  const bank = V >= 2;
++  const n = chosen.length;
++  let more: Uint8Array | null = null;
++  let barred: Uint8Array | null = null;
++  let out = roundOnce(field, chosen, opts, null, null);
++  const { water } = field.lattice;
++  for (let g = 0; g < 24 && water.includes(1); g += 1) {
++    let fresh = 0;
++    let off = 0;
++    if (bank) {
++      const next: Uint8Array = barred === null ? new Uint8Array(n) : barred.slice();
++      for (const i of thinBanks(field, out.selected, opts)) if (next[i] === 0) { next[i] = 1; off += 1; }
++      if (off > 0) barred = next;
++    }
++    if (off === 0 && cure) {
++      const sp = spannedWater(field, out.selected, opts.reachCm);
++      const next: Uint8Array = more === null ? new Uint8Array(n) : more.slice();
++      for (let i = 0; i < n; i += 1) if (sp[i] === 1 && next[i] === 0) { next[i] = 1; if (out.selected[i] === 0) fresh += 1; }
++      if (fresh > 0) more = next;
++    }
++    ((globalThis as any).__CURED ??= []).push(off > 0 ? -off : fresh);
++    if (off === 0 && fresh === 0) break;
++    out = roundOnce(field, chosen, opts, more, barred);
++  }
++  return out;
++}
++
++/** The land of `selected` that the water cuts off from the seeds, where no node of the part stands 0.62 of the reach or more from water. */
++function thinBanks(field: Field, selected: Uint8Array, opts: RoundOptions): number[] {
++  const { lattice } = field;
++  const { points, adjacency, water, interior } = lattice;
++  const seen = new Uint8Array(selected.length);
++  const walk = (from: readonly number[]): number[] => {
++    const part = from.filter((i) => seen[i] === 0 && selected[i] === 1 && isLand(lattice, i));
++    for (const i of part) seen[i] = 1;
++    for (let h = 0; h < part.length; h += 1) for (let d = 0; d < 6; d += 1) {
++      const v = adjacency[6 * part[h] + d];
++      if (v !== -1 && seen[v] === 0 && selected[v] === 1 && isLand(lattice, v)) { seen[v] = 1; part.push(v); }
++    }
++    return part;
++  };
++  walk(opts.seeds);
++  const wets: number[] = [];
++  for (let i = 0; i < water.length; i += 1) if (water[i] === 1 && interior[i] === 1) wets.push(i);
++  const least = opts.reachCm * 0.62;
++  const out: number[] = [];
++  for (let i = 0; i < selected.length; i += 1) {
++    if (selected[i] !== 1 || seen[i] === 1 || !isLand(lattice, i)) continue;
++    const part = walk([i]);
++    if (part.some((u) => opts.keep?.[u] === 1)) continue;
++    const deep = part.some((u) => wets.every((w) => (points[w].x - points[u].x) ** 2 + (points[w].y - points[u].y) ** 2 >= least * least));
++    if (deep) continue;
++    out.push(...part);
++    // V 4: the water behind the strip goes with it, so that the line lies on the town's own bank.
++    if ((globalThis as any).__CURE === 4) for (const u of part) for (let d = 0; d < 6; d += 1) {
++      for (let w = adjacency[6 * u + d]; w !== -1 && water[w] === 1 && interior[w] === 1; w = adjacency[6 * w + d]) out.push(w);
++    }
++  }
++  return out;
++}
++
++function roundOnce(field: Field, chosen: Uint8Array, opts: RoundOptions, more: Uint8Array | null, barred: Uint8Array | null): Rounded {
+   const { lattice } = field;
+   const { interior, water, rim, adjacency } = lattice;
+   const { reachCm, keep } = opts;
+@@ -191,12 +256,13 @@ export function roundSelection(field: Field, chosen: Uint8Array, opts: RoundOpti
+   const share = landShare(field, chosen, reachCm);
+   if (water.includes(1)) {
+     const open = landShare(field, chosen, reachCm, true);
+-    const spanned = spannedWater(field, chosen, reachCm);
+-    for (let i = 0; i < n; i += 1) if (water[i] === 1 && spanned[i] === 0) share[i] = Math.min(share[i], open[i]);
++    const spanned = spannedWater(field, barred === null ? chosen : chosen.map((c, i) => (barred[i] === 1 ? 0 : c)), reachCm);
++    for (let i = 0; i < n; i += 1) if (water[i] === 1 && spanned[i] === 0 && more?.[i] !== 1) share[i] = Math.min(share[i], open[i]);
+   }
+   for (let i = 0; i < n; i += 1) {
+     if (interior[i] !== 1) share[i] = NaN;
+     else if (keep?.[i] === 1) share[i] = 1;
++    else if (barred?.[i] === 1) share[i] = 0;
+     // No land within the reach: none of it is chosen, so a crossing towards the node reads 0, not `landShare`'s mark.
+     else if (share[i] < 0) share[i] = 0;
+   }
