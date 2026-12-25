@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-e-04",
-  "lane": "session/a08s6-seam-1",
-  "lanes": ["build/M0-e-04", "build/M0-e-04-fix1", "build/M0-e-04-int-g13-fix1", "build/M0-e-04-fix-s1", "build/M0-e-04-fix-s2", "build/M0-e-04-consolidate-1", "build/M0-e-04-fix-s3", "build/M0-e-04-fix-s4", "build/M0-e-04-fix-s5", "build/M0-e-04-fix-s7", "build/M0-e-04-fix-s6", "session/a08s6-seam-1"],
+  "lane": "session/wall-seams-1",
+  "lanes": ["build/M0-e-04", "build/M0-e-04-fix1", "build/M0-e-04-int-g13-fix1", "build/M0-e-04-fix-s1", "build/M0-e-04-fix-s2", "build/M0-e-04-consolidate-1", "build/M0-e-04-fix-s3", "build/M0-e-04-fix-s4", "build/M0-e-04-fix-s5", "build/M0-e-04-fix-s7", "build/M0-e-04-fix-s6", "session/a08s6-seam-1", "session/wall-seams-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T07:08:49.899Z",
+  "date": "2026-12-23T09:22:20.602Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/districts/", "plat/packages/layout/test/districts/", "plat/packages/testkit/test/layout/districts/ (the grower's renumbering identity through M0-d-08's harness; C-0122)"],
   "counts": { "created": 31, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -36,7 +36,7 @@
     { "path": "plat/packages/layout/test/districts/quarters.test.ts", "status": "created", "sha256": "d177d02d9096dba066005e5e9ba9b475e2f9435e3b72dd4c92d3c32758726c04", "size": 5360 },
     { "path": "plat/packages/layout/test/districts/seeds.test.ts", "status": "created", "sha256": "772ad31c97850eb1439104d54835007f0959dac571479909882ef491d573f9dc", "size": 8099 },
     { "path": "plat/packages/layout/test/districts/stage.test.ts", "status": "created", "sha256": "3d4d3305ba8c33bdddc01d355e0bdc2098c30ea805150e3c216d770edd783df8", "size": 39675 },
-    { "path": "plat/packages/layout/test/districts/support.ts", "status": "created", "sha256": "8c50723b723a173d3acc6ac70ccd95131c700a3f24cbc813b2b8be8baf05949d", "size": 45980 },
+    { "path": "plat/packages/layout/test/districts/support.ts", "status": "created", "sha256": "e83515f8193b6a25d2afe5bca435fa80471be83fff65b02f58384e0d880c1d81", "size": 46048 },
     { "path": "plat/packages/layout/test/districts/typing.test.ts", "status": "created", "sha256": "70a2653a221c257b8b6854194c38c17b730c97011ee59a73be57d083fb806b7c", "size": 6388 },
     { "path": "plat/packages/layout/test/districts/walls.test.ts", "status": "created", "sha256": "dd82b0364c6382c3a0457bf69038f04cfd3c9659019e9573634dbbefec21455a", "size": 10891 },
     { "path": "plat/packages/testkit/test/layout/districts/collinear-chain.test.ts", "status": "created", "sha256": "b4196905f7b6e1cafe5f052c29b76b03491f1a16baff116cf3e869a697eeba91", "size": 6896 },
@@ -46,8 +46,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0269", "L-0285", "L-0304", "L-0326", "L-0405", "L-0523", "L-0583", "L-0718", "L-0756", "L-0924", "L-0961", "L-0972"],
-      "lines": ["fcdc76abb69a477f", "c94bc23ef23ea507", "4d8cc33e055c4653", "8737725ead479bfb", "44b360b85c63cfb2", "de1e88f7b9a7bc31", "9614556281d597da", "8619dba0f9484757", "09d0fcb9fb1d75be", "6d7e4da39a85b78e", "27313112dc173f9f", "2907f0318dee4549"],
+      "ids": ["L-0269", "L-0285", "L-0304", "L-0326", "L-0405", "L-0523", "L-0583", "L-0718", "L-0756", "L-0924", "L-0961", "L-0972", "L-0993"],
+      "lines": ["fcdc76abb69a477f", "c94bc23ef23ea507", "4d8cc33e055c4653", "8737725ead479bfb", "44b360b85c63cfb2", "de1e88f7b9a7bc31", "9614556281d597da", "8619dba0f9484757", "09d0fcb9fb1d75be", "6d7e4da39a85b78e", "27313112dc173f9f", "2907f0318dee4549", "1671f93e79e3ec08"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

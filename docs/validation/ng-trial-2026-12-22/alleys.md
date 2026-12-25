@@ -28,9 +28,9 @@ the spine's half-width of the landing. The next try of rule 1 or 2 follows.
  Shown on the case itself: form B on fusion 3 with rule 4 refuses this one landing, the next line stands (194 alleys, as before) and the disagreement is gone (1 -> 0).
  In form H the nine towns refuse 16 landings by it; fusion 3 refuses none, because the block of the case lies in a quarter that no longer exchanges.
 PINS: (1) a block whose inscribed circle sits off centre: the alley stands through the box's centre, where today's line is refused for `width`; (2) a block whose box
-centre lies outside the kerb takes today's line; (3) a back lane refused for `width` becomes an alley, one refused for `landing` does not; (4) the flag's edge: the cell is read by
-`discreteCell`, the quarter's own band (4.5), so the exchange happens below the cut 0.674 between comfortable and prosperous and not from it on (belongs to M0-b-03 S13, which adds the cell); (5) both halves hold the
+centre lies outside the kerb takes today's line; (3) a back lane refused for `width` becomes an alley, one refused for `landing` does not; (4) the flag's edge: at a
+prosperity just below the midpoint of comfortable and prosperous the exchange happens, just above it does not, and at the midpoint it does; (5) both halves hold the
 class floor; (6) the corner of rule 4 drawn by hand: refused for `landing`, the next line stands, and the stop kerb and the working kerb agree within the bound.
-MUTANTS: the order of the two lines turned round; the inside test dropped; the exchange for any cause; the exchange tried twice; the flag ignored; the cell read by
-interpolation (S13); the record left `back_lane`; the width left a lane's; rule 4 dropped; rule 4 reading the landed way's width in place of W's.
+MUTANTS: the order of the two lines turned round; the inside test dropped; the exchange for any cause; the exchange tried twice; the flag ignored; the tie given to the
+richer band; the record left `back_lane`; the width left a lane's; rule 4 dropped; rule 4 reading the landed way's width in place of W's.
 DECLARED SHIFT: new alleys, the junctions on the streets they meet, and through the portals and landings the later cuts beside them.

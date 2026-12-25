@@ -1,0 +1,16 @@
+
+> plat-workspace@0.0.0 bench /home/user/maps-scratch/wt-cells/plat
+> tsx --conditions=plat-source scripts/bench.mjs -- fusion-ng --phase b
+
+fusion-ng: phase b; seed 1, 5 derivation seeds per hood (CITY)
+fusion-ng: gate run: pass; ours 3903 — 100 hood runs: 0 not placed, 0 refused by the runner or S8; 3903 blocks measured
+fusion-ng: gate block.area/all: pass; ours 0.32149869109947643
+fusion-ng: gate block.area/template-area: pass; ours 0.2982513375962418
+fusion-ng: gate block.area/template-ring: pass; ours 0.3861158164869608
+fusion-ng: gate block.area/template-square: pass; ours 0.23803151947665768
+fusion-ng: gate block.area/template-street: pass; ours 0.30603448275862066
+fusion-ng: gate junction.share4/all: pass; ours 0.02843016069221261, reference 0.0522
+fusion-ng: beside junction.angles/all/median: pass; ours 90.65526015724467, reference 91.0993
+fusion-ng: beside junction.angles/all/p5: pass; ours 87.66798984158457, reference 87.1342
+fusion-ng: refusals 0
+fusion-ng: every gating clause holds; report /home/user/maps-scratch/out/cells/fusion-ng/report-b.json (268 s CONTENDED, never judged)

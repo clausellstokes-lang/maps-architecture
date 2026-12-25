@@ -234,14 +234,14 @@ describe("the composition equals the items' own through S5 (M0-c-01 … M0-c-05)
     const c = commitS3Slice(slice, k);
     expect(c.ok).toBe(true);
     if (!c.ok) return;
-    const s4 = runS4({ slice, commit: c.value, kernel: k });
+    const s4 = runS4({ slice: c.value.slice, commit: c.value, kernel: k });
     expect(s4.ok).toBe(true);
     if (!s4.ok) return;
-    const s5 = runS5({ slice, commit: c.value, s4: s4.value, kernel: k });
+    const s5 = runS5({ slice: c.value.slice, commit: c.value, s4: s4.value, kernel: k });
     expect(s5.ok).toBe(true);
     if (!s5.ok) return;
     const ps = r.model.data.get('s3.slice') as S3Slice;
-    expect(canonicalText([ps.plaza, ps.gates, ps.gateSites, ps.levelSet.outline, ps.destinations])).toBe(canonicalText([slice.plaza, slice.gates, slice.gateSites, slice.levelSet.outline, slice.destinations]));
+    expect(canonicalText([ps.plaza, ps.gates, ps.gateSites, ps.levelSet.outline, ps.destinations])).toBe(canonicalText([c.value.slice.plaza, c.value.slice.gates, c.value.slice.gateSites, c.value.slice.levelSet.outline, c.value.slice.destinations]));
     const s4p = r.model.data.get('s4') as typeof s4.value;
     expect(canonicalText(s4p.network.ways)).toBe(canonicalText(s4.value.network.ways));
     const s5p = r.model.data.get('s5') as { growth: typeof s5.value.growth; capacity: typeof s5.value.capacity; prune: typeof s5.value.prune };

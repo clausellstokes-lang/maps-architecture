@@ -1,0 +1,151 @@
+{
+ "ready": false,
+ "why": "two blockers; with these edits, s9-frame.json and the seam for packages/testkit/src/edge/ the entry can be bound",
+ "reads": "docs/validation/spec-c02-s9-2026-12-22/round-c02-s10.json",
+ "edits": [
+  {
+   "place": "lines[2].required_change",
+   "old": "`near` `arenaVertices`; the band",
+   "new": "`near` `arenaVertices`; `frame` the map's border with the outer strip's width as its clearance (M0-c-02 S9's input: no moved point stands nearer to the map's border than that); the band",
+   "why": "Blocker 1: the new wall leaves the map. On the 12 ha frame (testkit's EP20_BLUEPRINT) 2 of 12 first walls stand outside the border, by 2.42 m and 0.33 m."
+  },
+  {
+   "place": "lines[2].required_change",
+   "old": "PIN: in the base run and in testkit's chain every main gate's vertex",
+   "new": "PIN: on testkit's EP20_BLUEPRINT (12 ha, the town fills the map), seeds 1 to 11 and 3675333415, no vertex of a wall is nearer than the outer strip's width to the map's border (without `frame`: 2.42 m outside at 3675333415, 0.33 m outside at 8). MUTANT: the call without `frame`. PIN: in the base run and in testkit's chain every main gate's vertex",
+   "why": "Pin for blocker 1."
+  },
+  {
+   "place": "this",
+   "old": "OTHER SEAMS, the session's, landed before the merged round is judged:",
+   "new": "OTHER SEAMS, the session's, landed before the merged round is judged: packages/testkit/src/edge/ (M0-x-06): its planted wall fires ONCE, so the course is refused, the plain trace commits, and `chainHandling` calls the stage 'off' ('its batch was refused and no rung or refusal names it'): it must read S3's and S5a's `report.course` (`laid` false with a `why`) and answer 'laddered', else eight cells are red (EP-01/S3 and EP-01/S5a, each zero-length, zero-area, self-touching, collinear);",
+   "why": "Blocker 2: run on the joint tree, ten seeds a cell, 10 of 10 off in each."
+  },
+  {
+   "place": "lines[2].required_change",
+   "old": "the core, the wet sides, the gates' floors, the band on every side",
+   "new": "the core, the wet sides, the band on every side",
+   "why": "Today no check before the commit reads a gate's floor: `floors` work inside the smoothing, the rung's `accept` and the thinning only, and `laid` runs none of them."
+  },
+  {
+   "place": "lines[2].required_change",
+   "old": "is refused today only because the bound adds 5 cm).",
+   "new": "is refused today only because the bound adds 5 cm). ONE CHECK IS NEW: with `laid` a gate whose two sides on the line meet at less than `simplifyMinAngleCdeg` (100 degrees) refuses the line, 'laid: a gate's angle', and the stage falls back.",
+   "why": "Same place: the floor is stated and somebody must read it."
+  },
+  {
+   "place": "lines[2].required_change",
+   "old": "`TraceReport` gains `course`: `laid` true or false,",
+   "new": "`TraceReport` gains `course`, null where nobody asked for a course (a direct call of the strategy). `traceBase` writes `laid` true where it was handed a line; the CALLER, `traceWithStrips` here and `traceStep` in M0-c-04 S9, puts in the rest, and on a fallback the whole: `laid` true or false,",
+   "why": "traceBase never learns why a course was not taken; the entry does not say who writes the reason, nor what direct callers get."
+  },
+  {
+   "place": "lines[2].required_change",
+   "old": "with `laid` its `pull` and `smoothPasses` read 0",
+   "new": "with `laid`, and from LINE 4 on always for `pull`, `pull` and `smoothPasses` read 0",
+   "why": "LINE 4 deletes the pull; the field `pull` stays in the frozen report and has no writer otherwise."
+  },
+  {
+   "place": "lines[2].required_change",
+   "old": "growth-s5cd/derivation-unit, each looked at).",
+   "new": "growth-s5cd/derivation-unit, each looked at). THESE TESTS ARE OTHER ITEMS': the session's patch seams-1 (docs/validation/read-wall-switch-2026-12-23/) adds the field with the slice as it was given and turns all of them over to `commit.slice`, no output moved; it lands BEFORE this round, which then only changes what the field holds.",
+   "why": "The round may edit enceinte/ only, yet a list of eleven foreign test files has no owner."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "over one CITY fixture's S3 and S5a every call of `buffer` and `booleans` from enceinte/ carries `by: 'exact'`",
+   "new": "over one CITY fixture's S3 and S5a AND over LINE 4's hand case that reaches the union, every call of `buffer` and `booleans` from enceinte/ carries `by: 'exact'`, and at least one call of each is counted",
+   "why": "On a town whose course holds nobody calls `booleans`: LINE 4's mutant 'the union without the exact engine (the count of LINE 2)' lives."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "MUTANT THAT MUST DIE: one of the two calls",
+   "new": "If M0-a-08 S7 takes the option away in the same landing, this count goes with it, by that round's hand. MUTANT THAT MUST DIE: one of the two calls",
+   "why": "Else the pin is red after S7 and nobody owns it."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "every ring simple;",
+   "new": "every ring simple (no two sides cross; `selfTouches` is no test here: the engine's round corners hold points under 25 cm apart, and it says 'touches' on five of eight outer lines);",
+   "why": "Run at the base with the landed engine."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "the self-meeting strip gives a line with its lost pocket gone.",
+   "new": "a pocket no wider than twice the strip is gone from the lines; one wider stands as a ring of its own beside the outer line (`lines` takes both).",
+   "why": "Run: a court 120 m wide behind a 12 m neck gives three rings at 8 and at 15 m, rightly. 'Gone' would be a red pin on right code."
+  },
+  {
+   "place": "this",
+   "old": "M0-c-04 S9 ITSELF, not the session, takes 'reoffset' out of the `ladder` of growth/mainRoads.ts and `costField` out of growth/boundary.ts (two option types, two calls);",
+   "new": "the session's patches (docs/validation/read-wall-switch-2026-12-23/seams.md) take `costField` out of growth/boundary.ts before this round and 'reoffset' out of the `ladder` of growth/mainRoads.ts in the same commit with it, not M0-c-04 S9;",
+   "why": "The brief of part 2 gives both edits to the managing seat; c04-s9.json changes the other side."
+  },
+  {
+   "place": "this",
+   "old": "lands in ONE merged round with M0-c-01 S9 and M0-c-04 S9, with M0-a-08 S7 and with the seams below:",
+   "new": "lands in ONE merged round with M0-c-01 S9, S10 and S11, M0-c-03 S7 and M0-c-04 S9 and with the seams below, M0-a-08 S7 following as a piece of its own:",
+   "why": "Ruled by the managing seat, 08:21Z and 08:35Z."
+  },
+  {
+   "place": "this",
+   "old": "else the built row 'union_simplify' is reached by nothing (coverage.test.ts, rungs-river.test.ts, rungs-route.test.ts `RIVER_BASE`);",
+   "new": "else the built row 'union_simplify' is reached by nothing (coverage.test.ts, rungs-river.test.ts, rungs-route.test.ts `RIVER_BASE`); that case is written and holds before and after this round (seams-2, 'a bent slot'); six more fixtures of that folder stand on named towns that the one change moves and need new seeds: cut/antenna, growth/re-propose, route/another-site, route/slope, route/unserved, work/route-s4, and plain.test.ts's list;",
+   "why": "Run on the joint tree: these are red for the moved towns, not for the rung."
+  }
+ ],
+ "findings": [
+  {
+   "grade": "blocker",
+   "text": "THE WALL LEAVES THE MAP. `layCourse` is not told where the map ends. Where the town fills its map the turn price and the rounding of corners push points outward past the border: EP20_BLUEPRINT (12 ha), 2 of 12 seeds, 2.42 m (seed 3675333415) and 0.33 m (seed 8) outside; all twelve have less than the 15 m the outer strip needs, the edge itself always has it (15.7 to 18.6 m). testkit's cell/wall x frame is red with it. Cure tried in the joint tree: a candidate or moved point nearer to the border than the outer strip counts as one in water: twelve of twelve walls then stand 15.00 m or more inside. It needs an input in M0-c-02 S9, which is being built: s9-frame.json. Class 1. Steadiness with the law: steady.md. Not measured: larger frames that a hill town fills."
+  },
+  {
+   "grade": "blocker",
+   "text": "EP-01: a planted wall is met once, the fallback commits, and the harness finds a refused batch that nothing names. Eight cells red, ten seeds of ten each. Not in the entry's seams. Class 3 (a test's reader), but it stops the round."
+  },
+  {
+   "grade": "should",
+   "text": "The gates' floors are named as a check before the commit; there is none."
+  },
+  {
+   "grade": "should",
+   "text": "Nobody is named as the owner of the test supports that must take commit.slice. The caller list itself is complete: grep over packages, bench and tools finds no other call of commitS3Slice, traceWithStrips, traceStage1 or commitS3ThenStage1; every other reader (S4, S5, S6, S8, testkit's edge/ and ladders/readers, bench's receipts) takes 's3.slice' from the model."
+  },
+  {
+   "grade": "should",
+   "text": "LINE 2's count cannot see LINE 4's mutant: a town whose course holds never calls the union."
+  },
+  {
+   "grade": "should",
+   "text": "M0-c-02 S9 as bound in specs.json still says a gate moves at most 80 m; S10 says 120 m and centring. amend-s9.json (21 replacements) must be on the text the builder reads before S10 is bound: the hard seeds of LINE 3 and LINE 4 were run on the amended function."
+  },
+  {
+   "grade": "should",
+   "text": "pipeline/base/run.test.ts goes red in six places, not one: line 151 (flat and river), 251, 379, 425, 549 beside the count of batches: seeds chosen for a wall over a river, for a bridge on a certain way and for a stage with streets. Two of them (549: 'the trace crosses the river') need a new seed, not a new number."
+  },
+  {
+   "grade": "note",
+   "text": "J873 (7) lands the switches one after the other; this entry says ONE merged round. Both can stand if the order is M0-c-01 S9, M0-c-02 S10, M0-c-04 S9 on one branch and nothing between them is judged: in between hard towns are refused (this entry says which). The text needs the managing seat's word."
+  },
+  {
+   "grade": "note",
+   "text": "TIME: the 47 and 86 s first reported here were a fault of the measurement; S3 takes 2.2 and 2.6 s on those towns, S5 3 s. See time.md."
+  },
+  {
+   "grade": "note",
+   "text": "The 12 stored refused repairs: the exact union holds on every one at the base (LINE 5's fixture is right). LINE 1's 3 cm holds: farthest 1.97 cm off the width on five hand rings, both widths."
+  }
+ ],
+ "ran": [
+  "joint tree: base a5db35e3 with enceinte/, siting/, growth/ and backbone/stage.ts of child FR's D/both.diff (no conflict outside those); switches as in D/README; flat 1, river 2 and 9, relief-60 5 and 13: all build, no street off a gate",
+  "on it: testkit edge/ep01-s5a, ep01-s1-s3-s4, classes, cells, ladders/*, layout pipeline/base/run: 25 red, listed in evidence/joint-red.txt",
+  "EP20_BLUEPRINT, twelve seeds, S1 to S5, wall against border, without and with the border as a law: evidence/frame.txt",
+  "base: the exact engine on five hand rings at 8 and 15 m, and the union on the 12 stored repairs: evidence/exact.txt"
+ ],
+ "not_ran": [
+  "the mutants of S10 (there is no code of it, only the prototype)",
+  "relief-3000",
+  "the census seeds",
+  "S6 and S8 on the new walls beyond testkit's plain town"
+ ]
+}

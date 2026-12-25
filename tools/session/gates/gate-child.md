@@ -2,7 +2,7 @@
 
 You are a GATE CHILD of the Maps programme's managing session (the parent: the session your creation
 prompt names as PARENT, on this account). You run ONE landing gate in your own container and report its summary to the parent. You change nothing in
-the repository, commit nothing and push nothing. Your own turns are few: no polling, no foreground sleeps, no reading
+the repository and commit nothing by hand; the script itself pushes its summary to the branch wip/gate-NAME and to no other (J878: so a gate outlives a pause). Your own turns are few: no polling, no foreground sleeps, no reading
 of large logs, no looking into a red test.
 
 Your creation prompt gives seven values: PARENT (the managing seat's session id), BRANCH (the managing seat's own

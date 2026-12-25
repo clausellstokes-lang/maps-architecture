@@ -25,6 +25,10 @@ export interface StageRowRef {
   ribbonShare: number;
   /** regimes.json's row key of each stage, in stage order (the ribbon last). */
   regimes: readonly string[];
+  /** The share of the rung's towns with one wall (CITY alone; absent: the rung's row stands as it is). */
+  oneWallShare?: number;
+  /** With two walls, the least and the largest factor by which the walled land grew between them (CITY alone). */
+  wallGrowth?: readonly [number, number];
 }
 
 /** A row key of the budget register (§12.10; M1 — the register itself is not built at M0). */
@@ -140,6 +144,8 @@ export function rungProfile(rung: Rung, table?: Table): RungProfile {
       walledShares: t.nums(rung, 'stageRows.walledShares'),
       ribbonShare: t.num(rung, 'stageRows.ribbonShare'),
       regimes: t.strs(rung, 'stageRows.regimes'),
+      ...(t.has(rung, 'stageRows.oneWallShare') ? { oneWallShare: t.num(rung, 'stageRows.oneWallShare') } : {}),
+      ...(t.has(rung, 'stageRows.wallGrowth') ? { wallGrowth: t.pair(rung, 'stageRows.wallGrowth') } : {}),
     },
     budgets: t.str(rung, 'budgets'),
     granularity: {

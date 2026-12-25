@@ -483,6 +483,9 @@ describe('walls.json, lattice.json, district.json, terrain.json', () => {
     expect(inside(w.num('era.default', 'innerSetbackM'), w.pair('strip', 'innerSetbackRangeM'))).toBe(true);
     expect(inside(w.num('era.default', 'outerSetbackGlacisM'), w.pair('strip', 'outerSetbackGlacisRangeM'))).toBe(true);
     expect(w.num('trace', 'smoothPasses')).toBe(3);
+    // The rounded edge's reach and the wall's own line (J868, J873): a changed one moves every walled town.
+    const line = ['edgeReachM', 'pointSpacingM', 'crossingSlideM', 'turnWeight', 'departureWeight', 'heightCapM'];
+    expect(line.map((c) => w.num('trace', c))).toEqual([150, 70, 40, 1, 1, 1]);
     expect([w.num('gateLaw', 'intercept'), w.num('gateLaw', 'coefficient')]).toEqual([1, 0.47]);
   });
 

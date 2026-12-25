@@ -1,0 +1,35 @@
+npm warn Unknown project config "strict-peer-dependencies". This will stop working in the next major version of npm.
+npm warn Unknown project config "shamefully-hoist". This will stop working in the next major version of npm.
+fusion-ng: phase a; seeds 1 – 20 of the integrated run (CITY)
+fusion-ng: phase a: fusion: 2 / 20 runs
+fusion-ng: phase a: fusion: 4 / 20 runs
+fusion-ng: phase a: fusion: 6 / 20 runs
+fusion-ng: phase a: fusion: 8 / 20 runs
+fusion-ng: phase a: fusion: 10 / 20 runs
+fusion-ng: phase a: fusion: 12 / 20 runs
+fusion-ng: phase a: fusion: 14 / 20 runs
+fusion-ng: phase a: fusion: 16 / 20 runs
+fusion-ng: phase a: fusion: 18 / 20 runs
+fusion-ng: phase a: fusion: 20 / 20 runs
+fusion-ng: gate junction.angles/all/median: pass; ours 91.28794222620422, reference 91.0993
+fusion-ng: gate junction.angles/all/p5: pass; ours 85.95106096757571, reference 87.1342
+fusion-ng: gate junction.share4/all: pass; ours 0.03580807519522868, reference 0.0522
+fusion-ng: gate sgd.tShare/all: fail; ours 0.978385387858451, reference 0.4542
+fusion-ng: gate sgd.deadEnds/all: fail; ours 3.4480669322504136, reference 1.4254
+fusion-ng: gate blockc.perHa/all: fail; ours 4.500865659937013, reference 2.3064
+fusion-ng: beside bldg.r4.60/all: reported; ours 0.7495359684100311, reference 0.9274 — proxy: block OBB axes (C-0018): the reference measures building axes; plots and footprints arrive at M1; out of band
+fusion-ng: beside bldg.r4.120/all: reported; ours 0.5326828173085044, reference 0.7592 — proxy: block OBB axes (C-0018): the reference measures building axes; plots and footprints arrive at M1; out of band
+fusion-ng: beside bldg.r4.250/all: reported; ours 0.2951413601127273, reference 0.5101 — proxy: block OBB axes (C-0018): the reference measures building axes; plots and footprints arrive at M1; out of band
+fusion-ng: beside bldg.wallAlign.median/all/b0_40: reported; ours 7.501681712792331, reference 3.4758 — proxy: block OBB axes (C-0018): the reference measures building axes; plots and footprints arrive at M1; out of band
+fusion-ng: beside bldg.wallAlign.median/all/b100_200: reported; ours 11.34828558667197, reference 12.8037 — proxy: block OBB axes (C-0018): the reference measures building axes; plots and footprints arrive at M1; in band
+fusion-ng: beside bldg.wallAlign.median/all/b40_100: reported; ours 10.094589169774885, reference 7.3088 — proxy: block OBB axes (C-0018): the reference measures building axes; plots and footprints arrive at M1; in band
+fusion-ng: beside bldg.wallAlign.share15/all/b0_40: reported; ours 0.6886835815407244, reference 0.8902 — proxy: block OBB axes (C-0018): the reference measures building axes; plots and footprints arrive at M1; out of band
+fusion-ng: beside bldg.wallAlign.share15/all/b100_200: reported; ours 0.6172205930270447, reference 0.536 — proxy: block OBB axes (C-0018): the reference measures building axes; plots and footprints arrive at M1; in band
+fusion-ng: beside bldg.wallAlign.share15/all/b40_100: reported; ours 0.6224015651748593, reference 0.6827 — proxy: block OBB axes (C-0018): the reference measures building axes; plots and footprints arrive at M1; in band
+fusion-ng: beside blockc.lotsPer/all: notApplicable; ours n/a, reference 9 — lots per block: lots arrive at M1 (C-0072)
+fusion-ng: gate block.courtShare/all@NG: fail; ours 0.7870588235294118, reference 0.4566
+fusion-ng: beside block.courtShare/all@MFCG: reported; ours 0.7870588235294118, reference 0.8098 — the MFCG parity preset's cell (§4.6: the MFCG preset reads MFCG's own row; presets arrive at M1): reported beside under the default preset; in band
+fusion-ng: junction row: M0-c-06 pass, the band rule pass; shift none
+fusion-ng: refusals 0
+fusion-ng: failing: sgd.tShare/all, sgd.deadEnds/all, blockc.perHa/all, block.courtShare/all@NG; report /home/user/maps-scratch/pa20-today/fusion-ng/report-a.json (20 s CONTENDED, never judged)
+exit 1

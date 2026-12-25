@@ -1,0 +1,4 @@
+cd /home/user/maps-scratch/river-steps
+one(){ [ -f flow/$1-$2-t$3.done ] || { rm -f flow/$1-$2-t$3.jsonl; node flow.mjs $1 $2 0 100 1 $3 flow/$1-$2-t$3.jsonl > flow/$1-$2-t$3.log 2>&1 && touch flow/$1-$2-t$3.done; }; }
+export -f one
+for t in 0 1 2; do for f in relief-60 relief-3000; do for c in default coarse; do echo "$f $c $t"; done; done; done | xargs -P 2 -L1 bash -c 'one $0 $1 $2'

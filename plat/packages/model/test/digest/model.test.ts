@@ -3,7 +3,7 @@
 // layers, parent nodes, the identity and plats nodes; finalisation on read; the three fallbacks as switches, off by
 // default and root-neutral when on; the oracle catches a stale leaf. A savepoint put back across committed batches
 // (C-0299, C-0305) leaves neither the kernel's level digests nor this tree stale, re-attached or not.
-import { attachLevelDigests, changedEntities, FACE_KIND_RESIDUE, levelDigest, levelDigestBuilds, recomputeLevelDigest, removeEdges, restoreGeneration, restoreSavepoint, takeSavepoint, updateLevelDigests, type CommitRecord, type DirtySet, type Overlay, type Plat } from '@plat/kernel';
+import { attachLevelDigests, changedEntities, FACE_KIND_RESIDUE, hasLevelDigests, levelDigest, levelDigestBuilds, recomputeLevelDigest, removeEdges, restoreGeneration, restoreSavepoint, takeSavepoint, updateLevelDigests, type CommitRecord, type DirtySet, type Overlay, type Plat } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -515,7 +515,7 @@ describe('Q227: the model tree and an open batch', () => {
   const street = (o: Overlay) => insertChain(o, [pt(0, 2000), pt(4000, 2000)], [{ role: 'way', entity: 'way:1' }], 'mandatory');
   const S6 = { stage: 6 as StageId, rederivesFrom: 6 as StageId };
 
-  it('a record written inside a batch, its faces re-owned by it, hashes no leaf there; the batch refused, its leaf reads the arena as it stands', () => {
+  it('a record written inside a batch, its faces re-owned by it, is refused and registers nothing; the batch refused, the record written after it reads the arena as it stands', () => {
     const { md, p } = setup();
     const env = { onCommit: md.listener };
     commit(p, 1, street, env);
@@ -524,9 +524,13 @@ describe('Q227: the model tree and an open batch', () => {
       const s = setOwner(o, [f], 'district:new');
       if (!s.ok) return s;
       expect(() => md.put(districtEntry('district:new'))).toThrow(OPEN_BATCH);
+      expect(md.leaf('district:new')).toBeUndefined();
       return REFUSE;
     }, env);
     expect(r.ok).toBe(false);
+    expect(md.leaf('district:new')).toBeUndefined();
+    expect(md.oracle().ok).toBe(true);
+    md.put(districtEntry('district:new'));
     expect(md.oracle().ok).toBe(true);
     expect(hex(md.finaliseRoot())).toBe(hex(md.recomputeRoot()));
     const twin = new ModelDigest();
@@ -535,30 +539,155 @@ describe('Q227: the model tree and an open batch', () => {
     expect(hex(md.leaf('district:new'))).toBe(hex(twin.leaf('district:new')));
   });
 
-  for (const commits of [true, false]) {
-    it(`a batch nested in another registered arena's open batch commits through the listener: the plats node waits, a read of it refuses, and once the outer batch is ${commits ? 'committed' : 'refused'} the tree is current`, () => {
+  /** The second registered arena of these tests: another part, its outer ring laid by `ring`. */
+  const DECK = { layer: 'ground' as const, part: 1 };
+  const deckBeside = (p: Plat): Plat => {
+    const deck = createPlat(DECK, p.frame);
+    attachIndex(deck, { gridCellCm: [800, 400, 200, 100, 50] });
+    return deck;
+  };
+  const ring = (o: Overlay) => insertChain(o, [pt(0, 0), pt(4000, 0), pt(4000, 4000), pt(0, 4000)], [{ role: 'margin', entity: 'terrain:2' }], 'mandatory', { closed: true });
+
+  // Both ways round: the outer batch open on the arena registered first, and on the one registered second (N-s4c-1).
+  for (const open of ['first', 'second'] as const) {
+    for (const commits of [true, false]) {
+      it(`a batch nested in another registered arena's open batch commits through the listener (the outer batch on the arena registered ${open}): the plats node waits, a read of it refuses, and once the outer batch is ${commits ? 'committed' : 'refused'} the tree is current`, () => {
+        const { md, p } = setup();
+        const deck = deckBeside(p);
+        md.addArena(deck);
+        const env = { onCommit: md.listener };
+        const before = hex(md.finaliseRoot());
+        const onGround = (fn: (o: Overlay) => ReturnType<typeof street>) => tx(p, spec(1), fn, env);
+        const onDeck = (fn: (o: Overlay) => ReturnType<typeof street>) => tx(deck, { ...spec(0), key: DECK }, fn, env);
+        const [outer, outerOp, inner, innerOp] = open === 'first' ? [onGround, street, onDeck, ring] : [onDeck, ring, onGround, street];
+        const r = outer((o) => {
+          const s = outerOp(o);
+          if (!s.ok) return s;
+          const nested = inner(innerOp);
+          expect(nested.ok).toBe(true);
+          expect(() => md.layer('plats')).toThrow(OPEN_BATCH);
+          expect(() => md.finaliseRoot()).toThrow(OPEN_BATCH);
+          return commits ? s : REFUSE;
+        });
+        expect(r.ok).toBe(commits);
+        expect(hex(md.finaliseRoot())).not.toBe(before);
+        expect(hex(md.finaliseRoot())).toBe(hex(md.recomputeRoot()));
+        expect(md.oracle().ok).toBe(true);
+        expect(levelDigestBuilds(p)).toBe(1);
+        expect(levelDigestBuilds(deck)).toBe(1);
+      });
+    }
+  }
+
+  // Q245 / N-s4c-2: one uniform refusal, asked before any write, with nothing pending and every node standing.
+  /** Every door that writes the tree or serves a maintained node, by name. */
+  const doors = (md: ModelDigest, other: Plat): [string, () => unknown][] => [
+    ...DIGEST_LAYERS.map((l): [string, () => unknown] => [`layer ${l}`, () => md.layer(l)]),
+    ['flush', () => md.flush()],
+    ['finaliseRoot', () => md.finaliseRoot()],
+    ['stageEnd', () => md.stageEnd()],
+    ['oracle', () => md.oracle()],
+    ['put a new record', () => md.put(wayEntry('way:new'))],
+    ['put over a record', () => md.put(plotEntry('plot:0', 'block:0', 'district:0', 0.9))],
+    ['put a record of no registered arena', () => md.put({ ...wayEntry('way:far'), identity: { ...wayEntry('way:far').identity, key: { layer: 'ground', part: 7 } } })],
+    ['remove', () => md.remove('plot:1')],
+    ['remove an id no record has', () => md.remove('plot:none')],
+    ['putTombstone', () => md.putTombstone({ id: 'plot:gone', supersededBy: 'plot:0' })],
+    ['removeTombstone', () => md.removeTombstone('plot:old')],
+    ['setEvents', () => md.setEvents('way:1', [])],
+    ['addArena', () => md.addArena(other)],
+  ];
+
+  for (const switches of [{}, { deferLeaves: true }, { subtreeOracle: true }]) {
+    for (const open of ['first', 'second'] as const) {
+      for (const commits of [true, false]) {
+        it(`${JSON.stringify(switches)}: every door refuses inside a batch open on the arena registered ${open}, with nothing pending, and has written nothing: the batch ${commits ? 'committed' : 'refused'}, the tree equals a twin's that was never asked`, () => {
+          const run = (ask: boolean): { md: ModelDigest; other: Plat } => {
+            const { md, p } = setup(switches);
+            const deck = deckBeside(p);
+            const other = createPlat({ layer: 'ground', part: 2 }, p.frame);
+            md.addArena(deck);
+            md.put(wayEntry('way:1'));
+            md.putTombstone({ id: 'plot:old' });
+            md.setEvents('way:1', [{ id: 'way:1', seq: 0, epoch: 0, kind: 'generated', cause: 'generation' }]);
+            md.flush();
+            const env = { onCommit: md.listener };
+            const size = md.size;
+            const leaves = ['plot:0', 'plot:1', 'way:1'].map((id) => hex(md.leaf(id)));
+            const asked = (): void => {
+              if (!ask) return;
+              for (const [name, door] of doors(md, other)) expect(door, name).toThrow(OPEN_BATCH);
+              expect(md.size).toBe(size);
+              expect(md.leaf('way:new')).toBeUndefined();
+              expect(md.leaf('way:far')).toBeUndefined();
+              expect(['plot:0', 'plot:1', 'way:1'].map((id) => hex(md.leaf(id)))).toEqual(leaves);
+              expect(hasLevelDigests(other)).toBe(false);
+              // Read from nothing and kept nowhere: lawful here.
+              expect(() => md.recomputeRoot()).not.toThrow();
+            };
+            const body = (op: (o: Overlay) => ReturnType<typeof street>) => (o: Overlay) => {
+              asked();
+              const s = op(o);
+              asked();
+              return commits ? s : REFUSE;
+            };
+            const r = open === 'first' ? tx(p, spec(1), body(street), env) : tx(deck, { ...spec(0), key: DECK }, body(ring), env);
+            expect(r.ok).toBe(commits);
+            expect([levelDigestBuilds(p), levelDigestBuilds(deck)]).toEqual([1, 1]);
+            return { md, other };
+          };
+          const a = run(true).md;
+          const b = run(false).md;
+          expect(a.size).toBe(b.size);
+          for (const l of DIGEST_LAYERS) expect(hex(a.layer(l)), l).toBe(hex(b.layer(l)));
+          expect(hex(a.finaliseRoot())).toBe(hex(b.finaliseRoot()));
+          expect(hex(a.finaliseRoot())).toBe(hex(a.recomputeRoot()));
+          expect(a.oracle(3).ok).toBe(true);
+        });
+      }
+    }
+  }
+
+  it('an arena with a batch open on it is not registered, a state attached to it or not', () => {
+    for (const attached of [true, false]) {
       const { md, p } = setup();
-      const deck = createPlat({ layer: 'ground', part: 1 }, p.frame);
-      attachIndex(deck, { gridCellCm: [800, 400, 200, 100, 50] });
-      md.addArena(deck);
-      const env = { onCommit: md.listener };
-      const ring = (o: Overlay) => insertChain(o, [pt(0, 0), pt(4000, 0), pt(4000, 4000), pt(0, 4000)], [{ role: 'margin', entity: 'terrain:2' }], 'mandatory', { closed: true });
+      const deck = deckBeside(p);
+      if (attached) attachLevelDigests(deck);
       const before = hex(md.finaliseRoot());
+      const r = tx(deck, { ...spec(0), key: DECK }, (o) => {
+        expect(() => md.addArena(deck)).toThrow(OPEN_BATCH);
+        return ring(o);
+      });
+      expect(r.ok).toBe(true);
+      expect(hex(md.finaliseRoot())).toBe(before);
+      md.addArena(deck);
+      expect(hex(md.finaliseRoot())).not.toBe(before);
+      expect(md.oracle().ok).toBe(true);
+    }
+  });
+
+  it('a commit nested in the open batch of an arena a savepoint was put back on, unread since: the leaves that resolve there wait, the commit stands', () => {
+    for (const commits of [true, false]) {
+      const { md, p } = setup();
+      const deck = deckBeside(p);
+      md.addArena(deck);
+      md.put(wayEntry('way:1'));
+      const env = { onCommit: md.listener };
+      const image = takeSavepoint(p);
+      commit(p, 1, street, env);
+      const gone = hex(md.leaf('way:1'));
+      restoreSavepoint(image); // no read and no re-attach: the tree learns of it at its next maintenance
       const r = tx(p, spec(1), (o) => {
-        const s = street(o);
-        if (!s.ok) return s;
-        const inner = tx(deck, { ...spec(0), key: { layer: 'ground', part: 1 } }, ring, env);
+        const inner = tx(deck, { ...spec(0), key: DECK }, ring, env);
         expect(inner.ok).toBe(true);
-        expect(() => md.layer('plats')).toThrow(OPEN_BATCH);
         expect(() => md.finaliseRoot()).toThrow(OPEN_BATCH);
-        return commits ? DONE : REFUSE;
+        const s = insertChain(o, [pt(0, 1000), pt(4000, 1000)], [{ role: 'way', entity: 'way:1' }], 'mandatory');
+        return commits ? s : REFUSE;
       }, env);
       expect(r.ok).toBe(commits);
-      expect(hex(md.finaliseRoot())).not.toBe(before);
       expect(hex(md.finaliseRoot())).toBe(hex(md.recomputeRoot()));
+      expect(hex(md.leaf('way:1'))).not.toBe(gone);
       expect(md.oracle().ok).toBe(true);
-      expect(levelDigestBuilds(p)).toBe(1);
-      expect(levelDigestBuilds(deck)).toBe(1);
-    });
-  }
+    }
+  });
 });

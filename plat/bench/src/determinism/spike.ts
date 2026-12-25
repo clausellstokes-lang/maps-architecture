@@ -43,6 +43,8 @@ export type SpikeName = (typeof SPIKES)[number];
 export interface SpikeSize {
   readonly areaHa?: number;
   readonly walledHa?: number;
+  /** The town's walls; default the rung's row (`BaseBlueprint.rings`). */
+  readonly rings?: BaseBlueprint['rings'];
 }
 
 /** The spike city's size at CITY (the bench's default): the blueprints' own frame and walled land. */
@@ -55,6 +57,7 @@ export function spikeBlueprint(spike: SpikeName, size: SpikeSize = CITY_SIZE): B
     ...base,
     size: { ...base.size, ...(size.areaHa === undefined ? {} : { areaHa: size.areaHa }) },
     ...(size.walledHa === undefined ? {} : { walledHa: size.walledHa }),
+    ...(size.rings === undefined ? {} : { rings: size.rings }),
   };
 }
 

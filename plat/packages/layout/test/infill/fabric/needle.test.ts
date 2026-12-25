@@ -3,10 +3,11 @@
 // kerb tapers to a needle — on the smoke a 16 m sliver 10–26 cm wide, lawful under the OBB floor, usable by no later
 // stage. A tip of a child's kerb below the plot's minimum corner (faces.plot.minInteriorAnglePlotCdeg, 12°) that lies
 // on the cut's band refuses the cut like a child below the floor ('needle'), and the ladder goes on.
+import { recomputeLevelDigest } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
 import { needleSuspect, needleTips } from '../../../src/infill/ladder.js';
-import { portalInvariant } from '../../../src/index.js';
-import { CELLS, GROUND, needleWedge, P, runFixture, waySegments } from './support.js';
+import { portalInvariant, type RungUse, type S8Input, type S8Output } from '../../../src/index.js';
+import { arenaWays, CELLS, GROUND, needleWedge, P, runFixture, waySegments, type Fixture } from './support.js';
 
 const DEG = Math.PI / 180;
 
@@ -137,5 +138,46 @@ describe('S8 refuses a cut whose child’s kerb is a needle, and goes on (queue 
       for (const c of chains) for (const [a, b] of c.segs) expect(needleTips([bf.kerb], [a, b], c.w / 2 + 52, 1200, ARM)).toEqual([]);
     }
     expect(portalInvariant(f.plat, GROUND, out.infill.seams, out.lanes, CELLS)).toEqual([]);
+  });
+});
+
+describe('a child whose kerb cannot be read refuses the cut, under its own cause (queue row Q199)', () => {
+  // The needle wedge's first cut is the antenna split, refused 'needle' by its second child: the run's second needle read.
+  // The test-side fault refuses that read, so nothing says the child has a needle — nor that it has none. (At the first
+  // or the third read the cut is refused 'needle' by its other child, with the fault or without.)
+  const run = (faults: S8Input['faults']): { f: Fixture; out: S8Output } => {
+    const f = needleWedge();
+    return { f, out: runFixture(f, faults === undefined ? {} : { faults }) };
+  };
+  const rungsOf = (out: S8Output): readonly RungUse[] => out.infill.report.districts[0].rungs;
+
+  it('the cut is refused ‘kerb-unread’, its lane, junctions and portals out of the arena; a later rung cuts the face, and the run commits what the fault-free one does', { timeout: 300_000 }, () => {
+    const plain = run(undefined);
+    const { f, out } = run({ needleReadFailsAt: 2 });
+    const at = rungsOf(plain.out).findIndex((r) => r.why === 'needle');
+    expect(rungsOf(plain.out)[at]).toMatchObject({ rung: 'antenna', outcome: 'refused' });
+    // The one line that differs is the cause.
+    expect(rungsOf(out)[at]).toEqual({ ...rungsOf(plain.out)[at], why: 'kerb-unread' });
+    expect(rungsOf(out).map((r, i) => (i === at ? null : r))).toEqual(rungsOf(plain.out).map((r, i) => (i === at ? null : r)));
+    const { rungs: _a, ...report } = out.infill.report.districts[0];
+    const { rungs: _b, ...plainReport } = plain.out.infill.report.districts[0];
+    expect(report).toEqual(plainReport);
+    expect({ ...out, infill: { ...out.infill, report: null } }).toEqual({ ...plain.out, infill: { ...plain.out.infill, report: null } });
+    expect(report.faces.find((x) => x.face === rungsOf(out)[at].face)?.outcome).toBe('cut');
+    // The arena holds the committed lanes' ways and no other: the refused lane left no edge, and no width.
+    expect(recomputeLevelDigest(f.plat, 1)).toEqual(recomputeLevelDigest(plain.f.plat, 1));
+    expect([...arenaWays(f.plat)].sort()).toEqual([...f.ways.map((w) => w.id), ...out.lanes.map((l) => l.id)].sort());
+    expect([...f.widths]).toEqual([...plain.f.widths]);
+    expect(portalInvariant(f.plat, GROUND, out.infill.seams, out.lanes, CELLS)).toEqual([]);
+  });
+
+  it('when the lane cannot be taken out either, the district is refused E_INVARIANT with the cause in its text, nothing committed', { timeout: 300_000 }, () => {
+    const { f, out } = run({ needleReadFailsAt: 2, takeOutFails: true });
+    const { refused } = out.infill.report;
+    expect(refused).toHaveLength(1);
+    expect(refused[0].code).toBe('E_INVARIANT');
+    expect(refused[0].detail).toMatch(/^S8 \S+: a lane refused 'kerb-unread' \(a child's kerb could not be read\) could not be taken out again \(face \S+\)$/);
+    expect([out.lanes, out.blocks]).toEqual([[], []]);
+    expect([...arenaWays(f.plat)].sort()).toEqual(f.ways.map((w) => w.id).sort());
   });
 });

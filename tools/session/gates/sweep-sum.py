@@ -20,6 +20,7 @@ DECLARED = [  # (file suffix or folder, substring of the test's full name or '',
     ('packages/kernel/test/arr/bands/restage.test.ts', 'restaged read', 'Q152'),
     ('packages/kernel/test/arr/bands/derived.test.ts', 'bent lanes and slits', 'Q191 (full strength, seeds 2 and 4)'),
     ('packages/testkit/test/kernel/arr-bands/agreement-corridor.test.ts', 'the built blocks and the bands', 'Q282 (seed-dependent)'),
+    ('packages/testkit/test/kernel/arr-bands/agreement-corridor.test.ts', 'a dead-end spine on a spine-less boundary', 'Q282 (seed-dependent, its second seed)'),
     ('packages/kernel/test/insert/step3-5/bfuzz.test.ts', 'a mandatory random chain', 'Q226 (seed-dependent; the judge)'),
     ('packages/kernel/test/warp/bfuzz.test.ts', 'every committed step valid', 'Q263 (seed-dependent)'),
     ('packages/layout/test/growth/s5cd/growth.test.ts', 'on a bent arterial', 'Q229 (the five-second default)'),
@@ -29,8 +30,8 @@ DECLARED = [  # (file suffix or folder, substring of the test's full name or '',
     ('bench/test/host/', '', 'J176 (reference machine)'),
     ('bench/test/timing/', '', 'J176 (reference machine)'),
     ('bench/test/site/summary.test.ts', '', 'J772 (7) (the canary)'),
-    ('packages/layout/test/growth/s5ab/q173.test.ts', '', "Q173's old pins (until M0-c-04 S7)"),
-    ('packages/layout/test/growth/s5ab/held.test.ts', '', "Q173's old pins (until M0-c-04 S7)"),
+    ('packages/layout/test/growth/s5cd/trim.test.ts', 'the runs the closing check met', 'Q296 (two named towns)'),
+    ('packages/kernel/test/arr/bands/derived.test.ts', 'straight lanes on B-FUZZ', 'Q295 (full strength, seed 40507)'),
 ]
 
 

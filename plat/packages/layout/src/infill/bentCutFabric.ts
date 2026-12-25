@@ -26,8 +26,8 @@
 //      blocks and lanes (§6.3), each child the next creation index of the cell's run;
 //   7. a face that stops becomes a Block: the deep-interior rule (deepInterior.ts) writes depthClass, interior and reach,
 //      and a back lane or through alley is cut in the same batch as an L1 spine; each of its L1 faces is recorded by a
-//      seed, the pole of the face's kerb component (`kerbSeed`; N-57 (3), C-0329) — for a split block's child the
-//      component inside the parent's kerb at the cut, on the child's side of the spine (J318, C-0338).
+//      seed, the pole of the face's kerb component (`kerbSeeds`; N-57 (3), C-0329) — for a split block's child one in
+//      every component inside the parent's kerb at the cut, on the child's side of the spine (J318, C-0338; RL6).
 // F-WORK (C-0085): cut.recursionDepth, cut.kernelCalls and cut.candidates are counted against their laws over the
 // district's scope (§5.1 (5)); on reaching one the recursion stops at the depth reached and every face still open
 // stands as a block, reported `work_cut` with the count. levelledUnits returns [] and terracedEdges is true at M0
@@ -168,9 +168,14 @@ export interface FabricFaults {
   readonly faceLost?: boolean;
   /** The end rows of the n-th candidate (1-based, over the run) that reaches them fail: an 'end-rows' refusal (C-0243 (1)). */
   readonly endRowsFailAt?: number;
+  /**
+   * The n-th kerb read of the needle floor (1-based, over the run) is refused: a 'kerb-unread' refusal (queue row Q199).
+   * The reads of `kerbSeeds` and `kerbFace` are not counted.
+   */
+  readonly needleReadFailsAt?: number;
   /** The planner and the ladder read no portal on any spine, so only the insertion read sees them (C-0329 (2)(e)). */
   readonly portalsUnread?: boolean;
-  /** A split child's seed is read against a parent part that holds none of its kerb (the child records no seed). */
+  /** A split child's seeds are read against a parent part that holds none of its kerb (the child records no seed). */
   readonly noParentPart?: boolean;
   /**
    * Every mint reads the whole live list (the reading before queue row Q70) instead of the live index's subset — not a
@@ -186,9 +191,21 @@ export interface FabricStrategy {
   readonly terracedEdges: boolean;
 }
 
-/** The part of a StageContext partition writes to: the report sink's warning counter (§5.4), when one is given. */
+/**
+ * The part of a StageContext partition reads: the report sink's warning counter (§5.4) and the runner's batch door, when
+ * the context carries them (a test's, a bench's or the determinism harness's may carry neither).
+ */
 export interface FabricStageContext {
   readonly report?: { warning(code: string, count?: number): void } | unknown;
+  /**
+   * The pipeline's batch door (layout/src/pipeline/registry.ts `PipelineContext.batch`) as a district batch is sent
+   * through it: S8's own key, scope and work limit; `expect`, `stage` and `rederivesFrom` are the runner's, from S8's
+   * declaration, and equal the ones of the batch's own KernelTx.
+   */
+  readonly batch?: (
+    spec: { key: PlatKey; level: 1; counter: string; counts: Readonly<Record<string, number>>; onFail: KernelTx['onFail']; batch: KernelTx['batch']; workLimit: number },
+    fn: (o: Overlay) => KernelResult<PartitionResult>,
+  ) => ReturnType<Kernel['tx']>;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -279,7 +296,12 @@ export interface DistrictReport {
 /** A block with the L1 faces S8 left it and the points that find them again (its L2 face is S9's, C-0237 (3)). */
 export interface BlockFaces {
   readonly block: Id;
-  /** A point inside each of its L1 faces (the inscribed circle's centre; two for a block a spine split). */
+  /**
+   * A point inside each part of the block: the centre of the part's inscribed circle. One for a block no spine split; for a
+   * block a back lane or through alley split, one in every part of each child's kerb that lies in the block's own kerb at
+   * the cut (`partSeeds`) — the first child's parts, the largest first, then the second's; two for most, more where the
+   * spine's band cuts a child's kerb in several parts.
+   */
   readonly seeds: readonly LatticePoint[];
   /** The kerb's outer ring when it stopped, and the stop test's verdict: `stop`, `court`, `work`, `empty`, `unresolved`. */
   readonly kerb: readonly LatticePoint[];
@@ -549,6 +571,8 @@ class Run {
   /** The test-side faults (none in a stage's run) and the candidates that reached their end rows (endRowsFailAt). */
   readonly faults: FabricFaults;
   endRowsReached = 0;
+  /** The needle floor's kerb reads so far (needleReadFailsAt). */
+  needleReads = 0;
 
   constructor(
     readonly o: Overlay,
@@ -721,37 +745,54 @@ function withHoles(rings: readonly (readonly LatticePoint[])[], outer: readonly 
 }
 
 /**
- * A block's seed in an L1 face (N-57 (3); J318, C-0338): the pole (`seedOf`, the inscribed circle's centre) of a
- * component of kerb(face).
- *   * Without `parent` — the unsplit block's definition: the pole of `kerbComponent`, the component the ladder read.
- *   * With `parent` — a child of a back lane's or through alley's split, `parent` the kerb component the ladder read
- *     for the block (`FaceView.kf.rings`, the kerb AT THE CUT): the pole of the largest component of kerb(child) whose
- *     pole lies inside `parent` (inside its outer ring and none of its holes; even–odd, the pole far from either
- *     boundary). kerb(child) is the child face less every bounding band, the new spine's among them, so its components
- *     inside `parent` are the parent's kerb at the cut on the child's side of the spine less the spine's band (to the
- *     kernel's kerb rounding, far inside a pole's depth); a component outside it is another part of the child FACE —
- *     another kerb component of the parent's face that the spine's side holds, cut off by a lane's band and possibly
- *     larger than the block's own part (the CITY fixtures of `test/infill/fabric/city-split-seeds.json`) — never the
- *     block's. The seed so satisfies both readings at once: N-57 (3)'s (strictly inside one ring of kerb(its L1 face))
- *     and the stop kerb's (inside the parent's part on its side, as M0-c-06's harness reads a split block back, J318).
- *     When the largest component of kerb(child) lies in `parent` — every child whose face holds no larger component
- *     elsewhere — the seed is the one `kerbComponent` gives.
- * Null when the kerb has no area, cannot be read, or (with `parent`) holds no component inside it: the child then
+ * A block's seeds in an L1 face (N-57 (3); J318, C-0338; RL6, queue row Q102): poles (`seedOf`, the inscribed circle's
+ * centre) of components of the face's kerb, read once.
+ *   * Without `parent` — the unsplit block's definition: one seed, the pole of `kerbComponent`, the component the ladder
+ *     read.
+ *   * With `parent` — a child of a back lane's or through alley's split, `parent` the kerb component the ladder read for
+ *     the block (`FaceView.kf.rings`, the kerb AT THE CUT): `partSeeds`, one in every part of the block on the child's
+ *     side of the spine.
+ * Empty when the kerb has no area, cannot be read, or (with `parent`) holds no component inside it: the child then
  * records no seed — never a wrong one (N-45 (a)).
  */
-export function kerbSeed(o: Overlay, face: FaceId, widths: ReadonlyMap<Id, number>, parent?: readonly (readonly LatticePoint[])[]): LatticePoint | null {
+export function kerbSeeds(o: Overlay, face: FaceId, widths: ReadonlyMap<Id, number>, parent?: readonly (readonly LatticePoint[])[]): LatticePoint[] {
   const kr = kerb(o, face, spineWidthsOf(widths));
-  if (!kr.ok) return null;
-  if (parent === undefined) {
-    const picked = kerbComponent(kr.value);
-    return picked === null ? null : seedOf(picked);
+  if (!kr.ok) return [];
+  if (parent !== undefined) return partSeeds(kr.value, parent);
+  const picked = kerbComponent(kr.value);
+  const s = picked === null ? null : seedOf(picked);
+  return s === null ? [] : [s];
+}
+
+/** The first of `kerbSeeds` — with a parent, the largest part's — or null when there is none. */
+export function kerbSeed(o: Overlay, face: FaceId, widths: ReadonlyMap<Id, number>, parent?: readonly (readonly LatticePoint[])[]): LatticePoint | null {
+  return kerbSeeds(o, face, widths, parent)[0] ?? null;
+}
+
+/**
+ * The seeds of a split child, chosen over the rings of its kerb (`rings`) and of the block's kerb at the cut (`parent`):
+ * the pole of EVERY component of `rings` whose pole lies inside `parent` (inside its outer ring and none of its holes),
+ * the largest component first (`outerRings`' order).
+ *
+ * The child's kerb is its face less every bounding band, the new spine's among them, so its components inside `parent`
+ * are the block's kerb at the cut on the child's side of the spine less the spine's band (to the kernel's kerb rounding,
+ * far inside a pole's depth): one as a rule, several where the band meets a notch of the outline. Each is a part of the
+ * block, and a part with no seed is lost to whoever reads the block back by its seeds (S9, the harness). A component
+ * outside `parent` is another part of the child FACE — cut off by a lane's band, possibly larger than the block's own (the
+ * CITY fixtures of `test/infill/fabric/city-split-seeds.json`) — never the block's.
+ *
+ * A component thinner than `floorCm` (its inscribed circle's diameter; the attraction distance, under which the kernel
+ * joins points) is a crumb of the arithmetic and records none — so every seed stands deep inside its own part, where the
+ * lattice's rounding cannot move it out; the part's own test keeps that for any floor. Exported by path for the tests.
+ */
+export function partSeeds(rings: readonly (readonly LatticePoint[])[], parent: readonly (readonly LatticePoint[])[], floorCm: number = LATTICE.attractCm): LatticePoint[] {
+  const out: LatticePoint[] = [];
+  for (const r of outerRings(rings)) {
+    const part = withHoles(rings, r);
+    const s = seedOf(part, floorCm);
+    if (s !== null && insidePart(part, s) && insidePart(parent, s)) out.push(s);
   }
-  if (parent.length === 0) return null;
-  for (const r of outerRings(kr.value)) {
-    const s = seedOf(withHoles(kr.value, r));
-    if (s !== null && insidePart(parent, s)) return s;
-  }
-  return null;
+  return out;
 }
 
 /**
@@ -769,11 +810,11 @@ function planStreams(run: Run, hash: LineageHash): { rng: Rng; faceKey: Readonly
   return { rng: run.rng, faceKey: entityKey(run.ctx.seedKey, hash, run.ctx.key), entity: run.faceAddress(hash), reroll: run.ctx.reroll, epoch: run.ctx.epoch };
 }
 
-/** A lattice point inside a face (its inscribed circle's centre), or null for a ring of no area. */
-function seedOf(rings: readonly (readonly LatticePoint[])[]): LatticePoint | null {
+/** A lattice point inside a face (its inscribed circle's centre), or null for a ring of no area or thinner than `floorCm`. */
+function seedOf(rings: readonly (readonly LatticePoint[])[], floorCm = 0): LatticePoint | null {
   if (rings.length === 0) return null;
   const r = localThickness(rings);
-  if (!(r.thicknessCm > 0)) return null;
+  if (!(r.thicknessCm > 0) || r.thicknessCm < floorCm) return null;
   return { x: Math.round(r.centre.x), y: Math.round(r.centre.y) } as LatticePoint;
 }
 
@@ -791,6 +832,9 @@ interface FaceView {
  * so the ladder reads its slot again before the next candidate reaches the kernel (C-0243).
  */
 type TryResult = { readonly ok: true; readonly children: FaceId[]; readonly slit: boolean } | { readonly ok: false; readonly why: string; readonly touched?: true };
+
+/** How an abandonment names a lane that could not be taken out again, by its refusal's cause; the end rows' otherwise. */
+const UNDO_CAUSE: Readonly<Record<string, string>> = Object.freeze({ needle: 'a lane refused by the needle rule', 'kerb-unread': "a lane refused 'kerb-unread' (a child's kerb could not be read)" });
 
 /** Undoes a lane the run inserted (§3.4 `removeEdges`; its vertex rows first, then its chain) and forgets its ids. */
 function takeOut(run: Run, laneId: Id, rows: readonly { role: 'junction' | 'portal'; entity: Id }[], mintedBefore: number): boolean {
@@ -932,13 +976,17 @@ function tryCandidate(run: Run, fv: FaceView, cand: Candidate, cell: number, fac
   // and portal rows written): a cut whose band and another spine's run nearly parallel leaves a child's kerb tapering
   // to a needle — its two sides within the plot's minimum corner over the plot's minimum width — that no later stage can
   // use; the cut is refused like a child below the floor ('needle', the lane taken out again) and the ladder goes on.
+  // A child whose kerb cannot be read is refused too, under its own cause ('kerb-unread'): the refusal says nothing of
+  // needles, and a child left with no kerb could never be planned on or cut (queue row Q199).
   if (!failed && !slit) {
     for (const c of children) {
       if (!needleSuspect(canonicalRings(faceRings(run.p, 1, c)), cand.chain, width / 2 + run.widestHalfCm + 2 * LATTICE.attractCm)) continue;
       const kc = kerb(run.o, c, spineWidthsOf(run.ctx.widths));
-      if (!kc.ok || needleTips(kc.value, cand.chain, width / 2 + 2 * LATTICE.attractCm, run.floor.minAngleCdeg, run.needleArmCm).length === 0) continue;
+      run.needleReads += 1;
+      const unread = !kc.ok || run.faults.needleReadFailsAt === run.needleReads;
+      if (!unread && needleTips(kc.value, cand.chain, width / 2 + 2 * LATTICE.attractCm, run.floor.minAngleCdeg, run.needleArmCm).length === 0) continue;
       failed = true;
-      failWhy = 'needle';
+      failWhy = unread ? 'kerb-unread' : 'needle';
       break;
     }
   }
@@ -950,7 +998,7 @@ function tryCandidate(run: Run, fv: FaceView, cand: Candidate, cell: number, fac
     run.kernelCallsThisFace += 1;
     const fine = takeOut(run, lane.id, added, mintedBefore);
     run.counters[cell] = countBefore;
-    if (!fine) run.abandon(failWhy === 'needle' ? `a lane refused by the needle rule could not be taken out again (face ${faceAddr})` : `a lane whose end rows failed could not be taken out again (face ${faceAddr})`);
+    if (!fine) run.abandon(`${UNDO_CAUSE[failWhy] ?? 'a lane whose end rows failed'} could not be taken out again (face ${faceAddr})`);
     return { ok: false, why: fine ? failWhy : `${failWhy}-undo`, touched: true };
   }
   for (const j2 of newJunctions) run.junctions.push(j2);
@@ -1235,16 +1283,14 @@ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces
       }
       if (!t.slit) {
         cut = true;
-        // Each child's seed: the pole of the component of kerb(child) that lies inside the parent's kerb at the cut
-        // (`kerbRings`, the component the ladder read) — the parent's part on the child's side of the spine, less the
-        // spine's band — never a point of another kerb component of the child FACE, even a larger one (J318, C-0338);
-        // so it lies strictly inside one ring of kerb(child) as N-57 (3) asks (C-0329) and inside the block's own part
-        // as the stop kerb reads it. A child with no such component records none — never a wrong seed (N-45 (a)).
+        // Each child's seeds: the pole of every component of kerb(child) that lies inside the parent's kerb at the cut
+        // (`kerbRings`, the component the ladder read) — each part of the block on the child's side of the spine, less
+        // the spine's band (RL6) — never a point of another kerb component of the child FACE, even a larger one (J318,
+        // C-0338); so each lies strictly inside one ring of kerb(child) as N-57 (3) asks (C-0329) and inside a part of
+        // the block as the stop kerb reads it. A child with no such component records none — never a wrong seed
+        // (N-45 (a)).
         seeds.length = 0;
-        for (const c of t.children) {
-          const s = kerbSeed(run.o, c, run.ctx.widths, run.faults.noParentPart === true ? FAR_PART : kerbRings);
-          if (s !== null) seeds.push(s);
-        }
+        for (const c of t.children) seeds.push(...kerbSeeds(run.o, c, run.ctx.widths, run.faults.noParentPart === true ? FAR_PART : kerbRings));
       }
     }
     if (!cut) {
@@ -1472,6 +1518,8 @@ function ladderOn(run: Run, item: Pending): Pending[] {
     done('block', 1);
     return [];
   }
+  // The cuts of rungs (a) and (b) refused only for a kerb end that is not square: the last the squared ends try.
+  const planned: Candidate[] = [];
   for (let attempt = 0; attempt < run.cells.maxFrames && run.stopped === null; attempt += 1) {
     let plan: CutPlan | null = plan0;
     if (attempt > 0) {
@@ -1490,6 +1538,7 @@ function ladderOn(run: Run, item: Pending): Pending[] {
         if (t.ok) return children(t);
         run.rungs.push({ face: faceAddr, rung: 'a', attempt, outcome: 'refused', why: t.why, ...key });
         if (run.abandoned !== null) return abandoned();
+        if (t.why === 'kerb-arrival') planned.push(cand);
       }
     } else {
       if (!run.charge('candidates')) break;
@@ -1505,6 +1554,7 @@ function ladderOn(run: Run, item: Pending): Pending[] {
       if (t.ok) return children(t);
       run.rungs.push({ face: faceAddr, rung: 'b', attempt: 0, outcome: 'refused', why: t.why });
       if (run.abandoned !== null) return abandoned();
+      if (t.why === 'kerb-arrival') planned.unshift(b);
     } else run.rungs.push({ face: faceAddr, rung: 'b', attempt: 0, outcome: 'none' });
   }
   // Rung (c), then (d): the slide; a small face becomes a court block, a larger one slides on (never a refused cut again).
@@ -1533,8 +1583,10 @@ function ladderOn(run: Run, item: Pending): Pending[] {
   // The slide's squared ends (queue row Q65): on a face above the substitution bound whose every straight foot was
   // refused, each foot refused only for a kerb end that is not square is tried again ending square, in the slide's
   // order — so a face (c) left uncut stands cut, and every face the straight slide cuts or a court takes is as before.
+  // Last, in the same way, rung (b)'s cut and then rung (a)'s in attempt order: on a face whose longest run gives no foot
+  // two children of the floor's width (a C-shaped face round a slit), they cross it elsewhere (round S9's holed star).
   if (run.stopped === null && area > run.substitutionMaxCm2) {
-    for (const { cand, k } of squarable) {
+    for (const { cand, k } of [...squarable, ...planned.map((p) => ({ cand: p, k: 0 }))]) {
       if (run.stopped !== null) break;
       const sq = squaredFarEnd(cand, fv.rings1, run.cells, run.eLo / 2);
       if (sq === null) continue;
@@ -1677,15 +1729,21 @@ function sortedCounts(m: ReadonlyMap<string, number>): Readonly<Record<string, n
 }
 
 /**
- * §4.6's `partition(district, seam, ctx)` for `bent-cut`: the district's batch through the façade's tx (one callback
- * L1 transaction); on a commit the minted entities join `ctx.live` and the stage's warnings go to the report sink.
+ * §4.6's `partition(district, seam, ctx)` for `bent-cut`: the district's batch as one callback L1 transaction, through
+ * the runner's batch door when the stage's context carries one (RL3, queue row Q39) — so the report counts its
+ * block-floor row, its kernel work, a work-limit hit and its kernel warnings, and its faces carry S8's rank (§3.3's kept
+ * content) — else through the façade's tx. The door takes the batch's own limit (`districtTxLimit`) and charges the
+ * batch's kernel work under `cut.kernelCalls`, the declared law it asks for; that figure is not in the law's unit (the
+ * district report's `work.kernelCalls` stays the count of cuts). On a commit the minted entities join `ctx.live` and the
+ * stage's warnings go to the report sink.
  */
 function partition(district: District, seam: readonly Seam[], ctx: DistrictContext, sc: FabricStageContext, k: Kernel): KernelResult<PartitionResult> {
   if (district.fabric !== 'bent-cut') stopError(`district ${district.id} asks for fabric '${district.fabric}', not bent-cut`);
   const b = districtBatch(k.plat(ctx.key), district, seam, ctx);
   // The shared width map as it stood (notes N-19): a refused batch leaves the arena as it was, and the map with it.
   const widthsBefore = [...ctx.widths];
-  const r = k.tx(b.spec, b.fn);
+  const { onFail, batch, workLimit } = b.spec;
+  const r = sc.batch === undefined ? k.tx(b.spec, b.fn) : sc.batch({ key: ctx.key, level: 1, counter: S8_COUNTERS[0], counts: {}, onFail, batch, workLimit }, b.fn);
   if (!r.ok) {
     ctx.widths.clear();
     for (const [id, w] of widthsBefore) ctx.widths.set(id, w);

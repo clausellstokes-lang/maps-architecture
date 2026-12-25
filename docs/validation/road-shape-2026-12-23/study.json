@@ -1,0 +1,689 @@
+{
+ "looks": [
+  {
+   "findings": [
+    {
+     "finding": "Boerefijn compared 12th to 14th century written sources on streets. All relevant ones prefer the straight street. He says the bent streets we see were often not planned as such, but came from fitting the site or from later change to a first plan.",
+     "number": "No count of streets. Qualitative: all relevant written sources he found prefer straight. He calls Alberti the first writer since antiquity known to praise the bent street.",
+     "place_and_time": "Europe, 12th to 16th century; Florence document of 1322-25 on widening and straightening a street that ran gate to gate",
+     "source_url": "https://bulletin.knob.nl/index.php/knob/article/view/558",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Do not add random wiggle or a general 'defensive crookedness'. Give every bend a cause: site, older line or obstacle. Inference: a rich late town may straighten one gate-to-gate street."
+    },
+    {
+     "finding": "Shaw finds a case for shifted or bent approach roads at all his case-study towns: four in Cheshire, plus Northampton. Roads were redirected to a new bridge, a new town or the market street, often to bring trade past the tolls. He warns that such diversions can rarely be proved, but calls them frequent.",
+     "number": "5 of 5 case towns (small, hand-picked sample). Two turns measured: 60 degrees at Netherton, entering Frodsham, and 110 degrees at Sutton Weaver, across the river.",
+     "place_and_time": "Cheshire and Northampton, England; middle Saxon to 13th century; thesis of 2020. Stamford and Ludlow are named as parallels.",
+     "source_url": "https://etheses.bham.ac.uk/id/eprint/11081/25/Shaw2020PhD_vol1_text.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "The strongest case for one sharp, explained bend outside the town. Let an approach road first aim at an older goal (ford, church, older village) and then turn to the bridge, gate or market. Inference: give this to one or two roads per town, with turns up to about 60 degrees; keep larger turns rare."
+    },
+    {
+     "finding": "Street curves often copy the ground. Boerefijn says Bern's three long parallel streets are slightly curved, most likely on purpose, to follow the curved plateau in the river bend. In Siena, a separate essay says no street is straight because the curves follow the hills (https://ora.ox.ac.uk/objects/uuid:94343606-02ac-44b9-82f3-01392dc141f8/files/r6t053j69f).",
+     "number": "Bern: 3 of 3 long streets slightly curved; no radius or angle given. Siena: 'none of the streets are straight', an impression and not a measurement.",
+     "place_and_time": "Bern, founded about 1190; Siena, medieval plan seen today",
+     "source_url": "https://bulletin.knob.nl/index.php/knob/article/download/Boerefijn138/563/611",
+     "read": "page read",
+     "what_it_means_for_the_generator": "In a river loop or on a ridge, bend the main street and its parallel streets together, along the plateau edge or crest. Do not bend each street on its own. The bend should be smooth and slight, not a zigzag."
+    },
+    {
+     "finding": "At Knighton the narrow streets below the castle curve because the castle hill is steep and routes had to go round it. Andrew warns that such curves have been read as an old defence line, while they may only be routes round the hill.",
+     "number": "3 streets named (Russell Street, Castle Road, Plough Road); no angles or radii",
+     "place_and_time": "Knighton, Welsh Marches; castle probably late 11th to mid 12th century; thesis of 2017",
+     "source_url": "https://etheses.durham.ac.uk/id/eprint/12053/1/Tina_Andrew_MAR_MedievalTowns.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Make the castle and its steep mound an obstacle that streets go round. This gives curved lanes that look defensive without a separate defence rule."
+    },
+    {
+     "finding": "Streets took over the lines of older field strips. Shaw says the marked curve of several Northampton streets shows they followed earlier field boundaries. He calls this 'a phenomenon found in many medieval towns' and names Stratford-upon-Avon as a good example, citing Slater.",
+     "number": "'Many' towns; no share given and no curve measured",
+     "place_and_time": "Northampton (Sheep Street, Newland, east side of the Market Square) and Stratford-upon-Avon; medieval",
+     "source_url": "https://etheses.bham.ac.uk/id/eprint/11081/25/Shaw2020PhD_vol1_text.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "The best documented cause of bends on flat land. Lay a field of gently curved strips before the town. Make it cheaper for later streets to run along strip edges than across them. Neighbouring streets and plots then share the same gentle curve."
+    },
+    {
+     "finding": "Most new towns of the 13th and 14th centuries had an essentially right-angled plan with more or less straight streets, though the range ran from very irregular to very regular. At Elburg the only curved street is the older street that was kept inside the new, nearly symmetrical plan.",
+     "number": "Elburg: 1 curved street in the whole town. 'The majority' of new towns were grid-like; no percentage given.",
+     "place_and_time": "Europe, 13th to 14th century; Elburg, refounded 1392 (plan based on the 1830 cadastral map)",
+     "source_url": "https://journal-archive.aup.nl/tijdschrift-voor-historische-geografie/2013/HGT_2013-1_Boerefijn_De_vorm_van_nieuwe_steden_uit_de_13_en_14e_eeuw.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Use town origin as a setting. A planned foundation gets straight streets with one or two inherited odd ones. A grown town gets more inherited lines. Straight main streets are a true type, not an error, but not every town should be that type."
+    },
+    {
+     "finding": "Alberti splits by town type. In a noble, powerful city the streets should be straight and broad. In a smaller fortified town they should not run straight to the gates but wind right and left near the wall, and inside bend 'like the Course of a River'. He lists a longer look, new views, sun, shelter from wind, and danger to an enemy who gets in. Roads outside the city should be short, straight and secure.",
+     "number": "none",
+     "place_and_time": "Italy, about 1452; read in the machine-scanned text of Leoni's English translation, 1755 printing, book 4 chapter 5",
+     "source_url": "https://archive.org/details/bim_eighteenth-century_the-architecture-of-leon_alberti-leone-battista_1755",
+     "read": "page read",
+     "what_it_means_for_the_generator": "This supports two kinds of town: large and rich with straight, broad streets, and small and fortified with a bend just inside the gate and gentle river-like curves within. It is advice by a theorist, not proof of what medieval builders did."
+    },
+    {
+     "finding": "Aristotle calls straight streets more pleasant and convenient, but the old irregular way better for security in war, because strangers find it hard to get out and attackers hard to find their way in. He advises a mix, with straight lines only in certain quarters.",
+     "number": "none",
+     "place_and_time": "Greece, 4th century BC (Politics 7.11, Jowett translation)",
+     "source_url": "https://classics.mit.edu/Aristotle/politics.7.seven.html",
+     "read": "page read",
+     "what_it_means_for_the_generator": "The idea of crooked streets as a safeguard is old and real. He describes a benefit of an existing old manner. He does not say the old towns were built crooked for that purpose. A mix of regular and irregular quarters in one town is well supported."
+    },
+    {
+     "finding": "Vitruvius says roads should reach the gates over steep points and at a slant, not straight, so that the attacker's unshielded right side faces the wall. Vegetius 4.2 says the ancients bent the wall itself, with towers at the angles; he is speaking of walls, not streets. Bent gate passages were less common in Europe than in the crusader states; Cathcart King's reason is carts (https://en.wikipedia.org/wiki/Bent_entrance, a second-hand summary).",
+     "number": "none; no count of slanted approaches or bent gates found",
+     "place_and_time": "Roman theory: Vitruvius 1st century BC, Vegetius late Roman; gate remark covers medieval castles in Europe and the Near East",
+     "source_url": "https://www.gutenberg.org/files/20239/20239-h/20239-h.htm",
+     "read": "page read",
+     "what_it_means_for_the_generator": "If you want a defence bend, put it just outside the gate: a short slanted approach along the wall, with the wall on the traveller's right, best on steep ground. Treat it as an option for some gates. Keep the passage passable for carts. Uneven walls also have an ancient defence reason."
+    },
+    {
+     "finding": "Lilley compares two planned areas made for the same noble family on similar sloping sites within a few decades. Ludlow's is right-angled. Drogheda's main street and side streets are 'slightly sinuous'. He suggests surveying skill made the difference. Conzen explained uneven Conwy by local relief and older features that were kept.",
+     "number": "2 towns compared; no angles. Strict right angles appear only from about 1150; looser, near-regular plans from at least the 9th century.",
+     "place_and_time": "Ludlow, England, probably 1160s; Drogheda, Ireland, probably 1180s to 1190s; Conwy, Wales, 1284; paper of 1998",
+     "source_url": "https://journal.urbanform.org/index.php/jum/article/download/3880/3206/13163",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Terrain alone does not explain all variation. Add a per-town 'measuring care' value that sets how far streets drift from straight. Low care should give slow, slight curves, not noise. Tie it to founding date if the generator has one."
+    },
+    {
+     "finding": "Lewis tested computed cheapest paths against known Roman roads in four areas. The match was much better in the highlands than in the lowlands. He concludes that the method fits mountainous land and needs caution on flat land or where social choices shaped the land.",
+     "number": "Share of the computed path within 250 m of the known road: 65% in highland, 31% in lowland; best single area 83%",
+     "place_and_time": "Roman Britain; four study areas; modern thesis",
+     "source_url": "https://josephlewis.github.io/Dissertation.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "This speaks directly to the present method. Cheapest path over the ground is a fair main rule in hills and a weak one on flat land. On flat land other causes must carry the shape: older tracks, field strips, fords, ownership. These are Roman country roads, so carry the numbers over to towns only with care."
+    },
+    {
+     "finding": "Wealth clustered by street. In the 1522 survey the three richest men of Cirencester all lived in Chipping Street, while St Lawrence Street has one entry, in the lowest band. The source does not say that roads were bent to keep rich and poor apart.",
+     "number": "My count from the table: 15 of the 29 entries worth 20 pounds or more are in Chipping Street; 0 are in St Cecily or St Lawrence Street. People can appear more than once.",
+     "place_and_time": "Cirencester, England, 1522; draft county history",
+     "source_url": "https://www.history.ac.uk/sites/default/files/gloucestershire-cirencester-medieval.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Show rich and poor through plots, houses and street choice, not by bending main roads. Inference: load wealth onto one or two trading streets and leave other streets poor, instead of an even ring around the square."
+    }
+   ],
+   "not_found": [
+    "A measured curve, bend angle or length ratio (road length over straight distance) for main streets of medieval walled towns. Several searches gave none. The study needs own measurement on historic town plans.",
+    "A count of how often each cause of bends (terrain, field strips, older roads, castle, defence) shows across many towns. Authors say 'many' or 'frequent' without a share.",
+    "A count of offset gates, bent town gates, barbicans, or widenings and kinks just behind a gate.",
+    "Any measured study of blocked sight from gate to market or castle.",
+    "A count of towns where a castle forced streets or roads to move. Search excerpts name Castle Acre as a diverted road and say castle baileys sometimes displaced or re-planned towns; I did not read those pages.",
+    "A measured study of medieval hill-town streets against contour lines. Work on Iranian cities (Dezful, Khorramabad) finds clear landform effects on street patterns, and none clear in Yazd and Nain, but I saw only its abstract and it covers modern cities.",
+    "Kostof's chapter text. Only the contents page opened: his headings are topography, land division, synoecism (joining of settlements), and law and social order.",
+    "Slater, Conzen, and Creighton and Higham in the original. I know them only as cited by Lilley and Shaw or from search excerpts.",
+    "A percentage of medieval towns sited at fords, bridges or on river terraces. Shaw says only that most towns lay on rivers, generally at convenient crossing points.",
+    "A historical source showing that main roads were deliberately bent to separate rich and poor in a medieval town.",
+    "Proof from building records that any medieval town made its streets crooked for defence. Vegetius's chapter headings and book 4 chapters 1 to 3 (read in Latin) give nothing on crooked streets; I did not read the rest of book 4."
+   ],
+   "against": "The strongest evidence is Boerefijn (2003). He finds that every relevant written source of the 12th to 14th century prefers straight streets. Florence planned in 1322-25 to widen and straighten a street from gate to gate, and he says both Florence and Siena worked to straighten bent streets for beauty. He calls the idea that medieval towns were made irregular on purpose nonsense, and explains bends by site and later change. He also says (2013) that most new towns of the 13th and 14th centuries were grid-like, and that a straight grid is easier to watch and keep in order.\n\nScholars do disagree. Boerefijn notes that some authors still hold that irregular plans were made on purpose, and he points to Humpert and Schenk. Search excerpts say archaeologists reject much of their method. Aristotle and Alberti do claim a defence gain from crooked streets, but they are theorists. Alberti also wants straight streets in great cities and straight roads outside them.\n\nTwo measured studies also warn against too much disorder. In 41 British cities the old centres had more ordered streets than the outer parts in almost every case (Gudmundsson and Mohajeri 2013, https://www.nature.com/articles/srep03324), though this uses modern maps. Gauthiez writes that where Roman walls were reused, new streets, especially in the west, tended to link the old gates (https://journal.urbanform.org/index.php/jum/article/download/4086/3395/11726). So gate-to-gate and gate-to-centre directness is real.\n\nMy reading (inference): keep main roads direct overall. Add few, gentle and explained bends. Treat defence as a small local effect at some gates, not as the general cause."
+  },
+  {
+   "findings": [
+    {
+     "finding": "OUR OWN COMPUTATION on published open data (street networks traced from maps and excavation plans, Altaweel, Hanson and Squitieri 2021). Long through streets in grown and mixed old European towns bend; in planted Welsh towns and Roman grids they hardly do. Definition: at each junction join the two arms with the smallest turn, if under 45 degrees; keep streets at least 0.8 R long (R = radius of a circle with the area of the convex hull of the network); drop those whose ends lie closer than 30% of their length. Sinuosity = length / distance between the ends. Sideways swing = largest offset from the end-to-end line / that line. Turning = summed bends per 100 m after removing wiggles under 3 m.",
+     "number": "Median of town medians. Grown and mixed towns (n=20): sinuosity 1.12 (middle half of towns 1.05 to 1.16), swing 0.14 (0.09 to 0.23), turning 17.5 degrees per 100 m (13 to 33), about 3 bends of 15 degrees or more per street. Planted Edwardian towns in Wales (n=5): 1.00, 0.02, 4 degrees, 0 bends. Roman grids (n=32): 1.00, 0.005, 0 degrees, 0 bends",
+     "place_and_time": "20 towns: Augsburg, Barcelona, Bologna, Bristol, Cambridge, Carcassonne, Casale Monferrato, Chester, Cologne, Copenhagen, Cordoba, Lubeck, Marseille, Munich, Northampton, Noerdlingen, Oxford, Rothenburg, Winchester, York. Streets as of the medieval period to about the 18th century. Planted: Aberystwyth, Beaumaris, Caernarfon, Flint, Rhuddlan, about 1280 to 1300",
+     "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601",
+     "read": "page read",
+     "what_it_means_for_the_generator": "The best direct target for main streets (inference). A grown town should show a median through-street sinuosity of 1.05 to 1.16 and a sideways swing of 9 to 23% of its length. Nearly straight main roads fit planted towns only. Bands are wide on purpose: Winchester 1.00, Bologna 1.01, Copenhagen 1.02, Rothenburg 1.16, Barcelona 1.33. Caution: ring streets are included and push the upper values up; tracing may smooth small bends."
+    },
+    {
+     "finding": "OUR OWN COMPUTATION, same data. Route from the edge of town to the centre: shortest street path divided by straight line. Edge = junctions or street ends within 0.1 R of the convex hull and at least 0.5 R from the centre. Centre = the junction with the smallest summed distance to all others, not the market square. Grown towns are more direct than Roman grids, although their streets bend, because a grid forces right-angle detours.",
+     "number": "Grown and mixed (n=20): median 1.24 (middle half of towns 1.20 to 1.25); the most direct quarter of routes in a town 1.15 (1.14 to 1.17). Roman grids (n=32): median 1.30, direct quarter 1.19. All junction pairs at least 0.5 R apart: grown 1.25 (1.23 to 1.29), Roman 1.31. Mean straightness: 0.80 in both",
+     "place_and_time": "Same 20 European towns and 32 Roman towns",
+     "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Gate-to-centre routes of about 1.10 to 1.20 on the main road are believable (inference: main roads sit in the direct quarter of routes). A ratio near 1.02 for every gate is too straight. Above about 1.25 for a main road would be too winding. Do not use detour alone as the test of a grown look, since grids score higher."
+    },
+    {
+     "finding": "OUR OWN COMPUTATION, same data. T-junctions rule in grown towns; crossroads rule in Roman grids. T-share = junctions with three arms / all junctions with three or more arms. Dead-end share = nodes with one arm / all nodes, after removing nodes with two arms. Streets cut off at the map edge or a gate count as dead ends, so that share is an upper bound.",
+     "number": "T-share: grown and mixed 0.81 (0.79 to 0.86; range 0.64 to 0.93), planted Welsh 0.75, Roman grids 0.25. Four or more arms, share of all nodes: 0.16, 0.14, 0.52. Dead ends: 0.10 (0.07 to 0.18) in grown towns. Meshedness (m-n+1)/(2n-5): 0.25 (0.21 to 0.26). Mean arms per node 2.95",
+     "place_and_time": "Same groups: 20 grown or mixed, 5 planted, 32 Roman",
+     "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Target about 80% T-junctions (75 to 90%), 15 to 20% crossroads and roughly 5 to 20% dead ends for a grown town. Remove two-arm nodes before counting."
+    },
+    {
+     "finding": "Buhl et al. measured square cut-outs from 41 unplanned settlements. They range from tree-like to nearly grid-like. Nodes are junctions, squares and dead ends. They give mean arms per node and meshedness, not a T-junction share. Medians below are ours from their tables.",
+     "number": "Mean arms per node 2.02 to 2.87, median 2.39. Meshedness 0.009 to 0.211, median 0.093 (middle half 0.06 to 0.16). European old towns: Luebeck 0.209, Rostock 0.182, Verona 0.177, Rome 0.164, Cahors 0.146, Siena 0.086, Goslar 0.091, Martina Franca 0.037 and 0.059. n = 45 to 339 nodes",
+     "place_and_time": "41 settlements in Europe, North Africa, the Middle East, India and Peru; maps of several dates; published 2006",
+     "source_url": "https://typeset.io/pdf/topological-patterns-in-street-networks-of-self-organized-1dt5m2phvb.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "There is no single unplanned value. Vary loopiness by town: about 0.10 to 0.25 for north European trading towns, below 0.10 for hill or southern towns with many blind alleys (our reading of the table). The cut-outs exclude strong features such as rivers, so the set says nothing on river influence."
+    },
+    {
+     "finding": "OUR OWN COMPUTATION, same open data. Street directions in grown towns are spread, but most keep a visible main axis. Measure as in Boeing 2019: 36 bins of 10 degrees, both directions of each street segment, order = 1 - ((H - 1.386) / (3.584 - 1.386)) squared. 1 is a perfect grid, 0 is no preferred direction.",
+     "number": "Order, median: grown and mixed 0.26 (0.15 to 0.36; range 0.06 to 0.74); purely grown towns (n=9) 0.22; planted Welsh 0.67; Roman 0.97. Entropy: 3.28, 2.64 and 1.78 nats. Examples: Cordoba 0.06, Noerdlingen 0.08, Luebeck 0.15, Rothenburg 0.29, Bologna 0.46, Winchester 0.74",
+     "place_and_time": "Same groups",
+     "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Aim for 0.1 to 0.4 in grown towns and 0.6 or more in planted ones. An even star of roads gives near 0, which is rare here. A grown town should usually have a favoured axis, for example along a river, ridge or long market street (inference). Small networks score a little high because few streets fill the bins."
+    },
+    {
+     "finding": "OUR OWN COMPUTATION, same data. Outline of the built street network, as a stand-in for the wall. Roundness = 4 pi area / perimeter squared of the convex hull (circle 1, square 0.79). Length to width = sides of the smallest enclosing rectangle. Off-centre = distance from the most central junction to the centre of area, divided by R.",
+     "number": "Grown and mixed: roundness 0.85 (0.82 to 0.88), length to width 1.44 (1.27 to 1.66; max 2.1), off-centre 0.19 R (0.12 to 0.26; max 0.44). Roman: 0.87, 1.20, 0.14. Examples: Noerdlingen 0.93 and 1.33; Cologne 0.75 and 2.10; Rothenburg 0.77 and 1.53; Munich 0.85 and 1.08",
+     "place_and_time": "Same 20 and 32 towns",
+     "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601",
+     "read": "page read",
+     "what_it_means_for_the_generator": "A round, centred town is the exception. Aim for a typical length-to-width near 1.4, spread 1.1 to 2.1, and a centre 10 to 30% of the radius off the middle. Use the hull of our streets for the same test. Real walls have dents that a hull hides, so their roundness is lower. The central junction is not proven to be the market."
+    },
+    {
+     "finding": "The number of gates rises very slowly with population. Greek and Roman cities only, not medieval. The paper gives the mean; the median for small cities is ours from its appendix.",
+     "number": "32 cities: mean five gates. Number of gates = 0.935 x population^0.183 (95% range of the exponent 0.087 to 0.279, R2 0.31). For the 19 cities of about 1,000 to 10,000 people: median 4, range 2 to 8",
+     "place_and_time": "Greek and Roman cities, antiquity; published 2020",
+     "source_url": "https://doi.org/10.1371/journal.pone.0229580",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Give a small town 3 to 5 gates and a larger one 5 to 8, with a wide random spread (2 to 8). Size explains only about a third of the variation, so do not fix the count by size."
+    },
+    {
+     "finding": "A few English and Welsh walls with both length and gate count recorded in one encyclopedia list. The division is ours. This is a weak, hand-picked sample, and what counts as a gate differs between towns.",
+     "number": "Km of wall per gate: Southampton 0.25 (2.01 km, 8), Coventry 0.29 (3.5 km, 12), Caernarfon 0.37 (0.73 km, 2), Cardiff 0.41 (2.06 km, 5), Conwy 0.43 (1.3 km, 3), Newcastle 0.53 (3.2 km, 6), Exeter 0.59 (2.35 km, 4). Median 0.41, n=7",
+     "place_and_time": "England and Wales, medieval walls",
+     "source_url": "https://en.wikipedia.org/wiki/List_of_town_walls_in_England_and_Wales",
+     "read": "page read",
+     "what_it_means_for_the_generator": "About one main gate per 250 to 600 m of wall is believable. The source gives averages only, not how unevenly the gates are spaced."
+    },
+    {
+     "finding": "Roman roads over open land were almost straight, and bent more where slopes were steeper. The authors say that on flat ground roads tend to run straight and spread radially from settlements. Sinuosity = road length / straight line for each 1 km piece. The link with maximum slope is positive but only slight.",
+     "number": "Mean sinuosity 1.048, median 1.0045; main roads median 1.0035, secondary 1.0051; modern major roads mean 1.024, median 1.0026. 407,800 pieces of 1 km",
+     "place_and_time": "Roman Empire; published 2026",
+     "source_url": "https://www.nature.com/articles/s41467-026-75453-3",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Outside the walls on flat land, nearly straight roads are right. Add winding by terrain: a few stretches bend a lot (mean far above median) while most stay straight. Put the main curving inside the town and at hills and crossings. We read only extracts of the article text, and these are Roman, not medieval, roads."
+    },
+    {
+     "finding": "Historic cores and later planned districts in the same 100 European cities differ in grain, not in directness. A master's thesis on present-day streets (OpenStreetMap), 1.2 x 1.2 km samples. Straightness = mean of straight distance / street distance over all pairs of nodes.",
+     "number": "Historic against modern, medians: straightness 0.756 and 0.756; junctions 103 and 87 per square km; segment length 78 and 88 m; meshedness 0.200 and 0.189",
+     "place_and_time": "100 European cities, present-day networks",
+     "source_url": "https://webthesis.biblio.polito.it/secure/39015/1/tesi.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Overall straightness of 0.75 to 0.80 (detour about 1.25 to 1.33) is a sanity check, not a sign of a grown town. The old look comes from short segments, T-junctions and bends."
+    },
+    {
+     "finding": "Boeing's figures for whole modern cities. Circuity = summed length of street segments / summed straight lines between their two ends, so it sees only bends between neighbouring junctions. These are entire municipalities, not old cores.",
+     "number": "Venice: circuity 1.090, order 0.017, dead ends 0.300, four-way 0.073, median segment 23 m. Rome 1.070, 0.005, 0.161, 0.145. European mean (city table): 1.061, 0.033, 0.172, 0.172. US and Canada: 1.043, 0.427, 0.116, 0.334. Our same measure on the 20 old towns: circuity 1.04 (1.03 to 1.06)",
+     "place_and_time": "100 world cities, present day; published 2019",
+     "source_url": "https://arxiv.org/pdf/1808.00600",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Between two neighbouring junctions a street should be only about 3 to 6% longer than straight. Wild wiggles inside one block are wrong; the bend should build up over several blocks. Do not copy the near-zero order of whole modern cities to a walled core."
+    },
+    {
+     "finding": "Old inner parts of British cities are more ordered than their outer parts, not less. The study used direction and length entropy with 36 bins and followed Dundee over 400 years. The authors report a gradual rise in entropy as the network spread and filled in.",
+     "number": "41 British cities; Dundee at 1600, 1776, 1821, 1846, 1912 and 2007. We have no single comparable average to give",
+     "place_and_time": "Britain, present day; Dundee 1600 to 2007; published 2013",
+     "source_url": "https://discovery.ucl.ac.uk/id/eprint/10200244/1/Entropy%20and%20order%20in%20urban%20street%20networks.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Irregularity should come mostly from later growth: suburbs, infill and joined-on quarters. Let the first core have its own modest order, and give each later quarter its own direction (inference)."
+    }
+   ],
+   "not_found": [
+    "A published study that measures circuity or bending for medieval cores against planned medieval towns. We filled the gap with our own computation on open data. Limits: only 5 planted medieval towns; towns were classed grown, mixed or grid by the dataset authors, and 11 of the 20 grown or mixed ones have streets dated 'Modern' there (the data end in the 18th century); map scales in the files were inconsistent, so we rescaled each town to its published area; T-share, sinuosity and roundness do not depend much on that, but the turning per 100 m does.",
+    "Any measured study of the shape of town wall circuits (perimeter, area, roundness, length to width). Our outline figures are for the street network's convex hull, not the wall.",
+    "Any statistic on how far the market square lies from the centre of the walled area. We only have the most central street junction.",
+    "Any statistic on the number of main roads meeting at the market or the angles between them.",
+    "Any medieval dataset of gate counts by town size, or any measure of how unevenly gates are spaced.",
+    "Shares of planted against grown medieval towns for England, Germany, Italy or the Low Countries. A search excerpt says Beresford collected about 400 planted towns in England, Wales and Gascony; that is a count, not a share. Rutte and Vannieuwenhuyze 2014 (opened, searched by keyword) showed no share. A 2026 Leiden dissertation is reported to argue that the planned-or-grown split is too simple (excerpt only).",
+    "Marshall's T-ratio values for medieval cores. Excerpts only describe traditional inner areas as a mix of T- and X-junctions, with no numbers.",
+    "T-junction shares in Cardillo et al. 2006. The paper that opened was a companion paper on the same 18 one-square-mile samples; it gives nodes and links only (Venice 1840 and 2407, Cairo 1496 and 2255, Ahmedabad 2870 and 4387), so a mean of 2.6 to 3.1 arms per node.",
+    "A measured effect of slope, rock, rivers, defence or separation of rich and poor on street shape inside old towns. The nearest is the slight link between slope and sinuosity on Roman roads.",
+    "Creighton's chapter on town defences (core.ac.uk) refused to open. A search excerpt says at most a third of Welsh towns and a quarter of English towns were defended.",
+    "Koter and Kulesza on Polish town plans opened but gives no counts we could find; it describes oval outlines kept from older market settlements."
+   ],
+   "against": "No source we found measures defence bending a main road. That claim has no number behind it. The figures also limit how crooked old roads should be. (1) On our measure, routes from the town edge to the centre are MORE direct in grown towns (median 1.24, best quarter 1.15) than in Roman grids (1.30 and 1.19). (2) Some old towns have almost straight through streets: Winchester 1.00, Bologna 1.01, Copenhagen 1.02, Cologne 1.04, Luebeck 1.05. (3) Across 100 European cities, historic cores and modern districts have the same median straightness, 0.756. (4) Old inner parts of 41 British cities have lower direction entropy than the outer parts. (5) The Roman road study finds a median sinuosity of only 1.0045 per km and says roads on flat ground tend to run straight and radially from settlements. So radial, fairly direct main roads on flat empty land are right. What looks wrong is that every road is straight, the spread is even in all directions, and the outline is round and centred. Our inference: add gentle bends that build up over several blocks (sinuosity about 1.05 to 1.16), a longer axis (length to width near 1.4), an off-centre core and many T-junctions, rather than strong wiggles or a defence rule."
+  },
+  {
+   "findings": [
+    {
+     "finding": "NO MAIN ROAD LAID TO SEPARATE RICH FROM POOR BEFORE 1800 WAS FOUND. The first clear statement of that aim I found is John Nash on what became Regent Street, London, in 1812: the street would be \"a boundary and complete separation\" between the squares of the nobility and gentry and the narrow streets of mechanics and traders. The article adds that this confirmed a class line the existing street pattern had already drawn.",
+     "number": "none (dated statement, 1812)",
+     "place_and_time": "London, 1812",
+     "source_url": "https://cambridge.org/core/services/aop-cambridge-core/content/view/A79848604DD2BD9C9AD0E3AC836E9D1E/S0020859000000900a.pdf/urban_transformation.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Do not add a rule that bends or places a medieval main road to keep rich and poor apart. The owner's redlining and highway example has an honest parallel from 1812 on, not in the walled town. If wanted, offer it as an option for a later period only."
+    },
+    {
+     "finding": "THE MAIN STREET CARRIED THE WEALTH; THE LANE BEHIND IT WAS CHEAP. A regression on the 1455 rent roll finds the market streets dearest and the central side lanes much cheaper, for similar properties and owners. The study says centrality may work more strongly over short distances inside the walls than over longer ones across them.",
+     "number": "103 rents, 1455, control = Southgate, a main street. Log coefficients with all factors: market area (Mercery and Butchery) +0.546, central side lanes -0.707. My conversion: market about 1.7 times and lanes about 0.5 times the main street, so market to lane about 3.5 to 1. With location only: about 6.8 to 1. North-east, mainly outside the inner wall: no significant difference (few cases)",
+     "place_and_time": "Gloucester, England, 1455",
+     "source_url": "https://centaur.reading.ac.uk/49601/3/Gloucester%20text%205.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Set plot value first by street rank, then by distance to the market. Believable targets: market front 1.7, main street 1.0, central side lane 0.5. The step down happens within one block, not only toward the wall."
+    },
+    {
+     "finding": "RICH AND POOR LIVED AROUND THE CORNER FROM ONE ANOTHER. Mapped rents show high values strung along main streets and main canals, and low values on side streets and at the edge. The two smaller towns had no compact rich quarter and no wholly rich block, only rich block faces. In Alkmaar this lasted from 1632 to 1832.",
+     "number": "Alkmaar 1632: 250 of 332 block faces had enough data; 2,200 homes in 1733 and 1,883 in 1832. In Delft no block had top-quarter rents on all four sides",
+     "place_and_time": "Alkmaar 1632, 1733, 1832; Delft; Amsterdam",
+     "source_url": "https://pure.uva.nl/ws/files/1172647/102357_JIH_42.3.Lesger_VanLeeuwen.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Assign wealth to the block FACE, not to the block or the quarter. Test: rich faces form chains along main streets, and few or no blocks are rich on all sides. This makes a town look grown without bending any road."
+    },
+    {
+     "finding": "MANY TOWNS SHOW THE SAME TWO LAYERS. The same paper reviews studies of London, Exeter, Dublin, Newcastle, Bristol, Rouen, Amiens, Caen, Toledo, Valladolid, Koblenz and Stockholm. Poorer people often lived at the edge and the well-to-do in the centre; at street level the well-to-do took main streets and squares, and others the side and back streets. Every district still had some mix.",
+     "number": "none (review of about a dozen towns; no common gradient given)",
+     "place_and_time": "England, France, Spain, Germany and Sweden, 16th to 18th century",
+     "source_url": "https://pure.uva.nl/ws/files/1172647/102357_JIH_42.3.Lesger_VanLeeuwen.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Use two terms together: a gentle fall from centre to edge and a sharp fall from main street to lane. Add noise so that no quarter is purely rich or purely poor."
+    },
+    {
+     "finding": "LONDON SHOWS A STEEP FALL, BUT THE PEAK IS NOT ONE ROUND CENTRE. The richest taxpayers were in Cordwainer, next to the main market street, and in Vintry on the river. The poorest wards lay at the edge and beyond the walls, richer to the west and poorer to the north and east.",
+     "number": "Average tax per taxpayer, 1332 (my division of the ward table; 1,636 taxpayers, city mean 8.2 shillings): Vintry 18.8, Cordwainer 17.2, Bridge 13.2, Cheap 10.6, Cripplegate Without 3.5, Aldersgate 2.7, Limestreet 2.6. Rich to poor about 6 or 7 to 1. Share paying 16 pence or less: Cordwainer 10 %, Cheap 26 %, Cripplegate Without 49 %. Small holdings were exempt, so the poorest are missing; some entries are lost",
+     "place_and_time": "London, 1332",
+     "source_url": "https://www.british-history.ac.uk/node/26118",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Give wealth two sources, the market and the trading quay, so the pattern is lopsided. Aim for a ward-to-ward ratio of roughly 4 to 7, and keep some poor households in the richest ward."
+    },
+    {
+     "finding": "WEALTH LAY IN ONE HALF OF THE TOWN, NOT IN EVEN RINGS. Tax registers placed on a map put high-tax payers in the north inside the walls, highest round Notre-Dame and the Old Market. Low-tax payers were in excess over most of the south, east of the river Suzon. Position within each street is approximate.",
+     "number": "Mean tax per taxpayer: 18.1 sols (Old Market cluster, 242 households), 11.3 (rich north, 771), 7.4 (whole town), 4.3 (poor south, 459). Top to bottom about 4.2 to 1 (my division)",
+     "place_and_time": "Dijon, about 1400 (registers 1376 to 1447)",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4666600/",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Draw one rich side and one poor side per town, tied to market, river and trade route. If more is built on the rich side, wall and street density turn uneven too (that last step is my inference)."
+    },
+    {
+     "finding": "NEW STREETS WERE SOMETIMES LAID FOR THE RICH, AS ENCLAVES. Genoa's nobles had the Strada Nuova sanctioned in 1550 and built from 1558, as part of a northward extension of the old centre. This is a separate rich street, not a road used as a barrier. I read only an encyclopedia page; the main study (Poleggi 1968) was not seen.",
+     "number": "about 250 m long and 7.5 m wide, 1558 to 1583",
+     "place_and_time": "Genoa, 1550 to 1583",
+     "source_url": "https://en.wikipedia.org/wiki/Via_Giuseppe_Garibaldi_(Genoa)",
+     "read": "page read",
+     "what_it_means_for_the_generator": "For a rich, late town allow one short planned noble street at the edge of the old core. It is an added piece, not a change to the main roads."
+    },
+    {
+     "finding": "AMSTERDAM PLANNED A RICH QUARTER ON PURPOSE. Its 17th-century canal belt was laid with large plots, wide canals and a ban on back alleys. In 1615 the city said the Herengracht should have houses for wealthy people, and in 1618 it banned harmful trades there.",
+     "number": "84 of the 100 highest-taxed people lived in the canal belt by 1742",
+     "place_and_time": "Amsterdam, 1615 to 1742",
+     "source_url": "https://pure.uva.nl/ws/files/1172647/102357_JIH_42.3.Lesger_VanLeeuwen.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Planned class zoning belongs to a town EXTENSION in a boom, with its own regular layout. Tie it to a growth phase and leave the old core mixed."
+    },
+    {
+     "finding": "EDINBURGH IS THE CLOSEST CASE BEFORE 1800, AND IT IS STILL NOT A DIVIDING ROAD. The New Town plan put the richest on the squares, artisans and shopkeepers in back streets, and the lowest class in mews lanes. The author, in a student journal, calls it a closed community reached from the Old Town only by the new North Bridge. A stated aim was to draw nobles back to the city.",
+     "number": "North Bridge: more than 1,100 feet long, 40 feet wide, open to walkers in 1769",
+     "place_and_time": "Edinburgh, 1752 to 1769",
+     "source_url": "https://www.ou.edu/content/dam/cas/history/docs/journal/Addington%20-%20New%20Town.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "What kept the groups apart was a valley with a single bridge and a rank of street sizes. A river or ravine with few crossings can split a town into unequal halves; let the terrain do that work."
+    },
+    {
+     "finding": "SEPARATION BY FORCE USED WALLS AND GATES, NOT ROADS. Frankfurt's Jewish quarter was one narrow walled street along the old city wall. Its three gates were locked every night, on Sundays and on Christian holidays.",
+     "number": "founded 1462; street about 330 m long and 3.7 to 7.3 m wide; ghetto 45 to 50 m wide, about 1.5 ha; almost 200 houses and about 3,000 people in the 18th century",
+     "place_and_time": "Frankfurt am Main, 1462 to the 18th century",
+     "source_url": "https://metahubfrankfurt.de/en/jmf/stories/judengasse-judenmauer-gates/",
+     "read": "page read",
+     "what_it_means_for_the_generator": "If shown at all, an enforced quarter is a small gated pocket by an old wall line, off the main roads. Search excerpts say the same of Venice 1516 (bridges closed at night) and Florence 1571 (two gates). It is religious, not rich against poor, and must be handled with care."
+    },
+    {
+     "finding": "FOUL TRADES WENT TO WATER AND EDGE, BUT NOT ALL OF THEM. Tanners lived in the far north of Newcastle all through the 17th century, well away from the food markets. Butchers did not: they stayed in the heart of the east side, on a street named after them by 1336.",
+     "number": "two thirds of tanners lived near one landmark in the north of town; more than half of butcher fathers at the south end of one street (17th-century baptisms)",
+     "place_and_time": "Newcastle upon Tyne, 1336 to about 1705",
+     "source_url": "https://etheses.durham.ac.uk/id/eprint/10587/1/Burn_Phd_WorkandSociety.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "Place tanners near water at the edge or outside the wall (London 1332 had tanners by the Fleet Ditch, outside the walls). Keep butchers central on one street near the market. In Dijon 20 of 22 butchers lived together inside the walls by a small river."
+    },
+    {
+     "finding": "DEFENCE COULD REMOVE A WHOLE SUBURB. Augsburg's council pulled down the Wagenhals suburb because it was hard to defend, and its people moved elsewhere in the town. The study reports lost houses and tax districts, not a bent main road.",
+     "number": "demolition December 1375 to 1389; tax districts in the suburb fell from at most seven to one by 1398",
+     "place_and_time": "Augsburg, 1375 to 1398",
+     "source_url": "https://opus.bibliothek.uni-augsburg.de/opus4/files/473/Krug_Steuerbuecher.pdf",
+     "read": "page read",
+     "what_it_means_for_the_generator": "A sound defence rule acts on the town EDGE: drop or leave outside a lobe that is costly to defend. That breaks the round wall honestly. This source gives no support for bending roads for defence."
+    }
+   ],
+   "not_found": [
+    "A main road or bridge built before 1800 with the stated aim of keeping rich and poor apart. About twenty searches gave none. That is not proof that none existed; Italian and French literature was barely reachable.",
+    "Wealth gradients for Nördlingen, Cologne, Siena, Ghent, Florence (1427 or 1561) and Paris (1292 or 1571). Only project pages, or abstracts without location figures, came up. The Paris paper by Bove did not open.",
+    "Winchester figures by street. Keene's Survey is not open online, and the search gave only descriptions of it.",
+    "York figures of wealth by street. A York thesis says Petergate is often seen as home to some of the wealthiest residents, and that the lane behind it was linked with prostitution, but it gives no numbers.",
+    "Newcastle mean hearths by ward from the 1665 list. The Langton study was seen only through other authors.",
+    "A counter-case to check: a search excerpt says that in Mühlhausen and Görlitz the people with the highest SHARE of movable capital were tanners and textile makers in a marginal quarter, not the merchants on the main streets. The chapter is behind a login.",
+    "Leiden 1561 to 1606 was read. It says segregation was gradual, richer in the main streets and poorer in the alleys, but the text gives no ratio by street.",
+    "Main streets dressed or widened for entries and processions. Only general pages were found. One page on Rome's papal route (Via Papalis) says porticoes were cleared and narrow streets widened, partly for control in a revolt; that is widening, not a new line. The Siena article on the Strada Romana returned 403.",
+    "Lepers and potters: no count of towns or distances. Unwin only mentions potters in Portsoken, outside London's wall.",
+    "Haussmann's Paris: only search excerpts. They say his boulevards cut through poor central districts, displaced about 350,000 people by his own estimate, and left the city more segregated. That is after 1850.",
+    "Rivers, walls and main roads as borders of quarters or parishes: no measured study. Unwin says London's wards had no bounding walls restricting men within their limits. The York thesis finds that parish lines and the Roman fortress wall correlate only weakly."
+   ],
+   "against": "In this topic nothing I read shows a pre-1800 main road bent, or laid as a barrier, because of rich and poor. The evidence points the other way: the road came first and wealth settled on it. Lesger and van Leeuwen explain the pattern by the property market, where good access by through-streets always cost more. Gloucester's 1455 rents agree: main streets were dear and lanes just behind them were cheap. Where elites did plan (Genoa 1550, Amsterdam 1615, Edinburgh 1767), they added a new orderly quarter instead of bending old roads. Enforced quarters used walls and gates. The one defence act I read (Augsburg 1375 to 1389) tore down a suburb; the source mentions no bent street. So the class wish is best met by uneven wealth along block faces, a rich side and a poor side, and an uneven town edge. Curves in main roads should come from terrain, water and older obstacles. My sources do not measure how straight main roads were, so they cannot settle that question."
+  }
+ ],
+ "check": {
+  "verdicts": [
+   {
+    "claim": "Boerefijn 2003: all relevant written sources of the 12th to 14th century prefer the straight street; bends come from fitting the site or later change; Bern's three long streets are slightly curved to fit the plateau.",
+    "verdict": "confirmed",
+    "right_wording": "Opened (Dutch text). The relevant sources before Alberti prefer straight streets. Alberti is, as far as the author knows, the first since antiquity to praise the bent street. Bends were 'often' not planned as such, but came from local conditions or later development. Bern's curve was 'most probably' a deliberate fit to the curved plateau. He also rejects the word 'organic': people always build to some plan, even if piecemeal.",
+    "source_url": "https://bulletin.knob.nl/index.php/knob/article/download/Boerefijn138/563/611"
+   },
+   {
+    "claim": "Shaw 2020: a case for bent or shifted approach roads at 5 of 5 case towns; turns of 60 and 110 degrees.",
+    "verdict": "corrected",
+    "right_wording": "Opened. He says a case can be made for 'deflections in the road pattern' at all four Cheshire towns and Northampton. He adds that such diversions can rarely be proved, but calls them frequent. At one of the five, Malpas, the change was a new route passing about 3 km from the town, not a bend into it. The 60 and 110 degree turns are both on the approach to one town, Frodsham. So these are a few hand-picked cases and two angles from one place, not a rate.",
+    "source_url": "https://etheses.bham.ac.uk/id/eprint/11081/25/Shaw2020PhD_vol1_text.pdf"
+   },
+   {
+    "claim": "Streets took over the lines of older field strips (Northampton, Stratford), 'a phenomenon found in many medieval towns'.",
+    "verdict": "confirmed",
+    "right_wording": "Opened. Shaw says this of the pronounced curve of Sheep Street and Newland with the east side of the Market Square. He gives no count and no measured curve. That it is 'the best documented cause of bends on flat land' is the reader's judgement, not Shaw's.",
+    "source_url": "https://etheses.bham.ac.uk/id/eprint/11081/25/Shaw2020PhD_vol1_text.pdf"
+   },
+   {
+    "claim": "Boerefijn 2013: most new towns of the 13th and 14th centuries had an essentially right-angled plan; Elburg has one curved street, the older one.",
+    "verdict": "confirmed",
+    "right_wording": "Opened (Dutch text). Plans ranged from very irregular to very regular, but the majority were in essence a right-angled grid with more or less straight streets. The only curved street at Elburg is the older one taken into the new plan. This is about newly founded towns, not all towns. No percentage is given.",
+    "source_url": "https://journal-archive.aup.nl/tijdschrift-voor-historische-geografie/2013/HGT_2013-1_Boerefijn_De_vorm_van_nieuwe_steden_uit_de_13_en_14e_eeuw.pdf"
+   },
+   {
+    "claim": "Aristotle, Politics 7.11: straight streets are more pleasant, the old irregular way is safer in war; he advises a mix.",
+    "verdict": "confirmed",
+    "right_wording": "Opened (Jowett translation). For security in war the old way 'made it difficult for strangers to get out of a town and for assailants to find their way in'. Only certain quarters should be in straight lines. It is advice about laying out houses. It does not say that old towns were built crooked on purpose.",
+    "source_url": "https://classics.mit.edu/Aristotle/politics.7.seven.html"
+   },
+   {
+    "claim": "Vitruvius: roads should reach the gates over steep points and at a slant, with the attacker's right side to the wall. Reader's added point: uneven walls also have an ancient defence reason.",
+    "verdict": "corrected",
+    "right_wording": "Opened. The road advice is right. But the next sentence was left out: he wants towns laid out 'not as an exact square nor with salient angles, but in circular form', because corners protect the enemy. So Vitruvius speaks for a round wall. Vegetius 4.2 (Latin text opened) says the ancients did not build straight walls, but winding ones with towers at the angles. The two ancient writers point different ways.",
+    "source_url": "https://www.gutenberg.org/files/20239/20239-h/20239-h.htm"
+   },
+   {
+    "claim": "Alberti: straight, broad streets in a noble city; winding streets 'like the Course of a River' in a smaller fortified town; roads outside short, straight and secure.",
+    "verdict": "confirmed",
+    "right_wording": "Checked in a machine-scanned text of the 1755 English printing that the first reader had saved; the scan is poor but these phrases are readable. It is a theorist's advice of about 1450. It does not show what medieval builders did.",
+    "source_url": "https://archive.org/details/bim_eighteenth-century_the-architecture-of-leon_alberti-leone-battista_1755"
+   },
+   {
+    "claim": "Lilley 1998: Ludlow right-angled, Drogheda slightly sinuous, on similar sites and for one family; strict right angles only from about 1150.",
+    "verdict": "confirmed",
+    "right_wording": "Opened. He asks whether surveying skill made the difference; that is a suggestion, not proof. He words the date with care ('it would appear that after c. 1150'). There are two towns and no angles.",
+    "source_url": "https://journal.urbanform.org/index.php/jum/article/download/3880/3206/13163"
+   },
+   {
+    "claim": "Lewis: computed cheapest paths match known Roman roads better in highland (65% within 250 m) than in lowland (31%).",
+    "verdict": "confirmed",
+    "right_wording": "Opened. He advises caution with the method on flat land or where social choices shaped the land. The sample is four stretches of Roman road in Britain. It tests country roads, not town streets, so it is a warning and not a rate for our towns.",
+    "source_url": "https://josephlewis.github.io/Dissertation.pdf"
+   },
+   {
+    "claim": "Our computation: long through streets bend in grown and mixed towns (median 1.12, middle half 1.05 to 1.16; sideways swing 0.14) and hardly at all in planted Welsh towns and Roman grids (1.00).",
+    "verdict": "confirmed",
+    "right_wording": "I re-ran the reader's program on the open data and got the same numbers. For the 9 purely grown towns the median is 1.09 (1.04 to 1.16). Limits: ring and lane-like streets are included, so this is not a pure main-road figure. Many Roman plans are partly reconstructed, so their perfect straightness is partly the draughtsman's (my inference). There are only five planted medieval towns. The best evidence for turning per 100 m is weak, because it depends on map scale.",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "claim": "Our computation: edge-to-centre routes are more direct in grown towns (1.24) than in Roman grids (1.30).",
+    "verdict": "corrected",
+    "right_wording": "The numbers repeat, but only for the typical route from any edge point. For the best route in each of six directions, which is closer to a main road, my own separate program gives grown 1.13 (middle half 1.09 to 1.16), Roman grids 1.10 and planted Welsh towns 1.01. So on their best routes grown towns are slightly LESS direct. Do not say that grown towns are more direct than grids.",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "claim": "Our computation: T-junction share 0.81 in grown towns, 0.75 in planted Welsh towns, 0.25 in Roman grids.",
+    "verdict": "confirmed",
+    "right_wording": "My separate program gives the same: 0.81 (0.79 to 0.85), 0.75 and 0.25. A high T-share separates medieval towns from Roman grids. It does not separate grown from planted medieval towns.",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "claim": "Our computation: outline roundness 0.85, length to width 1.44, centre 0.19 R off the middle in grown towns; 'a round, centred town is the exception'.",
+    "verdict": "corrected",
+    "right_wording": "The numbers repeat (0.85, 1.44, 0.19). They describe the tight outline (convex hull) round the streets, not the wall. The 'centre' is the junction nearest to all others, not the market. Grown and Roman towns are equally round (0.85 and 0.87); grown towns are only longer (1.44 against 1.20). Round towns do exist: Nördlingen has 0.93. Say 'an even circle is not the usual case', not 'the exception'.",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "claim": "Hanson 2020: 32 cities, mean five gates, gates = 0.935 x population^0.183, R2 0.31; median 4 (2 to 8) for the 19 cities of about 1,000 to 10,000 people.",
+    "verdict": "confirmed",
+    "right_wording": "Paper opened, and the fit recomputed from its data table: exponent 0.183, factor 0.935, R2 0.31, mean 5.6. The paper's text says 'five' and gives the exponent as about one sixth. These are Greek and Roman cities, not medieval ones.",
+    "source_url": "https://doi.org/10.1371/journal.pone.0229580"
+   },
+   {
+    "claim": "Km of wall per gate for English and Welsh towns, median 0.41 (n=7).",
+    "verdict": "corrected",
+    "right_wording": "The lengths and gate counts I found on the page agree for Conwy, Coventry, Southampton, Newcastle, Exeter and Cardiff. I did not see Caernarfon's gate count confirmed there. Range 0.25 to 0.59 km. This is an encyclopedia list, hand-picked, and 'gate' means different things in different towns. Use it only as a rough check.",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_town_walls_in_England_and_Wales"
+   },
+   {
+    "claim": "Roman roads: mean sinuosity 1.048, median 1.0045 per 1 km piece; slightly more bend with steeper slope; straight and radial from settlements on flat land.",
+    "verdict": "confirmed",
+    "right_wording": "Opened. All numbers are right, and there are 407,800 pieces. The authors note that data quality differs between parts of the empire. These are Roman roads, many of them engineered; medieval country roads may have bent more, but we have no number for them.",
+    "source_url": "https://www.nature.com/articles/s41467-026-75453-3"
+   },
+   {
+    "claim": "41 British cities: old inner parts have more ordered streets than outer parts in almost every case.",
+    "verdict": "confirmed",
+    "right_wording": "Opened. The one exception named is Peterborough. The measure is entropy of present-day street directions and lengths. Smaller cores also hold fewer kinds of street, so this does not prove that medieval cores were laid out in an orderly way.",
+    "source_url": "https://www.nature.com/articles/srep03324"
+   },
+   {
+    "claim": "Buhl et al.: 41 unplanned settlements, wide range of loopiness (Luebeck 0.209, Verona 0.177, Cahors 0.146, Goslar 0.091, Martina Franca 0.037 and 0.059).",
+    "verdict": "confirmed",
+    "right_wording": "Opened. The values I checked (Luebeck, Cahors, Goslar, Martina Franca) agree, and the authors stress a range from tree-like to grid-like. The split into 'north European trading towns' and 'hill or southern towns' is the reader's guess: Verona and Rome are southern and high.",
+    "source_url": "https://typeset.io/pdf/topological-patterns-in-street-networks-of-self-organized-1dt5m2phvb.pdf"
+   },
+   {
+    "claim": "Gloucester 1455: market street dearest, side lanes behind it much cheaper (log coefficients +0.546 and -0.707, 103 rents).",
+    "verdict": "confirmed",
+    "right_wording": "Opened. Compared with the main street Southgate, the market streets come to about 1.7 times and the central side lanes to about 0.5 times (our conversion). One town, one year.",
+    "source_url": "https://centaur.reading.ac.uk/49601/3/Gloucester%20text%205.pdf"
+   },
+   {
+    "claim": "Lesger and van Leeuwen: rich and poor lived around the corner from one another; wealth goes by block face; Amsterdam's canal belt housed 84 of the 100 highest-taxed people by 1742.",
+    "verdict": "confirmed",
+    "right_wording": "Opened. Alkmaar 1632 has data for 250 of 332 block faces. In Delft no block had top rents on all four sides; that map is for 1832. These are Dutch towns of the 17th to 19th century, later than our setting.",
+    "source_url": "https://pure.uva.nl/ws/files/1172647/102357_JIH_42.3.Lesger_VanLeeuwen.pdf"
+   },
+   {
+    "claim": "Dijon about 1400: mean tax 18.1, 11.3, 7.4 and 4.3 sols by area; wealth lay on one side of the town.",
+    "verdict": "confirmed",
+    "right_wording": "Opened. The four means stand in the paper. One town.",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4666600/"
+   },
+   {
+    "claim": "Nash, 1812: Regent Street as 'a boundary and complete separation' between rich and poor; no such road found before 1800.",
+    "verdict": "confirmed",
+    "right_wording": "The quotation is confirmed in the article, which adds that the street confirmed a separation already drawn by the existing streets. 'None found before 1800' is only the result of a limited search. It is not proof that none existed.",
+    "source_url": "https://cambridge.org/core/services/aop-cambridge-core/content/view/A79848604DD2BD9C9AD0E3AC836E9D1E/S0020859000000900a.pdf/urban_transformation.pdf"
+   },
+   {
+    "claim": "Knighton: streets curve round the steep castle hill, not along an old defence line.",
+    "verdict": "corrected",
+    "right_wording": "Opened. The author says the curves reflect the steep hill and 'could merely be routes' round it. She leaves open that the streets followed a larger bailey or town defences, and notes that two murage grants (tolls for walls) stay unexplained. So it is a likely reading, not a settled one.",
+    "source_url": "https://etheses.durham.ac.uk/id/eprint/12053/1/Tina_Andrew_MAR_MedievalTowns.pdf"
+   },
+   {
+    "claim": "The readers found no counted or named case, apart from excerpts, of a castle, wall or gate moving a main road.",
+    "verdict": "corrected",
+    "right_wording": "There is a clear case. At Colchester the London road was diverted south to enter by the south-west (Head) gate, and High Street was 'diverted southwards' by the south wall of the castle bailey about 1100. At Northampton the new wall blocked two older roads, which were replaced by roads through the east gate (Shaw). So works of defence did move main roads. They did it by blocking them, not by making them crooked to confuse an enemy.",
+    "source_url": "https://www.british-history.ac.uk/vch/essex/vol9/pp38-47"
+   }
+  ],
+  "influences": [
+   {
+    "influence": "1. Water and crossings",
+    "support": "Well supported by named cases, not by a count. Shaw: most towns lay on rivers, generally at convenient crossing points. Roads were re-aimed at a new bridge at Northampton, Stamford, Ludlow and probably Frodsham.",
+    "how_it_shows": "Approach roads gather at a ford or bridge, then turn along the bank or climb to the market. An older line may still point at the former ford.",
+    "strength": "Strong wherever there is a river or creek. The crossing should fix the line of at least one main road. Give one or two roads per town an explained turn, usually up to about 60 degrees (the limit is our guess, from two measured turns at one place)."
+   },
+   {
+    "influence": "2. Land form (slope, ridge, plateau edge, rock)",
+    "support": "Well supported. Roman roads bend more in hills; computed cheapest paths fit much better in highland (65%) than in lowland (31%). Bern's streets follow the plateau; Knighton's lanes go round a steep hill (likely reading).",
+    "how_it_shows": "The main street and its neighbours bend together along a crest, terrace or river loop, in one smooth curve. Lanes ring a steep mound.",
+    "strength": "Strong in hilly land, close to nothing on flat land. Keep cheapest path as the main rule in hills. Do not raise slope costs just to get bends on a plain."
+   },
+   {
+    "influence": "3. Older tracks, field strips and property lines",
+    "support": "Well supported in the literature by named towns (Northampton, Stratford, Elburg, Vianen, Nieuwpoort). Shaw says 'many medieval towns'. No share is known.",
+    "how_it_shows": "Gentle shared curves: a street, its neighbours and the plots between them follow the same old line. One older street runs at an odd angle through a regular plan.",
+    "strength": "The main cause of bends on flat land (our judgement). Medium strength: make it cheaper to run along an older track or strip edge than across it. Bends should be slow, building up over several blocks."
+   },
+   {
+    "influence": "4. Growth in stages and joining of settlements",
+    "support": "Supported by scholars, without a number. Fritz's old classification names German towns formed from several villages (Erfurt, Colmar). Conzen's view that most British cores are composite was seen only in a search excerpt.",
+    "how_it_shows": "Quarters with different street directions, a kink or T-junction where they meet, a centre off the middle, a lobed or long outline.",
+    "strength": "Medium, for grown and mixed towns only. Two or three parts with their own direction are enough (our guess). This does more for a grown look than bending each road."
+   },
+   {
+    "influence": "5. Castle, wall and gates (defence)",
+    "support": "Real but local. Named cases: Colchester (road to a new gate, High Street pushed aside by the castle bailey), Northampton (wall blocked two roads). Bends made to confuse attackers: only theorists (Aristotle, Alberti), no building record found.",
+    "how_it_shows": "A road shifts sideways round a castle, or loses its old line because the wall has no gate there and re-enters by the next gate. As an option, a short slanted approach along the wall just outside a gate.",
+    "strength": "Weak in general, strong at one spot. Treat castle and wall as obstacles that move at most one or two roads in a town. The slanted approach is an option for a few gates (our guess), not a standard."
+   },
+   {
+    "influence": "6. Planning, measuring skill and founder's wish",
+    "support": "Well supported. Most new towns of the 13th and 14th centuries had grid-like plans, and written sources prefer straight streets. Lilley suggests that skill explains Ludlow against Drogheda.",
+    "how_it_shows": "Straight main streets in planned towns, with small drift where the survey was loose. A rich town may later straighten a gate-to-gate street, as Florence planned in 1322 to 1325.",
+    "strength": "Decides the TYPE of town. Strong in planned towns, slight elsewhere."
+   },
+   {
+    "influence": "7. Wealth and separation of rich and poor",
+    "support": "Well supported for where people lived, not for the course of roads. Gloucester, Dijon, London, Alkmaar and Delft show wealth along main streets, with poor lanes close behind. No main road bent or laid for this before 1812 was found.",
+    "how_it_shows": "Large houses and plots along the market and main streets, cheap lanes round the corner, one side of town richer than the other. A rich late town may add a small orderly quarter.",
+    "strength": "None on the course of main roads. Strong on houses, plots and on which side the town grows (the last step is our inference)."
+   },
+   {
+    "influence": "8. Plain chance",
+    "support": "Weak as a cause. Large differences between towns are measured, but no source gives chance as a reason for a bend.",
+    "how_it_shows": "Differences between towns: number of gates, which side grows, which old track survived.",
+    "strength": "Use chance to choose WHICH causes a town has and where they lie. Never add random wiggle to a road."
+   }
+  ],
+  "numbers": [
+   {
+    "measure": "Detour of a main road from town edge to centre",
+    "definition": "Street length divided by straight distance, for the most direct edge point in each of six directions, then the median per town. The centre is the junction nearest to all others, not the market. My own computation on 20 grown and mixed old European towns.",
+    "value": "Median 1.13, middle half of towns 1.09 to 1.16, full range 1.00 to 1.24. The worst direction in a town: median 1.25. For comparison: planted Welsh towns 1.01, Roman grids 1.10. Picking the best route pushes the values down a little.",
+    "standing": "measured",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "measure": "Bend of long through streets",
+    "definition": "Length divided by straight distance between the ends, for streets followed straight on through junctions and at least 0.8 of the town radius long. Median per town, then across 20 grown and mixed towns. Ring streets included.",
+    "value": "Median 1.12, middle half 1.05 to 1.16, range 1.00 to 1.47. Planted Welsh towns and Roman grids: 1.00.",
+    "standing": "measured",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "measure": "Sideways swing of a main road",
+    "definition": "Largest distance of the road from the straight line between its ends, divided by that line. Same main routes as in the first row.",
+    "value": "Median 0.12, middle half 0.10 to 0.14, range 0.03 to 0.18. Planted Welsh towns 0.04, Roman grids 0.09 (there from right-angle steps, not curves).",
+    "standing": "measured",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "measure": "Turning of long streets",
+    "definition": "Sum of all bends in degrees per 100 m, wiggles under 3 m removed. Depends on map scale, which had to be corrected by hand.",
+    "value": "Grown and mixed towns: median about 17, middle half 13 to 33. Planted Welsh towns about 4. Use as a loose check only, not as a pass or fail limit.",
+    "standing": "measured",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "measure": "Bend between two neighbouring junctions",
+    "definition": "Summed street length divided by summed straight distance between junctions.",
+    "value": "Median 1.04, middle half 1.03 to 1.06 in the 20 old towns. So single blocks are nearly straight and the bend builds up over several blocks.",
+    "standing": "measured",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "measure": "T-junction share",
+    "definition": "Junctions with three arms divided by all junctions with three or more arms; points with two arms removed first.",
+    "value": "Grown and mixed towns 0.81 (middle half 0.79 to 0.85, range 0.64 to 0.93). Planted Welsh towns 0.75 (five towns). Roman grids 0.25.",
+    "standing": "measured",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "measure": "Order of street directions",
+    "definition": "1 is a perfect grid, 0 is no preferred direction (36 direction bins, Boeing's formula).",
+    "value": "Grown and mixed towns 0.26 (middle half 0.15 to 0.36, range 0.06 to 0.74). Planted Welsh towns 0.67. Roman grids 0.97. An even star of roads would come out near 0 (our inference).",
+    "standing": "measured",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "measure": "Roundness of the town outline (stand-in for the wall)",
+    "definition": "4 x pi x area / perimeter squared of the tight outline (convex hull) round the street network. Circle 1, square 0.79.",
+    "value": "Median 0.85, middle half 0.82 to 0.88, range 0.75 to 0.93. Not measured on walls.",
+    "standing": "measured",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "measure": "Roundness of the wall itself",
+    "definition": "Same formula on the wall line, with its dents.",
+    "value": "Somewhat below the outline value, perhaps 0.65 to 0.85. No source found; the limits are a guess. Better: test the outline of our streets against the row above.",
+    "standing": "our guess",
+    "source_url": "none found"
+   },
+   {
+    "measure": "Length to width of the town",
+    "definition": "Long side divided by short side of the smallest rectangle round the street network.",
+    "value": "Median 1.44, middle half 1.27 to 1.66, range 1.08 to 2.11. Roman grids 1.20.",
+    "standing": "measured",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "measure": "How far the street centre lies off the middle",
+    "definition": "Distance from the junction nearest to all others to the centre of the outline's area, divided by the town radius.",
+    "value": "Median 0.19, middle half 0.13 to 0.26, range 0.07 to 0.44. Roman grids 0.15.",
+    "standing": "measured",
+    "source_url": "https://rdr.ucl.ac.uk/articles/dataset/The_structure_centrality_and_scale_of_urban_street_networks_Cases_from_Pre-Industrial_Afro-Eurasia_Supplementary_Material/15191601"
+   },
+   {
+    "measure": "How far the market lies off the middle",
+    "definition": "Distance from the market square to the centre of the walled area, divided by the town radius.",
+    "value": "No study found. Use the row above as a stand-in: about 0.1 to 0.3 of the radius, with some towns up to 0.45.",
+    "standing": "our guess",
+    "source_url": "none found"
+   },
+   {
+    "measure": "Number of gates",
+    "definition": "Gates per city in 32 Greek and Roman cities; not medieval.",
+    "value": "For cities of about 1,000 to 10,000 people: median 4, range 2 to 8 (19 cities). Rises only with population to the power 0.18; size explains about a third of the differences.",
+    "standing": "measured",
+    "source_url": "https://doi.org/10.1371/journal.pone.0229580"
+   },
+   {
+    "measure": "Spacing of gates",
+    "definition": "Length of wall divided by number of main gates, English and Welsh towns from an encyclopedia list. Average per town; it says nothing on how uneven the gaps are.",
+    "value": "About 0.25 to 0.6 km of wall per gate, median about 0.4 (seven towns).",
+    "standing": "from few cases",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_town_walls_in_England_and_Wales"
+   },
+   {
+    "measure": "Bend of country roads outside the town",
+    "definition": "Road length divided by straight distance for each 1 km piece; Roman roads.",
+    "value": "Median 1.0045, mean 1.048: most pieces nearly straight, a few bend a lot, mostly in hills. Medieval roads were not measured.",
+    "standing": "measured",
+    "source_url": "https://www.nature.com/articles/s41467-026-75453-3"
+   },
+   {
+    "measure": "Sharp explained turn on an approach road",
+    "definition": "Change of direction where a road leaves its older line for a new town, bridge or gate.",
+    "value": "60 and 110 degrees, both near Frodsham, England. Suggested use: one or two roads per town, mostly up to 60 degrees (our guess).",
+    "standing": "from few cases",
+    "source_url": "https://etheses.bham.ac.uk/id/eprint/11081/25/Shaw2020PhD_vol1_text.pdf"
+   },
+   {
+    "measure": "Price step from main street to side lane",
+    "definition": "Rent compared with a main street, for like properties, Gloucester 1455, 103 rents; converted from the regression by us.",
+    "value": "Market streets about 1.7, main street 1.0, central side lanes about 0.5.",
+    "standing": "from few cases",
+    "source_url": "https://centaur.reading.ac.uk/49601/3/Gloucester%20text%205.pdf"
+   },
+   {
+    "measure": "Share of planned and grown towns to offer",
+    "definition": "How often the generator picks each type.",
+    "value": "About 40% planned with straight streets, 35% mixed, 25% grown. Only the direction is supported: over a thousand new towns were founded in the 12th to 14th centuries, and most new towns of the 13th and 14th had grid-like plans.",
+    "standing": "our guess",
+    "source_url": "https://journal.urbanform.org/index.php/jum/article/download/3871/3200/13152"
+   }
+  ],
+  "must_not_claim": [
+   "Do not claim that medieval towns made their streets crooked to confuse attackers. Aristotle and Alberti describe such a benefit, but no building record was found. It is fair to say that castles and walls sometimes blocked a road and moved it.",
+   "Do not claim that medieval main roads were bent or laid to keep rich and poor apart. The first clear statement we found is from London in 1812. Also do not claim that it never happened earlier; our search was limited.",
+   "Do not claim that straight main roads are wrong or unhistorical. Written sources of the time prefer them, most new towns of the 13th and 14th centuries were grid-like, and some old towns with mixed plans have almost straight through streets (Winchester, Bologna, Copenhagen).",
+   "Do not claim that grown towns are more direct than grids, or the reverse, as a general law. The answer changes with the way the routes are chosen.",
+   "Do not claim that the roundness, length or off-centre figures describe walls or market squares. They describe the outline of the street network and its most central junction.",
+   "Do not claim that 20 towns stand for medieval Europe. They are the towns in one open dataset. 11 of the 20 are marked with 'Modern' streets there, and some have Roman or early planned cores.",
+   "Do not call the figures from our own computation published results. The data are published; the measures are ours.",
+   "Do not claim a known percentage of planned and grown medieval towns. No source we opened gives one, and scholars dispute the split itself.",
+   "Do not claim that ancient writers all wanted uneven walls. Vegetius did; Vitruvius wanted a round town without corners.",
+   "Do not claim a frequency for road diversions, field-strip curves or slanted gate approaches. Authors say 'many' or 'frequent' and give no share.",
+   "Do not apply the 65% and 31% path-match figures to town streets. They come from four stretches of Roman country road in Britain.",
+   "Do not claim that the T-junction share proves a grown town. Planted medieval towns score almost as high.",
+   "Do not carry the gate formula over to medieval towns as a fact. It was measured on Greek and Roman cities."
+  ],
+  "planned_and_grown": "No source we opened gives the share of medieval towns that were planned with straight streets. What we do have: Boerefijn (2000, opened) says certainly more than a thousand new towns were founded with more or less success in Europe in the 12th to 14th centuries, and that this more than doubled the number of towns. So by about 1400 more than half of all towns were fairly new foundations (our reading). He also says (2013, opened) that the majority of new towns of the 13th and 14th centuries had in essence a right-angled grid, though the range ran from very irregular to very regular. Together this suggests that planned, fairly straight towns were a large group, perhaps a quarter to a half of all towns. That range is our guess. Region matters: Fritz's classification of 1894, as reported by Simms (2016, opened), lists mainly regular plans east of the Elbe, often in a round or oval outline, and more irregular and mixed plans west of it. So a regular grid inside a round wall is a real historical type. A famous count of planted towns by Beresford was seen in a search excerpt only and is not used. Scholars also dispute the split itself: Boerefijn says every town was built to some plan, even if piece by piece.\n\nThe generator should offer three types. (1) PLANNED: straight main streets (bend about 1.00 to 1.01), one clear direction (order 0.6 or more), at most one or two older streets at an odd angle, T-junctions still common (about 0.75; only five towns measured). Regular does not mean symmetrical: four of the five Welsh towns are longer than wide. (2) MIXED: a regular or older core with later parts in other directions. 11 of the 20 towns in our data are of this kind. (3) GROWN: bends inherited from tracks, strips, water and slopes; main-road detour about 1.09 to 1.16; order 0.1 to 0.4; T-junctions about 0.8; a longer outline and a centre off the middle. A starting mix of about 40% planned, 35% mixed and 25% grown is our guess. It should be a setting that can change with region, founding date and land form.",
+  "summary": "You are right that most old towns did not have an even star of straight roads inside an even, round wall. In 20 old European towns that we measured, a main road from the edge to the centre is typically about 13% longer than a straight line, and long streets swing gently to one side. The strongest reasons for bends are river crossings, hills, and older tracks and field edges that the town took over. Defence did move roads, but mostly at one spot: at Colchester the castle pushed the High Street aside, and the London road was led to another gate. We found ancient and Renaissance writers who praise winding streets for safety, but no proof that medieval builders made streets crooked for that reason. We also found no medieval main road laid to keep rich and poor apart; the first clear case we found is Regent Street in London in 1812. What the records do show is rich houses along the main streets, poor lanes just behind them, and often one richer side of town, so we should show wealth that way. Straight roads are not a mistake either, because many towns were founded on a plan with straight streets, so the generator should offer planned, mixed and grown towns. For grown towns we should give every bend a cause, let some quarters run in their own direction, make the outline longer than wide, and move the centre a little off the middle. Some numbers are still guesses, above all the shape of the walls, the place of the market and the share of planned towns, and we will mark them as guesses."
+ }
+}

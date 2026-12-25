@@ -82,9 +82,9 @@ export function runSite(site: Site, opts: { prepare?: (k: Kernel) => WaterSet; s
   }
   const c = commitS3Slice(slice, k, opts.prepare === undefined ? {} : { outerRing: 'present', water });
   if (!c.ok) throw new Error(`support: S3's commits were refused: ${c.code} ${c.detail}`);
-  const r = runS4({ slice, commit: c.value, water, kernel: k }, opts.s4 ?? {});
+  const r = runS4({ slice: c.value.slice, commit: c.value, water, kernel: k }, opts.s4 ?? {});
   if (!r.ok) throw new Error(`support: S4 was refused: ${r.code} ${r.detail}`);
-  return { site, slice, plat, k, commit: c.value, s4: r.value, water };
+  return { site, slice: c.value.slice, plat, k, commit: c.value, s4: r.value, water };
 }
 
 const CACHE = new Map<string, Run>();

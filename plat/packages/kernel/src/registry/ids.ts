@@ -1,4 +1,4 @@
-// GENERATED from concerns.json (version 1) and stages.json (version 1) by
+// GENERATED from concerns.json (version 2) and stages.json (version 1) by
 // packages/kernel/test/rng/gen-registry.ts — do not edit by hand: change the registry (append-only, C-0020) and run
 // `node packages/kernel/test/rng/gen-registry.ts` from plat/; test/rng/registry.test.ts fails while this file is stale.
 // The typed constants of the kernel's two registries (§6.1; §14: "ConcernId … generated as typed constants — never a
@@ -100,6 +100,8 @@ export const CONCERNS = Object.freeze({
   'walls.condition': 90 as ConcernId,
   'plan.damage': 91 as ConcernId,
   'view.weather': 92 as ConcernId,
+  'site.land': 93 as ConcernId,
+  'stages.rings': 94 as ConcernId,
 });
 
 /** A registered concern's name. */

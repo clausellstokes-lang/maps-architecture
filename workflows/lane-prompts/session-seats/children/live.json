@@ -28,7 +28,8 @@
     "check/M0-c-02-close-s7",
     "build/M0-c-04-fix-s7",
     "check/M0-c-04-close-s7"
-   ]
+   ],
+   "state": "landed: leg 1 the 114th, leg 2 the 129th landing (23d5c254); archived"
   },
   {
    "letter": "EI",
@@ -164,7 +165,8 @@
     "check/M0-b-02-close-s3",
     "build/M0-b-03-fix-s9",
     "check/M0-b-03-close-s9"
-   ]
+   ],
+   "state": "landed c37005a8 (the 124th landing); archived"
   },
   {
    "letter": "ET",
@@ -346,7 +348,8 @@
    "lanes": [
     "build/M0-a-11-fix-s9",
     "check/M0-a-11-close-s9"
-   ]
+   ],
+   "state": "landed 5fa02d25 (the 125th landing); archived"
   },
   {
    "letter": "FJ",
@@ -395,7 +398,8 @@
    "branch": "wip/child-ng-trial",
    "created": "2026-12-22T23:02:17Z",
    "round": "SPEC: the comparisons with the reference data (docs/validation/ng-trial-2026-12-22/brief.md). The step is decided at 2/3 on the towns' own bands (Q250, J865); now the alley numbers at 2/3 on nine cities (Q270), then thirty towns, two short looks, fusion-ng phase a, the closing report",
-   "lanes": []
+   "lanes": [],
+   "state": "done 07:28Z: thirty towns with the new depths, the order M0-s-02 S2 drafted (docs/validation/ng-trial-2026-12-22/); archived"
   },
   {
    "letter": "FO",
@@ -404,7 +408,8 @@
    "created": "2026-12-22T23:02:20Z",
    "round": "THE TOOLS OF THE FINAL RUNS (folds, resumable drivers, the launch table; tools/session/gates/final/; docs/validation/m0-record-rehearsal-2026-12-22/tools-brief.md; base f6669d51)",
    "lanes": [],
-   "silent_minutes": 480
+   "silent_minutes": 480,
+   "state": "done 08:20Z: the tools of the final runs are on this branch (de9866ed); open: G9, G10, a resumable tier"
   },
   {
    "letter": "FQ",
@@ -412,14 +417,15 @@
    "branch": "wip/child-c02s9",
    "created": "2026-12-22T23:59:17Z",
    "round": "SPEC M0-c-02: the wall laid on the rounded edge by one function (Q246, Q268, Q265). Its final amendment of S9 (6a652b07) lies with a fresh reader; now the six refused towns of Q287, then S10 (the switch) with its refuter and the closing report",
-   "lanes": []
+   "lanes": [],
+   "state": "done 07:36Z: M0-c-02 S9 amended, S10 (the switch) ready for one fresh reader (docs/validation/spec-c02-s9-2026-12-22/); rests, archived"
   },
   {
    "letter": "FR",
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC: the edge rounded and the roads spread (accepted), the courses of main streets (Q285, taken over J871: M0-c-01 S10, M0-c-04 S9 LINE 6, M0-c-03 S7); now the new wall and the new courses together in one tree, then the ribbon (M0-c-04 S10)",
+   "round": "SPEC. Its texts for the wall group are final and filed (5b3c3be0). NOW subject H: what S6 and S8 make of the new towns on its joint tree, and the wards' round M0-e-04 S9 (Q217)",
    "lanes": []
   },
   {
@@ -467,7 +473,8 @@
    "lanes": [
     "build/M0-b-02-fix-s4",
     "check/M0-b-02-close-s4"
-   ]
+   ],
+   "state": "landed 07:5xZ: 5831156e (the 127th)"
   },
   {
    "letter": "FX",
@@ -478,7 +485,8 @@
    "lanes": [
     "build/M0-d-04-fix-s5",
     "check/M0-d-04-close-s5"
-   ]
+   ],
+   "state": "landed 8e6dafbe (the 123rd landing); archived"
   },
   {
    "letter": "FP",
@@ -501,17 +509,18 @@
    "lanes": [
     "build/M0-c-05-fix-s8",
     "check/M0-c-05-close-s8"
-   ]
+   ],
+   "state": "landed: the 128th landing (5e5e4767) with its seam (0d3a631e); archived"
   },
   {
    "letter": "FY",
    "session": "session_01FE9mEvMRfqT6KDcEhQYHAJ",
-   "branch": "wip/child-e03s7b",
+   "branch": "wip/child-e02s6",
    "created": "2026-12-23T02:40Z",
-   "round": "M0-e-03 S7 (five lines: false crossings of parallel banks, true necks, tips under 1 degree, dropped tributaries, water lost at the map's edge; base 4d12cfc1; checker fable; THE LANDING WAITS for the one change)",
+   "round": "leg 2: M0-e-02 S6 (a river's width grows gently where a larger arm drains in; one line; bound 83ae43dd on the tree of its own M0-e-03 S7; checker fable; a further round is s7); leg 1, M0-e-03 S7, PASSED (270529a8 on wip/child-e03s7b); both land with the one change",
    "lanes": [
-    "build/M0-e-03-fix-s7",
-    "check/M0-e-03-close-s7"
+    "build/M0-e-02-fix-s6",
+    "check/M0-e-02-close-s6"
    ]
   },
   {
@@ -537,12 +546,12 @@
   {
    "letter": "GB",
    "session": "session_01FE9mEwoTNHH7nYcppmAKw1",
-   "branch": "wip/child-b03s10",
+   "branch": "wip/child-b03s11",
    "created": "2026-12-23T04:28Z",
-   "round": "M0-b-03 S10 (the layout's side of the block plan: widths, whole streets, seams, portals; dark; one line; bound J866 @ b6a7a6ca, this seat's own branch; new folders src/infill/plan/, test/infill/plan/ and the lent plat/bench/test/plan-first/; checker fable)",
+   "round": "leg 2: M0-b-03 S11 (the ladder of block cutting on the plain copy of a district; seven lines; dark; base 427d1276, this seat's own branch; checker fable; a further round is s14); leg 1, M0-b-03 S10, is landed: 2f986a03, the 126th",
    "lanes": [
-    "build/M0-b-03-fix-s10",
-    "check/M0-b-03-close-s10"
+    "build/M0-b-03-fix-s11",
+    "check/M0-b-03-close-s11"
    ]
   },
   {
@@ -575,7 +584,7 @@
    "session": "session_01FE9mEsZS9QWGaMLyWtVS3a",
    "branch": "wip/child-c02s9d",
    "created": "2026-12-23T05:41Z",
-   "round": "M0-c-02 S9 (the one function that lays a town wall: new file enceinte/course.ts with its tests and five stored inputs; dark; two lines; bound J869 @ a6b71d6d; checker fable; a further round is s13)",
+   "round": "M0-c-02 S9 (the one function that lays a town wall: new file enceinte/course.ts with its tests and five stored inputs; dark; two lines; bound J869 @ a6b71d6d; checker fable; a further round is s13) — ON ITS FINAL WORDING since 09:02Z (specs.json at 33a172bf)",
    "lanes": [
     "build/M0-c-02-fix-s9",
     "check/M0-c-02-close-s9"
@@ -590,6 +599,43 @@
    "lanes": [
     "build/M0-a-07-fix-s4",
     "check/M0-a-07-close-s4"
+   ]
+  },
+  {
+   "letter": "GF",
+   "session": "session_01FE9mEtRWRmWZ8jJ9MhB6SV",
+   "branch": "wip/child-a06s14",
+   "created": "2026-12-23T07:31Z",
+   "round": "M0-a-06 S14 (Q230, Q231: the one way a removal commits a damaged map; two lines; bound J873 @ 19e02cf7, this seat's own branch; checker fable; a further round is s15)",
+   "lanes": [
+    "build/M0-a-06-fix-s14",
+    "check/M0-a-06-close-s14"
+   ]
+  },
+  {
+   "letter": "GH",
+   "session": "session_01FE9mEx43T15XD4LymYxxaG",
+   "branch": "wip/child-wall-reader",
+   "created": "2026-12-23T08:05Z",
+   "round": "Its reading of the seven final texts is filed (docs/validation/read-wall-switch-2026-12-23/last/). NOW seams-4 (b), the switch of the rings with the tests that need two walls, then the small seams of the chain (seams-5)",
+   "lanes": []
+  },
+  {
+   "letter": "GI",
+   "session": "session_01FE9mEwKLw4Mur7CMDnQEfJ",
+   "branch": "wip/child-kernel-reader",
+   "created": "2026-12-23T08:38Z",
+   "round": "READER of the kernel's next orders (docs/validation/read-a05-rounds-2026-12-23/; base wip/read-base-a05s18 @ 667e6177): M0-a-05 S21 (18 edits) and S22 (10) are read; now M0-a-13 S4 and M0-a-06 S13, then the draft of M0-a-07 S5 (Q298)",
+   "lanes": []
+  },
+  {
+   "letter": "GJ",
+   "session": "session_01FE9mEtSRV4kgnWYY121hxC",
+   "branch": "wip/child-c01s9",
+   "created": "2026-12-23T10:27Z",
+   "round": "M0-c-01 S9, first link of the wall chain (BUILDONLY; base wip/wall-group @ bc285321)",
+   "lanes": [
+    "build/M0-c-01-fix-s9"
    ]
   }
  ],
@@ -760,7 +806,7 @@
    "name": "G16",
    "session": "session_01FE9mEvmcTgpf7QkBFexw6C",
    "what": "gate main5-p1of2 @ a2be00a5 (landings 113 to 117 with their seams)",
-   "state": "running since 04:38Z"
+   "state": "done 09:04Z: declared reds and the two of Q296 (J876); archived"
   },
   {
    "name": "G17",
@@ -779,6 +825,42 @@
    "session": "session_01FE9mEwr1uHyZVz8SqAdErp",
    "what": "site bench, CITY, seeds 351-400, on a2be00a5 (walls after the 114th landing)",
    "state": "done 06:24Z: 200 runs (seeds 351-400, both hill towns, both configurations), none refused; archived"
+  },
+  {
+   "name": "G18",
+   "session": "session_01FE9mEv6KaNHUZpJpELCmMR",
+   "what": "gate main6-p1of3 @ fdc2be31 (landings 118 to 122 with their seams, batch s5-speed-1)",
+   "state": "done 2026-12-23 09:40Z: main6-p1of3 @ fdc2be31, declared reds and the two trims of Q296; archived"
+  },
+  {
+   "name": "G19",
+   "session": "session_01FE9mEvXQScGjNVfEmaUVBe",
+   "what": "gate main6-p2of3 @ fdc2be31 (landings 118 to 122 with their seams, batch s5-speed-1)",
+   "state": "done 08:59Z: declared reds and the two of Q296 (J876); archived"
+  },
+  {
+   "name": "G20",
+   "session": "session_01FE9mEw3zwhonvmg3rzdWTo",
+   "what": "gate main6-p3of3 @ fdc2be31 (landings 118 to 122 with their seams, batch s5-speed-1)",
+   "state": "done 08:30Z: declared reds only (J875); archived"
+  },
+  {
+   "name": "census-strength",
+   "session": "session_01FE9mEvZibYFQvya3jHAb5V",
+   "what": "the wall group's trial tree: 150 flat towns, five strengths of the land",
+   "state": "done 10:18Z: 150 towns, none refused; read (J879)"
+  },
+  {
+   "name": "census-open",
+   "session": "session_01FE9mEuS4gbeGKw8tnL2HxD",
+   "what": "the same tree: 115 towns, flat, river, low hills, small frames",
+   "state": "done 10:19Z: 115 towns, none refused; second run census-open15 (the grain half as strong again) since 10:23Z, pushes wip/run-census-open15"
+  },
+  {
+   "name": "census-hills",
+   "session": "session_01FE9mEwFn7rCifT48JyUBcR",
+   "what": "the same tree: 90 towns, relief-60 and relief-3000",
+   "state": "done 10:19Z: 90 towns, none refused; second run census-hills15 since 10:23Z, pushes wip/run-census-hills15"
   }
  ]
 }

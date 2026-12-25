@@ -34,7 +34,7 @@ function fail(check: ValidatorCheck, detail: string): SkeletonVerdict {
 }
 
 /** The sign of the orientation of three integer points, exact (doubles below 2²⁶ per difference, else BigInt). */
-function orientI(ax: number, ay: number, bx: number, by: number, cx: number, cy: number): number {
+export function orientI(ax: number, ay: number, bx: number, by: number, cx: number, cy: number): number {
   const ux = bx - ax;
   const uy = by - ay;
   const vx = cx - ax;

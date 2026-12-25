@@ -1,0 +1,32 @@
+[
+ {
+  "file": "spec-M0-a-08-S7.json",
+  "place": "session",
+  "old": "road; Q239's margin) and M0-c-02 S9 (the wall's",
+  "new": "road; Q239's margin) and M0-c-02 S10 (the wall's"
+ },
+ {
+  "file": "spec-M0-a-08-S7.json",
+  "place": "session",
+  "old": "h test and its thinning (M0-c-02 S9), S6's dead",
+  "new": "h test and its thinning (M0-c-02 S10), S6's dead"
+ },
+ {
+  "file": "spec-M0-a-08-S7.json",
+  "place": "lines[0].required_change",
+  "old": ".ts's calls, exact since M0-c-02 S9, lose the w",
+  "new": ".ts's calls, exact since M0-c-02 S10, lose the w"
+ },
+ {
+  "file": "spec-M0-a-08-S7.json",
+  "place": "lines[0].required_change",
+  "old": "unionOuter`: switched by M0-c-02 S9 — CHECK tha",
+  "new": "unionOuter`: switched by M0-c-02 S10 — CHECK tha"
+ },
+ {
+  "file": "spec-M0-a-08-S7.json",
+  "place": "lines[0].required_change",
+  "old": "e without M0-e-03 S7 and M0-c-02 S9 and are not",
+  "new": "e without M0-e-03 S7 and M0-c-02 S10 and are not"
+ }
+]

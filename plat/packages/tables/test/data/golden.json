@@ -1,7 +1,7 @@
 {
   "ladder.json": {
     "version": 1,
-    "sha256": "781027a7719ee0f9c17e464c2664db385b732041fd366f76667fc89adab918ac"
+    "sha256": "28fafcba4cdab352638afeb0f65aa1d0065f440dc62752e6cce59f2b28936fe8"
   },
   "granularity.json": {
     "version": 1,
@@ -29,7 +29,7 @@
   },
   "walls.json": {
     "version": 1,
-    "sha256": "17fdee3c9b57bd028a767b9e0317bf49153b2ff5cc390d4772413f74e3028174"
+    "sha256": "e656794dd1bebf732a842023cbfe0b2e8bdf860b06f0f3fdbee191ab1172488c"
   },
   "lattice.json": {
     "version": 1,

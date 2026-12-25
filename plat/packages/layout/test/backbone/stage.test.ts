@@ -52,7 +52,7 @@ describe('S4 as a Stage (§4.1, §14)', () => {
           return k.tx(t, fn);
         }) as Kernel['tx'],
       };
-      const r = runS4({ slice, commit: c.value, kernel: proxy });
+      const r = runS4({ slice: c.value.slice, commit: c.value, kernel: proxy });
       if (!r.ok) throw new Error(`S4 refused: ${r.detail}`);
       const edges = edgesWith(plat, 'way')
         .map((e) => `${String(e.a.x)},${String(e.a.y)}>${String(e.b.x)},${String(e.b.y)}:${e.rows.map((x) => `${x.role}/${x.entity}`).join()}`)
@@ -82,11 +82,11 @@ describe('the base NetworkStrategy, its S4 part (§4.12)', () => {
     if (!c.ok) throw new Error('S3 refused');
     const water = { bodies: [], bridges: [] };
     const ctx = siteContext(site) as never;
-    const later = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 2, ctx, k, { slice, commit: c.value });
+    const later = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 2, ctx, k, { slice: c.value.slice, commit: c.value });
     expect(later.ok).toBe(false);
     const bare = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 1, ctx, k);
     expect(bare.ok).toBe(false);
-    const grown = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 1, ctx, k, { slice, commit: c.value });
+    const grown = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 1, ctx, k, { slice: c.value.slice, commit: c.value });
     expect(grown.ok).toBe(true);
     if (grown.ok) {
       expect(grown.value.network.ways.length).toBe(2 * slice.gates.length);
@@ -112,7 +112,7 @@ describe("routesFromSlice's off-gate count (C-0236 (9))", () => {
     const cy = line.reduce((a, p) => a + p.y, 0) / line.length;
     const scaled = (f: number): typeof c.value => ({ ...c.value, traced: { ...c.value.traced, line: line.map((p) => ({ x: Math.round(cx + (p.x - cx) * f), y: Math.round(cy + (p.y - cy) * f) }) as typeof p) } });
     const ids = (part: 'in' | 'out'): string[] => c.value.gates.filter((g) => g.kind === 'main').map((g) => `${g.id}/${part}`).sort();
-    expect(routesFromSlice(slice, c.value, rg).wallCrossings).toEqual([]);
+    expect(routesFromSlice(c.value.slice, c.value, rg).wallCrossings).toEqual([]);
     expect(routesFromSlice(slice, scaled(1.02), rg).wallCrossings.slice().sort()).toEqual(ids('out'));
     expect(routesFromSlice(slice, scaled(0.98), rg).wallCrossings.slice().sort()).toEqual(ids('in'));
   });

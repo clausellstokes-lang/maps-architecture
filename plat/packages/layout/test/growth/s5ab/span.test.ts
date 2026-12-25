@@ -136,7 +136,7 @@ function fixture(decks = true, band = false): Fixture {
     const spec: KernelTx = { ...l0(), level: 1, batch: { kind: 'stage', stage: STAGES.S4 as StageId }, stage: STAGES.S4 as StageId, rederivesFrom: STAGES.S4 as StageId };
     const w = k.tx(spec, (o) => k.geom.insertChain(o, [P(44_000, 0), P(47_000, 0), P(55_000, 0), P(58_000, 0)], [{ role: 'way', entity: 'way:77' }], 'mandatory', {}));
     if (!w.ok) throw new Error(`span.test: the bare way was refused: ${w.code} ${w.detail}`);
-    return { site, slice, plat, k, commit: c.value, water, ways: ['way:77'] };
+    return { site, slice: c.value.slice, plat, k, commit: c.value, water, ways: ['way:77'] };
   }
   const xs = [34_000, 36_500, 39_000, 41_500, 44_000, 46_500, 49_000];
   const points: RoutePoint[] = [
@@ -162,7 +162,7 @@ function fixture(decks = true, band = false): Fixture {
   };
   const r = commitRoutes([route, north], k, { tables: site.tables, rung: 'CITY', spacingCm: 2500, water: [POND], bridges: water.bridges });
   if (!r.ok) throw new Error(`span.test: the way was refused: ${r.code} ${r.detail}`);
-  return { site, slice, plat, k, commit: c.value, water, ways: r.value.network.ways.map((w) => w.id) };
+  return { site, slice: c.value.slice, plat, k, commit: c.value, water, ways: r.value.network.ways.map((w) => w.id) };
 }
 
 /** The live vertex at a point, or −1. */
@@ -209,6 +209,11 @@ function setbackOf(p: Plat, enceinte: string): { total: number; wet: number } {
 /** An outline whose east side is the line x = x0 + y (45°): it crosses the way (y = 0) at x0. */
 function slanted(x0: number): LatticePoint[] {
   return densify([P(-40_000, -40_000), P(x0 - 40_000, -40_000), P(x0 + 40_000, 40_000), P(-40_000, 40_000)]);
+}
+
+/** The refusal, verbatim, of a boundary crossing bridge:1's span first at (50600, 0), `ends` of its deck ends inside (C-0475 (3)). */
+function spanRefusal(ends: number): string {
+  return `S5a: the gate vertices could not be put on their ways: S5a: the stage boundary crosses bridge:1's span at (50600, 0) with ${String(ends)} of its deck ends on the stage's side; its gate is the bridgehead on that side (N-54 (3)); the trace beneath a deck is notBuilt('M3a') (the raised ways, §4b; C-0475 (3))`;
 }
 
 describe('S5a: a stage boundary crossing a bridge\'s span (N-54 (3))', () => {
@@ -263,7 +268,8 @@ describe('S5a: a stage boundary crossing a bridge\'s span (N-54 (3))', () => {
     expect(t.ok).toBe(false);
     if (t.ok) return;
     expect(t.code).toBe('E_INVARIANT');
-    expect(t.detail).toMatch(/bridge:1's span .* 2 of its deck ends on the stage's side/);
+    // Verbatim, its milestone named as the finger's is (below; Q187 (d)).
+    expect(t.detail).toBe(spanRefusal(2));
     expect(f.plat.version).toBe(version);
     expect(spanOf(f.plat)).toEqual({ joined: true, between: 0 });
   });
@@ -280,7 +286,8 @@ describe('S5a: a stage boundary crossing a bridge\'s span (N-54 (3))', () => {
     expect(t.ok).toBe(false);
     if (t.ok) return;
     expect(t.code).toBe('E_INVARIANT');
-    expect(t.detail).toMatch(/^S5a: the gate vertices could not be put on their ways: S5a: the stage boundary crosses bridge:1's span at \((50600|51400), 0\) with 0 of its deck ends on the stage's side; its gate is the bridgehead on that side \(N-54 \(3\)\)$/);
+    // Verbatim (J263 Q6): the refusal names the milestone that builds the trace beneath a deck (Q187 (d); J290).
+    expect(t.detail).toBe(spanRefusal(0));
     expect(f.plat.version).toBe(version);
     expect(spanOf(f.plat)).toEqual({ joined: true, between: 0 });
   });

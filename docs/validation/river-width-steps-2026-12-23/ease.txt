@@ -1,0 +1,9 @@
+relief-60-default worst bank move 18.3 m seed 5
+relief-60-coarse worst bank move 19.7 m seed 5
+relief-3000-default worst bank move 15.5 m seed 51
+relief-3000-coarse worst bank move 21.1 m seed 7
+rivers 400 with any move 339 > 0.35 m 325 > 1 m 289 > 5 m 128 > 10 m 48
+all moved 339 bank move median/p90/max m 3.9 11.3 21.1 | course touched median/max m 53 175 | water area added median/max % 0.11 4.67
+rivers with a step > 1.3 150 bank move median/p90/max m 5.9 12.7 19.7 | course touched median/max m 74 175 | water area added median/max % 0.2 4.67
+> 1.6 64 bank move median/p90/max m 9.6 14.0 19.7 | course touched median/max m 96 175 | water area added median/max % 0.54 4.67
+largest step left after easing 1.125 rivers still > 1.3: 0

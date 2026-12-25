@@ -6,10 +6,11 @@
 // fixture writes no arena; S3's streams are keyed by the town root (§6.1) under S3's stage id. Its tables view is, by
 // default, the registered one the runner gives every stage — M0's shipped tables and layout's own `s6`,
 // `tableView(TABLE_IDS, [s6Table()])` (Q99, RL8; C-0496) — so a bare fixture and a run read one view.
-import { createRng, entityKey, ratio, seedKey, STAGES, type ConcernId, type LatticePoint, type Stream } from '@plat/kernel';
+import { CONCERNS, createRng, entityKey, ratio, seedKey, STAGES, type ConcernId, type Hash128, type LatticePoint, type Stream } from '@plat/kernel';
 import { flatTerrain, GROUND_KEY, siteFrame, terrainParams, TERRAIN_ID } from '@plat/site';
-import { rungProfile, TABLE_IDS, tableView, type BaseRung, type TableView } from '@plat/tables';
+import { rungProfile, TABLE_IDS, tableView, type BaseRung, type StageRowRef, type TableView } from '@plat/tables';
 import { s6Table } from '../districts/table.js';
+import { quot } from '../siting/geom.js';
 import type { Site, WaterPlan } from '../siting/types.js';
 
 /**
@@ -18,12 +19,20 @@ import type { Site, WaterPlan } from '../siting/types.js';
  */
 export const CITY_MATCHED_WALLED_HA = 220;
 
+/** A town's walls: one, or two with the factor by which the walled land grew from the first to the second. */
+export type Rings = { readonly walls: 1 } | { readonly walls: 2; readonly growth: number };
+
 /** The flat fixture's options: a smaller frame (§4.13 EP-20's capped case), another walled area, an empty water plan. */
 export interface FlatFixtureOptions {
   /** The frame's area (ha) in place of the rung's target (2 500 ha at CITY). */
   frameAreaHa?: number;
   /** The walled area the stage shares split (ha); default §12.2's 220. */
   walledHa?: number;
+  /**
+   * The town's walls: given, or `drawn` for the town's own (`drawRings`: one wall or two, by the rung's row). Absent, the
+   * rung's row as it stands: two walls, 0.55 and 0.33 of the whole at CITY — what `{ walls: 2, growth: 1.6 }` gives too.
+   */
+  rings?: Rings | 'drawn';
   /** Planned water and crossing sites (default none: the flat fixture has no water). */
   water?: WaterPlan;
   /** The terrain's constant height (cm above datum); default 0. */
@@ -38,8 +47,36 @@ function hectares(v: number): number {
 }
 
 /**
+ * A town's walls drawn (Q293): two uniforms of the concern `stages.rings` under S2 and the town's key, always both and in
+ * this order — the first below the row's `oneWallShare` is one wall, the second the growth, even over `wallGrowth`. The
+ * draw reads the key alone, so a town keeps its walls whatever its size and its frame.
+ */
+export function drawRings(townKey: Hash128, rows: StageRowRef): Rings {
+  const { oneWallShare, wallGrowth } = rows;
+  if (oneWallShare === undefined || wallGrowth === undefined) throw new RangeError('drawRings: the rung\'s row draws no walls (CITY\'s alone does)');
+  const s = createRng().stream(townKey, STAGES.S2, CONCERNS['stages.rings'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
+  const one = s.float01() < oneWallShare;
+  const growth = wallGrowth[0] + (wallGrowth[1] - wallGrowth[0]) * s.float01();
+  return one ? { walls: 1 } : { walls: 2, growth };
+}
+
+/**
+ * The stage lands and regimes of a town with these walls, `walledHa` inside the last of them and `totalHa` in all: with one
+ * wall the core is the whole walled land; with two it is that land ÷ the growth, and the second wall takes the rest. The
+ * ribbon keeps its share of the whole.
+ */
+export function ringStages(rings: Rings, walledHa: number, totalHa: number, rows: StageRowRef): { stagesHa: number[]; regimes: string[] } {
+  const ribbon = hectares(rows.ribbonShare * totalHa);
+  const last = rows.regimes[rows.regimes.length - 1];
+  if (rings.walls === 1) return { stagesHa: [hectares(walledHa), ribbon], regimes: [rows.regimes[0], last] };
+  if (!(Number.isFinite(rings.growth) && rings.growth > 1)) throw new RangeError(`ringStages: the walled land grows by a factor above 1, got ${String(rings.growth)}`);
+  const first = hectares(quot(walledHa, rings.growth, 'count', 'the growth between two walls'));
+  return { stagesHa: [first, hectares(walledHa - first), ribbon], regimes: [rows.regimes[0], rows.regimes[1], last] };
+}
+
+/**
  * The flat fixture at `seed` (C-0016, C-0032): CITY, a 25 km² frame at aspect 1 with the 30 % margin, a constant height
- * raster, no water, 220 ha walled split 137.5 / 82.5 / 30 ha, one nucleus at the frame's centre.
+ * raster, no water, 220 ha walled split 137.5 / 82.5 / 30 ha (another way with `rings`), one nucleus at the frame's centre.
  */
 export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
   if (!Number.isSafeInteger(seed)) throw new RangeError(`flatFixture: the seed is a safe integer, got ${String(seed)}`);
@@ -60,9 +97,10 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
   const whole = ratio(walledHa * 10_000, Math.round(walledShare * 10_000), 'count');
   if (!whole.ok) throw new RangeError('flatFixture: the walled shares sum below one basis point');
   const totalHa = whole.value;
-  const stagesHa: number[] = [];
-  for (const s of rows.walledShares) stagesHa.push(hectares(s * totalHa));
-  stagesHa.push(hectares(rows.ribbonShare * totalHa));
+  const townKey = entityKey(seedKey(seed), [0, 0], GROUND_KEY);
+  let land: { stagesHa: number[]; regimes: string[] };
+  if (opts.rings === undefined) land = { stagesHa: [...rows.walledShares, rows.ribbonShare].map((s) => hectares(s * totalHa)), regimes: [...rows.regimes] };
+  else land = ringStages(opts.rings === 'drawn' ? drawRings(townKey, rows) : opts.rings, walledHa, totalHa, rows);
 
   const w = frame.value.widthCm;
   const h = frame.value.heightCm;
@@ -72,7 +110,6 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
   const x1 = x0 + w;
   const y1 = y0 + h;
   const frameRing = [pt(x0, y0), pt(x1, y0), pt(x1, y1), pt(x0, y1)];
-  const townKey = entityKey(seedKey(seed), [0, 0], GROUND_KEY);
   return {
     seed,
     rung,
@@ -83,7 +120,7 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
     terrain: made.value,
     water: opts.water ?? { faces: [], decks: [] },
     centre: pt(0, 0),
-    land: { walledHa, stagesHa, regimes: [...rows.regimes] },
+    land: { walledHa, ...land },
     townKey,
     stream(concern: ConcernId, attempt = 0): Stream {
       // A fresh derivation per call: the same concern asked twice starts its stream afresh, so each S3 step is a
