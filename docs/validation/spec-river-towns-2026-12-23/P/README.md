@@ -50,7 +50,7 @@ To blocks at fixed shares. The first two columns were cut before the rule of the
 - **S8's bar of 8 s is not met at any share,** and cannot be read here: this tree carries the old, slow S8, four towns ran side by side, and its time grows with the land and no faster.
 - **The large blocks are mostly the clusters' own rows:** one side of a cluster stays one block, as a row along the wall does.
 - **At 0.45 the clusters hold less than 8 % in some towns** (5.8 at the least): the number stops at 8.
-- **2 % of the clusters' land gets no block:** scraps under 1 000 m2 that a side street cuts off.
+- **2 % of the clusters' land gets no block,** most likely scraps under 1 000 m2 that a side street cuts off; not followed up.
 - Four of 233 clusters fell away because a later road crossed them; their land went to the suburbs.
 - **No test was run.** The lines' pins are written from the figures above.
 
