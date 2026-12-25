@@ -25,7 +25,7 @@ These are the owner's words made into a rule; where the trial shows that a sente
 
 ## 3. What to run it on
 
-- **Your probe worktree stands on the branch wip/trial-j2** (a trial of the chain's next base: later walls, new roads, rings drawn; it never lands as it is). Its near tests at 10 draws stand under `reds-j2.txt` beside this brief when I have filed them: 72 reds of named towns are the base's.
+- **Your probe worktree stands on the branch wip/trial-j2** (a trial of the chain's next base: later walls, new roads, rings drawn; it never lands as it is). Its red tests at 10 draws stand in docs/validation/ribbon-switch-2026-12-25/reds-j2.txt: 183, named towns whose roads or rings moved; they are the base's.
 - **Towns whose walls cross water today:** river CITY 20, 190, 413; relief-60 `default` 38, 95, 173, 197; `coarse` 15, 20, 42, 47, 84, 330; the small river frame (CITY, areaHa 30, walledHa 6) 6, 9. Few, because M0 puts the centre in the middle of the map and not at the river.
 - **The towns this rule is for are the next stage's: a town AT its river.** Make them: the river frames with the centre moved to stand 60 to 300 m from the bank near a crossing site in the middle half of the map (a trial option of the fixture, no part of the order unless a test needs it), thirty seeds flat and ten on relief-60, one wall and two walls, river widths from under 15 m to over 100 m. If the frames give no narrow rivers, make some.
 - Run S1 to S5 on all, S6 on what S6 accepts, blocks on five or six (the faster cutter stands on wip/trial-joined; take it only if it costs you little).
