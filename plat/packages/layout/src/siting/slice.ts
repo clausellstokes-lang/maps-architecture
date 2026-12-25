@@ -16,6 +16,11 @@
 // (F-ROUTE, §5.2). A gate on a deck edge whose point is dry stands as before: the rule's fuller reach (a gate anywhere
 // on a raised stretch, or nearer it than the gatehouse's foot) reads §2.7's laws' gatehouse and band rows, M1's. The
 // loop ends because every round re-draws, drops, re-solves or reroutes within those caps. C-0397.
+// A gate beside a shore (C-0566): a wall vertex within the attraction distance of a planned shore is laid on the shore
+// (§3.6 step 2), so the trace cannot hold a gate there at its point (§4.2 S3 (9)). Such a gate moves along its own route
+// edge to the nearest point that is clear (`clearPoint`), and the outline's vertex, the gate site and the destination
+// with it (`pinGates`, made in `finish`); where no point of the edge holds, the deck rule's re-solve runs with that edge
+// shut, within the same cap, and every edge shut for a route stays shut. T, the selection and the other gates stay.
 // The stage-1 boundary keeps the main plaza inside and clear (`keepClear`, Q122; C-0496): the lattice triangles within
 // the attraction distance of the reservation are selected whole, so the boundary S3's trace pins never crosses the core
 // it must enclose (§4.2 S3 (9), F-WALL) — where T alone already holds them (every flat CITY seed), nothing moves. The
@@ -24,10 +29,10 @@ import { CONCERNS, STAGES, type LatticePoint } from '@plat/kernel';
 import type { Destination, GateSite } from '@plat/model';
 import { workLimitOf, loadWorkLimits } from '@plat/tables';
 import { fieldT, stageThreshold, type FieldOptions } from './field.js';
-import { gateCount, gatePicks, gatesOnBoundary } from './gates.js';
+import { clearPoint, GATE_CLEAR_CM, gateCount, gatePicks, gatesOnBoundary } from './gates.js';
 import { bearingCdeg, HA_CM2, quot } from './geom.js';
-import { buildLattice, inWater, siteCosts } from './lattice.js';
-import { levelSet } from './levelset.js';
+import { buildLattice, inWater, nearShore, siteCosts } from './lattice.js';
+import { levelSet, movedOutline } from './levelset.js';
 import { plaza as drawPlaza } from './plaza.js';
 import { gateRoutes, plazaTree, rerouteOutside, resolveOffDecks } from './routes.js';
 import type { Field, Gate, GatePick, GateRoute, GateRung, Lattice, LevelSet, S3Slice, Site, Threshold, UnservedRoute } from './types.js';
@@ -65,11 +70,34 @@ function reservedRings(lattice: Lattice): LatticePoint[][] {
 
 /**
  * The stage-1 level set of `field` at `t` — the one derivation of it (round S6, N-s4c-1): `boundaryOf` (the gates, the
- * deck rule's and the reroute's selection) and `finish` (the committed outline, the gates its pins) both read it, so the
+ * deck rule's and the reroute's selection) and `pinGates` (the committed outline, the gates its pins) both read it, so the
  * two always carry the rings kept clear (`reservedRings`) and never read two selections. No pins is the pins absent.
  */
 function stageOneSet(lattice: Lattice, field: Field, t: number, pins: readonly LatticePoint[] = []): LevelSet {
   return levelSet(field, t, { pins, keepClear: reservedRings(lattice) });
+}
+
+/**
+ * The stage-1 boundary with `gates` its pins, and the gates as they stand on it (C-0566): one within `GATE_CLEAR_CM` of a
+ * planned shore moves along its own edge to the nearest point that holds, the outline's vertex with it, the outline
+ * checked with every earlier gate moved. `stuck` is the first gate whose edge has no such point (null: none), and the
+ * boundary and the gates are then not to be used.
+ */
+function pinGates(lattice: Lattice, field: Field, t: number, gates: readonly Gate[]): { set: LevelSet; gates: Gate[]; stuck: Gate | null } {
+  let set = stageOneSet(lattice, field, t, gates.map((g) => g.at));
+  const placed: Gate[] = [];
+  for (const g of gates) {
+    if (!nearShore(lattice, g.at, GATE_CLEAR_CM)) {
+      placed.push(g);
+      continue;
+    }
+    const moved = (p: LatticePoint): LatticePoint[] | null => movedOutline(set, g.at, p, reservedRings(lattice));
+    const at = clearPoint(lattice, g, (p) => moved(p) !== null);
+    if (at === null) return { set, gates: placed, stuck: g };
+    set = { ...set, outline: moved(at) as LatticePoint[] };
+    placed.push({ ...g, at });
+  }
+  return { set, gates: placed, stuck: null };
 }
 
 /** The first pair of gates at one point, as [earlier, later] route positions, or null. */
@@ -134,6 +162,8 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
   // (7)'s deck rule: per re-solved route, the route as (5) solved it (T and the boundary read it), and its re-solves.
   const solvedAs = new Map<number, GateRoute>();
   const resolves = new Map<number, number>();
+  // The edges shut for a route: those on which its gate found no point clear of a shore (C-0566).
+  const shut = new Map<number, [number, number][]>();
   let work = tree.settled;
   const first = gateRoutes(tree, picks, { nodeLimit: limit });
   work += first.charged;
@@ -174,16 +204,22 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
       continue;
     }
     // (7)'s deck rule: a gate standing in the water (its route's first exit a deck edge) re-solves its route whole off the
-    // decks straddling the boundary (≤ 3 times per route; past them, or with no route, F-ROUTE's `unserved`).
-    let resolved = false;
-    for (let k = 0; k < routes.length && !resolved; k += 1) {
-      const g = b.gates[k];
-      if (g === null || !inWater(lattice, g.at)) continue;
+    // decks straddling the boundary (≤ 3 times per route; past them, or with no route, F-ROUTE's `unserved`). With no gate
+    // in the water, a gate beside a shore whose edge has no point that holds re-solves its route the same way, the edge shut.
+    let k = b.gates.findIndex((g) => g !== null && inWater(lattice, g.at));
+    if (k === -1 && b.gates.some((g) => g !== null && nearShore(lattice, g.at, GATE_CLEAR_CM))) {
+      const { stuck } = pinGates(lattice, b.field, b.threshold.t, b.gates.filter((g) => g !== null));
+      if (stuck !== null) {
+        k = b.gates.indexOf(stuck);
+        shut.set(stuck.ordinal, [...(shut.get(stuck.ordinal) ?? []), stuck.edge]);
+      }
+    }
+    if (k !== -1) {
       const r = routes[k];
       const tried = resolves.get(r.ordinal) ?? 0;
       resolves.set(r.ordinal, tried + 1);
       const p = picks.find((q) => q.ordinal === r.ordinal) as GatePick;
-      const again = tried < GATE_REDRAWS ? resolveOffDecks(lattice, p, b.set.selected, limit) : { routes: [], unserved: [{ ordinal: r.ordinal, code: 'unserved' as const, count: 0, limit }], charged: 0 };
+      const again = tried < GATE_REDRAWS ? resolveOffDecks(lattice, p, b.set.selected, limit, shut.get(r.ordinal)) : { routes: [], unserved: [{ ordinal: r.ordinal, code: 'unserved' as const, count: 0, limit }], charged: 0 };
       work += again.charged;
       if (again.routes.length === 1) {
         if (!solvedAs.has(r.ordinal)) solvedAs.set(r.ordinal, r);
@@ -194,9 +230,8 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
         picks = picks.filter((q) => q.ordinal !== r.ordinal);
         routes = routes.filter((q) => q.ordinal !== r.ordinal);
       }
-      resolved = true;
+      continue;
     }
-    if (resolved) continue;
     // A route that re-enters the stage after its gate: its outward stretch re-solved outside (≤ 3 times per route).
     let rerouted = false;
     for (let k = 0; k < routes.length && !rerouted; k += 1) {
@@ -234,10 +269,8 @@ function finish(
   limit: number,
 ): S3Slice {
   // The gates (a route that never leaves the selection gives none: reported with the unserved).
-  const gates: Gate[] = [];
-  for (const g of b.gates) if (g !== null) gates.push(g);
-  // The boundary's outline keeps the gates as its vertices (the trace pins them, M0-c-02).
-  const set = stageOneSet(lattice, b.field, b.threshold.t, gates.map((g) => g.at));
+  // The boundary's outline keeps the gates as its vertices (the trace pins them, M0-c-02), a gate beside a shore moved.
+  const { set, gates } = pinGates(lattice, b.field, b.threshold.t, b.gates.filter((g) => g !== null));
   const gateSites: GateSite[] = gates.map((g) => ({ ordinal: g.ordinal, at: g.at, bearingCdeg: g.bearingCdeg as GateSite['bearingCdeg'], kind: 'main', forced: false }));
   const destinations: Destination[] = [];
   thePlaza.ring.forEach((p: LatticePoint, i: number) => destinations.push({ id: `plaza:0/attach:${String(i)}`, kind: 'plaza_attach', at: p }));

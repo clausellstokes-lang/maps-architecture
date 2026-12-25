@@ -6,12 +6,15 @@
 // nucleus), its nearness to a requested bearing, the terrain (steep ground down) and a jitter, one uniform per
 // candidate per pick, so the draws of pick i never depend on N and a smaller N is always a prefix of a larger one.
 // Each gate is the first point at which its solved route, walked outward from the plaza, reaches T = t₁: the midpoint
-// of the first route edge leaving the selection, which is the contour's own crossing there (C-0017), so every gate is
-// a contour vertex. Choices: C-0201, C-0204.
-import { type LatticePoint, type Stream } from '@plat/kernel';
+// of the first route edge leaving the selection, which is the contour's own crossing there (C-0017), so a gate is a
+// contour vertex — but for one beside a shore: the insertion lays a wall vertex that stands within the attraction
+// distance of the shore on the shore itself (§3.6 step 2), so no wall can hold a gate there, and the gate stands at the
+// nearest point of its edge that is clear of the shore (`clearPoint`, C-0566). Choices: C-0201, C-0204, C-0566.
+import { LATTICE, type LatticePoint, type Stream } from '@plat/kernel';
 import type { TableView } from '@plat/tables';
-import { angularGap, bearingCdeg, latticeAt } from './geom.js';
-import type { Gate, GatePick, GateRoute, LevelSet } from './types.js';
+import { angularGap, bearingCdeg, latticeAt, quot } from './geom.js';
+import { inWater, nearShore } from './lattice.js';
+import type { Gate, GatePick, GateRoute, Lattice, LevelSet } from './types.js';
 
 /** The jitter's weight in a pick's score (an own pick, C-0201 (2)): at most 900 cdeg of angular gap. */
 export const PICK_JITTER = 0.05;
@@ -21,6 +24,11 @@ export const PICK_BEARING_WEIGHT = 0.5;
 export const PICK_SLOPE_WEIGHT = 1;
 /** The candidates kept per pick for F-WALL's re-draw: the pick and three more (§4.2 S3 (7): ≤ 3 attempts). */
 export const PICK_RANKED = 4;
+/**
+ * A gate stands farther than this (cm) from every planned shore: §3.6's attraction distance, within which a wall vertex
+ * is laid on the shore and not at the gate's point, and the lattice's centimetre.
+ */
+export const GATE_CLEAR_CM = LATTICE.attractCm + 1;
 
 /** §4.2 S3 (4)'s land law from walls.json's `gateLaw` cells: round(intercept + coefficient · √A_ha). */
 export function gateCount(landHa: number, tables: TableView): number {
@@ -93,7 +101,8 @@ export function gatePicks(contour: LevelSet, n: number, stream: Stream, opts: Pi
 /**
  * The gates on the boundary (§4.2 S3 (7)): per route, the first point at which it reaches T = t₁ walked outward from
  * its plaza end — the midpoint of its first edge from a selected node to an unselected one (the contour's crossing,
- * C-0017). A route that never leaves the selection gives no gate (null).
+ * C-0017). A route that never leaves the selection gives no gate (null). A gate so placed beside a shore is moved along
+ * that edge by the slice (`clearPoint`, C-0566).
  */
 export function gatesOnBoundary(routes: readonly GateRoute[], t1: number, set: LevelSet): (Gate | null)[] {
   if (set.t !== t1) throw new RangeError(`gatesOnBoundary: the level set is at t = ${String(set.t)}, not t₁ = ${String(t1)}`);
@@ -114,4 +123,28 @@ export function gatesOnBoundary(routes: readonly GateRoute[], t1: number, set: L
     }
     return null;
   });
+}
+
+/**
+ * The point a gate too near a shore moves to (§4.2 S3 (7), (9); C-0566): the nearest to `g.at` along its own lattice
+ * edge, by whole centimetres and strictly between the edge's nodes, that stands farther than `GATE_CLEAR_CM` from every
+ * planned shore, not in the water, and that `keeps` takes (the outline's check); of two as near, the one towards the
+ * inside node. Null where no point of the edge holds. The gate's point is read as handed in: it need not be the
+ * edge's midpoint.
+ */
+export function clearPoint(lattice: Lattice, g: Gate, keeps: (p: LatticePoint) => boolean): LatticePoint | null {
+  const u = lattice.points[g.edge[0]];
+  const v = lattice.points[g.edge[1]];
+  const span = (a: LatticePoint, b: LatticePoint): number => Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
+  const length = span(u, v);
+  const inward = span(g.at, u);
+  const outward = span(g.at, v);
+  for (let s = 1; s < Math.max(inward, outward); s += 1) {
+    for (const step of [-s, s]) {
+      if (s >= (step < 0 ? inward : outward)) continue;
+      const p = latticeAt(g.at.x + quot(step * (v.x - u.x), length, 'length', 'gate step'), g.at.y + quot(step * (v.y - u.y), length, 'length', 'gate step'));
+      if (!nearShore(lattice, p, GATE_CLEAR_CM) && !inWater(lattice, p) && keeps(p)) return p;
+    }
+  }
+  return null;
 }

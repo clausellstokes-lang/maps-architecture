@@ -233,15 +233,17 @@ export function rerouteOutside(
  * beyond it — with every deck edge whose ends straddle the stage-1 boundary (one end in `selected`, one not) excluded,
  * so its first exit is a ground edge and its gate stands on land. The tree is the blocked graph's own (its settled
  * nodes charged with the A*'s, route.nodes, C-0201 (6)); a pick the re-solve cannot serve is `unserved` (F-ROUTE,
- * §5.2), or `work_cut` at `limit`. C-0397.
+ * §5.2), or `work_cut` at `limit`. C-0397. The edges of `shut` are excluded too, in both directions: those on which a
+ * gate of this route found no point clear of a shore, dry edges the deck rule alone would leave open (C-0566).
  */
-export function resolveOffDecks(lattice: Lattice, pick: GatePick, selected: Uint8Array, limit = Infinity): { routes: GateRoute[]; unserved: UnservedRoute[]; charged: number } {
+export function resolveOffDecks(lattice: Lattice, pick: GatePick, selected: Uint8Array, limit = Infinity, shut: readonly (readonly [number, number])[] = []): { routes: GateRoute[]; unserved: UnservedRoute[]; charged: number } {
   const g = lattice.graph;
   const weights = Float64Array.from(g.weights);
   for (let u = 0; u < g.n; u += 1) {
     for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
       const v = g.targets[e];
       if (selected[u] !== selected[v] && weights[e] < Infinity && meetsWater(lattice, lattice.points[u], lattice.points[v])) weights[e] = Infinity;
+      if (shut.some(([a, b]) => (a === u && b === v) || (a === v && b === u))) weights[e] = Infinity;
     }
   }
   const tree = plazaTree({ ...lattice, graph: { ...g, weights } });

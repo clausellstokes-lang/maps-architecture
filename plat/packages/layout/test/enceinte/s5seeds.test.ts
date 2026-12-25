@@ -7,16 +7,15 @@
 //   part; it commits on this tree), RIVER_BLUEPRINT 3 and 4 (S5) and 5 (S3) — the relief-60 site spike's seed 2 (N-33;
 //   Q88) and its coarse seed 1 (Q88's seed 1 under R12-5's switch: a graze's two shore points 19 cm apart): each now
 //   commits through S5.
-// * The later rungs' class (J264 (2), N-64 (4)'s J238 (1) proof in C-0474): the stage-2 boundary as given (M0-c-04's
-//   picked boundary) does not keep clear of the core — enceinte:1, or the plaza — or touches itself, so no trace
-//   `aroundAll` of it can, and only an open stretch anchored on the previous enceinte (M1: `traceBase`'s `aroundStage`,
-//   notBuilt('M1'); §5.2's anchor rung) would. Round S6 pinned seven refusals here; M0-c-04 S5's held enclosure (C-0475
-//   (2)) no longer hands the trace a boundary through stage 1's wall and all seven COMMIT (Q202; the same on the tree
-//   before round S7): relief-60 default seeds 1 (Q88) and 31, coarse 20, 44 and 67, RIVER from the north 900 ha seeds 1
-//   and 6 (KI-10, R-30) are pinned as commits since round S7 (C-0556). The class keeps relief-60 default seed 42 (S7's
-//   census: the one F-WALL refusal of its 415 derivations), refused, typed, the message pinned verbatim (J263 Q6).
-// THE COST: 16 derivations, each through S5 15 s – 12 min at one worker on this machine (relief-60's S1 and S5 the most);
-// at reduced strength (PLAT_FUZZ_RUNS set) only the RIVER 900 ha cells run.
+// * The later rungs' class is EMPTY over the derivations measured (C-0567): round S6 pinned seven refusals here as M1's;
+//   all seven commit since M0-c-04 S5's held enclosure (C-0475 (2); Q202) — relief-60 default seeds 1 (Q88) and 31, coarse
+//   20, 44 and 67, RIVER from the north 900 ha seeds 1 and 6 (KI-10, R-30). The one left, relief-60 default seed 42, was
+//   ours as well: its stage-2 boundary is simple and clear of the core, and the ring touched itself at a corner cut 32 cm
+//   from its tip; it commits since round S8 (`partedCorners`), so the describe that pinned the refusal is gone. The
+//   message itself stays pinned verbatim by fwall.test.ts's two hand cases. With it, round S8's other town: relief-60
+//   coarse seed 239, whose bank route walked back over the shore the wall already followed.
+// THE COST: 17 derivations, each through S5 15 s – 12 min at one worker on this machine (relief-60's S1 and S5 the most).
+// All run where PLAT_SITE_SEEDS is `full` (N-72); else the RIVER 900 ha cell's three, the others registered as skipped.
 import { describe, expect, it } from 'vitest';
 import { stageText, STAGES, type KernelResult, type Seed } from '@plat/kernel';
 import type { Scope } from '@plat/model';
@@ -24,8 +23,10 @@ import { riverStrategy, type RiverStrategy } from '@plat/site';
 import { loadWorkLimits, type BaseRung } from '@plat/tables';
 import { baseArena, createRegistry, registerBase, RIVER_BLUEPRINT, run, type BaseBlueprint, type ModelView, type PipelineContext, type PipelineStage } from '../../src/index.js';
 import { hydroCellsLimit } from '../../src/pipeline/base.js';
+import { siteSeeds } from './support.js';
 
-const FULL = process.env.PLAT_FUZZ_RUNS === undefined;
+/** Every cell, or those marked `reduced` (support.ts). */
+const FULL = siteSeeds() === 'full';
 
 const RIVER900: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30 } as BaseBlueprint;
 const RIVER_N: BaseBlueprint = { ...RIVER900, site: { ...RIVER_BLUEPRINT.site, river: { inflowBearingCdeg: 0, mouth: 'none' } } } as BaseBlueprint;
@@ -78,17 +79,15 @@ const COMMITS: readonly { name: string; bp: BaseBlueprint; seeds: readonly numbe
   { name: 'the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2))', bp: RELIEF_60, seeds: [1, 31], reduced: false },
   { name: 'the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2))', bp: RELIEF_60, seeds: [20, 44, 67], reduced: false, coarse: true },
   { name: 'RIVER from the north 900 ha (KI-10, R-30; Q202: S5 F-WALL, later rungs, until C-0475 (2))', bp: RIVER_N, seeds: [1, 6], reduced: false },
-];
-
-const LATER_RUNGS: readonly { name: string; bp: BaseBlueprint; seed: number; detail: string; coarse?: boolean }[] = [
-  { name: 'the relief-60 site spike, default, seed 42 (C-0474 (i); the S7 census)', bp: RELIEF_60, seed: 42, detail: "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)" },
+  // Round S8's (C-0567).
+  { name: 'the relief-60 site spike, default (the S7 census, its one F-WALL refusal, an acute corner)', bp: RELIEF_60, seeds: [42], reduced: false },
+  { name: 'the relief-60 site spike, coarse (the site runs of 2026-12-22: S5 F-WALL, a walk back over followed shore)', bp: RELIEF_60, seeds: [239], reduced: false, coarse: true },
 ];
 
 describe('F-WALL\'s M0 steps: the S5 sources that commit (Q46, N-33; C-0474)', () => {
   for (const cell of COMMITS) {
-    if (!FULL && !cell.reduced) continue;
     for (const seed of cell.seeds) {
-      it(`${cell.name} — seed ${String(seed)}: S1 – S5 commit, no bug`, () => {
+      it.runIf(FULL || cell.reduced)(`${cell.name} — seed ${String(seed)}: S1 – S5 commit, no bug`, () => {
         const out = throughS5(cell.bp, seed, cell.coarse === true);
         expect(out.refusal).toBeNull();
         expect(out.report.bugs).toEqual([]);
@@ -97,17 +96,5 @@ describe('F-WALL\'s M0 steps: the S5 sources that commit (Q46, N-33; C-0474)', (
         for (const o of ['wall_strip:1-inner', 'wall_strip:1-outer']) expect(owners.has(o), o).toBe(true);
       }, 1_800_000);
     }
-  }
-});
-
-// At reduced strength (PLAT_FUZZ_RUNS set) the describe is skipped AS A UNIT (Q185, M0-c-02 S7; C-0556): it registers the
-// same cases, each skipped, so a plain `vitest run` of the file or the folder finds its tests and passes — never an
-// empty suite (`passWithNoTests: false`); at full strength the same cases run.
-describe.runIf(FULL)('F-WALL\'s later rungs (M1): the stage-2 boundary as given meets the core — refused, typed, verbatim (RL2; J263 Q6; C-0474)', () => {
-  for (const cell of LATER_RUNGS) {
-    it(`${cell.name}: S5 refused E_SELF_INTERSECT, the message naming notBuilt('M1')`, () => {
-      const out = throughS5(cell.bp, cell.seed, cell.coarse === true);
-      expect(out.refusal).toEqual({ code: 'E_SELF_INTERSECT', detail: cell.detail });
-    }, 1_800_000);
   }
 });

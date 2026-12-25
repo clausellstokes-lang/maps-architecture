@@ -7,7 +7,7 @@
 // Choices: C-0201.
 import { CONCERNS, hexLattice, orient2d, type LatticePoint, type SearchGraph, type Stream } from '@plat/kernel';
 import { terrainSampler } from '@plat/site';
-import { distToSegment, insideRing, quot, segmentMeetsRing, segmentsMeet, type XY } from './geom.js';
+import { distToSegment, distToSegment2, insideRing, quot, segmentMeetsRing, segmentsMeet, type XY } from './geom.js';
 import type { Costs, Lattice, PlannedReservation, Site } from './types.js';
 
 /** cos 30°: a deck edge runs within 30° of its deck's direction (C-0201 (4)). */
@@ -343,6 +343,20 @@ export function inWater(lattice: Lattice, p: XY): boolean {
   for (const face of lattice.costs.water.faces) {
     const box = boxOf(face);
     if (p.x >= box[0] && p.x <= box[2] && p.y >= box[1] && p.y <= box[3] && insideRing(face, p, true)) return true;
+  }
+  return false;
+}
+
+/**
+ * Does the point stand within `cm` of the line of a water face of the lattice's stored costs, on either side of it (§4.2
+ * S3 (7): a gate the trace could not lay at its point, §3.6 step 2)?
+ */
+export function nearShore(lattice: Lattice, p: XY, cm: number): boolean {
+  const c2 = cm * cm;
+  for (const face of lattice.costs.water.faces) {
+    const box = boxOf(face);
+    if (p.x < box[0] - cm || p.x > box[2] + cm || p.y < box[1] - cm || p.y > box[3] + cm) continue;
+    for (let i = 0; i < face.length; i += 1) if (distToSegment2(p, face[i], face[i + 1 === face.length ? 0 : i + 1]) <= c2) return true;
   }
   return false;
 }

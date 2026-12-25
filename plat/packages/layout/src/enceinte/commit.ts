@@ -17,7 +17,7 @@ import { PLAZA_AREA_BAND_HA } from '../siting/plaza.js';
 import type { S3Slice, Site } from '../siting/types.js';
 import { lat, unitOf } from './plane.js';
 import { layStrips, toFrame } from './strips.js';
-import { baseEnceinte } from './trace.js';
+import { BAND_SLACK_CM, bandMoved, baseEnceinte } from './trace.js';
 import type { CostField, EnceinteContext, StripsLaid, StripStop, Traced, WaterGate, XY } from './types.js';
 import { GROUND, generated, waterRings } from './water.js';
 
@@ -155,7 +155,8 @@ export interface S3Commit {
  * gate's way, taken along the gate route's own lattice edge at the gate with half the `through` class's widest corridor
  * at the rung (C-0226 (10)), at each water gate's water, and the glacis at the map border. The arena must already hold
  * S3's L1 batch. A refusal is returned with its code and detail; a refused batch writes nothing (the trace's batch
- * stands when the strips' is refused). The warnings are the trace's, then the strips'.
+ * stands when the strips' is refused). A trace the insertion alone moved past its band is tried once more with a slack
+ * (C-0567; the town is not marked). The warnings are the trace's, then the strips'.
  */
 export function traceWithStrips(
   slice: S3Slice,
@@ -167,7 +168,7 @@ export function traceWithStrips(
 ): KernelResult<{ enceinte: Enceinte; gates: readonly Gate[]; waterGates: readonly WaterGate[]; traced: Traced; strips: StripsLaid }> {
   const site = slice.site;
   const ctx = siteContext(site);
-  const traced = baseEnceinte.trace(
+  const trace = (slack: { readonly bandSlackCm?: number }): ReturnType<typeof baseEnceinte.trace> => baseEnceinte.trace(
     slice.levelSet.outline,
     slice.gateSites,
     [plaza],
@@ -176,8 +177,13 @@ export function traceWithStrips(
     { waterfront: 'open', placement: 'aroundAll' },
     ctx,
     k,
-    { key: arena, ...(costField === undefined ? {} : { costField }) },
+    { key: arena, ...slack, ...(costField === undefined ? {} : { costField }) },
   );
+  // A trace the insertion moved past its band is made once more, that much inside it; where the second is refused too, the
+  // first refusal stands (C-0567).
+  const first = trace({});
+  const second = bandMoved(first) ? trace({ bandSlackCm: BAND_SLACK_CM }) : first;
+  const traced = second.ok ? second : first;
   if (!traced.ok) return err(traced.code, traced.detail);
   const t = traced.value.traced;
   // The stops: each main gate's way along its route's lattice edge at the gate, each water gate's water.

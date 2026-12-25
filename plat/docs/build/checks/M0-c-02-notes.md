@@ -1502,3 +1502,235 @@ the session — N-78 and N-79 before legs 2 and 3 re-pin on this wall line.
     from the code, not measured by a second oracle. Suggested: (i) with the growth stage's squaring; (ii) a second,
     geometric reading of the corridor at that seed's gate:2. **CONFIRMED** (i: `fold/fold_store.py`; ii:
     `chain6/O1.log`, `O2.log`).
+
+## Hardening round S8 (lane `build/M0-c-02-fix-s8`, 2026-12-23 – 25) — the builder's rows
+
+The session's hardening round S8 of the item (J237 (2), J238, J567; leg 2 of the merged round M0-c-01 S7 → this, J443),
+nine lines. Choices row C-0567. Read outside plat/: the managing seat's two measurements the brief names
+(`docs/validation/spec-c02-s8-2026-12-22/`, `docs/validation/spec-strips-2026-12-23/`: the README and the named probe
+files of each, nothing else there). Scratch: `/home/user/maps-scratch/waves/build-M0-c-02-fix-s8/` (`base/`, the tree
+before the round with M0-c-01 S7 in it, and `after/`, each with behaviour-neutral hooks; `derive.ts` derives one town,
+`drive.py` many, one process each; `cw.ts` compares `crossWater` of two trees on stored inputs; `mutants.py`), the
+self-check mirror `/home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s8/` (no link out of it). "Red on the base"
+is that test file run in `base/`.
+
+82. **N-82 LINE 1 — the bank settled on the wrong side: FIXED, PINNED; a DECLARED SHIFT.** `water.ts` `crossWater` looks,
+    under a band, at the side before an entry that moved and at the side after an exit that moved. Over the water: the
+    settling is undone and the crossing made again by `bankRoute` with one condition more on a pair (`free`: the chord
+    between the banks' landings passes no vertex). `runStraight` then drops the walked points where the side from the last
+    land point to the bank is dry, within the band and drops no pin. No pair: the crossing stands as it was made, unsettled
+    and not clear. The public signature is unchanged; the crossings to route are kept inside (`crossOnce`).
+    * Relief-60 `coarse` 242, stage 1: the third crossing, (43307, 25449) → (50245, 32253) before, is now
+      (43022, 25227) → (56739, 38692). Its input is frozen as `fixtures/relief60c-s242-stage1.json`.
+    * Pins: `crossing.test.ts` (P1, P1b, the gate among the walked points, the ring's start in the crossing, the straight
+      side beyond the band, no band; 16 cases with line 2's, 13 red on the base), `s3seeds.test.ts` seed 242.
+    * The refusal's text is as it was; for a crossing refused under this line alone it says 'its chord passes an existing
+      vertex no shore holds, or leaves the water once its banks are settled', which names the settling and not the land side
+      (the text is pinned verbatim by `bend.test.ts`).
+83. **N-83 LINE 2 — the walk back over followed shore: FIXED, PINNED; a DECLARED SHIFT.** `cutBack` in `crossWater`, after
+    every crossing is made and before anything is settled, for every routed crossing. Read with the brief: the walked
+    points include the boundary's own shore point the walk starts at, so a ring that returns to that very point is cut
+    as well. Relief-60 `coarse` 239, stage 2: 4 points leave the ring; its input is `fixtures/relief60c-s239-stage2.json`.
+    Pins: `crossing.test.ts` P2 (as drawn, turned over; a gate in the loop), `s5seeds.test.ts` seed 239.
+84. **N-84 LINE 3 — the acute corner: FIXED, PINNED; a DECLARED SHIFT.** `trace.ts` `partedCorners`, a pass of its own over
+    the merged ring, and `baseOn`, which makes a retry's baseline from another (the merged one too, unchanged). An end is
+    stepped once at the most, so the pass ends. The baseline carries its own pins into the rungs, the simplify and the
+    insertion. Relief-60 `default` 42 commits S1 – S5.
+    * Pins: `corner.test.ts`, seven hand cases (each ring in order, reversed and across its wrap) and the town's stored
+      input, `fixtures/relief60-s42-stage2.json`, 125 kB: refused on the base with the census's text (416 s alone),
+      committed with the pass (547 s beside two other runs). So it runs under PLAT_SITE_SEEDS=full; the hand cases always.
+    * The later-rung describe of `s5seeds.test.ts` is gone; `fwall.test.ts`'s two hand cases pin the message.
+85. **N-85 LINE 4 — N-64, N-65, N-67, N-68: PINNED, tests only.** The drafts as given, but for the n52 fixture's field
+    `inCorridor`, now the two points off the centreline. `mergedNear` is exported from its file only.
+86. **N-86 LINE 5 — N-72: BUILT, tests only.** `support.ts` `siteSeeds`; `siteseeds.test.ts` (the three answers; the scan,
+    each file printed again without its comments, three planted forms). Case counts, the same in both
+    settings as registered (run / skipped): `s3seeds` 123, whole 123 / 0, unset 7 / 116; `s5seeds` 17, whole 17 / 0, unset
+    3 / 14; `q173sites` 8, whole 8 / 0, unset 1 / 7. The frozen town of `corner.test.ts` runs under `full` alone (8 / 0,
+    7 / 1). The reduced run of the three files: 691 s of test time at one worker (11 passed, 137 skipped).
+    * Seams, reported and not built: (a) and (b) of the brief; and `tools/session/near.sh:27`, whose job `s5-later-rungs`
+      filters on 'later rungs' and would run seven commit seeds a second time. Seed 242's cell is named as the F-WALL cell
+      of its fixture, so near.sh's cell filter runs it.
+87. **N-87 LINE 6 — the second try: BUILT, PINNED.** `TraceOptions.bandSlackCm`; `BAND_MOVED_TAG`, `BAND_SLACK_CM`,
+    `bandMoved` exported from `trace.ts` only; `traceWithStrips` and `traceStage` call once more on the tag alone.
+    Pins: `bandslack.test.ts`, `test/growth/s5ab/second-try.test.ts` (every batch counted). No town of the site
+    family uses the slack. On small river frames two do: 30 ha seed 139 and 120 ha seed 203, both refused before with
+    "band: the inserted trace departs from its boundary …" and laid now.
+88. **N-88 LINE 7 — one corridor a road: FIXED, PINNED; a DECLARED REPAIR.** `strips.ts` `layStrips`: in the loop over
+    `extras`, the first corridor of a gate that a GIVEN stop still holds by its window takes the window's index in
+    `regions` and `corridors`, the stop kept but for its path; any other stands beside it, as before. Per gate: two gates
+    whose routes share a stretch may still hold it twice, where the first route covers the second.
+    * Pins: `strips.test.ts` relief-3000 at the test size, S1 – S3, seed 13 (P1: no side over 100 m; 248 m on the base) and
+      seed 1 (P5: `loose` empty, 4 inner and 7 outer strips, counted on this tree), both in the default run;
+      `oneroad.test.ts` P2 (four roads), P3, P4, P6 (three turns).
+    * What moved, before and after: the first wall's strips move in all 22 towns of relief-3000 (each had chords) and in no
+      other town compared (242, refused before, has no strips to compare). Chords not at the frame: CITY, 10 towns, 130 → 1;
+      test size, 12 towns, 60 → 0. Loose line of the first wall, read after S5: CITY 12.5 km → 66 m; test size 4.2 km → 13 m.
+      The chord left is row 95's.
+89. **N-89 LINE 8 — a later wall's strips read the standing road: FIXED, PINNED; a DECLARED SHIFT.**
+    `growth/boundary.ts` `stageStops` gives no stub where `strips.ts` `wayThrough` returns a run with the gate's vertex
+    inside it; `traceStage` hands `wayHalfWidthCm: half`; one corridor a run (`samePath`); a cap at the frame turned round
+    where it leads into the wall. The oracle `stopPaths` (`support.ts`) finds the standing road by its own walk of the arena.
+    * Pins: `later-gates.test.ts` R1 – R5; `corridor.test.ts` under the moved oracle (R0: seven cases red on the base, 46 to
+      223 corridor points in a strip). `span.test.ts`'s 'strips that would break a span …' lost its premise, as the brief
+      says; it now plants the line over the deck through a wrapped `insertChain` and keeps its purpose.
+    * What moved, before and after: the later wall's strips move in every town compared, flat ones too; its trace in none but
+      239 and 42 (lines 2 and 3; 242 had no first wall before).
+90. **N-90 LINE 9 — the setback line that bounds nothing: BUILT, PINNED; NO-SHIFT.** `StripsLaid.loose`
+    (`strips.ts` `looseRuns`, not exported; read through `k.view(key, 1)` after the commit); `pipeline/base.ts` `countLoose`
+    counts W_SETBACK_LOOSE in S3 and in S5a's step, once a run longer than `widthsCm.outer`. Pins: `oneroad.test.ts` G1, G4,
+    G5; `strips.test.ts` seed 3 (G2); `test/pipeline/base/loose.test.ts` (G3).
+    * Runs met over the census: on 96 towns, both walls, the longest tip is 3.8 m at CITY and 9.9 m at the test size; on the 1 200
+      small frames below 12.4 m (river 30 ha, seed 135). Two runs are longer, row 95. The warning: W_SETBACK_LOOSE is counted in two towns, once each, in S3:
+      **relief-3000 `default` at CITY, seeds 3 and 4** (row 95); in none of the other 94.
+    * Seam, reported and not built: `packages/testkit/src/ladders/chain.ts` (M0-x-05's) holds its own bodies of S3 and S5a
+      and does not count the code.
+91. **N-91 The mutants.** 51, each in the self-check mirror (its link check empty, `@plat/kernel` resolved inside it), one at a
+    time, `--maxWorkers=1 --bail=1` on the test file named; each file put back and compared after: 51 killed.
+    * Line 1 (`crossing.test.ts`): only the exit's side read; only the entry's; no contact condition; the spur kept; the
+      trimming's gate guard, its band test dropped; the failed route handed on as clear.
+    * Line 2 (`crossing.test.ts`): only the entry's walk cut; only the exit's; the nearest point; only a route of line 1
+      cut; the keep set left; the gate guard dropped.
+    * Line 3 (`corner.test.ts`): no second pass (the frozen town, under `full`); no step; its dry test dropped; the
+      clearance at 26 cm; the stepped pin not moved in the pins.
+    * Line 4: X131b, X132c, X132d, XD1 (`ways.test.ts`), XF1, XN1 (`fwall.test.ts`).
+    * Line 5 (`siteseeds.test.ts`): a file reading the environment by itself, by name and by bracket; any value read as `full`.
+    * Line 6 (`bandslack.test.ts`, `second-try.test.ts`): the slack at 26 cm; the proof held to the smaller band; the
+      second try on the first seam; on any refusal, its refusal returned (both, at each caller).
+    * Line 7: the window kept beside the route — red under P2, P1, and, each run alone, P5 and P6 at 0.37 / 0.8 and at
+      1.2 rad; the stop's path left; a corridor in another gate's place (`oneroad.test.ts`, `strips.test.ts`).
+    * Line 8: the stub always; the width not passed; a run's end taken; one road, two corridors; the cap's direction; half
+      the width (R0 in `corridor.test.ts` and R3) (`later-gates.test.ts`).
+    * Line 9: every setback edge listed; runs not joined; every enceinte's edges; the shortest first (`oneroad.test.ts`);
+      the bound dropped; S5a's count dropped (`loose.test.ts`).
+92. **N-92 The census.** Before = the tree with M0-c-01 S7 in it, after = this round's; S1 – S5, one process a town, the whole run
+    compared by hash (traces, strips, refusals, the setback edges read through the façade).
+    | fixture | seeds | refused before → after | first wall's strips moved | chords before → after |
+    |---|---|---|---|---|
+    | flat, CITY / test | 1 – 8 / 1 – 12 | 0 → 0 | 0 | 0 → 0 |
+    | river, CITY / test | 1 – 8 / 1 – 12 | 0 → 0 | 0 | 0 → 0 |
+    | relief-60 `default`, CITY | 1 – 8, 42, 203 | 1 (42) → 0 | 0 | 0 → 0 |
+    | relief-60 `default`, test | 1 – 12 | 0 → 0 | 0 | 0 → 0 |
+    | relief-60 `coarse`, CITY | 1 – 8, 91, 239, 242, 290 | 2 (239, 242) → 0 | 0 | 0 → 0 |
+    | relief-3000 `default`, CITY | 1 – 8, 81, 188 | 0 → 0 | 10 | 130 → 1 |
+    | relief-3000 `default`, test | 1 – 12 | 0 → 0 | 12 | 60 → 0 |
+    * 96 towns: 3 refused before, 0 after; no town refused that was laid. S6 – S8 as well on relief-3000 CITY seeds 1 and 3:
+      no refusal before or after, W_CUT_SLID 177 → 22 and 316 → 7.
+    * **`crossWater` of the two trees on 447 stored inputs** (`cw.ts`; 248 different ones from 148 towns, S3-only runs of
+      relief-60 seeds 9 – 32 in both configs among them; 132 crossings, 19 routed): two inputs move, 239 `enceinte:2` (4 points
+      leave the ring) and 242 `enceinte:1`; every other ring, crossing list and keep set is equal, byte for byte. 239's is
+      the one ring that held a vertex twice. The third base is made in one town, 42. Committed traces: equal in every town
+      but these three.
+    * **Small frames**, 300 seeds each, S1 – S5: flat 30 ha 0 → 0, flat 120 ha 0 → 0, river 30 ha 12 → 11 (139 lays now), river
+      120 ha 4 → 2 (203 and 279 lay now; 279 was refused on `water`: a side over the water at no gate). Row 94 has the rest.
+93. **N-93 The gates, NEAR, RELATED@1000, the whole seed lists.** `install --frozen-lockfile`, `lint`, `build`: exit 0. Tests at seed 20261223, one worker a chunk.
+    * NEAR, full strength, 29 files: 339 passed, 2 failed, 1 skipped (the frozen town, run below). The two are
+      `test/pipeline/base/run.test.ts` (M0-x-04's; river at seed 5, twice), red on the tree before the round with the same
+      messages.
+    * The whole lists under PLAT_SITE_SEEDS=full, cell by cell, all green: `s3seeds` 123, `s5seeds` 17, `q173sites` 8, the
+      frozen town of `corner.test.ts` 1.
+    * The tests that read sources (J812), 1 000 runs: 70 passed, 0 failed.
+    * RELATED@1000, 303 files in 26 chunks: 3 816 passed, 11 failed, 138 skipped. Ten are not the round's: on the head's
+      declared list the canary of `bench/test/site/summary.test.ts`, `growth/s5ab/held.test.ts` seed 13 and
+      `growth/s5ab/q173.test.ts` twice; `growth/s5cd/trim.test.ts` twice, `pipeline/base/run.test.ts` twice and testkit's
+      `ladders/coverage.test.ts` and `ladders/rungs-s8.test.ts` (`cut/antenna`), each red before the round too (replayed
+      there) and in `M0-c-01-s7.md`'s own RELATED row. The eleventh is row 96's.
+    * `scan`: 1 unreviewed hit, not this round's: `packages/layout/src/districts/s6.json` line 7, list check 154, which
+      stands in the tree before the round too (M0-c-03's file).
+94. **N-94 session (OUR OWN INTERMEDIATE; MAKE-IT-SUCCEED): on small river frames F-WALL still refuses 13 towns, before and
+    after alike, with the same texts.** River 30 ha / 6 ha walled: seeds 6, 49, 70, 103, 177, 208, 252 (the trace crosses the
+    core), 22, 64, 188 (touches itself), 160 (`(wall, enceinte:2) branches`); river 120 ha / 14 ha walled: 22 (the core), 27
+    (touches itself). The towns are lawful; the boundary S5a hands the trace is ours. So C-0474's 'later rungs' class is empty
+    over the site family measured and not over every frame. Not looked into here; the wall laid anew (M0-c-02 S9, S10) is
+    their natural place. Nor does this census hold the site family's other seeds.
+95. **N-95 session: the two towns W_SETBACK_LOOSE names, and why.** Both relief-3000 `default` at CITY, first wall; both towns
+    are laid, and both were far worse before (922 m and 2 010 m).
+    * Seed 3, one run of 21.1 m near (56400, −29500), by gate:5's road: the corridor's edge runs within 9 cm of the glacis line
+      for that length. A graze, the tip line 9 describes, but longer than the 15 m bound: a count that names no defect.
+    * Seed 4, one run of 169.5 m when the strips are laid (31.1 m of it still has one face on both sides after S5), near
+      (52500, 37000): gate:0's and gate:6's routes share one road there, each has its whole route as a corridor, and along the
+      shared stretch the two have one edge. The inner strip closes by a straight chord of 113.5 m. This is the limit C-0567
+      states (the repair is per gate) met on a town, the first seen in this round's runs. A repair would be one corridor over the UNION of
+      the routes that share a road, the same rounding fault cured for every pair; it changes what a corridor is, so it is
+      reported and not built. Class: OUR OWN INTERMEDIATE; no refusal.
+96. **N-96 session (M0-c-06's test): `bench/test/fusion/drift.test.ts` 'base river seeds 2 and 4 …' is red with this round and
+    green before it.** River seed 4 at the test size, `block:4cnwe2c26rwxd`: S8's working block ends in a needle 1.9 m long at
+    (1685, −25096) that S9's union blunts, 186 cm for a bound of 73.5. Line 8 moved that block: the later wall's setback line
+    now meets the standing road at a sharp angle there (its one tip, 3.3 m, ends 7.5 m from the needle). S8 and S9 are
+    untouched. Seeds 1 – 12 of the same frame: no block beyond the bound before, this one alone after. Not edited here: the
+    statement (a needle on a lawful block, or the bound) is M0-c-06's.
+
+## Closing check of hardening round S8 (`check/M0-c-02-close-s8`, 2026-12-25)
+
+All nine lines of the round are confirmed (`M0-c-02-s8.md`). These notes come from this lane's own pins-on-the-base run,
+48 mutants, census, `crossWater` replay and gates in its mirrors and logs under
+`/home/user/maps-scratch/waves/check-M0-c-02/s8/` (the base: HEAD a6b71d6d's seven sources under the tree's tests, mirror
+`mb`). Under the blocker rule none is a blocker; N-97, N-98, N-100, N-101, N-102 and N-103 are for the session.
+
+97. **N-97 session (a red the round leaves in another item's test; M0-c-06): `bench/test/fusion/drift.test.ts` 'base river
+    seeds 2 and 4 (900 ha, 30 ha walled): no block beyond the bound …' is red in the tree and is not on the head's
+    declared list.** RELATED@1000, seed 20261225, and the file alone at one worker: 26 passed, 1 failed —
+    `block:4cnwe2c26rwxd` at river seed 4, "working → S9 186.27 cm" for a bound of 73.54 cm, `driftBeyond` 0, `s9Refused` 0.
+    On the base (`mb`), the same file alone, the same seed: 27 passed, 0 failed (`r2/mb-drift.json`, exit 0) — so the
+    red is the round's. The red's own text: "working → S9 186.27 cm; stop → working sliver 0.00 cm, one-sided 0.00 cm,
+    Hausdorff 0.00 cm (needle 0 cm); loops working 1, S9 1; seed (5137, -24911)": S8's block equals its kerb at the cut
+    and S9's face lacks 1.9 m of it. Judged a note, not a failing
+    line: the test holds two seeds to a class the same file pins by name on other blocks and reads 'beyond' there (a
+    needle of the working kerb that S9's block lacks: `drift.test.ts:235` fusion 1 `block:3fhrnvq8q9jy0`, 171 cm;
+    integrated 11 and 36; C-0437, C-0439); the block moved because line 8 does what the line requires (the
+    later wall's strips stop at the standing road, and a tip is left where the setback line meets it at a sharp angle —
+    line 9's 'what is left by right'); S8 and S9 are untouched; the cure lies in M0-c-06's files, which this round may not
+    edit (hardening rule (1): reported, N-96); the town is laid and nothing is refused (N-45). Handling: the session
+    adds the red to the declared list and routes it to M0-c-06 (re-pin the seed's block as the file does for its others,
+    or blunt the needle), before another lane's RELATED meets it.
+98. **N-98 session (attribution at the wave's close): the six loaned files stand in no landed record at their present
+    hashes.** `packages/layout/src/growth/boundary.ts` (M0-c-04's; `landed/M0-c-04.json` holds an older hash),
+    `src/pipeline/base.ts` (M0-x-04's; likewise), `test/growth/s5ab/second-try.test.ts`, `later-gates.test.ts`,
+    `span.test.ts`, `test/pipeline/base/loose.test.ts`. `landed/M0-c-02.json` lists its 40 files under the item's owns
+    only, so `landed:verify -- flow-7 --item M0-c-02` is `ok (1 record)` and says nothing of them. The brief grants each
+    loan by name and L-0965 and N-87 – N-90 name them, so this is no touched-file failure of the item; the wave's
+    `landed:verify` will name the six as unattributed until the owners' records are re-landed or a loan record is made.
+99. **N-99 KI (test gap; M4, or moot once M0-c-02 S10 deletes the retries): the third base's place in `traceBase` is seen
+    under `PLAT_SITE_SEEDS=full` only.** Mutant 3a (the second pass left out of the retries) is red in one case, the
+    frozen town of `corner.test.ts` (424 s alone); the seven hand cases call `partedCorners` itself and stay green under
+    it, so the default run and the PR tier do not see the pass unwired. Line 3 allows it (the stored input takes over a
+    minute). Suggested: a small hand ring through `traceBase` that commits on the third base alone.
+100. **N-100 session (`tools/session/near.sh`, the gate scripts): NEAR answered green while nineteen cell jobs ran no
+    case.** This lane's first chain gave near.sh an own job table whose `s3seeds` filters spanned a describe and its test
+    with one blank ('… (32 seeds) seed (16|19|…):'). vitest 5.0.3 joins the two otherwise for `-t`, so every job matched
+    nothing: 123 skipped, exit 0, and near.sh's fold printed `near rc=0: 26 of 26 files, 300 tests passed, 0 failed` above
+    123 lines 'case skipped in every job'. The checker's own fault, found on reading the fold and run again (`r2/`,
+    filter '… seeds..* seed (…):'); but near.sh's exit code and first line do not tell a run with whole cells unrun from
+    a whole one. Suggested: near.sh exits non-zero when a case of a cell-run file ran in no job under
+    `PLAT_SITE_SEEDS=full`; and the builder's seam stands (N-86: the job `s5-later-rungs`).
+101. **N-101 session (OUR OWN INTERMEDIATE; no refusal; MAKE-IT-SUCCEED is a change of what a corridor is): the two towns
+    W_SETBACK_LOOSE names.** Own census, AFTER, 34 derivations: relief-3000 `default` at CITY, first wall, seed 3 — runs
+    of 21.09, 1.30, 0.70 and 0.59 m — and seed 4 — 169.45 and 2.36 m —, each town counted once in S3; no run over 5.6 m
+    in any other town, no count. The figures are the builder's N-95 to the centimetre; its reading of seed 4 (two gates'
+    routes on one road, the limit C-0567 (7) and `strips.ts:29` state) is PLAUSIBLE, not re-derived here. BEFORE on seed 4
+    (the strips' faces and longest side; the base has no `loose`; `store/mb2.jsonl`, `ma2.jsonl`): the first wall's
+    strips 9 inner / 10 outer faces and a longest setback side of 229.21 m before, 12 / 16 and 113.50 m after (the
+    chord N-95 names); seed 3: 9 / 11 → 11 / 14, the longest side 61.16 m on both sides. The committed trace is equal
+    on both sides in both towns (N-104). Both towns are laid;
+    the guard does what line 9 asks (a count, the town named). The cure the builder names (one corridor over the union of
+    the routes that share a road) is a queue row for the session's ruling.
+102. **N-102 session (J844): `corepack pnpm scan` cannot end with 0 unreviewed in this tree.** `scan: 120 hits …; 119
+    allowed, 1 unreviewed` / `scan: unreviewed list hit at packages/layout/src/districts/s6.json:7 (list 154, a column
+    from this line)`, exit 1. The file is another item's (the builder: M0-c-03's), in no record of this round, equal in
+    the tree and on `mb`. No text of the round or of this lane is hit.
+103. **N-103 session (the working rules): the author's ledger row L-0965 discloses one read-only `git status` and one
+    `git log -5`,** run by its seat of 2026-12-25 before it had read the no-git rule; nothing was written by them. No
+    read of the clean room's closed folders is in the row. Recorded for the session's reading; this lane ran no git
+    command (HEAD's blobs were read from the object store by a python reader).
+104. **N-104 (the own census's reach).** (a) Its `walls` digest reads the wall's edge run after the strips' batch, which
+    splits the wall where the strips end; it moves with the strips and says nothing of the trace. The traces are compared
+    by a second probe (`traceLine` before each `layStrips` call) on eleven towns, both sides (`r2/fold.txt` part 3):
+    eighteen walls, every trace EQUAL — relief-3000 at CITY 1, 3, 4 and at the test size 1, 2, 13, 33, relief-60
+    `default` 1 and `coarse` 201, river 3, river 900 ha 8 —, the later walls of the relief-3000 towns among them, though
+    their first wall's strips move. The strips' lines: the first wall's moved in the seven relief-3000 towns and in none
+    of the four others; the later wall's moved in all seven towns run through S5. (b) BEFORE was derived on 15 of the 34 towns; "the census does not rise" is exact on those and
+    on the seed lists of `s3seeds`, `s5seeds` and `q173sites`, which commit whole in the tree (`s3seeds` 123 of 123 under `full`, `r2`). (c) The builder's 1 200
+    small frames (N-92, N-94) were not re-run. (d) Six other RELATED reds outside the declared list are the base's,
+    red alone in the tree and on `mb` alike (`r2/alone-*.json`, `mb-*.json`): `growth/s5cd/trim.test.ts` ×2,
+    `pipeline/base/run.test.ts` ×2, testkit `ladders/coverage.test.ts` (the same messages on both sides) and
+    `ladders/rungs-s8.test.ts` ('S8 F-CUT a@attempt>=1' 2 in the tree, 3 on the base, for a pinned 1): pins of other
+    items gone stale before this round, for their owners' rounds; the session may add them to the declared list.

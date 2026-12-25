@@ -190,17 +190,20 @@ export interface LevelSet {
   contourEdges: [number, number][];
   /** Every ring the marching found (one on a connected selection). */
   rings: number;
-  /** The contour simplified and Chaikin-smoothed with the pins kept (§4.4 S5a, C-0017). */
+  /** The contour simplified and Chaikin-smoothed with the pins kept (§4.4 S5a, C-0017); a slice's has its gates as vertices. */
   outline: LatticePoint[];
   /** The Chaikin passes the outline kept (a pass that would move a node across it is not applied, C-0201). */
   smoothPasses: number;
 }
 
-/** A gate (§4.2 S3 (7)): the first point of its route at T = t₁, on the boundary by construction. */
+/**
+ * A gate (§4.2 S3 (7)): the first point of its route at T = t₁, on the boundary by construction. In a slice, a gate whose
+ * point stood too near a shore for a wall vertex is moved along its own edge, and the outline's vertex with it (C-0566).
+ */
 export interface Gate {
   ordinal: number;
   at: LatticePoint;
-  /** The route's lattice edge the gate lies on, as [inside node, outside node] — the contour's crossing there. */
+  /** The route's lattice edge the gate lies on, as [inside node, outside node], which the contour crosses. */
   edge: [number, number];
   /** The index of the edge's inside node within the route's nodes. */
   routeIndex: number;

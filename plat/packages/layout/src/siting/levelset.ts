@@ -412,3 +412,13 @@ export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): L
   const passes = smooth.passes;
   return { field, t, selected, filled, landCm2, contour, contourEdges: best.edges, rings, outline, smoothPasses: passes };
 }
+
+/**
+ * The outline of `set` with its vertex at `from` moved to `to`, or null where the ring so made does not hold what the
+ * outline holds: every node beside the contour on its side, a simple ring, the rings of `keepClear` clear (`keepsSides`).
+ * `set` was taken with the same `keepClear`. The slice moves a gate that stands beside a shore by it (C-0566).
+ */
+export function movedOutline(set: LevelSet, from: LatticePoint, to: LatticePoint, keepClear: readonly (readonly XY[])[] = []): LatticePoint[] | null {
+  const outline = set.outline.map((q) => (q.x === from.x && q.y === from.y ? to : q));
+  return keepsSides(outline, set.field.lattice.points, selectionOf(set.field, set.t, keepClear).g, keepClear) ? outline : null;
+}
