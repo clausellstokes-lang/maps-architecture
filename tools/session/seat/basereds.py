@@ -15,8 +15,10 @@ for j,(files,t) in jobs.items():
             if a['status']=='failed': reds.append((tr['name'].split('/packages/layout/')[-1],a['fullName'],(a.get('failureMessages') or [''])[0].split('\n')[0][:260]))
 now=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%MZ')
 S=[f"The base's own reds: packages/layout/test/{{backbone,enceinte,growth/s5ab,pipeline}} at PLAT_FUZZ_RUNS=10 on wip/wall-group-b @ ce5126ca85debd0336428f4e5a0cedb37c692d41. Written {now}.",
-   f"Finished jobs {len(done)} of {len(jobs)}; passed {passed}, red {len(reds)}. Every red below is one of the 49 that the notes of M0-c-01 S9 list by file with their causes",
-   "(plat/docs/build/checks/M0-c-01-notes.md on that commit, section 'Hardening round S9', table 'file (reds)'). A red of yours that stands here is the base's; one that does not is yours to explain.",""]
+   f"Finished jobs {len(done)} of {len(jobs)}; passed {passed}, red {len(reds)}. Every red below but ONE is one of the 49 that the notes of M0-c-01 S9 list by file with their causes",
+   "(plat/docs/build/checks/M0-c-01-notes.md on that commit, section 'Hardening round S9', table 'file (reds)'). A red of yours that stands here is the base's; one that does not is yours to explain.",
+   "THE ONE BESIDE THEM: enceinte/strips.test.ts 'steep towns: one corridor a road … seed 3: a tip where the line meets a road at a sharp angle …'. The test came with M0-c-02 S8 (built on a tree",
+   "without M0-c-01 S9); on this tree the edge is rounded, the town has no such tip any more, and the case needs another town: a named seed of the chain's last tree, not yours.",""]
 last=''
 for f,n,m in sorted(reds):
     if f!=last: S.append('## '+f); last=f
