@@ -182,3 +182,16 @@ faults are rows Q303 and Q304.
 M0-a-07 S4's branch. Its claim that the net draws no line the new refusal would meet holds in the code: netLand.ts, `judge`, refuses a cut whose
 two ends land on one vertex and a cut with a point within `attractCm` of the boundary, and net.ts, `recordOf`, gives the parts of a split pair
 their line's number. Two sentences are added to the entry: that reason, and the loader's time before and after.
+
+## The oracle of S21's own random family (the managing session, 2026-12-25, 14:50Z)
+
+At PLAT_FUZZ_SEED=664714501 and full strength the family `own-point` of S21's build state (9a167e5d) is red in both projects after some 8 300 cases, at the
+sequence of seed 108940852: "a missing shape row: own:2 at (3206, 2000) L2" after a rekey. TRACED: the entity runs through the point with one role on either
+side (`kerb` ends there, `invisible` begins there); the family rekeys role by role, as the kernel asks; each step leaves either entity on one of the
+vertex's edges, so rule M1 takes the row off, lawfully; at the end the new entity passes the point with both roles and without the row. Neither
+`insertChain` nor the rekey does anything against the rules, and the map keeps the point: its two edges carry different roles, and rule 3 dissolves no
+such vertex. What differs is one row, so the digest, for the same map made another way: queue row Q331, class 2, with Q304.
+
+`s21-oracle-rekey.diff` changes the oracle alone (shapeOracle.ts, `renamed`): after a rekey no row is asked for where no role of the entity is on two of
+the vertex's edges. With it the family is green at that seed at full strength in both projects (147 s), the oracle's own tests and `ownPoint.test.ts`
+84 of 84, eslint clean. A row lost by a rekey where ONE role passes the point is still reported.

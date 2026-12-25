@@ -12,7 +12,8 @@ import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { hostWith, OPTIONS } from '../../tx/door-scan.js';
 import { fidelityProblems } from './fidelity.js';
-import { allProblems, dissolvableProblems, framed, ins, TIMEOUT, tx } from './support.js';
+import { dissolvableProblems, ins } from './shapeOracle.js';
+import { allProblems, framed, TIMEOUT, tx } from './support.js';
 import { walkProblems } from './walk.js';
 
 const FILE = fileURLToPath(new URL('../../../src/insert/insertChain.ts', import.meta.url));

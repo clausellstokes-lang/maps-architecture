@@ -33,7 +33,8 @@
 // N-55 (2) (session round S7, C-0302): after every committed chain the arena holds no dissolvable vertex
 // (`dissolvableProblems`, support.ts — a `split` vertex of degree 2 between identical rows, which a later removal would
 // dissolve): a chain's own point that folds back onto its own edge carries no flag, and every other split still has the
-// chain that made it.
+// chain that made it. Round S21 (C-0711): beside it the three oracles of the `shape` row (shapeOracle.ts): no point due a
+// row without one, no row that no insertion was due, no row that guards nothing.
 import { createHash } from 'node:crypto';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
@@ -45,7 +46,8 @@ import { CaseLog, ClassTally, countedRefusal, FUZZ_PARAMS, recordCounts, refusal
 import { asked, CERTIFY_COMMITS, certifyChain, cutText, soundness } from './certifyChain.js';
 import { genChain } from './gen.js';
 import { fidelityProblems } from './fidelity.js';
-import { allProblems, contentPrint, dissolvableProblems, framed, generator, ins, intIn, TIMEOUT, tx } from './support.js';
+import { dissolvableProblems, ins } from './shapeOracle.js';
+import { allProblems, contentPrint, framed, generator, intIn, TIMEOUT, tx } from './support.js';
 
 /** §3.6 *Chain classes*: the precision codes — an optional chain's only (§3.1); a mandatory chain never takes one. */
 const PRECISION = new Set(['E_BELOW_MIN_EDGE', 'E_BELOW_MIN_ANGLE']);
@@ -496,9 +498,10 @@ describe('§13.1: mandatory chains never rejected for precision over 10⁶ rando
 // S12, C-0456: the slice's retracing chains now commit by the cut back's built forms — a ring's seam walked again, the
 // cut back within the corner bound at a tip, its routes along an edge at x, a removed candidate landed again — and an
 // open chain's end whose placement falls back beyond the bound stays on the edge it meets, the end rule W; S9's was
-// 3e8ec437…).
+// 3e8ec437…; re-recorded by round S21, C-0711: the chains' own points on other chains' runs carry their `shape` rows — the
+// slice's prints without those rows are the ones S12's digest, 045e8cc2…, was taken of).
 describe('N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row)', () => {
-  const GOLDEN = '045e8cc2c427ffc2248274f9a587bfb6394130ac1011d4a7263ffebf1fe5d712';
+  const GOLDEN = 'd70d95c80f463161d1cdbcfcd56cb4e5f220bc290ec4d3bfca9c4939e17f0951';
   it('400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena', () => {
     const h = createHash('sha256');
     const one = (p: Plat, c: Case, entity: string): void => {
