@@ -1777,7 +1777,7 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
       if (g.x !== pt.x || g.y !== pt.y) warn(tx, ctx.warnings, 'W_ATTRACTED', pt);
     };
     /**
-     * The port behind a breach of a written path (`portRoute`): the breach's vertex when it is a port of the path; else
+     * The port that answers for a breach of a written path (`portRoute`): the breached vertex, if the path has it as a port; else
      * the later port of its edge; else — two standing geometries a split took out of each other's one-ring — the seat
      * whose host ends at the vertex, its host given up whole; else none.
      */
