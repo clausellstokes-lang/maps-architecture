@@ -864,12 +864,12 @@
   {
    "letter": "GZ",
    "session": "session_01FE9mEsqWXgHX2Ua1K6FAz4",
-   "branch": "wip/child-c05s9",
+   "branch": "wip/child-c05s10",
    "created": "2026-12-25T18:49:19Z",
-   "round": "M0-c-05 S9 (Q264, Q345, Q276, Q277; class 1): built, in its closing check on wip/wall-joined-2 @ ccc53f284 (fable, NEXT 10; ids L-1370, C-0820 on)",
+   "round": "M0-c-05 S10 (one line: a street does not hook back over a crossing), from 10, next 11",
    "lanes": [
-    "build/M0-c-05-fix-s9",
-    "check/M0-c-05-close-s9"
+    "build/M0-c-05-fix-s10",
+    "check/M0-c-05-close-s10"
    ]
   },
   {
