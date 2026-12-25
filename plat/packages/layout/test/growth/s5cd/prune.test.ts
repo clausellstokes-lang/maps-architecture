@@ -41,7 +41,7 @@ interface StageRun {
 
 /** S5 through every stage's growth and its prune and trim (S5d aside), the arena read before and after each prune. */
 function stepwise(seed: number): { state: GrowthState; stages: StageRun[] } {
-  const b = baseRun(flatFixture(seed, { frameAreaHa: 900 }));
+  const b = baseRun(flatFixture(seed, { frameAreaHa: 900, rings: { walls: 2, growth: 1.6 } }));
   const state = growthStart({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k });
   const mainroad = mainRoadStream(b.slice);
   const streams = growthStreams(b.slice);

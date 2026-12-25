@@ -54,6 +54,13 @@ describe("EP-01's classification of a chain stage's run", () => {
       expect(h.problem).toMatch(/^the refused stage's arena is not bit-identical to its start \(.*\): the rollback did not hold$/);
       expect(h.facts.arenaRestored).toBe(false);
     }
+    // the wall's own line refused, the stage traced on its edge and saying so: laddered; saying nothing: off, never a pass
+    const traced = (course: unknown): Record<string, unknown> => ({ traced: { report: { course } } });
+    for (const [st, data] of [['S3', (c: unknown) => ({ 's3.commit': traced(c) })], ['S5a', (c: unknown) => ({ 's5.growth': { stages: [{}, { trace: traced(c) }] } })]] as const) {
+      const at = (c: unknown) => chainHandling(st, fake({ batch: refused, after: [{ committed: true, level: 1 }], data: data(c) }));
+      expect(at({ laid: false, why: 'E_DEGENERATE planted', held: [], furtherCrossings: 0 })).toMatchObject({ handling: 'laddered', facts: { courseWhy: 'E_DEGENERATE planted' } });
+      for (const c of [null, undefined, { laid: false, why: '' }, { laid: true, why: 'x' }]) expect(at(c).handling).toBe('off');
+    }
     // no planted batch logged: still judged on the image (a refusal before the plant's batch, rolled back, is safe)
     expect(chainHandling('S3', fake({ bugs: bug('S3', 'E_INVARIANT') })).handling).toBe('refused-safe');
     expect(refusalHandling(fake({ batch: refused }), 'E_DEGENERATE', 1)).toEqual({ handling: 'refused-safe', rung: 'E_DEGENERATE', facts: { bugs: 1, batchCommitted: false, laterCommitted: 0, arenaRestored: true } });
@@ -157,20 +164,20 @@ describe("EP-23's grade judge (C-0273 (12))", () => {
   });
 });
 
-describe("the six rolled-back cells (C-0278 (1)'s residue cells; C-0342 (1), (4))", () => {
-  it('S1, S3 and S5a × zero-area and collinear are pinned refused-safe with their codes, rolledBack, under a KI line naming the rollback; no cell allows a residue', async () => {
+describe("the rolled-back cells (C-0278 (1)'s residue cells; C-0342 (1), (4); S3's and S5a's four laddered since M0-c-02 S10)", () => {
+  it('S1 × zero-area and collinear are pinned refused-safe with their codes, rolledBack, under a KI line naming the rollback; no cell allows a residue', async () => {
     const { EDGE_FIXTURES } = await import('../../src/edge/index.js');
     const { ep01Known, ep01Pin } = await import('../../src/edge/ep01.js');
     for (const f of EDGE_FIXTURES) expect(f.expect.allowed as readonly string[]).not.toContain('refused-residue');
-    const six: string[] = [];
+    const back2: string[] = [];
     for (const f of EDGE_FIXTURES) {
       const [ep, stage, kind] = f.id.split('/') as [string, 'S1', 'zero-area'];
-      if (ep === 'EP-01' && ep01Pin(stage, kind)?.rolledBack === true) six.push(f.id);
+      if (ep === 'EP-01' && ep01Pin(stage, kind)?.rolledBack === true) back2.push(f.id);
     }
-    expect(six.sort()).toEqual(ROLLED_BACK);
-    for (const id of six) {
+    expect(back2.sort()).toEqual(ROLLED_BACK);
+    for (const id of back2) {
       const f = EDGE_FIXTURES.find((x) => x.id === id);
-      const [, stage, kind] = id.split('/') as [string, 'S1' | 'S3' | 'S5a', 'zero-area' | 'collinear'];
+      const [, stage, kind] = id.split('/') as [string, 'S1', 'zero-area' | 'collinear'];
       expect(f?.expect.allowed).toContain('refused-safe');
       expect(f?.expect.refusal?.codes).toEqual(ep01Pin(stage, kind)?.codes);
       expect(ep01Known(stage, kind)).toMatch(/the planted batch commits first and the runner rolls the stage back whole \(N-55 \(6\)\); refused safe: typed, one bugs entry, the arena bit-identical to the stage's start/);
@@ -183,4 +190,4 @@ describe("the six rolled-back cells (C-0278 (1)'s residue cells; C-0342 (1), (4)
 });
 
 /** The cells whose planted batch commits before the stage refuses (re-pinned from the round's 1 000-seed run). */
-const ROLLED_BACK = ['EP-01/S1/collinear', 'EP-01/S1/zero-area', 'EP-01/S3/collinear', 'EP-01/S3/zero-area', 'EP-01/S5a/collinear', 'EP-01/S5a/zero-area'];
+const ROLLED_BACK = ['EP-01/S1/collinear', 'EP-01/S1/zero-area'];

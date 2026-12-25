@@ -33,7 +33,7 @@ import { generatedLifecycle, type Terrain, type Way } from '@plat/model';
 import { terrainSampler } from '@plat/site';
 import { loadTable } from '@plat/tables';
 import { insetIn, ringBox } from './arena.js';
-import { edgeChain, SMALL_FLAT, type ChainRun, type S5Sub } from './chain.js';
+import { edgeChain, SMALL_FLAT, TWO_WALLS, type ChainRun, type S5Sub } from './chain.js';
 import { lp } from './kinds.js';
 import { arenaProblems, bugsOf, chainCheck, refusalDetail } from './observe.js';
 import { fixtureRandom } from './s8.js';
@@ -81,7 +81,13 @@ function s5Refusal(run: ChainRun, home: S5Sub, problems: string[], unmet: string
 
 // ---- EP-04 ----------------------------------------------------------------------------------------------------------------
 
-/** EP-04/S5b (§4.4 S5b): N_k ≤ c adds no primary — no pick, no road, nothing short, and the stream not drawn. */
+/**
+ * The draws `spawnPrimaries` takes whatever it needs (M0-c-04 S9): 32 rows of one per whole degree. A stage that wants no
+ * pick takes them too, so that what a stage needs never moves the next stage's numbers.
+ */
+const DRAW_BLOCK = 32 * 360;
+
+/** EP-04/S5b (§4.4 S5b): N_k ≤ c adds no primary — no pick, no road, nothing short, and the stream moved by its one block. */
 function runEp04S5b(seed: number): EdgeOutcome {
   return firstStanding(seed, ep04S5bAttempt);
 }
@@ -101,12 +107,12 @@ function ep04S5bAttempt(seed: number): Attempt {
   let calls = 0;
   for (const g of owed) {
     if (g.picks.length !== 0 || g.roads.length !== 0 || g.short !== 0) problems.push(`stage ${String(g.k)}: N_k ${String(g.count.n)} ≤ c ${String(g.crossings.length)} yet ${String(g.picks.length)} picks, ${String(g.roads.length)} roads, short ${String(g.short)}`);
-    // the home's function itself, for every N_k from 0 to c: no pick and no draw
+    // the home's function itself, for every N_k from 0 to c: no pick, and the block of draws, no more and no less
     for (let n = 0; n <= g.crossings.length; n += 1) {
       const c = counting(mainRoadStream(slice));
       const picks = spawnPrimaries(g.boundary as NonNullable<typeof g.boundary>, n, g.crossings, c.stream);
       calls += 1;
-      if (picks.length !== 0 || c.draws() !== 0) problems.push(`spawnPrimaries(N_k ${String(n)} ≤ c ${String(g.crossings.length)}) gave ${String(picks.length)} picks and drew ${String(c.draws())} times`);
+      if (picks.length !== 0 || c.draws() !== DRAW_BLOCK) problems.push(`spawnPrimaries(N_k ${String(n)} ≤ c ${String(g.crossings.length)}) gave ${String(picks.length)} picks and drew ${String(c.draws())} times`);
     }
   }
   return { outcome: outcome('defined', 'S5b: N_k ≤ c adds none', problems, { stages: owed.length, calls }), unmet, lawful };
@@ -461,6 +467,7 @@ export const RELIEF_3000 = Object.freeze({
   site: Object.freeze({ relief: 'hilly' as const, primitives: Object.freeze([Object.freeze({ kind: 'hill' as const, at: { x: 0, y: 0 }, radiusM: 1200, heightM: 3000 })]), river: null }),
   terrain: 'base',
   walledHa: 6,
+  rings: TWO_WALLS,
 }) as unknown as typeof SMALL_FLAT;
 
 /**
@@ -494,7 +501,7 @@ function runEp23(seed: number): EdgeOutcome {
   const problems = [...c.unmet, ...c.problems];
   const terrain = run.model.data.get('terrain') as Terrain | undefined;
   if (terrain === undefined) return outcome('off', 'no terrain', [...problems, 'S1 wrote no terrain']);
-  const fixture = flatFixture(seed, { frameAreaHa: 30, walledHa: 6 });
+  const fixture = flatFixture(seed, { frameAreaHa: 30, walledHa: 6, rings: TWO_WALLS });
   const slice = s3Slice({ ...fixture, terrain });
   const site = slice.site;
   const sampler = terrainSampler(site.terrain, site.tables.table('terrain').num('settings', 'slopeQueryM') * 100);

@@ -1,6 +1,7 @@
 // Gate picks (§4.2 S3 (4); C-0032; M0-c-01): sequential nested picks from the `gate.pick` stream on the pick contour —
 // a smaller N is a prefix of a larger one on the same contour and stream — scored by angular gap, requested bearing,
-// terrain and a jitter.
+// terrain and a jitter, one number per whole degree of bearing a pick, so that a pick hangs on where the candidates stand
+// and not on how many there are (C-0602).
 import { CONCERNS, streamFromKey } from '@plat/kernel';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
@@ -17,16 +18,18 @@ import {
   pickCandidates,
   plaza,
   plazaTree,
+  RIVER_BLUEPRINT,
   s3Slice,
   siteCosts,
   stageA,
   stageThreshold,
   type LevelSet,
 } from '../../src/index.js';
+import { bearingDraws } from '../../src/siting/gates.js';
 import { segmentMeetsRing } from '../../src/siting/geom.js';
 import { inWater, meetsWater } from '../../src/siting/lattice.js';
 import { resolveOffDecks } from '../../src/siting/routes.js';
-import { P, sliceOf, smallSite } from './support.js';
+import { derived, EVEN, P, sliceOf, smallSite, unlaid } from './support.js';
 
 /** The pick contour of a small site (a 30 ha walled area in a 4 km² frame). */
 function pickContour(seed: number): LevelSet {
@@ -91,13 +94,63 @@ describe('nested picks (§4.2 S3 (4))', () => {
     }
   });
 
-  it('draws one uniform per candidate per pick: the stream after k picks is advanced by exactly k × candidates', () => {
-    const n = pickCandidates(CONTOUR).length;
-    const s1 = streamFromKey([5, 6, 7, 8]);
-    gatePicks(CONTOUR, 3, s1);
-    const s2 = streamFromKey([5, 6, 7, 8]);
-    for (let i = 0; i < 3 * n; i += 1) s2.float01();
-    expect(s1.u32()).toBe(s2.u32());
+  it('draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are', () => {
+    const few: LevelSet = { ...CONTOUR, contourEdges: CONTOUR.contourEdges.filter((_, i) => i % 9 === 0) };
+    expect(pickCandidates(few).length).toBeLessThan(pickCandidates(CONTOUR).length / 4);
+    for (const contour of [CONTOUR, few]) {
+      const s1 = streamFromKey([5, 6, 7, 8]);
+      gatePicks(contour, 3, s1);
+      const s2 = streamFromKey([5, 6, 7, 8]);
+      for (let i = 0; i < 3 * 360; i += 1) s2.float01();
+      expect(s1.u32()).toBe(s2.u32());
+    }
+  });
+
+  it('a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there', () => {
+    // No earlier pick and level ground: a candidate's score is its number and nothing else.
+    const pts = CONTOUR.field.lattice.points;
+    const cands = pickCandidates(CONTOUR);
+    const degrees = new Set<number>();
+    for (let k = 1; k <= 200; k += 1) {
+      const stream = streamFromKey([k, 2, 3, 4]);
+      const u = Array.from({ length: 360 }, () => stream.float01());
+      // The degree read without the package's bearing: clockwise from north, to a hundredth, floored.
+      const degreeOf = (i: number): number => Math.floor(Math.round(((Math.atan2(pts[i].x, pts[i].y) * 180) / Math.PI + 360) * 100) / 100) % 360;
+      const best = Math.max(...cands.map((i) => u[degreeOf(i)]));
+      const [p] = gatePicks(CONTOUR, 1, streamFromKey([k, 2, 3, 4]));
+      expect(u[degreeOf(p.node)]).toBe(best);
+      expect(p.node).toBe(Math.min(...cands.filter((i) => u[degreeOf(i)] === best)));
+      degrees.add(degreeOf(p.node));
+    }
+    expect(degrees.size).toBeGreaterThan(60);
+  });
+
+  it('bearingDraws: one number a degree, the first draw north, whole centidegrees up to 35 999', () => {
+    const stream = streamFromKey([1, 2, 3, 4]);
+    const u = Array.from({ length: 360 }, () => stream.float01());
+    const draw = bearingDraws(streamFromKey([1, 2, 3, 4]));
+    for (const [bearing, degree] of [[0, 0], [99, 0], [100, 1], [8_999, 89], [9_000, 90], [35_899, 358], [35_900, 359], [35_999, 359]]) expect(draw(bearing)).toBe(u[degree]);
+  });
+
+  it('a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick', () => {
+    const { field } = CONTOUR;
+    const { points, interior, adjacency } = field.lattice;
+    const bearingOf = (i: number): number => bearingCdeg(points[i].x, points[i].y);
+    let tried = 0;
+    for (let k = 1; k <= 200; k += 1) {
+      const picks = gatePicks(CONTOUR, 5, streamFromKey([k, 7, 7, 7]));
+      const cands = new Set(pickCandidates(CONTOUR));
+      // A neighbour of the first pick, in its degree and of a higher number, so that it ties with it and loses.
+      const first = picks[0].node;
+      const added = Array.from(adjacency.subarray(6 * first, 6 * first + 6)).find((i) => i > first && interior[i] === 1 && !cands.has(i) && Math.floor(bearingOf(i) / 100) === Math.floor(bearingOf(first) / 100));
+      if (added === undefined) continue;
+      tried += 1;
+      const more: LevelSet = { ...CONTOUR, contourEdges: [[added, first], ...CONTOUR.contourEdges] };
+      expect(pickCandidates(more).length).toBe(cands.size + 1);
+      const again = gatePicks(more, 5, streamFromKey([k, 7, 7, 7]));
+      expect(again.map((p) => p.node)).toEqual(picks.map((p) => p.node));
+    }
+    expect(tried).toBeGreaterThan(20);
   });
 
   it('a requested bearing pulls its pick toward it', () => {
@@ -106,6 +159,22 @@ describe('nested picks (§4.2 S3 (4))', () => {
       const [p] = gatePicks(CONTOUR, 1, streamFromKey([3, 1, 4, 1]), { requestedBearingsCdeg: [req] });
       expect(p.requestedBearingCdeg).toBe(req);
       expect(angularGap(bearingCdeg(pts[p.node].x, pts[p.node].y), req)).toBeLessThanOrEqual(1_800 + 1);
+    }
+  });
+
+  it('never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-0604)', { timeout: 60_000 }, () => {
+    // The small river frame, 30 ha with 6 ha walled: on dear ground the 3.3 ha of its first stage end at the plaza's own side.
+    const small = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 30 }, walledHa: 6 };
+    for (const seed of [121, 619, 917]) {
+      const { slice } = derived(small, seed);
+      if (slice === undefined) throw new Error('no slice');
+      const { lattice, pickSet } = slice;
+      const plaza = new Set(lattice.reservedNodes);
+      // The premise: a node inside the plaza on the contour, land by every other sign.
+      expect(pickSet.contourEdges.some(([u]) => plaza.has(u) && lattice.interior[u] === 1 && lattice.water[u] === 0)).toBe(true);
+      expect(pickCandidates(pickSet).some((u) => plaza.has(u))).toBe(false);
+      expect(slice.report.unserved).toEqual([]);
+      expect(slice.gates).toHaveLength(slice.n);
     }
   });
 
@@ -137,18 +206,18 @@ describe("§4.2 S3 (7)'s deck rule excludes a straddling deck edge in both direc
   });
 
   it('a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only', () => {
-    // The river at x 250–290 m, its deck at y 50 m: seed 4's first route leaves the stage on the deck edge from the west
-    // bank's last node into the water, its gate (247.02 m, 65.45 m) on land, west of the shore. NO-SHIFT: such a gate
+    // The river at x 250–290 m, its deck at y 50 m: seed 4's second route leaves the stage on the deck edge from the west
+    // bank's last node into the water, its gate (242.03 m, 65.46 m) on land, west of the shore. NO-SHIFT: such a gate
     // was pinned by the trace before the rule, and stands (C-0397).
     const x0 = 25_000;
     const band = [P(x0, -100_000), P(x0 + 4_000, -100_000), P(x0 + 4_000, 100_000), P(x0, 100_000)];
     const water = { faces: [band], decks: [{ id: 'bridge:0', a: P(x0, 5_000), b: P(x0 + 4_000, 5_000) }] };
-    const s = s3Slice(smallSite(4, { water }), { requestedN: 3 });
-    const L = s.lattice;
+    const s = s3Slice(smallSite(4, { water, tables: EVEN }), { requestedN: 3 });
+    const L = unlaid(s);
     const solved = gateRoutes(plazaTree(L), s.picks, { nodeLimit: s.report.routeNodesLimit }).routes;
-    expect(s.routes).toEqual(solved);
-    const g = s.gates.find((q) => q.ordinal === 0);
-    expect(g?.at).toEqual(P(24_702, 6_545));
+    expect(s.solvedRoutes).toEqual(solved);
+    const g = s.gates.find((q) => q.ordinal === 1);
+    expect(g?.at).toEqual(P(24_203, 6_546));
     if (g === undefined) return;
     expect(meetsWater(L, L.points[g.edge[0]], L.points[g.edge[1]])).toBe(true);
     expect(inWater(L, g.at)).toBe(false);
@@ -167,14 +236,14 @@ describe('picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204)', 
   // the decks straddling the boundary, T and the boundary kept as (5) solved it (C-0397): every gate stands on ground.
   const layouts: readonly { seed: number; x0: number; deckY: number; bridgehead: boolean }[] = [
     { seed: 21, x0: 10_000, deckY: 20_000, bridgehead: false },
-    { seed: 25, x0: 20_000, deckY: 0, bridgehead: true },
+    { seed: 3, x0: 20_000, deckY: 0, bridgehead: true },
   ];
   for (const { seed, x0, deckY, bridgehead } of layouts) {
     it(`seed ${String(seed)}, river at x ${String(x0 / 100)}–${String(x0 / 100 + 40)} m, deck at y ${String(deckY / 100)} m: no pick or gate on water, every route served, N gates`, () => {
       const band = [P(x0, -100_000), P(x0 + 4_000, -100_000), P(x0 + 4_000, 100_000), P(x0, 100_000)];
       const water = { faces: [band], decks: [{ id: 'bridge:0', a: P(x0, deckY), b: P(x0 + 4_000, deckY) }] };
-      const s = s3Slice(smallSite(seed, { water }), { requestedN: 3 });
-      const L = s.lattice;
+      const s = s3Slice(smallSite(seed, { water, tables: EVEN }), { requestedN: 3 });
+      const L = unlaid(s);
       const contour = s.pickSet;
       // The premise: the pick contour's selection reaches over the river, and the contour crosses edges out of water.
       let wetSelected = 0;
@@ -217,8 +286,11 @@ describe('picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204)', 
       expect(heads).toBe(bridgehead ? 1 : 0);
       // The re-solved route keeps its pick and is a different route from (5)'s exactly where a gate stood on the deck.
       expect(s.routes.map((r) => r.ordinal)).toEqual(solved.map((r) => r.ordinal));
-      expect(s.routes.filter((r, i) => r.nodes.join() !== solved[i].nodes.join()).length).toBe(bridgehead ? 1 : 0);
-      for (const r of s.routes) expect(r.nodes[r.pickAt]).toBe(s.picks.find((p) => p.ordinal === r.ordinal)?.node);
+      expect(s.gates.filter((g, i) => g.edge.join() !== gates5[i]?.edge.join()).length).toBe(bridgehead ? 1 : 0);
+      const nodeOf = (ordinal: number): number => s.picks.find((p) => p.ordinal === ordinal)?.node ?? -1;
+      for (const r of s.solvedRoutes) expect(r.nodes[r.pickAt]).toBe(nodeOf(r.ordinal));
+      // As laid, one that joins another street may no longer pass its pick (C-0604).
+      for (const r of s.routes) if (r.nodes.includes(nodeOf(r.ordinal))) expect(r.nodes[r.pickAt]).toBe(nodeOf(r.ordinal));
       // route.nodes (C-0085): the re-solve is charged as a route is — its blocked graph's tree settled plus its A* (the
       // blocked graph built here: every passable wet edge straddling the selection impassable).
       const tree = plazaTree(L);
@@ -236,7 +308,7 @@ describe('picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204)', 
         if (g === null || !meetsWater(L, L.points[g.edge[0]], L.points[g.edge[1]])) continue;
         const p = s.picks.find((q) => q.ordinal === g.ordinal);
         if (p === undefined) continue;
-        const bt = plazaTree({ ...L, graph: { ...gr, weights: cut } });
+        const bt = plazaTree({ ...L, long: undefined, graph: { ...gr, weights: cut } });
         work += bt.settled + gateRoutes(bt, [p], { nodeLimit: s.report.routeNodesLimit }).charged;
       }
       expect(s.report.gateRungs).toEqual([]);

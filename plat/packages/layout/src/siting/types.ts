@@ -3,6 +3,7 @@
 import type { ConcernId, Frame, Hash128, LatticePoint, SearchGraph, Stream } from '@plat/kernel';
 import type { Destination, GateSite, Terrain } from '@plat/model';
 import type { BaseRung, RungProfile, TableView } from '@plat/tables';
+import type { Rounded } from './rounded.js';
 
 /**
  * A crossing site's deck segment (§4.2 S1 (5): a `Bridge` in state `site`, its two `deck_end` vertices on the banks),
@@ -70,6 +71,21 @@ export interface Costs {
   deckPenalty: number;
 }
 
+/**
+ * The long steps of a lattice (C-0604; wide.ts), by 6·i + d for the one from node i between its directions d and d + 1: to its
+ * second neighbour there, across the short edge between the two nodes it passes.
+ */
+export interface LongSteps {
+  /** The node it leads to, −1 where there is none: one of the four short edges beside it is closed or takes a deck. */
+  readonly to: Int32Array;
+  /** The §4.3 cost of the straight segment (+∞ where there is none). */
+  readonly weight: Float64Array;
+  /** The one of the two nodes it passes through which a course writes it as two short steps; the same both ways. */
+  readonly middle: Int32Array;
+  /** The least a long step costs per cm. */
+  readonly minCostPerCm: number;
+}
+
 /** §4.3's candidate lattice with its edge costs (§4.2 S3 (3)). */
 export interface Lattice {
   spacingCm: number;
@@ -96,6 +112,8 @@ export interface Lattice {
   length: Float64Array;
   /** The least cost per cm of any passable edge (the A* heuristic's factor). */
   minCostPerCm: number;
+  /** The long steps the roads' courses may take beside the edges (C-0604). Absent: courses are searched over the six directions. */
+  long?: LongSteps | undefined;
   /** The largest distance of a rim node from the frame's edge (cm): the heuristic's slack. */
   rimInsetCm: number;
   /** The frame rectangle the lattice covers. */
@@ -121,9 +139,9 @@ export interface GatePick {
   ordinal: number;
   node: number;
   at: LatticePoint;
-  /** The candidate nodes in score order, the pick first (F-WALL's re-draw reads the next, §4.2 S3 (7)). */
+  /** The candidate nodes in score order, the pick first (F-WALL's re-draw takes one not yet offered, §4.2 S3 (7)). */
   ranked: number[];
-  /** The bearing it serves when one was requested (cdeg); absent: the route's least-cost outward bearing. */
+  /** The bearing it serves when one was requested (cdeg); absent: its own radius from the nucleus, or the cheapest way out (C-0603). */
   requestedBearingCdeg?: number;
   forced: boolean;
 }
@@ -137,12 +155,15 @@ export interface GateRoute {
   attachIndex: number;
   /** The lattice nodes from the attach node through the pick to the rim. */
   nodes: number[];
-  /** Index of the pick within `nodes` (after a reroute, at most the gate's inside node). */
+  /** Those of `nodes` that are the middle nodes of its long steps (C-0604), which the slice lays onto their lines (wide.ts). */
+  middles: number[];
+  /** Index of the pick within `nodes`; on a route that no longer passes it, at most the gate's inside node's. */
   pickAt: number;
-  /** The least-cost outward direction from the pick to the frame (cdeg), or the requested bearing. */
+  /** The direction from the pick to the rim node the route ends at (cdeg; after a reroute, from its gate), or the requested bearing. */
   bearingCdeg: number;
+  /** The lattice's own cost along `nodes`. */
   cost: number;
-  /** route.nodes charged by the heap A* beyond the pick. */
+  /** route.nodes charged by the route's own searches. */
   charged: number;
 }
 
@@ -179,28 +200,38 @@ export interface Threshold {
 export interface LevelSet {
   field: Field;
   t: number;
-  /** 1 on the selected nodes: interior nodes with T ≤ t, and any unselected pocket they enclose (filled, C-0201). */
+  /**
+   * 1 on the selected nodes: interior nodes with T ≤ t, and any unselected pocket they enclose (filled, C-0201); a walled
+   * stage's are those rounded (C-0602).
+   */
   selected: Uint8Array;
   /** The pocket nodes filled into the selection. */
   filled: number;
   landCm2: number;
-  /** The marching-triangle ring at ½ (crossings at edge midpoints, snapped), counter-clockwise. */
+  /** The marching-triangle ring, counter-clockwise: its crossings at edge midpoints, or where `rounded` lays them, snapped. */
   contour: LatticePoint[];
   /** Per contour vertex, the lattice edge it lies on as [inside node, outside node]. */
   contourEdges: [number, number][];
   /** Every ring the marching found (one on a connected selection). */
   rings: number;
-  /** The contour simplified and Chaikin-smoothed with the pins kept (§4.4 S5a, C-0017). */
+  /** The contour simplified and Chaikin-smoothed with the pins kept (§4.4 S5a, C-0017); a slice's has its gates as vertices. */
   outline: LatticePoint[];
   /** The Chaikin passes the outline kept (a pass that would move a node across it is not applied, C-0201). */
   smoothPasses: number;
+  /** A walled stage's rounding, as its line is laid by it: the values and the level (rounded.ts). Absent: not rounded. */
+  rounded?: Pick<Rounded, 'share' | 'level' | 'rimAt'>;
 }
 
-/** A gate (§4.2 S3 (7)): the first point of its route at T = t₁, on the boundary by construction. */
+/**
+ * A gate (§4.2 S3 (7)): the first point at which its route leaves the stage-1 selection, on the boundary by construction.
+ * In a slice, a gate whose point stood too near a shore for a wall vertex is moved along its own edge, and the outline's
+ * vertex with it (C-0601). The wall's course may move it on along its route (slice.ts `withGatesAt`): it then stands on the
+ * wall, and its edge is the route's there.
+ */
 export interface Gate {
   ordinal: number;
   at: LatticePoint;
-  /** The route's lattice edge the gate lies on, as [inside node, outside node] — the contour's crossing there. */
+  /** The route's lattice edge the gate lies on, as [inside node, outside node], which the contour (a moved gate: the wall) crosses. */
   edge: [number, number];
   /** The index of the edge's inside node within the route's nodes. */
   routeIndex: number;
@@ -212,7 +243,7 @@ export interface GateRung {
   /** redraw / drop: F-WALL's gate rungs; reroute: a route's outward stretch re-solved outside the stage (C-0201 (6)). */
   rung: 'redraw' | 'drop' | 'reroute';
   ordinal: number;
-  /** The pick ordinal whose gate it coincided with (−1 for a reroute). */
+  /** The pick ordinal whose gate it stood too near to (−1 for a reroute). */
   with: number;
   /** The re-draw's or reroute's attempt (1 … 3); 0 for a drop. */
   attempt: number;
@@ -234,13 +265,20 @@ export interface Plaza {
 export interface S3Slice {
   site: Site;
   plaza: Plaza;
+  /** The lattice as the roads lie on it: the middle nodes of their long steps moved onto their lines (C-0604). Every field here has it. */
   lattice: Lattice;
   /** The pick contour (the a = 1 field's level set of stage 1's land). */
   pickSet: LevelSet;
   /** N₁ by the land law (or the request). */
   n: number;
   picks: GatePick[];
+  /**
+   * The routes in the courses S4 commits and the strips are cut along: those of (5) to (7), each laid again where it doubles back
+   * (C-0603), those that meet joined (C-0604).
+   */
   routes: GateRoute[];
+  /** `field`'s road set: the routes as (5) solved them, a rerouted one as rerouted. Whoever recomputes `field` reads these. */
+  solvedRoutes: GateRoute[];
   field: Field;
   threshold: Threshold;
   levelSet: LevelSet;
@@ -252,7 +290,7 @@ export interface S3Slice {
 
 /** The slice's report (§5.4's rows it fills). */
 export interface S3Report {
-  /** route.nodes charged: the tree's settled nodes, then each route's A*. */
+  /** route.nodes charged: the tree's settled nodes, then each route's searches. */
   work: { 'route.nodes': number };
   routeNodesLimit: number;
   gateRungs: GateRung[];
@@ -261,4 +299,8 @@ export interface S3Report {
   shortfallCm2: number;
   /** N less the gates placed: picks dropped by F-WALL or left unserved (main gates < N, reported). */
   gatesDropped: number;
+  /** Per gate, in the gates' order: the length (cm) of its whole route that lies nearer than `primary`'s separation to another leg of it. */
+  nearCm: number[];
+  /** The pairs of routes that meet, part and meet again: S4 joins them where they meet. */
+  meetAgain: number;
 }

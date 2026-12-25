@@ -160,8 +160,8 @@ describe('the corridor clause up to the fidelity bound (N-56 (3) Q22; C-0311)', 
   }, 60_000);
 });
 
-/** SMALL_FLAT (M0-x-06's edge frame, C-0273 (4)): CITY, 30 ha at aspect 1, 6 ha walled, flat, no river. */
-const SMALL_FLAT: BaseBlueprint = { size: { rung: 'CITY', aspect: 1, areaHa: 30 }, site: { relief: 'plain', river: null }, terrain: 'flat', walledHa: 6 } as BaseBlueprint;
+/** SMALL_FLAT (M0-x-06's edge frame, C-0273 (4)): CITY, 30 ha at aspect 1, 6 ha walled, flat, no river; two walls, whatever the seed draws (Q293). */
+const SMALL_FLAT: BaseBlueprint = { size: { rung: 'CITY', aspect: 1, areaHa: 30 }, site: { relief: 'plain', river: null }, terrain: 'flat', walledHa: 6, rings: { walls: 2, growth: 1.6 } } as BaseBlueprint;
 
 /** The base registered through S5 (S6 and S8 dropped) and run at `seed` on SMALL_FLAT, with S5's refusal (code and detail). */
 function throughS5(seed: number): ReturnType<typeof run> & { refusal: { code: string; detail: string } | null } {
@@ -276,7 +276,7 @@ describe('the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22)', () => {
 
 describe('a strips chain below the insertion\'s floor is not laid (census R-31; Q52 F)', () => {
   // The small river frame (M0-x-06's cell bridge × frame): CITY, 30 ha of frame, 6 ha walled, the river from the west.
-  const SMALL_RIVER = { size: { rung: 'CITY', aspect: 1, areaHa: 30 }, site: { relief: 'plain', river: { inflowBearingCdeg: 27_000, mouth: 'none' } }, terrain: 'base', walledHa: 6 } as unknown as BaseBlueprint;
+  const SMALL_RIVER = { size: { rung: 'CITY', aspect: 1, areaHa: 30 }, site: { relief: 'plain', river: { inflowBearingCdeg: 27_000, mouth: 'none' } }, terrain: 'base', walledHa: 6, rings: { walls: 2, growth: 1.6 } } as unknown as BaseBlueprint;
 
   it('seed 1933152649: S3 commits (refused E_DEGENERATE `empty` before the round — the insertion of a ~15 cm inner chain), both strips typed', () => {
     const r = runBase(SMALL_RIVER, 1933152649 as never, { kind: 'all' });
@@ -302,7 +302,9 @@ function enceintesOf(r: ReturnType<typeof throughS5>): EnceinteRef[] {
 // RQ5 (N-26; inventory Q9; §4.8 as amended by item 130 (b)): a wall-strip face never overlaps a way's corridor — the strips
 // stop at a way's corridor wherever it runs inside their width, along its whole length there, and a face is a strip's by
 // area. Measured by N-26's probe P4 (the stops' corridors along their actual paths: stage 1 the slice's route through the
-// gate, whole, run on to the frame; k ≥ 2 the stand-in along the trace's normal; points every 25 cm at five offsets, deeper than the slack + 5 cm,
+// gate, whole, run on to the frame; k ≥ 2 the road that stands through the gate, whole, else the stand-in along the trace's
+// normal — this read by support.ts's own walk of the arena since C-0567: with the stand-in alone read, seven cases of this
+// file held 46 to 223 points of a road's corridor inside a strip and none of them was red; points every 25 cm at five offsets, deeper than the slack + 5 cm,
 // located on L1): 0 such points in a strip face. On the four seeds below a strip face covered them before the round.
 const RQ5_SEEDS: readonly [number, number, string][] = [
   [1842059696, 1, 'stage 1, the arterial bending along the wall 10 – 47 m from its gate'],

@@ -49,8 +49,12 @@ export const PHASE_A_METRICS = Object.freeze([
 /** The junction cells (the row M0-c-06 judges now and phase a re-judges, C-0094). */
 export const JUNCTION_CLAUSES = Object.freeze(['junction.angles/all/median', 'junction.angles/all/p5', 'junction.share4/all']);
 
-/** The MFCG rows that gate at M0 (C-0072). */
-export const MFCG_GATING = Object.freeze(['sgd.tShare', 'sgd.deadEnds', 'blockc.perHa']);
+/** The MFCG rows that gate at M0 (C-0072, less the two street rows: J895). */
+export const MFCG_GATING = Object.freeze(['blockc.perHa']);
+
+/** The street rows reported at M0 and gated from M1 on (Q272): the reference reads a street graph made of building outlines, ours are the true ways. */
+export const M1_MEASURES = Object.freeze(['sgd.tShare', 'sgd.deadEnds']);
+export const NOTE_M1_MEASURE = 'reported at M0: the reference reads the street graph between building outlines, ours the true ways; it gates at M1';
 
 /** The note of the deep-interior row's MFCG cell under the default preset (§4.6). */
 export const NOTE_MFCG_PRESET = "the MFCG parity preset's cell (§4.6: the MFCG preset reads MFCG's own row; presets arrive at M1): reported beside under the default preset";
@@ -116,6 +120,7 @@ export function oursA(docs: readonly MetricDoc[], meta: { date: string; from: nu
  * cell reported; any other verdict (its ⟨M-1⟩ row missing, a duplicate) stands, the cell never gating.
  */
 function presetCell(c: Clause): Clause {
+  if ((M1_MEASURES as readonly string[]).includes(c.metric)) return (c.verdict === 'pass' || c.verdict === 'fail') && c.baselineIds.length === 1 ? { ...c, verdict: 'reported', note: `${NOTE_M1_MEASURE}; ${c.verdict === 'pass' ? 'in band' : 'out of band'}` } : c;
   if (c.metric !== 'block.courtShare' || !c.id.endsWith('@MFCG')) return c;
   if ((c.verdict !== 'pass' && c.verdict !== 'fail') || c.baselineIds.length !== 1) return { ...c, note: c.note === undefined ? NOTE_MFCG_PRESET : `${c.note}; ${NOTE_MFCG_PRESET}` };
   return { ...c, verdict: 'reported', note: `${NOTE_MFCG_PRESET}; ${c.verdict === 'pass' ? 'in band' : 'out of band'}` };

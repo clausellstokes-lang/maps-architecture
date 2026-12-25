@@ -1,13 +1,15 @@
 // The reading behind selection.test.ts: every write, in the package's sources, to an array a level set was read from or
 // hands out (src/siting/levelset.ts keeps the last selection of a field and reads it again). The TypeScript checker gives
-// the properties by their declarations — a `Field`'s T, a `Lattice`'s points, adjacency, water and interior, the ring of
-// a planned reservation and of the plaza (the rings kept clear), a `LevelSet`'s selected, contour and contourEdges, and
-// what the kept `Selection` holds beside them — and the reading follows
+// the properties by their declarations — a `Field`'s T, a `Lattice`'s points, adjacency, water, interior and rim and the
+// nodes the town grows from, the ring of a planned reservation and of the plaza (the rings kept clear), the nodes a
+// rounding holds, a `LevelSet`'s selected, contour and contourEdges, a rounded one's shares, and what the kept `Selection`
+// holds beside them — and the reading follows
 // them to every name that holds one of those arrays: a variable, a destructured or looped name, a parameter handed one,
 // a function returning one, a property assigned one. A write is an element or a length assigned, a mutating method, or
 // one of the properties itself assigned. It follows names, not memory: an array written through a name it had before it
 // became such a property (a constructor's own work) is not seen, and a copy (`slice`, a spread) is another array; the
-// points a copy shares are held by `moved`, which lists every `x` or `y` assigned anywhere but an object's own in its constructor.
+// points a copy shares are held by `moved`, which lists every `x` or `y` that is a number and is assigned anywhere but as an
+// object's own first value in its constructor.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,11 +20,13 @@ const SRC = fileURLToPath(new URL('../../src/', import.meta.url));
 /** The arrays' own properties, by the interface that declares each. */
 const KEPT: Readonly<Record<string, readonly string[]>> = {
   Field: ['T'],
-  Lattice: ['points', 'adjacency', 'water', 'interior'],
+  Lattice: ['points', 'adjacency', 'water', 'interior', 'rim', 'reservedNodes', 'attachNodes'],
   PlannedReservation: ['ring'],
   Plaza: ['ring'],
   LevelSet: ['selected', 'contour', 'contourEdges'],
   Selection: ['selected', 'obstacles'],
+  RoundAsked: ['keep'],
+  Rounded: ['share'],
 };
 
 const MUTATORS = new Set(['push', 'pop', 'shift', 'unshift', 'splice', 'sort', 'reverse', 'fill', 'set', 'copyWithin']);
@@ -33,7 +37,7 @@ const VISITING = new Set(['forEach', 'map', 'filter', 'some', 'every', 'find', '
 export interface Reading {
   /** Each write, as `file: the statement's text`. */
   writes: string[];
-  /** Each assignment to an `x` or a `y` property: a point moved in place. The first value of a new object's own is none. */
+  /** Each assignment to an `x` or a `y` property that holds a number: a point moved in place. The first value of a new object's own is none. */
   moved: string[];
   /** The properties, variables and parameters that hold one of the arrays: `interface.property` or `file:name`. */
   holders: Set<string>;
@@ -113,6 +117,11 @@ export function readKeptArrays(extra: Readonly<Record<string, string>> = {}): Re
     const u = element ? (checker.getIndexTypeOfType(t, ts.IndexKind.Number) ?? t) : t;
     return (u.flags & (ts.TypeFlags.NumberLike | ts.TypeFlags.StringLike | ts.TypeFlags.BooleanLike)) !== 0;
   };
+  /** Is the value a number, a branded one (`Cm`) too? */
+  const isNumber = (e: ts.Expression): boolean => {
+    const t = checker.getTypeAtLocation(e);
+    return (t.isIntersection() ? t.types : [t]).some((u) => (u.flags & ts.TypeFlags.NumberLike) !== 0);
+  };
   /** A name bound to a shared value; a pattern's names bound to its members, each by its own property or element. */
   const bind = (name: ts.BindingName, shared: boolean, type: ts.Type | null): void => {
     if (ts.isIdentifier(name)) {
@@ -183,7 +192,7 @@ export function readKeptArrays(extra: Readonly<Record<string, string>> = {}): Re
     if (ts.isArrayLiteralExpression(l)) return l.elements.forEach((x) => target(n, x));
     if (ts.isElementAccessExpression(l) && shares(l.expression)) writes.push(say(n));
     if (!ts.isPropertyAccessExpression(l)) return;
-    if ((l.name.text === 'x' || l.name.text === 'y') && !firstValue(l)) moved.push(say(n));
+    if ((l.name.text === 'x' || l.name.text === 'y') && isNumber(l) && !firstValue(l)) moved.push(say(n));
     const s = checker.getSymbolAtLocation(l.name);
     const d = s === undefined ? undefined : declared(base(s));
     const own = d !== undefined && ts.isInterfaceDeclaration(d.parent) && (KEPT[d.parent.name.text] ?? []).includes(l.name.text);

@@ -5,7 +5,7 @@
 // leaving each walled stage against its main gates (§13.5), the lanes in a wall strip (§4.6, §13.2), the district faces
 // the corpus bar re-runs on (read before S8, C-0067), the face counts (§12.4), the work per unit (C-0091) and the
 // restart guard's denominator (§5.1 (1)).
-import { stageOneReach, districtValue, type FieldsPass1, type GrowthState, type S5Record, type S8Output } from '@plat/layout';
+import { stageReach, districtValue, type FieldsPass1, type GrowthState, type S5Record, type S8Output } from '@plat/layout';
 import type { District, Way } from '@plat/model';
 import { bandOf, defaultBandCuts, loadWorkLimits } from '@plat/tables';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -38,8 +38,8 @@ describe('the fusion run’s stand-in districts (C-0034)', () => {
     expect(s.length).toBeGreaterThan(2);
     expect(r.faces.districts).toBe(s.length);
     const plaza = ringCentroid(st.slice.plaza.ring);
-    const R = stageOneReach(st);
     const walls = wallLines(st);
+    const R = stageReach(st, walls[walls.length - 1].k);
     expect(walls.length).toBeGreaterThanOrEqual(2);
     const ks = new Set<number>();
     const bands = new Set<string>();

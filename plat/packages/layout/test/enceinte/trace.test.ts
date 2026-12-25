@@ -6,11 +6,9 @@
 import { describe, expect, it } from 'vitest';
 import { STAGES, type Kernel, type KernelTx, type LatticePoint, type StageId } from '@plat/kernel';
 import type { GateSite } from '@plat/model';
-import { baseEnceinte, commitOuterRing, commitS3Slice, ENCEINTE_STRATEGY_ID, flatFixture, s3Slice, siteContext, traceBase } from '../../src/index.js';
+import { baseEnceinte, commitOuterRing, commitS3Slice, ENCEINTE_STRATEGY_ID, flatFixture, s3Slice, siteContext, traceBase, type Site } from '../../src/index.js';
 import { ccw, departure, DEPARTURE_TOL_CM, lat, openRing } from '../../src/enceinte/plane.js';
-
-const PINNED_OUTWARD = { moved: 165, line: 78, departureCm: 3943.41539784994 };
-import { cityCommitted, closedChain, commitSite, densify, edgesOf, edgesWith, GROUND, handBuildWater, kernelFor, maxDeparture, P, ringDist, smallCommitted, smallSite, verticesWith, WALL, wallsWith } from './support.js';
+import { cityCommitted, closedChain, commitSite, densify, depthOf, edgesOf, edgesWith, GROUND, handBuildWater, kernelFor, maxDeparture, P, ringDist, smallCommitted, smallSite, verticesWith, WALL, wallsWith } from './support.js';
 
 const SEEDS = [1, 7];
 
@@ -38,24 +36,8 @@ describe('§4.2 S3 (9)\'s test on the CITY flat fixture', () => {
 });
 
 describe('§4.2 S3 (9)\'s band held on every side, measured from the arena (C-0232; check B-1)', () => {
-  // Fields asking for more than the band: farther from the centre costs less (a town in a bowl), or nearer does. On the
-  // small site's seed 6 the smoothing used to bow sides between guarded vertices out of the band (41.6 m and 43.0 m).
-  const FIELDS = {
-    outward: (p: { x: number; y: number }): number => -Math.hypot(p.x, p.y) / 100,
-    inward: (p: { x: number; y: number }): number => Math.hypot(p.x, p.y) / 100,
-  };
-  for (const [name, field] of Object.entries(FIELDS)) {
-    it(`small seed 6, the ${name} field: the committed wall departs from the boundary by ≤ 40 m everywhere, every gate on it exactly`, () => {
-      const c = commitSite(smallSite(6), { costField: field });
-      const wall = closedChain(c.plat, WALL);
-      expect(maxDeparture(wall, c.slice.levelSet.outline, 25)).toBeLessThanOrEqual(4000);
-      expect(c.commit.traced.report.departureCm).toBeLessThanOrEqual(4000);
-      expect(c.commit.traced.report.pull.maxOffsetCm).toBeGreaterThan(3000);
-      for (const g of c.slice.gates) expect(verticesWith(c.plat, 'gate', `gate:${String(g.ordinal)}`)).toEqual([g.at]);
-    }, 120_000);
-  }
-
-  it('a trace that cannot keep the band is refused E_INVARIANT `band`, nothing committed: a boundary grazing a lake whose shore lies 100 m off it (the band measured from the boundary as given, not the water-spliced ring)', () => {
+  // A course that leaves its edge as far as the ground asks keeps the band too: laid.test.ts's cone.
+  it('a boundary grazing a lake whose shore lies 100 m off it: the shore stands for the boundary there (C-0700), and the trace goes round it, thinned', () => {
     const site = smallSite(2);
     const { plat, k } = kernelFor(site);
     expect(commitOuterRing(site, k).ok).toBe(true);
@@ -70,6 +52,30 @@ describe('§4.2 S3 (9)\'s band held on every side, measured from the arena (C-02
       { ordinal: 0, at: P(-30000, 0), bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false },
       { ordinal: 1, at: P(0, -30000), bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false },
     ];
+    const r = traceBase(ring, gates, [], site.terrain, water, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k);
+    expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe('ok');
+    if (!r.ok) return;
+    const { line, report, waterGates } = r.value.traced;
+    expect(waterGates).toEqual([]);
+    expect(report.departureCm).toBeGreaterThan(9000);
+    // The lake's own corners stay, those of the square's straight sides go.
+    expect(line.length).toBeLessThan(40);
+    expect(report.simplify.before).toBeGreaterThan(200);
+    for (const [i, a] of line.entries()) {
+      const b = line[(i + 1) % line.length];
+      expect(depthOf(a, b, lake)).toBeLessThanOrEqual(3);
+      expect(Math.min(maxDeparture([a, b], ring), maxDeparture([a, b], lake))).toBeLessThanOrEqual(4000);
+    }
+    expect(closedChain(plat, WALL).length).toBe(line.length);
+  }, 60_000);
+
+  it('a trace that cannot keep the band is refused E_INVARIANT `band`, nothing committed: a round boundary of 600 m radius across a river 600 m wide, whose chord runs 80 m inside it (a crossing\'s chord stands for nothing)', () => {
+    const site = smallSite(2);
+    const { plat, k } = kernelFor(site);
+    expect(commitOuterRing(site, k).ok).toBe(true);
+    const water = handBuildWater(k, [P(-30000, -90000), P(30000, -90000), P(30000, 90000), P(-30000, 90000)], 'river:1', P(0, 0));
+    const ring = Array.from({ length: 180 }, (_v, i) => P(Math.round(60000 * Math.cos((i * Math.PI) / 90)), Math.round(60000 * Math.sin((i * Math.PI) / 90))));
+    const gates: GateSite[] = [0, 90].map((i, ordinal) => ({ ordinal, at: ring[i], bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false }));
     const r = traceBase(ring, gates, [], site.terrain, water, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k);
     expect(r.ok).toBe(false);
     if (r.ok) return;
@@ -92,48 +98,8 @@ describe('the departure measure (N-7): the exact largest distance, to a stated t
   });
 });
 
-describe('the band proved again inside the batch, on the wall as committed (C-0232 (2); N-8)', () => {
-  // A 300 m round town (a vertex every 2°) with a 60 m bay bowed into its east side, under a field asking for more than
-  // the band: the pulled line stands 39.74 m out, and the simplify's chord across the bay's bottom, from (280.78, 8.24) m to
-  // (284.84, 21.22) m, runs 39.93 m from the boundary at its farthest (the simplify holds sides to the band less 1 cm).
-  const BAY: LatticePoint[] = [];
-  for (let i = 0; i < 360; i += 2) {
-    const d = ((i + 180) % 360) - 180;
-    const r = 30000 - (Math.abs(d) < 30 ? 6000 * Math.cos((d / 30) * (Math.PI / 2)) ** 2 : 0);
-    BAY.push(P(Math.round(r * Math.cos((i * Math.PI) / 180)), Math.round(r * Math.sin((i * Math.PI) / 180))));
-  }
-  const GATE: GateSite[] = [{ ordinal: 0, at: BAY[90], bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false }];
-  const outward = (p: { x: number; y: number }): number => -Math.hypot(p.x, p.y) / 100;
-  const L1: KernelTx = { key: GROUND, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: STAGES.S4 as StageId }, stage: STAGES.S4 as StageId, rederivesFrom: STAGES.S4 as StageId, workLimit: 1_000_000 };
-
-  it('a way\'s vertex 25 cm beyond that chord\'s farthest point, 40.18 m from the boundary: the insertion routes the wall through it (§3.6 step 3) and the batch is refused E_INVARIANT `band`, nothing written', () => {
-    const site = smallSite(2);
-    const { plat, k } = kernelFor(site);
-    expect(commitOuterRing(site, k).ok).toBe(true);
-    expect(k.tx(L1, (o) => k.geom.insertChain(o, [P(28282, 1392), P(29282, 1392)], [{ role: 'way', entity: 'way:stub' }], 'mandatory', {})).ok).toBe(true);
-    const r = traceBase(BAY, GATE, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, { costField: outward });
-    expect(r.ok).toBe(false);
-    if (r.ok) return;
-    expect(r.code).toBe('E_INVARIANT');
-    expect(r.detail).toMatch(/^band: the inserted trace departs from its boundary by more than 4000 cm from /);
-    expect(edgesWith(plat, 'wall')).toEqual([]);
-  }, 60_000);
-
-  it('without the way the same trace commits, its chord across the bay 39.93 m out at most (the line the batch was given keeps the band)', () => {
-    const site = smallSite(2);
-    const { plat, k } = kernelFor(site);
-    expect(commitOuterRing(site, k).ok).toBe(true);
-    const r = traceBase(BAY, GATE, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, { costField: outward });
-    expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe('ok');
-    if (!r.ok) return;
-    const wall = closedChain(plat, WALL);
-    expect(wall.some((q) => q.x === 28078 && q.y === 824)).toBe(true);
-    expect(wall.some((q) => q.x === 28484 && q.y === 2122)).toBe(true);
-    const dep = maxDeparture(wall, BAY, 10);
-    expect(dep).toBeGreaterThan(3990);
-    expect(dep).toBeLessThanOrEqual(3999);
-  }, 60_000);
-});
+// The band proved again inside the batch, on the wall as committed (C-0232 (2); N-8): bandslack.test.ts, on a chord 40 m
+// from its circle.
 
 describe('the barred rings proved again on the wall as committed (N-11, N-18: the in-commit edge proof; §4.4 *Water and the waterfront*)', () => {
   // A 600 m square town on flat ground with a core ring (C-0232's barred rings: the water's and the core's) 10 cm inside its
@@ -188,12 +154,12 @@ describe('the band measured from the boundary as given, never the ring after the
   }
   const RIVER40 = [P(20000, -90000), P(24000, -90000), P(24000, 90000), P(20000, 90000)];
   const GATE: GateSite[] = [{ ordinal: 0, at: ROUND[90], bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false }];
-  const run = (costField?: (p: { x: number; y: number }) => number): ReturnType<typeof traceBase> => {
+  const run = (): ReturnType<typeof traceBase> => {
     const site = smallSite(2);
     const { k } = kernelFor(site);
     expect(commitOuterRing(site, k).ok).toBe(true);
     const water = handBuildWater(k, RIVER40, 'river:1', P(22000, 0));
-    return traceBase(ROUND, GATE, [], site.terrain, water, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, costField === undefined ? {} : { costField });
+    return traceBase(ROUND, GATE, [], site.terrain, water, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k);
   };
 
   it('on flat ground the trace keeps the chord and the report reads its departure from the boundary as given: 16 m and more', () => {
@@ -203,14 +169,6 @@ describe('the band measured from the boundary as given, never the ring after the
     expect(r.value.traced.waterGates).toHaveLength(2);
     expect(r.value.traced.report.departureCm).toBeGreaterThanOrEqual(1500);
     expect(r.value.traced.report.departureCm).toBeLessThanOrEqual(departure(r.value.traced.line, ccw(openRing(ROUND.map(lat)))) + DEPARTURE_TOL_CM);
-  }, 60_000);
-
-  it('under an outward field the smoothing holds the band of the boundary as given: the line and its departure pinned', () => {
-    const r = run((p) => -Math.hypot(p.x, p.y) / 100);
-    expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe('ok');
-    if (!r.ok) return;
-    const t = r.value.traced;
-    expect({ moved: t.report.pull.moved, line: t.line.length, departureCm: t.report.departureCm }).toEqual(PINNED_OUTWARD);
   }, 60_000);
 });
 
@@ -288,18 +246,33 @@ describe('the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall
   });
 });
 
-describe('pull, smooth and simplify on the flat fixture (§4.4 S5a (2), (3))', () => {
-  it('the pull is the identity but for the pins on flat ground; 3 pinned smoothing passes; the simplify leaves no free vertex below 20 m or 100°', () => {
-    const c = cityCommitted(1);
-    const rep = c.commit.traced.report;
+/** The strategy called without a course on the slice of a site: the line its edge gives. */
+function onEdge(site: Site) {
+  const slice = s3Slice(site);
+  const { k } = kernelFor(site);
+  expect(commitOuterRing(site, k).ok).toBe(true);
+  const r = traceBase(slice.levelSet.outline, slice.gateSites, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k);
+  if (!r.ok) throw new Error(`${r.code} ${r.detail}`);
+  return { slice, traced: r.value.traced };
+}
+
+describe('the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3))', () => {
+  it('the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100°', () => {
+    const on = cityCommitted(1).commit.traced.report;
+    expect(on.course).toEqual({ laid: true, why: null, held: [], furtherCrossings: 0 });
+    expect([on.smoothPasses, on.simplify.skipped]).toEqual([0, true]);
+    const c = onEdge(flatFixture(1));
+    const rep = c.traced.report;
+    expect(rep.course).toBeNull();
     expect(rep.pull).toEqual({ moved: 0, maxOffsetCm: 0 });
     expect(rep.smoothPasses).toBe(3);
     expect(rep.simplify.skipped).toBe(false);
-    expect(rep.simplify.after).toBeLessThan(rep.simplify.before);
+    expect(rep.simplify).not.toHaveProperty('refused');
+    expect(rep.simplify.after).toBeLessThanOrEqual(rep.simplify.before);
     expect(rep.rungs).toEqual([]);
     expect(rep.closure).toBe('ring');
     expect(rep.arcs).toEqual([{ from: 0, to: rep.arcs[0].to, defensibility: 'open' }]);
-    const line = c.commit.traced.line;
+    const line = c.traced.line;
     const gates = new Set(c.slice.gates.map((g) => `${String(g.at.x)},${String(g.at.y)}`));
     const n = line.length;
     let free = 0;
@@ -321,13 +294,13 @@ describe('pull, smooth and simplify on the flat fixture (§4.4 S5a (2), (3))', (
   }, 60_000);
 
   it('reads the smoothing passes and the simplify\'s minimum segment from walls.json (a changed cell changes the trace)', () => {
-    const base = smallCommitted(5);
-    const noSmooth = commitSiteWith(5, wallsWith('trace', 'smoothPasses', 0));
-    expect(noSmooth.commit.traced.report.smoothPasses).toBe(0);
-    expect(noSmooth.commit.traced.line).not.toEqual(base.commit.traced.line);
-    const longer = commitSiteWith(5, wallsWith('trace', 'simplifyMinSegmentM', 60));
-    expect(longer.commit.traced.line.length).toBeLessThan(base.commit.traced.line.length);
-    const line = longer.commit.traced.line;
+    const base = onEdge(smallSite(5));
+    const noSmooth = onEdge(smallSite(5, { tables: wallsWith('trace', 'smoothPasses', 0) }));
+    expect(noSmooth.traced.report.smoothPasses).toBe(0);
+    expect(noSmooth.traced.line).not.toEqual(base.traced.line);
+    const longer = onEdge(smallSite(5, { tables: wallsWith('trace', 'simplifyMinSegmentM', 60) }));
+    expect(longer.traced.line.length).toBeLessThan(base.traced.line.length);
+    const line = longer.traced.line;
     const gates = new Set(longer.slice.gates.map((g) => `${String(g.at.x)},${String(g.at.y)}`));
     const short = line.filter((b, i) => {
       if (gates.has(`${String(b.x)},${String(b.y)}`)) return false;
@@ -338,15 +311,6 @@ describe('pull, smooth and simplify on the flat fixture (§4.4 S5a (2), (3))', (
     expect(short).toEqual([]);
   }, 60_000);
 });
-
-function commitSiteWith(seed: number, tables: ReturnType<typeof wallsWith>): ReturnType<typeof smallCommitted> {
-  const site = smallSite(seed, { tables });
-  const slice = s3Slice(site);
-  const { plat, k } = kernelFor(site);
-  const r = commitS3Slice(slice, k);
-  if (!r.ok) throw new Error(`${r.code} ${r.detail}`);
-  return { site, slice, plat, k, commit: r.value };
-}
 
 describe('the registered strategy and its staged branches (§4.12; §4b)', () => {
   it('is registered as `base` and is the trace the commits run', () => {
@@ -380,7 +344,7 @@ describe('the registered strategy and its staged branches (§4.12; §4b)', () =>
     if (r.ok) expect(r.value.traced.line.some((q) => q.x === 5050 && q.y === 20010)).toBe(true);
   });
 
-  it('commits the trace in S5a\'s batch (§4.1\'s S5 row, k = 1) after S3\'s', () => {
+  it('commits the trace and its strips in S5a\'s one batch (§4.1\'s S5 row, k = 1; C-0650) after S3\'s', () => {
     const site = smallSite(5);
     const slice = s3Slice(site);
     const { k } = kernelFor(site);
@@ -393,7 +357,7 @@ describe('the registered strategy and its staged branches (§4.12; §4b)', () =>
       },
     };
     expect(commitS3Slice(slice, spy).ok).toBe(true);
-    expect(stages).toEqual([STAGES.S1, 100 + STAGES.S3, 100 + STAGES.S5, 100 + STAGES.S5]);
+    expect(stages).toEqual([STAGES.S1, 100 + STAGES.S3, 100 + STAGES.S5]);
   });
 });
 

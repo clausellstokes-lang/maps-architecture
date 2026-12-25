@@ -30,12 +30,24 @@
 // `gate_end` vertices. Of the pairs that hold, the one with the least shore walked is taken (ties: the entry's walk
 // forward along the ring first, then the shorter entry walk, then the exit's in the same order). A crossing no pair
 // clears stays refused, typed. Without a band (`waterGates`, a reader of a committed trace) nothing is routed.
+// Two repairs of the ring this splice hands on (C-0567), both under a band alone:
+// * A bank settled on the wrong side. The settling moves the bank NEARER the vertex the chord passes, whichever bank
+//   that vertex belongs to: past the tip of a spit it can move the far bank back onto the near one, and the wall's next
+//   side then runs over open water with no gate. So the land side beside each bank that moved is looked at (the side
+//   before the entry, the side after the exit); where it lies over the water the settling is undone and the crossing is
+//   routed along its banks as above, over the pairs whose chord also passes no existing vertex, so nothing is left to
+//   settle. The wall then runs straight from its last land point to the bank the route reached where that side is dry,
+//   within the band and drops no pin (no spur of walked shore is left); where no pair holds, the crossing stands as it
+//   was made and is not clear, so the strategy refuses it.
+// * A walk back over shore the ring already follows. A route that starts beside a graze can walk back along the points
+//   the graze laid, and the wall goes out and comes back on one line. The walk is cut back to the farthest of its points
+//   the ring already holds on that side of the crossing (§3.6 step 4's rule for a route that re-enters its own path).
 import { LATTICE, orient2d, type Kernel, type LatticePoint, type PlatKey, type Polygon } from '@plat/kernel';
 import { generatedLifecycle, type Id, type Lifecycle, type WaterSet } from '@plat/model';
 import { GROUND_KEY } from '@plat/site';
 import { bandLimit, ccw, crossParams, d2, dist, distToRing, inside, lat, openRing, sideHolds, TOUCH_CM } from './plane.js';
 import type { WaterGate, XY } from './types.js';
-import { WET_TOL_CM } from './wet.js';
+import { WET_TOL_CM, wetSides, type WetSides } from './wet.js';
 
 /** A water face's outer ring with its body, and its holes (islands; none when absent). */
 export interface WaterRing {
@@ -153,7 +165,7 @@ function contactOn(a: XY, b: XY, near: VerticesIn): { v: XY; nearA: boolean } | 
  * found to a quarter centimetre by halving. So a chord across a spit, over an island or along a shore is no chord in the
  * water, while one cutting a shore's corner by a rounding's depth, or touching it at a vertex, is.
  */
-function chordInWater(w: Pick<WaterRing, 'ring' | 'holes'>, a: XY, b: XY): boolean {
+export function chordInWater(w: Pick<WaterRing, 'ring' | 'holes'>, a: XY, b: XY): boolean {
   const l = dist(a, b);
   if (l < 1) return false;
   const x0 = Math.min(a.x, b.x);
@@ -236,9 +248,10 @@ function shoreWalk(ring: readonly LatticePoint[], start: XY, j: number, dir: 1 |
  * the exit (on side `jb`), each walked along the shore both ways within the band; of the pairs of walked points (each
  * end's own point among them) whose chord is clear and within the band, with no shore point walked from both ends, the
  * pair with the least shore walked. Returns the shore points walked from the entry (in trace order, the last the
- * crossing's bank 0) and from the exit (in walking order, the last its bank 1), or null when no pair holds.
+ * crossing's bank 0) and from the exit (in walking order, the last its bank 1), or null when no pair holds. `free`, when
+ * given, is one condition more on a pair: its chord passes no existing vertex (C-0567).
  */
-function bankRoute(water: WaterRing, entry: LatticePoint, ja: number, exit: LatticePoint, jb: number, band: BankRouteBand): { into: LatticePoint[]; from: LatticePoint[] } | null {
+function bankRoute(water: WaterRing, entry: LatticePoint, ja: number, exit: LatticePoint, jb: number, band: BankRouteBand, free?: (a: LatticePoint, b: LatticePoint) => boolean): { into: LatticePoint[]; from: LatticePoint[] } | null {
   const ring = water.ring;
   const limit = bandLimit(band.bandCm);
   type End = { walk: LatticePoint[]; count: number; len: number };
@@ -268,6 +281,7 @@ function bankRoute(water: WaterRing, entry: LatticePoint, ja: number, exit: Latt
     for (let i = 0; i < eb.count && !shared; i += 1) shared = walked.has(k(eb.walk[i]));
     if (shared) continue;
     if (!sideHolds(a, b, band.ring, limit) || !chordInWater(water, a, b)) continue;
+    if (free !== undefined && !free(a, b)) continue;
     return { into: ea.walk.slice(0, ea.count), from: eb.walk.slice(0, eb.count) };
   }
   return null;
@@ -278,7 +292,7 @@ function bankRoute(water: WaterRing, entry: LatticePoint, ja: number, exit: Latt
  * landings is tested for a contact; a contact on a shore (`shore`, the water rings' vertex keys) takes the nearer bank,
  * any other contact, a chord leaving the water or SETTLE_ROUNDS rounds leave it not clear.
  */
-function settleChord(entry: LatticePoint, exit: LatticePoint, water: WaterRing, shore: ReadonlySet<string>, near: VerticesIn): { entry: LatticePoint; exit: LatticePoint; clear: boolean } {
+export function settleChord(entry: LatticePoint, exit: LatticePoint, water: WaterRing, shore: ReadonlySet<string>, near: VerticesIn): { entry: LatticePoint; exit: LatticePoint; clear: boolean } {
   let e = entry;
   let x = exit;
   for (let round = 0; round <= SETTLE_ROUNDS; round += 1) {
@@ -376,15 +390,98 @@ export function waterRings(water: WaterSet, k: Kernel, key: PlatKey = GROUND): W
   return out;
 }
 
+const keyOf = (q: XY): string => `${String(q.x)},${String(q.y)}`;
+
+/** One bank's walk on the ring `out`: the bank's index, the step from it back along the walk (−1 the entry's, 1 the exit's). */
+interface BankWalk {
+  /** The points walked, the boundary's own shore point first, the bank last. */
+  readonly pts: readonly LatticePoint[];
+  readonly step: 1 | -1;
+}
+
+/** Where the chord bank → other stands on the closed ring `out` (`other` the vertex after the bank, away from its walk): the bank's index, or −1. */
+function bankAt(out: readonly LatticePoint[], bank: XY, other: XY, step: 1 | -1): number {
+  const m = out.length;
+  return out.findIndex((v, i) => v.x === bank.x && v.y === bank.y && keyOf(out[(i - step + m) % m]) === keyOf(other));
+}
+
+/** The ring `out` without the vertices at `drop`, and without the keys of the points that stand on it no more in `keep`. */
+function dropAt(out: LatticePoint[], drop: readonly number[], keep: Set<string>): void {
+  const gone = new Set(drop);
+  const left = out.filter((_v, i) => !gone.has(i));
+  const still = new Set(left.map(keyOf));
+  for (const i of drop) if (!still.has(keyOf(out[i]))) keep.delete(keyOf(out[i]));
+  out.splice(0, out.length, ...left);
+}
+
+/**
+ * A walk back over shore the ring already follows, cut back in place (C-0567; the module comment): the farthest walked
+ * point that stands on the ring a second time on the walk's land side — looked for as far as the neighbouring crossing's
+ * bank (`banks`) — and everything between its two places leaves the ring. A loop that holds a pin is left as it is.
+ */
+function cutBack(out: LatticePoint[], walk: BankWalk, other: XY, banks: ReadonlySet<string>, pins: ReadonlySet<string>, keep: Set<string>): void {
+  const { pts, step } = walk;
+  const last = pts.length - 1;
+  const m = out.length;
+  const bank = bankAt(out, pts[last], other, step);
+  if (bank < 0) return;
+  const at = (d: number): number => (((bank + step * d) % m) + m) % m;
+  for (let q = last; q >= 0; q -= 1) {
+    const from = last - q;
+    const drop = [at(from)];
+    for (let d = from + 1; d < m; d += 1) {
+      const v = keyOf(out[at(d)]);
+      if (v === keyOf(pts[q])) {
+        if (!drop.some((i) => pins.has(keyOf(out[i])))) dropAt(out, drop, keep);
+        return;
+      }
+      if (banks.has(v) && v !== keyOf(pts[last])) break;
+      drop.push(at(d));
+    }
+  }
+}
+
+/**
+ * The walked points of a route made because its settled chord left the wall over the water, dropped where the wall can run
+ * straight from its last land point to the bank (C-0567): that side dry (`wet`), proved within the band, no pin dropped.
+ */
+function runStraight(out: LatticePoint[], walk: BankWalk, other: XY, pins: ReadonlySet<string>, keep: Set<string>, wet: WetSides, band: BankRouteBand): void {
+  const { pts, step } = walk;
+  const m = out.length;
+  const bank = bankAt(out, pts[pts.length - 1], other, step);
+  if (bank < 0 || m <= pts.length + 1) return;
+  const at = (d: number): number => (((bank + step * d) % m) + m) % m;
+  // The walk as it was laid (a walk cut back is no spur: it stands on the shore the ring follows).
+  if (pts.some((q, i) => keyOf(out[at(pts.length - 1 - i)]) !== keyOf(q))) return;
+  const land = out[at(pts.length)];
+  const drop = pts.slice(1).map((_q, i) => at(i + 1));
+  if (drop.some((i) => pins.has(keyOf(out[i]))) || wet.over(land, out[bank]) || !sideHolds(land, out[bank], band.ring, bandLimit(band.bandCm))) return;
+  dropAt(out, drop, keep);
+}
+
 /**
  * The boundary with its water crossings made (see the module comment): `ring` counter-clockwise lattice points, `pins`
  * the "x,y" keys of the points that must not move (a main gate in the water among them), `near` the arena's existing
  * vertices each chord's banks are settled on (the water rings' own vertices when absent), `band` the boundary and band a
  * crossing whose chord would leave the water may be routed along its banks within (C-0324; none routed when absent).
  * Returns the new ring, the crossings in boundary order and the keys of every point the trace must keep (the bank
- * points, the shore points a routed crossing walks and any boundary point kept in the water).
+ * points, the shore points a routed crossing walks and any boundary point kept in the water). Without a band the land sides
+ * beside a settled bank are not looked at and nothing is routed or cut back: `waterGates` alone calls so, and it reads a
+ * trace that is committed already. `shores` is each graze's stretch of bank, in boundary order (C-0700): the points from
+ * where the boundary meets the bank to where it leaves it. A crossing gives none, neither its chord nor a walk along a bank.
  */
-export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], near?: VerticesIn, band?: BankRouteBand): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string> } {
+export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], near?: VerticesIn, band?: BankRouteBand): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string>; shores: LatticePoint[][] } {
+  // The crossings to be routed whatever their chord (C-0567), named by their first cut; each round adds one or more.
+  const along = new Set<number>();
+  for (;;) {
+    const r = crossOnce(ring, pins, waters, near ?? ringVertices(waters), band, along);
+    if (r.again.length === 0) return { ring: r.ring, crossings: r.crossings, keep: r.keep, shores: r.shores };
+    for (const i of r.again) along.add(i);
+  }
+}
+
+/** One round of `crossWater`: `along` the crossings (by their cut) routed whatever their chord; `again` those it asks to add. */
+function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], src: VerticesIn, band: BankRouteBand | undefined, along: ReadonlySet<number>): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string>; shores: LatticePoint[][]; again: readonly number[] } {
   const n = ring.length;
   const keep = new Set<string>();
   const cuts: { s: number; t: number; w: number; j: number; u: number }[] = [];
@@ -398,7 +495,7 @@ export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<stri
       }
     });
   }
-  if (cuts.length === 0) return { ring: [...ring], crossings: [], keep };
+  if (cuts.length === 0) return { ring: [...ring], crossings: [], keep, shores: [], again: [] };
   cuts.sort((p, q) => p.s - q.s || p.t - q.t || p.w - q.w || p.j - q.j);
   const pointAt = (c: { s: number; t: number }): XY => {
     const a = ring[c.s];
@@ -411,7 +508,12 @@ export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<stri
   };
   const out: LatticePoint[] = [];
   const crossings: WaterCrossing[] = [];
+  const shores: LatticePoint[][] = [];
   const ringOf: WaterRing[] = [];
+  // Per crossing: the cut it starts at, and the two walks of a routed one (null otherwise).
+  const cutOf: number[] = [];
+  const walks: ({ into: BankWalk; from: BankWalk } | null)[] = [];
+  const free = (p: LatticePoint, q: LatticePoint): boolean => contactOn(landing(p, src), landing(q, src), src) === null;
   const push = (p: LatticePoint): void => {
     const last = out[out.length - 1];
     if (last === undefined || last.x !== p.x || last.y !== p.y) out.push(p);
@@ -469,14 +571,16 @@ export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<stri
         }
         push(end);
         keep.add(`${String(end.x)},${String(end.y)}`);
+        shores.push([entry, ...arc.vertices, end]);
         continue;
       }
     }
     const pinnedInside = between.some((v) => pins.has(`${String(v.x)},${String(v.y)}`));
     const chord = !pinnedInside && chordInWater(w, entry, end);
     // A chord leaving the water, no main gate between the banks: routed along its banks within the band (C-0324).
-    if (!chord && !pinnedInside && band !== undefined && waters[a.w] === w && waters[b.w] === w && (entry.x !== end.x || entry.y !== end.y)) {
-      const route = bankRoute(w, entry, a.j, end, b.j, band);
+    // So is one whose settled bank left the wall over the water, to a chord with nothing left to settle (C-0567).
+    if ((!chord || along.has(i)) && !pinnedInside && band !== undefined && waters[a.w] === w && waters[b.w] === w && (entry.x !== end.x || entry.y !== end.y)) {
+      const route = bankRoute(w, entry, a.j, end, b.j, band, along.has(i) ? free : undefined);
       if (route !== null) {
         const kept = [entry, ...route.into, ...[...route.from].reverse(), end];
         for (const v of kept) keep.add(`${String(v.x)},${String(v.y)}`);
@@ -487,6 +591,8 @@ export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<stri
         const bank1 = route.from.length === 0 ? end : route.from[route.from.length - 1];
         crossings.push({ body: w.body, entry: bank0, exit: bank1, chord: true, course: [bank0, bank1], clear: false, routed: true });
         ringOf.push(w);
+        cutOf.push(i);
+        walks.push({ into: { pts: [entry, ...route.into], step: -1 }, from: { pts: [end, ...route.from], step: 1 } });
         continue;
       }
     }
@@ -506,28 +612,76 @@ export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<stri
     if (course[course.length - 1].x !== end.x || course[course.length - 1].y !== end.y) course.push(end);
     crossings.push({ body: w.body, entry, exit: end, chord, course, clear: false });
     ringOf.push(w);
+    cutOf.push(i);
+    walks.push(null);
+  }
+  while (out.length > 1 && keyOf(out[0]) === keyOf(out[out.length - 1])) out.pop();
+  if (band !== undefined) {
+    const banks = new Set(crossings.flatMap((c) => [keyOf(c.entry), keyOf(c.exit)]));
+    const wet = along.size === 0 ? null : wetSides(waters.map((w) => w.ring), waters.length, crossings.map((c) => c.course));
+    walks.forEach((w, i) => {
+      if (w === null) return;
+      const { entry, exit } = crossings[i];
+      for (const [walk, other] of [[w.into, exit], [w.from, entry]] as const) {
+        if (walk.pts.length < 2) continue;
+        cutBack(out, walk, other, banks, pins, keep);
+        if (wet !== null && along.has(cutOf[i])) runStraight(out, walk, other, pins, keep, wet, band);
+      }
+    });
   }
   // Each chord's banks settled on the existing vertices, so the insertion lays it as one edge between them (N-54 (1)).
   const shore = new Set<string>();
   for (const w of waters) for (const ring of [w.ring, ...(w.holes ?? [])]) for (const q of ring) shore.add(`${String(q.x)},${String(q.y)}`);
-  const src = near ?? ringVertices(waters);
-  const moved = new Map<string, LatticePoint>();
-  const k = (q: XY): string => `${String(q.x)},${String(q.y)}`;
   const settled = crossings.map((c, i): WaterCrossing => {
     if (!c.chord) return c;
     const s = settleChord(c.entry, c.exit, ringOf[i], shore, src);
-    if (s.entry !== c.entry) moved.set(k(c.entry), s.entry);
-    if (s.exit !== c.exit) moved.set(k(c.exit), s.exit);
     return { body: c.body, entry: s.entry, exit: s.exit, chord: true, course: [s.entry, s.exit], clear: s.clear, ...(c.routed === true ? { routed: true } : {}) };
   });
-  if (moved.size === 0) return { ring: openRing(out), crossings: settled, keep };
-  const swap = (q: LatticePoint): LatticePoint => moved.get(k(q)) ?? q;
+  // The land side beside a bank the settling moved, over the water: the settling undone, the crossing routed along its
+  // banks in the next round, or — where that round found no route for it — left as it was made and not clear (C-0567).
+  const placed = swapped(out, crossings, settled);
+  if (band !== undefined && settled.some((c, i) => c.entry !== crossings[i].entry || c.exit !== crossings[i].exit)) {
+    const wet = wetSides(waters.map((w) => w.ring), waters.length, settled.map((c) => c.course));
+    const again: number[] = [];
+    settled.forEach((c, i) => {
+      const m = placed.length;
+      const e = c.entry === crossings[i].entry ? -1 : bankAt(placed, c.entry, c.exit, -1);
+      const x = c.exit === crossings[i].exit ? -1 : bankAt(placed, c.exit, c.entry, 1);
+      if (!(e >= 0 && wet.over(placed[(e + m - 1) % m], c.entry)) && !(x >= 0 && wet.over(c.exit, placed[(x + 1) % m]))) return;
+      again.push(cutOf[i]);
+      settled[i] = { ...crossings[i], clear: false };
+    });
+    if (again.some((i) => !along.has(i))) return { ring: placed, crossings: settled, keep, shores, again };
+    if (again.length > 0) return { ring: swapped(out, crossings, settled), crossings: settled, keep: keptOf(keep, crossings, settled), shores, again: [] };
+  }
+  return { ring: placed, crossings: settled, keep: keptOf(keep, crossings, settled), shores, again: [] };
+}
+
+/** Where each bank the settling moved stands now, by the key of its place before. */
+function movedBanks(before: readonly WaterCrossing[], after: readonly WaterCrossing[]): Map<string, LatticePoint> {
+  const moved = new Map<string, LatticePoint>();
+  before.forEach((c, i) => {
+    if (after[i].entry !== c.entry) moved.set(keyOf(c.entry), after[i].entry);
+    if (after[i].exit !== c.exit) moved.set(keyOf(c.exit), after[i].exit);
+  });
+  return moved;
+}
+
+/** The ring with its settled banks at their places. */
+function swapped(out: readonly LatticePoint[], before: readonly WaterCrossing[], after: readonly WaterCrossing[]): LatticePoint[] {
+  const moved = movedBanks(before, after);
+  return openRing(out.map((q) => moved.get(keyOf(q)) ?? q));
+}
+
+/** The kept points' keys with the settled banks' places in them. */
+function keptOf(keep: ReadonlySet<string>, before: readonly WaterCrossing[], after: readonly WaterCrossing[]): Set<string> {
+  const moved = movedBanks(before, after);
   const kept = new Set<string>();
   for (const q of keep) {
     const m = moved.get(q);
-    kept.add(m === undefined ? q : k(m));
+    kept.add(m === undefined ? q : keyOf(m));
   }
-  return { ring: openRing(out.map(swap)), crossings: settled, keep: kept };
+  return kept;
 }
 
 /** The water gate record of crossing `i` (C-0087): kind `water`, way null, its banks the two `gate_end` vertices. */

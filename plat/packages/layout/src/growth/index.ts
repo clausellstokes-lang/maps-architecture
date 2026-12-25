@@ -54,7 +54,7 @@ export type {
 } from './prune.js';
 // S5d's capacity check and the whole S5 run (./capacity.ts)
 export {
-  CAPACITY_TOLERANCE, capacityCheck, capacityStep, runS5, s5dStage, stageOneReach, standInDemand,
+  CAPACITY_TOLERANCE, capacityCheck, capacityStep, runS5, s5dStage, stageReach, standInDemand,
   syntheticRamp
 } from './capacity.js';
 export type {

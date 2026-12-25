@@ -1,20 +1,17 @@
-// F-WALL's trace rungs M0 builds (§5.2 F-WALL: "Trace (fixed before growth, gates pinned — S3 for stage 1, S5a later):
-// re-offset with a larger radius → topology-preserving union-simplify (booleans, §3.7) → …"; C-0085; M0-c-02).
-// Detection: the smoothed trace self-intersects (two sides within the attraction distance, or folding back) or crosses
-// the core (a reservation, or the previous enceinte at k ≥ 2).
+// F-WALL's trace rung M0 builds (§5.2 F-WALL: "Trace (fixed before growth, gates pinned — S3 for stage 1, S5a later): …
+// topology-preserving union-simplify (booleans, §3.7) → …"; C-0085, C-0650; M0-c-02). Detection: the smoothed trace
+// self-intersects (two sides within the attraction distance, or folding back) or crosses the core (a reservation, or the
+// previous enceinte at k ≥ 2).
 //
-// * The re-offset (C-0226 (6)): the trace's region re-offset out and back by the band's radius — the closing of the
-//   region by a disc of radius `searchBandM` (the union of the region with its buffer, less the buffer of that union's
-//   boundary), whose outer ring fills every notch narrower than twice the band and departs from the trace by at most
-//   the band; each pin must still lie on it (within the attraction distance), where it is put back as a vertex.
-// * The union-simplify: the trace's region under the non-zero rule (`booleans`' union), its outer ring — a crossing
-//   resolved, the pinched-off loop dropped — with every pin on it; the caller simplifies it (the kernel's
-//   topology-preserving `simplify`) and checks it as any trace.
-// Both build only through the kernel's `buffer` and `booleans` (§3.7); a rung whose result fails the caller's checks is
-// reported `held: false` and the next rung runs; the later rungs (open chains anchored on a barrier, arterial diversion,
-// posterns, the setback cut) are M1's and the raised-way rung M3a's (C-0085), so a trace no M0 rung repairs is refused.
-import { booleans, buffer, err, type KernelResult, type LatticePoint, type Ring } from '@plat/kernel';
-import { area2, bandBreaches, bandLimit, ccw, crossesCore, d2, footOn, inside, lat, openRing, selfTouches, TOUCH_CM } from './plane.js';
+// The union-simplify: the trace's region under the non-zero rule (`booleans`' union, the exact engine), its outer ring — a
+// crossing resolved, the pinched-off loop dropped — with every pin on it and its near points thinned (`thinned`: the exact
+// engine may leave sides shorter than the attraction distance); the caller simplifies it (the kernel's topology-preserving
+// `simplify`) and checks it as any trace. A result that fails the caller's checks is reported `held: false`; a refusal of
+// the engine that is not an empty region keeps its own code and text and refuses the stage. The re-offset is gone (C-0650:
+// what it closed were loops the pull had tied); the later rungs (open chains anchored on a barrier, arterial diversion,
+// posterns, the setback cut) are M1's and the raised-way rung M3a's (C-0085), so a trace the rung does not repair is refused.
+import { booleans, err, type KernelResult, type LatticePoint, type Ring } from '@plat/kernel';
+import { area2, bandBreaches, bandLimit, ccw, crossesCore, d2, footOn, inside, lat, openRing, selfTouches, sideHolds, thereAndBack, TOUCH_CM } from './plane.js';
 import type { XY } from './types.js';
 import type { WetSides } from './wet.js';
 
@@ -28,13 +25,16 @@ export function defectOf(line: readonly XY[], core: readonly (readonly XY[])[]):
 /**
  * Does a rung's trace hold? Null when it is simple, encloses and does not cross the core, has no side over a barred ring
  * but a water gate's course over its water (`wet`, when given; N-54 (1)) and every side is proved to keep the band of
- * the boundary `ring` (§4.2 S3 (9)'s 40 m; `bandBreaches`, C-0232 (2)); else what fails, in that order (C-0226 (6)).
+ * the boundary `ring` (§4.2 S3 (9)'s 40 m; `bandBreaches`, C-0232 (2)) or of one of the stretches of bank that stand for
+ * it (`shores`, C-0700); else what fails, in that order (C-0226 (6)).
  */
-export function rungVerdict(cand: readonly XY[], ring: readonly XY[], bandCm: number, core: readonly (readonly XY[])[], wet?: WetSides): 'self_touch' | 'core' | 'water' | 'band' | null {
+export function rungVerdict(cand: readonly XY[], ring: readonly XY[], bandCm: number, core: readonly (readonly XY[])[], wet?: WetSides, shores: readonly (readonly XY[])[] = []): 'self_touch' | 'core' | 'water' | 'band' | null {
   const d = defectOf(cand, core);
   if (d !== null) return d;
   if (wet !== undefined && wet.firstOver(cand) >= 0) return 'water';
-  return bandBreaches(cand, ring, bandLimit(bandCm)).length > 0 ? 'band' : null;
+  const limit = bandLimit(bandCm);
+  const banks = shores.map(thereAndBack);
+  return bandBreaches(cand, ring, limit).some((i) => !banks.some((b) => sideHolds(cand[i], cand[i + 1 === cand.length ? 0 : i + 1], b, limit))) ? 'band' : null;
 }
 
 /** The ring of `rings` that stands for the trace: the counter-clockwise one holding the core's first point, else the largest. */
@@ -77,43 +77,41 @@ export function placePins(ring: readonly LatticePoint[], pins: readonly LatticeP
   return cur;
 }
 
-/** The ring closed (its first point repeated last), as `buffer` reads a chain. */
-function closedChain(ring: readonly LatticePoint[]): LatticePoint[] {
-  return [...ring, ring[0]];
-}
-
 /**
- * The re-offset rung: the closing of the line's region by a disc of `radiusCm` (see the module comment), its outer ring
- * with the pins put back; E_DEGENERATE `empty` when nothing is left, `fixed` when a pin is lost.
+ * The ring with each point nearer than the attraction distance to the one kept before it dropped, never a pin; where a pin
+ * follows such a point the point gives way to it, and round the seam the same.
  */
-export function reoffset(line: readonly LatticePoint[], radiusCm: number, pins: readonly LatticePoint[], core: readonly (readonly XY[])[]): KernelResult<LatticePoint[]> {
-  const region = booleans('union', [ccw(line)], [], 'nonzero', { by: 'overlay' });
-  if (!region.ok) return err(region.code, region.detail);
-  const grown = buffer(region.value.map((r) => closedChain(openRing(r))), radiusCm, 'round', 'round', { by: 'overlay' });
-  if (!grown.ok) return err(grown.code, grown.detail);
-  const dilated = booleans('union', region.value, grown.value, 'nonzero', { by: 'overlay' });
-  if (!dilated.ok) return err(dilated.code, dilated.detail);
-  const rim = buffer(dilated.value.map((r) => closedChain(openRing(r))), radiusCm, 'round', 'round', { by: 'overlay' });
-  if (!rim.ok) return err(rim.code, rim.detail);
-  const closed = booleans('difference', dilated.value, rim.value, 'nonzero', { by: 'overlay' });
-  if (!closed.ok) return err(closed.code, closed.detail);
-  const outer = outerOf(closed.value, core);
-  if (outer === null) return { ok: false, code: 'E_DEGENERATE', detail: 'empty' };
-  const placed = placePins(outer, pins);
-  if (placed === null) return { ok: false, code: 'E_DEGENERATE', detail: 'fixed' };
-  return { ok: true, value: placed.map((p) => lat(p)), warnings: [] };
+export function thinned(ring: readonly LatticePoint[], pins: readonly LatticePoint[]): LatticePoint[] {
+  const t2 = TOUCH_CM * TOUCH_CM;
+  const isPin = (p: XY): boolean => pins.some((r) => r.x === p.x && r.y === p.y);
+  const out: LatticePoint[] = [];
+  for (const p of ring) {
+    const last = out[out.length - 1];
+    if (last !== undefined && d2(last, p) < t2) {
+      if (!isPin(p)) continue;
+      if (!isPin(last)) out.pop();
+    }
+    out.push(p);
+  }
+  while (out.length > 3 && d2(out[out.length - 1], out[0]) < t2) {
+    if (!isPin(out[out.length - 1])) out.pop();
+    else if (!isPin(out[0])) out.shift();
+    else break;
+  }
+  return out;
 }
 
 /**
- * The union-simplify rung's union: the line's region under the non-zero rule, its outer ring with the pins put back;
- * E_DEGENERATE `empty` / `fixed` as `reoffset`.
+ * The union-simplify rung's union: the line's region under the non-zero rule, its outer ring with the pins put back and
+ * its near points thinned. Refused E_DEGENERATE `empty` where nothing is left, `fixed` where a pin is lost; any other
+ * refusal is the engine's own (C-0650).
  */
 export function unionOuter(line: readonly LatticePoint[], pins: readonly LatticePoint[], core: readonly (readonly XY[])[]): KernelResult<LatticePoint[]> {
-  const region = booleans('union', [ccw(line)], [], 'nonzero', { by: 'overlay' });
+  const region = booleans('union', [ccw(line)], [], 'nonzero', { by: 'exact' });
   if (!region.ok) return err(region.code, region.detail);
   const outer = outerOf(region.value, core);
   if (outer === null) return { ok: false, code: 'E_DEGENERATE', detail: 'empty' };
   const placed = placePins(outer, pins);
   if (placed === null) return { ok: false, code: 'E_DEGENERATE', detail: 'fixed' };
-  return { ok: true, value: placed, warnings: [] };
+  return { ok: true, value: thinned(placed, pins), warnings: [] };
 }

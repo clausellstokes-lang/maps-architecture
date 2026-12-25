@@ -23,7 +23,7 @@ import {
 } from '@plat/kernel';
 import type { Lifecycle, WaterBody, WaterSet } from '@plat/model';
 import { parseTable, tableView, type TableView } from '@plat/tables';
-import { commitOuterRing, commitS3Slice, flatFixture, s3Slice, type CommitOptions, type CostField, type FlatFixtureOptions, type S3Commit, type S3Slice, type Site } from '../../src/index.js';
+import { commitOuterRing, commitS3Slice, flatFixture, s3Slice, type CommitOptions, type FlatFixtureOptions, type S3Commit, type S3Slice, type Site } from '../../src/index.js';
 
 export const GROUND: PlatKey = { layer: 'ground', part: 0 };
 
@@ -48,7 +48,22 @@ export function smallSite(seed: number, opts: FlatFixtureOptions = {}): Site {
   return flatFixture(seed, { frameAreaHa: 400, walledHa: 30, ...opts });
 }
 
-/** A committed slice: the site, the slice, the arena, the kernel and the commit. */
+/** The variable that sets how much of the three long seed files runs (s3seeds, s5seeds, q173sites; N-72, C-0567). */
+export const SITE_SEEDS_VAR = 'PLAT_SITE_SEEDS';
+
+/**
+ * How much of the three long seed files runs: `full`, their whole lists (about three and a half hours at one worker), or,
+ * with the variable unset, `reduced` (one derivation a cell). Read here and nowhere else in the folder
+ * (siteseeds.test.ts); the fuzz size PLAT_FUZZ_RUNS has no say in it. Any other value is an error.
+ */
+export function siteSeeds(env: Readonly<Record<string, string | undefined>> = process.env): 'full' | 'reduced' {
+  const v = env[SITE_SEEDS_VAR];
+  if (v === undefined) return 'reduced';
+  if (v === 'full') return 'full';
+  throw new Error(`${SITE_SEEDS_VAR} is '${v}': set it to 'full' for the whole seed lists, or leave it unset for the reduced cells`);
+}
+
+/** A committed slice: the site, the slice as its wall was laid (`S3Commit.slice`, the gates where they stand), the arena, the kernel and the commit. */
 export interface Committed {
   site: Site;
   slice: S3Slice;
@@ -64,7 +79,7 @@ export function commitSite(site: Site, opts: CommitOptions = {}, prepare?: (k: K
   if (prepare !== undefined) prepare(k);
   const r = commitS3Slice(slice, k, opts);
   if (!r.ok) throw new Error(`support: the slice's commits were refused: ${r.code} ${r.detail}`);
-  return { site, slice, plat, k, commit: r.value };
+  return { site, slice: r.value.slice, plat, k, commit: r.value };
 }
 
 const CACHE = new Map<string, Committed>();
@@ -261,6 +276,24 @@ export function densify(corners: readonly (readonly [number, number])[], step = 
   return out;
 }
 
+/**
+ * The 600 m square with a slot 2 m wide and 100 m deep in its north side, bent every 10 m by 12 m: a point every 10 m on its
+ * west wall and every metre on its east one, so the smoothing draws the west wall's corners over the east wall.
+ */
+export function bentSlot(): LatticePoint[] {
+  const mid = (y: number): number => {
+    const u = ((30000 - y) / 1000) % 2;
+    return 600 * (u < 1 ? 1 - 2 * u : 2 * u - 3);
+  };
+  const wall = (step: number, off: number): (readonly [number, number])[] => Array.from({ length: 10000 / step + 1 }, (_u, i) => [Math.round(mid(30000 - i * step) + off), 30000 - i * step] as const);
+  const east = wall(100, 100);
+  const west = wall(1000, -100).reverse();
+  const rest = densify([[west[west.length - 1][0], 30000], [-30000, 30000], [-30000, -30000], [30000, -30000], [30000, 30000], [east[0][0], 30000]]);
+  // `rest` closes along the north side; that stretch, over the slot, is not the boundary's.
+  const end = rest.findIndex((q) => q.x === east[0][0] && q.y === 30000);
+  return [...rest.slice(0, end), ...east.map(([x, y]) => P(x, y)), ...west.slice(0, -1).map(([x, y]) => P(x, y))];
+}
+
 // ---- C-0087's synthetic water face -------------------------------------------------------------------------------------
 
 /** A river band from y0 to y1 between x0 and x1 (a closed ring, counter-clockwise). */
@@ -308,8 +341,8 @@ export const RIVER = riverRing(30000, 34000, -200000, 200000);
 export const RIVER_DECK = { id: 'bridge:1', a: P(30000, 0), b: P(34000, 0) };
 
 /** The river site's slice committed (cached per seed): the outer ring, the hand-built water, then the slice's commits. */
-export function riverCommitted(seed: number, costField?: CostField, tag = ''): Committed & { water: WaterSet } {
-  const key = `river:${String(seed)}:${tag}`;
+export function riverCommitted(seed: number): Committed & { water: WaterSet } {
+  const key = `river:${String(seed)}`;
   let c = CACHE.get(key) as (Committed & { water: WaterSet }) | undefined;
   if (c === undefined) {
     const site = flatFixture(seed, { water: { faces: [RIVER], decks: [RIVER_DECK] } });
@@ -318,9 +351,9 @@ export function riverCommitted(seed: number, costField?: CostField, tag = ''): C
     const m = commitOuterRing(site, k);
     if (!m.ok) throw new Error('support: the outer ring was refused');
     const water = handBuildWater(k, RIVER);
-    const r = commitS3Slice(slice, k, { outerRing: 'present', water, ...(costField === undefined ? {} : { costField }) });
+    const r = commitS3Slice(slice, k, { outerRing: 'present', water });
     if (!r.ok) throw new Error(`support: the river slice's commits were refused: ${r.code} ${r.detail}`);
-    c = { site, slice, plat, k, commit: r.value, water };
+    c = { site, slice: r.value.slice, plat, k, commit: r.value, water };
     CACHE.set(key, c);
   }
   return c;
@@ -369,8 +402,10 @@ export interface SliceRoutes {
 /**
  * The stops' corridors along their actual paths (N-26's P4), per enceinte: stage 1 — each gate's route as S3 planned it,
  * its whole length, run on to the frame's edge where it ends at the rim (the path the stage-1 strips are cut by); k ≥ 2 —
+ * the road that stands through the gate, end to end (`standingRoad`, this file's own reading of the arena; C-0567), else
  * the stand-in along the trace's normal at the gate, the trace's own neighbours of the gate (the wall's vertices that end
- * no setback line) giving the normal (M0-c-04's stageStops).
+ * no setback line) giving the normal (M0-c-04's stageStops). A road counts once for each of its sides, as a pair of
+ * points in which only a true end of that road carries the end mark: every reader below uses a path's leading pair.
  */
 export function stopPaths(p: Plat, enceintes: readonly EnceinteRef[], slice: SliceRoutes, reachCm = 4 * (800 + 1500)): { stage: number; paths: { pts: LatticePoint[]; ends: [boolean, boolean] }[] }[] {
   const key = (q: { x: number; y: number }): string => `${String(q.x)},${String(q.y)}`;
@@ -424,10 +459,16 @@ export function stopPaths(p: Plat, enceintes: readonly EnceinteRef[], slice: Sli
       }
       return cur;
     };
+    const roads = roadsOf(p);
     for (const g of enc.gates) {
       const at = verticesWith(p, 'gate', g);
       if (at.length !== 1) continue;
       const q = at[0];
+      const road = standingRoad(roads, q);
+      if (road !== null) {
+        for (let i = 0; i + 1 < road.length; i += 1) paths.push({ pts: [road[i], road[i + 1]], ends: [i === 0, i + 2 === road.length] });
+        continue;
+      }
       const nb = (adj.get(key(q)) ?? []).map((w) => along(q, w));
       if (nb.length !== 2) continue;
       const dx = nb[1].x - nb[0].x;
@@ -438,6 +479,49 @@ export function stopPaths(p: Plat, enceintes: readonly EnceinteRef[], slice: Sli
     }
     return { stage: enc.stage, paths };
   });
+}
+
+/** Each way of the arena as its vertices' neighbours along it, the ways in the order of the arena's edges. */
+function roadsOf(p: Plat): Map<string, Map<string, LatticePoint[]>> {
+  const out = new Map<string, Map<string, LatticePoint[]>>();
+  for (const e of edgesWith(p, 'way')) {
+    for (const r of e.rows) {
+      if (r.role !== 'way') continue;
+      const m = out.get(r.entity) ?? new Map<string, LatticePoint[]>();
+      out.set(r.entity, m);
+      for (const [u, v] of [[e.a, e.b], [e.b, e.a]] as const) {
+        const l = m.get(`${String(u.x)},${String(u.y)}`) ?? [];
+        l.push(v);
+        m.set(`${String(u.x)},${String(u.y)}`, l);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * The road that stands through q, end to end: the first way of which exactly two edges meet at q, walked from there both
+ * ways as far as it runs on without branching; null when no way passes q (one that ends there does not).
+ */
+function standingRoad(roads: ReadonlyMap<string, ReadonlyMap<string, readonly LatticePoint[]>>, q: LatticePoint): LatticePoint[] | null {
+  const at = (z: LatticePoint): string => `${String(z.x)},${String(z.y)}`;
+  for (const m of roads.values()) {
+    const nb = m.get(at(q)) ?? [];
+    if (nb.length !== 2) continue;
+    const walk = (first: LatticePoint): LatticePoint[] => {
+      const out = [first];
+      let prev = q;
+      for (;;) {
+        const cur = out[out.length - 1];
+        const on = (m.get(at(cur)) ?? []).filter((z) => at(z) !== at(prev));
+        if (on.length !== 1 || at(on[0]) === at(q)) return out;
+        prev = cur;
+        out.push(on[0]);
+      }
+    };
+    return [...walk(nb[0]).reverse(), q, ...walk(nb[1])];
+  }
+  return null;
 }
 
 /**

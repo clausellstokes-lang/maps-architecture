@@ -3,23 +3,27 @@
 // the stage-2 enceinte and its gates, the S5b roads' ways and junctions, T one field re-settled (never recomputed per
 // stage), the run deterministic, the Stage declarations, a folded stage's bookkeeping.
 import { describe, expect, it } from 'vitest';
-import { STAGES, type ConcernId, type Kernel, type KernelTx, type StageId, type Stream } from '@plat/kernel';
+import { STAGES, type ConcernId, type Kernel, type KernelTx, type LatticePoint, type StageId, type Stream } from '@plat/kernel';
 import { lineageHash, TOWN_ROOT, type StageContext } from '@plat/model';
 import { flatFixture, type EnceinteEnv } from '../../../src/index.js';
+import { stageBoundary, withPins } from '../../../src/growth/boundary.js';
 import { growthStart, mainRoadsStep, mainRoadStream, runS5ab, s5aStage, s5bStage, traceStep, type GrowthState } from '../../../src/growth/mainRoads.js';
-import { recountC, s5bStatistics, violations } from './checks.js';
-import { baseRun, cityGrown, grow, GROUND, P, roleEdges, verticesWith } from './support.js';
+import { gapOf, recountC, s5bStatistics, violations } from './checks.js';
+import { baseRun, cityGrown, grow, GROUND, insideRing, P, roleEdges, verticesWith } from './support.js';
 
-/** Seed 2's S5b roads: each way, the way it leaves and its junction there (N-20; read on the committed tree). */
+/** Seed 2's S5b roads: each way, the way it leaves and its junction there (N-20; read on the tree of round S9). */
 const FROM_SEED_2: readonly string[] = [
-  'way:14 way:13 -7422,77862',
-  'way:15 way:11 12015,-94144',
-  'way:16 way:7 77028,49706',
-  'way:17 way:13 -10717,95941',
-  'way:18 way:1 84997,-41209',
-  'way:19 way:15 -33425,-79288',
-  'way:20 way:15 -10662,-85885',
+  'way:14 way:7 -54733,-47690',
+  'way:15 way:1 -62529,78528',
+  'way:16 way:14 -10182,-77901',
+  'way:17 way:11 103296,-4382',
+  'way:18 way:5 75140,68647',
+  'way:19 way:9 11603,98713',
+  'way:20 way:1 -62529,78528',
 ];
+
+/** Two walls, whatever the seed draws (Q293): for the tests that read a second one. */
+const TWO = { rings: { walls: 2, growth: 1.6 } } as const;
 
 describe('S5a / S5b on the CITY fixture', () => {
   it('every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T)', { timeout: 300_000 }, () => {
@@ -27,10 +31,15 @@ describe('S5a / S5b on the CITY fixture', () => {
   });
 
   it('the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled', { timeout: 300_000 }, () => {
-    const g = cityGrown(1);
+    const g = cityGrown(1, TWO);
     const [s1, s2, s3] = g.growth.stages;
     expect([s1.regime, s2.regime, s3.regime]).toEqual(['dense_core', 'walled_rings', 'ribbon']);
     expect([s1.walled, s2.walled, s3.walled]).toEqual([true, true, false]);
+    // Each boundary says how its set was taken: the walled ones rounded (stage 1 with nothing held), the ribbon by its reach
+    // over water; so stage 1's, laid again with other pins, is S3's set.
+    expect([s1, s2, s3].map((s) => [s.boundary?.roundReachCm, s.boundary?.spanReachCm])).toEqual([[15_000, undefined], [15_000, undefined], [undefined, 15_000]]);
+    expect([s1.boundary?.held, s2.boundary?.held === null]).toEqual([null, false]);
+    if (s1.boundary !== null) expect(withPins(s1.boundary, []).set.selected).toEqual(g.slice.levelSet.selected);
     // Stage 2: N_2 = 8 by the land law on 220 ha, c = 7 (S4's seven arterials), one primary spawned and served.
     expect(s2.count.n).toBe(8);
     expect(s2.crossings.length).toBe(7);
@@ -127,7 +136,7 @@ describe('S5a / S5b on the CITY fixture', () => {
   // Each S5b road's junction on seed 2 (N-20; C-0452 (20)): the way vertex its course leaves — the candidate nearest the
   // course's first ring node — pinned, with the way it lies on.
   it('pins the junction each S5b road leaves on seed 2', { timeout: 300_000 }, () => {
-    const g = cityGrown(2);
+    const g = cityGrown(2, TWO);
     const got = g.growth.stages.flatMap((s) => s.roads.map((r) => `${r.way.id} ${r.from.way} ${String(r.from.at.x)},${String(r.from.at.y)}`));
     expect(got).toEqual(FROM_SEED_2);
   });
@@ -281,7 +290,7 @@ describe('the steps and the Stage declarations', () => {
 // holds on each, and each branch is the one named.
 describe('S5a / S5b on the frames whose stages take the other branches', () => {
   it('N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1)', { timeout: 300_000 }, () => {
-    const g = grow(flatFixture(1, { frameAreaHa: 900, walledHa: 90 }));
+    const g = grow(flatFixture(1, { frameAreaHa: 900, walledHa: 90, ...TWO }));
     expect(violations(g)).toEqual([]);
     const s2 = g.growth.stages[1];
     expect(s2.walled).toBe(true);
@@ -290,8 +299,8 @@ describe('S5a / S5b on the frames whose stages take the other branches', () => {
     expect(s2.gates.filter((x) => x.kind === 'main').length).toBe(s2.crossings.length);
   });
 
-  it('a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 1)', { timeout: 300_000 }, () => {
-    const g = grow(flatFixture(1, { frameAreaHa: 240 }));
+  it('a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, seed 3)', { timeout: 300_000 }, () => {
+    const g = grow(flatFixture(3, { frameAreaHa: 240, ...TWO }));
     expect(violations(g)).toEqual([]);
     const s3 = g.growth.stages[2];
     expect(s3.boundary?.capped).toBe(true);
@@ -302,12 +311,52 @@ describe('S5a / S5b on the frames whose stages take the other branches', () => {
     expect(s3.short).toBeGreaterThan(0);
   });
 
-  it('a destination whose every course meets a standing way is unserved `invalid`, each level\'s fault named, no road (400 ha, seed 3)', { timeout: 300_000 }, () => {
-    const g = grow(flatFixture(3, { frameAreaHa: 400, walledHa: 30 }));
-    // Every promise but the one this destination breaks by design: each spawned primary served.
-    expect(violations(g)).toEqual([`seed 3: stage 3: 0 primaries added for N_k 5 − c 4 (unserved ${JSON.stringify(g.growth.stages[2].unserved)})`]);
-    const s3 = g.growth.stages[2];
-    expect(s3.unserved).toEqual([{ stage: 3, pick: 0, why: 'invalid', faults: ['way', 'way', 'way', 'way'] }]);
-    expect(s3.roads).toEqual([]);
+  it('a destination whose every course meets a standing way is unserved `invalid`, each level\'s fault named, no road (a made case)', { timeout: 300_000 }, () => {
+    // Stage 3 on the 400 ha site, its standing roads replaced by two laid by hand where the ring is widest: a
+    // straight road out through the edge, and a loop 5 m to either side of it whose corners are junctions. Every road must
+    // leave a vertex of the first, for a junction starts none, and no course from there gets out of the loop.
+    const b = baseRun(flatFixture(3, { frameAreaHa: 400, walledHa: 30, ...TWO }));
+    const state = growthStart({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k });
+    const stream = mainRoadStream(b.slice);
+    expect(mainRoadsStep(state, 2, stream).ok).toBe(true);
+    expect(traceStep(state, 2).ok).toBe(true);
+    const c = b.slice.site.centre;
+    // The bearing where the ring outside the wall is widest, at least 8 degrees from every road through that wall.
+    const edge = stageBoundary(state.field, 3, b.slice.site.land, { enclosure: state.enclosure, spanReachCm: 15_000 }).set.outline;
+    const wall = state.stages[1].wall ?? [];
+    const taken = [...state.stages[1].crossings, ...state.stages[1].picks].map((x) => x.bearingCdeg);
+    const on = (bearing: number, along: number, across: number): LatticePoint => {
+      const th = ((9_000 - bearing) * Math.PI) / 18_000;
+      return P(Math.round(c.x + Math.cos(th) * along - Math.sin(th) * across), Math.round(c.y + Math.sin(th) * along + Math.cos(th) * across));
+    };
+    const until = (ring: readonly LatticePoint[], bearing: number): number => {
+      let d = 0;
+      while (insideRing(ring, on(bearing, d, 0))) d += 100;
+      return d;
+    };
+    const bearings = Array.from({ length: 72 }, (_u, i) => 500 * i).filter((x) => taken.every((t) => gapOf(t, x) >= 800));
+    const best = bearings.reduce((m, x) => (until(edge, x) - until(wall, x) > until(edge, m) - until(wall, m) ? x : m));
+    const near = until(wall, best);
+    expect(until(edge, best) - near).toBeGreaterThan(4_000);
+    const at = (along: number, across: number): LatticePoint => on(best, along, across);
+    const spec: KernelTx = { key: GROUND, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: STAGES.S5 as StageId }, stage: STAGES.S5 as StageId, rederivesFrom: STAGES.S5 as StageId, workLimit: 1_000_000 };
+    const road = Array.from({ length: 12 }, (_u, i) => at(near + 2_600 + 1_000 * i, 0));
+    const loop = [at(near + 2_000, -500), at(near + 15_000, -500), at(near + 15_000, 500), at(near + 2_000, 500)];
+    const laid = b.k.tx(spec, (o) => {
+      const r = b.k.geom.insertChain(o, road, [{ role: 'way', entity: 'way:hand' }], 'mandatory', {});
+      return r.ok ? b.k.geom.insertChain(o, loop, [{ role: 'way', entity: 'way:loop' }], 'mandatory', { closed: true, knots: loop.map((_p, i) => ({ index: i, role: 'junction', ordinal: 0, entity: `junction:hand${String(i)}` })) }) : r;
+    });
+    expect(laid.ok ? 'ok' : `${laid.code} ${laid.detail}`).toBe('ok');
+    state.ways = ['way:hand', 'way:loop'].map((id) => ({ ...state.ways[0], id }));
+    state.junctions = loop.map((_p, i) => ({ ...state.junctions[0], id: `junction:hand${String(i)}`, vertex: { role: 'junction', entity: `junction:hand${String(i)}`, ordinal: 0 } }));
+    const version = b.plat.version;
+    const r3 = mainRoadsStep(state, 3, stream);
+    if (!r3.ok) throw new Error(r3.detail);
+    expect(r3.value.crossings.map((x) => x.way)).toEqual(['way:hand', 'way:loop', 'way:loop']);
+    expect(r3.value.picks.length).toBe(r3.value.count.n - 3);
+    expect(r3.value.picks.length).toBeGreaterThan(0);
+    expect(r3.value.unserved).toEqual(r3.value.picks.map((p) => ({ stage: 3, pick: p.ordinal, why: 'invalid', faults: ['way', 'way', 'way', 'way'] })));
+    expect(r3.value.roads).toEqual([]);
+    expect(b.plat.version).toBe(version);
   });
 });

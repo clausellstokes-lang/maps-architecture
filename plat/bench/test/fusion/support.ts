@@ -1,6 +1,6 @@
 // M0-c-06's test support: the test size of the flat fixture (C-0264 (10): a 900 ha frame, 30 ha walled — every growth
-// stage runs, K = 3), at which one derivation takes seconds; the CITY size is the harness's run.
-export const TEST_SIZE = Object.freeze({ frameHa: 900, walledHa: 30 });
+// stage runs, K = 3), at which one derivation takes seconds; two walls whatever the seed draws (Q293), for on 30 ha a smaller first wall grows no side street; the CITY size is the harness's run.
+export const TEST_SIZE = Object.freeze({ frameHa: 900, walledHa: 30, rings: { walls: 2, growth: 1.6 } } as const);
 
 import type { SeedRecord } from '../../src/fusion/index.js';
 

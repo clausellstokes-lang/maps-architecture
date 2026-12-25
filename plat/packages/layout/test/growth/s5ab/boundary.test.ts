@@ -1,12 +1,14 @@
 // S5a's boundary (§4.4 S5a *Boundary*; C-0017; C-0244): stage 1's is S3's contour; for k ≥ 2 the land of
 // {T ≤ t_k} ∪ enclosure(k − 1) equals stages 1 … k's land within one cell, the union holds the enclosure, the capped
-// case reports its shortfall and a capped stage that adds no land folds; the outline keeps its pins; the crossings of
+// case reports its shortfall and a capped stage that adds no land folds; the outline keeps its pins; the two reaches a
+// boundary is asked with and carries, a walled stage's rounding and an unwalled one's over water; the crossings of
 // ways with an outline and the outline with points put in. On slices only (no arena).
 import { describe, expect, it } from 'vitest';
 import type { LatticePoint } from '@plat/kernel';
-import { flatFixture, s3Slice, type S3Slice } from '../../../src/index.js';
-import { boundaryCrossings, crossingsThrough, HA_CM2, insertOnOutline, landOf, squareGates, stageBoundary, unionField, withPins, type WayLine } from '../../../src/growth/boundary.js';
+import { flatFixture, levelSet, s3Slice, type Field, type S3Slice } from '../../../src/index.js';
+import { boundaryCrossings, crossingsThrough, HA_CM2, insertOnOutline, landOf, setAsked, squareGates, stageBoundary, unionField, withPins, type WayLine } from '../../../src/growth/boundary.js';
 import { selfTouches } from '../../../src/enceinte/plane.js';
+import { sharpest } from './checks.js';
 import { P } from './support.js';
 
 const SLICES = new Map<string, S3Slice>();
@@ -19,6 +21,9 @@ function slice(seed: number, frameAreaHa?: number): S3Slice {
   }
   return s;
 }
+
+/** walls.json's `trace.edgeReachM`, in cm. */
+const REACH_CM = 15_000;
 
 /** The land of the union recounted here: interior dry nodes with T ≤ t or in the enclosure. */
 function unionLand(s: S3Slice, T: Float64Array, t: number, enclosure: Uint8Array | null): number {
@@ -33,7 +38,8 @@ function unionLand(s: S3Slice, T: Float64Array, t: number, enclosure: Uint8Array
 describe('stageBoundary', () => {
   it('stage 1 is S3\'s contour: its threshold, its selection, its contour', { timeout: 60_000 }, () => {
     const s = slice(1);
-    const b = stageBoundary(s.field, 1, s.site.land);
+    const b = stageBoundary(s.field, 1, s.site.land, { roundReachCm: REACH_CM });
+    expect([b.roundReachCm, b.held]).toEqual([REACH_CM, null]);
     expect(b.threshold.t).toBe(s.threshold.t);
     expect(b.landCm2).toBe(s.threshold.landCm2);
     expect([...b.set.selected]).toEqual([...s.levelSet.selected]);
@@ -48,7 +54,7 @@ describe('stageBoundary', () => {
       const s = slice(seed);
       const cell = s.lattice.cellAreaCm2;
       let enclosure = s.levelSet.selected;
-      for (const k of [2, 3]) {
+      for (let k = 2; k <= s.site.land.stagesHa.length; k += 1) {
         const b = stageBoundary(s.field, k, s.site.land, { enclosure });
         let asked = 0;
         for (let j = 0; j < k; j += 1) asked += s.site.land.stagesHa[j] * HA_CM2;
@@ -68,6 +74,78 @@ describe('stageBoundary', () => {
         enclosure = b.set.selected;
       }
     }
+  });
+
+  it("a walled stage's boundary is rounded over the enclosure it is handed, and withPins lays the same set again", { timeout: 60_000 }, () => {
+    const s = slice(1);
+    const land = s.site.land;
+    const keep = s.levelSet.selected;
+    const b = stageBoundary(s.field, 2, land, { enclosure: keep, roundReachCm: REACH_CM });
+    const own = stageBoundary(s.field, 2, land, { enclosure: keep });
+    // The threshold and its land are read before the rounding; the set is the rounding's, asked for a later stage with the
+    // enclosure itself held, no copy (`levelSet` knows a set again by it).
+    expect([b.threshold, b.landCm2, b.addedCm2]).toEqual([own.threshold, own.landCm2, own.addedCm2]);
+    expect(b.held).toBe(keep);
+    expect(setAsked(b)).toEqual({ round: { reachCm: REACH_CM, keep, first: false } });
+    expect(setAsked(stageBoundary(s.field, 1, land, { roundReachCm: REACH_CM }))).toEqual({ round: { reachCm: REACH_CM, keep: null, first: true } });
+    const rounded = levelSet(unionField(s.field, keep), own.threshold.t, { round: { reachCm: REACH_CM, keep, first: false } });
+    expect(b.set.selected).toEqual(rounded.selected);
+    expect(b.set.outline).toEqual(rounded.outline);
+    expect(b.set.selected).not.toEqual(own.set.selected);
+    expect(Math.abs(landOf(s.field, b.set.selected) - b.landCm2)).toBeLessThanOrEqual(s.lattice.cellAreaCm2);
+    expect(sharpest(b.set.outline)).toBeLessThan(sharpest(own.set.outline));
+    // Pins move no node of the selection: the very set again, each pin a vertex of its outline.
+    const pins = [b.set.contour[10], b.set.contour[200]];
+    const pinned = withPins(b, pins);
+    expect(pinned.set.selected).toBe(b.set.selected);
+    expect(pinned.set.contour).toEqual(b.set.contour);
+    for (const p of pins) expect(pinned.set.outline).toContainEqual(p);
+    expect([pinned.roundReachCm, pinned.held, pinned.spanReachCm]).toEqual([REACH_CM, keep, undefined]);
+    // A held node stays whatever its share: a finger one node wide, 250 m out from the edge, which the rounding alone cuts.
+    const { adjacency, points } = s.lattice;
+    let u = keep.reduce((best, k, i) => (k === 1 && Math.abs(points[i].y) < 3_000 && (best < 0 || points[i].x > points[best].x) ? i : best), -1);
+    const finger: number[] = [];
+    const spur = Uint8Array.from(keep);
+    while (finger.length < 10 || own.set.selected[u] === 1) {
+      u = adjacency[6 * u];
+      spur[u] = 1;
+      if (own.set.selected[u] !== 1) finger.push(u);
+    }
+    expect(finger.filter((v) => b.set.selected[v] === 1).length).toBeLessThan(5);
+    const held = stageBoundary(s.field, 2, land, { enclosure: spur, roundReachCm: REACH_CM });
+    expect(finger.filter((v) => held.set.selected[v] !== 1)).toEqual([]);
+  });
+
+  it("an unwalled stage's boundary takes water by the reach it is asked with, and carries it to withPins; a dry town's is the same", { timeout: 60_000 }, () => {
+    const s = slice(1);
+    const land = s.site.land;
+    const keep = s.levelSet.selected;
+    const dry = stageBoundary(s.field, 2, land, { enclosure: keep, spanReachCm: REACH_CM });
+    const own = stageBoundary(s.field, 2, land, { enclosure: keep });
+    expect(dry.set.selected).toEqual(own.set.selected);
+    expect(dry.set.outline).toEqual(own.set.outline);
+    expect(dry.spanReachCm).toBe(REACH_CM);
+    expect(['roundReachCm' in dry, 'held' in dry, 'spanReachCm' in own]).toEqual([false, false, false]);
+    // A river 200 m wide to the east of the town, from the town's edge to the frame, T infinite in it: its banks' cost
+    // carries the edge up it where nothing holds it back.
+    const water = s.lattice.water.slice();
+    const T = Float64Array.from(s.field.T);
+    s.lattice.points.forEach((p, i) => {
+      if (keep[i] === 1 || p.x < 0 || Math.abs(p.y) > 10_000) return;
+      water[i] = 1;
+      T[i] = Infinity;
+    });
+    const wet: Field = { ...s.field, T, lattice: { ...s.lattice, water } };
+    const reachOf = (b: { set: { outline: readonly LatticePoint[] } }): number => Math.max(...b.set.outline.filter((p) => Math.abs(p.y) < 8_000).map((p) => p.x));
+    const up = stageBoundary(wet, 2, land, { enclosure: keep });
+    const held = stageBoundary(wet, 2, land, { enclosure: keep, spanReachCm: REACH_CM });
+    expect(held.landCm2).toBe(up.landCm2);
+    expect(reachOf(up) - reachOf(held)).toBeGreaterThan(5_000);
+    const pinned = withPins(held, [held.set.contour[5]]);
+    expect(pinned.set.selected).toEqual(held.set.selected);
+    // Stage 1 does not ask for it, and beside a rounding it is not read.
+    expect('spanReachCm' in stageBoundary(s.field, 1, land, { spanReachCm: REACH_CM })).toBe(false);
+    expect('spanReachCm' in stageBoundary(s.field, 2, land, { enclosure: keep, spanReachCm: REACH_CM, roundReachCm: REACH_CM })).toBe(false);
   });
 
   it('the union keeps the stages nested where T stands higher than t_k inside the previous enclosure (a moat\'s case)', { timeout: 60_000 }, () => {

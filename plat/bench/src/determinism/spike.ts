@@ -43,7 +43,7 @@ export type SpikeName = (typeof SPIKES)[number];
 export interface SpikeSize {
   readonly areaHa?: number;
   readonly walledHa?: number;
-  /** The town's walls; default the rung's row (`BaseBlueprint.rings`). */
+  /** The town's walls; default drawn by the town's key (`BaseBlueprint.rings`). */
   readonly rings?: BaseBlueprint['rings'];
 }
 

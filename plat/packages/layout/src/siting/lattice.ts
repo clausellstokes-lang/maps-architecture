@@ -4,10 +4,14 @@
 // water impassable except along a crossing site's deck segment (C-0076), a reservation impassable inside and reached
 // only at its attach points. The wall, existing-fabric and land-value factors are 1 at S3 at epoch 0 (no wall, no
 // fabric yet; the land value's rows are M1's), and the water pull multiplies the field T only, never a route (§4.3).
-// Choices: C-0201.
+// `buildLattice` multiplies each edge's cost by the land's factor (land.ts: the grain of the older field lines, the good and
+// poor ground; C-0604), so that the routes, T, the pick contour and every later reader of the weights see one land; and it
+// makes the long steps the roads' courses are searched over beside the edges (wide.ts). Choices: C-0201, C-0604.
 import { CONCERNS, hexLattice, orient2d, type LatticePoint, type SearchGraph, type Stream } from '@plat/kernel';
 import { terrainSampler } from '@plat/site';
-import { distToSegment, insideRing, quot, segmentMeetsRing, segmentsMeet, type XY } from './geom.js';
+import { distToSegment, distToSegment2, insideRing, quot, segmentMeetsRing, segmentsMeet, type XY } from './geom.js';
+import { landOf } from './land.js';
+import { longSteps } from './wide.js';
 import type { Costs, Lattice, PlannedReservation, Site } from './types.js';
 
 /** cos 30°: a deck edge runs within 30° of its deck's direction (C-0201 (4)). */
@@ -209,6 +213,9 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
     heights[i] = sampler.heightAt(points[i]);
     slope[i] = sampler.slopeAt(points[i]);
   }
+  const land = landOf(site);
+  /** `cost`, the cost of the segment from node i to node j, times the land's factor there. */
+  const onLand = (cost: number, i: number, j: number): number => (land === null ? cost : cost * land.factor(points[i], points[j]));
   const rings: PreparedRings = { water: costs.water.faces.map((f) => rowsOf(f, spacingCm)), reserved: costs.reservations.map((r) => rowsOf(r.ring, spacingCm)) };
 
   const interior = new Uint8Array(n);
@@ -229,7 +236,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
       degree += 1;
       const a = points[i];
       const b = points[j];
-      const w = edgeCost(costs, a, b, heights[i], heights[j], spacingCm, rings);
+      const w = onLand(edgeCost(costs, a, b, heights[i], heights[j], spacingCm, rings), i, j);
       const len = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
       slot[6 * i + d] = targets.length;
       targets.push(j);
@@ -304,6 +311,16 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
     }
   }
   const attachNodes = costs.reservations.map((r) => attachNodesOf(points, passable, r, near));
+  // The four short edges beside a long step are open and dry, so its own cost asks nothing about water or reservations.
+  const bare: Costs = { ...costs, reservations: [], water: { faces: [], decks: [] } };
+  const long = longSteps(
+    points,
+    adjacency,
+    slot,
+    weights,
+    (u, z) => onLand(edgeCost(bare, points[u], points[z], heights[u], heights[z], spacingCm), u, z),
+    (u, v) => costs.water.decks.length > 0 && alongDeck(costs, points[u], points[v], spacingCm) && rings.water.some((r) => boxMeets(r.box, points[u], points[v]) && segmentMeetsRows(r, points[u], points[v])),
+  );
   return {
     spacingCm,
     jitterCm,
@@ -318,6 +335,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
     slot,
     length: Float64Array.from(lengths),
     minCostPerCm: minCostPerCm < Infinity ? minCostPerCm : 0,
+    long,
     rimInsetCm,
     frame: { minX: fx0, minY: fy0, maxX: fx1, maxY: fy1 },
     reservedNodes,
@@ -326,6 +344,9 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
   };
 }
 
+/** The rows of the water faces `meetsWater` has read, by face: a course laid again asks it of every edge its searches touch. */
+const FACE_ROWS = new WeakMap<object, RingRows>();
+
 /**
  * Does the segment ab meet a water face of the lattice's stored costs (the same test `edgeCost` prices, C-0076)? A
  * passable lattice edge that meets water is an edge along a deck (C-0201 (4)): §4.2 S3 (7)'s deck rule excludes those
@@ -333,7 +354,12 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
  */
 export function meetsWater(lattice: Lattice, a: XY, b: XY): boolean {
   for (const face of lattice.costs.water.faces) {
-    if (boxMeets(boxOf(face), a, b) && segmentMeetsRing(face, a, b)) return true;
+    let r = FACE_ROWS.get(face);
+    if (r === undefined) {
+      r = rowsOf(face, lattice.spacingCm);
+      FACE_ROWS.set(face, r);
+    }
+    if (boxMeets(r.box, a, b) && segmentMeetsRows(r, a, b)) return true;
   }
   return false;
 }
@@ -343,6 +369,20 @@ export function inWater(lattice: Lattice, p: XY): boolean {
   for (const face of lattice.costs.water.faces) {
     const box = boxOf(face);
     if (p.x >= box[0] && p.x <= box[2] && p.y >= box[1] && p.y <= box[3] && insideRing(face, p, true)) return true;
+  }
+  return false;
+}
+
+/**
+ * Does the point stand within `cm` of the line of a water face of the lattice's stored costs, on either side of it (§4.2
+ * S3 (7): a gate the trace could not lay at its point, §3.6 step 2)?
+ */
+export function nearShore(lattice: Lattice, p: XY, cm: number): boolean {
+  const c2 = cm * cm;
+  for (const face of lattice.costs.water.faces) {
+    const box = boxOf(face);
+    if (p.x < box[0] - cm || p.x > box[2] + cm || p.y < box[1] - cm || p.y > box[3] + cm) continue;
+    for (let i = 0; i < face.length; i += 1) if (distToSegment2(p, face[i], face[i + 1 === face.length ? 0 : i + 1]) <= c2) return true;
   }
   return false;
 }

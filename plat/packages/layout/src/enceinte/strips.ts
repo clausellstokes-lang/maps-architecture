@@ -4,8 +4,9 @@
 // glacis (15 m), both read from walls.json's era row, never inlined — each stopping at the corridor of every way it
 // meets, so each strip between two stops is one L1 face, owned by `wall_strip:<enceinte>-<side>` (C-0226 (9)).
 //
-// The lines are the kernel's `buffer` of the committed trace at each width (round joins; the inner line the buffer's
-// hole, the outer its outer ring), cut by the stops (C-0226 (10)): a main gate's stop is its way's corridor, a band of
+// The lines are the kernel's `buffer` of the committed trace at each width (the exact engine, C-0650; round joins; the
+// inner line its rings inside the trace, the outer those outside: a pocket outside the wall wider than twice the strip has
+// a line of its own), cut by the stops (C-0226 (10)): a main gate's stop is its way's corridor, a band of
 // the corridor's half-width about the way's centreline (flat ends); a water gate's stop is the water itself (the river is
 // its corridor, C-0087: the line ends on the shore and the shore closes the strip); and, given the frame, the map border
 // (the glacis line ends on it; where the border cut it short of a corridor, a cap runs from the trace out along the way
@@ -17,13 +18,17 @@
 // at that crossing; and every other piece of a corridor's ring inside a strip's band (a corridor running inside the
 // strip's width, along its whole length there) is laid as a setback chain of its own, so the strip's boundary follows
 // the corridor's edge and no strip face overlaps a corridor. The stops are every way the strips meet (RQ5; Q27): the
-// stops given, merged with the stops read from the arena — each main gate's way (the way chain through the gate's vertex,
-// whole, else the stand-in along the trace's normal at the gate), each water gate's water face, every other way chain in
+// stops given, merged with the stops read from the arena — each main gate's way (the way chain with the gate's vertex
+// inside it, whole, else the stand-in along the trace's normal at the gate; C-0567), each water gate's water face, every other way chain in
 // the arena — a read stop dropped where a given stop names its gate or its water ring; and the corridors given
 // (`LayStripsOptions.corridors`, a gate's way along its whole length) and the arena's other ways are stops only where
 // their corridor runs inside a strip's band beyond the stops' corridors by more than `CORRIDOR_SLACK_CM`
 // (`intrudes`), so the strips of an enceinte no corridor meets beyond its gates' passages are laid as the stand-in lays
-// them.
+// them. ONE CORRIDOR A ROAD (Q244, Q280; C-0567): along a stretch two corridors share, both have one and the same edge,
+// and whether a piece of it counts as outside the other corridor hangs on rounding — a strip was then closed by a straight
+// chord, by nothing, or left with a gap in its boundary. So the whole route of a gate that a given stop names takes the
+// PLACE of that stop's window (never beside it), and gates on one arena road share one corridor. The repair is per gate:
+// two gates whose routes share a stretch may still hold it twice, where the first route covers the second there.
 // A face is a strip's by area (§4.8 as amended; item 130 (b)): every face of the batch's lines and of the trace is a
 // candidate — the faces the probes meet (a probe halfway from each line's middle to the trace, a probe a metre off the
 // trace at each arc between stops) and every L1 face holding a vertex of the trace or of the setback chains laid, but
@@ -38,13 +43,18 @@
 // The frame proof (C-0282 (7); §4.13's wall × frame law, never a line past the map border): given the frame, every
 // setback vertex lies inside the frame or on its border, before the batch and inside it; one beyond it refuses the
 // strips E_INVARIANT, nothing written.
+// The setback line that bounds nothing (`StripsLaid.loose`; Q280, C-0567): the runs of the enceinte's setback edges with
+// one L1 face on both sides, read once the batch has committed. A strip's boundary holds none. What is left by right is a
+// TIP: where the line meets a corridor at a very sharp angle, or grazes it, the strip is narrower there than the
+// insertion's attraction distance and both its sides are laid on one edge (a few metres). An empty list does not prove the
+// strips right: a line that closes a face no strip then takes, and a strip closed by a wrong chord, are not in it.
 import { buffer, err, isHalfEdgeLive, LATTICE, orient2d, rowKey, rowsOn, STAGES, type HalfEdgeId, type Kernel, type KernelResult, type LatticePoint, type PlatKey } from '@plat/kernel';
 import type { Enceinte, Id, Way } from '@plat/model';
 import type { Row } from '@plat/tables';
 import { insideRing, quot } from '../siting/geom.js';
 import { area2, ccw, clipOutside, crossParams, d2, dist, distToRing, footOn, inside, lat, openRing, unitOf, type Piece } from './plane.js';
 import { l1Spec, stripOwner } from './trace.js';
-import type { StripsLaid, StripStop, XY } from './types.js';
+import type { LooseRun, StripsLaid, StripStop, XY } from './types.js';
 import { GROUND } from './water.js';
 import { WET_TOL_CM, wetSides } from './wet.js';
 
@@ -67,9 +77,10 @@ export interface LayStripsOptions {
   /** The batch's stage (default S5, the trace's; C-0226 (2)). */
   readonly batchStage?: number;
   /**
-   * Corridors the strips must keep out of beside the stops (RQ5): a gate's way along its whole length (each a `way` stop
-   * whose `path` is the way's centreline). Each is a stop where its corridor runs inside a strip's band beyond the stops'
-   * corridors (`intrudes`); default none.
+   * Corridors the strips must keep out of beyond the stops' (RQ5): a gate's way along its whole length (each a `way` stop
+   * whose `path` is the way's centreline). Each counts where it runs inside a strip's band beyond the stops' corridors
+   * (`intrudes`): the first of a gate that one of the given `stops` names takes the place of that stop's own corridor, so
+   * a road is cut once (C-0567); any other stands beside the stops'. Default none.
    */
   readonly corridors?: readonly Extract<StripStop, { kind: 'way' }>[];
   /**
@@ -114,7 +125,7 @@ export function traceLine(enceinte: Pick<Enceinte, 'trace'>, k: Kernel, key: Pla
 
 /** A way's corridor as a region: the buffer of the way's centreline by its half-width (flat ends). */
 function corridorRings(s: Extract<StripStop, { kind: 'way' }>): KernelResult<XY[][]> {
-  const b = buffer([s.path.map((q) => lat(q))], s.halfWidthCm, 'round', 'flat');
+  const b = buffer([s.path.map((q) => lat(q))], s.halfWidthCm, 'round', 'flat', { by: 'exact' });
   if (!b.ok) return err(b.code, b.detail);
   return { ok: true, value: b.value.map((r) => openRing(r)), warnings: [] };
 }
@@ -140,7 +151,10 @@ function keyOf(p: XY): string {
   return `${String(p.x)},${String(p.y)}`;
 }
 
-/** The way's outward direction at the path's side nearest p (the path runs inward to outward). */
+/**
+ * The way's direction at the path's side nearest p: outward where the path runs inward to outward, as a given stop's
+ * does. A run read from the arena may go either way, so the caller turns it round where it leads into the wall (C-0567).
+ */
 function outwardOf(path: readonly XY[], p: XY): XY {
   let best = Infinity;
   let at = 0;
@@ -256,7 +270,7 @@ function stopsFromArena(enceinte: Enceinte, k: Kernel, key: PlatKey, trace: read
     if (v >= 0) {
       if (halfWidthCm === undefined) throw new RangeError('layStrips: a main gate\'s corridor needs wayHalfWidthCm when the stops are read from the arena');
       const q = at(v);
-      // The way through the gate, whole (RQ5): the way chain whose run passes the gate's vertex.
+      // The way through the gate, whole (RQ5): the way chain whose run has the gate's vertex inside it.
       const through = wayThrough(k, key, q);
       if (through !== null) {
         out.push({ kind: 'way', gate: g, at: q, path: through, halfWidthCm });
@@ -288,11 +302,14 @@ function ringKey(ring: readonly XY[]): string {
   return ring.map((q) => keyOf(q)).join(';');
 }
 
-/** The run of the arena's way chain through the vertex at q (the first way, in arena order, one of whose runs passes it). */
-function wayThrough(k: Kernel, key: PlatKey, q: XY): XY[] | null {
+/**
+ * The run of the arena's way chain through the vertex at q (the first way, in arena order, one of whose runs has it INSIDE),
+ * or null: a road that ends or starts at q does not pass it (C-0567). growth/boundary.ts's `stageStops` asks the same.
+ */
+export function wayThrough(k: Kernel, key: PlatKey, q: XY): XY[] | null {
   for (const w of arenaWays(k, key)) {
     for (const run of runPoints(k, key, { role: 'way', entity: w })) {
-      if (run.some((r) => r.x === q.x && r.y === q.y)) return run;
+      if (run.some((r, i) => i > 0 && i + 1 < run.length && r.x === q.x && r.y === q.y)) return run;
     }
   }
   return null;
@@ -423,6 +440,8 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
       regions.push([[...s.ring]]);
       continue;
     }
+    // One road through several gates is one corridor (C-0567); each gate's stop stays in `stops`, so `gateAt` holds it.
+    if ([...corridors.values()].some((x) => x.stop.halfWidthCm === s.halfWidthCm && samePath(x.stop.path, s.path))) continue;
     const c = corridorRings(s);
     if (!c.ok) return err(c.code, c.detail);
     corridors.set(regions.length, { stop: s, rings: c.value });
@@ -456,6 +475,16 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
     if (!intrudes(x, trace, widths, regions, opts.frame)) continue;
     const c = corridorRings(x);
     if (!c.ok) return err(c.code, c.detail);
+    // One corridor a road (the module comment; C-0567): the route of a gate that a GIVEN stop still holds by its window
+    // takes the window's place, the stop kept but for its path. A second corridor of that gate, whose window is gone by
+    // then, stands beside it as every other extra does; an arena way's names its way and never a gate.
+    const window = arenaExtras.has(x) ? undefined : [...corridors].find(([, w]) => given.includes(w.stop) && w.stop.gate === x.gate);
+    if (window !== undefined) {
+      const [at, w] = window;
+      regions[at] = c.value;
+      corridors.set(at, { stop: { ...w.stop, path: x.path }, rings: c.value });
+      continue;
+    }
     corridors.set(regions.length, { stop: x, rings: c.value });
     regions.push(c.value);
   }
@@ -471,19 +500,25 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
     const big = r * 2 + reach;
     regions.push([[{ x: -big, y: -big }, { x: big, y: -big }, { x: big, y: big }, { x: -big, y: big }], [...f]]);
   }
-  const lines = (w: number): { inner: XY[][]; outer: XY[][] } | null => {
-    const b = buffer([closedTrace], w, 'round', 'round');
-    if (!b.ok) return null;
+  // An empty region or an empty side is 'collapsed'; any other refusal of the engine keeps its own words (C-0650).
+  const collapsed = { ok: false, code: 'E_DEGENERATE', detail: 'collapsed' } as const;
+  const lines = (w: number): KernelResult<{ inner: XY[][]; outer: XY[][] }> => {
+    const b = buffer([closedTrace], w, 'round', 'round', { by: 'exact' });
+    if (!b.ok) return b.code === 'E_DEGENERATE' && b.detail === 'empty' ? collapsed : err(b.code, b.detail);
     const inner: XY[][] = [];
     const outer: XY[][] = [];
-    for (const ring of b.value) (area2(ring) < 0 ? inner : outer).push(ccw(openRing(ring)));
-    return { inner, outer };
+    // By the side of the trace it lies on: a pocket outside the wall wider than twice the strip has a line of its own, and
+    // it is a hole of the buffered band as the inner line is.
+    for (const ring of b.value) (inside(trace, ring[0]) ? inner : outer).push(ccw(openRing(ring)));
+    return { ok: true, value: { inner, outer }, warnings: [] };
   };
-  const inW = lines(widths.inner);
-  const outW = lines(widths.outer);
-  if (inW === null || outW === null || inW.inner.length === 0 || outW.outer.length === 0) {
-    return { ok: false, code: 'E_DEGENERATE', detail: 'collapsed' };
-  }
+  const inLines = lines(widths.inner);
+  if (!inLines.ok) return err(inLines.code, inLines.detail);
+  const outLines = lines(widths.outer);
+  if (!outLines.ok) return err(outLines.code, outLines.detail);
+  const inW = inLines.value;
+  const outW = outLines.value;
+  if (inW.inner.length === 0 || outW.outer.length === 0) return collapsed;
   const regionsInner = regions.slice(0, frameAt);
   // The corridors' rings inside each side's band (RQ5): the ring pieces outside the band's complement (beyond the trace,
   // beyond the line), outside every other corridor, the water and (outside) the frame.
@@ -588,7 +623,10 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
       for (const t of caps[i]) {
         const T = lat(t);
         if (used.has(keyOf(T))) continue;
-        const F = toFrame(T, outwardOf(c.stop.path, T), opts.frame);
+        // Out of the wall, whichever way the road runs (C-0567).
+        const along = outwardOf(c.stop.path, T);
+        const d = inside(trace, { x: t.x + along.x * 100, y: t.y + along.y * 100 }) ? { x: -along.x, y: -along.y } : along;
+        const F = toFrame(T, d, opts.frame);
         if (F !== null && d2(T, F) <= reach * reach && d2(T, F) >= 1) borderCaps.push({ points: [T, lat(F)], closed: false });
       }
     }
@@ -794,9 +832,48 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
       faces,
       lines: { inner: innerChains.map((c) => c.points), outer: [...outerChains.map((c) => c.points), ...borderCaps.map((c) => c.points), ...freePieces.map((c) => c.points)] },
       widthsCm: widths,
+      loose: looseRuns(k, key, enceinte.id),
     },
     warnings: committed.warnings,
   };
+}
+
+/** Are the two paths one line, point for point? */
+function samePath(a: readonly XY[], b: readonly XY[]): boolean {
+  return a.length === b.length && a.every((q, i) => q.x === b[i].x && q.y === b[i].y);
+}
+
+/**
+ * The runs of the enceinte's setback line that bound nothing (`StripsLaid.loose`; Q280, C-0567): its setback edges whose two
+ * directions are walked by one L1 face, those that share a vertex joined, the longest run first.
+ */
+function looseRuns(k: Kernel, key: PlatKey, entity: Id): LooseRun[] {
+  const view = k.view(key, 1);
+  const sideKey = (a: XY, b: XY): string => `${keyOf(a)};${keyOf(b)}`;
+  const faceOf = new Map<string, number>();
+  for (const f of view.faces()) {
+    for (const ring of view.rings(f)) ring.forEach((a, i) => faceOf.set(sideKey(a, ring[i + 1 === ring.length ? 0 : i + 1]), f));
+  }
+  const runs: { edges: (readonly [LatticePoint, LatticePoint])[]; lengthCm: number; at: Set<string> }[] = [];
+  for (const pts of runPoints(k, key, { role: 'setback', entity })) {
+    for (let i = 0; i + 1 < pts.length; i += 1) {
+      const a = pts[i] as LatticePoint;
+      const b = pts[i + 1] as LatticePoint;
+      const f = faceOf.get(sideKey(a, b));
+      if (f === undefined || f !== faceOf.get(sideKey(b, a))) continue;
+      const run = { edges: [[a, b] as const], lengthCm: dist(a, b), at: new Set([keyOf(a), keyOf(b)]) };
+      for (let j = runs.length - 1; j >= 0; j -= 1) {
+        const r = runs[j];
+        if (!r.at.has(keyOf(a)) && !r.at.has(keyOf(b))) continue;
+        runs.splice(j, 1);
+        run.edges.push(...r.edges);
+        run.lengthCm += r.lengthCm;
+        for (const q of r.at) run.at.add(q);
+      }
+      runs.push(run);
+    }
+  }
+  return runs.sort((p, q) => q.lengthCm - p.lengthCm).map(({ edges, lengthCm }) => ({ edges, lengthCm }));
 }
 
 /**

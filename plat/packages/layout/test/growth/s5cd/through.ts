@@ -43,9 +43,9 @@ function counted(s: Stream, tally: { n: number }): Stream {
   });
 }
 
-/** The base blueprint `base` at a frame of `areaHa` with `walledHa` walled (C-0264 (10)'s smaller frames). */
+/** The base blueprint `base` at a frame of `areaHa` with `walledHa` walled (C-0264 (10)'s smaller frames) and two walls, whatever the seed draws (Q293). */
 export function sized(base: BaseBlueprint, areaHa: number, walledHa: number): BaseBlueprint {
-  return { ...base, size: { ...base.size, areaHa }, walledHa };
+  return { ...base, size: { ...base.size, areaHa }, walledHa, rings: { walls: 2, growth: 1.6 } };
 }
 
 /** The base product at `seed` through S5 (S6 and S8 no-ops), the growth stage's draws counted. */

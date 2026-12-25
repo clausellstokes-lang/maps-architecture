@@ -24,9 +24,11 @@ export interface BarRow {
 export function barSeed(seed: number): BarRow {
   const r = fixtureRun(seed);
   // No restart path: each sub-step once per stage, at most one top-up per stage.
-  expect(r.run.growth.map((g) => g.k)).toEqual([1, 2, 3]);
-  expect(r.run.prune.map((g) => g.k)).toEqual([1, 2, 3]);
-  expect(r.run.capacity.map((g) => g.k)).toEqual([1, 2, 3]);
+  // every stage of the town: three with two walls, two with one (Q293)
+  const stages = r.run.state.slice.site.land.stagesHa.map((_, i) => i + 1);
+  expect(r.run.growth.map((g) => g.k)).toEqual(stages);
+  expect(r.run.prune.map((g) => g.k)).toEqual(stages);
+  expect(r.run.capacity.map((g) => g.k)).toEqual(stages);
   for (const d of r.run.capacity) expect(d.rungs.filter((x) => x.rung === 'top_up').length).toBeLessThanOrEqual(1);
   for (const g of r.run.growth) expect(g.batchRefused).toBeUndefined();
   for (const p of r.run.prune) expect(Object.keys(p.refused).filter((k) => k.startsWith('batch:'))).toEqual([]);

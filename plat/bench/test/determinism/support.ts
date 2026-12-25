@@ -3,8 +3,8 @@
 import { CROSSHOST_LEGS, CROSSHOST_PLAT_ROOT, planCrossHostLeg, type CrossHostLegId } from '@plat/testkit';
 import { defaultConfig, type DeterminismConfig, type SpikeSize } from '../../src/determinism/index.js';
 
-/** The tests' frame: sizes/test.json's (400 ha, 12 ha walled). */
-export const TEST_SIZE: SpikeSize = Object.freeze({ areaHa: 400, walledHa: 12 });
+/** The tests' frame: sizes/test.json's (400 ha, 12 ha walled, two walls). */
+export const TEST_SIZE: SpikeSize = Object.freeze({ areaHa: 400, walledHa: 12, rings: { walls: 2, growth: 1.6 } } as const);
 
 /** The planted scratch table (plat/-relative) and its stages. */
 export const PLANTED_ENTRY = 'bench/test/determinism/fixtures/planted-stages.ts';

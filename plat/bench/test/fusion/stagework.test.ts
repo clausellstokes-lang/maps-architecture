@@ -131,8 +131,11 @@ describe('the watched façade against the overlay’s own charged work (a hand-b
   });
 });
 
+/** The test size as the harness's own sizes name it: they carry no walls, so the town's are the drawn ones (Q293). */
+const SIZE = { frameHa: TEST_SIZE.frameHa, walledHa: TEST_SIZE.walledHa };
+
 describe('the per-stage work on the flat fixture (the test size, seed 1, both runs)', () => {
-  const sizes: FusionSizes = { from: 1, seeds: 1, runs: ['fusion', 'integrated'], frameHa: TEST_SIZE.frameHa, walledHa: TEST_SIZE.walledHa };
+  const sizes: FusionSizes = { from: 1, seeds: 1, runs: ['fusion', 'integrated'], ...SIZE };
   const ds: Derivation[] = [];
   const recs: SeedRecord[] = [];
   let plain: Derivation;
@@ -163,11 +166,11 @@ describe('the per-stage work on the flat fixture (the test size, seed 1, both ru
     harness = await fusion({ sizes, workers: 1, summary: false, timing: null });
     // … and the same derivations watched by hand (their batches read), and one with derive's default (unwatched).
     for (const run of ['fusion', 'integrated'] as const) {
-      const d = derive(run, 1, { ...TEST_SIZE, watch: true, plant: liveFacesAtS6 });
+      const d = derive(run, 1, { ...SIZE, watch: true, plant: liveFacesAtS6 });
       ds.push(d);
       recs.push(measure(d));
     }
-    plain = derive('fusion', 1, TEST_SIZE);
+    plain = derive('fusion', 1, SIZE);
   }, 900_000);
 
   it('the watched façade leaves the derivation unchanged: the roots and every stage root equal an unwatched derivation’s; derive’s default stays unwatched (the timing phase’s and the profiler’s callers)', () => {

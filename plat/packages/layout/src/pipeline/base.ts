@@ -36,6 +36,7 @@ import { s6Table } from '../districts/table.js';
 import type { S6Output, WallLine } from '../districts/types.js';
 import { commitS3Slice, type S3Commit } from '../enceinte/commit.js';
 import { baseEnceinte, ENCEINTE_STRATEGY_ID } from '../enceinte/trace.js';
+import type { StripsLaid } from '../enceinte/types.js';
 import { fieldDriverSources, fieldFaces } from '../fields/sources.js';
 import { fieldsPass1, type FieldsPass1 } from '../fields/pass1.js';
 import { fieldsOwnTable } from '../fields/table.js';
@@ -146,7 +147,7 @@ export interface BaseBlueprint {
   readonly terrain?: string;
   readonly river?: string;
   readonly walledHa?: number;
-  /** The town's walls (the flat fixture's `rings`: given, or drawn by the town's key); absent, the rung's row. */
+  /** The town's walls (the flat fixture's `rings`: given, or drawn by the town's key); absent, drawn. */
   readonly rings?: Rings | 'drawn';
 }
 
@@ -528,10 +529,10 @@ function stageS3(opts: BaseOptions): PipelineStage<S3In | null, Record<string, u
     version: '1',
     inputs: ['blueprint', 'terrain', 'water', 's1'],
     outputs: ['s3', 's3.slice', 's3.commit', 'reservations', 'enceintes', 'gates'],
-    streamKeys: ['reserve.plaza', 'route', 'gate.pick'],
+    streamKeys: ['reserve.plaza', 'route', 'gate.pick', 'site.land'],
     invariants: [] as Invariant[],
     ladder: [
-      { failureClass: 'F-WALL', rungs: ['redraw', 'drop', 'reroute', 'reoffset', 'union_simplify'] },
+      { failureClass: 'F-WALL', rungs: ['redraw', 'drop', 'reroute', 'union_simplify'] },
       { failureClass: 'F-ROUTE', rungs: ['unserved'] },
     ] as unknown as Ladder,
     workLimits: lawsOf(s4Stage().workLimits.filter((l) => l.counter === 'route.nodes')),
@@ -558,9 +559,23 @@ function stageS3(opts: BaseOptions): PipelineStage<S3In | null, Record<string, u
       const commit = commitS3Slice(slice, k, { outerRing: 'present', water: input.water, key: GROUND });
       if (!commit.ok) return refused(commit);
       const c = commit.value;
+      countLoose(c.strips, ctx);
       return ok({ s3: { site } satisfies S3Record, 's3.slice': c.slice, 's3.commit': c, reservations: [c.plaza], enceintes: [c.enceinte], gates: c.gates.slice() }, commit.warnings);
     },
   }) as PipelineStage<S3In | null, Record<string, unknown>>;
+}
+
+/** Counted once per run of an enceinte's setback line that bounds no strip and is longer than a tip can be (Q280; C-0567). */
+const W_SETBACK_LOOSE = 'W_SETBACK_LOOSE';
+
+/**
+ * The setback line that bounds nothing, counted in the running stage's report (`StripsLaid.loose`): one W_SETBACK_LOOSE a run
+ * longer than the outer strip is wide. The bound is a noise floor above the tips measured (4.4 m at CITY, 8.0 m at the
+ * test size, C-0567), no law, and the town stands: a count, never a refusal.
+ */
+function countLoose(strips: Pick<StripsLaid, 'loose' | 'widthsCm'>, ctx: Pick<PipelineContext, 'report'>): void {
+  const n = strips.loose.filter((r) => r.lengthCm > strips.widthsCm.outer).length;
+  if (n > 0) ctx.report.warning(W_SETBACK_LOOSE, n);
 }
 
 // ---- S4 -------------------------------------------------------------------------------------------------------------------
@@ -654,6 +669,8 @@ function stageS5(opts: BaseOptions): PipelineStage<S5In | null, Record<string, u
           const sa = s5aStage(k);
           const t = step('S5a', k, () => sa.run(sa.inputsOf({ growth: state }, { kind: 'all' }), sctx));
           if (!t.ok) return refused(t);
+          const laid = state.stages[k - 1].trace;
+          if (laid !== null) countLoose(laid.strips, ctx);
         }
         const sc = s5cStage(k);
         const g = step('S5c', k, () => sc.run(sc.inputsOf({ growth: state }, { kind: 'all' }), sctx));

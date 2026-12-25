@@ -13,8 +13,10 @@ export function townTests(kind: RunKind, river: boolean): void {
     all.stopped.push(...out.stopped.map((s) => `${String(seed)}: ${s}`));
     expect(out.wrong.slice(0, 5)).toEqual([]);
     expect(out.tally.districts).toBeGreaterThan(0);
-    // Every district was gone through whole, or stopped at a cut that has a name (queue rows Q283, Q284).
-    expect(out.tally.replayed + out.stopped.length).toBe(out.tally.districts);
+    // Every district was gone through whole: none stopped at a cut the net refuses and the map makes. The two kinds left (queue
+    // row Q284) are told by name and district.
+    expect(out.stopped).toEqual([]);
+    expect(out.tally.replayed).toBe(out.tally.districts);
   });
   it('none of it empty', () => {
     console.log(`plan-first ${kind}${river ? ' river' : ''}: ${JSON.stringify(all.tally)}; stopped ${JSON.stringify(all.stopped)}`);
@@ -23,6 +25,6 @@ export function townTests(kind: RunKind, river: boolean): void {
     // The fusion run has no seams (its districts stand in for S6's).
     for (const k of ['seams', 'portals', 'runPortals', 'lanePortals', 'twoSeamLines', 'seamByFarSide'] as const) if (kind === 'integrated') expect(tally[k], k).toBeGreaterThan(0);
     expect(tally.sequences).toBeGreaterThanOrEqual(1000);
-    expect(all.stopped.length).toBeLessThanOrEqual(tally.districts / 50);
+    expect(all.stopped).toEqual([]);
   });
 }

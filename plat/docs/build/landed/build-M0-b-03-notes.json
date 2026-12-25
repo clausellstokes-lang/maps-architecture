@@ -1,28 +1,28 @@
 {
   "schema": "plat-landed-record/1",
   "item": "build-M0-b-03-notes",
-  "lane": "build/M0-b-03-fix-s10",
-  "lanes": ["build/M0-b-03-consolidate-1", "build/M0-b-03-fix-s7", "build/M0-b-03-fix-s8", "build/M0-b-03-fix-s10", "build/M0-b-03-fix-s9"],
+  "lane": "build/M0-b-03-fix-s16",
+  "lanes": ["build/M0-b-03-consolidate-1", "build/M0-b-03-fix-s7", "build/M0-b-03-fix-s8", "build/M0-b-03-fix-s10", "build/M0-b-03-fix-s9", "build/M0-b-03-fix-s11", "build/M0-b-03-fix-s12", "build/M0-b-03-fix-s16"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T07:54:10.621Z",
+  "date": "2026-12-25T18:01:50.964Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-b-03-notes.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-b-03-notes.md", "status": "created", "sha256": "408240f383c365caf1307aeed9e52c1b8ee621904eb25e99ce420980828a1cab", "size": 113169 }
+    { "path": "plat/docs/build/checks/M0-b-03-notes.md", "status": "created", "sha256": "cd73a2c2f56b7bba962c3b6292931de9abc3c8fce7e5a9258ee55fd08a8f1973", "size": 166579 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0560", "L-0657", "L-0659", "L-0975", "L-0982"],
-      "lines": ["1ea9f06a6d4746db", "062d5e0e476ae057", "bf360b3785a18f63", "9474616fefc3275c", "76f3adaffaed3fdd"],
+      "ids": ["L-0560", "L-0657", "L-0659", "L-0975", "L-0982", "L-1012", "L-1159", "L-1161"],
+      "lines": ["1ea9f06a6d4746db", "062d5e0e476ae057", "bf360b3785a18f63", "9474616fefc3275c", "76f3adaffaed3fdd", "a53bf642ee2517ba", "baff699d7ed6dda8", "7a13a856831be9ba"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0375", "C-0426", "C-0427", "C-0570", "C-0572"],
-      "lines": ["9419013d16ca4d60", "0049a83db3dd41f2", "24af9da1907bc46d", "85b461da8858bfbe", "c2aabb8a6815d50f"],
+      "ids": ["C-0375", "C-0426", "C-0427", "C-0570", "C-0572", "C-0580", "C-0639", "C-0640"],
+      "lines": ["9419013d16ca4d60", "0049a83db3dd41f2", "24af9da1907bc46d", "85b461da8858bfbe", "c2aabb8a6815d50f", "3965aa8d710795db", "23801a241bf3c89f", "2b7daad85f76ec9c"],
       "removed": []
     }
   ]

@@ -1,5 +1,5 @@
 // The town's walls (Q293; §1.1's CITY row; C-0016): one wall in one town of three, else two between which the walled land
-// grew two to five times. The option gives them, `drawn` draws them by the town's key, and without it the row stands.
+// grew two to five times. The option gives them; `drawn`, the default, draws them by the town's key.
 import { describe, expect, it } from 'vitest';
 import { entityKey, seedKey } from '@plat/kernel';
 import { GROUND_KEY } from '@plat/site';
@@ -11,10 +11,12 @@ const ROWS = rungProfile('CITY').stageRows;
 const keyOf = (seed: number) => entityKey(seedKey(seed), [0, 0], GROUND_KEY);
 
 describe('the walls of a town by the option', () => {
-  it("without it the CITY row stands to the last bit; two walls and a growth of 1.6 give the same land", () => {
-    expect(flatFixture(1).land).toEqual({ walledHa: 220, stagesHa: [137.5, 82.5, 30], regimes: ['dense_core', 'walled_rings', 'ribbon'] });
+  it('without it the walls are drawn; two walls and a growth of 1.6 give the split of the CITY row', () => {
+    expect(flatFixture(1, { rings: { walls: 2, growth: 1.6 } }).land).toEqual({ walledHa: 220, stagesHa: [137.5, 82.5, 30], regimes: ['dense_core', 'walled_rings', 'ribbon'] });
     for (const walledHa of [6, 30, 40, 58, 60, 100, 220, 333.3]) {
-      expect(flatFixture(1, { walledHa, rings: { walls: 2, growth: 1.6 } }).land).toEqual(flatFixture(1, { walledHa }).land);
+      const { stagesHa } = flatFixture(1, { walledHa, rings: { walls: 2, growth: 1.6 } }).land;
+      [...ROWS.walledShares, ROWS.ribbonShare].forEach((share, i) => expect(stagesHa[i]).toBeCloseTo((share * walledHa) / 0.88, 5));
+      for (const seed of [1, 2, 3]) expect(flatFixture(seed, { walledHa }).land).toEqual(flatFixture(seed, { walledHa, rings: 'drawn' }).land);
     }
   });
 
@@ -60,6 +62,28 @@ describe("the walls drawn by the town's key", () => {
   it('holds the first towns: the order of the two uniforms and the row they are read by', () => {
     const say = (r: Rings): string => (r.walls === 1 ? 'one' : r.growth.toFixed(4));
     expect([1, 2, 3, 4, 5, 6, 7, 8].map((s) => say(drawRings(keyOf(s), ROWS)))).toEqual(['2.0785', 'one', '4.0348', 'one', 'one', '4.1825', '4.0456', '2.1362']);
+  });
+
+  it('the share outside the last wall: even over its range, the walls where they were, the walled land untouched', { timeout: 60_000 }, () => {
+    const N = 10_000;
+    const sum = [0, 0];
+    const n = [0, 0];
+    for (let seed = 1; seed <= N; seed += 1) {
+      const r = drawRings(keyOf(seed), ROWS);
+      const s = r.outside as number;
+      expect(s >= 0.25 && s < 0.45).toBe(true);
+      sum[r.walls - 1] += (s - 0.25) / 0.2;
+      n[r.walls - 1] += 1;
+    }
+    // One range whatever the walls: each half of the towns has its middle at the middle of it.
+    for (const k of [0, 1]) expect(Math.abs(sum[k] / n[k] - 0.5)).toBeLessThan(0.02);
+    for (const rings of [{ walls: 1 }, { walls: 2, growth: 3 }] as Rings[]) for (const outside of [0.12, 0.25, 0.45]) {
+      const drawn = ringStages({ ...rings, outside }, 220, 250, ROWS).stagesHa;
+      const plain = ringStages(rings, 220, 250, ROWS).stagesHa;
+      expect(drawn.slice(0, -1)).toEqual(plain.slice(0, -1));
+      expect(drawn[drawn.length - 1]).toBeCloseTo((220 * outside) / (1 - outside), 5);
+    }
+    for (const outside of [0, 1, -0.1, Number.NaN]) expect(() => ringStages({ walls: 1, outside }, 220, 250, ROWS)).toThrow(/lies between 0 and 1/);
   });
 
   it("is the town's own whatever its size and its frame, and the run's as the bare fixture's", { timeout: 60_000 }, () => {

@@ -375,3 +375,6 @@ export function waysWith(row: string, cell: string, value: unknown, base: TableV
     table: (id) => (id === 'ways' ? ways : base.table(id)),
   };
 }
+
+/** The tables with the land's two strengths 0 (`site.land`, C-0604): a made site's roads run as the case lays them. */
+export const LEVEL: TableView = waysWith('graph', 'grainAcross', 0, waysWith('graph', 'groundVary', 0));

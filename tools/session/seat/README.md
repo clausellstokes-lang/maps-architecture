@@ -20,3 +20,5 @@ They lie here so that a new container has them. They run from `/home/user/maps-s
 | `cells2/{lay.py,go.sh,go2.sh}` | the newest pattern of a session seam; `cells2/where.mts <json> <line>` and `cand.mts '<text>' …` print the positions of listed runs in a text, so that a note is worded once |
 | `mk-gr.py <hash>`, `mk-gp.py`, `mk-gq.py` with `*-shell.json` | the launches of a closing check on a chain's link and of fresh rounds on a base branch of this seat's |
 | `j891.py` | the newest record script |
+| `j2/frame_ends.py <worktree>`, `j2/frame_census.sh`, `j2/final_form.sh`, `j2/rings_conflicts.py` | the cure for roads that run on along the map's edge on a tree of the chain, its paired census of 64 towns, and the switch of the rings' conflicts on the next common base |
+| `riverdraw.py`, `gapwalls.py` | the picture of walls at a river from a child's raw lines; how much room lies between two walls and what a rule of 150 m would merge |

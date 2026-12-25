@@ -29,6 +29,8 @@ export interface StageRowRef {
   oneWallShare?: number;
   /** With two walls, the least and the largest factor by which the walled land grew between them (CITY alone). */
   wallGrowth?: readonly [number, number];
+  /** The least and the largest share of the whole town outside its last wall, drawn with the walls (CITY alone). */
+  outsideShare?: readonly [number, number];
 }
 
 /** A row key of the budget register (§12.10; M1 — the register itself is not built at M0). */
@@ -146,6 +148,7 @@ export function rungProfile(rung: Rung, table?: Table): RungProfile {
       regimes: t.strs(rung, 'stageRows.regimes'),
       ...(t.has(rung, 'stageRows.oneWallShare') ? { oneWallShare: t.num(rung, 'stageRows.oneWallShare') } : {}),
       ...(t.has(rung, 'stageRows.wallGrowth') ? { wallGrowth: t.pair(rung, 'stageRows.wallGrowth') } : {}),
+      ...(t.has(rung, 'stageRows.outsideShare') ? { outsideShare: t.pair(rung, 'stageRows.outsideShare') } : {}),
     },
     budgets: t.str(rung, 'budgets'),
     granularity: {

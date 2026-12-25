@@ -17,14 +17,16 @@ describe('the table', () => {
     expect(sizeOf({})).toEqual({});
     expect(sizeOf({ [SIZE_INPUT]: '{"areaHa": 400, "walledHa": 12, "$comment": "x"}' })).toEqual({ areaHa: 400, walledHa: 12 });
     expect(sizeOf({ [SIZE_INPUT]: '{"areaHa": 400}' })).toEqual({ areaHa: 400 });
-    for (const bad of ['[]', '{"areaHa": -1}', '{"areaHa": "4"}', '{"rung": "TOWN"}', '{"walledHa": 0}']) expect(() => sizeOf({ [SIZE_INPUT]: bad }), bad).toThrow();
+    expect(sizeOf({ [SIZE_INPUT]: '{"rings": {"walls": 1}}' })).toEqual({ rings: { walls: 1 } });
+    expect(sizeOf({ [SIZE_INPUT]: '{"rings": {"walls": 2, "growth": 3, "outside": 0.2}}' })).toEqual({ rings: { walls: 2, growth: 3, outside: 0.2 } });
+    for (const bad of ['[]', '{"areaHa": -1}', '{"areaHa": "4"}', '{"rung": "TOWN"}', '{"walledHa": 0}', '{"rings": "drawn"}', '{"rings": {"walls": 2}}', '{"rings": {"walls": 2, "growth": 1}}', '{"rings": {"walls": 1, "growth": 2}}', '{"rings": {"walls": 1, "outside": 1}}']) expect(() => sizeOf({ [SIZE_INPUT]: bad }), bad).toThrow();
   });
   it('is the fixture the runner gives the legs: plat/-relative entry, the test size as an input', async () => {
     const f = fixtureOf(await testConfig({ seeds: [3, 1] }));
     expect(f.entryPath.startsWith(PLAT)).toBe(true);
     expect(f.entryPath.endsWith(SPIKE_ENTRY)).toBe(true);
     expect(f.seeds).toEqual([3, 1]);
-    expect(sizeOf(f.inputs)).toEqual({ areaHa: 400, walledHa: 12 });
+    expect(sizeOf(f.inputs)).toEqual({ areaHa: 400, walledHa: 12, rings: { walls: 2, growth: 1.6 } });
     expect(fixtureOf({ ...(await testConfig()), size: 'city' }).inputs).toEqual({});
     expect(() => crossHostFixtureFrom({ id: 'x', entry: '../outside.ts', seeds: [1], stages: ['a'] }, 'x')).toThrow(/outside plat|does not exist/);
   });

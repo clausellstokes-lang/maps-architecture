@@ -54,6 +54,12 @@ export const CHAIN_ORDER: readonly ChainStage[] = Object.freeze(['S1', 'S3', 'S4
 export type S5Sub = 'S5a' | 'S5b' | 'S5c' | 'S5d';
 
 /**
+ * Two walls between which the walled land grew 1.6 times, on every frame of the matrix whatever the seed draws (Q293): its
+ * cells plant at stage 2 and at the ribbon after it, and on 6 ha a larger growth leaves a first wall of 1 to 2 ha.
+ */
+export const TWO_WALLS = Object.freeze({ walls: 2, growth: 1.6 } as const);
+
+/**
  * The small flat frame (C-0273 (4)): CITY, 30 ha of frame at aspect 1, 6 ha walled — the smallest frame on which the
  * base's stage-2 trace stands on every seed surveyed (on 12 ha, F-WALL refuses stage 2's trace on about half the seeds,
  * its later rungs M1's: the frame, not the fixture, would decide).
@@ -63,6 +69,7 @@ export const SMALL_FLAT: BaseBlueprint = Object.freeze({
   site: Object.freeze({ relief: 'plain' as const, river: null }),
   terrain: 'flat',
   walledHa: 6,
+  rings: TWO_WALLS,
 }) as BaseBlueprint;
 
 /** The mid flat frame: CITY, 120 ha, 40 ha walled — S5b lays a main road at stage 2 and S5c grows from seeds at stage 1. */
@@ -71,6 +78,7 @@ export const MID_FLAT: BaseBlueprint = Object.freeze({
   site: Object.freeze({ relief: 'plain' as const, river: null }),
   terrain: 'flat',
   walledHa: 40,
+  rings: TWO_WALLS,
 }) as BaseBlueprint;
 
 /** The small river frame: the small flat frame with M0-x-04's river (from the west, no mouth) on the base terrain. */
@@ -79,6 +87,7 @@ export const SMALL_RIVER: BaseBlueprint = Object.freeze({
   site: Object.freeze({ relief: 'plain' as const, river: Object.freeze({ inflowBearingCdeg: 27_000, mouth: 'none' as const }) }),
   terrain: 'base',
   walledHa: 6,
+  rings: TWO_WALLS,
 }) as BaseBlueprint;
 
 /** What the S5 driver may do between sub-stages: act on the growth state before a sub-stage runs. */
