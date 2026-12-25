@@ -1,0 +1,8 @@
+tree own-tree-1 /home/user/maps-scratch/waves/check-M0-a-06/s14/probe/own.mts 2500 1
+base own-base-1 /home/user/maps-scratch/waves/check-M0-a-06/s14/probe/own.mts 2500 1
+tree own-tree-2 /home/user/maps-scratch/waves/check-M0-a-06/s14/probe/own.mts 2500 2501
+base own-base-2 /home/user/maps-scratch/waves/check-M0-a-06/s14/probe/own.mts 2500 2501
+tree own-tree-3 /home/user/maps-scratch/waves/check-M0-a-06/s14/probe/own.mts 2500 5001
+base own-base-3 /home/user/maps-scratch/waves/check-M0-a-06/s14/probe/own.mts 2500 5001
+tree gen-tree-b /home/user/maps-architecture/docs/validation/spec-a06-s14-2026-12-23/probe/gen.mts 1200 720000
+tree own-tree-4 /home/user/maps-scratch/waves/check-M0-a-06/s14/probe/own.mts 2500 7501 0

@@ -1,0 +1,10 @@
+  op 0 insert L1 x:0 closed true [[1040,1680],[1680,1040],[2320,1680],[1680,2320]]
+  step 0 L1 dem 0 work 35 sha 0aaea7380122
+  op 1 insert L1 c:0 closed true [[1040,1040],[2960,1040],[2960,1680],[1040,1680]]
+  step 1 L1 dem 0 work 49 sha c831be865c15
+  op 2 insert L3 x:2 closed true [[1040,1680],[1680,1680],[1680,2960],[1040,2960]]
+  step 2 L3 dem 0 work 51 sha 810be9d01d1b
+  op 3 insert L2 x:2 closed true [[1040,1040],[2960,1040],[2960,1680],[1040,1680]]
+8214 BAD step 3 (L2): THROWS encodeArena: the rows of one level differ along a route edge of that level
+TOTAL {"seqs":1,"commits":4,"demoting":0,"most":0,"bad":1,"refused":{},"kinds":{"(L#): THROWS encodeArena: the rows of one level differ along a route edge of that level":1},"dem0":0,"multi":0}
+[1s]

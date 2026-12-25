@@ -1,0 +1,53 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/crosshost/browser-stub.test.ts (4 tests) 762ms
+   ✓ the browser leg's time limit bounds the page's answer (row 5) (3)
+     ✓ an answer that never comes fails the run at timeoutMs, workers off and on, and the page is closed 618ms
+ ✓ |testkit| test/crosshost/blocked.test.ts (5 tests) 1169ms
+   ✓ a browser absent from the cache is blocked by the no-download rule, never faked (5)
+     ✓ plans each browser leg blocked, naming the absent executable inside the empty cache 432ms
+     ✓ a run with the empty cache: the browser runs blocked with no cells, the Node legs ran, the folder still empty, verdict incomplete 730ms
+ ✓ |testkit| test/crosshost/carried.test.ts (2 tests) 1840ms
+   ✓ carried cross-architecture clauses (2)
+     ✓ M0-d-02's lanes: the same lane counts and H128s on every Node leg, workers off and on, equal to the arm64-written vectors 664ms
+     ✓ M0-a-10's regularFit doubles and M0-a-12's circumcentres: bit-identical on every leg that runs here, the others blocked with their reason 1173ms
+ ✓ |testkit| test/crosshost/digest.test.ts (5 tests) 9ms
+ ✓ |testkit| test/crosshost/fixture.test.ts (3 tests) 16ms
+ ✓ |testkit| test/crosshost/plans.test.ts (6 tests) 7ms
+ ✓ |testkit| test/crosshost/planted.test.ts (2 tests) 821ms
+   ✓ a planted Math.random is detected and named by leg, stage and seed (2)
+     ✓ every run differs from the compared run first at stage planted, seed 7, in the model digest 450ms
+     ✓ the same table without the planted stage agrees on every run, and an error thrown alike on every leg agrees too 369ms
+ ✓ |testkit| test/crosshost/kat-anchor.test.ts (8 tests) 4209ms
+   ✓ the known-answer stages digest computed values, not the expected columns (8)
+     ✓ dmath.kat: every expected value altered leaves the digest unchanged and moves the expected-column digest 358ms
+     ✓ xoshiro.kat: each of its vector files altered alone, every line of it, leaves the digest unchanged 377ms
+     ✓ dmath.kat: each of its vector files altered alone, every line of it, leaves the digest unchanged 1546ms
+     ✓ on every Node leg here, workers off and on: the altered inputs give the clean cells, which differ from the altered expected digests 1649ms
+crosshost kernel: node-arm64/off:blocked node-arm64/on:blocked node-x64-rosetta/off:ran node-x64-rosetta/on:ran chromium/off:blocked chromium/on:blocked firefox/off:blocked firefox/on:blocked webkit/off:blocked webkit/on:blocked → incomplete
+ ✓ |testkit| test/crosshost/legs.test.ts (7 tests) 4560ms
+   ✓ the five legs × workers on / off on the kernel fixtures (7)
+     ✓ the runner's own Node (vitest's, in process) gives the same cells as the legs 1095ms
+ ✓ |testkit| test/crosshost/report.test.ts (11 tests) 11ms
+ ✓ |testkit| test/crosshost/stages.test.ts (15 tests) 621ms
+   ✓ the constructive stage digests M0-k-02's draws and the services on them (1)
+     ✓ equals the digest recomputed from every M0 case: its draw, its numeric-core verdict, hull/obb/lir/regularFit on its rings, hull on its point sets 308ms
+ ✓ |testkit| test/crosshost/production.test.ts (5 tests) 3833ms
+   ✓ the cross-host bundler's production option (hardening round S2) (5)
+     ✓ (a) the production bundles hold no free PLAT_DEBUG_BUILD; the default bundles do 509ms
+     ✓ (a) the browser bundle observes its build: DEBUG_BUILD false in production, true by default 412ms
+     ✓ (a) every Node leg run here observes its build through the runner's bundles option, workers off and on 676ms
+     ✓ (b) the default call is byte-identical to the before image (no option, {}, { production: false }) 1601ms
+     ✓ (c) the production call is the before image plus the define PLAT_DEBUG_BUILD=false and nothing else 632ms
+
+ Test Files  12 passed (12)
+      Tests  73 passed (73)
+   Start at  10:03:41
+   Duration  15.40s (tests 43%, transform 35%, import 21%, setup 1%)
+
+  Transform  |testkit| transforming modules took 14.56s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain/rel/37.json

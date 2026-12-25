@@ -1,0 +1,78 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/tx/savepoint.test.ts (47 tests) 2750ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 2012ms
+stdout | test/tx/restore.test.ts > N-47 property: 2500 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":2500,"inserted":1727,"refusedInsert":773,"refusedRemove":0,"exact":1709,"rotated":18,"sharedEnd":0,"foldedBase":0,"ownChildren":750,"coarserBatch":277,"threeSegments":565,"byLevel":[152,229,340,506,500],"baseLevels":[624,660,742,943,0]}
+
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 2000 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":2000,"inserted":1916,"refusedInsert":84,"refusedRemove":0,"threePlus":1701,"exact":1916,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":429,"lifo":312,"byLevel":[86,191,368,640,631]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 20 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":20,"INNER":2,"candidates":170192,"nearEnd":20,"inner":2,"realised":18,"refused":1,"sharedEnd":0,"foldedBase":0,"exact":22,"coarserBatch":8}
+
+ ✓ |kernel| test/tx/restore.test.ts (23 tests) 32638ms
+   ✓ N-47 property: 2500 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 12264ms
+   ✓ B-1 zigzag property: 2000 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 19181ms
+   ✓ B-1 targeted property: 20 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 675ms
+ ✓ |kernel| test/tx/removals.test.ts (32 tests) 313ms
+ ✓ |kernel| test/tx/shape.test.ts (30 tests) 799ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 584 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel| test/tx/write-door.test.ts (3 tests) 8363ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 7595ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 763ms
+ ✓ |kernel| test/tx/source.test.ts (12 tests) 9ms
+ ✓ |kernel-tiny| test/tx/savepoint.test.ts (47 tests) 3132ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 2247ms
+stdout | test/tx/restore.test.ts > N-47 property: 2500 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":2500,"inserted":1727,"refusedInsert":773,"refusedRemove":0,"exact":1709,"rotated":18,"sharedEnd":0,"foldedBase":0,"ownChildren":750,"coarserBatch":277,"threeSegments":565,"byLevel":[152,229,340,506,500],"baseLevels":[624,660,742,943,0]}
+
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 2000 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":2000,"inserted":1916,"refusedInsert":84,"refusedRemove":0,"threePlus":1701,"exact":1916,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":429,"lifo":312,"byLevel":[86,191,368,640,631]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 20 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":20,"INNER":2,"candidates":170192,"nearEnd":20,"inner":2,"realised":18,"refused":1,"sharedEnd":0,"foldedBase":0,"exact":22,"coarserBatch":8}
+
+ ✓ |kernel-tiny| test/tx/restore.test.ts (23 tests) 31753ms
+   ✓ N-47 property: 2500 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 11838ms
+   ✓ B-1 zigzag property: 2000 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 18590ms
+   ✓ B-1 targeted property: 20 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 713ms
+ ✓ |kernel-tiny| test/tx/removals.test.ts (32 tests) 382ms
+ ✓ |kernel-tiny| test/tx/shape.test.ts (30 tests) 572ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 584 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel-tiny| test/tx/write-door.test.ts (3 tests) 7203ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 6608ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 586ms
+ ✓ |kernel-tiny| test/tx/source.test.ts (12 tests) 12ms
+
+ Test Files  12 passed (12)
+      Tests  294 passed (294)
+   Start at  08:18:33
+   Duration  98.22s (tests 91%, transform 5%, import 3%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain/near/chunk-004.json

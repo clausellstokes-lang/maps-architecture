@@ -1,0 +1,10 @@
+800100 9s bad 0 dem 89 commits 3084
+800200 16s bad 1 dem 172 commits 5980
+800300 24s bad 1 dem 267 commits 8960
+800400 31s bad 1 dem 364 commits 11896
+800500 39s bad 1 dem 478 commits 14969
+800600 47s bad 1 dem 573 commits 17949
+800700 55s bad 1 dem 663 commits 20979
+800800 62s bad 1 dem 756 commits 23848
+/home/user/maps-scratch/waves/check-M0-a-06/s14/tree/plat/packages/kernel {"seqs":800,"commits":23848,"demoting":756,"mostDem":17,"batchesRm2":366,"refused":{"E_KEPT":1252},"undone":861,"bad":1,"mism":{},"ops":{"ins":13491,"rm":5958,"untype":2902,"ins E_KEPT":4839,"add":1684,"unadd":1055,"own":3768,"clear":3029,"rekey":1294,"str":193,"rekey E_LEVEL":66,"untype E_DEGENERATE":263,"rekey E_DEGENERATE":162,"rm E_LEVEL":67,"add E_LEVEL":16,"untype E_LEVEL":187,"str E_DEGENERATE":296,"str E_LEVEL":10,"unadd E_LEVEL":2},"kinds":{"THROWS tx #/L#/callback/retypeEdges: tx: a run has route vertices at its own level":1},"thr":{},"seeds":[800155],"reDem":0,"l":{},"holesMost":0} digest 27e948619137e0960354316d
+[62s]

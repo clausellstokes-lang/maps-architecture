@@ -1,0 +1,26 @@
+60100 17s bad 0 dem 110 commits 2194
+60200 26s bad 0 dem 228 commits 4249
+60300 35s bad 0 dem 360 commits 6397
+60400 44s bad 0 dem 490 commits 8676
+60500 51s bad 0 dem 617 commits 10789
+60600 58s bad 0 dem 760 commits 13078
+60700 66s bad 0 dem 909 commits 15282
+60800 73s bad 0 dem 1041 commits 17570
+60900 81s bad 0 dem 1164 commits 19723
+61000 89s bad 0 dem 1321 commits 22077
+61100 97s bad 0 dem 1442 commits 24127
+61200 105s bad 0 dem 1584 commits 26470
+61300 112s bad 0 dem 1719 commits 28607
+61400 119s bad 0 dem 1859 commits 30808
+61500 126s bad 0 dem 2020 commits 32988
+61600 134s bad 0 dem 2147 commits 35108
+61700 141s bad 0 dem 2291 commits 37323
+61800 148s bad 0 dem 2410 commits 39512
+61900 154s bad 0 dem 2529 commits 41695
+62000 161s bad 0 dem 2684 commits 43997
+62100 168s bad 0 dem 2808 commits 46103
+62200 174s bad 0 dem 2923 commits 48264
+62300 182s bad 0 dem 3068 commits 50568
+62400 190s bad 0 dem 3213 commits 52798
+62500 197s bad 0 dem 3353 commits 54986
+/home/user/maps-architecture/plat/packages/kernel {"seqs":2500,"commits":54986,"demoting":3353,"mostDem":26,"batchesRm2":1886,"refused":{"E_KEPT":2851},"undone":2793,"bad":0,"mism":{},"ops":{"ins":36212,"add":4959,"ins E_KEPT":19613,"rm":30628,"unadd":2906,"str":2330,"str E_DEGENERATE":1555,"add E_LEVEL":39,"str E_LEVEL":1,"unadd E_LEVEL":3,"rm E_LEVEL":4},"kinds":{},"thr":{},"seeds":[],"reDem":0,"l":{},"holesMost":0} digest 39a144576f6b9616b766d557

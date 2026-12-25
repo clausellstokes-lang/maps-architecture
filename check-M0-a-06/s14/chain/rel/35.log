@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |site| test/water/rings.test.ts (12 tests) 20ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1845ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 432ms
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 2569ms
+   ✓ Q20 class A: the lawful SMALL_RIVER river commits on the seeds S1 refused (N-56 (1)) (7)
+     ✓ seed 2651453823: S1 commits the river on the kernel's proved ring, every hard row green, its shore clear 533ms
+ ✓ |site| test/water/stage.test.ts (10 tests) 3106ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 513ms
+     ✓ every water face carries its shore (and bank on a river); every L0 face assigned — to a body or a land component 307ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 1255ms
+ ✓ |tables| test/data/golden.test.ts (14 tests) 10ms
+ ✓ |tables| test/data/census.test.ts (5 tests) 10ms
+ ✓ |tables| test/cell/cell.test.ts (75 tests) 62ms
+ ✓ |tables| test/loader/ladder.test.ts (24 tests) 38ms
+ ✓ |tables| test/loader/bands.test.ts (15 tests) 32ms
+ ✓ |tables| test/data/tables.test.ts (34 tests) 60ms
+ ✓ |tables| test/scaffold/smoke.test.ts (3 tests) 10ms
+ ✓ |tables| test/loader/loader.test.ts (43 tests) 28ms
+
+ Test Files  12 passed (12)
+      Tests  263 passed (263)
+   Start at  11:07:21
+   Duration  7.91s (transform 45%, tests 36%, import 16%, setup 2%)
+
+     Import  |tables| 244 modules were evaluated 1842 times · 2.20s total, 33% of tracked time
+             ~454ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s14/chain/rel/35.json

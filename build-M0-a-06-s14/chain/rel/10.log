@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/facade/stubs.test.ts (12 tests) 1592ms
+   ✓ the stub table equals M0.md §4b's kernel entries (the exit bar) (6)
+     ✓ every notBuilt('…') the kernel's sources throw is a refused row's site with its milestone, and every site throws it 1523ms
+ ✓ |kernel| test/arr/booleans-buffers/second-try.test.ts (11 tests) 3175ms
+   ✓ the overlay first: a region it gives is its own, and the engine is never called (2)
+     ✓ booleans, buffer, offsetFace and insetRing on inputs the overlay commits 372ms
+   ✓ Q222: S6’s overlay at relief-60 seed 183 (1)
+     ✓ the overlay refuses for want of a route; booleans commits, its ring 50 m from the boundary at every vertex 2454ms
+ ✓ |kernel| test/dmath/properties.test.ts (7 tests) 59ms
+ ✓ |kernel| test/dmath/readers.test.ts (6 tests) 39ms
+ ✓ |kernel| test/facade/mixer.test.ts (7 tests) 3759ms
+   ✓ Rng.stream is the one mixer call site (the lint test) (5)
+     ✓ outside the mixer's own file, the model calls mixInto or streamKey once — in Rng.stream (kernel/src/rng/rng.ts) — and the harness's listed measurements of streamKey are the only other calls 2231ms
+     ✓ no model package builds a stream from a key outside the rng module; the harness streams are exactly the listed ones 1489ms
+ ✓ |kernel| test/facade/reflection.test.ts (12 tests) 85ms
+ ✓ |kernel| test/facade/stamps.test.ts (24 tests) 249ms
+ ✓ |kernel| test/arr/booleans-buffers/inset-bisection.test.ts (3 tests) 98ms
+ ✓ |kernel| test/digest/levelDigest.test.ts (94 tests) 4043ms
+   ✓ the update on slots: many operations in one batch, slots freed and taken again (C-0569) (16)
+     ✓ 200 lanes cut by splitFace: in one batch, and in 200 batches, the digests are the recomputed ones and each other's 1005ms
+ ✓ |kernel| test/facade/facade.test.ts (55 tests) 1862ms
+   ✓ the keyed and levelled doors forward their level and arguments (L0 … L4, non-default arguments) (8)
+     ✓ offsetFace forwards non-uniform per-edge distances and insetRing its dCm (values that change the answer) 368ms
+ ✓ |kernel| test/arr/booleans-buffers/onepass.test.ts (21 tests) 3241ms
+   ✓ the region is what the operands’ own winding numbers say, and its rings are valid (1)
+     ✓ over random operands, every operation and both fill rules 1743ms
+   ✓ the operands’ order: rings permuted or started elsewhere give the same bytes (1)
+     ✓ over random operands at every size 573ms
+   ✓ one operand, two, five; one reader, several (2)
+     ✓ several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules 461ms
+ ✓ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (22 tests) 4467ms
+   ✓ §13.1 properties (2)
+     ✓ insetRing empties monotonically: each inset inside the one before, the area never growing, once collapsed always collapsed 1317ms
+     ✓ offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm; within perimeter × √2 · attractCm where a step moved a feature, §3.7 — the perimeter of both sets) 2458ms
+
+ Test Files  12 passed (12)
+      Tests  274 passed (274)
+   Start at  08:55:24
+   Duration  13.00s (tests 71%, transform 16%, import 11%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain/rel/10.json

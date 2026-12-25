@@ -1,0 +1,307 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-06-fix-s14/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 700682520 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=700682520 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/tx/demotion.test.ts (21 tests | 15 failed) 2408ms
+   ❯ Q230: a chain removed under a finer one that shares its edges, past a level with records of its own (16)
+     × the four steps: an L1 chain, an L2 chain apart, an L3 chain along the first 82ms
+     × the four steps with a closed chain 35ms
+     ✓ H1: an L1 island inside the L2 ring removed, an L3 chain between the two: the island is no hole of the face round the ring 43ms
+     × H2: both rings at L1, both removed in one batch, L3 riders: one lies in the other 45ms
+     ✓ H2 with the riders at L2 47ms
+     × two chains of one entity: both are holes of the one record 35ms
+     × two entities by two calls of one batch 19ms
+     × riders at two levels: the L4 side hangs from the record the L3 side brought 29ms
+     × riders at two levels, the L4 one first by position: the coarser side is served first 12ms
+     × one ring in the other, no L3 record before: the inner outline is a hole of the ring round it, not of the face outside 46ms
+     ✓ no record at L2, an L1 island beside the chain: the own child made on the way lists the island 18ms
+     ✓ an L4 ring of the entity goes with its L2 ring: the own child at L3 that held the L4 records has an L3 edge now, and stays 26ms
+     ✓ R1: a ring alone under an L3 rider: the sides inside it go to its own child 16ms
+     ✓ R2: an L3 chain through an L3 ring, an L4 rider: the pieces outside are not the ring's 51ms
+     × the two entities by two batches 12ms
+     × the drawn sequence rng(1401663) of the along mix, 24 steps: step 17 removes a way and demotes one edge 167ms
+   ❯ Q230: the charge of a large removal grows with its sides, no faster (4)
+     × each side in a record of its own, 8 squares: committed at 122 36ms
+     × each side in a record of its own, 120 squares: committed at 1802 519ms
+     × closed squares in one face, 8 squares: committed at 370 27ms
+     × closed squares in one face, 120 squares: committed at 5410 590ms
+   ❯ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     × 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 541ms
+ ✓ |kernel| test/tx/hardening.test.ts (15 tests) 777ms
+   ✓ S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index (3)
+     ✓ regression 51 × 15 485 863 (default mix), 20 batches 342ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > the four steps: an L1 chain, an L2 chain apart, an L3 chain along the first
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > the four steps with a closed chain
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > two chains of one entity: both are holes of the one record
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (1100, 1000)–(903, 1223), a hole of its face",
++   "face-records: two L2 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > H2: both rings at L1, both removed in one batch, L3 riders: one lies in the other
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > one ring in the other, no L3 record before: the inner outline is a hole of the ring round it, not of the face outside
+Error: tx 8/L1/callback/commit: arena: half-edge 23 is finer than L2: it bounds no level-2 face
+ ❯ rethrown src/tx/tx.ts:617:10
+    615| function rethrown(t: OpenTx, form: 'declared' | 'callback' | 'dry', e:…
+    616|   const message = e instanceof Error ? e.message : String(e);
+    617|   return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t…
+       |          ^
+    618| }
+    619|
+ ❯ tx src/tx/tx.ts:575:11
+ ❯ commit test/tx/support.ts:83:13
+ ❯ drop test/tx/demotion.test.ts:49:10
+ ❯ test/tx/demotion.test.ts:92:14
+
+Caused by: Error: arena: half-edge 23 is finer than L2: it bounds no level-2 face
+ ❯ check src/arena/debug.ts:49:25
+ ❯ walkRing src/arena/walk.ts:29:3
+ ❯ faceWalk src/arena/walk.ts:44:57
+ ❯ faceKey src/arena/walk.ts:78:16
+ ❯ byKey src/tx/tx.ts:246:18
+ ❯ dirtyFaces src/tx/tx.ts:257:44
+ ❯ touchedAtLevel src/tx/tx.ts:390:13
+ ❯ failures src/tx/tx.ts:402:17
+ ❯ run src/tx/tx.ts:663:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > two entities by two calls of one batch
+Error: tx 8/L1/callback/commit: arena: half-edge 10 is finer than L2: it bounds no level-2 face
+ ❯ rethrown src/tx/tx.ts:617:10
+    615| function rethrown(t: OpenTx, form: 'declared' | 'callback' | 'dry', e:…
+    616|   const message = e instanceof Error ? e.message : String(e);
+    617|   return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t…
+       |          ^
+    618| }
+    619|
+ ❯ tx src/tx/tx.ts:575:11
+ ❯ commit test/tx/support.ts:83:13
+ ❯ drop test/tx/demotion.test.ts:49:10
+ ❯ test/tx/demotion.test.ts:92:14
+
+Caused by: Error: arena: half-edge 10 is finer than L2: it bounds no level-2 face
+ ❯ check src/arena/debug.ts:49:25
+ ❯ walkRing src/arena/walk.ts:29:3
+ ❯ faceWalk src/arena/walk.ts:44:57
+ ❯ geometryIn src/index/fresh.ts:57:10
+ ❯ gridProblems src/index/fresh.ts:69:8
+ ❯ checkIndexBatch src/index/fresh.ts:99:24
+ ❯ run src/tx/tx.ts:691:28
+ ❯ tx src/tx/tx.ts:565:12
+ ❯ commit test/tx/support.ts:83:13
+ ❯ drop test/tx/demotion.test.ts:49:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > riders at two levels: the L4 side hangs from the record the L3 side brought
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > riders at two levels, the L4 one first by position: the coarser side is served first
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (1100, 1000)–(903, 1223), a hole of its face",
++   "face-records: an L4 record lacks the ring left of (1100, 1000)–(903, 1223), a hole of its face",
++   "face-records: two L2 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > the two entities by two batches
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (1100, 1000)–(903, 1223), a hole of its face",
++   "face-records: two L2 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:101:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > the drawn sequence rng(1401663) of the along mix, 24 steps: step 17 removes a way and demotes one edge
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (1947, 2609)–(1858, 2616), a hole of its face",
++   "face-records: two L2 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:114:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: the charge of a large removal grows with its sides, no faster > each side in a record of its own, 8 squares: committed at 122
+AssertionError: expected [ 8, 108 ] to deeply equal [ 8, 122 ]
+
+- Expected
++ Received
+
+  [
+    8,
+-   122,
++   108,
+  ]
+
+ ❯ test/tx/demotion.test.ts:149:58
+    147|       const p = make(n);
+    148|       const record = drop(p, 1, 'a');
+    149|       expect([record.demoted.edges.length, record.work]).toEqual([demo…
+       |                                                          ^
+    150|       sound(p);
+    151|     }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: the charge of a large removal grows with its sides, no faster > each side in a record of its own, 120 squares: committed at 1802
+AssertionError: expected [ 120, 1564 ] to deeply equal [ 120, 1802 ]
+
+- Expected
++ Received
+
+  [
+    120,
+-   1802,
++   1564,
+  ]
+
+ ❯ test/tx/demotion.test.ts:149:58
+    147|       const p = make(n);
+    148|       const record = drop(p, 1, 'a');
+    149|       expect([record.demoted.edges.length, record.work]).toEqual([demo…
+       |                                                          ^
+    150|       sound(p);
+    151|     }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: the charge of a large removal grows with its sides, no faster > closed squares in one face, 8 squares: committed at 370
+AssertionError: expected [ 32, 368 ] to deeply equal [ 32, 370 ]
+
+- Expected
++ Received
+
+  [
+    32,
+-   370,
++   368,
+  ]
+
+ ❯ test/tx/demotion.test.ts:149:58
+    147|       const p = make(n);
+    148|       const record = drop(p, 1, 'a');
+    149|       expect([record.demoted.edges.length, record.work]).toEqual([demo…
+       |                                                          ^
+    150|       sound(p);
+    151|     }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: the charge of a large removal grows with its sides, no faster > closed squares in one face, 120 squares: committed at 5410
+AssertionError: expected [ 480, 5408 ] to deeply equal [ 480, 5410 ]
+
+- Expected
++ Received
+
+  [
+    480,
+-   5410,
++   5408,
+  ]
+
+ ❯ test/tx/demotion.test.ts:149:58
+    147|       const p = make(n);
+    148|       const record = drop(p, 1, 'a');
+    149|       expect([record.demoted.edges.length, record.work]).toEqual([demo…
+       |                                                          ^
+    150|       sound(p);
+    151|     }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: nested shapes of a few entities, riders on them, whole entities removed > 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L4 record lacks the ring left of (220, 2119)–(220, 2993), a hole of its face",
++   "face-records: an L4 record lacks the ring left of (2313, 2277)–(2923, 2290), a hole of its face",
++   "face-records: an L4 record lacks the ring left of (2445, 2408)–(2791, 2429), a hole of its face",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:191:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  15 failed | 21 passed (36)
+   Start at  08:14:41
+   Duration  5.70s (tests 59%, transform 31%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/mut/P04-coarsest-first.json

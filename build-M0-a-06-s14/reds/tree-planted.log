@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |testkit| test/runner/planted.test.ts (15 tests | 1 failed) 22326ms
+   ✓ the hard timeout (§13.1: a hang is a failure, never a wait) (1)
+     ✓ returns a value, a throw as a crash, and interrupts a synchronous loop as a hang 172ms
+   ❯ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted throw on two inputs: 2 crashes, named by index, the other inputs ok 25ms
+     ✓ a planted hang (a loop) on one input: 1 hang under the hard timeout, the run goes on 213ms
+     ✓ a planted self-intersecting output of buffer: every input invalid (the ring checks and the oracles catch it) 202ms
+     × a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 522ms
+     ✓ one broken property on one input is one invalid output, named with its reason (the runner counts every problem list) 9ms
+     ✓ a planted bug abort on one input: one `bugs` entry and one failure, named by index (§5.1 (8)) 3ms
+     ✓ a mandatory chain refused E_OUT_OF_RANGE in the real insertChain family is a bug abort: a `bugs` entry per such input, never an invalid output (N-4) 288ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 585ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 862ms
+     ✓ remove ∘ insert: a write left behind the removal is caught as "not the identity on the topology" 222ms
+     ✓ negative controls: nothing planted, nothing counted 484ms
+   ✓ an edge under minEdge: lawful in a second try’s result, told by a replay, and in no other (M0-a-08’s hardening round S6) (3)
+     ✓ the inputs whose overlay is refused — offsetFace 634, buffer 815 — give a valid result 12430ms
+     ✓ the exact pass’s result planted where the overlay commits is held to minEdge 1923ms
+     ✓ a short edge planted in a committed offsetFace’s result is caught 4355ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/runner/planted.test.ts > a planted throw, a planted hang and a planted self-intersecting output are caught and counted > a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/runner/planted.test.ts:118:107
+    116|     expect(planted).toBe(r.ok);
+    117|     expect(r.invalid).toBe(planted);
+    118|     expect(r.failures.every((f) => f.kind === 'invalid' && /simple-fac…
+       |                                                                                                           ^
+    119|   });
+    120|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  10:27:46
+   Duration  29.40s (tests 76%, transform 20%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/reds/tree-planted.json

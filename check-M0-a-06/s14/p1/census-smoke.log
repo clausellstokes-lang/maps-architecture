@@ -1,0 +1,2 @@
+fuzz default {"batches":336,"commits":249,"refused":59,"codes":{"E_KEPT":57,"E_INVARIANT":2},"throws":0,"demoting":0} digest 560b40e27aadb6a99ccf2120 [1s]
+[1s]

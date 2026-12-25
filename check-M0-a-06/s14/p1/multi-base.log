@@ -1,0 +1,13 @@
+/home/user/maps-scratch/waves/check-M0-a-06/s14/base/plat/packages/kernel {"commits":1456,"demoting":204,"mostDemotedInOne":16,"bad":76,"refused":{"E_KEPT":685},"kinds":{"L# face #'s holes are not its view face's (# recorded, # in the view)":25,"two L# records share one view face":34,"an L# view face (outer ring from (#, #)) holds an L# edge but has no record":17},"thr":{},"seeds":[1,2,3,4,6,10,12,13]} digest 343cba700b48802b3b3c5feb
+/home/user/maps-scratch/waves/check-M0-a-06/s14/base/plat/packages/kernel what checkCI says {
+ "L# face #'s holes are not its view face's (# r => NOTHING": 4,
+ "L# face #'s holes are not its view face's (# r + two L# records share one view face => nesting": 19,
+ "an L# view face (outer ring from (#, #)) holds => nesting": 17,
+ "L# face #'s holes are not its view face's (# r + two L# records share one view face => NOTHING": 17,
+ "two L# records share one view face => nesting": 5,
+ "L# face #'s holes are not its view face's (# r => nesting": 7,
+ "L# face #'s holes are not its view face's (# r + an L# view face (outer ring from (#, #)) holds + two L# records share one view face => NOTHING": 2,
+ "L# face #'s holes are not its view face's (# r + an L# view face (outer ring from (#, #)) holds + two L# records share one view face => nesting": 4,
+ "L# face #'s holes are not its view face's (# r + an L# view face (outer ring from (#, #)) holds => NOTHING": 1
+}
+[5s]

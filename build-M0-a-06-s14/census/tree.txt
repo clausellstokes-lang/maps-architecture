@@ -1,0 +1,7 @@
+fuzz default   refusals 59 / 336 demoting 0 commits with a problem 0 outcomes 7a7fcfe269008cac states aa62bfface63cc75
+fuzz along     refusals 104 / 384 demoting 26 commits with a problem 0 outcomes dd6b529006f127ff states b7a97b43aba87d5e
+regressions    refusals 49 / 220 demoting 9 commits with a problem 0 outcomes e081f54b2a625497 states 32801c534cc23306
+wide default   refusals 3478 / 16800 demoting 4 commits with a problem 0 outcomes 83b2fa877c331a79 states ccbd6710e83a9fb3
+wide along     refusals 4575 / 19200 demoting 795 commits with a problem 0 outcomes 8b7e1b366e982ba3 states ef06cfb59ee0597b
+wide heavy     refusals 3574 / 16000 demoting 740 commits with a problem 0 outcomes abdc9f98d1d21e2a states 6aa10da7e3f42495
+{"E_KEPT":11477,"E_INVARIANT":361,"E_DEGENERATE":1} throws 0

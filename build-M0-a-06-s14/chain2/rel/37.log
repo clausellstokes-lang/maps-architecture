@@ -1,0 +1,52 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/crosshost/kat-anchor.test.ts (8 tests) 5141ms
+   ✓ the known-answer stages digest computed values, not the expected columns (8)
+     ✓ xoshiro.kat: every expected value altered leaves the digest unchanged and moves the expected-column digest 313ms
+     ✓ dmath.kat: every expected value altered leaves the digest unchanged and moves the expected-column digest 637ms
+     ✓ xoshiro.kat: each of its vector files altered alone, every line of it, leaves the digest unchanged 412ms
+     ✓ dmath.kat: each of its vector files altered alone, every line of it, leaves the digest unchanged 1795ms
+     ✓ on every Node leg here, workers off and on: the altered inputs give the clean cells, which differ from the altered expected digests 1953ms
+ ✓ |testkit| test/crosshost/production.test.ts (5 tests) 5166ms
+   ✓ the cross-host bundler's production option (hardening round S2) (5)
+     ✓ (a) the production bundles hold no free PLAT_DEBUG_BUILD; the default bundles do 530ms
+     ✓ (a) the browser bundle observes its build: DEBUG_BUILD false in production, true by default 491ms
+     ✓ (a) every Node leg run here observes its build through the runner's bundles option, workers off and on 710ms
+     ✓ (b) the default call is byte-identical to the before image (no option, {}, { production: false }) 2248ms
+     ✓ (c) the production call is the before image plus the define PLAT_DEBUG_BUILD=false and nothing else 1184ms
+crosshost kernel: node-arm64/off:blocked node-arm64/on:blocked node-x64-rosetta/off:ran node-x64-rosetta/on:ran chromium/off:blocked chromium/on:blocked firefox/off:blocked firefox/on:blocked webkit/off:blocked webkit/on:blocked → incomplete
+ ✓ |testkit| test/crosshost/legs.test.ts (7 tests) 5265ms
+   ✓ the five legs × workers on / off on the kernel fixtures (7)
+     ✓ the runner's own Node (vitest's, in process) gives the same cells as the legs 1184ms
+ ✓ |testkit| test/crosshost/planted.test.ts (2 tests) 1008ms
+   ✓ a planted Math.random is detected and named by leg, stage and seed (2)
+     ✓ every run differs from the compared run first at stage planted, seed 7, in the model digest 508ms
+     ✓ the same table without the planted stage agrees on every run, and an error thrown alike on every leg agrees too 495ms
+ ✓ |testkit| test/crosshost/blocked.test.ts (5 tests) 1307ms
+   ✓ a browser absent from the cache is blocked by the no-download rule, never faked (5)
+     ✓ plans each browser leg blocked, naming the absent executable inside the empty cache 501ms
+     ✓ a run with the empty cache: the browser runs blocked with no cells, the Node legs ran, the folder still empty, verdict incomplete 801ms
+ ✓ |testkit| test/crosshost/carried.test.ts (2 tests) 1978ms
+   ✓ carried cross-architecture clauses (2)
+     ✓ M0-d-02's lanes: the same lane counts and H128s on every Node leg, workers off and on, equal to the arm64-written vectors 755ms
+     ✓ M0-a-10's regularFit doubles and M0-a-12's circumcentres: bit-identical on every leg that runs here, the others blocked with their reason 1216ms
+ ✓ |testkit| test/crosshost/stages.test.ts (15 tests) 393ms
+ ✓ |testkit| test/crosshost/browser-stub.test.ts (4 tests) 692ms
+   ✓ the browser leg's time limit bounds the page's answer (row 5) (3)
+     ✓ an answer that never comes fails the run at timeoutMs, workers off and on, and the page is closed 615ms
+ ✓ |testkit| test/crosshost/fixture.test.ts (3 tests) 27ms
+ ✓ |testkit| test/crosshost/report.test.ts (11 tests) 9ms
+ ✓ |testkit| test/crosshost/digest.test.ts (5 tests) 7ms
+ ✓ |testkit| test/crosshost/plans.test.ts (6 tests) 7ms
+
+ Test Files  12 passed (12)
+      Tests  73 passed (73)
+   Start at  12:17:28
+   Duration  15.26s (tests 48%, transform 32%, import 19%, setup 1%)
+
+  Transform  |testkit| transforming modules took 14.22s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain2/rel/37.json

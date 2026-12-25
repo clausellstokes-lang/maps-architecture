@@ -1,0 +1,2 @@
+/home/user/maps-scratch/waves/build-M0-a-06-s14/proto/plat/packages/kernel {"commits":1527,"demoting":262,"mostDemotedInOne":16,"bad":0,"refused":{"E_KEPT":685},"kinds":{},"thr":{},"seeds":[]} digest 89110ea73f9ce95804cb41e9
+/home/user/maps-scratch/waves/build-M0-a-06-s14/proto/plat/packages/kernel what checkCI says {}

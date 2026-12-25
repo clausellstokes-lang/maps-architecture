@@ -1,0 +1,9 @@
+
+> plat-workspace@0.0.0 landed:verify /home/user/maps-architecture/plat
+> node tools/landed/verify.mjs -- flow-7 --item M0-a-14
+
+landed:verify FAIL plat/packages/kernel/src/invariants/rows.ts: the tree no longer matches M0-a-14's record (created at landing; changed since)
+landed:verify FAIL plat/packages/kernel/src/invariants/whole.ts: the tree no longer matches M0-a-14's record (created at landing; changed since)
+landed:verify FAIL plat/packages/kernel/test/invariants/fixtures.test.ts: the tree no longer matches M0-a-14's record (created at landing; changed since)
+landed:verify flow-7 --item M0-a-14: FAIL (1 record)
+ ELIFECYCLE  Command failed with exit code 1.

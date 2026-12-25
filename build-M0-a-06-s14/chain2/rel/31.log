@@ -1,0 +1,64 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/rounded.test.ts (23 tests) 6211ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (4)
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 689ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1488ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 2197ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 1224ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 11584ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 994ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 338ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: an edge is held against under a twentieth of the sides of the rings its box meets 10001ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 4347ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 451ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 402ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 2022ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1139ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 3005ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1866ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 485ms
+     ✓ seed 7: the slice's plaza is at the nucleus and its vertices are the attach points 331ms
+ ✓ |layout| test/siting/levelset.test.ts (18 tests) 2656ms
+   ✓ the stage-1 level set (C-0017) (18)
+     ✓ seed 1: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 882ms
+     ✓ seed 7: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 580ms
+     ✓ seed 20251005: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 662ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 958ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ fields drawn at random, with ties, water, a rim and nodes never reached; the field is not written 320ms
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 629ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1510ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 369ms
+ ✓ |layout| test/siting/selection.test.ts (9 tests) 17503ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (7)
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 5384ms
+   ✓ no source of the package writes what a kept selection stands on (2)
+     ✓ no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 6110ms
+     ✓ it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none 5263ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 679ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 345ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 341ms
+ ✓ |model| test/digest/canonical.test.ts (2 tests) 6ms
+ ✓ |model| test/digest/leaf.test.ts (18 tests) 27ms
+
+ Test Files  12 passed (12)
+      Tests  148 passed (148)
+   Start at  12:13:34
+   Duration  24.79s (tests 69%, transform 21%, import 10%, setup 1%)
+
+  Transform  |model| transforming modules took 3.29s · 82% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain2/rel/31.json

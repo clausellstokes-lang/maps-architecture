@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 6732ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 3580ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1281ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 1868ms
+ ✓ |testkit| test/oracles/budget.test.ts (10 tests) 2955ms
+   ✓ polygon-clipping runs under a step budget (KI-6) (7)
+     ✓ the register’s oracleHang case H-offsetFace-6101: its buffer call answers under another turn and agrees with Clipper2 857ms
+     ✓ the register’s oracleHang case end to end: the harness’s oracleOffset on its face terminates and both oracles agree 1013ms
+     ✓ agreement-buffer’s case at PLAT_FUZZ_SEED=1595 (1 000 runs): answered under the 270° turn and agrees with Clipper2 1000ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 400ms
+ ✓ |testkit| test/oracles/region-check.test.ts (9 tests) 291ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 224ms
+ ✓ |testkit| test/oracles/adapters.test.ts (41 tests) 171ms
+ ✓ |testkit| test/oracles/regression.test.ts (11 tests) 76ms
+ ✓ |testkit| test/oracles/crosscheck.test.ts (5 tests) 56ms
+ ✓ |testkit| test/oracles/budget-arm.test.ts (2 tests) 82ms
+ ✓ |testkit| test/oracles/load.test.ts (4 tests) 31ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 17081ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 724ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 2149ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 14206ms
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > booleans: union, intersection, difference, xor under both fill rules
+oracles/booleans: seed 51214 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=51214); face counts equal on 9986; worst |Δ| ÷ perimeter 0.0940 cm
+
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths
+oracles/buffers: seed 51214 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=51214); face counts equal on 10000; worst |Δ| ÷ perimeter 0.1891 cm
+
+ ✓ |testkit| test/oracles/agreement.test.ts (2 tests) 83800ms
+   ✓ the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter (2)
+     ✓ booleans: union, intersection, difference, xor under both fill rules 48576ms
+     ✓ buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths 35209ms
+
+ Test Files  12 passed (12)
+      Tests  102 passed (102)
+   Start at  12:33:06
+   Duration  85.90s (tests 90%, transform 7%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain2/rel/44.json

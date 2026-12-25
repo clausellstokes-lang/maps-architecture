@@ -1,0 +1,106 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/tx/cost.test.ts > S9 line 5 (d): an op frame's undo log does not grow with the arena (the size pin) > the corner block's kerb read and its bent splitFace at k = 2, 4, 8, 12: no replacement, the column and index entries within ±10 % of k = 2
+size pin:
+k 2: read {"undos":1,"column":750,"replacement":0,"index":58} split {"undos":1,"column":146,"replacement":0,"index":12}
+k 4: read {"undos":1,"column":750,"replacement":0,"index":58} split {"undos":1,"column":146,"replacement":0,"index":12}
+k 8: read {"undos":1,"column":750,"replacement":0,"index":58} split {"undos":1,"column":146,"replacement":0,"index":12}
+k 12: read {"undos":1,"column":750,"replacement":0,"index":58} split {"undos":1,"column":146,"replacement":0,"index":12}
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost: work and counts within a constant × touched faces on the fuzz runs > every committed record of 24 fuzz runs: work and each count ≤ 160 × max(1, touched faces); the undo log (S9 bar (6)) ≤ 160
+bar (6): 249 commits, the worst undo-log entries per touched face 124.0 (≤ 160)
+
+stdout | test/skeleton/translation.test.ts > bounding-box-relative coordinates: the skeleton does not depend on where the face lies (§3.8) > the same rings near the origin and near the lattice’s four far corners give the same skeleton
+[M0-a-11 translation] face sets 417, moved runs validated 1664, downgrades 4, max |Δ| 4.656612873077393e-10 cm
+
+ ✓ |kernel| test/tx/demotion.test.ts (21 tests) 5699ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1124ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 1206ms
+   ✓ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     ✓ 40 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 2625ms
+ ✓ |kernel| test/skeleton/translation.test.ts (2 tests) 6230ms
+   ✓ bounding-box-relative coordinates: the skeleton does not depend on where the face lies (§3.8) (2)
+     ✓ the same rings near the origin and near the lattice’s four far corners give the same skeleton 3504ms
+     ✓ the engine reads the rings less their bounding-box corner: its input vertices span from (0, 0) 2723ms
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > default: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), default: 4016 commits, the worst undo-log entries per touched face 182.0 (≤ 190)
+
+ ✓ |kernel| test/skeleton/worklimit.test.ts (6 tests) 2192ms
+   ✓ the work limit: 4 · (n + r) + 64 events (§3.8, F-WORK) (6)
+     ✓ inputs built for many events stay inside the law: combs of reflex teeth and holed polygons 2177ms
+ ✓ |kernel| test/tx/dryrun.test.ts (13 tests) 391ms
+ ✓ |kernel| test/tx/fixtures.test.ts (5 tests) 392ms
+ ✓ |kernel| test/tx/cuts.test.ts (31 tests) 4435ms
+   ✓ S11 line 6: a stretch cut at a vertex finer than its chain (21)
+     ✓ property: chains of L1 to L3 along one line, any stretch between two vertices of a chain rekeyed: no writer throws 2610ms
+   ✓ S11 line 8: a part whose chain order turns round keeps what every edge reads (7)
+     ✓ property: open chains and rings cut anywhere, step and linear, one or two knots a vertex: no sample inside a kept edge changes 1264ms
+ ✓ |kernel| test/tx/door.test.ts (10 tests) 228ms
+ ✓ |kernel| test/tx/clauses.test.ts (16 tests) 205ms
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > along: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), along: 4195 commits, the worst undo-log entries per touched face 182.0 (≤ 190)
+
+ ✓ |kernel| test/tx/expect.test.ts (9 tests) 111ms
+ ✓ |kernel| test/skeleton/validator.test.ts (12 tests) 27ms
+ ✓ |kernel| test/tx/chains.test.ts (4 tests) 148ms
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > heavy: seeds 1 – 270, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), heavy: 3536 commits, the worst undo-log entries per touched face 183.0 (≤ 190)
+
+ ✓ |kernel| test/tx/cost.test.ts (6 tests) 14296ms
+   ✓ §13.2 batch cost: a count that grows with the arena fails (1)
+     ✓ a lane across the corner block, then its removal: the same work and counts at k = 2, 4, 8, 12 548ms
+   ✓ S9 line 5 (d): an op frame's undo log does not grow with the arena (the size pin) (1)
+     ✓ the corner block's kerb read and its bent splitFace at k = 2, 4, 8, 12: no replacement, the column and index entries within ±10 % of k = 2 353ms
+   ✓ §13.2 batch cost: work and counts within a constant × touched faces on the fuzz runs (1)
+     ✓ every committed record of 24 fuzz runs: work and each count ≤ 160 × max(1, touched faces); the undo log (S9 bar (6)) ≤ 160 519ms
+   ✓ §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants (3)
+     ✓ default: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 5270ms
+     ✓ along: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 4714ms
+     ✓ heavy: seeds 1 – 270, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 2888ms
+stdout | test/tx/cost.test.ts > §13.2 batch cost: work and counts within a constant × touched faces on the fuzz runs > every committed record of 24 fuzz runs: work and each count ≤ 160 × max(1, touched faces); the undo log (S9 bar (6)) ≤ 280 — REPORTED: 160 is exceeded in the tiny-tables mode (worst 169), N-s9-2
+bar (6): 249 commits, the worst undo-log entries per touched face 169.0 (≤ 280)
+
+ ✓ |kernel-tiny| test/tx/cuts.test.ts (31 tests) 5049ms
+   ✓ S11 line 6: a stretch cut at a vertex finer than its chain (21)
+     ✓ property: chains of L1 to L3 along one line, any stretch between two vertices of a chain rekeyed: no writer throws 3038ms
+   ✓ S11 line 8: a part whose chain order turns round keeps what every edge reads (7)
+     ✓ property: open chains and rings cut anywhere, step and linear, one or two knots a vertex: no sample inside a kept edge changes 1425ms
+ ✓ |kernel-tiny| test/tx/demotion.test.ts (21 tests) 6027ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1183ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 1191ms
+   ✓ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     ✓ 40 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 2997ms
+ ✓ |kernel-tiny| test/tx/fixtures.test.ts (5 tests) 319ms
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > default: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), default: 4016 commits, the worst undo-log entries per touched face 244.0 (≤ 280)
+
+ ✓ |kernel-tiny| test/tx/dryrun.test.ts (13 tests) 386ms
+ ✓ |kernel-tiny| test/tx/clauses.test.ts (16 tests) 235ms
+ ✓ |kernel-tiny| test/tx/door.test.ts (10 tests) 177ms
+ ✓ |kernel-tiny| test/tx/expect.test.ts (9 tests) 131ms
+ ✓ |kernel-tiny| test/tx/chains.test.ts (4 tests) 129ms
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > along: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), along: 4195 commits, the worst undo-log entries per touched face 264.0 (≤ 280)
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > heavy: seeds 1 – 270, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), heavy: 3536 commits, the worst undo-log entries per touched face 269.0 (≤ 280)
+
+ ✓ |kernel-tiny| test/tx/cost.test.ts (6 tests | 1 skipped) 14275ms
+   ✓ §13.2 batch cost: a count that grows with the arena fails (1)
+     ✓ a lane across the corner block, then its removal: the same work and counts at k = 2, 4, 8, 12 673ms
+   ✓ §13.2 batch cost: work and counts within a constant × touched faces on the fuzz runs (1)
+     ✓ every committed record of 24 fuzz runs: work and each count ≤ 160 × max(1, touched faces); the undo log (S9 bar (6)) ≤ 280 — REPORTED: 160 is exceeded in the tiny-tables mode (worst 169), N-s9-2 653ms
+   ✓ §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants (3)
+     ✓ default: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 5765ms
+     ✓ along: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 4447ms
+     ✓ heavy: seeds 1 – 270, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 2733ms
+
+ Test Files  21 passed (21)
+      Tests  249 passed | 1 skipped (250)
+   Start at  11:20:22
+   Duration  29.92s (tests 82%, transform 10%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain2/rel/17.json

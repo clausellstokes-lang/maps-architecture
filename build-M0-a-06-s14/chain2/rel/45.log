@@ -1,0 +1,79 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/oracles/report.test.ts > the comparison harness reports both shares and the draw count > end to end on random booleans and buffers: every case judged against each oracle, recorded once under its operation
+oracles/report: {"unattractedDrawMin":100000,"ops":{"buffer":{"draws":500,"unattracted":337,"attracted":163,"unattractedPass":337,"attractedPass":47,"unattractedShare":0.674,"attractedShare":0.326,"failures":{"invalid":116},"refusals":{},"unjudged":0},"difference":{"draws":495,"unattracted":340,"attracted":155,"unattractedPass":340,"attractedPass":61,"unattractedShare":0.6868686868686869,"attractedShare":0.31313131313131315,"failures":{"invalid":94},"refusals":{},"unjudged":0},"intersection":{"draws":478,"unattracted":314,"attracted":164,"unattractedPass":314,"attractedPass":77,"unattractedShare":0.6569037656903766,"attractedShare":0.34309623430962344,"failures":{"invalid":87},"refusals":{},"unjudged":0},"union":{"draws":514,"unattracted":326,"attracted":188,"unattractedPass":326,"attractedPass":71,"unattractedShare":0.6342412451361867,"attractedShare":0.3657587548638132,"failures":{"invalid":117},"refusals":{},"unjudged":0},"xor":{"draws":513,"unattracted":321,"attracted":192,"unattractedPass":320,"attractedPass":40,"unattractedShare":0.6257309941520468,"attractedShare":0.3742690058479532,"failures":{"invalid":152,"faces":1},"refusals":{},"unjudged":0}}}
+
+ ✓ |testkit| test/oracles/report.test.ts (5 tests) 24003ms
+   ✓ the comparison harness reports both shares and the draw count (5)
+     ✓ end to end on random booleans and buffers: every case judged against each oracle, recorded once under its operation 23900ms
+ ✓ |testkit| test/runner/planted.test.ts (15 tests) 27899ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 692ms
+     ✓ a mandatory chain refused E_OUT_OF_RANGE in the real insertChain family is a bug abort: a `bugs` entry per such input, never an invalid output (N-4) 408ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 737ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 820ms
+     ✓ negative controls: nothing planted, nothing counted 544ms
+   ✓ an edge under minEdge: lawful in a second try’s result, told by a replay, and in no other (M0-a-08’s hardening round S6) (3)
+     ✓ the inputs whose overlay is refused — offsetFace 634, buffer 815 — give a valid result 15094ms
+     ✓ the exact pass’s result planted where the overlay commits is held to minEdge 2581ms
+     ✓ a short edge planted in a committed offsetFace’s result is caught 6095ms
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 21661ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 528ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 2156ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ insertChain: a mandatory chain refused E_BELOW_MIN_EDGE (planted, nothing committed) is invalid; an optional one is not 332ms
+     ✓ insertChain: a refusal returned after the batch committed (a refused batch that writes) is caught 432ms
+     ✓ splitFace: a refusal returned after the batch committed (a refused batch that writes) is caught 313ms
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 3533ms
+     ✓ warp: a refusal returned after the batch committed (a refused batch that writes) is caught 304ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 2145ms
+     ✓ a permutation divergence is caught on every sampled input 1904ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 4510ms
+     ✓ kerb (kerb planted) 1831ms
+     ✓ query (query planted) 418ms
+     ✓ encodeArena (encodeArena planted) 443ms
+     ✓ tileRings (tileRings planted) 504ms
+   ✓ insetRing empties monotonically on its collapsed branch too (N-18) (1)
+     ✓ a collapse planted at the smaller distance while the larger one is ok is caught as "collapsed but … did not" 492ms
+ ✓ |testkit| test/oracles/split.test.ts (10 tests) 15708ms
+   ✓ the split decision reads the warning list only (7)
+     ✓ gives the verdict the split of its warnings whatever the geometry, ours and the oracle 9502ms
+   ✓ a planted 2 cm shift in ours fails the unattracted comparison (3)
+     ✓ booleans: ours with every boundary point moved 2 cm out or in fails; ours unshifted passes 3172ms
+     ✓ buffers: ours buffered 2 cm wider fails; the other oracle’s buffer passes 2997ms
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 938ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 913ms
+ ✓ |testkit| test/oracles/rings.test.ts (10 tests) 463ms
+   ✓ the face count after snapping (§3.7) (4)
+     ✓ agrees with the loop count on simple rings 386ms
+ ✓ |testkit| test/parity/metrics.test.ts (27 tests) 529ms
+   ✓ R4 on block OBB axes (C-0018) (3)
+     ✓ uniformly random orientations give ≈ 0 437ms
+ ✓ |testkit| test/parity/parity.test.ts (35 tests) 86ms
+ ✓ |testkit| test/parity/check.test.ts (16 tests) 68ms
+ ✓ |testkit| test/runner/deferred.test.ts (9 tests) 7044ms
+   ✓ the report's deferred counts equal M0-k-02's tags (C-0038) (5)
+     ✓ the counts report and its summary carry the same deferred counts 486ms
+     ✓ the bar fails on a failing M0 case, a stale known finding or an uncovered ladder, and holds otherwise (countsReport) 376ms
+     ✓ the bar fails on 1 crash, 1 hang, 1 invalid output or 1 bugs entry in a primitive report, each on its own (§13.1; §5.1 (8)) 302ms
+   ✓ the summary names each ladder fixture whole and reports the oracle draw guard (the hardening round S1: N-12, N-13) (2)
+     ✓ §13.1's ≥ 10⁵ unattracted draws are reported per oracle primitive (met at this size, projected to 10⁶), never asserted 5565ms
+ ✓ |testkit| test/parity/ngfaces.test.ts (9 tests) 30ms
+ ✓ |testkit| test/runner/constructive.test.ts (154 tests) 61049ms
+   ✓ every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) (136)
+     ✓ limit/no-input-offsetface-empty 1780ms
+     ✓ limit/cap-rebuild-threshold 52502ms
+     ✓ the run over the whole set counts the known findings apart, none stale, none pending 1036ms
+
+ Test Files  12 passed (12)
+      Tests  330 passed (330)
+   Start at  10:45:25
+   Duration  66.71s (tests 88%, transform 7%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain2/rel/45.json

@@ -1,0 +1,177 @@
+--- a/packages/kernel/test/invariants/fixtures.test.ts
++++ b/packages/kernel/test/invariants/fixtures.test.ts
+@@ -6,8 +6,10 @@
+ import { describe, expect, it } from 'vitest';
+ import {
+   addRole,
++  allocFace,
+   edgeLevel,
+   faceHoles,
++  freeFace,
+   idOf,
+   isFaceLive,
+   outgoing,
+@@ -111,7 +113,7 @@
+     expect(KERNEL_ROWS.map((r) => r.name)).toEqual([
+       'lattice-range', 'min-edge', 'clearance', 'one-vertex-per-point', 'simple-faces', 'nesting', 'placement-bound',
+       'level-consistency', 'held-vertices', 'prepared-contacts', 'kept-content', 'role-consistency', 'references-resolve',
+-      'frozen-base', 'index-freshness', 'pool-scope', 'arena-isolation', 'seed-tiling', 'face-corners',
++      'face-records', 'frozen-base', 'index-freshness', 'pool-scope', 'arena-isolation', 'seed-tiling', 'face-corners',
+       'face-corners-optional', 'euler',
+     ]);
+   });
+@@ -992,6 +994,154 @@
+   });
+ });
+ 
++describe('face-records (stage end, save): a level\'s records are its view\'s faces (§2.2 rule 2, Q231)', () => {
++  type XY = readonly [number, number];
++  const box = (x: number, y: number, side: number): XY[] => [[x, y], [x + side, y], [x + side, y + side], [x, y + side]];
++  function put(p: Plat, level: Level, entity: string, points: readonly XY[], closed = true): void {
++    commit(p, level, (o) => insertChain(o, points.map(([x, y]) => pt(x, y)), [{ role: 'invisible', entity }], 'mandatory', { closed }), { rederivesFrom: 0 as StageId });
++  }
++  /**
++   * In the frame, at `level`: an island one level coarser (its inside is no record of `level`), a chain of the level, a
++   * ring of the level. The record round them lists three holes; the record in the ring has none.
++   */
++  function arena(level: Level): { p: Plat; round: FaceId; inside: FaceId; hole: (x: number, y: number) => HalfEdgeId } {
++    const p = framed();
++    put(p, (level - 1) as Level, 'coarse:1', box(1500, 1500, 400));
++    put(p, level, 'fine:1', [[300, 300], [600, 300]], false);
++    put(p, level, 'fine:2', box(2500, 2500, 1000));
++    const at = facesAt(p, level);
++    const round = at.find((f) => faceHoles(p, level, f).length === 3) as FaceId;
++    const inside = at.find((f) => faceArea2(p, level, f) === 2 * 1000 * 1000) as FaceId;
++    const hole = (x: number, y: number): HalfEdgeId => {
++      const h = faceHoles(p, level, round).find((g) => walkRing(p, level, g).some((k) => p.halfEdges.origin[k] === v(p, x, y)));
++      if (h === undefined) throw new Error(`fixture: no hole through (${x}, ${y})`);
++      return h;
++    };
++    return { p, round, inside, hole };
++  }
++  /** The row's problems, the same at stage end, at the save and in the CI sweep, its name taken off. */
++  function read(p: Plat): string[] {
++    const [stage, save, ci] = [checkStageEnd(p), checkSave(p), checkCI(p)].map((r) => rowOf(r, 'face-records'));
++    for (const r of [stage, save, ci]) expect([r.holds, r.class, r.subjects > 0]).toEqual([r.problems.length === 0, 'hard', true]);
++    expect([stage.scope, save.scope]).toEqual(['stage', 'save']);
++    expect(save.problems).toEqual(stage.problems);
++    expect(ci.problems).toEqual(stage.problems);
++    return stage.problems.map((x) => x.slice('face-records: '.length));
++  }
++  /** `f`'s holes without `out`, with `also`. */
++  function relist(p: Plat, level: Level, f: FaceId, out: readonly HalfEdgeId[], also: readonly HalfEdgeId[] = []): void {
++    setFaceHoles(p, level, f, [...faceHoles(p, level, f).filter((h) => !out.includes(h)), ...also]);
++  }
++
++  it('the row\'s clause and its place: after references-resolve, which a stage that declares that row reports first', () => {
++    const i = KERNEL_ROWS.findIndex((r) => r.name === 'face-records');
++    expect(KERNEL_ROWS[i]).toMatchObject({ scope: 'stage', class: 'hard', when: 'stage end, save' });
++    expect(KERNEL_ROWS[i].clause).toBe('a level\'s records are its view\'s faces: a face with an edge of the level on a ring has exactly one record, and a record lists exactly its face\'s rings');
++    const p = blocks();
++    const names = (rows: readonly InvariantResult[]): string[] => rows.map((r) => r.name);
++    expect(names(checkStageEnd(p))).toEqual(['references-resolve', 'face-records', 'frozen-base', 'pool-scope']);
++    expect(names(checkSave(p))).toEqual(['references-resolve', 'face-records']);
++    // In CI after the batch rows too: crossing edges break the records beside them, and a report of the first problems names the crossing.
++    const ci = names(checkCI(p));
++    expect([ci[0], ci[1], ci.indexOf('face-records')]).toEqual(['euler', 'references-resolve', ci.length - 1]);
++    expect(ci).toContain('simple-faces');
++  });
++
++  for (const level of [1, 2, 3, 4] as const) {
++    describe(`at L${level}`, () => {
++      it('holds: a hole of coarser edges listed, the island\'s inside without a record', () => {
++        const { p } = arena(level);
++        expect(allProblems(p)).toEqual([]);
++        expect(read(p)).toEqual([]);
++      });
++      it('a second record that repeats the outer ring fails', () => {
++        const { p, round } = arena(level);
++        const F = p.faces[level];
++        allocFace(p, level, { outer: F.outer[round], kind: F.kind[round], owner: -1, stage: F.stage[round], parent: F.parent[round] });
++        expect(read(p)).toEqual([`two L${level} records share the face left of (0, 0)–(4000, 0)`]);
++      });
++      it('a second record that claims another record\'s hole fails', () => {
++        const { p, inside, hole } = arena(level);
++        relist(p, level, inside, [], [hole(300, 300)]);
++        expect(read(p)).toEqual([
++          `an L${level} record lists the ring left of (300, 300)–(600, 300), which is no hole of its face`,
++          `two L${level} records share the face left of (300, 300)–(600, 300)`,
++        ]);
++      });
++      it('a face with an edge of the level and no record fails', () => {
++        const { p, inside } = arena(level);
++        freeFace(p, level, inside);
++        expect(read(p)).toEqual([`no L${level} record lists the ring left of (2500, 2500)–(3500, 2500), which holds an edge of the level`]);
++      });
++      it('a record that lacks a hole made of coarser edges fails, named once', () => {
++        const { p, round, hole } = arena(level);
++        relist(p, level, round, [hole(1500, 1500)]);
++        expect(read(p)).toEqual([`an L${level} record lacks the ring left of (1500, 1500)–(1500, 1900), a hole of its face`]);
++      });
++      it('a hole of coarser edges taken off its record and listed by another one fails, no ring listed twice', () => {
++        const { p, round, inside, hole } = arena(level);
++        const h = hole(1500, 1500);
++        relist(p, level, round, [h]);
++        relist(p, level, inside, [], [h]);
++        expect(read(p)).toEqual([`an L${level} record lists the ring left of (1500, 1500)–(1500, 1900), which is no hole of its face`]);
++      });
++      it('a hole stored on the island\'s inner side fails: that ring winds as an outer one', () => {
++        const { p, round, hole } = arena(level);
++        const h = hole(1500, 1500);
++        relist(p, level, round, [h], [h ^ 1]);
++        expect(read(p)).toEqual([`an L${level} record lists the ring left of (1500, 1500)–(1900, 1500), which is no hole of its face`]);
++      });
++      it('a record that lists one ring twice fails', () => {
++        const { p, round, hole } = arena(level);
++        relist(p, level, round, [], [hole(1500, 1500)]);
++        expect(read(p)).toEqual([`an L${level} record lists the ring left of (1500, 1500)–(1500, 1900) twice`]);
++      });
++      it('a hole of the level itself that its record lacks fails', () => {
++        const { p, round, hole } = arena(level);
++        relist(p, level, round, [hole(300, 300)]);
++        expect(read(p)).toEqual([`no L${level} record lists the ring left of (300, 300)–(600, 300), which holds an edge of the level`]);
++      });
++    });
++  }
++
++  it('an island inside an island, listed by the record round both, fails: a hole lies in no other hole', () => {
++    const p = framed();
++    put(p, 1, 'coarse:1', box(1000, 1000, 2000));
++    put(p, 1, 'coarse:2', box(1500, 1500, 400));
++    put(p, 2, 'fine:1', [[300, 300], [600, 300]], false);
++    expect(read(p)).toEqual([]);
++    const [round] = facesAt(p, 2);
++    const inner = facesAt(p, 1).flatMap((f) => faceHoles(p, 1, f)).find((h) => walkRing(p, 1, h).some((k) => p.halfEdges.origin[k] === v(p, 1500, 1500))) as HalfEdgeId;
++    relist(p, 2, round, [], [inner]);
++    expect(read(p)).toEqual(['an L2 record lists the ring left of (1500, 1500)–(1500, 1900), which is no hole of its face']);
++  });
++  it('a chain in an island holds: the record round the island is near the chain by its box, yet its hole keeps the chain out', () => {
++    const p = framed();
++    put(p, 1, 'coarse:1', [[1000, 900], [2100, 2000], [2000, 2100], [900, 1000]]);
++    put(p, 1, 'coarse:2', [[1200, 1200], [1800, 1800]], false);
++    put(p, 2, 'fine:1', [[300, 300], [600, 300]], false);
++    expect(allProblems(p)).toEqual([]);
++    expect(read(p)).toEqual([]);
++  });
++  it('an own child\'s outer ring stored on its far side fails: the ring winds the other way', () => {
++    const p = framed();
++    put(p, 1, 'coarse:1', box(1500, 1500, 400));
++    put(p, 3, 'fine:1', [[1600, 1700], [1800, 1700]], false);
++    expect(read(p)).toEqual([]);
++    const [own] = facesAt(p, 2);
++    p.faces[2].outer[own] ^= 1;
++    expect(read(p)).toEqual(['an L2 record\'s outer ring, left of (1500, 1500)–(1500, 1900), is no face\'s']);
++  });
++  it('an island of L0 that no L0 record lists fails; the outline of the arena is no hole', () => {
++    const p = framed();
++    put(p, 0, 'land:1', box(1500, 1500, 400));
++    expect(read(p)).toEqual([]);
++    const sea = facesAt(p, 0).find((f) => faceHoles(p, 0, f).length === 1) as FaceId;
++    setFaceHoles(p, 0, sea, []);
++    expect(read(p)).toEqual(['an L0 record lacks the ring left of (1500, 1500)–(1500, 1900), a hole of its face']);
++  });
++});
++
+ describe('frozen-base (subject M1: the pool freeze)', () => {
+   it('vacuous at stage end; its predicate holds after the freeze\'s rebuild and fails with a grid item left', () => {
+     const { p } = base();

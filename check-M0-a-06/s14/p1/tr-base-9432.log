@@ -1,0 +1,16 @@
+  step 0 L1 dem 0 work 35 sha ff07e05f65fa
+  step 1 L2 dem 0 work 63 sha 0780a6711511
+  step 2 L2 dem 0 work 33 sha c8af60be101c
+  step 3 L4 dem 0 work 12 sha 031759f4b1ef
+  step 5 L2 dem 0 work 12 sha 8a004a92451c
+  step 6 L2 dem 0 work 19 sha 501a4e2049c1
+  step 9 L2 dem 0 work 37 sha ca2719823f4d
+  step 10 L4 dem 0 work 12 sha 726974191a26
+  step 11 L2 dem 0 work 21 sha 6668e25044bf
+  step 12 L3 dem 0 work 12 sha 0c5cd2480e19
+  step 13 L4 dem 0 work 12 sha c10a1c810636
+  step 14 L2 dem 0 work 47 sha 8d33a20b325f
+  step 15 L2 dem 1 work 84 sha 50d921add663
+9432 BAD step 16 (L3): THROWS encodeArena: the rows of one level differ along a route edge of that level
+TOTAL {"seqs":1,"commits":14,"demoting":1,"most":1,"bad":1,"refused":{"E_KEPT":2},"kinds":{"(L#): THROWS encodeArena: the rows of one level differ along a route edge of that level":1},"dem0":0,"multi":1}
+[0s]

@@ -1,0 +1,488 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s14/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1333566285 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1333566285 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/invariants/fixtures.test.ts (145 tests | 14 failed) 1155ms
+   ✓ every §3.10 row is declared, and this file has a fixture for each (1)
+     ✓ the rows 2ms
+   ✓ the batch-local subjects: the record's faces, its vertex lists and their one-ring (2)
+     ✓ a record naming only moved, promoted, demoted or unflagged vertices touches them and their incident edges 38ms
+     ✓ a record's created and changed faces bring their rings' vertices; removed ones do not 18ms
+   ✓ lattice-range (2)
+     ✓ holds on a committed batch; a coordinate at the range fails 15ms
+     ✓ the bound is strict: rangeCm − 1 holds, −rangeCm fails 8ms
+   ✓ min-edge (2)
+     ✓ holds on a committed batch; an edge of 24 cm fails, of 25 cm holds 10ms
+     ✓ the length is Euclidean: a diagonal (17, 17) edge of 24.04 cm fails; a (15, 20) edge of exactly 25 cm holds 11ms
+   ✓ clearance (2)
+     ✓ holds on a committed batch; a vertex moved 10 cm from an edge outside its one-ring fails 8ms
+     ✓ exactly minEdge away holds (the bound is strict) 6ms
+   ✓ one-vertex-per-point (1)
+     ✓ holds on a committed batch; a vertex moved onto another vertex's lattice point fails 7ms
+   ✓ simple-faces (7)
+     ✓ holds on a committed batch; a lane end moved across a way (two edges cross) fails 9ms
+     ✓ a rotation out of angular order (a face ring crossing itself at a vertex) fails 9ms
+     ✓ a rotation swapped at a crossing (no coordinate moved) fails on the angular order 11ms
+     ✓ a face record whose outer ring is walked clockwise (its outer half-edge on the far side) fails on the winding 10ms
+     ✓ a face record whose outer ring has no area (a floating antenna's cycle) fails on the winding 13ms
+     ✓ a hole ring stored on its island side (wound counter-clockwise) fails on the winding 16ms
+     ✓ a face whose outer ring winds clockwise fails 7ms
+   ✓ nesting (3)
+     ✓ holds on a committed batch; an L2 face re-parented to another block fails 7ms
+     ✓ a dead parent fails 9ms
+     ✓ an island face (an L2 ring with no coarser edge) holds, and fails when its parent is another block 7ms
+   ✓ nesting: the record left of a half-edge, asked of the index past the walk's reach (N-s8c-1, C-0349 (1), C-0370) (2)
+     ✓ the reach is rewalk.ts's one definition: ⌈4 · HOT_PIXEL_CM⌉ = 3 cm 0ms
+     ✓ two L2 Steiner vertices off the L1 route: faceLeftOf finds the record whose walk holds the sub-edge (−1 with a ±0 box) 13ms
+   ✓ placement-bound (6)
+     ✓ a kerb end placed on the way (a finer vertex on a coarser run) holds; moved 3 cm off the route fails 10ms
+     ✓ 0.71 cm is the bound: 1 cm off fails; a vertex on no coarser edge is no subject 6ms
+     ✓ half a lattice diagonal off a 45° route (d² = 0.5 cm²) holds; a whole diagonal off fails 9ms
+     ✓ a vertex named more than once (placed twice, moved, on a moved run) is one subject, reported once 8ms
+     ✓ a finer vertex on a run through a moved vertex is a subject though it did not move itself 6ms
+     ✓ a warp's moved vertices are subjects without a context 10ms
+   ✓ level-consistency (3)
+     ✓ holds on a committed batch; an edge whose birth level is not its rows' lowest fails 5ms
+     ✓ a finer vertex whose two coarser edges carry different rows lies inside no single run: fails 5ms
+     ✓ a vertex coarser than everything at it fails 4ms
+   ✓ level-consistency at every level between (N-s6-2, C-0370): a finer vertex inside one run at each level (11)
+     ✓ the row's clause reads the run at every level between 0ms
+     ✓ an L3 vertex on L1 edges whose L2 rows differ fails, naming the vertex, the level and the two rows 4ms
+     ✓ the same L2 row on both sides holds: the in-between rows agree 5ms
+     ✓ one problem per vertex, at the first level that differs: the edges' own level keeps its text 3ms
+     ✓ coarser edges of two levels at a finer vertex: no single run 3ms
+     ✓ an L2 vertex on L0 edges reads level ≤ 1 at r = 1: an L1 row on one side fails 3ms
+     ✓ an L3 vertex on L0 edges whose rows agree at L0 and L1 and differ at L2 fails at r = 2 (lv − e = 3) 3ms
+     ✓ the same L2 row on both sides of the L3 vertex on L0 edges holds 4ms
+     ✓ an L4 vertex on L1 edges whose rows agree at L1 and L2 and differ at L3 fails at r = 3 (lv − e = 3) 9ms
+     ✓ the same L2 and L3 rows on both sides of the L4 vertex on L1 edges hold 3ms
+     ✓ an L4 vertex on L0 edges whose rows agree at L0, L1 and L2 and differ at L3 fails at r = 3 (lv − e = 4, the deepest) 3ms
+   ✓ level-consistency on Q54's fourteen arenas (N-s6-2; checks/M0-a-06-s6.md): the in-between rows read (14)
+     ✓ seed 91 × 104729, batch 10: the vertex (1110, 791) back at L3 fails the row 29ms
+     ✓ seed 235 × 104729, batch 14: the vertex (3002, 1064) back at L3 fails the row 27ms
+     ✓ seed 307 × 104729, batch 7: the vertex (1555, 2313) back at L3 fails the row 12ms
+     ✓ seed 719 × 104729, batch 10: the vertex (1603, 2179) back at L3 fails the row 28ms
+     ✓ seed 980 × 104729, batch 7: the vertex (2856, 2732) back at L3 fails the row 21ms
+     ✓ seed 106 × 15485863, batch 18: the vertex (2398, 2399) back at L3 fails the row 15ms
+     ✓ seed 210 × 15485863, batch 12: the vertex (3300, 3035) back at L3 fails the row 13ms
+     ✓ seed 213 × 15485863, batch 11: the vertex (1480, 1041) back at L3 fails the row 19ms
+     ✓ seed 333 × 15485863, batch 10: the vertex (2726, 1325) back at L3 fails the row 17ms
+     ✓ seed 361 × 15485863, batch 19: the vertex (2783, 2771) back at L3 fails the row 27ms
+     ✓ seed 395 × 15485863, batch 10: the vertex (3426, 3439) back at L3 fails the row 16ms
+     ✓ seed 402 × 15485863, batch 9: the vertex (969, 2146) back at L3 fails the row 18ms
+     ✓ seed 443 × 15485863, batch 13: the vertex (726, 719) back at L3 fails the row 13ms
+     ✓ seed 739 × 15485863, batch 19: the vertex (2536, 3540) back at L3 fails the row 35ms
+   ✓ held-vertices (1)
+     ✓ a warp step holds against its held set; a moved vertex in the held set fails; no move: vacuous 7ms
+   ✓ prepared-contacts (subject M3a: a clear-region batch) (3)
+     ✓ vacuous without a clear-region batch; with one, a promotion outside the prepared set fails, inside holds 7ms
+     ✓ a promoted prepared vertex still carrying an anchor name fails 4ms
+     ✓ an edge of the batch's level that shares a finer edge (carries a finer row) fails; without the finer row holds 5ms
+   ✓ kept-content (2)
+     ✓ an L2 batch clearing L3 faces of an earlier stage: holds when nothing is kept, fails when they are; no image: vacuous 6ms
+     ✓ a kept face re-owned fails 6ms
+   ✓ kept-content: a split (2)
+     ✓ a kept face split (its area changed) fails 7ms
+     ✓ the measure is index/items.ts's faceArea2 under the suite's name (C-0345): one body, twice the area of the own-level route rings 5ms
+   ✓ role-consistency (3)
+     ✓ holds on a committed batch; a way row on a second, disconnected edge (two parts) fails 7ms
+     ✓ a branching linear role fails 4ms
+     ✓ a structural role left without an edge by a merge fails; the same record without a merge holds 5ms
+   ✓ references-resolve (stage end, save) (5)
+     ✓ holds on the arena with its stored references; a reference to a missing entity fails 5ms
+     ✓ geometry carrying a dead entity fails 4ms
+     ✓ an indexed vertex role finding two vertices for one ordinal fails 4ms
+     ✓ an indexed vertex role on a dead vertex slot finds no live geometry: fails 5ms
+     ✓ a face owned by a dead entity fails (the owner clause, not only a role row's entity) 4ms
+   ✓ references-resolve: stored profiles' knots (2)
+     ✓ knots on the chain in ordinal order (either way along it) hold; out of order, missing or off the chain fail 18ms
+     ✓ a ring carries at least one knot: a closed kerb ring with one knot holds, with a profile of no knot fails 6ms
+   ✓ references-resolve: every `shape` row guards its vertex (§2.2 rule 3, Q184 (a)) (10)
+     ✓ the row's clause states it 0ms
+     ✓ C's own point on A's run holds; with the split flag cleared by hand it fails 4ms
+     ✓ C crossing D at the point (four edges, no shared one) holds 3ms
+     ✓ a later chain of C on a third edge keeps the row: with A beside it, and alone 5ms
+     ✓ another chain along one side only holds 3ms
+     ✓ an entity on none of the vertex's edges, and a chain that ends there, fail with the count of its edges 5ms
+     ✓ C alone at its own point, two edges, fails: no other chain is there 3ms
+     ✓ an L1 row reads the L1 view: an L2 chain that rides one side and leaves at the point on its own edge is no other chain 6ms
+     ✓ an L1 row whose entity's edges there are L2 fails: the L1 view holds none of them 3ms
+     ✓ a row on a dead vertex keeps the dead slot's problem alone 1ms
+   ❯ face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) (41)
+     ✓ the row's clause and its place: after references-resolve, which a stage that declares that row reports first 5ms
+     ❯ at L1 (9)
+       ✓ holds: a hole of coarser edges listed, the island's inside without a record 6ms
+       ✓ a second record that repeats the outer ring fails 5ms
+       × a second record that claims another record's hole fails 21ms
+       ✓ a face with an edge of the level and no record fails 5ms
+       ✓ a record that lacks a hole made of coarser edges fails, named once 5ms
+       × a hole of coarser edges taken off its record and listed by another one fails, no ring listed twice 9ms
+       × a hole stored on the island's inner side fails: that ring winds as an outer one 5ms
+       ✓ a record that lists one ring twice fails 4ms
+       ✓ a hole of the level itself that its record lacks fails 4ms
+     ❯ at L2 (9)
+       ✓ holds: a hole of coarser edges listed, the island's inside without a record 5ms
+       ✓ a second record that repeats the outer ring fails 8ms
+       × a second record that claims another record's hole fails 17ms
+       ✓ a face with an edge of the level and no record fails 4ms
+       ✓ a record that lacks a hole made of coarser edges fails, named once 4ms
+       × a hole of coarser edges taken off its record and listed by another one fails, no ring listed twice 5ms
+       × a hole stored on the island's inner side fails: that ring winds as an outer one 5ms
+       ✓ a record that lists one ring twice fails 4ms
+       ✓ a hole of the level itself that its record lacks fails 4ms
+     ❯ at L3 (9)
+       ✓ holds: a hole of coarser edges listed, the island's inside without a record 4ms
+       ✓ a second record that repeats the outer ring fails 4ms
+       × a second record that claims another record's hole fails 7ms
+       ✓ a face with an edge of the level and no record fails 4ms
+       ✓ a record that lacks a hole made of coarser edges fails, named once 6ms
+       × a hole of coarser edges taken off its record and listed by another one fails, no ring listed twice 5ms
+       × a hole stored on the island's inner side fails: that ring winds as an outer one 7ms
+       ✓ a record that lists one ring twice fails 6ms
+       ✓ a hole of the level itself that its record lacks fails 5ms
+     ❯ at L4 (9)
+       ✓ holds: a hole of coarser edges listed, the island's inside without a record 6ms
+       ✓ a second record that repeats the outer ring fails 5ms
+       × a second record that claims another record's hole fails 7ms
+       ✓ a face with an edge of the level and no record fails 9ms
+       ✓ a record that lacks a hole made of coarser edges fails, named once 6ms
+       × a hole of coarser edges taken off its record and listed by another one fails, no ring listed twice 6ms
+       × a hole stored on the island's inner side fails: that ring winds as an outer one 6ms
+       ✓ a record that lists one ring twice fails 5ms
+       ✓ a hole of the level itself that its record lacks fails 5ms
+     × an island inside an island, listed by the record round both, fails: a hole lies in no other hole 8ms
+     ✓ a chain in an island holds: the record round the island is near the chain by its box, yet its hole keeps the chain out 5ms
+     × an own child's outer ring stored on its far side fails: the ring winds the other way 6ms
+     ✓ an island of L0 that no L0 record lists fails; the outline of the arena is no hole 4ms
+   ✓ frozen-base (subject M1: the pool freeze) (1)
+     ✓ vacuous at stage end; its predicate holds after the freeze's rebuild and fails with a grid item left 9ms
+   ✓ index-freshness (4)
+     ✓ holds inside and right after the batch; a created face missing from its grid fails 4ms
+     ✓ an L2 batch writing the L1 index (no promotion or demotion) fails inside the batch 4ms
+     ✓ an L3 batch in a block with no L2 record (the re-walk materialises its own child) holds 3ms
+     ✓ the CI sweep folds in the index state: a stale grid entry fails there 5ms
+   ✓ index-freshness: a removal that frees coarser own children (N-49, C-0219 (2)) (6)
+     ✓ the L3 chain inserted and removed through tx with the suite: both commit, the arena valid and its print restored 6ms
+     ✓ the L3 chain inserted, the partitions rebuilt at the stage end, then removed through tx with the suite: the freed own children are tombstoned and admitted 6ms
+     ✓ the L2 chain inserted and removed through tx with the suite: both commit, the arena valid and its print restored 5ms
+     ✓ the L2 chain inserted, the partitions rebuilt at the stage end, then removed through tx with the suite: the freed own children are tombstoned and admitted 5ms
+     ✓ negative control: the same removal with a hand-logged coarser insert of the freed L1 slot still refuses, naming the row 5ms
+     ✓ negative control: a removal beside live L1 faces with L1 edges — a hand-logged insert or tombstone of one still refuses, naming the row 11ms
+   ✓ pool-scope (subject M1: the pool merge) (1)
+     ✓ vacuous at stage end; its predicate: a write outside a scope, a record two overlays copied, a record changed live, fail 8ms
+   ✓ arena-isolation (1)
+     ✓ holds on its own arena; a record of another arena, or naming a dead slot, fails 7ms
+   ✓ seed-tiling (subject M6-P: transient arenas) (2)
+     ✓ vacuous on a plat's batch; its predicate holds on a tiling and fails on a gap or a face outside every seed 6ms
+     ✓ the containment reading is closed and non-zero (num/exact.ts insideOrOnRing): a seed's edges and vertices, a doubly wound seed's interior and a two-point seed's segment hold their points 0ms
+   ✓ face-corners (soft) and face-corners-optional (hard) (2)
+     ✓ the soft row reports an acute corner of a mandatory chain (the batch still commits), and holds on right angles 9ms
+     ✓ the hard row: the same corner at a vertex an optional chain placed fails; elsewhere holds; without a context vacuous 7ms
+   ✓ euler (CI) (3)
+     ✓ holds on every level of a real arena; a rotation made non-planar fails 6ms
+     ✓ one face too many fails: the block's ring split into two cycles that each enclose area (V − E + F = 2 + C) 6ms
+     ✓ a deficit of exactly one face fails: the block's ring split so one cycle encloses no area (V − E + F = C) 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > at L1 > a second record that claims another record's hole fails
+AssertionError: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "an L1 record lists the ring left of (300, 300)–(600, 300), which is no hole of its face",
+    "two L1 records share the face left of (300, 300)–(600, 300)",
+  ]
+
+ ❯ test/invariants/fixtures.test.ts:1066:25
+    1064|         const { p, inside, hole } = arena(level);
+    1065|         relist(p, level, inside, [], [hole(300, 300)]);
+    1066|         expect(read(p)).toEqual([
+       |                         ^
+    1067|           `an L${level} record lists the ring left of (300, 300)–(600,…
+    1068|           `two L${level} records share the face left of (300, 300)–(60…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > at L1 > a hole of coarser edges taken off its record and listed by another one fails, no ring listed twice
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "an L1 record lists the ring left of (1500, 1500)–(1500, 1900), which is no hole of its face",
+- ]
++ []
+
+ ❯ test/invariants/fixtures.test.ts:1086:25
+    1084|         relist(p, level, round, [h]);
+    1085|         relist(p, level, inside, [], [h]);
+    1086|         expect(read(p)).toEqual([`an L${level} record lists the ring l…
+       |                         ^
+    1087|       });
+    1088|       it('a hole stored on the island\'s inner side fails: that ring w…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > at L1 > a hole stored on the island's inner side fails: that ring winds as an outer one
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "an L1 record lists the ring left of (1500, 1500)–(1900, 1500), which is no hole of its face",
+- ]
++ []
+
+ ❯ test/invariants/fixtures.test.ts:1092:25
+    1090|         const h = hole(1500, 1500);
+    1091|         relist(p, level, round, [h], [h ^ 1]);
+    1092|         expect(read(p)).toEqual([`an L${level} record lists the ring l…
+       |                         ^
+    1093|       });
+    1094|       it('a record that lists one ring twice fails', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > at L2 > a second record that claims another record's hole fails
+AssertionError: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "an L2 record lists the ring left of (300, 300)–(600, 300), which is no hole of its face",
+    "two L2 records share the face left of (300, 300)–(600, 300)",
+  ]
+
+ ❯ test/invariants/fixtures.test.ts:1066:25
+    1064|         const { p, inside, hole } = arena(level);
+    1065|         relist(p, level, inside, [], [hole(300, 300)]);
+    1066|         expect(read(p)).toEqual([
+       |                         ^
+    1067|           `an L${level} record lists the ring left of (300, 300)–(600,…
+    1068|           `two L${level} records share the face left of (300, 300)–(60…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > at L2 > a hole of coarser edges taken off its record and listed by another one fails, no ring listed twice
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "an L2 record lists the ring left of (1500, 1500)–(1500, 1900), which is no hole of its face",
+- ]
++ []
+
+ ❯ test/invariants/fixtures.test.ts:1086:25
+    1084|         relist(p, level, round, [h]);
+    1085|         relist(p, level, inside, [], [h]);
+    1086|         expect(read(p)).toEqual([`an L${level} record lists the ring l…
+       |                         ^
+    1087|       });
+    1088|       it('a hole stored on the island\'s inner side fails: that ring w…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > at L2 > a hole stored on the island's inner side fails: that ring winds as an outer one
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "an L2 record lists the ring left of (1500, 1500)–(1900, 1500), which is no hole of its face",
+- ]
++ []
+
+ ❯ test/invariants/fixtures.test.ts:1092:25
+    1090|         const h = hole(1500, 1500);
+    1091|         relist(p, level, round, [h], [h ^ 1]);
+    1092|         expect(read(p)).toEqual([`an L${level} record lists the ring l…
+       |                         ^
+    1093|       });
+    1094|       it('a record that lists one ring twice fails', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > at L3 > a second record that claims another record's hole fails
+AssertionError: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "an L3 record lists the ring left of (300, 300)–(600, 300), which is no hole of its face",
+    "two L3 records share the face left of (300, 300)–(600, 300)",
+  ]
+
+ ❯ test/invariants/fixtures.test.ts:1066:25
+    1064|         const { p, inside, hole } = arena(level);
+    1065|         relist(p, level, inside, [], [hole(300, 300)]);
+    1066|         expect(read(p)).toEqual([
+       |                         ^
+    1067|           `an L${level} record lists the ring left of (300, 300)–(600,…
+    1068|           `two L${level} records share the face left of (300, 300)–(60…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > at L3 > a hole of coarser edges taken off its record and listed by another one fails, no ring listed twice
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "an L3 record lists the ring left of (1500, 1500)–(1500, 1900), which is no hole of its face",
+- ]
++ []
+
+ ❯ test/invariants/fixtures.test.ts:1086:25
+    1084|         relist(p, level, round, [h]);
+    1085|         relist(p, level, inside, [], [h]);
+    1086|         expect(read(p)).toEqual([`an L${level} record lists the ring l…
+       |                         ^
+    1087|       });
+    1088|       it('a hole stored on the island\'s inner side fails: that ring w…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > at L3 > a hole stored on the island's inner side fails: that ring winds as an outer one
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "an L3 record lists the ring left of (1500, 1500)–(1900, 1500), which is no hole of its face",
+- ]
++ []
+
+ ❯ test/invariants/fixtures.test.ts:1092:25
+    1090|         const h = hole(1500, 1500);
+    1091|         relist(p, level, round, [h], [h ^ 1]);
+    1092|         expect(read(p)).toEqual([`an L${level} record lists the ring l…
+       |                         ^
+    1093|       });
+    1094|       it('a record that lists one ring twice fails', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > at L4 > a second record that claims another record's hole fails
+AssertionError: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "an L4 record lists the ring left of (300, 300)–(600, 300), which is no hole of its face",
+    "two L4 records share the face left of (300, 300)–(600, 300)",
+  ]
+
+ ❯ test/invariants/fixtures.test.ts:1066:25
+    1064|         const { p, inside, hole } = arena(level);
+    1065|         relist(p, level, inside, [], [hole(300, 300)]);
+    1066|         expect(read(p)).toEqual([
+       |                         ^
+    1067|           `an L${level} record lists the ring left of (300, 300)–(600,…
+    1068|           `two L${level} records share the face left of (300, 300)–(60…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > at L4 > a hole of coarser edges taken off its record and listed by another one fails, no ring listed twice
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "an L4 record lists the ring left of (1500, 1500)–(1500, 1900), which is no hole of its face",
+- ]
++ []
+
+ ❯ test/invariants/fixtures.test.ts:1086:25
+    1084|         relist(p, level, round, [h]);
+    1085|         relist(p, level, inside, [], [h]);
+    1086|         expect(read(p)).toEqual([`an L${level} record lists the ring l…
+       |                         ^
+    1087|       });
+    1088|       it('a hole stored on the island\'s inner side fails: that ring w…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > at L4 > a hole stored on the island's inner side fails: that ring winds as an outer one
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "an L4 record lists the ring left of (1500, 1500)–(1900, 1500), which is no hole of its face",
+- ]
++ []
+
+ ❯ test/invariants/fixtures.test.ts:1092:25
+    1090|         const h = hole(1500, 1500);
+    1091|         relist(p, level, round, [h], [h ^ 1]);
+    1092|         expect(read(p)).toEqual([`an L${level} record lists the ring l…
+       |                         ^
+    1093|       });
+    1094|       it('a record that lists one ring twice fails', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > an island inside an island, listed by the record round both, fails: a hole lies in no other hole
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "an L2 record lists the ring left of (1500, 1500)–(1500, 1900), which is no hole of its face",
+- ]
++ []
+
+ ❯ test/invariants/fixtures.test.ts:1116:21
+    1114|     const inner = facesAt(p, 1).flatMap((f) => faceHoles(p, 1, f)).fin…
+    1115|     relist(p, 2, round, [], [inner]);
+    1116|     expect(read(p)).toEqual(['an L2 record lists the ring left of (150…
+       |                     ^
+    1117|   });
+    1118|   it('a chain in an island holds: the record round the island is near …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  |kernel| test/invariants/fixtures.test.ts > face-records (stage end, save): a level's records are its view's faces (§2.2 rule 2, Q231) > an own child's outer ring stored on its far side fails: the ring winds the other way
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "an L2 record's outer ring, left of (1500, 1500)–(1500, 1900), is no face's",
+- ]
++ []
+
+ ❯ test/invariants/fixtures.test.ts:1133:21
+    1131|     const [own] = facesAt(p, 2);
+    1132|     p.faces[2].outer[own] ^= 1;
+    1133|     expect(read(p)).toEqual(['an L2 record\'s outer ring, left of (150…
+       |                     ^
+    1134|   });
+    1135|   it('an island of L0 that no L0 record lists fails; the outline of th…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 131 passed (145)
+   Start at  09:08:33
+   Duration  3.17s (transform 52%, tests 38%, import 8%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s14/mut/out/B05.json

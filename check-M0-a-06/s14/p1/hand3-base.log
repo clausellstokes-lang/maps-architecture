@@ -1,0 +1,14 @@
+BAD four steps mask 000: two L2 records share one view face
+BAD four steps mask 001: two L2 records share one view face
+BAD four steps mask 010: two L2 records share one view face
+BAD four steps mask 011: two L2 records share one view face
+BAD four steps mask 100: two L2 records share one view face
+BAD four steps mask 101: two L2 records share one view face
+BAD four steps mask 110: two L2 records share one view face
+BAD four steps mask 111: two L2 records share one view face
+BAD four steps closed mask 000: two L2 records share one view face
+BAD four steps closed mask 001: two L2 records share one view face
+BAD four steps closed mask 010: two L2 records share one view face
+BAD four steps closed mask 011: two L2 records share one view face
+hand3: 476 runs (every case, every subset of its shapes reversed), bad 456
+[5s]

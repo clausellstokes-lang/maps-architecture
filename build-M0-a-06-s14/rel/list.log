@@ -1,0 +1,5 @@
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -858003756 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-858003756 draws the same cases (Q96, C-0057)
+
+real	1m58.013s
+user	0m0.314s
+sys	0m0.054s

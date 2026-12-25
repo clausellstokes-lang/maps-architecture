@@ -1,0 +1,2 @@
+/home/user/maps-architecture/plat/packages/kernel {"commits":20257,"demoting":3459,"mostDemotedInOne":21,"bad":0,"refused":{"E_KEPT":8701},"kinds":{},"thr":{},"seeds":[]} digest 92b4ef2b33297fa295135ae1
+/home/user/maps-architecture/plat/packages/kernel what checkCI says {}

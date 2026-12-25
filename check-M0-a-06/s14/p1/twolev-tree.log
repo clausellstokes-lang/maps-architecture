@@ -1,0 +1,25 @@
+A: L1 rect c, L3 square x sharing (1040,1680)-(1680,1680), L2 rect x along the L1 rect:
+  ok; encodes
+  ok; encodes
+  ok ROW level-consistency: the vertex (1680, 1680) (L3), finer than its L1 edges, lies inside no single L2 run: their rows of level 2 differ ([28/2/0] and []); encodeArena THROWS: encodeArena: the rows of one level differ along a route edge of that level
+B: the same, the L2 chain open along the shared side only:
+  ok; encodes
+  ok; encodes
+  ok ROW level-consistency: the vertex (1680, 1680) (L3), finer than its L1 edges, lies inside no single L2 run: their rows of level 2 differ ([28/2/0] and []); encodeArena THROWS: encodeArena: the rows of one level differ along a route edge of that level
+C: an L3 chain of x, then an L2 chain of x over it and beyond:
+  ok; encodes
+  refused E_KEPT a chain vertex within attractCm of a finer vertex at (1000, 1000) (kept content)
+D: an L2 chain of x, then an L3 chain of x along part of it:
+  ok; encodes
+  ok; encodes
+E: as C with another entity at L2 (control):
+  ok; encodes
+  refused E_KEPT a chain vertex within attractCm of a finer vertex at (1000, 1000) (kept content)
+F: as B with another entity y at L2 (control):
+  ok; encodes
+  ok; encodes
+  ok; encodes
+G: as B without the L1 rect under it:
+  ok; encodes
+  refused E_KEPT a chain vertex inside a finer face at (2960, 1680) (kept content)
+[1s]

@@ -1,0 +1,12 @@
+integrated S1 07b06aba63f5e0b62d0fab33a7685704
+integrated S3 5b62f2511a9004b182761cfec15e3f42
+integrated S4 9ad0ddc2d10896f9d6734bcd4c11181e
+integrated S5 ad4a108e42a5bfffc126fa8bb46675df
+integrated S6 cd0d62ebb1479792f93aa5555b1845e5
+integrated S8 8c661c237a9ca7c7023dab55594ac99f
+integrated root 8c661c237a9ca7c7023dab55594ac99f refusals 0 bugs 0
+# rewrites 33 demoting 0
+# ground/0 pairs 18504 faces 1/1467/0/0/0
+# references-resolve true 25969 5 ms
+# references-resolve true 25969 5 ms
+# references-resolve true 25969 5 ms

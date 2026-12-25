@@ -1,0 +1,56 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/bands/shipped.test.ts (6 tests) 21ms
+ ✓ |layout| test/infill/fabric/cells.test.ts (3 tests) 2552ms
+   ✓ S8 refuses an unreadable cut cell instead of standing in a constant (notes N-12) (3)
+     ✓ the shipped cells read as numbers: the same fixture runs 2460ms
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 1368ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 1316ms
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 2623ms
+   ✓ F-WORK on cut.recursionDepth (C-0085) (4)
+     ✓ cuts fewer faces than the unlimited run, with every block still recorded 2115ms
+ ✓ |layout| test/infill/fabric/ladder.test.ts (19 tests) 30ms
+ ✓ |layout| test/infill/fabric/continuation.test.ts (4 tests) 7883ms
+   ✓ step 10 through S8: a crossroads at an interior junction (notes N-6) (2)
+     ✓ collinear (B due north): the antenna’s cut continues across L at J — admitted, a lane ends at J 2634ms
+     ✓ 9° off the arrival (beyond 6°, inside 12° and 60°): refused continuation-angle, and the face is cut by a later rung 2541ms
+   ✓ step 10 never crosses a district-boundary edge (notes N-6, N-23 (a)) (2)
+     ✓ L bounds the district (its east half the second district’s): refused continuation-boundary 1431ms
+     ✓ L in no seam, but B — through J — the district’s seam: the end read on the interior spine L is refused continuation-boundary all the same 1273ms
+ ✓ |layout| test/infill/fabric/holes.test.ts (8 tests) 1792ms
+   ✓ a deep block holding a hole: its spine never slits (N-52 (4), C-0288) (2)
+     ✓ over holed lands that stop as one deep block (two lengths, two depths, two holes, four seeds): ways agree with the blocks 1632ms
+ ✓ |layout| test/infill/fabric/needle.test.ts (13 tests) 348ms
+   ✓ S8 refuses a cut whose child’s kerb is a needle, and goes on (queue row L20) (2)
+     ✓ no block S8 recorded has a kerb tip below 12° on the band of a lane S8 cut 339ms
+ ✓ |layout| test/infill/fabric/portals.test.ts (7 tests) 152ms
+ ✓ |layout| test/infill/fabric/registry.test.ts (7 tests) 12ms
+ ✓ |layout| test/infill/fabric/mint.test.ts (7 tests) 14916ms
+   ✓ the run’s mint against a live list that already holds the run’s own identities (queue row Q70) (4)
+     ✓ the same run again beside its own entities (same lineages, same addresses): every entity takes a free dup, none reuses a lineage or an address 1609ms
+     ✓ a third time beside both earlier runs (the lineages of dup 0 and dup 1 both taken): every entity walks the dup chain on to a free one 2630ms
+     ✓ beside entities holding the run’s addresses under other lineages: every entity keeps its lineage and takes the free ~k address 1357ms
+   ✓ a run that takes a lane out again mints exactly what the whole-list mint gives (queue row Q70, NO-SHIFT) (1)
+     ✓ the needle wedge: a take-out then a re-mint at the same index; every identity, lane and block equal to the run whose every mint reads the whole live list 6814ms
+   ✓ the lifecycle stamp S8 writes is the model’s one builder’s (queue row Q87) (2)
+     ✓ at epoch 0: every lane, block and junction carries generatedLifecycle(0) 1171ms
+     ✓ at epoch 3: every lane, block and junction carries generatedLifecycle(3) 1329ms
+ ✓ |layout| test/infill/fabric/live-subset.test.ts (5 tests) 16084ms
+   ✓ S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741) (5)
+     ✓ (P-a) beside its own entities marked retired: S8 commits, every lineage kept, every address the old one with ~1, equal to the whole-list mint 3144ms
+     ✓ (P-b) the same with each old address’s ~1 held under a foreign lineage: every address ~2, every lineage kept, equal to the whole-list mint 2860ms
+     ✓ (P-c) every one-record mint of those runs is handed no entry and no id twice, and some are handed a retired entry 5304ms
+     ✓ (P-d) the further shapes: a retired entry holding the natural’s ~1, a dup-chain survivor holding the reached address’s ~1 — every address ~2, equal to the whole-list mint 4769ms
+
+ Test Files  12 passed (12)
+      Tests  91 passed (91)
+   Start at  10:56:41
+   Duration  32.61s (tests 58%, import 29%, transform 12%, setup 1%)
+
+     Import  |layout| 351 modules were evaluated 3940 times · 24.08s total, 29% of tracked time
+             ~5.94s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s14/chain/rel/27.json

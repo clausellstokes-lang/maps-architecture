@@ -1,0 +1,5 @@
+near rc=1: 30 of 30 files, 1284 tests passed, 4 failed, seed 194515316, strength full
+  red: packages/kernel/test/tx/hardening.test.ts > N-12: the work a removal charges for the own-child ancestors it reads (K05, K14) K05 — a coarser record a demoted edge's own children hang from is never walked as an ancestor: along × 104 729 seed 111, batch 13 (clear) charges 210
+  red: packages/kernel/test/tx/hardening.test.ts > N-12: the work a removal charges for the own-child ancestors it reads (K05, K14) K05 — a coarser record a demoted edge's own children hang from is never walked as an ancestor: along × 104 729 seed 111, batch 13 (clear) charges 210
+  red: packages/kernel/test/tx/source.test.ts > src/tx: every tie-break reads a canonical key, never a slot relevel.ts: each sort's comparator names its key
+  red: packages/kernel/test/tx/source.test.ts > src/tx: every tie-break reads a canonical key, never a slot relevel.ts: each sort's comparator names its key

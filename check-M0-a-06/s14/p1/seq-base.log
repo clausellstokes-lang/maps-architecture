@@ -1,0 +1,2 @@
+seed 1401663 along 24 steps: 16 done, 2 refused; step 17 remove way L1: 3 problems: two L2 records share one view face | L2 face 1's holes are not its view face's (0 recorded, 1 in the view) | L3 face 0's holes are not its view face's (1 recorded, 2 in the view); DOES NOT LOAD corrupt-cache: two L2 face rows claim one ring
+[1s]

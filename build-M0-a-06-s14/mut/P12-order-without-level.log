@@ -1,0 +1,70 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-06-fix-s14/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -249020556 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-249020556 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/tx/demotion.test.ts (21 tests | 1 failed) 9370ms
+   ❯ Q230: a chain removed under a finer one that shares its edges, past a level with records of its own (16)
+     ✓ the four steps: an L1 chain, an L2 chain apart, an L3 chain along the first 82ms
+     ✓ the four steps with a closed chain 28ms
+     ✓ H1: an L1 island inside the L2 ring removed, an L3 chain between the two: the island is no hole of the face round the ring 38ms
+     ✓ H2: both rings at L1, both removed in one batch, L3 riders: one lies in the other 41ms
+     ✓ H2 with the riders at L2 26ms
+     ✓ two chains of one entity: both are holes of the one record 23ms
+     ✓ two entities by two calls of one batch 12ms
+     ✓ riders at two levels: the L4 side hangs from the record the L3 side brought 12ms
+     × riders at two levels, the L4 one first by position: the coarser side is served first 38ms
+     ✓ one ring in the other, no L3 record before: the inner outline is a hole of the ring round it, not of the face outside 44ms
+     ✓ no record at L2, an L1 island beside the chain: the own child made on the way lists the island 9ms
+     ✓ an L4 ring of the entity goes with its L2 ring: the own child at L3 that held the L4 records has an L3 edge now, and stays 12ms
+     ✓ R1: a ring alone under an L3 rider: the sides inside it go to its own child 22ms
+     ✓ R2: an L3 chain through an L3 ring, an L4 rider: the pieces outside are not the ring's 28ms
+     ✓ the two entities by two batches 25ms
+     ✓ the drawn sequence rng(1401663) of the along mix, 24 steps: step 17 removes a way and demotes one edge 128ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 8 squares: committed at 122 46ms
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1195ms
+     ✓ closed squares in one face, 8 squares: committed at 370 31ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 862ms
+   ✓ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     ✓ 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 6661ms
+ ✓ |kernel| test/tx/hardening.test.ts (15 tests) 729ms
+   ✓ S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index (3)
+     ✓ regression 51 × 15 485 863 (default mix), 20 batches 347ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > riders at two levels, the L4 one first by position: the coarser side is served first
+Error: tx 8/L1/callback/removeEdges: arena: half-edge 8 is finer than L3: it bounds no level-3 face
+ ❯ rethrown src/tx/tx.ts:617:10
+    615| function rethrown(t: OpenTx, form: 'declared' | 'callback' | 'dry', e:…
+    616|   const message = e instanceof Error ? e.message : String(e);
+    617|   return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t…
+       |          ^
+    618| }
+    619|
+ ❯ tx src/tx/tx.ts:575:11
+ ❯ commit test/tx/support.ts:83:13
+ ❯ drop test/tx/demotion.test.ts:49:10
+ ❯ test/tx/demotion.test.ts:92:14
+
+Caused by: Error: arena: half-edge 8 is finer than L3: it bounds no level-3 face
+ ❯ check src/arena/debug.ts:49:25
+ ❯ walkRing src/arena/walk.ts:29:3
+ ❯ cutOf src/tx/relevel.ts:1288:20
+ ❯ materialise src/tx/relevel.ts:1338:46
+ ❯ rewriteRows src/tx/relevel.ts:706:22
+ ❯ removeEdgesIn src/tx/writers.ts:362:10
+ ❯ src/tx/writers.ts:337:39
+ ❯ asOp src/tx/state.ts:113:13
+ ❯ removeEdges src/tx/writers.ts:337:10
+ ❯ test/tx/demotion.test.ts:50:44
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 35 passed (36)
+   Start at  08:15:49
+   Duration  12.61s (tests 82%, transform 14%, import 3%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/mut/P12-order-without-level.json

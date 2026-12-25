@@ -1,0 +1,16 @@
+30100 9s bad 0 dem 91 commits 3047
+30200 17s bad 1 dem 183 commits 5810
+30300 24s bad 1 dem 276 commits 8824
+30400 30s bad 1 dem 376 commits 11621
+30500 38s bad 1 dem 472 commits 14599
+30600 45s bad 1 dem 563 commits 17539
+30700 52s bad 1 dem 660 commits 20386
+30800 60s bad 1 dem 767 commits 23448
+30900 68s bad 2 dem 851 commits 26569
+31000 77s bad 2 dem 941 commits 29525
+31100 85s bad 2 dem 1027 commits 32485
+31200 94s bad 2 dem 1119 commits 35440
+31300 102s bad 2 dem 1203 commits 38396
+31400 109s bad 2 dem 1280 commits 41068
+31500 117s bad 3 dem 1375 commits 44029
+/home/user/maps-architecture/plat/packages/kernel {"seqs":1500,"commits":44029,"demoting":1375,"mostDem":18,"batchesRm2":648,"refused":{"E_KEPT":2260,"E_INVARIANT":1},"undone":1721,"bad":3,"mism":{},"ops":{"ins":24716,"untype":5323,"rm":11195,"rekey":2411,"untype E_LEVEL":307,"ins E_KEPT":9318,"own":7072,"clear":5711,"rekey E_DEGENERATE":374,"add":2942,"unadd":1761,"rekey E_LEVEL":104,"str E_DEGENERATE":533,"str":426,"untype E_DEGENERATE":547,"rm E_LEVEL":136,"add E_LEVEL":16,"str E_LEVEL":6,"unadd E_LEVEL":2},"kinds":{"THROWS tx #/L#/callback/retypeEdges: tx: a run has route vertices at its own level":3},"thr":{},"seeds":[30138,30866,31480],"reDem":0,"l":{},"holesMost":0} digest 5239a337967035331b9a834b

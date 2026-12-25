@@ -1,0 +1,9 @@
+four steps                             committed, demoted 1, work 21; sound; loads, equal; checkCI nothing
+four steps, closed                     committed, demoted 4, work 55; sound; loads, equal; checkCI nothing
+H1                                     committed, demoted 4, work 39; sound; loads, equal; checkCI nothing
+H2                                     committed, demoted 8, work 97; sound; loads, equal; checkCI nothing
+H2, one level apart                    committed, demoted 8, work 58; sound; loads, equal; checkCI nothing
+two chains of one entity               committed, demoted 2, work 32; sound; loads, equal; checkCI nothing
+two entities, two calls of one batch   committed, demoted 2, work 41; sound; loads, equal; checkCI nothing
+riders at two levels                   committed, demoted 2, work 41; sound; loads, equal; checkCI nothing
+[2s]

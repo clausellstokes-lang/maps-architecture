@@ -1,0 +1,2 @@
+/home/user/maps-scratch/waves/check-M0-a-06/s14/base/plat/packages/kernel {"seqs":1,"commits":17,"demoting":0,"mostDem":0,"batchesRm2":0,"refused":{"E_KEPT":1},"undone":1,"bad":1,"mism":{},"ops":{"ins":19,"ins E_KEPT":2,"rm":2,"rekey":1,"untype":1,"own":3,"clear":3},"kinds":{"THROWS tx #/L#/callback/retypeEdges: tx: a run has route vertices at its own level":1},"thr":{},"seeds":[800155],"reDem":0,"l":{},"holesMost":0} digest 5c80d2861970874f5e2492ae
+[1s]

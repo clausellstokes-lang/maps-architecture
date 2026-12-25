@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |model| test/identity/address.test.ts (9 tests) 211ms
+ ✓ |model| test/digest/model.test.ts (64 tests) 1404ms
+ ✓ |model| test/identity/lineage.test.ts (12 tests) 78ms
+ ✓ |model| test/identity/mint.test.ts (25 tests) 752ms
+   ✓ §6.3: collisions resolved identically under any input order, by the batch’s lineage hashes (1)
+     ✓ equals the oracle and is unmoved by any permutation of the records, the live set and the tombstones 712ms
+ ✓ |model| test/match/assign.test.ts (17 tests) 451ms
+ ✓ |model| test/identity/city.test.ts (3 tests) 3858ms
+   ✓ §6.1 distinctness: lineage hashes distinct over a synthetic city of more than 10⁵ entities (3)
+     ✓ mints more than 10⁵ entities with 0 lineage-hash collisions in the census 2281ms
+     ✓ holds a pair differing in each lane alone, so the census guards every lane of the encoder 1532ms
+ ✓ |model| test/match/source.test.ts (3 tests) 117ms
+ ✓ |model| test/match/carry.test.ts (4 tests) 373ms
+   ✓ 0 duplicate ids and 0 silent re-binds (§6.3; the exit bar's M0 d part) (4)
+     ✓ on 200 random re-derivations: every live id once, every reference kept at its successor or reported 329ms
+ ✓ |model| test/match/split.test.ts (6 tests) 14ms
+ ✓ |model| test/match/way.test.ts (10 tests) 113ms
+stdout | test/match/synthetic.test.ts > §6.3's synthetic anchor sets (reported here; gating in the timing phase) > the outcomes: a related re-derivation hands on all but the churned share; an unrelated town hands on next to nothing; 0 duplicate ids
+[M0-d-05b] district: {"survive":0,"succeed":433,"tombstone":17,"fresh":17}
+[M0-d-05b] city: {"survive":0,"succeed":28494,"tombstone":1506,"fresh":1506}
+[M0-d-05b] city-unrelated: {"survive":0,"succeed":136,"tombstone":29864,"fresh":29864}
+[M0-d-05b] metropolis: {"survive":0,"succeed":75958,"tombstone":4042,"fresh":4042}
+
+stdout | test/match/synthetic.test.ts > §6.3's synthetic anchor sets (reported here; gating in the timing phase) > runs each set through the harness and reports per-entity time in the record shape (CONTENDED; nothing asserted on a time)
+[M0-d-05b contended] district: point 3.026 µs × 450 (budget 2), overlap 0.000 µs × 0 (budget 20); per kind: building 3.026
+[M0-d-05b contended] city: point 4.094 µs × 29000 (budget 2), overlap 7.905 µs × 1000 (budget 20); per kind: water 8.063, enceinte 7.866, junction 4.349, block 3.913, cell 3.712, building 4.094
+[M0-d-05b contended] city-unrelated: point 3.645 µs × 29000 (budget 2), overlap 7.356 µs × 1000 (budget 20); per kind: water 4.626, enceinte 7.801, junction 3.285, block 3.535, cell 3.351, building 3.813
+[M0-d-05b contended] metropolis: point 5.803 µs × 80000 (budget 2), overlap 0.000 µs × 0 (budget 20); per kind: block 5.803
+
+ ✓ |model| test/match/synthetic.test.ts (7 tests) 3976ms
+   ✓ §6.3's synthetic anchor sets (reported here; gating in the timing phase) (7)
+     ✓ the outcomes: a related re-derivation hands on all but the churned share; an unrelated town hands on next to nothing; 0 duplicate ids 1176ms
+     ✓ runs each set through the harness and reports per-entity time in the record shape (CONTENDED; nothing asserted on a time) 2244ms
+     ✓ the classes add up to the whole call on a real set under an irregular clock 382ms
+ ✓ |model| test/digest/records.test.ts (9 tests) 10155ms
+   ✓ the synthetic schema-shaped CITY workload (C-0015) (2)
+     ✓ runs: both trees built, finalised and recomputed, equal 4330ms
+   ✓ the bars' harness and record shape (timing phase only) (1)
+     ✓ emits its record, stamped contended here, with the oracle run alongside 2740ms
+   ✓ naming records and the persisted roots (2)
+     ✓ the persisted roots of syntheticCity(1) are the golden's: the model root and layers, the records root and nodes (N-c1-3) 2753ms
+
+ Test Files  12 passed (12)
+      Tests  169 passed (169)
+   Start at  10:00:10
+   Duration  12.83s (tests 67%, transform 20%, import 11%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain/rel/32.json

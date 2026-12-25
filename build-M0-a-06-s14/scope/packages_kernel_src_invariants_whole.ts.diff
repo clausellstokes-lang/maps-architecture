@@ -1,0 +1,203 @@
+--- a/packages/kernel/src/invariants/whole.ts
++++ b/packages/kernel/src/invariants/whole.ts
+@@ -1,9 +1,11 @@
+-// §3.10's whole-arena rows: the stored references (stage end, save), the frozen base (at the freeze — the pool is M1's,
+-// so the predicate stands built and the row holds vacuously in M0's runs), the pool scope (at the merge, M1), the seed
+-// tiling of a transient arena (M6-P), and the CI-only Euler characteristic per level — with `checkCI` also sweeping
+-// every batch-local row over the whole arena and the index against the arena (the B-FUZZ property check, §13.1).
+-// M0-a-14. Readings: C-0200.
++// §3.10's whole-arena rows: the stored references and the levels' face records (stage end, save), the frozen base (at the
++// freeze — the pool is M1's, so the predicate stands built and the row holds vacuously in M0's runs), the pool scope (at
++// the merge, M1), the seed tiling of a transient arena (M6-P), and the CI-only Euler characteristic per level — with
++// `checkCI` also sweeping every batch-local row over the whole arena and the index against the arena (the B-FUZZ property
++// check, §13.1). M0-a-14. Readings: C-0200.
+ import {
++  compareVertices,
++  faceWalk,
+   FREE_KIND,
+   handleOf,
+   idOf,
+@@ -21,16 +23,17 @@
+   rowsOn,
+   VERTEX_SPLIT,
+   walkRing,
++  type FaceId,
+   type HalfEdgeId,
+   type Plat,
+   type VertexId,
+ } from '../arena/index.js';
+-import { checkIndexState, indexOf } from '../index/index.js';
+-import { insideOrOnRing } from '../num/exact.js';
++import { checkIndexState, indexOf, query, type Box } from '../index/index.js';
++import { insideDoubledRing, insideOrOnRing } from '../num/exact.js';
+ import { area2, area2Big } from '../num/index.js';
+ import type { LatticePoint, Level } from '../types/index.js';
+ import { checkBatch, wholeRecord } from './batch.js';
+-import { Meter, vacuous, verdict } from './common.js';
++import { Meter, segmentBox, vacuous, verdict } from './common.js';
+ import { rowNamed } from './rows.js';
+ import type { InvariantResult, StoredProfile, WholeContext } from './types.js';
+ 
+@@ -274,6 +277,117 @@
+   return verdict(row, subjects, out, m, ctx.isLive === undefined ? 'no entity liveness handed in: the dead-entity clause read no store' : undefined);
+ }
+ 
++// ---- a level's records are its view's faces (stage end, save) --------------------------------------------------------
++
++/**
++ * §2.2 rule 2 read over the whole arena: a level's records are its view's faces. At every level
++ *   (i)   no half-edge lies on the rings of two records, nor twice on one record's (a face has one record);
++ *   (ii)  every half-edge of the level itself lies on a record's ring, L0's unbounded outside apart (a face with an edge of
++ *         its level has a record, and the record lists the ring);
++ *   (iii) a ring no record lists is a hole of no recorded face: a ring of coarser edges alone — the face it bounds may be
++ *         its parent's own child, without a record — or, at L0, the outline of the arena. A ring of positive area is a
++ *         face's outer ring and no hole. The records near one edge of the ring are asked through the index, a face on the
++ *         edge's other side left out (the edge is on its ring), the rest by the exact test on the edge's midpoint;
++ *   (iv)  what a record lists bounds one face: an outer ring of positive area, and holes that wind the other way, each
++ *         strictly inside the outer ring and inside no other hole of the record.
++ * The rows beside this one read one record at a time and see none of the first three. A problem is named by one edge of
++ * its ring, the one that leaves the ring's lowest (y, x) vertex, and reported once; no slot decides a text or the order.
++ * The rule is written here on its own, not imported from tx/relevel.ts, whose records it judges.
++ */
++function faceRecords(p: Plat): InvariantResult {
++  const m = new Meter();
++  const row = rowNamed('face-records');
++  const out = new Set<string>();
++  let subjects = 0;
++  const T = p.halfEdges;
++  const O = T.origin;
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const pointsOf = (ring: readonly HalfEdgeId[]): LatticePoint[] => ring.map((h) => pointOf(p, O[h]));
++  const cmp = (g: HalfEdgeId, h: HalfEdgeId): number => compareVertices(p, O[g], O[h]) || compareVertices(p, O[g ^ 1], O[h ^ 1]);
++  const at = (hs: readonly HalfEdgeId[]): string => {
++    const h = hs.reduce((a, b) => (cmp(b, a) < 0 ? b : a));
++    return `left of (${X[O[h]]}, ${Y[O[h]]})–(${X[O[h ^ 1]]}, ${Y[O[h ^ 1]]})`;
++  };
++  /** Does a record of `level` hold the midpoint of h's edge in its face, the face on the edge's other side left out? */
++  const held = (level: Level, h: HalfEdgeId): boolean => {
++    const [a, b] = [O[h], O[h ^ 1]];
++    return query(p, p.key, level, segmentBox(X[a], Y[a], X[b], Y[b], 0), { faces: true }).faces.some((f) => {
++      m.face(level, f);
++      const rings = faceWalk(p, level, f);
++      if (rings.some((ring) => ring.includes(h ^ 1))) return false;
++      return rings.every((ring, i) => insideDoubledRing(pointsOf(ring), X[a] + X[b], Y[a] + Y[b]) === (i === 0));
++    });
++  };
++  try {
++    for (const level of LEVELS) {
++      const by = new Int32Array(2 * p.slots.pair.top).fill(-1); // the record whose ring holds each half-edge (−1: none)
++      for (let f = 0; f < p.slots.face[level].top; f++) {
++        if (!isFaceLive(p, level, f)) continue;
++        subjects += 1;
++        m.face(level, f);
++        const rings = faceWalk(p, level, f);
++        for (const x of misplaced(p, rings)) out.add(x === 0 ? `an L${level} record's outer ring, ${at(rings[0])}, is no face's` : `an L${level} record lists the ring ${at(rings[x])}, which is no hole of its face`);
++        const shared: HalfEdgeId[] = [];
++        const twice: HalfEdgeId[] = [];
++        for (const ring of rings) {
++          for (const h of ring) {
++            if (by[h] === f) twice.push(h);
++            else if (by[h] >= 0) shared.push(h);
++            by[h] = f;
++          }
++        }
++        if (twice.length > 0) out.add(`an L${level} record lists the ring ${at(twice)} twice`);
++        if (shared.length > 0) out.add(`two L${level} records share the face ${at(shared)}`);
++      }
++      const seen = new Uint8Array(by.length);
++      for (let h = 0; h < by.length; h++) {
++        if (!isHalfEdgeLive(p, h) || T.level[h >> 1] > level || by[h] >= 0 || seen[h] === 1) continue;
++        const ring = walkRing(p, level, h);
++        for (const g of ring) seen[g] = 1;
++        const own = ring.some((g) => T.level[g >> 1] === level);
++        const outer = area2(pointsOf(ring)) > 0;
++        if (own && (outer || level > 0)) out.add(`no L${level} record lists the ring ${at(ring)}, which holds an edge of the level`);
++        else if (!outer && held(level, h)) out.add(`an L${level} record lacks the ring ${at(ring)}, a hole of its face`);
++      }
++    }
++  } catch (e) {
++    subjects = Math.max(subjects, 1);
++    out.add(`the row's walk failed: ${e instanceof Error ? e.message : String(e)}`);
++  }
++  return verdict(row, subjects, [...out].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)), m);
++}
++
++/** (iv) of `faceRecords`: the places, in a record's rings (the outer one first), of those that do not bound one face with the rest. */
++function misplaced(p: Plat, rings: readonly (readonly HalfEdgeId[])[]): number[] {
++  const O = p.halfEdges.origin;
++  const points = rings.map((ring) => ring.map((h) => pointOf(p, O[h])));
++  const outer = points.map((q) => area2(q) > 0);
++  if (rings.length === 1) return outer[0] ? [] : [0];
++  const boxes = points.map((ring) => {
++    const b: { -readonly [K in keyof Box]: Box[K] } = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
++    for (const q of ring) {
++      b.minX = Math.min(b.minX, q.x);
++      b.minY = Math.min(b.minY, q.y);
++      b.maxX = Math.max(b.maxX, q.x);
++      b.maxY = Math.max(b.maxY, q.y);
++    }
++    return b;
++  });
++  const vertices = rings.map((ring) => new Set<VertexId>(ring.map((h) => O[h])));
++  /** Ring i strictly inside ring k, by a vertex of i that is not on k (none: they are one component's, side by side). */
++  const inside = (i: number, k: number): boolean => {
++    const [a, b] = [boxes[i], boxes[k]];
++    if (a.minX < b.minX || a.minY < b.minY || a.maxX > b.maxX || a.maxY > b.maxY) return false;
++    const v = rings[i].map((h) => O[h]).find((x) => !vertices[k].has(x));
++    return v !== undefined && insideDoubledRing(points[k], 2 * p.vertices.x[v], 2 * p.vertices.y[v]);
++  };
++  return rings.map((_, i) => i).filter((i) => {
++    if (i === 0) return !outer[0];
++    return outer[i] || !inside(i, 0) || rings.some((_r, k) => k > 0 && k !== i && inside(i, k));
++  });
++}
++
+ // ---- the frozen base (at the freeze, M1) -----------------------------------------------------------------------------
+ 
+ /** The freeze's predicate: every level's dynamic grid and every partition's tombstone set empty — two counts per level. */
+@@ -349,27 +463,30 @@
+ // ---- the scopes ------------------------------------------------------------------------------------------------------
+ 
+ /**
+- * The stage-end rows (§3.10, §5.3): the stored references; and the pool's two rows, which run at the freeze and the
+- * merge — absent at M0 (the pool is M1's), so they hold vacuously with a count of 0 (§5.3's rule).
++ * The stage-end rows (§3.10, §5.3): the stored references first (a stage that declares that row names its breach first);
++ * the levels' face records; and the pool's two rows, which run at the freeze and the merge — absent at M0 (the pool is
++ * M1's), so they hold vacuously with a count of 0 (§5.3's rule).
+  */
+ export function checkStageEnd(plat: Plat, ctx: WholeContext = {}): InvariantResult[] {
+   return [
+     references(plat, ctx),
++    faceRecords(plat),
+     vacuous(rowNamed('frozen-base'), 'no pool freeze at M0 (the derivation pool is M1\'s, §4b); its predicate is checkFreeze'),
+     vacuous(rowNamed('pool-scope'), 'no pool merge at M0 (the derivation pool is M1\'s, §4b); its predicate is poolScopeProblems'),
+   ];
+ }
+ 
+-/** The save rows (§3.10: the stored references resolve at save as at stage end). */
++/** The save rows (§3.10: the stored references and the levels' face records, at save as at stage end). */
+ export function checkSave(plat: Plat, ctx: WholeContext = {}): InvariantResult[] {
+-  const r = references(plat, ctx);
+-  return [{ ...r, scope: 'save' }];
++  return [references(plat, ctx), faceRecords(plat)].map((r) => ({ ...r, scope: 'save' }));
+ }
+ 
+ /**
+  * The CI rows (§3.10's Euler characteristic per level, B-FUZZ and B-EDIT), with the whole-arena sweep the B-FUZZ
+- * runner applies after every operation (§13.1): every batch-local row over every live face, the stored references, and
+- * the index against the arena (M0-a-03's `checkIndexState`, folded into the freshness row).
++ * runner applies after every operation (§13.1): the stored references, every batch-local row over every live face, the
++ * index against the arena (M0-a-03's `checkIndexState`, folded into the freshness row), and the levels' face records.
++ * Those come last: edges that cross break the faces beside them too, and a report cut to its first problems names the
++ * crossing.
+  */
+ export function checkCI(plat: Plat, ctx: WholeContext = {}): InvariantResult[] {
+   const batch = checkBatch(wholeRecord(plat), plat).map((r) => {
+@@ -377,5 +494,5 @@
+     const extra = checkIndexState(plat).map((x) => `index-freshness: ${x}`);
+     return extra.length === 0 ? r : { ...r, holds: false, problems: [...r.problems, ...extra] };
+   });
+-  return [euler(plat), references(plat, ctx), ...batch];
++  return [euler(plat), references(plat, ctx), ...batch, faceRecords(plat)];
+ }

@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/scaffold/smoke.test.ts (3 tests) 12ms
+ ✓ |testkit| test/scanner/scanner.test.ts (76 tests) 10891ms
+   ✓ a deny-list at the committed size (N-36: one load per run, every class a digest-keyed set) (1)
+     ✓ a synthetic list at the committed counts loads and the planted hits are found on it 10465ms
+ ✓ |testkit| test/runner/primitives.test.ts (31 tests) 15149ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (31)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 688ms
+     ✓ splitFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 305ms
+     ✓ warp: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 330ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2982ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 3163ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1198ms
+     ✓ query: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 302ms
+     ✓ encodeArena: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 420ms
+     ✓ hexLattice: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 301ms
+     ✓ booleans: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 320ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1508ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 1836ms
+     ✓ the work quantiles per counter (C-0091): n, p50 ≤ p99 ≤ p999 ≤ max, the unit count, the unit of M0.md §2.2 363ms
+     ✓ a run is a function of (family, index): twice the same report, and [first, first + n) a slice of a longer run 509ms
+
+ Test Files  3 passed (3)
+      Tests  110 passed (110)
+   Start at  10:25:31
+   Duration  21.55s (tests 58%, transform 35%, import 6%)
+
+  Transform  |testkit| transforming modules took 15.75s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain/rel/46.json

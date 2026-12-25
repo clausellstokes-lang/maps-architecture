@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/tx/oracle.test.ts > the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact > PLAT_FUZZ_RUNS batches (10000) with the frame observer on
+oracle: 10000 batches, 7970 committed, 2030 refused, 0 thrown, 3251 partitions rebuilt, 87 s; marks {"batch":20000,"op":43170,"dry-run":3202} compared {"batch":14565,"op":29602,"dry-run":3202}; ops [["absorbSliver",1982],["claimSubFace",2182],["connectHole",310],["kerb",3672],["kerb refused",26],["mergeFaces",360],["pinVertices",570],["radialSplit",1248],["reown",2186],["ring",2916],["ringBand",456],["splitFace",1372],["warp moved",2226]]; undone [["compact faces[1].holes",4],["compact faces[2].holes",20],["grow faces[1]",128],["grow faces[2]",80],["grow pairs",285],["grow role rows",388],["grow vertices",186],["rehash handles.slots",56],["rehash roles.head",58],["replace faces[1].holesStart",128],["replace faces[1].kind",128],["replace faces[1].nextOfOwner",128],["replace faces[1].owner",128],["replace faces[1].parent",128],["replace faces[1].stage",128],["replace faces[2].holesStart",80],["replace faces[2].kind",80],["replace faces[2].nextOfOwner",80],["replace faces[2].owner",80],["replace faces[2].parent",80],["replace faces[2].stage",80],["replace handles.hash",56],["replace handles.start",56],["replace indexHome.edge",285],["replace indexHome.face[1]",128],["replace indexHome.face[2]",80],["replace indexHome.vertex",186],["replace roles.edgeFirst",285],["replace roles.entity",388],["replace roles.head.first",58],["replace roles.head.k1",58],["replace roles.level",388],["replace roles.nextInSet",388],["replace roles.nextSameKey",388],["replace roles.ordinal",388],["replace roles.vertexFirst",186]]
+
+ ✓ |kernel| test/tx/oracle.test.ts (1 test) 87436ms
+   ✓ the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact (1)
+     ✓ PLAT_FUZZ_RUNS batches (10000) with the frame observer on 87434ms
+ ✓ |kernel| test/tx/joins.test.ts (16 tests) 3975ms
+   ✓ S11 line 10: a rekey onto an entity that shares edges with the chain moved (8)
+     ✓ property: joins end to end, across a shared stretch and closing a ring, step and linear: every sample inside every edge as before 1834ms
+     ✓ property: random rekeys, whole or by a stretch, onto standing entities of one level: no writer throws 1874ms
+ ✓ |kernel| test/tx/fuzz.test.ts (60 tests) 2689ms
+ ✓ |kernel| test/tx/hardening.test.ts (15 tests) 1051ms
+   ✓ S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index (3)
+     ✓ regression 51 × 15 485 863 (default mix), 20 batches 531ms
+ ✓ |kernel| test/tx/forms.test.ts (39 tests) 465ms
+ ✓ |kernel| test/tx/fixtures.test.ts (5 tests) 346ms
+ ✓ |kernel-tiny| test/tx/hardening.test.ts (15 tests) 1028ms
+   ✓ S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index (3)
+     ✓ regression 51 × 15 485 863 (default mix), 20 batches 403ms
+stdout | test/tx/oracle.test.ts > the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact > PLAT_FUZZ_RUNS batches (10000) with the frame observer on — tiny tables
+oracle (tiny): 10000 batches, 7924 committed, 2076 refused, 0 thrown, 3231 partitions rebuilt, 77 s; marks {"batch":20000,"op":43428,"dry-run":3232} compared {"batch":14580,"op":30188,"dry-run":3232}; ops [["absorbSliver",1890],["claimSubFace",2142],["connectHole",334],["kerb",3814],["kerb refused",22],["mergeFaces",328],["pinVertices",488],["radialSplit",1258],["reown",2402],["ring",2948],["ringBand",434],["splitFace",1192],["warp moved",2288]]; undone [["compact faces[1].holes",4299],["compact faces[2].holes",2083],["compact faces[3].holes",64],["grow faces[1]",17719],["grow faces[1].holes",2437],["grow faces[2]",17889],["grow faces[2].holes",1011],["grow faces[3]",188],["grow faces[3].holes",61],["grow pairs",105111],["grow role rows",125074],["grow vertices",74426],["rehash faces[1].ownerHead",3811],["rehash faces[2].ownerHead",989],["rehash faces[3].ownerHead",33],["rehash handles.slots",12347],["rehash roles.head",12273],["replace faces[1].holesStart",17719],["replace faces[1].kind",17719],["replace faces[1].nextOfOwner",17719],["replace faces[1].owner",17719],["replace faces[1].ownerHead.head",3811],["replace faces[1].parent",17719],["replace faces[1].stage",17719],["replace faces[2].holesStart",17889],["replace faces[2].kind",17889],["replace faces[2].nextOfOwner",17889],["replace faces[2].owner",17889],["replace faces[2].ownerHead.head",989],["replace faces[2].parent",17889],["replace faces[2].stage",17889],["replace faces[3].holesStart",188],["replace faces[3].kind",188],["replace faces[3].nextOfOwner",188],["replace faces[3].owner",188],["replace faces[3].ownerHead.head",33],["replace faces[3].parent",188],["replace faces[3].stage",188],["replace handles.hash",9225],["replace handles.start",9225],["replace handles.units",9485],["replace indexHome.edge",105111],["replace indexHome.face[1]",17719],["replace indexHome.face[2]",17889],["replace indexHome.face[3]",188],["replace indexHome.vertex",74426],["replace roles.edgeFirst",105111],["replace roles.entity",125074],["replace roles.head.first",12273],["replace roles.head.k1",12273],["replace roles.level",125074],["replace roles.nextInSet",125074],["replace roles.nextSameKey",125074],["replace roles.ordinal",125074],["replace roles.vertexFirst",74426]]
+
+ ✓ |kernel-tiny| test/tx/oracle.test.ts (1 test) 76517ms
+   ✓ the oracle fuzz (S8 line 4 (c)): the door's log undoes every frame the kernel opens, and every put-back is exact (1)
+     ✓ PLAT_FUZZ_RUNS batches (10000) with the frame observer on — tiny tables 76515ms
+ ✓ |kernel-tiny| test/tx/joins.test.ts (16 tests) 4547ms
+   ✓ S11 line 10: a rekey onto an entity that shares edges with the chain moved (8)
+     ✓ property: joins end to end, across a shared stretch and closing a ring, step and linear: every sample inside every edge as before 1952ms
+     ✓ property: random rekeys, whole or by a stretch, onto standing entities of one level: no writer throws 2326ms
+ ✓ |kernel-tiny| test/tx/fuzz.test.ts (60 tests) 2473ms
+ ✓ |kernel-tiny| test/tx/fixtures.test.ts (5 tests) 327ms
+ ✓ |kernel-tiny| test/tx/forms.test.ts (39 tests) 360ms
+
+ Test Files  12 passed (12)
+      Tests  272 passed (272)
+   Start at  08:04:32
+   Duration  190.71s (tests 96%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain/near/chunk-002.json

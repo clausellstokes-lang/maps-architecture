@@ -1,0 +1,92 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/insert/step3-5/fidelity.test.ts > N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) > two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped
+fidelity property: 5918 committed; E_INVARIANT 0 (cap 1); E_DEGENERATE 5
+
+ ✓ |kernel| test/insert/step3-5/fidelity.test.ts (1 test) 6096ms
+   ✓ N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) (1)
+     ✓ two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped 6093ms
+ ✓ |kernel| test/insert/step1-2/growth.test.ts (6 tests) 2418ms
+   ✓ a split at a table’s doubling (N-53 (1)) (6)
+     ✓ property: a run of splits from full tables through two doublings equals the same run at large capacity, split by split 2366ms
+stdout | test/insert/step1-2/placement.test.ts > §13.1: a chain crossing an edge next to a vertex standing 25.0 – 25.7 cm from it > the placement rule leaves no edge below minEdge over 200000 crossings (displacement under 1 cm, within 0.71 cm of the crossed edge)
+placement fixture: 200000 crossings, V 25.0 – 25.7 cm from the line (25.000 – 25.700); plain nearest-point rounding leaves 1545 short edges; the rule: 0 short, 0 off the hot pixel, 0 fallbacks, 1545 non-nearest, largest displacement 0.8456 cm (2 above 0.84 cm)
+
+ ✓ |kernel| test/insert/step1-2/placement.test.ts (27 tests) 10169ms
+   ✓ §13.1: a chain crossing an edge next to a vertex standing 25.0 – 25.7 cm from it (1)
+     ✓ the placement rule leaves no edge below minEdge over 200000 crossings (displacement under 1 cm, within 0.71 cm of the crossed edge) 9332ms
+ ✓ |kernel| test/geom/lir.test.ts (7 tests) 1258ms
+   ✓ lir (§3.1, §3.4, §13.1) (7)
+     ✓ LIR inside the face: on random simple rings, the rectangle lies strictly inside and has positive extents 798ms
+ ✓ |kernel| test/geom/regular-fit.test.ts (7 tests) 619ms
+   ✓ regularFit — item 45 (§3.4, §13.1) (7)
+     ✓ every rotation of the vertex order and its reversal give identical targets, centre, radius and phase, bit for bit 326ms
+ ✓ |kernel| test/index/items.test.ts (8 tests) 600ms
+   ✓ faceArea2 (§3.10’s area measure, homed beside faceRouteRings; C-0345) (1)
+     ✓ equals the faces’ and the invariant suite’s copies on every face of the fixtures and of the fuzz arenas 556ms
+ ✓ |kernel| test/insert/step3-5/crossings.test.ts (29 tests) 378ms
+ ✓ |kernel| test/geom/path.test.ts (5 tests) 342ms
+ ✓ |kernel| test/insert/step1-2/closed.test.ts (17 tests) 199ms
+ ✓ |kernel| test/geom/side-runs.test.ts (9 tests) 33ms
+ ✓ |kernel| test/hash/types.test.ts (2 tests) 6ms
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain random: 612 committed, 388 refused; bound-caused counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0) (cap 3, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain constructive: coincident 490, collinear 513, endpoint 341, graze 480, random 1343, ring 367, shallow 435, vee 289, zigzag 273; bound-caused counted 1 (E_INVARIANT 1, optional E_BELOW_MIN_EDGE N-43 0) (cap 2, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) > a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid
+mandatory chains: E_DEGENERATE 31, E_KEPT 117, E_LEVEL 72, E_OUT_OF_RANGE 61, ok 719
+chains refused for N-43 B's bound (no route in bound, N-37, N-43, N-44; its own line, N-40): counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0) (cap 3, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain random: 612 committed, 388 refused; bound-caused counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0) (cap 3, N-44, N-46 (3), C-0221)
+
+ ✓ |kernel| test/insert/step3-5/bfuzz.test.ts (15 tests) 42583ms
+   ✓ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     ✓ random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing 24241ms
+     ✓ the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing 7260ms
+   ✓ §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) (1)
+     ✓ a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid 4462ms
+   ✓ N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) (1)
+     ✓ 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena 5790ms
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain constructive: coincident 490, collinear 513, endpoint 341, graze 480, random 1343, ring 367, shallow 435, vee 289, zigzag 273; bound-caused counted 1 (E_INVARIANT 1, optional E_BELOW_MIN_EDGE N-43 0) (cap 2, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/fidelity.test.ts > N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) > two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped
+fidelity property: 5918 committed; E_INVARIANT 0 (cap 1); E_DEGENERATE 5
+
+ ✓ |kernel-tiny| test/insert/step3-5/fidelity.test.ts (1 test) 5967ms
+   ✓ N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) (1)
+     ✓ two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped 5963ms
+ ✓ |kernel-tiny| test/insert/step1-2/growth.test.ts (6 tests) 2349ms
+   ✓ a split at a table’s doubling (N-53 (1)) (6)
+     ✓ property: a run of splits from full tables through two doublings equals the same run at large capacity, split by split 2279ms
+stdout | test/insert/step3-5/bfuzz.test.ts > §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) > a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid
+mandatory chains: E_DEGENERATE 31, E_KEPT 117, E_LEVEL 72, E_OUT_OF_RANGE 61, ok 719
+chains refused for N-43 B's bound (no route in bound, N-37, N-43, N-44; its own line, N-40): counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0) (cap 3, N-46 (3), C-0221)
+
+ ✓ |kernel-tiny| test/insert/step3-5/crossings.test.ts (29 tests) 334ms
+ ✓ |kernel-tiny| test/insert/step1-2/closed.test.ts (17 tests) 214ms
+ ✓ |kernel-tiny| test/insert/step3-5/bfuzz.test.ts (15 tests) 43144ms
+   ✓ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     ✓ random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing 24991ms
+     ✓ the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing 6974ms
+   ✓ §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) (1)
+     ✓ a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid 4672ms
+   ✓ N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) (1)
+     ✓ 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena 5659ms
+stdout | test/insert/step1-2/placement.test.ts > §13.1: a chain crossing an edge next to a vertex standing 25.0 – 25.7 cm from it > the placement rule leaves no edge below minEdge over 200000 crossings (displacement under 1 cm, within 0.71 cm of the crossed edge)
+placement fixture: 200000 crossings, V 25.0 – 25.7 cm from the line (25.000 – 25.700); plain nearest-point rounding leaves 1545 short edges; the rule: 0 short, 0 off the hot pixel, 0 fallbacks, 1545 non-nearest, largest displacement 0.8456 cm (2 above 0.84 cm)
+
+ ✓ |kernel-tiny| test/insert/step1-2/placement.test.ts (27 tests) 47527ms
+   ✓ §13.1: a chain crossing an edge next to a vertex standing 25.0 – 25.7 cm from it (1)
+     ✓ the placement rule leaves no edge below minEdge over 200000 crossings (displacement under 1 cm, within 0.71 cm of the crossed edge) 46826ms
+
+ Test Files  18 passed (18)
+      Tests  228 passed (228)
+   Start at  11:17:10
+   Duration  63.33s (tests 94%, transform 4%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain2/rel/13.json

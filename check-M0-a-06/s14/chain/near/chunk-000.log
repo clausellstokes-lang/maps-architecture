@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/invariants/fuzz.test.ts (24 tests) 3500ms
+   ✓ B-FUZZ: the suite on every batch of the fuzz runs (20)
+     ✓ seed 10: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 384ms
+   ✓ §13.2 cost model: a count that grows with the arena fails (2)
+     ✓ an L2 lane inside the corner block, then its removal: the same checked counts at k = 4, 8, 12, 16 (an interior block in each) 409ms
+   ✓ B-FUZZ: the suite on warp steps (M0-a-13's moves), the held set and the moved vertices as its context (1)
+     ✓ 100 warp cases over random arrangements: no valid step refused by the suite; every arena passes the CI sweep 824ms
+ ✓ |kernel| test/invariants/fixtures.test.ts (145 tests) 1391ms
+ ✓ |kernel| test/tx/clauses.test.ts (16 tests) 193ms
+ ✓ |kernel| test/invariants/expect.test.ts (10 tests) 156ms
+ ✓ |kernel| test/tx/chains.test.ts (4 tests) 563ms
+   ✓ T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) (4)
+     ✓ property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three 515ms
+ ✓ |kernel| test/invariants/debug.test.ts (7 tests) 147ms
+ ✓ |kernel-tiny| test/tx/clauses.test.ts (16 tests) 224ms
+ ✓ |kernel-tiny| test/tx/chains.test.ts (4 tests) 694ms
+   ✓ T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) (4)
+     ✓ property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three 628ms
+
+ Test Files  8 passed (8)
+      Tests  226 passed (226)
+   Start at  09:25:01
+   Duration  14.16s (tests 52%, import 23%, transform 22%, setup 2%)
+
+    Isolate  8 workers spawned · ~114ms startup each (spawn + environment, per file)
+             at least ~797ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s14/chain/near/chunk-000.json

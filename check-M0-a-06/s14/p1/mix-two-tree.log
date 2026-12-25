@@ -1,0 +1,7 @@
+two n 8 put 17 refused 0 rm true   ms 26 work 300 demoted 32 problems 0  | save rows references-resolve:holds face-records:holds (7 ms) loads equal
+two n 32 put 65 refused 0 rm true   ms 52 work 1164 demoted 128 problems 0  | save rows references-resolve:holds face-records:holds (7 ms) loads equal
+two n 64 put 129 refused 0 rm true   ms 119 work 2316 demoted 256 problems 0  | save rows references-resolve:holds face-records:holds (4 ms) loads equal
+two n 120 put 241 refused 0 rm true   ms 285 work 4332 demoted 480 problems 0  | save rows references-resolve:holds face-records:holds (3 ms) loads equal
+two n 250 put 501 refused 0 rm true   ms 1008 work 9012 demoted 1000 problems 0  | save rows references-resolve:holds face-records:holds (5 ms) loads equal
+two n 500 put 1001 refused 0 rm true   ms 3631 work 18012 demoted 2000 problems 0  | save rows references-resolve:holds face-records:holds (13 ms) loads equal
+[8s]

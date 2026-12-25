@@ -1,0 +1,7 @@
+/home/user/maps-scratch/waves/check-M0-a-06/s14/base/plat/packages/kernel n 4 put 12 ok true   ms 8.5 work 80 problems 7 two L2 records share one view face
+/home/user/maps-scratch/waves/check-M0-a-06/s14/base/plat/packages/kernel n 8 put 24 ok true   ms 6.2 work 160 problems 11 two L2 records share one view face
+/home/user/maps-scratch/waves/check-M0-a-06/s14/base/plat/packages/kernel n 16 put 48 ok true   ms 7.0 work 320 problems 19 two L2 records share one view face
+/home/user/maps-scratch/waves/check-M0-a-06/s14/base/plat/packages/kernel n 32 put 96 ok true   ms 14.4 work 640 problems 35 two L2 records share one view face
+/home/user/maps-scratch/waves/check-M0-a-06/s14/base/plat/packages/kernel n 64 put 192 ok true   ms 41.6 work 1280 problems 67 two L2 records share one view face
+/home/user/maps-scratch/waves/check-M0-a-06/s14/base/plat/packages/kernel n 120 put 360 ok true   ms 55.0 work 2400 problems 123 two L2 records share one view face
+[2s]

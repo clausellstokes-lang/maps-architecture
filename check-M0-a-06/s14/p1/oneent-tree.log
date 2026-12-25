@@ -1,0 +1,4 @@
+/home/user/maps-scratch/waves/check-M0-a-06/s14/tree/plat/packages/kernel n 4 chains 8 ok true  ms 9.3 work 54 problems 0 
+/home/user/maps-scratch/waves/check-M0-a-06/s14/tree/plat/packages/kernel n 16 chains 32 ok true  ms 10.8 work 186 problems 0 
+/home/user/maps-scratch/waves/check-M0-a-06/s14/tree/plat/packages/kernel n 64 chains 128 ok true  ms 32.4 work 714 problems 0 
+[1s]

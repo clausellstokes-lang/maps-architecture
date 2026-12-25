@@ -1,0 +1,6 @@
+nest2 n 4 put 10 refused 0 rm true   ms 15 work 256 demoted 18 problems 7 L2 face 3's holes are not its view face's (0 recorded, 1 in the view) | save rows references-resolve:holds (0 ms) NO LOAD corrupt-cache: two L2 face rows claim one ring
+nest2 n 8 put 18 refused 0 rm true   ms 13 work 500 demoted 34 problems 13 L2 face 3's holes are not its view face's (0 recorded, 1 in the view) | save rows references-resolve:holds (0 ms) NO LOAD corrupt-cache: two L2 face rows claim one ring
+nest2 n 16 put 34 refused 0 rm true   ms 24 work 988 demoted 66 problems 25 L2 face 3's holes are not its view face's (0 recorded, 1 in the view) | save rows references-resolve:holds (0 ms) NO LOAD corrupt-cache: two L2 face rows claim one ring
+nest2 n 32 put 66 refused 0 rm true   ms 42 work 1964 demoted 130 problems 49 L2 face 3's holes are not its view face's (0 recorded, 1 in the view) | save rows references-resolve:holds (0 ms) NO LOAD corrupt-cache: two L2 face rows claim one ring
+nest2 n 46 put 94 refused 0 rm true   ms 82 work 2818 demoted 186 problems 70 L2 face 3's holes are not its view face's (0 recorded, 1 in the view) | save rows references-resolve:holds (0 ms) NO LOAD corrupt-cache: two L2 face rows claim one ring
+[1s]

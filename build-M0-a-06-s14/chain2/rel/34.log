@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |site| test/water/outfalls-rows.test.ts (8 tests) 8465ms
+   ✓ a body's cells by rows give the outfalls the reading of every side gives: hand-built water (5)
+     ✓ a square whose four sides pass through centres: a centre on a side is land 321ms
+     ✓ two bodies one over the other: the first in body order holds the cells both cover 357ms
+     ✓ a body no centre lies in, one off the grid, one of two parts, and none at all 466ms
+     ✓ rings drawn on the half-cell lattice, crossing themselves or not 1419ms
+   ✓ the river fixtures' outfalls (3)
+     ✓ seed 2, rolling: the same list, no centre read against every side 1394ms
+     ✓ seed 5, hilly: the same list, no centre read against every side 4013ms
+ ✓ |site| test/terrain/strategy.test.ts (13 tests) 2054ms
+   ✓ baseTerrain.terrain(bp, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; another seed gives another terrain 1232ms
+   ✓ S1 (1)'s heightfield mechanism (§4.2 S1 (1)) (5)
+     ✓ adds the fine octave inside the frame (the built extent at S1) only: the margin is the coarse grid's bilinear refinement 379ms
+ ✓ |site| test/terrain/relief-bar.test.ts (3 tests) 872ms
+   ✓ §13.1 / §16 M0 (e): the relief fixtures (the exit bar) (3)
+     ✓ the same bar at TOWN and METROPOLIS: the 3 000 m fixture stores unclamped, the 40 000 m one clamps and counts 421ms
+ ✓ |site| test/water/faces.test.ts (8 tests) 438ms
+ ✓ |site| test/terrain/resources.test.ts (17 tests) 372ms
+ ✓ |site| test/terrain/raster.test.ts (10 tests) 359ms
+ ✓ |site| test/terrain/sampler.test.ts (7 tests) 184ms
+ ✓ |site| test/water/crossings.test.ts (12 tests) 110ms
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 26ms
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 18033ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 607ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 467ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused `a pocket inside a pocket`, the kernel's ring commits — S1 no longer refuses the lawful river 16511ms
+ ✓ |site| test/water/hardening-s5.test.ts (4 tests) 7ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 87324ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 20574ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 66746ms
+
+ Test Files  12 passed (12)
+      Tests  97 passed (97)
+   Start at  12:15:27
+   Duration  90.12s (tests 91%, transform 6%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain2/rel/34.json

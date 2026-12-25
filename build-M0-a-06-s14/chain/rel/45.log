@@ -1,0 +1,107 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/oracles/rings.test.ts (10 tests) 631ms
+   ✓ the face count after snapping (§3.7) (4)
+     ✓ agrees with the loop count on simple rings 563ms
+ ✓ |testkit| test/parity/check.test.ts (16 tests) 59ms
+ ✓ |testkit| test/parity/metrics.test.ts (27 tests) 568ms
+   ✓ R4 on block OBB axes (C-0018) (3)
+     ✓ uniformly random orientations give ≈ 0 496ms
+ ✓ |testkit| test/parity/ngfaces.test.ts (9 tests) 35ms
+ ✓ |testkit| test/parity/parity.test.ts (35 tests) 94ms
+ ✓ |testkit| test/oracles/split.test.ts (10 tests) 16136ms
+   ✓ the split decision reads the warning list only (7)
+     ✓ gives the verdict the split of its warnings whatever the geometry, ours and the oracle 9586ms
+   ✓ a planted 2 cm shift in ours fails the unattracted comparison (3)
+     ✓ booleans: ours with every boundary point moved 2 cm out or in fails; ours unshifted passes 3335ms
+     ✓ buffers: ours buffered 2 cm wider fails; the other oracle’s buffer passes 3178ms
+ ✓ |testkit| test/runner/deferred.test.ts (9 tests) 7028ms
+   ✓ the report's deferred counts equal M0-k-02's tags (C-0038) (5)
+     ✓ the counts report and its summary carry the same deferred counts 519ms
+   ✓ the summary names each ladder fixture whole and reports the oracle draw guard (the hardening round S1: N-12, N-13) (2)
+     ✓ §13.1's ≥ 10⁵ unattracted draws are reported per oracle primitive (met at this size, projected to 10⁶), never asserted 5677ms
+stdout | test/oracles/report.test.ts > the comparison harness reports both shares and the draw count > end to end on random booleans and buffers: every case judged against each oracle, recorded once under its operation
+oracles/report: {"unattractedDrawMin":100000,"ops":{"buffer":{"draws":500,"unattracted":337,"attracted":163,"unattractedPass":337,"attractedPass":47,"unattractedShare":0.674,"attractedShare":0.326,"failures":{"invalid":116},"refusals":{},"unjudged":0},"difference":{"draws":495,"unattracted":340,"attracted":155,"unattractedPass":340,"attractedPass":61,"unattractedShare":0.6868686868686869,"attractedShare":0.31313131313131315,"failures":{"invalid":94},"refusals":{},"unjudged":0},"intersection":{"draws":478,"unattracted":314,"attracted":164,"unattractedPass":314,"attractedPass":77,"unattractedShare":0.6569037656903766,"attractedShare":0.34309623430962344,"failures":{"invalid":87},"refusals":{},"unjudged":0},"union":{"draws":514,"unattracted":326,"attracted":188,"unattractedPass":326,"attractedPass":71,"unattractedShare":0.6342412451361867,"attractedShare":0.3657587548638132,"failures":{"invalid":117},"refusals":{},"unjudged":0},"xor":{"draws":513,"unattracted":321,"attracted":192,"unattractedPass":320,"attractedPass":40,"unattractedShare":0.6257309941520468,"attractedShare":0.3742690058479532,"failures":{"invalid":152,"faces":1},"refusals":{},"unjudged":0}}}
+
+ ✓ |testkit| test/oracles/report.test.ts (5 tests) 26050ms
+   ✓ the comparison harness reports both shares and the draw count (5)
+     ✓ end to end on random booleans and buffers: every case judged against each oracle, recorded once under its operation 25940ms
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 800ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 784ms
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 22396ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 491ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 2190ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ insertChain: a mandatory chain refused E_BELOW_MIN_EDGE (planted, nothing committed) is invalid; an optional one is not 354ms
+     ✓ insertChain: a mandatory chain refused E_BELOW_MIN_ANGLE (planted, nothing committed) is invalid; an optional one is not 345ms
+     ✓ insertChain: a refusal returned after the batch committed (a refused batch that writes) is caught 469ms
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 3541ms
+     ✓ warp: a refusal returned after the batch committed (a refused batch that writes) is caught 311ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 2069ms
+     ✓ a permutation divergence is caught on every sampled input 1972ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 4996ms
+     ✓ kerb (kerb planted) 1895ms
+     ✓ query (query planted) 474ms
+     ✓ encodeArena (encodeArena planted) 528ms
+     ✓ tileRings (tileRings planted) 562ms
+   ✓ insetRing empties monotonically on its collapsed branch too (N-18) (1)
+     ✓ a collapse planted at the smaller distance while the larger one is ok is caught as "collapsed but … did not" 467ms
+ ❯ |testkit| test/runner/planted.test.ts (15 tests | 1 failed) 26869ms
+   ✓ the hard timeout (§13.1: a hang is a failure, never a wait) (1)
+     ✓ returns a value, a throw as a crash, and interrupts a synchronous loop as a hang 161ms
+   ❯ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted throw on two inputs: 2 crashes, named by index, the other inputs ok 20ms
+     ✓ a planted hang (a loop) on one input: 1 hang under the hard timeout, the run goes on 213ms
+     ✓ a planted self-intersecting output of buffer: every input invalid (the ring checks and the oracles catch it) 202ms
+     × a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 620ms
+     ✓ one broken property on one input is one invalid output, named with its reason (the runner counts every problem list) 12ms
+     ✓ a planted bug abort on one input: one `bugs` entry and one failure, named by index (§5.1 (8)) 7ms
+     ✓ a mandatory chain refused E_OUT_OF_RANGE in the real insertChain family is a bug abort: a `bugs` entry per such input, never an invalid output (N-4) 385ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 649ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 673ms
+     ✓ remove ∘ insert: a write left behind the removal is caught as "not the identity on the topology" 218ms
+     ✓ negative controls: nothing planted, nothing counted 546ms
+   ✓ an edge under minEdge: lawful in a second try’s result, told by a replay, and in no other (M0-a-08’s hardening round S6) (3)
+     ✓ the inputs whose overlay is refused — offsetFace 634, buffer 815 — give a valid result 15717ms
+     ✓ the exact pass’s result planted where the overlay commits is held to minEdge 2002ms
+     ✓ a short edge planted in a committed offsetFace’s result is caught 5419ms
+ ✓ |testkit| test/runner/constructive.test.ts (154 tests) 60258ms
+   ✓ every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) (136)
+     ✓ limit/no-input-offsetface-empty 2068ms
+     ✓ limit/cap-rebuild-threshold 51689ms
+     ✓ the run over the whole set counts the known findings apart, none stale, none pending 856ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/runner/planted.test.ts > a planted throw, a planted hang and a planted self-intersecting output are caught and counted > a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/runner/planted.test.ts:118:107
+    116|     expect(planted).toBe(r.ok);
+    117|     expect(r.invalid).toBe(planted);
+    118|     expect(r.failures.every((f) => f.kind === 'invalid' && /simple-fac…
+       |                                                                                                           ^
+    119|   });
+    120|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 329 passed (330)
+   Start at  10:24:16
+   Duration  72.77s (tests 89%, transform 6%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain/rel/45.json

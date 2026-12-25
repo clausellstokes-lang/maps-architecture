@@ -1,0 +1,7 @@
+fuzz default {"batches":336,"commits":249,"refused":59,"codes":{"E_KEPT":57,"E_INVARIANT":2},"throws":0,"demoting":0} digest 560b40e27aadb6a99ccf2120 [1s]
+fuzz along {"batches":384,"commits":243,"refused":104,"codes":{"E_KEPT":100,"E_INVARIANT":4},"throws":0,"demoting":26} digest bbf3f9adb393779f79d3e639 [0s]
+regressions {"batches":220,"commits":156,"refused":49,"codes":{"E_KEPT":43,"E_INVARIANT":6},"throws":0,"demoting":9} digest 72eacb67b4033ab4d237b585 [0s]
+wide default {"batches":16800,"commits":11762,"refused":3478,"codes":{"E_KEPT":3334,"E_INVARIANT":143,"E_DEGENERATE":1},"throws":0,"demoting":4} digest 4b837f68dc3b86748ec6d201 [14s]
+wide along {"batches":19200,"commits":12658,"refused":4575,"codes":{"E_KEPT":4458,"E_INVARIANT":117},"throws":0,"demoting":795} digest 9cd9e25054a241d58d620b9d [11s]
+wide heavy {"batches":16000,"commits":11238,"refused":2962,"codes":{"E_KEPT":2872,"E_INVARIANT":90},"throws":0,"demoting":737} digest a611f318abdf26dafcf84a06 [8s]
+[35s]

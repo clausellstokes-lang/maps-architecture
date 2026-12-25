@@ -1,0 +1,5 @@
+700100 10s bad 0 dem 142 commits 2164
+700200 18s bad 0 dem 275 commits 4316
+700300 26s bad 0 dem 412 commits 6523
+/home/user/maps-scratch/waves/check-M0-a-06/s14/tree/plat/packages/kernel {"seqs":300,"commits":6523,"demoting":412,"mostDem":21,"batchesRm2":224,"refused":{"E_KEPT":331},"undone":318,"bad":0,"mism":{},"ops":{"ins":4386,"ins E_KEPT":2248,"add":657,"rm":3602,"str E_DEGENERATE":186,"unadd":373,"str":264,"add E_LEVEL":7},"kinds":{},"thr":{},"seeds":[],"reDem":0,"l":{},"holesMost":0} digest ee2d049b1513a711a731f4b0
+[27s]

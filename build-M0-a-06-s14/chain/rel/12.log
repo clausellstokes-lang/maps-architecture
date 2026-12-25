@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/faces/proveSubdivision.test.ts (36 tests) 445ms
+ ✓ |kernel| test/faces/split.test.ts (26 tests) 273ms
+ ✓ |kernel| test/faces/shared.test.ts (6 tests) 1818ms
+   ✓ src/faces: the shared predicates (kernel-plan.md §1.6) (6)
+     ✓ insideRing equals the folder's own ring test on random star faces, off the rings and at their vertices' heights 1630ms
+ ✓ |kernel| test/gate/layers.test.ts (5 tests) 154ms
+ ✓ |kernel| test/gate/parts.test.ts (5 tests) 276ms
+ ✓ |kernel| test/gate/roles.test.ts (4 tests) 69ms
+ ✓ |kernel| test/geom/boundary.test.ts (17 tests) 406ms
+   ✓ faceNeighbours (§3.4) (4)
+     ✓ on grids in any allocation order: exactly the faces sharing a side, by canonical key 342ms
+ ✓ |kernel| test/geom/curves.test.ts (7 tests) 174ms
+stdout | test/faces/netRecord.test.ts > LINE 3: the record of a net's cuts, loaded, is the same cuts made one by one > on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times
+netRecord: {"records":110,"cuts":783,"joins":73,"splits":727,"twice":54,"shared":61,"uncut":20,"rows":486,"coarse":45,"wanted":68,"most":16}
+
+ ✓ |kernel| test/faces/netRecord.test.ts (9 tests) 5018ms
+   ✓ LINE 3: the record of a net's cuts, loaded, is the same cuts made one by one (1)
+     ✓ on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times 4894ms
+ ✓ |kernel| test/geom/hex-lattice.test.ts (11 tests) 1070ms
+   ✓ hexLattice (§3.4, §4.3) (7)
+     ✓ the asserts fire on bad cells: spacing below minEdge, jitter at or above half the spacing, negative or not finite 375ms
+     ✓ is a function of the region, the cells and the stream key; random regions keep every property 347ms
+ ✓ |kernel| test/geom/bfuzz.test.ts (11 tests) 2622ms
+   ✓ B-FUZZ: the geometry services (§13.1) (11)
+     ✓ lir: positive finite extents strictly inside the ring (even–odd), or `collinear` / `empty` 581ms
+     ✓ sampleBoundary: every vertex sampled, consecutive samples at most a step apart 885ms
+     ✓ the curves: finite point lists with their ends, pins and control points kept 374ms
+ ✓ |kernel| test/geom/hull-obb.test.ts (9 tests) 479ms
+
+ Test Files  12 passed (12)
+      Tests  146 passed (146)
+   Start at  08:56:40
+   Duration  7.34s (tests 64%, transform 22%, import 11%, setup 2%)
+
+    Isolate  12 workers spawned · ~123ms startup each (spawn + environment, per file)
+             at least ~368ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain/rel/12.json

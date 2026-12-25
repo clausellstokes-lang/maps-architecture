@@ -1,0 +1,6 @@
+nest2 n 4 put 10 refused 0 rm true   ms 13 work 199 demoted 18 problems 0  | save rows references-resolve:holds face-records:holds (2 ms) loads equal
+nest2 n 8 put 18 refused 0 rm true   ms 10 work 367 demoted 34 problems 0  | save rows references-resolve:holds face-records:holds (1 ms) loads equal
+nest2 n 16 put 34 refused 0 rm true   ms 25 work 703 demoted 66 problems 0  | save rows references-resolve:holds face-records:holds (1 ms) loads equal
+nest2 n 32 put 66 refused 0 rm true   ms 40 work 1375 demoted 130 problems 0  | save rows references-resolve:holds face-records:holds (1 ms) loads equal
+nest2 n 46 put 94 refused 0 rm true   ms 55 work 1963 demoted 186 problems 0  | save rows references-resolve:holds face-records:holds (1 ms) loads equal
+[1s]

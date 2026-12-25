@@ -1,0 +1,7 @@
+const P=process.argv[2]; const W=`${P}/packages/kernel`; const TX=await import(`${W}/src/tx/index.ts`),IC=await import(`${W}/src/insert/insertChain.ts`),T=await import(`${W}/test/tx/support.ts`);
+const g=globalThis as any;
+const sq=(x:number,y:number,s:number)=>[[x,y],[x+s,y],[x+s,y+s],[x,y+s]];
+for(const [kind,n] of [['cells',60],['cells',120],['quads',120],['quads',250],['quads',500],['quads',1000]] as [string,number][]){ const p=T.framed(); const put=(l:number,pts:number[][],e:string,closed=false)=>{ if(!TX.tx(p,T.spec(l,{rederivesFrom:0}),(o:any)=>IC.insertChain(o,pts.map(([x,y])=>T.pt(x,y)),[{role:'invisible',entity:e}],'mandatory',{closed})).ok) throw new Error('put'); };
+ if(kind==='cells'){ const at=(i:number)=>[200+(i%12)*300,300+Math.floor(i/12)*300]; for(let i=0;i<n;i++){const [x,y]=at(i);put(1,[[x+60,y+100],[x+160,y+110]],'a:0');} for(let i=0;i<n;i++){const [x,y]=at(i);put(2,sq(x,y,220),`s:${i}`,true);} for(let i=0;i<n;i++){const [x,y]=at(i);put(3,[[x+60,y+100],[x+160,y+110]],`b:${i}`);} }
+ else { const at=(i:number)=>[100+(i%40)*95,300+Math.floor(i/40)*95]; for(let i=0;i<n;i++){const [x,y]=at(i);put(1,sq(x,y,40),'a:0',true);} put(2,[[60,60],[60,200]],'m:0'); for(let i=0;i<n;i++){const [x,y]=at(i);put(3,sq(x,y,40),`b:${i}`,true);} }
+ g.__box=0; g.__ms=0; const t0=performance.now(); const r=TX.tx(p,T.spec(1,{rederivesFrom:0}),(o:any)=>TX.removeEdges(o,{role:'invisible',entity:'a:0'})); console.log(kind,n,'work',r.value.record.work,'comparisons',g.__box,'materialise ms',g.__ms.toFixed(1),'batch ms',(performance.now()-t0).toFixed(0)); }

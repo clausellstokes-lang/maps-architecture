@@ -1,0 +1,2 @@
+/home/user/maps-architecture/plat/packages/kernel  {"commits":6795,"demoting":222,"badSequences":0,"kinds":{},"thr":{},"seeds":[]}
+/home/user/maps-architecture/plat/packages/kernel digest of all committed arenas 2f2b1ddceb3f3b273a34453f

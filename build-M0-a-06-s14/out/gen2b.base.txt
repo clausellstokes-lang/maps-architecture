@@ -1,0 +1,16 @@
+30100 11s bad 4 dem 91 commits 2967
+30200 19s bad 19 dem 176 commits 5558
+30300 27s bad 27 dem 265 commits 8442
+30400 33s bad 32 dem 359 commits 11146
+30500 40s bad 40 dem 454 commits 14009
+30600 48s bad 45 dem 544 commits 16891
+30700 56s bad 52 dem 639 commits 19608
+30800 64s bad 60 dem 744 commits 22498
+30900 72s bad 66 dem 828 commits 25557
+31000 81s bad 72 dem 917 commits 28425
+31100 89s bad 79 dem 1001 commits 31245
+31200 97s bad 84 dem 1091 commits 34140
+31300 104s bad 95 dem 1173 commits 36881
+31400 110s bad 104 dem 1245 commits 39405
+31500 118s bad 114 dem 1337 commits 42271
+/home/user/maps-scratch/waves/build-M0-a-06-s14/base/plat/packages/kernel {"seqs":1500,"commits":42271,"demoting":1337,"mostDem":18,"batchesRm2":629,"refused":{"E_KEPT":2162,"E_INVARIANT":1},"undone":1648,"bad":114,"mism":{},"ops":{"ins":23945,"untype":5038,"rm":10640,"rekey":2283,"untype E_LEVEL":295,"ins E_KEPT":9013,"own":6716,"clear":5415,"rekey E_DEGENERATE":351,"add":2870,"unadd":1660,"rekey E_LEVEL":99,"str E_DEGENERATE":488,"str":414,"untype E_DEGENERATE":509,"rm E_LEVEL":128,"add E_LEVEL":16,"str E_LEVEL":6,"unadd E_LEVEL":1},"kinds":{"two L# records share one view face | no load: corrupt-cache: two L# face rows claim one ri":45,"two L# records share one view face | L# face #'s holes are not its view face's (# recorded":28,"L# face #'s holes are not its view face's (# recorded, # in the view) | no load: corrupt-c":6,"L# face #'s holes are not its view face's (# recorded, # in the view)":14,"an L# view face (outer ring from (#, #)) holds an L# edge but has no record | nesting: nes":2,"THROWS tx #/L#/callback/retypeEdges: tx: a run has route vertices at its own level":3,"L# face #'s outer ring is not counter-clockwise | face # (L#)'s grid box does not hold its":1,"THROWS tx #/L#/callback/retypeEdges: arena: half-edge # is finer than L#: it bounds no lev":1,"L# face #'s holes are not its view face's (# recorded, # in the view) | two L# records sha":5,"two L# records share one view face | two L# records share one view face | no load: corrupt":4,"THROWS tx #/L#/callback/removeEdges: arena: half-edge # is finer than L#: it bounds no lev":1,"an L# view face (outer ring from (#, #)) holds an L# edge but has no record":3,"L# face #'s holes are not its view face's (# recorded, # in the view) | L# face #'s holes ":1},"thr":{},"seeds":[30002,30004,30015,30074,30100,30104,30108,30113,30127,30131,30135,30136],"reDem":0,"l":{},"holesMost":0} digest 0aad1f0f97e39c0ee03ce7f9

@@ -1,0 +1,3 @@
+m2 roots-m2count /home/user/maps-scratch/waves/check-M0-a-06/s14/probe/roots.mts
+base roots-base /home/user/maps-scratch/waves/check-M0-a-06/s14/probe/roots.mts
+tree roots-tree /home/user/maps-scratch/waves/check-M0-a-06/s14/probe/roots.mts

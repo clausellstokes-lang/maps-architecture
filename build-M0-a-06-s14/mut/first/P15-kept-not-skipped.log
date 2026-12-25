@@ -1,0 +1,101 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-06-fix-s14/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 552538718 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=552538718 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/tx/demotion.test.ts (17 tests | 1 failed) 2881ms
+   ✓ Q230: a chain removed under a finer one that shares its edges, past a level with records of its own (12)
+     ✓ the four steps: an L1 chain, an L2 chain apart, an L3 chain along the first 65ms
+     ✓ the four steps with a closed chain 21ms
+     ✓ H1: an L1 island inside the L2 ring removed, an L3 chain between the two: the island is no hole of the face round the ring 24ms
+     ✓ H2: both rings at L1, both removed in one batch, L3 riders: one lies in the other 22ms
+     ✓ H2 with the riders at L2 23ms
+     ✓ two chains of one entity: both are holes of the one record 11ms
+     ✓ two entities by two calls of one batch 10ms
+     ✓ riders at two levels: the L4 side hangs from the record the L3 side brought 10ms
+     ✓ R1: a ring alone under an L3 rider: the sides inside it go to its own child 14ms
+     ✓ R2: an L3 chain through an L3 ring, an L4 rider: the pieces outside are not the ring's 29ms
+     ✓ the two entities by two batches 9ms
+     ✓ the drawn sequence rng(1401663) of the along mix, 24 steps: step 17 removes a way and demotes one edge 109ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 8 squares: committed at 122 49ms
+     ✓ each side in a record of its own, 120 squares: committed at 1802 855ms
+     ✓ closed squares in one face, 8 squares: committed at 370 26ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 816ms
+   ❯ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     × 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 783ms
+ ❯ |kernel| test/tx/hardening.test.ts (15 tests | 1 failed) 462ms
+   ✓ Q57: the coarser record a half-edge lies on is asked of the index WALK_REACH_CM past its ends (1)
+     ✓ the half-edge between two Steiner vertices 2 cm off an L1 route: the record holding it, not −1 15ms
+   ✓ Q61 (tx part): rule 3 (c) reads a vertex finer than its edges as one run only when their rows match at every level between (3)
+     ✓ a mismatched pair (an L2 row on one side), removed by an L1 batch: not one run — the vertex is promoted to L1, the arena reads 19ms
+     ✓ a mismatched pair removed by an L3 batch: not one run — the promotion would rewrite the L1 route, so the batch refuses and writes nothing 8ms
+     ✓ a matched pair (the L2 row on both sides), removed by an L3 batch: one run at L1 and L2 — the vertex stays an L3 Steiner vertex 6ms
+   ✓ N-c1-4 / N-c1-8: the boundaries of the constants the consolidation re-homed (2)
+     ✓ the on-run test reads one hot pixel (HOT_PIXEL_SQ): a chain's own corner 0.89 cm off its neighbours' segment is no run — the spine removed, the corner kept, its flag cleared 31ms
+     ✓ the clearance row reads minEdge (25 cm), strictly: a removal leaving a vertex 24 cm from an edge it was joined to is refused, 25 and 26 cm commit 11ms
+   ✓ N-16: the on-run readings of round S2 (C-0223, C-0225), each pinned where it decides (4)
+     ✓ X06 — wasOnRun follows an edge through the merges made before it: default × 7919 seed 374, batch 9 (remove way) dissolves (2014, 2806) on way:6 29ms
+     ✓ X09 — the second on-run reading is offered only to a vertex of its pair's level: default × 7919 seed 437, batch 12 (clear) clears (561, 1428)'s split flag 38ms
+     ✓ X10 — a vertex beyond its neighbours' segment (a spike tip within the hot pixel of the line, not of the segment) is no run: kept, its flag cleared 3ms
+     ✓ X11 — the stretch walk passes only vertices the dissolution would remove (identical rows): v, 1 cm off its piece, is no run — kept 2ms
+   ✓ N-12: the work a removal charges for the own-child ancestors it reads (K05, K14) (2)
+     ✓ K14 — the N-47 fixtures removed at their own level charge their ancestor walks: L2 39, L3 25, L4 15 operations 10ms
+     ✓ K05 — a coarser record a demoted edge's own children hang from is never walked as an ancestor: along × 104 729 seed 111, batch 13 (clear) charges 208 33ms
+   ❯ S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index (3)
+     × regression 51 × 15 485 863 (default mix), 20 batches 134ms
+     ✓ regression 93 × 15 485 863 (along mix), 20 batches 72ms
+     ✓ along × 104 729 seed 222, 16 batches 46ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: nested shapes of a few entities, riders on them, whole entities removed > 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:187:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/tx/hardening.test.ts > S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index > regression 51 × 15 485 863 (default mix), 20 batches
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "two L2 records share one view face",
++ ]
+
+ ❯ replayTo test/tx/hardening.test.ts:184:30
+    182|     outcomes.push(res.ok ? (res.value.record === null ? 'empty' : `ok …
+    183|     if (res.ok) {
+    184|       expect(allProblems(p)).toEqual([]);
+       |                              ^
+    185|       expect(checkIndexState(p)).toEqual([]);
+    186|     } else {
+ ❯ test/tx/hardening.test.ts:287:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 30 passed (32)
+   Start at  07:57:42
+   Duration  5.03s (tests 70%, transform 23%, import 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/mut/P15-kept-not-skipped.json

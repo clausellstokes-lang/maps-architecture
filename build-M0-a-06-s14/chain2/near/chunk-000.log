@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/invariants/fuzz.test.ts (24 tests) 4918ms
+   ✓ B-FUZZ: the suite on every batch of the fuzz runs (20)
+     ✓ seed 1: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 385ms
+     ✓ seed 6: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 365ms
+     ✓ seed 10: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 558ms
+   ✓ §13.2 cost model: the faces the suite reads stay within a constant × touched faces (1)
+     ✓ every checked batch of 12 fuzz runs reads ≤ 12 × max(1, touched) faces 312ms
+   ✓ §13.2 cost model: a count that grows with the arena fails (2)
+     ✓ an L2 lane inside the corner block, then its removal: the same checked counts at k = 4, 8, 12, 16 (an interior block in each) 566ms
+   ✓ B-FUZZ: the suite on warp steps (M0-a-13's moves), the held set and the moved vertices as its context (1)
+     ✓ 100 warp cases over random arrangements: no valid step refused by the suite; every arena passes the CI sweep 1193ms
+ ✓ |kernel| test/invariants/fixtures.test.ts (145 tests) 1778ms
+ ✓ |kernel| test/invariants/expect.test.ts (10 tests) 204ms
+ ✓ |kernel| test/invariants/debug.test.ts (7 tests) 191ms
+ ✓ |kernel| test/tx/clauses.test.ts (16 tests) 289ms
+ ✓ |kernel| test/tx/chains.test.ts (4 tests) 749ms
+   ✓ T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) (4)
+     ✓ property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three 676ms
+ ✓ |kernel-tiny| test/tx/clauses.test.ts (16 tests) 267ms
+ ✓ |kernel-tiny| test/tx/chains.test.ts (4 tests) 826ms
+   ✓ T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) (4)
+     ✓ property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three 737ms
+
+ Test Files  8 passed (8)
+      Tests  226 passed (226)
+   Start at  10:38:34
+   Duration  18.75s (tests 53%, transform 23%, import 21%, setup 2%)
+
+    Isolate  8 workers spawned · ~157ms startup each (spawn + environment, per file)
+             at least ~1.10s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain2/near/chunk-000.json

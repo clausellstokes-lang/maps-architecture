@@ -1,0 +1,27 @@
+  step 0 L1 dem 0 work 28 sha b1e4ac477cc1
+  step 1 L1 dem 0 work 13 sha 16ab3d0f23ea
+  step 2 L2 dem 0 work 38 sha 034648c5f481
+  step 3 L4 dem 0 work 10 sha b140c7fda0dd
+  step 4 L4 dem 0 work 8 sha 760cc222839a
+  step 5 L4 dem 0 work 0 sha b140c7fda0dd
+  step 6 L2 dem 0 work 11 sha 0a21c050dd94
+  step 7 L3 dem 0 work 31 sha 36f966876947
+  step 9 L3 dem 0 work 8 sha 4749efc28657
+  step 10 L3 dem 0 work 0 sha 36f966876947
+  step 11 L4 dem 0 work 4 sha d6cfa972736c
+  step 12 L4 dem 0 work 0 sha 36f966876947
+  step 13 L2 dem 0 work 31 sha 99dbf5637185
+  step 14 L4 dem 0 work 8 sha f4db04fcf3a0
+  step 15 L2 dem 0 work 4 sha b629142bf01c
+  step 16 L1 dem 0 work 197 sha 6ea8257b1535
+L0 f0 kind 0 owner -1 stage 0 parent - outerH 0 holesH [] | outer 0,0 4000,0 4000,4000 0,4000 | holes 
+L1 f0 kind 0 owner -1 stage 0 parent 0 outerH 0 holesH [] | outer 0,0 4000,0 4000,4000 0,4000 | holes 
+L2 f0 kind 0 owner -1 stage 0 parent 0 outerH 0 holesH [] | outer 0,0 4000,0 4000,4000 0,4000 | holes 
+L3 f0 kind 0 owner -1 stage 0 parent 0 outerH 0 holesH [] | outer 0,0 4000,0 4000,4000 0,4000 | holes 
+  step 18 L3 dem 0 work 34 sha 4c399ddc9b77
+  step 20 L4 dem 0 work 8 sha 0aa2f35401bb
+  step 99 L3 dem 4 work 40 sha b2368d52efc0
+  step 99 L4 dem 0 work 15 sha 39a3d46707a9
+6267 ok 20 1 bc886ab8e7fd773997e9
+TOTAL {"seqs":1,"commits":20,"demoting":1,"most":4,"bad":0,"refused":{"E_KEPT":2},"kinds":{},"dem0":0,"multi":0}
+[1s]

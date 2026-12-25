@@ -1,0 +1,9 @@
+four steps                             committed, demoted 1, work 22; 3 problems: two L2 records share one view face; DOES NOT LOAD: corrupt-cache: two L2 face rows claim one ring; checkCI nothing
+four steps, closed                     committed, demoted 4, work 69; 3 problems: two L2 records share one view face; DOES NOT LOAD: corrupt-cache: two L2 face rows claim one ring; checkCI nothing
+H1                                     committed, demoted 4, work 41; 1 problems: L3 face 1's holes are not its view face's (2 recorded, 1 in the view); DOES NOT LOAD: corrupt-cache: two L3 face rows claim one ring; checkCI nothing
+H2                                     THROWS tx 8/L1/callback/commit: arena: half-edge 23 is finer than L2: it bounds no level-2 face
+H2, one level apart                    committed, demoted 8, work 63; 1 problems: L2 face 1's holes are not its view face's (2 recorded, 1 in the view); DOES NOT LOAD: corrupt-cache: two L2 face rows claim one ring; checkCI nothing
+two chains of one entity               committed, demoted 2, work 40; 3 problems: two L2 records share one view face; DOES NOT LOAD: corrupt-cache: two L2 face rows claim one ring; checkCI nothing
+two entities, two calls of one batch   THROWS tx 8/L1/callback/commit: arena: half-edge 10 is finer than L2: it bounds no level-2 face
+riders at two levels                   committed, demoted 2, work 46; 6 problems: two L2 records share one view face; DOES NOT LOAD: corrupt-cache: two L2 face rows claim one ring; checkCI nothing
+[2s]

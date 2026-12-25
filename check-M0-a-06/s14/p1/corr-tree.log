@@ -1,0 +1,40 @@
+{
+  'moved hole: helper faults, row faults, others none': 63,
+  'dropped hole: helper faults, row faults, others nesting': 107,
+  'moved hole: helper faults, row faults, others nesting': 54,
+  'dropped hole: helper faults, row faults, others none': 42,
+  'extra hole: helper faults, row faults, others nesting': 4
+}
+{
+  'moved hole: helper faults, row faults, others none': [
+    0,
+    4,
+    2,
+    "L4 face 1's holes are not its view face's (0 recorded, 1 in the view)"
+  ],
+  'dropped hole: helper faults, row faults, others nesting': [
+    0,
+    3,
+    0,
+    "L3 face 0's holes are not its view face's (0 recorded, 1 in the view)"
+  ],
+  'moved hole: helper faults, row faults, others nesting': [
+    1,
+    1,
+    1,
+    "L1 face 0's holes are not its view face's (0 recorded, 1 in the view)"
+  ],
+  'dropped hole: helper faults, row faults, others none': [
+    3,
+    3,
+    1,
+    "L3 face 1's holes are not its view face's (1 recorded, 2 in the view)"
+  ],
+  'extra hole: helper faults, row faults, others nesting': [
+    15,
+    4,
+    0,
+    "L4 face 0's holes are not its view face's (1 recorded, 0 in the view)"
+  ]
+}
+[3s]

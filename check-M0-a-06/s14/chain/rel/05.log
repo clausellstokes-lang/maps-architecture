@@ -1,0 +1,80 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/skeleton/timing.test.ts (5 tests) 226ms
+skeleton (roof): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton (spine): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../tmp/plat-m0a12-mhtx95/summary-a.json; full report /tmp/plat-m0a12-mhtx95/out-a/skeleton-corpus.json
+skeleton (roof): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton (spine): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../tmp/plat-m0a12-mhtx95/s1.json; full report /tmp/plat-m0a12-mhtx95/o1/skeleton-corpus.json
+skeleton (roof): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton (spine): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../tmp/plat-m0a12-mhtx95/s2.json; full report /tmp/plat-m0a12-mhtx95/o2/skeleton-corpus.json
+skeleton (roof): 2000 faces — 2000 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../tmp/plat-m0a12-mhtx95/summary-b.json; full report /tmp/plat-m0a12-mhtx95/out-b/skeleton-corpus.json
+skeleton (roof): 4 faces — 3 validated, 1 downgrades (25.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — FAIL
+skeleton (spine): 4 faces — 4 validated, 0 downgrades (0.00 % ≤ 0.5 %), 0 work-limit hits (0.00 % ≤ 0.1 %), 0 failures — pass
+skeleton: inputs opened 2 (outside plat/: 0); summary ../../../../tmp/plat-m0a12-mhtx95/summary-c.json; full report /tmp/plat-m0a12-mhtx95/out-c/skeleton-corpus.json
+skeleton: unknown argument "--fast"; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: --use takes roof, spine or both; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: bad argument; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: bad argument; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: --generate takes no other argument; usage: corepack pnpm bench -- skeleton [--use roof|spine|both] [--timing [--rounds N] [--idle-ms N] [--every-ms N]] | --generate
+skeleton: wrote 2000 footprints (seed 20261004) to ../../../../tmp/plat-m0a12-mhtx95/gen/footprints.json; sha256 ba127abb3a1452970703644acf63251e5c1331afe88de7b6b959a576b901161d
+ ✓ |bench| test/skeleton/runner.test.ts (13 tests) 2584ms
+   ✓ the corpus runner opens no path outside plat/ (the file-open log, C-0067) (4)
+     ✓ bench -- skeleton reads only the fixture folder inside plat/, logs every file it reads, and writes only its outputs 645ms
+   ✓ the counts are reproducible run to run (seeded corpus, pure runner) (1)
+     ✓ two runs over the committed corpus give identical reports, and two dispatcher runs identical summaries 1330ms
+ ✓ |bench| test/tier-jobs/lists.test.ts (12 tests) 3115ms
+   ✓ the manifests over a FIXTURE tree through the runner (C-0105: a planted executor, nothing spawned) (6)
+     ✓ the nightly's last job is `timing-phase (nightly contents)`, listed not-built: M1 and never run; no manifest job calls bench:timing-phase or a tier (C-0088) 2975ms
+ ✓ |bench| test/tier-jobs/summary.test.ts (9 tests) 1146ms
+   ✓ the section a tier run gives the summary (numbers, names and statuses; the run it came from) (3)
+     ✓ names the run (its source, time, mode, report sha256 and the manifest digest), the verdict, the counts, every job and the pending and not-built entries 1082ms
+ ✓ |bench| test/tier-jobs/units.test.ts (14 tests) 30ms
+ ✓ |bench| test/tiers/exec.test.ts (12 tests) 1907ms
+   ✓ spawnExecutor (3)
+     ✓ measures a busy child's CPU time and wall-clock, passes its exit code, and reports its pid 695ms
+   ✓ the command entry (tier:pr | tier:nightly | tier:milestone) (1)
+     ✓ a bad tier or argument exits 64; --list derives the statuses and runs nothing 1103ms
+ ✓ |bench| test/tiers/manifest.test.ts (11 tests) 129ms
+ ✓ |bench| test/tiers/status.test.ts (18 tests) 116ms
+ ✓ |bench| test/timing-phase/groups.test.ts (15 tests) 110ms
+bundle.test: built the production bundle in 894 ms (17220884 bytes); its --list ran in 425 ms
+ ✓ |bench| test/timing-phase/bundle.test.ts (13 tests) 1491ms
+   ✓ (a) the production bundle: built by the recipe, its --list answers production (RL10 (a); Q8: no bar runs) (1)
+     ✓ builds with no error, no __name and the flag defined; 'node <bundle> --list' from outside plat/ exits 0 with the thirteen ids and its build line 'production' 1426ms
+ ✓ |bench| test/timing-phase/preflight.test.ts (48 tests) 3150ms
+   ✓ the harness probe's child (the units' own loader) (1)
+     ✓ says whether an index exports `run`, whatever it prints as it loads, and gives the load error of one that fails 2689ms
+ ✓ |bench| test/tier-jobs/cli.test.ts (35 tests) 12465ms
+   ✓ watch: a command in its own process group, stopped at its deadline (exit 124) (2)
+     ✓ passes the command's exit code through; a run past the deadline is stopped with its children and exits 124 2337ms
+   ✓ edge-hangs: the post-hoc hang attribution (the x-06 notes' row 10: a run that never returns, named with its seed) (5)
+     ✓ replayFixture over the progress protocol: a child that stops returning at a seed is stopped and the seed named; one that finishes counts its returns and throws 1564ms
+   ✓ the attribution's replay child and its wiring (the x-06 notes' row 10, this build's pin; C-0461 (3)) (4)
+     ✓ edge-replay over the real fixture list (one built fixture at n = 2): its seeds are edgeSeeds(id, 2), each started and then done or thrown 537ms
+   ✓ the attribution's default path end to end (fix round 2, B3-r: no injected replay; C-0462) (3)
+     ✓ edgeHangs WITHOUT replay reaches replayFixture with the run's seed count (never clamped) and its hang limit 1210ms
+     ✓ main's edge-hangs with no injected replay spawns `edge-replay <id> <edgeSeedCount()>` with its --hang-ms 402ms
+   ✓ the per-seed start marker (queue row Q146; x-06 row 10): a planted hang is named with its seed even when the child's stdout never delivers its start line (3)
+     ✓ replayFixture reads the marker file: the seed hung in synchronous code is stopped and named; a child that finishes counts its returns 1639ms
+     ✓ edgeHangs' default replay hands the child its marker file under the run's output (a stale one removed first) and names the planted hang's fixture and seed 1888ms
+   ✓ the watchdog's one clock and the whole-replay deadline (queue rows Q198 and Q175 (b) / N-11, (c) / N-13; hardening round S2) (7)
+     ✓ Q198: a wait of hangMs exactly declares nothing; hangMs + 0.3 declares the in-seed hang and reports hangMs + 1 (the whole milliseconds never under the wait) 338ms
+     ✓ Q175 (b): a child that prints nothing and never exits is stopped within hangMs plus one poll, a hang outside any seed before its first start 511ms
+     ✓ Q175 (b): a child that hangs after a done (no next start) is stopped within hangMs plus one poll, a hang outside any seed after the seed that ended 695ms
+     ✓ Q175 (b), fix round S3: the deadline runs from the LAST line — a done (or a crash) applied LATE after its start moves it; hangMs after it exactly declares nothing, + 0.3 stops the child outside any seed 922ms
+
+ Test Files  12 passed (12)
+      Tests  205 passed (205)
+   Start at  09:59:56
+   Duration  18.74s (tests 60%, transform 26%, import 12%, setup 1%)
+
+  Transform  |bench| transforming modules took 11.56s · 26% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s14/chain/rel/05.json

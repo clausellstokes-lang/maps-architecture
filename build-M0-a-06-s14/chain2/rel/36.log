@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |tables| test/workLimits/law.test.ts (13 tests) 114ms
+ ✓ |tables| test/workLimits/table.test.ts (40 tests) 259ms
+ ✓ |tables| test/workLimits/report.test.ts (5 tests) 359ms
+   ✓ the F-WORK report (5)
+     ✓ property: totals add up, each rate is cuts × 1 000 ÷ batches, and input order never changes the report 349ms
+ ✓ |testkit| test/crosshost/answers.test.ts (3 tests) 1807ms
+   ✓ the runner checks the thread a Node leg's answer names (3)
+     ✓ a leg that never answers is killed at the time limit and failed with "no answer within <ms> ms" 1515ms
+ ✓ |testkit| test/constructive/replay.test.ts (140 tests) 2676ms
+   ✓ the fixtures insertion could erase survive their insertion prefix on M0-a-04 / 05's insertChain (6)
+     ✓ move/warp-kerb-near-vertex: the named geometry stands at the fixture’s step 450ms
+     ✓ remove/promotion-near-finer-vertex: the named geometry stands at the fixture’s step 318ms
+ ✓ |testkit| test/constructive/indexes.test.ts (13 tests) 1630ms
+   ✓ index/slot-reuse-stage reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 520ms
+   ✓ index/slot-reuse-districts reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 749ms
+ ✓ |testkit| test/constructive/profiles.test.ts (15 tests) 945ms
+   ✓ remove/split-rejoin-profile composed with the kernel (integration-g7 B-1) (2)
+     ✓ split then re-joined, the original profile bit for bit on 200 draws 731ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 5155ms
+   ✓ every M0 case's generator, 1000 draws (139)
+     ✓ limit/cap-rebuild-threshold yields lattice input snap accepts, its witness holding 604ms
+ ✓ |testkit| test/constructive/halvings.test.ts (3 tests) 538ms
+   ✓ limit/cap-move-halvings: p beyond attractCm, every halving failing (N-2) (3)
+     ✓ is green on the kernel: a no-op after exactly 8 halvings, on seeds 0 … 39 503ms
+ ✓ |testkit| test/constructive/numeric.test.ts (17 tests) 470ms
+ ✓ |testkit| test/constructive/deferred.test.ts (60 tests) 60ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 24ms
+
+ Test Files  12 passed (12)
+      Tests  645 passed (645)
+   Start at  12:17:11
+   Duration  14.74s (transform 47%, tests 35%, import 17%, setup 1%)
+
+  Transform  |tables| transforming modules took 6.20s · 77% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+  Transform  |testkit| transforming modules took 12.73s · 39% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain2/rel/36.json

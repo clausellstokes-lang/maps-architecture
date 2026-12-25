@@ -1,0 +1,702 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-06-fix-s14/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1436733565 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1436733565 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/tx/demotion.test.ts (21 tests | 21 failed) 23635ms
+   ❯ Q230: a chain removed under a finer one that shares its edges, past a level with records of its own (16)
+     × the four steps: an L1 chain, an L2 chain apart, an L3 chain along the first 99ms
+     × the four steps with a closed chain 44ms
+     × H1: an L1 island inside the L2 ring removed, an L3 chain between the two: the island is no hole of the face round the ring 47ms
+     × H2: both rings at L1, both removed in one batch, L3 riders: one lies in the other 25ms
+     × H2 with the riders at L2 25ms
+     × two chains of one entity: both are holes of the one record 23ms
+     × two entities by two calls of one batch 15ms
+     × riders at two levels: the L4 side hangs from the record the L3 side brought 17ms
+     × riders at two levels, the L4 one first by position: the coarser side is served first 14ms
+     × one ring in the other, no L3 record before: the inner outline is a hole of the ring round it, not of the face outside 22ms
+     × no record at L2, an L1 island beside the chain: the own child made on the way lists the island 10ms
+     × an L4 ring of the entity goes with its L2 ring: the own child at L3 that held the L4 records has an L3 edge now, and stays 15ms
+     × R1: a ring alone under an L3 rider: the sides inside it go to its own child 11ms
+     × R2: an L3 chain through an L3 ring, an L4 rider: the pieces outside are not the ring's 27ms
+     × the two entities by two batches 5ms
+     × the drawn sequence rng(1401663) of the along mix, 24 steps: step 17 removes a way and demotes one edge 159ms
+   ❯ Q230: the charge of a large removal grows with its sides, no faster (4)
+     × each side in a record of its own, 8 squares: committed at 122 46ms
+     × each side in a record of its own, 120 squares: committed at 1802 570ms
+     × closed squares in one face, 8 squares: committed at 370 48ms
+     × closed squares in one face, 120 squares: committed at 5410 22278ms
+   ❯ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     × 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 132ms
+ ❯ |kernel| test/tx/hardening.test.ts (15 tests | 2 failed) 684ms
+   ✓ Q57: the coarser record a half-edge lies on is asked of the index WALK_REACH_CM past its ends (1)
+     ✓ the half-edge between two Steiner vertices 2 cm off an L1 route: the record holding it, not −1 19ms
+   ✓ Q61 (tx part): rule 3 (c) reads a vertex finer than its edges as one run only when their rows match at every level between (3)
+     ✓ a mismatched pair (an L2 row on one side), removed by an L1 batch: not one run — the vertex is promoted to L1, the arena reads 19ms
+     ✓ a mismatched pair removed by an L3 batch: not one run — the promotion would rewrite the L1 route, so the batch refuses and writes nothing 6ms
+     ✓ a matched pair (the L2 row on both sides), removed by an L3 batch: one run at L1 and L2 — the vertex stays an L3 Steiner vertex 7ms
+   ✓ N-c1-4 / N-c1-8: the boundaries of the constants the consolidation re-homed (2)
+     ✓ the on-run test reads one hot pixel (HOT_PIXEL_SQ): a chain's own corner 0.89 cm off its neighbours' segment is no run — the spine removed, the corner kept, its flag cleared 37ms
+     ✓ the clearance row reads minEdge (25 cm), strictly: a removal leaving a vertex 24 cm from an edge it was joined to is refused, 25 and 26 cm commit 21ms
+   ✓ N-16: the on-run readings of round S2 (C-0223, C-0225), each pinned where it decides (4)
+     ✓ X06 — wasOnRun follows an edge through the merges made before it: default × 7919 seed 374, batch 9 (remove way) dissolves (2014, 2806) on way:6 44ms
+     ✓ X09 — the second on-run reading is offered only to a vertex of its pair's level: default × 7919 seed 437, batch 12 (clear) clears (561, 1428)'s split flag 57ms
+     ✓ X10 — a vertex beyond its neighbours' segment (a spike tip within the hot pixel of the line, not of the segment) is no run: kept, its flag cleared 4ms
+     ✓ X11 — the stretch walk passes only vertices the dissolution would remove (identical rows): v, 1 cm off its piece, is no run — kept 3ms
+   ❯ N-12: the work a removal charges for the own-child ancestors it reads (K05, K14) (2)
+     ✓ K14 — the N-47 fixtures removed at their own level charge their ancestor walks: L2 39, L3 25, L4 15 operations 12ms
+     × K05 — a coarser record a demoted edge's own children hang from is never walked as an ancestor: along × 104 729 seed 111, batch 13 (clear) charges 208 44ms
+   ❯ S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index (3)
+     ✓ regression 51 × 15 485 863 (default mix), 20 batches 300ms
+     ✓ regression 93 × 15 485 863 (along mix), 20 batches 82ms
+     × along × 104 729 seed 222, 16 batches 22ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > the four steps: an L1 chain, an L2 chain apart, an L3 chain along the first
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > H1: an L1 island inside the L2 ring removed, an L3 chain between the two: the island is no hole of the face round the ring
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > two chains of one entity: both are holes of the one record
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > two entities by two calls of one batch
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > no record at L2, an L1 island beside the chain: the own child made on the way lists the island
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > the four steps with a closed chain
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "face-records: two L3 records share the face left of (1900, 400)–(2400, 400)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > H2: both rings at L1, both removed in one batch, L3 riders: one lies in the other
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > R1: a ring alone under an L3 rider: the sides inside it go to its own child
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "face-records: two L3 records share the face left of (1500, 1500)–(1900, 1500)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > H2 with the riders at L2
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L2 records share the face left of (0, 0)–(4000, 0)",
++   "face-records: two L2 records share the face left of (1500, 1500)–(1900, 1500)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > riders at two levels: the L4 side hangs from the record the L3 side brought
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > riders at two levels, the L4 one first by position: the coarser side is served first
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "face-records: two L4 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > one ring in the other, no L3 record before: the inner outline is a hole of the ring round it, not of the face outside
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "face-records: two L3 records share the face left of (1000, 1000)–(2500, 1000)",
++   "face-records: two L3 records share the face left of (1500, 1500)–(1900, 1500)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > an L4 ring of the entity goes with its L2 ring: the own child at L3 that held the L4 records has an L3 edge now, and stays
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L3 records share the face left of (3270, 2525)–(3500, 2525)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > R2: an L3 chain through an L3 ring, an L4 rider: the pieces outside are not the ring's
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L4 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > the two entities by two batches
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:101:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > the drawn sequence rng(1401663) of the along mix, 24 steps: step 17 removes a way and demotes one edge
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:114:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: the charge of a large removal grows with its sides, no faster > each side in a record of its own, 8 squares: committed at 122
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L3 records share the face left of (1100, 300)–(1320, 300)",
++   "face-records: two L3 records share the face left of (1400, 300)–(1620, 300)",
++   "face-records: two L3 records share the face left of (1700, 300)–(1920, 300)",
++   "face-records: two L3 records share the face left of (200, 300)–(420, 300)",
++   "face-records: two L3 records share the face left of (2000, 300)–(2220, 300)",
++   "face-records: two L3 records share the face left of (2300, 300)–(2520, 300)",
++   "face-records: two L3 records share the face left of (500, 300)–(720, 300)",
++   "face-records: two L3 records share the face left of (800, 300)–(1020, 300)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:150:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: the charge of a large removal grows with its sides, no faster > each side in a record of its own, 120 squares: committed at 1802
+AssertionError: expected [ …(120) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L3 records share the face left of (1100, 1200)–(1320, 1200)",
++   "face-records: two L3 records share the face left of (1100, 1500)–(1320, 1500)",
++   "face-records: two L3 records share the face left of (1100, 1800)–(1320, 1800)",
++   "face-records: two L3 records share the face left of (1100, 2100)–(1320, 2100)",
++   "face-records: two L3 records share the face left of (1100, 2400)–(1320, 2400)",
++   "face-records: two L3 records share the face left of (1100, 2700)–(1320, 2700)",
++   "face-records: two L3 records share the face left of (1100, 300)–(1320, 300)",
++   "face-records: two L3 records share the face left of (1100, 3000)–(1320, 3000)",
++   "face-records: two L3 records share the face left of (1100, 600)–(1320, 600)",
++   "face-records: two L3 records share the face left of (1100, 900)–(1320, 900)",
++   "face-records: two L3 records share the face left of (1400, 1200)–(1620, 1200)",
++   "face-records: two L3 records share the face left of (1400, 1500)–(1620, 1500)",
++   "face-records: two L3 records share the face left of (1400, 1800)–(1620, 1800)",
++   "face-records: two L3 records share the face left of (1400, 2100)–(1620, 2100)",
++   "face-records: two L3 records share the face left of (1400, 2400)–(1620, 2400)",
++   "face-records: two L3 records share the face left of (1400, 2700)–(1620, 2700)",
++   "face-records: two L3 records share the face left of (1400, 300)–(1620, 300)",
++   "face-records: two L3 records share the face left of (1400, 3000)–(1620, 3000)",
++   "face-records: two L3 records share the face left of (1400, 600)–(1620, 600)",
++   "face-records: two L3 records share the face left of (1400, 900)–(1620, 900)",
++   "face-records: two L3 records share the face left of (1700, 1200)–(1920, 1200)",
++   "face-records: two L3 records share the face left of (1700, 1500)–(1920, 1500)",
++   "face-records: two L3 records share the face left of (1700, 1800)–(1920, 1800)",
++   "face-records: two L3 records share the face left of (1700, 2100)–(1920, 2100)",
++   "face-records: two L3 records share the face left of (1700, 2400)–(1920, 2400)",
++   "face-records: two L3 records share the face left of (1700, 2700)–(1920, 2700)",
++   "face-records: two L3 records share the face left of (1700, 300)–(1920, 300)",
++   "face-records: two L3 records share the face left of (1700, 3000)–(1920, 3000)",
++   "face-records: two L3 records share the face left of (1700, 600)–(1920, 600)",
++   "face-records: two L3 records share the face left of (1700, 900)–(1920, 900)",
++   "face-records: two L3 records share the face left of (200, 1200)–(420, 1200)",
++   "face-records: two L3 records share the face left of (200, 1500)–(420, 1500)",
++   "face-records: two L3 records share the face left of (200, 1800)–(420, 1800)",
++   "face-records: two L3 records share the face left of (200, 2100)–(420, 2100)",
++   "face-records: two L3 records share the face left of (200, 2400)–(420, 2400)",
++   "face-records: two L3 records share the face left of (200, 2700)–(420, 2700)",
++   "face-records: two L3 records share the face left of (200, 300)–(420, 300)",
++   "face-records: two L3 records share the face left of (200, 3000)–(420, 3000)",
++   "face-records: two L3 records share the face left of (200, 600)–(420, 600)",
++   "face-records: two L3 records share the face left of (200, 900)–(420, 900)",
++   "face-records: two L3 records share the face left of (2000, 1200)–(2220, 1200)",
++   "face-records: two L3 records share the face left of (2000, 1500)–(2220, 1500)",
++   "face-records: two L3 records share the face left of (2000, 1800)–(2220, 1800)",
++   "face-records: two L3 records share the face left of (2000, 2100)–(2220, 2100)",
++   "face-records: two L3 records share the face left of (2000, 2400)–(2220, 2400)",
++   "face-records: two L3 records share the face left of (2000, 2700)–(2220, 2700)",
++   "face-records: two L3 records share the face left of (2000, 300)–(2220, 300)",
++   "face-records: two L3 records share the face left of (2000, 3000)–(2220, 3000)",
++   "face-records: two L3 records share the face left of (2000, 600)–(2220, 600)",
++   "face-records: two L3 records share the face left of (2000, 900)–(2220, 900)",
++   "face-records: two L3 records share the face left of (2300, 1200)–(2520, 1200)",
++   "face-records: two L3 records share the face left of (2300, 1500)–(2520, 1500)",
++   "face-records: two L3 records share the face left of (2300, 1800)–(2520, 1800)",
++   "face-records: two L3 records share the face left of (2300, 2100)–(2520, 2100)",
++   "face-records: two L3 records share the face left of (2300, 2400)–(2520, 2400)",
++   "face-records: two L3 records share the face left of (2300, 2700)–(2520, 2700)",
++   "face-records: two L3 records share the face left of (2300, 300)–(2520, 300)",
++   "face-records: two L3 records share the face left of (2300, 3000)–(2520, 3000)",
++   "face-records: two L3 records share the face left of (2300, 600)–(2520, 600)",
++   "face-records: two L3 records share the face left of (2300, 900)–(2520, 900)",
++   "face-records: two L3 records share the face left of (2600, 1200)–(2820, 1200)",
++   "face-records: two L3 records share the face left of (2600, 1500)–(2820, 1500)",
++   "face-records: two L3 records share the face left of (2600, 1800)–(2820, 1800)",
++   "face-records: two L3 records share the face left of (2600, 2100)–(2820, 2100)",
++   "face-records: two L3 records share the face left of (2600, 2400)–(2820, 2400)",
++   "face-records: two L3 records share the face left of (2600, 2700)–(2820, 2700)",
++   "face-records: two L3 records share the face left of (2600, 300)–(2820, 300)",
++   "face-records: two L3 records share the face left of (2600, 3000)–(2820, 3000)",
++   "face-records: two L3 records share the face left of (2600, 600)–(2820, 600)",
++   "face-records: two L3 records share the face left of (2600, 900)–(2820, 900)",
++   "face-records: two L3 records share the face left of (2900, 1200)–(3120, 1200)",
++   "face-records: two L3 records share the face left of (2900, 1500)–(3120, 1500)",
++   "face-records: two L3 records share the face left of (2900, 1800)–(3120, 1800)",
++   "face-records: two L3 records share the face left of (2900, 2100)–(3120, 2100)",
++   "face-records: two L3 records share the face left of (2900, 2400)–(3120, 2400)",
++   "face-records: two L3 records share the face left of (2900, 2700)–(3120, 2700)",
++   "face-records: two L3 records share the face left of (2900, 300)–(3120, 300)",
++   "face-records: two L3 records share the face left of (2900, 3000)–(3120, 3000)",
++   "face-records: two L3 records share the face left of (2900, 600)–(3120, 600)",
++   "face-records: two L3 records share the face left of (2900, 900)–(3120, 900)",
++   "face-records: two L3 records share the face left of (3200, 1200)–(3420, 1200)",
++   "face-records: two L3 records share the face left of (3200, 1500)–(3420, 1500)",
++   "face-records: two L3 records share the face left of (3200, 1800)–(3420, 1800)",
++   "face-records: two L3 records share the face left of (3200, 2100)–(3420, 2100)",
++   "face-records: two L3 records share the face left of (3200, 2400)–(3420, 2400)",
++   "face-records: two L3 records share the face left of (3200, 2700)–(3420, 2700)",
++   "face-records: two L3 records share the face left of (3200, 300)–(3420, 300)",
++   "face-records: two L3 records share the face left of (3200, 3000)–(3420, 3000)",
++   "face-records: two L3 records share the face left of (3200, 600)–(3420, 600)",
++   "face-records: two L3 records share the face left of (3200, 900)–(3420, 900)",
++   "face-records: two L3 records share the face left of (3500, 1200)–(3720, 1200)",
++   "face-records: two L3 records share the face left of (3500, 1500)–(3720, 1500)",
++   "face-records: two L3 records share the face left of (3500, 1800)–(3720, 1800)",
++   "face-records: two L3 records share the face left of (3500, 2100)–(3720, 2100)",
++   "face-records: two L3 records share the face left of (3500, 2400)–(3720, 2400)",
++   "face-records: two L3 records share the face left of (3500, 2700)–(3720, 2700)",
++   "face-records: two L3 records share the face left of (3500, 300)–(3720, 300)",
++   "face-records: two L3 records share the face left of (3500, 3000)–(3720, 3000)",
++   "face-records: two L3 records share the face left of (3500, 600)–(3720, 600)",
++   "face-records: two L3 records share the face left of (3500, 900)–(3720, 900)",
++   "face-records: two L3 records share the face left of (500, 1200)–(720, 1200)",
++   "face-records: two L3 records share the face left of (500, 1500)–(720, 1500)",
++   "face-records: two L3 records share the face left of (500, 1800)–(720, 1800)",
++   "face-records: two L3 records share the face left of (500, 2100)–(720, 2100)",
++   "face-records: two L3 records share the face left of (500, 2400)–(720, 2400)",
++   "face-records: two L3 records share the face left of (500, 2700)–(720, 2700)",
++   "face-records: two L3 records share the face left of (500, 300)–(720, 300)",
++   "face-records: two L3 records share the face left of (500, 3000)–(720, 3000)",
++   "face-records: two L3 records share the face left of (500, 600)–(720, 600)",
++   "face-records: two L3 records share the face left of (500, 900)–(720, 900)",
++   "face-records: two L3 records share the face left of (800, 1200)–(1020, 1200)",
++   "face-records: two L3 records share the face left of (800, 1500)–(1020, 1500)",
++   "face-records: two L3 records share the face left of (800, 1800)–(1020, 1800)",
++   "face-records: two L3 records share the face left of (800, 2100)–(1020, 2100)",
++   "face-records: two L3 records share the face left of (800, 2400)–(1020, 2400)",
++   "face-records: two L3 records share the face left of (800, 2700)–(1020, 2700)",
++   "face-records: two L3 records share the face left of (800, 300)–(1020, 300)",
++   "face-records: two L3 records share the face left of (800, 3000)–(1020, 3000)",
++   "face-records: two L3 records share the face left of (800, 600)–(1020, 600)",
++   "face-records: two L3 records share the face left of (800, 900)–(1020, 900)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:150:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: the charge of a large removal grows with its sides, no faster > closed squares in one face, 8 squares: committed at 370
+AssertionError: expected [ …(9) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "face-records: two L3 records share the face left of (100, 300)–(140, 300)",
++   "face-records: two L3 records share the face left of (195, 300)–(235, 300)",
++   "face-records: two L3 records share the face left of (290, 300)–(330, 300)",
++   "face-records: two L3 records share the face left of (385, 300)–(425, 300)",
++   "face-records: two L3 records share the face left of (480, 300)–(520, 300)",
++   "face-records: two L3 records share the face left of (575, 300)–(615, 300)",
++   "face-records: two L3 records share the face left of (670, 300)–(710, 300)",
++   "face-records: two L3 records share the face left of (765, 300)–(805, 300)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:150:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: the charge of a large removal grows with its sides, no faster > closed squares in one face, 120 squares: committed at 5410
+AssertionError: expected [ …(121) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "face-records: two L3 records share the face left of (100, 300)–(140, 300)",
++   "face-records: two L3 records share the face left of (100, 395)–(140, 395)",
++   "face-records: two L3 records share the face left of (100, 490)–(140, 490)",
++   "face-records: two L3 records share the face left of (1050, 300)–(1090, 300)",
++   "face-records: two L3 records share the face left of (1050, 395)–(1090, 395)",
++   "face-records: two L3 records share the face left of (1050, 490)–(1090, 490)",
++   "face-records: two L3 records share the face left of (1145, 300)–(1185, 300)",
++   "face-records: two L3 records share the face left of (1145, 395)–(1185, 395)",
++   "face-records: two L3 records share the face left of (1145, 490)–(1185, 490)",
++   "face-records: two L3 records share the face left of (1240, 300)–(1280, 300)",
++   "face-records: two L3 records share the face left of (1240, 395)–(1280, 395)",
++   "face-records: two L3 records share the face left of (1240, 490)–(1280, 490)",
++   "face-records: two L3 records share the face left of (1335, 300)–(1375, 300)",
++   "face-records: two L3 records share the face left of (1335, 395)–(1375, 395)",
++   "face-records: two L3 records share the face left of (1335, 490)–(1375, 490)",
++   "face-records: two L3 records share the face left of (1430, 300)–(1470, 300)",
++   "face-records: two L3 records share the face left of (1430, 395)–(1470, 395)",
++   "face-records: two L3 records share the face left of (1430, 490)–(1470, 490)",
++   "face-records: two L3 records share the face left of (1525, 300)–(1565, 300)",
++   "face-records: two L3 records share the face left of (1525, 395)–(1565, 395)",
++   "face-records: two L3 records share the face left of (1525, 490)–(1565, 490)",
++   "face-records: two L3 records share the face left of (1620, 300)–(1660, 300)",
++   "face-records: two L3 records share the face left of (1620, 395)–(1660, 395)",
++   "face-records: two L3 records share the face left of (1620, 490)–(1660, 490)",
++   "face-records: two L3 records share the face left of (1715, 300)–(1755, 300)",
++   "face-records: two L3 records share the face left of (1715, 395)–(1755, 395)",
++   "face-records: two L3 records share the face left of (1715, 490)–(1755, 490)",
++   "face-records: two L3 records share the face left of (1810, 300)–(1850, 300)",
++   "face-records: two L3 records share the face left of (1810, 395)–(1850, 395)",
++   "face-records: two L3 records share the face left of (1810, 490)–(1850, 490)",
++   "face-records: two L3 records share the face left of (1905, 300)–(1945, 300)",
++   "face-records: two L3 records share the face left of (1905, 395)–(1945, 395)",
++   "face-records: two L3 records share the face left of (1905, 490)–(1945, 490)",
++   "face-records: two L3 records share the face left of (195, 300)–(235, 300)",
++   "face-records: two L3 records share the face left of (195, 395)–(235, 395)",
++   "face-records: two L3 records share the face left of (195, 490)–(235, 490)",
++   "face-records: two L3 records share the face left of (2000, 300)–(2040, 300)",
++   "face-records: two L3 records share the face left of (2000, 395)–(2040, 395)",
++   "face-records: two L3 records share the face left of (2000, 490)–(2040, 490)",
++   "face-records: two L3 records share the face left of (2095, 300)–(2135, 300)",
++   "face-records: two L3 records share the face left of (2095, 395)–(2135, 395)",
++   "face-records: two L3 records share the face left of (2095, 490)–(2135, 490)",
++   "face-records: two L3 records share the face left of (2190, 300)–(2230, 300)",
++   "face-records: two L3 records share the face left of (2190, 395)–(2230, 395)",
++   "face-records: two L3 records share the face left of (2190, 490)–(2230, 490)",
++   "face-records: two L3 records share the face left of (2285, 300)–(2325, 300)",
++   "face-records: two L3 records share the face left of (2285, 395)–(2325, 395)",
++   "face-records: two L3 records share the face left of (2285, 490)–(2325, 490)",
++   "face-records: two L3 records share the face left of (2380, 300)–(2420, 300)",
++   "face-records: two L3 records share the face left of (2380, 395)–(2420, 395)",
++   "face-records: two L3 records share the face left of (2380, 490)–(2420, 490)",
++   "face-records: two L3 records share the face left of (2475, 300)–(2515, 300)",
++   "face-records: two L3 records share the face left of (2475, 395)–(2515, 395)",
++   "face-records: two L3 records share the face left of (2475, 490)–(2515, 490)",
++   "face-records: two L3 records share the face left of (2570, 300)–(2610, 300)",
++   "face-records: two L3 records share the face left of (2570, 395)–(2610, 395)",
++   "face-records: two L3 records share the face left of (2570, 490)–(2610, 490)",
++   "face-records: two L3 records share the face left of (2665, 300)–(2705, 300)",
++   "face-records: two L3 records share the face left of (2665, 395)–(2705, 395)",
++   "face-records: two L3 records share the face left of (2665, 490)–(2705, 490)",
++   "face-records: two L3 records share the face left of (2760, 300)–(2800, 300)",
++   "face-records: two L3 records share the face left of (2760, 395)–(2800, 395)",
++   "face-records: two L3 records share the face left of (2760, 490)–(2800, 490)",
++   "face-records: two L3 records share the face left of (2855, 300)–(2895, 300)",
++   "face-records: two L3 records share the face left of (2855, 395)–(2895, 395)",
++   "face-records: two L3 records share the face left of (2855, 490)–(2895, 490)",
++   "face-records: two L3 records share the face left of (290, 300)–(330, 300)",
++   "face-records: two L3 records share the face left of (290, 395)–(330, 395)",
++   "face-records: two L3 records share the face left of (290, 490)–(330, 490)",
++   "face-records: two L3 records share the face left of (2950, 300)–(2990, 300)",
++   "face-records: two L3 records share the face left of (2950, 395)–(2990, 395)",
++   "face-records: two L3 records share the face left of (2950, 490)–(2990, 490)",
++   "face-records: two L3 records share the face left of (3045, 300)–(3085, 300)",
++   "face-records: two L3 records share the face left of (3045, 395)–(3085, 395)",
++   "face-records: two L3 records share the face left of (3045, 490)–(3085, 490)",
++   "face-records: two L3 records share the face left of (3140, 300)–(3180, 300)",
++   "face-records: two L3 records share the face left of (3140, 395)–(3180, 395)",
++   "face-records: two L3 records share the face left of (3140, 490)–(3180, 490)",
++   "face-records: two L3 records share the face left of (3235, 300)–(3275, 300)",
++   "face-records: two L3 records share the face left of (3235, 395)–(3275, 395)",
++   "face-records: two L3 records share the face left of (3235, 490)–(3275, 490)",
++   "face-records: two L3 records share the face left of (3330, 300)–(3370, 300)",
++   "face-records: two L3 records share the face left of (3330, 395)–(3370, 395)",
++   "face-records: two L3 records share the face left of (3330, 490)–(3370, 490)",
++   "face-records: two L3 records share the face left of (3425, 300)–(3465, 300)",
++   "face-records: two L3 records share the face left of (3425, 395)–(3465, 395)",
++   "face-records: two L3 records share the face left of (3425, 490)–(3465, 490)",
++   "face-records: two L3 records share the face left of (3520, 300)–(3560, 300)",
++   "face-records: two L3 records share the face left of (3520, 395)–(3560, 395)",
++   "face-records: two L3 records share the face left of (3520, 490)–(3560, 490)",
++   "face-records: two L3 records share the face left of (3615, 300)–(3655, 300)",
++   "face-records: two L3 records share the face left of (3615, 395)–(3655, 395)",
++   "face-records: two L3 records share the face left of (3615, 490)–(3655, 490)",
++   "face-records: two L3 records share the face left of (3710, 300)–(3750, 300)",
++   "face-records: two L3 records share the face left of (3710, 395)–(3750, 395)",
++   "face-records: two L3 records share the face left of (3710, 490)–(3750, 490)",
++   "face-records: two L3 records share the face left of (3805, 300)–(3845, 300)",
++   "face-records: two L3 records share the face left of (3805, 395)–(3845, 395)",
++   "face-records: two L3 records share the face left of (3805, 490)–(3845, 490)",
++   "face-records: two L3 records share the face left of (385, 300)–(425, 300)",
++   "face-records: two L3 records share the face left of (385, 395)–(425, 395)",
++   "face-records: two L3 records share the face left of (385, 490)–(425, 490)",
++   "face-records: two L3 records share the face left of (480, 300)–(520, 300)",
++   "face-records: two L3 records share the face left of (480, 395)–(520, 395)",
++   "face-records: two L3 records share the face left of (480, 490)–(520, 490)",
++   "face-records: two L3 records share the face left of (575, 300)–(615, 300)",
++   "face-records: two L3 records share the face left of (575, 395)–(615, 395)",
++   "face-records: two L3 records share the face left of (575, 490)–(615, 490)",
++   "face-records: two L3 records share the face left of (670, 300)–(710, 300)",
++   "face-records: two L3 records share the face left of (670, 395)–(710, 395)",
++   "face-records: two L3 records share the face left of (670, 490)–(710, 490)",
++   "face-records: two L3 records share the face left of (765, 300)–(805, 300)",
++   "face-records: two L3 records share the face left of (765, 395)–(805, 395)",
++   "face-records: two L3 records share the face left of (765, 490)–(805, 490)",
++   "face-records: two L3 records share the face left of (860, 300)–(900, 300)",
++   "face-records: two L3 records share the face left of (860, 395)–(900, 395)",
++   "face-records: two L3 records share the face left of (860, 490)–(900, 490)",
++   "face-records: two L3 records share the face left of (955, 300)–(995, 300)",
++   "face-records: two L3 records share the face left of (955, 395)–(995, 395)",
++   "face-records: two L3 records share the face left of (955, 490)–(995, 490)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:150:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/23]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: nested shapes of a few entities, riders on them, whole entities removed > 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: two L4 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:191:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/23]⎯
+
+ FAIL  |kernel| test/tx/hardening.test.ts > N-12: the work a removal charges for the own-child ancestors it reads (K05, K14) > K05 — a coarser record a demoted edge's own children hang from is never walked as an ancestor: along × 104 729 seed 111, batch 13 (clear) charges 208
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "two L3 records share one view face",
++   "two L3 records share one view face",
++ ]
+
+ ❯ replayTo test/tx/hardening.test.ts:184:30
+    182|     outcomes.push(res.ok ? (res.value.record === null ? 'empty' : `ok …
+    183|     if (res.ok) {
+    184|       expect(allProblems(p)).toEqual([]);
+       |                              ^
+    185|       expect(checkIndexState(p)).toEqual([]);
+    186|     } else {
+ ❯ test/tx/hardening.test.ts:269:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/23]⎯
+
+ FAIL  |kernel| test/tx/hardening.test.ts > S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index > along × 104 729 seed 222, 16 batches
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "two L3 records share one view face",
++ ]
+
+ ❯ replayTo test/tx/hardening.test.ts:184:30
+    182|     outcomes.push(res.ok ? (res.value.record === null ? 'empty' : `ok …
+    183|     if (res.ok) {
+    184|       expect(allProblems(p)).toEqual([]);
+       |                              ^
+    185|       expect(checkIndexState(p)).toEqual([]);
+    186|     } else {
+ ❯ test/tx/hardening.test.ts:287:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/23]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  23 failed | 13 passed (36)
+   Start at  08:16:10
+   Duration  26.78s (tests 92%, transform 6%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/mut/P14-made-not-skipped.json

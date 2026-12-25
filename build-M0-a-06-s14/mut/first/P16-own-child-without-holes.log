@@ -1,0 +1,99 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-06-fix-s14/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1829679336 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1829679336 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/tx/demotion.test.ts (20 tests | 2 failed) 2684ms
+   ❯ Q230: a chain removed under a finer one that shares its edges, past a level with records of its own (15)
+     ✓ the four steps: an L1 chain, an L2 chain apart, an L3 chain along the first 63ms
+     ✓ the four steps with a closed chain 25ms
+     ✓ H1: an L1 island inside the L2 ring removed, an L3 chain between the two: the island is no hole of the face round the ring 29ms
+     ✓ H2: both rings at L1, both removed in one batch, L3 riders: one lies in the other 21ms
+     ✓ H2 with the riders at L2 23ms
+     ✓ two chains of one entity: both are holes of the one record 9ms
+     ✓ two entities by two calls of one batch 11ms
+     ✓ riders at two levels: the L4 side hangs from the record the L3 side brought 13ms
+     ✓ riders at two levels, the L4 one first by position: the coarser side is served first 15ms
+     ✓ one ring in the other, no L3 record before: the inner outline is a hole of the ring round it, not of the face outside 20ms
+     × no record at L2, an L1 island beside the chain: the own child made on the way lists the island 16ms
+     ✓ R1: a ring alone under an L3 rider: the sides inside it go to its own child 8ms
+     ✓ R2: an L3 chain through an L3 ring, an L4 rider: the pieces outside are not the ring's 20ms
+     ✓ the two entities by two batches 12ms
+     ✓ the drawn sequence rng(1401663) of the along mix, 24 steps: step 17 removes a way and demotes one edge 101ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 8 squares: committed at 122 38ms
+     ✓ each side in a record of its own, 120 squares: committed at 1802 856ms
+     ✓ closed squares in one face, 8 squares: committed at 370 30ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 711ms
+   ❯ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     × 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 658ms
+ ✓ |kernel| test/tx/hardening.test.ts (15 tests) 519ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > no record at L2, an L1 island beside the chain: the own child made on the way lists the island
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L2 record lacks the ring left of (1500, 1500)–(1500, 1900), a hole of its face",
++   "nesting: an L3 face's coarser edge (1500, 1500)–(1500, 1900) lies on no ring of its parent",
++   "nesting: an L3 face's coarser edge (1500, 1900)–(1900, 1900) lies on no ring of its parent",
++   "nesting: an L3 face's coarser edge (1900, 1900)–(1900, 1500) lies on no ring of its parent",
++   "nesting: an L3 face's coarser edge (1900, 1500)–(1500, 1500) lies on no ring of its parent",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:92:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: nested shapes of a few entities, riders on them, whole entities removed > 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more
+AssertionError: expected [ …(13) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (178, 2144)–(1062, 2158), a hole of its face",
++   "face-records: an L3 record lacks the ring left of (2099, 199)–(2099, 1113), a hole of its face",
++   "face-records: an L3 record lacks the ring left of (2253, 358)–(2819, 400), a hole of its face",
++   "face-records: an L3 record lacks the ring left of (2396, 505)–(2676, 550), a hole of its face",
++   "face-records: an L3 record lacks the ring left of (457, 2405)–(783, 2448), a hole of its face",
++   "nesting: an L4 face's coarser edge (457, 2405)–(783, 2448) lies on no ring of its parent",
++   "nesting: an L4 face's coarser edge (783, 2448)–(457, 2405) lies on no ring of its parent",
++   "nesting: an L4 face's coarser edge (178, 2144)–(1062, 2158) lies on no ring of its parent",
++   "nesting: an L4 face's coarser edge (1062, 2158)–(178, 2144) lies on no ring of its parent",
++   "nesting: an L4 face's coarser edge (2099, 199)–(2099, 1113) lies on no ring of its parent",
++   "nesting: an L4 face's coarser edge (2099, 1113)–(3013, 1113) lies on no ring of its parent",
++   "nesting: an L4 face's coarser edge (3013, 1113)–(3013, 199) lies on no ring of its parent",
++   "nesting: an L4 face's coarser edge (3013, 199)–(2099, 199) lies on no ring of its parent",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:190:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 33 passed (35)
+   Start at  08:00:07
+   Duration  5.14s (tests 66%, transform 26%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/mut/P16-own-child-without-holes.json

@@ -1,0 +1,24 @@
+four steps                             committed, demoted 1, work 21; sound; loads, equal; checkCI nothing
+four steps, closed                     committed, demoted 4, work 55; sound; loads, equal; checkCI nothing
+H1                                     committed, demoted 4, work 39; sound; loads, equal; checkCI nothing
+H2                                     committed, demoted 8, work 97; sound; loads, equal; checkCI nothing
+H2, one level apart                    committed, demoted 8, work 58; sound; loads, equal; checkCI nothing
+two chains of one entity               committed, demoted 2, work 32; sound; loads, equal; checkCI nothing
+two entities, two calls of one batch   committed, demoted 2, work 41; sound; loads, equal; checkCI nothing
+riders at two levels                   committed, demoted 2, work 41; sound; loads, equal; checkCI nothing
+ring alone                             committed, demoted 4, work 56; sound; loads, equal; checkCI nothing
+through a ring                         committed, demoted 3, work 48; sound; loads, equal; checkCI nothing
+true true
+[]
+L2 record holes 2
+[
+ [
+  "face-records",
+  [
+   "face-records: an L2 record lacks the ring left of (1500, 1500)–(1500, 1900), a hole of its face"
+  ]
+ ]
+]
+/home/user/maps-architecture/plat/packages/kernel two calls true,true,true,true,true -> true problems 0 
+/home/user/maps-architecture/plat/packages/kernel two batches true,true,true,true,true -> true,true problems 0 
+/home/user/maps-architecture/plat/packages/kernel one call true,true,true,true,true -> true problems 0 

@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/faces/claim.test.ts (11 tests) 206ms
+ ✓ |kernel| test/faces/bent.test.ts (8 tests) 226ms
+ ✓ |kernel| test/faces/hole.test.ts (8 tests) 206ms
+ ✓ |kernel| test/faces/fan.test.ts (14 tests) 301ms
+ ✓ |kernel| test/faces/limits.test.ts (11 tests) 146ms
+ ✓ |kernel| test/faces/isolated.test.ts (17 tests) 323ms
+ ✓ |kernel| test/faces/loadSubdivision.test.ts (21 tests) 833ms
+ ✓ |kernel| test/faces/merge.test.ts (23 tests) 377ms
+stdout | test/faces/net.test.ts > LINE 1: the net holds what the arena holds > on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit
+net: 99 readings, 230 faces, 80 with a hole, 49 on a coarser star; 18 hold 28 vertices on no ring
+
+stdout | test/faces/net.test.ts > LINE 1: cuts taken back leave the net a fresh one > PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched
+net: 1080 sequences, 1305 cuts made and undone, at most 5 deep
+
+ ✓ |kernel| test/faces/net.test.ts (8 tests) 4985ms
+   ✓ LINE 1: the net holds what the arena holds (2)
+     ✓ on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit 2318ms
+     ✓ the same content in other slots is the same net 424ms
+   ✓ LINE 1: cuts taken back leave the net a fresh one (1)
+     ✓ PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched 2184ms
+stdout | test/faces/netLand.test.ts > LINE 2: the net and the insertion speak of the same cuts > PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings
+netLand: [["E_HOLE_CONTACT",1],["E_KEPT",1],["E_NOT_TWO_CROSSINGS",995],["built",99],["cuts",1188],["join",40],["keeper",113],["kept",100],["ok",191],["same",1188]]
+
+ ✓ |kernel| test/faces/netLand.test.ts (35 tests) 3260ms
+   ✓ LINE 2: the net and the insertion speak of the same cuts (1)
+     ✓ PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings 2496ms
+   ✓ (b) on an edge it is placed by the placement rule (4)
+     ✓ on a coarser edge already split, it is placed on the run's own route 351ms
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals
+loadSubdivision on random planned faces: {"drawn":932,"loaded":725,"holes":429,"slits":69,"coarse":456,"level1":419,"spurs":382,"inner":617,"finer":246,"rows":609,"two":144}
+
+stdout | test/faces/bfuzz.test.ts > B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces > 0 crashes, 0 hangs, 0 invalid outputs; splitFace never bends a cut into a pinch
+B-FUZZ faces: 1000 built of 1000; commits [["absorb",1000],["band",56],["claim",966],["hole",554],["merge",887],["pin",1000],["radial",133],["split",403]]
+
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults
+changed records: {"refused":4937,"loaded":767}, refused by [["shape",3321],["outline",904],["bend",250],["twice",196],["area",103],["sign",70],["meet",52],["rotation",13],["open",9],["far",9],["nesting",6],["clearance",2],["attract",2]]
+
+stdout | test/faces/bfuzz.test.ts > B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces > with isolated vertex-role points inside the face (integration g8 B-1): 0 crashes, every point left isolated
+B-FUZZ faces, isolated points: 1000 built of 1000, 731 holding a point inside the face; commits [["absorb",1000],["band",42],["claim",966],["hole",497],["merge",887],["pin",1000],["radial",82],["split",261]]
+
+ ✓ |kernel| test/faces/bfuzz.test.ts (2 tests) 36802ms
+   ✓ B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces (2)
+     ✓ 0 crashes, 0 hangs, 0 invalid outputs; splitFace never bends a cut into a pinch 19584ms
+     ✓ with isolated vertex-role points inside the face (integration g8 B-1): 0 crashes, every point left isolated 17215ms
+ ✓ |kernel| test/faces/loadSubdivision.fuzz.test.ts (3 tests) 55037ms
+   ✓ random planned faces (3)
+     ✓ a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals 12341ms
+     ✓ a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults 7772ms
+     ✓ 10³ loads one after another into one arena: the whole-arena checks after them, the listener's digests as recomputed 34921ms
+
+ Test Files  12 passed (12)
+      Tests  161 passed (161)
+   Start at  08:55:39
+   Duration  58.85s (tests 93%, transform 4%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain/rel/11.json

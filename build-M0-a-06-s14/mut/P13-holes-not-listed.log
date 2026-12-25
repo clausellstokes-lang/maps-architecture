@@ -1,0 +1,996 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-06-fix-s14/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 950689170 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=950689170 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/tx/demotion.test.ts (21 tests | 20 failed) 2780ms
+   ❯ Q230: a chain removed under a finer one that shares its edges, past a level with records of its own (16)
+     × the four steps: an L1 chain, an L2 chain apart, an L3 chain along the first 79ms
+     × the four steps with a closed chain 35ms
+     × H1: an L1 island inside the L2 ring removed, an L3 chain between the two: the island is no hole of the face round the ring 42ms
+     × H2: both rings at L1, both removed in one batch, L3 riders: one lies in the other 34ms
+     × H2 with the riders at L2 29ms
+     × two chains of one entity: both are holes of the one record 27ms
+     × two entities by two calls of one batch 17ms
+     × riders at two levels: the L4 side hangs from the record the L3 side brought 10ms
+     × riders at two levels, the L4 one first by position: the coarser side is served first 22ms
+     × one ring in the other, no L3 record before: the inner outline is a hole of the ring round it, not of the face outside 29ms
+     × no record at L2, an L1 island beside the chain: the own child made on the way lists the island 14ms
+     ✓ an L4 ring of the entity goes with its L2 ring: the own child at L3 that held the L4 records has an L3 edge now, and stays 23ms
+     × R1: a ring alone under an L3 rider: the sides inside it go to its own child 10ms
+     × R2: an L3 chain through an L3 ring, an L4 rider: the pieces outside are not the ring's 28ms
+     × the two entities by two batches 8ms
+     × the drawn sequence rng(1401663) of the along mix, 24 steps: step 17 removes a way and demotes one edge 153ms
+   ❯ Q230: the charge of a large removal grows with its sides, no faster (4)
+     × each side in a record of its own, 8 squares: committed at 122 48ms
+     × each side in a record of its own, 120 squares: committed at 1802 616ms
+     × closed squares in one face, 8 squares: committed at 370 50ms
+     × closed squares in one face, 120 squares: committed at 5410 1386ms
+   ❯ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     × 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 119ms
+ ✓ |kernel| test/tx/hardening.test.ts (15 tests) 984ms
+   ✓ S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index (3)
+     ✓ regression 51 × 15 485 863 (default mix), 20 batches 475ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > the four steps: an L1 chain, an L2 chain apart, an L3 chain along the first
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (1100, 1000)–(903, 1223), a hole of its face",
++   "face-records: no L3 record lists the ring left of (1900, 400)–(3200, 500), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > the four steps with a closed chain
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (1100, 1000)–(903, 1223), a hole of its face",
++   "face-records: no L3 record lists the ring left of (1900, 400)–(1900, 900), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "nesting: an L3 island face lies in no L3 record",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > H1: an L1 island inside the L2 ring removed, an L3 chain between the two: the island is no hole of the face round the ring
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > H2: both rings at L1, both removed in one batch, L3 riders: one lies in the other
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: no L3 record lists the ring left of (1000, 1000)–(1000, 2500), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "nesting: an L3 island face lies in no L3 record",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > H2 with the riders at L2
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: no L2 record lists the ring left of (1000, 1000)–(1000, 2500), which holds an edge of the level",
++   "face-records: two L2 records share the face left of (0, 0)–(4000, 0)",
++   "nesting: an L2 island face lies in no L2 record",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > two chains of one entity: both are holes of the one record
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > two entities by two calls of one batch
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (1100, 1000)–(903, 1223), a hole of its face",
++   "face-records: no L3 record lists the ring left of (1900, 2400)–(3200, 2500), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1900, 400)–(3200, 500), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > riders at two levels: the L4 side hangs from the record the L3 side brought
+AssertionError: expected [ …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (1100, 1000)–(903, 1223), a hole of its face",
++   "face-records: an L4 record lacks the ring left of (1100, 1000)–(903, 1223), a hole of its face",
++   "face-records: an L4 record lacks the ring left of (1900, 400)–(3200, 500), a hole of its face",
++   "face-records: no L3 record lists the ring left of (1900, 400)–(3200, 500), which holds an edge of the level",
++   "face-records: no L4 record lists the ring left of (1900, 2400)–(3200, 2500), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "face-records: two L4 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > riders at two levels, the L4 one first by position: the coarser side is served first
+AssertionError: expected [ …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (1100, 1000)–(903, 1223), a hole of its face",
++   "face-records: an L4 record lacks the ring left of (1100, 1000)–(903, 1223), a hole of its face",
++   "face-records: an L4 record lacks the ring left of (1900, 2400)–(3200, 2500), a hole of its face",
++   "face-records: no L3 record lists the ring left of (1900, 2400)–(3200, 2500), which holds an edge of the level",
++   "face-records: no L4 record lists the ring left of (1900, 400)–(3200, 500), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "face-records: two L4 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > one ring in the other, no L3 record before: the inner outline is a hole of the ring round it, not of the face outside
+AssertionError: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (300, 300)–(600, 300), a hole of its face",
++   "face-records: no L3 record lists the ring left of (1000, 1000)–(1000, 2500), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1500, 1500)–(1500, 1900), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > no record at L2, an L1 island beside the chain: the own child made on the way lists the island
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (1500, 1500)–(1500, 1900), a hole of its face",
++   "face-records: no L3 record lists the ring left of (1900, 400)–(3200, 500), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > R1: a ring alone under an L3 rider: the sides inside it go to its own child
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: no L3 record lists the ring left of (1500, 1500)–(1500, 1900), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "nesting: an L3 island face lies in no L3 record",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > R2: an L3 chain through an L3 ring, an L4 rider: the pieces outside are not the ring's
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: no L4 record lists the ring left of (1000, 1400)–(1500, 1579), which holds an edge of the level",
++   "face-records: two L4 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > the two entities by two batches
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (1100, 1000)–(903, 1223), a hole of its face",
++   "face-records: an L3 record lacks the ring left of (1900, 2400)–(3200, 2500), a hole of its face",
++   "face-records: no L3 record lists the ring left of (1900, 400)–(3200, 500), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:101:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > the drawn sequence rng(1401663) of the along mix, 24 steps: step 17 removes a way and demotes one edge
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (1947, 2609)–(1858, 2616), a hole of its face",
++   "face-records: no L3 record lists the ring left of (1843, 1888)–(1277, 2104), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:114:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: the charge of a large removal grows with its sides, no faster > each side in a record of its own, 8 squares: committed at 122
+AssertionError: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: no L3 record lists the ring left of (1160, 400)–(1260, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1460, 400)–(1560, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1760, 400)–(1860, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2060, 400)–(2160, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2360, 400)–(2460, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (260, 400)–(360, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (560, 400)–(660, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 400)–(960, 410), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (1100, 300)–(1320, 300)",
++   "face-records: two L3 records share the face left of (1400, 300)–(1620, 300)",
++   "face-records: two L3 records share the face left of (1700, 300)–(1920, 300)",
++   "face-records: two L3 records share the face left of (200, 300)–(420, 300)",
++   "face-records: two L3 records share the face left of (2000, 300)–(2220, 300)",
++   "face-records: two L3 records share the face left of (2300, 300)–(2520, 300)",
++   "face-records: two L3 records share the face left of (500, 300)–(720, 300)",
++   "face-records: two L3 records share the face left of (800, 300)–(1020, 300)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:150:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: the charge of a large removal grows with its sides, no faster > each side in a record of its own, 120 squares: committed at 1802
+AssertionError: expected [ …(240) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: no L3 record lists the ring left of (1160, 1000)–(1260, 1010), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1160, 1300)–(1260, 1310), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1160, 1600)–(1260, 1610), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1160, 1900)–(1260, 1910), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1160, 2200)–(1260, 2210), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1160, 2500)–(1260, 2510), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1160, 2800)–(1260, 2810), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1160, 3100)–(1260, 3110), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1160, 400)–(1260, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1160, 700)–(1260, 710), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1460, 1000)–(1560, 1010), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1460, 1300)–(1560, 1310), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1460, 1600)–(1560, 1610), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1460, 1900)–(1560, 1910), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1460, 2200)–(1560, 2210), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1460, 2500)–(1560, 2510), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1460, 2800)–(1560, 2810), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1460, 3100)–(1560, 3110), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1460, 400)–(1560, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1460, 700)–(1560, 710), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1760, 1000)–(1860, 1010), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1760, 1300)–(1860, 1310), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1760, 1600)–(1860, 1610), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1760, 1900)–(1860, 1910), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1760, 2200)–(1860, 2210), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1760, 2500)–(1860, 2510), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1760, 2800)–(1860, 2810), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1760, 3100)–(1860, 3110), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1760, 400)–(1860, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1760, 700)–(1860, 710), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2060, 1000)–(2160, 1010), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2060, 1300)–(2160, 1310), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2060, 1600)–(2160, 1610), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2060, 1900)–(2160, 1910), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2060, 2200)–(2160, 2210), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2060, 2500)–(2160, 2510), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2060, 2800)–(2160, 2810), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2060, 3100)–(2160, 3110), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2060, 400)–(2160, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2060, 700)–(2160, 710), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2360, 1000)–(2460, 1010), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2360, 1300)–(2460, 1310), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2360, 1600)–(2460, 1610), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2360, 1900)–(2460, 1910), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2360, 2200)–(2460, 2210), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2360, 2500)–(2460, 2510), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2360, 2800)–(2460, 2810), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2360, 3100)–(2460, 3110), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2360, 400)–(2460, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2360, 700)–(2460, 710), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (260, 1000)–(360, 1010), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (260, 1300)–(360, 1310), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (260, 1600)–(360, 1610), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (260, 1900)–(360, 1910), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (260, 2200)–(360, 2210), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (260, 2500)–(360, 2510), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (260, 2800)–(360, 2810), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (260, 3100)–(360, 3110), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (260, 400)–(360, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (260, 700)–(360, 710), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2660, 1000)–(2760, 1010), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2660, 1300)–(2760, 1310), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2660, 1600)–(2760, 1610), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2660, 1900)–(2760, 1910), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2660, 2200)–(2760, 2210), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2660, 2500)–(2760, 2510), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2660, 2800)–(2760, 2810), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2660, 3100)–(2760, 3110), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2660, 400)–(2760, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2660, 700)–(2760, 710), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2960, 1000)–(3060, 1010), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2960, 1300)–(3060, 1310), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2960, 1600)–(3060, 1610), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2960, 1900)–(3060, 1910), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2960, 2200)–(3060, 2210), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2960, 2500)–(3060, 2510), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2960, 2800)–(3060, 2810), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2960, 3100)–(3060, 3110), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2960, 400)–(3060, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2960, 700)–(3060, 710), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3260, 1000)–(3360, 1010), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3260, 1300)–(3360, 1310), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3260, 1600)–(3360, 1610), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3260, 1900)–(3360, 1910), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3260, 2200)–(3360, 2210), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3260, 2500)–(3360, 2510), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3260, 2800)–(3360, 2810), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3260, 3100)–(3360, 3110), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3260, 400)–(3360, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3260, 700)–(3360, 710), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3560, 1000)–(3660, 1010), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3560, 1300)–(3660, 1310), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3560, 1600)–(3660, 1610), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3560, 1900)–(3660, 1910), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3560, 2200)–(3660, 2210), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3560, 2500)–(3660, 2510), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3560, 2800)–(3660, 2810), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3560, 3100)–(3660, 3110), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3560, 400)–(3660, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3560, 700)–(3660, 710), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (560, 1000)–(660, 1010), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (560, 1300)–(660, 1310), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (560, 1600)–(660, 1610), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (560, 1900)–(660, 1910), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (560, 2200)–(660, 2210), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (560, 2500)–(660, 2510), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (560, 2800)–(660, 2810), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (560, 3100)–(660, 3110), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (560, 400)–(660, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (560, 700)–(660, 710), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 1000)–(960, 1010), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 1300)–(960, 1310), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 1600)–(960, 1610), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 1900)–(960, 1910), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 2200)–(960, 2210), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 2500)–(960, 2510), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 2800)–(960, 2810), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 3100)–(960, 3110), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 400)–(960, 410), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 700)–(960, 710), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (1100, 1200)–(1320, 1200)",
++   "face-records: two L3 records share the face left of (1100, 1500)–(1320, 1500)",
++   "face-records: two L3 records share the face left of (1100, 1800)–(1320, 1800)",
++   "face-records: two L3 records share the face left of (1100, 2100)–(1320, 2100)",
++   "face-records: two L3 records share the face left of (1100, 2400)–(1320, 2400)",
++   "face-records: two L3 records share the face left of (1100, 2700)–(1320, 2700)",
++   "face-records: two L3 records share the face left of (1100, 300)–(1320, 300)",
++   "face-records: two L3 records share the face left of (1100, 3000)–(1320, 3000)",
++   "face-records: two L3 records share the face left of (1100, 600)–(1320, 600)",
++   "face-records: two L3 records share the face left of (1100, 900)–(1320, 900)",
++   "face-records: two L3 records share the face left of (1400, 1200)–(1620, 1200)",
++   "face-records: two L3 records share the face left of (1400, 1500)–(1620, 1500)",
++   "face-records: two L3 records share the face left of (1400, 1800)–(1620, 1800)",
++   "face-records: two L3 records share the face left of (1400, 2100)–(1620, 2100)",
++   "face-records: two L3 records share the face left of (1400, 2400)–(1620, 2400)",
++   "face-records: two L3 records share the face left of (1400, 2700)–(1620, 2700)",
++   "face-records: two L3 records share the face left of (1400, 300)–(1620, 300)",
++   "face-records: two L3 records share the face left of (1400, 3000)–(1620, 3000)",
++   "face-records: two L3 records share the face left of (1400, 600)–(1620, 600)",
++   "face-records: two L3 records share the face left of (1400, 900)–(1620, 900)",
++   "face-records: two L3 records share the face left of (1700, 1200)–(1920, 1200)",
++   "face-records: two L3 records share the face left of (1700, 1500)–(1920, 1500)",
++   "face-records: two L3 records share the face left of (1700, 1800)–(1920, 1800)",
++   "face-records: two L3 records share the face left of (1700, 2100)–(1920, 2100)",
++   "face-records: two L3 records share the face left of (1700, 2400)–(1920, 2400)",
++   "face-records: two L3 records share the face left of (1700, 2700)–(1920, 2700)",
++   "face-records: two L3 records share the face left of (1700, 300)–(1920, 300)",
++   "face-records: two L3 records share the face left of (1700, 3000)–(1920, 3000)",
++   "face-records: two L3 records share the face left of (1700, 600)–(1920, 600)",
++   "face-records: two L3 records share the face left of (1700, 900)–(1920, 900)",
++   "face-records: two L3 records share the face left of (200, 1200)–(420, 1200)",
++   "face-records: two L3 records share the face left of (200, 1500)–(420, 1500)",
++   "face-records: two L3 records share the face left of (200, 1800)–(420, 1800)",
++   "face-records: two L3 records share the face left of (200, 2100)–(420, 2100)",
++   "face-records: two L3 records share the face left of (200, 2400)–(420, 2400)",
++   "face-records: two L3 records share the face left of (200, 2700)–(420, 2700)",
++   "face-records: two L3 records share the face left of (200, 300)–(420, 300)",
++   "face-records: two L3 records share the face left of (200, 3000)–(420, 3000)",
++   "face-records: two L3 records share the face left of (200, 600)–(420, 600)",
++   "face-records: two L3 records share the face left of (200, 900)–(420, 900)",
++   "face-records: two L3 records share the face left of (2000, 1200)–(2220, 1200)",
++   "face-records: two L3 records share the face left of (2000, 1500)–(2220, 1500)",
++   "face-records: two L3 records share the face left of (2000, 1800)–(2220, 1800)",
++   "face-records: two L3 records share the face left of (2000, 2100)–(2220, 2100)",
++   "face-records: two L3 records share the face left of (2000, 2400)–(2220, 2400)",
++   "face-records: two L3 records share the face left of (2000, 2700)–(2220, 2700)",
++   "face-records: two L3 records share the face left of (2000, 300)–(2220, 300)",
++   "face-records: two L3 records share the face left of (2000, 3000)–(2220, 3000)",
++   "face-records: two L3 records share the face left of (2000, 600)–(2220, 600)",
++   "face-records: two L3 records share the face left of (2000, 900)–(2220, 900)",
++   "face-records: two L3 records share the face left of (2300, 1200)–(2520, 1200)",
++   "face-records: two L3 records share the face left of (2300, 1500)–(2520, 1500)",
++   "face-records: two L3 records share the face left of (2300, 1800)–(2520, 1800)",
++   "face-records: two L3 records share the face left of (2300, 2100)–(2520, 2100)",
++   "face-records: two L3 records share the face left of (2300, 2400)–(2520, 2400)",
++   "face-records: two L3 records share the face left of (2300, 2700)–(2520, 2700)",
++   "face-records: two L3 records share the face left of (2300, 300)–(2520, 300)",
++   "face-records: two L3 records share the face left of (2300, 3000)–(2520, 3000)",
++   "face-records: two L3 records share the face left of (2300, 600)–(2520, 600)",
++   "face-records: two L3 records share the face left of (2300, 900)–(2520, 900)",
++   "face-records: two L3 records share the face left of (2600, 1200)–(2820, 1200)",
++   "face-records: two L3 records share the face left of (2600, 1500)–(2820, 1500)",
++   "face-records: two L3 records share the face left of (2600, 1800)–(2820, 1800)",
++   "face-records: two L3 records share the face left of (2600, 2100)–(2820, 2100)",
++   "face-records: two L3 records share the face left of (2600, 2400)–(2820, 2400)",
++   "face-records: two L3 records share the face left of (2600, 2700)–(2820, 2700)",
++   "face-records: two L3 records share the face left of (2600, 300)–(2820, 300)",
++   "face-records: two L3 records share the face left of (2600, 3000)–(2820, 3000)",
++   "face-records: two L3 records share the face left of (2600, 600)–(2820, 600)",
++   "face-records: two L3 records share the face left of (2600, 900)–(2820, 900)",
++   "face-records: two L3 records share the face left of (2900, 1200)–(3120, 1200)",
++   "face-records: two L3 records share the face left of (2900, 1500)–(3120, 1500)",
++   "face-records: two L3 records share the face left of (2900, 1800)–(3120, 1800)",
++   "face-records: two L3 records share the face left of (2900, 2100)–(3120, 2100)",
++   "face-records: two L3 records share the face left of (2900, 2400)–(3120, 2400)",
++   "face-records: two L3 records share the face left of (2900, 2700)–(3120, 2700)",
++   "face-records: two L3 records share the face left of (2900, 300)–(3120, 300)",
++   "face-records: two L3 records share the face left of (2900, 3000)–(3120, 3000)",
++   "face-records: two L3 records share the face left of (2900, 600)–(3120, 600)",
++   "face-records: two L3 records share the face left of (2900, 900)–(3120, 900)",
++   "face-records: two L3 records share the face left of (3200, 1200)–(3420, 1200)",
++   "face-records: two L3 records share the face left of (3200, 1500)–(3420, 1500)",
++   "face-records: two L3 records share the face left of (3200, 1800)–(3420, 1800)",
++   "face-records: two L3 records share the face left of (3200, 2100)–(3420, 2100)",
++   "face-records: two L3 records share the face left of (3200, 2400)–(3420, 2400)",
++   "face-records: two L3 records share the face left of (3200, 2700)–(3420, 2700)",
++   "face-records: two L3 records share the face left of (3200, 300)–(3420, 300)",
++   "face-records: two L3 records share the face left of (3200, 3000)–(3420, 3000)",
++   "face-records: two L3 records share the face left of (3200, 600)–(3420, 600)",
++   "face-records: two L3 records share the face left of (3200, 900)–(3420, 900)",
++   "face-records: two L3 records share the face left of (3500, 1200)–(3720, 1200)",
++   "face-records: two L3 records share the face left of (3500, 1500)–(3720, 1500)",
++   "face-records: two L3 records share the face left of (3500, 1800)–(3720, 1800)",
++   "face-records: two L3 records share the face left of (3500, 2100)–(3720, 2100)",
++   "face-records: two L3 records share the face left of (3500, 2400)–(3720, 2400)",
++   "face-records: two L3 records share the face left of (3500, 2700)–(3720, 2700)",
++   "face-records: two L3 records share the face left of (3500, 300)–(3720, 300)",
++   "face-records: two L3 records share the face left of (3500, 3000)–(3720, 3000)",
++   "face-records: two L3 records share the face left of (3500, 600)–(3720, 600)",
++   "face-records: two L3 records share the face left of (3500, 900)–(3720, 900)",
++   "face-records: two L3 records share the face left of (500, 1200)–(720, 1200)",
++   "face-records: two L3 records share the face left of (500, 1500)–(720, 1500)",
++   "face-records: two L3 records share the face left of (500, 1800)–(720, 1800)",
++   "face-records: two L3 records share the face left of (500, 2100)–(720, 2100)",
++   "face-records: two L3 records share the face left of (500, 2400)–(720, 2400)",
++   "face-records: two L3 records share the face left of (500, 2700)–(720, 2700)",
++   "face-records: two L3 records share the face left of (500, 300)–(720, 300)",
++   "face-records: two L3 records share the face left of (500, 3000)–(720, 3000)",
++   "face-records: two L3 records share the face left of (500, 600)–(720, 600)",
++   "face-records: two L3 records share the face left of (500, 900)–(720, 900)",
++   "face-records: two L3 records share the face left of (800, 1200)–(1020, 1200)",
++   "face-records: two L3 records share the face left of (800, 1500)–(1020, 1500)",
++   "face-records: two L3 records share the face left of (800, 1800)–(1020, 1800)",
++   "face-records: two L3 records share the face left of (800, 2100)–(1020, 2100)",
++   "face-records: two L3 records share the face left of (800, 2400)–(1020, 2400)",
++   "face-records: two L3 records share the face left of (800, 2700)–(1020, 2700)",
++   "face-records: two L3 records share the face left of (800, 300)–(1020, 300)",
++   "face-records: two L3 records share the face left of (800, 3000)–(1020, 3000)",
++   "face-records: two L3 records share the face left of (800, 600)–(1020, 600)",
++   "face-records: two L3 records share the face left of (800, 900)–(1020, 900)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:150:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: the charge of a large removal grows with its sides, no faster > closed squares in one face, 8 squares: committed at 370
+AssertionError: expected [ …(18) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (60, 60)–(60, 200), a hole of its face",
++   "face-records: no L3 record lists the ring left of (100, 300)–(100, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (195, 300)–(195, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (290, 300)–(290, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (385, 300)–(385, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (480, 300)–(480, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (575, 300)–(575, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (670, 300)–(670, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (765, 300)–(765, 340), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:150:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: the charge of a large removal grows with its sides, no faster > closed squares in one face, 120 squares: committed at 5410
+AssertionError: expected [ …(242) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lacks the ring left of (60, 60)–(60, 200), a hole of its face",
++   "face-records: no L3 record lists the ring left of (100, 300)–(100, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (100, 395)–(100, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (100, 490)–(100, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1050, 300)–(1050, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1050, 395)–(1050, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1050, 490)–(1050, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1145, 300)–(1145, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1145, 395)–(1145, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1145, 490)–(1145, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1240, 300)–(1240, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1240, 395)–(1240, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1240, 490)–(1240, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1335, 300)–(1335, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1335, 395)–(1335, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1335, 490)–(1335, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1430, 300)–(1430, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1430, 395)–(1430, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1430, 490)–(1430, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1525, 300)–(1525, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1525, 395)–(1525, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1525, 490)–(1525, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1620, 300)–(1620, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1620, 395)–(1620, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1620, 490)–(1620, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1715, 300)–(1715, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1715, 395)–(1715, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1715, 490)–(1715, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1810, 300)–(1810, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1810, 395)–(1810, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1810, 490)–(1810, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1905, 300)–(1905, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1905, 395)–(1905, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (1905, 490)–(1905, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (195, 300)–(195, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (195, 395)–(195, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (195, 490)–(195, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2000, 300)–(2000, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2000, 395)–(2000, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2000, 490)–(2000, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2095, 300)–(2095, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2095, 395)–(2095, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2095, 490)–(2095, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2190, 300)–(2190, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2190, 395)–(2190, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2190, 490)–(2190, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2285, 300)–(2285, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2285, 395)–(2285, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2285, 490)–(2285, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2380, 300)–(2380, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2380, 395)–(2380, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2380, 490)–(2380, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2475, 300)–(2475, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2475, 395)–(2475, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2475, 490)–(2475, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2570, 300)–(2570, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2570, 395)–(2570, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2570, 490)–(2570, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2665, 300)–(2665, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2665, 395)–(2665, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2665, 490)–(2665, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2760, 300)–(2760, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2760, 395)–(2760, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2760, 490)–(2760, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2855, 300)–(2855, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2855, 395)–(2855, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2855, 490)–(2855, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (290, 300)–(290, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (290, 395)–(290, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (290, 490)–(290, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2950, 300)–(2950, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2950, 395)–(2950, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (2950, 490)–(2950, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3045, 300)–(3045, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3045, 395)–(3045, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3045, 490)–(3045, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3140, 300)–(3140, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3140, 395)–(3140, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3140, 490)–(3140, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3235, 300)–(3235, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3235, 395)–(3235, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3235, 490)–(3235, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3330, 300)–(3330, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3330, 395)–(3330, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3330, 490)–(3330, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3425, 300)–(3425, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3425, 395)–(3425, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3425, 490)–(3425, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3520, 300)–(3520, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3520, 395)–(3520, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3520, 490)–(3520, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3615, 300)–(3615, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3615, 395)–(3615, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3615, 490)–(3615, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3710, 300)–(3710, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3710, 395)–(3710, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3710, 490)–(3710, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3805, 300)–(3805, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3805, 395)–(3805, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (3805, 490)–(3805, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (385, 300)–(385, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (385, 395)–(385, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (385, 490)–(385, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (480, 300)–(480, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (480, 395)–(480, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (480, 490)–(480, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (575, 300)–(575, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (575, 395)–(575, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (575, 490)–(575, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (670, 300)–(670, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (670, 395)–(670, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (670, 490)–(670, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (765, 300)–(765, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (765, 395)–(765, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (765, 490)–(765, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 300)–(860, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 395)–(860, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (860, 490)–(860, 530), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (955, 300)–(955, 340), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (955, 395)–(955, 435), which holds an edge of the level",
++   "face-records: no L3 record lists the ring left of (955, 490)–(955, 530), which holds an edge of the level",
++   "face-records: two L3 records share the face left of (0, 0)–(4000, 0)",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++   "nesting: an L3 island face lies in no L3 record",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:150:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/20]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: nested shapes of a few entities, riders on them, whole entities removed > 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more
+AssertionError: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L4 record lacks the ring left of (138, 2023)–(1238, 2052), a hole of its face",
++   "face-records: an L4 record lacks the ring left of (2123, 2084)–(2123, 3086), a hole of its face",
++   "face-records: an L4 record lacks the ring left of (420, 2293)–(420, 2869), a hole of its face",
++   "face-records: no L4 record lists the ring left of (2064, 235)–(2064, 1193), which holds an edge of the level",
++   "face-records: two L4 records share the face left of (0, 0)–(4000, 0)",
++   "nesting: an L4 island face lies in no L4 record",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:191:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/20]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  20 failed | 16 passed (36)
+   Start at  08:16:03
+   Duration  6.14s (tests 65%, transform 26%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/mut/P13-holes-not-listed.json

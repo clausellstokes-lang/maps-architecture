@@ -1,0 +1,4 @@
+/home/user/maps-scratch/waves/check-M0-a-06/s14/base/plat/packages/kernel two calls true,true,true,true,true -> THROWS tx 8/L1/callback/commit: arena: half-edge 10 is finer than L2: it bounds no level-2 face problems 0 
+/home/user/maps-scratch/waves/check-M0-a-06/s14/base/plat/packages/kernel two batches true,true,true,true,true -> true,true problems 1 the check itself throws: arena: half-edge 10 is finer than L2: it bounds no level-2 face
+/home/user/maps-scratch/waves/check-M0-a-06/s14/base/plat/packages/kernel one call true,true,true,true,true -> true problems 3 two L2 records share one view face | L2 face 1's holes are not its view face's (0 recorded, 1 in the view) | L3 face 0's holes are not its view face's (1 recorded, 3 in the view)
+[1s]

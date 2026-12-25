@@ -1,0 +1,76 @@
+== isl2.mts 1200
+/home/user/maps-architecture/plat/packages/kernel  {"commits":6795,"demoting":222,"badSequences":0,"kinds":{},"thr":{},"seeds":[]}
+/home/user/maps-architecture/plat/packages/kernel digest of all committed arenas 2f2b1ddceb3f3b273a34453f
+== isl3.mts 1200
+/home/user/maps-architecture/plat/packages/kernel  {"commits":6976,"demoting":219,"badSequences":0,"kinds":{},"thr":{},"seeds":[]}
+/home/user/maps-architecture/plat/packages/kernel digest of all committed arenas 8691977a9ab45ccaa562672f
+== multi.mts 150
+/home/user/maps-architecture/plat/packages/kernel {"commits":1527,"demoting":262,"mostDemotedInOne":16,"bad":0,"refused":{"E_KEPT":685},"kinds":{},"thr":{},"seeds":[]} digest 89110ea73f9ce95804cb41e9
+/home/user/maps-architecture/plat/packages/kernel what checkCI says {}
+== gen.mts 300
+100 8s bad 0 dem 140 commits 2155
+200 16s bad 0 dem 262 commits 4437
+300 23s bad 0 dem 383 commits 6646
+/home/user/maps-architecture/plat/packages/kernel {"seqs":300,"commits":6646,"demoting":383,"mostDem":20,"batchesRm2":210,"refused":{"E_KEPT":334},"undone":330,"bad":0,"mism":{},"ops":{"ins":4581,"rm":3664,"add":579,"ins E_KEPT":2277,"unadd":327,"str":275,"str E_DEGENERATE":208,"rm E_LEVEL":1,"add E_LEVEL":3},"kinds":{},"thr":{},"seeds":[],"reDem":0,"l":{},"holesMost":0} digest 19781b3c5bb686aa6d4f3bdf
+== corr.mts 120
+{
+  'moved hole: helper faults, row faults, others none': 52,
+  'dropped hole: helper faults, row faults, others nesting': 89,
+  'moved hole: helper faults, row faults, others nesting': 43,
+  'dropped hole: helper faults, row faults, others none': 31,
+  'extra hole: helper faults, row faults, others nesting': 4
+}
+{
+  'moved hole: helper faults, row faults, others none': [
+    0,
+    4,
+    2,
+    "L4 face 1's holes are not its view face's (0 recorded, 1 in the view)"
+  ],
+  'dropped hole: helper faults, row faults, others nesting': [
+    0,
+    3,
+    0,
+    "L3 face 0's holes are not its view face's (0 recorded, 1 in the view)"
+  ],
+  'moved hole: helper faults, row faults, others nesting': [
+    1,
+    1,
+    1,
+    "L1 face 0's holes are not its view face's (0 recorded, 1 in the view)"
+  ],
+  'dropped hole: helper faults, row faults, others none': [
+    3,
+    3,
+    1,
+    "L3 face 1's holes are not its view face's (1 recorded, 2 in the view)"
+  ],
+  'extra hole: helper faults, row faults, others nesting': [
+    15,
+    4,
+    0,
+    "L4 face 0's holes are not its view face's (1 recorded, 0 in the view)"
+  ]
+}
+== hand.mts
+four steps                             committed, demoted 1, work 21; sound; loads, equal; checkCI nothing
+four steps, closed                     committed, demoted 4, work 55; sound; loads, equal; checkCI nothing
+H1                                     committed, demoted 4, work 39; sound; loads, equal; checkCI nothing
+H2                                     committed, demoted 8, work 97; sound; loads, equal; checkCI nothing
+H2, one level apart                    committed, demoted 8, work 58; sound; loads, equal; checkCI nothing
+two chains of one entity               committed, demoted 2, work 32; sound; loads, equal; checkCI nothing
+two entities, two calls of one batch   committed, demoted 2, work 41; sound; loads, equal; checkCI nothing
+riders at two levels                   committed, demoted 2, work 41; sound; loads, equal; checkCI nothing
+== hand2.mts
+ring alone                             committed, demoted 4, work 56; sound; loads, equal; checkCI nothing
+through a ring                         committed, demoted 3, work 48; sound; loads, equal; checkCI nothing
+== cells.mts 8,120
+/home/user/maps-architecture/plat/packages/kernel n 8 put 24 ok true   ms 11.1 work 122 problems 0 
+/home/user/maps-architecture/plat/packages/kernel n 120 put 360 ok true   ms 70.9 work 1802 problems 0 
+== quad.mts 8,120,500,1000
+n 8 put 17 ok true   ms 31 work 370 problems 0 
+n 120 put 241 ok true   ms 344 work 5410 problems 0 
+n 500 put 1001 ok true   ms 4424 work 22510 problems 0 
+n 1000 put 2001 ok true   ms 18698 work 45010 problems 0 
+== seq.mts 1401663 24
+seed 1401663 along 24 steps: 16 done, 8 refused; sound; loads

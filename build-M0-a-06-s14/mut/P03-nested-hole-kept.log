@@ -1,0 +1,112 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-06-fix-s14/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -734037916 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-734037916 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/tx/demotion.test.ts (21 tests | 4 failed) 2898ms
+   ❯ Q230: a chain removed under a finer one that shares its edges, past a level with records of its own (16)
+     ✓ the four steps: an L1 chain, an L2 chain apart, an L3 chain along the first 77ms
+     ✓ the four steps with a closed chain 45ms
+     × H1: an L1 island inside the L2 ring removed, an L3 chain between the two: the island is no hole of the face round the ring 42ms
+     × H2: both rings at L1, both removed in one batch, L3 riders: one lies in the other 28ms
+     × H2 with the riders at L2 18ms
+     ✓ two chains of one entity: both are holes of the one record 24ms
+     ✓ two entities by two calls of one batch 28ms
+     ✓ riders at two levels: the L4 side hangs from the record the L3 side brought 14ms
+     ✓ riders at two levels, the L4 one first by position: the coarser side is served first 21ms
+     ✓ one ring in the other, no L3 record before: the inner outline is a hole of the ring round it, not of the face outside 32ms
+     ✓ no record at L2, an L1 island beside the chain: the own child made on the way lists the island 12ms
+     ✓ an L4 ring of the entity goes with its L2 ring: the own child at L3 that held the L4 records has an L3 edge now, and stays 12ms
+     ✓ R1: a ring alone under an L3 rider: the sides inside it go to its own child 20ms
+     ✓ R2: an L3 chain through an L3 ring, an L4 rider: the pieces outside are not the ring's 42ms
+     ✓ the two entities by two batches 15ms
+     ✓ the drawn sequence rng(1401663) of the along mix, 24 steps: step 17 removes a way and demotes one edge 132ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 8 squares: committed at 122 40ms
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1071ms
+     ✓ closed squares in one face, 8 squares: committed at 370 35ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 1082ms
+   ❯ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     × 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 97ms
+ ✓ |kernel| test/tx/hardening.test.ts (15 tests) 802ms
+   ✓ S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index (3)
+     ✓ regression 51 × 15 485 863 (default mix), 20 batches 368ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > H1: an L1 island inside the L2 ring removed, an L3 chain between the two: the island is no hole of the face round the ring
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > H2: both rings at L1, both removed in one batch, L3 riders: one lies in the other
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L3 record lists the ring left of (1500, 1500)–(1500, 1900), which is no hole of its face",
++   "face-records: two L3 records share the face left of (1500, 1500)–(1500, 1900)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > H2 with the riders at L2
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L2 record lists the ring left of (1500, 1500)–(1500, 1900), which is no hole of its face",
++   "face-records: two L2 records share the face left of (1500, 1500)–(1500, 1900)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:93:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: nested shapes of a few entities, riders on them, whole entities removed > 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "face-records: an L4 record lists the ring left of (2333, 522)–(2713, 544), which is no hole of its face",
++   "face-records: two L4 records share the face left of (2333, 522)–(2713, 544)",
++ ]
+
+ ❯ sound test/tx/demotion.test.ts:57:97
+     55| /** Every reading of a committed arena: the suite's hard rows, the tes…
+     56| function sound(p: Plat): void {
+     57|   expect(checkCI(p, { refs: [] }).filter((r) => r.class === 'hard').fl…
+       |                                                                                                 ^
+     58|   expect(allProblems(p)).toEqual([]);
+     59|   const saved = encodeArena(p);
+ ❯ test/tx/demotion.test.ts:191:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 32 passed (36)
+   Start at  08:14:34
+   Duration  6.16s (tests 64%, transform 28%, import 7%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/mut/P03-nested-hole-kept.json

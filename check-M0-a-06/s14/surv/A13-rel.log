@@ -1,0 +1,603 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s14/m1/plat
+
+ ✓ |kernel| test/invariants/fixtures.test.ts (145 tests) 1239ms
+ ✓ |kernel| test/warp/fixtures.test.ts (47 tests) 513ms
+ ✓ |bench| test/site/hand.test.ts (4 tests) 164ms
+ ✓ |kernel| test/facade/facade.test.ts (55 tests) 1863ms
+   ✓ the keyed and levelled doors forward their level and arguments (L0 … L4, non-default arguments) (8)
+     ✓ offsetFace forwards non-uniform per-edge distances and insetRing its dCm (values that change the answer) 391ms
+ ✓ |kernel| test/insert/step3-5/reentry.test.ts (55 tests) 1332ms
+ ✓ |kernel| test/digest/levelDigest.test.ts (94 tests) 4357ms
+   ✓ the update on slots: many operations in one batch, slots freed and taken again (C-0569) (16)
+     ✓ 200 lanes cut by splitFace: in one batch, and in 200 batches, the digests are the recomputed ones and each other's 1073ms
+ ✓ |kernel| test/insert/step3-5/lifecycle.test.ts (31 tests) 2874ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 386ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 506ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 645ms
+     ✓ pass2-optional (random, pass 2, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 318ms
+stdout | test/faces/net.test.ts > LINE 1: the net holds what the arena holds > on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit
+net: 99 readings, 230 faces, 80 with a hole, 49 on a coarser star; 18 hold 28 vertices on no ring
+
+stdout | test/faces/net.test.ts > LINE 1: cuts taken back leave the net a fresh one > PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched
+net: 1080 sequences, 1305 cuts made and undone, at most 5 deep
+
+ ✓ |kernel| test/faces/net.test.ts (8 tests) 4702ms
+   ✓ LINE 1: the net holds what the arena holds (2)
+     ✓ on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit 2249ms
+     ✓ the same content in other slots is the same net 381ms
+   ✓ LINE 1: cuts taken back leave the net a fresh one (1)
+     ✓ PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched 2028ms
+ ✓ |kernel| test/io/roundtrip.test.ts (13 tests) 8055ms
+   ✓ the arena block round trip (§13.1, §3.9) (10)
+     ✓ loads the chunks in any order: partitions are taken level by level, key by key (§3.9 *Load*) 1912ms
+     ✓ a loaded arena takes further batches as the original does: same arena after each, and round-trips again 1132ms
+     ✓ random batch arenas (default mix): save → load → save byte-identical, equal, every hard invariant 2801ms
+     ✓ random batch arenas (along mix): save → load → save byte-identical, equal, every hard invariant 1908ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1973.2 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel| test/insert/step3-5/insertChain.test.ts (18 tests) 4540ms
+   ✓ the op is atomic: a refusal writes nothing (C-0177 (8)) (3)
+     ✓ E_WORK_LIMIT at every point of a long chain's insertion: each refusal leaves the content as it was and the arena valid 340ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 4069ms
+ ✓ |kernel| test/arena/registry-version.test.ts (8 tests) 32ms
+ ✓ |kernel| test/invariants/fuzz.test.ts (16 tests) 2965ms
+   ✓ B-FUZZ: the suite on every batch of the fuzz runs (12)
+     ✓ seed 6: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 306ms
+     ✓ seed 10: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 479ms
+   ✓ §13.2 cost model: a count that grows with the arena fails (2)
+     ✓ an L2 lane inside the corner block, then its removal: the same checked counts at k = 4, 8, 12, 16 (an interior block in each) 399ms
+   ✓ B-FUZZ: the suite on warp steps (M0-a-13's moves), the held set and the moved vertices as its context (1)
+     ✓ 48 warp cases over random arrangements: no valid step refused by the suite; every arena passes the CI sweep 480ms
+ ✓ |kernel| test/invariants/expect.test.ts (10 tests) 152ms
+ ✓ |kernel| test/faces/claim.test.ts (11 tests) 175ms
+ ✓ |kernel| test/invariants/debug.test.ts (7 tests) 175ms
+ ✓ |kernel| test/warp/bfuzz.test.ts (3 tests) 8097ms
+   ✓ B-FUZZ: random fields over random arrangements (warp) (3)
+     ✓ 1000 cases: every committed step valid, held vertices unmoved, ≤ 8 halvings, a no-op writes nothing 8044ms
+ ✓ |kernel| test/io/digests.test.ts (2 tests) 1309ms
+   ✓ the loaded arena's per-level route digests (§3.9, M0-d-04) (2)
+     ✓ equal the original's on every level, recomputed and maintained, over random arenas 1254ms
+ ✓ |kernel-tiny| test/insert/step3-5/reentry.test.ts (55 tests) 997ms
+ ✓ |kernel-tiny| test/insert/step3-5/lifecycle.test.ts (31 tests) 2641ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 351ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 418ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 626ms
+     ✓ pass2-optional (random, pass 2, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 343ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1920.6 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel-tiny| test/insert/step3-5/insertChain.test.ts (18 tests) 4368ms
+   ✓ the op is atomic: a refusal writes nothing (C-0177 (8)) (3)
+     ✓ E_WORK_LIMIT at every point of a long chain's insertion: each refusal leaves the content as it was and the arena valid 335ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 3916ms
+ ✓ |layout| test/pipeline/core/runner.test.ts (52 tests) 580ms
+ ✓ |model| test/digest/model.test.ts (64 tests) 1736ms
+ ✓ |testkit| test/determinism/renumber.test.ts (20 tests) 13597ms
+   ✓ renumberSlots(plat, seed): the same arena under other slot numbers (9)
+     ✓ permutes every slot table (vertex, pair, face per level, role row), moving slots (vertices, pairs, faces of some level), and leaves the original unchanged 446ms
+   ✓ the bar: renumbering + next op gives identical output on every constructive arena (§13.1, §16 M0 (a)) (5)
+     ✓ every M0 constructive case that builds an arena, two draws each: fresh, again, reversed and renumbered slots before every batch 8286ms
+     ✓ a case's later steps run whole under renumbering: removals, inserts after a rebuild, a query or an S9 step, district rebuilds (hardening round S1, N-4) 1140ms
+     ✓ geom/cut-through-vertex reaches its own refusal (the face found off the cut, N-5), and no constructive batch throws in the harness 946ms
+     ✓ the constructive arenas commit: most next ops write, and none differs from its renumbered run 919ms
+     ✓ with the stored starts re-drawn too (past the clause, C-0199 (2)): the arena after every batch is identical 691ms
+ ❯ |testkit| test/runner/constructive.test.ts (154 tests | 1 failed) 68765ms
+   ✓ every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) (136)
+     ✓ the set holds the M0 cases the judge runs, and the known findings name M0 cases 1ms
+     ✓ geom/on-segment-gcd 10ms
+     ✓ geom/collinear-triple 1ms
+     ✓ geom/star-ring-max-radius 10ms
+     ✓ geom/on-segment-split 200ms
+     ✓ geom/collinear-overlap-same 94ms
+     ✓ geom/collinear-overlap-opposite 71ms
+     ✓ geom/cut-through-vertex 52ms
+     ✓ geom/cut-ends-at-vertex 73ms
+     ✓ geom/cut-graze-reflex 42ms
+     ✓ geom/cut-graze-reflex-plus1 40ms
+     ✓ geom/cut-graze-reflex-minus1 45ms
+     ✓ geom/antenna 78ms
+     ✓ geom/one-point-touch 39ms
+     ✓ geom/coincident-typed-chains 26ms
+     ✓ geom/rotated-rectangle 40ms
+     ✓ geom/rotated-square 60ms
+     ✓ geom/rotated-ngon 62ms
+     ✓ geom/hole-touch-outer-vertex 35ms
+     ✓ geom/hole-touch-outer-edge 61ms
+     ✓ geom/holes-touch-each-other 93ms
+     ✓ geom/skeleton-simultaneous-events 58ms
+     ✓ quant/half-ties 1ms
+     ✓ quant/range-edge 1ms
+     ✓ quant/refuse-out-of-range 1ms
+     ✓ quant/refuse-non-finite 0ms
+     ✓ move/vertex-near-endpoint 47ms
+     ✓ move/crossing-near-vertex 70ms
+     ✓ move/stretch-join-near-endpoint 56ms
+     ✓ move/pinch-halves 54ms
+     ✓ move/coincide-halves 48ms
+     ✓ move/warp-junction-on-shore 65ms
+     ✓ move/warp-kerb-near-vertex 120ms
+     ✓ move/warp-steiner-pair-renumbering 107ms
+     ✓ move/warp-held-corners 145ms
+     ✓ move/warp-finished-fabric 105ms
+     ✓ move/warp-water-gates 59ms
+     ✓ move/warp-spine-tjunction 31ms
+     ✓ move/warp-reseat-clearfiner 94ms
+     ✓ remove/lane-from-spine 79ms
+     ✓ remove/tjunction-profiled-spine 40ms
+     ✓ remove/split-rejoin-profile 49ms
+     ✓ remove/stretch-way 67ms
+     ✓ remove/stretch-ring 73ms
+     ✓ remove/two-part-way-refused 28ms
+     ✓ remove/promotion-near-finer-vertex 55ms
+     ✓ index/slot-reuse-stage 59ms
+     ✓ index/slot-reuse-districts 81ms
+     ✓ index/regroup-block 109ms
+     ✓ index/l3-order-after-l4 48ms
+     ✓ skel/square-every-cdeg 14ms
+     ✓ skel/rectangle-every-cdeg 15ms
+     ✓ skel/regular-ngon 12ms
+     ✓ skel/equal-width-strip 11ms
+     ✓ skel/rotated-l 20ms
+     ✓ skel/rotated-t 21ms
+     ✓ skel/rotated-u 31ms
+     ✓ skel/notched-rectangle 18ms
+     ✓ skel/holed-polygons 13ms
+     ✓ skel/snapped-rotated-square 14ms
+     ✓ skel/degenerate-zero-length 11ms
+     ✓ skel/degenerate-zero-area 11ms
+     ✓ skel/degenerate-self-touching 14ms
+     ✓ skel/degenerate-collinear 13ms
+     ✓ skel/degenerate-coincident 18ms
+     ✓ limit/no-input-query 21ms
+     ✓ limit/no-input-hexlattice 9ms
+     ✓ limit/no-input-tilerings 12ms
+     ✓ limit/no-input-delaunay 6ms
+     ✓ limit/no-input-booleans-empty 42ms
+     ✓ limit/no-input-buffer-empty 13ms
+     ✓ limit/no-input-offsetface-empty 1653ms
+     ✓ limit/no-input-insetring-empty 62ms
+     ✓ limit/no-input-empty-tx 17ms
+     ✓ limit/no-input-sampleprofile 26ms
+     ✓ limit/one-item-chain-optional 17ms
+     ✓ limit/one-item-chain-mandatory 8ms
+     ✓ limit/one-item-obb 8ms
+     ✓ limit/one-item-hull 8ms
+     ✓ limit/one-item-lir 10ms
+     ✓ limit/one-item-regularfit 7ms
+     ✓ limit/one-item-cut 14ms
+     ✓ limit/one-item-profile-knot 18ms
+     ✓ limit/one-item-kerb-no-spine 35ms
+     ✓ limit/cap-tx-work-limit 15ms
+     ✓ limit/cap-skeleton-events 122ms
+     ✓ limit/cap-snap-passes 133ms
+     ✓ limit/cap-move-halvings 18ms
+     ✓ limit/cap-held-closure 44ms
+     ✓ limit/cap-placement-search 32ms
+     ✓ limit/cap-rebuild-threshold 58186ms
+     ✓ limit/cap-largest-arena 67ms
+     ✓ limit/degen-coincident-points 67ms
+     ✓ limit/degen-self-touching-chain 79ms
+     ✓ limit/degen-collinear-chain 50ms
+     ✓ limit/degen-decimate 38ms
+     ✓ limit/degen-zero-area-face 38ms
+     ✓ limit/degen-pinched-face 49ms
+     ✓ limit/degen-skeleton-hole-touch 27ms
+     ✓ limit/degen-skeleton-sharp-corner 20ms
+     ✓ limit/degen-hexlattice-assert 24ms
+     ✓ limit/data-no-dossier 22ms
+     ✓ limit/data-ref-no-geometry 62ms
+     ✓ limit/data-stretchref-parts 48ms
+     ✓ limit/data-stale-slot 48ms
+     ✓ limit/data-corrupt-chunk 96ms
+     ✓ limit/every-rung 59ms
+     ✓ limit/every-toggle-preset 0ms
+     ✓ limit/save-load-round-trip 104ms
+     ✓ limit/regenerate-same 215ms
+     ✓ expect/reject-min-width 51ms
+     ✓ expect/reject-min-area 55ms
+     ✓ expect/reject-min-angle 61ms
+     ✓ expect/repair-sliver-width 71ms
+     ✓ expect/repair-sliver-area 41ms
+     ✓ expect/repair-angle-rejected 83ms
+     ✓ expect/downgrade 45ms
+     ✓ expect/non-floor-invariant 32ms
+     ✓ further/buffer-miter-joins 268ms
+     ✓ further/buffer-square-joins 175ms
+     ✓ further/buffer-flat-ends 134ms
+     ✓ further/inset-zero 20ms
+     ✓ further/inset-negative 53ms
+     ✓ further/inset-non-convex 27ms
+     ✓ further/outer-ring-only 32ms
+     ✓ fix/tunnel-corridor 290ms
+     ✓ fix/seed-clip-rotated-t 65ms
+     ✓ fix/tilerings-covered 46ms
+     ✓ fix/tilerings-cut-in-two 62ms
+     ✓ fix/tilerings-hole-refused 43ms
+     ✓ fix/regularfit-ngon 27ms
+     ✓ fix/regularfit-rotation-reversal 25ms
+     ✓ fix/regularfit-thin-rectangle 88ms
+     ✓ fix/regularfit-split-side 40ms
+     ✓ fix/regularfit-degenerate 20ms
+     ✓ the run over the whole set counts the known findings apart, none stale, none pending 1616ms
+   ✓ the known findings are counted as known only for their own reason (C-0227 (14)) (1)
+     ✓ a listed case failing for its pattern is known; for another reason it fails; a listed green case is stale 19ms
+   ✓ negative controls: the judge fails what is not the stated outcome (12)
+     ✓ a refusal judged against ok, and against another code, fails 8ms
+     ✓ the whole-arena sweep after every writer step catches a write behind a step (a case whose final properties never look) 11ms
+     ✓ version-kept fails where the last step moved the arena (an empty transaction's case given a committing step) 22ms
+     ✓ held-unmoved fails when a named point moved (every named point is checked, not the first) 72ms
+     ✓ a property checked on geometry that does not hold it fails (the target moved one centimetre) 11ms
+     ✓ lands-on-target fails where a vertex stands at the target but the incoming chain's end does not (it ends 1 m short) 13ms
+     ✓ §3.6 (2)'s graze pre-emption needs the draw's geometry: a 'runs along' refusal of a cut that does not graze fails 67ms
+     ✓ the role-consistency reading needs the case's simple-runs: a role-consistency refusal of an ok insertion without it fails 6ms
+     ✓ children-tile-parent fails on a child and an unrelated face given as the split (C-0240 (1)) 39ms
+     ✓ a child shrunk behind the split (a parent vertex moved 1 cm) fails the judge 16ms
+     ✓ a child changed inside the split step, after its commit, by a real transaction (a closed ring inserted in it, the sweep clean) fails children-tile-parent: the parent is the one read before the split, never one read after it (N-15) 113ms
+     ✓ an ok case whose outcome is a downgrade fails where the skeleton path is due (skel/notched-rectangle holds skeleton-valid) 8ms
+   ❯ the static reading from the built bundle (N-7) (1)
+     × kernel-reads-no-model resolves @plat/kernel through the package, from testkit's dist/index.js as from its source 12ms
+   ✓ the runner's own fixtures for clauses the case data cannot reach (4)
+     ✓ §3.3 reject: a child corner of 7° under a 10° class floor → E_BELOW_MIN_ANGLE, the version kept 14ms
+     ✓ §3.3 repair: a face below its angle floor is still rejected after the repair → E_BELOW_MIN_ANGLE 9ms
+     ✓ control: the same cut under a 5° floor commits 20ms
+     ✓ §3.11 the caps: a move every halving of which would shorten an edge below minEdge — 8 halvings, then a reported no-op 17ms
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 32977ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 763ms
+   ✓ mergeFaces ∘ splitFace restores the id and the arena (§13.1; C-0240 (2)) (3)
+     ✓ a merge result naming another face is caught 348ms
+     ✓ a merge that writes nothing (the split arena left standing) is caught — the split arena is no restored arena 340ms
+     ✓ a write left behind the merge is caught as "did not restore the arena" 344ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ warp: a write behind the commit (an edge pulled across the frame) is caught by the sweep 415ms
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 3484ms
+     ✓ splitFace: a write behind the commit is caught by the sweep first (a later merge on that arena may throw: a crash, never a pass) 325ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ insertChain: a mandatory chain refused E_BELOW_MIN_EDGE (planted, nothing committed) is invalid; an optional one is not 642ms
+     ✓ insertChain: a mandatory chain refused E_BELOW_MIN_ANGLE (planted, nothing committed) is invalid; an optional one is not 499ms
+     ✓ insertChain: a refusal returned after the batch committed (a refused batch that writes) is caught 675ms
+     ✓ splitFace: a refusal returned after the batch committed (a refused batch that writes) is caught 399ms
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 4576ms
+     ✓ warp: a refusal returned after the batch committed (a refused batch that writes) is caught 460ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 3125ms
+     ✓ a permutation divergence is caught on every sampled input 3526ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 6712ms
+     ✓ kerb (kerb planted) 2595ms
+     ✓ insetRing (insetRing@d2 planted) 374ms
+     ✓ query (query planted) 657ms
+     ✓ encodeArena (encodeArena planted) 755ms
+     ✓ tileRings (tileRings planted) 882ms
+   ✓ insetRing empties monotonically on its collapsed branch too (N-18) (1)
+     ✓ a collapse planted at the smaller distance while the larger one is ok is caught as "collapsed but … did not" 754ms
+ ✓ |testkit| test/edge/control.test.ts (13 tests) 23885ms
+   ✓ the harness's pieces leave the base's run unchanged (the real stages, no mock stage) (2)
+     ✓ the S5 driver reproduces the registered S5 adapter: the same stage-end digests, report and S5 outputs 22912ms
+     ✓ an unplanted façade (a plant that never fires) leaves every stage-end digest as the plain chain 684ms
+ ✓ |testkit| test/edge/handling.test.ts (8 tests) 188ms
+ ✓ |testkit| test/runner/planted.test.ts (15 tests) 22533ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 548ms
+     ✓ a mandatory chain refused E_OUT_OF_RANGE in the real insertChain family is a bug abort: a `bugs` entry per such input, never an invalid output (N-4) 362ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 676ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 622ms
+     ✓ negative controls: nothing planted, nothing counted 498ms
+   ✓ an edge under minEdge: lawful in a second try’s result, told by a replay, and in no other (M0-a-08’s hardening round S6) (3)
+     ✓ the inputs whose overlay is refused — offsetFace 634, buffer 815 — give a valid result 12430ms
+     ✓ the exact pass’s result planted where the overlay commits is held to minEdge 1866ms
+     ✓ a short edge planted in a committed offsetFace’s result is caught 4738ms
+ ✓ |testkit| test/constructive/replay.test.ts (140 tests) 2127ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 4523ms
+   ✓ every M0 case's generator, 1000 draws (139)
+     ✓ limit/cap-rebuild-threshold yields lattice input snap accepts, its witness holding 361ms
+ ❯ |layout| test/growth/s5cd/trim.test.ts (14 tests | 2 failed) 203422ms
+   ✓ the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) (6)
+     ✓ a real trim beside it (the end 10 m beyond the boundary): cut at the exit, a new `end` row there, the old one dropped 50ms
+     ✓ a trim of 30 cm (the exit beyond attractCm of the end): cut at the exit, a new `end` row 14ms
+     ✓ the exit 0.4 cm short of the end (on the lattice, the end itself): no stretch removed, no refusal, the street final with its own `end` row 7ms
+     ✓ the exit 2 cm short of the end (way:65's case: within attractCm, the cut lands on the end vertex): no stretch removed, no refusal, the street final with its own `end` row 19ms
+     ✓ the exit 26 cm short of the end (attractCm, inclusive): no stretch removed, no refusal, the street final with its own `end` row 5ms
+     ✓ a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8) 9ms
+   ✓ the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) (6)
+     ✓ its `to` names no row: `E_DEGENERATE` counted, the street left provisional, nothing written 18ms
+     ✓ its `to` is a bearing (an end the kernel would not mark): `E_DEGENERATE` counted, the street left provisional, nothing written 10ms
+     ✓ its end row holds a second arm: `E_DEGENERATE` counted, the street left provisional, nothing written 17ms
+     ✓ its end row is of another kind (a T): `E_DEGENERATE` counted, the street left provisional, nothing written 8ms
+     ✓ its end row is another street's: `E_DEGENERATE` counted, the street left provisional, nothing written 5ms
+     ✓ a street whose step ends within the snap reach of a dead end does not snap to it: the `end` row keeps its one arm 16ms
+   ❯ the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) (2)
+     × the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand 94291ms
+     × the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand 108949ms
+ ✓ |testkit| test/fuzz/shapes.test.ts (33 tests) 3792ms
+   ✓ rings built simple are simple and counter-clockwise (5)
+     ✓ arb.large() 387ms
+ ✓ |testkit| test/constructive/profiles.test.ts (15 tests) 1010ms
+   ✓ remove/split-rejoin-profile composed with the kernel (integration-g7 B-1) (2)
+     ✓ split then re-joined, the original profile bit for bit on 200 draws 800ms
+ ✓ |testkit| test/constructive/indexes.test.ts (13 tests) 1500ms
+   ✓ index/slot-reuse-stage reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 491ms
+   ✓ index/slot-reuse-districts reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 699ms
+ ✓ |testkit| test/edge/hardening.test.ts (12 tests) 260ms
+ ✓ |testkit| test/edge/coverage.test.ts (8 tests) 57ms
+ ✓ |testkit| test/constructive/numeric.test.ts (17 tests) 376ms
+ ✓ |testkit| test/edge/repins.test.ts (29 tests) 34276ms
+   ✓ every refused-safe cell, re-pinned on a named seed of the committed tree (B4, Q14) (18)
+     ✓ every named seed of every rare pin refuses with the pin's code on its first state, the arena put back (c2-1) 1684ms
+     ✓ EP-01/S1/self-touching at seed 2893352673: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 305ms
+     ✓ EP-01/S3/zero-length at seed 2376620364: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 489ms
+     ✓ EP-01/S3/zero-area at seed 642402145: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 357ms
+     ✓ EP-01/S3/self-touching at seed 2065051154: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 374ms
+     ✓ EP-01/S3/collinear at seed 2401321442: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 355ms
+     ✓ EP-01/S5a/zero-length at seed 1924675773: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 1049ms
+     ✓ EP-01/S5a/zero-area at seed 2829448911: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1400ms
+     ✓ EP-01/S5a/self-touching at seed 3380957245: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 984ms
+     ✓ EP-01/S5a/collinear at seed 716606205: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1018ms
+     ✓ EP-01/S5b/zero-length at seed 3504584308: refused-safe E_DEGENERATE, the arena bit-identical to the stage's start 2304ms
+     ✓ EP-01/S5b/self-touching at seed 1745954339: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1791ms
+     ✓ EP-01/S6/zero-area at seed 3899199413: refused-safe E_INVARIANT, the arena bit-identical to the stage's start 1758ms
+   ✓ the outcomes the round names, re-pinned to the committed stages (N-56 (6), J267, Q22) (6)
+     ✓ EP-01/S6/self-touching at 2191303060 is absorbed (M0-e-04 s2: the collinear ring N-56 (2) read as a refusal) 1064ms
+     ✓ EP-01/S6/self-touching at 4101706098, 2461000155 and 3009257304 and EP-01/S6/coincident at 2708765650 and 14238338 — the seeds once pinned refused-safe — are absorbed on their first state (M0-e-04 S4's buffer rung C-0458; Q140, J691: both cells 1 000 of 1 000 on the landed tree) 7173ms
+     ✓ EP-01/S5a/coincident at the five seeds once pinned refused-safe is absorbed on its first state (M0-a-05 S9's declared shift, RQ3, item 130 (e); Q106) 3976ms
+     ✓ EP-01/S5a/coincident at Q22's seeds 3443032966 and 2300104848 is absorbed on its first state (M0-c-02 s3) 1297ms
+   ✓ bridge × frame where S4 builds a span (the hardening round S1, note 5) (3)
+     ✓ cell/bridge×frame at 22: a span built, both deck ends inside the frame, a site beyond it never spanned 551ms
+     ✓ cell/bridge×frame at 3418200249: a span built, both deck ends inside the frame, a site beyond it never spanned 495ms
+     ✓ cell/bridge×frame at 2148998138: a span built, both deck ends inside the frame, a site beyond it never spanned 2777ms
+   ✓ J264's census on the named lawful-input refusals (C-0342 (2), (3)) (2)
+     ✓ Q37's three seeds 957349493, 2306189499 and 4102748823: EP-01/S5a/coincident commits on its first state (M0-c-02 s5) 2331ms
+ ✓ |testkit| test/runner/deferred.test.ts (9 tests) 5704ms
+   ✓ the report's deferred counts equal M0-k-02's tags (C-0038) (5)
+     ✓ the counts report and its summary carry the same deferred counts 423ms
+   ✓ the summary names each ladder fixture whole and reports the oracle draw guard (the hardening round S1: N-12, N-13) (2)
+     ✓ §13.1's ≥ 10⁵ unattracted draws are reported per oracle primitive (met at this size, projected to 10⁶), never asserted 4748ms
+ ✓ |testkit| test/fuzz/contacts.test.ts (9 tests) 1165ms
+ ✓ |testkit| test/constructive/deferred.test.ts (60 tests) 62ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 382ms
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 695ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 665ms
+ ✓ |testkit| test/edge/kinds.test.ts (3 tests) 412ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 37ms
+
+§13.1 (1) random input classes — coverage of the fuzz generators (M0-k-01)
+class             | shape   | arbitrary                                      | drawn | hits | share | floor | verdict
+------------------|---------|------------------------------------------------|-------|------|-------|-------|--------
+concave           | polygon | arb.polygon()                                  | 200   | 158  | 0.790 | 0.60  | pass   
+concave           | chain   | arb.chain()                                    | 200   | 148  | 0.740 | 0.50  | pass   
+holed             | polygon | arb.holedPolygon()                             | 200   | 200  | 1.000 | 1.00  | pass   
+holed             | chain   | — (a chain bounds no area, so it has no holes) | —     | —    | —     | —     | n/a    
+thin              | polygon | arb.thin()                                     | 200   | 200  | 1.000 | 1.00  | pass   
+thin              | chain   | arb.thin({ shape: 'chain' })                   | 200   | 200  | 1.000 | 1.00  | pass   
+near-collinear    | polygon | arb.nearCollinear()                            | 200   | 200  | 1.000 | 1.00  | pass   
+near-collinear    | chain   | arb.nearCollinear({ shape: 'chain' })          | 200   | 200  | 1.000 | 1.00  | pass   
+self-touching     | polygon | arb.selfTouching()                             | 200   | 200  | 1.000 | 1.00  | pass   
+self-touching     | chain   | arb.selfTouching({ shape: 'chain' })           | 200   | 200  | 1.000 | 1.00  | pass   
+snapped           | polygon | arb.regularSnapped()                           | 200   | 186  | 0.930 | 0.90  | pass   
+snapped           | chain   | arb.regularSnapped({ shape: 'chain' })         | 200   | 187  | 0.935 | 0.90  | pass   
+duplicated-vertex | polygon | arb.duplicated()                               | 200   | 200  | 1.000 | 1.00  | pass   
+duplicated-vertex | chain   | arb.duplicated({ shape: 'chain' })             | 200   | 200  | 1.000 | 1.00  | pass   
+≥ 300-vertex      | polygon | arb.large()                                    | 200   | 200  | 1.000 | 1.00  | pass   
+≥ 300-vertex      | chain   | arb.large({ shape: 'chain' })                  | 200   | 200  | 1.000 | 1.00  | pass   
+zero-area         | polygon | arb.zeroArea()                                 | 200   | 200  | 1.000 | 1.00  | pass   
+zero-area         | chain   | arb.zeroArea({ shape: 'chain' })               | 200   | 200  | 1.000 | 1.00  | pass   
+
+ ✓ |testkit| test/fuzz/coverage.test.ts (11 tests) 135ms
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 4172ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #330, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 619ms
+     ✓ F-CUT holed #464, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 3230ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 7553ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 3850ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1558ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 2139ms
+ ✓ |testkit| test/runner/primitives.test.ts (31 tests) 14499ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (31)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 658ms
+     ✓ splitFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 305ms
+     ✓ warp: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 337ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2813ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2574ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1106ms
+     ✓ encodeArena: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 383ms
+     ✓ booleans: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 344ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1466ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 1807ms
+     ✓ the work quantiles per counter (C-0091): n, p50 ≤ p99 ≤ p999 ≤ max, the unit count, the unit of M0.md §2.2 383ms
+     ✓ the quantiles are nearest-rank over the per-op ratios, with the unit count summed (a planted work charge) 316ms
+     ✓ a run is a function of (family, index): twice the same report, and [first, first + n) a slice of a longer run 618ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 4056ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1188ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 953ms
+     ✓ triangular: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 939ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 612ms
+     ✓ holed: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 361ms
+ ✓ |testkit| test/edge/standing.test.ts (10 tests) 9830ms
+   ✓ the states the 1 000-seed run found missing their homes now reach them (B3) (4)
+     ✓ EP-05/S5d at seed 3370761151 (no face whose reserves cover its land) 2469ms
+     ✓ EP-01/S5b/zero-area at seed 4289703501 (no main road at stage 2) 2333ms
+     ✓ EP-04/S5b at seed 2606651115 (no stage k ≥ 2 with N_k ≤ c) 1588ms
+     ✓ cell/bridge×frame at seed 430280188 (no crossing site beyond the frame) 3429ms
+ ✓ |testkit| test/fuzz/seeds.test.ts (9 tests) 334ms
+   ✓ the seed family is a function of (name, i) alone (§13.2) (5)
+     ✓ gives the same seed for the same (name, i) whatever ran before, in any order, under any global configuration 314ms
+ ✓ |testkit| test/constructive/halvings.test.ts (3 tests) 563ms
+   ✓ limit/cap-move-halvings: p beyond attractCm, every halving failing (N-2) (3)
+     ✓ is green on the kernel: a no-op after exactly 8 halvings, on seeds 0 … 39 505ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 19039ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 707ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 2525ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 15805ms
+ ✓ |testkit| test/edge/seeds.test.ts (4 tests) 73ms
+ ✓ |testkit| test/fuzz/lattice.test.ts (79 tests) 3996ms
+   ✓ every arbitrary yields only coordinates snap accepts (§3.2 (1), (7)) (40)
+     ✓ arb.large() 411ms
+     ✓ arb.large({ shape: 'chain' }) 441ms
+   ✓ shrinking terminates on every arbitrary, at a value it could have drawn (39)
+     ✓ arb.large() 1181ms
+     ✓ arb.large({ shape: 'chain' }) 747ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 269ms
+ ✓ |testkit| test/edge/s8kind.test.ts (3 tests) 1557ms
+   ✓ S8's kind reaches the faces S8 cuts (3)
+     ✓ every kind stands in the west district's faces (scale 1); the kindless state carries none 434ms
+     ✓ every kind stands in the west district's faces (scale 3); the kindless state carries none 1037ms
+ ✓ |testkit| test/edge/rows.test.ts (9 tests) 29740ms
+   ✓ §4.13's M0 rows beside EP-01 (B-EDGE, PLAT_EDGE_SEEDS = 10) (9)
+     ✓ EP-04/S5b 8210ms
+     ✓ EP-04/S5c 6494ms
+     ✓ EP-05/S5d 6687ms
+     ✓ EP-06/S6/single-face 400ms
+     ✓ EP-06/S6/degenerate-face 1035ms
+     ✓ EP-20/M0 6650ms
+ ✓ |testkit| test/edge/classes.test.ts (16 tests) 4568ms
+   ✓ §13.1's per-class degenerate inputs (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ class/F-WORK/zero-length 882ms
+     ✓ class/F-WORK/zero-area 811ms
+     ✓ class/F-WORK/self-touching 1030ms
+     ✓ class/F-WORK/collinear 595ms
+     ✓ class/F-WORK/coincident 554ms
+ ✓ |testkit| test/edge/ep01-s1-s3-s4.test.ts (16 tests) 39146ms
+   ✓ EP-01 at S1's L0 batch, the S3 slice's commits and S4 (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ EP-01/S1/zero-length 1001ms
+     ✓ EP-01/S1/zero-area 474ms
+     ✓ EP-01/S1/self-touching 2369ms
+     ✓ EP-01/S1/collinear 526ms
+     ✓ EP-01/S1/coincident 339ms
+     ✓ EP-01/S3/zero-length 4296ms
+     ✓ EP-01/S3/zero-area 3276ms
+     ✓ EP-01/S3/self-touching 3542ms
+     ✓ EP-01/S3/collinear 3327ms
+     ✓ EP-01/S3/coincident 3582ms
+     ✓ EP-01/S4/zero-length 3233ms
+     ✓ EP-01/S4/zero-area 3151ms
+     ✓ EP-01/S4/self-touching 3249ms
+     ✓ EP-01/S4/collinear 3189ms
+     ✓ EP-01/S4/coincident 3579ms
+ ✓ |testkit| test/edge/cells.test.ts (5 tests) 32794ms
+   ✓ the frame column's cells (B-EDGE, PLAT_EDGE_SEEDS = 10) (5)
+     ✓ cell/cliff×frame 1047ms
+     ✓ cell/river×frame 589ms
+     ✓ cell/bridge×frame 24342ms
+     ✓ cell/wall×frame 6807ms
+ ✓ |testkit| test/edge/ep01-s6-s8.test.ts (11 tests) 61613ms
+   ✓ EP-01 at S6 and S8 (B-EDGE, PLAT_EDGE_SEEDS = 10) (11)
+     ✓ EP-01/S6/zero-length 9992ms
+     ✓ EP-01/S6/zero-area 17743ms
+     ✓ EP-01/S6/self-touching 11138ms
+     ✓ EP-01/S6/collinear 7975ms
+     ✓ EP-01/S6/coincident 10326ms
+     ✓ EP-01/S8/zero-length 931ms
+     ✓ EP-01/S8/zero-area 1150ms
+     ✓ EP-01/S8/self-touching 1057ms
+     ✓ EP-01/S8/collinear 804ms
+     ✓ EP-01/S8/coincident 487ms
+ ✓ |testkit| test/edge/ep01-s5a.test.ts (6 tests) 51570ms
+   ✓ EP-01 at S5a (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5a/zero-length 12331ms
+     ✓ EP-01/S5a/zero-area 10903ms
+     ✓ EP-01/S5a/self-touching 10973ms
+     ✓ EP-01/S5a/collinear 10408ms
+     ✓ EP-01/S5a/coincident 6949ms
+ ✓ |testkit| test/edge/ep01-s5b.test.ts (6 tests) 68505ms
+   ✓ EP-01 at S5b (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5b/zero-length 21967ms
+     ✓ EP-01/S5b/zero-area 9777ms
+     ✓ EP-01/S5b/self-touching 18730ms
+     ✓ EP-01/S5b/collinear 9197ms
+     ✓ EP-01/S5b/coincident 8828ms
+ ✓ |testkit| test/edge/ep01-s5c.test.ts (6 tests) 47878ms
+   ✓ EP-01 at S5c (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5c/zero-length 10806ms
+     ✓ EP-01/S5c/zero-area 9471ms
+     ✓ EP-01/S5c/self-touching 9710ms
+     ✓ EP-01/S5c/collinear 9222ms
+     ✓ EP-01/S5c/coincident 8663ms
+ ✓ |testkit| test/edge/ep01-s5d.test.ts (6 tests) 106536ms
+   ✓ EP-01 at S5d (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5d/zero-length 22702ms
+     ✓ EP-01/S5d/zero-area 22046ms
+     ✓ EP-01/S5d/self-touching 20348ms
+     ✓ EP-01/S5d/collinear 21531ms
+     ✓ EP-01/S5d/coincident 19904ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 14, 11 ] to deeply equal [ 13, 11 ]
+
+- Expected
++ Received
+
+  [
+-   13,
++   14,
+    11,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:254:55
+    252|       ]);
+    253|       const pr3 = s5.prune[2];
+    254|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    255|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    256|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 8, 6 ] to deeply equal [ 9, 9 ]
+
+- Expected
++ Received
+
+  [
+-   9,
+-   9,
++   8,
++   6,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:254:55
+    252|       ]);
+    253|       const pr3 = s5.prune[2];
+    254|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    255|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    256|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |testkit| test/runner/constructive.test.ts > the static reading from the built bundle (N-7) > kernel-reads-no-model resolves @plat/kernel through the package, from testkit's dist/index.js as from its source
+AssertionError: packages/testkit/dist/index.js — run corepack pnpm build first: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/runner/constructive.test.ts:305:98
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 65 passed (67)
+      Tests  3 failed | 1951 passed (1954)
+   Start at  09:15:05
+   Duration  581.42s (tests 94%, import 3%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s14/surv/A13-rel.json

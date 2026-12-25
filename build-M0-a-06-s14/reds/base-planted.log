@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-06-s14/base/plat
+
+ ✓ |testkit| test/runner/planted.test.ts (15 tests) 25066ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 731ms
+     ✓ a mandatory chain refused E_OUT_OF_RANGE in the real insertChain family is a bug abort: a `bugs` entry per such input, never an invalid output (N-4) 489ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 681ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 601ms
+     ✓ negative controls: nothing planted, nothing counted 468ms
+   ✓ an edge under minEdge: lawful in a second try’s result, told by a replay, and in no other (M0-a-08’s hardening round S6) (3)
+     ✓ the inputs whose overlay is refused — offsetFace 634, buffer 815 — give a valid result 13895ms
+     ✓ the exact pass’s result planted where the overlay commits is held to minEdge 2133ms
+     ✓ a short edge planted in a committed offsetFace’s result is caught 5169ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  10:28:17
+   Duration  30.72s (tests 82%, transform 15%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/reds/base-planted.json

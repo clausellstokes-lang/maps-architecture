@@ -1,0 +1,8 @@
+nest2 n 4 put 9 refused 1 rm true   ms 7 work 41 demoted 5 problems 0  | save rows references-resolve:holds (0 ms) loads equal
+nest2 n 8 put 17 refused 1 rm true   ms 6 work 57 demoted 9 problems 0  | save rows references-resolve:holds (0 ms) loads equal
+nest2 n 16 put 33 refused 1 rm false E_INVARIANT clearance: the vertex (2060, 2060) stands within minEdge of the edge (2072, 1928)–(2084, 2084) (§3.10)  ms 6 work  demoted  problems 0  | save rows references-resolve:holds (0 ms) loads equal
+nest2 n 32 put 65 refused 1 rm false E_INVARIANT clearance: the vertex (1880, 2120) stands within minEdge of the edge (1844, 1844)–(1856, 2144) (§3.10)  ms 9 work  demoted  problems 0  | save rows references-resolve:holds (0 ms) loads equal
+nest2 n 64 put 129 refused 1 rm false E_INVARIANT clearance: the vertex (1664, 2336) stands within minEdge of the edge (1628, 1628)–(1640, 2360) (§3.10)  ms 24 work  demoted  problems 0  | save rows references-resolve:holds (0 ms) loads equal
+nest2 n 120 put 220 refused 22 rm false E_INVARIANT clearance: the vertex (2627, 1704) stands within minEdge of the edge (2648, 1352)–(2654, 2654) (§3.10)  ms 79 work  demoted  problems 0  | save rows references-resolve:holds (3 ms) loads equal
+nest2 n 250 put 463 refused 39 rm false E_INVARIANT clearance: the vertex (2627, 1704) stands within minEdge of the edge (2648, 1352)–(2654, 2654) (§3.10)  ms 284 work  demoted  problems 0  | save rows references-resolve:holds (1 ms) loads equal
+[6s]

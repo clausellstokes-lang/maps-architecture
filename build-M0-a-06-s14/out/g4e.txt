@@ -1,0 +1,16 @@
+40100 9s bad 0 dem 133 commits 2171
+40200 17s bad 0 dem 269 commits 4387
+40300 23s bad 0 dem 400 commits 6569
+40400 31s bad 0 dem 540 commits 8809
+40500 38s bad 0 dem 680 commits 10987
+40600 44s bad 0 dem 806 commits 13189
+40700 52s bad 0 dem 947 commits 15435
+40800 60s bad 0 dem 1086 commits 17670
+40900 68s bad 0 dem 1234 commits 19875
+41000 76s bad 0 dem 1374 commits 22091
+41100 83s bad 0 dem 1507 commits 24234
+41200 91s bad 0 dem 1622 commits 26358
+41300 97s bad 0 dem 1740 commits 28485
+41400 105s bad 0 dem 1886 commits 30829
+41500 112s bad 0 dem 2013 commits 33077
+/home/user/maps-architecture/plat/packages/kernel {"seqs":1500,"commits":33077,"demoting":2013,"mostDem":20,"batchesRm2":1178,"refused":{"E_KEPT":1754},"undone":1709,"bad":0,"mism":{},"ops":{"ins":22336,"ins E_KEPT":11199,"add":3135,"str E_DEGENERATE":894,"rm":18377,"unadd":1915,"str":1349,"add E_LEVEL":28,"rm E_LEVEL":4,"str E_LEVEL":1},"kinds":{},"thr":{},"seeds":[],"reDem":0,"l":{},"holesMost":0} digest 6772c7859c1715366faa761e

@@ -1,0 +1,12 @@
+true true
+[]
+L2 record holes 2
+[
+ [
+  "face-records",
+  [
+   "face-records: an L2 record lacks the ring left of (1500, 1500)–(1500, 1900), a hole of its face"
+  ]
+ ]
+]
+[1s]

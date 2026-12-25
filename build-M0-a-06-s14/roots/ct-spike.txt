@@ -1,0 +1,11 @@
+spike S1 6413df071963baf1896ba58791a2291d
+spike S3 04af05ef2de40131e1da5a3b414e2db1
+spike S4 059dd96f350f8162a1a42f96b407196b
+spike S5 178535362a3d42ab0763bade5c82b8a0
+spike S6 f539848ace24c0ca7c1ad996f82408a5
+spike root f539848ace24c0ca7c1ad996f82408a5 refusals 0 bugs 0
+# rewrites 34 demoting 0
+# ground/0 pairs 11828 faces 3/195/0/0/0
+# references-resolve true 20328; face-records true 198 44 ms
+# references-resolve true 20328; face-records true 198 22 ms
+# references-resolve true 20328; face-records true 198 19 ms

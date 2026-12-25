@@ -1,0 +1,126 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stdout | test/arr/bands/register.test.ts > the refusal register (N-44 (4)): each case refuses cleanly, and every refusal still met replays on insertChain alone > R1 (seed -1876657629): kerb and corridorUnion — typed, no throw, nothing written, insertChain's
+register R1: kerb refused on 0 faces; corridorUnion committed
+
+stdout | test/arr/bands/register.test.ts > the refusal register (N-44 (4)): each case refuses cleanly, and every refusal still met replays on insertChain alone > R2 (seed B-FUZZ tileRings PR run 2026-10-05 21:0x): tileRings — typed, no throw, insertChain's
+register R2: tileRings committed
+
+ ❯ |kernel| test/arr/bands/restage.test.ts (3 tests | 2 failed) 751ms
+   ❯ the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) (3)
+     × N1 (round S11 NEAR, random seed): face 2’s tip stands on way:1’s band edge, not 84 cm inside its round end 347ms
+     × N2 (round S11 NEAR, random seed): face 0’s kerb leaves way:2’s end cap whole, not its sliver kept 492 cm into it 347ms
+     ✓ accepted only within the bound: where the restaged region is deep too, the census’s refusal and its place stand (B-FUZZ seed 20261011 draw 1425) 53ms
+stdout | test/arr/bands/widthstep.test.ts > N-52 (2): a junction’s corridor_split stays within its reach; a width step between near-collinear spines is straight-through > §13.2 at a width step swept over 0.01°–20° (both turns, both width orders): every split within reach, S8’s working block ≡ S9’s block
+width-step sweep: 93 cases, 54 left turns, wedges at ["dy 1608, hw 163 → 300","dy 1608, hw 300 → 163","dy 2183, hw 163 → 300","dy 2183, hw 300 → 163"]
+
+ ✓ |kernel| test/arr/bands/widthstep.test.ts (10 tests) 7792ms
+   ✓ N-52 (2): a junction’s corridor_split stays within its reach; a width step between near-collinear spines is straight-through (4)
+     ✓ the probe’s face (integrated seed 1, test size): the split at J reaches the kerb beside J, not the far corner; S9’s block is kerb(F) 348ms
+     ✓ §13.2 at a width step swept over 0.01°–20° (both turns, both width orders): every split within reach, S8’s working block ≡ S9’s block 4820ms
+   ✓ each target of a junction pinned (checks/M0-a-09-s1.md lines 1–3; C-0277 (2)–(4), C-0281) (5)
+     ✓ a near-straight width step of nearly equal half-widths (1°–4°, both turns): the two-point split at J, no wedge — meet’s near-parallel tolerance 1939ms
+     ✓ an acute corner of small half-width whose meeting point lies beyond reach: the one straight-through split 367ms
+ ✓ |kernel| test/arr/booleans-buffers/buffer.test.ts (28 tests) 7188ms
+   ✓ a property over random chains: valid output covering every chain point, inside the half-width (4)
+     ✓ every output ring simple, outer rings counter-clockwise, every vertex within 2 w (+ √2 · attractCm when attracted) of the chain 6182ms
+     ✓ Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause 635ms
+ ✓ |kernel| test/arr/bands/vertexcontact.test.ts (17 tests) 4560ms
+   ✓ J264 (C-0381): where the one overlay finds no route, kerb(F) is read in two steps — the edge spines’ kerb less the vertex-only spines’ parts (3)
+     ✓ B-FUZZ seed 1012 network 1855 (three chords converging on the frame corner, a square profile band up to 595 cm through F’s vertex): the one overlay refuses; the staged read commits, clear of the vertex-only band, within the edge spines’ kerb 1884ms
+     ✓ B-FUZZ seed 20261011 network 2182 (chords 0.29° apart from the frame corner, bands of 26 and 37 cm, thinner than the attraction): the one overlay refuses; the staged region is an attracted case (§3.7) — within an overlay’s move of the vertex-only band — and commits 865ms
+   ✓ C-0380 (2): the census’s two promises — a refused edge spines’ kerb stays refused; the reach test reads a profile band’s wider end (4)
+     ✓ B-FUZZ seed 20261011 draw 1525 face 1: the edge spines’ kerb refuses, so kerb(F) refuses with it (never ok([])) and corridorUnion refuses, nothing written (never F all band) 659ms
+ ✓ |kernel| test/arr/booleans-buffers/booleans.test.ts (30 tests) 4253ms
+   ✓ a property over random rectangles (inclusion–exclusion within the split tolerance of §3.7) (1)
+     ✓ area(A ∪ B) + area(A ∩ B) = area(A) + area(B), and xor = union − intersection 3674ms
+ ✓ |kernel| test/arr/bands/tileRings.test.ts (7 tests) 1712ms
+   ✓ tileRings (§3.4 the seed clip) (7)
+     ✓ random rectangles: each ring’s pieces are it less every earlier ring, exactly; the pieces never overlap 1530ms
+stdout | test/arr/bands/register.test.ts > the refusal register (N-44 (4)): each case refuses cleanly, and every refusal still met replays on insertChain alone > every case refused in a PR-size B-FUZZ run (refusals.json): typed, no throw, nothing written, insertChain's
+REGISTER case 66 bandUnion insertChain insert: no route from (2806, 3986) to (3823, 4000) keeps cle CAUSE replays E_INVARIANT insert: no route from (2806, 3986) to (3823, 4000) keeps cle
+REGISTER case 67 corridorUnion insertChain arr: a part edge no route laid crosses a face of F deeper th CAUSE no-route part 1: no-route from (2691, 20)
+REGISTER case 107 bandUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 1: displaced (6, 1382) -> (32, 1382) 26 cm onto a vertex it made
+REGISTER case 132 bandUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 0: displaced (5, 2091) -> (30, 2091) 25 cm onto a vertex it made; displaced (2270, 955) -> (2290, 964) 21.93 cm onto an L2 vertex
+REGISTER case 144 corridorUnion insertChain insert: no route from (21, 752) to (0, 1569) keeps clearance CAUSE replays E_INVARIANT insert: no route from (21, 752) to (0, 1569) keeps clearance
+REGISTER case 194 bandUnion insertChain insert: no route from (3063, 3980) to (3939, 4000) keeps cle CAUSE replays E_INVARIANT insert: no route from (3063, 3980) to (3939, 4000) keeps cle
+REGISTER case 198 bandUnion insertChain arr: a part edge no route laid crosses a face of F deeper th CAUSE no-route part 1: no-route from (3885, 3990)
+REGISTER case 203 kerb insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 3: displaced (16, 962) -> (47, 962) 31 cm (fallback) onto a vertex it made
+REGISTER case 204 corridorUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 3: displaced (16, 962) -> (47, 962) 31 cm (fallback) onto a vertex it made
+REGISTER case 236 bandUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 3: displaced (3989, 3749) -> (3964, 3749) 25 cm onto a vertex it made
+REGISTER case 262 bandUnion insertChain insert: no route from (0, 1589) to (27, 1605) keeps clearanc CAUSE replays E_INVARIANT insert: no route from (0, 1589) to (27, 1605) keeps clearanc
+REGISTER case 283 corridorUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 5: displaced (3993, 2793) -> (3964, 2793) 29 cm (fallback) onto a vertex it made
+REGISTER case 291 bandUnion insertChain arr: a kept face of the dry-run holds a point of a part deep CAUSE displaced part 0: displaced (3583, 3978) -> (3583, 3953) 25 cm onto a vertex it made
+register refusals.json: 323 cases; still refused per operation and class {"bandUnion":{"insertChain":8,"own":0},"corridorUnion":{"insertChain":4,"own":0},"kerb":{"insertChain":1,"own":0}}
+
+ ✓ |kernel| test/arr/bands/register.test.ts (3 tests) 15713ms
+   ✓ the refusal register (N-44 (4)): each case refuses cleanly, and every refusal still met replays on insertChain alone (3)
+     ✓ every case refused in a PR-size B-FUZZ run (refusals.json): typed, no throw, nothing written, insertChain's 15341ms
+stdout | test/arr/bands/shadow.test.ts > LINES 3 – 5: the shadow serves nothing — each read off and on, equal in all it served, wrote and counted > a corpus slice: B-FUZZ chord networks (10), every live L1 face, and the children of three S8-style cuts per network
+SHADOW corpus: 10 networks, 82 reads compared off / on, 28 cut children
+
+ ✓ |kernel| test/arr/bands/shadow.test.ts (9 tests) 2481ms
+   ✓ LINE 1: the hook — one start, then one done, per read (kerb.ts setReadShadow; a recording ReadShadow, no shadow.ts) (5)
+     ✓ every read of line 8's fixtures: start, then done (readKerb and kerb()) 474ms
+   ✓ LINES 3 – 5: the shadow serves nothing — each read off and on, equal in all it served, wrote and counted (4)
+     ✓ every live L1 face of line 8's fixtures 727ms
+     ✓ a corpus slice: B-FUZZ chord networks (10), every live L1 face, and the children of three S8-style cuts per network 902ms
+ ✓ |kernel| test/arr/booleans-buffers/growth.test.ts (3 tests) 650ms
+   ✓ the scratch overlay reads the vertex columns after its last allocation (N-53 (5)) (3)
+     ✓ booleans, buffer, offsetFace and insetRing under planted growth equal their default-size results 549ms
+ ✓ |kernel| test/arr/bands/representation.test.ts (2 tests) 397ms
+ ✓ |kernel| test/arr/bands/switch-prod.test.ts (2 tests) 253ms
+ ✓ |kernel| test/arr/bands/thin.test.ts (9 tests) 50ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/restage.test.ts > the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) > N1 (round S11 NEAR, random seed): face 2’s tip stands on way:1’s band edge, not 84 cm inside its round end
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "449,0 712,0 2390,92 2425,85 2455,65 2475,35 2482,0 4000,0 4000,2553 447,72",
++   "2482,0 4000,0 4000,2553 447,69 448,15 2390,92 2425,85 2455,65 2475,35",
+  ]
+
+ ❯ test/arr/bands/restage.test.ts:104:21
+    102|     const f2 = r.reads.get(2) as Read;
+    103|     // the census refused (one savepoint) and the restaged read was ac…
+    104|     expect(f2.kerb).toEqual(['449,0 712,0 2390,92 2425,85 2455,65 2475…
+       |                     ^
+    105|     // round S16 (C-0430): its region holds a vertex deeper than attra…
+    106|     // third savepoint); that read is not shallower, so the restaged r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/arr/bands/restage.test.ts > the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) > N2 (round S11 NEAR, random seed): face 0’s kerb leaves way:2’s end cap whole, not its sliver kept 492 cm into it
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "0,0 4000,0 4000,71 3972,71 3972,99 3948,3321 3915,3341 3878,3374 3854,3416 3843,3464 3452,3971 3453,4000 0,4000",
++   "0,0 4000,0 4000,71 3972,71 3972,150 3971,202 3971,253 3970,304 3970,407 3969,458 3969,561 3968,612 3968,664 3967,715 3967,818 3966,869 3966,972 3965,1023 3965,1074 3964,1126 3964,1228 3963,1280 3963,1331 3962,1382 3962,1485 3961,1536 3961,1639 3960,1690 3960,1742 3959,1793 3959,1896 3958,1947 3958,2050 3957,2101 3957,2152 3956,2203 3956,2306 3955,2357 3955,2409 3954,2460 3954,2563 3953,2614 3953,2717 3952,2768 3952,2819 3951,2871 3951,2973 3950,3025 3950,3076 3949,3127 3949,3230 3948,3281 3947,3330 3915,3341 3878,3374 3854,3416 3843,3464 3482,3932 3452,3971 3453,4000 0,4000",
+  ]
+
+ ❯ test/arr/bands/restage.test.ts:134:21
+    132|     // savepoint) — the corner where way:1's strip edge (x = 3948 at y…
+    133|     // where the restaged read of round S11 left it on way:1's CENTREL…
+    134|     expect(f0.kerb).toEqual(['0,0 4000,0 4000,71 3972,71 3972,99 3948,…
+       |                     ^
+    135|     expect(f0.saves).toBe(1);
+    136|     expect(f0.census).toEqual({ face: 0, reaching: ['way:way:2'], refu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  2 failed | 121 passed (123)
+   Start at  11:15:41
+   Duration  18.59s (tests 85%, transform 9%, import 4%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-06-s14/chain2/rel/09.json

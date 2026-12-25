@@ -1,0 +1,15 @@
+  step 0 L2 dem 0 work 36 sha c7198f9ded77
+  step 1 L4 dem 0 work 4 sha a6f9b01681ac
+  step 2 L4 dem 0 work 6 sha 3a7b7ea29caf
+  step 3 L3 dem 0 work 8 sha 3a7b7ea29caf
+  step 8 L3 dem 0 work 21 sha 0418455b9b62
+  step 9 L4 dem 0 work 4 sha ef8ee25daafb
+  step 10 L4 dem 0 work 0 sha 0418455b9b62
+  step 11 L2 dem 0 work 100 sha 6ea8257b1535
+L0 f0 kind 0 owner -1 stage 0 parent - outerH 0 holesH [] | outer 0,0 4000,0 4000,4000 0,4000 | holes 
+L1 f0 kind 0 owner -1 stage 0 parent 0 outerH 0 holesH [] | outer 0,0 4000,0 4000,4000 0,4000 | holes 
+L2 f0 kind 0 owner -1 stage 0 parent 0 outerH 0 holesH [] | outer 0,0 4000,0 4000,4000 0,4000 | holes 
+L3 f0 kind 0 owner -1 stage 0 parent 0 outerH 0 holesH [] | outer 0,0 4000,0 4000,4000 0,4000 | holes 
+7824 ok 8 0 c98aefc95b99702d9fbf
+TOTAL {"seqs":1,"commits":8,"demoting":0,"most":0,"bad":0,"refused":{"E_KEPT":8},"kinds":{},"dem0":0,"multi":0}
+[1s]

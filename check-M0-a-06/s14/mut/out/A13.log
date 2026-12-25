@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-06/s14/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 508991145 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=508991145 draws the same cases (Q96, C-0057)
+ ✓ |kernel| test/tx/demotion.test.ts (21 tests) 8689ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1144ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 816ms
+   ✓ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     ✓ 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 6033ms
+ ✓ |kernel| test/tx/hardening.test.ts (15 tests) 598ms
+ ✓ |kernel-tiny| test/tx/demotion.test.ts (21 tests) 8665ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1040ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 881ms
+   ✓ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     ✓ 100 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 6209ms
+ ✓ |kernel-tiny| test/tx/hardening.test.ts (15 tests) 807ms
+   ✓ S7: a batch on an arena whose index was rebuilt (every record in a partition, as after a load, §3.9) commits as on the incremental index (3)
+     ✓ regression 51 × 15 485 863 (default mix), 20 batches 352ms
+
+ Test Files  4 passed (4)
+      Tests  72 passed (72)
+   Start at  09:06:55
+   Duration  23.06s (tests 83%, transform 12%, import 3%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-06/s14/mut/out/A13.json

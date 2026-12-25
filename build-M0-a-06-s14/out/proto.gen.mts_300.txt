@@ -1,0 +1,4 @@
+100 8s bad 0 dem 140 commits 2155
+200 15s bad 0 dem 262 commits 4437
+300 22s bad 0 dem 383 commits 6646
+/home/user/maps-scratch/waves/build-M0-a-06-s14/proto/plat/packages/kernel {"seqs":300,"commits":6646,"demoting":383,"mostDem":20,"batchesRm2":210,"refused":{"E_KEPT":334},"undone":330,"bad":0,"mism":{},"ops":{"ins":4581,"rm":3664,"add":579,"ins E_KEPT":2277,"unadd":327,"str":275,"str E_DEGENERATE":208,"rm E_LEVEL":1,"add E_LEVEL":3},"kinds":{},"thr":{},"seeds":[],"reDem":0,"l":{},"holesMost":0} digest 19781b3c5bb686aa6d4f3bdf

@@ -1,0 +1,2 @@
+tree own4-tree-1 /home/user/maps-scratch/waves/check-M0-a-06/s14/probe/own4.mts 2500 1
+tree own4-tree-2 /home/user/maps-scratch/waves/check-M0-a-06/s14/probe/own4.mts 2500 30001 0
