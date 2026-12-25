@@ -6,19 +6,19 @@
 // * F-WALL E_SELF_INTERSECT "F-WALL: the trace touches itself after the re-offset and union-simplify rungs; the later
 //   rungs are M1's (§5.2; C-0085)" — 32 relief-60 seeds in each configuration and 4 relief-3000 seeds in each: in every
 //   one the boundary as given is a lawful trace and the touches are the pull's own (its offsets along each vertex's
-//   normal cross at a sharp bend) — OUR OWN INTERMEDIATE; the trace now re-runs steps (2) – (3) with them undone (the
-//   pull untangled, else the boundary unpulled, smoothed kept simple), so every seed commits; on five of the runs (relief-60
-//   default 67 and 197, coarse 67, 84 and 149) the ring after the water splice touched itself as well — a graze's cut
-//   point kept 1 – 8 cm from the shore vertex it meets, the side between them shorter than the touch — and the re-run
-//   takes the ring with such points merged (`mergedNear`, the gates and the crossings' banks kept);
+//   normal cross at a sharp bend) — OUR OWN INTERMEDIATE. Round S6 undid them in retries; since round S10 (C-0650) the wall
+//   is not pulled at all and stands on its course;
 // * E_DEGENERATE `empty` — 25 relief-3000 seeds in each configuration: `layStrips` inserted a two-point setback chain 26 –
 //   34 cm long whose ends the insertion's attraction landed on one vertex (§3.6 step 2); such a chain bounds nothing and
 //   is no longer laid, so every seed commits.
 // Round S8 adds a cell (C-0567): relief-60 coarse seed 242, met in the site runs of 2026-12-22. Its third crossing's far
 //   bank was settled onto a spit of the near one, so the wall's next side ran over open water and S3 was refused under the
 //   F-WALL text; the crossing is now routed along its banks.
+// Round S10 adds four towns the course was asked for (C-0650): relief-60 coarse 305, refused at S3 on the pulled line; relief-60
+//   default 156 and coarse 197, the two whose edge alone gives no lawful trace at S5; relief-60 coarse 330, whose fourth
+//   gate's street meets the wall too far off.
 // Each seed is derived through S1 – S3 on the committed tree (S4 on stubbed). THE COST (N-72): one derivation is 15 – 110 s
-// at one worker on this machine (S1's hydrology the most of it), and the seven cells hold 123 of them: about two and a
+// at one worker on this machine (S1's hydrology the most of it), and the nine cells hold 127 of them: about two and a
 // half hours. The whole lists run where PLAT_SITE_SEEDS is `full` (the nightly's setting); else each cell's first seed,
 // the others registered as skipped.
 import { describe, expect, it } from 'vitest';
@@ -43,7 +43,7 @@ const BLUEPRINTS: Record<Fixture, BaseBlueprint> = {
   } as unknown as BaseBlueprint,
 };
 
-/** The before-round refusals, by class and configuration (summaries/M0-e-06.json at e-06 S3's landing; the last cell round S8's). */
+/** The before-round refusals, by class and configuration (summaries/M0-e-06.json at e-06 S3's landing; the last three cells rounds S8's and S10's). */
 const CELLS: readonly { cls: 'F-WALL' | 'E_DEGENERATE'; fixture: Fixture; config: Config; seeds: readonly number[] }[] = [
   { cls: 'F-WALL', fixture: 'relief-60', config: 'default', seeds: [16, 19, 20, 21, 31, 33, 35, 41, 43, 45, 48, 61, 67, 69, 73, 77, 82, 85, 86, 90, 112, 116, 117, 121, 128, 131, 143, 146, 163, 173, 194, 197] },
   { cls: 'F-WALL', fixture: 'relief-60', config: 'coarse', seeds: [16, 19, 20, 21, 33, 35, 41, 44, 45, 48, 62, 67, 69, 73, 76, 82, 84, 85, 86, 90, 112, 116, 117, 121, 128, 131, 143, 146, 149, 153, 163, 194] },
@@ -53,6 +53,9 @@ const CELLS: readonly { cls: 'F-WALL' | 'E_DEGENERATE'; fixture: Fixture; config
   { cls: 'E_DEGENERATE', fixture: 'relief-3000', config: 'coarse', seeds: [6, 7, 10, 12, 13, 23, 25, 38, 50, 58, 60, 69, 78, 91, 100, 127, 138, 158, 165, 166, 179, 180, 189, 194, 199] },
   // Round S8's: the far bank settled onto the near one's spit (C-0567).
   { cls: 'F-WALL', fixture: 'relief-60', config: 'coarse', seeds: [242] },
+  // Round S10's (C-0650).
+  { cls: 'F-WALL', fixture: 'relief-60', config: 'default', seeds: [156] },
+  { cls: 'F-WALL', fixture: 'relief-60', config: 'coarse', seeds: [305, 197, 330] },
 ];
 
 /** The whole lists, or each cell's first seed (support.ts). */

@@ -1,7 +1,7 @@
 // M0-c-02 hardening round S7 — Q173 with Q187 (a), bar (a): the eight CITY runs of the site family whose stage-2 trace
 // S5 refused before the round (C-0556): relief-60 seed 118 and relief-3000 seeds 32, 81 and 188, each in the default
 // and the coarse configuration (M0-e-06's fixtures; checks/M0-c-04-s6-evidence/q173-diagnosis.txt). The growth stage
-// handed each a clean boundary, each gate crossed square to its way; the trace's pull, smoothing and simplify closed the
+// handed each a clean boundary, each gate crossed square to its way; the trace's pull (gone since C-0650), smoothing and simplify closed the
 // line into a V of 12° – 43° at a gate and the insertion attracted both legs onto the way's vertex 55 – 91 cm beside it:
 // `(wall, enceinte:2) branches` (118, 81) or `trace: gate gate:N is not on the committed trace at its point` (32, 188).
 // With each gate's floor held (100°, the simplify's; C-0556) every run commits its stage-2 trace: every gate on the

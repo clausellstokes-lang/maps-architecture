@@ -4,8 +4,9 @@
 // glacis (15 m), both read from walls.json's era row, never inlined — each stopping at the corridor of every way it
 // meets, so each strip between two stops is one L1 face, owned by `wall_strip:<enceinte>-<side>` (C-0226 (9)).
 //
-// The lines are the kernel's `buffer` of the committed trace at each width (round joins; the inner line the buffer's
-// hole, the outer its outer ring), cut by the stops (C-0226 (10)): a main gate's stop is its way's corridor, a band of
+// The lines are the kernel's `buffer` of the committed trace at each width (the exact engine, C-0650; round joins; the
+// inner line its rings inside the trace, the outer those outside: a pocket outside the wall wider than twice the strip has
+// a line of its own), cut by the stops (C-0226 (10)): a main gate's stop is its way's corridor, a band of
 // the corridor's half-width about the way's centreline (flat ends); a water gate's stop is the water itself (the river is
 // its corridor, C-0087: the line ends on the shore and the shore closes the strip); and, given the frame, the map border
 // (the glacis line ends on it; where the border cut it short of a corridor, a cap runs from the trace out along the way
@@ -124,7 +125,7 @@ export function traceLine(enceinte: Pick<Enceinte, 'trace'>, k: Kernel, key: Pla
 
 /** A way's corridor as a region: the buffer of the way's centreline by its half-width (flat ends). */
 function corridorRings(s: Extract<StripStop, { kind: 'way' }>): KernelResult<XY[][]> {
-  const b = buffer([s.path.map((q) => lat(q))], s.halfWidthCm, 'round', 'flat');
+  const b = buffer([s.path.map((q) => lat(q))], s.halfWidthCm, 'round', 'flat', { by: 'exact' });
   if (!b.ok) return err(b.code, b.detail);
   return { ok: true, value: b.value.map((r) => openRing(r)), warnings: [] };
 }
@@ -499,19 +500,25 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
     const big = r * 2 + reach;
     regions.push([[{ x: -big, y: -big }, { x: big, y: -big }, { x: big, y: big }, { x: -big, y: big }], [...f]]);
   }
-  const lines = (w: number): { inner: XY[][]; outer: XY[][] } | null => {
-    const b = buffer([closedTrace], w, 'round', 'round');
-    if (!b.ok) return null;
+  // An empty region or an empty side is 'collapsed'; any other refusal of the engine keeps its own words (C-0650).
+  const collapsed = { ok: false, code: 'E_DEGENERATE', detail: 'collapsed' } as const;
+  const lines = (w: number): KernelResult<{ inner: XY[][]; outer: XY[][] }> => {
+    const b = buffer([closedTrace], w, 'round', 'round', { by: 'exact' });
+    if (!b.ok) return b.code === 'E_DEGENERATE' && b.detail === 'empty' ? collapsed : err(b.code, b.detail);
     const inner: XY[][] = [];
     const outer: XY[][] = [];
-    for (const ring of b.value) (area2(ring) < 0 ? inner : outer).push(ccw(openRing(ring)));
-    return { inner, outer };
+    // By the side of the trace it lies on: a pocket outside the wall wider than twice the strip has a line of its own, and
+    // it is a hole of the buffered band as the inner line is.
+    for (const ring of b.value) (inside(trace, ring[0]) ? inner : outer).push(ccw(openRing(ring)));
+    return { ok: true, value: { inner, outer }, warnings: [] };
   };
-  const inW = lines(widths.inner);
-  const outW = lines(widths.outer);
-  if (inW === null || outW === null || inW.inner.length === 0 || outW.outer.length === 0) {
-    return { ok: false, code: 'E_DEGENERATE', detail: 'collapsed' };
-  }
+  const inLines = lines(widths.inner);
+  if (!inLines.ok) return err(inLines.code, inLines.detail);
+  const outLines = lines(widths.outer);
+  if (!outLines.ok) return err(outLines.code, outLines.detail);
+  const inW = inLines.value;
+  const outW = outLines.value;
+  if (inW.inner.length === 0 || outW.outer.length === 0) return collapsed;
   const regionsInner = regions.slice(0, frameAt);
   // The corridors' rings inside each side's band (RQ5): the ring pieces outside the band's complement (beyond the trace,
   // beyond the line), outside every other corridor, the water and (outside) the frame.

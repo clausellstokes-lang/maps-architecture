@@ -3,7 +3,7 @@
 // bank pin (−13928, −90189) passes the shore vertex (−13908, −90171), 27 cm along the shore and 11 cm off the chord,
 // through which the insertion would route it (§3.6 step 3) — a 27 cm shore edge carrying wall_gate, then a 47.25 m wet
 // side ending on one pin only. So the banks are settled on the arena's vertices before they are pinned (water.ts), and
-// the strategy's proofs are strict: a crossing with no clear chord is refused before the pull, and inside the batch each
+// the strategy's proofs are strict: a crossing with no clear chord is refused before the batch, and inside the batch each
 // water gate's wall_gate run must be exactly one edge joining its two gate_end vertices (E_INVARIANT `water`, nothing
 // written). The strict reading here is M0-e-06's receipt's, measured from the arena's own tables: a wall edge over the
 // water (sampled every 25 cm, strictly inside and more than 2 cm from the shore) is gated only when it carries exactly
@@ -61,7 +61,6 @@ describe('the relief-60 CITY seed 9 stage-2 replay: gate:w0\'s chord from pin to
     plaza: [number, number][];
     core: [number, number][][];
     water: { body: string; ring: [number, number][]; within: [number, number] };
-    costs: Record<string, number>;
   }
   const fx = JSON.parse(readFileSync(new URL('./fixtures/relief60-s9-stage2.json', import.meta.url), 'utf8')) as Fixture;
   const pts = (l: readonly [number, number][]): LatticePoint[] => l.map(([x, y]) => P(x, y));
@@ -71,7 +70,7 @@ describe('the relief-60 CITY seed 9 stage-2 replay: gate:w0\'s chord from pin to
   const SHORE_V = P(-13908, -90171);
   const FAR_PIN = P(-9391, -88784);
 
-  function replay(stub?: readonly LatticePoint[]): { plat: ReturnType<typeof kernelFor>['plat']; water: WaterSet; r: ReturnType<typeof traceBase>; misses: Pt[] } {
+  function replay(stub?: readonly LatticePoint[]): { plat: ReturnType<typeof kernelFor>['plat']; water: WaterSet; r: ReturnType<typeof traceBase> } {
     const base = smallSite(1);
     const site = { ...base, frame: fx.frame as unknown as typeof base.frame };
     const { plat, k } = kernelFor(site);
@@ -79,24 +78,16 @@ describe('the relief-60 CITY seed 9 stage-2 replay: gate:w0\'s chord from pin to
     const water = handBuildWater(k, RING, fx.water.body, P(fx.water.within[0], fx.water.within[1]));
     if (stub !== undefined) handBuildWall(k, stub);
     const gates: GateSite[] = fx.gateSites.map((g) => ({ ordinal: g.ordinal, at: P(g.at[0], g.at[1]), bearingCdeg: g.bearingCdeg as GateSite['bearingCdeg'], kind: 'main', forced: false }));
-    // The captured field (recaptured about the settled bank, N-21): a point it lacks is recorded, and reads 0.
-    const misses: Pt[] = [];
     const r = traceBase(pts(fx.boundary), gates, [], site.terrain, water, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, {
       stage: 2,
       enceinteId: 'enceinte:2',
       core: [pts(fx.plaza), ...fx.core.map(pts)],
-      costField: (p) => {
-        const v = fx.costs[`${String(p.x)},${String(p.y)}`];
-        if (v === undefined) misses.push({ x: p.x, y: p.y });
-        return v ?? 0;
-      },
     });
-    return { plat, water, r, misses };
+    return { plat, water, r };
   }
 
   it('commits with every water gate\'s chord one wall edge from gate_end 0 to gate_end 1: 0 ungated wet sides under the strict reading', () => {
-    const { plat, r, misses } = replay();
-    expect(misses).toEqual([]);
+    const { plat, r } = replay();
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     const wgs = r.value.traced.waterGates;
@@ -123,7 +114,7 @@ describe('the relief-60 CITY seed 9 stage-2 replay: gate:w0\'s chord from pin to
     expect(edgesWith(plat, 'wall_gate', 'gate:w0').map((e) => [e.a, e.b])).toEqual([expect.arrayContaining([SHORE_V, FAR_PIN])]);
   }, 300_000);
 
-  it('the twin with the pin withheld — a stage-1 wall vertex in the water 10 cm off the chord, no shore vertex to settle on — is refused E_INVARIANT `water` before the pull, nothing written', () => {
+  it('the twin with the pin withheld — a stage-1 wall vertex in the water 10 cm off the chord, no shore vertex to settle on — is refused E_INVARIANT `water` before the batch, nothing written', () => {
     // A stub of stage 1's wall from 9.6 cm off gate:w0's chord (at 40 % of it) 3 m out into the river.
     const { plat, r } = replay([P(-12104, -89607), P(-12189, -89329)]);
     expect(r.ok).toBe(false);

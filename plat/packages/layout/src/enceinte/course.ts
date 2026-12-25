@@ -1,6 +1,6 @@
 // The course of a wall, one function (§4.4 S5a *Trace* (2), (3); §4.2 S3 (9); C-0645; M0-c-02). `layCourse` takes a
-// stage's rounded edge, its streets, the standing ways, the water and the ground and gives the wall's whole line. Nothing
-// calls it yet: the strategies are switched to it in the item's next round.
+// stage's rounded edge, its streets, the standing ways, the water and the ground and gives the wall's whole line. Stage 1's
+// wall is laid by it (commit.ts `courseOf`, C-0650); the later walls' call is growth/'s.
 //
 // * The points stand at most `pointSpacingCm` apart along the edge, straight between them, with one on each side of every
 //   anchor: a spacing from a water crossing, 1.1 spacings from a gate, for a gate's turn is read over 70 m arms and the

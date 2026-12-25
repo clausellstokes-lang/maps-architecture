@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { booleans, buffer, roleNamed, STAGES, type KernelTx, type LatticePoint, type Seed, type StageId } from '@plat/kernel';
 import type { GateSite } from '@plat/model';
 import { baseArena, commitOuterRing, commitS3Batch, createRegistry, flatFixture, layStrips, registerBase, RIVER_BLUEPRINT, run, s3Slice, siteContext, stripWidths, traceBase, WAY_SPAN_NODES, type BaseBlueprint, type PipelineStage, type S3Commit } from '../../src/index.js';
-import { closedChain, commitSite, densify, edgesWith, GROUND, insideRing, kernelFor, ringDist, segDist, smallCommitted, smallSite, WALL, wallsWith, type Committed } from './support.js';
+import { closedChain, commitSite, densify, edgesWith, GROUND, insideRing, kernelFor, P, ringDist, segDist, smallCommitted, smallSite, WALL, wallsWith, type Committed } from './support.js';
 
 /** The faces an owner holds at L1 and their outer rings. */
 function ownedFaces(c: Committed, owner: string): { face: number; ring: LatticePoint[] }[] {
@@ -149,12 +149,15 @@ describe('the strips (C-0033)', () => {
     expect(stripWidths(row)).toEqual({ inner: 800, outer: 1500 });
     expect(c.commit.strips.widthsCm).toEqual({ inner: 800, outer: 1500 });
     const wall = closedChain(c.plat, WALL);
-    // Each line's vertices (its caps aside) at its width from the wall: the median within 2 cm, every one within the
-    // kernel buffer's join accuracy (15 cm).
-    const distances = (lines: readonly (readonly LatticePoint[])[]): number[] => lines.flatMap((l) => l.slice(2, -2).map((q) => ringDist(q, wall))).sort((a, b) => a - b);
+    // Each line's vertices away from the roads (at a road the line is capped along the corridor's edge, 7 m from its middle)
+    // at its width from the wall: the median within 2 cm, every one within 15 cm.
+    const roads = c.slice.routes.map((r) => r.nodes.map((n) => c.slice.lattice.points[n]));
+    const clear = (q: LatticePoint): boolean => roads.every((r) => r.slice(1).every((b, i) => segDist(q, r[i], b) > 740));
+    const distances = (lines: readonly (readonly LatticePoint[])[]): number[] => lines.flatMap((l) => l.filter(clear).map((q) => ringDist(q, wall))).sort((a, b) => a - b);
     const median = (d: readonly number[]): number => d[Math.floor(d.length / 2)];
     const di = distances(c.commit.strips.lines.inner);
     const dout = distances(c.commit.strips.lines.outer);
+    expect(Math.min(di.length, dout.length)).toBeGreaterThan(10);
     expect(Math.abs(median(di) - 800)).toBeLessThanOrEqual(2);
     expect(Math.abs(median(dout) - 1500)).toBeLessThanOrEqual(2);
     expect(Math.min(...di)).toBeGreaterThanOrEqual(785);
@@ -218,7 +221,7 @@ describe('the strips at the map border and from the arena alone', () => {
     const west = -site.frame.widthCm / 2 + 1000;
     const boundary = densify([[west, -30000], [-40000, -30000], [-40000, 30000], [west, 30000]]);
     const gates = [[west, 0], [-40000, 0]].map(([x, y], i) => ({ ordinal: i, at: { x, y } as LatticePoint, bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main' as const, forced: false }));
-    const t = traceBase(boundary, gates, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, { costField: () => 0 });
+    const t = traceBase(boundary, gates, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k);
     expect(t.ok).toBe(true);
     if (!t.ok) return;
     const stops = [
@@ -414,10 +417,10 @@ describe('steep towns: one corridor a road (Q244, Q280; C-0567)', () => {
     expect(Math.max(...sides)).toBeLessThan(10_000);
   }, 300_000);
 
-  it('seed 1: no line loose, 4 inner and 7 outer strips (742 m loose in 7 runs before the round, 1 inner and 5 outer strips)', () => {
+  it('seed 1: no line loose, 3 inner and 4 outer strips round three gates (742 m loose in 7 runs before round S8, 1 inner and 5 outer strips)', () => {
     const { strips, warnings } = throughS3(1);
     expect(strips.loose).toEqual([]);
-    expect(strips.faces).toEqual({ inner: 4, outer: 7 });
+    expect(strips.faces).toEqual({ inner: 3, outer: 4 });
     expect(warnings).not.toHaveProperty('W_SETBACK_LOOSE');
   }, 300_000);
 
@@ -427,4 +430,29 @@ describe('steep towns: one corridor a road (Q244, Q280; C-0567)', () => {
     expect(strips.loose[0].lengthCm).toBeLessThan(100);
     expect(warnings).not.toHaveProperty('W_SETBACK_LOOSE');
   }, 300_000);
+});
+
+describe('a pocket outside the wall (C-0650)', () => {
+  it('wider than twice the strip it has a setback line of its own, on the outer side: the strip ends there and the pocket\'s middle is nobody\'s', () => {
+    // A 600 m square with a pocket of 120 m by 100 m in its north side behind a mouth 10 m wide.
+    const site = smallSite(2);
+    const { k } = kernelFor(site);
+    expect(commitOuterRing(site, k).ok).toBe(true);
+    const line = ([[-30000, -30000], [30000, -30000], [30000, 30000], [500, 30000], [500, 25000], [6000, 25000], [6000, 15000], [-6000, 15000], [-6000, 25000], [-500, 25000], [-500, 30000], [-30000, 30000]] as const).map(([x, y]) => P(x, y));
+    const t = traceBase(line, [], [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, { laid: { line, edge: line, crossings: [] } });
+    if (!t.ok) throw new Error(`${t.code} ${t.detail}`);
+    const r = layStrips(t.value, site.tables.table('walls').row('era.default'), k, { stops: [] });
+    if (!r.ok) throw new Error(`${r.code} ${r.detail}`);
+    expect([r.value.lines.inner.length, r.value.lines.outer.length]).toEqual([1, 2]);
+    expect(r.value.faces).toEqual({ inner: 1, outer: 1 });
+    expect(r.value.loose).toEqual([]);
+    const at = (x: number, y: number): string | null => {
+      const loc = k.geom.pointLocate(GROUND, 1, P(x, y));
+      return loc.on === 'face' ? k.view(GROUND, 1).owner(loc.face) : 'no face';
+    };
+    expect(at(0, 20000)).toBeNull();
+    expect(at(0, 15500)).toBe('wall_strip:1-outer');
+    expect(at(0, 14500)).toBe('wall_strip:1-inner');
+    expect(at(0, 0)).toBeNull();
+  }, 60_000);
 });

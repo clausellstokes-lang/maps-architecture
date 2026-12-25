@@ -2,32 +2,40 @@
 // line that stands a hand's breadth beyond a side takes the side with it (§3.6 steps 2 – 3, up to 2 · √2 · attractCm =
 // 73.54 cm), and the batch's own proof refuses the town, a lawful one. `traceBase` ends that refusal in a tag, and the
 // callers — `traceWithStrips` here, `traceStage` in test/growth/s5ab/second-try.test.ts — answer the tag, and nothing else,
-// by one more call with a slack: the line made 74 cm inside the band, the whole band proved. On a round town 300 m in
-// radius whose cost surface pulls the wall inward as far as the band lets it.
-import { describe, expect, it } from 'vitest';
+// by one more call with a slack: the line made 74 cm inside the band, the whole band proved. On a round town 690 m in
+// radius whose simplify is let run (walls.json's minimum segment at 400 m here) until the band stops it: its chords stand
+// nearly 40 m inside the circle. The slack reaches the traced line alone, so stage 1's course is switched off here
+// (course.js replaced by itself with that answer); laid.test.ts shows that a course refused gets no second try.
+import { describe, expect, it, vi } from 'vitest';
 import { err, LATTICE, STAGES, type Kernel, type KernelTx, type LatticePoint, type Plat, type StageId } from '@plat/kernel';
 import type { GateSite } from '@plat/model';
-import type { CostField, S3Slice } from '../../src/index.js';
+import type { S3Slice } from '../../src/index.js';
 import { commitOuterRing, commitS3Batch, s3Slice, siteContext, traceBase } from '../../src/index.js';
 import { traceWithStrips } from '../../src/enceinte/commit.js';
 import { BAND_MOVED_TAG, BAND_SLACK_CM, bandMoved } from '../../src/enceinte/trace.js';
-import { closedChain, GROUND, kernelFor, maxDeparture, P, smallSite } from './support.js';
+import { closedChain, edgesWith, GROUND, kernelFor, maxDeparture, P, smallSite, wallsWith } from './support.js';
+
+vi.mock('../../src/enceinte/course.js', async (importOriginal) => ({ ...(await importOriginal<typeof import('../../src/enceinte/course.js')>()), layCourse: () => ({ why: 'few points' }) }));
 
 const S4_L1: KernelTx = { key: GROUND, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: STAGES.S4 as StageId }, stage: STAGES.S4 as StageId, rederivesFrom: STAGES.S4 as StageId, workLimit: 1_000_000 };
 const BAND = 4000;
-const R = 30000;
-const CIRCLE = Array.from({ length: 155 }, (_u, i) => P(Math.round(R * Math.cos((2 * Math.PI * i) / 155)), Math.round(R * Math.sin((2 * Math.PI * i) / 155))));
-const inward: CostField = (q) => Math.hypot(q.x, q.y) / 100;
+const R = 69000;
+const CIRCLE = Array.from({ length: 240 }, (_u, i) => P(Math.round(R * Math.cos((2 * Math.PI * i) / 240)), Math.round(R * Math.sin((2 * Math.PI * i) / 240))));
+/** The small site with the simplify's minimum segment at 400 m. */
+const SITE = () => smallSite(2, { tables: wallsWith('trace', 'simplifyMinSegmentM', 400) });
 const GATES: GateSite[] = [{ ordinal: 0, at: CIRCLE[0], bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false }];
 const WALL = { role: 'wall', entity: 'enceinte:1' };
 
+/** The small site's plaza, the core of either trace below. */
+const PLAZA = s3Slice(SITE()).plaza.ring;
+
 /** The ways laid (two-point lines), then the round town traced. */
 function traced(ways: readonly (readonly LatticePoint[])[], slack?: number): { r: ReturnType<typeof traceBase>; plat: Plat } {
-  const site = smallSite(2);
+  const site = SITE();
   const { k, plat } = kernelFor(site);
   expect(commitOuterRing(site, k).ok).toBe(true);
   ways.forEach((w, i) => expect(k.tx(S4_L1, (o) => k.geom.insertChain(o, w, [{ role: 'way', entity: `way:${String(i)}` }], 'mandatory', {})).ok).toBe(true));
-  const r = traceBase(CIRCLE, GATES, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, { costField: inward, ...(slack === undefined ? {} : { bandSlackCm: slack }) });
+  const r = traceBase(CIRCLE, GATES, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, { core: [PLAZA], ...(slack === undefined ? {} : { bandSlackCm: slack }) });
   return { r, plat };
 }
 
@@ -58,7 +66,7 @@ const FIRST = beside(lineOf(traced([])), 20);
 
 /** S3's slice on the small site with the round town for its boundary and its one gate's road straight across it. */
 function roundSlice(): S3Slice {
-  const s = s3Slice(smallSite(2));
+  const s = s3Slice(SITE());
   return {
     ...s,
     levelSet: { ...s.levelSet, outline: CIRCLE },
@@ -88,7 +96,7 @@ function town(ways: readonly (readonly LatticePoint[])[], plant?: { n: number; d
   if (!s3.ok) throw new Error(`bandslack.test: ${s3.code} ${s3.detail}`);
   ways.forEach((w, i) => expect(k.tx(S4_L1, (o) => k.geom.insertChain(o, w, [{ role: 'way', entity: `way:${String(i)}` }], 'mandatory', {})).ok).toBe(true));
   const c = counted(k, plant);
-  return { r: traceWithStrips(slice, c.k, GROUND, { bodies: [], bridges: [] }, inward, s3.value.plaza), plat, batches: c.batches() };
+  return { r: traceWithStrips(slice, c.k, GROUND, { bodies: [], bridges: [] }, undefined, s3.value.plaza), plat, batches: c.batches() };
 }
 
 describe('the band under the insertion (C-0567)', () => {
@@ -105,17 +113,22 @@ describe('the band under the insertion (C-0567)', () => {
     expect(a.r.code).toBe('E_INVARIANT');
     expect(a.r.detail).toMatch(/^band: the inserted trace departs from its boundary by more than 4000 cm from -?\d+,-?\d+ \(§4\.2 S3 \(9\); C-0232\) \[band: moved by the insertion\]$/);
     expect(bandMoved(a.r)).toBe(true);
+    expect(edgesWith(a.plat, 'wall')).toEqual([]);
     const b = traced([FIRST.way], BAND_SLACK_CM);
     expect(maxDeparture(lineOf(b), CIRCLE)).toBeLessThanOrEqual(BAND - BAND_SLACK_CM);
     expect(maxDeparture(closedChain(b.plat, WALL), CIRCLE)).toBeLessThanOrEqual(BAND);
   }, 120_000);
 
-  it('a second way beyond the side the second try lays: it commits past the smaller band, within the whole one', () => {
-    const again = beside(lineOf(traced([FIRST.way], BAND_SLACK_CM)), 20);
-    const b = traced([FIRST.way, again.way], BAND_SLACK_CM);
+  it('the slack is the line\'s alone, the proof holds the whole band: a way moves the slack\'s own line past the smaller band and it commits', () => {
+    // At a slack of 5.81 m the line's farthest point stands 8 cm inside the smaller band.
+    const slack = 581;
+    const own = beside(lineOf(traced([], slack)), 20);
+    expect(own.deep).toBeGreaterThan(BAND - slack - 15);
+    expect(own.deep).toBeLessThanOrEqual(BAND - slack);
+    const b = traced([own.way], slack);
     lineOf(b);
     const d = maxDeparture(closedChain(b.plat, WALL), CIRCLE);
-    expect(d).toBeGreaterThan(BAND - BAND_SLACK_CM);
+    expect(d).toBeGreaterThan(BAND - slack);
     expect(d).toBeLessThanOrEqual(BAND);
   }, 120_000);
 
@@ -128,17 +141,18 @@ describe('the band under the insertion (C-0567)', () => {
 });
 
 describe('stage 1\'s second try (`traceWithStrips`; C-0567)', () => {
-  it('the round town with the way beside its wall commits, in three batches: the trace refused, the trace again, the strips', () => {
+  it('the round town with the way beside its wall commits, in two batches: the trace refused, then the trace again with its strips', () => {
     const t = town([FIRST.way]);
     expect(t.r.ok ? 'ok' : t.r.detail).toBe('ok');
-    expect(t.batches).toBe(3);
+    expect(t.batches).toBe(2);
+    if (t.r.ok) expect(t.r.value.traced.report.course).toMatchObject({ laid: false, why: 'few points' });
     expect(maxDeparture(closedChain(t.plat, WALL), CIRCLE)).toBeLessThanOrEqual(BAND);
   }, 120_000);
 
-  it('without the way: one trace batch and the strips\', the line that of the trace alone', () => {
+  it('without the way: one batch, the line that of the trace alone', () => {
     const t = town([]);
     expect(t.r.ok ? 'ok' : t.r.detail).toBe('ok');
-    expect(t.batches).toBe(2);
+    expect(t.batches).toBe(1);
     if (t.r.ok) expect(t.r.value.traced.line).toEqual(lineOf(traced([])));
   }, 120_000);
 

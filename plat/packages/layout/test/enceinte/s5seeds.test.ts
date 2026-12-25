@@ -11,13 +11,17 @@
 //   all seven commit since M0-c-04 S5's held enclosure (C-0475 (2); Q202) — relief-60 default seeds 1 (Q88) and 31, coarse
 //   20, 44 and 67, RIVER from the north 900 ha seeds 1 and 6 (KI-10, R-30). The one left, relief-60 default seed 42, was
 //   ours as well: its stage-2 boundary is simple and clear of the core, and the ring touched itself at a corner cut 32 cm
-//   from its tip; it commits since round S8 (`partedCorners`), so the describe that pinned the refusal is gone. The
-//   message itself stays pinned verbatim by fwall.test.ts's two hand cases. With it, round S8's other town: relief-60
+//   from its tip; so the describe that pinned the refusal is gone. The message itself stays pinned verbatim by
+//   fwall.test.ts's two hand cases. With it, round S8's other town: relief-60
 //   coarse seed 239, whose bank route walked back over the shore the wall already followed.
-// THE COST: 17 derivations, each through S5 15 s – 12 min at one worker on this machine (relief-60's S1 and S5 the most).
-// All run where PLAT_SITE_SEEDS is `full` (N-72); else the RIVER 900 ha cell's three, the others registered as skipped.
+// ROUND S10 (C-0650) takes out the retries that held four of these towns on the edge as it falls (relief-60 default 1 and 42,
+// coarse 1 and 239): their second wall commits once its edge is rounded and its course is asked for, M0-c-04 S9's part of the
+// same change, and not before. It adds the towns the course was measured on: relief-3000 307, relief-60 coarse 305, 307,
+// 330, 343 and 197, default 156, and the small river frame's seed 6, a fixture.
+// THE COST: 27 derivations, each through S5 15 s – 12 min at one worker on this machine (relief-60's S1 and S5 the most).
+// All run where PLAT_SITE_SEEDS is `full` (N-72); else the RIVER 900 ha cell's three and the small frame's one, the others registered as skipped.
 import { describe, expect, it } from 'vitest';
-import { stageText, STAGES, type KernelResult, type Seed } from '@plat/kernel';
+import { stageText, STAGES, type Cm, type KernelResult, type Seed } from '@plat/kernel';
 import type { Scope } from '@plat/model';
 import { riverStrategy, type RiverStrategy } from '@plat/site';
 import { loadWorkLimits, type BaseRung } from '@plat/tables';
@@ -31,6 +35,13 @@ const FULL = siteSeeds() === 'full';
 const RIVER900: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30 } as BaseBlueprint;
 const RIVER_N: BaseBlueprint = { ...RIVER900, site: { ...RIVER_BLUEPRINT.site, river: { inflowBearingCdeg: 0, mouth: 'none' } } } as BaseBlueprint;
 const RELIEF_60: BaseBlueprint = { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null }, terrain: 'base' } as BaseBlueprint;
+
+const RELIEF_3000: BaseBlueprint = {
+  ...RIVER_BLUEPRINT,
+  site: { relief: 'hilly', primitives: [{ kind: 'hill', at: { x: 0 as Cm, y: 0 as Cm }, radiusM: 1200, heightM: 3000 }], river: RIVER_BLUEPRINT.site.river ?? null },
+  terrain: 'base',
+} as BaseBlueprint;
+const SMALL_RIVER = { size: { rung: 'CITY', aspect: 1, areaHa: 30 }, site: { relief: 'plain', river: { inflowBearingCdeg: 27_000, mouth: 'none' } }, terrain: 'base', walledHa: 6 } as unknown as BaseBlueprint;
 
 /** The base registered through S5 (later stages dropped) at `seed`, with S5's own refusal (code and detail); `coarse` the
  * e-06 harness's R12-5 configuration (its RiverStrategy with `hydroCoarsen` on). */
@@ -82,6 +93,12 @@ const COMMITS: readonly { name: string; bp: BaseBlueprint; seeds: readonly numbe
   // Round S8's (C-0567).
   { name: 'the relief-60 site spike, default (the S7 census, its one F-WALL refusal, an acute corner)', bp: RELIEF_60, seeds: [42], reduced: false },
   { name: 'the relief-60 site spike, coarse (the site runs of 2026-12-22: S5 F-WALL, a walk back over followed shore)', bp: RELIEF_60, seeds: [239], reduced: false, coarse: true },
+  // Round S10's (C-0650).
+  { name: 'the small river frame (testkit\'s SMALL_RIVER; S5 F-WALL, the core)', bp: SMALL_RIVER, seeds: [6], reduced: true },
+  { name: 'the relief-3000 site spike, default (S5 `branches`)', bp: RELIEF_3000, seeds: [307], reduced: false },
+  { name: 'the relief-3000 site spike, coarse (S5 `branches`)', bp: RELIEF_3000, seeds: [307], reduced: false, coarse: true },
+  { name: 'the relief-60 site spike, coarse (S3 F-WALL: 305; S5 `water`: 343; 307, 330, 197)', bp: RELIEF_60, seeds: [305, 343, 307, 330, 197], reduced: false, coarse: true },
+  { name: 'the relief-60 site spike, default (S5 F-WALL, the core)', bp: RELIEF_60, seeds: [156], reduced: false },
 ];
 
 describe('F-WALL\'s M0 steps: the S5 sources that commit (Q46, N-33; C-0474)', () => {
