@@ -49,7 +49,7 @@ describe('LINE 1 — a settled bank never leaves the wall over the water (C-0567
       const [c] = r.crossings;
       expect(c.clear).toBe(true);
       expect([c.entry.y, c.exit.y].sort((a, b) => a - b)).toEqual([0, 10000]);
-      // The four corners of the boundary and the two banks: the few metres walked are no spur on the ring.
+      // Six vertices: the boundary's own four and one at either bank; what was walked to reach them leaves no spur.
       expect(r.ring).toHaveLength(6);
       expect([...r.keep].sort()).toEqual([k(c.entry), k(c.exit)].sort());
     });

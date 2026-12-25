@@ -386,8 +386,8 @@ export interface SliceRoutes {
  * its whole length, run on to the frame's edge where it ends at the rim (the path the stage-1 strips are cut by); k ≥ 2 —
  * the road that stands through the gate, end to end (`standingRoad`, this file's own reading of the arena; C-0567), else
  * the stand-in along the trace's normal at the gate, the trace's own neighbours of the gate (the wall's vertices that end
- * no setback line) giving the normal (M0-c-04's stageStops). Each side of a road is a path of its own, two points, the
- * road's two ends alone marked as ends: the readers below take the first two points of a path.
+ * no setback line) giving the normal (M0-c-04's stageStops). A road counts once for each of its sides, as a pair of
+ * points in which only a true end of that road carries the end mark: every reader below uses a path's leading pair.
  */
 export function stopPaths(p: Plat, enceintes: readonly EnceinteRef[], slice: SliceRoutes, reachCm = 4 * (800 + 1500)): { stage: number; paths: { pts: LatticePoint[]; ends: [boolean, boolean] }[] }[] {
   const key = (q: { x: number; y: number }): string => `${String(q.x)},${String(q.y)}`;
