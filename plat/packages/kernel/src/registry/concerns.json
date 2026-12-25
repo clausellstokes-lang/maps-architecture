@@ -1218,7 +1218,7 @@
       "readers": [
         "S2"
       ],
-      "keyedBy": "S2's enclosing rings (§1.1's stage rows), keyed by the root's key — three uniforms once, always all and in this order: the first says one ring or two, the second how much the enclosed land grew between them, the third what share of the whole stands outside the last; none reads the size. The site fixture draws them at M0 under S2's stage id"
+      "keyedBy": "S2's enclosing rings (§1.1's stage rows), keyed by the root's key — five uniforms once, always all and in this order: the first says one ring or two, the second how much the enclosed land grew between them, the third what share of the whole stands outside the last, the fourth how broad a barrier the rings still cross, the fifth whether land is to lie between two rings that end at one such barrier; none reads the size. The site fixture draws them at M0 under S2's stage id"
     },
     {
       "id": 95,
@@ -1230,7 +1230,7 @@
       "readers": [
         "S5"
       ],
-      "keyedBy": "S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each course that leaves it draws the stage's land, keyed by the root's key — 65 uniforms at once, the first the root's and number i course i's, so that one course more moves no other's number; then 193 at once, the first the root's and three for each stretch between two of those courses: where the stage's land lies along the enclosure too"
+      "keyedBy": "S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each course that leaves it draws the stage's land, keyed by the root's key — 65 uniforms at once, the first the root's and number i course i's, so that one course more moves no other's number; then 193 at once, the first the root's and three for each stretch between two of those courses: where the stage's land lies along the enclosure too; then 632 at once, eight the root's and 26 for each of 24 places in a fixed order: where some of that land lies apart from the rest"
     }
   ]
 }
