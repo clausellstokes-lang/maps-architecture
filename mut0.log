@@ -1,0 +1,29 @@
+A1 34 s RED 1 red, 0 green | flat CITY 1 to 30, the rings drawn: at most 6 of the 170 outer roads end more than 20 degr
+A3 13 s RED 4 red, 6 green | every edge of the lattice costs `edgeCost` times it, and so does every long step, by a sec ;; an edge along its furlong's direction costs its length times the ground, one across it twi ;; T, the pick contour and the threshold read the same weights as the routes
+A5 10 s RED 4 red, 6 green | every edge of the lattice costs `edgeCost` times it, and so does every long step, by a sec ;; T, the pick contour and the threshold read the same weights as the routes ;; one stream, 'site.land', opened once: three uniforms a furlong, then one a corner of each 
+A6 13 s RED 1 red, 9 green | both strengths 0: no stream is opened, every edge costs `edgeCost` alone, and the slice is
+A8 11 s RED 2 red, 8 green | every edge of the lattice costs `edgeCost` times it, and so does every long step, by a sec ;; T, the pick contour and the threshold read the same weights as the routes
+A10 11 s RED 2 red, 8 green | every edge of the lattice costs `edgeCost` times it, and so does every long step, by a sec ;; on ground of one furlong direction a course straight across the grain stays straight, with
+B2 10 s RED 2 red, 0 green | a middle node is laid on the middle of its long step, but where another course passes it o ;; flat CITY 1 to 20: the slice's lattice sound, no two roads across one another but at a nod
+B3 15 s RED 1 red, 7 green | one between every two neighbouring directions whose four short edges are open and take no 
+B5 12 s RED 2 red, 6 green | a middle node is laid on the middle of its long step, but where another course passes it o ;; a triangle that would fold or fall under 50 square metres keeps the node, one that would n
+B6b 10 s RED 1 red, 7 green | a middle node is laid on the middle of its long step, but where another course passes it o
+B8 11 s RED 1 red, 0 green | a middle node is laid on the middle of its long step, but where another course passes it o
+B9b 7 s RED 1 red, 0 green | sixty degrees are free, 90 cost half the price and 120 the price, more is never taken: no 
+B11 12 s RED 5 red, 3 green | a factor on the short steps holds for a long one: the mean of the two it is written as, cl ;; without jitter: within 1 m of its line over 1 km, by the least-cost search and by the one  ;; on the fixture's lattice, whose nodes are moved by up to 5 m: within 10 m of its line over
+B13 14 s RED 1 red, 7 green | the deck rule's re-solve keeps the six directions: no middle node in its course
+B15 17 s RED 1 red, 7 green | a triangle that would fold or fall under 50 square metres keeps the node, one that would n
+B17 12 s RED 3 red, 9 green | two routes at one point: the later pick is re-drawn from its next candidate, and both then ;; a rerouted outward stretch is least-cost outside the stage: its cost is the selection-bloc ;; a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the rout
+B19 10 s RED 1 red, 1 green | a road runs straight through its gate: where it goes the way of the gate's edge again with
+B21 14 s RED 1 red, 7 green | of two middle nodes as cheap the one in the lower of its three upward directions is taken,
+C1 7 s RED 4 red, 7 green | it takes the earlier one's way between the first and the last node they share, and may par ;; a pair that comes within 50 m of one another 600 m beyond the gates has the same nodes fro ;; a pair within 60 m over the first four nodes beyond the gates alone keeps two, unless it c
+C3 8 s RED 2 red, 9 green | a pair that crosses twice inside is one from the first meeting on its way in, its attach p ;; a pair that runs on neighbouring rows for 300 m is one from there; one that comes within a
+C5 7 s RED 3 red, 8 green | a pair that crosses twice inside is one from the first meeting on its way in, its attach p ;; a pair that runs on neighbouring rows for 300 m is one from there; one that comes within a ;; of several earlier streets met at one node the one of the lowest ordinal is taken; the ord
+C7 7 s RED 2 red, 9 green | a pair that crosses twice inside is one from the first meeting on its way in, its attach p ;; a pair that runs on neighbouring rows for 300 m is one from there; one that comes within a
+C9 8 s RED 1 red, 10 green | a pair that stays 80 m apart keeps two roads, and so does one 50 m apart where the table s
+C11 7 s SURVIVED 0 red, 11 green | 
+C13 160 s RED 1 red, 14 green | flat CITY 1 to 10 and small sites: no two streets meet, part and meet again, inside or out
+D1 8 s RED 1 red, 0 green | a gate 10 cm short of either node, the nearest clear point of its line past that node: the
+D3 9 s RED 1 red, 0 green | the pockets it counts are the rounding's own, on a town where the set before it has anothe
+E1 69 s RED 2 red, 2 green | a river 60 m wide along the edge, both banks chosen: no water between two banks of the res ;; it holds always: random land on random rivers, straight or bent, and the land stays the ne
+E3 65 s RED 2 red, 2 green | a river 60 m wide along the edge, both banks chosen: no water between two banks of the res ;; it holds always: random land on random rivers, straight or bent, and the land stays the ne

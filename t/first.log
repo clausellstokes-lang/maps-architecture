@@ -1,0 +1,6 @@
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 12624424 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=12624424 draws the same cases (Q96, C-0057)
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s11/t/first.json
+
+real	1m43.247s
+user	2m49.733s
+sys	0m5.470s

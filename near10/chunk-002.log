@@ -1,0 +1,228 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/enceinte/bend.test.ts (14 tests | 1 failed) 159267ms
+   ✓ a crossing whose chord would leave the water is routed along its banks within the band (Q40 (1); C-0324 (1)) (9)
+     ✓ crossWater with the band: the oblique crossing walks the shore to the inner corner and crosses there as one clear chord; without the band it is left as before 848ms
+     ✓ crossWater: no route when the band does not reach a clear chord (the inner corner 33 m from the entry, a 5 m band) 370ms
+     ✓ crossWater: a pair whose chord leaves the band is no route (the inner corner's chord 18.6 m from the boundary under a 15 m band, its walk 11.7 m) 751ms
+     ✓ crossWater: a chord through a thin land needle between its nine samples is not clear — another pair is taken, its chord crossing no shore 953ms
+     ✓ crossWater: a main gate in the water between the banks keeps the course (not routed), as before 2ms
+     ✓ through the strategy: the L-bend commits, each water gate one wall_gate edge across the water joining its two gate_end vertices on the shores, no other wall edge over water 1509ms
+     ✓ a routed chord settles as every chord does (Y12): a way's vertex in the water 10 cm off it, no shore's, leaves it not clear — refused before the pull, named, nothing written 948ms
+     ✓ a crossing that enters one water body and ends on another's shore is never routed on one ring's side indices (Y15): its chord leaves the water, no route, no chord 1ms
+     ✓ through the strategy with a 5 m band: no bank route reaches a clear chord, so the trace is refused E_INVARIANT `water`, named, nothing written 486ms
+   ✓ the route's guards, each by its own fixture (L31; N-30, N-31) (1)
+     ✓ a chord cutting a 20 cm land sliver 30 cm from its bank is not clear: a meeting farther than a centimetre from both ends counts (Y17) 1ms
+   ✓ a boundary in and out of a U-shaped water by its inner shores (L31; N-30, N-32) (1)
+     ✓ the crossing has no chord in the water and no bank route within the band clears one: refused E_INVARIANT `water`, named, nothing written — never a gate over the peninsula (Y07) 109ms
+   ✓ water gate ids across enceintes (Q40 (2); C-0324 (3)) (1)
+     ✓ a second trace crossing the river where the first holds gate:w0 and gate:w1 takes gate:w2 and gate:w3, each gate_end resolving to one vertex 838ms
+   ✓ the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled (KI-10; Q46; C-0292 (2)) (1)
+     ✓ runBase commits every stage with no bug; no setback vertex of either enceinte lies in the water 113119ms
+   ❯ the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) (1)
+     × runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 (routed along the south bank) and gate:w3, and S6 and S8 run 39292ms
+ ❯ |layout| test/enceinte/corridor.test.ts (32 tests | 1 failed) 35663ms
+   ✓ the corridor clause up to the fidelity bound (N-56 (3) Q22; C-0311) (8)
+     ✓ the slack is N-43 B's fidelity bound, 2·√2·attractCm 3ms
+     ✓ a cap attracted onto a trace vertex 15 cm inside the corridor: the strips commit, each side's face holding that vertex typed wall_strip 430ms
+     ✓ a vertex deeper in the corridor than the bound is no cap's: the cap closes on the corridor's edge and the strips commit beside it 201ms
+     ✓ a face beyond the setback line is no strip however near the trace its vertices stand (RQ5, by area): the town inside a closed inner setback stays untyped 208ms
+     ✓ a way run along the trace (RQ5): the strips stop at its corridor along its whole length — the corridor's own face, holding the gate's vertex, is no strip's, and the strips on either side of it commit 264ms
+     ✓ a way along the trace 110 cm wide, off the trace's vertices (N-22 (b) under RQ5): the face that held a vertex 110 cm in is cut along the corridor's edge, the strips commit beside it 193ms
+     ✓ a gate whose way runs inward only (N-23): the outer side's one face holds the gate's vertex, so the outer side is refused, named, nothing written 148ms
+     ✓ a probe meeting open ground beyond the strip's width (N-24): the glacis line cut away by the frame on the west and no border laid, the outer side's one face is the open ground — refused, named 138ms
+   ✓ RQ5 on hand fixtures: each way's corridor stops the strips along its whole length (N-26; §4.8 as amended, item 130 (b)) (3)
+     ✓ a way along the wall's outside, its corridor over the trace (given as a corridor, no gate on it): the faces inside the corridor hold no vertex deeper than the slack, yet they are no strip's — membership by area 256ms
+     ✓ a gate's way read from the arena bends along the wall inside: the way chain through the gate's vertex is read whole, and the strips stop at its corridor there too 171ms
+     ✓ a way of the arena with no gate on it runs along the wall inside: read from the arena at `wayHalfWidthCm`, its corridor stops the strips there 123ms
+   ✓ the stage-2 strips on SMALL_FLAT seeds (N-56 (3) Q22) (7)
+     ✓ seed 3443032966: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 998ms
+     ✓ seed 3027099408: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 861ms
+     ✓ seed 1318978557: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 716ms
+     ✓ seed 3198053629: S5 commits stage 2's strips (refused "closed no strip face" before the round), each side typed 634ms
+     ✓ seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1636ms
+     ✓ seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1491ms
+     ✓ seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no corridor point in a strip face 1314ms
+   ✓ a strips chain below the insertion's floor is not laid (census R-31; Q52 F) (1)
+     ✓ seed 1933152649: S3 commits (refused E_DEGENERATE `empty` before the round — the insertion of a ~15 cm inner chain), both strips typed 8763ms
+   ✓ RQ5: no strip face overlaps a way's corridor (N-26; §4.8 as amended, item 130 (b)) (4)
+     ✓ seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corridor point of a stop in a strip face, both sides of every enceinte typed 1789ms
+     ✓ seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 1536ms
+     ✓ seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 1671ms
+     ✓ seed 1671642301 (stage 2's inner strip at the stand-in corridor's far end): no corridor point of a stop in a strip face, both sides of every enceinte typed 1731ms
+   ✓ every piece of the strip zone typed (N-28; N-22 (a); C-0311 (4)) (8)
+     ✓ seed 2704069009 (N-28 (146 cm)): no untyped face in the strip zone outside the stops' corridors 1305ms
+     ✓ seed 1793505783 (N-28 (200 cm)): no untyped face in the strip zone outside the stops' corridors 1005ms
+     ✓ seed 3435165676 (N-28 (110 cm)): no untyped face in the strip zone outside the stops' corridors 916ms
+     ✓ seed 671252167 (N-28 (163 cm)): no untyped face in the strip zone outside the stops' corridors 1090ms
+     ✓ seed 3568440702 (N-28 (102 cm)): no untyped face in the strip zone outside the stops' corridors 1506ms
+     ✓ seed 3709170404 (N-28 (167 cm)): no untyped face in the strip zone outside the stops' corridors 1200ms
+     ✓ seed 1149953023 (N-22 (a): a stage-1 outer face holding a vertex 50.3 cm in): no untyped face in the strip zone outside the stops' corridors 1034ms
+     ✓ seed 3436289613 (N-22 (a): a face holding a vertex 50.0 cm in): no untyped face in the strip zone outside the stops' corridors 988ms
+   ❯ a face holding a vertex inside a corridor between the attraction distance and the slack is typed (N-22 (a)) (1)
+     × seed 3980833922: that face is wall_strip:2-outer 1316ms
+ ❯ |layout| test/enceinte/commit.test.ts (7 tests | 2 failed) 5027ms
+   ✓ the outer ring (§4.1 S1: the frame plus its context margin, one closed margin chain) (1)
+     ✓ is one closed margin chain on the Terrain entity at the frame plus the margin on every side, and the one L0 face is bounded by it 42ms
+   ✓ S3's L1 batch (§4.1 S3: the map border, then the plaza as a barrier face) (4)
+     ✓ lays the border as one closed L1 chain on the frame rectangle carrying border on the Terrain entity, and adds no L0 edge 2197ms
+     ✓ lays the border across water as across land: an L1 chain, the water's L0 edges unsplit at L0 and the water face whole at L0 204ms
+     ✓ lays the plaza as a barrier face: its ring carrying the structural reserved role, its vertices the attach rows in ring order, the face owned by the reservation 3ms
+     ✓ is one declared batch: the border, the plaza ring and its owner commit together or not at all 159ms
+   ❯ the slice's trace keeps out of the plaza (N-39, A08: `traceWithStrips` hands the S3 batch's plaza to the strategy) (1)
+     × a 3 ha town (its plaza 26.8 m inside the outline) under a field pulling the line toward the plaza: the trace is held on its ring, never inside 1046ms
+   ❯ the slice's commits report the trace's warnings, then the strips' (N-39, A07; C-0336) (1)
+     × a way's vertex 10 cm off the boundary draws the trace onto it: commitS3Slice's warnings begin with the trace's W_ATTRACTED there 1372ms
+ ✓ |layout| test/enceinte/chord.test.ts (12 tests) 8497ms
+   ✓ the relief-60 CITY seed 9 stage-2 replay: gate:w0's chord from pin to pin (N-54 (1) residual) (3)
+     ✓ commits with every water gate's chord one wall edge from gate_end 0 to gate_end 1: 0 ungated wet sides under the strict reading 3875ms
+     ✓ the twin with the pin withheld — a stage-1 wall vertex in the water 10 cm off the chord, no shore vertex to settle on — is refused E_INVARIANT `water` before the pull, nothing written 1524ms
+     ✓ the twin whose chord the insertion splits — a stage-1 wall stub crossing gate:w0's chord in the water, 3 m each side — is refused inside the batch (the wall_gate run is 2 edges), nothing written 2897ms
+ ❯ |layout| test/backbone/water.test.ts (7 tests | 3 failed) 7772ms
+   ❯ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     × seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 2522ms
+     × seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 2159ms
+   ❯ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     × seed 1: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 1745ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ simpleCourse cuts each loop at its first repeated node, keeping both ends 1ms
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 1296ms
+   ✓ the commit never lays a course across water off a deck (C-0250; integration g12 B-2) (2)
+     ✓ a lattice course through a water face is refused (E_INVARIANT), and nothing is committed 21ms
+     ✓ a route over two decks makes one way per deck, each built bridge named by its own way (§2.4 Way.bridge) 26ms
+ ✓ |layout| test/enceinte/frame.test.ts (6 tests) 3908ms
+   ✓ the strips at the frame: a corridor cap on the border, and the frame refusal (2)
+     ✓ a frame-arc gate whose corridor's flat cap lies on the map border: every setback vertex inside the frame 1347ms
+     ✓ given the frame, a setback vertex beyond it refuses the strips (E_INVARIANT), nothing written 1749ms
+   ✓ EP-20 seed 496296019 (wall × frame; N-54 (1) Q6) (1)
+     ✓ the seed's trace, stops and frame: the strips laid, every setback vertex inside the frame (it was 125 cm beyond) 799ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/water.test.ts > a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) > seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river
+AssertionError: expected -17159 to be less than -95000
+ ❯ test/backbone/water.test.ts:58:24
+     56|       expect(end.pin).toBe('frame');
+     57|       expect(end.at.x).toBeGreaterThan(-98_000);
+     58|       expect(end.at.x).toBeLessThan(-95_000);
+       |                        ^
+     59|       expect(west.to.kind).toBe('bearing');
+     60|       // Its end is a lattice node (no stub was laid past it).
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |layout| test/backbone/water.test.ts > a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) > seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river
+AssertionError: expected -41777 to be less than -95000
+ ❯ test/backbone/water.test.ts:58:24
+     56|       expect(end.pin).toBe('frame');
+     57|       expect(end.at.x).toBeGreaterThan(-98_000);
+     58|       expect(end.at.x).toBeLessThan(-95_000);
+       |                        ^
+     59|       expect(west.to.kind).toBe('bearing');
+     60|       // Its end is a lattice node (no stub was laid past it).
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |layout| test/backbone/water.test.ts > F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) > seed 1: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path
+AssertionError: expected 33873 to be greater than 36000
+ ❯ test/backbone/water.test.ts:104:58
+    102|     // The given route crossed the U's east arm at the site: the pocke…
+    103|     expect(insideRing(U, run.slice.lattice.points[r.nodes[outFrom]])).…
+    104|     expect(run.slice.lattice.points[r.nodes[outFrom]].x).toBeGreaterTh…
+       |                                                          ^
+    105|     const out = run.s4.routes.find((q) => q.id === id);
+    106|     expect(out).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |layout| test/enceinte/bend.test.ts > the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) > runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 (routed along the south bank) and gate:w3, and S6 and S8 run
+AssertionError: expected [ { x: 51886, y: -6356 } ] to deeply equal [ { x: 41323, y: -4451 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": 41323,
+-     "y": -4451,
++     "x": 51886,
++     "y": -6356,
+    },
+  ]
+
+ ❯ test/enceinte/bend.test.ts:355:58
+    353|     // gate:w2 is the crossing that was refused: bank 0 walked one sho…
+    354|     // crossing (41082, -4616) to (41323, -4451), bank 1 the boundary'…
+    355|     expect(verticesWith(plat, 'gate_end', 'gate:w2', 0)).toEqual([P(41…
+       |                                                          ^
+    356|     expect(verticesWith(plat, 'gate_end', 'gate:w2', 1)).toEqual([P(49…
+    357|     const rings = waterRings(r.model.data.get('water') as never, k, GR…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |layout| test/enceinte/commit.test.ts > the slice's trace keeps out of the plaza (N-39, A08: `traceWithStrips` hands the S3 batch's plaza to the strategy) > a 3 ha town (its plaza 26.8 m inside the outline) under a field pulling the line toward the plaza: the trace is held on its ring, never inside
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/enceinte/commit.test.ts:145:53
+    143|     expect(wall.filter((q) => insideRing(ring, q))).toEqual([]);
+    144|     // The pull reaches the plaza: some wall vertex stands on its ring.
+    145|     expect(wall.some((q) => ringDist(q, ring) < 1)).toBe(true);
+       |                                                     ^
+    146|   }, 120_000);
+    147| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |layout| test/enceinte/commit.test.ts > the slice's commits report the trace's warnings, then the strips' (N-39, A07; C-0336) > a way's vertex 10 cm off the boundary draws the trace onto it: commitS3Slice's warnings begin with the trace's W_ATTRACTED there
+AssertionError: expected { code: 'W_ATTRACTED', count: 1, …(1) } to deeply equal { code: 'W_ATTRACTED', count: 1, …(1) }
+
+- Expected
++ Received
+
+  {
+    "at": {
+-     "x": -8274,
+-     "y": -22959,
++     "x": -20840,
++     "y": 2898,
+    },
+    "code": "W_ATTRACTED",
+    "count": 1,
+  }
+
+ ❯ test/enceinte/commit.test.ts:162:27
+    160|     expect(r.ok).toBe(true);
+    161|     if (!r.ok) return;
+    162|     expect(r.warnings[0]).toEqual({ code: 'W_ATTRACTED', count: 1, at:…
+       |                           ^
+    163|   }, 60_000);
+    164| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |layout| test/enceinte/corridor.test.ts > a face holding a vertex inside a corridor between the attraction distance and the slack is typed (N-22 (a)) > seed 3980833922: that face is wall_strip:2-outer
+AssertionError: expected [] to include 'wall_strip:2-outer'
+ ❯ test/enceinte/corridor.test.ts:363:48
+    361|     const has = (ring: readonly LatticePoint[], x: number, y: number):…
+    362|     const faces = v.faces().filter((f) => { const ring = v.rings(f)[0]…
+    363|     expect(faces.map((f) => v.owner(f) ?? '')).toContain('wall_strip:2…
+       |                                                ^
+    364|   }, 120_000);
+    365| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  4 failed | 2 passed (6)
+      Tests  7 failed | 71 passed (78)
+   Start at  13:30:49
+   Duration  232.80s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s11/near10/chunk-002.json

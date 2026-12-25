@@ -1,0 +1,4 @@
+const [P,a,b]=process.argv.slice(2); const L=await import(P+'/packages/layout/src/index.ts'); const out:string[]=[];
+for(let seed=Number(a);seed<=Number(b);seed++){ const s=L.s3Slice(L.flatFixture(seed)); const la=s.lattice, sel=s.levelSet.selected; const st=(v:number)=>[0,1,2,3,4,5].some((d)=>{const w=la.adjacency[6*v+d];return w!==-1&&sel[w]!==sel[v];});
+for(const g of s.gates){const r=s.routes.find((x:any)=>x.ordinal===g.ordinal); const i=r.nodes.slice(0,g.routeIndex+1).slice(0,-5).filter(st).length, o=r.nodes.slice(g.routeIndex+1).slice(5).filter(st).length; const z=s.solvedRoutes.find((x:any)=>x.ordinal===g.ordinal); const at=z.nodes.findIndex((v:number,k:number)=>v===g.edge[0]&&z.nodes[k+1]===g.edge[1]); const zi=z.nodes.slice(0,Math.max(0,at-4)).filter(st).length, zo=z.nodes.slice(at+6).filter(st).length; if(i||o||zi||zo) out.push(`${seed}/${g.ordinal} in ${zi}->${i} out ${zo}->${o}`);} }
+console.log(P.split('/').pop(),out.join(' | '));

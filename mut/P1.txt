@@ -1,0 +1,1 @@
+P1 RED 1 red, 0 green | never a node inside the plaza, though the contour runs past its side: every pick is reache

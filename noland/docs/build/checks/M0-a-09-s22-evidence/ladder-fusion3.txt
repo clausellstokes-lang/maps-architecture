@@ -1,0 +1,10 @@
+LADDER fusion 3 at CITY: 95.4 s; root 77785bb04df1d9c6d24f960563370d75; blocks 1051, compared 1235, exact 1233 (0.9984), within1cm 1234, beyond 0, max 3.61 cm, S9 refused 0, reads refused 0, seedless kerb parts 0, drift beyond 0; reads rung 1 / 2 / both refused 3982 / 0 / 0; operations 32 / 0 / 0; S8 45707 ms, 1203 cuts, 38.0 ms a cut; rungs {"S8/F-CUT/pre":149,"S8/F-CUT/a":1013,"S8/F-CUT/deep":412,"S8/F-CUT/antenna":80,"S8/F-CUT/b":7,"S8/F-CUT/c":5,"S8/F-CUT/d":2}; refusals {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":0,"corpusSpine":0,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0}
+OWN fusion 3 at CITY: 1235 seeds, exact 1233 (0.9984), beyond 0, not a block of its commit 0, unclassed 0, not thin 0; reads [0,3982,0] (S8's [0,2747,0]), operations [0,32,0], doomed 0; reads refused 0, districts refused 0 of 32
+  NON-EXACT block:83e99n49a18tv 3.61 cm, 2 piece(s), thin; read rung 1, commit rung 1: (ii) a neighbour district's face 110 laid (953, 71976); (iii) the commit's vertex (953, 71976) stands on a neighbour district's face 110's laid edge (953, 71976) – (1327, 72687)
+  NON-EXACT block:48hrv6xt8h2e0 1.00 cm, 1 piece(s), thin; read rung 1, commit rung 1: (ii) a neighbour district's face 37 laid (53456, -46843); (iii) the commit's vertex (53456, -46843) stands on a neighbour district's face 37's laid edge (53361, -46854) – (53456, -46843); (iv) one sliver under 1 cm thick
+LAYS fusion 3 at CITY: 3982 lays, refused 0; off X 3230 (9525 pieces, 0 not thin); S8-time lays with a finer record within attractCm 0 of 3982 (0); a lay: 261.99 work units, 6.31 insertions, 24.43 vertices against X's 34.77; frame-side ends 0
+ORACLE fusion 3 at CITY: 3117 distinct (F, X), clean 3117, 300 of them at the uncapped 20 cm grid, unjudged {"a lane taken out again":1}; widths and ends from widthMap (38.6 s)
+  A LANE TAKEN OUT AGAIN face 370: way:way:3nedfkxz6d5ym (half-width 158.01249345488168)
+S8 fusion 3 at CITY: needle refusals 1; 'unresolved' rungs 0 []
+  lanes taken out again 1 (needle refusals 1); their reads clean on the lane's own width 1 of 1
+VERDICT LADDER fusion 3 at CITY: PASS

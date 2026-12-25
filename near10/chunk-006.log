@@ -1,0 +1,294 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/growth/s5ab/held.test.ts (7 tests | 2 failed) 99597ms
+   ❯ the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) (7)
+     ✓ relief-60 default at the test size, seed 12 (Q88's class; seed 2 until M0-e-02 S2 moved its river): stage 2's boundary holds stage 1's wall (was nine points up to 5.4 m outside), the handed boundary clear of it 6270ms
+     × relief-60 default at CITY, seed 1 (Q88's CITY reading): stage 2's boundary holds stage 1's wall (was nine points up to 2.3 m outside), the handed boundary clear of it 17713ms
+     ✓ a boundary that already holds the wall before it is the plain one (the repair's trigger): RIVER 900 ha / 30 ha seed 2, its wall 6.6 m inside 2461ms
+     ✓ relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 23261ms
+     × relief-60 default seed 84 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 6262ms
+     ✓ relief-60 default seed 156 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 22003ms
+     ✓ relief-60 default seed 162 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 21623ms
+ ✓ |layout| test/growth/s5ab/held-unit.test.ts (1 test) 2076ms
+   ✓ the held enclosure keeps a node T cannot reach out of the held set (N-49; C-0475 (2)) (1)
+     ✓ a dry interior node inside the standing wall, cut off from T, stays out of stage 2's selection, a water node there out of the held set, while the nodes beside them are held 2074ms
+ ✓ |layout| test/growth/s5ab/held-coarse.test.ts (5 tests) 862918ms
+   ✓ the held enclosure's seeds commit S5 (relief-60, coarse, CITY; C-0475 (2)) (5)
+     ✓ relief-60 coarse seed 88: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 180736ms
+     ✓ relief-60 coarse seed 178: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 27239ms
+     ✓ relief-60 coarse seed 188: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 22603ms
+     ✓ relief-60 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 469593ms
+     ✓ relief-60 coarse seed 197: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 162741ms
+ ✓ |layout| test/growth/s5ab/q173.test.ts (8 tests | 6 skipped) 223433ms
+   ✓ Q173: the boundary S5a hands the stage-2 trace is clean, and the trace commits with every gate of it at its point (8)
+     ✓ relief-60 default seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary handed clean, the trace committed, every gate of it on the trace at its point 14671ms
+     ✓ relief-3000 default seed 32 (was E_INVARIANT trace: gate gate:7 is not on the committed trace): the boundary handed clean, the trace committed, every gate of it on the trace at its point 208758ms
+ ✓ |layout| test/growth/s5ab/proof.test.ts (3 tests) 12907ms
+   ✓ S5a's strips with the pond's stop withheld (N-16) (3)
+     ✓ handed every stop, the strips are laid and keep off the pond and the puddle 5473ms
+     ✓ the puddle's stop withheld: a setback edge crossing it between two dry vertices refuses the strips' batch, nothing written 3775ms
+     ✓ the pond's stop withheld: a setback vertex in the pond refuses the strips' batch, nothing written 3648ms
+ ❯ |layout| test/growth/s5ab/resettle.test.ts (5 tests | 2 failed) 805ms
+   ❯ resettleT (5)
+     × equals a full recompute over the extended road set, lowering exactly the nodes whose T falls (60 road sets) 552ms
+     ✓ with the water pull, as fieldT computes it 220ms
+     ✓ is idempotent, and order-free: two roads one after the other equal both at once 5ms
+     × a node the new roads reach at exactly its cost is not lowered: lowered lists strict falls only 20ms
+     ✓ a road along edges already in the road set lowers nothing; a road of non-neighbours is refused 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default at CITY, seed 1 (Q88's CITY reading): stage 2's boundary holds stage 1's wall (was nine points up to 2.3 m outside), the handed boundary clear of it
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5ab/held.test.ts:66:74
+     64|       const { line, selection, state, plain, m } = stage2(bp, seed);
+     65|       // The plain boundary (over stage 1's selection alone) leaves po…
+     66|       expect(line.filter((p) => !insideOf(plain.set.outline, p)).lengt…
+       |                                                                          ^
+     67|       expect(m.ok).toBe(true);
+     68|       if (!m.ok) return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default seed 84 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+AssertionError: expected [ 'S3 E_INVARIANT' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "S3 E_INVARIANT",
++ ]
+
+ ❯ test/growth/s5ab/held.test.ts:104:22
+    102|     it(`relief-60 default seed ${String(seed)} at CITY: S5 commits (wa…
+    103|       const d = deriveThroughS5(RELIEF_60, seed, 'default');
+    104|       expect(d.bugs).toEqual([]);
+       |                      ^
+    105|       expect(d.growth).toBeDefined();
+    106|       if (d.growth === undefined) return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/resettle.test.ts > resettleT > equals a full recompute over the extended road set, lowering exactly the nodes whose T falls (60 road sets)
+AssertionError: expected 2495 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2495
+
+ ❯ test/growth/s5ab/resettle.test.ts:65:42
+     63|       const out = resettleT(s.field, roads);
+     64|       const full = fieldT(s.lattice, [...s.routes, ...roads], s.field.…
+     65|       expect(sameT(out.field.T, full.T)).toBe(0);
+       |                                          ^
+     66|       expect([...out.field.road]).toEqual([...full.road]);
+     67|       expect(out.field.a).toBe(s.field.a);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/resettle.test.ts > resettleT > a node the new roads reach at exactly its cost is not lowered: lowered lists strict falls only
+AssertionError: expected [ 1997, 2077, 2078, 2079, 2158, …(27) ] to deeply equal [ Array(202) ]
+
+- Expected
++ Received
+
+@@ -29,176 +29,6 @@
+    2722,
+    2800,
+    2801,
+    2802,
+    2803,
+-   3099,
+-   3100,
+-   3101,
+-   3173,
+-   3174,
+-   3175,
+-   3176,
+-   3177,
+-   3178,
+-   3179,
+-   3248,
+-   3249,
+-   3250,
+-   3251,
+-   3252,
+-   3253,
+-   3254,
+-   3255,
+-   4524,
+-   4604,
+-   4605,
+-   4684,
+-   4685,
+-   4763,
+-   4764,
+-   4843,
+-   4844,
+-   4922,
+-   4923,
+-   5002,
+-   5003,
+-   5082,
+-   5083,
+-   5162,
+-   5163,
+-   5242,
+-   5243,
+-   5322,
+-   5323,
+-   5401,
+-   5402,
+-   5480,
+-   5481,
+-   5559,
+-   5560,
+-   5639,
+-   5640,
+-   5718,
+-   5719,
+-   5798,
+-   5799,
+-   5877,
+-   5878,
+-   5957,
+-   5958,
+-   6037,
+-   6038,
+-   6117,
+-   6118,
+-   6197,
+-   6198,
+-   6277,
+-   6278,
+-   6357,
+-   6358,
+-   6436,
+-   6437,
+-   6438,
+-   6516,
+-   6517,
+-   6518,
+-   6519,
+-   6595,
+-   6596,
+-   6597,
+-   6598,
+-   6675,
+-   6676,
+-   6677,
+-   6678,
+-   6679,
+-   6754,
+-   6755,
+-   6756,
+-   6757,
+-   6758,
+-   6759,
+-   6834,
+-   6835,
+-   6836,
+-   6837,
+-   6838,
+-   6839,
+-   6840,
+-   6914,
+-   6915,
+-   6916,
+-   6917,
+-   6918,
+-   6919,
+-   6920,
+-   6921,
+-   6993,
+-   6994,
+-   6995,
+-   6996,
+-   6997,
+-   6998,
+-   6999,
+-   7000,
+-   7001,
+-   7073,
+-   7074,
+-   7075,
+-   7076,
+-   7077,
+-   7078,
+-   7079,
+-   7080,
+-   7081,
+-   7082,
+-   7153,
+-   7154,
+-   7155,
+-   7156,
+-   7157,
+-   7158,
+-   7159,
+-   7160,
+-   7161,
+-   7162,
+-   7163,
+-   7232,
+-   7233,
+-   7234,
+-   7235,
+-   7236,
+-   7237,
+-   7238,
+-   7239,
+-   7240,
+-   7241,
+-   7242,
+-   7243,
+-   7312,
+-   7313,
+-   7314,
+-   7315,
+-   7316,
+-   7317,
+-   7318,
+-   7319,
+-   7320,
+-   7321,
+-   7322,
+-   7323,
+-   7324,
+-   7391,
+-   7392,
+-   7393,
+-   7394,
+-   7395,
+-   7396,
+-   7397,
+-   7398,
+-   7399,
+-   7400,
+-   7401,
+-   7402,
+-   7403,
+  ]
+
+ ❯ test/growth/s5ab/resettle.test.ts:131:26
+    129|     const fell: number[] = [];
+    130|     for (let i = 0; i < priced.T.length; i += 1) if (priced.T[i] < out…
+    131|     expect(both.lowered).toEqual(fell);
+       |                          ^
+    132|     // Ties met while the lowering propagates: the priced field with o…
+    133|     // higher T. The new edges lower u alone; from u the relaxation re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  4 failed | 19 passed | 6 skipped (29)
+   Start at  13:34:43
+   Duration  1210.61s (tests 99%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s11/near10/chunk-006.json

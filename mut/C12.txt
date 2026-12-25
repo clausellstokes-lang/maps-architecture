@@ -1,0 +1,1 @@
+C12 RED 1 red, 10 green | a join that would come to a node twice is not taken

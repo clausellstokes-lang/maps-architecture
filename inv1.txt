@@ -1,0 +1,28 @@
+== relief3000 1 6
+1 25833 g 7/7 near 4400,4860 moved 46192/253 rungs reroute,reroute,reroute uns 0 ok 
+2 25731 g 7/7 near 4878,4658 moved 46207/271 rungs reroute,reroute uns 0 ok 
+/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26
+  let moved = 0; const l0 = L.buildLattice(q.site, l.costs); P.forEach((p: any, i: number) => { if (p.x !== l0.points[i].x || p.y !== l0.points[i].y) moved++; }); const mids = new Set(q.routes.flatMap((r: any) => r.middles)).size;
+                                                                                                                         ^
+
+TypeError: Cannot read properties of undefined (reading 'x')
+    at <anonymous> (/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26:122)
+    at Array.forEach (<anonymous>)
+    at <anonymous> (/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26:64)
+
+Node.js v24.12.0
+== hill200 1 8
+1 11247 g 7/7 near  moved 46192/293 rungs  uns 0 ok 
+2 4231 g 7/7 near  moved 46207/254 rungs  uns 0 ok 
+/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26
+  let moved = 0; const l0 = L.buildLattice(q.site, l.costs); P.forEach((p: any, i: number) => { if (p.x !== l0.points[i].x || p.y !== l0.points[i].y) moved++; }); const mids = new Set(q.routes.flatMap((r: any) => r.middles)).size;
+                                                                                                                         ^
+
+TypeError: Cannot read properties of undefined (reading 'x')
+    at <anonymous> (/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26:122)
+    at Array.forEach (<anonymous>)
+    at <anonymous> (/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26:64)
+
+Node.js v24.12.0
+== hill400 1 3
+1 9024 g 7/7 near 5041 moved 46192/246 rungs  uns 0 ok 

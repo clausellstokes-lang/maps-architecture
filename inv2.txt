@@ -1,0 +1,44 @@
+== relief60t 1 20
+/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26
+  let moved = 0; const l0 = L.buildLattice(q.site, l.costs); P.forEach((p: any, i: number) => { if (p.x !== l0.points[i].x || p.y !== l0.points[i].y) moved++; }); const mids = new Set(q.routes.flatMap((r: any) => r.middles)).size;
+                                                                                                                         ^
+
+TypeError: Cannot read properties of undefined (reading 'x')
+    at <anonymous> (/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26:122)
+    at Array.forEach (<anonymous>)
+    at <anonymous> (/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26:64)
+
+Node.js v24.12.0
+== rivert 1 20
+/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26
+  let moved = 0; const l0 = L.buildLattice(q.site, l.costs); P.forEach((p: any, i: number) => { if (p.x !== l0.points[i].x || p.y !== l0.points[i].y) moved++; }); const mids = new Set(q.routes.flatMap((r: any) => r.middles)).size;
+                                                                                                                         ^
+
+TypeError: Cannot read properties of undefined (reading 'x')
+    at <anonymous> (/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26:122)
+    at Array.forEach (<anonymous>)
+    at <anonymous> (/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26:64)
+
+Node.js v24.12.0
+== flat240 1 10
+/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26
+  let moved = 0; const l0 = L.buildLattice(q.site, l.costs); P.forEach((p: any, i: number) => { if (p.x !== l0.points[i].x || p.y !== l0.points[i].y) moved++; }); const mids = new Set(q.routes.flatMap((r: any) => r.middles)).size;
+                                                                                                                         ^
+
+TypeError: Cannot read properties of undefined (reading 'x')
+    at <anonymous> (/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26:122)
+    at Array.forEach (<anonymous>)
+    at <anonymous> (/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26:64)
+
+Node.js v24.12.0
+== smallriver 11 60
+/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26
+  let moved = 0; const l0 = L.buildLattice(q.site, l.costs); P.forEach((p: any, i: number) => { if (p.x !== l0.points[i].x || p.y !== l0.points[i].y) moved++; }); const mids = new Set(q.routes.flatMap((r: any) => r.middles)).size;
+                                                                                                                         ^
+
+TypeError: Cannot read properties of undefined (reading 'x')
+    at <anonymous> (/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26:122)
+    at Array.forEach (<anonymous>)
+    at <anonymous> (/home/user/maps-scratch/waves/build-M0-c-01-s11/probe/inv.mts:26:64)
+
+Node.js v24.12.0

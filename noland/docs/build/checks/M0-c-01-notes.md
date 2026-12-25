@@ -1,0 +1,1228 @@
+# M0-c-01 — the checker's minor notes for the hardening milestone M4 (lane `check/M0-c-01`, 2026-10-05)
+
+None of these notes fails the item; the blockers are in `checks/M0-c-01.md` (B-1, B-2). Each note is numbered for M4.
+
+1. **N-1 `gatesOnBoundary`'s signature.** The item lists `gatesOnBoundary(routes, t1)`. The code is
+   `gatesOnBoundary(routes, t1, set)`, with the level set required, because T and the selection are not in the routes.
+   The extra parameter is the least the function needs, but no choices row names it. A line in the next choices row,
+   or a signature that takes the `Field` and re-derives the selection, would close it.
+2. **N-2 The outline's Chaikin passes are a code constant.** `OUTLINE_CHAIKIN_PASSES = 2` in `levelset.ts`, while
+   `ways.json` already holds `graph.chaikinPasses` (2, `architecture 2026-09-25`), and C-0201 (5) says the outline
+   reads "§4.3's two passes of a way's chain". Reading the cell would keep one source.
+3. **N-3 Several rings: the largest wins without a report.** When the selection has more than one component, `levelSet`
+   keeps the largest ring by area. The nodes of the other components then lie outside `contour`, and only `rings`
+   counts them. No probe produced one (P1–P6 all gave `rings 1`), but nothing reports it either, for example as a
+   `requestedVsBuilt` row or a typed warning. A relief or river fixture (M0-e-06) could reach it.
+4. **N-4 Filled pockets count as land.** `levelSet.landCm2` counts the filled pocket nodes, while `threshold.landCm2`
+   does not. With a pocket, the boundary's land exceeds the stage's share by `filled` cells, and no report row says so.
+   (On the fixture `filled` is 0 on every seed probed.)
+5. **N-5 A route with no gate stays in T's road set.** A route that never leaves the selection (`gatesOnBoundary` →
+   null) stays in `routes` and in T's road set. `report.gatesDropped` counts it but names no ordinal; `unserved` and
+   `gateRungs` do not list it.
+6. **N-6 The `taken` exclusion in `gatePicks` (mutant K06) survives.** It is equivalent in practice: a taken node's gap
+   term is 0, so it scores at most 0.05, and probe P9 found no duplicate in 30 streams even with two equal requested
+   bearings. A test that forces the case, for example a contour of two candidates, would hold the guard.
+7. **N-7 The duplicate-route subtest of the field's permutation test** does not catch a parity mutant (K09: a duplicate
+   route resets one direction of each of its edges). The reset directions in the fixture are the inward ones, so T
+   does not move (P8: the road set goes from 1 459 to 1 395 directed edges with T unchanged). The stated promise, order
+   independence, is held: K09b is killed. Comparing `roadSet` itself for `[...r, r[0]]` would pin the set semantics.
+8. **N-8 The side check after `simplify` (mutant K19) survives.** It is redundant with `simplify`'s guard obstacles on
+   every tested input. A fixture where the kernel's simplify would carry a guard node across the ring would hold it,
+   or a comment could record why it is belt and braces.
+9. **N-9 `GATE_REDRAWS` is not what caps the re-draws in the tests (mutant K25).** The fwall fixtures run out of ranked
+   candidates (four entries) before the cap. For every drawn pick the cap is also `PICK_RANKED = 4`, so the mutant is
+   equivalent there. Probe P9 shows that an injected pick with six ranked entries is re-drawn four times under the
+   mutant. A fixture with more than four coinciding entries would test the cap itself (named as optional in B-2).
+10. **N-10 The plaza's area bands and compactness floor are held in `plaza.ts`** (declared in C-0201 (3)), as are the
+    pick-score weights. M1's reservation rows and a rule table should take them over.
+11. **N-11 (session) testkit red outside this item.** `testkit/test/kernel/arr-booleans-buffers/agreement.test.ts`
+    fails 2 tests (the buffer agreement and the offsetFace agreement; the errors quoted include `insert: the router planned
+    an edge (-65090, -64455)–(-65128, -64489) crossing …` and `expected [ Array(1) ] to deeply equal []`) in the tree at 06:55–07:38. The file does not import
+    `@plat/layout`. The kernel's `insert/` and `arr/` files are changed by other seats of this flow.
+12. **N-12 Relief: the smoothing guard may refuse every pass.** On two of four bumpy reliefs (probe P3, amplitudes 50
+    and 80 m) the outline kept 0 and 1 Chaikin passes, because the guard refused a deeper pass. The outline is then
+    the simplified marching ring. This is correct by C-0201 (5), but worth a look when M0-e-06 runs relief, since the
+    trace (M0-c-02) smooths again.
+
+## Closing check (lane `check/M0-c-01-close-r1`, 2026-10-05) — notes added; none fails the item
+
+13. **N-13 A bridgehead gate can stand in the river, up to half a spacing from the bank.** C-0204 (2) records the
+    open case. Where the stage-1 selection spans a river along a deck, a route's first exit is the edge between the
+    deck's last water node and the far bank. The gate is then that edge's midpoint, which is the contour's own crossing
+    (C-0017). In this check's sweep of 460 river layouts (probes R2 and R3: 6 seeds × 5 river positions × 2 directions ×
+    5 deck layouts, plus diagonal and CITY-frame rivers), 6 gates were bridgehead gates. For 3 of them the gate point
+    lies inside the water face. The depths measured were 10.11 m and 12.40 m into a 40 m band, with a 25 m spacing
+    (probe R4). The fixer's river test pins the case exactly (`heads` is 1 for seed 25 and 0 for seed 21). That
+    replaces the first check's requested assertion that no gate's inside node is water. This check accepts it as a
+    declared choice (J156) and not as a wrong result, because the gate is where the route first reaches T = t₁.
+    *Suggested handling:* M0-c-02, which commits the trace, or M0-e-06, which runs this slice on a river, decides
+    whether such a gate snaps to the bank or becomes C-0087's water gate. A test should then bound the gate's distance
+    from the bank, and the `heads` pin in `picks.test.ts` should be updated to match. *Milestone:* M0-e-06 (earlier
+    than M4).
+14. **N-14 The status of earlier notes after fix round 1.** N-9 is closed: the fixture `GATE_REDRAWS itself caps the
+    re-draws` kills the K25 shape. This check's mutants X06 (`tried <= GATE_REDRAWS`) and X07 (no cap, only the
+    list's length) are both killed. N-3 has new evidence and stays open: every one of the 460 river layouts gave
+    `rings` 1, so no probe has yet produced a second component. *Suggested handling:* none for N-9; N-3 as before.
+    *Milestone:* M4.
+15. **N-15 The `deckOf` pin in M0-c-03's `backbone/route.test.ts` is still missing (lane `check/M0-c-01-close-s1`,
+    2026-10-08).** N-54 (2) names two pins: one in `siting/lattice.test.ts` and one in `backbone/route.test.ts`
+    (`deckOf` −1 for a deck beyond the frame, seed 2220711574). Round S1 added only the first. The second file belongs to
+    M0-c-03, and C-0289 reports it for M0-c-03. M0-c-01's own pin already checks `routeGraph(L).deckOf` and `rg.decks`
+    from the lattice side. This check's mutants Y03 – Y05 show that test is red when the stored costs and the weights
+    disagree. *Suggested handling:* M0-c-03 adds the pin in its own file, and the session puts a row in
+    docs/M0-FIX-QUEUE.md for it. *Milestone:* M0 (M0-c-03's next round), earlier than M4.
+16. **N-16 Only `buildLattice` applies the frame rule; `edgeCost` does not.** `edgeCost` is exported, and it reads
+    whatever `Costs` a caller gives it. `framedCosts` cuts the decks only inside `buildLattice`. Today `buildLattice` is
+    the only caller in any package's `src/` (`siting/lattice.ts:165`), and `slice.ts:93` is the only caller of
+    `buildLattice`, so nothing goes around the cut. A later caller that builds costs itself would. *Suggested
+    handling:* a source-scan test that `edgeCost` is called only from `buildLattice`, or `edgeCost` taking the frame.
+    *Milestone:* M4.
+17. **N-17 The frame test and the fixture's test differ, but not yet in practice.** C-0289 tests the frame ring
+    (`insideRing(…, true)`). M0-x-06's `cell/bridge×frame` tests the ring's bounding box (`ringBox`/`inBox`). They give
+    the same answer while every frame is an axis-aligned rectangle, which is true of every M0 frame
+    (`fixtures/flat.ts:70`). This check's own probe also uses the box. With a frame of another shape, a deck end could
+    be inside the box but outside the ring. The lattice would then cut a deck that the fixture still calls in-frame,
+    which is the safe direction. *Suggested handling:* the fixture reads the ring when frames of other shapes arrive.
+    *Milestone:* M4.
+
+## Consolidation round C1 (R1; lane `build/M0-c-01-consolidate-1`, 2026-10-12) — the builder's map and notes
+
+The round applies `consolidation/layout-plan.md` §1.0 (1.0.1 – 1.0.7), §2's rows for `siting/routes.ts` and
+`levelset.ts` and §3's `test/siting/` row inside the owns (`src/fixtures/`, `src/siting/`, `test/siting/`). No behaviour
+changes; no folder index or the barrel changes (`siting/index.ts`, `fixtures/index.ts`, `src/index.ts` byte-identical;
+runtime export names 375 / 35 / 2 identical before and after); the new names are file-level exports reached by path.
+
+**What changed, file by file** (no test file merged, renamed, split or moved; every `describe`/`it` title kept, five
+`it`s and two `describe`s added — 92 runtime tests before, 97 after):
+
+| old | new |
+|---|---|
+| `src/siting/geom.ts:17` private `CDEG_PER_RAD` | the same constant, exported file-level (1.0.1) |
+| `src/siting/slice.ts:40` private `HA_CM2`; `src/siting/plaza.ts:64` the literal `100_000_000` | `geom.ts` exports `HA_CM2 = 100_000_000` file-level; `slice.ts` and `plaza.ts` import it (the same double: `x * 100_000_000` ≡ `x * HA_CM2`) |
+| `geom.ts` `distToSegment` (one body ending `Math.sqrt(fx * fx + fy * fy)`) | `distToSegment2(p, a, b)` = that body without the `Math.sqrt`; `distToSegment` = `Math.sqrt(distToSegment2(p, a, b))` — the same operations in the same order |
+| `src/siting/lattice.ts:14` private `COS30`, `:48` private `boxOf` | exported file-level, bodies unchanged |
+| `src/siting/routes.ts:32` private `WorkLimitReached`, `:62` private `rimAtBearing` | exported file-level, bodies unchanged |
+| `routes.ts` `gateRoutes` `:96–97` and `rerouteOutside` `:181–182` (the rim list); `:116–123` and `:183–189` (the counting heuristic) | private `rimNodes(lattice)` and `outwardHeuristic(lattice, target, limit)` → `{ h, count }`, one header each (1.0.2); the graph (`lattice.graph`, `blockedGraph(lattice, blocked)` for C-0249's re-solve, `blockedGraph(lattice, selected)` for C-0201 (6)'s reroute) and the targets stay at each call site; the re-solve reuses the first search's object, so its count accumulates as the shared `let count` did |
+| `geom.ts` header | names the file as the package's exact-plane-geometry home and its shared constants |
+| `src/siting/levelset.ts:287` (the second `pinIndices` call, uncommented) | one comment line: the pins are located again on the simplified ring because the simplify drops vertices (1.0.3 — two inputs, kept) |
+| `test/siting/lattice.test.ts` | + describe 'the segment distance (geom.ts distToSegment, distToSegment2)' (2 its: the folder's fixtures, a fast-check sample at the PR size); + describe "the shared constants and a ring's box (geom.ts, lattice.ts)" (2 its) |
+| `test/siting/gates.test.ts` | + it "a requested bearing is measured from the pick: …"; the spur `it` ('a pick whose least-cost way … simple path') gains the route.nodes count pin (both searches' labelled nodes) |
+| `test/siting/fwall.test.ts` | the reroute `it` ('a route that re-enters the stage … roads leaving = N (C-0201 (6))') gains the route.nodes identity (settled + the routes' charges) |
+
+Kept as the plan says: `levelset.ts`'s two `pinIndices` calls (1.0.3); `growth/mainRoads.ts`'s copies of `rimAtBearing`
+and `boxOf` (1.0.4, 1.0.5: R11's); the two radians-per-centidegree doubles (1.0.6, J302 Q8) — siting's inline
+`PI / 18_000` is untouched; `HALF_SQRT3` (0.8660254037844386) beside `COS30` (…387) — two different doubles, not unified;
+`fixtures/flat.ts` untouched (1.0.7); every rule citation (C-0289, C-0249, C-0201 (6), C-0204, C-0085) kept. No message
+text changed.
+
+**Mutant-kill map** (by title; nothing moved). Round 1's K01 – K44 and fix round 1's X06/X07 → the same files under the
+same titles; S1's Y01 – Y12 → `lattice.test.ts` 'a deck with an end beyond the frame (N-54 (2), C-0289)', untouched.
+Re-killed in this round's mirror with the consolidated tests (`--bail=1`, the siting folder): K27 (no reroute: fwall
+'… roads leaving = N (C-0201 (6))'), K28 (reroute on the unblocked graph: same), K35 (tree not charged: gates 'charges
+route.nodes …'), K34 (the route's bearing from the frame centre: gates 'seed 1: the inward part …'), K18 (gates not
+pinned: levelset 'seed 1: the outline … pins the gates').
+
+**This round's targeted mutants** (22 in the mirror, one at a time, restored by copy and `cmp`): L1 (the second
+`pinIndices` call replaced by the first's result — the 1.0.3 "de-duplication") killed; H2 (no count), H3 (`>` for `>=`
+at the limit), H6 (the route's count not charged), H7 (the rim inset dropped from the heuristic) killed; H1 (the target
+branch of the heuristic ignored), H5 (the re-solve counted afresh), H8 (the reroute's count not added to the route's
+charge) killed by the two count pins above (survivors before them); G1 (the foot's x reassociated), G2 (no clamp at 1),
+G3 (no `Math.sqrt`), G4 (`HA_CM2` 99 · 10⁶) killed; G5 (`CDEG_PER_RAD` 5729.6) and X1 (`boxOf`'s maxX from y) killed by
+the constants/`boxOf` pins (survivors before them: a 4 · 10⁻⁶ scale moves a rounded bearing by ≤ 0.14 cdeg, and every
+folder box is square or taller than wide); K34a (`rimAtBearing` called from the frame centre) killed by the new bearing
+`it` (before it: a requested-bearing pick lies near the centre's ray at its bearing); X2 (`COS30` 0.5) killed. H4 (the
+rim targets reversed) survives as **equivalent**: under a heuristic the kernel's `astar` reads its targets into a
+bitmask (`kernel/src/geom/path.ts` `search`), so their order is never read.
+
+**NO-SHIFT evidence.** A probe (mirror only) over the pre-round sources and the consolidated ones — 446 lines: the flat
+fixture's slice at the registered seeds 1, 7, 20251005 and seeds 2 – 6, 8 – 10; `smallSite` seeds 1 – 40; 20 sites
+with four requested bearings; 20 at a small `routeNodesLimit`; 20 river sites with a deck (requested N 3); each slice's
+picks, routes, plaza, outline, selection, `T` bytes, threshold, gates, gate sites, destinations, report, pick outline
+and lattice (points, weights, rim, water), and `gateRoutes` again at limits 40 / 400 / 4 000; 20 000 seeded
+`distToSegment` values — **byte-identical** (sha256 4223543f…). The new count pins and the bearing `it` are green on the
+pre-round sources too.
+
+**Refusals** (J264 (5), N-58): 0 before, 0 after — no `s3Slice` threw over the 111 probe slices or the folder's
+registered seeds. The 28 `work_cut` routes, the same before and after, all come from the probe's deliberately small
+`routeNodesLimit` (F-WORK's designed rung under a caller's limit, C-0085: not a refusal of lawful input at the law's
+limit); at the law's limit every route is served.
+
+* **N-c1-1 The plan's count.** §3 counts `test/siting/` as 17 describe / 73 it by source; the runner reports 92 tests
+  before this round (the seed loops expand), 97 after.
+* **N-c1-2 H4 is equivalent** (above); no pin is needed.
+
+## Closing check of round C1 (lane `check/M0-c-01-consolidate-close-1`, 2026-10-12) — notes added; none fails the item
+
+The mutants named below are this checker's (verdict `checks/M0-c-01-c1.md`). Each survivor also survives the pre-round
+sources with the pre-round tests, so the round lost no kill. Each is also run on `test/siting`, `test/backbone` and
+`test/enceinte` at `PLAT_FUZZ_RUNS=1000` and survives there. None is in code whose behaviour the round changed: this
+checker's probe shows the consolidated functions byte-identical to the pre-round ones. They are test gaps for the
+hardening pass (N-45, J273, the plan's Q12), not fails.
+
+* **N-c1c-1 `boxOf`'s minimum y is not pinned for a ring wholly north of y = 0 (mutant X3).** X3 makes `boxOf` take
+  `y0` only from negative ys, `if (p.y < y0 && p.y < 0) y0 = p.y`. A water face or a reservation lying wholly at
+  y > 0 then gets a box whose `y0` is +∞. The quick reject would pass an edge that crosses that face. No test or
+  probe input has such a face: every synthetic band in `test/siting/` spans y = 0, and the new `boxOf` pin's two rings
+  both have a negative y. *Suggested handling:* add a `boxOf` case with a ring wholly in x > 0, y > 0. Add a water-rule
+  case (C-0076) whose band lies wholly north of the nucleus. R11 imports `boxOf` (1.0.5), so its oracle should also
+  include such a ring. *Milestone:* M4, or R11's round if that seat takes it.
+* **N-c1c-2 No input reaches the reroute's work-limit exit (mutant H13).** H13 lets `WorkLimitReached` escape
+  `rerouteOutside`, by catching `RangeError` in place of `WorkLimitReached`. No test or probe case reaches the reroute's
+  limit, including the probe's tilted sites at limits 200, 900 and 9 000, so H13 survives. Under H13 such a reroute
+  would throw from `s3Slice` instead of reporting `reroute` with `to: -1`. *Suggested handling:* add a `fwall.test.ts`
+  case with a tilted site and a `routeNodesLimit` that the first routes clear and the reroute's search reaches. It
+  asserts the `reroute` rung with `to: -1`, no throw, and the route kept. *Milestone:* M4.
+* **N-c1c-3 The reroute's outward stretch is not pinned as least-cost (mutant H14).** H14 aims the reroute's
+  heuristic at the old route's end, `outwardHeuristic(lattice, <old end>, limit)`. That heuristic is inadmissible for
+  the other rim targets. It changes 7 of this checker's 264 probe cases, the tilted sites with a `reroute` rung: their
+  outward stretches and charges differ. Every test stays green, because `fwall.test.ts` checks the reroute's structure
+  (it leaves once, ends on the rim, and the charge identity holds) and not its cost. The same mutation of the
+  pre-round inline heuristic survives the pre-round tests too. *Suggested handling:* add a pin that the rerouted
+  outward cost equals a Dijkstra on the selection-blocked graph to the rim set, from the node after the gate (C-0201
+  (6)). *Milestone:* M4.
+* **N-c1c-4 The reroute's first rim target is not distinguished (mutant H15, near-equivalent).** H15 drops the first
+  rim node from the reroute's targets. No probe case changes: the output is byte-identical. It would matter only when
+  the least-cost exit is that one node. *Suggested handling:* none beyond N-c1c-3's pin, which would cover it if a
+  fixture's exit were that node. *Milestone:* M4.
+* **N-c1c-5 The rim targets' order is equivalent (mutant H1).** Reversing `rimNodes`' list changes nothing.
+  `kernel/src/geom/path.ts` `search` reads the targets into a bitmask (`isTarget`). Its no-path fallback takes the
+  minimum over the targets, which does not depend on their order. The probe is byte-identical under H1. This agrees with
+  the builder's N-c1-2; no pin is needed. *Milestone:* none.
+* **N-c1c-6 `geom.ts`'s header states the role the plan gives it.** The header calls the file "the package's one home
+  of exact plane geometry". That is the role §1.0.1 assigns, but copies of the segment predicates and distances remain
+  in `backbone/`, `enceinte/`, `districts/` and `growth/` until rounds R7 – R11 replace them with path imports. The
+  claim is about the file's role and matches the plan, so it is not a stale comment. *Suggested handling:* R11's
+  closing check (the last unifying round) re-reads the header. If a planned copy stays, the header says "the shared
+  home". *Milestone:* M0 (R11).
+
+## Hardening round S2 (lane `build/M0-c-01-fix-s2`, 2026-10-14 – 2026-10-18) — the builder's row-by-row outcome
+
+The session's hardening round of M0-c-01 (J237 (2), J264, J290 / N-58): first the refusal census's slice line (R-28 /
+R-31, `checks/refusal-census.md`), then the inventory's four FIX-NOW rows (`checks/hardening-inventory.md`
+M0-c-01:162, :169, :175, :191). Begun 2026-10-14 in one Claude Code cloud container; that container's RELATED run never
+reported and its scratch drafts were lost; finished 2026-10-18 in another under the CONTINUE RULE, which kept the
+tree's edits as they stood and re-ran every probe, mutant and gate below on this machine (Linux x64, Intel Xeon 4 cpu,
+16 GiB, Node 24.12.0, W = 1). The pre-round sources were rebuilt byte-exact from the committed tree (each SHA-256 equal
+to `landed/M0-c-01.json`'s); the before side of every probe ran on them in the lane's scratch mirror. Choices row
+C-0397.
+
+Files: `src/siting/slice.ts`, `routes.ts`, `lattice.ts`, `geom.ts` (header only); `test/siting/decks.test.ts` (new),
+`picks.test.ts`, `fwall.test.ts`, `lattice.test.ts`. No folder index and not the barrel changed (`siting/index.ts`
+byte-identical, J263 Q1); the new names are file-level: `routes.ts` `resolveOffDecks`, `lattice.ts` `meetsWater` and
+`inWater`. No message text changed.
+
+### R-28 / R-31 — the slice's share: FIXED (R-28, and R-29 at the same seeds); R-31 and KI-10's seed REPORTED
+
+**Where each seed leaves the trace** (probe `seeds.mts` / `refusals.mts`: `runBase` and the edge chain to S8 with the
+registered S5, before on the pre-round sources, after on the tree; the refusal's detail as the stage returned it):
+
+| seed (blueprint) | before | cause | after |
+|---|---|---|---|
+| 1409296145 (small river frame, CITY 30 ha; x-06 cell/bridge×frame, Q52 C) | S3 `E_INVARIANT trace: gate gate:0 is not on the committed trace at its point (§4.2 S3 (9))` | SLICE: gate 0's route first reaches T = t₁ on a deck edge (the far bridgehead), its point in the river; no trace pins a point in the water | S3 commits, 0 bugs to S8 |
+| 27 (small river frame; c-03 c1 N-c1c-3) | S3 R-28 `gate:1` | SLICE, the same shape | 0 bugs to S8 |
+| 12 (RIVER 900 ha, 30 ha walled; c-02 N-33) | S3 R-28 `gate:2` | SLICE, the same shape | 0 bugs to S8 |
+| 396602230, 765046355, 914597522, 3484178840 (small river frame; x-06 Q52 D, census R-29) | S3 `E_INVARIANT water: the crossing … has no clear chord between its two bank pins (a main gate stands in the water between its banks)` | SLICE: the same deck-edge gate in the river, met by the trace's water row before its pin check | S3 commits on all four; 765046355 and 914597522 clean to S8; 396602230 and 3484178840 then refuse at S5 `E_SELF_INTERSECT F-WALL: the trace touches itself after the re-offset and union-simplify rungs; the later rungs are M1's` (census Q52 E, M1's rungs; c-04's S5a) |
+| 1933152649 (small river frame; x-06 bridge×frame, Q52 F, census R-31) | S3 `E_DEGENERATE empty` | TRACE side (strips; c-02's files): the 2026-10-14 instrumented run (CHECKPOINT 06:50) found the refusal in the insert of `layStrips`' inner sliver chain (~15 cm), which `insertChain` rejects as empty for a mandatory chain, not at a gate; on this machine the refusal is byte-for-byte the same before and after the rule (PLAUSIBLE for the layer, CONFIRMED for the unchanged outcome) | unchanged: S3 `E_DEGENERATE empty` — REPORTED for c-02's round (shape: drop or merge a strips chain below the insertion's floor before the mandatory insert) |
+| 5 (RIVER 900 ha, river from the north; KI-10) | S5 `E_INVARIANT S5a's strips: a setback vertex of enceinte:2 (-31971, -10722) lies in water:river:0 (§4.8: the strips end at the banks)` | not S3: S3 commits with three dry gates before and after; the refusal is stage 2's strips (S5a, c-04 / c-02). The R-28 message x-04's note quotes for this seed (S5, `gate:5`) is a stage-2 trace's, from an earlier tree | unchanged — REPORTED (census KI-10 → c-04 / c-02; not R-28 on this tree) |
+
+**The fix (inside the item's owns): §4.2 S3 (7)'s deck rule**, in its basic case. A route whose first point at T = t₁
+falls on a deck edge with the gate's point in the water (`inWater`, the shore included) is re-solved whole as (5) solves
+it — the plaza-rooted tree to its pick, heap A* beyond — with every deck edge whose ends straddle the stage-1 boundary
+excluded (`resolveOffDecks`: an edge with one end selected and one not, passable, meeting a water face); its gate is the
+re-solved route's first point at T = t₁, on ground. T and the boundary keep (5)'s routes and are not re-derived for it
+(the design's own words); ≤ 3 re-solves per route, and a route the re-solve cannot serve takes F-ROUTE's `unserved`
+(§5.2), reported; the re-solve is charged to route.nodes (its blocked tree's settled nodes plus its A*). A gate on a
+deck edge whose point is DRY stands as before: the first draft re-solved every deck-edge gate and turned seed 299 of the
+small river frame from committed into F-WALL (the trace had pinned that dry gate), so the rule was narrowed and pinned
+(picks `a gate on a deck edge whose point is dry stands …`). The rule's fuller reach — a gate anywhere on a raised
+stretch, or nearer one than the gatehouse's foot (§2.7's laws' gatehouse and band rows) — is M1's (C-0397 (3)).
+
+**Pins** (each red on the pre-round sources, the control run: 11 of 109 red, every other test green):
+`decks.test.ts` (new; the seven S3-refused seeds above commit at S3, every gate off a deck edge and out of the water);
+`picks.test.ts` `§4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions` (two its) and the river
+layouts' its (seed 25's bridgehead route re-solved, T as (5) solved it, the re-solve's route.nodes charge; seed 21
+untouched).
+
+**NO-SHIFT and the census.** The small river frame (CITY 30 ha, 6 ha walled, the river from the west) at seeds 1 – 1 000
+through S3 (probe `noshift.mts`: the edge chain to S3; per seed the S3 refusal and a SHA-256 of the slice — picks,
+routes, gates, threshold, report, outline and T's bytes): **995 seeds byte-identical; 5 differ, and they are exactly
+the seeds S3 refused before** — 27 and 145 (R-28 `trace: gate gate:1 is not on the committed trace`), 128, 436 and 506
+(R-29 `water: the crossing … has no clear chord … (a main gate stands in the water between its banks)`) — each
+committed after. Seed 299 (the narrowing's witness) is byte-identical. **S3 refusals over the 1 000 seeds: 15 → 10**
+(R-28 2 → 0, R-29 3 → 0; F-WALL `E_SELF_INTERSECT` 8 → 8 and `layStrips: a side's lines closed no strip face` 2 → 2,
+the same seeds, neither the slice's). No probe run threw. Before/after files: SHA-256 f89317a7… / 2926880a… (the
+10-14 run recorded the same counts, CHECKPOINT 09:40). **The census seeds:** R-28 3 → 0 and R-29 4 → 0 at S3 (two of
+them then at S5, N-s2-4); R-31 1 → 1 and KI-10's seed 1 → 1, both REPORTED (not the slice). **The item's registered
+families** (the folder's fixtures, seeds and edge states): 0 refusals before, 0 after — no `s3Slice` throws in
+`test/siting/`. The census never rises; it falls by the lawful inputs this round makes succeed.
+
+### N-c1c-1 (`boxOf`'s minimum y, mutant X3): PINNED
+
+`lattice.test.ts`: `boxOf` on a ring wholly in x > 0, y > 0 and one wholly in x < 0, y < 0; and `a band wholly north of
+the nucleus (every y > 0): the edges across it impassable but along its deck, its nodes water` (C-0076's water rule with
+every y of the band positive). X3 (`if (p.y < y0 && p.y < 0) y0 = p.y`) is red on both. No code change: the code was
+right, the row is a test gap. The note's last clause (R11's oracle importing `boxOf`) is another item's file — REPORTED,
+not built.
+
+### N-c1c-2 (the reroute's work-limit exit, mutant H13): PINNED
+
+`fwall.test.ts` `a reroute whose search reaches route.nodes' limit is reported \`reroute\` to −1 and the route kept: no
+throw`: the tilted site at seed 5 with each pick carrying its route's own bearing, so the first routes' A* label at most
+3 230 nodes while ordinal 2's reroute labels 6 781; at a limit of 5 000 every first route is served, the reroute rung is
+`{ rung: 'reroute', ordinal: 2, attempt: 1, from: 126, to: -1 }`, nothing is unserved, the routes are (5)'s and every
+gate stands. H13 (`catch` `RangeError` in place of `WorkLimitReached`) is red on it.
+
+### N-c1c-3 (the reroute's outward stretch least-cost, mutant H14): PINNED
+
+`fwall.test.ts` `a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra
+to the rim`: on the tilted site at seeds 5 and 6, every rerouted route's cost from the node after its gate equals the
+least over the rim of a Dijkstra on the graph with every selected node impassable (C-0201 (6)), within 1e-12 relative.
+H14 (the heuristic aimed at the old route's end) is red on it (seed 6: 243 599 against 243 572). N-c1c-4 (H15) rides on
+this pin, as the inventory says.
+
+### N-c1c-6 (`geom.ts`'s header): FIXED (comment only)
+
+The header now says "the package's shared home of exact plane geometry" and names the copies that stay after the
+consolidation rounds: `enceinte/plane.ts`'s own segment helpers (`footOn`, `segD2`, `crossParams`) and
+`infill/bentCutFabric.ts`'s private even–odd `insideRing` (both read in the tree on 2026-10-18), so a change in
+`geom.ts` does not reach them. Comment only: no pin; the text is the deliverable.
+
+### The round's mutant table (the lane's scratch mirror, one at a time, `vitest run --maxWorkers=1 --bail=1 packages/layout/test/siting`; each file restored from the tree and `cmp`-checked)
+
+| id | file | the fault | verdict (first red test) |
+|---|---|---|---|
+| D1 | slice.ts | the deck rule never fires (the pre-round behaviour) | killed — decks `seed 1409296145` |
+| D2 | slice.ts | the rule fires for every gate, dry ones too | killed — picks `holds on the flat fixture's own pick contour` |
+| D3 | routes.ts | a straddling deck edge excluded in one direction only | killed — picks `a pick reached only across a deck that enters the selection from outside …` |
+| D4 | routes.ts | every straddling edge excluded, deck or not | killed — picks `seed 25, … deck at y 0 m` |
+| D5 | slice.ts | T re-derived from the re-solved route | killed — picks `seed 25` (T as (5) solved) |
+| D6 | slice.ts | the ≤ 3 re-solve cap removed | survives — equivalent: a re-solved route's first exit is a passable straddling edge that meets no water (the rest are excluded), so its gate is never in the water and no route is re-solved twice; the cap is a guard |
+| D7 | slice.ts | the re-solve not charged to route.nodes | killed — picks `seed 25` (the charge) |
+| D8 | lattice.ts | `inWater` without the shore line | survives — a gate exactly on a shore line (measure zero on a jittered lattice); a hardening KI, below |
+| D9 | routes.ts | the re-solve's tree settled nodes not charged | killed — picks `seed 25` (the charge) |
+| X3 | lattice.ts | `boxOf` takes y0 only from negative ys | killed — lattice `a band wholly north of the nucleus` |
+| H13 | routes.ts | `WorkLimitReached` escapes `rerouteOutside` | killed — fwall `a reroute whose search reaches route.nodes' limit …` |
+| H14 | routes.ts | the reroute's heuristic aimed at the old route's end | killed — fwall `a rerouted outward stretch is least-cost …` |
+
+X3, H13 and H14 survive the pre-round tests (the c1 closing check's own runs, its N-c1c rows); D1 is the pre-round code.
+
+### Notes of this round
+
+* **N-s2-1 (KI, hardening pass) D8: a gate exactly on a shore line.** `inWater` counts the shore (`insideRing(…, true)`),
+  matching `meetsWater`'s closed test, so a gate on the shore line is re-solved. No input puts a gate exactly there
+  (D8 survives every test and the 1 000-seed probe). A synthetic pin would need a hand-placed lattice. *Milestone:* M4.
+* **N-s2-2 N-13 (not a row of this round).** N-13's bridgehead gate in the river is the case this rule re-solves: on
+  the river layouts the slice now places no gate in the water (picks' river its, `decks.test.ts`), and the `heads` pin
+  is updated as N-13 asked (it counts (5)'s bridgehead gates, 1 at seed 25, 0 at seed 21). The inventory's row
+  M0-c-01:49 is the session's to close or route.
+* **N-s2-3 R-31 and KI-10 for c-02 / c-04** (above): 1933152649's `E_DEGENERATE empty` is the strips' chain in the
+  trace's insert; KI-10's seed 5 is S5a's strips with a setback vertex in the river. Neither reaches the slice.
+* **N-s2-4 Q52 D's two seeds now at S5.** 396602230 and 3484178840 commit S3 and refuse at S5 with F-WALL's
+  `E_SELF_INTERSECT` (the later rungs M1's, census Q52 E). A refusal moved from S3 (a lawful-input class, R-29) to a
+  class the census already names; the run's bug count is the same (1 → 1).
+
+### The round's gates (this machine, W = 1; after the last source edit)
+
+install --frozen-lockfile 0; lint 0 (eslint 1141 files, 0 errors, 0 warnings; probe-red ok; 9 whole-tree checks);
+build 0 (tsc -b ok); NEAR `packages/layout/test/siting` 9 files 109/109 at the PR size; RELATED@1000
+(`vitest related --run --maxWorkers=1` over `src/siting/{slice,routes,lattice,geom}.ts`, started 2026-10-18 23:11,
+5 614 s) 220 files 2 693/2 693, exit 0 — no red, the J176 bench files not selected. The item's registered families:
+0 refusals before → 0 after; the census seeds as the R-28 / R-31 table above states.
+
+## Closing check of hardening round S2 (lane `check/M0-c-01-close-s2`, 2026-10-19) — the blocker in the verdict, one note here
+
+The verdict is `checks/M0-c-01-s2.md`: FAIL on one blocker, mutant M8. M8 keeps the deck rule's stored route across an
+F-WALL re-draw, against C-0397 (1). It survives the folder's tests and is reachable. That line is the verdict's, not a
+note. M15 (= H15) and M16 (= the fixer's D8) survive as N-c1c-4 and N-s2-1 already say. M18 (no box quick-reject in
+`meetsWater`) is equivalent.
+
+* **N-s2c-1 No input reaches the deck re-solve's unserved branch (mutants M9, M10).** The branch is in `s3Slice`'s deck
+  rule, `again.routes.length !== 1`. There `resolveOffDecks` finds no route off the straddling decks, or the cap of 3 is
+  spent. M9 drops the `unserved` report and M10 keeps the dropped route's pick. Both survive `test/siting`. The
+  checker's reach probe never enters the branch: 5 700 synthetic river slices on the small site, with the deck rule
+  firing 244 times, and 590 family cases (the small river frame at seeds 1001 – 1400, RIVER 900 W / N at seeds 1 – 20,
+  flat at seeds 1 – 150). `picks.test.ts` pins `resolveOffDecks`' own unserved result, but only by a direct call. The
+  slice's handling of that result (F-ROUTE's `unserved` reported, the pick dropped, T and the boundary rebuilt without
+  the route) has no input. *Suggested handling:* build a slice whose pick lies on a bank reachable only across a deck
+  that the stage-1 boundary straddles. Assert the `unserved` row, the dropped pick and that nothing throws; M9 and M10
+  should then be red. *Milestone:* M4, or the fix round that closes M8 if it takes this too.
+
+## Hardening round S2, fix round S3 (lane `build/M0-c-01-fix-s3`, 2026-10-19) — the closing check's M8 line: PINNED
+
+The closing check of round S2 (`checks/M0-c-01-s2.md`) failed the round on one line: mutant **M8** removes
+`solvedAs.delete(later);` from F-WALL's re-draw branch of `s3Slice` (`siting/slice.ts`). It survived `test/siting` and
+was reachable on lawful input, against C-0397 (1) "A re-draw replaces the route T reads" and C-0201 (6). The tree's
+behaviour was right, so this round changes no source file. It adds the missing pin.
+
+* **The pin.** `test/siting/decks.test.ts`, describe `F-WALL's re-draw of a route the deck rule re-solved: the re-draw
+  replaces the route T reads (C-0397 (1); C-0201 (6))`. The site is the checker's witness: `smallSite(3)`, a river band
+  at x 200 – 220 m with its deck at y 100 m, `requestedN: 6`. The test states the premise step by step:
+  * (5)'s first routes give six gates, no two at one point, and gate 5 stands in the river (`inWater`). So the deck
+    rule fires first.
+  * `resolveOffDecks` re-solves gate 5's route, and the re-solved route's gate meets gate 0 at one point. That is
+    F-WALL's coincidence on a route the deck rule re-solved.
+
+  It then asserts:
+  * exactly one rung, `{ rung: 'redraw', ordinal: 5, with: 0, attempt: 1, from: 3562, to: 3722 }`, so no second re-draw
+    follows;
+  * the standing routes are (5)'s routes of the standing picks, with the re-drawn route as (5) solves it;
+  * T is the field of those routes, byte for byte;
+  * six gates, all on ground, nothing unserved.
+* **Mutant (this lane's mirror `/home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s3`, deleted after).** M8 was
+  applied with `sed` (one line removed; `cmp` showed the file differed) and run as `vitest run --maxWorkers=1 --bail=1
+  packages/layout/test/siting`. Result: `Tests 1 failed | 109 passed (110)`, and the red test is the new pin (a second
+  `redraw` rung, `attempt: 2`). Restored from the tree and `cmp`-checked. **KILLED.** Re-killed after the container
+  restart (CONTINUE RULE), in a fresh mirror at the same path after the gates: `Tests 1 failed | 7 passed (8)` under
+  `--bail=1`, the red test the pin again (`attempt: 2`); restored, `cmp`-checked, mirror deleted.
+* **N-s2c-1 (M9 / M10, the deck re-solve's unserved branch).** That pin was optional for this round and was not built.
+  The note stands at M4.
+* **Census and NO-SHIFT.** No source file changed, so output cannot move. The item's registered families: 0 refusals
+  before, 0 after. The census seeds stand as round S2's table states them.
+* **Gates (W = 1).** `install --frozen-lockfile` 0; `lint` 0 (eslint 1141 files, 0 errors, 0 warnings; probe-red ok;
+  9 whole-tree checks); `build` 0; NEAR `test/siting` 9 files, 110/110; RELATED@1000 over
+  `siting/{slice,routes,lattice,geom}.ts` (W = 1, started 11:27 after the container restart; the 08:37 run's log
+  stopped mid-run): 220 files, 2694/2694, exit 0. Re-run after the restart: `install --frozen-lockfile` 0, `lint` 0
+  (the same counts), `build` 0, NEAR `test/siting` 9 files 110/110 (W = 1, 180 s).
+
+## Hardening round S4 (lane `build/M0-c-01-fix-s4`, 2026-11-10) — the builder's row-by-row outcome
+
+The session's hardening round S4 of the item (J237 (2), J238, J750) on the two rows the second re-triage found open:
+Q99-c01 and Q122-S3-c01. Choices row C-0496 names both; ledger row in `CLEAN-ROOM.md` §2. Mutants and probes ran only in
+the lane mirror `/home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s4/` (isolation proved before the first one:
+no link into the tree, `@plat/kernel`'s realpath inside the mirror); each mutated or instrumented file was restored from
+the tree and `cmp`-checked; the mirror is deleted at the end.
+
+### Q99-c01 (queue row Q99, RL8's c-01 line): FIXED, PINNED
+
+* **The defect.** `fixtures/flat.ts` built its view with a bare `tableView()` when the caller passed none, while the
+  runner gives every stage the registered view `tableView(TABLE_IDS, [s6Table()])` (M0-x-02 S3). A bare fixture and a
+  run read two views with two hashes.
+* **The fix.** The default is the registered view, `opts.tables ?? tableView(TABLE_IDS, [s6Table()])`. A caller that
+  passes a view keeps it unchanged. No export added, removed or renamed.
+* **The pin.** `test/siting/fixture.test.ts`, describe "the fixture's tables view (Q99 …)": a bare `flatFixture(1)` (and
+  a small one) reads `REGISTERED.hash`, never `tableView().hash`, and carries `s6`. A passed view is the same object.
+  Mutant **MQ99** (the default back to `tableView()`): killed, `fixture.test.ts` red.
+* **NO-SHIFT.** No source file reads a view's `hash`. Both views hold the same shipped tables, and S6's reader
+  `s6TableIn` gives `s6Table()` with either. So no committed record moves; only `site.tables` identity and its hash
+  change for callers that pass no view. Those callers are this item's tests and other items' test helpers
+  (`testkit/src/edge/rows.ts`, `testkit/src/ladders/fixtures.ts`, the growth / enceinte / backbone / districts test
+  supports). The run's own site (`baseSite`) already passes `ctx.tables`.
+
+### Q122-S3-c01 (queue row Q122, the siting's share of S3; M0-c-02 S6's N-61): FIXED (MAKE-IT-SUCCEED), PINNED
+
+* **The cause (re-derived in the mirror; probe on the slice S3 handed to the commit).** Cell `cell/bridge×frame` at
+  1918289972 is M0-x-06's Q52 E, on the small river frame (CITY, 30 ha frame, 6 ha walled, river from the west). There the
+  river runs under the main plaza: two of the plaza's seven reserved nodes are water. Node 295 lies just outside the
+  plaza's north-east side, between that side and the river's north bank. The plaza's ring and the river cut it off from
+  the sources, so T = 8 772 cm > t₁ = 7 737 cm, and it is unselected. The contour therefore crossed the lattice edge from
+  plaza node 294 to node 295. Its midpoint (2403, 1983) lies inside the plaza ring. The exact contour had 2 points inside
+  the plaza and the outline 3 (4 sides meeting it). S3's trace then refused with F-WALL `E_SELF_INTERSECT` "the trace
+  crosses the core …", the boundary as given included. Input kind: **OUR OWN INTERMEDIATE** (the slice's stage-1
+  boundary from a lawful site). Verdict: **MAKE-IT-SUCCEED**. The cause lies in this item's level set, not in the
+  plaza's geometry or S3's reading of it, so nothing is reported against another item for it.
+* **The fix (`siting/levelset.ts`, `siting/slice.ts`).** `levelSet` takes an optional `keepClear` list of rings, and
+  `selectNodes` takes it as an optional third argument. After T's selection and the spread over water, every interior
+  vertex of a lattice triangle within §3.6's attraction distance (`LATTICE.attractCm`, 26 cm, plus the snap's
+  centimetre) of such a ring is selected. Then the pocket fill runs as before. A mixed triangle, where the contour runs,
+  therefore never comes that near the ring, so the exact contour keeps the ring strictly inside and clear by 26 cm. The
+  simplify and the Chaikin passes are kept only when they keep it so (`keepsClear`, inside `keepsSides`). Otherwise the
+  unsimplified contour, or fewer passes, is taken, as for a guard node. `s3Slice` passes the lattice's reservations
+  (the main plaza) for the stage-1 boundary, in `boundaryOf` and in `finish`, so the gates and the outline read one
+  selection. The pick contour (a = 1) and S5's boundaries are called without it, so they are unchanged. T and t₁ are
+  unchanged. Where T alone already selects every such node (every flat CITY seed), the selection, outline and gates are
+  identical.
+* **After, on the cell.** The cell's run (`edgeChain` to S4) is now `defined`, with `lawful` [] and `tries` 1 (before: a
+  lawful refusal on the first state). Through `runBase` (all stages), S3 commits. The run then refuses at S5 with
+  `E_SELF_INTERSECT` "F-WALL: the trace crosses the core after the re-offset and union-simplify rungs on the pulled line,
+  the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)". That is the stage-2
+  trace, the anchor rung's class of c-02 S6's N-58 / N-60 (M1, the stage-2 boundary c-04 picks). It is REPORTED below,
+  not this item's.
+* **The pins (`test/siting/clear.test.ts`).**
+  * "Q52 E's cell 1918289972 …": `runBase` on the small river frame (testkit's `SMALL_RIVER` built from
+    `RIVER_BLUEPRINT`). It checks: no S3 bug, `s3.commit` written, the river under the plaza, the outline with no point
+    inside the plaza, keeping it clear (all plaza vertices strictly inside, 26 cm), no gate in it. It also pins the
+    declared shift: the selection is T's plus exactly one node, `landCm2 = threshold.landCm2 + one cell`, and T's own
+    outline is not clear. Red without the fix (S3 refused).
+  * "the item's small flat frame (30 ha, 6 ha walled), seeds 81 and 136": T's own contour has one vertex inside the
+    plaza; the boundary keeps it clear, one cell added.
+  * The property over the item's small sites (`smallSite` at 30 ha / 6 ha and 400 ha / 30 ha, 40 runs): no outline
+    point, contour point or gate inside the plaza; the outline keeps it clear; T's selection held.
+  * `keepsClear`'s predicate (27 cm clear, 25 cm not, on, across, outside) and "the outline's smoothing is not kept where
+    it would cut into a ring kept clear".
+* **Mutant table (J183; `vitest run --maxWorkers=1 --bail=1 packages/layout/test/siting` in the mirror; each restored and
+  `cmp`-checked).**
+  | mutant | file | the fault | result |
+  |---|---|---|---|
+  | MQ99 | fixtures/flat.ts | the default view the bare `tableView()` (Q99's fault) | killed, 149 s — `fixture.test.ts` "a bare flatFixture reads the registered view …" |
+  | MK1 | siting/slice.ts | `reservedRings` returns [] (no ring kept clear: Q122's fault re-introduced) | killed, 150 s — the cell test (S3 refused) |
+  | MK2 | siting/levelset.ts | the clearing of the selection removed, the outline check kept | killed, 17 s — the cell test |
+  | MK3 | siting/levelset.ts | the outline's clear check removed from `keepsSides` | SURVIVED the first pins (no input's simplify or smoothing came near the plaza) → two pins added (`keepsClear`; the smoothing over a ring kept clear), then killed, 21 s |
+  | MK4 | siting/slice.ts | `finish` re-derives the level set without `keepClear` | killed, 124 s — the cell test |
+  | MK5 | siting/levelset.ts | `CLEAR_CM` 0 | killed, 19 s — the cell test (T's own outline then reads "clear") |
+  Six mutants, six killed (MK3 after the added pins). Every pin is green without its mutant (NEAR below).
+* **The refusal census (J264 (4), N-58), before → after.**
+  | family | runs | before | after |
+  |---|---|---|---|
+  | the item's own families (`test/siting`: flat CITY seeds, the small sites' properties, the river small frames of `decks` / `picks`) | — | 0 | 0 (the slice refuses nothing; NEAR green) |
+  | Q52 E, `cell/bridge×frame` 1918289972 (to S4) | 1 | 1 (S3 F-WALL "crosses the core", LAWFUL / our own intermediate) | **0** (`defined`, lawful [], tries 1) |
+  | `cell/bridge×frame`'s family, indices 0 – 99, through S3 (the chain run twice, the clearing off and on) | 100 | 0 at S3 | 0 at S3 |
+  | SMALL_FLAT (`EP-01/S3/zero-length`'s family 0 – 99), RIVER 900 ha / 30 ha seeds 1 – 20, MID_FLAT and EP-20 (20 each), through S3 | 160 | 0 at S3 | 0 at S3 |
+  The census never rises: Q122's siting share falls 1 → 0. The cell's full run moves its refusal from S3 to S5 (above).
+* **DECLARED SHIFT (the committed stage-1 boundary moves; before → after, the chain run twice in the mirror).**
+  * `cell/bridge×frame` 1918289972: S3 refused → committed. Selection +1 node (node 295); outline 94 → 22 points.
+  * `cell/bridge×frame`'s family index 39 (1220771869): +1 node, outline 78 → 70 points. Index 59 (658724323): +1 node,
+    86 → 78. Index 72 (2973157694): +1 node, 86 → 86 (moved). The refusals are unchanged through S5: none, none, and S5
+    `E_SELF_INTERSECT` before and after on 2973157694.
+  * The small flat frame (30 ha / 6 ha, `flatFixture`) seeds 81 and 136: +1 node, outline 82 → 74 points.
+  * SAME on every other seed measured: the flat CITY fixture 1 – 150, the small site (400 ha / 30 ha) 1 – 150, the small
+    flat frame 1 – 150 but 81 and 136, the cell family 0 – 99 but the three above, SMALL_FLAT 0 – 99, RIVER 900 / 30 1 – 20,
+    MID_FLAT and EP-20 1 – 20 each. `repins.test.ts`' bridge × frame seeds 22, 3418200249 and 2148998138 are also SAME
+    (to S4, no refusal).
+  * This item's goldens: none move (the CITY seeds' slices are identical, so `test/siting` needed no re-record).
+  * Other items' files for the session: `testkit/test/edge/repins.test.ts` names no 1918289972 (`grep` finds the seed
+    nowhere in `packages/`), so no pin there moves; its bridge × frame block's three seeds are SAME. The cell's family
+    is 0 lawful refusals before and after in x-06's 1 000-seed census, since the cell's refusal was recorded as a
+    `lawful` entry of its first state. `docs/build/summaries/M0-x-06.json` (Q148's re-run) and the census lists that
+    name 1918289972 (`checks/M0-x-06-notes.md`'s Fix round 2 table, `checks/refusal-census.md` R-30,
+    `checks/M0-c-02-notes.md` N-59 / N-61) go stale for this cell; the 1 000-seed family re-run would show indices
+    beyond 99 that shift as above (+1 node). The site spike (e-06) and the base sets were not swept at CITY (stage 1
+    137.5 ha, its plaza far inside T's selection); RELATED's run covers their pinned tests.
+
+### Reports for the session (rule (3); not this item's files)
+
+* **M0-c-04 / M1 (the anchor rung, c-02 S6's N-58 – N-61 class).** Cell 1918289972 on the small river frame, through
+  `runBase`, now commits S3 and refuses at S5: `E_SELF_INTERSECT` "F-WALL: the trace crosses the core after the
+  re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs
+  are notBuilt('M1') (§5.2; C-0085)". This is the stage-2 trace against the stage-1 wall and the plaza. The x-06 cell
+  stops at S4 and is unaffected.
+* **The seam of `repins.test.ts`.** The brief names that file as holding the cell's refusal as a pin. On this tree it does
+  not name the seed, so nothing there needs a re-pin for this round. The cell's after state is pinned here instead.
+
+### The round's gates (this machine, W = 1; after the last source edit)
+
+`install --frozen-lockfile` 0; `lint` 0 (eslint 1295 files, 0 errors, 0 warnings; probe-red ok, every planted line
+reported; 9 whole-tree checks); `build` 0 (tsc -b, the bundles). NEAR `packages/layout/test/siting`, full strength:
+10 files, 117/117 (159 s). RELATED@1000 (`PLAT_FUZZ_RUNS=1000 vitest related --run --maxWorkers=1` over
+`src/siting/levelset.ts`, `src/siting/slice.ts`, `src/fixtures/flat.ts`; started 05:41, 9 808 s): 268 files,
+3 401/3 401, exit 0. No red, no J176 bench file failing. The bench harnesses' printed "FAIL" verdicts inside passing
+tests are their test-size reports, as before. The lane mirror is deleted at the end.
+
+## Closing check of hardening round S4 (lane `check/M0-c-01-close-s4`, 2026-11-10 – 2026-11-12) — the blockers in the verdict, the notes here
+
+The verdict is `checks/M0-c-01-s4.md`: FAIL on two blockers, both missing pins (no source change). This checker's mutants
+K11 (`clearNodes` without its (i, ne, nw) triangles) and K12 (`within` without its side-gap test) survive NEAR whole and
+RELATED@1000 and are not equivalent on honest seeds of the registered `cell/bridge×frame` family (index 39 = 1220771869
+under K11, index 72 = 2973157694 and the 30 ha / 6 ha flat seed 19818 under K12: C-0496's declared "+1 node" reverts,
+every test green). Those two lines (F1 with K13 riding on its pin, F2) are the verdict's, not notes. Both rows of the
+round are confirmed FIXED and PINNED, the census did not rise, every gate exits 0. The rows below fail nothing.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s4c-1 | This checker's mutant K4 (`boundaryOf` calling `levelSet` without `keepClear` while `finish` keeps it — the gates then read T's own selection) survives NEAR whole (117 / 117) and is unobserved on every honest slice swept (30 ha / 6 ha seeds 1 – 30 000, 400 ha / 30 ha 1 – 500, the `cell/bridge×frame` family 0 – 399 and the three E cells: 0 digest differences, 0 throws). An instrumented NEAR (PR size) and RELATED@1000 log no slice on which it could be seen: the two selections differ in four test files (layout `enceinte/corridor`, `siting/clear`; testkit `edge/repins`, `edge/standing`), but on none do the gates differ, lies a gate in the water (`resolveOffDecks` reading `b.set.selected`) or re-enters a route (`rerouteOutside`). Read from the code it can differ only when a route's first exit from T's own selection ends on a node the clearing adds — then the gate is no contour vertex and `levelSet` throws on the pin in `finish`. No witness at the interface. | one call site for the stage-1 set (a helper both `boundaryOf` and `finish` read), or a constructed site with a deck beside the plaza as the pin; the fix round that pins F1 / F2 may take it too | M4 |
+| N-s4c-2 | C-0017's "land within one cell of the stage's share" is now "t₁'s land plus the added cells" on the stage-1 boundary (C-0496 says so, "one cell on every seed measured"): this checker's sweep finds `added` 2 on one 30 ha / 6 ha seed of 1 – 4 000 (seed 2643, land 1.718 cells over the share), on 10 more of seeds 4 001 – 30 000 (19818 among them) and on `cell/bridge×frame`'s index 256; `added` 1 on 17 of 1 – 4 000. Fails safe (a closed simple boundary, the plaza clear, 0 violations in 31 494 slices on this checker's own geometry). | none at M0; if a later stage reads the stage land as exact, take the added cells from t₁'s accumulation | M4 |
+| N-s4c-3 | The property "every slice of the item's small sites keeps its plaza inside and clear" draws 40 random seeds; the clearing acts on about 0.45 % of the 30 ha / 6 ha seeds (18 of 4 000) and on none of the 400 ha / 30 ha ones, so a run rarely meets a seed where it matters — the fixed seeds (the cell, 81, 136) carry the pin. The 30 ha / 6 ha seeds of 1 – 4 000 on which T's own contour met the plaza before the round: 81, 136, 1229, 1484, 1902, 2402, 2466, 2643, 3529, 3716 (on 2402 and 2643 the outline too; 81 and 136 are pinned). | add the BEFORE-crossing flat seeds as fixed cases (the fix round's slice pins for F1 / F2 are of the same kind) | M4 |
+| N-s4c-4 | For the session (not this item's): cell 1918289972 on testkit's `SMALL_RIVER` now commits S3 and ends at S5 `E_SELF_INTERSECT` "F-WALL: the trace crosses the core after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1')" — the stage-2 trace; input kind OUR OWN INTERMEDIATE, verdict MAKE-IT-SUCCEED; owner M0-c-04's boundary pick / M1's anchor rung (M0-c-02 S6's N-58 / N-60 class). Through S5 the refused runs of the three E cells are 2 of 3 before and after (1918289972 at S3 → at S5; 3360356802 at S5 both sides); index 72 (2973157694) refuses at S5 both sides. `repins.test.ts` names no 1918289972 and is green in the gate RELATED@1000 (268 files, 3 401 / 3 401), so the seam re-pins nothing for it. | route to M0-c-04's next round with the seeds | M1 |
+| N-s4c-5 | For the session — the declared shift's audit, beyond the builder's measured ranges (C-0496 declares the rule and "every other seed measured"; these move by the same rule, each by its added node(s); not an undeclared shift): the 30 ha / 6 ha flat frame's seeds 1229, 1354, 1484, 1595, 1883, 1902, 2203, 2226, 2402, 2466, 2643, 2734, 3001, 3512, 3529, 3716 (of 151 – 4 000); testkit's `SMALL_FLAT` on the bridge × frame family's seed of index 37 (1980917108 — before the round its committed outline crossed the plaza on two side pairs, gap 0, and S3 committed it; now clear by 2 928 cm); `cell/bridge×frame` on `SMALL_RIVER` indices 157, 256 and 333 (= 1918289972) of 100 – 399. Flat CITY (1 – 40, 20251005) and the 400 ha / 30 ha site (1 – 1 000): none. | a 1 000-seed family re-run or a summary that names these seeds will show them moved; no file of this item to change | M0 (the session's seam) |
+
+## Hardening round S4, fix round S5 (lane `build/M0-c-01-fix-s5`, 2026-11-12) — the closing check's F1 / F2: PINNED
+
+The closing check of round S4 (`checks/M0-c-01-s4.md`) failed the round on two lines, both missing pins of C-0496 (2)
+("every interior vertex of a lattice triangle within `LATTICE.attractCm` (26 cm, plus the snap's 1 cm) of such a ring is
+added"): **F1** — its mutants K11 (`clearNodes` without the `tri(i, ne, nw)` line) and K13 (without `tri(i, e, ne)`)
+survived NEAR whole and RELATED@1000; **F2** — K12 (`within`'s side-gap test `< c2` → `< 0`, containment only) did too.
+The tree's behaviour was right, so this round changes **no source file**; it adds the pins (choices row C-0497; ledger
+row in `CLEAN-ROOM.md` §2). Mutants ran only in the lane mirror
+`/home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s5/` (a `cp -a` copy; isolation proved before the first one:
+no link into the tree, `@plat/kernel`'s realpath inside the mirror); each was applied by a script to the `clearNodes`
+body or the `within` line only, restored from the tree and `cmp`-checked; the mirror is deleted.
+
+### F1 (K11 / K13, `clearNodes`' two triangle orientations): PINNED
+
+* **The interface pins** (`test/siting/clear.test.ts`, describe `the clearing's contract at the interface (C-0496 (2);
+  round S5's pins of the s4 check's F1 / F2)`): on the flat fixture's 400 ha / 30 ha slice (seed 1), at the node nearest
+  the lattice's middle whose east, north-east and north-west neighbours (and theirs) are interior, `selectNodes(field,
+  −1, [ring])` with a 1 m ring about a triangle's centroid selects exactly that triangle's three vertices — the upward
+  (i, e, ne) and the downward (i, ne, nw). Each selection is also equal to an independent reading of C-0496 (2) written
+  in the test: the lattice's triangles enumerated from the adjacency alone (both orientations, each once), the gap of a
+  triangle's and a ring's closed regions computed there, reach `LATTICE.attractCm + 1` = 27 cm.
+* **The slice pin:** the registered `cell/bridge×frame` family's index 39, `runBase(SMALL_RIVER, 1220771869)`: the
+  stage-1 selection is T's at t₁ plus exactly one node (T's never lost), the plaza clear (describe `the clearing on the
+  registered family's slices …`).
+
+### F2 (K12, `within`'s side gap — the attraction distance itself): PINNED
+
+* **The interface pins** (same describe): a ring inside the upward triangle whose gap to the shared side (i, ne) is in
+  (26, 27) cm also selects the downward triangle's far vertex nw; one whose gap is in [27, 28) cm does not (the rings are
+  found by stepping the offset along the side's normal by ¼ cm, the gap measured exactly in the test); a 2 cm sliver ring
+  across four cells selects every triangle it crosses whole — 11 nodes, equal to the independent reading, strictly more
+  than containment alone would select, at least one crossed triangle with no vertex of either inside the other.
+* **The slice pins:** the family's index 72, `runBase(SMALL_RIVER, 2973157694)`: T's selection plus exactly one node;
+  `s3Slice(smallSite(19818, { frameAreaHa: 30, walledHa: 6 }))`: T's selection plus exactly two nodes; the plaza clear.
+
+### The round's mutant table (mirror; `vitest run --maxWorkers=1 --bail=1 packages/layout/test/siting`, then `clear.test.ts` whole without `--bail`)
+
+| id | the fault (`siting/levelset.ts`) | `test/siting --bail=1` | `clear.test.ts` whole: the red tests | result |
+|---|---|---|---|---|
+| K11 | `clearNodes`: `if (ne !== -1 && nw !== -1) tri(i, ne, nw);` removed | rc 1 (the down-triangle ring: `[]` vs `[3712, 3792, 3793]`) | 3 of 12: down-triangle ring; 26 cm side ring; index 39 slice | **KILLED** |
+| K12 | `within`: `segmentGap2(…) < c2` → `< 0` | rc 1 (the 26 cm side ring: `[3712, 3713, 3793]` vs `[3712, 3713, 3792, 3793]`) | 4 of 12: 26 cm side ring; sliver; index 72 slice; flat seed 19818 | **KILLED** |
+| K13 | `clearNodes`: `if (e !== -1 && ne !== -1) tri(i, e, ne);` removed | rc 1 (the up-triangle ring: `[]` vs `[3712, 3713, 3793]`) | 3 of 12: up-triangle ring; 26 cm side ring; sliver | **KILLED** |
+
+Every restore `cmp`-equal (six restores). Without a mutant (the tree): `clear.test.ts` 12/12.
+
+### Census, shift, notes
+
+* **NO SHIFT.** No source file changed; no output, golden, digest or summary of any item moves. Nothing for the
+  session's seams.
+* **Census** (J264 (4)): unchanged by construction — the item's registered families 0 → 0; Q52 E's cell 1918289972
+  committed at S3 before and after this round (round S4's 1 → 0 stands).
+* **N-s4c-1 – N-s4c-5** stand as the closing check wrote them (K4, the added-cells reading, the property's reach, the
+  S5 class, the shift audit); this round adds no note.
+
+### The round's gates (this machine, W = 1; after the last edit)
+
+`install --frozen-lockfile` 0; `lint` 0 (eslint 1295 files, 0 errors, 0 warnings; probe-red ok, every planted line
+reported; 9 whole-tree checks); `build` 0. NEAR `packages/layout/test/siting`, full strength: 10 files, 124/124 (171 s,
+seed −1936390103). RELATED@1000 (`PLAT_FUZZ_RUNS=1000 vitest related --run --maxWorkers=1` over round S4's sources
+`src/siting/levelset.ts`, `src/siting/slice.ts`, `src/fixtures/flat.ts` — this round changed none): started 2026-11-12 00:40 (W = 1), 268 files, 3408/3408 passed, exit 0 (9005 s, seed 1574139750); no red (round S4's 3401 plus this round's 7 tests in `clear.test.ts`).
+
+## Hardening round S6 (lane `build/M0-c-01-fix-s6`, 2026-11-13) — the builder's row-by-row outcome
+
+The session's hardening round S6 of the item (J237 (2), J238, J567; queue row Q190; leg 3 of the merged round M0-a-04 S7
+→ M0-a-13 S3 → M0-c-01 S6, J443) on the three rows the closing check of round S4 wrote: N-s4c-1, N-s4c-3, N-s4c-2.
+Choices row C-0523 names all three; ledger row L-0886 in `CLEAN-ROOM.md` §2. Probes and mutants ran only in the lane
+mirror `/home/user/maps-scratch/waves/selfcheck-build-M0-c-01-fix-s6/` (a `cp -a` of `plat/`; isolation proved before
+the first one: no link into `/home/user/maps-architecture`, `@plat/kernel`'s realpath inside the mirror); each mutated
+file was restored from the tree and `cmp`-checked (every restore 0); the mirror is deleted at the end, its logs kept
+under `/home/user/maps-scratch/waves/build-M0-c-01-s6/evidence/`.
+
+### N-s4c-1 (Q190 (a); the check's mutant K4): FIXED (one source change, NO SHIFT), PINNED
+
+* **The defect.** `boundaryOf` (the gates, and the selection the deck rule and the reroute read) and `finish` (the
+  committed outline, the gates its pins) each called `levelSet` with its own options, so one call site could drop
+  `keepClear` while the other kept it (K4) and the gates and the outline would read two selections. No honest slice
+  showed it (the check's 30 903 slices), but the two call sites held one rule.
+* **The fix (`siting/slice.ts` only).** One file-local helper, `stageOneSet(lattice, field, t, pins = [])` →
+  `levelSet(field, t, { pins, keepClear: reservedRings(lattice) })`, is the only derivation of the stage-1 set; both
+  `boundaryOf` and `finish` call it (`finish` with the gates as pins). `levelSet` reads absent pins as `[]`, so
+  `boundaryOf`'s call is unchanged in effect. K4 can no longer be written as one call site's slip: dropping the rings
+  for one reader means calling something other than the helper. No export of `siting/index.ts` changes (the helper is
+  not exported; API frozen, J263 Q1).
+* **The pin.** Round S4's cell test (`clear.test.ts`, "Q52 E's cell 1918289972 …": S3 commits, the plaza clear). The one
+  mutant left of the class, **S6H** — the helper without the rings (`levelSet(field, t, { pins })`) — is red there: S3
+  refuses `E_SELF_INTERSECT` ("expected [ { cls: 'E_SELF_INTERSECT', … } ] to deeply equal []"), as round S4's MK1.
+* **NO-SHIFT shown (the mirror; BEFORE = the tree's `slice.ts` before this round, kept beside it as
+  `slice-before.ts` for the probe only; digests of the outline, the gates, the selection and the rest of the slice —
+  contour, land, passes, filled, threshold, gate sites, destinations, routes, picks, report):**
+  | family | slices | BEFORE → AFTER |
+  |---|---|---|
+  | the 30 ha / 6 ha flat frame (`flatFixture(seed, { frameAreaHa: 30, walledHa: 6 })`), seeds 1 – 4 000 | 4 000 | identical (0 differ, 0 throw) |
+  | the 400 ha / 30 ha site, seeds 1 – 500 | 500 | identical |
+  | the flat CITY fixture, seeds 1 – 40 | 40 | identical |
+  | `cell/bridge×frame` on the small river frame (testkit's `SMALL_RIVER`), indices 0 – 399 (`edgeSeed`; `edgeChain` to S3, the pipeline's own slice; two runs, `slice.ts` swapped between them) | 400 | identical (0 differ; 0 S3 refusals either side) |
+  The flat families ran both versions on the one site; the cell family ran twice because the pipeline's site carries
+  the runner's streams (a second `s3Slice` on it draws other values). No golden, digest or summary of any item moves.
+
+### N-s4c-3 (Q190 (b); tests only): PINNED
+
+* **The pins** (`clear.test.ts`, describe "the clearing on the small flat frame's fixed seeds (round S6's pins of
+  N-s4c-3; 30 ha, 6 ha walled)", one test per seed): seeds 1229, 1484, 1902, 2402, 2466, 2643, 3529, 3716 of the small
+  flat frame. Each: T's own selection at t₁ (`levelSet(field, t₁)`) has a contour point in the plaza, and on 2402 and
+  2643 its outline too (points inside, `keepsClear` false); the committed boundary has no outline, contour or gate point
+  in the plaza and keeps every plaza vertex strictly inside, 26 cm clear; the selection is T's (none lost) plus exactly
+  the nodes the clearing adds — one, two on 2643 — and the land t₁'s plus those cells; the pocket fill adds none
+  (`filled` equal to T's own) and every added node lies in the clearing's own selection of the plaza
+  (`selectNodes(field, −1, [plaza])`).
+* **Mutants (mirror; `clear.test.ts` whole without `--bail`, then the folder with `--bail=1`):** round S4's **MK1**
+  (`reservedRings` returns [], no ring kept clear): red on each of the eight (13 of 20 red: the cell, 81/136, indices 39
+  and 72, 19818 and the eight). **S6C1** (the clearing capped at one node per `clearNodes` call): red on 2643 —
+  `filled` 1, expected 0 — and on the other seven and the four interface pins (13 of 20). Its first run, before the
+  test carried the `filled` and clearing-own assertions, was green on 2643: under the cap the clearing adds node 230
+  and the pocket fill then takes node 251, so the count alone came out two; the assertions were added for that
+  reason (a pin made stronger, recorded here). Without a mutant: 20 / 20.
+
+### N-s4c-2 (Q190 (c); text only): the choices row
+
+* **The text.** Choices row C-0523 states the stage-1 boundary's land as measured: T's selection at t₁ plus the cells
+  the clearing adds — one on most seeds where it acts, two on the seeds named (2643; `cell/bridge×frame` index 256) —
+  and names C-0017 and C-0496 as the sentences it refines. The ledgers are append-only; no old row is edited.
+* **As measured here** (selection-based: the stage-1 selection less T's own at t₁): the 30 ha / 6 ha frame, seeds
+  1 – 4 000: 17 seeds add one node, one seed (2643) adds two (its land 1.718 cells over the stage-1 share, T's own
+  0.282 cells under it), the rest none; the 400 ha / 30 ha site 1 – 500 and flat CITY 1 – 40: none; `cell/bridge×frame` 0 – 399:
+  indices 39, 59, 72, 157 and 333 (= 1918289972) add one node, index 256 (3745180060) adds two (1.718 cells over the share), the rest none. No selection lost a node of T's. The closing check's own sweep (31 494 slices) found never more than two.
+  No pin of its own (LINE 2's case on 2643 holds the figure).
+
+### The round's mutant table (the lane mirror; each restored from the tree, `cmp` 0)
+
+| id | file | the fault | `test/siting --bail=1` | `clear.test.ts` whole | result |
+|---|---|---|---|---|---|
+| S6H | siting/slice.ts | `stageOneSet` without the rings (`{ pins }` only) — the one mutant left of K4's class | rc 1 (the Q52 E cell: S3 `E_SELF_INTERSECT`; 117 s) | 13 / 20 red | **KILLED** |
+| MK1 | siting/slice.ts | `reservedRings` returns [] (round S4's) | rc 1 (the Q52 E cell) | 13 / 20 red, each of the eight seeds | **KILLED** |
+| S6C1 | siting/levelset.ts | `clearNodes` adds at most one node | rc 1 (the up-triangle ring) | 13 / 20 red, 2643 among them | **KILLED** (after the pin's strengthening, above) |
+
+### Census, behaviour, notes
+
+* **Refusal census (J264 (4), N-58), before → after:** the item's own families (`test/siting`) 0 → 0;
+  `cell/bridge×frame` 0 – 399 through S3, 0 → 0 (both sides committed every slice); Q52 E's cell 1918289972 committed at
+  S3 before and after. The census does not rise.
+* **Behaviour:** NO SHIFT (above); no export added, removed or renamed; no message text changed.
+* Not this round's (the brief): cell 1918289972's refusal at S5 (N-s4c-4) and the stale census lists (N-s4c-5).
+
+### The round's gates (this machine, W = 1; after the last source edit)
+
+`install --frozen-lockfile` 0; `lint` 0 (eslint 1311 files, 0 errors, 0 warnings; probe-red ok, every planted line
+reported; 9 whole-tree checks); `build` 0. NEAR `packages/layout/test/siting`, full strength: 10 files, 132 / 132
+(121 s, seed 539026010; round S5's 124 plus the eight). RELATED@1000 (`PLAT_FUZZ_RUNS=1000 vitest related --run
+--maxWorkers=1 packages/layout/src/siting/slice.ts`): started 2026-11-13 04:57 (W = 1), 275 files, 3 477 / 3 478 passed, exit 1 (10 831 s, seed -1110696821); the one red is bench/test/site/summary.test.ts's canary ('the canary CITY record re-derived on this tree is the run's', relief-60 coarse seed 46: `4c9647bf…` vs the summary's `eb2046dd…`) — a declared red of the head (J772 (7)), not this round's: no test of the item's own and no other test failed. After the RELATED run (a fresh seat of the lane, the tree unchanged since 04:55): install --frozen-lockfile 0, lint 0 (probe-red ok, 9 whole-tree checks), build 0, NEAR `packages/layout/test/siting` re-run at full strength: 10 files, 132 / 132, exit 0 (132 s, seed -1641821302).
+
+## Closing check of hardening round S6 (lane `check/M0-c-01-close-s6`, 2026-11-13 – 2026-12-22) — notes added; none fails the item
+
+The verdict is `checks/M0-c-01-s6.md`: PASS. The three rows of the round (N-s4c-1 FIXED with NO SHIFT and PINNED, N-s4c-3
+PINNED, N-s4c-2 stated in choices row C-0523) are confirmed with this checker's own mirrors, mutants and sweeps; the
+census did not rise (0 → 0); every gate exits 0. The rows below fail nothing.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s6c-1 | The helper `stageOneSet` makes K4 unwritable as a dropped option of one call site, and "the helper without the rings" (this checker's M1) is red on round S4's cell test. The class can still be re-made by a deliberate writer, and both forms survive NEAR whole (132 / 132): M4 — `boundaryOf` calling `levelSet(field, threshold.t)` in place of `stageOneSet` (the old K4 exactly, now a call of another function) — and M3 — the helper keeping the rings only when pins are given (`keepClear: pins.length > 0 ? reservedRings(lattice) : []`). Neither is observable on any honest slice swept: each mutant's mirror against the unmutated one over the 30 ha / 6 ha flat frame seeds 1 – 4 000 and `cell/bridge×frame` indices 0 – 399 on the small river frame — 4 400 slices each, 0 records differ in any digest (outline, gates, selection, contour, routes, report), as the S4 check found for K4 on its 30 903 slices. A deliberate-writer escape with no honest witness: not a blocker. | a source-shape pin (`slice.ts` holds exactly one `levelSet` call beside the pick contour's, inside `stageOneSet`, and no branch on the pins there), or the S4 check's constructed site with a deck beside the plaza, on which the two selections differ | M4 |
+| N-s6c-2 | Text, the builder's notes only (not C-0523): 'Hardening round S6' says of seed 2643 "its land 1.718 cells over the stage-1 share, T's own 0.718". T's own land there is 0.282 cells UNDER the share: the stage-1 land is T's plus two cells (the round's own pin on 2643, `(levelSet.landCm2 − threshold.landCm2) / cellAreaCm2` = 2) and 1.718 cells over the share, so T's own is 1.718 − 2 = −0.282 (measured so by this lane's first sitting on flat30 2643 and 19818 and on the cell family's index 256; seed 81: −0.282 → +0.718). C-0523's own sentences ("1.718 cells over the share"; T's selection "within one cell of the share") are right. | none (a later round touching that section may correct the parenthesis) | M4 |
+| N-s6c-3 | For the session (not this item's files): the author's ledger row L-0886 discloses one non-recursive `ls` of the project root and one of `docs/` (names only, piped to `head`) while locating the lane log. No forbidden folder was entered, listed or searched and no name was used; the brief's rule names recursive searches from the root and listing the forbidden folders themselves — disclosed, judged no breach. | the session may name the lane log's path in the brief so no seat looks for it | M0 (the session's) |
+| N-s6c-4 | For the session — RELATED@1000 over `siting/slice.ts` (this check's run in the tree: 25 chunks, 275 files, 3 478 tests, `PLAT_FUZZ_SEED=713061127`, three workers for chunks 01 – 24): 3 475 passed, 3 red. One is the head's declared red (bench/test/site/summary.test.ts's canary, J772 (7): relief-60 coarse seed 46 `4c9647bf…` vs the summary's `eb2046dd…`). Two are off the declared list and are NOT reds — each replayed ALONE at one worker under the same seed and green: (a) bench/test/timing-phase/script.test.ts "the detector (C-0103) … a real python3 child …" — "process: MainThread (pid 4325) at ≥ 10 % CPU: named, yet neither the child, the launch chain nor a prior offender": the detector saw a sibling vitest worker of the same three-worker run; alone 19 / 19 — a load flake; (b) packages/testkit/test/runner/constructive.test.ts "the static reading from the built bundle (N-7) …" — "packages/testkit/dist/index.js — run corepack pnpm build first": the container had come back from disk without the build's outputs (no `dist/` under any package; the build gate had exited 0 on 2026-11-13 and the tree is byte-identical since); after `corepack pnpm build` (rc 0, the same six bundle sizes) alone 154 / 154 — an artefact of the restored container, not of the tree. Neither is a test of this item nor fails for a reason on `slice.ts`'s path. | (a) the detector test is sensitive to sibling workers at W > 1 — the session may add it to the head's known load flakes beside Q153; (b) a seat that resumes after a return from disk runs `corepack pnpm build` before any chunk that reads a `dist/` bundle | M0 (the session's) |
+
+## Hardening round S8 (lane `build/M0-c-01-fix-s8`, 2026-12-23) — the builder's outcome
+
+The session's round on queue row Q268 (J855), one line, built in the dark (J848): a new file,
+`packages/layout/src/siting/rounded.ts`, and its test, `packages/layout/test/siting/rounded.test.ts`. No stage calls the
+file and no index exports it. Choices row C-0566; ledger row L-0964, which discloses what this seat opened beyond the
+brief. Probes, logs and mutants: `/home/user/maps-scratch/waves/build-M0-c-01-s8/`.
+
+### LINE 1 (Q268, the rounded selection): FIXED (new file, NO SHIFT), PINNED
+
+* **What stands.** `landShare`, `spannedWater`, `roundSelection` and `crossingAt`, by the line's rules, with what the
+  rules left open decided in C-0566. The level is not searched for: two walks over the lattice give each node the level
+  at which it joins the seeds and the level at which it is inside, so the land at every level is a count.
+* **On the 76 CITY towns** the line names (flat and river seeds 1 – 20, 101, 202, 303; relief-60 and relief-3000 1 – 15;
+  the reach 150 m, walls 1 and 2, 152 selections; `probe/towns2.mts`, `towns2/`): the land is the land asked, to the
+  cell, on all 152, in one ring each, and 1.03 % of the land changes sides at the median, 1.93 % at most. The nodes, the
+  shares and the level are those of the trial in the folder the brief names, bit for bit, on all 152.
+* **The corners there.** Read along the marching line before it is thinned and smoothed, with arms of 25 m, outward turns
+  over 60 degrees go from 2 903 to 2; after the thinning and the smoothing (no gate pinned) to 1. **One tooth is left:**
+  relief-60 seed 1, wall 1, 80 degrees at (503, −306) m, one node wide, where the line comes down to a river bank between
+  dry nodes at 0.490 and wet ones at 0.474 about a level of 0.482. The second place (relief-60 seed 12, wall 1, 64
+  degrees) goes with the smoothing. The session's figure of 0 on its own outlines was not reproduced on this one town;
+  its base, its gates and its measure are others, and the shares are the same, so it is the rule's and not this file's.
+* **On made lattices** corners of 60 to 129 degrees stand where a town on one bank ENDS at its bank, the line leaving the
+  shore for dry ground, and a few of 61 to 78 degrees along the shore, where one node of the lattice stands out (36
+  banks tried, `probe/banks.mts`, `banks2.mts`). The pin reads the 800 m of the shore amid the town. See N-s8-1.
+* **The pins and their mutants** (one mirror, the item's file restored after each; `rounded.test.ts` is the only test that
+  reaches the file, so each mutant ran against it alone, whole, seed 20261223): 30 of 30 red, the unmutated file 23 / 23.
+
+| mutant | the fault | red |
+|---|---|---|
+| M01 | a plain count for a weight | the hand values of `landShare`; the jump; the tie; the notch; the wide neck; the bank; the flat fixture |
+| M02 | water counted as unchosen land in the land share | the hand value beside water; −1 over a lake; the river 75 m wide on one bank |
+| M03 | the rim counted as ground | the hand value beside the rim |
+| M04 | the seeds ignored | the 200 choices; the jump; the two discs; the held part apart |
+| M05 | `spannedWater` with one bank enough | its own two tests; the river 75 m wide on one bank; the bank that curves |
+| M06 | the second water value left out: open water never taken | the bank that curves |
+| M07 | the land share alone over open water | the island; the river 75 m wide on one bank |
+| M08 | `keep` dropped | the held finger; the crossing beside a held node |
+| M09 | `crossingAt` always 0.5 | nine tests, its own first |
+| M10, M11 | one stop towards the rim for both stages: 0.1, or 0.5 | towards the rim, a first and a later stage |
+| M12, M13 | the larger miss at the jump: always more land, or always less | the 200 choices; the jump; the tie |
+| M14 | of two equally near the smaller land | the tie; the jump; the 200 choices |
+| M15 | the land asked ignored for the land chosen | the 200 choices; the jump; the tie |
+| M16 | the pockets left open | the 200 choices |
+| M17 | the level at the next value, not midway | the island; the bank that curves |
+| M18 | a held node chosen, its value not 1 | the crossing beside a held node; the 200 choices |
+| M19, M20 | `spannedWater` at once the reach; on one axis | its own two tests |
+| M21, M22 | no lower, no upper bound of a crossing | the hand values of `crossingAt` |
+| M23 | a filled node interpolated | the hand values of `crossingAt` |
+| M24 | sums that are not whole numbers | the same nodes in another order |
+| M25 | the reach unguarded | the refused reaches |
+| M26 | `filled` not counted | the 200 choices |
+| M27 | selected water counted as chosen land | the hand value beside water |
+| M28 | the short cut taken on water beyond any ground | −1 over a lake |
+| M29 | cells narrower than the reach | six tests, the finger first |
+| M30 | spanned water read as open water | the rivers taken from both banks |
+
+  The eleven mutants the line names are M01, M02, M03, M04, M05, M06, M07, M08, M09, M10 with M11, and M12 with M13.
+* **Time**, one call at CITY, the median of 20, on this container (linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib;
+  informative, no gate): 21.8 ms on the flat fixture seed 1 (46 201 nodes; the first call 58.6 ms), 60.8 ms with a river
+  80 m wide laid across it.
+
+### Census, behaviour, notes
+
+* **Refusal census (J264, N-58), before → after:** nothing calls the file, so the item's families are what they were: no
+  test of `test/siting` changed and all are green (0 → 0). `roundSelection` refuses no selection; a reach that is no
+  whole number of centimetres from 1 up is a RangeError, a programming error.
+* **Behaviour:** NO SHIFT. No export added, removed or renamed; no message changed; `levelset.ts`, `gates.ts`,
+  `slice.ts` and `index.ts` untouched.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s8-1 | Where the line reaches or leaves a bank the value changes from the land's rule to the water's within one lattice edge, and a tooth one node wide can stand there: 1 of 152 CITY lines (relief-60 seed 1, wall 1, 80 degrees). It fails safely: one ring, the land asked. | the switch's round (this item with M0-c-04) reads the outline of relief-60 seed 1 with its gates pinned; if the tooth stands, the trace moves the crossing, as the README recommends for rivers | the switch |
+| N-s8-2 | A town on both banks of a river about twice the reach wide or wider loses its far bank whole, by the rule's own words (`spannedWater`): with the reach at 150 m a town of 500 m radius keeps both banks at 290 m of water, in one ring and with the land asked, and at 300 m only the bank with the seeds, 812 of 909 cells (`probe/wide.mts`). M0's rivers are far narrower. | a ruling before a town stands on so wide a water: the far bank held, or a town of its own | M1 |
+
+### The round's gates (this machine, three workers; after the last source edit; one fuzz seed, 748120923)
+
+`install --frozen-lockfile` 0; `lint` 0 (probe-red ok, 9 whole-tree checks); `build` 0. NEAR `packages/layout/test/siting`,
+full strength: 13 files, 169 / 169 (161 s). RELATED@1000 (`vitest related packages/layout/src/siting/rounded.ts`): one file,
+23 / 23: nothing else reaches it. The scan tests of the folder at 1 000 (`one-selection.test.ts`, the one that reads
+sources): 2 / 2. `scan`: 119 hits, 119 allowed, 0 unreviewed.
+
+## Closing check of hardening round S8 (lane `check/M0-c-01-close-s8`, 2026-12-23) — the blocker in the verdict, the notes here
+
+Verdict `checks/M0-c-01-s8.md`: LINE 1 confirmed (own oracles, 12 000 drawn cases and 9 192 selections of derived
+towns, 0 faults; the line's eleven mutants red; gates green; census 0 → 0); FAIL on B1 alone, the reads L-0964
+discloses under `docs/validation/` beyond the files the brief names, which is the session's to rule. Evidence under
+`/home/user/maps-scratch/waves/check-M0-c-01/s8/` (`mutants.md`, `figures-*.txt`, `probe/`). None of the rows below
+fails the item.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s8c-1 | **The value towards water beyond the reach of all land is unpinned.** There the land share reads −1, so the lesser value of `roundSelection` is −1 and not the all-ground share's 0. My mutant X1 (the all-ground share alone on water that is not spanned) survives `rounded.test.ts` whole (23 / 23): the selection, the land and `filled` are the same at every level, and only `crossingAt` from a spanned or held node towards such a node moves, (s − level) / (s + 1) against (s − level) / s. No such crossing on 9 192 selections of derived towns (flat and river CITY, 30 ha, 400 ha, the full frame); 42 975 of 984 348 crossings on drawn lattices, most at a reach near the spacing. It needs a river about twice the reach wide. | the switch's round says which end value a crossing reads there (0 reads as a share; −1 is a mark) and pins `crossingAt` towards such a node by hand | the switch (this item with M0-c-04) |
+| N-s8c-2 | **No test hands seeds in two parts.** My mutant C36 (`roundSelection` joins from the first seed only) survives: every test hands one seed, or the flat fixture's sources, which stand together about the plaza. The file is right — 800 of my 12 000 drawn cases have several parts, each with its seed and its ring, all as two floods give them. | a pin: two discs apart with a seed in each, both stay, two rings; and one disc without a seed goes | M1 (the second nucleus), earlier if the switch hands several sources that can stand apart |
+| N-s8c-3 | **A second town of N-s8-1's kind.** River CITY seed 23, wall 1: an outward turn of 64° at (−451, 351) m, 29 m from the nearest water node, where the line meets the river (the raw crossing line, arms of 25 m, read every 5 m). The land is exact, one ring, 104 water nodes taken, 103 of them spanned. The other 25 river towns stay at or under 52° on wall 1 and 49° on an emulated wall 2; 40 flat CITY towns under 29°. | with N-s8-1: the switch's round reads this outline with its gates pinned; if the corner stands the trace moves the crossing | the switch |
+| N-s8c-4 | **A town that fills its frame keeps the frame's corners.** Flat, 240 ha frame, 220 ha walled, seeds 1 – 30: the rounded line runs along the rim (19 first lines and all 30 later ones cross towards rim nodes, at 0.1 and 0.5 as the rule says) and turns there by up to 96° on a first line and 117° on a later one — the frame's own corners, not the roads' points. The land is exact and each line one ring. | the switch's round reads whether the trace wants those corners eased where §4.2 S3 (6) runs the boundary along the frame's inner line; no change of this file | the switch |
+
+## Fix round S10 (lane `build/M0-c-01-fix-s10`, 2026-12-23) — the one failing line of `checks/M0-c-01-s8.md`
+
+### B1 (the clean room, ledger row L-0964): REPORTED, not fixed — it waits on the managing session's ruling
+
+* **Why no change.** The line is about what the build seat of round S8 read, not about its code; its own required change
+  says that nothing inside the item's owns clears it. `rounded.ts` and `rounded.test.ts` were NOT edited: their SHA-256
+  are those of round S8's record (`e54982c1…`, `f9bf1ea1…`). There is no pin and no mutant, because there is no
+  behaviour to pin.
+* **What this seat does not say.** It does not rule the reading lawful, and it did not open the two files or the folder
+  to see. That they are the session's own measuring scripts, with no reference data in them, is still L-0964's word alone.
+* **What is owed, by the session.** Read `probe/turn.py` and `probe/town.mts`, then either (a) rule L-0964's disclosure
+  lawful, on which the closing check's technical findings stand with no run repeated; or (b) rule it a breach, on which
+  the two files of round S8 are written again by a seat that has read neither those scripts nor, it follows, the two
+  files as they stand. This seat has read L-0964 and parts of round S8's notes, so it is not the seat for (b).
+* **Census, behaviour.** No source changed: the refusal census is what it was (0 → 0, not measured again), NO SHIFT. No
+  choices row: nothing was decided and no row is closed.
+* **Gates**, run again on the unchanged files (three workers): `install --frozen-lockfile` 0; `lint` 0 with its
+  probe-red lines; `build` 0; NEAR `packages/layout/test/siting` at full strength 13 files, 169 / 169, seed 811598309;
+  RELATED@1000 over `rounded.ts` one file, 23 / 23; the scan tests at 1 000, 2 / 2. Logs:
+  `/home/user/maps-scratch/waves/build-M0-c-01-s10/gates/`.
+
+## Hardening round S7 (lane `build/M0-c-01-fix-s7`, 2026-12-23) — the builder's outcome
+
+The session's hardening round S7 of the item (J237 (2), J238, J567): one line, a gate within the attraction distance of a
+shore, found on relief-60 `coarse` seed 239, a lawful town whose first wall S3 refused. Choices row C-0601; ledger row
+L-1102. The source read is `docs/validation/spec-c02-s8-2026-12-22/` (README, the siting part of `probe/prototype.diff`,
+`probe/pins-gate-draft.test.ts.txt`), named by the brief. Mutants and probes ran only in the lane's mirror; logs and
+stores are kept in `/home/user/maps-scratch/waves/build-M0-c-01-s7/`.
+
+### LINE 1 — a gate within the attraction distance of a shore: FIXED (MAKE-IT-SUCCEED), PINNED
+
+* **The defect, reproduced on the base.** The slice asked only whether a gate's point is in the water. Seed 239's gate 2
+  at (−82912, 15018) stands 24.7 cm from the shore edge (−81695, 14980) → (−83341, 14998). The insertion lays a wall vertex
+  within 26 cm of an edge on that edge (§3.6 step 2), so S3 refused `E_INVARIANT`. On the hand site (small site 2, a pond
+  20 – 24 cm beside a gate) all three gates were refused: gates 0 and 1 with `trace: gate gate:n is not on the committed
+  trace at its point (§4.2 S3 (9))`, gate 2 with F-WALL's `the trace touches itself …`.
+* **The fix (`siting/` only).** `GATE_CLEAR_CM` = `LATTICE.attractCm` + 1 = 27 cm. A gate within it of a planned water
+  face's line (`nearShore`, lattice.ts) moves along its own lattice edge to the nearest point, by whole centimetres in both
+  directions, that is farther than 27 cm, not in the water, and at which the outline keeps every node on its side
+  (`clearPoint`, gates.ts; `movedOutline`, levelset.ts, which asks `keepsSides`). `pinGates` (slice.ts) makes the outline
+  with the gates its pins and moves the vertex; `finish` takes the outline, the gates, the gate sites and the destinations
+  from it. The loop asks the same question after the deck rule's: where no point of the edge holds, the route is re-solved
+  by `resolveOffDecks` with that edge shut, under the same cap of three; every edge shut for a route stays shut; T and the
+  boundary keep the route as (5) solved it. The gate's point is read as handed in, never as the midpoint.
+* **Seed 239 after:** gate 2 stands at (−82830, 15020), 82 cm along its edge, and S3 and S4 commit.
+  S5 then refuses `E_SELF_INTERSECT` (F-WALL), as the round's entry says: M0-c-02 S8's line 2, the merged round's second leg.
+* **Where the code goes past the line's words:** (a) of two holding points equally far, the one towards the inside node is
+  taken; (b) the wet gates are re-solved first, and the shore question is asked only when no gate stands in the water, so the
+  outline it checks never has a pin in a river; (c) a dry gate on a deck edge beside the bank falls under the rule too: it
+  moves inland on that edge, and is re-solved off it where the dry part has no clear point.
+* **The pins** (`test/siting/shore.test.ts`, new, 36 tests; the first 13 red on the base's sources, the last 23 green on
+  both sides): P1 — gates 0, 1 and 2, the shore leaving the road outwards, and gate 0 inwards: the slice commits with the
+  gate's vertex at its point, the point is the one this test's own walk finds, the same in `gates`, `gateSites`, the
+  destination and the outline, and everything else of the slice is the dry site's; every gate beside a pond of its own; the
+  27 cm bound from both sides; the two deck-edge cases; small site 7, where the nearest clear point fails the outline's
+  check and the next that holds lies the other way, and where none holds. P2 — a pond along the whole edge: another edge,
+  the number of gates kept, T equal; ponds laid beside each edge the route turns to, until the cap makes it `unserved`. A
+  property over random small sites and ponds. P3 — the digests of 23 small-site slices (18 dry, 5 on a river), recorded on
+  the base; `decks.test.ts` holds the base's digests of its seven river cells.
+
+### The round's mutant table (the lane's mirror; each source restored from the tree and compared)
+
+| id | file | the fault | red |
+|---|---|---|---|
+| D25 | gates.ts | the distance compared with 25 cm | 13 of shore.test.ts's 36 |
+| D26 | gates.ts | the distance compared with 26 cm | 12 |
+| OUT | slice.ts | the outline's vertex left behind | 8 |
+| OUT1 | slice.ts | the outline holds the last moved gate alone | 1 (every gate beside a pond) |
+| SITE | slice.ts | the gate site left behind | 8 |
+| DEST | slice.ts | the destination left behind | 8 |
+| DIR− / DIR+ | gates.ts | the inward direction only / the outward only | 5 / 3 |
+| FALL | slice.ts | the fall-back to the re-solve dropped | 4 |
+| OPEN | slice.ts | the hugging edge not shut in the re-solve | 3 |
+| LAST | slice.ts | only the last edge kept shut | 1 (the cap case) |
+| KEEPS / GUARD | slice.ts / levelset.ts | the outline's check dropped at the caller / in `movedOutline` | 2 / 2 |
+| WET | gates.ts | the point may stand in the water | 1 (the second deck-edge case) |
+| SOLVED | slice.ts | T reads the re-solved route | 2 |
+| CLEAR | slice.ts | `movedOutline` called without the plaza's rings | 2 of one-selection.test.ts |
+| LROW | lattice.ts | `buildLattice` reads every side of every ring | 1 of lattice-rows.test.ts |
+
+Not mutated: the edge shut in one direction only. A gate's edge is walked from its inside node to its outside node, so the
+other direction changes nothing for the gate; both are shut as the deck rule shuts its own.
+
+### Census, behaviour, notes
+
+* **Refusal census (J264 (4), N-58), before → after, each side derived in the mirror through S3:** relief-60 `coarse`
+  239: refused → committed (LAWFUL input, MAKE-IT-SUCCEED). The small river frame (30 ha, 6 ha walled), seeds 1 – 1 000: S3
+  refusals 0 → 0. The 900 ha river frame, seed 12: 0 → 0. The item's own families 0 → 0. The census falls by one.
+* **DECLARED SHIFT:** only a slice that holds such a gate. On the 1 000 small river seeds and river900's 12 the digest of
+  the whole slice (picks, routes, T, threshold, selection, contour, outline, gates, sites, destinations, report) is equal
+  on every seed. No golden, digest or summary of any item was re-recorded. The 406 relief-60 first walls of the README hold
+  one such gate, seed 239's (the session's count; not re-run here).
+* **API (J263 Q1):** `siting/index.ts` and the barrel unchanged; the new names are file-level. No message text changed.
+* N-s7b-1, **a red of the base in this folder, repaired here (tests only):** `lattice-rows.test.ts` 'the river on rolling
+  ground …' failed on the round's base (156 153 against a floor of 1 000 000). It counted orientation tests, and since the
+  speed batch `session/s5-speed-1` `insideRing` and `segmentsMeet` pass over a side whose box lies apart without one. It
+  now counts the reads of the rings' vertices: 7.9 against 105.9 million, and the bound is a tenth where it was a
+  twentieth. Mutant LROW is red on it (4 363 million). It was not on the head's list of declared reds.
+* N-s7b-2: a re-solve for a hugging edge also shuts the deck edges that straddle the boundary, as the deck rule's own
+  re-solve does. The reroute's bearing (C-0201 (6)) is still taken from the contour's crossing, not from the moved gate.
+  Neither is a refusal; S9, which slides gates along their roads, may read the bearing from the final point.
+
+### The round's gates (this machine; after the last source edit)
+
+`install --frozen-lockfile` 0; `lint` 0 (eslint 1389 files, 0 errors, 0 warnings; probe-red ok, every planted line reported;
+9 whole-tree checks); `build` 0. NEAR `packages/layout/test/siting`, full strength (`tools/session/near.sh`): 16 files,
+200 / 200, exit 0, seed 461714943. The scan tests (J812; `one-selection.test.ts`, and `selection.test.ts`, which reads through
+`kept-arrays.ts`) at 1000: 11 / 11, exit 0. `corepack pnpm scan` (J844): exit 1 on one unreviewed hit, not this round's text:
+list 154 at `packages/layout/src/districts/s6.json:7`, M0-e-04's file; 0 unreviewed in what this round adds.
+RELATED@1000 over the six changed sources of `siting/`, 295 files in 25 chunks of 12, one worker each: 3 746 passed,
+10 failed, no file missing, seed 224614950. None is charged to this round:
+* four are on the head's declared list: `bench/test/site/summary.test.ts`'s canary (J772 (7)), `growth/s5ab/held.test.ts` seed
+  13 and `growth/s5ab/q173.test.ts` twice (Q173's old pins). They were not run on the base here;
+* six are not on the list, N-s7b-3: each was run again alone, one worker, the same seed, in the tree and on the round's base
+  (the lane's mirror with the base's `siting/` sources and tests). All six are red on both sides, and all four files give the
+  same outcome and the same message test by test.
+
+* N-s7b-3, **six reds of the base outside this item, not on the head's list (for the session):**
+  `packages/layout/test/pipeline/base/run.test.ts`, the two cases on bridgehead seeds at seed 5 (no `bridge:8` ends; `bridge:19`
+  where four ends from `bridge:18` on are expected); `packages/layout/test/growth/s5cd/trim.test.ts`, the two site runs ([14, 11] for [13, 11];
+  [8, 6] for [9, 9]); `packages/testkit/test/ladders/coverage.test.ts` 'every built stage rung …' (`S8 F-CUT antenna` not
+  covered) and `rungs-s8.test.ts` 'cut/antenna …' (rung (a) at attempt ≥ 1 three times for one). The cause was not sought.
+  Logs and JSON reports of both sides: `/home/user/maps-scratch/waves/build-M0-c-01-s7/reds/`.
+
+## Closing check of hardening round S7 (lane `check/M0-c-01-close-s7`, 2026-12-23) — notes added; none fails the item
+
+Verdict PASS in `checks/M0-c-01-s7.md`. Stores and logs: `/home/user/maps-scratch/waves/check-M0-c-01/s7/` (`store/`, `store2/`,
+`mut/`, `replay/`, `summary.txt`; the probes `probe/own.test.ts`, `probe/own2.test.ts`).
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s7c-1 | **A finding for the session (J264: lawful-input refusals that remain on hand sites).** With the gate moved as C-0566 says (27.0 – 27.9 cm from the shore, on its own edge, one point in every record), `commitS3Slice` still refuses 8 hand slices of this check's stores, all refused before the round too: `p1/9/1/1` — the round's own pin construction (a pond corner 20 – 24 cm beside the road) on small site 9, gate 1: `E_INVARIANT` `trace: gate gate:1 is not on the committed trace at its point (§4.2 S3 (9))`, seed 239's own message; the outline's two sides at the gate pass 24.96 and 23.74 cm from a vertex of the pond, inside the attraction distance, and cross no shore. `hand/3/0/c12out`, `hand/5/2/c10wide`: `E_INVARIANT` `(wall, enceinte:1) branches: a linear role forms simple chains or rings (§3.10 role consistency)`. `hand/3/0/c20in`, `hand/3/0/c10wide`, `hand/5/2/r20out`, `hug/3/1/0`: `E_SELF_INTERSECT`, F-WALL's `the trace touches itself after the re-offset and union-simplify rungs …`. `hand/11/1/c10wide`: seed 239's message again. The first seat's `diag` mode on small site 3, gate 0 (three quad shapes, 12 and 20 cm off the road) shows the same six ways and their controls: the same ponds 60 cm and 3 m off the road commit on both sides, and with `GATE_CLEAR_CM` = 60 in a scratch run all six commit. Counts: the pin construction on small sites 1 – 14, 83 of 84 commit (before: 0 of 60 on sites 1 – 10); own quad ponds on sites 3, 5, 11, 13, 42 of 48 commit (before: 0 of 48). Input: hand sites (LAWFUL, laid to find it); the refused boundary is OUR OWN INTERMEDIATE; verdict MAKE-IT-SUCCEED. No regression, nothing wrong is committed, the census does not rise. The rule clears the gate's POINT from the shore's line; it does not ask how near the outline's two SIDES at the gate pass to the shore's vertices. | The session's ruling on the owner. Measure again after M0-c-02 S8 (its water lines change what stands beside the gate) and at M0-c-01 S9 (the rounded edge re-asks this rule). If it remains: `clearPoint`'s `keeps` also asks that the two sides of the outline at the gate keep the attraction distance from the shore vertices they do not cross, or the trace's splice at a pinned vertex is M0-c-02's. Reproducers: `probe/own.test.ts` modes `p1` (9,9), `hand`, `diag`; stores `store/p1x-ma.jsonl`, `hand-ma-*.jsonl`, `diag-ma*.jsonl`. | the session (J443's second leg, or S9); else M4 |
+| N-s7c-2 | The pin P1 of `shore.test.ts` commits on small site 2 alone (and site 7 for the outline's check). This check's 84 slices on sites 1 – 14 hold the same statement on 83. | A wider commit pin (a handful of other seeds) when the folder is next touched; site 9, gate 1 becomes one once N-s7c-1 is settled. | M4 |
+| N-s7c-3 | **Survivor M18** (`clearPoint`'s `if (s >= (step < 0 ? inward : outward)) continue;` removed) lives through `shore`, `decks`, `one-selection`, `picks` and `gates.test.ts`. C-0566 says "strictly between the edge's nodes" and "the gate's point as handed in, never as the midpoint"; no test hands `clearPoint` a gate off the midpoint, and on a snapped midpoint the two half-edges differ by under a centimetre, so the mutant is equivalent on every gate the slice makes today. The tree holds both clauses: 18 of 18 direct calls with the gate 10 cm short of a node and a sliver that makes the nearest clear point of the LINE lie past that node return this check's own walk's point from the handed point, inside the edge; the mutant returns a point 79 – 82 cm past the node on 18 of 18 (`probe/own2.test.ts` mode `offmid`, `store2/offmid-ma.jsonl`, `offmid-M18.jsonl`). | A unit test of `clearPoint` with a gate off the midpoint (the `offmid` construction), due with S9, which makes such gates. | M0-c-01 S9 |
+| N-s7c-4 | `movedOutline`'s check (`keepsSides`) asks a simple ring, the guard nodes' sides and the plaza's clearance; it does not ask how near the moved vertex comes to another vertex of the outline. Measured: the nearest other outline vertex to a moved gate is 858.8 cm (48 own-pond slices); to any gate 735.5 cm (river 1 – 400) and 834.5 cm (river 401 – 520). | None now (far above `minEdge` on everything measured); a bound if S9's sliding gates bring vertices together. | M4 |
+| N-s7c-5 | **Survivors M14 and M19.** M14 (`[-s, s]` → `[s, -s]`, a tie taken outwards) lives through the same five files. C-0566 (1): "Of two points equally far the one towards the inside node is taken". The tree holds it: on a triangle pond whose corner stands abeam the gate (15, 20 and 18 cm off the road, the corner at −1, 0, +1 cm along it; small sites 3 and 5), 10 of 54 slices are exact ties by this check's own walk, the tree takes the inside point on 10 of 10 and the mutant the outside one on 10 of 10 (`own2.test.ts` mode `tie`, `store2/tie-ma.jsonl`, `tie-M14.jsonl`). No other slice measured has a tie. M19 (the shore asked while a gate still stands in the water, `k` overwritten) is unobserved: 0 of 400 river digests differ (`store2/river-M19.jsonl`); a witness needs a gate in the water and a stuck gate in one round of the loop. | A pin for the tie (the `tie` construction: a corner abeam, the inside point asserted). For M19 a hand site with a deck-edge gate in the water and a hugged edge of another route, asserting the order of the re-solves — or leave it as a deliberate writer's rewrite. | M0-c-01 S9 (tie); M4 (order) |
+| N-s7c-6 | **For the session: six reds of the base outside this item, not on the head's declared list** (the builder's N-s7b-3, confirmed here with this check's own replays: each file alone at one worker, PLAT_FUZZ_RUNS=1000, PLAT_FUZZ_SEED=823190477, in the tree and on the round's base, the same message on both sides): `packages/layout/test/growth/s5cd/trim.test.ts` — the site fixture at 2 000 ha / 160 ha, seed 5 (`expected [ 14, 11 ] to deeply equal [ 13, 11 ]`) and at CITY, seed 8 (`[ 8, 6 ]` for `[ 9, 9 ]`); `packages/layout/test/pipeline/base/run.test.ts` — the two bridgehead cases at seed 5 (`[ 'bridge:19/end:1' ]` for four ends from `bridge:18`; `[]` for `bridge:8`'s two ends); `packages/testkit/test/ladders/coverage.test.ts` (`[ 'S8 F-CUT antenna', false ]`); `packages/testkit/test/ladders/rungs-s8.test.ts` cut/antenna (rung (a) at attempt ≥ 1 three times for one). The four declared reds of the run (the summary's canary, `held.test.ts` seed 13, `q173.test.ts` twice) are red on the base with the same messages, the canary with the same re-derived digest. | the session's queue | — |
+| N-s7c-7 | N-s7b-1 (the builder's test-only repair in `lattice-rows.test.ts`) confirmed: the base's test on the base's sources is red (`expected 156153 to be greater than 1000000`), so the red came with an earlier landing, not with this round; the restated test is green on both sides. The restated case counts another thing (reads of the rings' vertices, not orientation tests) and its bound went from a twentieth to a tenth (the builder measured 7.9 against 105.9 million, 7.5 %). | for the session: a landing that left a red in another item's folder; and whether a tenth is the bound it wants there | — |
+| N-s7c-8 | A tool note: `tools/session/near.sh` handed an ABSOLUTE test path runs every chunk (exit 0 each, 200 / 200 here) and then prints `near rc=1 … 0 of 16 files` with every file `not run`: its summary compares the reports' file names, cut at `/plat/`, with its own file list, which `find` then gives as absolute paths. A second call with the relative path reads the same finished reports and prints `near rc=0: 16 of 16 files`. | Make the file list relative to the plat directory in the script (outside plat/; the session's). | — |
+| N-s7c-9 | `corepack pnpm scan` (J844) ends with one unreviewed hit, in neither this round's nor this check's text: check `list` (list 154), `packages/layout/src/districts/s6.json`, line 7. | the owner of that file | — |
+
+## Hardening round S9 (lane `build/M0-c-01-fix-s9`, 2026-12-23 to 25, two seats) — the builder's outcome
+
+The session's round on queue row Q268 (J855) and on the finding about the gate picks' draws, the first of a chain that lands
+as one piece (J848, J878). Choices row C-0602; ledger row L-1103. Sources read beyond the design: the README,
+`design-sentences.json` and `probe/prototype.diff` of `docs/validation/spec-river-towns-2026-12-23/`, named by the brief.
+Mutants ran only in the lane's mirror; probes, logs and stores: `/home/user/maps-scratch/waves/build-M0-c-01-s9/`.
+
+### LINE 1 — stage 1's edge is the rounded one, its gates on it: FIXED (DECLARED SHIFT), PINNED
+
+* **What stands.** `LevelSetOptions.round` (`reachCm`, `keep`, `first`) and `LevelSet.rounded` (the shares, the level, the
+  rim's end value). `levelSet` rounds `selectNodes`' selection with the triangles of `keepClear` held beside `round.keep`
+  (copied, never written), and asks for the dry nodes with T ≤ t. Contour and gates read one function, `crossingPoint`
+  (levelset.ts), so a gate is the contour's vertex by construction. `movedOutline` reads its guard nodes from the set it is
+  given and no longer asks for the selection again: asked without the rounding it would have checked another line.
+* **The regime** is read once a slice (`stageOneRound`): `walls.json` `trace.edgeReachM` where `regimes.json` says stage 1 is
+  walled, else nothing. `stageOneSet` holds no branch; one-selection.test.ts keeps its force, `round` in its list.
+* **The one remembered selection** has the reach, the held nodes (by identity), first or later, and `spanReachCm` in its key;
+  the options object is copied. The reading of the sources for writes (kept-arrays.ts) covers the held nodes, the shares, the
+  rim and the nodes the town grows from.
+* **N-s8c-1 decided:** the value of a node with no land within the reach is 0, a share like any other, not `landShare`'s
+  mark −1 (`roundSelection`; pinned by hand in rounded.test.ts). It moves no town of the lists: no crossing meets such a node.
+* **Promises stated anew:** clear.test.ts (the slice holds every node near the plaza and has t₁'s land exactly, no longer T's
+  selection plus one node; seed 136 of the small frame lost its case when the picks moved, 164, 1445, 1785 and 2689 have it),
+  levelset.test.ts (each promise for T's own set and for the slice's), gates.test.ts, picks.test.ts (the dry gate on a deck
+  edge), selection.test.ts, rounded.test.ts (the slice stands on the rounding computed beside it).
+* **New made towns:** the reroute, tilted sites (seeds 9 and 8 at 8 % east and 3 % north, 17 at 12 % and 5 %, 11 at 20 % and
+  5 %; 36 of 160 tilted sites reroute); the deck rule, the river at CITY seed 62 (the one town of 1 – 120 it acts on; none of
+  the seven old seeds puts a gate on a deck any more, nor do seeds 1 – 400 of the small river frame) and small site 2; the
+  shore sites 100, 16, 3 and 4.
+* **Digests recorded again** (all of this item): the 23 of shore.test.ts and the seven of decks.test.ts, one added.
+
+### LINE 2 — a pick's number hangs on its place: FIXED (DECLARED SHIFT), PINNED
+
+`bearingDraws` (gates.ts, a file export): 360 uniforms a pick, one per whole degree of bearing from the nucleus. Pins in
+picks.test.ts: the count, whatever the number of candidates; the first pick stands in the degree with the greatest number;
+a candidate added beside a pick already taken changes no pick, over 200 keys.
+
+### LINE 3 — a slice takes its gates' new places: FIXED (a new function, NO SHIFT by itself), PINNED
+
+`withGatesAt(slice, points)` (slice.ts, a file export), a `KernelResult`: `E_INVARIANT` for a point more than 60 cm from its
+gate's route and for a list of another length. Nothing calls it yet; M0-c-02 S10 imports it from the file. moved-gates.test.ts.
+
+### LINE 4 — the water of an unwalled stage: FIXED (an option, NO SHIFT), PINNED
+
+`spanReachCm`, by the line's words: water already chosen STAYS only where both hold. The trial also ADDED water that the
+selection had not reached; on nine made rivers (60, 100 and 200 m wide, three places each) the two give the same nodes. The
+triangles of `keepClear` are laid again after it, else the outline could cross a ring it was asked to keep clear.
+span-water.test.ts.
+
+### The round's mutant table (the lane's mirror; each source restored from the tree and compared)
+
+Each ran against the test files that hold its line, and against the whole folder where those stayed green.
+
+| id | the fault | red in |
+|---|---|---|
+| A1, A1k, A1f, A1r, A1c | the memory's key: without the rounding; without the held nodes; without first or later; without the reach; the options object kept instead of copied | selection (four), stage-edge (A1r) |
+| A2 | the gate at its edge's midpoint | stage-edge |
+| A3 | `clearNodes` left out of the held nodes | clear |
+| A4 | the chosen land asked for in place of the threshold's | clear |
+| A5, A10 | the contour at the midpoints; the committed outline without the rounding | clear; shore |
+| A6, A7, A8 | an unwalled stage 1 rounded too; the reach a constant; the first wall taken for a later one | stage-edge (two); shore |
+| A9 | `movedOutline` checks against an unrounded line | shore |
+| A11 | the pick contour rounded | shore |
+| A12 | the value −1 kept towards water beyond all land (N-s8c-1) | rounded |
+| A13, A14 | the caller's held nodes written; the slice without `round` | selection |
+| B1, B2, B3, B4 | the draw per candidate; keyed on the candidate's index; the next degree's number; one set of draws for all picks | picks |
+| C1 to C9 | the destination left; `routeIndex` left; `edge` left; the site left; the higher of two edges; no bound; the given slice written; a short list taken; 63 cm for 60 | moved-gates |
+| D1, D2, D3, D4 | one bank enough; the pockets not filled again; the land share not asked; the enclosure's water dropped | span-water |
+| D5, D8 | the triangles of `keepClear` not laid again; a pocket of both fills counted twice | span-water |
+| D6, D7 | read with `round` too; the memory's key without it | selection |
+| E1, E2 | no deck rule; a re-drawn route's old course kept for T | decks |
+| E3, E4 | no reroute; the reroute's bound taken to the route's end | fwall |
+
+43 of 43 red. D8 survived the first run; the lake whose middle the town had not reached was added for it, and it is red.
+
+### Census, behaviour, notes
+
+**Refusals (J264 (4), N-58), S1 to S5 but where S3 is named, before → after, both sides derived here:**
+
+| family | towns | before | after |
+|---|---|---|---|
+| CITY: flat and river 1 – 20, 101, 202, 303; relief-60 and relief-3000 `default` 1 – 15 | 76 | 0 | 0 |
+| relief-60 `coarse` 197, 239 (CITY) | 2 | 1 (239, S5 `E_SELF_INTERSECT`) | 0 |
+| flat, 220 ha walled in a frame of 240 ha, 1 – 30 | 30 | 5 (3, 4, 5, 7, 23; S5 `E_SELF_INTERSECT`) | 0 |
+| the same in 300 and in 400 ha, 1 – 20 each | 40 | 0 | 0 |
+| the small river frame (30 ha, 6 ha walled), 1 – 1 000, S3 | 1 000 | 0 (2 gates dropped `unserved`) | 0 (none dropped) |
+| relief-60 at the test size (900 ha, 30 ha walled), 1 – 40 | 40 | 0 | **2** (12 at S3, 23 at S5) |
+| the same, 41 – 300, S3 | 260 | 0 | 0 |
+| river at the test size, 1 – 300, S3 | 300 | 0 | **2** (149, 280) |
+
+Over CITY and the frames the count falls from 6 to 0. **AT THE TEST SIZE IT RISES FROM 0 TO 4.** The round's entry allows relief-60 12
+by name (it expected the refusal at S5; it falls at S3); 23, 149 and 280 it does not name, so by its words they are for the closing check
+and the session to judge. The input is LAWFUL in all four; what is refused is OUR OWN INTERMEDIATE; the verdict is MAKE-IT-SUCCEED.
+None is mended here, because the fault stands in another item's file each time:
+
+* **12, 149, 280** (S3 `E_INVARIANT`, the guard in `enceinte/trace.ts`: "the trace's side … lies over water … and is no water gate's
+  course"). The rounded edge follows a river's bend from one shore to the other, a long slanting crossing. `bankRoute`
+  (`enceinte/water.ts`, C-0324) walks it along the shore to a pair of shore points whose chord holds, and `settleChord` then moves one end
+  of that chord onto a shore vertex of the OTHER bank which the chord grazes; the side from there to the next shore point spans the river.
+  This is what the README (section 6) calls M0-c-02 S8's line 1, the chord settled onto the wrong bank. Proved in the mirror: with `bankRoute` taking only a pair whose
+  settled chord keeps both its ends, `siting/` untouched, all three build S1 to S5 with no bug.
+* **23** (S5 `E_SELF_INTERSECT`, the second wall). The second wall's edge is still unrounded on this tree; beside its river crossing the
+  spliced ring comes back to 24 cm from itself. Proved in the mirror: with that edge rounded too (150 m, the enclosure held), as M0-c-04 S9
+  will, it builds S1 to S5 with no bug.
+
+**The edge.** Outward corners over 60 degrees (25 m arms, at the outline's vertices) on the first edge: none on the 78 CITY towns (every one but two
+relief-3000 before), worst 57.5 (relief-60 1); 0 of the 40 in 300 and 400 ha. The land is the threshold's to the node on every town, no gate is
+dropped. What stays: 4 of 1 600 smaller towns with one tooth (relief-60 38: 60.4, the only one of its 300; river 2: 72.4, the only one of its
+300; small river 103: 69.9 and 952: 62.4), each 3 to 31 m
+from a shore, N-s8-1's kind; and 15 of the 30 towns that fill a 240 ha frame (worst 96.8), each at the east or west rim, where the edge runs along the
+lattice's last nodes (N-s8c-4).
+
+**DECLARED SHIFT:** every town's gates and first wall move, walled or not (LINE 2); a walled stage 1's edge is another line (LINE 1). LINES 3 and
+4 move nothing. API: no index export added, removed or renamed; `LevelSetOptions` and `LevelSet` gain optional fields.
+
+**The four neighbour folders** (`packages/layout/test/{enceinte,backbone,growth,pipeline}`, once at 10 runs, seed 326566654): 74 files, 717
+passed, 49 red. On the base, by the managing seat's line, `enceinte`, `backbone` and `pipeline` were green and `growth` had two (Q296's
+trims, below). All 49 are DECLARED, none mended here (not this item's files):
+
+| file (reds) | why it is one of the declared kind |
+|---|---|
+| `backbone/backbone` (2) | seed 1's three junctions by kind; seed 5's longest stretch of two close spines, see (ii) |
+| `backbone/frame` (3) | three towns named for a bridge the frame spoils or for its points; the new gates ask no such bridge |
+| `backbone/spines` (12) | towns named for a spur at an attach point (4), a node beyond the wall (3), a way along the wall (5); the new towns have none, or have it elsewhere |
+| `enceinte/bend`, `commit`, `corridor` (1, 2, 1) | a crossing point to the centimetre; a 3 ha town the pull took to its plaza, and a count of one attraction; a named cell whose cap met a vertex |
+| `enceinte/strips` (4) | seeds 3 and 5 held to 690 and 1 485 cm, see (iii); the too-small frame, whose rounded wall no longer comes so near the border |
+| `enceinte/trace` (1) | see (vi) |
+| `enceinte/water` (3) | see (iv) |
+| `growth/s5ab/boundary` (1) | asks that stage 1's edge be `stageBoundary`'s, which is not rounded before M0-c-04 S9 |
+| `growth/s5ab/growth`, `held` CITY 1 (1, 1) | the junctions of seed 2 by number; a town named because its wall stood outside the next edge, and it no longer does |
+| `growth/s5ab/held` 12 (1) | the refusal above |
+| `growth/s5ab/held-unit` (1) | the node cut off from T (union value ∞, so not held) has all six neighbours in the stage now and is filled as a pocket |
+| `growth/s5cd/capacity` (1) | see (v) |
+| `growth/s5cd/rim`, `trim` (4, 3) | streets by number and point; two of the trims are Q296's, red on the base |
+| `pipeline/base/run` (7) | flat and river 1 and the composition at 900 ha, which no longer grow a street (below); three bridge cases by number; a river from the north that the wall no longer crosses |
+
+Six were read on the town itself, base against tree:
+* (i) `held` 12: above. (ii) **Close spines:** the bar of 25 m never held over random towns: flat CITY 1 – 96, over it on 13 before (worst 59.3 m)
+  and 18 now (worst 52.3 m); on the two looked at (5, 7) it is beside the plaza, where two roads part. (iii) **Strips:** 40 small flat towns; a strip vertex nearer than 690 cm to a
+  gate's way on 5 before (lowest 678.7) and 7 now (685.2); an outer point nearer than 1 485 cm to the wall on 27 before and 36 now.
+* (iv) **River 4 has no water gate** because it holds no land beyond the river, on either side of the round (nor does 12): the old edge ran 50 m past
+  the far bank and crossed twice for nothing. The other red lines are wall edges that lie ON the west shore, which the test's half-open inside counts as wet.
+* (v) **The capacity split:** the stand-in ramp of `growth/capacity.ts` (C-0034) falls to 0 at the farthest vertex of stage 1's edge. Without the points along
+  the roads that is nearer, 24 to 32 % of the built land stands beyond it with the one value 0, and the first cuts fall together: 6 of 6 flat towns.
+* (vi) **Nothing to simplify:** the rounded outline has 94 to 102 vertices (11 of 12 flat towns; 459 to 507 before) and the trace's simplify takes none.
+
+**Notes for the session**
+
+* N-s9-1: the four refusals at the test size; owners M0-c-02 (S8 LINE 1, or the crossing step that replaces that walk) and M0-c-04 S9. The four seeds
+  belong in those rounds' lists: the last tree of the chain owes them S1 to S5.
+* N-s9-2, for M0-c-05: the stand-in ramp's reach, (v). Not a refusal; the household bands of the poorest quarter of the land are not told apart.
+* N-s9-3, for M0-c-05 or the session's mending: **small towns grow almost no S5c street any more.** Flat, 900 ha with 30 ha walled, seeds 1 – 24: 16 grew one or two in
+  stage 1 before, 1 does now. At CITY nothing of the kind: 53 to 60 before, 49 to 59 now (six towns). `run.test.ts` needs a town of another size to see S5c commit. Not looked into further.
+* N-s9-4: the teeth at a bank (N-s8-1, N-s8c-3): five known towns with the two above, each one ring with its land; the trace moves the crossing.
+* N-s8c-2 (seeds in two parts) stays as it is: M0 has one nucleus.
+
+### The round's gates (this machine; after the last source edit)
+
+`install --frozen-lockfile` 0; `lint` 0 (eslint 1429 files, 0 errors, 0 warnings; probe-red ok, every planted line reported; 9 whole-tree
+checks); `build` 0. NEAR (`packages/layout/test/siting` with `packages/tables/test`, full strength, `tools/session/near.sh`, three workers): 32
+files, 563 / 563 (`siting/` 292), exit 0, seed 69879539. The scan tests (J812; `one-selection.test.ts` and `selection.test.ts`, which reads
+through `kept-arrays.ts`) at 1000: 14 / 14. `corepack pnpm scan`: 120 hits, 120 allowed, 0 unreviewed. RELATED@1000 is not run by this round's
+seats (its entry); the four neighbour folders at 10 runs stand above. They ran on these sources: only `span-water.test.ts` changed after them.
+
+## Hardening round S15 (lane `build/M0-c-01-fix-s15`, 2026-12-25) — the builder's outcome
+
+The session's round on the courses of the main streets, the second link of the chain that lands as one piece (J848, J878); the chain's other
+orders and its design sentences call it M0-c-01 S10. Choices row C-0603; ledger row L-1106. Sources read beyond the design:
+`docs/validation/spec-river-towns-2026-12-23/C/README.md`, `C/prototype-courses.diff` and `design-sentences.json`, named by the brief. Mutants ran only
+in the lane's mirror; probes, logs and stores: `/home/user/maps-scratch/waves/build-M0-c-01-s15/`.
+
+### LINE 1 — a road leaves along its own radius, and no twin gates: FIXED (DECLARED SHIFT), PINNED
+
+* **The radius.** `gateRoutes` lays the cheapest way out as before; where that ends 500 m or more from the pick, `alongRadius` searches from the pick
+  to the one rim node at the pick's bearing from the nucleus (`RouteOptions.centre`, the slice's `site.centre`), the inward nodes closed. It is taken at
+  up to 2.5 times the first one's cost for each metre of straight distance. Its nodes are charged; cut at the limit, it leaves the first course and refuses
+  nothing. `resolveOffDecks` takes the centre too. `rerouteOutside` aims at the end the route had; with no way there, at all the rim.
+  A road with a requested bearing that is re-routed keeps its end as well: the line names no exception there, and its end is the requested one.
+* **No twins.** `coincidence` reads `gateLaw.apartM`. `nextPlace` picks the place: of the list's entries not yet offered, the first at least 180 degrees ÷ n
+  from every other standing gate, else the first. "Offered" is kept by the place's position in the list and not by its node: so the two pins the line
+  does not name as changed ('a pick whose 3 re-draws all coincide', 'fewer ranked candidates than the cap'), whose made lists repeat one node, stay as they were.
+* **Measured.** Outer courses within 5 degrees of an axis: CITY flat 150 → 15 of 161, river 147 → 22, relief-60 88 → 11 of 105, relief-3000 37 → 15. On the frames of
+  240 and 300 ha no bearing changes (89 of 210, 82 of 140): there no pick has 500 m of open ground. Flat CITY 1 – 10 with two walls and growth 1.6: the pin's 12 of 70 holds.
+* **Twins.** 40 of 40 towns (flat and river CITY 1 – 20) hold no two gates within 100 m with the cell at 0, and all 40 slices are the same at 0 and at 100. Of the 1 748
+  towns of the census ONE re-draws (relief-3000 13, gates then 175 m apart) and none drops a gate; the least distance over all of them is 161 m.
+  Made small towns with more gates than the law gives them do it often (67 of 320 tilted sites with 5 or 7 gates hold twins at 0).
+
+### LINE 2 — a street that doubles back is laid again: FIXED (DECLARED SHIFT), PINNED
+
+* **course.ts:** `bendsOf` (the measure), `turnCourse` (the search over directions), `calmCourse` (the prices and the choice; M0-c-04 S9 LINE 6 imports it from the
+  file), `layCourses` (every gate's street in two parts), `meetAgain`. `finish` calls it after `pinGates`. `S3Slice.solvedRoutes` is the very list `boundaryOf` was
+  last given. The report gains `nearCm` (one a gate, over its whole route) and `meetAgain`. No index export is added.
+* **Two readings.** The search ends as soon as nothing left can be cheaper than the course found, by its bound. At the limit the tries end and the best so far stands, which is the
+  course as given when the first try is cut.
+* **Measured** (S3 of the census towns; the hills with the trial's six):
+
+| | towns | near, m, as solved → laid | turn-backs | gates with near length |
+|---|---|---|---|---|
+| flat, river, relief-60 (CITY, 63 with `coarse`) | 63 | → 0 | | 0 of 441 |
+| the smaller towns | 1 670 | → 0 | | 0 |
+| relief-3000 | 15 | → 375 | (1, 2, 3: 1 082 → 26) | 7 of 105, 50 to 56 m each |
+| hills of 100 and 200 m, seeds 1 and 3 | 4 | 0 → 0 | 280 → 2 | 0 |
+| hill of 400 m, seeds 1 and 3 | 2 | 503 → 78 | 492 → 6 | 1 of 14 |
+
+  Level ground is not quite free of turn-backs: on the tight frames a road can turn back at its pick, just inside the gate. So 11 roads on 10 of the 30 towns of 240 ha and 12 on 12 of the first
+  100 small river towns are laid again, each losing its one turn-back; on flat CITY none of 23 towns.
+
+  Pairs of streets that meet, part and meet again: 106 over the 15 relief-3000 towns (3 to 15 each), none on flat, river or relief-60.
+
+* **THREE OF THE LINE'S PINS, as the code shows them.** (i) *Climbs at no more than 1.3 times today's steepest edge* holds for the town's steepest edge on the pin's
+  slope of 30 % (seeds 2 and 10: 1.19 and 1.06). It is no law: over 12 cones each, by town, 1.01 – 1.24 at 20 %, 1.06 – 1.33 at 30 %, 1.09 – 1.41 at 60 %; by single street the median
+  is 1.26 to 1.31 and the worst 1.62. So the README's "not a steeper one" is too strong: a street laid again is about 12 % shorter at 20 and 30 %, costs 5 to 19 % more at the
+  lattice's weights (medians), and climbs more steeply. The pin asks what the line asks, on that slope. (ii) *60 degrees no more often than twice the turn-backs plus one for every 100 m* holds on a
+  plane that rises north (pinned: 7 towns) and not everywhere: on a cone a street turns with the hill (up to 1.5 times the bound at 30 and 60 %), and on level ground a course between two
+  of the lattice's directions steps from one to the other (2 to 3 times). It does not catch a price on the 60 degree turn, which makes FEWER such turns; the pin
+  *sixty degrees are free* does. (iii) *Legs under 40 m apart* does not occur on a plane, for by the measure two legs must lie over 100 m apart along the course;
+  the made slope is a cone, and each pinned town has one.
+* A made town for each remaining pin: the gate's edge (cone 30 %, seeds 1 – 4), the river (x 150 m, two decks, seed 8), the search that returns a node twice (rolling ground; loops at the first
+  price, at the first two, and at all three, where the course given stands), the road that would go back through the stage (level ground, a pick asking for the far side).
+
+### The round's mutant table (the lane's mirror; each source restored from the tree and compared)
+
+| id | the fault | red in |
+|---|---|---|
+| N1, N1b | twins read as one point; the 100 m in the code and not the cell | fwall; apart |
+| N2, N3, N4, N5, N20 | dropped without a re-draw; the fallback at `tried + 1`; the spacing left out; the first best offered again; what was offered not kept | fwall |
+| N14, N15 | the spacing from the twin's gate alone; from the gates that stand and not those asked | fwall |
+| N6, N7, N8, N9 | no radius (all rim nodes); 1.5 for 2.5; no 500 m floor; whole cost for cost a metre | radius (N6, N7 in fwall first) |
+| N10, N12, N13 | the bearing from the frame's corner; the nucleus not handed on by the slice, by the deck rule | radius |
+| N11, N19 | the reroute to the nearest side; without its fallback | radius |
+| N16, N17, N18 | the inward nodes left open; the second search not charged; its limit a refusal | shore, course; fwall; radius |
+| K1 | `solvedRoutes` the new courses | fwall, course |
+| K2, K22 | a node visited twice let through; a turn of 180 degrees at a price | course |
+| K3, K4, K6 | the bound not scaled; the price in flat metres; the 60 degree turn priced | course |
+| K5, K23 | the turn at the gate's edge not counted; in the search alone | course |
+| K7, K26 | the near length without the 100 m; at 60 m for `primary`'s 40 | course |
+| K8, K9, K18 | the outer part allowed inside; the water edges open; the streets in the list's order | course |
+| K10, K10b, K11, K11b, K25 | the worst kept; every price tried; the third price left out; only the dearest; turn-backs not compared | course |
+| K12, K13, K14, K19, K20 | the pick's index, the cost, the gate's index left; the near length of the outer part alone; the states not charged | course |
+| K15, K24 | no limit; a shared stretch read one way only | course |
+| K16, K17 | no extra cost beside the boundary; no saving on a standing street | course |
+
+48 of 48 red. K2 survived the first run and K8 was red only by a recorded digest; a case was added for each.
+
+### Census, behaviour, notes
+
+**Refusals (J264 (4), N-58), S1 to S5 but where S3 is named.** BEFORE is S9's census-after (three towns derived again: same digests), AFTER this round's, on the round's final sources:
+
+| family | towns | before | after |
+|---|---|---|---|
+| CITY: flat and river 1 – 20, 101, 202, 303; relief-60 and relief-3000 1 – 15; relief-60 `coarse` 197, 239 | 78 | 0 | 0 |
+| 220 ha walled in 240 ha (1 – 30), 300 and 400 ha (1 – 20 each) | 70 | 0 | 0 |
+| relief-60 at the test size, 1 – 40; 41 – 300 at S3 | 300 | 2 (12, 23) | 2 (12, 23) |
+| river at the test size, 1 – 300, S3 | 300 | 2 (149, 280) | 1 (149) |
+| the small river frame, 1 – 1 000, S3 | 1 000 | 0 | 0 |
+
+**4 → 3, none new.** The three are N-s9-1's, with the same texts: LAWFUL input, OUR OWN INTERMEDIATE, MAKE-IT-SUCCEED, by M0-c-02's next rounds and M0-c-04 S9. River 280 builds because its gates moved.
+
+**Stage times** (one process, quiet machine, seeds 1 – 3 of each site fixture; informative): mean seconds S3 / S5, before → after: flat 1.4 → 1.4 / 3.0 → 2.9; river 1.2 → 1.2 / 29.6 → 29.5; relief-60 2.2 → 2.5 / 61.5 → 71.4; relief-3000 8.3 → 8.8 / 39.6 → 39.9.
+
+**DECLARED SHIFT:** every town's main roads outside the town, and with them T, the first wall and all after it; on slopes the streets inside too. Recorded again: 23 digests of
+`shore.test.ts`, eight of `decks.test.ts`; three new in `course.test.ts`. API: no index export added, removed or renamed; `S3Slice`, `S3Report` and `RouteOptions` gain fields.
+
+**Promises stated anew:** fwall.test.ts (the two the line names; the reroute's sites, its least cost to its OWN end; the limit inside the reroute, on a made road), gates.test.ts (the outward part is least-cost to the rim node
+on the radius; the first search's own count is the limit that refuses; the second exit found on whichever gate has one), picks.test.ts (seed 3 for 25, whose third road now meets the second at the one bridge and is dropped; a gate 13 cm on), decks.test.ts (the re-draw of a route the deck
+rule re-solved: picks given, for no town with drawn ones was found in some minutes' search), moved-gates.test.ts (two slides of 20 m for 10).
+
+**The four neighbour folders** (`packages/layout/test/{enceinte,backbone,growth,pipeline}`, once at 10 runs, seed 326566654, S9's): 814 tests, 52 red: the base's 49, and three more. All DECLARED, none mended here (not this item's files):
+
+| test | why it is one of the declared kind |
+|---|---|
+| `backbone/backbone` 'seed 2: through-roads run to the frame's edge …' | named beforehand by C/README §5: a road that ends less than 1 m from the map's edge, M0-c-03 S7's line |
+| `growth/s5ab/growth` 'a destination whose every course meets a standing way … (400 ha, seed 3)' | a town named because it had such a destination; the new roads leave it none |
+| `growth/s5cd/seeds` 'seed 2: no stage holds a seed …' | a town named because no main road of its last stage lies clear by 33 m; one now does, by 34 |
+
+**Notes for the session**
+
+* N-s15-1, for M0-c-04 S9: later main roads left `unserved` in S5 rise on relief-3000 from 18 (S9's tree) to 41 of its 15 towns, and at the relief-60 test size from 2 to 8 of 40; flat and river the same. No refusal. The first
+  streets now wind through the ground the later ones want; that round's LINE 6 (a road parts out in the open) is the place to look.
+* N-s15-2: on the small site 25 of picks.test.ts, two roads that must share one bridge give one gate and a `drop`: all four ranked places stand side by side, so three re-draws change nothing. By the line's words; at the law's own sizes it occurs in none of 1 748 towns.
+* N-s15-3: `pinGates` may still move a gate beside a shore up to about 12 m along its edge after the 100 m are read; the least distance in the census is 161 m.
+* The hill of 200 m, seed 5, and relief-3000 14 are the session's to look at on the chain's last tree (the line's words).
+
+### The round's gates (this machine; after the last source edit)
+
+`install --frozen-lockfile` 0; `lint` 0 (eslint 1433 files, 0 errors, 0 warnings; probe-red ok, every planted line reported; 9 whole-tree checks); `build` 0. NEAR (`packages/layout/test/siting` with
+`packages/tables/test`, full strength, `tools/session/near.sh`, three workers): 35 files, 603 / 603 (`siting/` 331), exit 0, seed 317496452. The scan tests (J812; `one-selection.test.ts` and
+`selection.test.ts`) at 1000: 14 / 14. `corepack pnpm scan`: 120 hits, 120 allowed, 0 unreviewed; one comment of `apart.test.ts` was reworded for it after NEAR, and that file and `lint` ran again (5 / 5; 0).
+RELATED@1000 is not run by this round's seats (its entry); the four neighbour folders stand above. The census ran on the sources that landed.
+
+## Closing check of hardening round S9 (lane `check/M0-c-01-close-s9`, 2026-12-25) — the two failing lines in the verdict, the notes here
+
+Verdict in `checks/M0-c-01-s9.md` (F1, F2: two promises of the lines without a pin that bites; no source at fault). Stores and
+logs: `/home/user/maps-scratch/waves/check-M0-c-01/` (`mut/`, `mutant-table.md`, `census/`, `own.log`, `span.log`, `steady.log`,
+`filled.log`, `d07-tree.log`, `d07-mutant.log`; the probes in `probe/`).
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s9c-1 | **For the session (the picks).** LINE 2's rule stands as written and its pins bite (mutants B01 – B05 red). The picks are steadier, not steady: flat CITY 1 – 10 with the walled land at 220 and at 222 ha, 22 of 70 picks stand at another bearing by more than 3 degrees (by ordinal), and 18 of 70 gates stand farther than 3 degrees from every gate of the other town. Two causes seen (`steady.log`): 176 to 183 candidates stand in 174 to 183 of the 360 degrees, so about half the degrees hold no candidate, and 7 to 16 of the degrees that hold one differ between the two contours — where the winning degree loses its candidate the pick goes elsewhere (seed 2: the first pick moves by 94 degrees) and every later pick follows it through the gap term; and two gaps nearly as wide are taken in the other order (differences near 90 and 180 degrees by ordinal on seeds 1, 8, 10: the same places, other ordinals). | The session's call whether this is steady enough for what leg 2 builds on; no rule is proposed here. | the chain, or M4 |
+| N-s9c-2 | **For the session (a lawful town, our own intermediate, no refusal).** Small river frame (30 ha, 6 ha walled) seed 386: gate 0's route re-enters the stage after its gate, the reroute rung finds no way outside (`reroute`, attempt 1, `to` −1) and the route stays as (5) solved it; the slice reports the rung, S1 to S5 build with no bug. Before the round the town had no reroute (the builder's store). It is the one such town of the 1 000 (seed 923 reroutes and is served), and of the 560 test-size towns read at S3 none has it. §13.2's "roads leaving the walled stage = N" is not held on that slice. | A further re-solve or a typed outcome where the reroute finds none; the seed to M0-c-01 S10 / S11's lists. | the chain, or M4 |
+| N-s9c-3 | The census' BEFORE side could not be derived on this container (no tree of the round's base; no git in a seat): the builder's store was read for it. | For the session: a base mirror kept beside a round's build lets the closing check derive both sides. | — |

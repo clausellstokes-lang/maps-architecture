@@ -1,0 +1,20 @@
+1 2051 g 7/7 near  moved 52/59 rungs  uns 0 ok 
+2 2334 g 7/7 near  moved 61/66 rungs  uns 0 ok 
+3 1627 g 7/7 near  moved 62/68 rungs  uns 0 ok 
+4 1703 g 7/7 near  moved 56/68 rungs  uns 0 ok 
+5 1423 g 7/7 near  moved 61/74 rungs reroute uns 0 ok 
+6 1412 g 7/7 near  moved 57/67 rungs  uns 0 ok 
+7 1377 g 7/7 near  moved 61/66 rungs  uns 0 ok 
+8 1411 g 7/7 near  moved 48/64 rungs  uns 0 ok 
+9 1196 g 7/7 near  moved 61/73 rungs  uns 0 ok 
+10 1489 g 7/7 near  moved 64/77 rungs  uns 0 ok 
+11 1436 g 7/7 near  moved 49/54 rungs  uns 0 ok 
+12 1240 g 7/7 near  moved 72/84 rungs  uns 0 ok 
+13 964 g 7/7 near  moved 69/82 rungs  uns 0 ok 
+14 1040 g 7/7 near  moved 57/71 rungs  uns 0 ok 
+15 1058 g 7/7 near  moved 58/65 rungs reroute uns 0 ok 
+16 1219 g 7/7 near  moved 56/69 rungs  uns 0 ok 
+17 1074 g 7/7 near  moved 42/47 rungs  uns 0 ok 
+18 1121 g 7/7 near  moved 50/63 rungs  uns 0 ok 
+19 1080 g 7/7 near  moved 52/63 rungs  uns 0 ok 
+20 1002 g 7/7 near  moved 63/80 rungs  uns 0 ok 

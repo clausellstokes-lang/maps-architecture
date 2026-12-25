@@ -1,0 +1,5 @@
+near rc=1: 38 of 38 files, 646 tests passed, 4 failed, seed 467687563, strength full
+  red: packages/layout/test/siting/join.test.ts > the courses of whole towns (C-0604) flat CITY 1 to 10 and small sites: no two streets meet, part and meet again, inside or outside; the middle nodes go with the joined way
+  red: packages/layout/test/siting/rounded.test.ts > a bank the rounding takes itself: the water between two banks of the result is the town's (C-0604) a river 60 m wide along the edge, both banks chosen: no water between two banks of the result is left out
+  red: packages/layout/test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) small flat frame 81
+  red: packages/layout/test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) small flat frame 2466

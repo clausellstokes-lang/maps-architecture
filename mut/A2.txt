@@ -1,0 +1,1 @@
+A2 RED 1 red, 9 green | T, the pick contour and the threshold read the same weights as the routes

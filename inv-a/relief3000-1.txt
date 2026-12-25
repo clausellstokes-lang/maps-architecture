@@ -1,0 +1,3 @@
+1 37493 g 7/7 near 4400,4860 moved 191/253 rungs reroute,reroute,reroute uns 0 ok 
+2 32025 g 7/7 near 4878,4658 moved 233/271 rungs reroute,reroute uns 0 ok 
+3 30367 g 6/7 near 5469 moved 178/210 rungs redraw,redraw,redraw,drop!,redraw,redraw,reroute,reroute,reroute,reroute uns 0 ok 

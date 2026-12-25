@@ -1,0 +1,10 @@
+LADDER integrated 4 at CITY: 107.9 s; root da6bcbde31d1af7685d577c11b2900ae; blocks 1303, compared 1423, exact 1422 (0.9993), within1cm 1422, beyond 0, max 2.15 cm, S9 refused 0, reads refused 0, seedless kerb parts 0, drift beyond 0; reads rung 1 / 2 / both refused 4555 / 0 / 0; operations 30 / 0 / 0; S8 49040 ms, 1373 cuts, 35.7 ms a cut; rungs {"S8/F-CUT/pre":136,"S8/F-CUT/a":1366,"S8/F-CUT/deep":427,"S8/F-CUT/b":23,"S8/F-CUT/c":139,"S8/F-CUT/antenna":84,"S8/F-CUT/d":3}; refusals {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":0,"corpusSpine":0,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0}
+OWN integrated 4 at CITY: 1423 seeds, exact 1422 (0.9993), beyond 0, not a block of its commit 0, unclassed 0, not thin 0; reads [0,4555,0] (S8's [0,3132,0]), operations [0,30,0], doomed 0; reads refused 0, districts refused 0 of 30
+  NON-EXACT block:837bernbadxhq 2.15 cm, 1 piece(s), thin; read rung 1, commit rung 1: (ii) a neighbour district's face 919 laid (-72669, -52426); (iii) the commit's vertex (-72669, -52426) stands on a neighbour district's face 919's laid edge (-72669, -52426) – (-72223, -52425)
+LAYS integrated 4 at CITY: 4555 lays, refused 0; off X 3753 (10884 pieces, 0 not thin); S8-time lays with a finer record within attractCm 0 of 4555 (0); a lay: 240.07 work units, 5.80 insertions, 26.13 vertices against X's 35.39; frame-side ends 0
+ORACLE integrated 4 at CITY: 3557 distinct (F, X), clean 3557, 300 of them at the uncapped 20 cm grid, unjudged {"a lane taken out again":2}; widths and ends from widthMap (43.5 s)
+  A LANE TAKEN OUT AGAIN face 527: way:way:21qrb80g180t7 (half-width 194.1321198291565)
+  A LANE TAKEN OUT AGAIN face 969: way:way:deqej3bdzcksc (half-width 153.539261829937)
+S8 integrated 4 at CITY: needle refusals 2; 'unresolved' rungs 0 []
+  lanes taken out again 2 (needle refusals 2); their reads clean on the lane's own width 2 of 2
+VERDICT LADDER integrated 4 at CITY: PASS

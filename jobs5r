@@ -1,0 +1,79 @@
+S5 flat400 11 12 13 14 15 16 17 18 19 20
+S5 flat300 11 12 13 14 15 16 17 18 19 20
+S5 flat400 1 2 3 4 5 6 7 8 9 10
+S5 flat300 1 2 3 4 5 6 7 8 9 10
+S5 flat240 21 22 23 24 25 26 27 28 29 30
+S5 flat240 11 12 13 14 15 16 17 18 19 20
+S5 flat240 1 2 3 4 5 6 7 8 9 10
+S5 relief60t 37 38 39 40
+S5 relief60t 33 34 35 36
+S5 relief60t 29 30 31 32
+S5 relief60t 25 26 27 28
+S5 relief60t 21 22 23 24
+S5 relief60t 17 18 19 20
+S5 relief60t 13 14 15 16
+S5 relief60t 9 10 11 12
+S5 relief60t 5 6 7 8
+S5 relief60t 1 2 3 4
+S5 flat 13 14 15 16 17 18 19 20 101 202 303
+S5 flat 1 2 3 4 5 6 7 8 9 10 11 12
+S5 river 303
+S5 river 202
+S5 river 101
+S5 river 20
+S5 river 19
+S5 river 18
+S5 river 17
+S5 river 16
+S5 river 15
+S5 river 14
+S5 river 13
+S5 river 12
+S5 river 11
+S5 river 10
+S5 river 9
+S5 river 8
+S5 river 7
+S5 river 6
+S5 river 5
+S5 river 4
+S5 river 3
+S5 river 2
+S5 river 1
+S5 relief60c 239
+S5 relief60c 197
+S5 relief60 15
+S5 relief3000 15
+S5 relief60 14
+S5 relief3000 14
+S5 relief60 13
+S5 relief3000 13
+S5 relief60 12
+S5 relief3000 12
+S5 relief60 11
+S5 relief3000 11
+S5 relief60 10
+S5 relief3000 10
+S5 relief60 9
+S5 relief3000 9
+S5 relief60 8
+S5 relief3000 8
+S5 relief60 7
+S5 relief3000 7
+S5 relief60 6
+S5 relief3000 6
+S5 relief60 5
+S5 relief3000 5
+S5 relief60 4
+S5 relief3000 4
+S5 relief60 3
+S5 relief3000 3
+S5 relief60 2
+S5 relief3000 2
+S5 relief60 1
+S5 relief3000 1
+S5 relief3000 96
+S5 relief3000 27
+S5 river 413
+S5 river 239
+S5 river 190

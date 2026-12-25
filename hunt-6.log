@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-01-s11/hunt
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 35057078 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=35057078 draws the same cases (Q96, C-0057)
+HUNT
+seed 6 deckY -10000 x0 22991 gate 0 crossing 22971,-10795 at 22963,-10794 back 28
+seed 6 deckY -10000 x0 24417 gate 0 crossing 24397,-10948 at 24389,-10948 back 28
+seed 6 deckY 0 x0 24449 gate 0 crossing 24429,-217 at 24421,-217 back 28
+seed 6 deckY 0 x0 25389 gate 0 crossing 25369,-163 at 25361,-164 back 28
+seed 7 deckY 0 x0 24002 gate 1 crossing 23982,164 at 23974,163 back 28
+seed 7 deckY 10000 x0 22924 gate 1 crossing 22904,8428 at 22896,8428 back 28
+seed 8 deckY -10000 x0 23003 gate 1 crossing 22983,-10947 at 22975,-10946 back 28
+seed 8 deckY 0 x0 25318 gate 1 crossing 25298,-343 at 25290,-344 back 28
+seed 8 deckY 10000 x0 23868 gate 1 crossing 23848,8624 at 23840,8624 back 28
+seed 9 deckY 0 x0 25655 gate 0 crossing 25635,2 at 25627,2 back 28
+seed 9 deckY 10000 x0 21979 gate 0 crossing 21959,8596 at 21951,8596 back 28
+seed 9 deckY 10000 x0 23592 gate 0 crossing 23572,8621 at 23564,8620 back 28
+seed 10 deckY -10000 x0 22454 gate 2 crossing 22434,-11013 at 22426,-11015 back 28
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:05:25
+   Duration  47.13s (tests 88%, transform 11%, import 2%)
+

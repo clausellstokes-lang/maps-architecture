@@ -1,0 +1,10 @@
+OWN fusion 1 at TEST_SIZE 900 / 30 ha: 112 seeds, exact 108 (0.9643), beyond 0, not a block of its commit 0, unclassed 1, not thin 0; reads [0,344,0] (S8's [0,232,0]), operations [0,7,0], doomed 0; reads refused 0, districts refused 0 of 7
+  PLANTED block block:38e8rame7fcd9
+  NON-EXACT block:38e8rame7fcd9 2.24 cm, 1 piece(s), thin; read rung 1, commit rung 1: UNCLASSED
+  NON-EXACT block:bz9accnftq4f6 20.62 cm, 1 piece(s), thin; read rung 1, commit rung 1: (ii) a neighbour district's face 105 laid (19671, -19532); (iii) the commit's vertex (19671, -19532) stands on a neighbour district's face 105's laid edge (19738, -19581) – (19671, -19532)
+  NON-EXACT block:4tcyysa2pjw37 1.41 cm, 1 piece(s), thin; read rung 1, commit rung 1: (ii) a neighbour district's face 110 laid (-22486, 14851); (iii) the commit's vertex (-22486, 14851) stands on a neighbour district's face 110's laid edge (-22486, 14851) – (-22548, 14841)
+  NON-EXACT block:ajgw6pd6x7wxa 0.80 cm, 1 piece(s), thin; read rung 1, commit rung 1: (ii) a neighbour district's face 52 laid (-22288, 15737); (iii) the commit's vertex (-22288, 15737) stands on a neighbour district's face 52's laid edge (-22288, 15737) – (-22256, 15710); (iv) one sliver under 1 cm thick
+LAYS fusion 1 at TEST_SIZE 900 / 30 ha: 344 lays, refused 0; off X 254 (640 pieces, 0 not thin); S8-time lays with a finer record within attractCm 0 of 344 (0); a lay: 209.95 work units, 4.94 insertions, 24.96 vertices against X's 32.02; frame-side ends 0
+ORACLE fusion 1 at TEST_SIZE 900 / 30 ha: 272 distinct (F, X), clean 272, 100 of them at the uncapped 20 cm grid, unjudged {}; widths and ends from widthMap (8.5 s)
+S8 fusion 1 at TEST_SIZE 900 / 30 ha: needle refusals 0; 'unresolved' rungs 0 []
+VERDICT LADDER fusion 1 at TEST_SIZE 900 / 30 ha (PLANTED block): FAIL — unclassed non-exact blocks 1

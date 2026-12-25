@@ -1,0 +1,12 @@
+flat 1 20
+river 1 10
+river 11 20
+relief60 1 6
+relief3000 1 3
+relief3000 4 6
+hill200 1 8
+hill400 1 3
+relief60t 1 20
+rivert 1 20
+flat240 1 20
+smallriver 1 60

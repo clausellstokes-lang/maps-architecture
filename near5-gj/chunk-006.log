@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |tables| test/workLimits/table.test.ts (40 tests) 244ms
+ ✓ |tables| test/workLimits/report.test.ts (5 tests) 474ms
+   ✓ the F-WORK report (5)
+     ✓ property: totals add up, each rate is cuts × 1 000 ÷ batches, and input order never changes the report 463ms
+
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+   Start at  15:31:50
+   Duration  4.04s (transform 59%, import 19%, tests 19%, setup 2%)
+
+  Transform  |tables| transforming modules took 2.18s · 59% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-01-s11/near5-gj/chunk-006.json

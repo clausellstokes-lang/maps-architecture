@@ -1,0 +1,23 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "session-world-sites-gate-spec",
+  "lane": "session/a06s10-seams-1",
+  "lanes": ["session/world-sites-gate-spec", "session/a06s10-seams-1"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-22T21:43:12.747Z",
+  "ownsSource": "declared",
+  "owns": ["plat/docs/build/M0-world-sites-gate.md"],
+  "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/docs/build/M0-world-sites-gate.md", "status": "created", "sha256": "712c8c8270e74bcad06489c6002d34a69c0af848e08f799347e57709fac4ff27", "size": 7601 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0915"],
+      "lines": ["d3c3a20c6d2ab3ed"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    }
+  ]
+}

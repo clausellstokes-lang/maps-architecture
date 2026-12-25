@@ -1,0 +1,234 @@
+{
+  "item": "M0-k-07",
+  "denylist": {
+    "file": "packages/testkit/baselines/denylist.json",
+    "sha256": "7b3d79936f32dccd0770bf37cf7381a747555a1a0a543b185749842f18c223c6",
+    "normalisationVersion": 1,
+    "digests": 1274849
+  },
+  "scanned": {
+    "files": 2634,
+    "bytes": 51759640,
+    "byMode": {
+      "whole": 25,
+      "source": 1396,
+      "strings": 115,
+      "bytes": 1098
+    }
+  },
+  "before": {
+    "readerBeforeLoan": {
+      "files": 2630,
+      "hits": 118,
+      "byCheck": {
+        "token": 8,
+        "trigram": 51,
+        "colour": 0,
+        "file": 0,
+        "list": 59
+      },
+      "byPlace": {
+        "source": {
+          "token": 8,
+          "trigram": 42,
+          "colour": 0,
+          "file": 0,
+          "list": 40,
+          "hits": 90
+        },
+        "sourceJson": {
+          "token": 0,
+          "trigram": 3,
+          "colour": 0,
+          "file": 0,
+          "list": 11,
+          "hits": 14
+        },
+        "packages/testkit/baselines": {
+          "token": 0,
+          "trigram": 0,
+          "colour": 0,
+          "file": 0,
+          "list": 8,
+          "hits": 8
+        },
+        "packages/tables/data": {
+          "token": 0,
+          "trigram": 5,
+          "colour": 0,
+          "file": 0,
+          "list": 0,
+          "hits": 5
+        },
+        "docs/digest": {
+          "token": 0,
+          "trigram": 1,
+          "colour": 0,
+          "file": 0,
+          "list": 0,
+          "hits": 1
+        },
+        "assets": {
+          "token": 0,
+          "trigram": 0,
+          "colour": 0,
+          "file": 0,
+          "list": 0,
+          "hits": 0
+        }
+      },
+      "allowed": 0,
+      "unreviewed": 118
+    },
+    "reviewed": {
+      "files": 2630,
+      "hits": 120,
+      "byCheck": {
+        "token": 8,
+        "trigram": 51,
+        "colour": 0,
+        "file": 0,
+        "list": 61
+      },
+      "byPlace": {
+        "source": {
+          "token": 8,
+          "trigram": 42,
+          "colour": 0,
+          "file": 0,
+          "list": 40,
+          "hits": 90
+        },
+        "sourceJson": {
+          "token": 0,
+          "trigram": 3,
+          "colour": 0,
+          "file": 0,
+          "list": 12,
+          "hits": 15
+        },
+        "packages/testkit/baselines": {
+          "token": 0,
+          "trigram": 0,
+          "colour": 0,
+          "file": 0,
+          "list": 9,
+          "hits": 9
+        },
+        "packages/tables/data": {
+          "token": 0,
+          "trigram": 5,
+          "colour": 0,
+          "file": 0,
+          "list": 0,
+          "hits": 5
+        },
+        "docs/digest": {
+          "token": 0,
+          "trigram": 1,
+          "colour": 0,
+          "file": 0,
+          "list": 0,
+          "hits": 1
+        },
+        "assets": {
+          "token": 0,
+          "trigram": 0,
+          "colour": 0,
+          "file": 0,
+          "list": 0,
+          "hits": 0
+        }
+      },
+      "allowed": 0,
+      "unreviewed": 120
+    }
+  },
+  "allowEntries": {
+    "byCheck": {
+      "token": 6,
+      "trigram": 48,
+      "colour": 0,
+      "file": 0,
+      "list": 23
+    },
+    "all": 77,
+    "unused": 0
+  },
+  "judged": {
+    "A": 120,
+    "B": 0,
+    "C": 0
+  },
+  "after": {
+    "files": 2634,
+    "hits": 120,
+    "byCheck": {
+      "token": 8,
+      "trigram": 51,
+      "colour": 0,
+      "file": 0,
+      "list": 61
+    },
+    "byPlace": {
+      "source": {
+        "token": 8,
+        "trigram": 42,
+        "colour": 0,
+        "file": 0,
+        "list": 40,
+        "hits": 90
+      },
+      "sourceJson": {
+        "token": 0,
+        "trigram": 3,
+        "colour": 0,
+        "file": 0,
+        "list": 12,
+        "hits": 15
+      },
+      "packages/testkit/baselines": {
+        "token": 0,
+        "trigram": 0,
+        "colour": 0,
+        "file": 0,
+        "list": 9,
+        "hits": 9
+      },
+      "packages/tables/data": {
+        "token": 0,
+        "trigram": 5,
+        "colour": 0,
+        "file": 0,
+        "list": 0,
+        "hits": 5
+      },
+      "docs/digest": {
+        "token": 0,
+        "trigram": 1,
+        "colour": 0,
+        "file": 0,
+        "list": 0,
+        "hits": 1
+      },
+      "assets": {
+        "token": 0,
+        "trigram": 0,
+        "colour": 0,
+        "file": 0,
+        "list": 0,
+        "hits": 0
+      }
+    },
+    "allowed": 120,
+    "unreviewed": 0
+  },
+  "scan": {
+    "exit": 0,
+    "wallMs": 7090,
+    "authority": "contended"
+  },
+  "reviewed": {
+    "packages/testkit/baselines/denylist.json": "7b3d79936f32dccd0770bf37cf7381a747555a1a0a543b185749842f18c223c6"
+  }
+}

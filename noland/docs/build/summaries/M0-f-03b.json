@@ -1,0 +1,2100 @@
+{
+  "item": "M0-f-03b",
+  "date": "2026-12-22",
+  "provenance": "M0 spike 2026-12-22",
+  "table": {
+    "file": "packages/tables/data/workLimits.json",
+    "version": 3
+  },
+  "inputs": [
+    {
+      "summary": "M0-c-06",
+      "path": "docs/build/summaries/M0-c-06.json",
+      "sha256": "f3829f1011e7ca6c5dc6a4817d8ca3c74c37b0db3d0e7a2421a8ce695a4d5e53",
+      "bytes": 44948
+    },
+    {
+      "summary": "M0-e-06",
+      "path": "docs/build/summaries/M0-e-06.json",
+      "sha256": "fe78d51420ee96f3cc9806ba70497aa829a27cc0edea9f86482566597ea55af0",
+      "bytes": 138666
+    },
+    {
+      "summary": "M0-b-04",
+      "path": "docs/build/summaries/M0-b-04.json",
+      "sha256": "05ae6332417e21f1460c671cca6bc63ccc078163bd47eba62a7a9cdb5dbc51a8",
+      "bytes": 8860
+    },
+    {
+      "summary": "M0-k-04",
+      "path": "docs/build/summaries/M0-k-04.json",
+      "sha256": "67322e4e7d5ead1348308714dfdddf0eda0fd4cee78efbc0400dab557bd28165",
+      "bytes": 20586
+    }
+  ],
+  "opened": [
+    "docs/build/summaries/M0-c-06.json",
+    "docs/build/summaries/M0-e-06.json",
+    "docs/build/summaries/M0-b-04.json",
+    "docs/build/summaries/M0-k-04.json"
+  ],
+  "counters": {
+    "cut.candidates": {
+      "unit": "faces",
+      "log2": false,
+      "status": "measured",
+      "blocks": 3,
+      "samples": 66849,
+      "p999": 13.557243478260682,
+      "coefficient": 20.335865217391024,
+      "law": null,
+      "perUnit": 20.335865217391024,
+      "floor": 20.335865217391024,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-c-06",
+          "at": "runs/0 (fusion)",
+          "n": 31780,
+          "p999": 4.053203703704033,
+          "max": 16.736842105263158
+        },
+        {
+          "summary": "M0-c-06",
+          "at": "runs/1 (integrated)",
+          "n": 33569,
+          "p999": 11.213958041958076,
+          "max": 28.333333333333332
+        },
+        {
+          "summary": "M0-b-04",
+          "at": "work (one-face districts, CITY block scale)",
+          "n": 1500,
+          "p999": 13.557243478260682,
+          "max": 19.666666666666668
+        }
+      ]
+    },
+    "cut.kernelCalls": {
+      "unit": "faces",
+      "log2": false,
+      "status": "measured",
+      "blocks": 3,
+      "samples": 66849,
+      "p999": 2.100199999999995,
+      "coefficient": 3.1502999999999926,
+      "law": null,
+      "perUnit": 3.1502999999999926,
+      "floor": 3.1502999999999926,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-c-06",
+          "at": "runs/0 (fusion)",
+          "n": 31780,
+          "p999": 1.6763156370656411,
+          "max": 2.142857142857143
+        },
+        {
+          "summary": "M0-c-06",
+          "at": "runs/1 (integrated)",
+          "n": 33569,
+          "p999": 1.3137254901960784,
+          "max": 1.5
+        },
+        {
+          "summary": "M0-b-04",
+          "at": "work (one-face districts, CITY block scale)",
+          "n": 1500,
+          "p999": 2.100199999999995,
+          "max": 2.25
+        }
+      ]
+    },
+    "cut.recursionDepth": {
+      "unit": "faces",
+      "log2": true,
+      "status": "measured",
+      "blocks": 3,
+      "samples": 66849,
+      "p999": 3,
+      "coefficient": 4.5,
+      "law": null,
+      "perUnit": 4.5,
+      "floor": 4.5,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-c-06",
+          "at": "runs/0 (fusion)",
+          "n": 31780,
+          "p999": 2,
+          "max": 2.3333333333333335
+        },
+        {
+          "summary": "M0-c-06",
+          "at": "runs/1 (integrated)",
+          "n": 33569,
+          "p999": 2,
+          "max": 2.5
+        },
+        {
+          "summary": "M0-b-04",
+          "at": "work (one-face districts, CITY block scale)",
+          "n": 1500,
+          "p999": 3,
+          "max": 3
+        }
+      ]
+    },
+    "field.cells": {
+      "unit": "frameCells",
+      "log2": false,
+      "status": "measured",
+      "blocks": 4,
+      "samples": 788,
+      "p999": 3,
+      "coefficient": 4.5,
+      "law": null,
+      "perUnit": 4.5,
+      "floor": 4.5,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 199,
+          "p999": 3,
+          "max": 3
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 198,
+          "p999": 3,
+          "max": 3
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 195,
+          "p999": 3,
+          "max": 3
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 196,
+          "p999": 3,
+          "max": 3
+        }
+      ]
+    },
+    "grower.turns": {
+      "unit": "faces",
+      "log2": false,
+      "status": "measured",
+      "blocks": 4,
+      "samples": 788,
+      "p999": 2.7025638888888888,
+      "coefficient": 4.053845833333333,
+      "law": null,
+      "perUnit": 4.053845833333333,
+      "floor": 4.053845833333333,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 199,
+          "p999": 2.7024499999999994,
+          "max": 2.725
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 198,
+          "p999": 2.7025638888888888,
+          "max": 2.725
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 195,
+          "p999": 1.6933755599800953,
+          "max": 1.7865853658536586
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 196,
+          "p999": 1.6928950970632188,
+          "max": 1.7865853658536586
+        }
+      ]
+    },
+    "growth.candidates": {
+      "unit": "landHa",
+      "log2": false,
+      "status": "measured",
+      "blocks": 6,
+      "samples": 8364,
+      "p999": 160.67301993619617,
+      "coefficient": 241.00952990429425,
+      "law": null,
+      "perUnit": 241.00952990429425,
+      "floor": 241.00952990429425,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-c-06",
+          "at": "runs/0 (fusion)",
+          "n": 3000,
+          "p999": 2.800390656233632,
+          "max": 2.836744629719106
+        },
+        {
+          "summary": "M0-c-06",
+          "at": "runs/1 (integrated)",
+          "n": 3000,
+          "p999": 2.800390656233632,
+          "max": 2.836744629719106
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 597,
+          "p999": 3.4042406052780914,
+          "max": 3.801757729248655
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 594,
+          "p999": 160.67301993619617,
+          "max": 167.91096637514894
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 585,
+          "p999": 2.531036882623353,
+          "max": 3.134782689029593
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 588,
+          "p999": 2.52793544868629,
+          "max": 3.134782689029593
+        }
+      ]
+    },
+    "growth.proposals": {
+      "unit": "landHa",
+      "log2": false,
+      "status": "measured",
+      "blocks": 6,
+      "samples": 8364,
+      "p999": 160.6594469941277,
+      "coefficient": 240.98917049119154,
+      "law": null,
+      "perUnit": 240.98917049119154,
+      "floor": 240.98917049119154,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-c-06",
+          "at": "runs/0 (fusion)",
+          "n": 3000,
+          "p999": 2.8003833825294517,
+          "max": 2.836744629719106
+        },
+        {
+          "summary": "M0-c-06",
+          "at": "runs/1 (integrated)",
+          "n": 3000,
+          "p999": 2.8003833825294517,
+          "max": 2.836744629719106
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 597,
+          "p999": 3.3907677094656665,
+          "max": 3.768408977237702
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 594,
+          "p999": 160.6594469941277,
+          "max": 167.87761762313798
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 585,
+          "p999": 2.5115612114489583,
+          "max": 3.134782689029593
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 588,
+          "p999": 2.508359731255861,
+          "max": 3.134782689029593
+        }
+      ]
+    },
+    "hydro.cells": {
+      "unit": "frameCells",
+      "log2": false,
+      "status": "measured",
+      "blocks": 4,
+      "samples": 799,
+      "p999": 1,
+      "coefficient": 1.5,
+      "law": null,
+      "perUnit": 1.5,
+      "floor": 1.5,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 200,
+          "p999": 1,
+          "max": 1
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 200,
+          "p999": 1,
+          "max": 1
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 199,
+          "p999": 1,
+          "max": 1
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 200,
+          "p999": 1,
+          "max": 1
+        }
+      ]
+    },
+    "index.rebuilds": {
+      "unit": "faces",
+      "log2": false,
+      "status": "unmeasured",
+      "blocks": 0,
+      "samples": 0,
+      "p999": null,
+      "coefficient": null,
+      "law": null,
+      "perUnit": 1,
+      "floor": 64,
+      "provenance": "architecture 2026-10-03 placeholder",
+      "sources": []
+    },
+    "insert.attractQueries": {
+      "unit": "vertices",
+      "log2": false,
+      "status": "measured",
+      "blocks": 23,
+      "samples": 38131,
+      "p999": 167.5,
+      "coefficient": 251.25,
+      "law": null,
+      "perUnit": 251.25,
+      "floor": 251.25,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 400,
+          "p999": 8.252955205847647,
+          "max": 8.253616537738734
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 600,
+          "p999": 0.1893128437984837,
+          "max": 0.19848632499455052
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 200,
+          "p999": 8.667689247436162,
+          "max": 8.67503448275862
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 1804,
+          "p999": 8.230001125486877,
+          "max": 8.233648599490722
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 199,
+          "p999": 4.276107926517831,
+          "max": 4.788748123123123
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 400,
+          "p999": 8.258908876054301,
+          "max": 8.260067446935132
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 600,
+          "p999": 0.20182010764338523,
+          "max": 0.2067999974355358
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 200,
+          "p999": 8.784455783655162,
+          "max": 8.791619550194747
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 1790,
+          "p999": 8.227224294596885,
+          "max": 8.233650793650794
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 198,
+          "p999": 4.729518841326535,
+          "max": 4.889308332774429
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 399,
+          "p999": 8.259983534511756,
+          "max": 8.260300028710882
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 597,
+          "p999": 0.21055786072394825,
+          "max": 0.21413436510277092
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 201,
+          "p999": 8.951377711781934,
+          "max": 8.95246460129884
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 1725,
+          "p999": 8.225875209936678,
+          "max": 8.23389175257732
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 195,
+          "p999": 4.098556185092506,
+          "max": 4.1430940648322006
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 401,
+          "p999": 14.02027542883021,
+          "max": 17.859455481972038
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 600,
+          "p999": 0.2105398581851284,
+          "max": 0.21413436510277092
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 202,
+          "p999": 8.95137227733435,
+          "max": 8.95246460129884
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 1733,
+          "p999": 8.225872074793466,
+          "max": 8.23389175257732
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 196,
+          "p999": 4.214574990541307,
+          "max": 4.265634966585871
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/corridorUnion",
+          "n": 8576,
+          "p999": 167.5,
+          "max": 167.5
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/insertChain",
+          "n": 8368,
+          "p999": 12.222222222222221,
+          "max": 18.75
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/splitFace",
+          "n": 8547,
+          "p999": 7,
+          "max": 22.666666666666668
+        }
+      ]
+    },
+    "insert.crossings": {
+      "unit": "vertices",
+      "log2": false,
+      "status": "measured",
+      "blocks": 22,
+      "samples": 13305,
+      "p999": 1.5,
+      "coefficient": 2.25,
+      "law": null,
+      "perUnit": 2.25,
+      "floor": 2.25,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 400,
+          "p999": 0,
+          "max": 0
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 600,
+          "p999": 0.00027510129633665994,
+          "max": 0.00031254407672876944
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 200,
+          "p999": 0.018612289719411573,
+          "max": 0.021517241379310343
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 1804,
+          "p999": 0.0010702347765839868,
+          "max": 0.002364496180429247
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 199,
+          "p999": 0.004335862241544445,
+          "max": 0.004757882882882883
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 400,
+          "p999": 0,
+          "max": 0
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 600,
+          "p999": 0.0002917078049468515,
+          "max": 0.0002917078049468515
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 200,
+          "p999": 0.019724804063641285,
+          "max": 0.02178466694595727
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 1790,
+          "p999": 0.0008467968471084512,
+          "max": 0.0031746031746031746
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 198,
+          "p999": 0.00485714359840984,
+          "max": 0.004857671192189401
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 399,
+          "p999": 0,
+          "max": 0
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 597,
+          "p999": 0.00039188859967431293,
+          "max": 0.00041672543563835927
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 201,
+          "p999": 0.024471438314585044,
+          "max": 0.02506560976916073
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 1725,
+          "p999": 0.0007508558899332112,
+          "max": 0.001675257731958763
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 195,
+          "p999": 0.002716981022537036,
+          "max": 0.0027446426686371797
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 401,
+          "p999": 0,
+          "max": 0
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 600,
+          "p999": 0.0003917635820436196,
+          "max": 0.00041672543563835927
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 202,
+          "p999": 0.02446846745731215,
+          "max": 0.02506560976916073
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 1733,
+          "p999": 0.0007490222980163937,
+          "max": 0.001675257731958763
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 196,
+          "p999": 0.0027828101381811568,
+          "max": 0.0028079522648114985
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/corridorUnion",
+          "n": 1,
+          "p999": 0.25,
+          "max": 0.25
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/insertChain",
+          "n": 664,
+          "p999": 1.5,
+          "max": 1.5
+        }
+      ]
+    },
+    "insert.placementCandidates": {
+      "unit": "vertices",
+      "log2": false,
+      "status": "measured",
+      "blocks": 23,
+      "samples": 21627,
+      "p999": 2,
+      "coefficient": 3,
+      "law": null,
+      "perUnit": 3,
+      "floor": 3,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 400,
+          "p999": 0.14898855149686485,
+          "max": 0.23423423423423423
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 600,
+          "p999": 0.000695952313787841,
+          "max": 0.0007084332405852108
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 200,
+          "p999": 0.028239025204967592,
+          "max": 0.032275862068965516
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 1804,
+          "p999": 0.008110634329900003,
+          "max": 0.008512186249545289
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 199,
+          "p999": 0.005351069157263829,
+          "max": 0.005855855855855857
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 400,
+          "p999": 0.14554881987371612,
+          "max": 0.23423423423423423
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 600,
+          "p999": 0.0007376248573516768,
+          "max": 0.0007501057841490467
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 200,
+          "p999": 0.02578936938171752,
+          "max": 0.02813852813852814
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 1790,
+          "p999": 0.007624729217974391,
+          "max": 0.010793650793650795
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 198,
+          "p999": 0.0060989308133409656,
+          "max": 0.006128433851484967
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 399,
+          "p999": 0.23423423423423423,
+          "max": 0.23423423423423423
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 597,
+          "p999": 0.014792836169203287,
+          "max": 0.025211888856120735
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 201,
+          "p999": 0.05583656409547257,
+          "max": 0.05647461494580719
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 1725,
+          "p999": 0.009128044079668381,
+          "max": 0.012609117361784675
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 195,
+          "p999": 0.004451194769355606,
+          "max": 0.0044600443365354165
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 401,
+          "p999": 0.23423423423423423,
+          "max": 0.23423423423423423
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 600,
+          "p999": 0.014740391273127451,
+          "max": 0.025211888856120735
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 202,
+          "p999": 0.05583337384122088,
+          "max": 0.05647461494580719
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 1733,
+          "p999": 0.009121907257971837,
+          "max": 0.012609117361784675
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 196,
+          "p999": 0.004543833498086375,
+          "max": 0.004562922430318685
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/corridorUnion",
+          "n": 76,
+          "p999": 0.7142857142857143,
+          "max": 0.7142857142857143
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/insertChain",
+          "n": 1445,
+          "p999": 1.5,
+          "max": 2.090909090909091
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/splitFace",
+          "n": 7466,
+          "p999": 2,
+          "max": 73
+        }
+      ]
+    },
+    "insert.points": {
+      "unit": "vertices",
+      "log2": false,
+      "status": "measured",
+      "blocks": 23,
+      "samples": 33982,
+      "p999": 24,
+      "coefficient": 36,
+      "law": null,
+      "perUnit": 36,
+      "floor": 36,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 400,
+          "p999": 1.2608713454864555,
+          "max": 1.2611431567907707
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 600,
+          "p999": 0.02579592955416787,
+          "max": 0.026170357358088963
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 200,
+          "p999": 1.1780987954181956,
+          "max": 1.1781223532477687
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 1804,
+          "p999": 1.1797078791319442,
+          "max": 1.1797633421878775
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 199,
+          "p999": 0.8368360695487335,
+          "max": 0.8378477306002928
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 400,
+          "p999": 1.2561240779737166,
+          "max": 1.257586550790711
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 600,
+          "p999": 0.025191260947056628,
+          "max": 0.025316070215030326
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 200,
+          "p999": 1.1781010475553364,
+          "max": 1.178103719224725
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 1790,
+          "p999": 1.1796478365338756,
+          "max": 1.1797010580529586
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 198,
+          "p999": 0.8277172984656063,
+          "max": 0.8327383313499934
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 399,
+          "p999": 1.2453071014301793,
+          "max": 1.2481536189069422
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 597,
+          "p999": 0.03841450076292811,
+          "max": 0.03852626652476632
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 201,
+          "p999": 1.1779736366263598,
+          "max": 1.1779772498645824
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 1725,
+          "p999": 1.1797074353795984,
+          "max": 1.1797835710772258
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 195,
+          "p999": 0.885728655888842,
+          "max": 0.8862687402219298
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 401,
+          "p999": 1.2525590563682563,
+          "max": 1.2575968776136048
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 600,
+          "p999": 0.038413938183589985,
+          "max": 0.03852626652476632
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 202,
+          "p999": 1.1779561870995179,
+          "max": 1.1779591836734693
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 1733,
+          "p999": 1.1797066321790752,
+          "max": 1.1797835710772258
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 196,
+          "p999": 0.9141108665387162,
+          "max": 0.9171644003897149
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/corridorUnion",
+          "n": 8576,
+          "p999": 24,
+          "max": 24
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/insertChain",
+          "n": 9301,
+          "p999": 1,
+          "max": 1
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/splitFace",
+          "n": 3465,
+          "p999": 1,
+          "max": 1
+        }
+      ]
+    },
+    "route.nodes": {
+      "unit": "latticeNodes",
+      "log2": false,
+      "status": "measured",
+      "blocks": 12,
+      "samples": 2384,
+      "p999": 19.97302693169387,
+      "coefficient": 29.959540397540806,
+      "law": null,
+      "perUnit": 29.959540397540806,
+      "floor": 29.959540397540806,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 200,
+          "p999": 2.7711329324069345,
+          "max": 2.7855194805194805
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 200,
+          "p999": 1.0075969441859423,
+          "max": 1.0654446296015756
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 199,
+          "p999": 5.793101896903694,
+          "max": 6.03131763483681
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 200,
+          "p999": 2.79439056577445,
+          "max": 2.825602285763761
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 200,
+          "p999": 1.159987910600251,
+          "max": 1.2115526122148639
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 198,
+          "p999": 9.08921975199342,
+          "max": 9.965861151374856
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 199,
+          "p999": 5.222365053103843,
+          "max": 5.351874296597697
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 198,
+          "p999": 1.6817562386557434,
+          "max": 2.0531053884440595
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 195,
+          "p999": 19.97302693169387,
+          "max": 20.77395896459181
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 200,
+          "p999": 5.221710966015487,
+          "max": 5.351874296597697
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 199,
+          "p999": 0.39371066868642784,
+          "max": 0.49091105821250813
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 196,
+          "p999": 19.968898416060355,
+          "max": 20.77395896459181
+        }
+      ]
+    },
+    "skeleton.events": {
+      "unit": "vertices",
+      "log2": false,
+      "status": "floored",
+      "blocks": 1,
+      "samples": 10000,
+      "p999": 1.1538461538461537,
+      "coefficient": 1.7307692307692306,
+      "law": {
+        "perUnit": 8,
+        "floor": 64,
+        "law": "§3.8 4 · (n + r) + 64, r ≤ n"
+      },
+      "perUnit": 8,
+      "floor": 64,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/skeleton",
+          "n": 10000,
+          "p999": 1.1538461538461537,
+          "max": 1.2
+        }
+      ]
+    },
+    "tx.facesWalked": {
+      "unit": "faces",
+      "log2": false,
+      "status": "measured",
+      "blocks": 23,
+      "samples": 39417,
+      "p999": 17,
+      "coefficient": 25.5,
+      "law": null,
+      "perUnit": 25.5,
+      "floor": 25.5,
+      "provenance": "M0 spike 2026-12-22",
+      "sources": [
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 400,
+          "p999": 2.6796835585585557,
+          "max": 4.099099099099099
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 600,
+          "p999": 0.0029463738475938857,
+          "max": 0.003021259408378105
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 200,
+          "p999": 0.10815469227063096,
+          "max": 0.11117241379310344
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 1804,
+          "p999": 0.04662211658054337,
+          "max": 0.04850684070830502
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/0 (relief-60/default)",
+          "n": 199,
+          "p999": 0.02088211934756778,
+          "max": 0.020992628357811276
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 400,
+          "p999": 2.6796835585585557,
+          "max": 4.099099099099099
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 600,
+          "p999": 0.003325552321481231,
+          "max": 0.0033754760286707104
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 200,
+          "p999": 0.10834101640408512,
+          "max": 0.11618489037843878
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 1790,
+          "p999": 0.04300681506366285,
+          "max": 0.04850684070830502
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/1 (relief-60/coarse)",
+          "n": 198,
+          "p999": 0.022466322075795547,
+          "max": 0.022523984155457734
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 399,
+          "p999": 4.099099099099099,
+          "max": 4.099099099099099
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 597,
+          "p999": 0.020272608957673514,
+          "max": 0.020732090423008373
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 201,
+          "p999": 0.19336649023682567,
+          "max": 0.20291740221127938
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 1725,
+          "p999": 0.04854540635809957,
+          "max": 0.0504364694471387
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/2 (relief-3000/default)",
+          "n": 195,
+          "p999": 0.026588168480948155,
+          "max": 0.026609191065499548
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 401,
+          "p999": 4.099099099099099,
+          "max": 4.099099099099099
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 600,
+          "p999": 0.02027029613150569,
+          "max": 0.020732090423008373
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 202,
+          "p999": 0.19189071310467665,
+          "max": 0.20291740221127938
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 1733,
+          "p999": 0.04854168826702464,
+          "max": 0.0504364694471387
+        },
+        {
+          "summary": "M0-e-06",
+          "at": "groups/3 (relief-3000/coarse)",
+          "n": 196,
+          "p999": 0.026772799517198517,
+          "max": 0.026789999153108562
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/corridorUnion",
+          "n": 10000,
+          "p999": 17,
+          "max": 25.5
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/insertChain",
+          "n": 8201,
+          "p999": 4.75,
+          "max": 7.25
+        },
+        {
+          "summary": "M0-k-04",
+          "at": "primitives/splitFace",
+          "n": 8576,
+          "p999": 4,
+          "max": 4
+        }
+      ]
+    },
+    "warp.halvings": {
+      "unit": "fixed",
+      "log2": false,
+      "status": "fixed-skipped",
+      "blocks": 0,
+      "samples": 0,
+      "p999": null,
+      "coefficient": null,
+      "law": null,
+      "perUnit": 0,
+      "floor": 8,
+      "provenance": "architecture 2026-10-03",
+      "sources": []
+    }
+  },
+  "hitRate": {
+    "target": {
+      "perThousand": 1
+    },
+    "batches": 123366,
+    "before": 0,
+    "beforeUnrecorded": 8,
+    "after": 52,
+    "worstPerThousand": 1.012839226667461,
+    "pass": false,
+    "unbounded": [
+      {
+        "summary": "M0-c-06",
+        "at": "runs/0 (fusion)",
+        "stage": "S1",
+        "counters": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "hydro.cells"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/0 (fusion)",
+        "stage": "S3",
+        "counters": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "route.nodes"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/0 (fusion)",
+        "stage": "S4",
+        "counters": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "route.nodes"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/0 (fusion)",
+        "stage": "S5",
+        "counters": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "route.nodes"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/1 (integrated)",
+        "stage": "S1",
+        "counters": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "hydro.cells"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/1 (integrated)",
+        "stage": "S3",
+        "counters": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "route.nodes"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/1 (integrated)",
+        "stage": "S4",
+        "counters": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "route.nodes"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/1 (integrated)",
+        "stage": "S5",
+        "counters": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "route.nodes"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/1 (integrated)",
+        "stage": "S6",
+        "counters": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "grower.turns",
+          "field.cells"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "summary": "M0-c-06",
+        "at": "runs/0 (fusion)",
+        "stage": "S1",
+        "rung": "CITY",
+        "batches": null,
+        "before": null,
+        "after": null,
+        "afterExact": false,
+        "perThousand": null,
+        "unbounded": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "hydro.cells"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/0 (fusion)",
+        "stage": "S3",
+        "rung": "CITY",
+        "batches": null,
+        "before": null,
+        "after": null,
+        "afterExact": false,
+        "perThousand": null,
+        "unbounded": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "route.nodes"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/0 (fusion)",
+        "stage": "S4",
+        "rung": "CITY",
+        "batches": null,
+        "before": null,
+        "after": null,
+        "afterExact": false,
+        "perThousand": null,
+        "unbounded": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "route.nodes"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/0 (fusion)",
+        "stage": "S5",
+        "rung": "CITY",
+        "batches": 3000,
+        "before": 0,
+        "after": null,
+        "afterExact": false,
+        "perThousand": null,
+        "unbounded": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "route.nodes"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/0 (fusion)",
+        "stage": "S8",
+        "rung": "CITY",
+        "batches": 31780,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/1 (integrated)",
+        "stage": "S1",
+        "rung": "CITY",
+        "batches": null,
+        "before": null,
+        "after": null,
+        "afterExact": false,
+        "perThousand": null,
+        "unbounded": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "hydro.cells"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/1 (integrated)",
+        "stage": "S3",
+        "rung": "CITY",
+        "batches": null,
+        "before": null,
+        "after": null,
+        "afterExact": false,
+        "perThousand": null,
+        "unbounded": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "route.nodes"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/1 (integrated)",
+        "stage": "S4",
+        "rung": "CITY",
+        "batches": null,
+        "before": null,
+        "after": null,
+        "afterExact": false,
+        "perThousand": null,
+        "unbounded": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "route.nodes"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/1 (integrated)",
+        "stage": "S5",
+        "rung": "CITY",
+        "batches": 3000,
+        "before": 0,
+        "after": null,
+        "afterExact": false,
+        "perThousand": null,
+        "unbounded": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "route.nodes"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/1 (integrated)",
+        "stage": "S6",
+        "rung": "CITY",
+        "batches": null,
+        "before": null,
+        "after": null,
+        "afterExact": false,
+        "perThousand": null,
+        "unbounded": [
+          "insert.points",
+          "insert.attractQueries",
+          "insert.placementCandidates",
+          "insert.crossings",
+          "tx.facesWalked",
+          "grower.turns",
+          "field.cells"
+        ]
+      },
+      {
+        "summary": "M0-c-06",
+        "at": "runs/1 (integrated)",
+        "stage": "S8",
+        "rung": "CITY",
+        "batches": 33569,
+        "before": 0,
+        "after": 34,
+        "afterExact": false,
+        "perThousand": 1.012839226667461,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/0 (relief-60/default)",
+        "stage": "S1",
+        "rung": "CITY",
+        "batches": 400,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/0 (relief-60/default)",
+        "stage": "S3",
+        "rung": "CITY",
+        "batches": 600,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/0 (relief-60/default)",
+        "stage": "S4",
+        "rung": "CITY",
+        "batches": 200,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/0 (relief-60/default)",
+        "stage": "S5",
+        "rung": "CITY",
+        "batches": 1804,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/0 (relief-60/default)",
+        "stage": "S6",
+        "rung": "CITY",
+        "batches": 199,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/1 (relief-60/coarse)",
+        "stage": "S1",
+        "rung": "CITY",
+        "batches": 400,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/1 (relief-60/coarse)",
+        "stage": "S3",
+        "rung": "CITY",
+        "batches": 600,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/1 (relief-60/coarse)",
+        "stage": "S4",
+        "rung": "CITY",
+        "batches": 200,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/1 (relief-60/coarse)",
+        "stage": "S5",
+        "rung": "CITY",
+        "batches": 1790,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/1 (relief-60/coarse)",
+        "stage": "S6",
+        "rung": "CITY",
+        "batches": 198,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/2 (relief-3000/default)",
+        "stage": "S1",
+        "rung": "CITY",
+        "batches": 399,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/2 (relief-3000/default)",
+        "stage": "S3",
+        "rung": "CITY",
+        "batches": 597,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/2 (relief-3000/default)",
+        "stage": "S4",
+        "rung": "CITY",
+        "batches": 201,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/2 (relief-3000/default)",
+        "stage": "S5",
+        "rung": "CITY",
+        "batches": 1725,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/2 (relief-3000/default)",
+        "stage": "S6",
+        "rung": "CITY",
+        "batches": 195,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/3 (relief-3000/coarse)",
+        "stage": "S1",
+        "rung": "CITY",
+        "batches": 401,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/3 (relief-3000/coarse)",
+        "stage": "S3",
+        "rung": "CITY",
+        "batches": 600,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/3 (relief-3000/coarse)",
+        "stage": "S4",
+        "rung": "CITY",
+        "batches": 202,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/3 (relief-3000/coarse)",
+        "stage": "S5",
+        "rung": "CITY",
+        "batches": 1733,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-e-06",
+        "at": "groups/3 (relief-3000/coarse)",
+        "stage": "S6",
+        "rung": "CITY",
+        "batches": 196,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-b-04",
+        "at": "work (one-face districts, CITY block scale)",
+        "stage": "S8",
+        "rung": "CITY",
+        "batches": 1500,
+        "before": null,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-k-04",
+        "at": "primitives/corridorUnion",
+        "stage": "corridorUnion",
+        "rung": null,
+        "batches": 10000,
+        "before": 0,
+        "after": 10,
+        "afterExact": false,
+        "perThousand": 1,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-k-04",
+        "at": "primitives/insertChain",
+        "stage": "insertChain",
+        "rung": null,
+        "batches": 9301,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-k-04",
+        "at": "primitives/skeleton",
+        "stage": "skeleton",
+        "rung": null,
+        "batches": 10000,
+        "before": 0,
+        "after": 0,
+        "afterExact": true,
+        "perThousand": 0,
+        "unbounded": []
+      },
+      {
+        "summary": "M0-k-04",
+        "at": "primitives/splitFace",
+        "stage": "splitFace",
+        "rung": null,
+        "batches": 8576,
+        "before": 0,
+        "after": 8,
+        "afterExact": false,
+        "perThousand": 0.9328358208955224,
+        "unbounded": []
+      }
+    ],
+    "fWork": [
+      {
+        "stage": "S1",
+        "rung": "CITY",
+        "position": "target",
+        "batches": 1600,
+        "workCuts": 0,
+        "perThousand": 0
+      },
+      {
+        "stage": "S3",
+        "rung": "CITY",
+        "position": "target",
+        "batches": 2397,
+        "workCuts": 0,
+        "perThousand": 0
+      },
+      {
+        "stage": "S4",
+        "rung": "CITY",
+        "position": "target",
+        "batches": 803,
+        "workCuts": 0,
+        "perThousand": 0
+      },
+      {
+        "stage": "S5",
+        "rung": "CITY",
+        "position": "target",
+        "batches": 13052,
+        "workCuts": 6000,
+        "perThousand": 459.69966288691387
+      },
+      {
+        "stage": "S6",
+        "rung": "CITY",
+        "position": "target",
+        "batches": 788,
+        "workCuts": 0,
+        "perThousand": 0
+      },
+      {
+        "stage": "S8",
+        "rung": "CITY",
+        "position": "target",
+        "batches": 66849,
+        "workCuts": 34,
+        "perThousand": 0.5086089545094168
+      }
+    ]
+  },
+  "pass": false
+}

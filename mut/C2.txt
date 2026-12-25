@@ -1,0 +1,1 @@
+C2 RED 4 red, 7 green | it takes the earlier one's way between the first and the last node they share, and may par ;; two roads that share their first nodes beyond the gates and part, and nothing after, stay  ;; a pair within 60 m over the first four nodes beyond the gates alone keeps two, unless it c

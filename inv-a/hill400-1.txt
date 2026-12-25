@@ -1,0 +1,3 @@
+1 9870 g 7/7 near 5041 moved 222/246 rungs  uns 0 ok 
+2 11888 g 7/7 near 15059 moved 230/262 rungs  uns 0 ok 
+3 30615 g 7/7 near 4740 moved 260/295 rungs reroute,reroute,reroute,reroute uns 0 ok 

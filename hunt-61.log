@@ -1,0 +1,71 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-01-s11/hunt
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 263781181 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=263781181 draws the same cases (Q96, C-0057)
+HUNT
+61 A0+ A0- E0 E2 B
+62 E0 E1 A2+ C2 D2 E2
+63 A0+ E0 C1 D1 E2 B
+64 A0+ A0- E0 A1- A2+ A2- E2 B
+65 A0+ A0- E0 A1+ A1- E1 A2- E2 B
+66 A0+ E0 A1+ A1- E1 E2 B
+67 E0 E2
+68 E0 E1 A2+ A2- E2
+69 A0+ E0 E1 A2+ A2- E2 B
+70 A0+ E0 E1 E2
+71 A0+ D0 E0 E1 E2
+72 A0+ A0- E0 A1+ A1- E1 A2+ C2 D2 E2 B
+73 E0 A2+ A2- E2
+74 A0+ A0- E0 A1+ A1- E1 A2+ A2- E2 B
+75 D0 E0 A1+ E1
+76 A0+ A0- E0 A1+ A1- E1 E2
+77 A0+ A0- E0 A2+ A2- E2
+78 A0+ A0- E0 A1+ A1- E1 A2+ E2 B
+79 E0 A1+ E1 E2
+80 E0 E1 D2 E2
+81 A0+ A0- E0 A2+ A2- E2 B
+82 A0+ A0- E0 E1 A2+
+83 E0 E1 E2
+84 E0 D1 E1 E2
+85 D0 E0 A1- E1 E2
+86 E0 A1+ E1 E2
+87 A0- E0 E1 A2- E2 B
+88 E0 A1+ A1- E1 E2
+89 E0 E1 A2- E2 B
+90 E0 E1 A2+ A2- E2
+91 A0+ A0- E0 A1+ A1- E1 E2 B
+92 E0 E1 E2
+93 C1 D1 E1 A2+ A2- E2 B
+94 E0 E1 A2+ C2 D2 E2
+95 E0 C1 D1 E1 E2
+96 A0+ A0- E0 E1 A2- E2
+97 E0 A1+ A1- E1 C2 D2 E2 B
+98 A0+ A0- E2 B
+99 E0 E1 A2- E2
+100 A0+ A0- A1+ A1- E1 B
+101 A0- E0 E1 E2
+102 E0 A1- E1 A2+ E2 B
+103 A0+ A0- E0 E1 A2- E2 B
+104 A0+ E0 C1 D1 E1 A2- E2 B
+105 A0+ A0- E1 E2
+106 A0+ A0- E0 A1+ A1- E1 C2 D2 E2 B
+107 E0 E1 A2- E2
+108 A0+ A0- E0 A1+ A1- E1 A2- B
+109 A0+ A0- E0 A1+ A1- E1 E2 B
+110 E0 E1 A2+ E2
+111 A0+ A0- E0 E2
+112 A0+ A0- E0 A1+ A1- E1 E2 B
+113 A0+ C0 D0 E0 A1- E1 A2+ E2
+114 D0 A1- E1 A2+ A2- E2 B
+115 A0+ A0- E0 A1+ A1- E1 A2- E2 B
+116 A0+ A0- E0 A1+ A1- E1 A2+ A2- E2 B
+117 A0+ A0- E0 A1+ A2+ A2- E2 B
+118 A0- E0 E1 E2
+119 C0 D0 E0 E1 E2
+120 E0 E1 E2 B
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:03:30
+   Duration  102.68s (tests 92%, transform 7%, import 1%)
+

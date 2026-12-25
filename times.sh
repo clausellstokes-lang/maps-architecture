@@ -1,0 +1,7 @@
+D=/home/user/maps-scratch/waves/build-M0-c-01-s11
+cat > $D/probe/t3.mts <<'F'
+const [plat, ...jobs] = process.argv.slice(2); const L: any = await import(`${plat}/packages/layout/src/index.ts`); const K: any = await import(`${plat}/packages/kernel/src/index.ts`);
+const river = L.RIVER_BLUEPRINT; const relief60 = { ...river, site: { relief: 'rolling', river: river.site.river ?? null }, terrain: 'base' }; const relief3000 = { ...river, site: { relief: 'hilly', primitives: [{ kind: 'hill', at: { x: 0, y: 0 }, radiusM: 1200, heightM: 3000 }], river: river.site.river ?? null }, terrain: 'base' }; const F: any = { flat: L.FLAT_BLUEPRINT, river, relief60, relief3000 };
+for (const j of jobs) { const [f, seed] = j.split(':'); const ms: any = {}; const reg = L.createRegistry(); L.registerBase(reg); const p = reg.products.get('base'); p.stages.splice(0, p.stages.length, ...p.stages.map((s: any) => { const n = K.stageText(s.id); return Object.freeze({ ...s, run: ['S1', 'S3'].includes(n) ? (...a: any[]) => { const t = performance.now(); const q = s.run(...a); ms[n] = Math.round(performance.now() - t); return q; } : () => K.ok({}) }); })); L.run(reg, { ...F[f], seed: Number(seed) }, { kind: 'all' }, { arenas: () => [L.baseArena(F[f])] }); console.log(plat.split('/').pop(), j, ms.S3); }
+F
+for r in 1 2 3; do for p in $D/base $D/snap1; do for j in flat:1 river:16 relief60:2 relief3000:1; do cd $p; node_modules/.bin/tsx --conditions=plat-source $D/probe/t3.mts $p $j; done; done; done

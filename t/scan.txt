@@ -1,0 +1,10 @@
+
+> plat-workspace@0.0.0 scan /home/user/maps-architecture/plat
+> tsx --conditions=plat-source scripts/bench.mjs scan
+
+scan: 2878 files (whole text 25, sources 1510, JSON strings 128, bytes only 1215); normalisationVersion 1
+scan: 122 hits (token 8, 3-gram 52, colour 0, file 0, list 62); 120 allowed, 2 unreviewed
+scan: unreviewed trigram hit at packages/layout/src/siting/join.ts:5
+scan: unreviewed trigram hit at packages/layout/src/siting/land.ts:10
+scan: report /tmp/plat-bench/scan-report.json (19615 bytes)
+ ELIFECYCLE  Command failed with exit code 1.

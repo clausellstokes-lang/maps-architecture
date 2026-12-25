@@ -1,0 +1,7 @@
+1 seed #: stage #: # primaries added for N_k # − c # (unserved [{"stage":#,"pick":#,"why":"outer"}]) 
+     81: seed 81: stage 3: 6 primaries added for N_k 15 − c 8 (unserved [{"stage":3,"pick":6,"why":"outer"}])
+1 seed #: stage #: the length N_k read, #.# cm, is not the boundary's #.# cm 
+     92: seed 92: stage 3: the length N_k read, 692369.5818595284 cm, is not the boundary's 652918.3732793977 cm
+2 seed #: stage #: # primaries added for N_k # − c # (unserved [{"stage":#,"pick":#,"why":"invalid","faults":["way","way", 
+     92: seed 92: stage 3: 6 primaries added for N_k 15 − c 8 (unserved [{"stage":3,"pick":5,"why":"invalid","faults":["way","way","way","way"]}])
+     100: seed 100: stage 3: 6 primaries added for N_k 15 − c 8 (unserved [{"stage":3,"pick":6,"why":"invalid","faults":["way","way","way","way"]}])

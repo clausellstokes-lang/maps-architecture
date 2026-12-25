@@ -1,0 +1,1 @@
+C14 RED 7 red, 4 green | a pair that crosses twice inside is one from the first meeting on its way in, its attach p ;; a pair that runs on neighbouring rows for 300 m is one from there; one that comes within a ;; of several earlier streets met at one node the one of the lowest ordinal is taken; the ord

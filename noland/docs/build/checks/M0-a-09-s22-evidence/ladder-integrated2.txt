@@ -1,0 +1,9 @@
+LADDER integrated 2 at TEST_SIZE 900 / 30 ha: 10.5 s; root 83ecba6c48e2ad1d2a3b22553c0ed6ee; blocks 171, compared 178, exact 178 (1.0000), within1cm 178, beyond 0, max 0.00 cm, S9 refused 0, reads refused 0, seedless kerb parts 0, drift beyond 0; reads rung 1 / 2 / both refused 563 / 0 / 0; operations 12 / 0 / 0; S8 4239 ms, 166 cuts, 25.5 ms a cut; rungs {"S8/F-CUT/pre":21,"S8/F-CUT/a":179,"S8/F-CUT/deep":44,"S8/F-CUT/b":2,"S8/F-CUT/c":1,"S8/F-CUT/d":1}; refusals {"s8":0,"s9":0,"kerbReads":0,"corpusRoof":0,"corpusSpine":0,"kernelDowngrades":0,"kernelWorkLimitHits":0,"unplaced":0,"degraded":0}
+OWN integrated 2 at TEST_SIZE 900 / 30 ha: 178 seeds, exact 178 (1.0000), beyond 0, not a block of its commit 0, unclassed 0, not thin 0; reads [0,563,0] (S8's [0,385,0]), operations [0,12,0], doomed 0; reads refused 0, districts refused 0 of 12
+LAYS integrated 2 at TEST_SIZE 900 / 30 ha: 563 lays, refused 0; off X 433 (1136 pieces, 0 not thin); S8-time lays with a finer record within attractCm 0 of 563 (0); a lay: 176.05 work units, 3.98 insertions, 28.61 vertices against X's 35.12; frame-side ends 0
+ORACLE integrated 2 at TEST_SIZE 900 / 30 ha: 408 distinct (F, X), clean 408, 100 of them at the uncapped 20 cm grid, unjudged {"a lane taken out again":2}; widths and ends from widthMap (8.8 s)
+  A LANE TAKEN OUT AGAIN face 12: way:way:4v92p24mcn8r6 (half-width 214.56065606821454)
+  A LANE TAKEN OUT AGAIN face 113: way:way:82tz3g2a82get (half-width 189.2087703258233)
+S8 integrated 2 at TEST_SIZE 900 / 30 ha: needle refusals 2; 'unresolved' rungs 0 []
+  lanes taken out again 2 (needle refusals 2); their reads clean on the lane's own width 2 of 2
+VERDICT LADDER integrated 2 at TEST_SIZE 900 / 30 ha: PASS
