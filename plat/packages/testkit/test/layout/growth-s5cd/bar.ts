@@ -6,7 +6,7 @@
 // clauses); here the PR-size chunks of bar-1 … bar-4.
 import { expect } from 'vitest';
 import { quantile7, turnCliff, type MetricDoc } from '../../../src/metrics/index.js';
-import { fixtureRun, measured, metricDoc } from './support.js';
+import { fixtureRun, measured, metricDoc, vertexOf } from './support.js';
 
 /** One seed's bar readings. */
 export interface BarRow {
@@ -35,6 +35,18 @@ export function barSeed(seed: number): BarRow {
   const doc = metricDoc(r);
   const grown = doc.ways.filter((w) => w.grown === true).length;
   expect(grown).toBeGreaterThan(0);
+  // Every street S5c grew is one line from the vertex of its `from` junction to the vertex of its `to`, and both junctions
+  // name it: no end is left unmarked (Q276), no line reads from its far end (Q277).
+  const lines = new Map(doc.ways.map((w) => [w.id, w.line]));
+  const arms = new Map(r.run.state.junctions.map((j) => [j.id, j.arms]));
+  for (const g of [...r.run.growth, ...r.run.capacity.flatMap((d) => (d.rim === null ? [] : [d.rim]))]) {
+    expect(g.intermediates).toEqual({});
+    for (const { way } of g.streets) {
+      const line = lines.get(way.id) ?? [];
+      expect([line[0], line[line.length - 1]], way.id).toEqual([vertexOf(r.k, way.from), vertexOf(r.k, way.to)]);
+      for (const end of [way.from, way.to]) expect(end.kind === 'junction' ? arms.get(end.id) : [], way.id).toContain(way.id);
+    }
+  }
   const angles = measured('junction.angles', doc, 'all/p5') as number;
   const median = measured('junction.angles', doc, 'all/median') as number;
   const share4 = measured('junction.share4', doc) as number;

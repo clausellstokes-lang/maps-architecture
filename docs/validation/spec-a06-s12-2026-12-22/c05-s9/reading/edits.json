@@ -1,0 +1,86 @@
+[
+ {
+  "place": "lines[1].required_change",
+  "old": "The loop over the hits asks it for the whole step;",
+  "new": "The loop over the hits asks it for the whole step, and THE FIRST CENTIMETRE OF THE STEP COUNTS: the guard at 600 (`x.t * … < 1`) goes with the loop's own `crossParams`, and so do its twins in `blocked` and in the near miss. (1) without this leaves hole (a) open: on the trial tree with suburbs, flat CITY 6's knot stands 0.419 cm before the edge, its next step meets it 0.803 cm along, and with (1) alone all 285 km of streets in the fields stay;",
+  "why": "The text changes `ignored` and names `meeting`, but never says that the exclusion of the first centimetre at 600 goes; a builder who keeps it has changed nothing for such a town (measured: flat 6 vertex for vertex the unrepaired town). Pins 1 and 5 would catch him.",
+  "weight": "costs the builder an hour"
+ },
+ {
+  "place": "lines[1].required_change",
+  "old": "`exitOf(line, asked, ring)` takes the place of `firstExit`.",
+  "new": "`exitOf(line, asked, rings)` takes the place of `firstExit`; `rings` is a list, today `[boundary.set.outline]` (reading/on-top.patch, laid on prototype.patch, has it): inside is inside one of them, and the meetings with all of them are read in the order of the line.",
+  "why": "M0-c-04 S15 may give a stage further rings beside its outline; the list costs nothing now and changes no result.",
+  "weight": "small"
+ },
+ {
+  "place": "lines[1].required_change",
+  "old": "Controls, green today: the edge on the knot, one centimetre beyond it, half a centimetre before it.",
+  "new": "Pin 12 (reading/on-top.patch), a step's end at the edge of a made stage, y = 3250 at x = 0: 0.9 cm inside it (the edge from (-72000, 3250) to (8000, 3251)), red today, and 1 cm beside a corner that points inward, (1, 3250) between sides to (17000, 8000) and (-17000, 8000), 0.3 cm before its side, red today: the next step is provisional, the street is cut at (0, 3250); on an oblique edge (from (-30000, 3240) to (30000, 3260)) and on such a corner at (0, 3250) itself, both green today: the street ends there. TOWNS, S1 to S5 with `rings: 'drawn'`, on ccc53f28: flat CITY 86 (86 km of streets in the fields; the knot (66067, -39826) stands 0.909 cm inside) and 31 (285 m; (-154927, -19833), 0.999 cm) have no street of the last stage, `primary` and `through` apart, more than 5 m outside the outline and the last wall; flat CITY 5 and river CITY 9 keep every way to the vertex. Controls, green today: the edge on the knot, one centimetre beyond it, half a centimetre before it.",
+  "why": "The pins missing for the leak that sends the round out, and the towns that leak on the base; legality.ts of the prototype alone holds both.",
+  "weight": "costs the builder an hour"
+ },
+ {
+  "place": "lines[1].required_change",
+  "old": "a start half a centimetre before a line from (0, -50000) to (1, 50000), for each of the four kinds: `short`, the edge's provisional, red;",
+  "new": "a start half a centimetre before a line from (0, -50000) to (1, 50000), for each of the four kinds: `short`, the edge's provisional, red; from that start a step back into the stage goes on, and from (-2000, 0) a step out is provisional, both as today (reading/on-top.patch);",
+  "why": "The inward control, taken from the other session's test: a rule that refuses every step from the edge would pass the pins without it.",
+  "weight": "small"
+ },
+ {
+  "place": "lines[1].required_change",
+  "old": "MUTANTS THAT MUST DIE (reds of the 83 tests of the three files): the centimetre forgiven for every kind (3),",
+  "new": "MUTANTS THAT MUST DIE (reds of the 83 tests of the three files, 88 with reading/on-top.patch): what is met in the step's first centimetre left out of the hits, as at 600 (3; 5 of the 88), the centimetre forgiven for every kind (3; 5 of the 88),",
+  "why": "The missing mutant of the same hole.",
+  "weight": "small"
+ },
+ {
+  "place": "lines[1].evidence",
+  "old": "Flat CITY, integrated 1 to 150: no street goes on outside;",
+  "new": "ON ccc53f28 TWO FLAT TOWNS OF THE 14 COUNTED HAVE STREETS OUTSIDE, 86 (86 km) and 31 (285 m), both by hole (a). On the older base, flat CITY, integrated 1 to 150: no street goes on outside;",
+  "why": "False on the base the builder gets.",
+  "weight": "small"
+ },
+ {
+  "place": "this",
+  "old": "(On 8da807e8, landing 114 in,",
+  "new": "(On ccc53f28 fourteen towns were compared way by way, flat 1, 2, 5, 9, 31, 86, relief-60 1, 4, 7 and river 1, 5, 7, 9, 10: flat 86 and 31 alone move, both by (d). On 8da807e8, landing 114 in,",
+  "why": "The list below is of an older base; these are the towns that move on this one.",
+  "weight": "small"
+ },
+ {
+  "place": "this",
+  "old": "On the plat/ of ac465db6 the folder's fourteen test files, the nine of their twins in testkit and the loan's two were run with it: all green but the two cases of queue row Q296, by the same counts as without it.",
+  "new": "On the plat/ of ac465db6 the folder's fourteen test files, the nine of their twins in testkit and the loan's two were run with it: all green but the two cases of queue row Q296, by the same counts as without it. ON ccc53f28 THE TOWNS HAVE MOVED AND THESE ARE RED WITHOUT THIS ROUND: trim.test.ts 3 (fixture seeds 5 and 8, flat CITY 2 way:83), rim.test.ts 4 (the two of seed 1, seeds 28 and 54), city.test.ts 2 (seed 1 at 400 ha and at the default, a point outside its stage), intermediates.test.ts 4 (plain 9, 17, 23 and the tally), derive.test.ts 2 (its town grows no street). With the round the first three files keep those nine and gain none; the last two are green on the towns that LINES 1 and 3 name.",
+  "why": "The builder must know the base's own reds; measured on ccc53f28 with and without the change.",
+  "weight": "costs the builder an hour"
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "THE FAMILY: intermediates.test.ts turns round.",
+  "new": "THE FAMILY: intermediates.test.ts turns round. ON ccc53f28 PLAIN 9, 17 AND 23 NO LONGER HAVE A MOVED END: take plain 43 (way:72 ends in a T with way:35), 6 and 20 (an `end` on the setback line, F-NUM's re-proposal and reject), the tally 1 crossing, 2 on the line, 0 unmarked, 2 rejects (reading/on-top.patch); 20 is green as it stands. Of plain 1 to 54 and 59 to 79, 43 alone has the T; `intermediates` is {} on all of them. What follows was counted on the older base:",
+  "why": "Three of the four named towns do not have the state on the base, so the test is red with and without the change.",
+  "weight": "blocks the builder"
+ },
+ {
+  "place": "lines[2].required_change",
+  "old": "derive.test.ts:133 compares with the vertex of `from`,",
+  "new": "derive.test.ts derives seed 2 in place of 1, whose town at TEST_SIZE grows no street on ccc53f28 (`grown` is 0 and the test red before this round; reading/on-top.patch); its line 133 compares with the vertex of `from`,",
+  "why": "At seed 1 the pin reads no street at all; at seed 2 all 12 are green.",
+  "weight": "blocks the builder"
+ },
+ {
+  "place": "lines[4].required_change",
+  "old": "PIN 2, rim.test.ts, its own set-up at seed 24: way:29, a lane, is cut at (-47675, -32253) and stays, 198 cm long, a dead end; way:28, 26, 25, 24, 19 and 18 are pruned.",
+  "new": "PIN 2, rim.test.ts, its own set-up at seed 31 (seed 24 has no such lane on ccc53f28; reading/on-top.patch): way:55, a lane, is cut at (61851, -7252) and stays, 32 cm long, a dead end; way:54, 46, 37, 29 and 26 are pruned.",
+  "why": "The pin as written is red on the base; the new one is green without and with the change and red with the class not asked.",
+  "weight": "blocks the builder"
+ },
+ {
+  "place": "lines[4].required_change",
+  "old": "NOT YOURS: the two towns of trim.test.ts that queue row Q296 names stay red,",
+  "new": "NOT YOURS: the two towns of trim.test.ts that queue row Q296 names, and on ccc53f28 flat CITY 2 beside them, stay red,",
+  "why": "A third town of that file is red on the base.",
+  "weight": "small"
+ }
+]

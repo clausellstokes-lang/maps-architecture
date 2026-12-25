@@ -4,7 +4,7 @@
 import { attachIndex, createKernel, createPlat, dest, isHalfEdgeLive, outgoing, rowKey, rowsOn, type Kernel, type LatticePoint, type Plat, type PlatKey, type Stream } from '@plat/kernel';
 import { tableView, type TableView } from '@plat/tables';
 import { commitS3Slice, flatFixture, runS4, s3Slice, type FlatFixtureOptions, type S3Commit, type S3Slice, type S4Output, type Site } from '../../../src/index.js';
-import type { Id } from '@plat/model';
+import type { Id, Way } from '@plat/model';
 import type { GrowthState } from '../../../src/growth/index.js';
 import { growthRules, growthStageLineage, type GrownStreet, type GrowthArea, type GrowthRuleOptions, type GrowthSeed, type S5cRecord } from '../../../src/growth/proposals.js';
 import { runS5, type S5Options, type S5Run } from '../../../src/growth/capacity.js';
@@ -282,6 +282,17 @@ export function strayArms(state: Pick<GrowthState, 'kernel' | 'key' | 'ways' | '
 export function noStrayArm(state: Pick<GrowthState, 'kernel' | 'key' | 'ways' | 'junctions'>): void {
   const stray = strayArms(state);
   if (stray.length > 0) throw new Error(`junction arms: ${stray.join('; ')}`);
+}
+
+/**
+ * Where a grown street starts in the arena: the vertex of its `from` junction. The record's first point is the point asked
+ * for, which the insertion may have laid elsewhere (§3.6).
+ */
+export function originOf(k: Kernel, way: Way): LatticePoint {
+  const r = way.from.kind === 'junction' ? k.resolve({ role: 'junction', entity: way.from.id, ordinal: 0 }, GROUND) : null;
+  if (r === null || r.view !== 'vertices' || r.vertices.length !== 1) throw new Error(`originOf: ${way.id} has no from junction on one vertex`);
+  const { x, y } = k.plat(GROUND).vertices;
+  return P(x[r.vertices[0]], y[r.vertices[0]]);
 }
 
 // ---- plane helpers (written here) ----------------------------------------------------------------------------------------

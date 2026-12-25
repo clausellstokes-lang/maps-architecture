@@ -8,7 +8,7 @@ import { lineageHash, TOWN_ROOT } from '@plat/model';
 import { loadWorkLimits } from '@plat/tables';
 import { s5dStage } from '../../../src/growth/capacity.js';
 import { growthStageLineage, s5cStage } from '../../../src/growth/proposals.js';
-import { baseRun, fixtureGrown, grownRun, GROUND, insideRing, properCross, roleEdges, segDist, SMALL } from './support.js';
+import { baseRun, fixtureGrown, grownRun, GROUND, insideRing, originOf, properCross, roleEdges, segDist, SMALL } from './support.js';
 import { growthArea, growthStart, wayLines } from '../../../src/growth/index.js';
 import { flatFixture } from '../../../src/index.js';
 
@@ -173,7 +173,8 @@ describe('the seeds (C-0254 (3))', () => {
         for (const s of rec.streets) {
           const c = cls.get(s.parent);
           if (c !== 'through' && c !== 'primary') continue;
-          const o = s.points[0];
+          const o = originOf(g.k, s.way);
+          expect((lines.get(s.parent) ?? []).some((run) => run.some((q) => q.x === o.x && q.y === o.y)), `${s.way.id} leaves ${s.parent}`).toBe(true);
           // The arterial's direction at the street's origin (a vertex of it): from its vertex before to its vertex after.
           for (const run of lines.get(s.parent) ?? []) {
             const i = run.findIndex((q) => q.x === o.x && q.y === o.y);

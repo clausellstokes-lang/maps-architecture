@@ -12,7 +12,8 @@
 //   * along the step, the first feature met decides: a setback line or a wall stops the proposal there (a wall is never
 //     crossed); a shore or a reservation met at ≥ 30° ends it there; a way is met by the preset's crossing matrix — stop
 //     in a T, or cross with a materialised crossroads — and at < 30° is no junction at all; the stage boundary of an
-//     unwalled stage is crossed by a provisional step, the proposal ending beyond it (the between-stage trim cuts it back);
+//     unwalled stage is crossed by a provisional step, the proposal ending beyond it (the between-stage trim cuts it back)
+//     and before it comes in again; no street goes on from a point on or past a line that is no way, however near;
 //   * clearance: a step running within `max(minimum block depth of the regime, separation / 2) + half its corridor` of
 //     any spine, setback line, shore, reservation or the stage boundary and within 30° of parallel is illegal, so no
 //     strip thinner than a plot depth is left — a way across the way the step leaves (wholly on its far side) is no
@@ -28,7 +29,7 @@
 import { dmath, type LatticePoint } from '@plat/kernel';
 import type { Id, WayClass } from '@plat/model';
 import { crossParams, footOn, lat } from '../enceinte/plane.js';
-import { PI, quot } from '../siting/geom.js';
+import { PI, quot, segmentsMeet } from '../siting/geom.js';
 import { RAD_PER_CDEG, wrapAngle } from './heading.js';
 
 /** A point in cm. */
@@ -258,10 +259,41 @@ function segSegD2(a: XY, b: XY, c: XY, d: XY): number {
   return Math.min(footOn(a, c, d).d2, footOn(b, c, d).d2, footOn(c, a, b).d2, footOn(d, a, b).d2);
 }
 
-/** A feature that is no obstacle to this step: it holds the step's start, or it is one of the proposal's own last two segments. */
+/**
+ * A feature that is no obstacle to this step: a way that holds the step's start (within 1 cm), or one of the proposal's own
+ * last two segments. A way alone: a street ends on a setback line, a shore, a reservation or the stage's boundary and none
+ * starts there, so a start within that centimetre stands before the line, and the step that goes on meets it.
+ */
 function ignored(f: Feature, c: StepCandidate): boolean {
   if (f.street === c.street && f.step !== undefined && f.step >= c.steps - 2) return true;
-  return footOn(c.at, f.a, f.b).d2 < 1;
+  return f.kind === 'way' && footOn(c.at, f.a, f.b).d2 < 1;
+}
+
+/**
+ * Where the step's path from its start to `to` meets a feature: the parameter along it, or null. What is no way is met at the
+ * first touch, by the path asked for or by the path as laid — its end on the lattice, where `crossParams` reads exactly — so a
+ * street goes on only from a point that lies strictly before it. A line that the path runs along is not met but run beside: the
+ * clearance refuses it.
+ */
+function meeting(f: Feature, c: StepCandidate, to: XY): number | null {
+  if (ignored(f, c)) return null;
+  const x = crossParams(c.at, to, f.a, f.b) ?? (f.kind === 'way' ? null : crossParams(c.at, lat(to), f.a, f.b));
+  return x === null ? null : x.t;
+}
+
+/** Where the step's path to `to` touches the stage's boundary, in order; a side that it runs along, from where the two begin to run together. */
+function exits(index: FeatureIndex, c: StepCandidate, to: XY): number[] {
+  const at = c.at;
+  const laid = lat(to);
+  const out: number[] = [];
+  for (const i of index.near(Math.min(at.x, to.x) - 1, Math.min(at.y, to.y) - 1, Math.max(at.x, to.x) + 1, Math.max(at.y, to.y) + 1)) {
+    const f = index.features[i];
+    if (f.kind !== 'boundary') continue;
+    const t = meeting(f, c, to);
+    if (t !== null) out.push(t);
+    else if (segmentsMeet(at, laid, f.a, f.b)) out.push(Math.min(footOn(f.a, at, laid).t, footOn(f.b, at, laid).t));
+  }
+  return out.sort((a, b) => a - b);
 }
 
 /** The heading turned the least way to `legal + 1°` off the feature's line, away from the side it lies on (null: on it). */
@@ -346,13 +378,13 @@ function squareFoot(f: Feature, at: XY, dir: XY, L: number, reach: number, maxTu
   return best;
 }
 
-/** Does the segment ab cross a feature other than `except` (short of b)? */
-function blocked(index: FeatureIndex, a: XY, b: XY, except: number, skip: (g: Feature) => boolean): boolean {
-  const len = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
-  for (const i of index.near(Math.min(a.x, b.x) - 1, Math.min(a.y, b.y) - 1, Math.max(a.x, b.x) + 1, Math.max(a.y, b.y) + 1)) {
-    if (i === except || skip(index.features[i])) continue;
-    const x = crossParams(a, b, index.features[i].a, index.features[i].b);
-    if (x !== null && x.t < 1 - 1e-9 && x.t * len >= 1) return true;
+/** Does the step's path to `to` meet a feature other than `except`, short of its end? */
+function blocked(index: FeatureIndex, c: StepCandidate, to: XY, except: number): boolean {
+  const at = c.at;
+  for (const i of index.near(Math.min(at.x, to.x) - 1, Math.min(at.y, to.y) - 1, Math.max(at.x, to.x) + 1, Math.max(at.y, to.y) + 1)) {
+    if (i === except) continue;
+    const t = meeting(index.features[i], c, to);
+    if (t !== null && t < 1 - 1e-9) return true;
   }
   return false;
 }
@@ -594,11 +626,8 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
   }
   const hits: { t: number; i: number }[] = [];
   for (const i of ctx.index.near(Math.min(at.x, q.x) - 1, Math.min(at.y, q.y) - 1, Math.max(at.x, q.x) + 1, Math.max(at.y, q.y) + 1)) {
-    const f = F[i];
-    if (ignored(f, c)) continue;
-    const x = crossParams(at, q, f.a, f.b);
-    if (x === null || x.t * Math.sqrt(seg.x * seg.x + seg.y * seg.y) < 1) continue;
-    hits.push({ t: x.t, i });
+    const t = meeting(F[i], c, q);
+    if (t !== null) hits.push({ t, i });
   }
   hits.sort((p, s) => p.t - s.t || p.i - s.i);
   const crossings: StepCrossing[] = [];
@@ -626,11 +655,17 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
       break;
     }
     if (f.kind === 'boundary') {
-      // An unwalled stage's boundary: the step runs on beyond it, provisional, and the proposal ends there.
+      // An unwalled stage's boundary: the step runs on beyond it, provisional, and the proposal ends there. Where the step
+      // meets the boundary again (a bay narrower than it, its far side at the step's end included) it ends midway between the
+      // two, on the lattice, and is asked again until it meets the boundary once or ends on it (a guard at eight): nothing the
+      // trim takes lies inside, where a later street could meet it.
       if (angle < r.legalAngle) return reject('angle', deflected, f);
       ends = 'boundary';
       provisional = true;
-      to = q;
+      for (let n = 0, e = exits(ctx.index, c, to); n < 8 && e.length > 1 && e[0] < 1 - 1e-9; n += 1, e = exits(ctx.index, c, to)) {
+        const t = (e[0] + e[1]) / 2;
+        to = lat({ x: at.x + t * (to.x - at.x), y: at.y + t * (to.y - at.y) });
+      }
       metFeature = hit.i;
       break;
     }
@@ -652,7 +687,7 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
     if (!biased) {
       // §4.3's Y → T: the meeting bent square within the class's curvature limit.
       const sq = squareFoot(f, at, dir, L, L, maxTurn, r.legalAngle, ctx.index, skipOf);
-      if (sq !== null && !blocked(ctx.index, at, sq.at, sq.i, skipOf)) {
+      if (sq !== null && !blocked(ctx.index, c, sq.at, sq.i)) {
         to = sq.at;
         metFeature = sq.i;
         h = dmath.atan2(sq.at.y - at.y, sq.at.x - at.x);
@@ -696,18 +731,7 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
       }
       const v = sub(bestAt, at);
       const vv = v.x * v.x + v.y * v.y;
-      let clear = vv >= 1 && lineAngle(v, sub(f.b, f.a)) >= r.legalAngle && armsSquare(ctx.index, bestAt, v, r.legalAngle, (g) => ignored(g, c));
-      if (clear) {
-        for (const i of ctx.index.near(Math.min(at.x, bestAt.x) - 1, Math.min(at.y, bestAt.y) - 1, Math.max(at.x, bestAt.x) + 1, Math.max(at.y, bestAt.y) + 1)) {
-          if (i === best || ignored(F[i], c)) continue;
-          const x = crossParams(at, bestAt, F[i].a, F[i].b);
-          if (x !== null && x.t < 1 - 1e-9 && x.t * Math.sqrt(vv) >= 1) {
-            clear = false;
-            break;
-          }
-        }
-      }
-      if (clear) {
+      if (vv >= 1 && lineAngle(v, sub(f.b, f.a)) >= r.legalAngle && armsSquare(ctx.index, bestAt, v, r.legalAngle, (g) => ignored(g, c)) && !blocked(ctx.index, c, bestAt, best)) {
         ends = 'T';
         via = 'nearMiss';
         meets = f.way ?? null;

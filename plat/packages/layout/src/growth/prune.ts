@@ -1,20 +1,22 @@
 // The between-stage prune and trim (M0-c-05; §4.4 S5c *Between stages*, §4.1's S5 row "S5c L1: growth, then L1: the
 // between-stage prune and trim"; readings C-0254 (8)): one L1 callback batch at S5's rank after a stage's growth —
 //   * trim: only S5-grown provisional spines that run beyond the stage's boundary (an unwalled stage's streets whose last
-//     step left it) are cut back where they first leave it — or, where another chain stands on the part to go within
+//     step left it) are cut back where that step leaves it — or, where another chain stands on the part to go within
 //     2 · `attractCm` of that point, on the vertex it stands on — the cut vertex their new dead end; S4 and S5b arterials
 //     are never trimmed (only S5c's streets are candidates, and a `through` or `primary` way never is);
 //   * prune: a dangling `secondary` street — a dead end that no other way meets but at its origin — shorter than one
 //     block width (the regime's minimum block depth) is removed with its junctions, children before parents, until none
-//     is left (a parent left dangling by its pruned children is pruned in turn when short).
-import { compareKeys, LATTICE, ok, outgoing, STAGES, type HalfEdgeId, type KernelResult, type LatticePoint, type StageId, type VertexId } from '@plat/kernel';
+//     is left (a parent left dangling by its pruned children is pruned in turn when short);
+//   * last, an `end` that another way stands on, joined to it by no junction, becomes the T of the two.
+import { compareKeys, LATTICE, ok, outgoing, rowKey, rowsOn, STAGES, type KernelResult, type LatticePoint, type StageId } from '@plat/kernel';
 import type { Id, Junction } from '@plat/model';
 import { crossParams, lat } from '../enceinte/plane.js';
 import { generated } from '../enceinte/water.js';
-import { wayLines, type StageBoundary } from './boundary.js';
+import { insideRing } from '../siting/geom.js';
+import type { StageBoundary } from './boundary.js';
 import type { GrowthState } from './mainRoads.js';
 import type { XY } from './legality.js';
-import { growthRecord, growthRules, idNumber, type GrownStreet, type S5cRecord } from './proposals.js';
+import { falseCrossings, growthRecord, growthRules, idNumber, joinEnds, streetLine, type GrownStreet, type S5cRecord } from './proposals.js';
 
 /** A growth stage as the prune, the trim and S5d read it: the growth state, the stage and its S5c record. */
 export interface StageRef {
@@ -47,18 +49,36 @@ function lengthOf(pts: readonly XY[]): number {
   return s;
 }
 
-/** The first point where a line leaves the closed ring (its first crossing along the line), with its segment. */
-function firstExit(line: readonly XY[], ring: readonly XY[]): { at: XY; seg: number } | null {
+/** Where a line meets the closed rings, in the order of the line, each place with its segment. */
+function meetings(line: readonly XY[], rings: readonly (readonly XY[])[]): { at: XY; seg: number }[] {
+  const out: { at: XY; seg: number; t: number }[] = [];
   for (let i = 0; i + 1 < line.length; i += 1) {
-    let best: { t: number; at: XY } | null = null;
-    for (let j = 0; j < ring.length; j += 1) {
-      const x = crossParams(line[i], line[i + 1], ring[j], ring[j + 1 === ring.length ? 0 : j + 1]);
-      if (x === null || (best !== null && x.t >= best.t)) continue;
-      best = { t: x.t, at: { x: line[i].x + x.t * (line[i + 1].x - line[i].x), y: line[i].y + x.t * (line[i + 1].y - line[i].y) } };
+    for (const ring of rings) {
+      for (let j = 0; j < ring.length; j += 1) {
+        const x = crossParams(line[i], line[i + 1], ring[j], ring[j + 1 === ring.length ? 0 : j + 1]);
+        if (x !== null) out.push({ at: { x: line[i].x + x.t * (line[i + 1].x - line[i].x), y: line[i].y + x.t * (line[i + 1].y - line[i].y) }, seg: i, t: x.t });
+      }
     }
-    if (best !== null) return { at: best.at, seg: i };
   }
-  return null;
+  return out.sort((a, b) => a.seg - b.seg || a.t - b.t);
+}
+
+/**
+ * Where a street's last step leaves the stage's boundary, on its line in the arena: of the places where that line meets it, the
+ * nearest to the one where the last piece of the line asked for does (with none there, to that piece's start, a crossing that
+ * the lattice puts over the boundary). S5c judged the line asked for; the insertion moves a line by up to `attractCm` (§3.6),
+ * and a corner of the boundary that only the move brings under it is no place to cut the street at. A line whose first point the
+ * insertion laid beyond the boundary may leave there, and lie beyond it whole. Null: its last point stands inside, laid back onto
+ * what stood there, and nothing of it is to go. The stage's land may be several rings that lie apart: inside is inside one of them.
+ */
+function exitOf(line: readonly XY[], asked: readonly XY[], rings: readonly (readonly XY[])[]): { at: XY; seg: number } | null {
+  const inside = (q: XY): boolean => rings.some((ring) => insideRing(ring, q));
+  if (inside(line[line.length - 1])) return null;
+  const last = asked.slice(-2);
+  const left = meetings(last, rings).at(0)?.at ?? last[0];
+  let best: { at: XY; seg: number } | null = inside(line[0]) ? null : { at: line[0], seg: 0 };
+  for (const m of meetings(line, rings)) if (best === null || lengthOf([left, m.at]) < lengthOf([left, best.at])) best = m;
+  return best;
 }
 
 /**
@@ -97,6 +117,13 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
     if (b >= 0) state.junctions[b] = j;
   };
   const junctionOf = (id: Id): Junction | undefined => state.junctions.find((j) => j.id === id) ?? rec.junctions.find((j) => j.id === id);
+  /** The trim is done with a street: final, a dead end that meets nothing. */
+  const settle = (st: GrownStreet): void => {
+    st.way.provisional = false;
+    st.provisional = false;
+    st.ends = 'dead';
+    st.meets = null;
+  };
 
   // The records as they stand: a batch refused at its commit writes nothing, and they are put back (fail safe).
   const saved = {
@@ -123,30 +150,20 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
       if (boundary !== null && !gs.walled) {
         for (const st of rec.streets) {
           if (!st.provisional || st.way.class === 'through' || st.way.class === 'primary') continue;
-          const line = wayLines(kernel, [st.way.id], key)[0];
-          if (line.runs.length !== 1) {
+          // The arena's run, read from the street's origin (its `from` junction's vertex); null: counted, left as it stands.
+          const line = streetLine(kernel, key, st.way);
+          if (line === null) {
             refuse('E_RUNS');
             continue;
           }
-          // The arena's run, read from the street's origin (a chain's run order is the arena's, not the insert's): the end
-          // that stands on the vertex of its `from` junction. The street's first step laid that junction's row on its first
-          // point, and the row goes where the insertion carries the point — onto a standing vertex, or onto the lattice point
-          // beside it on an oblique way (§3.6) — while the record keeps the point asked for, which need be no vertex at all.
-          const run = line.runs[0];
+          const { points: pts, halfEdges, vertices } = line;
           const p = kernel.plat(key);
-          const row = st.way.from.kind === 'junction' ? junctionOf(st.way.from.id) : undefined;
-          const at = row === undefined ? null : kernel.resolve(row.vertex, key);
-          const origin = at !== null && at.view === 'vertices' && at.vertices.length === 1 ? at.vertices[0] : -1;
-          const pts: XY[] = run.points.slice();
-          const halfEdges = run.halfEdges.slice();
-          const vertices = [...halfEdges, halfEdges[halfEdges.length - 1] ^ 1].map((g) => p.halfEdges.origin[g]);
-          if (vertices[0] !== origin) for (const list of [pts, halfEdges, vertices]) list.reverse();
-          if (vertices[0] !== origin) {
-            refuse('E_RUNS');
+          const first = exitOf(pts, st.points, [boundary.set.outline]);
+          // Nothing of it is to go: the insertion laid its last point back inside, onto what stood there.
+          if (first === null) {
+            settle(st);
             continue;
           }
-          const first = firstExit(pts, boundary.set.outline);
-          if (first === null) continue;
           const endAt = pts[pts.length - 1];
           // Another chain may stand on the part to be removed: S5c judges a step no further than the boundary, so a
           // provisional end may run across an arterial, or across another provisional end, and no junction names the
@@ -156,9 +173,14 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
           // (52 cm) of the exit, the street ends on the vertex it stands on. No farther: S5c refuses a step that runs within
           // its clearance of a way at under 30°, over the whole step, the part beyond the boundary included, so a chain met
           // more than minEdge / sin 30° = 50 cm from the cut keeps `minEdge` from it; the rest is lattice rounding. (Of the
-          // half-edges at a vertex of the street two are its own, one at its end.)
-          const stands = (i: number): boolean => outgoing(p, vertices[i] as VertexId).length > (i < pts.length - 1 ? 2 : 1);
-          const met = pts.findIndex((q, i) => i > first.seg && lengthOf([first.at, q]) <= 2 * LATTICE.attractCm && stands(i));
+          // half-edges at a vertex of the street two are its own, one at its end.) The arena is asked as it stands: where two
+          // provisional ends cross and one exit alone lies within the reach of their crossing, the record's order decides
+          // whether that street ends on the crossing or, the other's tail gone, at its own exit; both are lawful (N-s8c-2).
+          const stands = (i: number): boolean => outgoing(p, vertices[i]).length > (i < pts.length - 1 ? 2 : 1);
+          let met = pts.findIndex((q, i) => i > first.seg && lengthOf([first.at, q]) <= 2 * LATTICE.attractCm && stands(i));
+          // A crossing that S5c judged before the boundary can be laid a hair beyond it, and beyond that vertex: no junction
+          // that names the street goes with the tail (its own end's aside); the street ends on the last.
+          for (let i = first.seg + 1; i < pts.length - 1; i += 1) if (rowsOn(p, 'vertex', vertices[i]).some((r) => junctionOf(rowKey(p, r).entity)?.arms.includes(st.way.id) === true)) met = i;
           const exit = met < 0 ? first : { at: pts[met], seg: met - 1 };
           const cut = lat(exit.at);
           // The cut vertex on the way, carrying the new end's junction row.
@@ -168,7 +190,7 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
             continue;
           }
           const newEnd = `junction:${String(jN)}`;
-          const s = kernel.geom.splitThrough(o, h as HalfEdgeId, cut, { role: 'junction', entity: newEnd, ordinal: 0 });
+          const s = kernel.geom.splitThrough(o, h, cut, { role: 'junction', entity: newEnd, ordinal: 0 });
           if (!s.ok) {
             refuse(s.code);
             continue;
@@ -184,10 +206,7 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
           const endRow = st.way.to.kind === 'junction' ? junctionOf(st.way.to.id) : undefined;
           if (cutAt.x === endAt.x && cutAt.y === endAt.y && exit.seg === pts.length - 2 && endRow?.kind === 'end' && endRow.arms.length === 1 && endRow.arms[0] === st.way.id) {
             kernel.geom.removeEdges(o, { role: 'junction', entity: newEnd, ordinal: 0 });
-            st.way.provisional = false;
-            st.provisional = false;
-            st.ends = 'dead';
-            st.meets = null;
+            settle(st);
             continue;
           }
           const removed = kernel.geom.removeEdges(o, { chain: { role: 'way', entity: st.way.id }, from: cutAt, to: endAt as LatticePoint });
@@ -214,11 +233,10 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
           out.trimmed.push({ way: st.way.id, cutAt, removedCm: lengthOf(pts) - lengthOf(kept) });
           st.points.splice(0, st.points.length, ...kept);
           st.way.to = { kind: 'junction', id: newEnd };
-          st.way.provisional = false;
-          st.provisional = false;
-          st.ends = 'dead';
-          st.meets = null;
+          settle(st);
         }
+        // A crossing the cut lands on is one no more: the street stops there.
+        for (const j of falseCrossings(kernel, key, rec.junctions)) setJunction({ ...j, kind: 'T' });
       }
       // ---- the prune ------------------------------------------------------------------------------------------------
       const gone = new Set<Id>();
@@ -235,9 +253,9 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
           if (st.ends === 'T' || st.ends === 'snap' || st.ends === null) continue;
           const from = st.way.from.kind === 'junction' ? st.way.from.id : '';
           const to = st.way.to.kind === 'junction' ? st.way.to.id : '';
-          // Dangling: no other way meets it but at its origin.
-          const meets = [...state.junctions, ...rec.junctions].some((j) => j.id !== from && j.id !== to && j.arms.includes(st.way.id));
-          if (meets) continue;
+          // Dangling: no other way meets it but at its origin. What met a street that has no chain left did so on its origin.
+          const meets = [...state.junctions, ...rec.junctions].filter((j) => j.id !== from && j.id !== to && j.arms.includes(st.way.id));
+          if (meets.length > 0 && len > 0) continue;
           if (!(len < rules.blockDepthCm)) continue;
           const removed = kernel.geom.removeEdges(o, { role: 'way', entity: st.way.id });
           if (!removed.ok) {
@@ -256,6 +274,9 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
               dropJunction(from);
             } else setJunction({ ...oj, arms: arms.sort(compareKeys), kind: arms.length >= 4 ? 'X' : oj.kind });
           }
+          // There it meets the way that the street left.
+          for (const j of meets) setJunction({ ...j, arms: j.arms.map((a) => (a === st.way.id ? st.parent : a)).sort(compareKeys) });
+          for (const x of rec.streets) if (x.meets === st.way.id) x.meets = st.parent;
           gone.add(st.way.id);
           out.pruned.push({ way: st.way.id, lengthCm: len });
           changed = true;
@@ -265,6 +286,8 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
         for (let i = rec.streets.length - 1; i >= 0; i -= 1) if (gone.has(rec.streets[i].way.id)) rec.streets.splice(i, 1);
         for (let i = state.ways.length - 1; i >= 0; i -= 1) if (gone.has(state.ways[i].id)) state.ways.splice(i, 1);
       }
+      // An end that another way stands on, with no junction to join the two, is a T.
+      joinEnds(kernel, key, rec, setJunction);
       return ok(null);
     },
   );
