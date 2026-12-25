@@ -23,6 +23,7 @@
 | G24 | session_01FE9mEtQ6bSaJqKqocB31C4 | `wip/gate-main8-p1of3` | gate main8, part 1 of 3, on 2f2502071 (landings 130 to 133 with their seams); pushes its summary at the end |
 | GY | session_01FE9mEueDS64f2gmUQ9eri4 | `wip/child-river-walls` | walls that stop at the river and walls that share one line (Q339, Q341, Q344, J896, J897): texts M0-c-01 S18, M0-c-04 S14, S16 with fresh readers; then builds them itself on wip/wall-joined-2 @ ccc53f284, BUILDONLY (NEXT 20, 21, 23; ids L-1350, C-0800 on) |
 | GX | session_01FE9mEwfh3cGEy9BCizq1kV | `wip/child-c04s10` | M0-c-04 S10 (entry 248, four lines, NEXT 17) on wip/wall-joined-2 @ ccc53f284 since 18:31Z, BUILDONLY (its closing check runs elsewhere); then M0-e-04 S8 (entry 249, NEXT 10), then M0-c-04 S15 |
+| GZ | session_01FE9mEsqWXgHX2Ua1K6FAz4 | `wip/child-c05s9` | M0-c-05 S9 (Q264, Q345, Q276, Q277; class 1): first the last reading of its order on wip/wall-joined-2 @ ccc53f284, binds it itself, then build and closing check in one session (fable, NEXT 10; ids L-1370, C-0820 on) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 

@@ -852,6 +852,17 @@
     "build/M0-c-04-fix-s10",
     "build/M0-e-04-fix-s8"
    ]
+  },
+  {
+   "letter": "GZ",
+   "session": "session_01FE9mEsqWXgHX2Ua1K6FAz4",
+   "branch": "wip/child-c05s9",
+   "created": "2026-12-25T18:49:19Z",
+   "round": "M0-c-05 S9 (Q264, Q345, Q276, Q277; class 1): first the last reading of its order on wip/wall-joined-2 @ ccc53f284, binds it itself, then build and closing check in one session (fable, NEXT 10; ids L-1370, C-0820 on)",
+   "lanes": [
+    "build/M0-c-05-fix-s9",
+    "check/M0-c-05-close-s9"
+   ]
   }
  ],
  "runs": [
