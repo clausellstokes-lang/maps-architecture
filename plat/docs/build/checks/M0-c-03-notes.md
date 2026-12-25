@@ -684,9 +684,6 @@ mirror `/home/user/maps-scratch/waves/check-M0-c-03/s5`, PLAT_FUZZ_RUNS=1000, PL
 
 ## Hardening round S6 (lane `build/M0-c-03-fix-s6`, 2026-12-23): the builder's row-by-row outcome
 
-The session's hardening round S6 (J237 (2), J238, J567, J858, J859) on rows Q275 and Q274 (a) to (e). Choices row C-0670,
-ledger row L-1200. One Claude Code cloud container, linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0. The change
-
 The session's hardening round S6 (J237 (2), J238, J567, J858, J859) on rows Q275 and Q274 (a) to (e). Choices row C-0578,
 ledger row L-1004. One Claude Code cloud container, linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0. The change
 is the round's prototype (`docs/validation/spec-c03-s6-2026-12-23/prototype.patch`), read whole against the entry before it was
@@ -790,7 +787,6 @@ The content scan: 0 unreviewed.
   after this round, left alone.
 * **N-s6-6** (the session) The loan `packages/layout/test/enceinte/bend.test.ts` (one expectation, its comment, one added check) lies outside this item's
   owns: `landed` refuses it here, so the managing session writes M0-c-02's record at the landing.
-
 
 ## Closing check of S6 (lane `check/M0-c-03-close-s6`, 2026-12-25), for M4 and the session
 
