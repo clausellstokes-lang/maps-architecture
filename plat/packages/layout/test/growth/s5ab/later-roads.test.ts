@@ -287,7 +287,8 @@ describe('an unwalled stage keeps the floor (§4.4 S5b)', () => {
     closeAll(state, contour, (p) => small(p) || other(p));
     for (const c of contour) if (other(c.at)) lattice.slope[c.edge[0]] = 0.5;
     // The first pick's own course fails. The other room is lawful for it but for the second pick, still to be laid.
-    router.fail = (s) => s.pick === 0 && s.what === 'in' && router.made.filter((x) => x.pick === 0 && x.what === 'in').length === 1;
+    let own: LatticePoint | undefined;
+    router.fail = (s) => s.pick === 0 && s.what === 'in' && (own ??= s.target) === s.target;
     const st = step(state, 3);
     expect(small(st.picks[0].at)).toBe(true);
     expect(st.picks.length).toBe(2);
@@ -319,17 +320,31 @@ describe('the re-draws', () => {
     expect(dist(st.roads[0].pick.at, p.at)).toBeGreaterThanOrEqual(10_000);
   });
 
-  it('a pick that fails three re-draws outside the floor tries three inside it on a walled stage, and keeps its first reason', { timeout: 120_000 }, () => {
+  it('a pick that fails three re-draws outside the floor tries three inside it on a walled stage, all seven once more for a road to end on, and keeps its first reason', { timeout: 120_000 }, () => {
     const state = begins(2);
-    // The pick's own place has no way in, off the foot of the wall or by it; every other no way out.
-    let first = 2;
-    router.fail = (s) => s.what !== 'in' || (first -= 1) >= 0;
+    // The pick's own place has no way in, off the foot of the wall or by it; every other no way out, and the second time none in.
+    const seen: LatticePoint[] = [];
+    router.fail = (s) => {
+      if (s.what === 'in' && seen[seen.length - 1] !== s.target) seen.push(s.target);
+      return s.what !== 'in' || seen.length === 1 || seen.length > 7;
+    };
     const st = step(state, 2);
     expect(st.roads).toEqual([]);
     expect(st.unserved).toEqual([{ stage: 2, pick: 0, why: 'inner' }]);
-    // The pick itself, then three and three; a place whose way in lies by the wall alone is searched twice.
+    // The pick itself, then three and three; a place whose way in lies by the wall alone is searched twice. Then the same, in the same order (M0-c-04 S17).
     const places = router.made.filter((s) => s.what === 'in').map((s) => s.target).filter((q, i, l) => i === 0 || q !== l[i - 1]);
-    expect(places.length).toBe(7);
+    expect(places.length).toBe(14);
+    expect(new Set(places).size).toBe(7);
+    expect(places.slice(7)).toEqual(places.slice(0, 7));
+  });
+
+  it('and with the ways in open the second time its road ends on a standing main road', { timeout: 120_000 }, () => {
+    const state = begins(2);
+    router.fail = (s) => s.what !== 'in';
+    const st = step(state, 2);
+    expect(st.unserved).toEqual([]);
+    expect(st.roads.map((r) => [r.pick.ordinal, r.to === undefined])).toEqual([[0, false]]);
+    expect(st.redraws).toBe(0);
   });
 });
 

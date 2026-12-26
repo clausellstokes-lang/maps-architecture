@@ -7,7 +7,8 @@
 //     least 200 m between the feet of its ends and the stretch itself 100 m; the others are waists, where two lines stand. All of a
 //     line near (a town of a few hectares): nothing is shared;
 //   * `shareLine`: the later line with each such stretch replaced by the older wall's points, and at each end a JOINT, a straight side
-//     from a point P of the later line to a seat W on the older one, at the clearest angle that meets no road, no water and no wall;
+//     from a point P of the later line to a seat W on the older one, at the clearest angle that meets no road, no water and no wall. Where
+//     an end has none the refusal names it, and the line's own gate next beyond it;
 //   * `gatesOf`: a wall's main gates, the ones it shares among them.
 // ./mainRoads.ts asks `readNear` of the stage's edge before the roads (no gate and no new road there; the land the stage loses is
 // asked for once more) and `shareLine` of the line its course gives.
@@ -134,6 +135,8 @@ export interface NearReading {
   readonly all: boolean;
   /** Does the line's place nearest p lie on a stretch, or within `moreCm` of its ends? */
   on(p: XY, moreCm?: number): boolean;
+  /** The stretch that place lies on or so near, by its place in `stretches`; −1: none. */
+  at(p: XY, moreCm?: number): number;
   /** Does p lie between a stretch and the older wall? */
   between(p: XY): boolean;
 }
@@ -227,13 +230,13 @@ function readLoop(line: Loop, older: Loop, nearCm: number, olderGates: readonly 
     if (olderCm >= LEAST_OLDER_CM && to - from >= LEAST_RUN_CM) stretches.push({ from, to, foot, olderCm });
     else waists.push({ at: lat(pointAt(line, (i + j) * h * 0.5)), lengthCm: Math.round((j - i + 1) * h) });
   }
-  const on = (p: XY, moreCm = 0): boolean => {
-    if (stretches.length === 0) return false;
+  const at = (p: XY, moreCm = 0): number => {
+    if (stretches.length === 0) return -1;
     const { s } = footAt(line, p);
-    return stretches.some((x) => within(s, x.from - moreCm, x.to + moreCm, line.length));
+    return stretches.findIndex((x) => within(s, x.from - moreCm, x.to + moreCm, line.length));
   };
   const lands = stretches.map((x) => [...partOf(line, x.from, x.to), ...partOf(older, x.foot, x.foot + x.olderCm).reverse()]);
-  return { stretches, waists, all, on, between: (p) => lands.some((r) => inside(r, p)) };
+  return { stretches, waists, all, on: (p, moreCm) => at(p, moreCm) >= 0, at, between: (p) => lands.some((r) => inside(r, p)) };
 }
 
 /** The loop from place a to place b > a: the two ends and its own points between them. */
@@ -276,10 +279,21 @@ export interface SharedStretch {
   readonly wedgesCdeg: readonly [number, number];
 }
 
-/** A later line joined to the older wall, or why it is not. */
+/** An end of a stretch where no joint stands. */
+export interface ShutEnd {
+  /** The stretch of the stage's edge the line's own lies beside, by its place there, and which of its ends. */
+  readonly stretch: number;
+  readonly end: 'from' | 'to';
+  /** The gate of the line's own that stands next beyond that end, by its place in `JointGround.gates`; −1: it has none. */
+  readonly next: number;
+  /** Does the place of the older wall nearest p lie on the stretch, or within the reach of its seats? */
+  seats(p: XY): boolean;
+}
+
+/** A later line joined to the older wall, or why it is not; `shut`: the ends of the stretch it failed at, where that is the reason. */
 export type SharedLine =
   | { readonly line: readonly LatticePoint[]; readonly stretches: readonly SharedStretch[]; readonly waists: readonly Waist[] }
-  | { readonly why: string };
+  | { readonly why: string; readonly shut?: readonly ShutEnd[] };
 
 /** A joint: the place on the later line, the place on the older wall, the two points, and the angle between the walls. */
 interface Joint {
@@ -298,8 +312,8 @@ function turn(a: XY, b: XY, c: XY): number {
 /**
  * The later line `line` joined to the older wall `older` along each of its near stretches that lies beside a shared one of the
  * stage's edge (`edge`), never past `OWN_GATE_CM` before a gate of its own. Each stretch's ends are found by the first of `PASSES`
- * that serves both. Not joined, and why: where the line has no such stretch, an end has no joint, the seats stand too near each
- * other, or the joined line crosses itself.
+ * that serves both. Not joined, and why: where the line has no such stretch, an end has no joint (it is named: `shut`), the seats
+ * stand too near each other, or the joined line crosses itself.
  */
 export function shareLine(line: readonly LatticePoint[], older: readonly LatticePoint[], edge: NearReading, ground: JointGround): SharedLine {
   const mine = loopOf(line);
@@ -319,7 +333,11 @@ export function shareLine(line: readonly LatticePoint[], older: readonly Lattice
       pair = [a, b];
       break;
     }
-    if (pair === null) return not(`no clear side between the two walls at an end of the stretch about (${String(Math.round(at.x))}, ${String(Math.round(at.y))})`);
+    if (pair === null) {
+      // The last pass allows all that the ones before it do: an end without a joint has none there.
+      const shut = ([-1, 1] as const).filter((dir) => jointAt(mine, old, x, dir, PASSES[PASSES.length - 1], ground) === null).map((dir) => shutEnd(mine, old, x, dir, edge.at(at), ground.gates));
+      return { why: `no clear side between the two walls at an end of the stretch about (${String(Math.round(at.x))}, ${String(Math.round(at.y))})`, shut };
+    }
     joints.push(pair);
   }
   const out: LatticePoint[] = [];
@@ -344,6 +362,18 @@ export function shareLine(line: readonly LatticePoint[], older: readonly Lattice
     }
   }
   return { line: joined, stretches: laid, waists };
+}
+
+/** An end of the stretch `x` (`dir` as in `jointAt`) for the refusal that names it. */
+function shutEnd(mine: Loop, old: Loop, x: Stretch, dir: 1 | -1, stretch: number, gates: readonly XY[]): ShutEnd {
+  const end = dir === 1 ? x.to : x.from;
+  const beyond = gates.map((g) => wrap(dir * (footAt(mine, g).s - end), mine.length));
+  return {
+    stretch,
+    end: dir === 1 ? 'to' : 'from',
+    next: beyond.indexOf(Math.min(...beyond)),
+    seats: (p) => within(footAt(old, p).s, x.foot - SEAT_REACH_CM, x.foot + x.olderCm + SEAT_REACH_CM, old.length),
+  };
 }
 
 const same = (a: XY, b: XY): boolean => a.x === b.x && a.y === b.y;
