@@ -422,13 +422,12 @@ const PINNED: Readonly<Partial<Record<Ep01Stage, Partial<Record<DegenerateKind, 
     'zero-length': { codes: ['E_DEGENERATE'], cause: "the kernel refuses the zero-length main road (empty) and S5b refuses stage 2's main roads", share: '1 000 of 1 000', route: 'M0-c-04' },
     'self-touching': { codes: ['E_INVARIANT'], cause: "the self-touching main road's batch is refused at commit by §3.10 role consistency ((way, way:<n>) branches) and S5b refuses stage 2's main roads", share: '1 000 of 1 000', route: 'M0-c-04' },
   },
-  S6: {
-    'zero-area': { codes: ['E_INVARIANT'], cause: "S6 refuses the boundary with an antenna before its batch: settlementPerimeter's sum check (the overlay's outer ring is not the boundary's offset)", share: '996 of 1 000', route: 'M0-e-04' },
-    // self-touching and coincident: RETIRED by the session at the hardening round S1's landing (session/x06-seam-2;
-    // Q140, J691): on the tree with M0-e-04 S4's buffer rung (C-0458) both cells absorb 1 000 of 1 000 — the once-pinned
-    // seeds 4101706098, 2461000155, 3009257304 (self-touching) and 2708765650, 14238338 (coincident) are re-pinned
-    // ABSORBED in repins.test.ts; a refusal on any seed is a finding again (no pin, so no refused-safe pass).
-  },
+  // S6: no pin. self-touching and coincident were RETIRED by the session at the hardening round S1's landing (session/x06-seam-2;
+  // Q140, J691): on the tree with M0-e-04 S4's buffer rung (C-0458) both cells absorb 1 000 of 1 000 — the once-pinned
+  // seeds 4101706098, 2461000155, 3009257304 (self-touching) and 2708765650, 14238338 (coincident) are re-pinned
+  // ABSORBED in repins.test.ts. zero-area by M0-c-04 S20 (Q364): the ring S6 is handed is the union of the stage's edge and the
+  // land inside the last wall, which has no antenna — 1 000 of 1 000 absorbed (996 refused before); an antenna given to
+  // settlementPerimeter itself is refused as ever (M0-e-04's ribbon.test.ts). A refusal on any seed is a finding again.
 };
 
 /**
