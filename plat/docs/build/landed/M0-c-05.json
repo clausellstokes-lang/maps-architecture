@@ -5,7 +5,7 @@
   "lanes": ["build/M0-c-05", "build/M0-c-05-fix1", "build/M0-c-05-fix2", "build/M0-c-05-fix3", "build/M0-c-05-fix-s1", "build/M0-c-05-consolidate-1", "build/M0-c-05-fix-s2", "build/M0-c-05-fix-s3", "build/M0-c-05-fix-s4", "build/M0-c-05-fix-s5", "build/M0-c-05-fix-s6", "build/M0-c-05-fix-s7", "build/M0-c-05-fix-s8", "session/s5-speed-1", "session/c05s8-seam-1", "session/wall-seams-1", "session/wall-group-7", "session/c04s10-scope-1", "build/M0-c-05-fix-s9", "build/M0-c-04-fix-s14"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T23:59:48.158Z",
+  "date": "2026-12-26T00:10:29.635Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/growth/proposals.ts", "plat/packages/layout/src/growth/heading.ts", "plat/packages/layout/src/growth/legality.ts", "plat/packages/layout/src/growth/capacity.ts", "plat/packages/layout/src/growth/prune.ts", "plat/packages/layout/src/growth/index.ts", "plat/packages/layout/test/growth/s5cd/", "plat/packages/testkit/test/layout/growth-s5cd/ (the growth-drift, turn-cliff and junction clauses measured by M0-k-05's METRICS — one metricVersion — and the derivation-unit re-run through M0-d-08's harness; C-0122)"],
   "counts": { "created": 35, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -51,7 +51,7 @@
     {
       "file": "plat/CLEAN-ROOM.md",
       "ids": ["L-0293", "L-0305", "L-0315", "L-0319", "L-0322", "L-0509", "L-0575", "L-0814", "L-0837", "L-0839", "L-0888", "L-0906", "L-0959", "L-0960", "L-0988", "L-0990", "L-0993", "L-1202", "L-1351", "L-1370"],
-      "lines": ["c1c07c5d462fe1af", "89204c73d51ca1ff", "8e41d75297615eef", "6cc344318869cd21", "3279329bbb098a91", "b62413c3f055156e", "1c3e63f7957da2b2", "053f6e16a828164c", "6eda2a442d4b3402", "7b35e2d1b6684e96", "aef4d5be6a1cb737", "c3b67f2ccdbcbb42", "0b148737c2687a5b", "d75ea99f2a955c04", "1913b35b0dc54ee5", "07c2220f7f3d4a2d", "1671f93e79e3ec08", "c671fca9c4fe86c0", "476eed7d817bab26", "b9b92b45c4e998e9"],
+      "lines": ["c1c07c5d462fe1af", "89204c73d51ca1ff", "8e41d75297615eef", "6cc344318869cd21", "3279329bbb098a91", "b62413c3f055156e", "1c3e63f7957da2b2", "053f6e16a828164c", "6eda2a442d4b3402", "7b35e2d1b6684e96", "aef4d5be6a1cb737", "c3b67f2ccdbcbb42", "0b148737c2687a5b", "d75ea99f2a955c04", "1913b35b0dc54ee5", "07c2220f7f3d4a2d", "1671f93e79e3ec08", "c671fca9c4fe86c0", "9de340c11c6b522c", "b9b92b45c4e998e9"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

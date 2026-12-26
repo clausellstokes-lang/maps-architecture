@@ -5,7 +5,7 @@
   "lanes": ["build/M0-c-04-consolidate-1", "build/M0-c-04-fix-s4", "build/M0-c-04-fix-s5", "build/M0-c-04-fix-s6", "build/M0-c-04-fix-s7", "build/M0-c-04-fix-s9", "build/M0-c-04-fix-s10", "build/M0-c-04-fix-s14"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T23:59:45.657Z",
+  "date": "2026-12-26T00:10:28.015Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-c-04-notes.md", "plat/docs/build/checks/M0-c-04-s6-evidence/census-after.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/census-before.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/line3-tables.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/q132-shift.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/q173-diagnosis.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/related-reds.txt"],
   "counts": { "created": 7, "changed": 0, "unchanged": 0, "deleted": 0 },
@@ -22,7 +22,7 @@
     {
       "file": "plat/CLEAN-ROOM.md",
       "ids": ["L-0511", "L-0708", "L-0765", "L-0828", "L-0991", "L-1280", "L-1281", "L-1330", "L-1351"],
-      "lines": ["e524726d2c84398c", "88ed84958201406d", "ac4acf44f1c43bb5", "d6e5a37cc0ae0da9", "13fe1eb11485db26", "7241f5ee3e21c9fd", "971ee3cd211e17dc", "9065379fa03cac87", "476eed7d817bab26"],
+      "lines": ["e524726d2c84398c", "88ed84958201406d", "ac4acf44f1c43bb5", "d6e5a37cc0ae0da9", "13fe1eb11485db26", "7241f5ee3e21c9fd", "971ee3cd211e17dc", "9065379fa03cac87", "9de340c11c6b522c"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
