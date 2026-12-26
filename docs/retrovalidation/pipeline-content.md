@@ -6,10 +6,10 @@ hooks across §2.7 / §2.8 / §4.11 / §6.3 / §7.1 / §7.4 / §7.8 / §13.2 and
 Standard: THE STANDARD of the lane brief (owner fidelity → parity floor → soundness → coherence → single source and no
 deferral). Design read: `docs/ARCHITECTURE.md` sha256 `1c23190f040c8935532e81731dfaa7df44a7aad43033fba3a0eb0e92011af461`
 (13 026 lines) at launch and again before landing (unchanged; §7). Rationale `docs/ARCHITECTURE-RATIONALE.md` sha256
-`0be40dfd41ff9678dcc83c9476e3bfa08c7a6ed88fd113a513e00577e7ff2b37` (2 053 lines). Nothing outside `/Users/cstokes/Desktop/Maps`
+`0be40dfd41ff9678dcc83c9476e3bfa08c7a6ed88fd113a513e00577e7ff2b37` (2 053 lines). Nothing outside `/Users/owner/Desktop/Maps`
 read; no bundle opened; `research/findings/*.md` read only by grep for the evidence named below; no design file edited
 (BLOCK PROTOCOL: one block in `docs/retrovalidation/blocks-pipeline-content.md`). Scratch:
-`/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/retrovalidation/`
+`/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/retrovalidation/`
 (`headings.txt`, `idents.txt`, `ident-intersection.txt`, `redteam-mine.txt`, `index-mine.txt`, `review-hits.txt`).
 
 ## PROGRESS

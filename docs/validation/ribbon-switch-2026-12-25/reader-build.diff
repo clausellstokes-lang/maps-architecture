@@ -1,0 +1,1578 @@
+diff --git a/plat/packages/layout/src/districts/grow.ts b/plat/packages/layout/src/districts/grow.ts
+index 8119bd3a..eb099f00 100644
+--- a/plat/packages/layout/src/districts/grow.ts
++++ b/plat/packages/layout/src/districts/grow.ts
+@@ -65,6 +65,12 @@ export interface GrowOptions {
+   readonly scrapWidthCm?: number;
+   /** With `count`: the wall strip that owns face i, or null (`stripOwnerOf`; default none is a strip's). */
+   readonly stripOf?: (i: number) => Id | null;
++  /**
++   * With `count`: the faces outside the last wall of a town whose last stage is a ribbon. A district seeded on one is apart: neither the
++   * floor's stop nor the count step counts it, the stop does not hold it and the count step merges none. One that touches the wall's
++   * line nowhere is a scrap only under `scrapWidthCm`. Absent: no district is apart.
++   */
++  readonly apart?: { readonly face: (i: number) => boolean; readonly scrapWidthCm: number };
+   /** The barrier bits a seed kind may cross (§4.5: "unless the seed kind allows it"); default none. */
+   readonly allows?: (kind: SeedKind) => number;
+ }
+@@ -279,7 +285,24 @@ export function grow(seeds: readonly GrowSeed[], faces: GrowFaces, stream: TurnS
+   const alive = (): Grown[] => grown.filter((d) => d.mergedInto < 0);
+   /** A remainder or leftover district: the only ones that cross a street, are scraps or merge in the count step. */
+   const plain = (d: Grown): boolean => (d.seed.kind === 'remainder' || d.seed.kind === 'leftover') && d.seed.rate >= 1;
+-  const isScrap = (d: Grown): boolean => opts.count !== undefined && plain(d) && d.areaCm2 < floor && 2 * d.areaCm2 < width * d.perimeterCm;
++  const isApart = (d: Grown): boolean => opts.apart?.face(d.seed.face) === true;
++  /** Under what width a small district is a scrap: a row of plots outside the wall is a thin one, and none. */
++  const widthOf = (d: Grown): number => (opts.apart !== undefined && isApart(d) && d.faces.every((i) => (g.ringBarriers[i] & BARRIER.WALL_LINE) === 0) ? opts.apart.scrapWidthCm : width);
++  /** A district's own outline: outside the wall a lane that ends in it has the district on both its sides and is no edge of it. */
++  const outlineCm = (d: Grown): number => {
++    if (!isApart(d)) return d.perimeterCm;
++    let cm = d.perimeterCm;
++    const { vertices: v, halfEdges } = g.plat;
++    for (const i of d.faces) {
++      for (const h of g.rings[i].flat()) {
++        if (g.halfFace.get(h ^ 1) !== i) continue;
++        const [a, b] = [halfEdges.origin[h], halfEdges.origin[h ^ 1]];
++        cm -= Math.sqrt((v.x[a] - v.x[b]) * (v.x[a] - v.x[b]) + (v.y[a] - v.y[b]) * (v.y[a] - v.y[b]));
++      }
++    }
++    return cm;
++  };
++  const isScrap = (d: Grown): boolean => opts.count !== undefined && plain(d) && d.areaCm2 < floor && 2 * d.areaCm2 < widthOf(d) * outlineCm(d);
+   /** Every district `d` meets: the boundary they share and the union of its barrier bits. */
+   const meets = (d: Grown): Map<number, Meeting> => {
+     const out = new Map<number, Meeting>();
+@@ -364,20 +387,21 @@ export function grow(seeds: readonly GrowSeed[], faces: GrowFaces, stream: TurnS
+   // One walk: the smallest first; when one goes, the list, the scraps and the stop's count are read again.
+   for (;;) {
+     const standing = alive();
+-    const solid = standing.filter((d) => !isScrap(d)).length;
++    const solid = standing.filter((d) => !isScrap(d) && !isApart(d)).length;
+     const small = standing.filter((d) => d.seed.rate >= 1 && d.areaCm2 < floor).sort((a, b) => a.areaCm2 - b.areaCm2 || a.seed.order - b.seed.order);
+     const stopped = opts.count !== undefined && solid <= opts.count - 1;
+-    if (!small.some((d) => (!stopped || isScrap(d)) && goes(d))) break;
++    if (!small.some((d) => (!stopped || isScrap(d) || isApart(d)) && goes(d))) break;
+   }
+   // The count step: beyond N_d + 1 one pair merges at a time.
+-  while (opts.count !== undefined && alive().length > opts.count + 1) {
++  while (opts.count !== undefined && alive().filter((d) => !isApart(d)).length > opts.count + 1) {
+     let best: { from: Grown; m: Meeting; rank: number; unionCm2: number } | null = null;
+     for (const d of alive()) {
+-      if (!plain(d)) continue;
++      if (!plain(d) || isApart(d)) continue;
+       const refused = blocked(d.seed.kind) & ~BARRIER.ARTERIAL;
+       for (const m of [...meets(d).values()].sort((a, b) => a.order - b.order)) {
+         if ((m.barriers & refused) !== 0) continue;
+         const t = byOrder.get(m.order) as Grown;
++        if (isApart(t)) continue;
+         const unionCm2 = d.areaCm2 + t.areaCm2;
+         const rank = unionCm2 > top ? 2 : t.seed.rate < 1 ? 1 : 0;
+         if (best !== null && (rank > best.rank || (rank === best.rank && unionCm2 >= best.unionCm2))) continue;
+diff --git a/plat/packages/layout/src/districts/stage.ts b/plat/packages/layout/src/districts/stage.ts
+index 88d6e829..329265ee 100644
+--- a/plat/packages/layout/src/districts/stage.ts
++++ b/plat/packages/layout/src/districts/stage.ts
+@@ -75,7 +75,7 @@ import { countLaw, quarterCount, wardLimit } from './law.js';
+ import { settlementPerimeterRung } from './perimeter.js';
+ import { quarterTree, type QuarterAdjacency } from './quarters.js';
+ import { seamEdges, seamRuns } from './seams.js';
+-import { faceInRing, placeSeeds } from './seeds.js';
++import { compartments, faceInRing, placeSeeds } from './seeds.js';
+ import { districtCells, mergeCells, minBarrierClass, rosterBuildings, s6TableIn, typingCells } from './table.js';
+ import { typeDistricts, type TypingDistrict } from './typing.js';
+ import type { Grown, S6Output, S6Report, SeedFeature, WallLine, XY } from './types.js';
+@@ -87,6 +87,11 @@ export const HINTERLAND_INDEX = 0xffff_ffff;
+ export const SEAM_RUN_INDEX = 0xffff_fffe;
+ export const QUARTER_RUN_INDEX = 0xffff_fffd;
+ 
++/** A piece of a ribbon's land under this (cm²) is no district's: the hinterland keeps it. */
++const SLIVER_CM2 = 10_000_000;
++/** The width under which a small district outside the last wall is a scrap, where it does not touch the wall's line (cm). */
++const APART_SCRAP_WIDTH_CM = 1_000;
++
+ /** The counters of S6's batch (§5.1 (5)): the insert counters and tx.facesWalked; grower.turns is the grower's. */
+ export const S6_COUNTERS = Object.freeze(['insert.points', 'insert.attractQueries', 'insert.placementCandidates', 'insert.crossings', 'tx.facesWalked'] as const);
+ 
+@@ -104,6 +109,11 @@ export interface S6Input {
+   readonly rung: BaseRung;
+   /** The last stage's boundary (counter-clockwise lattice ring): the perimeter is offset from it. */
+   readonly boundary: readonly LatticePoint[];
++  /**
++   * Is the last stage with land unwalled, outside a wall (its boundary's own `ribbon`)? The perimeter is then its edge itself, and with
++   * a line in `walls` the law of the districts reads the land inside the last of them. Absent: no.
++   */
++  readonly ribbon?: boolean;
+   /** The frame rectangle (counter-clockwise): the perimeter is clipped to it. */
+   readonly frame?: readonly LatticePoint[];
+   /** Each growth stage's boundary, k = 1 … K: a district's growthStage is the first that holds its seed face. */
+@@ -291,15 +301,34 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
+       return err('E_INVARIANT', (e as Error).message);
+     }
+     const claimable = g.faces.map((f) => s6Takes(f, 'inside'));
++    // A ribbon town: the faces outside the last wall, and the scraps of land there that no district takes.
++    const lastWall = input.ribbon === true ? input.walls?.[input.walls.length - 1]?.line : undefined;
++    const inLast = new Map<number, boolean>();
++    const beyond = (i: number): boolean => lastWall !== undefined && !faceInRing(g, i, lastWall, inLast);
++    const sliver = new Set<number>();
++    const slivers = { count: 0, areaCm2: 0 };
++    if (lastWall !== undefined) {
++      for (const c of compartments(g, claimable.map((on, i) => on && beyond(i)))) {
++        const a = c.reduce((sum, i) => sum + g.faces[i].areaCm2, 0);
++        if (a >= SLIVER_CM2) continue;
++        slivers.count += 1;
++        slivers.areaCm2 += a;
++        for (const i of c) {
++          sliver.add(i);
++          claimable[i] = false;
++        }
++      }
++    }
++    const counted = claimable.map((on, i) => on && !beyond(i));
+     let landCm2 = 0;
+     g.faces.forEach((f, i) => {
+-      if (claimable[i]) landCm2 += f.areaCm2;
++      if (counted[i]) landCm2 += f.areaCm2;
+     });
+     const landHa = landCm2 / HA_CM2;
+     const law = countLaw(landHa, cells);
+     // 3. Seeds and growth.
+     const small = mergeCells(s6t);
+-    const placed = placeSeeds(g, claimable, input.features, law.n, cells.rate, law.bandHa[0] * HA_CM2, { reachCm: small.wardReachCm, limit: wardLimit(law.n, cells) });
++    const placed = placeSeeds(g, counted, input.features, law.n, cells.rate, law.bandHa[0] * HA_CM2, { reachCm: small.wardReachCm, limit: wardLimit(law.n, cells) });
+     const turnStream = (lineage: Readonly<LineageHash>, turn: number) => {
+       const tl = lineageHash({ arena: key, unit: lineage, stage: S6, epoch, index: turn, reroll });
+       return rng.stream(entityKey(input.seedKey, tl, key), S6, CONCERNS['district.seed'], { reroll, attempt: 0, epoch, salt: 0 });
+@@ -312,6 +341,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
+       count: law.n,
+       scrapWidthCm: small.scrapWidthCm,
+       stripOf: (i) => stripOwnerOf(g.faces[i]),
++      ...(lastWall === undefined ? {} : { apart: { face: beyond, scrapWidthCm: APART_SCRAP_WIDTH_CM } }),
+     });
+     const alive = grown.grown.filter((d) => d.mergedInto < 0);
+     const grownOf = new Map(grown.grown.map((d) => [d.seed.order, d]));
+@@ -333,7 +363,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
+       scraps[s.acrossWall ? 'acrossWall' : 'toStrips'] += 1;
+       scraps[s.acrossWall ? 'acrossWallFaces' : 'faces'] += faces.length;
+     }
+-    const outside = g.faces.filter((f) => s6Takes(f, 'outside')).map((f) => f.face);
++    const outside = g.faces.filter((f, i) => s6Takes(f, 'outside') || sliver.has(i)).map((f) => f.face);
+     if (outside.length > 0) {
+       const own = setOwner(o, outside, hinterland);
+       if (!own.ok) return err(own.code, `S6: the hinterland's owner: ${own.detail}`);
+@@ -344,7 +374,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
+     const districtIds = new Set([...ids.values()].map((x) => x.id));
+     const sideOf = (i: number): Id | null => {
+       if (sideIdx[i] >= 0) return (ids.get(sideIdx[i]) as { id: Id }).id;
+-      return s6Takes(g.faces[i], 'outside') ? hinterland : null;
++      return s6Takes(g.faces[i], 'outside') || sliver.has(i) ? hinterland : null;
+     };
+     const runs = seamRuns(g, sideOf, (id) => districtIds.has(id));
+     const seamRun = townLineage(key, epoch, SEAM_RUN_INDEX, reroll);
+@@ -408,7 +438,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
+         return;
+       }
+       // A face no district holds (a wall strip, water, a reservation): the districts around it meet across it.
+-      if (f.side === 'outside' && !f.water) return;
++      if ((f.side === 'outside' && !f.water) || sliver.has(i)) return;
+       const around = [...new Set([...g.links[i].keys()].filter((j) => sideIdx[j] >= 0).map((j) => leafOf.get(sideIdx[j]) as number))].sort((a, b) => a - b);
+       const sep = f.water || (g.ringBarriers[i] & (BARRIER.WALL | BARRIER.WATER)) !== 0;
+       for (let x = 0; x < around.length; x += 1) for (let y = x + 1; y < around.length; y += 1) addAdj(around[x], around[y], sep);
+@@ -473,6 +503,8 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
+       nq,
+       districts: L,
+       unowned,
++      apart: alive.map((d) => d.seed).filter((s) => beyond(s.face)).map((s) => s.order).sort((a, b) => a - b),
++      slivers,
+       scraps,
+     };
+     return ok({ districts, seams, quarters: tree.nodes, typing, hinterland, perimeter: perimeter.slice(), lineages, grow: grown, report });
+@@ -515,7 +547,7 @@ function warningSink(ctx: StageContext | undefined): { warning(code: string, cou
+ /** `runS6`, the perimeter's buffer rung written to `sink` (the stage's report) as `W_PERIMETER_BUFFER`. */
+ function runS6Reporting(input: S6Input, sink?: { warning(code: string, count?: number): void }): KernelResult<S6Output> {
+   const key = input.key ?? GROUND_KEY;
+-  const per = settlementPerimeterRung(input.boundary, input.kernel, { ...(input.frame === undefined ? {} : { frame: input.frame }), ...(input.tables === undefined ? {} : { tables: input.tables }) });
++  const per = settlementPerimeterRung(input.boundary, input.kernel, { ...(input.frame === undefined ? {} : { frame: input.frame }), ...(input.ribbon === true ? { offsetCm: 0 } : {}), ...(input.tables === undefined ? {} : { tables: input.tables }) });
+   if (!per.ok) return err(per.code, per.detail);
+   if (per.value.rung === 'buffer') sink?.warning(W_PERIMETER_BUFFER);
+   const b = s6Batch(input.kernel.plat(key), input, per.value.ring);
+diff --git a/plat/packages/layout/src/districts/types.ts b/plat/packages/layout/src/districts/types.ts
+index 1eba8c7c..95013820 100644
+--- a/plat/packages/layout/src/districts/types.ts
++++ b/plat/packages/layout/src/districts/types.ts
+@@ -175,6 +175,13 @@ export interface S6Report {
+    * The scraps given to a wall strip of their own side and their faces; and, apart from them, those given to a strip
+    * across the wall line.
+    */
++  /**
++   * A ribbon town's: the seed orders of the standing districts outside its last wall, ascending; `landHa`, `nd` and `bandHa` are then
++   * the land's inside it. Empty for every other town.
++   */
++  readonly apart: readonly number[];
++  /** A ribbon town's: the pieces of land outside the last wall too small for a district, which the hinterland keeps, and their area. */
++  readonly slivers: { readonly count: number; readonly areaCm2: number };
+   readonly scraps: { readonly toStrips: number; readonly faces: number; readonly acrossWall: number; readonly acrossWallFaces: number };
+ }
+ 
+diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
+index 62f8c40e..22566546 100644
+--- a/plat/packages/layout/src/growth/boundary.ts
++++ b/plat/packages/layout/src/growth/boundary.ts
+@@ -63,8 +63,9 @@ import { layStrips, stripWidths, traceLine, wayThrough } from '../enceinte/strip
+ import { BAND_SLACK_CM, bandMoved, baseEnceinte, l1Spec } from '../enceinte/trace.js';
+ import type { LaidLine, StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
+ import { GROUND, waterRings, type WaterRing } from '../enceinte/water.js';
+-import { stageThreshold, type WaterPull } from '../siting/field.js';
++import { roadSet, stageThreshold, type WaterPull } from '../siting/field.js';
+ import { area2Of, bearingCdeg, distToSegment2, HA_CM2, insideRing, perimeterOf, quot, ringIsSimple } from '../siting/geom.js';
++import { meetsWater } from '../siting/lattice.js';
+ import { levelSet, type LevelSetOptions } from '../siting/levelset.js';
+ import type { Field, LevelSet, S3Slice, Threshold } from '../siting/types.js';
+ 
+@@ -137,6 +138,89 @@ export interface StageBoundary {
+   readonly held?: Uint8Array | null;
+   /** The reach over water the set was taken with (absent: none). */
+   readonly spanReachCm?: number;
++  /** Is it the last, unwalled stage of a town with a wall, laid over a field of its own (`source`: the cost along the gate roads)? */
++  readonly ribbon?: boolean;
++  /** The lanes along the last wall's face, before the rows of plots there (./wallside.ts): S5c lays them before its queue. Absent: none. */
++  readonly lanes?: readonly GivenLane[];
++}
++
++/** A lane whose line is given: it leaves the way `way` at its first point. */
++export interface GivenLane {
++  readonly way: Id;
++  readonly points: readonly LatticePoint[];
++}
++
++/** A ribbon's field: per node the cost from the gates, and the road it was settled from (its place in the list handed in; -1: the enclosure, or none). */
++export interface RibbonField extends Field {
++  readonly from: Int32Array;
++}
++
++/** A standing main road as its lattice course. */
++export interface StandingRoad {
++  readonly nodes: readonly number[];
++}
++
++/**
++ * Where the standing roads leave the enclosure: per node outside it that follows or precedes one inside on a road, the road's place
++ * in the list; a node of two roads belongs to the earlier one.
++ */
++export function ribbonSources(enclosure: Uint8Array, roads: readonly StandingRoad[]): Map<number, number> {
++  const out = new Map<number, number>();
++  roads.forEach(({ nodes }, i) => {
++    nodes.forEach((v, j) => {
++      if (enclosure[v] === 1 || out.has(v)) return;
++      if ((j > 0 && enclosure[nodes[j - 1]] === 1) || (j + 1 < nodes.length && enclosure[nodes[j + 1]] === 1)) out.set(v, i);
++    });
++  });
++  return out;
++}
++
++/**
++ * The field of an unwalled stage outside a wall (§4.4's ribbon): the least cost from the gates over the lattice's edges as `T`'s
++ * lattice weighs them, an edge along a standing road of `roads` at 1/`a` of its weight. The sources, at 0, are the nodes where a
++ * road leaves the enclosure (`ribbonSources`); the enclosure stands at 0 and no edge enters or leaves it; an edge over water is
++ * open only where a standing road takes it. `weights`, one a road of the list, shares the land out: a road of weight 0 is no
++ * source, and what is settled from another costs 1 over the root of its weight more, so the land goes as the weights. Absent: all 1.
++ */
++export function ribbonField(T: Field, enclosure: Uint8Array, roads: readonly StandingRoad[], a: number, weights?: readonly number[]): RibbonField {
++  const lattice = T.lattice;
++  const g = lattice.graph;
++  if (enclosure.length !== g.n) throw new RangeError(`ribbonField: the enclosure has ${String(enclosure.length)} nodes, the field ${String(g.n)}`);
++  if (!(a >= 1 && a < Infinity)) throw new RangeError(`ribbonField: the ratio a is at least 1 and finite, got ${String(a)}`);
++  const road = roadSet(lattice, roads.map((x) => ({ nodes: [...x.nodes] })));
++  const along = quot(1, a, 'count', 'road multiplier');
++  const stretch = roads.map((_, i) => {
++    const w = weights === undefined ? 1 : weights[i];
++    return w > 0 ? (w === 1 ? 1 : Math.sqrt(quot(1_000_000, w * 1_000_000, 'count', 'a road\'s stretch'))) : Infinity;
++  });
++  const dist = new Float64Array(g.n).fill(Infinity);
++  const from = new Int32Array(g.n).fill(-1);
++  const done = Uint8Array.from(enclosure);
++  const heap = new BinaryHeap();
++  for (const [v, i] of ribbonSources(enclosure, roads)) {
++    if (!(stretch[i] < Infinity)) continue;
++    dist[v] = 0;
++    from[v] = i;
++    heap.push(v, 0);
++  }
++  const wetLand = lattice.costs.water.faces.length > 0;
++  while (heap.size > 0) {
++    const u = heap.pop();
++    if (done[u] === 1) continue;
++    done[u] = 1;
++    for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
++      const v = g.targets[e];
++      if (done[v] === 1 || !(g.weights[e] < Infinity)) continue;
++      if (road[e] !== 1 && wetLand && meetsWater(lattice, lattice.points[u], lattice.points[v])) continue;
++      const c = dist[u] + g.weights[e] * (road[e] === 1 ? along : 1) * stretch[from[u]];
++      if (!(c < dist[v])) continue;
++      dist[v] = c;
++      from[v] = from[u];
++      heap.push(v, c);
++    }
++  }
++  for (let u = 0; u < g.n; u += 1) if (enclosure[u] === 1) dist[u] = 0;
++  return { lattice, T: dist, road, a, from };
+ }
+ 
+ /** What `levelSet` is asked for a boundary beside its field, its threshold and its pins. */
+diff --git a/plat/packages/layout/src/growth/capacity.ts b/plat/packages/layout/src/growth/capacity.ts
+index 2789cc16..53da0bbe 100644
+--- a/plat/packages/layout/src/growth/capacity.ts
++++ b/plat/packages/layout/src/growth/capacity.ts
+@@ -438,7 +438,8 @@ export function capacityStep(state: GrowthState, k: number, streams: GrowthStrea
+   const site = state.slice.site;
+   const stagesHa = site.land.stagesHa.slice();
+   stagesHa[k - 1] += quot(extra, HA_CM2, 'count', 'top-up ha');
+-  const grown = stageBoundary(state.field, k, { stagesHa }, { enclosure: b.set.selected, ...(b.spanReachCm === undefined ? {} : { spanReachCm: b.spanReachCm }) });
++  // A ribbon grows on over the field its own boundary was laid by (its cost along the gate roads); every other stage over T.
++  const grown = stageBoundary(b.ribbon === true ? b.source : state.field, k, { stagesHa }, { enclosure: b.set.selected, ...(b.spanReachCm === undefined ? {} : { spanReachCm: b.spanReachCm }) });
+   const rungs: BudgetRung[] = [{ cause: 'F-BUDGET-STAGE', rung: 'top_up', shortfallCm2: check.shortfallCm2 }];
+   // The rim's streets continue the stage's acceptance index (§6.3; no lineage key reused).
+   const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });
+@@ -446,7 +447,7 @@ export function capacityStep(state: GrowthState, k: number, streams: GrowthStrea
+   const pr = pruneAndTrim({ state, k, record: rim.value }, { boundary: grown });
+   if (!pr.ok) return err(pr.code, pr.detail);
+   // The stage's boundary is the grown one; the next stage nests on it.
+-  const grownFull: StageBoundary = { ...grown, enclosureCm2: b.enclosureCm2, addedCm2: grown.landCm2 - b.enclosureCm2 };
++  const grownFull: StageBoundary = { ...grown, enclosureCm2: b.enclosureCm2, addedCm2: grown.landCm2 - b.enclosureCm2, ...(b.ribbon === true ? { ribbon: true } : {}) };
+   gs.boundary = grownFull;
+   if (state.lastWithLand === k) state.enclosure = grown.set.selected;
+   const after = capacityCheck({ state, k }, check.demandByBand.length > 0 ? { bandsCm2: check.demandByBand } : undefined, { field });
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index 62eecfbe..0c0ef422 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -25,6 +25,7 @@
+ // `traceStage1`), no S5b. The between-stage prune and trim and S5c / S5d are M0-c-05's; their order between stages is
+ // the registration's (M0-x-04).
+ import {
++  BinaryHeap,
+   CONCERNS,
+   createRng,
+   err,
+@@ -56,11 +57,13 @@ import { stripWidths, toFrame, traceLine } from '../enceinte/strips.js';
+ import { BAND_SLACK_CM, bandMoved, courseCells, l1Spec } from '../enceinte/trace.js';
+ import type { CourseReport, EnceinteEnv, XY } from '../enceinte/types.js';
+ import { arenaVertices, generated, GROUND, waterRings } from '../enceinte/water.js';
+-import type { WaterPull } from '../siting/field.js';
++import { calmCourse, type CourseWeight } from '../siting/course.js';
++import { fieldT, type WaterPull } from '../siting/field.js';
+ import { bearingDraws, PICK_JITTER, PICK_RANKED, PICK_SLOPE_WEIGHT, gateCount } from '../siting/gates.js';
+ import { boxOf } from '../siting/lattice.js';
+ import { rimAtBearing } from '../siting/routes.js';
+ import { GATE_REDRAWS } from '../siting/slice.js';
++import { distance, laidPoints, leastPerCm, stepCost, stepEnd, stepsOf, trueMiddles, written, type Course as StepCourse, type StepFactor } from '../siting/wide.js';
+ import { angularGap, bearingCdeg, distToSegment2, insideRing, quot, segmentsMeet } from '../siting/geom.js';
+ import type { Field, Lattice, S3Slice } from '../siting/types.js';
+ import {
+@@ -71,17 +74,22 @@ import {
+   outlineMeasures,
+   planGates,
+   resettleT,
++  ribbonField,
++  ribbonSources,
+   stageBoundary,
+   traceStage,
+   wayLines,
+   withPins,
+   type BoundaryCrossing,
++  type RibbonField,
+   type StageBoundary,
++  type StandingRoad,
+   type StageTraceOptions,
+   type StageTraceResult,
+   type WayLine,
+ } from './boundary.js';
+ import { idNumber } from './proposals.js';
++import { wallside, WALLSIDE_DRAWS, type Wallside } from './wallside.js';
+ 
+ // ---- N_k ------------------------------------------------------------------------------------------------------------------
+ 
+@@ -108,12 +116,12 @@ export function stageWalled(site: S3Slice['site'], k: number): boolean {
+ /**
+  * N_k (§4.4 S5b): walled — §4.2 S3 (4)'s land law on the land inside the stage's enceinte (the boundary's land, stages
+  * 1 … k), with no reduction at M0 (C-0032's slice); unwalled — one primary per `mainRoadSpacingM` of the boundary's
+- * length, rounded to the nearest whole road (C-0244).
++ * length, rounded to the nearest whole road (C-0244); a ribbon's reads the edge of the last stage with land before it, `before`.
+  */
+-export function mainRoadCount(site: S3Slice['site'], k: number, boundary: StageBoundary): MainRoadCount {
++export function mainRoadCount(site: S3Slice['site'], k: number, boundary: StageBoundary, before?: Pick<StageBoundary, 'set'>): MainRoadCount {
+   if (stageWalled(site, k)) return { n: gateCount(quot(boundary.landCm2, HA_CM2, 'count', 'land in ha'), site.tables), measure: boundary.landCm2, walled: true, rule: 'gateLaw' };
+   const spacing = site.tables.table('regimes').num(site.land.regimes[k - 1], `mainRoadSpacingM.${site.rung}`) * 100;
+-  const per = outlineMeasures(boundary.set.outline).perimeterCm;
++  const per = outlineMeasures((boundary.ribbon === true && before !== undefined ? before : boundary).set.outline).perimeterCm;
+   return { n: Math.round(quot(per, spacing, 'length', 'main-road spacing')), measure: per, walled: false, rule: 'spacing' };
+ }
+ 
+@@ -260,6 +268,8 @@ export interface MainRoad {
+   readonly end: Id;
+   /** 0: smoothed; 1: simplified; 2: the lattice course (each a fallback when the smoother one failed validation). */
+   readonly level: 0 | 1 | 2;
++  /** Does it part from a standing road out in the open and never meet the stage's edge (an unwalled stage's alone)? Else it leaves through its destination. */
++  readonly forked: boolean;
+ }
+ 
+ /** A destination S5b could not serve (reported; F-ROUTE's `unserved`). */
+@@ -276,6 +286,13 @@ export interface Unserved {
+   readonly faults?: readonly RoadFault[];
+ }
+ 
++/** A ribbon's report: the town's fall, and per road that leaves the last wall its place in the list, its rank, its weight and its land. */
++export interface RibbonReport {
++  readonly fall: number;
++  readonly roads: readonly { readonly place: number; readonly rank: number; readonly weight: number; readonly landHa: number }[];
++  readonly rows: Wallside['report'];
++}
++
+ /** One growth stage's S5a / S5b record. */
+ export interface GrowthStage {
+   readonly k: number;
+@@ -300,6 +317,8 @@ export interface GrowthStage {
+   short: number;
+   roads: MainRoad[];
+   unserved: Unserved[];
++  /** A ribbon's: how the roads that leave the last wall share its land, and the rows of plots along the wall. Null for any other stage. */
++  ribbon: RibbonReport | null;
+   /** The nodes the stage's new roads lowered T at. */
+   lowered: number;
+   /** The trace (walled stages; stage 1: S3's). */
+@@ -319,8 +338,10 @@ export interface GrowthState {
+   readonly plaza: Reservation;
+   readonly rg: RouteGraph;
+   readonly pull?: WaterPull;
+-  /** T as it stands (S3's, re-settled after each S5b). */
++  /** T as it stands (made of the roads as S4 left them, re-settled after each S5b). */
+   field: Field;
++  /** The outward courses S4 committed, a row a gate that has one, by ordinal. */
++  readonly outward: S4Output['outward'];
+   /** The enclosure of the last stage that holds land (its selected nodes). */
+   enclosure: Uint8Array;
+   lastWithLand: number;
+@@ -352,6 +373,12 @@ export interface GrowthInput {
+ export function growthStart(input: GrowthInput): GrowthState {
+   const slice = input.slice;
+   const site = slice.site;
++  // T once more, from the roads as they were laid: the slice's inward courses and the outward ones S4 committed.
++  const inward = slice.gates.flatMap((g) => {
++    const route = slice.routes.find((q) => q.ordinal === g.ordinal);
++    return route === undefined ? [] : [{ nodes: route.nodes.slice(0, g.routeIndex + 1) }];
++  });
++  const field = fieldT(slice.lattice, [...inward, ...input.s4.outward.map((o) => ({ nodes: [...o.nodes] }))], slice.field.a, input.pull === undefined ? {} : { pull: input.pull });
+   const b1: StageBoundary = {
+     k: 1,
+     source: slice.field,
+@@ -382,6 +409,7 @@ export function growthStart(input: GrowthInput): GrowthState {
+     short: 0,
+     roads: [],
+     unserved: [],
++    ribbon: null,
+     lowered: 0,
+     trace: null,
+     gates: input.s4.gates.slice(),
+@@ -395,7 +423,8 @@ export function growthStart(input: GrowthInput): GrowthState {
+     plaza: input.commit.plaza,
+     rg: routeGraph(slice.lattice, heightsOf(site, slice.lattice.points)),
+     ...(input.pull === undefined ? {} : { pull: input.pull }),
+-    field: slice.field,
++    field,
++    outward: input.s4.outward,
+     enclosure: slice.levelSet.selected,
+     lastWithLand: 1,
+     ways: input.s4.network.ways.slice(),
+@@ -544,7 +573,7 @@ export type RoadFault = 'start' | 'self' | 'obstacle' | 'way' | 'outline';
+  * `dest` — or, `dest` null, an unwalled stage's, at most once anywhere (`outline` null: no outline test). File-level, for
+  * its unit fixtures (C-0452 (3)).
+  */
+-export function roadFault(pts: readonly LatticePoint[], start: LatticePoint, dest: LatticePoint | null, obstacles: readonly Seg[], ways: readonly Seg[], outline: readonly XY[] | null): RoadFault | null {
++export function roadFault(pts: readonly LatticePoint[], start: LatticePoint, dest: LatticePoint | null | 'off', obstacles: readonly Seg[], ways: readonly Seg[], outline: readonly XY[] | null): RoadFault | null {
+   if (pts.length < 2 || !same(pts[0], start)) return 'start';
+   // The road is simple: no two of its segments meet but adjacent ones at their shared point.
+   for (let i = 0; i + 1 < pts.length; i += 1) {
+@@ -589,11 +618,13 @@ export function roadFault(pts: readonly LatticePoint[], start: LatticePoint, des
+ 
+ /**
+  * Does a road meet the stage's outline as it may: once, at `dest` (a walled stage's: its crossings are its gates), or, `dest`
+- * null, at most once anywhere (an unwalled stage's: it leaves the town once, or runs outside it whole)?
++ * null, at most once anywhere (an unwalled stage's: it leaves the town once, or runs outside it whole), or, `dest` 'off', nowhere
++ * (a road that parts from a standing one in the open)?
+  */
+-function keepsOutline(pts: readonly LatticePoint[], dest: LatticePoint | null, outline: readonly XY[]): boolean {
++function keepsOutline(pts: readonly LatticePoint[], dest: LatticePoint | null | 'off', outline: readonly XY[]): boolean {
+   const lines: WayLine[] = [{ way: '', runs: [{ points: pts, halfEdges: pts.slice(1).map(() => 0) }] }];
+   const xs = boundaryCrossings(outline, lines, { x: 0, y: 0 });
++  if (dest === 'off') return xs.length === 0;
+   return dest === null ? xs.length <= 1 : xs.length === 1 && same(xs[0].at, dest);
+ }
+ 
+@@ -608,7 +639,7 @@ function onSeg(p: XY, s: Seg): boolean {
+  * keeps them is taken, its level 0 (smoothed), 1 (simplified) or 2 (a lattice course), else none, with each level's
+  * fault — the destination left out, reported `invalid`. File-level, for its unit fixtures (C-0452 (3)).
+  */
+-export function smoothestLawful(levels: readonly (readonly LatticePoint[])[], start: LatticePoint, dest: LatticePoint | null, obstacles: readonly Seg[], ways: readonly Seg[], outline: readonly XY[] | null): { points: readonly LatticePoint[] | null; level: 0 | 1 | 2; faults: RoadFault[] } {
++export function smoothestLawful(levels: readonly (readonly LatticePoint[])[], start: LatticePoint, dest: LatticePoint | null | 'off', obstacles: readonly Seg[], ways: readonly Seg[], outline: readonly XY[] | null): { points: readonly LatticePoint[] | null; level: 0 | 1 | 2; faults: RoadFault[] } {
+   const faults: RoadFault[] = [];
+   for (let l = 0; l < levels.length; l += 1) {
+     const fault = roadFault(levels[l], start, dest, obstacles, ways, outline);
+@@ -629,6 +660,7 @@ interface Course {
+   readonly wayId: Id;
+   /** 0: the pick itself; n: the n-th of its ranked list (a re-draw). */
+   readonly redraw: number;
++  readonly forked: boolean;
+ }
+ 
+ /** A bucket grid of the lattice's nodes, one spacing per cell. */
+@@ -787,6 +819,155 @@ function routing(state: GrowthState, boundary: StageBoundary, lines: readonly Wa
+   return { mask, outside, cand, sourceOf, outsideSourceOf, addSources, weights, rg, grid, standing, rims, innerReach, outerReach, outsideReach };
+ }
+ 
++/** How far along its road beyond the stage's edge a later road may part from a standing one (cm), and how far from the frame. */
++const FORK_BEYOND_CM = 6_000;
++const FORK_FROM_FRAME_CM = 50_000;
++/** What a metre along the standing road costs a road that parts from it, against a metre of the open ground there. */
++const FORK_ALONG = 0.87;
++/** What a step into a node beside a road costs (within `BESIDE_STEPS` lattice steps). */
++const BESIDE_ROAD = 3;
++const BESIDE_STEPS = 3;
++
++/** Is it a main road (S4's inward `primary` and outward `through`, S5b's `primary`)? */
++const mainRoad = (w: Pick<Way, 'class'>): boolean => w.class === 'primary' || w.class === 'through';
++
++/** Where a road of an unwalled stage may part from a standing main road: per node, its vertex (`Routing.cand`) and the price of the way to it. */
++function forkStarts(state: GrowthState, boundary: StageBoundary, lines: readonly WayLine[], ctx: Routing): Map<number, { readonly cand: number; readonly cost: number }> {
++  const { lattice } = state.slice;
++  const main = new Set(state.ways.filter(mainRoad).map((w) => w.id));
++  // The length along the standing main roads from their last vertex inside the edge: over the network, a vertex the roads share being one.
++  const place = new Map<string, number>();
++  const at: LatticePoint[] = [];
++  const next: [number, number][][] = [];
++  const nodeOf = (q: LatticePoint): number => {
++    const key = `${String(q.x)},${String(q.y)}`;
++    let i = place.get(key);
++    if (i === undefined) {
++      i = at.length;
++      place.set(key, i);
++      at.push(q);
++      next.push([]);
++    }
++    return i;
++  };
++  for (const l of lines) {
++    if (!main.has(l.way)) continue;
++    for (const { points } of l.runs) {
++      for (let i = 1; i < points.length; i += 1) {
++        const a = nodeOf(points[i - 1]);
++        const b = nodeOf(points[i]);
++        const cm = distance(points[i - 1], points[i]);
++        next[a].push([b, cm]);
++        next[b].push([a, cm]);
++      }
++    }
++  }
++  const along = new Float64Array(at.length).fill(Infinity);
++  const heap = new BinaryHeap();
++  at.forEach((q, i) => {
++    if (!insideRing(boundary.set.outline, q)) return;
++    along[i] = 0;
++    heap.push(i, 0);
++  });
++  while (heap.size > 0) {
++    const u = heap.pop();
++    for (const [v, cm] of next[u]) {
++      if (!(along[u] + cm < along[v])) continue;
++      along[v] = along[u] + cm;
++      heap.push(v, along[v]);
++    }
++  }
++  const f = lattice.frame;
++  const g = lattice.graph;
++  const out = new Map<number, { cand: number; cost: number }>();
++  const far = new Map<number, { cand: number; cost: number }>();
++  for (const [n, i] of ctx.outsideSourceOf) {
++    const c = ctx.cand[i];
++    if (!main.has(c.way)) continue;
++    const cm = along[place.get(`${String(c.at.x)},${String(c.at.y)}`) ?? -1] ?? Infinity;
++    if (!(cm >= FORK_BEYOND_CM && cm < Infinity)) continue;
++    let perCm = Infinity;
++    for (let e = g.offsets[n]; e < g.offsets[n + 1]; e += 1) if (g.weights[e] < Infinity) perCm = Math.min(perCm, quot(g.weights[e], lattice.length[e], 'length', 'cost per cm'));
++    if (perCm === Infinity) continue;
++    const start = { cand: i, cost: FORK_ALONG * cm * perCm };
++    out.set(n, start);
++    if (Math.min(c.at.x - f.minX, f.maxX - c.at.x, c.at.y - f.minY, f.maxY - c.at.y) >= FORK_FROM_FRAME_CM) far.set(n, start);
++  }
++  return far.size > 0 ? far : out;
++}
++
++/** The least-cost course over all steps from any of `starts`, each at its own price, to `to`; null: no way, or more than `limit` nodes labelled. */
++function forkCourse(lattice: Lattice, starts: ReadonlyMap<number, { readonly cost: number }>, to: number, factor: StepFactor, limit: number, work: { n: number }): StepCourse | null {
++  const n = lattice.points.length;
++  const dist = new Float64Array(n).fill(Infinity);
++  const prev = new Int32Array(n).fill(-1);
++  const by = new Int8Array(n);
++  const done = new Uint8Array(n);
++  const perCm = leastPerCm(lattice);
++  const heap = new BinaryHeap();
++  let labelled = 0;
++  const push = (v: number): void => {
++    labelled += 1;
++    heap.push(v, dist[v] + perCm * distance(lattice.points[v], lattice.points[to]));
++  };
++  for (const [v, { cost }] of starts) {
++    dist[v] = cost;
++    push(v);
++  }
++  const count = stepsOf(lattice);
++  while (heap.size > 0 && labelled < limit) {
++    const u = heap.pop();
++    if (done[u] === 1) continue;
++    done[u] = 1;
++    if (u === to) {
++      const steps: [number, number][] = [];
++      for (let v = u; prev[v] !== -1; v = prev[v]) steps.push([prev[v], by[v]]);
++      work.n += labelled;
++      const c = written(lattice, steps.reverse(), u, dist[u]);
++      // A loop over the middle node of one of its own long steps is left out: the road is a simple path.
++      const nodes: number[] = [];
++      for (const v of c.nodes) {
++        const p = nodes.indexOf(v);
++        if (p === -1) nodes.push(v);
++        else nodes.length = p + 1;
++      }
++      return { nodes, middles: trueMiddles(lattice, nodes, c.middles), cost: c.cost };
++    }
++    for (let k = 0; k < count; k += 1) {
++      const v = stepEnd(lattice, u, k);
++      if (v === -1 || done[v] === 1) continue;
++      const c = dist[u] + stepCost(lattice, factor, u, k);
++      if (!(c < dist[v])) continue;
++      dist[v] = c;
++      prev[v] = u;
++      by[v] = k;
++      push(v);
++    }
++  }
++  work.n += labelled;
++  return null;
++}
++
++/** Marks in `into` every node within `BESIDE_STEPS` lattice steps of `from`. */
++function markBeside(lattice: Lattice, into: Uint8Array, from: Iterable<number>): void {
++  let ring = [...from];
++  for (const u of ring) into[u] = 1;
++  const seen = new Set(ring);
++  for (let s = 0; s < BESIDE_STEPS; s += 1) {
++    const more: number[] = [];
++    for (const u of ring) {
++      for (let d = 0; d < 6; d += 1) {
++        const v = lattice.adjacency[6 * u + d];
++        if (v === -1 || seen.has(v)) continue;
++        seen.add(v);
++        into[v] = 1;
++        more.push(v);
++      }
++    }
++    ring = more;
++  }
++}
++
+ /**
+  * Each pick's course (S5b; see the header), in pick order: the search from every junction candidate's ring node to the
+  * destination's inside node within the ring, then from its outside node outside the stage to the rim at the radial
+@@ -809,6 +990,7 @@ function courses(
+   k: number,
+   boundary: StageBoundary,
+   walled: boolean,
++  starts: ReadonlyMap<number, { readonly cand: number; readonly cost: number }>,
+   picks: readonly MainRoadPick[],
+   ctx: Routing,
+   unserved: Unserved[],
+@@ -862,7 +1044,71 @@ function courses(
+     }
+     return out0;
+   };
+-  /** One candidate's course, or why it has none. */
++  const nearCm = site.tables.table('ways').num('primary', 'separationM') * 100;
++  const deck = state.rg.deckOf;
++  /** A course laid again where it turns back or comes near itself, over nodes of `within`, off the standing ways and the decks, its ends kept. */
++  const calm = (part: readonly number[], within: Uint8Array, ends: { before?: number; after?: number }, middles: readonly number[] = []): { nodes: readonly number[]; middles: readonly number[] } => {
++    const weight: CourseWeight = (e, _u, w) => (within[w] !== 1 || !(weights[e] < Infinity) || deck[e] !== -1 ? Infinity : lattice.graph.weights[e]);
++    const r = calmCourse(lattice, weight, part, { nearCm, middles, limit, ...ends });
++    work.n += r.settled;
++    return r;
++  };
++  // The nodes beside a road: a road that forks pays more there, so it leaves the old one soon and keeps off its fellows.
++  const beside = new Uint8Array(pts.length);
++  if (!walled) markBeside(lattice, beside, starts.keys());
++  const taken = new Set<number>();
++  /** The course's points, a long step's middle node on the step's line but where another road stands on it or `stay` holds it. */
++  const lineOf = (nodes: readonly number[], middles: readonly number[], stay: ReadonlySet<number>): LatticePoint[] => {
++    const free = trueMiddles(lattice, nodes, middles).filter((w) => !taken.has(w) && !stay.has(w));
++    return laidPoints(lattice, nodes, free).map((q) => ({ x: Math.round(q.x), y: Math.round(q.y) }) as LatticePoint);
++  };
++  /** The point the frame end of a line takes: on the frame's line, and whether it comes after the last node or in its place. */
++  const frameEnd = (line: LatticePoint[], held: boolean[]): void => {
++    const last = line[line.length - 1];
++    const prev = line[line.length - 2];
++    const d = unitOf({ x: last.x - prev.x, y: last.y - prev.y });
++    const f = d === null ? null : toFrame(last, d, site.frameRing);
++    if (f === null) return;
++    const on = { x: Math.round(f.x), y: Math.round(f.y) } as LatticePoint;
++    if (Math.abs(f.x - last.x) >= 100 || Math.abs(f.y - last.y) >= 100) {
++      line.push(on);
++      held.push(true);
++    } else line[line.length - 1] = on;
++  };
++  /** A course's line made smooth and lawful, or why none of its forms is. */
++  const lay = (pick: MainRoadPick, from: { way: Id; at: LatticePoint }, nodes: number[], first: LatticePoint | null, line: LatticePoint[], held: boolean[], dest: LatticePoint | null | 'off', outline: readonly XY[]): Course | Miss => {
++    frameEnd(line, held);
++    // Consecutive duplicates dropped (the junction vertex may stand on its node).
++    const lat0: LatticePoint[] = [];
++    const held0: boolean[] = [];
++    line.forEach((p, i) => {
++      if (lat0.length > 0 && same(lat0[lat0.length - 1], p)) return;
++      lat0.push(p);
++      held0.push(held[i]);
++    });
++    const sm = simplifyChain(lat0, held0, { minSegmentCm: lattice.spacingCm, obstacles: obstacleRings });
++    const fin = finishChain(sm, { chaikinPasses, minRadiusCm: minRadius });
++    // The lattice course's last resort: the course's first node kept after the way vertex (its first step then the
++    // short one beside the way).
++    const lat1 = first !== null && !same(from.at, first) ? [lat0[0], first, ...lat0.slice(1)] : lat0;
++    const ways = [...standing, ...out.flatMap((x) => segsOf(x.points, false))];
++    const chosen = smoothestLawful([fin.points, sm.points, lat0, lat1], from.at, dest, obstacles, ways, outline);
++    if (chosen.points === null) return { why: 'invalid', faults: chosen.faults };
++    return { pick, nodes, points: chosen.points.slice(), level: chosen.level, from, wayId: `way:${String(wayN + out.length)}`, redraw: 0, forked: dest === 'off' };
++  };
++  /** An unwalled stage's course from a standing road to the frame at the pick's bearing (see `forkStarts`), or why it has none. */
++  const fork = (pick: MainRoadPick, outline: readonly XY[]): Course | Miss => {
++    if (starts.size === 0) return { why: 'no_source' };
++    const factor: StepFactor = (e, u, w) => (outside[u] !== 1 || outside[w] !== 1 || !(weights[e] < Infinity) || deck[e] !== -1 ? Infinity : beside[w] === 1 ? BESIDE_ROAD : 1);
++    const found = forkCourse(lattice, starts, rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg), factor, limit, work);
++    if (found === null || found.nodes.length < 3) return { why: 'outer' };
++    const c = calm(found.nodes, outside, {}, found.middles);
++    const from = cand[(starts.get(found.nodes[0]) as { cand: number }).cand];
++    const line = lineOf(c.nodes, c.middles, new Set());
++    line[0] = from.at;
++    return lay(pick, from, c.nodes.slice(), pts[c.nodes[0]], line, line.map((_, i) => i === 0), 'off', outline);
++  };
++  /** One candidate's course through its destination, or why it has none. */
+   const attempt = (pick: MainRoadPick, outline: readonly XY[]): Course | Miss => {
+     const leaves = pick.outside ? outsideSourceOf : sourceOf;
+     const sources = [...leaves.keys()].sort((a, b) => a - b);
+@@ -874,38 +1120,48 @@ function courses(
+     };
+     // Outward at the radial bearing, else to the nearest frame (S3 (5)'s least-cost outward direction).
+     const outward = (): number[] | null => search([v], [rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg)], outside, 'out') ?? search([v], rims, outside, 'out-frame');
+-    let inNodes: number[] | null;
+-    let outNodes: number[] | null;
++    let inNodes: readonly number[] | null;
++    let outNodes: readonly number[] | null;
++    let inMiddles: readonly number[] = [];
++    let outMiddles: readonly number[] = [];
+     if (pick.outside) {
+       // The way to the frame first, then the way to its first node off all its others: the road does not meet itself.
+       outNodes = outward();
+       if (outNodes === null) return { why: 'outer' };
++      ({ nodes: outNodes, middles: outMiddles } = calm(outNodes, outside, {}));
+       const off = Uint8Array.from(outside);
+       for (const w of outNodes) off[w] = 0;
+       off[v] = 1;
+       inNodes = search(sources.filter((w) => off[w] === 1), [v], off, 'in');
+       if (inNodes === null) return { why: 'inner' };
++      ({ nodes: inNodes, middles: inMiddles } = calm(inNodes, off, outNodes.length > 1 ? { after: outNodes[1] } : {}));
+       outNodes = outNodes.slice(1);
+     } else {
+       // A walled stage's road reaches its gate square to the boundary: its last `APPROACH_NODES` steps run straight in
+       // from the destination's inside node, each the most inward open neighbour in the ring (C-0244), so the wall,
+-      // which departs from the boundary by up to its band, crosses the road once, at its gate.
++      // which departs from the boundary by up to its band, crosses the road once, at its gate. They are not laid again.
+       const approach = walled ? approachOf(u, pick.at) : [u];
+       const innerMask = approach.length > 1 ? Uint8Array.from(mask) : mask;
+       for (let i = 0; i + 1 < approach.length; i += 1) innerMask[approach[i]] = 0;
+       const found = search(sources, [approach[approach.length - 1]], innerMask, 'in');
+       if (found === null) return { why: 'inner' };
+-      inNodes = [...found, ...approach.slice(0, -1).reverse()];
++      const inner = calm(found, innerMask, { after: approach.length > 1 ? approach[approach.length - 2] : v });
++      inNodes = [...inner.nodes, ...approach.slice(0, -1).reverse()];
++      inMiddles = inner.middles;
+       outNodes = outward();
+       if (outNodes === null) return { why: 'outer' };
++      ({ nodes: outNodes, middles: outMiddles } = calm(outNodes, outside, { before: u }));
+     }
+     const from = cand[leaves.get(inNodes[0]) as number];
+     // The polyline: the way vertex in place of the course's first node (the node beside it), the rest of the inner
+     // course, the destination, the outer course, the frame.
++    const stay = pick.outside ? new Set<number>() : new Set([...inNodes.slice(-2), ...outNodes.slice(0, 2)]);
++    const inLine = lineOf(inNodes, inMiddles, stay);
++    const outLine = lineOf(pick.outside ? [v, ...outNodes] : outNodes, outMiddles, stay).slice(pick.outside ? 1 : 0);
+     const line: LatticePoint[] = [from.at];
+     const held: boolean[] = [true];
+     for (let i = inNodes.length > 1 ? 1 : 0; i < inNodes.length; i += 1) {
+-      line.push(pts[inNodes[i]]);
++      line.push(inLine[i]);
+       held.push(inNodes.length - 1 - i < WAY_SPAN_NODES);
+     }
+     // The destination: the contour vertex between the two courses; of a road that stays outside, the inner course's last node.
+@@ -914,37 +1170,13 @@ function courses(
+       held.push(true);
+     }
+     for (let i = 0; i < outNodes.length; i += 1) {
+-      line.push(pts[outNodes[i]]);
++      line.push(outLine[i]);
+       held.push(i < WAY_SPAN_NODES);
+     }
+-    const last = line[line.length - 1];
+-    const prev = line[line.length - 2];
+-    const d = unitOf({ x: last.x - prev.x, y: last.y - prev.y });
+-    const f = d === null ? null : toFrame(last, d, site.frameRing);
+-    if (f !== null && (Math.abs(f.x - last.x) >= 100 || Math.abs(f.y - last.y) >= 100)) {
+-      line.push({ x: Math.round(f.x), y: Math.round(f.y) } as LatticePoint);
+-      held.push(true);
+-    }
+-    // Consecutive duplicates dropped (the junction vertex may stand on its node).
+-    const lat0: LatticePoint[] = [];
+-    const held0: boolean[] = [];
+-    line.forEach((p, i) => {
+-      if (lat0.length > 0 && same(lat0[lat0.length - 1], p)) return;
+-      lat0.push(p);
+-      held0.push(held[i]);
+-    });
+-    const sm = simplifyChain(lat0, held0, { minSegmentCm: lattice.spacingCm, obstacles: obstacleRings });
+-    const fin = finishChain(sm, { chaikinPasses, minRadiusCm: minRadius });
+-    // The lattice course's last resort: the course's first node kept after the way vertex (its first step then the
+-    // short one beside the way).
+-    const lat1 = inNodes.length > 1 && !same(from.at, pts[inNodes[0]]) ? [lat0[0], pts[inNodes[0]], ...lat0.slice(1)] : lat0;
+-    const ways = [...standing, ...out.flatMap((x) => segsOf(x.points, false))];
+-    const chosen = smoothestLawful([fin.points, sm.points, lat0, lat1], from.at, walled ? pick.at : null, obstacles, ways, outline);
+-    if (chosen.points === null) return { why: 'invalid', faults: chosen.faults };
+-    return { pick, nodes: [...inNodes, ...outNodes], points: chosen.points.slice(), level: chosen.level, from, wayId: `way:${String(wayN + out.length)}`, redraw: 0 };
++    return lay(pick, from, [...inNodes, ...outNodes], inNodes.length > 1 ? pts[inNodes[0]] : null, line, held, walled ? pick.at : null, outline);
+   };
+   // What the outline keeps as vertices, and the outline with them: a road that stays outside leaves at no contour vertex.
+-  const pins: LatticePoint[] = picks.filter((p) => !p.outside).map((p) => p.at);
++  const pins: LatticePoint[] = walled ? picks.filter((p) => !p.outside).map((p) => p.at) : [];
+   let outline: readonly XY[] = boundary.set.outline;
+   const edgeOpenNow = (u: number, v: number): boolean => {
+     for (let d = 0; d < 6; d += 1) if (lattice.adjacency[6 * u + d] === v) return lattice.slot[6 * u + d] !== -1 && weights[lattice.slot[6 * u + d]] < Infinity;
+@@ -962,15 +1194,19 @@ function courses(
+     /** One candidate of the list: laid, routed and failed, or passed over. */
+     const take = (a: number): 'laid' | 'failed' | 'passed' => {
+       const c = pick.alternatives[a];
++      if (!walled) {
++        const r = fork({ ...pick, ...c }, outline);
++        if (!('why' in r)) return laidAs(r, a);
++      }
+       if (gates.some((q) => d2(q, c.at) <= apart2)) {
+         twin = true;
+         return 'passed';
+       }
+       if (!c.outside && !edgeOpenNow(c.edge[0], c.edge[1])) return 'passed';
+-      const pinned = a === 0 || c.outside;
++      const pinned = c.outside || (walled && a === 0);
+       const now = pinned ? outline : outlineOf([...pins, c.at]);
+       // A vertex more turns the outline about it: the roads laid already must meet it as they may.
+-      const stands = pinned || out.every((x) => keepsOutline(x.points, walled ? x.pick.at : null, now));
++      const stands = pinned || out.every((x) => keepsOutline(x.points, x.forked ? 'off' : walled ? x.pick.at : null, now));
+       const r: Course | Miss = stands ? attempt({ ...pick, ...c }, now) : { why: 'invalid', faults: ['outline'] };
+       if ('why' in r) {
+         miss ??= r;
+@@ -979,7 +1215,12 @@ function courses(
+       }
+       if (!pinned) pins.push(c.at);
+       outline = now;
++      return laidAs(r, a);
++    };
++    const laidAs = (r: Course, a: number): 'laid' => {
+       const course: Course = { ...r, redraw: a };
++      for (const w of course.nodes) taken.add(w);
++      if (!walled) markBeside(lattice, beside, course.nodes);
+       out.push(course);
+       blockEdges(weights, lattice, grid, segsOf(course.points, false));
+       // The road stands for the later picks: its vertices (but its two junctions) are candidate junctions.
+@@ -1061,13 +1302,13 @@ function commitRoads(state: GrowthState, k: number, kept: readonly Course[]): Ke
+       spine: { role: 'way', entity: wayId },
+       width: width as Cm,
+       from: { kind: 'junction', id: jFrom },
+-      to: { kind: 'bearing', bearingCdeg: bearingCdeg(end.x - x.pick.at.x, end.y - x.pick.at.y) as Cdeg },
++      to: { kind: 'bearing', bearingCdeg: (x.forked ? bearingCdeg(end.x - x.from.at.x, end.y - x.from.at.y) : bearingCdeg(end.x - x.pick.at.x, end.y - x.pick.at.y)) as Cdeg },
+       growthStage: k,
+       epoch: 0,
+       provisional: false,
+       lifecycle: generated(0),
+     };
+-    roads.push({ way, stage: k, pick: x.pick, nodes: x.nodes, points: pts, from: { way: x.from.way, junction: jFrom, at: x.from.at }, end: jEnd, level: x.level });
++    roads.push({ way, stage: k, pick: x.pick, nodes: x.nodes, points: pts, from: { way: x.from.way, junction: jFrom, at: x.from.at }, end: jEnd, level: x.level, forked: x.forked });
+   });
+   const committed = state.kernel.tx({
+     key: state.key,
+@@ -1084,6 +1325,7 @@ function commitRoads(state: GrowthState, k: number, kept: readonly Course[]): Ke
+   // The destination as the arena placed it (the gate the trace pins there reads the vertex itself).
+   const p = state.kernel.plat(state.key);
+   const placedRoads = roads.map((r) => {
++    if (r.forked) return r;
+     const res = state.kernel.resolve({ role: 'way', entity: r.way.id }, state.key);
+     if (res.view !== 'edges') return r;
+     let best: LatticePoint = r.pick.at;
+@@ -1113,7 +1355,11 @@ function commitRoads(state: GrowthState, k: number, kept: readonly Course[]): Ke
+ 
+ /** The stream S5b's picks draw from outside the pipeline's runner: the town root's `growth.mainroad` under S5. */
+ export function mainRoadStream(slice: S3Slice): Stream {
+-  return createRng().stream(slice.site.townKey, STAGES.S5 as StageId, CONCERNS['growth.mainroad'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
++  return concernStream(slice, 'growth.mainroad');
++}
++
++function concernStream(slice: S3Slice, concern: 'growth.mainroad' | 'growth.weight'): Stream {
++  return createRng().stream(slice.site.townKey, STAGES.S5 as StageId, CONCERNS[concern], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
+ }
+ 
+ /**
+@@ -1150,14 +1396,85 @@ function heldEnclosure(state: GrowthState): Uint8Array {
+  * hold more than stages 1 … k ask (then `t_k` is 0 and the land the held set's, over `askedCm2`); the enclosure's land, the
+  * land the stage adds and the fold read the previous selection, the held nodes being land the stage adds.
+  */
+-function heldBoundary(state: GrowthState, k: number, walled: boolean): StageBoundary {
++function heldBoundary(state: GrowthState, k: number, walled: boolean, weightStream: Stream): { boundary: StageBoundary; ribbon: RibbonReport | null } {
+   const land = state.slice.site.land;
+   const reachCm = edgeReachCm(state.slice.site);
+-  if (!walled) return stageBoundary(state.field, k, land, { enclosure: state.enclosure, spanReachCm: reachCm });
++  if (!walled) {
++    if (lastWall(state) !== null) return ribbonBoundary(state, k, reachCm, weightStream);
++    return { boundary: stageBoundary(state.field, k, land, { enclosure: state.enclosure, spanReachCm: reachCm }), ribbon: null };
++  }
+   const b = stageBoundary(state.field, k, land, { enclosure: heldEnclosure(state), roundReachCm: reachCm });
+   const enclosureCm2 = landOf(state.field, state.enclosure);
+   const addedCm2 = b.landCm2 - enclosureCm2;
+-  return { ...b, enclosureCm2, addedCm2, folded: b.capped && addedCm2 <= 0 };
++  return { boundary: { ...b, enclosureCm2, addedCm2, folded: b.capped && addedCm2 <= 0 }, ribbon: null };
++}
++
++/** The roads a ribbon's draw has numbers for: its block is always whole, the fall and one a road. */
++const RIBBON_ROADS = 64;
++
++/** The standing main roads by their lattice courses, in the order the draw reads them: S4's outward ones by gate, then S5b's as committed. */
++function standingRoads(state: GrowthState): { roads: StandingRoad[]; old: number } {
++  const roads: StandingRoad[] = [...state.outward, ...state.stages.flatMap((st) => st.roads)];
++  if (roads.length > RIBBON_ROADS) throw new RangeError(`S5a: ${String(roads.length)} standing main roads, and the draw has numbers for ${String(RIBBON_ROADS)}`);
++  return { roads, old: state.outward.length };
++}
++
++/**
++ * The boundary of an unwalled stage outside a wall: its land lies along the roads that leave the last wall (`ribbonField`), shared
++ * unevenly. The town draws a fall r, every road a number; ranked, the roads of S4 first, each has r times the weight of the one before
++ * it, and one whose part would be under `gateLaw.outsideLeastHa` has none, so its gate stands bare. Along the wall between the gates a
++ * few rows of plots (./wallside.ts) come out of the same land.
++ */
++function ribbonBoundary(state: GrowthState, k: number, reachCm: number, stream: Stream): { boundary: StageBoundary; ribbon: RibbonReport } {
++  const site = state.slice.site;
++  const { enclosure } = state;
++  const draws = Array.from({ length: 1 + RIBBON_ROADS }, () => stream.float01());
++  const rowDraws = Array.from({ length: WALLSIDE_DRAWS }, () => stream.float01());
++  const law = site.tables.table('walls');
++  const [lo, hi] = law.pair('gateLaw', 'outsideFall');
++  const fall = lo + (hi - lo) * draws[0];
++  const { roads, old } = standingRoads(state);
++  const rank = [...new Set(ribbonSources(enclosure, roads).values())].sort((x, y) => Number(x >= old) - Number(y >= old) || draws[1 + y] - draws[1 + x] || x - y);
++  let asked = -landOf(state.field, enclosure);
++  for (let j = 0; j < k; j += 1) asked += site.land.stagesHa[j] * HA_CM2;
++  const weights = roads.map(() => 0);
++  let w = 1;
++  let sum = 0;
++  for (const i of rank) {
++    weights[i] = w;
++    sum += w;
++    w *= fall;
++  }
++  const least = law.num('gateLaw', 'outsideLeastHa') * HA_CM2;
++  for (let n = rank.length; n > 1 && weights[rank[n - 1]] * asked < least * sum; n -= 1) {
++    sum -= weights[rank[n - 1]];
++    weights[rank[n - 1]] = 0;
++  }
++  const field = ribbonField(state.field, enclosure, roads, site.tables.table('regimes').num(site.land.regimes[k - 1], 'a'), weights);
++  const laid = (T: Field): StageBoundary => ({ ...stageBoundary(T, k, site.land, { enclosure, spanReachCm: reachCm }), ribbon: true });
++  const plain = laid(field);
++  const lines = wayLines(state.kernel, state.ways.filter(mainRoad).map((x) => x.id), state.key);
++  const rows = wallside({ lattice: field.lattice, wall: lastWall(state) as readonly LatticePoint[], boundary: plain, enclosure, askedCm2: asked, roads, lines, tables: site.tables, rung: site.rung, draws: rowDraws });
++  let boundary = plain;
++  if (rows.nodes.length > 0) {
++    // The rows' land is taken first and out of the same share: the copy is the boundary's source, so the top-up reads it too.
++    const T = Float64Array.from(field.T);
++    const from = Int32Array.from(field.from);
++    for (const u of rows.nodes) {
++      T[u] = 0;
++      from[u] = -1;
++    }
++    const copy: RibbonField = { ...field, T, from };
++    boundary = { ...laid(copy), lanes: rows.lanes };
++  }
++  const { from } = boundary.source as RibbonField;
++  const { lattice } = field;
++  const cells = roads.map(() => 0);
++  boundary.set.selected.forEach((on, u) => {
++    if (on === 1 && from[u] >= 0 && lattice.interior[u] === 1 && lattice.water[u] === 0) cells[from[u]] += 1;
++  });
++  const report = rank.map((place, i) => ({ place, rank: i, weight: weights[place], landHa: quot(cells[place] * lattice.cellAreaCm2, HA_CM2, 'area', 'land in ha') }));
++  return { boundary, ribbon: { fall, roads: report, rows: rows.report } };
+ }
+ 
+ /**
+@@ -1165,13 +1482,13 @@ function heldBoundary(state: GrowthState, k: number, walled: boolean): StageBoun
+  * destinations kept, its crossings, picks, roads and the unserved), T re-settled by the new roads. A folded stage is
+  * recorded with its quota moved to the last stage with land. Refused with the kernel's code when S5b's batch is.
+  */
+-export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): KernelResult<GrowthStage> {
++export function mainRoadsStep(state: GrowthState, k: number, stream: Stream, weightStream: Stream = concernStream(state.slice, 'growth.weight')): KernelResult<GrowthStage> {
+   const site = state.slice.site;
+   const K = site.land.stagesHa.length;
+   if (!(Number.isInteger(k) && k >= 2 && k <= K)) throw new RangeError(`mainRoadsStep: k is a stage 2 … ${String(K)}, got ${String(k)}`);
+   if (state.stages.length !== k - 1) throw new RangeError(`mainRoadsStep: stage ${String(k)} follows stage ${String(state.stages.length)}`);
+   const walled = stageWalled(site, k);
+-  const b0 = heldBoundary(state, k, walled);
++  const { boundary: b0, ribbon } = heldBoundary(state, k, walled, weightStream);
+   const rec: GrowthStage = {
+     k,
+     regime: site.land.regimes[k - 1],
+@@ -1185,6 +1502,7 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
+     short: 0,
+     roads: [],
+     unserved: [],
++    ribbon,
+     lowered: 0,
+     trace: null,
+     gates: [],
+@@ -1199,10 +1517,14 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
+   }
+   const centre = site.centre;
+   const lines = wayLines(state.kernel, state.ways.map((w) => w.id), state.key);
+-  // c: the standing ways' crossings of the boundary as picked, a graze no crossing (C-0452 (9)).
+-  const c0 = crossingsThrough(b0.set.outline, lines, centre);
++  // c: the standing ways' crossings of the boundary as picked, a graze no crossing (C-0452 (9)); a ribbon's edge runs out and back
++  // along the roads, so its stage reads the edge of the last stage with land before it, for c as for N_k, and there the main roads
++  // alone: the side streets of the walled town run on across that edge to the wall.
++  const before = state.stages[state.lastWithLand - 1].boundary;
++  const main = new Set(state.ways.filter(mainRoad).map((w) => w.id));
++  const c0 = b0.ribbon === true && before !== null ? crossingsThrough(before.set.outline, lines.filter((l) => main.has(l.way)), centre) : crossingsThrough(b0.set.outline, lines, centre);
+   rec.crossings = c0;
+-  rec.count = mainRoadCount(site, k, b0);
++  rec.count = mainRoadCount(site, k, b0, before ?? undefined);
+   const ctx = routing(state, b0, lines);
+   const lat = state.slice.lattice;
+   const edgeOpen = (u: number, v: number): boolean => {
+@@ -1213,10 +1535,10 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
+   rec.picks = picks;
+   rec.short = Math.max(0, rec.count.n - c0.length) - picks.length;
+   // The boundary with the destinations kept as outline vertices (the selection unchanged).
+-  const pinned = picks.filter((p) => !p.outside).map((p) => p.at);
++  const pinned = walled ? picks.filter((p) => !p.outside).map((p) => p.at) : [];
+   const b1 = pinned.length === 0 ? b0 : withPins(b0, pinned);
+   rec.boundary = b1;
+-  const routed = courses(state, k, b1, walled, picks, ctx, rec.unserved, (pins) => withPins(b0, pins).set.outline, rec.count.n, c0);
++  const routed = courses(state, k, b1, walled, walled ? new Map() : forkStarts(state, b0, lines, ctx), picks, ctx, rec.unserved, (pins) => withPins(b0, pins).set.outline, rec.count.n, c0);
+   const cs = routed.courses;
+   // A re-drawn destination is kept as an outline vertex too (the selection unchanged).
+   if (routed.pins.length > pinned.length) rec.boundary = withPins(b0, routed.pins);
+@@ -1445,7 +1767,7 @@ export function s5bStage(k: number): Stage<S5Input, GrowthStage, EnceinteEnv> {
+     version: '1',
+     inputs: ['s5.growth'],
+     outputs: ['s5.growth', 'ways', 'junctions'],
+-    streamKeys: ['growth.mainroad'],
++    streamKeys: ['growth.mainroad', 'growth.weight'],
+     invariants: [],
+     ladder: [{ failureClass: 'F-ROUTE', rungs: ['another_site', 'extra_bridge', 'slope', 'unserved'] }],
+     workLimits: laws(),
+@@ -1456,8 +1778,8 @@ export function s5bStage(k: number): Stage<S5Input, GrowthStage, EnceinteEnv> {
+     txForm: 'declared' as const,
+     inputsOf,
+     run(input: S5Input, ctx: StageContext<EnceinteEnv>): KernelResult<GrowthStage> {
+-      const concern = CONCERNS['growth.mainroad'];
+-      return mainRoadsStep(input.growth, k, ctx.stream(concern, TOWN_HANDLE, ctx.streamOpts(concern, TOWN_HANDLE)));
++      const of = (concern: 'growth.mainroad' | 'growth.weight'): Stream => ctx.stream(CONCERNS[concern], TOWN_HANDLE, ctx.streamOpts(CONCERNS[concern], TOWN_HANDLE));
++      return mainRoadsStep(input.growth, k, of('growth.mainroad'), of('growth.weight'));
+     },
+   });
+ }
+diff --git a/plat/packages/layout/src/growth/proposals.ts b/plat/packages/layout/src/growth/proposals.ts
+index e55c716f..f9709af7 100644
+--- a/plat/packages/layout/src/growth/proposals.ts
++++ b/plat/packages/layout/src/growth/proposals.ts
+@@ -55,7 +55,7 @@ import type { EnceinteEnv } from '../enceinte/types.js';
+ import { generated } from '../enceinte/water.js';
+ import { bearingCdeg, insideRing, PI, quot } from '../siting/geom.js';
+ import type { S3Slice } from '../siting/types.js';
+-import { HA_CM2, wayLines, type StageBoundary } from './boundary.js';
++import { HA_CM2, wayLines, type StageBoundary, type GivenLane } from './boundary.js';
+ import { headingModel, headingStep, initialCurvature, RAD_PER_CDEG, wrapAngle, type HeadingModel } from './heading.js';
+ import { crossingMatrix, FeatureIndex, legal, streetOrigin, type Accepted, type EndKind, type Feature, type LegalityContext, type LegalityRules, type StreetOrigin, type XY } from './legality.js';
+ import { s5bWorkLimit, type GrowthStage, type GrowthState, type S5Input } from './mainRoads.js';
+@@ -271,6 +271,8 @@ export interface GrowthArea {
+    * every street it accepted, pruned ones included, so no lineage key of the growth stage is reused (§6.3).
+    */
+   readonly firstIndex?: number;
++  /** The lanes whose lines the stage's boundary gives (./wallside.ts), laid before the queue starts. Absent: none. */
++  readonly lanes?: readonly GivenLane[];
+ }
+ 
+ /** The number after an id's prefix (`way:12` → 12), −1 when it has another form. */
+@@ -459,6 +461,7 @@ export function growthArea(state: GrowthState, k: number, opts: GrowthAreaOption
+     unit: growthStageLineage(key, k, reroll),
+     reroll,
+     firstIndex: opts.firstIndex ?? 0,
++    ...(boundary.lanes === undefined ? {} : { lanes: boundary.lanes }),
+   };
+ }
+ 
+@@ -680,6 +683,36 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
+       return true;
+     };
+ 
++    // The lanes given, first: each one street from a standing road to its dead end. A refused one is reported by its code.
++    for (const { way: parent, points } of area.lanes ?? []) {
++      const wayId = `way:${String(nextWay)}`;
++      const last = points.length - 1;
++      const ends = [nextJunction, nextJunction + 1].map((n, i): Knot => ({ index: i * last, role: 'junction', ordinal: 0, entity: `junction:${String(n)}` }));
++      const res = insertDefault(points, wayId, ends);
++      if (!res.ok) {
++        rec.refused[`lane ${res.code}`] = (rec.refused[`lane ${res.code}`] ?? 0) + 1;
++        continue;
++      }
++      nextWay += 1;
++      const from = newJunction(points[0], [parent, wayId], 'T').id;
++      const to = newJunction(points[last], [wayId], 'end').id;
++      const way: Way = {
++        id: wayId,
++        class: 'lane',
++        spine: { role: 'way', entity: wayId },
++        width: widthOf('lane') as Cm,
++        from: { kind: 'junction', id: from },
++        to: { kind: 'junction', id: to },
++        growthStage: area.k,
++        epoch: 0,
++        provisional: false,
++        lifecycle: generated(0),
++      };
++      const at = (area.firstIndex ?? 0) + rec.streets.length;
++      rec.streets.push({ way, lineage: lineageHash({ arena: key, unit: area.unit, stage: STAGES.S5 as StageId, epoch: 0, index: at, reroll: area.reroll }), index: at, proposal: -1, parent, points: points.slice(), ends: 'dead', meets: null, provisional: false });
++      for (let i = 1; i <= last; i += 1) index.add({ a: points[i - 1], b: points[i], kind: 'way', way: wayId, cls: 'lane' });
++    }
++
+     while (queue.size > 0) {
+       if (!charge('growth.proposals')) break;
+       const P = all[queue.pop()];
+diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
+index 4c2fb522..34d959d6 100644
+--- a/plat/packages/layout/src/pipeline/base.ts
++++ b/plat/packages/layout/src/pipeline/base.ts
+@@ -706,8 +706,11 @@ interface S6In {
+   readonly resources?: SiteResources;
+ }
+ 
+-/** The stages' outlines k = 1 … K (a folded stage's is the stage before's), the last with land's, and the wall lines. */
+-function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: LatticePoint[][]; boundary: LatticePoint[]; walls: WallLine[] } | null {
++/**
++ * The stages' outlines k = 1 … K (a folded stage's is the stage before's), the last with land's and whether that one is a
++ * ribbon outside a wall, and the wall lines.
++ */
++function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: LatticePoint[][]; boundary: LatticePoint[]; ribbon: boolean; walls: WallLine[] } | null {
+   const outlines: LatticePoint[][] = [];
+   for (const st of state.stages) {
+     if (st.boundary !== null) outlines.push(st.boundary.set.outline.slice());
+@@ -716,7 +719,7 @@ function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: Latti
+   const last = state.stages[state.lastWithLand - 1]?.boundary ?? null;
+   if (last === null) return null;
+   const walls: WallLine[] = state.stages.filter((st) => st.wall !== null).map((st) => ({ enceinte: st.trace === null ? commit.enceinte.id : st.trace.enceinte.id, line: (st.wall as LatticePoint[]).slice() }));
+-  return { outlines, boundary: last.set.outline.slice(), walls };
++  return { outlines, boundary: last.set.outline.slice(), ribbon: last.ribbon === true, walls };
+ }
+ 
+ /**
+@@ -743,6 +746,7 @@ export function baseS6Input(input: S6In, kernel: Kernel, ctx: Pick<PipelineConte
+     reroll: ctx.streamOpts(CONCERNS['district.seed'], TOWN_ROOT).reroll,
+     rung: input.slice.site.rung,
+     boundary: o.boundary,
++    ...(o.ribbon ? { ribbon: true } : {}),
+     frame: input.slice.site.frameRing,
+     stageBoundaries: o.outlines,
+     ways,
+diff --git a/plat/packages/layout/test/pipeline/base/run.test.ts b/plat/packages/layout/test/pipeline/base/run.test.ts
+index 0e1312fe..6a5662cb 100644
+--- a/plat/packages/layout/test/pipeline/base/run.test.ts
++++ b/plat/packages/layout/test/pipeline/base/run.test.ts
+@@ -328,6 +328,13 @@ describe("S3's planned water and S6's input are composed from what S1 and S5 com
+     const last = state.stages[state.lastWithLand - 1].boundary;
+     expect(last).not.toBeNull();
+     expect(inp.boundary).toEqual(last?.set.outline);
++    // S6 is told of a ribbon by the last boundary's own word, and of nothing else (M0-e-04 S8).
++    expect(inp.ribbon).toBe(last?.ribbon === true ? true : undefined);
++    for (const ribbon of [true, false]) {
++      const stages = state.stages.map((st, i) => (i !== state.lastWithLand - 1 || st.boundary === null ? st : { ...st, boundary: { ...st.boundary, ribbon } }));
++      const told = baseS6Input({ bp: { ...FLAT, seed: 1 }, slice, commit, state: { ...state, stages }, water: { bodies: [], bridges: [] }, terrain: slice.site.terrain }, r.model.kernel, ctx);
++      expect(told.ok && told.value.ribbon).toBe(ribbon ? true : undefined);
++    }
+     expect(inp.stageBoundaries).toHaveLength(state.stages.length);
+     state.stages.forEach((st, i) => {
+       if (st.boundary !== null) expect(inp.stageBoundaries?.[i]).toEqual(st.boundary.set.outline);
+diff --git a/plat/packages/tables/data/ladder.json b/plat/packages/tables/data/ladder.json
+index d73b95a0..7a87ecd9 100644
+--- a/plat/packages/tables/data/ladder.json
++++ b/plat/packages/tables/data/ladder.json
+@@ -51,7 +51,7 @@
+       "stageRows.regimes": {"value": ["dense_core", "walled_rings", "ribbon"], "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false},
+       "stageRows.oneWallShare": {"value": 0.3333333333333333, "unit": "share", "provenance": "own", "calibratable": false, "note": "the count of walls and the growth of the walled land between two of them, read from walled towns of the time (docs/validation/wall-rings-2026-12-23/); one third to the last bit of a double"},
+       "stageRows.wallGrowth": {"value": [2, 5], "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the count of walls and the growth of the walled land between two of them, read from walled towns of the time (docs/validation/wall-rings-2026-12-23/)"},
+-      "stageRows.outsideShare": {"value": [0.05, 0.3], "unit": "share", "provenance": "own", "calibratable": false, "note": "the share of a city's land outside its last wall, drawn a town; read from old towns, its upper end held down until large suburbs have lanes of their own (docs/validation/outside-the-walls-2026-12-23/)"},
++      "stageRows.outsideShare": {"value": [0.25, 0.45], "unit": "share", "provenance": "own", "calibratable": false, "note": "the share of a city's land outside its last wall, drawn a town; read from old towns, its upper end held down until large suburbs have lanes of their own (docs/validation/outside-the-walls-2026-12-23/)"},
+       "budgets": {"value": "budgets.CITY", "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false},
+       "granularity.frontageScale": {"value": 1.0, "unit": "ratio", "provenance": "architecture 2026-09-25", "calibratable": true},
+       "granularity.depthScale": {"value": 1.0, "unit": "ratio", "provenance": "architecture 2026-09-25", "calibratable": true},
+diff --git a/plat/packages/layout/src/growth/wallside.ts b/plat/packages/layout/src/growth/wallside.ts
+new file mode 100644
+index 00000000..d88aadb4
+--- /dev/null
++++ b/plat/packages/layout/src/growth/wallside.ts
+@@ -0,0 +1,305 @@
++// The rows of plots along the last wall's outer face, between its gates (§4.4's ribbon; M0-c-04 S10): a few stretches of the wall have
++// one, on a lane that leaves a gate's road at the outer edge of the clear ground and follows it, one plot deep, never a ring.
++//   THE FACE LINE is the wall's ring moved outward by the clear ground, half a lane and a hand's breadth; the lane's middle runs on it.
++// Arcs are measured along the wall, and the face point at an arc is the one beside it.
++//   THE STRETCHES run counter-clockwise from one gate to the next, a gate being where a standing main road crosses the face line; each
++// reads three numbers by its place, so one stretch that falls out changes no other's row.
++//   Which nodes a row holds and which lanes serve the rows is all that is returned: mainRoads.ts `ribbonBoundary` takes the land out of
++// the stage's share, proposals.ts `growthBatch` lays the lanes.
++import type { LatticePoint } from '@plat/kernel';
++import type { Rung } from '@plat/model';
++import type { TableView } from '@plat/tables';
++import { stripWidths } from '../enceinte/strips.js';
++import { insideRing, quot, HA_CM2, type XY } from '../siting/geom.js';
++import type { Lattice } from '../siting/types.js';
++import type { GivenLane, StageBoundary, StandingRoad, WayLine } from './boundary.js';
++
++/** The uniforms a stage's rows are drawn from, always all: the town's chance, then three a stretch for up to 64. */
++export const WALLSIDE_DRAWS = 193;
++const STRETCHES = 64;
++/** The step the wall is read at (cm). */
++const STEP_CM = 1_000;
++/** No row nearer its gate than this, and none shorter than the second. */
++const FROM_GATE_CM = 3_000;
++const LEAST_ROW_CM = 6_000;
++/** How far beyond the face line the ground is read besides the line itself. */
++const BEHIND_CM = [1_500, 3_000] as const;
++const STEEPEST = 0.15;
++
++/** One row of plots: its stretch, the side of its gate it lies on (+1 counter-clockwise), and what it holds. */
++export interface WallRow {
++  readonly stretch: number;
++  readonly way: string;
++  readonly side: 1 | -1;
++  readonly lengthM: number;
++  readonly depthM: number;
++  readonly landHa: number;
++}
++
++/** What `wallside` gives: the rows' nodes and lanes, and the report. */
++export interface Wallside {
++  readonly nodes: readonly number[];
++  readonly lanes: readonly GivenLane[];
++  readonly report: {
++    readonly chance: number;
++    readonly stretches: number;
++    /** Per stretch, the free face its row could take (m). */
++    readonly freeFaceM: readonly number[];
++    readonly rows: readonly WallRow[];
++    readonly dropped: readonly { readonly stretch: number; readonly why: 'face' | 'node' | 'cap' }[];
++    readonly laneM: readonly number[];
++  };
++}
++
++/** What `wallside` reads. */
++export interface WallsideInput {
++  readonly lattice: Lattice;
++  readonly wall: readonly LatticePoint[];
++  /** The stage's boundary as the gate roads alone give it. */
++  readonly boundary: StageBoundary;
++  readonly enclosure: Uint8Array;
++  /** The stage's asked land. */
++  readonly askedCm2: number;
++  /** The standing main roads in the order the weights are read, and the ways' committed lines. */
++  readonly roads: readonly StandingRoad[];
++  readonly lines: readonly WayLine[];
++  readonly tables: TableView;
++  readonly rung: Rung;
++  readonly draws: readonly number[];
++}
++
++const gap = (a: XY, b: XY): number => Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
++
++/** The share t in [0, 1] along ab of the point nearest to p. */
++function share(p: XY, a: XY, b: XY): number {
++  const l2 = (b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y);
++  return l2 < 1 ? 0 : Math.max(0, Math.min(1, quot((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y), l2, 'area', 'share')));
++}
++
++const mix = (a: XY, b: XY, t: number): XY => ({ x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) });
++
++/** Where p lies nearest to an open line: the point and its distance. */
++function footOf(line: readonly XY[], p: XY): { at: XY; d: number } {
++  let best = { at: p, d: Infinity };
++  for (let i = 1; i < line.length; i += 1) {
++    const at = mix(line[i - 1], line[i], share(p, line[i - 1], line[i]));
++    if (gap(at, p) < best.d) best = { at, d: gap(at, p) };
++  }
++  return best;
++}
++
++/** The wall, counter-clockwise, by its arc, and its face line at the same arcs. */
++class Face {
++  readonly ring: readonly XY[];
++  readonly face: readonly XY[];
++  readonly arc: number[] = [0];
++  readonly length: number;
++
++  constructor(wall: readonly XY[], reachCm: number) {
++    let area2 = 0;
++    wall.forEach((a, i) => {
++      const b = wall[i + 1 === wall.length ? 0 : i + 1];
++      area2 += a.x * b.y - b.x * a.y;
++    });
++    this.ring = area2 > 0 ? wall : [...wall].reverse();
++    const { ring } = this;
++    const n = ring.length;
++    const normal = (a: XY, b: XY): XY => {
++      const l = Math.max(1, gap(a, b));
++      return { x: quot(b.y - a.y, l, 'length', 'normal'), y: quot(a.x - b.x, l, 'length', 'normal') };
++    };
++    // Each corner along its bisector, so far that both sides move by the reach.
++    this.face = ring.map((q, i) => {
++      const u = normal(ring[i === 0 ? n - 1 : i - 1], q);
++      const v = normal(q, ring[i + 1 === n ? 0 : i + 1]);
++      const k = Math.max(0.5, 1 + u.x * v.x + u.y * v.y) * 1_000_000;
++      return { x: q.x + quot(reachCm * (u.x + v.x) * 1_000_000, k, 'count', 'mitre'), y: q.y + quot(reachCm * (u.y + v.y) * 1_000_000, k, 'count', 'mitre') };
++    });
++    ring.forEach((q, i) => this.arc.push(this.arc[i] + gap(q, ring[i + 1 === n ? 0 : i + 1])));
++    this.length = this.arc[n];
++  }
++
++  turned(s: number): number {
++    return s < 0 ? s + this.length : s >= this.length ? s - this.length : s;
++  }
++
++  /** The point `beyond` the face line beside the wall at arc s. */
++  at(s: number, beyond = 0): XY {
++    const t = this.turned(s);
++    let i = 0;
++    while (i + 1 < this.ring.length && this.arc[i + 1] <= t) i += 1;
++    const j = i + 1 === this.ring.length ? 0 : i + 1;
++    const f = quot(t - this.arc[i], Math.max(1, this.arc[i + 1] - this.arc[i]), 'length', 'arc');
++    const w = mix(this.ring[i], this.ring[j], f);
++    const q = mix(this.face[i], this.face[j], f);
++    const l = Math.max(1, gap(w, q));
++    return mix(w, q, quot(l + beyond, l, 'length', 'beyond the face'));
++  }
++
++  /** The nearest point of the wall: its arc and the distance. */
++  near(p: XY): { s: number; d: number } {
++    let best = { s: 0, d: Infinity };
++    this.ring.forEach((a, i) => {
++      const b = this.ring[i + 1 === this.ring.length ? 0 : i + 1];
++      const t = share(p, a, b);
++      const d = gap(p, mix(a, b, t));
++      if (d < best.d) best = { s: this.arc[i] + t * (this.arc[i + 1] - this.arc[i]), d };
++    });
++    return best;
++  }
++}
++
++/** The parameters at which the closed segments ab and cd meet, or null. */
++function meet(a: XY, b: XY, c: XY, d: XY): { t: number; u: number } | null {
++  const k = (b.x - a.x) * (d.y - c.y) - (b.y - a.y) * (d.x - c.x);
++  if (Math.abs(k) < 1) return null;
++  const s = k > 0 ? 1 : -1;
++  const t = quot(s * ((c.x - a.x) * (d.y - c.y) - (c.y - a.y) * (d.x - c.x)), s * k, 'area', 'crossing');
++  const u = quot(s * ((c.x - a.x) * (b.y - a.y) - (c.y - a.y) * (b.x - a.x)), s * k, 'area', 'crossing');
++  return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? { t, u } : null;
++}
++
++/** The lattice's nodes by their place: the one nearest to a point within a spacing, or -1. */
++function nearestNode(lattice: Lattice): (p: XY) => number {
++  const { points, spacingCm: s, frame: f } = lattice;
++  const cols = Math.ceil(quot(f.maxX - f.minX, s, 'length', 'grid')) + 1;
++  const cell = (x: number, y: number): number => Math.floor(quot(y - f.minY, s, 'length', 'grid')) * cols + Math.floor(quot(x - f.minX, s, 'length', 'grid'));
++  const grid = new Map<number, number[]>();
++  points.forEach((q, i) => {
++    const l = grid.get(cell(q.x, q.y));
++    if (l === undefined) grid.set(cell(q.x, q.y), [i]);
++    else l.push(i);
++  });
++  return (p) => {
++    let best = -1;
++    let d = s;
++    for (const dy of [-s, 0, s]) {
++      for (const dx of [-s, 0, s]) {
++        for (const i of grid.get(cell(p.x + dx, p.y + dy)) ?? []) {
++          if (gap(points[i], p) >= d) continue;
++          best = i;
++          d = gap(points[i], p);
++        }
++      }
++    }
++    return best;
++  };
++}
++
++/** The rows of plots along `wall` for a stage outside it (see the header). */
++export function wallside(q: WallsideInput): Wallside {
++  const { lattice, draws, enclosure } = q;
++  const law = q.tables.table('walls');
++  const even = (cell: string, u: number, unit: number): number => {
++    const [lo, hi] = law.pair('gateLaw', cell);
++    return (lo + (hi - lo) * u) * unit;
++  };
++  const chance = even('lotsChance', draws[0], 1);
++  const reach = stripWidths(law.row('era.default')).outer + q.tables.table('ways').pair('lane', `widthM.${q.rung}`)[0] * 50 + 10;
++  const F = new Face(q.wall, reach);
++  // The gates: per standing way its first crossing of the face line along the ring.
++  const gates: { way: string; s: number; at: XY; place: number }[] = [];
++  for (const line of q.lines) {
++    let first: { s: number; at: XY } | null = null;
++    for (const { points } of line.runs) {
++      for (let i = 1; i < points.length; i += 1) {
++        F.face.forEach((c, j) => {
++          const d = F.face[j + 1 === F.face.length ? 0 : j + 1];
++          if (Math.max(points[i - 1].x, points[i].x) < Math.min(c.x, d.x) || Math.min(points[i - 1].x, points[i].x) > Math.max(c.x, d.x) || Math.max(points[i - 1].y, points[i].y) < Math.min(c.y, d.y) || Math.min(points[i - 1].y, points[i].y) > Math.max(c.y, d.y)) return;
++          const x = meet(points[i - 1], points[i], c, d);
++          if (x === null) return;
++          const s = F.arc[j] + x.u * (F.arc[j + 1] - F.arc[j]);
++          if (first === null || s < first.s) first = { s, at: mix(points[i - 1], points[i], x.t) };
++        });
++      }
++    }
++    if (first === null) continue;
++    const { s, at } = first as { s: number; at: XY };
++    // The way's place in the list: the earliest road whose course passes here.
++    const place = q.roads.findIndex((r) => footOf(r.nodes.map((v) => lattice.points[v]), at).d <= 2 * lattice.spacingCm);
++    gates.push({ way: line.way, s, at, place: place === -1 ? q.roads.length : place });
++  }
++  gates.sort((a, b) => a.s - b.s);
++  if (gates.length > STRETCHES) throw new RangeError(`wallside: ${String(gates.length)} gates, and the draw has numbers for ${String(STRETCHES)}`);
++  const start = gates.reduce((m, g, i) => (g.place < gates[m].place ? i : m), 0);
++  const turn = [...gates.slice(start), ...gates.slice(0, start)];
++
++  const nodeAt = nearestNode(lattice);
++  const sound = (p: XY): boolean => {
++    const u = nodeAt(p);
++    return u !== -1 && lattice.interior[u] === 1 && lattice.water[u] === 0 && lattice.slope[u] <= STEEPEST;
++  };
++  const good = (s: number): boolean => sound(F.at(s)) && BEHIND_CM.every((d) => sound(F.at(s, d)));
++  const taken = (s: number): boolean => insideRing(q.boundary.set.outline, F.at(s, BEHIND_CM[0]), true);
++
++  interface Row extends WallRow {
++    readonly gate: number;
++    /** The row's two ends as arcs from its gate. */
++    readonly t: readonly [number, number];
++    readonly own: readonly number[];
++  }
++  const freeFaceM: number[] = [];
++  const dropped: { stretch: number; why: 'face' | 'node' | 'cap' }[] = [];
++  const rows: Row[] = [];
++  turn.forEach((a, i) => {
++    const j = i + 1 === turn.length ? 0 : i + 1;
++    const span = turn.length === 1 ? F.length : F.turned(turn[j].s - a.s);
++    const [u1, u2, u3] = draws.slice(1 + 3 * i, 4 + 3 * i);
++    const side: 1 | -1 = u2 < 0.5 ? 1 : -1;
++    const gate = side === 1 ? i : j;
++    const at = (t: number): number => turn[gate].s + side * t;
++    // The way from the gate on good ground to the first place that is free, then on as far as it is.
++    let t0 = -1;
++    for (let t = STEP_CM; t <= span - FROM_GATE_CM && t0 < 0; t += STEP_CM) {
++      if (!good(at(t))) {
++        if (t > STEP_CM) break;
++      } else if (t >= FROM_GATE_CM && !taken(at(t))) t0 = t;
++    }
++    let t1 = t0;
++    while (t0 >= 0 && t1 + STEP_CM <= span - FROM_GATE_CM && good(at(t1 + STEP_CM)) && !taken(at(t1 + STEP_CM))) t1 += STEP_CM;
++    freeFaceM.push(Math.round((t1 - t0) * 0.01));
++    if (!(u1 < chance)) return;
++    if (t1 - t0 < LEAST_ROW_CM) {
++      dropped.push({ stretch: i, why: 'face' });
++      return;
++    }
++    const length = Math.min(t1 - t0, even('lotsLengthM', 2 * u2 - Math.floor(2 * u2), 100));
++    const depth = even('lotsDepthM', u3, 100);
++    // The nodes whose nearest point of the wall lies beside the row.
++    const own: number[] = [];
++    for (let u = 0; u < lattice.points.length; u += 1) {
++      if (enclosure[u] === 1 || lattice.water[u] === 1 || lattice.interior[u] !== 1) continue;
++      const p = lattice.points[u];
++      if (insideRing(F.ring, p)) continue;
++      const w = F.near(p);
++      if (w.d > reach + depth) continue;
++      const t = F.turned(side * (w.s - turn[gate].s));
++      if (t >= t0 && t <= t0 + length) own.push(u);
++    }
++    if (own.length === 0) {
++      dropped.push({ stretch: i, why: 'node' });
++      return;
++    }
++    rows.push({ stretch: i, way: turn[gate].way, side, lengthM: Math.round(length * 0.01), depthM: Math.round(depth * 0.01), landHa: quot(own.length * lattice.cellAreaCm2, HA_CM2, 'area', 'ha'), gate, t: [t0, t0 + length], own });
++  });
++  const cap = law.num('gateLaw', 'lotsShare') * q.askedCm2;
++  while (rows.reduce((n, r) => n + r.own.length, 0) * lattice.cellAreaCm2 > cap) dropped.push({ stretch: (rows.pop() as Row).stretch, why: 'cap' });
++
++  const lanes = rows.map((r): GivenLane => {
++    const g = turn[r.gate];
++    const road = (q.lines.find((l) => l.way === g.way) as WayLine).runs.flatMap((x) => x.points);
++    const on = (t: number): XY => F.at(g.s + r.side * t);
++    // A road that runs along the face before it turns in: the lane leaves it by its shortest way, at a face point clear of it.
++    let from = g.at;
++    let first = 0;
++    if (footOf(road, on(1_500)).d < 1_000) {
++      first = 1_500;
++      while (first < LEAST_ROW_CM && footOf(road, on(first)).d < 1_500) first += 500;
++      from = footOf(road, on(first)).at;
++    }
++    const stops = [...(first > 0 ? [first] : []), ...F.arc.slice(0, -1).map((s) => F.turned(r.side * (s - g.s))).filter((t) => t > first + 800 && t < r.t[1] - 800).sort((x, y) => x - y), r.t[1]];
++    return { way: g.way, points: [from, ...stops.map(on)].map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) }) as LatticePoint) };
++  });
++  const laneM = lanes.map((l) => Math.round(l.points.slice(1).reduce((n, p, i) => n + gap(l.points[i], p), 0) * 0.01));
++  return { nodes: rows.flatMap((r) => r.own), lanes, report: { chance, stretches: turn.length, freeFaceM, rows: rows.map(({ gate: _g, t: _t, own: _o, ...row }) => row), dropped, laneM } };
++}
+diff --git a/plat/packages/layout/test/growth/s5cd/ribbon.test.ts b/plat/packages/layout/test/growth/s5cd/ribbon.test.ts
+new file mode 100644
+index 00000000..aba6b0bb
+--- /dev/null
++++ b/plat/packages/layout/test/growth/s5cd/ribbon.test.ts
+@@ -0,0 +1,35 @@
++// M0-c-05 (M0-c-04 S10): a ribbon is laid over a field of its own (the cost along the gate roads), so its top-up grows it
++// over that field; every other stage's top-up reads T as the stage's own roads left it.
++import { describe, expect, it, vi } from 'vitest';
++import type { StageBoundary } from '../../../src/growth/boundary.js';
++import type { Field } from '../../../src/index.js';
++
++const asked: Field[] = [];
++vi.mock('../../../src/growth/boundary.js', async (original) => {
++  const real = await original<typeof import('../../../src/growth/boundary.js')>();
++  return { ...real, stageBoundary: (...args: Parameters<typeof real.stageBoundary>) => (asked.push(args[0]), real.stageBoundary(...args)) };
++});
++const { flatFixture } = await import('../../../src/index.js');
++const { capacityCheck, capacityStep } = await import('../../../src/growth/capacity.js');
++const { growthStreams } = await import('../../../src/growth/proposals.js');
++const { grownRun } = await import('./support.js');
++
++describe("S5d's top-up reads the field its stage was laid by", () => {
++  it("a ribbon's own, and T for any other stage", { timeout: 120_000 }, () => {
++    for (const ribbon of [true, false]) {
++      const state = grownRun(flatFixture(1, { frameAreaHa: 400, walledHa: 60 })).run.state;
++      const k = state.stages.length;
++      const { ribbon: _own, ...b } = state.stages[k - 1].boundary as StageBoundary;
++      // A field that is not T: the one the stage began with, as an object of its own.
++      const own: Field = { ...b.source };
++      state.stages[k - 1].boundary = { ...b, source: own, ...(ribbon ? { ribbon } : {}) };
++      const need = capacityCheck({ state, k }).landByBand.map((l) => l * 1.3);
++      asked.length = 0;
++      const r = capacityStep(state, k, growthStreams(state.slice), { demand: { bandsCm2: need } });
++      expect(r.ok && r.value.topUp).toBe('grown');
++      expect(asked.length).toBe(1);
++      expect(asked[0] === own).toBe(ribbon);
++      expect(asked[0] === state.field).toBe(!ribbon);
++    }
++  });
++});

@@ -14,7 +14,7 @@
 Lane `amendments-c/verify-determinism-r0`, 2026-09-28. Status: COMPLETE. Design files untouched (read-only lane).
 Design read: `docs/ARCHITECTURE.md` sha256 `7f4c0e253438b41b…` (16 872 lines; §5 l. 6759, §6 l. 6996, §7 l. 7742–9421),
 rationale `22f01184eac296c1…`, archive `docs/archive/ARCHITECTURE-pre-amendments-c-2026-09-27.md` for the before.
-Scratch: `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/vd0/`.
+Scratch: `/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/vd0/`.
 
 ## 1 Outcome
 

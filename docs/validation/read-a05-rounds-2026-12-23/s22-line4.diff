@@ -1,0 +1,14 @@
+diff --git a/plat/packages/kernel/src/insert/insertChain.ts b/plat/packages/kernel/src/insert/insertChain.ts
+index 34e1fd88a..dd4d64bd6 100644
+--- a/plat/packages/kernel/src/insert/insertChain.ts
++++ b/plat/packages/kernel/src/insert/insertChain.ts
+@@ -856,6 +856,9 @@ function rollback(ctx: ChainCtx, log: IndexLog, m: Mark): void {
+     if (isItemLive(p, item)) indexChange(p, item);
+     else indexDelete(p, item);
+   }
++  const kept = log.writes.slice(m.log).filter((w) => isItemLive(p, { kind: w.kind, level: w.level, slot: w.slot }));
++  log.writes.length = m.log;
++  for (const w of kept) log.writes.push(w);
+   const J = ctx.tx.journal;
+   J.vertices.length = m.vertices;
+   J.pairs.length = m.pairs;

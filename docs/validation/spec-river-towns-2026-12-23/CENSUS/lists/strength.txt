@@ -1,0 +1,150 @@
+Z flat 1
+Z flat 2
+Z flat 3
+Z flat 4
+Z flat 5
+Z flat 6
+Z flat 7
+Z flat 8
+Z flat 9
+Z flat 10
+Z flat 11
+Z flat 12
+Z flat 13
+Z flat 14
+Z flat 15
+Z flat 16
+Z flat 17
+Z flat 18
+Z flat 19
+Z flat 20
+Z flat 21
+Z flat 22
+Z flat 23
+Z flat 24
+Z flat 25
+Z flat 26
+Z flat 27
+Z flat 28
+Z flat 29
+Z flat 30
+A40 flat 1 --set LANDG=40
+A40 flat 2 --set LANDG=40
+A40 flat 3 --set LANDG=40
+A40 flat 4 --set LANDG=40
+A40 flat 5 --set LANDG=40
+A40 flat 6 --set LANDG=40
+A40 flat 7 --set LANDG=40
+A40 flat 8 --set LANDG=40
+A40 flat 9 --set LANDG=40
+A40 flat 10 --set LANDG=40
+A40 flat 11 --set LANDG=40
+A40 flat 12 --set LANDG=40
+A40 flat 13 --set LANDG=40
+A40 flat 14 --set LANDG=40
+A40 flat 15 --set LANDG=40
+A40 flat 16 --set LANDG=40
+A40 flat 17 --set LANDG=40
+A40 flat 18 --set LANDG=40
+A40 flat 19 --set LANDG=40
+A40 flat 20 --set LANDG=40
+A40 flat 21 --set LANDG=40
+A40 flat 22 --set LANDG=40
+A40 flat 23 --set LANDG=40
+A40 flat 24 --set LANDG=40
+A40 flat 25 --set LANDG=40
+A40 flat 26 --set LANDG=40
+A40 flat 27 --set LANDG=40
+A40 flat 28 --set LANDG=40
+A40 flat 29 --set LANDG=40
+A40 flat 30 --set LANDG=40
+A50 flat 1 --set LANDG=50
+A50 flat 2 --set LANDG=50
+A50 flat 3 --set LANDG=50
+A50 flat 4 --set LANDG=50
+A50 flat 5 --set LANDG=50
+A50 flat 6 --set LANDG=50
+A50 flat 7 --set LANDG=50
+A50 flat 8 --set LANDG=50
+A50 flat 9 --set LANDG=50
+A50 flat 10 --set LANDG=50
+A50 flat 11 --set LANDG=50
+A50 flat 12 --set LANDG=50
+A50 flat 13 --set LANDG=50
+A50 flat 14 --set LANDG=50
+A50 flat 15 --set LANDG=50
+A50 flat 16 --set LANDG=50
+A50 flat 17 --set LANDG=50
+A50 flat 18 --set LANDG=50
+A50 flat 19 --set LANDG=50
+A50 flat 20 --set LANDG=50
+A50 flat 21 --set LANDG=50
+A50 flat 22 --set LANDG=50
+A50 flat 23 --set LANDG=50
+A50 flat 24 --set LANDG=50
+A50 flat 25 --set LANDG=50
+A50 flat 26 --set LANDG=50
+A50 flat 27 --set LANDG=50
+A50 flat 28 --set LANDG=50
+A50 flat 29 --set LANDG=50
+A50 flat 30 --set LANDG=50
+A30k15 flat 1 --set LANDS=150
+A30k15 flat 2 --set LANDS=150
+A30k15 flat 3 --set LANDS=150
+A30k15 flat 4 --set LANDS=150
+A30k15 flat 5 --set LANDS=150
+A30k15 flat 6 --set LANDS=150
+A30k15 flat 7 --set LANDS=150
+A30k15 flat 8 --set LANDS=150
+A30k15 flat 9 --set LANDS=150
+A30k15 flat 10 --set LANDS=150
+A30k15 flat 11 --set LANDS=150
+A30k15 flat 12 --set LANDS=150
+A30k15 flat 13 --set LANDS=150
+A30k15 flat 14 --set LANDS=150
+A30k15 flat 15 --set LANDS=150
+A30k15 flat 16 --set LANDS=150
+A30k15 flat 17 --set LANDS=150
+A30k15 flat 18 --set LANDS=150
+A30k15 flat 19 --set LANDS=150
+A30k15 flat 20 --set LANDS=150
+A30k15 flat 21 --set LANDS=150
+A30k15 flat 22 --set LANDS=150
+A30k15 flat 23 --set LANDS=150
+A30k15 flat 24 --set LANDS=150
+A30k15 flat 25 --set LANDS=150
+A30k15 flat 26 --set LANDS=150
+A30k15 flat 27 --set LANDS=150
+A30k15 flat 28 --set LANDS=150
+A30k15 flat 29 --set LANDS=150
+A30k15 flat 30 --set LANDS=150
+A40k15 flat 1 --set LANDG=40,LANDS=150
+A40k15 flat 2 --set LANDG=40,LANDS=150
+A40k15 flat 3 --set LANDG=40,LANDS=150
+A40k15 flat 4 --set LANDG=40,LANDS=150
+A40k15 flat 5 --set LANDG=40,LANDS=150
+A40k15 flat 6 --set LANDG=40,LANDS=150
+A40k15 flat 7 --set LANDG=40,LANDS=150
+A40k15 flat 8 --set LANDG=40,LANDS=150
+A40k15 flat 9 --set LANDG=40,LANDS=150
+A40k15 flat 10 --set LANDG=40,LANDS=150
+A40k15 flat 11 --set LANDG=40,LANDS=150
+A40k15 flat 12 --set LANDG=40,LANDS=150
+A40k15 flat 13 --set LANDG=40,LANDS=150
+A40k15 flat 14 --set LANDG=40,LANDS=150
+A40k15 flat 15 --set LANDG=40,LANDS=150
+A40k15 flat 16 --set LANDG=40,LANDS=150
+A40k15 flat 17 --set LANDG=40,LANDS=150
+A40k15 flat 18 --set LANDG=40,LANDS=150
+A40k15 flat 19 --set LANDG=40,LANDS=150
+A40k15 flat 20 --set LANDG=40,LANDS=150
+A40k15 flat 21 --set LANDG=40,LANDS=150
+A40k15 flat 22 --set LANDG=40,LANDS=150
+A40k15 flat 23 --set LANDG=40,LANDS=150
+A40k15 flat 24 --set LANDG=40,LANDS=150
+A40k15 flat 25 --set LANDG=40,LANDS=150
+A40k15 flat 26 --set LANDG=40,LANDS=150
+A40k15 flat 27 --set LANDG=40,LANDS=150
+A40k15 flat 28 --set LANDG=40,LANDS=150
+A40k15 flat 29 --set LANDG=40,LANDS=150
+A40k15 flat 30 --set LANDG=40,LANDS=150

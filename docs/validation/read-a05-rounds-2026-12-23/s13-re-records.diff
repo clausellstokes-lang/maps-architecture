@@ -1,0 +1,85 @@
+diff --git a/packages/kernel/test/tx/hardening.test.ts b/packages/kernel/test/tx/hardening.test.ts
+index 4ea5885b..d99768e2 100644
+--- a/packages/kernel/test/tx/hardening.test.ts
++++ b/packages/kernel/test/tx/hardening.test.ts
+@@ -200,13 +200,13 @@ describe('N-16: the on-run readings of round S2 (C-0223, C-0225), each pinned wh
+     expect(edgeRows(p, [0, 3341], [3290, 2468])).toEqual(['way/way:6']);
+   });
+ 
+-  it('X09 — the second on-run reading is offered only to a vertex of its pair\'s level: default × 7919 seed 437, batch 12 (clear) clears (561, 1428)\'s split flag', () => {
++  it('X09 — default × 7919 seed 437, batch 12 (clear): (561, 1428) splits way:1, whose run survives, and keeps its split flag', () => {
+     const { p, kinds } = replayTo(437, 7919, DEFAULT_MIX, 12);
+     expect(kinds[12]).toBe('clear');
+     const v = vertexAtPoint(p, 561, 1428);
+     expect(v).toBeGreaterThanOrEqual(0);
+     expect(p.vertices.level[v]).toBe(2);
+-    expect(p.vertices.flags[v] & VERTEX_SPLIT).toBe(0);
++    expect(p.vertices.flags[v] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
+   });
+ 
+   it('X10 — a vertex beyond its neighbours\' segment (a spike tip within the hot pixel of the line, not of the segment) is no run: kept, its flag cleared', () => {
+@@ -229,9 +229,9 @@ describe('N-16: the on-run readings of round S2 (C-0223, C-0225), each pinned wh
+     expect(c.record?.unflagged).toContain(v[6]);
+   });
+ 
+-  it('X11 — the stretch walk passes only vertices the dissolution would remove (identical rows): v, 1 cm off its piece, is no run — kept', () => {
++  it('X11 — a vertex without a `shape` row, 1 cm off the piece that is left, split the way by the rows: dissolved', () => {
+     // a = (1000, 1000), v = (1500, 1000), u = (2500, 1003) (an L2 Steiner vertex where a kerb along u–w ends), w = (3000,
+-    // 1000). v stands 1 cm off a–u, on a–w; u's two edges differ (the kerb), so the walk stops at u and v is no run.
++    // 1000). v stands 1 cm off a–u, on a–w; u's two edges differ (the kerb), and v goes all the same: within twice the hot pixel of a–u, no row says it is the way's own.
+     const S = VERTEX_STEINER | VERTEX_SPLIT;
+     const { p, v } = built(
+       [...FRAME_V, [1000, 1000, 1], [1500, 1000, 1, VERTEX_SPLIT], [2500, 1003, 2, S], [3000, 1000, 1], [1500, 3000, 1]],
+@@ -247,9 +247,8 @@ describe('N-16: the on-run readings of round S2 (C-0223, C-0225), each pinned wh
+     expect(allProblems(p)).toEqual([]);
+     const c = commit(p, 1, (o) => removeEdges(o, { role: 'way', entity: 'way:t' }), { rederivesFrom: 0 as never });
+     expect(allProblems(p)).toEqual([]);
+-    expect(vertexAtPoint(p, 1500, 1000)).toBe(v[5]);
+-    expect(degreeAt(p, 1500, 1000)).toBe(2);
+-    expect(c.record?.unflagged).toContain(v[5]);
++    expect(vertexAtPoint(p, 1500, 1000)).toBe(-1);
++    expect(c.record?.unflagged).not.toContain(v[5]);
+   });
+ });
+ 
+diff --git a/packages/kernel/test/tx/joins.test.ts b/packages/kernel/test/tx/joins.test.ts
+index e29d876c..2bf91c77 100644
+--- a/packages/kernel/test/tx/joins.test.ts
++++ b/packages/kernel/test/tx/joins.test.ts
+@@ -112,8 +112,8 @@ describe('S11 line 10: a rekey onto an entity that shares edges with the chain m
+       put(p, 1, 'way', 'way:1', line(500, 3000));
+       put(p, 1, 'way', 'way:2', line(1500, 3500));
+       rekey(p, 1, { role: 'way', entity: from }, to);
+-      // On this head the second rekey leaves way:1 without its own vertex at 1500; once M0-a-06 S13 is in, both give it.
+-      const xs = to === 'way:2' ? [500, 1500, 3000, 3500] : [500, 3000, 3500];
++      // way:2's end at 1500 splits way:1 and is no point of the joined chain: it goes both ways (round S13).
++      const xs = [500, 3000, 3500];
+       expect(route(p, 'way', to)).toEqual([line(...xs)]);
+       expect(route(p, 'way', from)).toEqual([]);
+       for (let i = 1; i < xs.length; i++) expect(edgeRows(p, [xs[i - 1], 2000], [xs[i], 2000])).toEqual([`way/${to}`]);
+diff --git a/packages/kernel/test/tx/removals.test.ts b/packages/kernel/test/tx/removals.test.ts
+index c1cf00ba..f917395a 100644
+--- a/packages/kernel/test/tx/removals.test.ts
++++ b/packages/kernel/test/tx/removals.test.ts
+@@ -296,8 +296,8 @@ describe('C-0185 (4): which identical-row pairs are runs', () => {
+     expect(noVersion(state(p))).toBe(spine);
+   });
+ 
+-  it('N-19: a split vertex whose run the batch retypes on one side only (a shore row east of it): no run survives whole with identical rows, so (b) clears its flag and lists it', () => {
+-    // checks/M0-a-06-notes.md N-19 (mutant S06: rule 3 (b)'s survival test without the after-batch row identity).
++  it('N-19: a split vertex whose run the batch retypes on one side only (a shore row east of it): the run survives with its own row in common, so the flag stands', () => {
++    // checks/M0-a-06-notes.md N-19, re-recorded by round S13 (Q181): what rides along on one side breaks no run.
+     const p = framed();
+     commit(p, 0, (o) => insertChain(o, [pt(0, 2000), pt(4000, 2000)], [{ role: 'way', entity: 'way:1' }], 'mandatory'));
+     commit(p, 0, (o) => insertChain(o, [pt(2000, 2000), pt(2000, 4000)], [{ role: 'way', entity: 'way:2' }], 'mandatory'));
+@@ -306,8 +306,8 @@ describe('C-0185 (4): which identical-row pairs are runs', () => {
+     const c = commit(p, 0, (o) => retypeEdges(o, { chain: { role: 'way', entity: 'way:1' }, from: pt(2000, 2000), to: pt(4000, 2000) }, [{ role: 'shore', entity: 'water:1' }], []));
+     healthy(p);
+     expect(vertexAtPoint(p, 2000, 2000)).toBe(v);
+-    expect(p.vertices.flags[v] & VERTEX_SPLIT).toBe(0);
+-    expect(c.record?.unflagged).toEqual([v]);
++    expect(p.vertices.flags[v] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
++    expect(c.record?.unflagged).toEqual([]);
+     expect(edgeRows(p, [0, 2000], [2000, 2000])).toEqual(['way/way:1']);
+     expect(edgeRows(p, [2000, 2000], [4000, 2000])).toEqual(['shore/water:1', 'way/way:1']);
+   });

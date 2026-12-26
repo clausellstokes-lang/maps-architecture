@@ -155,8 +155,8 @@ describe('a gate route that revisits a node reaches the commit as a simple path 
     const c = commitS3Slice(slice, k);
     expect(c.ok).toBe(true);
     if (!c.ok) return;
-    const g = slice.gates[0];
-    const spurred = withSpur(slice, g.ordinal, 2);
+    const g = c.value.slice.gates[0];
+    const spurred = withSpur(c.value.slice, g.ordinal, 2);
     const r = runS4({ slice: spurred, commit: c.value, kernel: k });
     expect(r.ok, r.ok ? '' : r.detail).toBe(true);
     if (!r.ok) return;

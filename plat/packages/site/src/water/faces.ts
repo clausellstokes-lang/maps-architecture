@@ -35,7 +35,7 @@ import {
   type VertexRef,
 } from '@plat/kernel';
 import type { Bridge, Cm, Id, PlatKey, StageId, WaterBody } from '@plat/model';
-import { generatedLifecycle } from '@plat/model';
+import { generatedLifecycle } from '../terrain/heightfield.js';
 import { outerRing, type Reach } from './geometry.js';
 import type { CrossingSite, LandComponent, WaterFaces, WaterReach } from './types.js';
 

@@ -125,7 +125,7 @@ GitHub shows a mid-sized, loyal community (6.1k stars, ~1k forks, 130 watchers, 
 ### Cited Findings
 - [OBSERVED] 6,100 stars, 1,030 forks, language HTML, pushed 2026-10-16 — API search_repositories `user:Azgaar` (2026-10-16). Web page: "6.1k", "1.0k", "130 watching", "2,594 Commits", 47 open issues, 4 open PRs — https://github.com/Azgaar/Fantasy-Map-Generator.
 - [OBSERVED] Fork search `Fantasy-Map-Generator in:name fork:only` returns 1,099 repositories (includes unrelated same-name forks such as psi29a/FantasyMapGenerator, C++) — API (2026-10-16).
-- [STATED] Official channels: Discord https://discordapp.com/invite/X7E84HU with `#fmg-bugs`/`#fmg-suggestions` and an "FMG Assistant" bot offering `/bug`, `/idea`, `/ask` with moderator review before GitHub submission; Reddit https://www.reddit.com/r/FantasyMapGenerator; Patreon https://www.patreon.com/azgaar; contact azgaar.fmg@yandex.com — `fmg-src/README.md:11-19`; `fmg-wiki/Reporting-bugs-and-ideas.md:3-62`.
+- [STATED] Official channels: Discord https://discordapp.com/invite/X7E84HU with `#fmg-bugs`/`#fmg-suggestions` and an "FMG Assistant" bot offering `/bug`, `/idea`, `/ask` with moderator review before GitHub submission; Reddit https://www.reddit.com/r/FantasyMapGenerator; Patreon https://www.patreon.com/azgaar; contact: the address on the project's page — `fmg-src/README.md:11-19`; `fmg-wiki/Reporting-bugs-and-ideas.md:3-62`.
 - [OBSERVED] Test issues "First live test bug with AzgaarBot" (#1890) and "Test bug" (#1891) closed 2026-09-20 confirm the Discord→GitHub bot went live in Sept 2026 — API closed list.
 - [STATED] Azgaar Assistant: Guest/Member tiers run on "the Azgaar server", questions retained 90 days, Discord OAuth sign-in raises the daily allowance; Google Analytics on the official site — `fmg-wiki/Policy.md:22-72`.
 - [SNIPPET-ONLY] Official YouTube channel id UCb0_JfUg6t2k_dYuLBrGg_g is linked from the old "Getting Started" wiki; one third-party listing names a video "[Remastered] Azgaar's Fantasy Map Generator Tutorial Part 1: Basics and Creating your own map"; the GIS wiki page links a three-part series "How to create an interactive, detailed world atlas of your fantasy game world?" — search 2026-10-16; `fmg-src/docs/wiki/GIS-data-export.md:85-89`.
@@ -196,7 +196,7 @@ Consumers cluster around four FMG outputs: the Full JSON export (Foundry, Unity,
 | AonzOG/Fantasy-Map-Generator | Windows installer/launcher .bat scripts (Unlicense), no generator changes | 1★, pushed 2026-10-04 |
 | spencerpruitt/Worldbuilding-Tool | fork; author contributed "choose the map file destination" upstream in 1.154.0 | 1★, 2026-07 |
 | dyckh28-hue/Map-generator-GPU-accelerated | "GPU accelerating" FMG | 0★, 2025-08 |
-| clausellstokes-lang/settlement-engine (vendored under `public/map/`, revision "sfdrop16") | listed only; audited by another researcher | — |
+| settlement-engine (vendored under `public/map/`, revision "sfdrop16") | listed only; audited by another researcher | — |
 
 ### Inferences
 - [INFERRED] Compatibility the ecosystem actually depends on, in order: (1) Full JSON export field names (cells `h/biome/state/culture/religion/pop`, burgs, states, rivers) consumed by Foundry/Unity/OnlyWorlds/CK3 converters; (2) `.map` parsing (Obsidian, parsers, the Foundry picture alignment problem); (3) GeoJSON with lon/lat and the ten cell properties for QGIS; (4) PNG/heightmap raster for Blender/Wonderdraft/Inkarnate; (5) CSV overviews. Because #1698 proposes replacing the delimited `.map` format, every `.map`-parsing tool is at risk, while JSON/GeoJSON consumers are safer.
@@ -211,7 +211,7 @@ Consumers cluster around four FMG outputs: the Full JSON export (Foundry, Unity,
 Code is MIT (copyright Max Haniyeu/Azgaar 2017–2024); generated maps are the user's for any purpose including commercial with no attribution required; bundled fonts/icons/heraldry carry their own licences; the Policy page frames FMG as "a hobby project, not a company" with no accounts and browser-local data, except the opt-in Assistant server tiers.
 
 ### Cited Findings
-- [OBSERVED] `LICENSE`: "MIT License / Copyright 2017-2024 Max Haniyeu (Azgaar), azgaar.fmg@yandex.com" — `fmg-src/LICENSE:1-3`.
+- [OBSERVED] `LICENSE`: "MIT License / Copyright 2017-2024 Max Haniyeu (Azgaar)", followed by the address on the project's page — `fmg-src/LICENSE:1-3`.
 - [STATED] "The Generator's source is MIT-licensed. Maps you create are yours, for any purpose, commercial included, with no attribution required — though a link back is always appreciated. Some bundled assets (fonts, icon sets, coat-of-arms artwork) carry their own licences; see Dependencies." — `fmg-wiki/Policy.md:74-76`.
 - [STATED] Q&A: "The Generator is licensed under MIT license and derivative works such as maps are free of charge. You can sell them or make them available for free." — `fmg-wiki/Q&A.md:20`.
 - [STATED] "FMG is a hobby project, not a company. There is no account system, no user profile and nothing is sold to anyone." Maps never leave the browser; autosave in IndexedDB; Dropbox/Google Translate/AI providers are opt-in third parties — `fmg-wiki/Policy.md:3-20`.

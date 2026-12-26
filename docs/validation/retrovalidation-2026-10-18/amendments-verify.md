@@ -8,7 +8,7 @@ Scope: `docs/AMENDMENTS-2026-10-17m.md`, `-n.md`, `-o.md`, `-p.md`, `-q.md` read
 applied targets as they stand on 2026-10-18 (after file r): `docs/volumes/V13-world.md`, `docs/volumes/V14-sites.md`,
 `docs/design/proposal-world-native.md`, `docs/OWNER-BRIEF-WORLD-SITES-HYDROLOGY-DRAFT-2026-10-16.md`,
 `docs/ARCHITECTURE.md`, `docs/volumes/INDEX.md`, `docs/volumes/SUMMARY.md`. File r (item 926) checked for placement only
-(the owner's word). Host: `clausellstokes-lang/settlement-engine` at `81f1cd96`, read only.
+(the owner's word). Host: `settlement-engine` at `81f1cd96`, read only.
 
 ## Method (in progress)
 

@@ -1,0 +1,20 @@
+[
+ {
+  "place": "lines[0].required_change",
+  "old": "so every one of the `N_d` seeds stands inside;",
+  "new": "so every one of the `N_d` seeds stands inside, and a feature that has its place outside the wall (a bridgehead on the far bank) finds no face, gets no ward and is named in `seedsDropped`;",
+  "why": "It follows from handing over the inside alone, and nobody says it: siteFeatures' bridgeheads carry no side, and pipeline/base/run.test.ts holds a town by the ward a deck end grows. A builder who meets the red test may hand the outside back."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "the floor's stop, read off the inside districts, does not hold them;",
+  "new": "the floor's stop, read off the inside districts, does not hold them (in the walk a small district goes when the stop has not come, or it is a scrap, or it is apart);",
+  "why": "grow.ts has ONE `stopped` for the walk; where the exception goes is a guess otherwise."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "a made suburb of 30 ha takes none of the `N_d` seeds and ends in districts of at most the band's top;",
+  "new": "a made suburb of 30 ha in faces of at most 1 ha takes none of the `N_d` seeds and ends in districts of at most the band's top and floor together;",
+  "why": "The grower stops at the top, but the floor's merge then adds a small one without asking the top, and a face larger than the top is a district by itself."
+ }
+]

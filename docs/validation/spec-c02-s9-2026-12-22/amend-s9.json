@@ -1,0 +1,128 @@
+[
+ {
+  "place": "lines[0].required_change",
+  "why": "a slide was refined first and judged afterwards: one centimetre threw a whole refinement away (relief-60 15's second wall, 8.2 m), or left a side wet and laid the whole wall without slides (relief-60 156's, 28 m)",
+  "old": "The first whose chord stands wholly in its water, both ends within the band, is refined by descent in steps of 1 m, 30, 10 and 3 cm, at most 20 rounds each, one end alone or both at once, and is settled by `settleChord` as it is today; where it does not settle clear, the next pair is taken, at most 60.",
+  "new": "A pair is LAWFUL when each end is at most `crossingSlideCm` from `crossWater`'s own, the chord stands wholly in its water, both ends are within the band, and the straight from the entry to the edge's point `pointSpacingCm` before it, and from the exit to the edge's point as far after it, where the wall's next points stand, lies over no water; this last is asked at an end only where `crossWater`'s own end passes it. The first six lawful pairs, each with one end at least 6 m of bank from that end of every pair taken before it, are STARTS (at most 400 pairs are looked at). From each the price is brought down in steps of 1 m, 30, 10 and 3 cm, at most 40 rounds each, one end alone or both at once, EVERY STEP LAWFUL. The results are taken by rising price. An end that stands within 50 cm of a corner of its shore takes that corner where the chord still stands in the water: the insertion merges what lies within its attraction distance (25 cm) of a vertex, and at a corner a little farther off it lays a wall point of its own (0.28 m from the bank on river 303's second wall); half a metre is twice that distance. Then the chord is settled by `settleChord` as it is today; where it does not settle clear, the next result is taken."
+ },
+ {
+  "place": "lines[0].required_change",
+  "why": "one failing crossing cost every crossing its slide; and `coarse` 197 fails without this",
+  "old": "that pass is laid once more with no slide, and where that fails too the first answer stands (relief-60 seed 42's second wall: the slid end stood round a corner of the bank).",
+  "new": "that pass is laid once more with no slide AT THE CROSSING NEAREST THAT SIDE, and so on for the next crossing found so, at most four times; where a crossing comes up twice or the fourth time fails, once with no slide at all, and where that fails too the last answer stands (relief-60 seed 42's second wall and `coarse` 197's first)."
+ },
+ {
+  "place": "lines[0].required_change",
+  "why": "the arm over which a gate's turn is read must lie whole on the gate's own straight side",
+  "old": "One point stands `pointSpacingCm` (70 m) along the edge on each side of every anchor; the rest of a stretch is divided into ceil(L / 70 m) equal parts. Two anchors nearer than 140 m share the points between them: where they are more than 70 m apart one point stands midway between them, whatever the two are; nearer than that there is none and they stand on one straight side.",
+  "new": "One point stands on each side of every anchor, along the edge: beside a crossing `pointSpacingCm` (70 m) from it, BESIDE A GATE 1.1 TIMES THAT. The reason: a gate's turn is read over arms of 70 m, and an arm must lie whole on the gate's own straight side, for the next point is where the wall bends; at 70 m along the edge the edge's own curve brings that point to 55 to 69 m. The rest of a stretch is divided into ceil(L / 70 m) equal parts. Where two anchors stand too near for both points: between two gates or two crossings one point midway where they are more than 70 m apart, none where they are nearer; between a gate and a crossing one point, at the gate's distance from the gate, where they are farther apart than that distance and 24 m more (twice the 12 m that no point may come near a bank point), none where they are nearer. Anchors with no point between them stand on one straight side."
+ },
+ {
+  "place": "lines[0].required_change",
+  "why": "the best line lay against the water, and rounding decided whether a side was wet and was halved (relief-60 1's second wall, up to 11.7 m; relief-60 42's fails)",
+  "old": "it lies over water or the core (`wetSides`).",
+  "new": "it lies over water or the core (`wetSides`), read, where neither end is a bank point, on the side itself and on its two parallels 50 cm to the left and right: a line that lies against the water is judged by a rounding (half a metre as in (a))."
+ },
+ {
+  "place": "lines[0].required_change",
+  "why": "a gate whose street missed its side kept its old place, a tip of the edge",
+  "old": "The whole is run twice, the second time with its points centred on where the gates came to stand; the second is kept unless it had to leave more gates in place than the first, or failed.",
+  "new": "The whole is run twice, the second time with its points centred on where the gates came to stand; A GATE THAT HAD TO KEEP ITS PLACE IS CENTRED WHERE ITS STREET CROSSES THE LINE as laid without that gate (the crossing nearest its old place, within the 120 m below). The second is kept unless its list of reasons is longer than the first's, or it failed."
+ },
+ {
+  "place": "lines[0].required_change",
+  "why": "the slide is lawful at every step now",
+  "old": "a refined slide that is not lawful gives way to the 2 m grid's pair; ",
+  "new": ""
+ },
+ {
+  "place": "lines[0].required_change",
+  "why": "a street that meets the wall at a slant needs more than 80 m",
+  "old": "a gate stands between 2 and 98 % of its side and at most 80 m from its old place;",
+  "new": "a gate stands between 2 and 98 % of its side and at most three times the band (120 m) from its old place: the wall may stand 40 m off the edge, and a street that meets it at 20 degrees crosses it 117 m farther along;"
+ },
+ {
+  "place": "lines[0].required_change",
+  "why": "two corners of the edge were nearly equally far, and a centimetre chose between them (relief-60 `coarse` 242's first wall, 28.9 m)",
+  "old": "is halved at the edge's own farthest vertex between its ends (where there is none farther than 2 cm from the side, at the middle of that stretch of the edge), at most ten rounds.",
+  "new": "is halved at the middle of its stretch of the edge, by length along the edge, at most ten rounds."
+ },
+ {
+  "place": "lines[0].evidence",
+  "why": "the numbers of the amended function",
+  "old": "Total turning at the median: 1.56 / 1.67 / 1.77 / 1.06 against",
+  "new": "Total turning at the median: 1.54 / 1.63 / 1.78 / 1.08 against"
+ },
+ {
+  "place": "lines[0].evidence",
+  "why": "the numbers of the amended function",
+  "old": "0 / 0 / 4 / 10 (of 345, 345, 240 and 225) against 320 / 230 / 144 / 224.",
+  "new": "0 / 0 / 1 / 0 (of 345, 345, 240 and 225) against 320 / 230 / 144 / 224; the exceptions, named: road gates, 1 of 1 200 over 80 towns: relief-60 15's first wall by 11.7 degrees (a river's bank lies 39 m from the gate, inside its arm); in the two hard towns beside the list relief-60 `coarse` 197's first by 27.8 (not traced). Water gates, 2 of 38: relief-60 13's second wall by 14 (the band ends) and 9's by 10.3 (a second crossing 62 m away, inside the arm). No street passes a wall off its gate."
+ },
+ {
+  "place": "lines[0].evidence",
+  "why": "the numbers of the amended function",
+  "old": "0.00 / 0.00 / 0.20 / 0.25 % of the wall beyond 35.6 cm, one wall by at most 7.6 %, one place by at most 10.6 m (28.4 m on relief-60 `coarse` 242).",
+  "new": "0.00 / 0.00 / 0.00 / 0.00 % of the wall beyond 35.6 cm, no place by more than 31 cm; on the three relief-60 `coarse` towns beside them one wall by 4.3 % and 1.0 m (239's first). None of 80 towns is refused or falls back. AGAINST THE FORM BOUND FIRST every wall stands elsewhere by more than a metre somewhere (the points beside the gates), 4.0 m at the median of the walls' farthest places, 23.4 m at the most (relief-60 1's second); 16 of 1 200 road gates stand more than 80 m from their old place, the farthest 116 m (relief-3000 12's first wall); no end of a crossing slides more than 40 m, as before."
+ },
+ {
+  "place": "lines[1].evidence",
+  "why": "four stored edges more",
+  "old": "the first walls of flat 1 and relief-3000 7, the second walls of relief-60 5 and 42 and of river 9, each the input of one laying on the rounded edge, its ground as a grid of 20 m cells (46, 110, 149, 168 and 149 kB, 622 kB together; the test folder's largest fixture today is 184 kB). Their `near` is only a count, no vertices: line5/fx.ts.txt reads them, makes `near` from the water rings' own vertices,",
+  "new": "the first walls of flat 1 and relief-3000 7, the second walls of relief-60 5 and 42 and of river 9, each the input of one laying on the rounded edge, its ground as a grid of 20 m cells (46, 110, 149, 168 and 149 kB); and five of this amendment, the first walls of relief-3000 8 and of relief-60 `coarse` 197 and 242 and the second walls of relief-60 1 and 156, with the town's own ground (8 m cells, only within 140 m of the edge, 0 beyond) and its arena vertices as `nearPts` (267, 263, 263, 403 and 363 kB; all ten 2.2 MB; the test folder's largest fixture today is 184 kB). In the first five `near` is only a count, no vertices: line5/fx.ts.txt reads all ten, takes `nearPts` where they are and else makes `near` from the water rings' own vertices,"
+ },
+ {
+  "place": "lines[1].required_change",
+  "why": "points beside a gate stand 77 m off",
+  "old": "with gates every point that is no gate within 1.5 m (a gate stands on its straight side, 5.4 m inside the edge);",
+  "new": "with gates every point that is no gate within 1.8 m (a gate stands on its straight side, 6.6 m inside the edge);"
+ },
+ {
+  "place": "lines[1].required_change",
+  "why": "the bar re-measured on ten edges",
+  "old": "(P6) THE BAR on the five stored CITY edges (line5/fixtures/edge-*.json, copied into the test folder), EVERY point of the edge moved by -1, 0 or 1 cm in x and y, the eight draws of line5/fx.ts.txt (other draws may let a mutant live: on relief-3000 7 one of the eight shows it): no place of the wall moves by more than 10 cm, and on the edges as stored no side but a crossing is longer than 77 m (75.3 at the most; without the cut 135.8 on relief-3000 7 and 106.8 on river 9). Measured: 8 cm at the most; without the Newton step 36 to 64 cm and 10.6 m, with the turns counted three times 45 cm (flat 1), 59 cm (relief-60 5), 1.8 m (river 9) and 10.6 m (relief-3000 7).",
+  "new": "(P6) THE BAR on the ten stored CITY edges (line5/fixtures/edge-*.json, copied into the test folder), EVERY point of the edge moved by -1, 0 or 1 cm in x and y, the eight draws of line5/fx.ts.txt: no place of the wall moves by more than 30 cm, on relief-60 `coarse` 242 by more than 60, and on the edges as stored no side but a crossing is longer than 77 m. Measured: 24 cm at the most, 48 on 242. Without the Newton step 50 cm (flat 1), 99 cm (relief-60 42), 28 m (relief-60 1); with the turns counted three times 1.07 m (river 9), 1.35 m (relief-60 5), 1.91 m (`coarse` 242), 75 cm (relief-60 156)."
+ },
+ {
+  "place": "lines[1].required_change",
+  "why": "the wall of the pin still needs its second laying",
+  "old": "is laid, and is a `why` when the second laying is left out.",
+  "new": "is laid, and is a `why` when the second laying is left out or when the 50 cm of clearance are (both measured)."
+ },
+ {
+  "place": "lines[1].required_change",
+  "why": "counts re-measured",
+  "old": "at most 30 Newton steps a laying (24 measured; 60 is only where the solver gives up), two passes, at most one more laying without slide IN EACH (four layings on relief-60 42's, two on each of the others).",
+  "new": "at most 45 Newton steps a laying (38 measured, on relief-60 156's; 60 is only where the solver gives up), two passes, at most five more layings IN EACH for a wet side; on relief-60 42's one more in each, so four in all, and on the seven edges but `coarse` 197 and 242 beside it none (on 242 the second pass fails before a step is taken and the first stands; on 197 the builder records the number)."
+ },
+ {
+  "place": "lines[1].required_change",
+  "why": "counts are read on all ten edges",
+  "old": "(P9) Counts, read from `counts`, on the five stored edges:",
+  "new": "(P9) Counts, read from `counts`, on the ten stored edges:"
+ },
+ {
+  "place": "lines[1].required_change",
+  "why": "both gates of the old case stand on straight sides now",
+  "old": "(P12) On edge-relief-60-42-wall2.json two gates still turn outward by more than 10 degrees, index 3 by 10.3 and index 6 by 12.0: both are in the list of reasons with their angle, and no other gate is.",
+  "new": "(P12) The made case 'river 90 at x 550 slide 40' of line5/made.ts.txt (a bank inside the gate's arm): gate 0 turns outward by 17.0 degrees and is in the list of reasons with its angle, no other gate is; on the ten stored edges the list is empty but for `coarse` 197's gate 0 (27.8 degrees)."
+ },
+ {
+  "place": "lines[1].required_change",
+  "why": "pins of this amendment",
+  "old": " MUTANTS THAT MUST DIE:",
+  "new": " (P14) On the ten stored edges every end of a crossing is itself a corner of its shore or stands more than 50 cm from each. (P15) The gate farthest from its old place on relief-3000 8's first wall stands 94 m from it (within 1 m), on its street. MUTANTS THAT MUST DIE:"
+ },
+ {
+  "place": "lines[1].required_change",
+  "why": "the mutants re-measured",
+  "old": "no Newton step (P6, all five); the whole cost counting the turns three times (P6, the four named);",
+  "new": "no Newton step (P6: flat 1, relief-60 1 and 42); the whole cost counting the turns three times (P6: river 9, relief-60 5 and 156, `coarse` 242);"
+ },
+ {
+  "place": "lines[1].required_change",
+  "why": "the mutants of this amendment",
+  "old": "a long side left (P6, relief-3000 7 and river 9).",
+  "new": "a long side left (P6, relief-3000 7 and river 9); the slide's steps not held lawful (P6: relief-60 `coarse` 242's wall touches itself, a `why`; relief-60 1's moves 71 cm); the dry straight beyond a slid end not asked (P6: relief-60 156, 28 m); a side halved at the farthest vertex (P6: `coarse` 242, 28.9 m); the 50 cm of clearance left out (P7); the slide not given up at a single crossing, only at all of them at once (relief-60 `coarse` 197's first wall is then a `why`); the points beside a gate at 70 m (P12: relief-60 42's gate 3 turns 10.3 degrees); the missed gate centred on its old place, and 80 m in place of 120 (P12 and P15: relief-3000 8's gate 6 misses its side); the shore's corner not taken (P14)."
+ }
+]

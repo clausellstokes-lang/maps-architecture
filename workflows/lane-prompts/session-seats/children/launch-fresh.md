@@ -29,16 +29,23 @@ every leg's brief at once; then ONE LEG AT A TIME, in the prompt's order, step 5
 leg launches when the one before it has ENDED, passed or not, unless the prompt says a leg depends on the one before.
 
 **Step 5.** `Workflow({scriptPath: "/home/user/maps-architecture/workflows/34-session-fix.js", args: {"id": ID,
-"briefs": "<absolute path of the brief>", "maxRounds": 3, "from": FROM, "seats": SEATS}})` — your creation prompt is the
+"briefs": "<absolute path of the brief>", "maxRounds": 3, "from": FROM, "seats": SEATS}})` (with `"next": NEXT` where the prompt gives a NEXT for the leg: the number its first further round takes, because the numbers after FROM belong to other rounds of the item) — your creation prompt is the
 explicit go-ahead to run it. The seats wait in four-minute chunks and hand a long wait to the workflow's waiter: you
 neither message a seat nor restart the workflow for it. Tests run at the worker count tools/test_budget.py prints (J819).
+
+**A chain of rounds (J878): BUILDONLY and CHECKONLY.** Where the prompt says BUILDONLY = yes, the args of step 5 get `"buildOnly": true`: the
+workflow ends after the build seat, and the hand-back names the build's status, its LANDED line, its records and what its near tests showed; there is no
+verdict, because the parent starts the closing check in a session of its own while the next round of the chain is built. Where the prompt says CHECKONLY =
+yes, the base commit already holds the finished build: FROMDISK = yes (`"fromDisk": true` on the bound round, step 4), `corepack pnpm landed:verify --
+flow-7 --item <ID>` must print ok, and the workflow goes from the seat that only returns the build from disk to the closing check and, if that fails,
+to its further rounds. In both cases run `corepack pnpm build` before step 5 (a tree restored from a branch has no `dist/`).
 
 **Step 6.** The snapshot loop to NEW runs from right after the launch until the hand-back is sent (one snapshot at once,
 then as the recipe says); it runs across all legs. You are authorised to create and force-push NEW and no other branch.
 
 **IF YOUR CONTAINER RESTARTS** (containers here restart every two to eight hours; /home/user/maps-scratch survives, /tmp
-and every process do not): re-check Node 24.12.0, the install and the machine id, render the briefs again only if the id
-changed, and then — (a) a leg in its FIRST build or FIRST closing check (no lane line of a later round number exists for
+and every process do not): re-check Node 24.12.0, the install and the machine id, render the briefs again only if the id's
+kind, cores or memory changed (another processor name or clock alone is noted and the round goes on, J866), and then — (a) a leg in its FIRST build or FIRST closing check (no lane line of a later round number exists for
 the item): relaunch step 5 for that leg with the same args and the same FROM, restart the snapshot loop and carry on
 without messaging the parent; there is no limit on the number of such relaunches; say it in the hand-back; (b) a FURTHER
 round (a fix round after a failed check): do NOT relaunch that leg — one snapshot, send the parent the LANDED and
@@ -59,6 +66,6 @@ round's seats, not yours to look into.
 workflow <ok, rounds, built.status, check.verdict, failing_lines count>; LANDED lines: <the build and check LANDED
 lines>; verdict file <VERDICT>; records <the landed/*.json names>; branch <NEW> @ <hash> (final snapshot <time>Z); notes:
 <for each leg its workflow result, LANDED lines, verdict file and records>; machine id; the fitted args; any restart or
-relaunch; every REPORTED row; landed:verify's result; every waiter hand-off and how long it waited" — then stop until
+relaunch; every REPORTED row, each new finding with its class (1 it matters: seen on an ordinary map, or no map, or a wrong result a later stage builds on; 2 rare or hidden; 3 tests, measuring tools, records: ledger row J870) and one clause why; landed:verify's result; every waiter hand-off and how long it waited" — then stop until
 the parent writes. Absolute paths and `git -C` in every command; never a bare cd in a parallel call. Keep your own turns
 few.

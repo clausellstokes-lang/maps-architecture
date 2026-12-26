@@ -1,0 +1,17 @@
+--- /home/user/maps-scratch/a07s4/orig/loadSubdivision.fuzz.test.ts	2026-12-23 05:27:40.263268562 +0000
++++ /home/user/wt-a07s4/plat/packages/kernel/test/faces/loadSubdivision.fuzz.test.ts	2026-12-23 05:27:40.356531923 +0000
+@@ -58,13 +58,7 @@
+ function drawLine(o: Overlay, parts: readonly FaceId[], rnd: Rnd, k: number): void {
+   const t = openTx(o);
+   const save = opSave(t);
+-  let r: KernelResult<unknown>;
+-  try {
+-    r = drawOne(o, parts, rnd, k);
+-  } catch (e) {
+-    if (!(e instanceof Error) || e.message !== THIN) throw e;
+-    r = err('E_INVARIANT', THIN);
+-  }
++  const r: KernelResult<unknown> = drawOne(o, parts, rnd, k);
+   if (!r.ok) rollback(t, save, r);
+ }
+ 

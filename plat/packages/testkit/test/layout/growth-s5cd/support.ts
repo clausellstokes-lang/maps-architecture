@@ -23,9 +23,9 @@ export function fixtureRun(seed: number, fx: FlatFixtureOptions = {}): FixtureRu
   const k = createKernel(new Map([[GROUND, plat]]), { spineWidths: () => null });
   const c = commitS3Slice(slice, k);
   if (!c.ok) throw new Error(`fixtureRun: S3 refused: ${c.code} ${c.detail}`);
-  const s4 = runS4({ slice, commit: c.value, kernel: k });
+  const s4 = runS4({ slice: c.value.slice, commit: c.value, kernel: k });
   if (!s4.ok) throw new Error(`fixtureRun: S4 refused: ${s4.code} ${s4.detail}`);
-  const run = runS5({ slice, commit: c.value, s4: s4.value, kernel: k });
+  const run = runS5({ slice: c.value.slice, commit: c.value, s4: s4.value, kernel: k });
   if (!run.ok) throw new Error(`fixtureRun: S5 refused: ${run.code} ${run.detail}`);
   return { plat, k, run: run.value };
 }

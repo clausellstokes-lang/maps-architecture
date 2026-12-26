@@ -1,7 +1,7 @@
 # Retrovalidation — population family, verifier seat
 
 Lane: `retrovalidation/population-verify` (opus; J390, Fable-checked). Target: `research/sf/population-system.md` (1,091 lines, read whole).
-Host: `/home/user/clausellstokes-lang/settlement-engine` at `81f1cd96`, read-only.
+Host: `settlement-engine` at `81f1cd96`, read-only.
 
 Status: DONE — 18 findings (3 WRONG, 1 UNSUPPORTED, 14 IMPRECISE) out of about 600 checkable claims checked; every finding carries its fix.
 

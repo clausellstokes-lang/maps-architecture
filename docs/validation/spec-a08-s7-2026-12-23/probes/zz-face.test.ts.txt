@@ -1,0 +1,47 @@
+import fc from 'fast-check';
+import { booleans, buffer, area2, type LatticePoint } from '@plat/kernel';
+import { readFileSync } from 'node:fs';
+import { it } from 'vitest';
+import { loadOracles, oracleBoolean, oracleBuffer } from '../../../src/oracles/index.js';
+import { polygonClippingRaw } from '../../../src/oracles/polygon-clipping.js';
+import { clipper2BooleanRaw } from '../../../src/oracles/clipper2.js';
+import { fuzzParams } from '../../../src/fuzz/index.js';
+import { compareSplit } from '../../../src/oracles/compare.js';
+import { booleanCaseArb, bufferCaseArb, largeFaceCount, snapRoundRings, touchMergedFaceCount } from './support.js';
+const N = Number(process.env.ZN ?? '1000'); const SEEDS = (process.env.ZS ?? '1').split(',').map(Number);
+const per = (r: any[]) => r.reduce((s, p, i) => s + Math.hypot(r[(i + 1) % r.length][0] - p[0], r[(i + 1) % r.length][1] - p[1]), 0);
+const ar = (r: any[]) => { const [ox, oy] = r[0]; return r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + (p[0] - ox) * (q[1] - oy) - (q[0] - ox) * (p[1] - oy); }, 0) / 2; };
+const faces = (rings: any[]) => rings.length === 0 ? [] : polygonClippingRaw('union', rings, [], 'nonzero').map((poly: any) => { const p = poly.map((r: any[]) => { const o = r.length > 1 && r[0][0] === r[r.length - 1][0] && r[0][1] === r[r.length - 1][1] ? r.slice(0, -1) : r; return o; }); return { p, A: Math.abs(p.reduce((s: number, r: any[]) => s + ar(r), 0)), P: p.reduce((s: number, r: any[]) => s + per(r), 0) }; }).filter((f: any) => f.A > Math.SQRT2 * f.P);
+const outside = (f: any, other: any[]) => { const rs = f.p.map((r: any[]) => r.map(([x, y]) => ({ x, y }))); return Math.abs(clipper2BooleanRaw('difference', rs, other, 'nonzero').reduce((s: number, r: any) => s + ar(r), 0)); };
+it('face rule', { timeout: 3_600_000 }, async () => {
+  await loadOracles();
+  for (const n of JSON.parse(readFileSync(new URL('./fixtures/necks.json', import.meta.url), 'utf8')).necks) for (const e of ['clipper2', 'polygon-clipping'] as const) {
+    const c = n.input; const r = booleans(c.op, c.a, c.b, c.fill); const ours = r.ok ? r.value : []; const o = oracleBoolean(c.op, c.a, c.b, c.fill, e); if (!o.ok) { console.log('neck', n.name, e, 'refused'); continue; }
+    let worst = 0; for (const [X, Y] of [[ours, o.rings], [o.rings, ours]] as any) for (const f of faces(X)) worst = Math.max(worst, outside(f, Y) / f.P);
+    const sr = snapRoundRings(o.rings);
+    console.log('neck', n.name, e, 'named', n.engines, 'worst', worst, 'plain', JSON.stringify(compareSplit(r as any, o, []).faces), 'touch', touchMergedFaceCount(ours), touchMergedFaceCount(o.rings), 'large', largeFaceCount(ours), largeFaceCount(o.rings), largeFaceCount(sr));
+  }
+  if (process.env.ZN === '0') return;
+  for (const op of ['union', 'intersection', 'difference', 'xor', 'buffer'] as const) for (const E of (process.env.ZE ?? 'clipper2').split(',') as any[]) for (const seed0 of SEEDS) { const seed = seed0 === 0 ? fuzzParams(`arr/agreement/${op}`).seed : seed0;
+    const st: any = { n: 0, faces: 0, worst: 0, over: 0, plain: 0, snap: 0, touch: 0, shard: 0, neck: 0, refused: 0 }; const bad: string[] = [];
+    fc.assert(fc.property(op === 'buffer' ? bufferCaseArb as any : booleanCaseArb(op) as any, (c: any) => {
+      const r = op === 'buffer' ? buffer(c.chains, c.w, c.joins, c.ends) : booleans(op, c.a, c.b, c.fill);
+      const ours = r.ok ? r.value : []; st.n++;
+      const o = op === 'buffer' ? oracleBuffer(c.chains, c.w, c.joins, c.ends, E) : oracleBoolean(op, c.a, c.b, c.fill, E);
+      if (!o.ok) { st.refused++; return; }
+      let over = false;
+      try {
+        for (const [X, Y] of [[ours, o.rings], [o.rings, ours]] as any) for (const f of faces(X)) { st.faces++; const q = outside(f, Y) / f.P; if (q > st.worst) st.worst = q; if (q > 1) { over = true; bad.push(`over ${q.toFixed(3)} A ${f.A} P ${f.P.toFixed(0)}`); } }
+      } catch { st.refused++; return; }
+      if (over) st.over++;
+      const v = compareSplit(r as any, o, []); 
+      if (!v.failures.includes('faces')) { st.plain++; return; }
+      const sr = snapRoundRings(o.rings);
+      if (!compareSplit(r as any, { ...o, rings: sr }, []).failures.includes('faces')) { st.snap++; return; }
+      const t = touchMergedFaceCount(ours); if (t !== null && t === touchMergedFaceCount(o.rings)) { st.touch++; return; }
+      const l = largeFaceCount(ours); if (l === largeFaceCount(o.rings) || l === largeFaceCount(sr)) { st.shard++; return; }
+      st.neck++; bad.push(`neck ours ${l} oracle ${largeFaceCount(o.rings)} faceRule ${over ? 'RED' : 'green'}`);
+    }), { seed, numRuns: N, endOnFailure: true });
+    console.log(op, seed, E, JSON.stringify(st), bad.slice(0, 6).join(' | '));
+  }
+});

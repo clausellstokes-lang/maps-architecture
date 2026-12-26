@@ -23,6 +23,7 @@
 // C-0302. Every distance test here uses + − × ÷ √ only (§3.2 (3)); every tie breaks on lattice positions (y, then x) or
 // canonical keys, never on a slot (§3.3).
 import {
+  allocVertex,
   edgeLevel,
   freeEdgePair,
   freeVertex,
@@ -131,6 +132,13 @@ export interface ChainCtx {
   readonly cls: ChainClass;
   /** The edge rows every new and shared edge gains, at the batch's level. */
   readonly rows: readonly RoleRow[];
+  /**
+   * The chain's route as it stands (§2.2 rule 3's `shape` row, insertChain.ts `writeShapeRows`): the edge pairs this
+   * insertion laid or shared so far, each with the entities whose row it gained here — in at least one of the chain's
+   * roles, whatever it carried before. `addRows` enters a pair, `recordSplit` gives the other half of a split pair what
+   * the first half has; every entry has its inverse on `undo`. Unset in the hand-made contexts of the tests.
+   */
+  readonly route?: Map<number, ReadonlySet<string>>;
   /** The chain's own warnings (each also reported to the transaction as it happens). */
   readonly warnings: Warning[];
   readonly journal: ChainJournal;
@@ -199,9 +207,11 @@ export interface ChainCtx {
    * are. Pass 5 runs at most once per chain, after the watch / back / null sequence has ended refused for the bound, and
    * only its clean commit counts. Set, every site the third and fourth passes gate on `strip` reads `strip ?? fifth`
    * (step 2's in-bound landings, the segment's two ends judged, the wedge corner's bound, a crossing's in-bound landing),
-   * and pass 5's own readings run (`fifthReadings` in insertChain, classes E, S, D, W, P, V of notBuilt #2).
+   * and pass 5's own readings run (`fifthReadings` in insertChain, classes E, S, D, W, P, V of notBuilt #2). `ports` (round
+   * S18): the pass read a second time, every segment by the port route first; `viaPorts` that a segment of this pass stands by
+   * the port route, `twisted` that a run of it is no simple path or ring — together they end the pass (insertChain).
    */
-  fifth?: { a: LatticePoint | null; b: LatticePoint | null } | null;
+  fifth?: { a: LatticePoint | null; b: LatticePoint | null; readonly ports?: boolean; viaPorts?: boolean; twisted?: boolean } | null;
   /**
    * Pass 5's reading r8 (round S14, LINE 3; J697: a re-reading of C-0177 (2) under §3.6 step 3's own sentence, which
    * excludes no piece at an end): set by insertChain's `readings` for that reading alone, inside the fifth pass. Set, a
@@ -744,6 +754,19 @@ export function applyLanding(ctx: ChainCtx, l: Landing): VertexId {
   return l.vertex;
 }
 
+/** A free vertex of the chain's own at the lattice point `at`, at the batch's level: allocated, indexed, journalled, its undo kept. */
+export function placeFree(ctx: ChainCtx, at: LatticePoint): VertexId {
+  const p = ctx.p;
+  const v = allocVertex(p, at, ctx.n, 0);
+  ctx.undo.push(() => {
+    setVerticesOut(p, v, -1);
+    freeVertex(p, v);
+  });
+  indexAdd(p, { kind: ITEM_VERTEX, level: ctx.n, slot: v });
+  ctx.tx.journal.vertices.push(v);
+  return v;
+}
+
 /**
  * §2.2 rule 3: "a chain's own shape vertices never carry [the split flag]". A vertex this op made by splitting the chain's
  * OWN edge — a pair this op wrote (`ctx.pairsFrom`, `ctx.txPairsFrom`) carrying no row but the chain's own at the
@@ -775,7 +798,13 @@ export function recordSplit(ctx: ChainCtx, g: HalfEdgeId, v: VertexId): void {
   const pairs = ctx.tx.journal.pairs;
   const h = 2 * pairs[pairs.length - 1];
   check(p.halfEdges.origin[h] === v && p.halfEdges.origin[g ^ 1] === v, 'the journal names the split just made');
-  ctx.undo.push(() => unsplit(p, g, h, v));
+  // The route goes on over both halves, and what the edge had gained both have (`ChainCtx.route`).
+  const gained = ctx.route?.get(g >> 1);
+  if (gained !== undefined) ctx.route?.set(h >> 1, gained);
+  ctx.undo.push(() => {
+    ctx.route?.delete(h >> 1);
+    unsplit(p, g, h, v);
+  });
 }
 
 /** The inverse of splitThrough's writer (M0-a-04's `applySplitPlan`): g: s → v and h: v → t merge back into g: s → t. */

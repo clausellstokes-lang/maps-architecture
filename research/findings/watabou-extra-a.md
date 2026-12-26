@@ -1,6 +1,6 @@
 # watabou-extra-a — Patreon posts outside the two collections, older half (33 posts, 2019-07 → 2022-04)
 
-Source root: `/Users/cstokes/Desktop/Maps/research/patreon/watabou-extra/<post_id>/`
+Source root: `/Users/owner/Desktop/Maps/research/patreon/watabou-extra/<post_id>/`
 (`post.md` = title/date/body/links/comments; `images/NN.ext` in marker order, then high-resolution duplicates of the same images.)
 
 Every post body **and** its full comment thread was read. Every distinct image was opened
@@ -108,7 +108,7 @@ are more uniformly sized and the blocks are more "cell-like".
 
 **Junction character.** [SHOWN] Almost every junction is a **T**, not an **X** — a direct
 consequence of recursive bisection (a cut terminates on an existing cut). A commenter
-(Heath Rezabek, 2021-03-25) names this exactly and suggests planned wide streets crossing in X
+(2021-03-25) names this exactly and suggests planned wide streets crossing in X
 shapes with organic streets filling in; watabou does not adopt it in this slice.
 
 **Two uses, one primitive.** [STATED, `58808794`] *"'Bent cuts' are good not only for cutting
@@ -1080,7 +1080,7 @@ neighbourhoods as a tabletop diorama.
 - **`34822131` (2020-03-22, creator)** — user-editable placement of castles etc. is blocked by
   architecture churn; *"Lately people started asking about it more often, so I guess I need to raise
   the priority."*
-- **`49191011` (2021-03-25, Heath Rezabek)** — the T-vs-X junction critique and the
+- **`49191011` (2021-03-25, a user)** — the T-vs-X junction critique and the
   planned-vs-organic street-hierarchy proposal. Watabou's reply (2021-03-26) on shaping a district:
   *"I can generate a 'district' of any shape this way, so..."* — i.e. the bisection accepts an
   arbitrary boundary polygon.

@@ -1,10 +1,10 @@
-// N-25's case named and counted (checks/M0-b-03-notes.md N-25; session ruling J489 (d); C-0426 corrects C-0344's KI): a
-// split block's kerb at the cut, less its spine's band, may hold two parts on ONE side of the spine (a non-convex kerb
-// whose one side the band cuts in two); the block records one seed per L1 face (the record's format, which waits for
-// M1's records), so one part is seedless. C-0344 said the case was "not seen on the registered seeds"; it is seen on
-// integrated CITY 5 (`block:db2f94wpgb4e9`: the child face's kerb in two parts, 431.7 and 42.7 m², one seed). This
-// reading names the case and counts its seedless parts, as a harness reads a split block back (the parent's kerb at the
-// cut less the spine's band, side by side): the registered block reads one seedless part; an ordinary split none.
+// N-25's case named and counted (checks/M0-b-03-notes.md N-25; C-0426 (13), C-0427 (4); RL6, Q109): a split block's kerb
+// at the cut, less its spine's band, may hold two parts on ONE side of the spine (a non-convex kerb whose one side the
+// band cuts in two). Until round S9 the block recorded one seed per L1 face, so one part was seedless: seen on integrated
+// CITY 5 before round S7 (`block:db2f94wpgb4e9`: the child face's kerb in two parts, 431.7 and 42.7 m², one seed), whose
+// record `seedless-part.json` keeps. Since S9 every part records its seed (partSeeds.test.ts). This reading names the case
+// and counts its seedless parts, as a harness reads a split block back (the parent's kerb at the cut less the spine's
+// band, side by side): the old record reads one seedless part; an ordinary split of the tree none.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { chainRuns } from '../../../src/index.js';
@@ -107,7 +107,7 @@ function splitParts(kerb: readonly XY[], spine: readonly XY[], hw: number, seeds
 }
 
 describe('a split block’s seedless part, named and counted (notes N-25; the KI of C-0344 corrected by C-0426)', () => {
-  it(`integrated CITY 5 ${CASE.block}: its back lane leaves two parts on one side, one of them seedless (≈ 43 m²) — the case, seen on a registered seed`, () => {
+  it(`integrated CITY 5 ${CASE.block}: its back lane leaves two parts on one side, one of them seedless (≈ 43 m²) — the record of before round S7`, () => {
     const parts = splitParts(CASE.kerb, CASE.spine.points, CASE.spine.widthCm / 2, CASE.seeds);
     const seedless = parts.filter((p) => !p.seeded);
     expect(seedless).toHaveLength(1);

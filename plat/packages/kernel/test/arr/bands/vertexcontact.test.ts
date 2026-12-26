@@ -24,10 +24,10 @@
 // the reach test reads a segment's LARGER end half-width, so a profile band reaching kerb(F) only by its wider end is
 // subtracted (B-FUZZ seed 1012 draw 4102 face 0).
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Plat } from '../../../src/arena/index.js';
 import { insertChain } from '../../../src/insert/index.js';
-import { clearOf, DRY_MOVE_CM, kerb, kerbParts, readFace, readKerb, UNLAID_DEEP, type KerbRead, type Spine } from '../../../src/arr/kerb.js';
+import { clearOf, DRY_MOVE_CM, kerb, kerbParts, KEPT_DEEP, readFace, readKerb, type KerbRead, type Spine } from '../../../src/arr/kerb.js';
 import { canonicalRing, compareRings, overlayRegion, type Ring } from '../../../src/arr/winding.js';
 import { ok, type KernelResult } from '../../../src/num/index.js';
 import { LATTICE } from '../../../src/num/index.js';
@@ -38,6 +38,19 @@ import type { LatticePoint } from '../../../src/types/index.js';
 import { ins, tx as shell, emptyArena } from '../../insert/step3-5/support.js';
 import { setOwner, tx as txn } from '../../../src/tx/index.js';
 import { AT_S9, commit, framed, hausdorffCm, healthy, network, normals, own, profile, pt, readIn, ringsOf, spec, state, tilesExactly, way, widthsOf, type Chord, shifted } from './support.js';
+
+/** The exact pass's calls (M0-a-08's round S6): it is asked for a region exactly where the scratch overlay refuses it. */
+const engine = vi.hoisted(() => ({ calls: 0 }));
+vi.mock('../../../src/arr/onePass.js', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../../src/arr/onePass.js')>();
+  return {
+    ...real,
+    cutRegion: (...args: Parameters<typeof real.cutRegion>): ReturnType<typeof real.cutRegion> => {
+      engine.calls += 1;
+      return real.cutRegion(...args);
+    },
+  };
+});
 
 type XY = { readonly x: number; readonly y: number };
 
@@ -89,14 +102,16 @@ function kerbIn(p: Plat, face: number, widths: ReturnType<typeof widthsOf>): Lat
  * kerb(F) as the scratch overlay read it before round S9 (F's route rings one operand, every part of `spines` the other,
  * on a fresh arrangement: M0-a-08's `overlayRegion`, kept where F is inside and no part is) — the one overlay these pins
  * name as history (C-0381); kerb.ts reads the dry-run on the real arena now (C-0417), so this is the test's own replay.
+ * Since M0-a-08's round S6 a region the overlay refuses is given by one exact pass: a refusal shows in the count of that
+ * engine's calls (`engine`), and its text under `by: 'overlay'`.
  */
-function scratchKerb(rings: LatticePoint[][], spines: ReadonlyMap<string, Spine>): KernelResult<Ring[]> {
+function scratchKerb(rings: LatticePoint[][], spines: ReadonlyMap<string, Spine>, by?: 'overlay'): KernelResult<Ring[]> {
   const own = (): KernelResult<Ring[]> => ok([canonicalRing(rings[0]), ...rings.slice(1).map(canonicalRing).sort(compareRings)]);
   if (spines.size === 0) return own();
   const pr = kerbParts(rings, spines);
   if (!pr.ok) return pr;
   if (pr.value.length === 0) return own();
-  return overlayRegion([rings, pr.value], (w) => w[0] !== 0 && w[1] === 0);
+  return overlayRegion([rings, pr.value], (w) => w[0] !== 0 && w[1] === 0, by);
 }
 
 /** The read (in an L1 batch) and the census's staged parts: the edge spines' kerb (`base`) and the vertex-only spines it added. */
@@ -452,7 +467,12 @@ function distToRings(rings: readonly (readonly XY[])[], q: XY): number {
   return Math.min(...rings.flatMap((r) => r.map((a, i) => distToLine(q, [a, r[(i + 1) % r.length]]))));
 }
 
-/** The farthest an overlay moves a boundary point (§3.7's attracted cases: √2 · attractCm), plus the chords (kerb.ts). */
+/**
+ * The farthest an overlay moves a boundary point (§3.7's attracted cases: √2 · attractCm), plus the chords (kerb.ts). Also
+ * how far the exact region of a refused overlay stands from the staged read, both ways, for the staged read is an
+ * attracted one: 32.06 and 8.41 cm on the first fixture's two faces and 13.34 cm on the second's one — so over the 27 cm
+ * (attractCm + 1) that the committed blocks are held to below.
+ */
 const MOVE_CM = Math.sqrt(2) * LATTICE.attractCm + SAGITTA_CM;
 
 describe('J264 (C-0381): where the one overlay finds no route, kerb(F) is read in two steps — the edge spines’ kerb less the vertex-only spines’ parts', () => {
@@ -465,14 +485,20 @@ describe('J264 (C-0381): where the one overlay finds no route, kerb(F) is read i
       const read = readFace(p, f, ws);
       const st = stagedRead(p, f, ws);
       // the scratch's one overlay of F's rings and every spine's parts (the edge spines' and the reaching vertex-only ones)
-      const one = scratchKerb(read.rings, new Map([...read.spines, ...st.through.map((s) => [s.key, s] as const)]));
+      const spines = new Map([...read.spines, ...st.through.map((s) => [s.key, s] as const)]);
+      engine.calls = 0;
+      const one = scratchKerb(read.rings, spines);
+      const refused = engine.calls > 0;
       const k = kerbIn(p, f, ws);
       kerbs.push(...k);
       // the one function: kerb(F) is the read's kerb
       expect(normals(k)).toEqual(normals(st.read.kerb));
-      if (one.ok) continue;
+      if (!refused) continue;
       // the staged path: the one overlay's refusal is insertChain's, the edge spines' kerb read, a vertex-only spine reaching it
-      expect(one.ok ? '' : one.detail).toMatch(/^insert: no route from/);
+      const alone = scratchKerb(read.rings, spines, 'overlay');
+      expect(alone.ok ? '' : alone.detail).toMatch(/^insert: no route from/);
+      expect(engine.calls).toBe(1);
+      expect(one.ok && hausdorffCm(one.value, k)).toBeLessThanOrEqual(MOVE_CM);
       expect(st.through.map((s) => s.key)).toContain('way:way:2');
       staged += 1;
       // the region F − (E ∪ V) reached as (F − E) − V: within the edge spines' kerb (to the hot pixel), clear of the
@@ -503,12 +529,18 @@ describe('J264 (C-0381): where the one overlay finds no route, kerb(F) is read i
     for (const f of faces) {
       const read = readFace(p, f, ws);
       const st = stagedRead(p, f, ws);
-      const one = scratchKerb(read.rings, new Map([...read.spines, ...st.through.map((s) => [s.key, s] as const)]));
+      const spines = new Map([...read.spines, ...st.through.map((s) => [s.key, s] as const)]);
+      engine.calls = 0;
+      const one = scratchKerb(read.rings, spines);
+      const refused = engine.calls > 0;
       const k = kerbIn(p, f, ws);
       kerbs.push(...k);
       expect(normals(k)).toEqual(normals(st.read.kerb));
-      if (one.ok) continue;
-      expect(one.ok ? '' : one.detail).toMatch(/^insert: no route from/);
+      if (!refused) continue;
+      const alone = scratchKerb(read.rings, spines, 'overlay');
+      expect(alone.ok ? '' : alone.detail).toMatch(/^insert: no route from/);
+      expect(engine.calls).toBe(1);
+      expect(one.ok && hausdorffCm(one.value, k)).toBeLessThanOrEqual(MOVE_CM);
       expect(st.through.map((s) => s.key)).toEqual(['way:way:0']);
       staged += 1;
       // way:0's 37 cm band and way:1's 26 cm band leave the corner 0.29° apart: the overlays attract them together, so a
@@ -592,13 +624,17 @@ describe('C-0380 (2): the census’s two promises — a refused edge spines’ k
   // commit F as `wholeBand` while much of F lies outside every band (a built block silently erased, N-45 (a)).
   // Round S9 (C-0417), the declared shift: B-FUZZ seed 20261011 draws 1000 (face 1) and 4776 (face 0), which pinned it
   // before the round (the edge spines' kerb found no route, insertChain's class), are read by the dry-run on the real
-  // arena and succeed (the drain): kerb(F) clear of the vertex-only band, corridorUnion commits. The promise is pinned on
-  // draw 1525 (face 1), whose edge spines' kerb the dry-run refuses (UNLAID_DEEP) with a vertex-only contact present.
+  // arena and succeed (the drain): kerb(F) clear of the vertex-only band, corridorUnion commits. Draw 1525 (face 1), which
+  // held the promise after them, reads since round S18 of M0-a-05: the gate route lays the run that had no route. The
+  // promise is pinned on seed 11 draw 2404 (face 0), one of the four among 160 000 networks (seeds 20261011, 1 to 3, 11
+  // to 13, 21 to 23, 31 to 33, 41 to 43) whose edge spines' kerb is refused (KEPT_DEEP) with a vertex-only contact
+  // present; the others are 13 draw 5228 (face 1), 22 draw 7815 (face 0) and 31 draw 3992 (face 1).
   for (const [draw, chords, face, vertexOnly] of [
     [1000, [chord(13_701, 8004, 366, [71, 13]), chord(10_997, 7981, 27, [432, 490], 'square'), chord(7687, 8005, 419, null)], 1, 'way:way:1'],
     [4776, [chord(15_998, 8039, 194, [6, 138], 'square'), chord(15_994, 7978, 1, [563, 528]), chord(14_167, 6, 8, [26, 170])], 0, 'way:way:1'],
+    [1525, [chord(10_550, 7964, 3, [75, 14], 'square'), chord(9525, 7966, 595, [580, 270], 'square'), chord(14_872, 8030, 26, [549, 567], 'square')], 1, 'way:way:1'],
   ] as const) {
-    it(`B-FUZZ seed 20261011 draw ${String(draw)} face ${String(face)} (pre-S9: the edge spines’ kerb refused 'no route'): read now, kerb(F) clear of the vertex-only band, corridorUnion commits`, () => {
+    it(`B-FUZZ seed 20261011 draw ${String(draw)} face ${String(face)} (the edge spines’ kerb refused 'no route' once): read now, kerb(F) clear of the vertex-only band, corridorUnion commits`, () => {
       const { p, faces, table } = network(chords);
       const ws = widthsOf(table);
       expect(faces).toContain(face);
@@ -618,21 +654,21 @@ describe('C-0380 (2): the census’s two promises — a refused edge spines’ k
     });
   }
 
-  it('B-FUZZ seed 20261011 draw 1525 face 1: the edge spines’ kerb refuses, so kerb(F) refuses with it (never ok([])) and corridorUnion refuses, nothing written (never F all band)', () => {
-    const { p, faces, table } = network([chord(10_550, 7964, 3, [75, 14], 'square'), chord(9525, 7966, 595, [580, 270], 'square'), chord(14_872, 8030, 26, [549, 567], 'square')]);
+  it('B-FUZZ seed 11 draw 2404 face 0: the edge spines’ kerb refuses, so kerb(F) refuses with it (never ok([])) and corridorUnion refuses, nothing written (never F all band)', () => {
+    const { p, faces, table } = network([chord(3540, 8007, 26, [67, 16], 'square'), chord(3792, 7990, 16, [339, 562], 'square'), chord(12_668, 8039, 126, [339, 309])]);
     const ws = widthsOf(table);
-    const face = 1;
+    const face = 0;
     expect(faces).toContain(face);
     // the census meets a vertex-only contact of declared width (it bounds no route edge of F)
     const read = readFace(p, face, ws);
     expect(read.through.length).toBeGreaterThan(0);
     const bounding = new Set(read.edges.flat().flatMap((e) => e.spines));
     for (const s of read.through) expect(bounding.has(s.key)).toBe(false);
-    // the edge spines' kerb refuses (a run the insertion could not lay, deeper in a face than its move: UNLAID_DEEP)
+    // the edge spines' kerb refuses (a part's point lies deeper in a kept face than the insertion moves one: KEPT_DEEP)
     const base = readIn(p, 1, (o) => readKerb(o, face, ws, undefined, false));
     expect(base.ok).toBe(false);
     const detail = base.ok ? '' : base.detail;
-    expect(detail).toBe(UNLAID_DEEP);
+    expect(detail).toBe(KEPT_DEEP);
     // kerb(F) refuses with the edge spines' kerb's refusal — never an empty kerb
     const k = kerbRead(p, face, ws);
     expect(k.ok).toBe(false);
@@ -640,7 +676,7 @@ describe('C-0380 (2): the census’s two promises — a refused edge spines’ k
     // corridorUnion (S9) refuses typed, the arena put back — never a commit of F as wholeBand
     const before = state(p);
     const r = txn(p, spec(2, AT_S9), (o) => corridorUnion(o, faces, ws));
-    expect(r.ok ? `committed ${JSON.stringify(r.value.value)}` : `${r.code} ${r.detail}`).toBe(`E_INVARIANT ${UNLAID_DEEP}`);
+    expect(r.ok ? `committed ${JSON.stringify(r.value.value)}` : `${r.code} ${r.detail}`).toBe(`E_INVARIANT ${KEPT_DEEP}`);
     expect(state(p)).toBe(before);
   });
 

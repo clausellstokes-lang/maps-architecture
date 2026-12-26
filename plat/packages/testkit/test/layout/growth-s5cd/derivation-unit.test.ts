@@ -18,10 +18,10 @@ function before(seed: number): { chunks: ReturnType<typeof encodeArena>; area: G
   const k = createKernel(new Map([[GROUND, plat]]), { spineWidths: () => null });
   const c = commitS3Slice(slice, k);
   if (!c.ok) throw new Error(c.detail);
-  const s4 = runS4({ slice, commit: c.value, kernel: k });
+  const s4 = runS4({ slice: c.value.slice, commit: c.value, kernel: k });
   if (!s4.ok) throw new Error(s4.detail);
-  const state = growthStart({ slice, commit: c.value, s4: s4.value, kernel: k });
-  return { chunks: encodeArena(plat), area: growthArea(state, 1), slice };
+  const state = growthStart({ slice: c.value.slice, commit: c.value, s4: s4.value, kernel: k });
+  return { chunks: encodeArena(plat), area: growthArea(state, 1), slice: c.value.slice };
 }
 
 function load(chunks: ReturnType<typeof encodeArena>): Plat {

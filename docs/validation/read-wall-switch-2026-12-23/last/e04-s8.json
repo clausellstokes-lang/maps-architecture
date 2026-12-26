@@ -1,0 +1,14 @@
+[
+ {
+  "place": "this",
+  "old": "ONE SEAM for the session: pipeline/base.ts `baseS6Input` hands on whether the last stage is a ribbon outside a wall.",
+  "new": "ONE SEAM for the session: `S6Input` gains an optional `ribbon` (this leg's; absent: as today), and pipeline/base.ts `baseS6Input` sets it from the last boundary's own `ribbon` (M0-c-04 S10).",
+  "why": "Two hands write the two ends of it and no name is given."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "a connected part of the last stage's land under 1 000 m² is claimed by no district and seeds none; it stays open ground, counted in the soft check's report. The trial does not have this. The soft check that S6's land holds all the land under S5's last boundary subtracts those scraps and names their area.",
+  "new": "a part of the last stage's land under 1 000 m² (faces outside the last wall, joined over the edges a district may cross: the grower's own compartments, so that no way or strip hides a scrap) is claimed by no district and seeds none. Its faces take the HINTERLAND'S id, as land outside the perimeter does, in the same `setOwner`, and `sideOf` answers the hinterland for them, so a seam beside them has that side; they are not `claimable`, count neither in the land A nor in `unowned`, and `S6Report` names their number and area. pipeline/base.ts's soft check (`landLeftUnder`) then passes them by itself, for it counts only faces with no owner or S1's. The trial does not have this. Tests that say every land point inside the perimeter is a district's (districts/stage.test.ts, bars.test.ts, q217.test.ts's `unowned`) stand for every town that is no ribbon and are not touched.",
+  "why": "'Claimed by no district' leaves the faces with S1's `land:<n>`: then the soft check warns W_LAND_UNCLAIMED on every such town and run.test.ts is red, S6's seams have a side that is nobody, and the check is in M0-x-04's file, not this leg's. The hinterland's id is the rule S6 already has for land it drops (C-0245 (2)). 'Connected' without saying over what lets a scrap behind a road join a large part and still become a district, against the last pin."
+ }
+]

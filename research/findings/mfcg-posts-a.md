@@ -364,7 +364,7 @@ enough to list here."* ⇒ **curved streets were cut; MFCG's streets remained st
 Sources: `30234656` comments (the key statement), `37407181/post.md`, `47063541/post.md` and `46685301/01,03`
 (the `Roads` tab). **Tag: [STATED]**.
 
-- **The structural fact.** Xariun asks for roads in a separate colour. Oleg: *"It would raise some questions.
+- **The structural fact.** A user asks for roads in a separate colour. Oleg: *"It would raise some questions.
   **Currently roads are drawn only outside a city, inside a city they are just gaps between buildings.** Should they be
   drawn with a separate color inside a city as well? If they should, then what about smaller roads, alleys, squares?"*
   ⇒ Inside the walls there is **no road geometry at all** — the street network is *negative space* left by inset lots.
@@ -561,7 +561,7 @@ Sources: `32000161/post.md` + images, `37407181/post.md` + comment thread. **Tag
   before that I found it too rigid, too limiting and overall awkward. For now the changes are minimal: there are still
   the same object types, points are still two-element arrays etc."* The format is shared between MFCG, VG and City
   Viewer. **[STATED]**
-- Pushback and the reply are worth recording as design rationale: Tom argues for standards (and later suggests
+- Pushback and the reply are worth recording as design rationale: a user argues for standards (and later suggests
   CityJSON); Oleg: *"They are still 'GeoJSON-like' with some weird restrictions of the original format removed.
   Ideally there would be two different formats… unfortunately that would be too much code to maintain."* and
   *"My discontent with GeoJSON is just too strong to keep struggling."* **[STATED]**

@@ -465,3 +465,684 @@ district refusals 0. **Timing** (Q70, KI-12): none taken; the seam adds one comp
 
 **The closing check's other rows (S7-1 – S7-6).** Not this round's lines (none a blocker). S7-4 and S7-6 ask for a
 restatement in the next round's row; C-0427 (4) restates both.
+
+## Hardening round S9 — the builder's notes (lane `build/M0-b-03-fix-s9`, 2026-12-23)
+
+The session's hardening round S9 of M0-b-03 (J237 (2), J238, J567; J832), the third leg of the merged round M0-x-04 S4 →
+M0-b-02 S3 → M0-b-03 S9: queue rows Q39 (the fabric half, RL3), Q108 (the fabric half, RL7), Q199, Q102 with Q117's two
+(i) cases (RL6), Q109, Q92 (a) and Q176 (b). Sources changed: `bentCutFabric.ts`, `ladder.ts`, `portals.ts`; `index.ts`
+and every barrel untouched. Choices row C-0570.
+
+| line | outcome | the change | pin (red without it) |
+|---|---|---|---|
+| **1 — Q39** S8's batches past the runner's door | **FIXED + PINNED** | `partition` sends the district batch through `sc.batch` when the stage's context carries the runner's door (`FabricStageContext.batch`, an optional member of the type), else to `k.tx` as before; the door takes the batch's own `workLimit` and charges it under `cut.kernelCalls`; a refusal restores the width map on both ways | `batchDoor.test.ts` (new, 6 tests; the two-district fixture under the runner's `run`): with a floor for `block` the row reads pass, count 2 = the committed batches; with a floor no face meets both districts are refused `E_BELOW_MIN_AREA`, nothing committed, the row reads failed, count 2 (x-02 note 32); door and façade give equal output, root and stage roots, S8's faces alone carrying S8's rank; the batch's own limit passed is two counted hits; the base run flat 1; a door that runs the callback and refuses leaves the width map entry for entry |
+| **2 — Q108** (a) the distance past the vertex; (b) the ladder's own-gap rounding | **FIXED + PINNED** | (a) `spinePortals` writes `pastCm`, `at` stays the vertex; `slideEnd` and `tipInPortalGap` (ladder.ts) read M0-b-02's `portalReach`; (b) `slideEnd` tests an edge against the other gaps only (C-0406 (3)). `portalGapBreach` and the stage-end row untouched | `sharedVertex.test.ts`: the five cases re-recorded on the rule — the distance from the end TO THE PORTAL, through V, is the gap within 2 cm for an end that slid and never less for any; the tip 970 cm along with `pastCm` 44 free, refused without it; a portal 990 cm past V: an end planned 5 cm before V slides to 28 cm, S8 lays no lane at V (seeds 7, 13) and the row holds; 600 straight cuts beside a portal 76 – 81 m along a sloped spine all take the nearer edge |
+| **3 — Q199** a refused kerb read taken for no needle | **FIXED + PINNED** | the cut is refused under its own cause, `kerb-unread`, the lane taken out, the ladder going on; the abandonment names it. A deep block's own spine goes through the same function: its block then keeps a court, as for any refused spine (0 cases on the registered seeds). Test-side fault `needleReadFailsAt` | `needle.test.ts`: the needle wedge with the second read refused — one rung line differs, by its cause; records, L1 digest, ways, widths equal the fault-free run's; with `takeOutFails` the district is refused `E_INVARIANT` with the cause in its text |
+| **4 — Q102, Q117 (i)** a split child in two parts, one seed | **FIXED + PINNED** | `partSeeds(rings, parent, floor = LATTICE.attractCm)`: the pole of every component of the child's kerb inside the block's at the cut, the largest first, none thinner than 26 cm; `kerbSeeds` reads the kerb once (the one `const kr = kerb(o, face, …)` of the file) and `makeBlock` records them all; `kerbSeed` is its first. Both exported by path only | `partSeeds.test.ts` (new, 5 tests): the hand face at seed 263 — three seeds, each part of a child's kerb inside the block holding exactly one; hand rings: crumbs of 1 × 200 and 5 × 33 cm none, another block's part none, two parts both, the larger first. `splitSeeds.test.ts`'s `noParentPart` cases stay |
+| **4 — Q109** the recount | **DONE (text)** | seedless parts of split children on the 16 CITY derivations: four before (fusion 25 `block:ebxh7bh5a96d2` 172 m² and `block:9gc9nk37y8egh` 47 m², fusion 6 `block:dqhgx522t7094` 29 m², integrated 38 `block:4wrpx01r22ktq` 200 m²), **0 after**; components under the floor 0 before and after on the served read; no split child lost its last seed. C-0426 (13) now reads: *seen on integrated CITY 5 before round S7; four on the 16 CITY derivations before round S9; 0 after it* | — |
+| **5 — Q92 (a)** does a holed face with a refused plan end its ladder? | **PINNED; one FINDING FIXED** | yes: over this seat's own draw every such face ended cut, slit or court (below). The finding: a face left `unresolved` for another reason — see "The finding" | `holedStars.test.ts` (new, 3 tests): eleven stars under both contexts, `planCut` seen through `vi.mock`; star 281 by a test of its own |
+| **6 — Q176 (b)** the order `LiveIndex.relevant` hands over | **PINNED, no source change** | — | `live-subset.test.ts` (P-c): every one-record mint's list equals the first-reach order, worked out in the test from the live list as it stands at that call (the same run under `wholeLiveMint`), entry by entry; a fifth case, survivors with the next address held by a stranger, gives lists with an entry on each chain ALONE, which tell the chain that leads |
+
+**The finding of LINE 5 (rule (4): shown, made to succeed).** Star 281 of this seat's draw, under the MFCG preset: a slit
+onto the hole and one cut leave a face lying round the slit like a C, 8 812 m², above rung (d)'s bound (8 502 m²). Rungs
+(a) and (b) are refused `kerb-arrival` (they end on the district's bound, no spine there, not square); every foot of the
+slide on the longest run leaves a child under the floor's width; none is refused for its arrival, so C-0426 (2)'s squared
+ends had nothing to square, and the face stood `unresolved`. On the base too. Fix: when the slide and its squared feet
+leave a face above the bound uncut, rung (b)'s cut and then rung (a)'s, refused only for their arrival, are tried ending
+square by the same `squaredFarEnd`. Only a face that would otherwise stand unresolved reaches this, so nothing the ladder
+settles today moves (0 such faces on every registered family).
+
+**REPORTED for the session's ruling, not built — the judge reads a landing on a doubled ring edge on the wrong walk half the
+time.** A slit lane, or an antenna, is walked twice by its face's L1 ring. `judge` (ladder.ts) takes the first nearest
+edge, so a cut landing on one from the other side is judged with its children's rings swapped across it: lawful cuts
+refused `width`, and unlawful ones passed on to the kernel, which refuses them `floor` and takes the lane out again (2
+calls each). It fails safe — the floor is read again on the real children — but it costs cuts and calls: star 340 (MFCG)
+took 87 kernel calls on one face, star 281 19, against F-CUT's 6 (the registered F-CUT faces stay within the bar). Reading
+the edge with the cut on its left (a 15-line helper, tried in a mirror as vJ) brings both to 1 call. It moves output:
+flat 1 – 6 and river 1 – 3 (900 ha) identical, fusion CITY 25 from 1 141 to 1 142 lanes, integrated CITY 20 from 1 396 to
+1 394 lanes and 1 314 to 1 311 blocks. LINE 5 asks for no shift and nothing is left refused by it, so it is left as it is
+and routed: a row for this item's next round, with a declared shift.
+
+**DECLARED SHIFTS.** (a) LINE 1: S8's L1 faces carry S8's rank, 5, where they inherited S6's 4 (flat 1: L1 ranks
+`{0:1, 1:1, 3:14, 4:185}` → `{0:1, 1:1, 3:14, 4:15, 5:170}`); no root or stage root moves, a saved arena's bytes do.
+(b) `stages[S8].work['cut.kernelCalls']` is the batches' charged kernel work (flat 1, 2, river 1, 2: 0 → 11 203, 10 832,
+11 369, 12 712); it is NOT in the unit the law is fitted in — the district report's `work.kernelCalls` stays the count of
+cuts — and a hit is reported against `districtTxLimit`. (c) A work-limit hit of S8 is now counted. (d) An S8 commit's
+kernel warnings are counted in `kernel.warnings` (0 on the measured runs) and `RunOptions.observe` sees S8's commits. With
+no floor injected the block-floor count stays 0: the kernel evaluates no such row. (e) LINE 2, on the integrated CITY runs
+alone (a fusion run has no seam): table below. (f) LINE 4: the infill record's seeds of the four blocks above.
+
+| CITY integrated | lanes | blocks | what moves |
+|---|---|---|---|
+| 1 | 1 376 → 1 377 | 1 299 → 1 298 | roots, records |
+| 3 | 1 356 = 1 356 | 1 300 = 1 300 | roots, records (one slide shorter) |
+| 4 | 1 373 → 1 375 | 1 310 = 1 310 | roots, records |
+| 20 | 1 396 = 1 396 | 1 314 = 1 314 | roots, records |
+| 38 | 1 381 → 1 379 | 1 310 → 1 308 | roots, records |
+| 2, 5, 23 | equal | equal | roots and records equal; one deep spine's refusal line, `none` → `width` |
+| 6 | equal | equal | nothing |
+
+Fusion CITY 1 – 6 and 25: roots, lanes, blocks and rungs identical; the seeds of 25's two blocks and of 6's one. Flat, river W
+and river N × seeds 1 – 6 (900 ha, 30 ha walled): everything identical but S8's entry of the report and the ranks.
+
+**The refusal census (J264, N-58), before → after.** Before = the tree before the round's first edit, in a mirror
+(`waves/b03-s9-work/base`), M0-a-05's router files in it; after = the round's sources; probe `probe/census.mts`, one record per
+run in `before/` and `after-vF/`.
+
+* 16 CITY derivations (integrated 1 – 6, 20, 23, 38; fusion 1 – 6, 25; 19 084 → 19 081 blocks, 2 296 → 2 300 split) and 18
+  base runs (flat, river W, river N × 1 – 6): stage refusals 0 → 0, districts refused 0 → 0, `unresolved` 0 → 0, the
+  seam-portals row failed 0 → 0, `portal-gap` and `portal-two-portals` 0 → 0, `needle` 61 → 61, `floor` 3 → 3,
+  `kerb-unread` – → 0. The harness's reading: S8 ≡ S9 beyond 0 → 0, `driftBeyond` 4 → 0 (fusion 25, integrated 38),
+  `driftSeedless` 2 → 0 (fusion 25, fusion 6), S9 refused and kerb reads refused 0 → 0.
+* `bench bentcut` (seed 1; F-CUT 20 000 faces, 1 000 whole districts, 500 signature faces, T34-1 on 10 000 draws): the two
+  reports equal but for their times; `unresolved` 0 → 0, ≤ 5 kernel calls, every bar holds.
+* This seat's holed stars (1 000 stars × two contexts, a family of no register): faces with a hole refused `flatten` 65
+  (18 cut, 27 slit, 20 court), `far run` 227 (54 cut, 154 slit, 19 court); `unresolved` **1 → 0**; districts refused 0 → 0.
+  Input LAWFUL, verdict MAKE-IT-SUCCEED, done. More than 6 kernel calls on one face: stars 47, 281, 340, 799 and 985, all
+  under MFCG, before and after (the REPORTED row above).
+
+**Self-check (J183).** One mirror, `/home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s9/plat` (`cp -a`; no link out of
+it; `@plat/kernel` resolves inside it; removed). `b03-s9-work/mutants.py` restores the five sources and both test folders
+from the tree, compared, before each mutant, and runs the pin's file at one worker, `--bail=1`; L2-M6
+and L4 were run again after `partSeeds`' own-part test was simplified and the 990 cm case added. L6-M2 SURVIVED its first run
+(in every case of (P-c) each listed entry stood on the `~k` chain, so leading with that chain's entries changed no list); the
+fifth case was added for it, and L6-M1 – M3 were run on the final test. Control: the item's two folders, 207 / 207.
+
+| mutant | the fault | first red |
+|---|---|---|
+| L1-M1 | the door never taken | the row's count: 0 commits seen |
+| L1-M2, M2b | the batch's own limit dropped; 1 000 times it | the law asked for a count it has not; `E_WORK_LIMIT` never met |
+| L1-M3 | the width map not restored on the door's refusal | 66 entries for 1 after the unmet floor |
+| L1-M4 | the door hands the kernel an empty `expect` (x-02 note 32; runner.ts) | no district refused |
+| L2-M1 | `pastCm` not written | the bend's `spinePortals` |
+| L2-M2 | the ladder's slide on the full gap | the slid end 1 044 cm from the portal |
+| L2-M3 | the tip on the full gap | the tip at 970 cm |
+| L2-M4 | the `own` exemption dropped | the sloped spine: 75 of 600 lose the nearer edge |
+| L2-M5 | the distance counted twice | the bend's `spinePortals` |
+| L2-M6 | M0-b-02's floor dropped (planner.ts) | the portal 990 cm past V |
+| L3-M1 – M3 | the refused read passed; the cause written `needle`; the lane left in | the wedge's rung line, twice; the district gone |
+| L4-M1 – M5 | the first component only; the parent's test dropped; the component's own dropped (at floor 0, the 1 cm triangle — with the shipped floor equivalent: a pole 13 cm deep cannot round out); the order reversed; the floor dropped | the hand face; another block's part; the triangle; the order; the 5 × 33 cm crumb |
+| L5-M1, M2 | the ladder ended after rung (a) on a failed plan; `flatten` turned into an ok cut (planner.ts) | `unresolved`; the case no longer met |
+| L5-M3 | the planned cuts not squared | star 281 `unresolved` |
+| L6-M1 – M3 | an entry met again moved last; the `~k` chain's entries put before the others; the `~k` chain walked first | (P-c)'s order, all three |
+
+**For other items (nothing here is built).** M0-c-06: `bench/test/fusion/drift.test.ts` 'flat fusion seed 5 (test size): a
+seedless stop part counted …' asserts at least one seedless part and now reads 0 — a DECLARED foreign red, to be
+re-recorded at the landing. `bench/src/profile/analyse.ts` `NAMED_FNS`: the function on S8's path is now `kerbSeeds` (with
+`partSeeds`); `kerbSeed` is called by tests only; the driver's one armed statement still stands on S8's path.
+`kerbSeeds`' own refused read (a split child then records no seed) is REPORTED as asked: 0 refused of the 4 600 reads of the 2 300 split blocks' children on the 16 CITY derivations after the round (4 592 before), read back at the stage's end.
+
+**Gates on the final files** (`tools/test_budget.py` read before each run): `install --frozen-lockfile` 0; `build` 0; `lint` 0
+(eslint 1 330 files, 0 errors, 0 warnings, `probe-red ok`); NEAR — `packages/layout/test/infill/fabric` and
+`packages/testkit/test/layout/infill-fabric` at the PR size (seed -1404737885; before the fifth case, seed 272726738, the same) — 207 / 207, exit 0; the scan tests of
+`test/infill` (J812; `PLAT_FUZZ_RUNS=1000`) 6 files 34 / 34, exit 0. RELATED@1000, once for M0-b-02 S3 and this round, over
+`planner.ts`, `bentCutFabric.ts`, `ladder.ts` and `portals.ts` (`PLAT_FUZZ_SEED=709314526`, 25 chunks of 12 files):
+293 files, 3 653 passed, 2 failed, both on the declared list and neither from M0-b-02's `planner.ts`: (i)
+`bench/test/fusion/drift.test.ts` 'flat fusion seed 5 (test size): a seedless stop part counted …', 0 where it asks for at
+least 1 — LINE 4's declared shift, M0-c-06's pin (27 / 27 on the round's base in a mirror); (ii)
+`bench/test/site/summary.test.ts`'s canary (relief-60 coarse seed 46; J772 (7)), FOREIGN: red on the round's base too, with
+the same record hash `4c9647bf1591…`. After it `live-subset.test.ts` alone was changed (LINE 6's fifth case): NEAR is the run
+on the final files, that file was run again at 1 000 under the same seed (5 / 5), and so was `lint`. Logs, stores and exit codes in `/home/user/maps-scratch/waves/b03-s9-work/` (`D/` the final runs).
+
+## Hardening round S9 — the closing check's notes (lane `check/M0-b-03-close-s9`, 2026-12-23)
+
+The verdict is `checks/M0-b-03-s9.md` (PASS). The rows below are the check's new findings; none is a blocker under the
+brief's rule. "Survivor" means a targeted mutant of this check that the item's NEAR set (28 files, 207 tests) left green.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| S9-c1 | **LINE 3's pin holds the fault seam, not a real refused read (survivor L3-M5).** `tryCandidate` reads `const unread = !kc.ok \|\| run.faults.needleReadFailsAt === run.needleReads`. With the real branch put back to the old line (`if (!kc.ok) continue;`) and only the test fault refusing, `needle.test.ts` (15 / 15) and NEAR (207 / 207) stay green: no test makes a child's kerb read really refuse inside the needle floor. The source line is right by reading, and the brief prescribes the seam as the pin's form (no stage, runner or bench sets it; a real refusal is met 0 times in 5 008 needle reads at CITY), so this is a deliberate-writer escape, not a fail. | A case whose child's kerb read really refuses in the needle floor (round 2B's lay makes the refusal the door's own, so a construction that refuses on demand comes with it): the cut refused `kerb-unread`. | with round 2B (M0-a-09 S22 / S23), else M4 |
+| S9-c2 | **Integrated CITY 4 moves under LINE 2, beyond the brief's prototype list (1, 3, 20, 38).** Lanes 1 373 → 1 375, blocks 1 310 = 1 310, root and records moved (`deep:cut` 113 → 115, `deep:refused:none` 13 → 11); S8 refused nowhere, `unresolved` 0, the seam-portals row holds. C-0570 (2) declares it. The check's attribution (one sub-change off per mirror): with the `own` exemption of the ladder's `slideEnd` alone dropped the run equals the before; with `pastCm` not written, or the tip read on the full gap, it equals the after — the move is LINE 2 (b), a deep spine that lost its rung to the rounding keeping it. With `ladder.ts` and `portals.ts` of the base under the round's `bentCutFabric.ts`, integrated 1, 2, 3, 4, 5, 20 and 23 equal the before in every field and 38 in all but its seeds. Rung (a)'s `refused:E_NOT_TWO_CROSSINGS` reads 68 → 70 over the 24 runs (one more on integrated 1 and on 4, in the moved layouts; the ladder goes on, no face left uncut). | None in the item. For the session's re-recording at the landing: the CITY seeds whose roots move are integrated 1, 3, 4, 20 and 38; 2, 5 and 23 move one rung line each. | — (the landing) |
+| S9-c3 | **The components under LINE 4's floor are counted by the round's census only.** `partSeeds` drops a component thinner than `LATTICE.attractCm` in silence; the builder's census and this check's own recount read 0 such components inside a split block's stop kerb before and after on the served read (16 CITY derivations), and no child lost its last seed (no split block under 2 seeds; `partSeeds.test.ts` holds the floor on hand rings). No test and no field of a report counts them on a run, and round 2B's exact region is where the brief expects them (crumbs of 0.004 – 0.028 m² on 7 of the 16 seeds). | Round 2B's census of the fabric counts the components under the floor per seed and asserts that no split child loses its last seed to it (a census reading, or a count in the district report if the session rules a report field). | with round 2B (M0-a-09 S22 / S23), else M4 |
+
+## Hardening round S10 — the builder's notes (lane `build/M0-b-03-fix-s10`, 2026-12-23)
+
+One line, for the plan-first form of S8 (J824, J848): what the layout's side adds to the kernel's net. In the dark: new
+files, no caller outside their tests, no standing source touched. Choices row C-0572.
+
+| line | outcome | evidence |
+|---|---|---|
+| **LINE 1** — the kernel's net knows no street | **FIXED, PINNED** | `src/infill/plan/town.ts` (`readDistrict`, `cutLane`, `undoLane`; the readings `linesAt`, `lineEnds`, `runPortals`, `seamAt`), `plan/parts.ts` (`PlanParts`). Pins: `test/infill/plan/town.test.ts` (8 tests on a hand town, every value written out) and `bench/test/plan-first/` (48 towns). |
+
+**The import, tried first (the entry asks).** `parts.ts` names the kernel's types by a type-only path import. The layout
+package's `tsc -b` takes it (the declarations keep the path) and so does the linter; nothing is restated.
+
+**What was compared on the towns** (900 ha, 30 ha walled; seeds 1 to 12; NEAR, seed 2026122310). Every reading twice: as the
+district's batch comes, and with the batch's lanes on the copy against the arena that has committed them.
+
+| | fusion | fusion, river | integrated | integrated, river | all |
+|---|---|---|---|---|---|
+| districts; gone through to the end | 94; 94 | 227; 227 | 150; 150 | 348; 348 | 819; 819 |
+| lines that bound or touch (lines read for a far end alone) | 2 491 (218) | 2 866 (398) | 3 454 (438) | 3 667 (674) | 12 478 (1 728) |
+| ends of lines; of them junctions; on a line of level 0 | 4 982; 4 321; 0 | 5 732; 4 973; 21 | 6 908; 6 080; 0 | 7 334; 6 420; 46 | 24 956; 21 794; 67 |
+| seams; portals in them | 0 | 0 | 2 370; 2 975 | 6 652; 3 924 | 9 022; 6 899 |
+| runs that bound; portals on the runs | 0 | 0 | 1 833; 2 921 | 2 097; 3 428 | 3 930; 6 349 |
+| the seam of a lane end asked; not the first of several | 0 | 0 | 43 028; 561 | 44 417; 1 555 | 87 445; 2 116 |
+| junction rows | 3 657 | 4 066 | 5 102 | 5 028 | 17 853 |
+| cuts S8 made: lanes, taken out again, refused by both | 1 337, 1, 2 | 1 524, 4, 1 | 2 036, 5, 2 | 1 975, 7, 1 | 6 872, 17, 6 |
+| of the lanes: slits; portals they left | 0; 0 | 0; 0 | 0; 439 | 1; 434 | 1; 873 |
+| random sequences; lanes in them; arms on a junction of the plan's | 1 504; 8 813; 1 594 | 3 632; 20 814; 5 186 | 2 400; 14 089; 2 329 | 5 568; 31 981; 8 059 | 13 104; 75 697; 17 168 |
+
+**Differences: none. Cuts of the four named kinds (Q284): 0. Slips of `splitFace` (Q283): 0.** So no district's comparison
+stopped before its last lane.
+
+**What the towns do not hold, and the hand town does:** a way of level 0 with a width (0 met in 48 towns), a lane onto a
+crossing that lanes of the same plan made (S8 made none; the random sequences make 17 168), a closed way whose first point
+moves, and all but one slit. The fusion run has no seams: its districts stand in for S6's.
+
+**How the cuts and the planned spines are known (a reading of this seat).** `PartitionResult` holds neither: a committed
+chain has its points where they landed and the vertices later lanes put into it, and cutting that chain would put a
+landed point to the placement rule. So the test passes `splitFace`, `connectHole` and portals.ts's `portalWaysAt` through a
+recorder (`spy.ts`, by `vi.mock`), beside the wrapper of the façade's `tx`; S8 gets the kernel's own answers. Each cut S8 put
+to the kernel is made on the copy, those refused or taken out again too, and the parts are compared after each.
+
+**Self-check (J183).** One mirror, `selfcheck-build-M0-b-03-fix-s10` (`cp -a`; no link into the tree; `@plat/kernel` resolved
+inside it; removed at the end). Each fault alone, one worker, `--bail=1`, the source restored and compared after each. The three
+the line names are marked ●.
+
+| id | the fault | hand town | towns |
+|---|---|---|---|
+| M1a ● | a row of level 0 counts at a line's end | KILLED: 'a shore, the north street: [true, true]' | survives, integrated with a river 1 to 12 too: at none of its 46 ends on a line of level 0 does that line decide the state (each is compared with the kernel's) |
+| M1b ● | a shore is a line | KILLED: `water:sea` among the lines | KILLED (integrated, river) |
+| M2a ● | the portals of the district's own lanes alone | KILLED | KILLED |
+| M2b | a portal round a far corner not read | KILLED | KILLED |
+| M2c | the lines at a far end not read | KILLED | KILLED |
+| M3 ● | the undo leaves a junction's arm | KILLED | KILLED |
+| M4 | the first of several seams, always | KILLED | KILLED |
+| M5 | no far district at a vertex a lane made | KILLED | KILLED |
+| M6 | the undo leaves the lengthened lines | KILLED | KILLED |
+| M7 | a closed way keeps its first point | KILLED | survives: no town has one |
+| M8 | a split edge's end read as it is now, not as it was | KILLED | survives: the case needs a lane with both ends on one edge |
+| M9 | the undo leaves the portal | KILLED | KILLED |
+| M10 | a way that ends beside a passing one ignored | KILLED | KILLED |
+| M11 | a lane's line in the cut's direction | KILLED | KILLED |
+| M12 | the arena's junction gains an arm | KILLED | KILLED |
+| M13 | the planned spine asked last | KILLED | KILLED |
+| M14 | a way of level 0 without a width a line | KILLED | survives: no such way on those towns |
+
+The towns column is integrated 1 to 4 where nothing else stands. 17 of 17 are killed on the hand town; the four faults the towns let
+through are of shapes they do not hold.
+
+**Refusals (J264, N-58).** Before = after: no standing source changed and nothing under `packages/*/src` or `bench/src` imports
+`plan/`. S8 refused none of the 819 districts. `cutLane` refuses what `cutNet` refuses, and nothing of its own.
+
+**Gates** (linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0; three workers; PLAT_FUZZ_SEED 2026122310; a
+container restart between them, the logs kept). `install --frozen-lockfile`, `lint` (probe-red ok) and `build` exit 0 on the final
+sources. NEAR at full strength (the item's two folders, `test/infill/plan`, `bench/test/plan-first`): 30 files, 246 / 246, exit 0;
+`town.ts` was saved while its first file ran, so integrated with a river and the hand town were run again on the final source:
+exit 0, the same counts. RELATED at 1000 over the two sources: 5 files (the new ones alone reach them), 60 / 60, exit 0. The tests under
+`test/infill` that read sources from disk, at 1000: 5 files, 28 / 28, exit 0. `corepack pnpm scan`: 0
+unreviewed, after one comment line of `town.ts` was reworded; that rewording is the only change after the runs above, and lint, build,
+the scan and the hand town were run once more on it: exit 0.
+
+**For the session.**
+
+* **N-s10-1 — the owns.** `M0-work.json` does not name the two folders of this round yet, so `landed -- M0-b-03` cannot claim
+  them. They and `bench/manifest.json` are recorded under `build-M0-b-03-s10` with declared paths; once the owns stand, a
+  re-landing of the item claims them.
+* **N-s10-2 — left to the planner's round.** `cutLane` does not judge: the class floors, the needle and
+  `portalGapBreach`'s reading (a second portal on a vertex, a portal inside another's gap) are read on the copy by its caller,
+  who then takes the lane out. The copy holds all they need. A lane's class is not on a line either: the round's signature hands
+  in widths alone, and step 10's continuation will need the classes of the ways.
+* **N-s10-3 — a street longer than the district.** The lines at a far end are read because `spinePortals` reads them today.
+  It moves a plan only by a street's `bounding` flag, or where the far end stands within a portal's gap of the district's
+  outline; it is kept so that the two readings are equal.
+
+## Hardening round S10 — the closing check's notes (lane `check/M0-b-03-close-s10`, 2026-12-23)
+
+The verdict is `checks/M0-b-03-s10.md` (PASS: LINE 1 confirmed, the three mutants the line names killed, every gate exit 0).
+The rows below are the check's new findings; none is a blocker under the brief's rule. "Survivor" means a targeted mutant
+of this check (43: 41 on `plan/town.ts`, 2 on the pin's harness) that the hand test and the town pin both left green: five
+of them, K1d, K1e, K4b, K6b and K8i. Scratch: `/home/user/maps-scratch/waves/check-M0-b-03/s10/` (`mutants.py`, `mut/`,
+`diff/`, `probes/`).
+
+**Counts of the check's own runs (an empty pass is no pass).** The 48 towns of the pin at full strength, seed 731906: 819
+districts, all gone through to their last lane; 12 478 lines that bound or touch (1 728 more read for a far end alone);
+24 956 ends compared with the kernel's, 21 794 of them junction ends; 9 022 seams and 6 899 portals; 3 930 bounding runs with
+6 349 portals on the runs; 87 445 askings of a lane end's seam; 17 853 junction rows; 6 895 cuts made again on the copy, of
+them 6 872 lanes that stand, 17 taken out again, 6 refused by the arena and the copy alike; 873 portals the lanes left;
+13 104 random sequences of 75 697 lanes, each taken out again. **Stops at a named cut (Q284) by kind and district: none.
+Slips (Q283): none. Differences: none.** Twenty towns the round does not name (integrated 13 – 18 and fusion 13 – 16, each
+also with a river): 378 districts, 2 901 lanes, 6 032 seams, 3 524 portals; 0 differences, 0 stops.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| S10-1 | **'Another line passes' is pinned for ways alone (survivor K4b, not equivalent).** `junctionAmong` asks that some other key of level 1 stand on two edges at the end. Read as 'on one edge', the hand test and the towns stay green: where another WAY merely ends, the second clause still answers (K4a dies), but a level-1 row that is no way and merely ENDS at a street's end is in neither. A differential run of the whole pin found the two readings equal at each of 23 718 calls on the 48 towns. On the seat's own case — a dead-end street of level 1 inside the district whose tip is where a wall of level 1 ends — the tree's copy reads `[true, false]`, as `kerb.ts` `readFace` does, and K4b reads `[true, true]`. The source is right. | Add that case to `town.test.ts`'s 'an end is a junction …' (the seat's `probes/zz-probe-shapes.test.ts` has it written out: `way:stub` from (0, 24 000) to (4 000, 24 000), `wall:w` on to (4 000, 27 000)). | M4 |
+| S10-2 | **'A portal of another street of the seam is not on this one' has no hand case (survivor K8i, not equivalent).** `portalsOnLine` keeps a seam's portal only where it stands on a run of the line (`kerbPortals`' rule). Without the filter both pins stay green: each seam of the hand town holds one street, and on the 48 towns the filter removed nothing at any of 16 466 calls. On the seat's own case — `seam:ab` over the arterial and `way:mid`, the portal on the arterial 50 m from their meeting — the tree's copy gives `way:mid` `[true, []]`, as `spinePortals` does, and K8i gives it the arterial's portal. The source is right. | Add that case to `town.test.ts`'s 'the seams that hold a line …'. | M4 |
+| S10-3 | **The ordinal clauses.** `waysOf`'s `ordinal === 0` (survivor K1d) is equivalent: `way` is not an indexed role and `rows.ts:115` asserts ordinal 0 for such a role. `junctionAmong`'s (survivor K1e) can only matter for an indexed edge role of level 1; the registry has one, `gate_opening`, and nothing under `packages/*/src` or `bench/src` writes it. The clause repeats `junctionEnd`'s own. | When a writer of `gate_opening` rows lands: one hand case with such a row of ordinal 1 at a line's end, held to `readFace`. | the milestone of that writer |
+| S10-4 | **`lengthened` orders several runs; a committed way has one.** The function re-sorts a line's runs 'by their first two points' (survivor K6b), and `TownLine.runs`, `chainLine`'s 'runs end to end' and the comment of `lengthened` speak of several. The kernel allows a way one simple chain or ring: `tx.ts` `LINEAR_PARTS.way = 1` with the role-consistency row (no vertex of degree 3, one part). The seat's probe built a way with a loop hanging off its own branch vertex: refused, `E_INVARIANT (way, way:loop) branches`. On the 48 towns lines = runs (12 478), `lengthened` met no line of two runs in 62 528 calls, and of 390 ways handed to S8 none has a second run or is closed. So the re-sort is the identity, and the reading this check first planned to probe — that `lengthened` turns a hanging loop the arena would not — has no input. A closed way (a ring) is held by the hand town's `way:isle` (K6a dies). | Say in `lengthened`'s comment that a way is one run by the kernel's role consistency, or assert `runs.length === 1` in `readDistrict` and drop the sort. | M4 |
+| S10-5 | **The builder's ledger row L-0982 discloses a listing.** It says the brief's named folder `docs/validation/s8-plan-first-2026-12-22/` was listed, the second time with the file names of its `look/`, none of them opened. The round's rule (8) permits that folder's `README.md` and `proto/` and says nothing else there is 'opened, listed or searched'. The folder is the managing seat's own diagnosis of `plat/`, not reference material, and the row discloses the listing; this seat did not open or list the folder and cannot say what the names are. | The session rules whether the disclosed listing needs anything more; this check does not judge it a breach of §17.1 (1). | session |
+| S10-6 | **N-s10-1 seen again.** `M0-work.json`'s owns of M0-b-03 do not name `packages/layout/src/infill/plan/`, `packages/layout/test/infill/plan/` or `bench/test/plan-first/`; the round's eleven files are attributed by `build-M0-b-03-s10` with declared paths (`landed:verify … --item build-M0-b-03-s10: ok`). | The session adds the folders to the item's owns, as its brief says; a re-landing of the item then claims them. | session |
+| S10-7 | **The pin's allowance for stops.** `towns.ts` accepts up to a fiftieth of a file's districts stopping at a named cut or a slip (`stopped.length <= districts / 50`). Measured: 0 of 819 on the pin's towns, 0 of 378 on the twenty others. | With the kernel's round for Q283 and Q284: 0. Until then the allowance stands; the notes of each run state the count. | M0, that round |
+| S10-8 | **Two facts for the builder's mutant table.** (a) Its M1a ('a row of level 0 counts at a line's end') is written as surviving the towns; this check's K1c, the same fault, is red on fusion with a river at seeds 2 and 12 ('the ends of way:… the copy [[true,true]], the arena [[false,true]]'): the builder's towns column ran the integrated files only. (b) K1a ('a shore is a line') dies on integrated with a river, seed 2, by `lengthened`'s own `RangeError` ('no line of the edge a lane ends on holds it: (-51486, -9201)') while a lane is made on the copy, before any comparison; on the hand town it dies by a comparison ('water:sea' among the lines). | None needed; the pin is stronger than the table says. | — |
+
+## Hardening round S11 — the builder's notes (lane `build/M0-b-03-fix-s11`, 2026-12-23)
+
+The plan-first form of S8 (J824, J848): the ladder on the copy, in the dark. New files with their tests and no caller outside
+them; the one standing source touched is `bentCutFabric.ts`, lent for a test-side switch (`FabricFaults.kerbRead`, read at the
+kernel's three calls; absent, the expression is `kerb` as it was). No root, record or export moves. Choices row C-0580.
+
+| file | what it holds |
+|---|---|
+| `src/infill/plan/ladder.ts` | `planDistrict`: §4.6's ladder on a district's copy, S9's rules among it; the switches (`PlanHow`), `AS_THE_ARENA` (all off) and `AT_THE_SWITCH` (all on); the keys of the cutting tree; the parts of a face; `settle`; `readEntry` |
+| `src/infill/plan/judge.ts` | the judge, the largest circle, the pole, the short side, the needle's pre-test, on scalars; Q290's reading (`landingOnLeft`) |
+| `src/infill/plan/edge.ts` | the record of a face for `exactRegionOfRecord`; the reader with and without `closeNecks`; the parts of an edge |
+| `src/infill/plan/refused.ts` | the one function asked for the spines, the end and the landing: `todaysSpines`, `fallingSpines` (`alleys.md`, form H) |
+| `src/infill/plan/groups.ts` | the groups, the stage's order over them, the reading at the stage's end |
+| `src/infill/plan/{parts,town}.ts` | `PlanParts` gains `exactRegionOfRecord` and `closeNecks`; the points and runs of a line are frozen; `wholeLine` keeps a line's length per array |
+
+| line | outcome | evidence | pins (red without it) |
+|---|---|---|---|
+| **1 — the ladder runs only in the arena** | **FIXED, PINNED** | With every switch off the plan is the arena ladder's on the exact edge, record for record: blocks, ways, junctions, seams, portals, `blockFaces`, the report whole (rungs with their draws' keys, stops, the three work counters, L_ref, limits, warnings), what was minted, and S8's root. Fusion and integrated 1 to 12, each without and with a river, and 500 stress faces a kind (six kinds) under the shipped limits and with each of the three set low: **0 differences** (the table below) | `bench/test/plan-first/ladder-*.test.ts` (8 files); `ladder.test.ts` 'the count of a face', 'what is read, and what is named'; `groups.test.ts` 'at each district's turn … the pair is the arena ladder's' (six slanted pairs; in some the first district moves the second's L_ref); `town.test.ts`'s three cases of S10's check and 'the points and the runs of a line are frozen' |
+| **the count of a face** | **BUILT, dark** | `ownCount`: a face's `kernelCalls` is 0 or 1; the tries stay in the rungs and the counters, the largest number on one face is `counts.most`. The wedge: 3 off, 1 on, the same cut | `ladder.test.ts` 'the needle wedge's first face …' |
+| **2 — two districts share a street** | **FIXED, PINNED** | `planInGroups`: the sentence of the amendment; the groups from the copies' vertices as the stage begins, L_ref and the limits read there too | `groups.test.ts`: the groups by hand; three districts round one crossing give three, two that share a corner alone are never in one; one town for the districts in lineage order, turned round and shuffled; the slanted pair. `switched.test.ts`: four towns in other orders, one root each |
+| **3 — a block judged before the net round it is complete** | **FIXED, PINNED** | `settled`: read again when the district's net is complete, and at the stage's end where a later group's lane has reached a corner; a split block records the edge of every part of its halves. Cause and census below: **0 beyond** | `groups.test.ts` 'a street that ends at a stopped block's corner later …', 'the same from a later group's lane …'; `refused.test.ts` 'laid there, one half has no edge of that street …'; `switched.test.ts` (12 towns, every recorded edge against the arena's) |
+| **4 — the judges** | **FIXED, PINNED** | to the bit on 10⁵ stress faces and on every call of twelve towns; cost below | `judge.test.ts` in both folders, `judge-towns.test.ts` |
+| **4 — Q290** | **BUILT, dark, PINNED** | `cutOnLeft`. The hand ring as the line writes it, and each width the short side of the part `cutNet` makes. Stars 281 and 340: 19 and 87 calls on one face off, at most 1 on | `judge.test.ts` 'a landing on a lane the face walks twice'; `ladder.test.ts` 'Q290, line 4' |
+| **5 — the keys of the cutting tree** | **BUILT, dark, PINNED** | `byTree`: every id is what its place says (`PLACE`); on twelve towns no lineage twice, no name the mint had to change (`counts.renamed` 0) | `ladder.test.ts` 'the keys of the cutting tree' (3 tests); `switched.test.ts` |
+| **6 — Q220** | **BUILT, dark, PINNED** | `allLand`; the counts of the census below | `ladder.test.ts` 'a face whose road edge stands in several parts' (4 tests) |
+| **7 — a refused spine** | **BUILT, dark, PINNED** | `fallingSpines`, rules 1 to 4 of form H; today's answer is the arena ladder's by line 1 | `refused.test.ts` (9 tests, the arm among them) |
+
+**What line 1 compared** (the full-strength runs, seed 2026122311).
+
+| inputs (12 towns a row, or 500 faces a kind) | districts; refused | blocks; lanes | slits; spines; courts; portals | tries; refused `width`; `contact`; `kerb-arrival`; `needle`; `floor` | districts a limit stopped |
+|---|---|---|---|---|---|
+| 500 faces a kind | 3 000; 0 | 32 853; 32 507 | 261; 2 393; 209; 0 | 50 272; 12 343; 967; 3 239; 219; 31 | 0 |
+| 500 faces a kind, cut.candidates 9 | 3 000; 0 | 12 281; 9 835 | 143; 411; 79; 0 | 16 242; 2 958; 296; 1 395; 134; 14 | 1 122 |
+| 500 faces a kind, cut.kernelCalls 6 | 3 000; 0 | 11 672; 9 126 | 141; 313; 112; 0 | 16 583; 3 325; 313; 2 075; 133; 16 | 1 080 |
+| 500 faces a kind, cut.recursionDepth 2 | 3 000; 0 | 8 140; 5 921 | 89; 692; 72; 0 | 10 822; 1 526; 139; 2 667; 122; 0 | 1 659 |
+| fusion river | 227; 0 | 1 631; 1 537 | 0; 133; 7; 0 | 2 486; 466; 71; 292; 7; 0 | 0 |
+| fusion | 94; 0 | 1 337; 1 356 | 0; 113; 6; 0 | 2 052; 343; 36; 222; 4; 0 | 0 |
+| integrated river | 96; 0 | 2 147; 1 993 | 0; 64; 31; 317 | 3 522; 691; 78; 479; 11; 0 | 0 |
+| integrated | 96; 0 | 2 083; 2 004 | 0; 69; 19; 364 | 3 603; 648; 149; 544; 14; 0 | 0 |
+
+The judge: 100 002 stress faces of 6 kinds, two cuts a face; calls held on the twelve towns: `interiorOf` 1 674, `judgeCut` 2 684, `shortSide` 3 328, `needleSuspected` 3 322, `poleOf` 200.
+`switched.test.ts`: 12 towns, up to 6 groups, 1 892 recorded edges (420 of halves) held against the arena's: 0 beyond.
+
+**The cause of the split block's drift (line 3), found first.** Read with the prototype's form (necks closed, today's keys and
+spines) on the four towns the entry names, the stop edge less the spine's band against the halves on the finished map. (a) Fusion
+48, `block:42nbxhfy512nf`, 77 cm: the case of FN's rule 4 — the back lane lands 28 cm from the end of `way:63`, 6 m wide,
+whose round end stood in the edge the block stopped on; the half that has no edge of that street is read without it. (b) Fusion
+36, `block:4wmka3nd4ftkz`, 142 cm: no street ends near either landing. The spine ends on a corner of the district no
+street runs along; the harness takes a round band off the stop edge there, the kernel a flat one. That is a reading of the
+clause and not land that moves. (c) Integrated 10 and 17 show none in this build. So the record cannot be mended by the landing
+alone, and each half records its own edge.
+
+**The census of line 3** (`driftBeyond`; probe `b03-s11-work/probe/census.mts`, one record a derivation in `census/`; every
+switch on, groups, written by `insertChain`; the flag of line 7 handed in below the cut 0.674). Each recorded edge — a block's,
+a half's, a further part's — against the edge read from the ARENA at the end (`exactRegionOfFace`, `closeNecks`), by the
+harness's own clause (`blockDrift`).
+
+| towns | spines | districts; refused | blocks | recorded edges | moved; the largest (cm) | **beyond** | lost; parts without a seed | read again; changed | further parts: stopped; cut; under the bound | blocks with a further part | back lanes; alleys |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 64 fusion, CITY | the ruled answer | 2 068; 0 | 66 692 | 87 531 | 4 352; 194 | **0** | 0; 0 | 5 032; 303 | 2; 0; 298 | 2 | 5 669; 15 193 |
+| 64 fusion, CITY | today's | 2 068; 0 | 66 703 | 78 567 | 3 875; 194 | **0** | 0; 0 | 3 570; 241 | 2; 0; 298 | 2 | 5 702; 6 187 |
+| 60 integrated, CITY | the ruled answer | 1 140; 0 | 79 062 | 97 760 | 3 396; 3 | **0** | 0; 0 | 4 899; 208 | 3; 2; 553 | 3 | 3 413; 15 302 |
+| 60 integrated, CITY | today's | 1 140; 0 | 79 076 | 85 625 | 2 853; 157 | **0** | 0; 0 | 3 144; 139 | 3; 2; 551 | 3 | 3 440; 3 128 |
+| 1 fusion with a river, CITY | the ruled answer | 48; 0 | 1 118 | 1 464 | 58; 1 | **0** | 0; 0 | 86; 5 | 0; 1; 4 | 0 | 91; 265 |
+| 1 fusion with a river, CITY | today's | 48; 0 | 1 118 | 1 311 | 57; 1 | **0** | 0; 0 | 63; 2 | 0; 1; 4 | 0 | 93; 110 |
+| 1 integrated with a river, CITY | the ruled answer | 19; 0 | 1 349 | 1 640 | 63; 150 | **0** | 0; 0 | 74; 3 | 0; 0; 8 | 0 | 39; 256 |
+| 1 integrated with a river, CITY | today's | 19; 0 | 1 347 | 1 440 | 46; 150 | **0** | 0; 0 | 48; 3 | 0; 0; 8 | 0 | 39; 58 |
+| 1 fusion, test size | the ruled answer | 9; 0 | 113 | 132 | 4; 1 | **0** | 0; 0 | 8; 0 | 0; 0; 2 | 0 | 5; 16 |
+| 1 fusion, test size | today's | 9; 0 | 113 | 120 | 4; 1 | **0** | 0; 0 | 5; 0 | 0; 0; 2 | 0 | 5; 4 |
+| 1 fusion with a river, test size | the ruled answer | 26; 0 | 153 | 172 | 0; 0 | **0** | 0; 0 | 5; 0 | 0; 0; 0 | 0 | 1; 19 |
+| 1 fusion with a river, test size | today's | 26; 0 | 153 | 158 | 1; 1 | **0** | 0; 0 | 4; 0 | 0; 0; 0 | 0 | 1; 5 |
+| 1 integrated with a river, test size | the ruled answer | 11; 0 | 190 | 211 | 6; 1 | **0** | 0; 0 | 7; 1 | 0; 0; 3 | 0 | 2; 21 |
+| 1 integrated with a river, test size | today's | 11; 0 | 190 | 195 | 6; 1 | **0** | 0; 0 | 5; 1 | 0; 0; 3 | 0 | 2; 5 |
+
+258 derivations; seeds 1 to 60 a kind at CITY and, named by the entry, fusion 83, 87, 92 and 118, the river towns of seed 2 and fusion 61 at the test size. Largest number of tries on one face: 5. Names the mint had to change: 0. Bug entries: 0. Faces left unresolved: 0. No case beyond the bound, none lost, no part of a half without a seed, with either answer.
+An edge 'moved' by 1 or 2 cm has gained a lane's end on a slanted street since it was read; the larger ones are needles at an acute tip, whose width the clause measures and not their length. Fusion 23, 25, 83, 87, 92, 118 and integrated 38, 57, the places found before, are among the towns and hold none.
+
+*What the census ran on.* It began before the last edit of `judge.ts` (its searches' work space, for speed; the other two files saved
+later changed in comments alone). So 38 of its derivations were run again on the final sources (`census-final/`: every town the entry
+names, the rivers and the test size, seeds 1 to 6; 38 330 blocks, 47 649 recorded edges): every record is the first one's in every
+field but the times, S8's root among them. The other 220 rest on that and on line 4's pin, which holds the final `judge.ts` to the originals bit
+for bit.
+
+**The cost of the judges, before and after** (a CITY plan, every switch on but Q290's, three passes each in turn, on a box
+running two other derivations; informative). The five judgements together, originals against `plan/judge.ts`: fusion 3
+506 – 588 ms against 315 – 389; integrated 4 606 – 691 against 358 – 437. Of it the circle 298 – 371 against 187 – 218, the
+cut's judgement 148 – 230 against 76 – 146; the short side is even. The whole plan reads 5.3 – 6.2 and 6.7 – 7.8 s in the same runs,
+4.7 s for fusion 3 on a quieter box under the profiler: **the exact edge is some 60 % of it** (`arrange` alone 40 %), the cuts
+on the net 14 %, the planner 4 %, the judges 7 %. Line 4's sentence that the judges cost as much as the planner was read
+before M0-b-02 S4: its scalar `sides.ts` took most of what this line was to save. The next gain is the kernel's arrangement.
+
+**Readings of this seat** (none changes a contract).
+
+* *The plan's input* is S8's own `DistrictContext` without its faults: its `ways` carry the classes step 10 reads, its `widths`
+  the widths. The band's flag of line 7 is one more optional member (`laneFallsToAlley`), false where none is handed in.
+* *A stopped block is read again* where the number of streets at a corner that stood has changed, and where its face was cut
+  again (a further part's cut, line 6). The part read is the one that holds the block's seed, not the largest.
+* *`settled` keeps no list for line 1's comparison*: with it off a split block's list is empty, as today.
+* *Further parts.* A face whose recorded land is left out and whose rest is under the bound has no block and no line in the
+  report; its rest is counted. Where a further part is cut, the further parts in that face go with the children; those in the
+  other half of a block its own spine split still take their turn, with their own rank.
+* *Rule 1's line past a hole.* Today's two lines beside a hole follow the line through the circle's centre alone; the box's
+  line has that one after it.
+* *Rule 4 is taken by its letter*: the end of any wider street of the face, with or without a round end; a landing on no
+  street counts as a street of no width.
+* *A lane's name* is its lineage hash's address, looked up against the ids and lineages alive; where one is taken the model's
+  mint is asked, over the whole list (`ladder.test.ts` holds the two equal).
+* *The arena ladder's `portalIndex`* runs on after a refused candidate; the plan does the same under the count keys.
+
+**Self-check (J183).** One mirror, `selfcheck-build-M0-b-03-fix-s11` (`cp -a`; no link into the tree; `@plat/kernel` resolves inside
+it; removed at the end). Each fault alone, one worker, `--bail=1`, the source restored and compared after each. The faults the
+entry names are marked ●. L1-8 and L2-1 survived their first run: the stars are held to the arena now, and the slanted pair
+runs over seeds, in some of which the neighbour moves L_ref. The four of line 4 were run again on the final `judge.ts`, and L1-4, L1-8, L2-1, L6-3 and L6-4 on the final tests
+(`mut-final/`): all killed.
+
+| id | the fault | killed by |
+|---|---|---|
+| L1-1 ● | a try counted as a kernel call with the argument on | `ladder.test.ts` 'the needle wedge's first face: 3 calls as the arena counts them, 1 by …' |
+| L1-2 ● | a draw keyed by attempt + 1 | `ladder-fusion.test.ts` 'seed 1' |
+| L1-3 ● | the needle refusal charged | `ladder.test.ts` 'the needle wedge's first face: 3 calls as the arena counts them, 1 by …' |
+| L1-4 ● | L_ref read once for all districts | `groups.test.ts` 'at each district's turn, in lineage order, the pair is the arena ladde …' |
+| L1-5 | the count of portals taken back with a refused lane | `ladder-integrated.test.ts` 'seed 1' |
+| L1-6 | the running count not taken back | `ladder.test.ts` 'the needle wedge's first face: 3 calls as the arena counts them, 1 by …' |
+| L1-7 | a lengthened line left open to an edit | `town.test.ts` 'the points and the runs of a line are frozen, as read and as a lane le …' |
+| L1-8 | S9's squared cuts of rungs (b) and (a) not tried | `ladder.test.ts` 'Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one …' |
+| L1-9 | an unread edge taken for no needle | `ladder.test.ts` 'a child whose edge cannot be read refuses its cut as `kerb-unread`, a …' |
+| K4b ● | a wall that ends makes a junction | `town.test.ts` 'a wall of level 1 that merely ends at a street's tip makes no junction …' |
+| K8i ● | another street's portal | `town.test.ts` 'a seam of two streets with a portal on one: the other carries none of …' |
+| L2-1 ● | L_ref read at the group | `groups.test.ts` 'L_ref and the work limits are those of the district as the stage began …' |
+| L2-2 ● | sharing tested by edge alone | `groups.test.ts` 'three districts round one vertex make three groups; two that share a c …' |
+| L2-3 | the order handed in | `groups.test.ts` 'the town is one and the same for the districts handed over in lineage …' |
+| L3-1 ● | the reading at the stage's end dropped | `groups.test.ts` 'the same from a later group's lane: read again on the finished map at …' |
+| L3-2 ● | the reading at the district's end dropped | `groups.test.ts` 'a street that ends at a stopped block's corner later in the same distr …' |
+| L3-3 | the halves' edges not recorded | `refused.test.ts` 'a wedge, its circle off its middle: the alley stands through the centr …' |
+| L4-1 ● | one sum's order swapped | `judge.test.ts` 'the inscribed circle, its pole and the interior drawn; the short side; …' |
+| L4-1b | an edge left out that can be nearest | `judge.test.ts` 'the inscribed circle, its pole and the interior drawn; the short side; …' |
+| L4-2 ● | the walk with the cut on its right | `judge.test.ts` 'down at 25 m: 60 and 25 m wide' |
+| L4-3 ● | the first visit of a doubled vertex | `judge.test.ts` 'down at 25 m: 60 and 25 m wide' |
+| L5-1 ● | the place dropped from the key | `ladder.test.ts` 'a face's key is its parent's and its place; a block is its face; a lan …' |
+| L5-2 ● | the count mixed in | `ladder.test.ts` 'a face's key is its parent's and its place; a block is its face; a lan …' |
+| L5-3 ● | the portal left on the district's count | `ladder.test.ts` 'a face's key is its parent's and its place; a block is its face; a lan …' |
+| L5-4 ● | a junction given index 1 | `ladder.test.ts` 'a face's key is its parent's and its place; a block is its face; a lan …' |
+| L6-1 ● | the second part's seed dropped | `ladder.test.ts` 'the largest is cut: the other goes with the child face that holds it a …' |
+| L6-2 ● | the block judged a second time in the child that holds it | `ladder.test.ts` 'the largest stops: it is the block, whole and recorded once; the other …' |
+| L6-3 ● | the bound taken from the largest part | `ladder.test.ts` 'the largest is cut: the other goes with the child face that holds it a …' |
+| L6-4 | a cut across recorded land let through | `ladder.test.ts` 'a cut that would cross land recorded already is refused `part`' |
+| L7-1 ● | the order of an alley's two lines | `refused.test.ts` 'a hook, the centre of its box outside it: today's line alone' |
+| L7-2 ● | the inside test dropped | `refused.test.ts` 'a hook, the centre of its box outside it: today's line alone' |
+| L7-3 ● | the exchange for any cause | `refused.test.ts` 'only `width` leads to the exchange, only after the last try, and once' |
+| L7-4 ● | the exchange tried twice | `refused.test.ts` 'only `width` leads to the exchange, only after the last try, and once' |
+| L7-5 ● | the flag ignored | `refused.test.ts` 'a back lane refused because a half would be too narrow becomes an alle …' |
+| L7-6 ● | the record left `back_lane` | `refused.test.ts` 'a back lane refused because a half would be too narrow becomes an alle …' |
+| L7-7 ● | the width left a lane's | `refused.test.ts` 'a back lane refused because a half would be too narrow becomes an alle …' |
+| L7-8 ● | rule 4 dropped | `refused.test.ts` 'laid there, one half has no edge of that street and grows past the bou …' |
+| L7-9 ● | rule 4 on the landed street's width | `refused.test.ts` 'measured against both ends of every street wider than the one landed o …' |
+| L7-10 ● | one seed a half | `refused.test.ts` 'an alley past the tip of a notch cuts an arm off one half: it stands, …' |
+| L7-11 | a court at the end | `refused.test.ts` 'a back lane refused because a half would be too narrow becomes an alle …' |
+
+**Refusals (J264, N-58).** Before = after for S8 as it runs: its one changed file reads the kernel's `kerb` where no test hands
+a reader in. The plan: 0 districts refused, 0 plans refused by the arena at the write and 0 faces unresolved in every run above.
+Its refusals of a cut are the arena ladder's, by line 1; `part` is the one new reason (line 6; 0 met on a town). A kerb that
+cannot be read is LAWFUL input's refusal by the kernel, handed on as `kerb-unread` or `unresolved`: 0 met.
+
+**Gates** (linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0; sources and tests final before every run of this
+paragraph). `install --frozen-lockfile`, `build` and `lint` (`probe-red ok`) exit 0; `corepack pnpm scan` 0 unreviewed. NEAR at full
+strength (`tools/session/near.sh`: `test/infill/plan`, `test/infill/fabric`, the testkit's `infill-fabric`, `bench/test/plan-first`; seed
+2026122311): 48 files, 417 passed, 0 failed. The tests under `test/infill` that read sources from disk, at 1000: 6 files, 34 / 34, exit 0.
+RELATED at 1000 over `bentCutFabric.ts` and the seven sources of `plan/` (seed 709314527, chunks of twelve): 319 files, 3 978 passed,
+**8 failed, none of them this round's**. Four are on the head's declared list: `bench/test/site/summary.test.ts`'s canary, `s5ab/held.test.ts`
+seed 13, `s5ab/q173.test.ts` twice. Four are on no list and were run on the round's base in a mirror (`plan/` away, `kerbRead` taken out;
+`chain/base-four.log`), where they are red with the same values: `s5cd/trim.test.ts`'s two derived runs and `siting/selection.test.ts`'s
+two source readings (N-s11-6, N-s11-7). Logs, stores and exit codes under `/home/user/maps-scratch/waves/b03-s11-work/` (`chain/`, `near/`,
+`related/`, `census/`, `census-final/`, `mut/`, `mut-final/`).
+
+**For the session.**
+
+* **N-s11-1 — line 6 finds little under the ruled bound.** Of the 120 parts Q220 counted 12 were over 100 m², and the
+  bound is the square of twice the band's shallowest plot; the census has the counts. What stays under it is counted
+  (`further.under`), not recorded.
+* **N-s11-2 — for S12.** The writer of the pins (`bench/test/plan-first/fabric.ts`) is a test's: no commit rung, no refusal of a
+  single lane. `resultOf` there makes S8's `PartitionResult` of a plan and may serve as the reference; `planInGroups` returns a
+  plan the write refused with its code and goes on.
+* **N-s11-3 — for S13.** `PlannedBlockFaces.land` is the list line 6 asks for: `half` in the order of the seeds, then `further`.
+  Read by today's clause (the stop edge less the spine's band) a town can still show a half beyond the bound; read by the list
+  it does not.
+* **N-s11-4 — the harness's round end** (cause (b) above): `drift.ts` `bandPolygon` rounds the band where the spine ends on no
+  street. It matters to whoever keeps the old clause beside the list.
+* **N-s11-5 — S10-1, S10-2 and the third shape** of the closing check are in `town.test.ts`; K4b and K8i die there.
+* **N-s11-6 — two landings crossed; red on the base** (M0-c-01's folder with M0-b-02's source): `siting/selection.test.ts` 'no source of the
+  package writes …' and 'it finds each planted write …'. Its reading `kept-arrays.ts` lists every `x` or `y` assigned anywhere as a point
+  moved, and `infill/planner.ts`'s constructor assigns its two work arrays `this.x = a()`, `this.y = a()`. No point is moved there; either the
+  reading passes over a class's own arrays or the planner names them otherwise. `vitest related` shows it only to a round that reaches the
+  file, so every later round will meet it until then.
+* **N-s11-7 — `s5cd/trim.test.ts`'s two derived runs are red on the base**: the trims and prunes of stage 3 read [14, 11] for [13, 11] (site
+  fixture, 2 000 ha, seed 5) and [8, 6] for [9, 9] (CITY, seed 8 under `{ S5: 1 }`). The checks before them hold (no refusal counted); those
+  after them are not reached. The cause is upstream of S8 and was not looked for here.
+
+## Hardening round S11 — the closing check's notes (lane `check/M0-b-03-close-s11`, 2026-12-25)
+
+The verdict is `checks/M0-b-03-s11.md`: **FAIL on one point of LINE 3** (the seed of a piece read again has no pin; row
+N-s11-c1); lines 1, 2, 4, 5, 6 and 7 confirmed, 44 of the check's 45 targeted mutants killed, every gate exit 0 or red
+only where the head declares it or the round's base is red with the same values, the refusal census not risen. The rows
+below are the check's findings; but N-s11-c1 none is a blocker under the brief's rule. Scratch:
+`/home/user/maps-scratch/waves/check-M0-b-03/s11/` (`plan.md`, `mutants.py`, `mut/`, `probes/`, `p1/` – `p5/`, `near/`,
+`scans/`, `related/`, `alone/`).
+
+**Counts of the check's own runs (an empty pass is no pass).** NEAR at full strength, seed 58120713: 48 files, 417 tests
+passed, 0 failed; the plan against the arena ladder on 3 000 stress faces (32 853 blocks, 32 507 lanes, 50 272 tries), the
+same with each of the three limits set low, and on 48 towns (513 districts), 0 districts refused. The disk readers of
+`test/infill` at 1000: 6 files, 34 / 34. RELATED at 1000, the same seed: 319 files, 3 978 passed, 8 failed in 5 files
+(three files on the head's declared list; rows N-s11-c5 and N-s11-c6 for the other two). Own probes: P1 towns 13 – 16
+of four kinds (155 districts) and 360 stress faces of face seed 3, plan equal to arena; P2 towns 7 – 10 switched, every
+order one root; P3 the census on the 17 derivations line 3 names, each answer: 0 beyond in 34 runs (20 516 recorded pieces
+at CITY with the ruled answer); P4 the judge on 20 004 faces of face seed 5, bit for bit; P5 the recorded seeds of four
+towns under M3c.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| **N-s11-c1** | **The seed of a piece read again has no pin (LINE 3's failing point; mutant M3c).** `record` (plan/ladder.ts:1110) takes the pole of the finished part. With `const seed = s.seed` there the five hand tests and `bench/test/plan-first/switched.test.ts` (13 / 13) stay green: `heldToMap` and `recordsHold` find the finished part BY the seed and compare its edge. Not equivalent: on four towns with every switch on, 7 of 4 716 rows of recorded seeds differ, 5 pieces, by 1 cm, 6 cm, 8 cm, 17 cm and 42 m (`p5/pristine.json`, `p5/M3c.json`; S8's root is the same, for it holds no seed). The code is right | **the round's next fix seat, not deferred**: a hand fixture in which the reading again moves the pole of a block and of a half; the recorded seed (`seeds`, and the half's entry of `land`) equals `poleOf` of the finished part and differs from the seed it stopped with; red under `const seed = s.seed` | this round |
+| N-s11-c2 | A piece whose seed lies in no part of the finished edge keeps its stop edge, silently: `record` returns false where no part holds `s.seed`; `settle` and `settleOnMap` pass over a piece whose face is not found or whose edge cannot be read; none is counted. 0 met: 0 beyond in P3, 0 'lost' in the builder's 258 derivations | a count beside `settled.read` / `moved` and a warning at the switch, with the readers of the list | M0-b-03 S13 |
+| N-s11-c3 | `reachedLater` asks the corners a face had when it stopped (or was last read). A later group's lane that lands on the shared street BETWEEN two of them makes a vertex the stopped face did not have; such a piece is not read again at the stage's end. Read, not shown: no case beyond the bound in P3 or the census | at the switch, ask the ring of the finished face | M4 unless S13 meets it |
+| N-s11-c4 | For the session: the builder's second seat ran `git status` and `git log` once (its own ledger row L-1012 says so; nothing was changed). Against the working rule that no seat runs git; no clean-room breach | the session's note | — |
+| N-s11-c5 | `growth/s5cd/trim.test.ts`, two derived runs red at 1000, seed 58120713, in the tree and on the round's base alike: the site fixture at 2 000 ha / 160 ha walled, seed 5, `[14, 11]` for `[13, 11]`; at CITY, seed 8 under `{ S5: 1 }`, `[8, 6]` for `[9, 9]`. On no declared list; not the round's (stage 3 runs before S8; the builder's N-s11-7 has the same values) | for the session, with M0-c-04 / M0-c-05's rounds; the head's declared list should name it meanwhile | the owning item's round |
+| N-s11-c6 | `siting/selection.test.ts`, two source readings red in the tree and on the base alike: the reading of kept arrays lists `infill/planner.ts: this.x = a()` and `this.y = a()` as points moved; they are the work arrays of a class of M0-b-02 S4. On no declared list; `vitest related` shows it to every round that reaches the file (the builder's N-s11-6) | for the session: the reading passes over a class's own arrays, or the planner names them otherwise; the declared list should name it meanwhile | M0-c-01's or M0-b-02's next round |
+| N-s11-c7 | The round moved the star fixture out of `fabric/holedStars.test.ts` into `fabric/star.ts` for line 4's pin (the item's own folder; L-1012). No seat runs git and the S10 mirror predates the file, so that the test's assertions are unchanged was read from its text and its green run at full strength, not shown by a diff | the steward's commit diff shows it at a glance | — |
+
+## Hardening round S12 — the builder's notes (lane `build/M0-b-03-fix-s12`, 2026-12-25)
+
+The plan-first form of S8 (J824, J848): the write and the commit rung, in the dark. New files with their tests and no caller outside
+them; no standing source outside `plan/` is touched. No root, record or export moves. Choices row C-0639.
+
+| file | what it holds |
+|---|---|
+| `src/infill/plan/prove.ts` (new) | `recordOfPlan`: the kernel's record of a plan with the lanes' vertex rows; `provePlan`: every face answered for, then the kernel's `proveSubdivision`; `laneOf`: the lane a refusal belongs to, off its text and the record |
+| `src/infill/plan/write.ts` (new) | `loaderOf`: several plans in one batch by `loadSubdivision`; `resultOf`: `partition`'s result made of the plan; `handOn`: the widths, the live list, the sink's warnings; `townStage`: the stage of a grouped run, with today's form as its member |
+| `src/infill/plan/groups.ts` | the commit rung; a group is one batch; `Planned` gains `commit` and `today`, and its plan is null where today's form cut the district |
+| `src/infill/plan/ladder.ts` | `DistrictPlan.ended`: each face as it ended; the bar list, one more argument of `planDistrict` |
+| `src/infill/plan/parts.ts` | `PlanParts` gains `proveSubdivision` and `loadSubdivision` |
+
+| line | outcome | evidence | pins (red without it) |
+|---|---|---|---|
+| **1 — the records are pinned by no digest** | **FIXED, PINNED** | S8's output (lanes, blocks, infill with seeds, stop records, seams, report and live list) deep-equal, `Object.is` at the leaves, to the arena ladder's on the exact edge, the plan proved and loaded at each district's turn, no `entry` handed in: fusion and integrated 1 to 12, each without and with a river, and 500 stress faces a kind (six kinds) under the shipped limits and with each of the three set low: **0 differences**, the list `land` empty throughout. The loader's root is the root of the oracle's writer on the 48 towns, as the arena cuts and in groups with every switch on | `bench/test/plan-first/ladder-*.test.ts` (8), `written-*.test.ts` (4, new); by hand `write.test.ts` (two districts with a seam, the wedge; the sink's warnings; the batch `partition` asks for) |
+| **1 — the allowance for stops** | **0** | `towns.ts` asks for no district stopped, and prints the kind and the district of one that is. Met: 513 of 513 districts replayed whole, `stopped []` in all four files | `bench/test/plan-first/town-*.test.ts` (4) |
+| **2 — a lane refused at the write has no rung** | **FIXED, PINNED** | the rung as the entry has it. Uses on the towns and the stress faces of this round's pins: **0** (`firstPlans` asks for it on every grouped run); the bar itself is read at the switch (S13) | `commit.test.ts` (new; every case alone and in a group of three), `write.test.ts` 'the layout's own two tests …', `groups.test.ts` 'a district planned again … keeps them too', `ladder.test.ts` 'every face is written down as it ended' |
+| **3 — the seed of an edge read again** | **PINNED**, no change of the source | by hand both forms of a record: a field of twelve sides stops, the neighbour's back lane reaches into its corner, the pole moves. On the 48 towns every piece whose edge was read again and changed: 15 of 7 964 pieces, 3 of them with another seed (one of them on integrated 4), each the pole of the finished part; every other recorded seed is the pole of the edge recorded beside it | `ladder.test.ts` 'the seed of a piece whose edge is read again' (2 cases); `written-integrated.test.ts` seed 4 |
+
+**What the towns gave** (`written-*.test.ts`, 12 towns a row at the test size; five derivations a town: at each district's turn by the loader and
+by the oracle's writer, the districts asked for, in groups by the loader, in groups by the oracle's writer without the reading at the end).
+
+| towns | districts; in a later group | lanes | groups at most | pieces of land | edges read again and changed; of these with another seed | changed once more since |
+|---|---|---|---|---|---|---|
+| fusion | 94; 69 | 1 449 | 6 | 1 540 | 1; 0 | 0 |
+| fusion, river | 227; 137 | 1 623 | 6 | 1 821 | 3; 1 | 0 |
+| integrated | 96; 70 | 2 153 | 5 | 2 300 | 4; 1 | 0 |
+| integrated, river | 96; 65 | 2 105 | 5 | 2 303 | 7; 1 | 0 |
+
+Two of the CITY towns the entry names, looked for again by the same test in the mirror (a run, no pin): fusion 87 has 7 edges changed and 3 seeds moved, as the entry counts them;
+integrated 10 has 2 edges changed and no seed moved, so its one case is not met in this build. The two forms of the write gave one map there too.
+The live list compared on line 1's runs: 28 825 entries on the towns, 248 884 on the faces.
+
+**Readings of this seat** (none changes a contract).
+
+* *The rung comes after the group's other writes*, district by district in lineage order: the proved plans go in one batch, a refused batch
+  is written plan by plan, and only then is a refused district planned again. The plans of a group read nothing of each other, so the map is the same as if each took its turn.
+* *A bar holds for a chain laid either way round*: the same cut from the other end is the same lane, and would be refused again.
+* *The bars add up*: each new plan is made without every lane barred before it.
+* *Which lane, where several end on a point named*: the points in the order of the text, and of several lanes at a point the last
+  laid, for the others stood when it came. A lane that only passes a point does not end there.
+* *Any refusal of a write takes the rung*: the proof's, the door's (`outline`, `far`, `row`, `bend`, E_KEPT, E_WORK_LIMIT) and the commit's. One that
+  names no point a lane ends on leads to today's form at once.
+* *A face taken up again by a further part's cut ends twice*, and the older entry names it as it was. So the test asks for one entry a face
+  only where no further part was cut, as the entry says.
+* *The batch* is `partition`'s own: the block-floor row, the sum of the kernel counters' laws over the land, the runner's door where the
+  context has one. Of several districts its scope is the stage's, for a `BatchScope` names one district.
+* *The report names the district* by `Planned.job`, with the refusal in `Planned.today`. `S8Report` and `RungUse` are standing records
+  and have no field for either; S13 adds it.
+* *§4.6 step 8, "no rung restarts anything above F"*: the commit rung plans a district again. It is the round's ruling and not a
+  restart of the pipeline: it stays in the district's batch, draws nothing new (the streams hang on the faces) and ends after eight.
+
+**Self-check (J183).** One mirror, `selfcheck-build-M0-b-03-fix-s12` (`cp -a`; no link into the tree; `@plat/kernel` resolves inside it;
+removed at the end). Each fault alone, one worker, `--bail=1`, the source restored and compared after each. ● the faults the entry names.
+L1-11, L2-2b, L2-9 and L2-16 survived their first run; each got a test (`groups.test.ts` 'S8's result of a district …', `commit.test.ts`
+'a record the door refuses' and a fault that reaches today's form, `write.test.ts` 'of several lanes …') and was run again.
+
+| id | the fault | killed by |
+|---|---|---|
+| L1-1 ● | a seed dropped from the records | `write.test.ts` 'two districts with a seam, back lanes: lanes, blocks with their seeds  …' |
+| L1-2 ● | a stop record's threshold swapped with the minor extent | `write.test.ts` 'two districts with a seam, back lanes: lanes, blocks with their seeds  …' |
+| L1-3 ● | the live list left empty | `write.test.ts` 'two districts with a seam, back lanes: lanes, blocks with their seeds  …' |
+| L1-4 | the widths not handed on | `write.test.ts` 'two districts with a seam, back lanes: lanes, blocks with their seeds  …' |
+| L1-5 | the warnings not handed on | `write.test.ts` 'two districts with a seam, back lanes: lanes, blocks with their seeds  …' |
+| L1-6 | a portal's row left out of the record | `write.test.ts` 'two districts with a seam, back lanes: lanes, blocks with their seeds  …' |
+| L1-7 | a junction's row at every end, fresh or not | `write.test.ts` 'two districts with a seam, back lanes: lanes, blocks with their seeds  …' |
+| L1-8 | a junction's row left out of the record | `write.test.ts` 'two districts with a seam, back lanes: lanes, blocks with their seeds  …' |
+| L1-9 | a portal's bearing read from its other neighbour | `ladder-integrated.test.ts` 'seed 1' |
+| L1-10 | a group's limit that of its first district | `write.test.ts` 'the batch is the one `partition` asks for, through the runner's door w …' |
+| L1-11 | a district's result with its faces as they were written, not as the stage left them | `groups.test.ts` 'S8's result of a district has its faces as the stage's end left them,  …' |
+| L2-1 ● | the bar list not handed on | `commit.test.ts` 'two new points of a lane drawn within the attraction: the proof names  …' |
+| L2-2 ● | the roll-back of one lane only: the old plan without it, not the district planned again | `commit.test.ts` 'two new points of a lane drawn within the attraction: the proof names  …' |
+| L2-2b ● | the batch keeps what it wrote before the refused record | `commit.test.ts` 'after the others of its batch: the batch is rolled back whole, no lane …' |
+| L2-3 | the last lane barred alone | `commit.test.ts` 'a proof that refuses every record by an edge of its first lane: eight  …' |
+| L2-4 | seven plans made again | `commit.test.ts` 'a proof that refuses every record by an edge of its first lane: eight  …' |
+| L2-5 | what is read as the stage begins read again | `groups.test.ts` 'a district planned again after a refusal keeps them too (round S12, li …' |
+| L2-6 | every try for the first lane barred, whatever its chain | `groups.test.ts` 'a district planned again after a refusal keeps them too (round S12, li …' |
+| L2-7 | a refusal at the commit names no lane | `commit.test.ts` 'a lane's end 24 cm from a way outside the district: refused at the com …' |
+| L2-8 | a refused batch charged to every plan of the group | `commit.test.ts` 'a lane's end 24 cm from a way outside the district: refused at the com …' |
+| L2-9 | today's form handed a test's faults | `commit.test.ts` 'a proof that refuses every record by an edge of its first lane: eight  …' |
+| L2-10 | the widths and the live list entered a second time for today's form | `commit.test.ts` 'a proof that refuses every record by an edge of its first lane: eight  …' |
+| L2-11 | a barred try not charged | `commit.test.ts` 'a try on a barred chain, laid either way round, is charged as a candid …' |
+| L2-12 | the half a spine cut off not answered for | `groups.test.ts` 'the same from a later group's lane: read again on the finished map at  …' |
+| L2-13 | the faces not asked in the proof | `write.test.ts` 'every face is answered for: one left out, one named twice, a block the …' |
+| L2-14 | the proof left out | `groups.test.ts` 'a district planned again after a refusal keeps them too (round S12, li …' |
+| L2-15 | a batch a district in a group | `commit.test.ts` 'a lane's end 24 cm from a way outside the district: refused at the com …' |
+| L2-16 | the first laid of the lanes that end on a point | `write.test.ts` 'of several lanes that end on one point the last laid, of several point …' |
+| L2-17 | the edge's row set not read | `write.test.ts` 'the lane a refusal belongs to: by the row set of the edge named; for a …' |
+| L2-18 | a bar holds one direction alone | `commit.test.ts` 'a try on a barred chain, laid either way round, is charged as a candid …' |
+| L3-1 ● | `record` leaves the seed as it stopped | `ladder.test.ts` 'a block's own: a cut of the neighbour moves the edge after the piece s …' |
+| L3-2 | the same for a further part alone | `ladder.test.ts` 'one of its further parts of land: a cut of the neighbour moves the edg …' |
+| L3-3 | the same for a block's own alone | `ladder.test.ts` 'a block's own: a cut of the neighbour moves the edge after the piece s …' |
+| L3-1t ● | as L3-1, on the towns | `written-integrated.test.ts` 'seed 4' |
+| L1-1t ● | as L1-1, on the towns | `ladder-fusion.test.ts` 'seed 1' |
+| L1-3t ● | as L1-3, on the towns | `ladder-fusion.test.ts` 'seed 1' |
+
+**Refusals (J264, N-58).** Before = after for S8 as it runs: no file it reads was changed. The plan: 0 districts refused, 0 plans refused by
+the proof, by the door or at the commit, so 0 uses of the commit rung and none of today's form, on the 48 towns in groups with every switch on, on
+the same towns at each district's turn, on `switched.test.ts`'s twelve, on 12 000 stress districts and on the two CITY towns. Its refusals of a cut are the arena ladder's (the tables of S11,
+whose counts this round's runs give again); `barred` is met in the hand tests alone. A refusal that reaches the rung is of OUR OWN
+INTERMEDIATE, a plan of ours, and its verdict is MAKE-IT-SUCCEED: the rung is that.
+
+**Gates** (linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0). `install --frozen-lockfile`, `build` and `lint` (`probe-red ok`) exit 0;
+`corepack pnpm scan` 0 unreviewed. NEAR at full strength (`tools/session/near.sh`, a job a file: `test/infill/plan`, `test/infill/fabric`, the testkit's
+`infill-fabric`, `bench/test/plan-first`; seed 2026122512): 54 files, 495 passed, 0 failed. The tests under `test/infill` that read sources from disk, at
+1000: 6 files, 34 / 34, exit 0. RELATED at 1000 over the nine sources of `plan/` (seed 709314528, chunks of twelve): 26 files, 288 passed, 0 failed; no file
+outside the two test folders reaches them. The sources were final before every one of these runs; `writtenTowns.ts` was tightened after its own NEAR run
+(line 3 holds every piece, not the changed ones alone) and its four files ran again whole in RELATED. Logs, stores and exit codes under
+`/home/user/maps-scratch/waves/b03-s12-work/`.
+
+**For the session.**
+
+* **N-s12-1 — for S13.** `townStage` (`plan/write.ts`) is what the switch calls: S8's shared maps in, `planInGroups` over it, `result` out, the shape of
+  `groupedFabric` in `bench/test/plan-first/fabric.ts`. Still to do there: the rung's name in `RungUse` and in the coverage table, and its bar (0 uses on every
+  registered family), read from `Planned.commit` and `Planned.today`.
+* **N-s12-2 — for S13.** A grouped run enters the live list as its districts are written: group by group, a district of the rung after the others of its
+  group. I know of no reader of that order; the list is part of S8's output.
+* **N-s12-3 — the towns move few seeds.** At the test size 15 of 7 964 pieces are read again and changed, and 3 get another seed. The pin
+  of line 3 is the hand case; the towns are a census.
+
+## Hardening round S12 — the closing check's notes (lane `check/M0-b-03-close-s12`, 2026-12-25)
+
+The verdict is `checks/M0-b-03-s12.md` (FAIL on one line, a pin: what a grouped run hands on is held only against a second run of
+the same stage; no change of the source asked). The rows below are the check's other findings; none is a blocker under the brief's
+rule. "Survivor" means a targeted mutant of this check (42 on the round's five sources, two follow-ups) that the four hand files and
+the town pins left green. Scratch: `/home/user/maps-scratch/waves/check-M0-b-03/` (`plan.md`, `mutants.py`, `mutants-table.md`,
+`mut/`, `abs/`, `probe/`, `city/`, `near/`, `related/`, `re1/`).
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| S12-c1 | A plan without a lane that opens a batch which writes nothing is not seen: with `const laid = items` in `loaderOf` (W14) the four hand files, `ladder-integrated` seed 1 and `written-integrated` seed 4 stay green. `write.test.ts` 'a plan without a lane writes nothing: no batch' reads the arena's version alone, and an empty batch leaves it | hand the loader a door that counts its calls (the test beside it already has one) and ask for none | M4 |
+| S12-c2 | Today's form's result not entered into the stage's seams and ways is not seen (W18: `townStage.today` without `enter`): the squares of `commit.test.ts` have no seam, and nothing planned after today's form reads its ways | in the fix round of the verdict's line (its pin (c)): `asToday` once on a fixture with a seam | the round's fix |
+| S12-c3 | `writtenTowns.ts` counts a piece read again whose recorded part is not the finished part that holds the old seed (`since`) and does not hold the count. The count was 0 on the 48 towns of the check's NEAR run and on its 12 CITY towns | hold `since` to 0 on the pins' towns, or to the pieces a later group's lane end reached, named | M4 |
+| S12-c4 | For the session: the builder's ledger row L-1159 discloses one `git --version`, against the rule that no seat runs git; nothing of the repository was read or changed | the session's | — |
+
+**Counts of the check's own runs (an empty pass is no pass).**
+
+* NEAR at full strength (seed 918273645): 54 files, 495 passed, 0 failed. The tests that read sources from disk at 1000 (seed
+  564738291): 6 files, 34 passed. RELATED at 1000 over `plan/{prove,write,groups,ladder,parts}.ts` (seed 564738291): 21 files, 230 passed.
+* Line 1 on the towns (`ladder-*`): 513 districts, refused 0, 28 825 live entries compared; on the stress faces 4 × 3 000 districts,
+  refused 0, 248 884 live entries. `town-*`: 513 districts replayed, `stopped []`.
+* The write on the towns (`written-*`): 513 districts, 7 330 lanes, 6 groups at most, 341 districts in a later group; 7 964 pieces,
+  15 read again and changed, 3 with another seed, `since` 0; 0 uses of the commit rung.
+* The checker's 12 CITY towns (fusion and integrated 21 to 24; 31 and 32 with a river; a probe in a mirror, no pin): line 1's
+  comparison 0 differences over 332 districts, refused 0, 61 887 live entries; in groups the loader and the oracle's writer give one
+  map and one output of S8 on each, 16 875 lanes, 6 groups at most, 0 districts refused, 0 uses of the rung, 17 421 pieces, 46 read
+  again and changed, 14 with another seed, each the pole of the finished part, `since` 0; everything the plans minted is on S8's
+  live list, once.
+* The failing line's probes: on four towns at the test size (integrated 1 to 4, in groups) the grouped write with the live list left
+  empty loses 675, 653, 857 and 664 minted entries from S8's live list; by hand (`twoDistricts`, back lanes) 662 minted and 0 on
+  the list, and with the sink not told `{}` where the plans hold `W_DEEP_SPINE_REFUSED` 73 and `W_CUT_SLID` 111. The source as
+  landed is green on both probes.
+
+## Hardening round S12, second pass — the builder's notes (lane `build/M0-b-03-fix-s16`, 2026-12-25)
+
+The closing check of round S12 (`checks/M0-b-03-s12.md`) failed one part of LINE 1: what a grouped run hands on was held against a
+second run of the same stage alone. **No source is changed**; the round adds pins. No root, record or export moves. Choices row C-0640.
+
+| line | outcome | evidence | pins (red without it) |
+|---|---|---|---|
+| **1 (a) — on the towns** | **PINNED** | in the grouped run by the loader, S8's `infill.live` is what the stage was handed and beside it every entry the plans minted (id, lineage), each once; the portals of `infill.seams` are, seam by seam, those handed and those of the plans' lanes, each once. Over the 48 towns (12 seeds each of fusion and integrated, with and without a river; 513 districts, 7 330 lanes) 29 790 minted entries are all on the list; the integrated towns hold 946 seams, and the 724 portals of their plans' lanes are all there (503 and 374 without a river, 443 and 350 with one). | `bench/test/plan-first/writtenTowns.ts` (the four `written-*.test.ts`); `fabric.ts` `groupedFabric` hands out what S8 gave it at its first call (`Handed`) |
+| **1 (b) — by hand** | **PINNED** | `twoDistricts` (seed 3) under back lanes, as the arena's ladder cuts and with every switch on: the shared live list has grown by the plans' `minted` and nothing else, the sink was told the sum of the plans' `report.warnings` (under the first: `W_DEEP_SPINE_REFUSED` 86, `W_CUT_SLID` 32), the seam holds the portals of both plans (10 and 6; with every switch on 10 and 9); the widths and the ways too. Each is read off the plans | `commit.test.ts` 'what a grouped run hands on (line 1)', 'two districts with a seam, back lanes …' (2 cases) |
+| **1 (c) — today's form beside a seam** (row S12-c2) | **PINNED** | the same two districts, today's form cutting the first of them, whose neighbour is planned after it, and the second. The twin is no stage: the two in turn on a map of their own, `BentCutFabric.partition` for the one, plan, writer, `resultOf` and `handOn` for the other, each handed what the one before returned. Equal: each district's result, the seams, the ways, the live list in its order, the widths, the warnings, the map; and today's portals and ways are looked up in the stage's records by themselves | `commit.test.ts`, there, 'today's form cuts the first / second of two districts with a seam …' (2 cases) |
+
+* *A case of its own, not `asToday` itself:* `asToday` asks for one group and lays the others first, and two districts at a seam are in two
+  groups. With today's form first, the neighbour's plan reads its portals, which `asToday` could not show.
+* *The fusion towns have no seam*: S8 is handed none there (`bench/src/fusion/runs.ts`), so the seams' half of (a) is seen on the integrated towns; the count is
+  asked for on those and asked to be 0 on the others.
+* *The order of the live list* on the towns is not held (note N-s12-2 stands); in (c) it is, against the twin's.
+
+**Self-check (J183).** One mirror, `selfcheck-build-M0-b-03-fix-s16` (`cp -a`; no link into the tree; `@plat/kernel` resolves inside it; removed at the
+end). Each fault alone in `plan/write.ts` `townStage`, one worker, the source restored and compared after each; the base green. ● the faults the verdict names.
+A: as the arena's ladder cuts, W: with every switch on, F / S: today's form for the first / the second.
+
+| id | the fault | red in `commit.test.ts` | on the towns (`written-integrated` seeds 1 and 4) |
+|---|---|---|---|
+| W3c ● | `write`: the live list left empty | A W F S | both red |
+| W5c ● | `write`: the sink not told | A W F S | — |
+| W18 ● | `today`: its result not entered (seams and ways) | F S | — |
+| W18s | `today`: its seams alone not entered | F S | — |
+| W18w | `today`: its ways alone not entered | F S | — |
+| W3d | `write`: handed on to the district's own context | A W F S | — |
+| W3e | `write`: the minted entered twice | A W F S | — |
+| W5e | `write`: the sink told twice | A W F S | — |
+| W4c | `write`: the widths not handed on | A W F S | — |
+| E1 | `write`: the seams with the new portals not entered | A W F S | both red |
+| E2 | `write`: the ways not entered | A W F S | — |
+
+**Refusals (J264, N-58).** Before = after: no source was changed. 0 districts refused, 0 plans refused and 0 uses of the commit rung on the towns of this round's runs
+(the refusals of (c) are the test's own).
+
+**Gates** (linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0). `install --frozen-lockfile`, `build` and `lint` (`probe-red ok`) exit 0;
+`corepack pnpm scan` 0 unreviewed. NEAR at full strength: 54 files, 499 passed, 0 failed (seed 2026122516).
+The six tests that read sources from disk, at 1000: 34 / 34. RELATED at 1000 over every file of `src/infill/plan/` (no source changed; the round's S12 files are among them):
+26 files in three chunks, 292 passed, 0 failed (seed 709314516). No red, so none of the declared list was met. Logs, stores and exit codes under `/home/user/maps-scratch/waves/b03-s16-work/`.
+
+Rows S12-c1 and S12-c3 of the closing check stay as routed (M4). S12-c2 is closed by (c).
+
+## Hardening round S12, second pass — the closing check's notes (lane `check/M0-b-03-close-s16`, 2026-12-25)
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| S16-c1 | Of a batch of several districts, warnings told for the first alone are not seen (`townStage.write` with the sink handed only to `items[0]`: the four hand files and `written-integrated` seed 4 green). The two districts of the hand case are in two groups, and the towns do not hold the sink. The source is right: counted in a mirror on `written-integrated` seeds 1 and 4, the sink is told the plans' sums | in `writtenTowns.ts`, hand `groupedFabric` a sink that adds up and hold it to the plans' `report.warnings` | M4 |

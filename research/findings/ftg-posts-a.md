@@ -1,6 +1,6 @@
 # FTG Patreon posts — OLDEST third (slice `ftg-posts-a`)
 
-Source: `/Users/cstokes/Desktop/Maps/research/patreon/ftg/<post_id>/post.md` + `images/NN.*`.
+Source: `/Users/owner/Desktop/Maps/research/patreon/ftg/<post_id>/post.md` + `images/NN.*`.
 Ten posts, 2022-04-16 → 2023-12-03. Every `post.md` read in full including comment threads;
 every listed image opened (animated GIF/MP4 assets were frame-sampled with ffmpeg into contact
 sheets and full-resolution stills; large PNGs were cropped/upscaled to inspect geometry).
@@ -110,7 +110,7 @@ requires knowing which roads share an endpoint — the exact query the intersect
 enables.
 
 **Known failure modes.**
-- *Reported by user Sazra, 2023-02-20 (75844005 comments):* "the fill tool for backgrounds is a bit…
+- *Reported by a user, 2023-02-20 (75844005 comments):* "the fill tool for backgrounds is a bit…
   finicky. If I try to fill a field surrounded by streets… it sometimes works and sometimes just
   fills half of the town. **Seems to have problems with generated streets but works for
   self-drawn streets**." Thomas: "Thanks - I'll take a look into these."
@@ -146,7 +146,7 @@ try to follow the left hand path."
   ribbon; the in-progress stroke renders in a red/brown highlight, committed roads render in the
   final cream-with-casing style; drawn roads immediately form new closed cells with existing ones.
 
-**Known failure mode (75844005 comments, 2023-02-19).** Sazra reports walls failing to save when
+**Known failure mode (75844005 comments, 2023-02-19).** A user reports walls failing to save when
 many are placed at once and suspects "drawing walls over roads". Thomas confirms the root bug:
 > "There is a known issue where if you **draw a road/wall over a road it breaks** - it's supposed
 > to snap so it **splits the existing road in two**, so for now just make sure everything is
@@ -657,7 +657,7 @@ Gossparl/Colverslyne/Zoändrik relations). So events are **executable state tran
 flavour text.
 
 **Provenance note (79527117 comments).** "Yeah ChatGPT is a super interesting tool - **I used it to
-come up with a lot of the events I programmed**." The event *templates* are LLM-authored, but the
+come up with a lot of the events I programmed**." He says this of the events; the
 selection and execution are hard-coded.
 
 ### 2.19 Person description: appearance templates — post 86856028 **[STATED]** + **[SHOWN]** (images 03–06)
@@ -694,7 +694,7 @@ themselves**" — e.g. suppress the beard line for a clean-shaven or non-bearded
 - human: "Has short, straight, dark blonde hair, and amber eyes. / Has a long, braided beard. /
   Has pale beige skin. / Stands 183cm (6′ 0″) tall and has a stocky build."
 
-**Known failure mode (86856028 comments, with the creator's fix).** User Lucy Jones pasted a
+**Known failure mode (86856028 comments, with the creator's fix).** A user pasted a
 half-elf whose description degenerated: *"Has medium-length, thinning, emerald green hair, and
 short, slightly pointed ears eyes. / **Has Is clean shaven.** / gray."* — i.e. an option slot was
 filled with a *sentence* rather than a fragment and a line's fixed text collided with the
@@ -927,11 +927,11 @@ should be treated as a hypothesis to test against the recorded live behaviour, n
 | Date | Post | Fact | Why it matters |
 |---|---|---|---|
 | 2023-02-19 | 75844005 | Thomas: "if you draw a **road/wall over a road it breaks** - it's supposed to snap so it **splits the existing road in two**" | States the crossing→split invariant, and that it was not reliably enforced (§2.4) |
-| 2023-02-20 | 75844005 | Sazra: fill tool "sometimes just fills half of the town… problems with **generated** streets but works for **self-drawn** streets" | The face-walk escapes on non-planar generated topology (§2.3) |
-| 2023-02-20 | 75844005 | Sazra: "**Stone fences are part of the wall tool** but can only be erased by the **road**-erasing tool" | Walls/fences and roads share one linear-feature store |
-| 2023-02-20 | 75844005 | Sazra: big filled areas "only get a single pixel that can be selected for the erase tool" | Background fills are objects with a degenerate hit target |
+| 2023-02-20 | 75844005 | A user: fill tool "sometimes just fills half of the town… problems with **generated** streets but works for **self-drawn** streets" | The face-walk escapes on non-planar generated topology (§2.3) |
+| 2023-02-20 | 75844005 | A user: "**Stone fences are part of the wall tool** but can only be erased by the **road**-erasing tool" | Walls/fences and roads share one linear-feature store |
+| 2023-02-20 | 75844005 | A user: big filled areas "only get a single pixel that can be selected for the erase tool" | Background fills are objects with a degenerate hit target |
 | 2023-02-11/12 | 75844005 | No API planned; instead a future "**upload a JSON**… that details the buildings / people you want". Patron contrasts watabou's `?size=&seed=&…` URL scheme | FTG has **no seed-reproducibility model**; settlements are stored objects |
-| 2023-03-04 | 79527117 | "I used **ChatGPT** to come up with a lot of the events I programmed" | Event templates are LLM-authored content, hand-coded execution |
+| 2023-03-04 | 79527117 | Thomas used ChatGPT to come up with a lot of the events he programmed | Hand-coded execution of the events |
 | 2023-03-04 | 79527117 | Re-roll a building as residential ⇒ creates family/families; as a workplace ⇒ "**any unemployed people in the settlement will be employed there**" | Employment is a global matching pass, re-run on edit |
 | 2023-03-10 | 79527117 | Surname collisions in re-rolled buildings are *expected*: "most buildings will have **families** generated in them" | Residences are family units |
 | 2023-04-09 | 79527117 | Schedule week is hard-coded to 7 days; "I do plan on allowing different numbers of **hours in day / days in week**" | Time model constants |

@@ -1,0 +1,399 @@
+diff --git a/plat/bench/zzr.ts b/plat/bench/zzr.ts
+new file mode 100644
+index 00000000..3fd90505
+--- /dev/null
++++ b/plat/bench/zzr.ts
+@@ -0,0 +1,7 @@
++import { derive } from './src/fusion/runs.js';
++const root = (d: any) => { const h=(x:any)=>JSON.stringify(x); const m=new Map([...d.model.stageRoots].map(([k,v]:any)=>[k,h(v)])); return [m.get('S5')]; };
++const [,, kind, seed, rings] = process.argv;
++const d = derive('fusion', Number(seed), { ...(kind==='river'?{river:true}:{}), ...(rings? { rings: JSON.parse(rings) } : {}) } as never);
++const s = d.ins.standIns; const by: any = {}; for (const x of s) by[x.band]=(by[x.band]??0)+1;
++const st=d.model.data.get('s5.growth') as any;
++console.log(JSON.stringify({ kind, seed, walls: st.stages.filter((q:any)=>q.wall!==null).length, s5: root(d), bands: s.map((x:any)=>[x.k,x.band,+x.value.toFixed(3)]), by, topUps: (d.model.data.get('s5') as any)?.capacity?.map((c:any)=>c.topUp) }));
+diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
+index f8d807ff..edb63522 100644
+--- a/plat/packages/layout/src/growth/boundary.ts
++++ b/plat/packages/layout/src/growth/boundary.ts
+@@ -38,6 +38,7 @@ import {
+   type Committed,
+   type HalfEdgeId,
+   type Kernel,
++  type Stream,
+   type KernelResult,
+   type KernelTx,
+   type LatticePoint,
+@@ -88,6 +89,152 @@ export function unionField(T: Field, enclosure: Uint8Array | null): Field {
+   return { lattice: T.lattice, T: t, road: T.road, a: T.a };
+ }
+ 
++/** One road that leaves the enclosure: its lattice nodes, and its weight (1: it draws land as LINE 1 says; 0: none). */
++export interface RibbonRoad {
++  readonly nodes: readonly number[];
++}
++
++/** A ribbon's own field: per node the road its land was settled from (−1: none, the enclosure's among them). */
++export interface RibbonField extends Field {
++  readonly from: Int16Array;
++}
++
++/** The source nodes of a road at an enclosure: its nodes outside whose neighbour on the road lies inside. */
++export function roadSources(nodes: readonly number[], enclosure: Uint8Array): number[] {
++  const out: number[] = [];
++  for (let i = 0; i < nodes.length; i += 1) {
++    if (enclosure[nodes[i]] === 1) continue;
++    if ((i > 0 && enclosure[nodes[i - 1]] === 1) || (i + 1 < nodes.length && enclosure[nodes[i + 1]] === 1)) out.push(nodes[i]);
++  }
++  return out;
++}
++
++export function ribbonField(T: Field, enclosure: Uint8Array, roads: readonly RibbonRoad[], a: number, opts: { readonly deckOf: Int32Array; readonly stretch?: readonly number[]; readonly order?: readonly number[] }): RibbonField {
++  const lattice = T.lattice;
++  const g = lattice.graph;
++  const road = new Uint8Array(g.targets.length);
++  for (const r of roads) for (let i = 1; i < r.nodes.length; i += 1) for (const [u, v] of [[r.nodes[i - 1], r.nodes[i]], [r.nodes[i], r.nodes[i - 1]]]) for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) if (g.targets[e] === v) road[e] = 1;
++  const factor = quot(1, a, 'count', 'road multiplier');
++  const dist = new Float64Array(T.T.length).fill(Infinity);
++  const from = new Int16Array(dist.length).fill(-1);
++  const done = new Uint8Array(dist.length);
++  // a binary heap of (value, node), ties by the lower node
++  const hv: number[] = [];
++  const hn: number[] = [];
++  const less = (i: number, j: number): boolean => hv[i] < hv[j] || (hv[i] === hv[j] && hn[i] < hn[j]);
++  const swap = (i: number, j: number): void => {
++    [hv[i], hv[j]] = [hv[j], hv[i]];
++    [hn[i], hn[j]] = [hn[j], hn[i]];
++  };
++  const push = (v: number, n: number): void => {
++    hv.push(v);
++    hn.push(n);
++    for (let i = hv.length - 1; i > 0; ) {
++      const p = (i - 1) >> 1;
++      if (!less(i, p)) break;
++      swap(i, p);
++      i = p;
++    }
++  };
++  const pop = (): number => {
++    const n = hn[0];
++    const lv = hv.pop() as number;
++    const ln = hn.pop() as number;
++    if (hv.length > 0) {
++      hv[0] = lv;
++      hn[0] = ln;
++      for (let i = 0; ; ) {
++        const l = 2 * i + 1;
++        if (l >= hv.length) break;
++        const c = l + 1 < hv.length && less(l + 1, l) ? l + 1 : l;
++        if (!less(c, i)) break;
++        swap(i, c);
++        i = c;
++      }
++    }
++    return n;
++  };
++  // a road's stretch: 1 over the root of its weight (0: the road is no source)
++  const stretchOf = (i: number): number => opts.stretch?.[i] ?? 1;
++  for (const i of opts.order ?? roads.map((_, j) => j)) {
++    if (!(stretchOf(i) > 0)) continue;
++    for (const u of roadSources(roads[i].nodes, enclosure)) {
++      if (dist[u] === 0) continue;
++      dist[u] = 0;
++      from[u] = i;
++      push(0, u);
++    }
++  }
++  while (hv.length > 0) {
++    const u = pop();
++    if (done[u] === 1) continue;
++    done[u] = 1;
++    const stretch = stretchOf(from[u]);
++    for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
++      const v = g.targets[e];
++      if (done[v] === 1 || enclosure[v] === 1 || !(g.weights[e] < Infinity)) continue;
++      if (opts.deckOf[e] !== -1 && road[e] === 0) continue;
++      const d = dist[u] + g.weights[e] * (road[e] === 1 ? factor : 1) * stretch;
++      if (d < dist[v]) {
++        dist[v] = d;
++        from[v] = from[u];
++        push(d, v);
++      }
++    }
++  }
++  for (let i = 0; i < dist.length; i += 1) if (enclosure[i] === 1) dist[i] = 0;
++  return { lattice, T: dist, road, a, from };
++}
++
++/** The most standing roads a stage deals the land outside over. */
++export const WEIGHT_ROADS = 64;
++
++/** One standing road as the weights read it: its place in the list, S4's or a later stage's, does it leave the enclosure. */
++export interface WeightedRoad {
++  readonly old: boolean;
++  readonly leaves: boolean;
++}
++
++/** The weights: the town's fall, and per place the rank (−1: does not leave), the weight and the stretch of the search. */
++export interface RoadWeights {
++  readonly fall: number;
++  readonly rank: readonly number[];
++  readonly weight: readonly number[];
++  readonly stretch: readonly number[];
++  /** The places by rank: the order the search takes its sources in. */
++  readonly order: readonly number[];
++}
++
++export function roadWeights(stream: Stream, roads: readonly WeightedRoad[], askedHa: number, range: readonly [number, number], leastHa: number): RoadWeights {
++  if (roads.length > WEIGHT_ROADS) throw new RangeError(`roadWeights: ${String(roads.length)} roads over the ${String(WEIGHT_ROADS)} numbers dealt`);
++  const u = Array.from({ length: 1 + WEIGHT_ROADS }, () => stream.float01());
++  const fall = range[0] + (range[1] - range[0]) * u[0];
++  const order = roads.map((_, j) => j).filter((j) => roads[j].leaves).sort((a, b) => Number(roads[b].old) - Number(roads[a].old) || u[1 + b] - u[1 + a] || a - b);
++  const byRank: number[] = [];
++  for (let i = 0; i < order.length; i += 1) byRank.push(i === 0 ? 1 : byRank[i - 1] * fall);
++  let live = byRank.length;
++  for (;;) {
++    let sum = 0;
++    for (let i = 0; i < live; i += 1) sum += byRank[i];
++    if (live <= 1 || askedHa * byRank[live - 1] >= leastHa * sum) break;
++    live -= 1;
++  }
++  const step = Math.sqrt(quot(1_000_000, fall * 1_000_000, 'count', 'the fall between two roads'));
++  const rank = roads.map(() => -1);
++  const weight = roads.map(() => 0);
++  const stretch = roads.map(() => 0);
++  let s = 1;
++  order.forEach((j, i) => {
++    rank[j] = i;
++    if (i < live) {
++      weight[j] = byRank[i];
++      stretch[j] = s;
++    }
++    s *= step;
++  });
++  return { fall, rank, weight, stretch, order };
++}
++
+ /** The stage boundary's options: the previous stage's enclosure (k ≥ 2), the points the outline keeps as vertices. */
+ export interface StageBoundaryOptions {
+   /** The enclosure of stage k − 1 (its selected nodes, `StageBoundary.set.selected`); required for k ≥ 2. */
+@@ -119,6 +266,8 @@ export interface StageBoundary {
+   readonly shortfallCm2: number;
+   /** A capped stage that adds no land: folded into the last stage that holds land, its quota with it (reported). */
+   readonly folded: boolean;
++  /** A ribbon outside a wall: laid by a field of its own (`source`), never by T. */
++  readonly ribbon?: true;
+ }
+ 
+ /**
+diff --git a/plat/packages/layout/src/growth/capacity.ts b/plat/packages/layout/src/growth/capacity.ts
+index 0abf1367..7d7a0a03 100644
+--- a/plat/packages/layout/src/growth/capacity.ts
++++ b/plat/packages/layout/src/growth/capacity.ts
+@@ -438,7 +438,7 @@ export function capacityStep(state: GrowthState, k: number, streams: GrowthStrea
+   const site = state.slice.site;
+   const stagesHa = site.land.stagesHa.slice();
+   stagesHa[k - 1] += quot(extra, HA_CM2, 'count', 'top-up ha');
+-  const grown = stageBoundary(state.field, k, { stagesHa }, { enclosure: b.set.selected });
++  const grown = stageBoundary(b.ribbon === true ? b.source : state.field, k, { stagesHa }, { enclosure: b.set.selected });
+   const rungs: BudgetRung[] = [{ cause: 'F-BUDGET-STAGE', rung: 'top_up', shortfallCm2: check.shortfallCm2 }];
+   // The rim's streets continue the stage's acceptance index (§6.3; no lineage key reused).
+   const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index 3a8a8ea3..03a7f533 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -60,6 +60,9 @@ import {
+   landOf,
+   outlineMeasures,
+   resettleT,
++  ribbonField,
++  roadSources,
++  roadWeights,
+   stageBoundary,
+   traceStage,
+   wayLines,
+@@ -93,10 +96,10 @@ export function stageWalled(site: S3Slice['site'], k: number): boolean {
+  * 1 … k), with no reduction at M0 (C-0032's slice); unwalled — one primary per `mainRoadSpacingM` of the boundary's
+  * length, rounded to the nearest whole road (C-0244).
+  */
+-export function mainRoadCount(site: S3Slice['site'], k: number, boundary: StageBoundary): MainRoadCount {
++export function mainRoadCount(site: S3Slice['site'], k: number, boundary: StageBoundary, edge?: readonly LatticePoint[]): MainRoadCount {
+   if (stageWalled(site, k)) return { n: gateCount(quot(boundary.landCm2, HA_CM2, 'count', 'land in ha'), site.tables), measure: boundary.landCm2, walled: true, rule: 'gateLaw' };
+   const spacing = site.tables.table('regimes').num(site.land.regimes[k - 1], `mainRoadSpacingM.${site.rung}`) * 100;
+-  const per = outlineMeasures(boundary.set.outline).perimeterCm;
++  const per = outlineMeasures(edge ?? boundary.set.outline).perimeterCm;
+   return { n: Math.round(quot(per, spacing, 'length', 'main-road spacing')), measure: per, walled: false, rule: 'spacing' };
+ }
+ 
+@@ -254,6 +257,8 @@ export interface GrowthStage {
+    */
+   short: number;
+   roads: MainRoad[];
++  /** A ribbon: how the land outside is dealt over the roads. */
++  outside?: OutsideRecord;
+   unserved: Unserved[];
+   /** The nodes the stage's new roads lowered T at. */
+   lowered: number;
+@@ -1030,6 +1035,38 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
+   return held ?? sel;
+ }
+ 
++/** What a ribbon stage's report says of the land outside: the town's fall, and each road that leaves. */
++export interface OutsideRecord {
++  readonly fall: number;
++  readonly roads: { readonly place: number; readonly rank: number; readonly weight: number; readonly landHa: number }[];
++}
++
++/** A trial's switch: every weight equal. */
++export const RIBBON = { equal: false };
++
++/** The standing main roads outside: S4's outward courses by gate ordinal, then S5b's in the order committed. */
++export function standingRoads(state: GrowthState): { nodes: readonly number[]; old: boolean }[] {
++  const s = state.slice;
++  const old = s.gates.slice().sort((a, b) => a.ordinal - b.ordinal).map((g) => ({ nodes: (s.routes.find((r) => r.ordinal === g.ordinal) as { nodes: number[] }).nodes.slice(g.routeIndex), old: true }));
++  return [...old, ...state.stages.flatMap((st) => st.roads.map((r) => ({ nodes: r.nodes, old: false })))];
++}
++
++function ribbonBoundary(state: GrowthState, k: number): StageBoundary & { outside?: OutsideRecord } {
++  const site = state.slice.site;
++  const roads = standingRoads(state);
++  const enclosure = state.enclosure;
++  const quota = site.land.stagesHa.slice(0, k).reduce((a, b) => a + b, 0) - quot(landOf(state.field, enclosure), HA_CM2, 'count', 'the enclosure in ha');
++  const gate = site.tables.table('walls');
++  const stream = createRng().stream(site.townKey, STAGES.S5 as StageId, CONCERNS['growth.weight'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
++  const w = roadWeights(stream, roads.map((r) => ({ old: r.old, leaves: roadSources(r.nodes, enclosure).length > 0 })), quota, gate.pair('gateLaw', 'outsideFall'), gate.num('gateLaw', 'outsideLeastHa'));
++  const f = ribbonField(state.field, enclosure, roads, site.tables.table('regimes').num(site.land.regimes[k - 1], 'a'), { deckOf: state.rg.deckOf, ...(RIBBON.equal ? {} : { stretch: w.stretch, order: w.order }) });
++  const b = stageBoundary(f, k, site.land, { enclosure });
++  const n = roads.map(() => 0);
++  const L = f.lattice;
++  for (let i = 0; i < f.T.length; i += 1) if (enclosure[i] !== 1 && L.interior[i] === 1 && L.water[i] === 0 && f.T[i] <= b.threshold.t && f.from[i] >= 0) n[f.from[i]] += 1;
++  return { ...b, ribbon: true, outside: { fall: w.fall, roads: w.order.map((j) => ({ place: j, rank: w.rank[j], weight: w.weight[j], landHa: quot(n[j] * L.cellAreaCm2, HA_CM2, 'count', 'a road’s land') })) } };
++}
++
+ /**
+  * Stage k's boundary (§4.4 S5a): the level set over the previous selection, as before; for a walled stage whose
+  * boundary so taken crosses the wall standing before it (the trace's own `core` test, `crossesCore`: that wall's first
+@@ -1040,8 +1077,9 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
+  * `landCm2` over `askedCm2`); the enclosure's land, the land the stage adds and the fold read the previous selection
+  * as before, the held nodes being land the stage adds. An unwalled stage lays no trace and reads the selection.
+  */
+-function heldBoundary(state: GrowthState, k: number, walled: boolean): StageBoundary {
++function heldBoundary(state: GrowthState, k: number, walled: boolean): StageBoundary & { outside?: OutsideRecord } {
+   const land = state.slice.site.land;
++  if (!walled && lastWall(state) !== null) return ribbonBoundary(state, k);
+   const plain = stageBoundary(state.field, k, land, { enclosure: state.enclosure });
+   const wall = walled ? lastWall(state) : null;
+   if (wall === null || state.enclosure === null || !crossesCore(plain.set.outline, [wall])) return plain;
+@@ -1083,6 +1121,7 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
+     gates: [],
+     wall: null,
+   };
++  if (b0.outside !== undefined) rec.outside = b0.outside;
+   if (b0.folded) {
+     rec.boundary = null;
+     rec.foldedInto = state.lastWithLand;
+@@ -1095,7 +1134,7 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
+   // c: the standing ways' crossings of the boundary as picked, a graze no crossing (C-0452 (9)).
+   const c0 = crossingsThrough(b0.set.outline, lines, centre);
+   rec.crossings = c0;
+-  rec.count = mainRoadCount(site, k, b0);
++  rec.count = mainRoadCount(site, k, b0, b0.ribbon === true ? (state.stages[state.lastWithLand - 1].boundary as StageBoundary).set.outline : undefined);
+   const ctx = routing(state, b0, lines);
+   const lat = state.slice.lattice;
+   const edgeOpen = (u: number, v: number): boolean => {
+diff --git a/plat/packages/layout/test/growth/s5ab/weights.test.ts b/plat/packages/layout/test/growth/s5ab/weights.test.ts
+new file mode 100644
+index 00000000..650c88a6
+--- /dev/null
++++ b/plat/packages/layout/test/growth/s5ab/weights.test.ts
+@@ -0,0 +1,49 @@
++import { describe, expect, it } from 'vitest';
++import type { Stream } from '@plat/kernel';
++import { ribbonField, roadWeights, stageBoundary, WEIGHT_ROADS } from '../../../src/growth/boundary.js';
++import { HA_CM2 } from '../../../src/siting/geom.js';
++import { flatFixture, s3Slice } from '../../../src/index.js';
++
++const slice = s3Slice(flatFixture(1, { frameAreaHa: 2500 }));
++const L = slice.lattice;
++const R = 60_000;
++const enc = Uint8Array.from(L.points, (p, i) => (L.interior[i] === 1 && Math.hypot(p.x, p.y) <= R ? 1 : 0));
++const deckOf = new Int32Array(L.graph.targets.length).fill(-1);
++/** A straight road out from the centre at `deg`: greedy neighbours along the ray. */
++function ray(deg: number): number[] {
++  const [dx, dy] = [Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180)];
++  let u = 0; for (let i = 1; i < L.points.length; i += 1) if (Math.hypot(L.points[i].x, L.points[i].y) < Math.hypot(L.points[u].x, L.points[u].y)) u = i;
++  const out = [u];
++  for (;;) {
++    let best = -1; let bs = Infinity; const at = L.points[u].x * dx + L.points[u].y * dy;
++    for (let d = 0; d < 6; d += 1) { const v = L.adjacency[6 * u + d]; if (v === -1 || L.interior[v] !== 1) continue; const p = L.points[v]; const s = p.x * dx + p.y * dy; if (s <= at + 500) continue; const off = Math.abs(p.x * dy - p.y * dx); if (off < bs) { bs = off; best = v; } }
++    if (best === -1) return out; out.push(best); u = best;
++  }
++}
++const fixed = (v: readonly number[]): Stream => { let i = 0; return { float01: () => v[i++] ?? 0.5 } as unknown as Stream; };
++const enclosureHa = enc.reduce((n, x, i) => n + (x === 1 && L.water[i] === 0 ? 1 : 0), 0) * L.cellAreaCm2 / HA_CM2;
++function lands(n: number, fallU: number, ha: number, us: number[] = []): number[] {
++  const roads = Array.from({ length: n }, (_, i) => ({ nodes: ray((360 * i) / n) }));
++  const w = roadWeights(fixed([fallU, ...us, ...Array.from({ length: 64 }, (_, i) => 0.9 - i / 100).slice(us.length)]), roads.map(() => ({ old: true, leaves: true })), ha, [0.4, 0.6], 1);
++  const f = ribbonField(slice.field, enc, roads, 4, { deckOf, stretch: w.stretch, order: w.order });
++  const b = stageBoundary(f, 2, { stagesHa: [enclosureHa, ha] } as never, { enclosure: enc });
++  const got = roads.map(() => 0);
++  for (let i = 0; i < f.T.length; i += 1) if (enc[i] !== 1 && L.interior[i] === 1 && f.T[i] <= b.threshold.t && f.from[i] >= 0) got[f.from[i]] += L.cellAreaCm2 / HA_CM2;
++  return got;
++}
++describe('LINE 3 pins', () => {
++  it('4 roads, r 0.5, 30 ha', () => { const g = lands(4, 0.5, 30); console.log(g.map((x) => x.toFixed(2)), L.cellAreaCm2 / HA_CM2); [16, 8, 4, 2].forEach((x, i) => expect(Math.abs(g[i] - x)).toBeLessThanOrEqual(Math.max(0.1 * x, 2 * L.cellAreaCm2 / HA_CM2))); });
++  it('8 roads: four bare', () => { const g = lands(8, 0.5, 30); console.log(g.map((x) => x.toFixed(2))); expect(g.filter((x) => x === 0)).toHaveLength(4); });
++  it('under 1 ha: one road', () => { expect(lands(4, 0.5, 0.8).filter((x) => x > 0)).toHaveLength(1); });
++  it('equal weights = absent', () => {
++    const roads = [0, 90, 180].map((d) => ({ nodes: ray(d) }));
++    const a = ribbonField(slice.field, enc, roads, 4, { deckOf }); const b = ribbonField(slice.field, enc, roads, 4, { deckOf, stretch: [1, 1, 1], order: [2, 0, 1] });
++    expect(Buffer.from(b.T.buffer).equals(Buffer.from(a.T.buffer))).toBe(true); console.log('from same', [...a.from].every((x, i) => x === b.from[i]));
++  });
++  it('old before later; places keep their numbers; 65 refused', () => {
++    const us = [0.5, 0.1, 0.9, 0.3, 0.95]; const list = [{ old: true, leaves: true }, { old: false, leaves: true }, { old: true, leaves: false }, { old: false, leaves: true }];
++    const w = roadWeights(fixed(us), list, 30, [0.4, 0.75], 1); expect(w.order).toEqual([0, 3, 1]);
++    const w2 = roadWeights(fixed([...us, 0.2]), [...list, { old: false, leaves: true }], 30, [0.4, 0.75], 1); expect(w2.order.filter((j) => j < 4)).toEqual([0, 3, 1]);
++    expect(() => roadWeights(fixed([]), Array.from({ length: WEIGHT_ROADS + 1 }, () => ({ old: true, leaves: true })), 30, [0.4, 0.75], 1)).toThrow(RangeError);
++  });
++});
+diff --git a/plat/packages/layout/zz/town.ts b/plat/packages/layout/zz/town.ts
+new file mode 100644
+index 00000000..f4959517
+--- /dev/null
++++ b/plat/packages/layout/zz/town.ts
+@@ -0,0 +1,35 @@
++import { createHash } from 'node:crypto';
++import { baseArena, createRegistry, FLAT_BLUEPRINT, registerBase, RIVER_BLUEPRINT, run } from '../src/index.js';
++import { RIBBON, standingRoads } from '../src/growth/mainRoads.js';
++import { distToSegment2, HA_CM2 } from '../src/siting/geom.js';
++const [,, kind, a, b] = process.argv;
++const bp: any = kind === 'flat' ? FLAT_BLUEPRINT : kind === 'river' ? RIVER_BLUEPRINT : { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: (RIVER_BLUEPRINT as any).site.river }, terrain: 'base' };
++const h = (x: unknown) => createHash('sha1').update(JSON.stringify(x)).digest('hex').slice(0, 10);
++for (let seed = Number(a); seed <= Number(b); seed += 1) {
++  const out: any = { kind, seed };
++  for (const equal of [true, false]) {
++    RIBBON.equal = equal;
++    const reg = createRegistry(); registerBase(reg); const p: any = reg.products.get('base');
++    const keep = p.stages.filter((s: any) => (s.id as number) <= 5 || ['S1','S3','S4','S5'].includes(String(s.name))); p.stages.length = 0; p.stages.push(...keep);
++    const t0 = performance.now();
++    const { model, report } = run(reg, { ...bp, seed } as never, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
++    const st: any = model.data.get('s5.growth'); const s5: any = model.data.get('s5');
++    const r: any = { ms: Math.round(performance.now() - t0), bugs: report.bugs.map((x: any) => `${x.stage}:${x.cls}`) };
++    if (st) {
++      const K = st.stages.length; const last = st.stages[K - 1]; const b0 = last.boundary;
++      r.K = K; r.asked = +(st.slice.site.land.stagesHa[K - 1]).toFixed(1); r.land = b0 ? +(b0.addedCm2 / HA_CM2).toFixed(1) : null; r.capped = b0?.capped; r.n = [last.count.n, last.crossings.length, last.short, last.unserved.length, last.roads.length];
++      r.out = last.outside && { fall: +last.outside.fall.toFixed(3), ha: last.outside.roads.map((x: any) => +x.landHa.toFixed(1)) };
++      const early = st.stages.slice(0, K - 1);
++      r.early = h([early.map((s: any) => [s.wall, s.gates, s.roads.map((q: any) => q.points)]), s5?.growth?.slice(0, K - 1).map((g: any) => g.streets.map((q: any) => q.points))]);
++      if (b0) {
++        const L = st.slice.lattice; const segs: any[] = []; for (const q of standingRoads({ ...st, stages: early } as any)) for (let i = 1; i < q.nodes.length; i += 1) segs.push([L.points[q.nodes[i - 1]], L.points[q.nodes[i]]]);
++        const enc = early[early.length - 1].boundary.set.selected; let n = 0, near = 0;
++        for (let i = 0; i < L.points.length; i += 1) if (b0.set.selected[i] === 1 && enc[i] !== 1 && L.interior[i] === 1 && L.water[i] === 0) { n += 1; if (segs.some(([u, v]) => distToSegment2(L.points[i], u, v) <= 1e8)) near += 1; }
++        r.near = +(near / n).toFixed(2);
++      }
++    }
++    out[equal ? 'equal' : 'drawn'] = r;
++  }
++  out.earlySame = out.equal.early === out.drawn.early;
++  console.log(JSON.stringify(out));
++}

@@ -1,0 +1,16 @@
+# 240 / 300 / 400 ha frames, flat: before the stop at the rim
+FRAME=240 all towns 46 refused [2, 4, 6, 10, 11, 12, 14, 16, 18, 19, 21, 22, 24, 26, 29, 30, 31, 41, 46] [('S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the re-offset ', 18), ('S5 E_SELF_INTERSECT F-WALL: the trace
+FRAME=240 rounding towns 20 refused [3, 4, 5, 9, 16, 17, 19] [('S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the re-offset ', 7)]
+FRAME=240 today towns 52 refused [3, 4, 5, 7, 23, 41, 44, 52] [('S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the re-offset ', 8)]
+FRAME=240 today+bearing towns 45 refused [2, 10, 16, 24, 26, 41] [('S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the re-offset ', 6)]
+FRAME=300 all towns 20 refused [] []
+FRAME=300 rounding towns 20 refused [] []
+FRAME=300 today towns 20 refused [] []
+FRAME=300 today+bearing towns 20 refused [] []
+FRAME=400 all towns 20 refused [] []
+FRAME=400 rounding towns 20 refused [] []
+FRAME=400 today towns 20 refused [] []
+FRAME=400 today+bearing towns 20 refused [] []
+# after
+FRAME=240 all towns 30 refused [] []
+FRAME=240 rounding towns 30 refused [] []

@@ -33,6 +33,15 @@ export interface TerrainSpec {
 /** The ground arena's key (§2.1): layer `ground`, part 0. */
 export const GROUND_KEY: PlatKey = Object.freeze({ layer: 'ground', part: 0 }) as PlatKey;
 
+/**
+ * The lifecycle of a record S1 generates in `epoch` (§2.8) is `@plat/model`'s one builder, `generatedLifecycle`
+ * (queue row Q87, hardening S2; C-0142): `generated`, no flag set, `since` the epoch at seq 0, a fresh object per call;
+ * an epoch of −0 is written as 0, and an epoch that is not a whole number from 0 to 2^53 − 1 throws its RangeError
+ * (the stage's stream refuses such an epoch first, §6.1). Re-exported at file level for the sibling folders that import
+ * it by path (hydro/strategy.ts, water/faces.ts) — the same function, no copy; not part of the package's API (J263 Q1).
+ */
+export { generatedLifecycle };
+
 /** The record around a written raster: the hydrology grid sized over its extent, its arrays empty until S1 (3). */
 function record(spec: TerrainSpec, grid: CellGrid, heights: Int32Array, datumCm: number, request: SiteRequest | null): Terrain {
   const features: SiteFeature[] = [];

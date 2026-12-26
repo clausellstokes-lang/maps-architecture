@@ -109,6 +109,11 @@ function insideRing(p: Plat, ring: readonly HalfEdgeId[], qx2: number, qy2: numb
   return inside;
 }
 
+/** The detail of the E_LEVEL refusal of a batch above L0 whose new edge lies outside every L0 face (§2.2 rule 2): a text tests pin. */
+export function outsideDetail(n: Level): string {
+  return `a new edge of an L${n} batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)`;
+}
+
 /**
  * `rewalk(touched)` (§3.6 step 5) on the transaction's arena at its level (see the module comment). It reads only the
  * rings the new edges touch — an untouched ring of a region is walked only where the region splits into several faces
@@ -475,7 +480,7 @@ export function rewalk(tx: InsertTx, touched: Touched, undo?: (() => void)[]): K
     // (6) A split record's finer children go to the part that holds them (kept faces re-parented, §3.3).
     if (r.kind === 'record' && n < 4 && parts.length > 1) reparent(tx, r.rec, parts, undo);
   }
-  if (outside) return err('E_LEVEL', `a new edge of an L${n} batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)`);
+  if (outside) return err('E_LEVEL', outsideDetail(n));
   // The re-parenting walks the children of a split record as it writes: past the limit now, the op refuses (its writes
   // are undone by the chain, C-0177 (8)).
   if (tx.work.total > tx.workLimit) return workLimitHit(TX_FACES_WALKED);

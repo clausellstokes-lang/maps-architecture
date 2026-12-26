@@ -8,7 +8,7 @@
     "readers": [
       {
         "key": "os-geometry",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/os-geometry.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/os-geometry.md",
         "sources_read": 41,
         "images_viewed": 0,
         "skipped": [
@@ -47,7 +47,7 @@
       },
       {
         "key": "os-model",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/os-model.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/os-model.md",
         "sources_read": 42,
         "images_viewed": 1,
         "skipped": [
@@ -82,7 +82,7 @@
       },
       {
         "key": "os-wards-render",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/os-wards-render.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/os-wards-render.md",
         "sources_read": 41,
         "images_viewed": 1,
         "skipped": [
@@ -121,7 +121,7 @@
       },
       {
         "key": "mfcg-posts-a",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/mfcg-posts-a.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/mfcg-posts-a.md",
         "sources_read": 15,
         "images_viewed": 69,
         "skipped": [],
@@ -161,7 +161,7 @@
       },
       {
         "key": "mfcg-posts-b",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/mfcg-posts-b.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/mfcg-posts-b.md",
         "sources_read": 15,
         "images_viewed": 75,
         "skipped": [
@@ -208,7 +208,7 @@
       },
       {
         "key": "mfcg-devlogs-a",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/mfcg-devlogs-a.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/mfcg-devlogs-a.md",
         "sources_read": 23,
         "images_viewed": 29,
         "skipped": [
@@ -249,7 +249,7 @@
       },
       {
         "key": "mfcg-devlogs-b",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/mfcg-devlogs-b.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/mfcg-devlogs-b.md",
         "sources_read": 23,
         "images_viewed": 25,
         "skipped": [
@@ -288,7 +288,7 @@
       },
       {
         "key": "vg-posts-a",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/vg-posts-a.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/vg-posts-a.md",
         "sources_read": 36,
         "images_viewed": 60,
         "skipped": [
@@ -372,7 +372,7 @@
       },
       {
         "key": "vg-ng-devlogs",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/vg-ng-devlogs.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/vg-ng-devlogs.md",
         "sources_read": 27,
         "images_viewed": 33,
         "n_techniques": 16,
@@ -414,7 +414,7 @@
       },
       {
         "key": "ftg-posts-a",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/ftg-posts-a.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/ftg-posts-a.md",
         "sources_read": 10,
         "images_viewed": 62,
         "skipped": [
@@ -460,7 +460,7 @@
       },
       {
         "key": "ftg-posts-b",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/ftg-posts-b.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/ftg-posts-b.md",
         "sources_read": 10,
         "images_viewed": 99,
         "skipped": [
@@ -498,7 +498,7 @@
       },
       {
         "key": "ftg-posts-c",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/ftg-posts-c.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/ftg-posts-c.md",
         "sources_read": 10,
         "images_viewed": 77,
         "skipped": [
@@ -570,7 +570,7 @@
       },
       {
         "key": "ftg-payload-visual",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/ftg-payload-visual.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/ftg-payload-visual.md",
         "sources_read": 41,
         "images_viewed": 14,
         "skipped": [
@@ -652,7 +652,7 @@
       },
       {
         "key": "profile-village",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/profile-village.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/profile-village.md",
         "sources_read": 33,
         "images_viewed": 12,
         "skipped": [
@@ -695,7 +695,7 @@
       },
       {
         "key": "profile-neighbourhood",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/profile-neighbourhood.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/profile-neighbourhood.md",
         "sources_read": 37,
         "images_viewed": 12,
         "n_techniques": 24,
@@ -732,7 +732,7 @@
       },
       {
         "key": "visual-spec",
-        "file": "/Users/cstokes/Desktop/Maps/research/findings/visual-spec.md",
+        "file": "/Users/owner/Desktop/Maps/research/findings/visual-spec.md",
         "sources_read": 39,
         "images_viewed": 80,
         "skipped": [
@@ -4577,7 +4577,7 @@
     ],
     "failed": [],
     "critic": {
-      "file": "/Users/cstokes/Desktop/Maps/research/findings/_critic.md",
+      "file": "/Users/owner/Desktop/Maps/research/findings/_critic.md",
       "insights": [
         "Coverage: all 226 worklist entries (30 city, 28 village, 30 FTG, 47 MFCG devlog entries = 46 dirs, 6 NG, 21 VG, 65 watabou-extra) have at least one citation; 0 uncited. Two findings files exist beyond the 19 named: watabou-extra-a.md and watabou-extra-b.md.",
         "All 36 ftg-docs pages read per the reader's log; 28 doc images deliberately skipped and logged (9 post-process samples, 15 install screenshots, 4 near-duplicate stills). All 59 Haxe files covered (9 plumbing files by class name only).",
@@ -4632,7 +4632,7 @@
       "tokens": 161921,
       "toolCalls": 43,
       "durationMs": 822796,
-      "resultPreview": "{\"key\":\"os-geometry\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/os-geometry.md\",\"sources_read\":41,\"images_viewed\":0,\"techniques\":[{\"name\":\"Bowyer-Watson incremental Delaunay with rectangular frame\",\"generator\":\"OS\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Frame = 4 bbox corners + 2 triangles. Per insert: collect triangles whose circumcircle contains p (test dist(p,c)<r); cavity…"
+      "resultPreview": "{\"key\":\"os-geometry\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/os-geometry.md\",\"sources_read\":41,\"images_viewed\":0,\"techniques\":[{\"name\":\"Bowyer-Watson incremental Delaunay with rectangular frame\",\"generator\":\"OS\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Frame = 4 bbox corners + 2 triangles. Per insert: collect triangles whose circumcircle contains p (test dist(p,c)<r); cavity…"
     },
     {
       "type": "workflow_agent",
@@ -4655,7 +4655,7 @@
       "tokens": 208128,
       "toolCalls": 71,
       "durationMs": 1108417,
-      "resultPreview": "{\"key\":\"os-model\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/os-model.md\",\"sources_read\":42,\"images_viewed\":1,\"techniques\":[{\"name\":\"MINSTD single global PRNG stream\",\"generator\":\"OS\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Lehmer LCG seed=(seed*48271.0)%2147483647, multiplier typed Float so the product is exact in double. float()=next()/n; normal()=3 draws averaged; fuzzy(1)=…"
+      "resultPreview": "{\"key\":\"os-model\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/os-model.md\",\"sources_read\":42,\"images_viewed\":1,\"techniques\":[{\"name\":\"MINSTD single global PRNG stream\",\"generator\":\"OS\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Lehmer LCG seed=(seed*48271.0)%2147483647, multiplier typed Float so the product is exact in double. float()=next()/n; normal()=3 draws averaged; fuzzy(1)=…"
     },
     {
       "type": "workflow_agent",
@@ -4678,7 +4678,7 @@
       "tokens": 168274,
       "toolCalls": 24,
       "durationMs": 813452,
-      "resultPreview": "{\"key\":\"os-wards-render\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/os-wards-render.md\",\"sources_read\":41,\"images_viewed\":1,\"techniques\":[{\"name\":\"getCityBlock per-edge street inset\",\"generator\":\"OS\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Per patch edge choose half-width: wall 1.0, plaza frontage 1.0, artery 1.0, inner ordinary 0.5, outer-of-walls 0.3; then shrink() if convex…"
+      "resultPreview": "{\"key\":\"os-wards-render\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/os-wards-render.md\",\"sources_read\":41,\"images_viewed\":1,\"techniques\":[{\"name\":\"getCityBlock per-edge street inset\",\"generator\":\"OS\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Per patch edge choose half-width: wall 1.0, plaza frontage 1.0, artery 1.0, inner ordinary 0.5, outer-of-walls 0.3; then shrink() if convex…"
     },
     {
       "type": "workflow_agent",
@@ -4701,7 +4701,7 @@
       "tokens": 192109,
       "toolCalls": 95,
       "durationMs": 889978,
-      "resultPreview": "{\"key\":\"mfcg-posts-a\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/mfcg-posts-a.md\",\"sources_read\":15,\"images_viewed\":69,\"sources_skipped\":[],\"techniques\":[{\"name\":\"Arced district labels (OBB + double bisection + circular arc)\",\"generator\":\"MFCG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Min-area OBB gives label orientation; cut polygon by OBB centre-line perpendicular to long axi…"
+      "resultPreview": "{\"key\":\"mfcg-posts-a\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/mfcg-posts-a.md\",\"sources_read\":15,\"images_viewed\":69,\"sources_skipped\":[],\"techniques\":[{\"name\":\"Arced district labels (OBB + double bisection + circular arc)\",\"generator\":\"MFCG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Min-area OBB gives label orientation; cut polygon by OBB centre-line perpendicular to long axi…"
     },
     {
       "type": "workflow_agent",
@@ -4724,7 +4724,7 @@
       "tokens": 264922,
       "toolCalls": 128,
       "durationMs": 1295778,
-      "resultPreview": "{\"key\":\"mfcg-posts-b\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/mfcg-posts-b.md\",\"sources_read\":15,\"images_viewed\":75,\"techniques\":[{\"name\":\"Patch pipeline (patches -> city -> wards -> blocks -> lots)\",\"generator\":\"MFCG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Map partitioned into cells ('patches'); central few marked 'city'; most city patches are 'regular'; regular patches c…"
+      "resultPreview": "{\"key\":\"mfcg-posts-b\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/mfcg-posts-b.md\",\"sources_read\":15,\"images_viewed\":75,\"techniques\":[{\"name\":\"Patch pipeline (patches -> city -> wards -> blocks -> lots)\",\"generator\":\"MFCG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Map partitioned into cells ('patches'); central few marked 'city'; most city patches are 'regular'; regular patches c…"
     },
     {
       "type": "workflow_agent",
@@ -4747,7 +4747,7 @@
       "tokens": 166284,
       "toolCalls": 61,
       "durationMs": 738237,
-      "resultPreview": "{\"key\":\"mfcg-devlogs-a\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/mfcg-devlogs-a.md\",\"sources_read\":23,\"images_viewed\":29,\"techniques\":[{\"name\":\"Block-centric generation paradigm\",\"generator\":\"MFCG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Areas are primary, roads are the negative space between them. A planar mesh is built first; its cells are wards/districts, its edges carry …"
+      "resultPreview": "{\"key\":\"mfcg-devlogs-a\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/mfcg-devlogs-a.md\",\"sources_read\":23,\"images_viewed\":29,\"techniques\":[{\"name\":\"Block-centric generation paradigm\",\"generator\":\"MFCG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Areas are primary, roads are the negative space between them. A planar mesh is built first; its cells are wards/districts, its edges carry …"
     },
     {
       "type": "workflow_agent",
@@ -4770,7 +4770,7 @@
       "tokens": 190642,
       "toolCalls": 58,
       "durationMs": 769500,
-      "resultPreview": "{\"key\":\"mfcg-devlogs-b\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/mfcg-devlogs-b.md\",\"sources_read\":23,\"images_viewed\":25,\"techniques\":[{\"name\":\"Voronoi substrate + Delaunator swap\",\"generator\":\"MFCG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Ward/patch partition is a Voronoi diagram; naive Bowyer-Watson replaced by a Delaunator port (Delaunay dual), ~100x faster. Creator confi…"
+      "resultPreview": "{\"key\":\"mfcg-devlogs-b\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/mfcg-devlogs-b.md\",\"sources_read\":23,\"images_viewed\":25,\"techniques\":[{\"name\":\"Voronoi substrate + Delaunator swap\",\"generator\":\"MFCG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Ward/patch partition is a Voronoi diagram; naive Bowyer-Watson replaced by a Delaunator port (Delaunay dual), ~100x faster. Creator confi…"
     },
     {
       "type": "workflow_agent",
@@ -4793,7 +4793,7 @@
       "tokens": 265940,
       "toolCalls": 176,
       "durationMs": 1904718,
-      "resultPreview": "{\"key\":\"vg-posts-a\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/vg-posts-a.md\",\"sources_read\":36,\"images_viewed\":60,\"techniques\":[{\"name\":\"Core pipeline: height map -> gradient vector field -> \\\"trackers\\\" -> roads\",\"generator\":\"VG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Launch post 35854256 states it verbatim: a height map is created; a gradient vector field is derived from i…"
+      "resultPreview": "{\"key\":\"vg-posts-a\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/vg-posts-a.md\",\"sources_read\":36,\"images_viewed\":60,\"techniques\":[{\"name\":\"Core pipeline: height map -> gradient vector field -> \\\"trackers\\\" -> roads\",\"generator\":\"VG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Launch post 35854256 states it verbatim: a height map is created; a gradient vector field is derived from i…"
     },
     {
       "type": "workflow_agent",
@@ -4839,7 +4839,7 @@
       "tokens": 206558,
       "toolCalls": 78,
       "durationMs": 848639,
-      "resultPreview": "{\"key\":\"vg-ng-devlogs\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/vg-ng-devlogs.md\",\"sources_read\":27,\"images_viewed\":33,\"techniques\":[{\"name\":\"Population-density map (shared driver field)\",\"generator\":\"VG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"A 2-D scalar field named by watabou as the 'population density map'. Drives (a) village-square siting at its peak, (b) house packing…"
+      "resultPreview": "{\"key\":\"vg-ng-devlogs\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/vg-ng-devlogs.md\",\"sources_read\":27,\"images_viewed\":33,\"techniques\":[{\"name\":\"Population-density map (shared driver field)\",\"generator\":\"VG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"A 2-D scalar field named by watabou as the 'population density map'. Drives (a) village-square siting at its peak, (b) house packing…"
     },
     {
       "type": "workflow_agent",
@@ -4862,7 +4862,7 @@
       "tokens": 204501,
       "toolCalls": 103,
       "durationMs": 1109196,
-      "resultPreview": "{\"key\":\"ftg-posts-a\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/ftg-posts-a.md\",\"sources_read\":10,\"images_viewed\":62,\"techniques\":[{\"name\":\"Intersection-indexed road graph (persistence model)\",\"generator\":\"FTG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Roads stored as (startIntersectionId, endIntersectionId) over an intersection table {id, coordinate}, replacing (startCoord,endC…"
+      "resultPreview": "{\"key\":\"ftg-posts-a\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/ftg-posts-a.md\",\"sources_read\":10,\"images_viewed\":62,\"techniques\":[{\"name\":\"Intersection-indexed road graph (persistence model)\",\"generator\":\"FTG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Roads stored as (startIntersectionId, endIntersectionId) over an intersection table {id, coordinate}, replacing (startCoord,endC…"
     },
     {
       "type": "workflow_agent",
@@ -4885,7 +4885,7 @@
       "tokens": 213743,
       "toolCalls": 153,
       "durationMs": 1410908,
-      "resultPreview": "{\"key\":\"ftg-posts-b\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/ftg-posts-b.md\",\"sources_read\":10,\"images_viewed\":99,\"techniques\":[{\"name\":\"Population-before-layout invariant\",\"generator\":\"FTG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"People and the building manifest are generated first; total building area drives how much road network/lot area is grown. Creator: 'I don't see t…"
+      "resultPreview": "{\"key\":\"ftg-posts-b\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/ftg-posts-b.md\",\"sources_read\":10,\"images_viewed\":99,\"techniques\":[{\"name\":\"Population-before-layout invariant\",\"generator\":\"FTG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"People and the building manifest are generated first; total building area drives how much road network/lot area is grown. Creator: 'I don't see t…"
     },
     {
       "type": "workflow_agent",
@@ -4908,7 +4908,7 @@
       "tokens": 222894,
       "toolCalls": 102,
       "durationMs": 1148769,
-      "resultPreview": "{\"key\":\"ftg-posts-c\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/ftg-posts-c.md\",\"sources_read\":10,\"images_viewed\":77,\"techniques\":[{\"name\":\"Recursive lot subdivision - cut proposal rule\",\"generator\":\"FTG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Recursively cut any lot too large for a building with a random cut. Old rule: perpendicular to the longest edge from its midpoint. New…"
+      "resultPreview": "{\"key\":\"ftg-posts-c\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/ftg-posts-c.md\",\"sources_read\":10,\"images_viewed\":77,\"techniques\":[{\"name\":\"Recursive lot subdivision - cut proposal rule\",\"generator\":\"FTG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Recursively cut any lot too large for a building with a random cut. Old rule: perpendicular to the longest edge from its midpoint. New…"
     },
     {
       "type": "workflow_agent",
@@ -4954,7 +4954,7 @@
       "tokens": 299581,
       "toolCalls": 65,
       "durationMs": 1518294,
-      "resultPreview": "{\"key\":\"ftg-payload-visual\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/ftg-payload-visual.md\",\"sources_read\":41,\"images_viewed\":14,\"techniques\":[{\"name\":\"Integer-centimetre coordinate space on a fixed square canvas\",\"generator\":\"FTG\",\"evidence\":\"SHOWN\",\"algorithm_summary\":\"All geometry is unsigned varint, 1 unit = 1 cm, extent 0..500000 = 5000 m square. Derived from presets.jso…"
+      "resultPreview": "{\"key\":\"ftg-payload-visual\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/ftg-payload-visual.md\",\"sources_read\":41,\"images_viewed\":14,\"techniques\":[{\"name\":\"Integer-centimetre coordinate space on a fixed square canvas\",\"generator\":\"FTG\",\"evidence\":\"SHOWN\",\"algorithm_summary\":\"All geometry is unsigned varint, 1 unit = 1 cm, extent 0..500000 = 5000 m square. Derived from presets.jso…"
     },
     {
       "type": "workflow_agent",
@@ -5000,7 +5000,7 @@
       "tokens": 342404,
       "toolCalls": 52,
       "durationMs": 1551852,
-      "resultPreview": "{\"key\":\"profile-village\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/profile-village.md\",\"sources_read\":33,\"images_viewed\":12,\"sources_skipped\":[\"captures/village/**/network/bodies/0003-e40ec66d.js (Village.js, 1.35 MB proprietary bundle) — deliberately not opened per hard rule\",\"captures/village/**/network/bodies/0002-f8d36f53.js (itch htmlgame.js) — same rule\",\"report.json — r…"
+      "resultPreview": "{\"key\":\"profile-village\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/profile-village.md\",\"sources_read\":33,\"images_viewed\":12,\"sources_skipped\":[\"captures/village/**/network/bodies/0003-e40ec66d.js (Village.js, 1.35 MB proprietary bundle) — deliberately not opened per hard rule\",\"captures/village/**/network/bodies/0002-f8d36f53.js (itch htmlgame.js) — same rule\",\"report.json — r…"
     },
     {
       "type": "workflow_agent",
@@ -5023,7 +5023,7 @@
       "tokens": 358344,
       "toolCalls": 67,
       "durationMs": 1552189,
-      "resultPreview": "{\"key\":\"profile-neighbourhood\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/profile-neighbourhood.md\",\"sources_read\":37,\"images_viewed\":12,\"techniques\":[{\"name\":\"Street network = one recursive binary bisection of the hood polygon\",\"generator\":\"NG\",\"evidence\":\"SHOWN\",\"algorithm_summary\":\"Hood.bisectArea calls Bisector.partition ONCE. Every cut creates one street and one block: Blo…"
+      "resultPreview": "{\"key\":\"profile-neighbourhood\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/profile-neighbourhood.md\",\"sources_read\":37,\"images_viewed\":12,\"techniques\":[{\"name\":\"Street network = one recursive binary bisection of the hood polygon\",\"generator\":\"NG\",\"evidence\":\"SHOWN\",\"algorithm_summary\":\"Hood.bisectArea calls Bisector.partition ONCE. Every cut creates one street and one block: Blo…"
     },
     {
       "type": "workflow_agent",
@@ -5046,7 +5046,7 @@
       "tokens": 397719,
       "toolCalls": 124,
       "durationMs": 2395952,
-      "resultPreview": "{\"key\":\"visual-spec\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/visual-spec.md\",\"sources_read\":39,\"images_viewed\":80,\"techniques\":[{\"name\":\"MFCG casing idiom (ink outline = body + 2·hairline)\",\"generator\":\"MFCG\",\"evidence\":\"SHOWN\",\"algorithm_summary\":\"Every ribbon feature (river, road, pier, bridge) is stroked twice: ink at w+2h, then body colour at w, where h is the map's hair…"
+      "resultPreview": "{\"key\":\"visual-spec\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/visual-spec.md\",\"sources_read\":39,\"images_viewed\":80,\"techniques\":[{\"name\":\"MFCG casing idiom (ink outline = body + 2·hairline)\",\"generator\":\"MFCG\",\"evidence\":\"SHOWN\",\"algorithm_summary\":\"Every ribbon feature (river, road, pier, bridge) is stroked twice: ink at w+2h, then body colour at w, where h is the map's hair…"
     },
     {
       "type": "workflow_agent",
@@ -5069,7 +5069,7 @@
       "tokens": 306446,
       "toolCalls": 90,
       "durationMs": 1162812,
-      "resultPreview": "{\"key\":\"_critic\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/_critic.md\",\"sources_read\":82,\"images_viewed\":2,\"techniques\":[{\"name\":\"Shared PoissonPattern sampler (k=50, warped domain)\",\"generator\":\"shared\",\"evidence\":\"SHOWN\",\"algorithm_summary\":\"One com.watabou.geom.PoissonPattern class in MFCG, VG and NG: every step generates exactly 50 candidates, each passed through warp then…"
+      "resultPreview": "{\"key\":\"_critic\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/_critic.md\",\"sources_read\":82,\"images_viewed\":2,\"techniques\":[{\"name\":\"Shared PoissonPattern sampler (k=50, warped domain)\",\"generator\":\"shared\",\"evidence\":\"SHOWN\",\"algorithm_summary\":\"One com.watabou.geom.PoissonPattern class in MFCG, VG and NG: every step generates exactly 50 candidates, each passed through warp then…"
     }
   ],
   "totalTokens": 5174719,

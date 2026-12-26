@@ -171,7 +171,7 @@ and handling → delta vs previous → what a re-implementer must still decide.
 - **What is stated.** "The generator now chooses a 'window' for a city more correctly.
   It is more visible on exported images, especially when there are large sprawls along
   roads or a river." No method given → **[NAMED-ONLY]** at the algorithm level.
-- **Known failure mode, from the comment thread (`91172` L36, user "Tom").** "the SVG is
+- **Known failure mode, from the comment thread (`91172` L36, a user).** "the SVG is
   always portrait and includes a lot of empty space. That means editing every exported
   file manually." So as of 0.7.1 the SVG export used a fixed portrait page with generous
   margins; the 0.7.2 framing work is the response.
@@ -360,7 +360,7 @@ and handling → delta vs previous → what a re-implementer must still decide.
   building footprint size, road width, scale bar and population estimate are all coupled.
 - **Also in 0.9.1 [STATED].** Some of the update's visual features exist "to simplify the
   process of repainting maps in other software" — i.e. the SVG layer/structure was
-  reorganised for downstream editing (confirmed by the 0.8.1 commenter "BadgerFiend":
+  reorganised for downstream editing (confirmed by the 0.8.1 commenter:
   "Great to have SVG support so I can drop in and make modifications in Inkscape").
 
 ### 2.11 Palette model — [STATED] + [SHOWN], fully recovered
@@ -450,7 +450,7 @@ and handling → delta vs previous → what a re-implementer must still decide.
 - **By 0.10.0 [STATED], the format has diverged.** Asked whether the JSON export is valid
   GeoJSON (QGIS could not read it): "Initially it was GeoJSON, but for me it was
   inconvenient to use, so I made some changes. So **now it just resembles GeoJSON without
-  being compatible with anything**." A third party (Tom / lemuriaorg) maintains a PHP
+  being compatible with anything**." A third party maintains a PHP
   converter back to valid GeoJSON.
 - **[SHOWN] the 0.7.4-era schema**, read directly off `112574/images/01.png` (geojson.io)
   and off the literal paste in `123268` comment L95:

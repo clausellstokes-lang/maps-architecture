@@ -6,7 +6,7 @@ files)" — 71 image files total, of which 8 turned out to be **JSON palette att
 a `.jpg` extension** (post 42521165) and are transcribed verbatim below; they are the single most
 valuable artefact in the slice.
 
-**Source paths** are all relative to `/Users/cstokes/Desktop/Maps/research/patreon/watabou-village/`.
+**Source paths** are all relative to `/Users/owner/Desktop/Maps/research/patreon/watabou-village/`.
 Citations use `<post_id>` and `<post_id>/images/NN.png`.
 
 **Evidence tags** used throughout: `[STATED]` (creator explicitly describes the method),
@@ -382,7 +382,7 @@ sentence about water in the slice:
 > some cases when they don't overlap, villages may appear weirdly detached. I'll try to fix it."
 
 So in 1.1.0 water generation and settlement generation were two independent passes over the same
-rectangle, intersected only implicitly. Contrast the user complaint that prompted it (Allen Varney):
+rectangle, intersected only implicitly. Contrast the user complaint that prompted it:
 *"all these villages seem aloof from the water, like the people didn't even know it was there."*
 `[SHOWN]` `35854256/04` (Greenchurch) is the exhibit: a ring-road village sitting inland with a bay it
 ignores.
@@ -826,7 +826,7 @@ demonstration that VG's layer model is cleanly separable.
 - Format decision `[STATED]`: *"I finally decided to move away from the strict GeoJSON format. I
   mentioned before that I found it too rigid, too limiting and overall awkward. For now the changes are
   minimal: there are still the same object types, points are still two-element arrays etc."* Comment
-  thread pushback from user "Tom" (GeoJSON is a standard; later suggests CityJSON); reply: *"Ideally
+  thread pushback by a commenter (GeoJSON is a standard; later suggests CityJSON); reply: *"Ideally
   there would be two different formats (the pure GeoJSON and my GeoJSON-based thing) to export into;
   unfortunately that would be too much code to maintain."*
 - 1.2.5 (`50688261`): **fields are added to the JSON**.
@@ -1085,20 +1085,20 @@ All three plus Minimalist removed in 1.2.3.
 | Post | Who | Fact |
 |---|---|---|
 | `35854256` | users | Zero-population villages are common enough to be a running joke ("Oakfont, population 0"). |
-| `36199609` | Allen Varney | *"all these villages seem aloof from the water, like the people didn't even know it was there"* — the complaint that produced the port/pier feature and the water/village coupling work. |
+| `36199609` | a user | *"all these villages seem aloof from the water, like the people didn't even know it was there"* — the complaint that produced the port/pier feature and the water/village coupling work. |
 | `36199609` | **watabou** | Water and the "potential village area" are generated **independently** (§3.8). Watermills will be **tagged existing buildings**, not generated. |
 | `37407181` | **watabou** | (MFCG, but informs VG) farmhouses will be *"always touching and aligned to one of the field edges … more elongated"* — the same align-building-to-field-edge rule VG adopts for trail-end houses in 1.2.7. |
-| `37407181` | Tom | Advocates GeoJSON, then CityJSON; posted a translation script on itch.io. watabou: "I'll have a look… My discontent with GeoJSON is just too strong to keep struggling." |
-| `38498864` | Moritz Hackl | Long, well-informed field-design proposal (Rundling, density↔plot size, vegetable gardens near the centre, woodland further out). Several of these later appear: density↔field size (1.2.7), rings (1.2.7), orchards near houses (1.4.0). |
+| `37407181` | a user | Advocates GeoJSON, then CityJSON; posted a translation script on itch.io. watabou: "I'll have a look… My discontent with GeoJSON is just too strong to keep struggling." |
+| `38498864` | a user | Long, well-informed field-design proposal (Rundling, density↔plot size, vegetable gardens near the centre, woodland further out). Several of these later appear: density↔field size (1.2.7), rings (1.2.7), orchards near houses (1.4.0). |
 | `38498864` | **watabou** | POI plan: MFCG-style Google-Maps markers with hover descriptions — *but* he wants everything on one printed page. |
-| `42144467` | Eric Scheid | "the individual trees version have gigantic trees as compared to the buildings" → **watabou**: *"This is not trees being gigantic, this is buildings being tiny!"* + the tree-count/performance tradeoff. |
+| `42144467` | a user | "the individual trees version have gigantic trees as compared to the buildings" → **watabou**: *"This is not trees being gigantic, this is buildings being tiny!"* + the tree-count/performance tradeoff. |
 | `42144467` | **watabou** | On clearings: villagers wouldn't clear land they don't use; forests hug villages on real fantasy maps "because it looks kind of more dramatic". Wooded areas will be *shrinkable*. |
-| `42521165` | Allen Varney | "I can't tell the difference between 'Some' and 'Many' trees." → **watabou** gives the exact semantics (§3.13.2) — the single most algorithmically useful comment in the slice. |
-| `50688261` | Allen Varney | Same confusion again → answered again + the new Shift+T reroll. |
-| `50688261` | Maezar / **watabou** | Roundhouses request: *"It's very easy to replace rectangles with circles, but **that would look unnatural with grid-like road patterns**."* — a useful statement that VG's building shape and its road topology are coupled aesthetically. |
-| `56941736` | Heath Rezabek | Cyan non-photo-blue grids/numbers tradition for GM handouts; watabou agrees the colour will be customizable and may default to cyan. |
-| `84106820` | Johnn & Jochen / **watabou** | The map-size constants **300 / 500 / 800** and the **0.7 m per unit** JSON conversion (§3.16). |
-| `84106820` | Sandbox Construction Kit | Requests 2-D overhead fortress/castle schematics (Judges Guild *Castle Book*); watabou: *"it should be fairly easy to add a scheme-like view to those castles of mine"* (Castle in the Mist). |
+| `42521165` | a user | "I can't tell the difference between 'Some' and 'Many' trees." → **watabou** gives the exact semantics (§3.13.2) — the single most algorithmically useful comment in the slice. |
+| `50688261` | a user | Same confusion again → answered again + the new Shift+T reroll. |
+| `50688261` | a user / **watabou** | Roundhouses request: *"It's very easy to replace rectangles with circles, but **that would look unnatural with grid-like road patterns**."* — a useful statement that VG's building shape and its road topology are coupled aesthetically. |
+| `56941736` | a user | Cyan non-photo-blue grids/numbers tradition for GM handouts; watabou agrees the colour will be customizable and may default to cyan. |
+| `84106820` | a user / **watabou** | The map-size constants **300 / 500 / 800** and the **0.7 m per unit** JSON conversion (§3.16). |
+| `84106820` | a user | Requests 2-D overhead fortress/castle schematics (Judges Guild *Castle Book*); watabou: *"it should be fairly easy to add a scheme-like view to those castles of mine"* (Castle in the Mist). |
 
 ---
 

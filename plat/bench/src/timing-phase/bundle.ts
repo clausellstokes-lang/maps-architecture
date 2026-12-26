@@ -129,13 +129,16 @@ export function legBuildOf(text: string, from: string): LegBuild {
 /** The bundle's entry: runs child.ts's childMain on the argv, handing it the bundle's own URL; exits with its code. */
 export const ENTRY = "import { childMain } from './child.ts';\nprocess.exit(await childMain(process.argv.slice(2), { bundle: new URL(import.meta.url) }));\n";
 
-/** Builds the timing phase's production bundle into `outfile` (its folder made), then stops esbuild's service. */
-export async function buildPhaseBundle(outfile: string): Promise<PhaseBundleReport> {
+/**
+ * Builds the timing phase's production bundle into `outfile` (its folder made), then stops esbuild's service. `entry` is a
+ * test's: another entry in this folder under the same recipe (S3: the real tier:pr manifest planned inside a bundle).
+ */
+export async function buildPhaseBundle(outfile: string, entry: string = ENTRY): Promise<PhaseBundleReport> {
   mkdirSync(dirname(outfile), { recursive: true });
   let r;
   try {
     r = await build({
-      stdin: { contents: ENTRY, resolveDir: HERE, sourcefile: 'timing-phase-entry.ts', loader: 'ts' },
+      stdin: { contents: entry, resolveDir: HERE, sourcefile: 'timing-phase-entry.ts', loader: 'ts' },
       outfile,
       bundle: true,
       format: 'esm',

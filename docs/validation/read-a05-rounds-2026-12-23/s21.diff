@@ -1,0 +1,458 @@
+--- a/packages/kernel/src/insert/insertChain.ts
++++ b/packages/kernel/src/insert/insertChain.ts
+@@ -70,6 +70,8 @@
+   pointOf,
+   roleIdOf,
+   roleInfo,
++  rowsOn,
++  VERTEX_SPLIT,
+   type HalfEdgeId,
+   type Plat,
+   type RoleRow,
+@@ -81,7 +83,7 @@
+ import { applyAttraction, planAttraction } from './attractVertex.js';
+ import { charge, check, classOutcome, classRefusal, cloneWarnings, foldWarnings, INSERT_ATTRACT_QUERIES, INSERT_PLACEMENT_CANDIDATES, passOn, warn, workLimitHit, type ChainClass, type InsertTx } from './classes.js';
+ import { placeOnRun } from './crossings.js';
+-import { segmentCloserThan } from './placement.js';
++import { HOT_PIXEL_SQ, segmentCloserThan } from './placement.js';
+ import { decimate, segmentsMeet, type Knot } from './decimate.js';
+ import { carriesRow } from './splitThrough.js';
+ import { outsideDetail, rewalk, TX_FACES_WALKED } from './rewalk.js';
+@@ -1412,6 +1414,104 @@
+   return `class ${k} (notBuilt #2, M4): the design route's farthest vertex (${X[far]}, ${Y[far]}), ${farD.toFixed(1)} cm off`;
+ }
+ 
++/** The kernel-internal vertex role of a chain's own point on another chain's run (§2.2 rule 3). */
++const SHAPE = 'shape' as RoleRow['role'];
++
++/** Is o a − b comparison of two fractions: a.n / a.d against b.n / b.d, exact (both denominators positive)? */
++const cmpFrac = (an: bigint, ad: bigint, bn: bigint, bd: bigint): number => (an * bd < bn * ad ? -1 : an * bd > bn * ad ? 1 : 0);
++
++/** The squared distance of v from the segment a–b as an exact fraction. */
++function farSq(p: Plat, v: VertexId, a: VertexId, b: VertexId): { readonly n: bigint; readonly d: bigint } {
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const dx = X[b] - X[a];
++  const dy = Y[b] - Y[a];
++  const ex = X[v] - X[a];
++  const ey = Y[v] - Y[a];
++  const l2 = dx * dx + dy * dy;
++  const dot = ex * dx + ey * dy;
++  if (dot <= 0 || l2 === 0) return { n: BigInt(ex * ex + ey * ey), d: 1n };
++  if (dot >= l2) return { n: BigInt((ex - dx) * (ex - dx) + (ey - dy) * (ey - dy)), d: 1n };
++  const o = BigInt(dx * ey - dy * ex);
++  return { n: o * o, d: BigInt(l2) };
++}
++
++/** The bends of the chain's path a = path[i] … path[j] = b between two of its own points (`writeShapeRows`), into `own`. */
++function bends(p: Plat, path: readonly VertexId[], own: Set<VertexId>): void {
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const spans: (readonly [number, number])[] = [[0, path.length - 1]];
++  for (let s = spans.pop(); s !== undefined; s = spans.pop()) {
++    const [i, j] = s;
++    let best = -1;
++    let far = { n: 0n, d: 1n };
++    for (let k = i + 1; k < j; k++) {
++      const q = farSq(p, path[k], path[i], path[j]);
++      const c = cmpFrac(q.n, q.d, far.n, far.d);
++      if (c > 0 || (c === 0 && best >= 0 && (Y[path[k]] < Y[path[best]] || (Y[path[k]] === Y[path[best]] && X[path[k]] < X[path[best]])))) {
++        best = k;
++        far = q;
++      }
++    }
++    // HOT_PIXEL_SQ = 0.5041: ten thousand times it is the integer 5 041.
++    if (best < 0 || far.n * 10_000n <= BigInt(Math.round(HOT_PIXEL_SQ * 10_000)) * far.d) continue;
++    own.add(path[best]);
++    spans.push([i, best], [best, j]);
++  }
++}
++
++/**
++ * §2.2 rule 3's `shape` rows, at the chain's commit: for each entity e of the chain's non-indexed rows and each vertex v
++ * own to the chain — a point of it landed there, or its path bends there by more than the hot pixel off the segment
++ * between its neighbouring own vertices — `(shape, e)` at the batch's level where v carries the split flag, e's rows
++ * lie on exactly two of v's edges, one of the two gained e's row here, and another entity has a row on an edge of v.
++ * Edges, vertices and rows of the batch's level or coarser alone are read.
++ */
++function writeShapeRows(ctx: ChainCtx, placed: readonly VertexId[]): void {
++  const { p, n } = ctx;
++  const route = ctx.route ?? new Map<number, ReadonlySet<string>>();
++  const O = p.halfEdges.origin;
++  const R = p.roles;
++  const T = p.halfEdges;
++  // A chain that passes no split vertex has none to write: most chains, and every one over empty ground.
++  const split = (v: VertexId): boolean => (p.vertices.flags[v] & VERTEX_SPLIT) !== 0;
++  if (![...route.keys()].some((e) => split(O[2 * e]) || split(O[2 * e + 1]))) return;
++  const own = new Set(placed);
++  // The route as a graph; its arcs run between own points and vertices it does not simply pass (visited twice).
++  const at = (v: VertexId): HalfEdgeId[] => outgoing(p, v).filter((h) => route.has(h >> 1));
++  const stops = new Set(placed);
++  for (const e of route.keys()) for (const v of [O[2 * e], O[2 * e + 1]]) if (at(v).length !== 2) stops.add(v);
++  const walked = new Set<number>();
++  for (const v0 of stops) {
++    for (const h0 of at(v0)) {
++      if (walked.has(h0 >> 1)) continue;
++      const path = [v0];
++      for (let h = h0; ; ) {
++        walked.add(h >> 1);
++        const w = O[h ^ 1];
++        if (p.vertices.level[w] <= n) path.push(w);
++        if (stops.has(w)) break;
++        h = at(w).find((g) => g !== (h ^ 1)) as HalfEdgeId;
++      }
++      bends(p, path, own);
++    }
++  }
++  const entities = new Set(ctx.rows.filter((r) => !roleInfo(roleIdOf(r.role)).indexed).map((r) => r.entity));
++  for (const v of own) {
++    if (!split(v)) continue;
++    const round = outgoing(p, v)
++      .filter((h) => T.level[h >> 1] <= n)
++      .map((h) => ({ pair: h >> 1, es: new Set(rowsOn(p, 'edge', h).filter((r) => R.level[r] <= n).map((r) => R.entity[r])) }));
++    for (const entity of entities) {
++      const e = handleOf(p, entity);
++      const on = round.filter((x) => x.es.has(e));
++      if (e < 0 || on.length !== 2 || !on.some((x) => route.get(x.pair)?.has(entity) === true)) continue;
++      if (!round.some((x) => [...x.es].some((f) => f !== e)) || carriesRow(p, v, roleIdOf(SHAPE), e, 0)) continue;
++      addRole(p, v, { role: SHAPE, entity }, n);
++    }
++  }
++}
++
+ /**
+  * §3.4's `insertChain(tx, points, roles, cls, opts)` (see the module comment). `roles` are the chain's edge rows, every
+  * new and shared edge gaining each at the batch's level; `opts.knots` its vertex rows.
+@@ -1426,6 +1526,7 @@
+   for (const k of opts.knots ?? []) {
+     const id = roleIdOf(k.role);
+     check(id >= 0 && roleInfo(id).kind === 'vertex', `a knot row's role (${k.role}) is a vertex role`);
++    check(k.role !== SHAPE, 'a knot row is no shape row: the role is kernel-internal (§2.2 rule 3)');
+     check(k.entity !== undefined || roles.length > 0, 'a knot row without an entity takes the chain\'s own, which its first row names');
+   }
+   const d = decimate(tx, points, cls, opts);
+@@ -1433,7 +1534,7 @@
+   const dec = d.value;
+   const journal = chainJournal(tx);
+   const pairsFrom = journal.newPairs.length;
+-  const ctx: ChainCtx = { tx, p, n, cls, rows: roles, warnings: [], journal, pairsFrom, txPairsFrom: tx.journal.pairs.length, maxPass: 0, strict: false, undo: [], own: ownRunOf(p, roles, n) };
++  const ctx: ChainCtx = { tx, p, n, cls, rows: roles, route: new Map(), warnings: [], journal, pairsFrom, txPairsFrom: tx.journal.pairs.length, maxPass: 0, strict: false, undo: [], own: ownRunOf(p, roles, n) };
+   const landed = new Array<VertexId>(dec.points.length).fill(-1);
+ 
+   // The index writes this op makes are read from the batch's log (the transaction's when open, else one opened here).
+@@ -2008,6 +2109,7 @@
+       if (h >= 0 && carriesRow(p, v, roleIdOf(kn.role), h, kn.ordinal)) continue;
+       addRole(p, v, { role: kn.role, entity, ordinal: kn.ordinal }, n);
+     }
++    writeShapeRows(ctx, placed);
+     return ok({ placed }, ctx.warnings);
+   };
+   // One pass of the op from its start: step 1's merges go on with the chain (C-0170 (2)), then `run`.
+--- a/packages/kernel/src/insert/snapRound.ts
++++ b/packages/kernel/src/insert/snapRound.ts
+@@ -179,11 +179,19 @@
+ /** The chain's rows onto an edge pair at the batch's level — each once: never a duplicate, never an overwrite (§3.6). */
+ function addRows(ctx: ChainCtx, h: HalfEdgeId): void {
+   const p = ctx.p;
++  const was = ctx.route?.get(h >> 1);
++  const gained = new Set(was ?? []);
+   for (const row of ctx.rows) {
+     if (edgeCarries(p, h, row)) continue;
+     const r = addRole(p, h, row, ctx.n);
+     ctx.undo.push(() => removeRoleRow(p, r));
++    gained.add(row.entity);
+   }
++  ctx.route?.set(h >> 1, gained);
++  ctx.undo.push(() => {
++    if (was === undefined) ctx.route?.delete(h >> 1);
++    else ctx.route?.set(h >> 1, was);
++  });
+ }
+ 
+ /** Unlinks the outgoing half-edge x from the rotation at its origin (the inverse of `attach`). */
+--- a/packages/kernel/src/insert/stretch.ts
++++ b/packages/kernel/src/insert/stretch.ts
+@@ -132,6 +132,12 @@
+   readonly cls: ChainClass;
+   /** The edge rows every new and shared edge gains, at the batch's level. */
+   readonly rows: readonly RoleRow[];
++  /**
++   * The edge pairs of the chain's route as it stands — laid or shared by this op, a later split's other half among them
++   * (`recordSplit`) — each with the entities whose row it did not carry in one of the chain's roles and gained here (§2.2
++   * rule 3's `shape` rows, `writeShapeRows`). Every write has its undo.
++   */
++  readonly route?: Map<number, ReadonlySet<string>>;
+   /** The chain's own warnings (each also reported to the transaction as it happens). */
+   readonly warnings: Warning[];
+   readonly journal: ChainJournal;
+@@ -791,7 +797,12 @@
+   const pairs = ctx.tx.journal.pairs;
+   const h = 2 * pairs[pairs.length - 1];
+   check(p.halfEdges.origin[h] === v && p.halfEdges.origin[g ^ 1] === v, 'the journal names the split just made');
+-  ctx.undo.push(() => unsplit(p, g, h, v));
++  const gained = ctx.route?.get(g >> 1);
++  if (gained !== undefined) ctx.route?.set(h >> 1, gained);
++  ctx.undo.push(() => {
++    ctx.route?.delete(h >> 1);
++    unsplit(p, g, h, v);
++  });
+ }
+ 
+ /** The inverse of splitThrough's writer (M0-a-04's `applySplitPlan`): g: s → v and h: v → t merge back into g: s → t. */
+--- a/packages/kernel/test/faces/netRecord.test.ts
++++ b/packages/kernel/test/faces/netRecord.test.ts
+@@ -6,6 +6,7 @@
+ // PLAT_FUZZ_RUNS / 10 fuzz faces of netSupport.ts (10³ in the PR tier) cut 1 to 20 times.
+ import fc from 'fast-check';
+ import { describe, expect, it } from 'vitest';
++import { dropShape, shapeRows } from './planned.js';
+ import { outgoing, type FaceId, type Plat, type RoleRow } from '../../src/arena/index.js';
+ import { connectHole, splitFace } from '../../src/faces/index.js';
+ import { loadSubdivision, proveSubdivision, type SubdivisionRecord } from '../../src/faces/loadSubdivision.js';
+@@ -34,6 +35,7 @@
+ function byOperations(p: Plat, net: FaceNet, made: readonly Made[]): void {
+   const records: FaceId[] = [...net.faceRef];
+   commit<null>(p, 1, (o) => {
++    const stood = shapeRows(p);
+     for (const m of made) {
+       if (m.parts.kind === 'join') {
+         const r = connectHole(o, records[m.face], lattice(m.cut), { rows: m.rows });
+@@ -52,6 +54,7 @@
+         expect(r.value).toBe(at);
+       }
+     }
++    dropShape(p, stood);
+     return ok(null);
+   });
+ }
+--- a/packages/kernel/test/faces/planned.ts
++++ b/packages/kernel/test/faces/planned.ts
+@@ -5,7 +5,7 @@
+ // slot-free content print; the index's fresh-state check, its grid's items and their boxes; the journal's changed items; the
+ // commit record. `chargesOf` counts by itself what the door must charge.
+ import { expect } from 'vitest';
+-import { faceHoles, faceWalk, isFaceLive, isHalfEdgeLive, isVertexLive, nextAt, rowKey, rowsOn, VERTEX_SPLIT, walkRing, type FaceId, type HalfEdgeId, type Plat, type RoleRow, type VertexId } from '../../src/arena/index.js';
++import { faceHoles, faceWalk, isFaceLive, isHalfEdgeLive, isVertexLive, nextAt, removeRoleRow, rowKey, rowsOn, VERTEX_SPLIT, walkRing, type FaceId, type HalfEdgeId, type Plat, type RoleRow, type VertexId } from '../../src/arena/index.js';
+ import { attachLevelDigests, levelDigest, levelDigestBuilds, recomputeLevelDigest, updateLevelDigests } from '../../src/digest/index.js';
+ import { loadSubdivision, proveSubdivision, type OutlineEdge, type PlannedFace, type SubdivisionLoaded, type SubdivisionRecord } from '../../src/faces/loadSubdivision.js';
+ import { keyPoints } from '../../src/faces/common.js';
+@@ -387,7 +387,9 @@
+   let changed: string[] = [];
+   let drawn = '';
+   const r = tx(p, spec(level), (o): KernelResult<null> => {
++    const stood = shapeRows(p);
+     cut(o);
++    dropShape(p, stood);
+     trace = traceOf(o);
+     changed = changedItems(o, before, false);
+     drawn = journalPrint(o);
+@@ -461,12 +463,28 @@
+   return { record, loaded: l.value.value as SubdivisionLoaded };
+ }
+ 
++/** The slots of the `shape` rows that stand: the insertion's own mark (§2.2 rule 3), which no record names and the loader does not write. */
++export function shapeRows(p: Plat): Set<number> {
++  const out = new Set<number>();
++  for (let v = 0; v < p.slots.vertex.top; v++) if (isVertexLive(p, v)) for (const r of rowsOn(p, 'vertex', v)) if ((rowKey(p, r).role as string) === 'shape') out.add(r);
++  return out;
++}
++
++/** Takes the doors' new `shape` rows out again, inside their batch; how many. */
++export function dropShape(p: Plat, stood: ReadonlySet<number>): number {
++  const fresh = [...shapeRows(p)].filter((r) => !stood.has(r));
++  for (const r of fresh) removeRoleRow(p, r);
++  return fresh.length;
++}
++
+ /** The record of what the doors draw in one batch, the batch rejected (the arena as before); null where they drew nothing a record holds. */
+ export function doorsRecord(p: Plat, level: Level, sources: readonly FaceId[], cut: (o: Overlay) => void, read: () => void = () => {}): SubdivisionRecord | null {
+   const before = readBefore(p, level, sources);
+   const out: { record: SubdivisionRecord | null } = { record: null };
+   tx(p, spec(level), (o): KernelResult<null> => {
++    const stood = shapeRows(p);
+     cut(o);
++    dropShape(p, stood);
+     if (openTx(o).journal.vertices.length + chainJournal(openTx(o)).newPairs.length > 0) out.record = recordOf(p, before, traceOf(o));
+     read();
+     return err('E_SCOPE', 'read and undone by the test');
+--- a/packages/kernel/test/insert/step3-5/ownPoint.test.ts
++++ b/packages/kernel/test/insert/step3-5/ownPoint.test.ts
+@@ -0,0 +1,130 @@
++import { describe, expect, it } from 'vitest';
++import { idOf, isVertexLive, outgoing, roleInfo, rowsOn, VERTEX_SPLIT, type Plat } from '../../../src/arena/index.js';
++import { insertChain } from '../../../src/insert/index.js';
++import { removeEdges, tx } from '../../../src/tx/index.js';
++import { checkCI, hardProblems } from '../../../src/invariants/index.js';
++import type { Level } from '../../../src/types/index.js';
++import { commit, framed, pt, snapshot } from '../../tx/support.js';
++import { allProblems } from './support.js';
++
++type XY = readonly [number, number];
++const put = (p: Plat, pts: readonly XY[], entity: string, level: Level = 2, roles: readonly string[] = ['invisible'], closed = false): void => {
++  commit(p, level, (o) => insertChain(o, pts.map(([x, y]) => pt(x, y)), roles.map((role) => ({ role, entity })), 'mandatory', { closed }), { rederivesFrom: 0 as never });
++  expect(allProblems(p)).toEqual([]);
++  expect(hardProblems(checkCI(p))).toEqual([]);
++};
++const drop = (p: Plat, entity: string, level: Level = 2, role = 'invisible'): void => {
++  commit(p, level, (o) => removeEdges(o, { role, entity }), { rederivesFrom: 0 as never });
++  expect(allProblems(p)).toEqual([]);
++};
++const rows = (p: Plat): string[] => {
++  const out: string[] = [];
++  for (let v = 0; v < p.slots.vertex.top; v++) if (isVertexLive(p, v)) for (const r of rowsOn(p, 'vertex', v)) if (roleInfo(p.roles.kind[r]).name === 'shape') out.push(`${idOf(p, p.roles.entity[r])}@${p.vertices.x[v]},${p.vertices.y[v]}/L${p.roles.level[r]}`);
++  return out.sort();
++};
++const alone = (...cs: [readonly XY[], string][]): unknown => { const p = framed(); for (const [c, e] of cs) put(p, c, e); return snapshot(p); };
++const A: XY[] = [[3142, 2862], [499, 2966]];
++
++describe('S21', () => {
++  it('straight fixture: one row', () => {
++    const p = framed(); put(p, A, 'A'); put(p, [A[0], [1800, 2915], A[1]], 'C');
++    expect(rows(p)).toEqual(['C@1800,2915/L2']);
++    drop(p, 'A'); expect(rows(p)).toEqual([]); expect(snapshot(p)).toEqual(alone([[A[0], [1800, 2915], A[1]], 'C']));
++  });
++  it('the other chain crosses only / ends only', () => {
++    const c: XY[] = [[1800, 500], [1800, 2000], [1800, 3500]];
++    let p = framed(); put(p, [[200, 2000], [3000, 2000]], 'x'); put(p, c, 'C');
++    expect(rows(p)).toEqual(['C@1800,2000/L2']); drop(p, 'x'); expect(snapshot(p)).toEqual(alone([c, 'C']));
++    // x ends on C: C first; then a flagged own point: x's end splits C's edge, no own point. C with own point landing on x's END has no flag
++    p = framed(); put(p, [[1000, 500], [1000, 3500]], 'b'); put(p, [[1000, 2000], [3000, 2000]], 'x'); const k: XY[] = [[400, 400], [1000, 2000], [400, 3600]]; put(p, k, 'C');
++    expect(rows(p)).toEqual(['C@1000,2000/L2']); drop(p, 'b'); drop(p, 'x'); expect(snapshot(p)).toEqual(alone([k, 'C']));
++  });
++  it('one side rider', () => {
++    const p = framed(); put(p, [[200, 2000], [3000, 2000]], 'x'); const k: XY[] = [[1000, 2000], [1800, 2000], [2600, 2600]]; put(p, k, 'C');
++    expect(rows(p)).toEqual(['C@1800,2000/L2']); drop(p, 'x'); expect(snapshot(p)).toEqual(alone([k, 'C']));
++  });
++  it('an own point on an existing split vertex, whose first chain goes', () => {
++    const p = framed(); put(p, [[200, 2000], [3000, 2000]], 'x'); put(p, [[1800, 500], [1800, 2000]], 'y');
++    const k: XY[] = [[1000, 2600], [1800, 2000], [2600, 2600]]; put(p, k, 'C');
++    expect(rows(p)).toEqual(['C@1800,2000/L2']); drop(p, 'y'); expect(rows(p)).toEqual(['C@1800,2000/L2']); drop(p, 'x'); expect(snapshot(p)).toEqual(alone([k, 'C']));
++  });
++  for (const d of [1, 5, 14, 25]) for (const s of [1, -1]) it(`a bend of ${s * d}`, () => {
++    // a split vertex d off C's line: x runs through (1800, 2000 + s d) as a crossing chain with a T there
++    const p = framed(); put(p, [[1800, 500], [1800, 3500]], 'x'); put(p, [[1800, 2000 + s * d], [2300, 3000]], 'y'); put(p, [[400, 2000], [3200, 2000]], 'C');
++    const at = `C@1800,${2000 + s * d}/L2`;
++    expect(rows(p)).toEqual([at]); drop(p, 'x'); drop(p, 'y');
++    expect(rows(p)).toEqual([]);
++    const v = [...Array(p.slots.vertex.top).keys()].find((u) => isVertexLive(p, u) && p.vertices.x[u] === 1800 && p.vertices.y[u] === 2000 + s * d);
++    expect(v).toBeDefined(); expect(p.vertices.flags[v as number] & VERTEX_SPLIT).toBe(0); expect(outgoing(p, v as number)).toHaveLength(2);
++  });
++  it('two bends on one segment', () => {
++    const p = framed(); for (const [i, x, y] of [[0, 1200, 2010], [1, 2200, 1990]]) { put(p, [[x, 500], [x, 3500]], `x${i}`); put(p, [[x, y], [x + 400, 3100]], `y${i}`); }
++    put(p, [[400, 2000], [3200, 2000]], 'C'); expect(rows(p)).toEqual(['C@1200,2010/L2', 'C@2200,1990/L2']);
++  });
++  it('L1 chain over finer geometry twice', () => {
++    const p = framed(); put(p, [[200, 2000], [3800, 1944]], 'c0', 1); put(p, [[1004, 2009], [2370, 1988]], 'c1', 3); put(p, [[385, 1996], [1561, 1979]], 'c0', 1); expect(rows(p).filter((r) => r.startsWith('c0'))).toEqual([]);
++  });
++  it('ends and a point visited twice', () => {
++    let p = framed(); put(p, [[200, 2000], [3000, 2000]], 'x'); put(p, [[1800, 2000], [1800, 3500]], 'C'); expect(rows(p)).toEqual([]);
++    p = framed(); put(p, [[200, 2000], [3000, 2000]], 'x'); put(p, [[1000, 3000], [1800, 2000], [2600, 3000], [2600, 1000], [1800, 2000], [1000, 1000]], 'C'); expect(rows(p).filter((r) => r.includes('1800,2000'))).toEqual([]);
++  });
++  it('two entities, one row each; two roles one entity', () => {
++    const p = framed(); put(p, A, 'A'); commit(p, 2, (o) => insertChain(o, [A[0], [1800, 2915], A[1]].map(([x, y]) => pt(x, y)), [{ role: 'invisible', entity: 'C' }, { role: 'kerb', entity: 'D' }], 'mandatory'));
++    expect(rows(p)).toEqual(['C@1800,2915/L2', 'D@1800,2915/L2']);
++  });
++  it('given again', () => {
++    const p = framed(); const e: XY[] = [[200, 2000], [3000, 2000]]; put(p, e, 'e'); for (const x of [1000, 1600]) put(p, [[x, 500], [x, 3500]], `x${x}`);
++    const b = snapshot(p); put(p, [[200, 2000], [1000, 2000], [1600, 2000], [3000, 2000]], 'e'); expect(snapshot(p)).toEqual(b);
++    drop(p, 'x1000'); drop(p, 'x1600'); expect(snapshot(p)).toEqual(alone([e, 'e']));
++  });
++  it('seam', () => {
++    let p = framed(); put(p, [[1800, 500], [1800, 3500]], 'c'); put(p, [[200, 2000], [1800, 2000]], 'e'); expect(rows(p)).toEqual([]); put(p, [[1000, 2000], [1800, 2000], [2600, 2600]], 'e'); expect(rows(p)).toEqual(['e@1800,2000/L2']);
++    // the same over an old crossing, c first: a row at the seam, none at the crossing
++    p = framed(); put(p, [[1800, 500], [1800, 3500]], 'c'); put(p, [[200, 2000], [1800, 2000]], 'e'); put(p, [[1000, 500], [1000, 3500]], 'x'); put(p, [[200, 2000], [1000, 2000], [1800, 2000], [2600, 2000]], 'e'); expect(rows(p)).toEqual(['e@1800,2000/L2']);
++  });
++  it('identical copy', () => {
++    const p = framed(); put(p, [[200, 2000], [1800, 2100], [3000, 2000]], 'e'); const n = p.slots.vertex.live; put(p, [[200, 2000], [1800, 2100], [3000, 2000]], 'f'); expect(rows(p)).toEqual([]); expect(p.slots.vertex.live).toBe(n);
++  });
++  it('P3: a third chain at an own point and removed', () => {
++    const p = framed(); put(p, A, 'A'); put(p, [A[0], [1800, 2915], A[1]], 'C'); const b = snapshot(p); put(p, [[1800, 2915], [1500, 1200]], 'K'); drop(p, 'K'); expect(snapshot(p)).toEqual(b);
++  });
++  it('a finer vertex on the path is no bend: no L1 row on an L3 vertex', () => {
++    const p = framed(); put(p, [[400, 2000], [1000, 1996], [2000, 1998], [2600, 2000]], 'x', 1); put(p, [[1700, 1997], [1800, 1100]], 'f', 3); put(p, [[400, 2000], [2600, 2000]], 'C', 1);
++    expect(rows(p)).toEqual([]);
++  });
++  it('two roles of one entity: a point of the later role on the run of the first, crossed there', () => {
++    const p = framed(); put(p, [[200, 2000], [3000, 2000]], 'e'); put(p, [[1000, 500], [1000, 3500]], 'x'); put(p, [[200, 2000], [1000, 2000], [3000, 2000]], 'e', 2, ['kerb']);
++    expect(rows(p)).toEqual(['e@1000,2000/L2']);
++  });
++  it('the ring of Q236: 351 and 287 points, each crossed: the ring is as inserted alone', () => {
++    for (const [R, gap] of [[1800, 30], [1500, 31]]) {
++      const cand: { a: number; x: number; y: number }[] = [];
++      for (let x = 0; x <= 4000; x++) for (const sg of [1, -1]) for (const sw of [0, 1]) { const d = x - 2000; if (Math.abs(d) > R * 0.72) continue; const q = 2000 + sg * Math.sqrt(R * R - d * d); const y = Math.round(q); if (Math.abs(Math.hypot(d, y - 2000) - R) > 0.2) continue; const at = sw ? [y, x] : [x, y]; cand.push({ a: (Math.atan2(at[1] - 2000, at[0] - 2000) + 2 * Math.PI) % (2 * Math.PI), x: at[0], y: at[1] }); }
++      cand.sort((u, v) => u.a - v.a); const sel: typeof cand = []; const lo = gap / R;
++      for (const c of cand) if (sel.length === 0 || (c.a - sel[sel.length - 1].a >= lo && 2 * Math.PI - c.a + sel[0].a >= lo)) sel.push(c);
++      expect(sel.length).toBe(R === 1800 ? 351 : 287);
++      const ring = sel.map((c): XY => [c.x, c.y]); const put1 = (p: Plat, e: string, role: string, pts: readonly XY[], closed = false): void => { commit(p, 1, (o) => insertChain(o, pts.map(([x, y]) => pt(x, y)), [{ role, entity: e }], 'mandatory', { closed }), { rederivesFrom: 0 as never }); };
++      const a = framed(); put1(a, 'ring', 'way', ring, true);
++      const p = framed(); for (const c of sel) put1(p, 'spokes', 'invisible', [[Math.round(2000 + (R - 90) * Math.cos(c.a)), Math.round(2000 + (R - 90) * Math.sin(c.a))], [Math.round(2000 + (R + 90) * Math.cos(c.a)), Math.round(2000 + (R + 90) * Math.sin(c.a))]]);
++      put1(p, 'ring', 'way', ring, true); expect(rows(p)).toHaveLength(sel.length); drop(p, 'spokes', 1); expect(snapshot(p)).toEqual(snapshot(a));
++    }
++  }, 120_000);
++  it('the level view: a second role of the entity over a finer chain of another writes no idle row', () => {
++    const p = framed(); put(p, [[200, 2000], [3800, 2000]], 'c0', 1); put(p, [[1000, 2000], [3800, 2000]], 'c1', 2); put(p, [[200, 2000], [1000, 2000], [3800, 2000]], 'c0', 1, ['kerb']);
++    expect(rows(p).filter((r) => r.startsWith('c0'))).toEqual([]);
++  });
++  it('a plain crossing off the line by less than the hot pixel: no row', () => {
++    const p = framed(); for (const x of [1000, 1301, 1702, 2203]) put(p, [[x, 500], [x + 3, 3500]], `x${x}`); put(p, [[200, 2000], [3000, 2013]], 'C'); expect(rows(p)).toEqual([]);
++    const s1 = [1000, 1301, 1702, 2203].map((x) => `x${x}`); for (const x of s1) drop(p, x); expect(snapshot(p)).toEqual(alone([[[200, 2000], [3000, 2013]], 'C']));
++  });
++  it('a tie goes to the lower lattice point', () => {
++    const p = framed(); for (const x of [1200, 2200]) { put(p, [[x, 500], [x, 3500]], `x${x}`); put(p, [[x, 2001], [x + 400, 3100]], `y${x}`); } put(p, [[200, 2000], [3200, 2000]], 'C'); expect(rows(p)).toEqual(['C@1200,2001/L2']);
++  });
++  it('three bends on one segment: both halves judged', () => {
++    const p = framed(); for (const [x, y] of [[1200, 2008], [2000, 2020], [2800, 2008]]) { put(p, [[x, 500], [x, 3500]], `x${x}`); put(p, [[x, y], [x + 400, 3100]], `y${x}`); } put(p, [[400, 2000], [3600, 2000]], 'C'); expect(rows(p)).toHaveLength(3);
++  });
++  it('knots refuse shape', () => {
++    const p = framed();
++    expect(() => tx(p, { key: { layer: 'ground', part: 0 }, level: 2, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: 8 }, stage: 8, rederivesFrom: 0, workLimit: 1e6 } as never, (o) => insertChain(o, [pt(200, 200), pt(900, 200)], [{ role: 'invisible', entity: 'e' }], 'mandatory', { knots: [{ index: 0, role: 'shape' as never, ordinal: 0 }] }))).toThrow('insert: a knot row is no shape row: the role is kernel-internal (§2.2 rule 3)');
++  });
++});
+--- a/packages/kernel/test/tx/removals.test.ts
++++ b/packages/kernel/test/tx/removals.test.ts
+@@ -363,7 +363,7 @@
+     expect(changed).toEqual(['L1 (0,0)-(4000,0) (0,2000)-(4000,2000)', 'L2 (0,2000)-(1000,2000) (3000,2000)-(4000,2000)', 'L3 ', 'L4 ']);
+   });
+ 
+-  it('split restoration with a finer chain running THROUGH the vertex along the run (an L2 kerb on both sides, an L3 plot line at it): L3', () => {
++  it('split restoration with a finer chain running THROUGH the vertex along the run (an L2 kerb on both sides, an L3 plot line at it): L2, the own point of the kerb', () => {
+     // The bound C-0356 adds reads only rows one run edge carries and the other does not: a kerb along the whole spine
+     // passes through the junction, so the junction leaves its L2 route too and takes the plot line's level.
+     const p = spined();
+@@ -376,10 +376,10 @@
+     commit(p, 1, (o) => removeEdges(o, { role: 'way', entity: 'lane:1' }));
+     healthy(p);
+     readable(p);
+-    expect(p.vertices.level[v]).toBe(3);
++    expect(p.vertices.level[v]).toBe(2);
+     expect(p.vertices.flags[v] & (VERTEX_SPLIT | VERTEX_STEINER)).toBe(VERTEX_SPLIT | VERTEX_STEINER);
+     const kerb = routeLines(p, { role: 'kerb', entity: 'kerb:1' }, { layer: 'ground', part: 0 });
+-    expect(kerb.map((ln) => ln.vertices.map((u) => `${p.vertices.x[u]},${p.vertices.y[u]}`))).toEqual([['0,2000', '4000,2000']]);
++    expect(kerb.map((ln) => ln.vertices.map((u) => `${p.vertices.x[u]},${p.vertices.y[u]}`))).toEqual([['0,2000', '2000,2000', '4000,2000']]);
+   });
+ });
+ 
+--- a/packages/kernel/test/tx/shape.test.ts
++++ b/packages/kernel/test/tx/shape.test.ts
+@@ -1,9 +1,9 @@
+ // M0-a-06, hardening round S10 (lane build/M0-a-06-fix-s10; checks/M0-a-06-notes.md 'Hardening round S10'; C-0538): the
+ // kernel-internal vertex role `shape` (§2.2 rule 3; amendment ab items 997, 998, 1000, 1001) as tx keeps, strips and
+ // settles its rows, the pin rule beside it, and the caller's door closed to it. A chain C's own point v landed on another
+-// chain A's run it shares on both sides carries the split flag and the row (shape, C). No writer of this round writes such
+-// a row (`insertChain` does, in a later round), so the tests plant it — inside a committed batch, at the chain's level —
+-// and it leaves only through the writers.
++// chain A's run it shares on both sides carries the split flag and the row (shape, C). `insertChain`
++// writes such a row (M0-a-05 S21); where a case wants one the insertion does not write, the test plants it — inside a
++// committed batch, at the chain's level — and it leaves only through the writers.
+ //
+ // The rule (tx/relevel.ts `settleShapeRows`): M1 e on fewer than two of v's edges → the row goes; M2 no split flag → the
+ // row goes; M3 v of degree 2 with no other entity's row → the row AND the flag go; M4 else kept — each read in the
+@@ -54,7 +54,7 @@
+ /** Plants (shape, entity) at the points' vertices, inside one committed batch of the chain's level. */
+ function plant(p: Plat, entity: string, at: readonly XY[] = [V], level: Level = L2): void {
+   commit(p, level, () => {
+-    for (const [x, y] of at) addRole(p, vertexAtPoint(p, x, y), { role: 'shape', entity }, level);
++    for (const [x, y] of at) if (!shapes(p, [x, y]).includes(entity)) addRole(p, vertexAtPoint(p, x, y), { role: 'shape', entity }, level);
+     return ok(null);
+   });
+   valid(p);

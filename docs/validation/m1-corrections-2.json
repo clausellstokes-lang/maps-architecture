@@ -42,7 +42,7 @@
   {
    "check": "python3 tools/bundle_architecture.py, then --check",
    "passed": true,
-   "receipt": "wrote docs/ARCHITECTURE-FULL.md: 73034 lines from 14 source(s); --check: UP TO DATE /Users/cstokes/Desktop/Maps/docs/ARCHITECTURE-FULL.md"
+   "receipt": "wrote docs/ARCHITECTURE-FULL.md: 73034 lines from 14 source(s); --check: UP TO DATE /Users/owner/Desktop/Maps/docs/ARCHITECTURE-FULL.md"
   },
   {
    "check": "every edit matched exactly once against the backup; files untouched by others",

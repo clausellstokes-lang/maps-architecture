@@ -182,7 +182,7 @@ Reading rules:
 | K53 | C-0173 | M0-e-02 | Lakes as water bodies; S3's centre-to-bank rung and `no_crossing`; delta distributaries; islands; bank classes and harbour depths | choices.md:184 | 28, 7 |  |
 | K54 | C-0174 | M0-f-03a | The flatness check across a band and its coefficient fallback | choices.md:185 | 108, 116 |  |
 | K55 | C-0175 | M0-e-02 | S3's centre moved to the bank (F-RIVER's fourth rung) | choices.md:186 | 7, 113 |  |
-| K56 | C-0177 | M0-a-05 | roles.json version 2 naming the simple-ring roles (`E_SELF_INTERSECT` read) | choices.md:188 | — | no clause |
+| K56 | C-0177 | M0-a-05 | roles.json, the next version, naming the simple-ring roles (`E_SELF_INTERSECT` read) | choices.md:188 | — | no clause |
 | K57 | C-0179 | M0-d-05a | The archive and its tombstone store | choices.md:190 | 132 |  |
 | K58 | C-0180 | M0-k-05 | FTG's turning target and the `per100m` unit; `block.areaRel` and `blockc.lotsPer` measured; the B-CITY run feeding `--ours` | choices.md:191 | 117, 79, 52 |  |
 | K59 | C-0182 | M0-k-02 | Poisson sampler's no-input row and annulus; B-CITY-lite's skeleton faces; the declared shift and migration | choices.md:193 | 123, 129, 21 |  |

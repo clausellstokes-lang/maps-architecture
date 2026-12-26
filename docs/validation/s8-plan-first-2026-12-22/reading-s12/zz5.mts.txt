@@ -1,0 +1,39 @@
+import { err, ok, STAGES, compareKeys } from '@plat/kernel';
+import { compareLineage } from '@plat/model';
+import { BentCutFabric } from '@plat/layout';
+import { loadSubdivision, proveSubdivision } from '../../../packages/kernel/src/faces/loadSubdivision.js';
+import { recordOf } from '../../../packages/kernel/src/faces/net.js';
+import { AT_THE_SWITCH, planDistrict, readEntry } from '../../../packages/layout/src/infill/plan/ladder.js';
+import { groupsOf, outlineOf, settleOnMap } from '../../../packages/layout/src/infill/plan/groups.js';
+import { readDistrict } from '../../../packages/layout/src/infill/plan/town.js';
+import { askedFabric, derived, groupedFabric, resultOf } from './fabric.js';
+import { PARTS } from './support.js';
+import { TEST_SIZE } from '../fusion/support.js';
+const S8 = STAGES.S8 as never;
+const rowsFor = (plan: any) => plan.lanes.flatMap((l: any) => l.on.ends.flatMap((end: any, e: number) => [...(end.fresh ? [{ v: end.vertex, row: { role: 'junction', entity: l.junctions[e] } }] : []), ...(l.portals[e] === null ? [] : [{ v: end.vertex, row: { role: 'portal', entity: l.portals[e] } }])]));
+const grouped = (asked: any[], how: any, stat: any) => { const res = new Map<string, any>(); return Object.freeze({ ...BentCutFabric, partition: ((d: any, seam: any, ctx: any, _s: any, k: any) => {
+  if (res.size === 0) {
+    let seams = seam.map((s: any) => ({ ...s })); const ways = new Map(ctx.ways);
+    const order = asked.slice().sort((a, b) => compareLineage(a.lineage, b.lineage) || compareKeys(a.district, b.district));
+    const read = (j: any) => readDistrict(k.plat(ctx.key), ctx.key, j.district, ctx.widths, seams, PARTS); const input = (j: any) => ({ ...j.ctx, ways, widths: ctx.widths, live: ctx.live.slice() });
+    const towns = order.map(read); const entries = order.map((j, i) => readEntry(towns[i], PARTS, input(j))); const done: any[] = [];
+    groupsOf(towns.map(outlineOf)).forEach((g) => {
+      const plans = g.map((i) => planDistrict(read(order[i]), input(order[i]), PARTS, how, entries[i]));
+      const recs = plans.filter((p) => p.lanes.length > 0).map((p) => recordOf(p.town.net, rowsFor(p) as never)); stat.sizes.push(recs.length);
+      for (const r of recs) { const t = performance.now(); const x = proveSubdivision(r); stat.ms += performance.now() - t; if (!x.ok) stat.bad.push(x.detail); }
+      const r = k.tx({ key: ctx.key, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'district', id: order[g[0]].district }, stage: S8, rederivesFrom: S8, workLimit: Number.MAX_SAFE_INTEGER }, (o: any) => { for (const x of recs) { const y = loadSubdivision(o, x); if (!y.ok) return err(y.code, y.detail); } return ok(null); });
+      if (!r.ok) stat.bad.push(r.detail);
+      plans.forEach((p, q) => { for (const l of p.lanes) ctx.widths.set(l.id, l.widthCm); ctx.live.push(...p.minted); const v = resultOf(p, seams, ctx.epoch); seams = v.seams; for (const w of v.ways) ways.set(w.id, w); done.push({ j: order[g[q]], p, v }); });
+    });
+    for (const x of done) settleOnMap(x.p, k.plat(ctx.key), ctx.key, () => read(x.j), PARTS, how);
+    for (const x of done) res.set(x.j.district, ok({ ...x.v, seams, blockFaces: [...x.p.blockFaces] }));
+  }
+  return res.get(d.id);
+}) as never }); };
+for (const [kind, seed, river] of [['fusion', 1, false], ['integrated', 1, false], ['integrated', 2, true], ['fusion', 2, true], ['integrated', 4, false]] as const) {
+  const size = { ...TEST_SIZE, river }; const asked: any[] = []; try { derived(kind, seed, size, askedFabric(asked)); } catch { /* later stages */ }
+  const st = { sizes: [] as number[], bad: [] as string[], ms: 0 };
+  const a = derived(kind, seed, size, groupedFabric(asked, AT_THE_SWITCH)); const b = derived(kind, seed, size, grouped(asked, AT_THE_SWITCH, st) as never);
+  const dat = (r: any) => JSON.stringify([r.run.model.data.get('lanes'), r.run.model.data.get('blocks'), r.run.model.data.get('infill')]);
+  console.log(kind, seed, 'roots', a.root === b.root, 'data', dat(a) === dat(b), 'live', (a.run.model.data.get('infill') as any)?.live?.length, JSON.stringify(st));
+}

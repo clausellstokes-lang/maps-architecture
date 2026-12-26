@@ -1,0 +1,120 @@
+{
+ "note": "The proposal of the study's last seat, a draft and not the order: ledger row J881 changes the fall to [0.40, 0.75] and ranks the old roads first; the order is round-c04-s10.json as child FR leaves it.",
+ "proposal": [
+  {
+   "what": "1. The gates share the land outside unevenly: one main gate, a second, a few small ones, some with nothing",
+   "when": "now, with the one-time change",
+   "how": "CELLS (regimes.json, row `ribbon`; session seam): `gateFall` = {\"value\": [0.4, 0.65], \"unit\": \"ratio\", \"provenance\": \"own\", \"calibratable\": true}; `gateLeastHa` = {\"value\": 1, \"unit\": \"ha\", \"provenance\": \"own\", \"calibratable\": true}; both with the note 'read from old towns, docs/validation/outside-the-walls-2026-12-23/'. STREAM (session seam): a new concern `growth.gates`, the next free id, in ids.ts, concerns.json and the registry's tests; default, not rerollable.\n\nNEW LINE FOR round-c04-s10.json:\n\n`line`: LINE 3 — THE WAYS OUT SHARE THE LAST STAGE'S LAND UNEVENLY.\n\n`evidence`: docs/validation/outside-the-walls-2026-12-23/README.md, sections 4 and 8: in five old towns the largest suburb holds 37 to 61 % of everything outside and the first two 65 to 86 %; some gates have none. With LINE 1 alone the largest of eight strips holds 15 to 29 %, the first two 29 to 52 %, and no gate is bare (12 CITY towns), because one threshold over one search gives every source the same wedge.\n\n`required_change`: `ribbonField` takes one weight a source and answers, at every node, the least over the sources with a weight above 0 of that source's own least cost divided by the square root of (its weight ÷ the greatest weight): one search a source, under LINE 1's edges and costs. A wedge's land grows with the square of its threshold, so land goes as weight. A source of weight 0 is no source. THE WEIGHTS: the sources stand in the order of the standing roads (the rows of `S4Output.outward` by ordinal, then S5b's courses of the earlier stages in the order they were committed; a road that leaves twice gives two, in order along it; a node met twice counts once). The stream `growth.gates` under S5 and the town's key gives first the fall q, even over the cell `ribbon.gateFall`, then one number a source in that order. The sources are ranked by their number, smallest first, ties by the earlier; the weight of rank 1 is 1 and each next is the one before times q (by multiplication, no power function). While more than one source has a weight and the lowest one's part of the stage's asked land is under `ribbon.gateLeastHa`, its weight becomes 0. The threshold, the level set, the exact total, the union with the enclosure and `StageBoundary.source` are LINE 1's; the top-up grows from this field too. THE RECORD names q and, for each source, its node, rank, weight and land in ha (each node of the stage's land to the source that gave its least value). The ground's quality still acts, so a source's land may end above or below its weight.\n\n`pins`: a made round town on even ground without drawn quality, with 4 and with 8 gate roads: each source's land within one tenth of its part or two lattice cells, whichever is more; four roads with q 0.5 and 30 ha: about 16, 8, 4 and 2 ha; eight roads with q 0.5 and 30 ha: four roads bare; asked land under 1 ha: one source has all; one road added at the end of the order changes no other road's number; the same key gives the same record; the total exact to one cell; all weights equal: byte-identical to LINE 1's one search from all sources.\n\n`mutants`: the weight itself in place of its root; one search with the weights on the sources' start values; the bare sources' part lost and not handed on; the ranks in ordinal order; the top-up on T.\n\nCHANGES TO LINE 1 OF THE SAME ORDER: its pins 'two gate roads 200 m apart share one ribbon', 'a road that crosses the river on a bridge carries its ribbon across' and 'at least 0.9 of the stage's land within 100 m of a standing main road' are read with equal weights (`gateFall` [1, 1] and `gateLeastHa` 0 in a table made for the test); in the drawn form the last value is reported and not pinned. In `this`: 'after M0-c-04 S9 ... no change of the shares of land' becomes 'the share outside is the session's seam in ladder.json and fixtures/flat.ts, not this round's', and THE CELL IS THE DESIGN'S gains the two new cells and the concern. The census records the largest, the two largest, the bare sources and the metres out for each town.",
+   "reason": "This is the clearest finding and the largest gap between the maps and the old towns. The ranges were chosen so that four gates give 43-62, 25-28, 10-18 and 4-12 %, against 37-61, 18-40, 13-28 and 0-13 % in the record. The function is written in this round, so a later change would shift the last stage a second time and cost a second census.",
+   "risk": "It was tried on paper only. The ground's quality acts on top and may push one gate well above its part. A main strip reaches about 850 m in a usual town and 1,270 m at the extreme, where its own road may have no room left for a new start before the map's edge. A strip is one quarter on each side of its road, so the largest quarters outside may reach 10 to 20 ha. It takes several searches in place of one. The record has only four-gate English towns, so eight gates are an extension of it. Read about 100 towns in the census; if the largest strip often passes two thirds, raise the lower end of `gateFall` to 0.5."
+  },
+  {
+   "what": "2. The share outside varies from city to city",
+   "when": "now, with the one-time change",
+   "how": "A session seam laid with the switch of the wall draw, not part of round-c04-s10. CELL: ladder.json, row CITY, `stageRows.outsideShare` = {\"value\": [0.05, 0.25], \"unit\": \"share\", \"provenance\": \"own\", \"calibratable\": false, \"note\": \"the share of a city's land outside its last wall, drawn a town; read from old towns, its upper end held down until large suburbs have lanes of their own (docs/validation/outside-the-walls-2026-12-23/)\"}. LOADER: an optional pair beside `wallGrowth`. DRAW: `drawRings` takes a third number of `stages.rings`, always and last, and answers `outside`, even over the cell. HECTARES: `ringStages` gives the last stage walledHa x s / (1 - s) where the rings carry `outside`, and `ribbonShare` of the whole as today where they do not. `ribbonShare` 0.12 stays for the reference presets and for every fixture that does not draw. PINS: s = 0.12 and 220 ha give 30 ha; for 100 seeds the count of walls and the growth are what they were; for one seed, s at 0.05 and at 0.25 leaves the edges and gates of the walled stages the same to the last vertex.",
+   "reason": "Old towns differ widely, and one fixed share shows on every map. The land inside stays at 220 ha, so walls and gates should not move. The middle becomes 0.15. The record's middle is higher (about 40 % of houses, 50 % of land), but it holds only towns with known suburbs, and the three best-mapped towns with the largest walled areas have 16 to 28 % of their land outside.",
+   "risk": "The range is a judgement and not a measured spread, and its upper end is a limit of the program. The whole town now holds 232 to 293 ha, so its numbers of blocks and people vary more. At 0.25 with a steep fall the largest strip is about 44 ha and some 600 m across without the lanes of a suburb; if the census shows bad ground there, lower the upper end to 0.20 before the switch. At 0.05 only three or four gates have a strip. The small 240 ha frame has no room for most of it and will report the land as short."
+  },
+  {
+   "what": "3. The design's sentences say so",
+   "when": "now, with the one-time change",
+   "how": "docs/ARCHITECTURE.md: the table of rungs and §4.2 S2: CITY's share outside is drawn a town over `stageRows.outsideShare`, the walled land staying as it is, and 0.12 is the reference presets' value. §4.4 S5a: the last stage's land outside a wall is shared among the ways out by falling weights drawn a town (`ribbon.gateFall`, `ribbon.gateLeastHa`), so some gates have none. The table of concerns gains `growth.gates`, and the row of `stages.rings` says three numbers.",
+   "reason": "The design now fixes one share and does not say that gates differ.",
+   "risk": "Low. The sentences must land together with the code."
+  },
+  {
+   "what": "4. The strips' form: a = 4",
+   "when": "never",
+   "how": "No change: regimes.json `ribbon.a` stays 4. Read the lengths again in the census.",
+   "reason": "Lesser strips come out about 200 to 400 m long, close to the 100 to 350 m of the record. A main strip of 600 to 900 m is long but plausible for a city of 220 ha.",
+   "risk": "If the main strips look like thorns, 3 makes them about an eighth shorter and broader; that would be a change of one cell."
+  },
+  {
+   "what": "5. The clear strip at the wall",
+   "when": "never",
+   "how": "No change: walls.json `outerSetbackGlacisM` stays 14 m.",
+   "reason": "With half the wall it gives 15 m. The record has about 20 to 30 m with a ditch, from only two towns. The difference would hardly show on a map.",
+   "risk": "Changing it would also move the ground between two walls and the places where new roads may start."
+  },
+  {
+   "what": "6. TOWN and METROPOLIS draw their share too",
+   "when": "a later milestone",
+   "how": "The cell `stageRows.outsideShare` in the TOWN row, same range [0.05, 0.25], and in the METROPOLIS row, laid when a town of that size is first drawn with it. Until then 0.10 and 0.12.",
+   "reason": "The record shows no clear link between a town's size and its share. A cell that nothing reads should not be laid now.",
+   "risk": "Neither size was measured on the trial form."
+  },
+  {
+   "what": "7. Say whether the share means land or houses",
+   "when": "a later milestone",
+   "how": "M1, stage S2: the share becomes one of buildings and the land outside is worked out from the two densities. The ribbon's plotShare of 0.45 against 0.62 is read again beside the record. Decide there whether the walls keep their size or shrink when more people live outside.",
+   "reason": "In M0 land and buildings are one number. In old towns a hectare outside held about an eighth to three fifths of what one inside held; the design has nearly three quarters.",
+   "risk": "If the number of people stays fixed, a larger share outside makes the walled part smaller, and walls would move after M0."
+  },
+  {
+   "what": "8. Which gate is the main one: trade, bridge and great road",
+   "when": "a later milestone",
+   "how": "M1 or later: mix the drawn number with TradeFlow's weight for a gate and with a bonus for the bridge road. In a town with two walls the weight is handed along the road to the outer gate.",
+   "reason": "Suburbs grew on long-distance roads and at bridges. A drawn order puts the big suburb at a gate by chance.",
+   "risk": "No figure was found for how strong the lean should be. Without trade partners all gates weigh the same, so the draw must stay."
+  },
+  {
+   "what": "9. Gaps between houses that grow with distance from the gate",
+   "when": "a later milestone",
+   "how": "M2b, with vacancy: the distance-to-gate kernel the design already orders (B12), measured along the road and set against each strip's own length. Give it a named work item; none was found.",
+   "reason": "Suburbs were dense at the gate and scattered further out. Today only the land narrows.",
+   "risk": "Houses left out must be made up by more land, or the town has too few. No source gives the thinning in figures."
+  },
+  {
+   "what": "10. Lanes in a large suburb, and then higher shares",
+   "when": "a later milestone",
+   "how": "M2b: a strip above about 10 ha takes the suburb row (side lanes 80 m apart, dead ends). After that raise the upper end of `outsideShare` to about 0.40, and let a town with a very high share close to a near ring, as at Brno.",
+   "reason": "A town with 40 % or more outside is well attested but needs lanes behind the main road.",
+   "risk": "One stage would hold two street patterns, which it cannot do today."
+  },
+  {
+   "what": "11. Suburbs burnt before a siege, taken in by a new wall, or fenced",
+   "when": "a later milestone",
+   "how": "M6-E, with the history of a town: a siege may set the share outside to about 0; a new wall takes in the suburbs that stand, and their old roads remain as streets. Clearing needs a sentence in the design first.",
+   "reason": "Attested at Narbonne, Florence and Gloucester (cleared), Basel (taken in) and Montpellier (fenced).",
+   "risk": "A finished town without a history has no reason for such an event."
+  },
+  {
+   "what": "12. A wide clear field before the wall",
+   "when": "a later milestone",
+   "how": "Only for towns of the cannon age and tied to the level of defence: about 100 to 450 m, after Vienna. It needs an outline that may have several pieces.",
+   "reason": "It became a lasting law at Vienna in the 16th and 17th centuries.",
+   "risk": "The outline keeps only its largest ring today, so detached land would be lost. It must not go into M0-c-04 S10."
+  },
+  {
+   "what": "13. Equal strips at every gate, a wide empty belt round a medieval wall, or a suburb as large as the town, as the usual case",
+   "when": "never",
+   "how": "No cell. Equal weights stay for tests only.",
+   "reason": "The first two have no support in the record for the Middle Ages. The third occurs, but in towns known for it.",
+   "risk": "A town with half of itself outside is real and may be offered as a choice once item 10 stands."
+  }
+ ],
+ "mustNotSay": [
+  "That a usual walled town had 40 % of its houses outside. That is the middle of seven towns with known suburbs; no average for all walled towns was found.",
+  "That 5 to 25 % is what history shows. It is a judgement for the program; the counted towns lie higher.",
+  "That every gate had a suburb, or that a known proportion of gates had none.",
+  "That the split between gates is known for towns outside England, or for towns with eight gates.",
+  "That Gloucester's split by gate is medieval. It counts houses lost in 1643.",
+  "That the share outside is proved to depend on the age or width of the wall, or on the size of the town.",
+  "That Italian and German towns had little outside their last wall. The source says it of Italy only and gives no share; Görlitz and Florence speak against it.",
+  "That Norwich had no houses at all outside its wall, or that Chartres had no suburbs.",
+  "That empty land inside a wall means nobody lived outside.",
+  "That the land outside was all built, or that the share of land is the share of houses or people.",
+  "That suburbs were always poor. Warwick's paid more tax than the town inside in 1327 and 1332.",
+  "That medieval towns kept a wide strip before the wall empty by a standing law. Only a power of 1385 at Chichester was found, for 100 feet and with the owners' assent.",
+  "That the distances in metres are where the last house stood. Most are map distances to a church or an outer gate.",
+  "That Chester's unbroken row to Boughton is medieval. It is attested for the early 17th century.",
+  "Any share for Exeter, Leipzig, Kraków, Amiens, Chartres or Colchester.",
+  "That Leicester had 46 % of its land outside. The walled area is disputed, and the result runs from 14 to 46 %.",
+  "That Southampton's 22 % or Görlitz's 56 % is medieval. They are from 1596 and 1528.",
+  "That people lived outside because the gate was shut at night. No source was found.",
+  "How many inns, hospitals or markets stood at the gates, or how large suburban plots were. This was mostly not checked again.",
+  "That houses thinned out at a known rate with distance. Only words were found, no figures.",
+  "That towns stopped taking suburbs into their walls after 1300. Basel did so from 1362 to 1398.",
+  "That uneven gates have been tried in the program. They have been tried on paper only."
+ ]
+}

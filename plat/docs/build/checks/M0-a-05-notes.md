@@ -1599,3 +1599,356 @@ below are notes, none a blocker:
 | N-s16c-6 | **`recordUnder`'s reach has no fixture of its own.** MK-2 (rewalk.ts:372 alone at 1 cm) survives; MK-1 (:189 alone) and MK (both, the line's mutant) are killed by the MK test. `recordUnder` detects a failed premise ("expected never, counted where it occurs"). | a planted finer record under the materialised face 1 – 3 cm past the new edge, or the site named as unreached in the test | M4 |
 | N-s16c-7 | **FOR THE SESSION (another item's test).** kernel/test/arr/bands/derived.test.ts 'line 9 …' is red at PLAT_FUZZ_SEED=20261113, PLAT_FUZZ_RUNS=1000 ("expected 92 to be greater than or equal to 96") on the checker's BASE sources and on the tree alike — M0-a-09's file (S18), no finding of this round; replay: `PLAT_FUZZ_RUNS=1000 PLAT_FUZZ_SEED=20261113 corepack pnpm exec vitest run --project kernel packages/kernel/test/arr/bands/derived.test.ts`. | the session's queue (M0-a-09) | M0 |
 | N-s16c-8 | **FOR THE SESSION (two other items' tests; a timing of this container).** At PLAT_FUZZ_SEED=20261113, PLAT_FUZZ_RUNS=1000 on `linux:Intel(R) Xeon(R) Processor @ 2.80GHz:4cpu:16gib`, alone at one worker: layout/test/growth/s5cd/growth.test.ts 'S5c on a walled hand case › on a bent arterial at growthArea's spacing … (C-0262 (1))' (M0-c-05's) and layout/test/siting/lattice.test.ts 'the lattice › on flat ground away from the plaza each edge costs its length; the graph is symmetric' (M0-c-01's) end "Error: Test timed out in 5000ms." — vitest's default limit, neither test sets its own. Measured, alternating base → tree: growth's test 5 174 / 5 590 / 5 118 ms on the checker's BASE sources (timed out 3 of 3) and 5 168 / 4 967 / 5 604 / 5 034 ms on the tree (3 of 4); lattice's 5 111 / 4 638 / 3 791 ms on the base (1 of 3) and 5 559 / 4 718 / 3 853 / 3 848 ms on the tree (1 of 4); the builder's machine of 2026-11-13 ran them in 2 154 and 1 699 ms. Every assertion they reach passes; no finding of this round (red on the base alike; no gate is taken on a timing here). Replay: `PLAT_FUZZ_RUNS=1000 PLAT_FUZZ_SEED=20261113 corepack pnpm exec vitest run --maxWorkers=1 packages/layout/test/growth/s5cd/growth.test.ts packages/layout/test/siting/lattice.test.ts`. | an explicit timeout on the two tests (their owners' rounds), or the session's ruling on the default limit for this class of container | M0 (the session's queue: M0-c-05, M0-c-01) |
+
+## Hardening round S18 (lane `build/M0-a-05-fix-s18`, 2026-12-22 – 2026-12-23; THE RESIDUAL ROUND — notBuilt #2's refusals S16 left open: the gate route, E_LEVEL first, the band certificate, the seven surviving mutants, Q226, four notes of S16's closing check; C-0579)
+
+Three build seats of one lane with the waiter between them (J758), in a Claude Code cloud container
+(linux:Intel(R) Xeon(R) Processor @ 2.30GHz:4cpu:16gib, Node 24.12.0; the container restarted at 01:22Z on 2026-12-23, the
+chain resumed from its store). Base = the tree as the round found it (the landed router, S16's sources), kept as
+`/home/user/maps-scratch/waves/build-M0-a-05-fix-s18/base`; every path below is under that lane folder (W) unless it is a
+tree path. In the tests and in these notes the reading is THE GATE ROUTE; in `src/insert/` its identifiers say PORT
+(`portRoute`, `Port`, `portSearch`, `writePorts`), because `tools/lint`'s kernel boundary allows no town word in the
+kernel's source (the comment at `Port` says so).
+
+### Row-by-row outcome
+
+| line | outcome | evidence / mutant |
+|---|---|---|
+| LINE 1 — THE GATE ROUTE | **BUILT; PINNED** (a DECLARED shift: refused → committed) | insertChain.ts `portRoute` / `byPorts`, snapRound.ts `portSearch` / `writePorts`, stretch.ts `placeFree`. The fifth pass's last reading of a segment it is refusing, after `turns`, the re-landing and the split route have kept nothing. THE GATES (within the bound of the input segment): the vertices a level-n route may pass; the seats — (i), (ii), no split `splitEndsBreachClearance` refuses, (iii) against every vertex and every edge outside the one-ring but at most two (`needs`: the seat is entered or left through a gate on each) —; the free landings of an end not joined yet (at most 96, `freeSpot`'s test, spaced 1 cm + half their distance). THE SEARCH: breadth-first by edge count, ties nearest the input, then y, then x; the ends' landings ring by ring (the point itself, √2 · attractCm, the bound). Each path is WRITTEN by the op's writers and JUDGED as every reading is (§3.10 whole with both ends, the bound with the exact half, no new edge outside every L0 face); a refused one is undone and searched past, the gate behind the breach given up. CAPS: 262 144 arcs a segment (each charged to `insert.attractQueries`), 60 paths, 2 048 gates; over one, or at the work limit, the reading keeps nothing and pass 5's refusal stands. TWO THINGS THE LINE DID NOT ASK FOR, each needed by a named case: (a) a fifth pass that still ends on a segment is run once more with the gate route FIRST on every segment (an earlier segment's own route closes the refused one in: −6203 mandatory 299, 7507 constructive 6368; mutant G-FIRST); (b) a pass a gate route stands in commits no run that is not a simple path or ring (`runRetraces`; mutant G-TWIST). A fifth pass that ends at the chain-level retrace with no gate route in it is not served (the line's own exclusion; those cases are OPEN in LINE 3's list). PINS: `register/s18-gates.json`, 14 cases by shape — a two-rung ladder (5501 random 3980; 7507 fidelity 837 in both projects), a fan of three rungs (flat-11), an end on a rung (the trio's class-C case), the landing (Q211's chain, integrated-751, flat-16, −6007 random 2617), seats and vertices (flat-10), the frame (5501 mandatory 3455, 20261013 mandatory 7785), a path refused and searched past (−6803 constructive 1466), the pass read again (−6203 mandatory 299, 7507 constructive 6368) — each judged by fidelityProblems, allProblems, dissolvableProblems and the WALK of its runs (`walk.ts`), warnings and placed points pinned, the base's refusal quoted; −6803 constructive 1466 and 20261013 mandatory 7785 are not census-final 'YES' rows: they are pinned because the tree commits them and every judge passes. 'S15: the router's set': 310, 751, flat 3, 8, 10, 11, 16 committed and judged, the seven others refused verbatim. G-OFF, G-ALONE, G-ONE, G-NEAR, G-NOFREE, G-NOVERT, G-UNJUDGED, G-EARLY, G-FIRST, G-TWIST, G-L0, G-CLASS **KILLED** |
+| LINE 2 — E_LEVEL FIRST | **BUILT** (the binding: A yes); **PINNED** (a DECLARED shift of a refusal's code) | insertChain.ts `beyondL0`, asked only where the watch / back / null sequence has ended in a refusal for the bound without a retrace, before the fifth pass; the text shared with the re-walk (`outsideDetail`). Pins: −6421 mandatory 5222 and −5203 random 3439 refuse E_LEVEL, nothing written; the control 20261013 mandatory 7785 (71 cm outside) commits through LINE 1. The census's rows: 19 base refusals for the bound are E_LEVEL now — the spec's 17 outside-L0 rows and two more it had as a certified wall and as open (8101 random 6419 way:x, a point 80 cm outside; −6607 random 6565 way:b1, 74 cm); each is named in `checks/M0-a-05-s18-evidence/moved-cases.tsv`. LVL-OFF, LVL-NEAR **KILLED** |
+| LINE 3 — THE CERTIFICATE | **BUILT; PINNED; the list written** | `certificate.ts` (imports nothing of `src/insert`), `certifyChain.ts`; R1, R2, R6 and R8 of the review built in (seat-to-seat arcs whatever their hosts share; every segment's gates admitted; the hot pixel on the run's own-level route; NOSEAT_S and noSeatS removed). (1) every counted refusal left is certified or OPEN: `checks/M0-a-05-s18-evidence/residual-cases.tsv` (below). (2) SOUNDNESS: T1 and T2 connected and committed; every register commit connected; PLAT_CERTIFY_COMMITS over 1 000 cases of each family at seed 20261222: 0 cuts on the commits (below). (3) cut on −8009 mandatory 9892, integrated-999, relief-60 183 ×2 and a constructed conflict pair; connected on integrated-751 and flat-16. C-SPLIT, C-CONF, C-SHARE, C-ALONE, C-PAIR, C-LEAK **KILLED**; C-RIM **equivalent** (the argument below) |
+| LINE 4 — THE MEASURES | **MEASURED** (below) | census, trio, Q211, Q212, rungs, roots, bands, work, gates |
+| LINE 5 — S-ANCH, S-PLAIN | **r8's anchored reading REMOVED** (a DECLARED change; no outcome moves) | in the fifth pass step 3 already passes over every contact beyond the bound of the input segment (`beyondFifth`), which is the anchor's own test at the anchor's own three places: the two readings were one. Held by stretch.test.ts 'LINE 5 (round S18)': 2 000 segments over 40 random arenas, the same obstacle with and without the anchor in the fifth pass, and a difference outside it (the control). ANCHOR-V, ANCHOR-J (`beyondFifth` dropped at a vertex / at a stretch's join and leave) **KILLED**. Over the registers r8's plain reading decided twice, the anchored never |
+| LINE 5 — P5-INSIDE, P5-ENDRULES | **HELD BY A TYPE-CHECKED SCAN** | `fifthPass.test.ts` reads insertChain.ts's syntax tree (J812): the fifth `attempt` is called from the op's own block after the whole sequence and from nowhere else, as 'back' with `extended` and `endRules` true, once more with the gate route first; each planted mutant turns it red, a comment naming such a call does not. No chain found separates either mutant: the search is below |
+| LINE 5 — P5-NOEXT | **PINNED** | `fifthPass.test.ts`: a chain of the search (sliver 30 828) pass 5 commits through the split route on another landing than without it; and the scan. **KILLED** |
+| LINE 5 — DEPTH | **HELD BY THE SCAN** | the guard is `route`'s first statement and reads `ctx.strip ?? ctx.fifth`; a chain that recurses past 512 in pass 5 would cross more than 512 runs (minutes as a fixture). **KILLED** by its text |
+| LINE 5 — FAR2 | **PINNED** | `reentry.test.ts` 'FAR2 (round S18)' (sliver 20 379): the two nearest far candidates route nothing, the third (1 904, 2 253), 60.0 cm off, does; a simple path under `invisible`, and through M0-a-06's transaction under a `way` key. **KILLED** |
+| LINE 6 — Q226 | **FIXED (tests only); PINNED** | `fidelity.ts` `routedRuns`: consecutive points of one vertex are a GROUP, a step is judged by every pair of members. The case (seed 1816164111, case 60) green; the planted breach (A, B moved 10 cm) red with the text of the line. The counts: below. F-FIRST, F-WIDE **KILLED** |
+| LINE 7 (a) — E-TIES-Y | **PINNED** | `router.test.ts` 'LINE 7 (a) (round S18)': S16's arena turned a quarter, V1 (2 052, 1 055) and V2 (2 052, 1 145) at one distance and different y. **KILLED** |
+| LINE 7 (b) — `tryCuts` | **FIXED; HELD BY A SCAN** | every column read from `p.vertices` at its access. The line asked for a pin in kernel-tiny by a replaced table: over 1 022 pass-5 chains in kernel-tiny (where every growth is one slot) the stale form changed no outcome, so the source is held instead: `fifthPass.test.ts` 'LINE 7 (b)' (`tryCuts` binds no column). STALE-CUT **KILLED**. No shift (the census's per-case lines) |
+| LINE 7 (c) — the Chaikin fixture | **FIXED** | `snapRound.test.ts`: the columns read at each access |
+| LINE 7 (d) — MK-2 | **PINNED** | `sliver.test.ts` '… stands 3 cm past the new edge …': `recordUnder` finds the lost record and refuses E_INVARIANT, its text pinned; at 1 cm a phantom record is materialised. **KILLED** |
+
+N-s16c-1 (the certificate reads the refused segment alone) is closed by LINE 3's joint reading. N-s16c-3 is ruled no work.
+WITHDRAWN, append-only: C-0528 (2)'s and the S15 section's 'noSeatS certifies integrated-751 and flat-16' — both have a
+lawful route and both commit now (the end lands within the bound on the near side of the run "every in-bound route must
+cross") —, and with noSeatS itself C-0529 (2)'s carry of the census case −6803 random 1707 way:b1: the band certificate reads it OPEN (connected), so it is no longer carried: OPEN IN M0, in LINE 3's list.
+
+### Refusals BEFORE → AFTER (J264, J290; LAWFUL input all, but the E_LEVEL rows)
+
+The census: caps.ts's 31 seeds and 20261013 at 10⁴ per property, both projects (`census/{base,tree}/`), counted refusals:
+
+| kernel, 32 seeds | BEFORE | AFTER | certified / open |
+|---|---|---|---|
+| random | 104 | 66 | 11 / 55 |
+| constructive | 41 | 18 | 12 / 6 |
+| mandatory-only | 50 | 28 | 13 / 15 |
+| fidelity | 1 | 0 | – |
+| all | **196** (S 98, E 51, D 18, W 17, V 8, P 4) | **112** (S 52, E 37, W 9, D 8, P 3, V 3) | 36 / 76 |
+
+kernel-tiny (the fidelity property) 1 → 0. On the 31 seeds alone: 102 → 64, 40 → 18, 48 → 26, 1 → 0; no cell rises
+(`chain/an_census.py -t`: every seed, property and class of refusal compared, none higher on the tree, in both projects). No detail is unclassed. caps.ts's table, MEASURED_*, its caps (12, 7, 8, 2 → 9, 5, 6, 1 at the PR size; 3, 2, 3,
+1 → 3, 2, 2, 1; 492, 234, 269, 25 → 337, 131, 170, 1) and router.test.ts's ratchet are lowered to it.
+
+- Every changed line of the per-case logs (`census/{base,tree}/<seed>.<project>.tsv`, `chain/an_census.py`): **66 refused → committed, 19 refused → E_LEVEL**, 75 (and 4 in kernel-tiny, whose own one refused → committed case is 7507 fidelity 837) lines of later chains in those cases, 0 unexplained; the 85 named with their shapes in `checks/M0-a-05-s18-evidence/moved-cases.tsv` (a ladder 6, a ladder and a landing 42, a landing 13, seats and vertices 5). 59 of the 66 are the spec's 59 'YES' rows, all of them.
+- The fifth pass on the census, base → tree: the base's runs were recorded on 18 of the 32 seeds only (the counter was added when the first 14 were done), so the
+  like-for-like figure is theirs: 101 runs, spend 533 157, worst chain 16 410 → 93 runs, spend 1 519 295, worst refused chain 75 765
+  (**2.8 times**). The tree on all 32 seeds: 186 runs, 74 commits, spend 4 752 329, of it 3 365 977 in the 112 refusals; the gate
+  route asked 735 times, kept 558 segments, spent 1 879 217, at most 147 354 on a segment (its cap is 262 144). ONE chain is 1 264 368 of the
+  total — 5101 constructive 528, refused on both sides; the gate route itself spent 10 880 of it, the rest is the second fifth
+  pass's other readings — and the next worst is 165 337. No line of the census ends E_WORK_LIMIT on either side. THE STATED MULTIPLE: all 186 runs cost 3.7 times S16's figure, the 112 refusals 2.6 times. (S16's figure for its own 203 runs is 1 292 837.)
+- THE LIST: `checks/M0-a-05-s18-evidence/residual-cases.tsv` — 119 lines: the census's 112 (36 certified, 76 open: 9 'form (1′)', 2 '(ii*)', one a later chain of a rescued sequence — 20261013 mandatory 7785 way:m, whose way:b1 commits now) and the router set's 7 (certified: 999, relief-60 183 ×2; open: 73, 243, relief-3000 77, flat 9). The tenth form-(1′) row and six other rows the spec had OPEN commit. −6607 mandatory 9428 way:m, a wall in the spec's table, reads connected here: OPEN. The marks: 'form (1′)' and '(ii*)' name the
+  spec note's rows of that sorting still refused; they are OPEN, not certified (J838 (3)).
+- Verdicts: a certified refusal REFUSES with the proof that no lawful route exists (N-58); the layer that gives the
+  alternative is the caller's (M0-e-04's buffer rung for integrated-999 and relief-60 183). An OPEN one is
+  MAKE-IT-SUCCEED, owed to M0-a-05 S24 after M0-a-08 S6.
+
+### The certificate's soundness on the kernel's own commits
+
+`PLAT_CERTIFY_COMMITS=1 PLAT_FUZZ_SEED=20261222 PLAT_FUZZ_RUNS=1000` over bfuzz.test.ts and fidelity.test.ts: **0 cuts** on
+1 675 commits of the random family, 4 006 of the constructive and 1 445 of the mandatory (7 126 in all), and on every commit of
+the fidelity property. The first run (`chain/out/sound.log`) went red by its tests' own 600 s limit alone: the certificate
+costs about a second a case under load. The limit is 3 s a case when PLAT_CERTIFY_COMMITS is set, and the three families
+run again so: `chain/out/sound2.{random,constructive,mandatory}.rc` 0, 0, 0 (each family green with its certificate asked before every chain; 1 110 s, 771 s, 730 s).
+
+C-RIM, the argument: the band is convex (a stadium). A lawful arc keeps minEdge from every edge but those at its ends, so
+along the arc's inner side a lattice path within 1.5 cm of it lies inside the band and meets no edge; at its ends the gate
+itself joins the cells round it. The rim adds nothing a committed chain needs and widens the flood only, which is the safe
+side. 0 readings differ on 1 022 pass-5 chains and 167 refusals of the sliver family.
+
+### LINE 5's search
+
+Mutants switched at run time in a mirror (`dev/mutpatch.py`, `dev/zzmut2.keep.ts`), each case's outcomes and final arena
+compared with the tree's: the census's 196 refusals and their arenas, the registers (42 chains pass 5 runs on), family T,
+and a search family of slivers and fans built for this round (60 000 cases and its dense form; pass 5 runs on 1 013
+chains, commits 303). FAR2 separates 10 (sliver 20 379, 20 766, 27 388, 30 619, 41 422, 53 375, 55 244, 55 972 among
+them), P5-NOEXT one (30 828), S-ANCH, S-PLAIN, P5-INSIDE, P5-ENDRULES and DEPTH none.
+
+### LINE 6's counts
+
+Every commit judged by both judges in one run (`chain/out/line6.*.jsonl`). The seven reader files at their defaults: base
+130 179 commits judged, 1 878 with a merged group, 0 red by the old judge and by the new, no verdict changed (199 tests green); tree
+130 625, 1 830, 0 and 0, none changed (202 green). The line's 130 070 / 1 883 is the same measure at another draw: PLAT_FUZZ_SEED is
+unset at the defaults, so each run draws its own seed (base −660628738, tree 1081273057). bfuzz.test.ts at 1816164111 × 1 000:
+the tree judges 7 088, 193 with a group, exactly one verdict changes — the line's case, red → [] —, 15 / 15 green; the base is red on that case
+alone (14 / 15; it stops there, after 5 749).
+
+### LINE 4: other items' inputs, base → tree
+
+- THE TRIO at 8611 × 1 000 (`chain/out/trio.*`): 96 / 96 green both sides; refused lines **83 → 27** (S 60 → 21, E 12 → 1,
+  W 6 → 2, D 4 → 3, C 1 → 0), no new line; 56 left (S 41, E 10, W 3, C 1, D 1); two kept lines change their detail (offsetFace,
+  the overlay now refusing at a later segment, class S). FOR M0-a-08's re-record.
+- Q211 (kernel buffer.test.ts at PLAT_FUZZ_SEED=1368891952, 1 000): red on the base (its chain), **green on the tree**, 26 / 26.
+  Q212 (testkit agreement-buffer.test.ts at 1186406395, 1 000): 21 refusals over its cap of 17, red, on the base; **8, green**, on
+  the tree (S 7, W 1). Both rows are M0-a-08's: neither is closed here.
+- THE RUNGS (`chain/out/rungs.*.jsonl`): integrated 310 and 751, flat 3, 8, 10, 11, 16 at 180 m move from the buffer to the
+  overlay rung; integrated 73, 243, 253, 476, 999, relief-60 183 ×2, relief-3000 77 and flat 9 stay on the buffer rung; the six
+  flat CITY runs themselves derive to the same arena (`city-3` … `city-16` equal).
+- THE ROOTS: CITY fusion 1 (ee1e0f22…), fusion 3 (db72c0bf…), integrated 1 (be9e88bf…), integrated 4 (e9e96e0e…): base = tree, lanes
+  and blocks too. The two seeds whose overlay now commits move, as they must: integrated 310 6731bca7… → b4cea2bd… (lanes 1 397 → 1 403,
+  blocks 1 332 → 1 339), integrated 751 eb96478a… → 28e0891c… (lanes 1 392 both, blocks 1 346 → 1 340).
+- THE STAGE FIXTURES' WORK (`chain/an_work.py`; the layout and site suites at PLAT_FUZZ_RUNS=1000 in the two instrumented
+  copies; 90 files, 85 equal call by call): calls 7 696 507 → 7 628 415, refused 18 324 → 18 289, work 105 404 895 → 104 744 059,
+  **E_WORK_LIMIT 5 → 5**; pass 5 ran 15 times on each side, committing 0 → 3, its spend 201 924 → 397 522; the gate route ran 27
+  times, kept 3, spent 219 819, at most 33 493 on a segment. The three commits are q133.test.ts's (integrated 751 twice, 310);
+  s3seeds, held-coarse, draws and siting/clear differ by the discarded runs' spend alone, every outcome equal.
+- THE BANDS FOLDER at PLAT_FUZZ_SEED=−906380766: Q152's six red on both sides, their messages unchanged; two more go red on the
+  tree because a refusal they pin is gone (the table below). bfuzz at its six seeds (`chain/an_bands.py`): its printed refusals fall at every seed, 20261011 41 → 29, 1012 42 → 34, 1 26 → 17, 2 25 → 16,
+  3 44 → 33, 4 38 → 28 (216 → 157 in all). Networks that commit rise at every seed of the random family and fall nowhere in the widened one. Four networks are refused at another check than on the base. In three the base's refusal of
+  a chain hid the later one: seed 20261011's (10535, 5283, 11935), where corridorUnion commits now and bandUnion, which the base
+  never reached, is refused N-45; seed 2's (13828, 13514, 12457) and seed 3's (15213, 12867, 4479), the item's OWN refusals (4 → 5 each; seed 2 stays within the
+  test's cap, seed 3 does not: the table below). Seed 4's (15995, 1, 4613) keeps its two refusals with another N-45 text. FOR M0-a-09.
+
+DECLARED — other items' tests that move (never edited here; each re-pin rehearsed in the lane mirror, `chain/out/repin.*`: 42 / 42 and 7 / 7 green):
+
+| owner | file, test | before → after | the rehearsed re-pin |
+|---|---|---|---|
+| M0-a-09 | arr/bands/hardening.test.ts, "Q58's partner: seed 20261011 draw 1524 … refuses UNLAID_DEEP" | corridorUnion refused → commits (`expected true to be false`) | `committed(…, true)` with `spursOf` = [] |
+| M0-a-09 | arr/bands/vertexcontact.test.ts, "B-FUZZ seed 20261011 draw 1525 face 1: the edge spines' kerb refuses …" (the same network) | the kerb refused UNLAID_DEEP → reads | the sibling cases' form: the kerb reads, clear of the vertex-only band, corridorUnion commits |
+| M0-a-09 | arr/bands/bfuzz.test.ts at PLAT_FUZZ_SEED=3 alone, "kerb, corridorUnion and bandUnion on random street networks" | green → red, `expected 2 to be less than or equal to 1`: the item's OWN corridorUnion refusals 1 → 2, its cap 1 | none: the network {15213, 12867, 4479} was refused on the base too, by insertChain ("no route from (4000, 332) to (47, 0)"); with that chain committed the item's own later check refuses it, "piece 0 of the face 0 ends on a dangling tip at (129, 36)". A refusal the base's hid, not a new one: the seed's refusals fall 44 → 33 in all. FOR THE SESSION, on M0-a-09's queue |
+| M0-e-04 | layout/test/districts/q133.test.ts, "A and B2 on the long run …: the buffer rung stands" | integrated-751 'buffer' → 'overlay' | 253 stays 'buffer'; 310 and 751 'overlay' (and the fixture's `rung` fields) |
+| M0-e-04 | the same file, "seeds 73 195 243 253 310 476 751 999 …" | buffered [73, 243, 253, 310, 476, 751, 999] → [73, 243, 253, 476, 999] | the shorter list |
+
+RQ2's third leg has not landed on this base: none of its lines is touched, and the pins are judged without its two oracles.
+The N-7 slice: 1 862 lines equal base → tree, its GOLDEN 045e8cc2… unchanged (`n7/`): no case of it is one of the rescued.
+
+### The round's mutant table (35 trials; the lane mirror, isolation proven; `dev/mutants.py`, each file restored from the tree and compared after its run; `mutants/table.txt`)
+
+G-OFF 16, G-ALONE 7, G-ONE 1, G-NEAR 6, G-NOFREE 13, G-NOVERT 7, G-UNJUDGED 1, G-EARLY 31, G-FIRST 5, G-TWIST 1, G-L0 3, G-CLASS 1,
+LVL-OFF 2, LVL-NEAR 3, C-SPLIT 5, C-CONF 1, C-SHARE 1, C-ALONE 1, C-PAIR 2, C-LEAK 1, P5-INSIDE 2, P5-NOEXT 4, P5-ENDRULES 3, DEPTH 1,
+FAR2 2, ANCHOR-V 2, ANCHOR-J 2, F-FIRST 1, F-WIDE 1, E-TIES-Y 2, STALE-CUT 2, MK-2 1, WALK-DEG 5 — all KILLED (the number of
+red tests); C-RIM survives, equivalent as argued. C-LEAK survived its first trial: the pin on what the join changes
+('what the certificate leaves open') was added for it. No committed chain is known to need the join; the pin says so.
+
+### Gates (the tree, this round's final files)
+
+- `install --frozen-lockfile`, `lint` (its probe-red check with it) and `build`: exit 0 on the tree (`seat3/*.rc`), lint once more after the appends.
+- NEAR at full strength (the folder, PLAT_FUZZ_RUNS unset; a mirror of the final sources): kernel 466 / 466 (its drawn seed
+  −1175354251), kernel-tiny 466 / 466 (−486093795).
+- THE UNDO ORACLE (PLAT_UNDO_ORACLE=1, seed 20261223) over the folder with the door's two tests: 479 / 479.
+- THE SCAN TESTS (32 files at 1 000): 511 / 512. THE ONE RED IS THIS ROUND'S: M0-a-09's vertexcontact.test.ts 'draw 1525', the declared pin of a
+  refusal that is gone. It is no source scan, but it stands in a file of that list, and the brief calls a red there that the round causes a failing line; LINE 4 (d) asks
+  for such a test to be declared and never edited. The two rules meet here: FOR THE SESSION, the re-pin is rehearsed.
+- RELATED@1000 (PLAT_FUZZ_SEED=20261223, 43 chunks, 551 files; the mirror byte for byte the tree's packages): 7 793 tests, 7 779
+  passed, 1 skipped (kernel/test/tx/cost.test.ts's own), 13 failed, and one empty suite:
+  - THIS ROUND'S, DECLARED above (4): hardening.test.ts, vertexcontact.test.ts, q133.test.ts ×2.
+  - THE HEAD'S (8): Q152's six; Q210's range.test.ts; bench/test/site/summary.test.ts's canary — run on the base too: red there with the same digest, 4c9647bf… .
+  - THE MIRROR'S (1): testkit/test/runner/constructive.test.ts asks for testkit's `dist`, which the mirror lacks; in the tree 154 / 154 green.
+  - THE EMPTY SUITE: layout/test/enceinte/s5seeds.test.ts, "No test found in suite F-WALL's later rungs" (Q202's cases run at full strength only); the same on the base.
+- Not run, as the brief has it: the whole suite; Mac-only legs (none is this round's).
+
+A process note: the third seat ran one read-only `git status --short` before it had read the brief's rule against git; nothing was written by it.
+
+## Closing check of S18 (lane `check/M0-a-05-close-s18`, 2026-12-23 and 2026-12-25; verdict FAIL in `checks/M0-a-05-s18.md` — ON ONE LINE THAT IS A MISSING TEST ONLY (row N-s18c-0); the round's seven lines confirmed as built, pinned and measured; no fault found in the source; gates green but for other items' declared tests; the census 196 → 112, no cell rising)
+
+Three sittings of one lane with the waiter between them (J714) and a host change the managing session ruled one machine
+(the chain's 269 jobs stand: 173 run on 2026-12-23, 96 on 2026-12-25). The checker's own base (from the spec seat's
+worktree, the probe hooks reversed; byte-equal to the builder's base copy but for a choices id), mirrors, probe copies
+and chain under `/home/user/maps-scratch/waves/check-M0-a-05/s18/`. Mutants (38 trials in slot mirrors, each restored and
+`diff -rq`-clean): the lines' own — G-OFF, G-ALONE, G-ONE, G-NEAR, G-NOFREE, G-NOVERT, G-UNJUDGED, G-EARLY, LVL-OFF,
+LVL-NEAR, C-SPLIT, C-CONF, C-SHARE, C-ALONE, C-PAIR, C-LEAK, F-FIRST, F-WIDE, E-TIES-Y, the cached `tryCuts`, MK-2,
+P5-INSIDE, P5-ENDRULES, P5-NOEXT, DEPTH, FAR2 — each KILLED; C-RIM survives (the line's 'stated equivalent', row 9);
+S-PLAIN and the base's r8 put back survive with no census line moved (the declared removal: equivalent, re-read in the
+source); of the checker's further ones G-NOSECOND, G-TWIST, G-KEPT-L0 and P5-NOEXT2 are killed, G-UNJ-FID survives
+(equivalent by construction, row 1) and G-UNJ-L0 survives and is NOT equivalent (row 0). Re-measured, equal to the
+round's figures: NEAR (kernel 466 / 466, kernel-tiny 466 / 466), the undo oracle (479 / 479), the scan run (511 / 512,
+the one red M0-a-09's declared test), the census on my base and the tree in both projects (196 → 112; 66 refused →
+committed, 19 refused → E_LEVEL, 75 later chains, 0 unexplained; no cell rises; caps.ts's table row for row;
+moved-cases.tsv's 85 and residual-cases.tsv's 112 census lines case for case, 36 certified / 76 open), the register
+refused on my base (17 / 17 in both projects), the trio (86 → 30 lines with its three fixture lines; none on a new
+input), Q211 and Q212 (red on the base, green on the tree), the rungs and the six roots, the bands folder (Q152's six
+with the same messages; the two declared tests move) and its six bfuzz seeds (216 → 157 printed refusals; seed 3 red on
+its own cap), LINE 6's counts (base 129 960 judged / 1 866 groups / 0 changed; tree 130 138 / 1 969 / 0; the seed's run
+one verdict changed), the certificate's soundness at my seed 23122026 × 1 000 (0 cuts on 6 959 + 6 002 commits), the
+stage fixtures' work (E_WORK_LIMIT 0 → 0 on q133, s3seeds, held). RELATED@1000 over the four changed sources (43 chunks,
+551 files, PLAT_FUZZ_SEED=1223181): 7 793 tests, 13 red = the round's declared four + Q152's six + Q210's scan + the
+bench canary + one artefact of my mirror (testkit runner/constructive.test.ts: 154 / 154 green alone in the tree). My
+walk probe over every B-FUZZ commit of the 32 seeds: 0 problems on the 66 chains the gate route commits. Class by J870
+in each row (1 seen on an ordinary map or no map at all, 2 rare or hidden, 3 tests, tools, records).
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s18c-0 | **THE VERDICT'S ONE FAILING LINE — A MISSING TEST ONLY (class 3).** `portRoute` keeps a written gate path only if `wholeBreach` is null, `!outsideL0(ctx, from)` and `inFidelity(…)` (insertChain.ts :1753). No test is red without the second: the checker's mutant G-UNJ-L0 leaves the folder 466 / 466 (PLAT_FUZZ_RUNS=1000, seed 5309) and the census seeds 5501 and −6203 unchanged in all 300 537 per-case lines. Not an equivalent: `freeSpots` admits a landing outside every L0 face and an L0 run may stand outside the frame, so a gate path of a batch above L0 can carry an edge outside every L0 face; with the judge it is undone and searched past, without it the re-walk refuses the whole chain E_LEVEL. `kept()`'s twin of the judge is pinned (G-KEPT-L0: 3 red). The source is right | a register case of level ≥ 1 with an unjoined end up to the bound outside the frame whose FIRST gate path lands outside every L0 face: the path refused and searched past, the chain committed on the frame; red under G-UNJ-L0 | the item's next round on these files (the managing session's addendum (b), 2026-12-25) |
+| N-s18c-1 | **`portRoute`'s own `inFidelity` judge is held by no test (class 3)** — G-UNJ-FID survives 466 / 466. Judged equivalent by construction: every gate lies within the bound of the input segment and an arc between two gates is straight inside a convex band, so every route vertex is in bound; the two ends lie within the bound of their input points, so every point of the input segment is within the bound of the route | a comment at the judge that it is belt and braces, or a planted path that only it refuses | M4 |
+| N-s18c-2 | **P5-ENDRULES, DEPTH and LINE 7 (b)'s stale form are held by scans of the source text (class 3)**, not by the fixtures the lines sketched (Q104's shape; a strip that recurses past 512; a table replaced between the cache and the read). Each mutant is killed. None moves a per-case line on census seeds 5501 and −6203; the cached `tryCuts` moves 0 of 150 314 lines of kernel-tiny at 5309 under the poison probe | behaviour pins if a later family separates them; until then the scans hold the forms | M4 |
+| N-s18c-3 | **C-LEAK is pinned on an OPEN refusal (class 3)**, where LINE 3 asked that it turn a COMMITTED pin's certificate to a cut. The mutant is killed by 'what the certificate leaves open' (a refusal that turns certified without the join). The builder states that no committed chain is known to need the join; the checker's sweep agrees — the certificate with the join off, asked of every commit of bfuzz.test.ts at PLAT_FUZZ_SEED=23122026 × 1 000: 0 cuts on 6 959 commits. The join only widens the flood (the safe side) | keep the pin; a committed pin only if a commit that needs the join is ever met | M4 |
+| N-s18c-4 | **Two pins of register/s18-gates.json are not census-final 'YES' rows (class 3)**: −6803 constructive 1466 (OPEN optional) and 20261013 mandatory 7785 way:b1 (form (1′); LINE 2's own control). Both commits pass fidelityProblems, allProblems, dissolvableProblems and the walk. A form-(1′) row commits through the gate route: J838 (3) ruled the ten stay open and uncertified, not that a lawful commit is unwanted | FOR THE SESSION: the count of form-(1′) rows left open is 9 | — |
+| N-s18c-5 | **P5-INSIDE has a behaviour pin in the census (class 3)**: with the fifth attempt run inside `passes`, 5501 random 6276 moves in 3 per-case lines (chains 1 and 2 commit otherwise). The round's search (the refused cases, the registers, the sliver family) found no such chain; the scan the line allows kills the mutant | add the case to fifthPass.test.ts beside the scan | M4 |
+| N-s18c-6 | **One refused chain costs 1 264 368 units of work in the fifth pass (class 2)** — 5101 constructive 528, refused on both sides; the base's worst refused chain on seeds 5101, −6803, 7507 and 5309 is 15 494. The gate route's own share is small: the gates-first second attempt repeats the pass's other readings. On those four seeds pass 5's spend on refused chains is 200 728 → 1 573 352 (7.8 times; 1.5 times without that chain); the builder's stated multiple over 32 seeds is 2.6. No E_WORK_LIMIT follows on any fixture or census line | a cap on the second attempt's spend (a multiple of the first's), measured on the census | M4 |
+| N-s18c-7 | **FOR THE SESSION (class 3): five tests of two other items move with the declared shift** and need their owners' re-pins when the round is committed: M0-a-09's arr/bands/hardening.test.ts 'Q58's partner', vertexcontact.test.ts 'draw 1525' (the scan run's one red: a behaviour pin in a file the J812 grep lists) and bfuzz.test.ts at PLAT_FUZZ_SEED=3 (its own corridorUnion refusals 1 → 2 over a cap of 1); M0-e-04's districts/q133.test.ts ×2. Green on my base, red on the tree, the rehearsed re-pins green (42 / 42, 7 / 7) | the owners' re-pins as the builder's table gives them | with the commit |
+| N-s18c-8 | **`portSearch` orders two seats at ONE lattice point on two hosts by the index query's order (class 2)** — snapRound.ts :1178 and :1192 sort by distance, y, x and no further. Needs two runs of level ≤ n nearer than 1.42 cm at a point at least minEdge from their shared apex (a sliver under about 3°); deterministic for one history, but §3.3 lets no result hang on a slot | the host's end coordinates as the last sort key, pinned by one arena built in two slot orders | M4 |
+| N-s18c-9 | **C-RIM, the 'equivalent' label judged (class 3).** A lawful new arc lies in the segment's convex band and keeps minEdge from every edge outside the one-ring of its ends, so beside it the lattice points within 1.5 cm form a 4-connected path no edge meets, inside the band; at its ends the explicit joins stand in. No lawful route needs the 3 cm rim: the certificate without it is still sound, and the rim only widens the flood. On the 19 census refusals of seeds 5101, −6803 and 5309 no status differs. Accepted as the line's own alternative | none | — |
+| N-s18c-10 | **A process note of the builder (class 3)**: its third seat ran one read-only `git status --short`, against the working rule; nothing was written by it | FOR THE SESSION | — |
+| N-s18c-11 | **walk.ts is no judge of a random chain (class 3)**: asked of every B-FUZZ commit it reports 220 885 chains of the 32 seeds, on the base's own commits — a self-crossing input has no simple walk. It holds the register's pins, whose inputs are simple | split the input's self-crossings before the walk if a census-wide walk is wanted | M4 |
+
+## Hardening round S21 (lane `build/M0-a-05-fix-s21`, 2026-12-25; RQ2's third leg — `insertChain` writes the `shape` row; Q79, Q195, Q236, N-23; C-0711)
+
+Two build seats, a waiter on the first one's chain between them, in a Claude Code cloud container (linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0). Base = the
+tree as the round found it (S18 as built, M0-a-06 S14, M0-a-07 S4), kept as
+`/home/user/maps-scratch/waves/build-M0-a-05-fix-s21/base`; every path below is under that lane folder (W) unless it is a tree path.
+A trial form of the round stood beside its entry (`s21.diff`); the source was written anew from the entry and the design, and then
+compared with it: the same N-7 digest, and the same roots at every stage of fusion 3.
+
+### Row-by-row outcome
+
+| line | outcome | evidence / mutant |
+|---|---|---|
+| LINE 1 — the row at the chain's commit | **BUILT; PINNED** (a DECLARED shift: rows, below) | insertChain.ts `writeShapeRows`, `ownVertices`, `addBends`, last in `run`; the route: stretch.ts `ChainCtx.route` (optional) and `recordSplit`, snapRound.ts `addRows`. `applyLanding` and `ownShapeVertex` unchanged; snapRound.test.ts unchanged. Pins: `ownPoint.test.ts` (34 cases: every pin the line names, and three of this seat: a second role through a point that is marked already, C removed restores A, a finer vertex splits no span), each judged by `allProblems`, the invariant suite, an encode and decode, and LINE 2's oracles. Both rings of Q236 (351 and 287 points) equal the ring inserted alone; the seam cases; N-23's P3. Mutants: NO-WRITE, EVERY-OWN-POINT (snapRound.test.ts red too), J776-BOTH-SIDES, LEVEL-VIEW, LEVEL-VIEW-ROWS, VERTEX-LEVEL, FINER-BENDS, TIE-HIGHER, ONE-HALF, OTHER-HALF, NO-BENDS, EVERY-PATH-VERTEX, HOT-PIXEL-0, EXACTLY-TWO, FIRST-ENTITY, NO-OTHER, UNFLAGGED, TWICE, STOPS-PLACED-ONLY, SPLIT-HALF, SPLIT-HALF-GAINS, ROUTE-UNDO, SPLIT-UNDO **KILLED** |
+| LINE 2 — the oracles | **BUILT; PINNED** | `shapeOracle.ts`: the ledger (`watchInsertion`, `renamed`, `restarted`), `missingRows`, `extraRows`, `idleRows`, all three in `dissolvableProblems` and the noting in `ins`, which bfuzz, certificate, fifthPass, gates, lifecycle, reentry and router now take from there — so they run after every commit those files judge. Pins: `shapeOracle.test.ts` (10). It also names an own point that is gone while its chain runs there. O-MISSING-OFF, O-IDLE-OFF, O-EXTRA-OFF, O-ANY-ENTITY, O-GONE-OFF, O-REKEY-KEEPS-ALL, O-REKEY-DROPS-ALL, O-REKEY-STANDING-DROPPED, O-REKEY-OTHERS **KILLED**. The rekey: see 'The oracle after a rekey'. What it leaves out, by its header: a bend on a stretch of path that runs partly over an entity's older edges, which nobody can tell from outside |
+| LINE 3 — `opts.knots` | **FIXED; PINNED** | the text as ordered; thrown before decimation, nothing written or charged. KNOTS **KILLED** |
+| LINE 4 — the family | **BUILT; PINNED** | gen.ts `genOwnPoint` (the kind `own-point`, a sequence; genChain's draws untouched), `ownPoint.fuzz.test.ts` at the PR size; lifecycle.test.ts 'RQ2: a lane ended on an own point …' at the two points alone. Figures below |
+
+### The declared shift
+
+- **Rows and nothing else at an insertion.** The N-7 slice: 1 862 insertions, their outcomes and prints without the `shape` rows
+  equal line by line; 247 prints in 113 of the 600 cases hold rows. GOLDEN 045e8cc2… → d70d95c8….
+- **Four towns at CITY through S8**, base against tree (`chain/town-*`): vertices, edges, flags, every other row, the commit records without
+  their `roles`, and the report are equal; the rows are all of level 1:
+
+| town | rows | roots that move (first 12 digits, base → tree) |
+|---|---|---|
+| fusion 3 (the fusion run) | 10 | S4 72f911d7fb6d → 322053535afc, S5 7ce4581ea008 → 4c804f035a67, S8 eaf33d18dd5e → e8bec9ac2698 |
+| integrated 4 | 68 | S5 13397d960d7c → 3d4d984ad6ce, S6 06b2b110b4c1 → b86377707f0e, S8 2cd592625895 → 9fd843579b95 |
+| relief-60 2 | 79 | S5 5724d5e5d1df → 9b7fc81132ae, S6 f112a67e6f74 → 0f3de3f499e9, S8 2881a99ca706 → ac7c0b404a85 |
+| river 5 | 84 | S5 c05df722016b → a8988ff660d3, S6 97245e88be56 → c390a24d7bb8, S8 d3c9abe87642 → f96d5af350a3 |
+
+  The entry's 71 for 'fusion 3' is the flat town of the BASE registration at seed 3, whose S6 lays the district lines: 71 rows, all of level 1 (`run/town-integrated-3-*`), everything but the rows equal; S6 0db90a252f60 → 6a0b70072a88, S8 05ec4f77b4c0 → b060670420b2. Its S4 and S5 are the fusion run's.
+  Stage seconds, one run each and informative only: S5 4.3 / 4.1, 5.3 / 4.1, 33.3 / 34.3, 40.8 / 39.7 (base / tree).
+- **The loans.** M0-a-07: `planned.ts` `shapeRows` / `dropShape`, used in `sameAsOracle`, `doorsRecord` and netRecord.test.ts's `byOperations`.
+  M0-a-06: shape.test.ts `plant` adds the row where the vertex does not carry it, and its header; removals.test.ts 'split restoration with a
+  finer chain running THROUGH the vertex …', level 3 → 2 and the kerb's route through 2000,2000. No other file of theirs is touched.
+
+### The family `own-point`
+
+One step a batch through tx: 4 – 10 steps after the first, 10⁴ sequences a run. Free runs at seeds 11, 12 and 13: 0 failures but the refusals
+named here; at 664714501 one report of the oracle, which was the oracle's own error (below). PLAT_FUZZ_SEED=20261225, 5 000 sequences, the same generator on the base's source and on the tree's (it reads the arena, so the draws part once a row stands):
+
+| | base | tree |
+|---|---|---|
+| own points gone while their chain runs there | 1 425 | 0 |
+| a finer batch refused for a coarser level's index (N-s11-5's class): removals, stretches, rekeys | 54, 8, 15 | 23, 2, 6 |
+| a removal or stretch refused for clearance (Q237) | 6 | 8 |
+| insertions refused E_KEPT / E_DEGENERATE / E_INVARIANT | 3 374 / 80 / 2 | 3 038 / 41 / 0 |
+
+- **Measured as LINE 4 asks**, at that seed: with the write off the first failing case is the FIRST (sequence seed 16: 'across' lands (2291, 978)
+  on the base chain, no row); with M0-a-06's settlement off (relevel.ts `settleShapeRows` returns at once) it is the first too (the same sequence, at its first
+  stretch: two idle rows). VERTEX-LEVEL falls at case 8 964, LEVEL-VIEW at case 462.
+- The 31 refusals for a coarser level's index (23 removals, 2 stretches, 6 rekeys) read 'an L3 batch wrote the L2 index … outside its promotions and
+  demotions' or the same for another pair of levels: the text that round S22 (LINE 4) takes up in `rollback`. Counted and named here, not built. No insertion of
+  the family is refused with it on the tree (E_INVARIANT 0).
+- Nothing is left out for Q230 (M0-a-06 S14 is on this base). Refusal verdicts: the index class is LAWFUL, MAKE-IT-SUCCEED, M0-a-06 S13; Q237 is
+  LAWFUL and M0-a-06's; E_DEGENERATE `stretch` answers two points that name no stretch: UNLAWFUL, REFUSE (typed).
+
+### The oracle after a rekey (seed 664714501, sequence 108940852)
+
+NEAR at full strength went red in both projects on 'a missing shape row: own:2 at (3206, 2000) L2'. The entity passes the point with `kerb` on one side and
+`invisible` on the other; the family rekeys role by role; each step leaves either entity on one of the vertex's edges, so M1 ends the row, lawfully. The vertex
+stays: its two edges carry different roles, and rule 3 dissolves no such vertex. The source stands as it is; the oracle asked for too much. `renamed` now takes
+a point of the renamed entity off the ledger where its row is gone AND no role of the entity is on two of the vertex's edges. It is narrower than the trial form
+the managing session gave (`s21-oracle-rekey.diff`): a row that still stands stays on the ledger, and the points of other entities are untouched. Pins, two
+cases of shapeOracle.test.ts: a row lost by a rekey is still reported where ONE role passes; where the roles only meet, none is asked for, and the point outlives
+the other chains. What is left is one row, so a digest, that depends on how a map was made: queue row Q331 (M0-a-05 S24, with Q304); nothing is repaired here.
+
+### Refusals BEFORE → AFTER
+
+B-FUZZ and the fidelity family, 32 seeds (S18's list) at 10⁴ a property, the counted refusals; S18's table is this round's BEFORE:
+
+| property | before | after |
+|---|---|---|
+| random | 66 | 66 |
+| constructive | 18 | 18 |
+| mandatory | 28 | 28 |
+| fidelity | 0 | 0 |
+
+Equal seed by seed. At 5101, −6607 and 8101 every case was logged on the base and on the tree: 451 398 lines, the outcome and the print without the
+`shape` rows equal line by line; 47 046 of the tree's hold rows.
+
+### The round's mutant table (36 trials; the lane mirror, isolation proven; `dev/mutants.py` and `dev/mut2.py`, each file restored from the tree and compared after its run; `mutants/table.txt`, `table2.txt`)
+
+NO-WRITE 40, EVERY-OWN-POINT 3, J776-BOTH-SIDES 28, LEVEL-VIEW 2, LEVEL-VIEW-ROWS 2, VERTEX-LEVEL 2, FINER-BENDS 1, TIE-HIGHER 1, ONE-HALF 4,
+OTHER-HALF 7, NO-BENDS 18, EVERY-PATH-VERTEX 22, HOT-PIXEL-0 10, EXACTLY-TWO 5, FIRST-ENTITY 1, NO-OTHER 2, UNFLAGGED 7, TWICE 1, STOPS-PLACED-ONLY 1,
+SPLIT-HALF 2, SPLIT-HALF-GAINS 7, ROUTE-UNDO 5, SPLIT-UNDO 1, KNOTS 1, O-MISSING-OFF 4, O-IDLE-OFF 1, O-EXTRA-OFF 1, O-ANY-ENTITY 1, O-GONE-OFF 1,
+SETTLE-OFF 24, O-REKEY-KEEPS-ALL 1, O-REKEY-DROPS-ALL 1, O-REKEY-STANDING-DROPPED 1, O-REKEY-OTHERS 1 — all KILLED (the number of red tests at
+1 000 runs, seed 7, the two rings left out for their time; the four O-REKEY on shapeOracle.test.ts alone). FINER-BENDS and TWICE survived
+their first trial: the pins 'a finer vertex the farthest from the segment splits no span' and 'a second role … through the same own point' were added for them.
+
+### Notes for the session
+
+| id | note | for |
+|---|---|---|
+| N-s21-1 | THE GAP LINE 1's loan names: a loaded subdivision carries no mark on its own points until the loader writes the row (Q298). `loadSubdivision` has no caller under any src/. | M0-a-07 S5, before the first caller |
+| N-s21-2 | An entity given again with a point more than 36.8 cm from every vertex of its own older run splits that run there and leaves a FLAGGED vertex between its own rows alone (support.ts's `dissolvableProblems` names it: c0 (200, 2000) – (3800, 1944), then (385, 1996) – (1561, 1979), leaves (385, 1997)). A later removal that touches it dissolves it. The base does the same; `ownShapeVertex` reads this op's own pairs only, and the entry keeps it unchanged; the row does not apply (no other entity is there). Nothing drawn commits an invalid arena for it. | the session: Q-row or no work |
+| N-s21-3 | One insertion of the 351-point ring across 351 short lines takes 22 s, base and tree alike (the ring alone 0.05 s). | whoever takes Q130's residue |
+| N-s21-4 | buffer.test.ts (M0-a-08), 'Q211: the chain the scratch overlay finds no route on gives one ring …': red on the base as on the tree; the overlay rung returns ok where the test expects `insert: no route from …`. Read, not run without it: M0-a-05 S18's router finds the route (its notes: Q211's chain red on its base, green on its tree). | M0-a-08's test, or S18's list of re-pins |
+| N-s21-5 | The records of the four loaned test files (M0-a-06's and M0-a-07's) are not written by this lane. | the managing session |
+
+### Gates (the tree, this round's final files)
+
+- `install --frozen-lockfile`, `lint` (its probe-red check with it) and `build`: exit 0. Content scan: 0 unreviewed.
+- NEAR at full strength, PLAT_FUZZ_SEED=664714501, on a copy of the tree (`run/near`: this folder, shape.test.ts, removals.test.ts, netRecord.test.ts and the
+  two loadSubdivision files): 1 178 passed, 2 red, both the family's one case (one a project), the oracle's error above. After the cure the whole folder again in
+  the tree, same seed, full strength (`run2/near`): 1026 / 1026, the family green in both projects.
+- THE UNDO ORACLE (PLAT_UNDO_ORACLE=1, seed 20261225, 1 000 runs) over the folder with the door's two tests: 524 / 524 (`n7/undo.log`; before the cure, which is test code).
+- THE SCAN TESTS (38 files at 1 000, seed 20261225): 962 / 969. The 7 red: the six of derived, ladder and ladderfuzz.test.ts and vertexcontact.test.ts 'draw 1525', below.
+- RELATED@1000 (PLAT_FUZZ_SEED=20261225, 574 files): 9 229 passed, 19 red, none this round's:
+  - THE LANDING OF M0-a-05 S18, six source-reading tests of arr/bands: derived.test.ts (Q191's fixed case) [100, 79, 343, 1394, 194, 195]; ladder.test.ts LINE 4 (i)
+    main 222 bandUnion 'the second rung did not run', (iii) 1 for 2, (v) 3 for at least 4; ladderfuzz.test.ts LINE 6 (A) 0 for above 0, and [] for the five rows
+    from [222, bandUnion, null].
+  - S18's declared shift: hardening.test.ts 'Q58's partner', vertexcontact.test.ts 'draw 1525'. (layout's q133.test.ts, declared with them, is green on this base and on the tree.)
+  - S18 on M0-a-08 S6's later pin: buffer.test.ts 'Q211: the chain the scratch overlay finds no route on …' — the overlay succeeds, so the refusal the test asks
+    for first is gone. On no declared list: FOR THE SESSION, N-s21-4.
+  - Q152's six (closing ×2, dryrun, hardening-s15, restage ×2); Q296's two (trim.test.ts); bench/test/site/summary.test.ts's canary.
+  - THE COPY'S: ladder-coverage/entry.test.ts asks for a path under plat/; in the tree 6 / 6 green.
+  Run alone on the base at the same seed (`run2/base-reds.json`): the bands ones but S18's six, buffer and the canary, 10 red there with the same messages word for word; trim's two likewise (`run2/trim-base.log`).
+- Not run: the whole suite; the nightly sizes; Mac-only legs (none is this round's).
+
+A process note: the second seat ran one `git status --short` and one `git log --oneline` before it had read the brief's rule against git; nothing was written by it.
+
+## Closing check of S21 (lane `check/M0-a-05-close-s21`, 2026-12-25; verdict PASS in `checks/M0-a-05-s21.md` — the four lines of the round confirmed; gates green; the census equal base / tree / write-off; no blocker)
+
+Two seats of one lane with the waiter between them (J714), in a Claude Code cloud container
+(linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0). The checker's own base copy, mirrors, mutants, probes and
+chains under `/home/user/maps-scratch/waves/check-M0-a-05/s21/` (`plan.md` written before the author's notes were read).
+Mutants: 33 of the checker's (`mut/mut.py`) and one composite (`supp/mutx.py` c05) — 28 KILLED in the kill set at 1 000
+runs (seed 20261225), m30 at full strength (the family, case 5694), c05 by its pin; m05 equivalent (row 3); m21, m26b and m27b
+alive (rows 1 and 2). Re-measured: NEAR at full strength in the tree, seed 771204019, 26 files, 1229 / 1229; the family at 10⁴
+at seeds 5150117, 88120431 and 771204019; the census of bfuzz.test.ts at 10⁴ a property at seeds 5150117, 88120431 and
+20261225 on the base, the tree and the tree with the write off — counted refusals 3 / 1 / 1, 0 / 1 / 0, 1 / 0 / 0 (random /
+constructive / mandatory) on all three sides, 272 760 logged insertions with no outcome that differs base / tree and no line
+that differs base / write-off; the source-reading tests @1000 (38 files: 962 passed, the 7 red S18's six with the brief's
+numbers and vertexcontact 'draw 1525'); RELATED@1000 (574 files, seed 20261225: 9234 passed, 18 red, each on a declared list or
+shown equal on the base: rows 6 and 7). With the write off the family's first failing case is its FIRST sequence (seed
+20261225, counterexample [16]: 'a missing shape row: own:1 at (2291, 978) L2'); with M0-a-06's settlement off the same
+sequence at its first stretch ('an idle shape row …: the vertex carries no split flag', 'one shape row too many …'). The rows
+below are notes, none a blocker:
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s21-c1 | **Two of the three oracles are pinned in themselves, not in the composite.** shapeOracle.test.ts's pins of 'one too many' and of the idle row ask `extraRows` and `idleRows`; only the pin of the missing row also asks `dissolvableProblems`. So `extraRows` or `idleRows` taken out of `shapeProblems` (m26b, m27b) stays green in the kill set, the family at 10⁴ and the folder with the loans at 1 000 — with a sound source nothing plants a fault and asks the composite. The entry's mutants (each oracle reporting nothing: m25, m26, m27) die. The wiring is live: c05's pin and m09 / m31 in the family fail THROUGH `shapeProblems` ('one shape row too many', 'an idle shape row'); x2 (m09 with `extraRows` out of the composite) leaves the family green at 1 000 runs, so the composite is its one guard against a row too many; x4 (m31 with both out) still fails at the sequence's end on the kernel's own clause ('references-resolve: the shape row … guards nothing'), so an idle row has a second guard. Not equivalent; test wiring, no code path of the product. | two lines: `expect(dissolvableProblems(p)).toEqual([...])` in the pins 'a row planted at a plain crossing …' and 'an idle row …' | M0-a-05 S22 (the next round in this folder), else M4 |
+| N-s21-c2 | **'Non-indexed rows' has no pin, and the reading is the session's.** `writeShapeRows` (and the oracle beside it) leaves out the entities of the chain's indexed rows, as the entry words it; the one indexed edge role is `gate_opening`, and no test gives a chain such a row through an own point, so m21 (the indexed rows' entities included) is alive everywhere. Not equivalent in principle: a chain whose only row is a `gate_opening` gets no row in the tree, so its own point on another chain's run is held by nothing; `settleShapeRows` (M0-a-06) reads every edge row of the entity, indexed or not, and would settle such a row like any other. Item 997 says 'a chain of several entities writes one row for each that meets this' and does not name indexed rows. | the session rules whether an indexed-only entity's point is to be held; then one pin either way (a chain with a `gate_opening` row of an entity of its own through a split own point) | the session; the pin M4 |
+| N-s21-c3 | **m05 is equivalent.** The guard `p.vertices.level[v] > n` in `writeShapeRows` repeats what `ownVertices` (no finer vertex on a path) and the landings (a finer vertex landed on is promoted) already give: probe p05, a throw there for any own vertex finer than the batch, is never reached in the folder with the loans at 1 000 runs (588 / 588) nor in the family at 10⁴ at seeds 20261225 and 771204019. The entry's mutant — the vertex's level read nowhere, c05 — dies by its pin ('… passed over — no L1 row on an L3 vertex'). | none (a second guard) | — |
+| N-s21-c4 | **`ownVertices` also walks the path between two vertices the route visits twice**, with no landed point between them; the entry names 'two consecutive landed points, or a landed point and a vertex the route visits twice'. It can add only a bend of this insertion's own route, under the same four conditions, and the oracle's ledger walks the same spans. No case of the family reports it. | name the third span in the function's comment and in C-0711's text, or a pin (a figure of eight bent onto a split vertex between its two passes) | M4 |
+| N-s21-c5 | **A QUESTION FOR THE MANAGING SEAT (rule (8), J825 (3), J871).** L-1241 discloses two readings beyond what the entry names: the first lines of `docs/validation/spec-a06-s12-2026-12-22/probe/bend.mts` and the top-level key names of `round-a05-s21.json`. Neither seat of the closing check opened either. By the row's own account neither holds research, capture or reference data. The verdict on every line of code is in `checks/M0-a-05-s21.md` §1. A process note beside it: the build lane's second seat ran `git status --short` and `git log --oneline` once each, read-only, disclosed. | the managing seat's ruling on the row | the session |
+| N-s21-c6 | **FOR THE SESSION (another item's test; the build lane's N-s21-4 confirmed).** packages/kernel/test/arr/booleans-buffers/buffer.test.ts 'Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause' is red at PLAT_FUZZ_RUNS=1000, PLAT_FUZZ_SEED=20261225, alone at one worker, on the round's BASE and in the tree with one message (`expected { ok: true, … } to match object { ok, code, … }`; 27 passed, 1 failed on each side). On no declared list. | M0-a-08's pin re-read against S18's router, or the red added to S18's declared list | the session |
+| N-s21-c7 | **FOR THE SESSION (the declared list).** layout's districts/q133.test.ts, declared red on this base with S18's shift, is green at PLAT_FUZZ_RUNS=1000, PLAT_FUZZ_SEED=20261225 on the base (8 / 8) and in the tree (8 / 8). Q296's two of growth/s5cd/trim.test.ts are red with the same numbers on both (`[14, 11]` for `[13, 11]`; `[8, 6]` for `[9, 9]`). | the list corrected, or the strength at which q133 is red named | the session |
+| N-s21-c8 | **The lawful-input refusals this lane met (J264, J290), none moved by the round.** bfuzz.test.ts at 10⁴ a property, 'insert: no route … keeps clearance (§3.10) within the fidelity bound (N-43); class … (notBuilt #2, M4)': seed 5150117 — random W (43, 1980) – (1092, 144), P (2619, 377) – (2996, 3627), S (3317, 1767) – (926, 3553); constructive E (optional); mandatory S (428, 3575) – (1307, 957); seed 88120431 — constructive S (30, 3970) – (1511, 445); seed 20261225 — random E (818, 2294) – (642, 2074). LAWFUL, MAKE-IT-SUCCEED: the residual of S16 / S18, equal on the base. In the family at 1 000 sequences, seed 20261225: 6 removals refused 'an L\d batch wrote the L\d index … outside its promotions and demotions' (LAWFUL, MAKE-IT-SUCCEED; the fault the brief gives to round S22, LINE 4) and 2 for clearance (Q237, M0-a-06's). | as routed: notBuilt #2's residual; S22 LINE 4; Q237 | M0 (S22; M0-a-06), M4 |

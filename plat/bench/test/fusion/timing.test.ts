@@ -15,7 +15,7 @@ const sampler = (): Promise<Sampler> => Promise.resolve({ stop: () => Promise.re
 const built = (extra: TimeBatchOptions = {}): TimeBatchOptions => ({ idleMs: 0, machine: quiet, sampler, calibrate: () => 100, referenceScore: 100, host: HOST, ...extra });
 
 describe('the fusion gate’s time clause: the harness and its record (judged only in the timing phase)', () => {
-  it('the register row: ≤ 100 ms, in Node and Chromium’s worker, on a miss the budget re-declared, lanesInfillOnly only on a new yes of the owner (C-0082, C-0562)', () => {
+  it('the register row: ≤ 100 ms, in Node and Chromium’s worker, on a miss the budget re-declared, lanesInfillOnly only on a new yes of the owner (C-0082, C-1166)', () => {
     expect(GATE_ROW).toMatchObject({ budget: 100, unit: 'ms' });
     expect(GATE_ROW.measuredAt).toMatch(/Chromium/);
     expect(GATE_ROW.changeOnMiss).toMatch(/re-declared at the measured p95/);

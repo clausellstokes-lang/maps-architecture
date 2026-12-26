@@ -781,7 +781,7 @@ margin (10 when zoomed to a district), legend auto-placed in the corner covering
 
 ## §9 Reading record
 
-* **Class map:** `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/code/mfcg/classes.tsv`
+* **Class map:** `/private/tmp/claude-502/-Users-owner-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/code/mfcg/classes.tsv`
   (609 markers: every `__name__` and enum marker, with byte ranges; validated — every one of the 228 app classes starts at its own
   constructor and is registered immediately after it). **Extraction script:** `…/scratchpad/code/mfcg/extract.py` (marker map,
   line-break-tolerant marker and constructor regexes, static-initialiser statements attached from the boot region, prettifier
@@ -818,7 +818,7 @@ Corrections (this section supersedes the passages named): (1) **§0 #9's rural r
 river is rural when it has no bridge-site candidate — a candidate is a course vertex from the third to the second-last with
 an inner cell on either side, the watergate vertices excluded — which is what §2.6 already says. (2) **§9's scratchpad path**
 names the reader session (`3fbc58a0…`); the extracts this review used are the mirror at
-`/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/code/mfcg/classes/`.
+`/private/tmp/claude-502/-Users-owner-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/code/mfcg/classes/`.
 The PLAUSIBLE items of §8–§9 stay PLAUSIBLE and none is carried into the design.
 
 ## Fable review (2026-09-27) — B-code/mfcg (critic)

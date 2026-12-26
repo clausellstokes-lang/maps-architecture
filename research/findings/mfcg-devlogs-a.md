@@ -100,7 +100,7 @@ so the mesh covers the **whole map**, not only the built-up area.
 **[INFERRED]** The degree-3 junctions and the convex-ish cell shapes of the early maps are the
 signature of a **Voronoi diagram / its dual Delaunay triangulation**. The 2017 open-source ancestor
 (TownGeneratorOS, published in devlog 6592) is the place to confirm the exact construction; a commenter
-(Glidias, 22717) refers to "the voronoi structure/neighbours" as if it were common knowledge, and
+(22717) refers to "the voronoi structure/neighbours" as if it were common knowledge, and
 watabou does not correct him. Reproduction confidence for "Voronoi-like planar subdivision" is high;
 for the *specific* seeding and relaxation, low.
 
@@ -174,7 +174,7 @@ yields triangular children.
 **Interim mitigations.** (a) 2062: an alternative mode that **hides individual buildings** ("Block
 view") offered explicitly "for those of you who are annoyed by triangular houses"; (b) 0.4.3/0.5.0:
 replace the lot polygon with the **largest inscribed rectangle** (§2.4) so the *drawn* building is
-rectangular even when the lot is not — which is precisely what commenter `agnate` (1367) proposed:
+rectangular even when the lot is not — which is precisely what a commenter (1367) proposed:
 "make the building lots triangular, but the buildings themselves would be square… if you draw the
 triangle shape as the fence, you could draw rectangles inside".
 
@@ -343,7 +343,7 @@ plaza? — 1579's link would say); whether the citadel displaces wards or is see
 
 ### 2.9 Central plaza and market placement
 
-**[STATED]** (3091 comment thread, in reply to `llynglas` who complained that multiple plazas end up
+**[STATED]** (3091 comment thread, in reply to a user who complained that multiple plazas end up
 adjacent and that plazas should be rectangular): "It doesn't happen too often because **that's exactly
 the criteria for a market placement: to be not adjacent to the central plaza**. When there are no
 better place for it though, it does get accepted. **I can change it to discard such layouts but it will
@@ -377,7 +377,7 @@ It's a ward with gate-related venues — some taverns, cheap shops etc. People a
 same is true for other ward types as well: a craftsmen ward doesn't consist entirely of workshops,
 there are also pubs, churches etc.**" And on the craftsmen dominance: "Medieval cities were all about
 crafts and trade… They usually worked and lived at the same place, having a living space at the back of
-the workshop or above it." Repeated to `Colt Hack` in 46967: "the name of this one is supposed to be
+the workshop or above it." Repeated to a user in 46967: "the name of this one is supposed to be
 treated as a **hint, not as a literal explanation** what is there."
 
 **Ward type list [SHOWN]** — from the 0.5.5 legend box (59798/01), which is definitive and ordered:
@@ -852,9 +852,9 @@ map icon on it) and **MFCG will build a plan of that settlement taking into acco
 location**. And vice versa: you can click the **'Overworld'** button in MFCG and for the current city
 FMG will generate a world around it with rivers and oceans, neighboring towns and states."
 
-**Known defects from the comment thread.** `Glidias`: "the roads and coastlines **don't tally exactly**
+**Known defects from the comment thread.** One user: "the roads and coastlines **don't tally exactly**
 with the overworld. So it's hard to do seamless transition from overworld to actual city as a single
-world in itself." `Distraction Tactics`: the World→City→World round trip loads a *different* world each
+world in itself." Another user: the World→City→World round trip loads a *different* world each
 time; watabou: "I'm pretty (like ~90% :)) sure that World→City→World should work as expected… Maybe
 we've broken something." → the round trip is **URL-parameter-based and lossy**; only a small vector
 (size, location, presumably water/river flags and a seed) crosses the boundary.
@@ -1011,33 +1011,33 @@ distance fog matched to a gradient skybox; ground is a coarse triangulated plane
 
 ## 5. Useful facts from the comment threads
 
-- **`agnate` (1367)** proposes triangular lots with rectangular buildings inside — "if you draw the
+- **A user (1367)** proposes triangular lots with rectangular buildings inside — "if you draw the
   triangle shape as the fence, you could draw rectangles inside" — which is effectively the
   largest-inscribed-rectangle approach shipped in 0.4.3/0.5.0.
-- **`llynglas` (3091)** raises adjacent plazas and non-rectangular plazas; watabou's reply gives the
+- **A user (3091)** raises adjacent plazas and non-rectangular plazas; watabou's reply gives the
   market-placement criterion and the rejection-cost argument (§2.9). Plaza rectangularity was not fixed
   until 0.6.0.
 - **`watabou` (11802)** gives the bitmap ceiling: "creating bitmap images larger than ~8MP is
   problematic."
 - **`watabou` (11802)** gives building counts: >50 in a small town, "hundreds" in a large one — and
   rejects per-building numbering on that basis.
-- **`Beloid` (11802)** asks how the generator works; watabou points to
+- **A user (11802)** asks how the generator works; watabou points to
   `reddit.com/r/proceduralgeneration/comments/668sqb/…/dggkhnr/` — "**Here is my comment where I outline
   how the generator works… It's rather old and since then I've added many features, but the general
   approach is still the same.**" **This is the single highest-value uncaptured source referenced in the
   slice.**
-- **`dracodruid` / `com2kid` (34104)** ask what "Continuous" does; watabou's reply is the best available
+- **Two users (34104)** ask what "Continuous" does; watabou's reply is the best available
   description of the per-district parameter set (§2.10).
 - **`watabou` (34104)** on performance: "On my decent, but pretty old MacBook Pro (2013, 8Gb) it never
   takes longer than a fraction of second to generate even a large city. There may be some memory leaks
   though depending on a browser."
-- **`Colt Hack` (46967)** reports gate wards appearing "in the centre of town… or there are more than
+- **A user (46967)** reports gate wards appearing "in the centre of town… or there are more than
   seems right"; watabou defends the concept but concedes "I'm planning to **replace them all with
   something more subtle in the future**" — foreshadowing the 0.7.0 district system.
-- **`Glidias` (22717)** requests a JSON export exposing "the **voronoi structure/neighbours**" and
+- **A user (22717)** requests a JSON export exposing "the **voronoi structure/neighbours**" and
   proposes BVH culling for 3D; watabou does not dispute the Voronoi characterisation.
-- **`Glidias` / `Distraction Tactics` (46967)** document the FMG round-trip defects (§2.26).
-- **`Ealiom` (11802)** requests higher-resolution export; answer is the 8MP limit + SVG.
+- **Two users (46967)** document the FMG round-trip defects (§2.26).
+- **A user (11802)** requests higher-resolution export; answer is the 8MP limit + SVG.
 - **`watabou` (1367)** first states the village-generator plan (§4.9).
 - **`watabou` (22717)** on why the paid product would be desktop, not web: "It would be much harder for
   me to implement a commercial (i.e. paid) version as a web app, than as a desktop app."
@@ -1123,7 +1123,7 @@ documentation, not content to reuse). Fetch logs: `research/external/fetch-log.j
 
 ### E1. What the sources say
 
-**E1.1 "Continuous" layout option (itch 422446, watabou replying to com2kid on the 0.5.3 devlog) `[STATED]`.** Every
+**E1.1 "Continuous" layout option (itch 422446, watabou replying to a user on the 0.5.3 devlog) `[STATED]`.** Every
 district has a parameter set that shapes its layout — the creator names "how regular is the grid of its alleys" and
 "how big are the buildings" — so different parts of a city look visibly different. That can look wrong at a street
 whose one side has tiny buildings and the other huge ones. With Continuous checked the generator "tries to change

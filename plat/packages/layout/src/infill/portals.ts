@@ -5,7 +5,8 @@
 // vertex carries ('portal', portal id); a planned end inside the portal gap of an existing portal — max(6 m, 2 × the
 // wider lane's width), cut.settings' cells — slides out of it (§4.6 step 7). The planner and the ladder slide it with
 // one arrival band (the planner's `arrivalDot2`, `arrivesSquare`, imported by ladder.ts), one reach rule with one
-// floor (the planner's: a near-parallel ray reaches no spine, J424) and one kept difference: the ladder's `slideEnd`
+// floor (the planner's: a near-parallel ray reaches no spine, J424), one reading of what a portal reserves (the
+// planner's `portalReach`, Q108) and one kept difference: the ladder's `slideEnd`
 // re-derives the slid end's kerb point on the candidate's rings where the planner's reads its sides.
 // When a lane is removed its portal leaves the Seam and its end vertex loses its role and dissolves, so the spine reads
 // exactly as it did before the lane (`removeLane`).
@@ -132,9 +133,11 @@ function chainLine(p: Plat, key: PlatKey, wayId: Id): { runs: LatticePoint[][]; 
  * over every seam holding the way) and, at each END vertex of the run that another way chain held by a seam passes
  * through or ends at, that chain's portals within reach of the vertex (their arc distance along that chain from the
  * vertex under `reachCm` of their lane's width) — each placed AT the shared vertex: its position on the spine's own
- * line through the vertex, clipped at the run's end. So an end planned on the spine within a portal's gap of the
- * vertex slides off it (or the cut takes its next rung), as the row reads the vertex on both chains. `bounding` is
- * true when the spine's own chain is a seam's or a chain through an end vertex carries such a portal.
+ * line through the vertex, clipped at the run's end; `pastCm` says how far past the vertex it stands along its chain, so
+ * it reserves its gap less that distance (`portalReach`; queue row Q108). So an end planned on the spine nearer such a
+ * portal than the gap, measured through the vertex, slides off it (or the cut takes its next rung), as the row reads the
+ * vertex on both chains. `bounding` is true when the spine's own chain is a seam's or a chain through an end vertex
+ * carries such a portal.
  */
 export function spinePortals(
   p: Plat,
@@ -158,8 +161,9 @@ export function spinePortals(
       const { line } = chainLine(p, key, other);
       const sv = lengthAt(line, q);
       for (const kp of kerbPortals(p, key, seam, other, extra)) {
-        if (!(Math.abs(lengthAt(line, kp.at) - sv) < reachCm(kp.laneWidthCm))) continue;
-        portals.push({ at: q, laneWidthCm: kp.laneWidthCm });
+        const pastCm = Math.abs(lengthAt(line, kp.at) - sv);
+        if (!(pastCm < reachCm(kp.laneWidthCm))) continue;
+        portals.push({ at: q, laneWidthCm: kp.laneWidthCm, pastCm });
         across += 1;
       }
     }

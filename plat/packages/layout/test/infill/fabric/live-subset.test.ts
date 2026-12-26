@@ -9,27 +9,29 @@
 //   (P-b) the same with each old address's `~1` held by a live entity under a foreign lineage: every address `~2` — the
 //         suffix chain is still walked whole past the entry already listed;
 //   (P-c) the subset itself, seen through a pass-through wrapper of `@plat/model`'s mint: no one-record mint of the
-//         P-a, P-b and P-d runs is handed an entry or an id twice, and some are handed a retired entry (the case is
-//         reached) — red on a subset that doubles an entry whatever the mint does with it;
+//         P-a, P-b and P-d runs, nor of one whose records meet an entry on each chain alone, is handed an entry or an id
+//         twice, and some are handed a retired entry (the case is reached) — red on a subset that doubles an entry whatever the mint does with it; and the list's ORDER is that
+//         of the first reach: the record's dup chain, then its `~k` chain, each entry once (queue row Q176 (b)), worked out
+//         here from the whole live list as it stands at that call, never by asking the index;
 //   (P-d) J741's two further shapes of an entry on both chains: a retired entry at the lineage reached holding the
 //         natural address's `~1` (the natural held under a foreign lineage), and a survivor on the `dup` chain holding
 //         `~1` of the address the chain ends at (that address held under a foreign lineage) — every address `~2`.
-import { lineageHash, type BatchRecord, type LiveEntry, type Minted } from '@plat/model';
+import { addressOf, lineageHash, type BatchRecord, type LiveEntry, type Minted } from '@plat/model';
 import { describe, expect, it, vi } from 'vitest';
 import { runFixture, twoDistricts } from './support.js';
 
-const seen = vi.hoisted(() => ({ on: false, lists: [] as LiveEntry[][], records: null as { rec: BatchRecord; minted: Minted }[] | null }));
+const seen = vi.hoisted(() => ({ on: false, calls: [] as { rec: BatchRecord; list: LiveEntry[] }[], records: null as { rec: BatchRecord; minted: Minted }[] | null }));
 
 vi.mock('@plat/model', async (importOriginal) => {
   const orig = await importOriginal<typeof import('@plat/model')>();
   return {
     ...orig,
-    // The real mint, handed the same entries; while the test's flag is on, each one-record call's live list is kept
-    // (and, while `records` is set, each one-record call's record and what it minted).
+    // The real mint, handed the same entries; while the test's flag is on, each one-record call's record and live list are
+    // kept (and, while `records` is set, each one-record call's record and what it minted).
     mint: (...args: Parameters<typeof orig.mint>) => {
       const [batch, live, tombstones, seedKey] = args;
       const list = [...live];
-      if (seen.on && batch.length === 1) seen.lists.push(list);
+      if (seen.on && batch.length === 1) seen.calls.push({ rec: batch[0], list });
       const out = orig.mint(batch, list, tombstones, seedKey);
       if (seen.records !== null && batch.length === 1) seen.records.push({ rec: batch[0], minted: out[0] });
       return out;
@@ -38,6 +40,42 @@ vi.mock('@plat/model', async (importOriginal) => {
 });
 
 const key = (e: LiveEntry): string => `${String(e.lineage[0])},${String(e.lineage[1])}`;
+
+/**
+ * The live entries one fresh record can collide with, in the order they are first reached (the promise of
+ * `LiveIndex.relevant`, read from its words): those at the lineage of the record's key, then at dup 1, 2, … while a live
+ * non-retired entry holds the one before; then those at the natural address of the lineage reached, at its `~1`, `~2`, …
+ * while one holds the address before. Within one lineage or address, the live list's order. `again`: an entry was met again
+ * after another was listed; `apart`: some entry is on the dup chain alone and some on the ~k chain alone.
+ */
+function firstReach(rec: BatchRecord, live: readonly LiveEntry[]): { order: LiveEntry[]; again: boolean; apart: boolean } {
+  const order: LiveEntry[] = [];
+  let again = false;
+  const reach = (at: readonly LiveEntry[]): void => {
+    for (const e of at) {
+      if (!order.includes(e)) order.push(e);
+      else if (order[order.length - 1] !== e) again = true;
+    }
+  };
+  let at: LiveEntry[];
+  let h = lineageHash(rec.key);
+  for (let dup = 1; ; dup += 1) {
+    at = live.filter((e) => e.lineage[0] === h[0] && e.lineage[1] === h[1]);
+    reach(at);
+    if (at.every((e) => e.retired === true)) break;
+    h = lineageHash({ ...rec.key, dup });
+  }
+  const dupChain = [...order];
+  const tilde: LiveEntry[] = [];
+  const natural = addressOf(rec.kind, h, rec.key.arena);
+  for (let k = 0; ; k += 1) {
+    at = live.filter((e) => e.id === (k === 0 ? natural : `${natural}~${String(k)}`));
+    if (at.length === 0) break;
+    reach(at);
+    tilde.push(...at);
+  }
+  return { order, again, apart: dupChain.some((e) => !tilde.includes(e)) && tilde.some((e) => !dupChain.includes(e)) };
+}
 
 describe('S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741)', () => {
   const first = twoDistricts();
@@ -72,6 +110,11 @@ describe('S8 beside retired live entries: the subset mint lists each entry once 
     expected3.set(minted.identity.id, `${minted.natural}~2`);
   }
   const survivorOnChain = (): LiveEntry[] => own.flatMap((e) => moved.get(key(e)) ?? [e]);
+  /**
+   * The same survivors at their own addresses, and each such X held under a foreign lineage: the record that takes dup 1
+   * reaches its survivor on the dup chain ALONE and X's holder on the ~k chain alone, so the list tells which chain leads.
+   */
+  const apart = (): LiveEntry[] => [...own, ...[...moved.values()].map(([, holder]) => holder)];
 
   it('the fixture mints enough entities to read', () => {
     expect(own.length).toBeGreaterThan(20);
@@ -104,27 +147,61 @@ describe('S8 beside retired live entries: the subset mint lists each entry once 
     expect(out).toEqual(whole);
   });
 
-  it('(P-c) every one-record mint of those runs is handed no entry and no id twice, and some are handed a retired entry', { timeout: 300_000 }, () => {
+  it('(P-c) every one-record mint of those runs is handed no entry and no id twice, in the order of the first reach — the dup chain, then the ~k chain — and some are handed a retired entry', { timeout: 600_000 }, () => {
     const errors: unknown[] = [];
-    seen.lists.length = 0;
-    seen.on = true;
-    try {
-      for (const extra of [retired(), [...retired(), ...squatters()], retiredAtTilde(), survivorOnChain()]) {
-        const f = twoDistricts();
-        try {
-          runFixture(f, { live: [...(f.input.live ?? []), ...extra] });
-        } catch (e) {
-          errors.push(e);
-        }
+    let calls = 0;
+    let retiredSeen = false;
+    let longer = 0;
+    let metAgain = 0;
+    let eachAlone = 0;
+    /** A run's one-record mints beside `live` (the same entry objects for every run of one case). */
+    const mints = (live: LiveEntry[], wholeLiveMint: boolean): (typeof seen)['calls'] => {
+      const f = twoDistricts();
+      seen.calls = [];
+      seen.on = true;
+      try {
+        runFixture(f, { live, ...(wholeLiveMint ? { faults: { wholeLiveMint } } : {}) });
+      } catch (e) {
+        errors.push(e);
+      } finally {
+        seen.on = false;
       }
-    } finally {
-      seen.on = false;
+      return seen.calls;
+    };
+    for (const extra of [retired(), [...retired(), ...squatters()], retiredAtTilde(), survivorOnChain(), apart()]) {
+      const live = [...base, ...extra];
+      const subset = mints(live, false);
+      // The subset first, so a list that names one entry twice is reported whatever the mint does with it.
+      const doubled = subset.filter(({ list: l }) => new Set(l).size !== l.length || new Set(l.map((e) => e.id)).size !== l.length);
+      expect(doubled.map(({ list }) => list.map((e) => e.id))).toEqual([]);
+      calls += subset.length;
+      retiredSeen ||= subset.some(({ list }) => list.some((e) => e.retired === true));
+      // The same run whose every mint reads the whole list (P-a, P-b, P-d: the same run): its n-th call's list is the live
+      // set as it stands at the subset run's n-th call.
+      const whole = mints(live, true);
+      expect(whole.map((c) => c.rec)).toEqual(subset.map((c) => c.rec));
+      // An entry given to both runs is named by its place in `live` (its identity); one the run minted, by its id, which
+      // no other live entry holds.
+      const place = new Map(live.map((e, i) => [e, i]));
+      const name = (e: LiveEntry): string => (place.has(e) ? `live ${String(place.get(e))}` : `minted ${e.id} ${key(e)}`);
+      const wrong: { handed: string[]; first: string[] }[] = [];
+      subset.forEach(({ rec, list }, n) => {
+        const { order, again, apart: each } = firstReach(rec, whole[n].list);
+        if (order.length > 1) longer += 1;
+        if (again) metAgain += 1;
+        if (each) eachAlone += 1;
+        const row = { handed: list.map(name), first: order.map(name) };
+        if (row.handed.join() !== row.first.join()) wrong.push(row);
+      });
+      expect(wrong.slice(0, 3)).toEqual([]);
     }
-    // The subset first, so a list that names one entry twice is reported whatever the mint does with it.
-    const doubled = seen.lists.filter((l) => new Set(l).size !== l.length || new Set(l.map((e) => e.id)).size !== l.length);
-    expect(doubled.map((l) => l.map((e) => e.id))).toEqual([]);
-    expect(seen.lists.length).toBeGreaterThan(4 * own.length - 1);
-    expect(seen.lists.some((l) => l.some((e) => e.retired === true))).toBe(true);
+    expect(calls).toBeGreaterThan(4 * own.length - 1);
+    expect(retiredSeen).toBe(true);
+    // The order is really asked: lists of two and more, and entries met again after another was listed.
+    expect(longer).toBeGreaterThan(own.length);
+    expect(metAgain).toBeGreaterThan(own.length);
+    // … and lists with an entry on the dup chain alone and one on the ~k chain alone, which tell the chain that leads.
+    expect(eachAlone).toBeGreaterThan(20);
     expect(errors).toEqual([]);
   });
 

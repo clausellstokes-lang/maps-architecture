@@ -6,6 +6,11 @@
 // workers share the agreement (C-0206); the placement is C-0122's. Each operation's seed is `arr/agreement/<op>`'s
 // fixed H32 seed unless PLAT_FUZZ_SEED replays another, printed with its replay command in the verdict's line and
 // messages; the counted oracle refusals are capped at max(1, ⌈0.001 × runs⌉) per size (L18; Q97; `runAgreement`).
+// WHAT BINDS WHERE (hardening round S6; J264, Q212): at every seed and size no refusal of ours reaches a caller, no overlay
+// is refused by a fault of the arrangement's own, no comparison fails, no output is invalid and the guard is met; the
+// oracles' counted refusals and N-40's 1 % per source bind on the family's own draw and are reported at a replay seed.
+// The line of a green run is read with `--reporter=verbose` (the default reporter prints no console line of a passing
+// test), or from the file PLAT_FUZZ_COUNTS names (its `seed` field).
 import { beforeAll, describe, it } from 'vitest';
 import { loadOracles } from '../../../src/oracles/index.js';
 import { insetCaseArb, judgeInset, judgeOffset, offsetCaseArb, runAgreement, TIMEOUT } from './support.js';

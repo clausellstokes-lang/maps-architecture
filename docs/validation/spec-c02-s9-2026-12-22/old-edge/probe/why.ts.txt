@@ -1,0 +1,9 @@
+// node why.mjs <merge> files... : each merged re-offset outline that is refused, and what refuses it
+import { replay } from './rep.ts'; import { basename } from 'node:path';
+import { segD2, distToRing, bandBreaches, sideDeparture, selfTouches } from 'PLAT/packages/layout/src/enceinte/plane.ts';
+const [m, ...files] = process.argv.slice(2); (globalThis as any).__F = { engine: 'exact', merge: Number(m) };
+for (const x of files) { let inp: any; const out: string[] = []; let first = true; const { r } = replay(x, (t, d) => { if (t === 'in') inp = d; if (t !== 'reoffset' || !first) return; first = false;
+  if (d.why === null) { out.push('held'); return; } if (d.det) { const raw = d.from; out.push(d.why + ' from ' + raw.length); return; }
+  const L = d.line, n = L.length; if (d.why === 'band') { const b = bandBreaches(L, inp.ring0, inp.band - 1); const w = Math.max(...b.map((i) => sideDeparture(L[i], L[(i + 1) % n], inp.ring0))); const wf = Math.max(...d.from.map((q: any, i: number) => sideDeparture(q, d.from[(i + 1) % d.from.length], inp.ring0))); out.push(`band ${b.length} sides, worst ${w.toFixed(1)}; the line before ${wf.toFixed(1)}`); }
+  else if (d.why === 'self_touch') { const tp: string[] = []; for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; const s = Math.sqrt(segD2(L[i], L[(i + 1) % n], L[j], L[(j + 1) % n])); if (s <= 26) { const g = Math.min(j - i, n - j + i); const pn = [L[i], L[(i + 1) % n], L[j], L[(j + 1) % n]].filter((q) => inp.pins.includes(`${q.x},${q.y}`)).length; const mid = Math.hypot(L[(i + 1) % n].x - L[j].x, L[(i + 1) % n].y - L[j].y); tp.push(`gap${g} d${s.toFixed(1)} between ${mid.toFixed(0)} pins ${pn}`); } } out.push('self_touch ' + (tp.join('; ') || 'fold')); } else out.push(d.why); });
+  console.log(basename(x).padEnd(32), out.join(' || '), r.ok ? '' : 'REFUSED'); }

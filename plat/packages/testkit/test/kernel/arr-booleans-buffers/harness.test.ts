@@ -6,7 +6,9 @@
 // their family; the far-stretch measure is the farthest vertex of ours from the oracle's boundary. The oracle answers
 // here are planted (a refused result; a measuring xor made to refuse through a mock of M0-k-03's `symDiffArea`), so
 // each rule meets the input that reaches it. The agreement runs' seed, size and cap per size, and the seed every
-// verdict line, message and logged refusal carries (L18's test half; Q97), are pinned in the last describe.
+// verdict line, message and logged refusal carries (L18's test half; Q97), are pinned in the last describe but one: what
+// binds at every seed and what on the family's own draw alone (Q212), and the rules for a second try's result (hardening
+// round S6), have a describe each.
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -22,20 +24,20 @@ import {
   agreementRefusalCap,
   arenaFace,
   classifyRefusal,
+  engineOf,
   farthestVertexCm,
-  insertChainRefusalCap,
   INSET_FRAME_CM,
   insetFrameExponent,
   insetLeavesLattice,
+  insetOutline,
   judge,
+  judgeBuffer,
   judgeInset,
+  largeFaceCount,
   newHarness,
   oracleInset,
   oracleOffset,
-  ownRefusalCap,
-  poissonCap,
-  REFUSAL_MEASURE,
-  refusalCapPer1e4,
+  ownDraw,
   replayOverlay,
   replayTag,
   ringsOfEdges,
@@ -45,6 +47,7 @@ import {
   touchMergedFaceCount,
   verdict,
   warningsOf,
+  type BufferCase,
   type Harness,
   type OverlayReplay,
 } from './support.js';
@@ -75,6 +78,17 @@ const refuse = (e: OracleEngine): OracleResult => ({ ok: false, engine: e, error
 beforeAll(async () => {
   await loadOracles();
 });
+
+/** Runs `fn` with fast-check's global seed set to `seed` (as PLAT_FUZZ_SEED sets it), the configuration restored after. */
+function withGlobalSeed<T>(seed: number, fn: () => T): T {
+  const before = fc.readConfigureGlobal();
+  fc.configureGlobal({ ...before, seed });
+  try {
+    return fn();
+  } finally {
+    fc.configureGlobal(before);
+  }
+}
 
 afterEach(() => {
   plant.measureRefuses = null;
@@ -419,7 +433,7 @@ describe('our engine’s refusals, out of the oracle comparison and classed by r
     expect(classifyRefusal(noRoute, replayed(noRoute, [pt(0, 0), pt(0, 0)]))).toBe('own');
   });
 
-  it('takes out E_INVARIANT and E_BELOW_MIN_EDGE refusals only, tallied by class; a commit and any other refusal go to the judge', () => {
+  it('takes out E_INVARIANT and E_BELOW_MIN_EDGE refusals that reached the caller, each with its case; a commit and any other refusal go to the judge', () => {
     const h = newHarness();
     let replays = 0;
     const rp = (r: OverlayReplay | null) => (): OverlayReplay | null => {
@@ -435,8 +449,8 @@ describe('our engine’s refusals, out of the oracle comparison and classed by r
     expect(separateRefusal(h, 'buffer', 'fam', refused({ code: 'E_DEGENERATE', detail: 'empty' }), rp(null), {})).toBe(false);
     expect(separateRefusal(h, 'buffer', 'fam', refused({ code: 'E_OUT_OF_RANGE', detail: 'buffer' }), rp(null), {})).toBe(false);
     expect(replays).toBe(3);
-    expect(h.engineRefusals).toMatchObject({ insertChain: 2, own: 1, setup: 0, byCode: { 'insertChain/E_INVARIANT': 1, 'own/E_INVARIANT': 1, 'insertChain/E_BELOW_MIN_EDGE': 1 } });
-    expect(h.engineRefusals.ownCases).toEqual([`buffer [fam]: E_INVARIANT 'winding' — {"case":2}`]);
+    expect(h.engineRefusals).toMatchObject({ reached: 3, setup: 0, secondTries: { insertChain: 0, own: 0 }, byCode: { 'reached/E_INVARIANT': 2, 'reached/E_BELOW_MIN_EDGE': 1 } });
+    expect(h.engineRefusals.reachedCases).toEqual([`buffer [fam]: E_INVARIANT '${noRoute.detail}' — {"case":1}`, `buffer [fam]: E_INVARIANT 'winding' — {"case":2}`, "buffer [fam]: E_BELOW_MIN_EDGE 'x (N-43)' — {}"]);
     expect(h.report.line('buffer').draws).toBe(0);
     expect(h.failures).toEqual([]);
   });
@@ -446,7 +460,7 @@ describe('our engine’s refusals, out of the oracle comparison and classed by r
     const ours: KernelResult<LatticePoint[][]> = { ok: true, value: [[pt(0, 0), pt(2000, 0), pt(2000, 2000), pt(0, 2000)]], warnings: [] };
     if (!separateRefusal(h, 'op', 'fam', ours, () => null, {})) judge(h, 'op', 'fam', ours, answer, [], () => 'case');
     expect(h.failures).toHaveLength(1);
-    expect(h.engineRefusals).toMatchObject({ insertChain: 0, own: 0 });
+    expect(h.engineRefusals.reached).toBe(0);
   });
 
   it('the replay on insertChain alone commits a plain overlay and meets nothing (null)', () => {
@@ -455,78 +469,210 @@ describe('our engine’s refusals, out of the oracle comparison and classed by r
   });
 });
 
-describe('the refusal caps (N-44 (3); N-46 (4), (5); C-0231)', () => {
-  it('this item’s own: 1 per 10⁴ cases', () => {
-    expect(ownRefusalCap(10_000)).toBe(1);
-    expect(ownRefusalCap(1_000)).toBe(1);
-    expect(ownRefusalCap(1_000_000)).toBe(100);
-    expect(ownRefusalCap(0)).toBe(0);
-  });
+describe('a second try’s result: told by the overlay alone, counted by class, judged by its own rules (hardening round S6)', () => {
+  const noRoute = { code: 'E_INVARIANT', detail: 'insert: no route from (0, 0) to (10, 0) keeps clearance (§3.10) within the fidelity bound (N-43)' };
+  const refused = (r: { code: string; detail: string }): KernelResult<LatticePoint[][]> => ({ ok: false, code: r.code as 'E_INVARIANT', detail: r.detail });
+  const met = (r: { code: string; detail: string }): OverlayReplay => ({ ...r, chain: [pt(0, 0), pt(10, 0)], closed: false });
 
-  it('insertChain’s: (count + 3 · √count) ÷ seeds per 10⁴, one run’s 99.9 % Poisson point of it scaled to the run', () => {
-    expect(poissonCap(0)).toBe(1);
-    expect(poissonCap(1)).toBe(5);
-    expect(poissonCap(10)).toBe(21);
-    // the nightly size: a mean where exp(−mean) underflows still ends, near the normal 99.9 % point mean + 3.09 · √mean
-    for (const mean of [700, 7_637, 36_459]) {
-      const c = poissonCap(mean);
-      expect(c).toBeGreaterThan(mean + 3 * Math.sqrt(mean));
-      expect(c).toBeLessThan(mean + 3.3 * Math.sqrt(mean));
-    }
-    expect(insertChainRefusalCap('buffer', 1_000_000)).toBe(poissonCap(refusalCapPer1e4('buffer')! * 100));
-    for (const [op, m] of Object.entries(REFUSAL_MEASURE)) {
-      expect(m.seeds, op).toBeGreaterThanOrEqual(12);
-      expect(refusalCapPer1e4(op)).toBeCloseTo((m.count + 3 * Math.sqrt(m.count)) / m.seeds, 12);
-      expect(insertChainRefusalCap(op, 10_000)).toBe(poissonCap(((m.count + 3 * Math.sqrt(m.count)) / m.seeds)));
-    }
-    // an operation not measured is held to the own cap
-    expect(refusalCapPer1e4('op')).toBeNull();
-    expect(insertChainRefusalCap('op', 10_000)).toBe(1);
-  });
-
-  it('binds each family to its own measured cap: the guard alone at the cap, the cap’s failure one above it', () => {
-    for (const op of Object.keys(REFUSAL_MEASURE)) {
-      const cap = insertChainRefusalCap(op, 10_000);
-      const run = (ic: number): (() => void) => () => {
-        const h = newHarness();
-        h.engineRefusals.insertChain = ic;
-        h.settled.planted = 10_000 - ic;
-        verdict(h, op, 10_000);
-      };
-      expect(run(cap), op).toThrow(/expected 0 to be greater than or equal to 1000/);
-      expect(run(cap + 1), op).toThrow(`insertChain's refusals in ${op} against the measured cap`);
-    }
-  });
-
-  it('the verdict counts both classes in its accounting and fails above either cap', () => {
-    const cap = insertChainRefusalCap('buffer', 10_000);
-    const run = (ic: number, own: number, settled = 10_000 - ic - own): (() => void) => () => {
-      const h = newHarness();
-      h.engineRefusals.insertChain = ic;
-      h.engineRefusals.own = own;
-      h.settled.planted = settled;
-      verdict(h, 'buffer', 10_000);
+  it('is one only where the overlay alone refuses E_INVARIANT; its class is the replay’s, a refusal of the arrangement’s own named with its case', () => {
+    const h = newHarness();
+    const plain: KernelResult<LatticePoint[][]> = { ok: true, value: [SQUARE], warnings: [] };
+    let replays = 0;
+    const rp = (r: OverlayReplay | null) => (): OverlayReplay | null => {
+      replays += 1;
+      return r;
     };
-    // within both caps: only the vacuity guard (no unattracted draw here) speaks
-    expect(run(cap, 1)).toThrow(/expected 0 to be greater than or equal to 1000/);
-    expect(run(cap + 1, 0)).toThrow(/insertChain's refusals in buffer against the measured cap/);
-    expect(run(0, 2)).toThrow(/refusals caused in arr\/ \(or without a replay\) in buffer/);
-    // a refused case is a case of the run: left out of the accounting, the sum misses it
-    expect(run(1, 0, 10_000)).toThrow(/expected 10001 to be 10000/);
+    expect(engineOf(h, 'buffer', 'fam', plain, () => ({ ok: true, value: [SQUARE], warnings: [] }), rp(met(noRoute)), {})).toBe('overlay');
+    expect(engineOf(h, 'buffer', 'fam', plain, () => refused({ code: 'E_DEGENERATE', detail: 'empty' }), rp(met(noRoute)), {})).toBe('overlay');
+    expect(engineOf(h, 'offsetFace', 'fam', plain, () => null, rp(met(noRoute)), {})).toBe('overlay');
+    // a result with a warning is a committed overlay's (an empty one's refusal carries it too): the overlay is not run again
+    const again = (): never => {
+      throw new Error('run again');
+    };
+    expect(engineOf(h, 'buffer', 'fam', { ...plain, warnings: [{ code: 'W_ATTRACTED', count: 1 }] }, again, rp(null), {})).toBe('overlay');
+    expect(engineOf(h, 'buffer', 'fam', { ok: false, code: 'E_DEGENERATE', detail: 'empty', warnings: [{ code: 'W_ATTRACTED', count: 1 }] } as KernelResult<LatticePoint[][]>, again, rp(null), {})).toBe('overlay');
+    expect(replays).toBe(0);
+    expect(h.engineRefusals.secondTries).toEqual({ insertChain: 0, own: 0 });
+    expect(engineOf(h, 'buffer', 'fam', plain, () => refused(noRoute), rp(met(noRoute)), { case: 1 })).toBe('second');
+    expect(h.engineRefusals.secondTries).toEqual({ insertChain: 1, own: 0 });
+    // a fault of the arrangement's own: no replay on insertChain alone meets it, or it meets another
+    expect(engineOf(h, 'buffer', 'fam', plain, () => refused({ code: 'E_INVARIANT', detail: 'winding' }), rp(null), { case: 2 })).toBe('second');
+    expect(engineOf(h, 'union', 'fam', plain, () => refused({ code: 'E_INVARIANT', detail: 'winding' }), rp(met(noRoute)), { case: 3 })).toBe('second');
+    expect(h.engineRefusals).toMatchObject({ reached: 0, secondTries: { insertChain: 1, own: 2 }, byCode: { 'second/insertChain/E_INVARIANT': 1, 'second/own/E_INVARIANT': 2 } });
+    expect(h.engineRefusals.ownCases).toEqual([`buffer [fam]: E_INVARIANT 'winding' — {"case":2}`, `union [fam]: E_INVARIANT 'winding' — {"case":3}`]);
+  });
+
+  it('may hold an edge under minEdge; a committed overlay may not', () => {
+    // a corner cut 10 cm across: every other ring check holds
+    const cut = [pt(0, 0), pt(990, 0), pt(1000, 5), pt(1000, 1000), pt(0, 1000)];
+    const h = newHarness();
+    judge(h, 'op', 'fam', [cut], answer, [], () => 'case');
+    expect(h.invalid).toEqual(['op [fam]: invalid: edge below minEdge — case']);
+    for (const by of ['second', 'exact'] as const) {
+      const g = newHarness();
+      judge(g, 'op', 'fam', [cut], answer, [], () => 'case', by);
+      expect([g.invalid, g.failures, g.shardMisses], by).toEqual([[], [], []]);
+      // every other fault of a ring set stays one
+      judge(g, 'op', 'fam', [BOWTIE], answer, [], () => 'case', by);
+      expect(g.invalid, by).toEqual(['op [fam]: invalid: crossing edges, invalid: degenerate ring — case']);
+    }
+  });
+
+  // a shard: 1 000 cm by 2, so 2 000 cm² against √2 × 2 004 cm² — what the rounding of both sides can close; and a face
+  // of 1 000 cm by 3, 3 000 cm² against √2 × 2 006 cm², which it cannot
+  const strip = (w: number): LatticePoint[] => [pt(3000, 0), pt(4000, 0), pt(4000, w), pt(3000, w)];
+  const withStrip = (w: number) => (e: OracleEngine): OracleResult => ({ ok: true, engine: e, rings: [SQUARE.slice(), strip(w)], perimeterCm: 6_000 });
+
+  it('the shard rule’s count leaves out the faces of area ≤ √2 cm × their perimeter, holes counted in both', () => {
+    expect(largeFaceCount([])).toBe(0);
+    expect(largeFaceCount([SQUARE])).toBe(1);
+    expect(largeFaceCount([SQUARE, strip(2)])).toBe(1);
+    expect(largeFaceCount([SQUARE, strip(3)])).toBe(2);
+    // a frame 2 cm wide round a hole: a large outline, a face the rule leaves out
+    expect(largeFaceCount([sq(0, 0, 1000), sq(2, 2, 996).reverse()])).toBe(0);
+    expect(largeFaceCount([sq(0, 0, 1000), sq(3, 3, 994).reverse()])).toBe(1);
+  });
+
+  it('a face count that differs by a shard passes for a second try alone; one that differs by a face passes for none', () => {
+    const run = (by: 'overlay' | 'second' | 'exact', w: number): Harness => {
+      const h = newHarness();
+      judge(h, 'op', 'fam', [SQUARE], withStrip(w), [], () => 'case', by);
+      return h;
+    };
+    expect(run('overlay', 2).failures).toHaveLength(1);
+    expect(run('second', 2)).toMatchObject({ failures: [], snapRounded: { 'clipper2/shard': 1, 'polygon-clipping/shard': 1 } });
+    expect(run('exact', 2)).toMatchObject({ failures: [], shardMisses: [] });
+    expect(run('second', 3).failures).toHaveLength(1);
+    expect(run('exact', 3)).toMatchObject({ failures: [], shardMisses: [{ engine: 'clipper2', ours: 1, oracle: 2, input: 'case' }, { engine: 'polygon-clipping', ours: 1, oracle: 2, input: 'case' }] });
+    // an area past the strict bound is a failure whatever gave the result
+    const far = newHarness();
+    judge(far, 'op', 'fam', [sq(0, 0, 1010)], answer, [], () => 'case', 'second');
+    expect(far.failures).toHaveLength(1);
+  });
+
+  it('buffer, seed 11, case 803: a second try whose face count differs from both oracles’ by a shard of 17 cm² (30 rings to 29)', { timeout: 120_000 }, () => {
+    const c = JSON.parse(readFileSync(new URL('./fixtures/shard-803-buffer.json', import.meta.url), 'utf8')) as { input: BufferCase };
+    const h = newHarness();
+    const ours = judgeBuffer(h, c.input);
+    expect(ours.ok && ours.value.length).toBe(30);
+    expect(h.engineRefusals).toMatchObject({ reached: 0, secondTries: { insertChain: 1, own: 0 } });
+    expect([h.failures, h.invalid]).toEqual([[], []]);
+    expect(Object.keys(h.snapRounded).some((k) => k.endsWith('/shard'))).toBe(true);
+    expect(h.report.line('buffer')).toMatchObject({ draws: 1, unattractedPass: 1 });
+  });
+
+  it('insetRing’s overlay is replayed on its outline: §3.7’s half-planes, inward and outward', () => {
+    expect(insetOutline(SQUARE, 100)).toEqual(sq(100, 100, 800));
+    expect([...insetOutline(SQUARE, -100)!].sort((p, q) => p.x - q.x || p.y - q.y)).toEqual([pt(-100, -100), pt(-100, 1100), pt(1100, -100), pt(1100, 1100)]);
+    expect(insetOutline(SQUARE, 500)).toEqual([]);
+    expect(insetOutline([pt(8388000, 0), pt(8388600, 0), pt(8388600, 600), pt(8388000, 600)], -100)).toBeNull();
+    // the outline is the one insetRing gives where nothing attracts: an octagon, 1 to 200 cm in
+    const ring = [pt(-14207, 9163), pt(-13985, 9255), pt(-13893, 9477), pt(-13985, 9699), pt(-14207, 9791), pt(-14429, 9699), pt(-14521, 9477), pt(-14429, 9255)];
+    const af = arenaFace([ring]);
+    if (af === null) throw new Error('no face');
+    for (const d of [1, 50, 137, 200, -300]) {
+      const r = insetRing(af.tx, af.face, d);
+      const mine = insetOutline(ring, d)!;
+      expect(r.ok && r.value.length, String(d)).toBe(1);
+      if (r.ok) expect(new Set(mine.map((p) => `${String(p.x)},${String(p.y)}`)), String(d)).toEqual(new Set(r.value[0].map((p) => `${String(p.x)},${String(p.y)}`)));
+    }
+  });
+});
+
+describe('what binds at every seed, and what on the family’s own draw alone (Q212; J264)', () => {
+  const OWN = seedFamily('arr/agreement/buffer', 0) | 0;
+  const OTHER = 1_186_406_395; // Q212's seed: 21 refusals of the overlay in 1 000 cases, every comparison passed
+  /** The verdict on a planted harness of 100 cases at the seed, 100 of them drawn and passing unless `f` takes some away. */
+  const run = (seed: number | null, f: (h: Harness) => void, drawn = 100): { line: string; thrown: string } => {
+    const h = newHarness(seed);
+    const v = (engine: OracleEngine) => ({ split: 'unattracted' as const, pass: true, refused: false, engine, faces: { ours: 1, oracle: 1 }, symDiffCm2: 0, crossCheckCm2: 0, crossChecked: true, perimeterCm: 1, boundCm2: 1, failures: [] });
+    for (let i = 0; i < drawn; i += 1) h.report.record('buffer', [v('clipper2'), v('polygon-clipping')]);
+    f(h);
+    let line = '';
+    let thrown = '';
+    const spy = vi.spyOn(console, 'info').mockImplementation((m: string) => {
+      line += m;
+    });
+    try {
+      verdict(h, 'buffer', 100);
+    } catch (e) {
+      thrown = (e as Error).message;
+    } finally {
+      spy.mockRestore();
+    }
+    return { line, thrown };
+  };
+
+  it('a clean run passes at any seed', () => {
+    for (const seed of [OWN, OTHER, null]) expect(run(seed, () => undefined).thrown).toBe('');
+  });
+
+  it('one refusal that reached a caller fails at every seed, its case in the message', () => {
+    for (const seed of [OWN, OTHER, null]) {
+      const got = run(seed, (h) => separateRefusal(h, 'buffer', 'fam', { ok: false, code: 'E_INVARIANT', detail: 'insert: no route' }, () => null, { case: 7 }), 99);
+      expect(got.thrown).toMatch(/our engine's refusals that reached a caller: buffer \[fam\]: E_INVARIANT 'insert: no route' — \{"case":7\}: expected 1 to be \+?0/);
+    }
+  });
+
+  it('one second try of the class own fails at every seed, its case in the message; insertChain’s are counted and pass', () => {
+    const planted = (detail: string, replay: OverlayReplay | null) => (h: Harness): void => {
+      engineOf(h, 'buffer', 'fam', { ok: true, value: [SQUARE], warnings: [] }, () => ({ ok: false, code: 'E_INVARIANT', detail }), () => replay, { case: 8 });
+    };
+    for (const seed of [OWN, OTHER, null]) {
+      expect(run(seed, planted('winding', null)).thrown).toMatch(/overlays refused by a fault of the arrangement's own, answered by a second try: buffer \[fam\]: E_INVARIANT 'winding' — \{"case":8\}: expected 1 to be \+?0/);
+      const theirs = run(seed, planted('no route', { code: 'E_INVARIANT', detail: 'no route', chain: [pt(0, 0), pt(9, 0)], closed: false }));
+      expect(theirs.thrown).toBe('');
+      expect(theirs.line).toContain("second tries insertChain's 1, own 0");
+    }
+  });
+
+  it('the face services’ setup refusals are reported apart and never asserted, and the accounting holds them', () => {
+    const setup = (h: Harness): void => {
+      h.engineRefusals.setup = 3;
+    };
+    const got = run(OWN, setup, 97);
+    expect(got.thrown).toBe('');
+    expect(got.line).toContain("refusals that reached a caller 0, second tries insertChain's 0, own 0; setup refusals 3 (not asserted: the test's own insertion)");
+    // left out of the accounting, the sum misses them
+    expect(run(OWN, setup, 100).thrown).toMatch(/every case accounted for: expected 103 to be 100/);
+  });
+
+  it('the oracles’ counted refusals and N-40’s 1 % bind on the own draw, read without the environment, and are reported at another seed', () => {
+    vi.stubEnv('PLAT_FUZZ_SEED', String(OTHER));
+    try {
+      expect([ownDraw('buffer', OWN), ownDraw('buffer', null), ownDraw('buffer', OTHER), ownDraw('union', OWN)]).toEqual([true, true, false, false]);
+      expect(withGlobalSeed(OTHER, () => [ownDraw('buffer', OTHER), ownDraw('buffer', OWN)])).toEqual([false, true]);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    const counted = (h: Harness): void => {
+      h.refusalsCounted = 2;
+    };
+    const everyOracle = (h: Harness): void => {
+      h.sources.fam = 100;
+      h.allOwnRefused.fam = 2;
+    };
+    for (const seed of [OWN, null]) {
+      expect(run(seed, counted).thrown).toMatch(/counted oracle refusals against the cap 1 at 100 cases: expected 2 to be less than or equal to 1/);
+      expect(run(seed, everyOracle).thrown).toMatch(/cases every oracle refused on its own operands in fam: expected 2 to be less than or equal to 1/);
+      expect(run(seed, counted).line).not.toContain('not asserted: a replay seed');
+    }
+    for (const f of [counted, everyOracle]) expect(run(OTHER, f).thrown).toBe('');
+    expect(run(OTHER, counted).line).toContain('(counted 2 of cap 1, not asserted: a replay seed, excluded 0');
+  });
+
+  it('a failure, an invalid output, a case unaccounted for and a missed guard fail at another seed too', () => {
+    const at = (f: (h: Harness) => void, drawn?: number): string => run(OTHER, f, drawn).thrown;
+    expect(at((h) => h.failures.push('x'))).toMatch(/: failures: expected \[ 'x' \]/);
+    expect(at((h) => h.invalid.push('x'))).toMatch(/: invalid outputs: expected \[ 'x' \]/);
+    expect(at(() => undefined, 99)).toMatch(/every case accounted for: expected 99 to be 100/);
+    expect(at((h) => {
+      h.settled.planted = 91;
+    }, 9)).toMatch(/the vacuity guard: expected 9 to be greater than or equal to 10/);
   });
 });
 
 describe('the agreement runs replay from their seed and cap refusals per size (L18’s test half; Q97)', () => {
-  /** Runs `fn` with fast-check's global seed set to `seed` (as PLAT_FUZZ_SEED sets it), the configuration restored after. */
-  function withGlobalSeed<T>(seed: number, fn: () => T): T {
-    const before = fc.readConfigureGlobal();
-    fc.configureGlobal({ ...before, seed });
-    try {
-      return fn();
-    } finally {
-      fc.configureGlobal(before);
-    }
-  }
   const OPS = ['union', 'intersection', 'difference', 'xor', 'buffer', 'offsetFace', 'insetRing'] as const;
   /** Each operation's fixed H32 seed, `arr/agreement/<op>` (M0-k-01's seedFamily, read as fast-check's 32-bit integer). */
   const FIXED: Record<(typeof OPS)[number], number> = {
@@ -586,14 +732,15 @@ describe('the agreement runs replay from their seed and cap refusals per size (L
       lines.push(m);
     });
     try {
+      // 1595 is no own draw of the family's: the count is reported, and the message is the guard's (no case was judged)
       expect(() => {
         verdict(h, 'op', 1);
-      }).toThrow('arr/op (seed 1595; replay with PLAT_FUZZ_SEED=1595): counted oracle refusals against the cap 1 at 1 cases: expected 2 to be less than or equal to 1');
+      }).toThrow('arr/op (seed 1595; replay with PLAT_FUZZ_SEED=1595): the vacuity guard: expected 0 to be greater than or equal to 1');
     } finally {
       spy.mockRestore();
     }
     expect(lines).toEqual([
-      'arr/op: seed 1595 — 1 cases — drawn 0 (unattracted 0, share 0.000; attracted 0, share 0.000); passed 0 + 0; refusals {"clipper2":1,"polygon-clipping":1} by step {"clipper2/own":1,"polygon-clipping/measure":1} (counted 2 of cap 1, excluded 0, every oracle on its own operands {}); unjudged 1; settled {}; W_PLACED cases 0 (failed 0); stretch beyond √2·attractCm 0 (failed 0, farthest 0.0 cm); snap-rounded {}; sources {"fam":1}; guard 1; refused by our engine: insertChain\'s 0 (setup 0; cap 1), own 0 (cap 1) {} (seed 1595; replay with PLAT_FUZZ_SEED=1595)',
+      'arr/op: seed 1595 — 1 cases — drawn 0 (unattracted 0, share 0.000; attracted 0, share 0.000); passed 0 + 0; refusals {"clipper2":1,"polygon-clipping":1} by step {"clipper2/own":1,"polygon-clipping/measure":1} (counted 2 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 1; settled {}; W_PLACED cases 0 (failed 0); stretch beyond √2·attractCm 0 (failed 0, farthest 0.0 cm); snap-rounded {}; sources {"fam":1}; guard 1; our engine: refusals that reached a caller 0, second tries insertChain\'s 0, own 0; setup refusals 0 (not asserted: the test\'s own insertion) {} (seed 1595; replay with PLAT_FUZZ_SEED=1595)',
     ]);
     expect(replayTag(null)).toBe('seed none (an unseeded harness)');
   });
@@ -607,7 +754,7 @@ describe('the agreement runs replay from their seed and cap refusals per size (L
       expect(separateRefusal(newHarness(1595), 'buffer', 'fam', noRoute, () => null, { case: 1 })).toBe(true);
       const logged = readFileSync(file, 'utf8').trim().split('\n').map((l) => JSON.parse(l) as { seed: string | null; op: string; cls: string });
       expect(logged).toHaveLength(1);
-      expect(logged[0]).toMatchObject({ op: 'buffer', cls: 'own', seed: '1595' });
+      expect(logged[0]).toMatchObject({ op: 'buffer', cls: 'own', ended: 'reached', seed: '1595' });
     } finally {
       vi.unstubAllEnvs();
       rmSync(dir, { recursive: true, force: true });

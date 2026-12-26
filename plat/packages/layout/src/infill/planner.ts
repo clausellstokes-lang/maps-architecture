@@ -26,7 +26,7 @@
 //                     within 85–95°, else the plan returns 'next rung'.
 //
 // Every angle test is a dot or cross product against a table cell (no inverse trigonometric call); every power goes
-// through dmath.pow and every division through ratio() (§6.5 (3), §3.2 (8)). Every constant is a cut.json cell read
+// through dmath.pow and every division through ratio() or sides.ts's `quotient`, its scalar form (§6.5 (3), §3.2 (8)). Every constant is a cut.json cell read
 // with its preset value (§7.6) or the design's arithmetic. Readings and open cases: C-0222.
 import {
   CONCERNS,
@@ -46,6 +46,7 @@ import {
   type LatticePoint,
   type Obb,
   type Rng,
+  type Run,
   type Stream,
 } from '@plat/kernel';
 import { loadTable, type Cell, type PresetId, type Table } from '@plat/tables';
@@ -54,22 +55,26 @@ import {
   along,
   canonicalRings,
   cross,
+  DIR_SCALE,
   dot,
-  faceSides,
   insideFace,
+  isCurved,
   leftOf,
   len,
   lengthAt,
+  lengthAtKept,
   lineCrossings,
   lineLength,
-  nearestOnSegment,
   pointAtLength,
+  quotient,
   rayHit,
   runAt,
   segmentClear,
   sideDir,
+  sidesOf,
   sub,
   unit,
+  unitClamp,
   type FaceSides,
   type XY,
 } from './sides.js';
@@ -425,25 +430,27 @@ export function towardContour(major: XY, contour: XY, weight: number): XY {
 export function workingFrame(face: KerbFace, turnCdeg: number, opts: { slope?: FaceSlope; cells?: CutCells } = {}): KernelResult<WorkingFrame> {
   const rings = canonicalRings(face.rings);
   if (rings.length === 0) return err('E_DEGENERATE', 'collinear');
-  return frameOf(rings, turnCdeg, opts.slope, (opts.cells ?? cutCells()).slope);
-}
-
-function frameOf(rings: readonly (readonly LatticePoint[])[], turnCdeg: number, slope: FaceSlope | undefined, slopeCells: CutCells['slope']): KernelResult<WorkingFrame> {
+  const slopeCells = (opts.cells ?? cutCells()).slope;
   if (!Number.isFinite(turnCdeg)) throw new RangeError(`planner: turnCdeg must be finite, got ${String(turnCdeg)}`);
   const box = obb(rings[0]);
   if (!box.ok) return err(box.code, box.detail);
+  return ok(frameOf(rings[0], box.value, turnCdeg, opts.slope, slopeCells));
+}
+
+/** The frame of an outer ring from its OBB, which the caller has (step 1 reads its minor extent first). */
+function frameOf(outer: readonly LatticePoint[], box: Obb, turnCdeg: number, slope: FaceSlope | undefined, slopeCells: CutCells['slope']): WorkingFrame {
   const w = slope === undefined ? 0 : slopeWeight(slope.meanSlope, slopeCells);
-  let major: XY = w > 0 && slope !== undefined ? towardContour(box.value.major, slope.contour, w) : box.value.major;
+  let major: XY = w > 0 && slope !== undefined ? towardContour(box.major, slope.contour, w) : box.major;
   if (turnCdeg !== 0) major = rotate(major, turnCdeg * RAD_PER_CDEG);
-  const centre = box.value.centre;
+  const centre = box.centre;
   let sMin = Infinity;
   let sMax = -Infinity;
-  for (const p of rings[0]) {
-    const s = dot(sub(p, centre), major);
+  for (const p of outer) {
+    const s = (p.x - centre.x) * major.x + (p.y - centre.y) * major.y;
     if (s < sMin) sMin = s;
     if (s > sMax) sMax = s;
   }
-  return ok({ obb: box.value, centre, major, minor: leftOf(major), slopeWeight: w, turnCdeg, sMin, sMax, lengthCm: sMax - sMin });
+  return { obb: box, centre, major, minor: leftOf(major), slopeWeight: w, turnCdeg, sMin, sMax, lengthCm: sMax - sMin };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -645,12 +652,16 @@ function centroid(ring: readonly LatticePoint[]): XY | null {
   let cx = 0;
   let cy = 0;
   for (let i = 0; i < ring.length; i += 1) {
-    const p = sub(ring[i], o);
-    const q = sub(ring[i + 1 === ring.length ? 0 : i + 1], o);
-    const c = cross(p, q);
+    const p = ring[i];
+    const q = ring[i + 1 === ring.length ? 0 : i + 1];
+    const px = p.x - o.x;
+    const py = p.y - o.y;
+    const qx = q.x - o.x;
+    const qy = q.y - o.y;
+    const c = px * qy - py * qx;
     a2 += c;
-    cx += (p.x + q.x) * c;
-    cy += (p.y + q.y) * c;
+    cx += (px + qx) * c;
+    cy += (py + qy) * c;
   }
   const x = ratio(cx, 3 * a2, 'area');
   const y = ratio(cy, 3 * a2, 'area');
@@ -702,63 +713,251 @@ export function startOf(sides: FaceSides, frame: WorkingFrame, f: number): Omit<
 const FOOT_STEPS = 60;
 
 /**
+ * A run as `footOn` walks it, on flat arrays: `at(s)` leaves in `px`, `py` the point of the run's own vertices' polyline
+ * at arc length s, and in `dx`, `dy` the run's direction there. It is `pointAtLength` and `sideDir` — on a curved run
+ * the kernel's `runTangent`, over the run's line with its chord's ends — with the lengths and segment vectors taken once
+ * per run, in the same operations in the same order, so every double is theirs (corner.test.ts holds the direction to
+ * `sideDir`'s, to the bit). A bisection asks some sixty points of one run.
+ */
+class RunWalk {
+  px = 0;
+  py = 0;
+  dx = 0;
+  dy = 0;
+  /** The run's own vertices, their arc lengths, and per segment its length and unit direction. */
+  private n = 0;
+  private readonly x: Float64Array;
+  private readonly y: Float64Array;
+  private readonly s: Float64Array;
+  private readonly l: Float64Array;
+  private readonly ux: Float64Array;
+  private readonly uy: Float64Array;
+  /** The line `runTangent` reads — chord end, vertices, chord end, no repeats — and per segment its vector and lengths. */
+  private m = 0;
+  private readonly tx: Float64Array;
+  private readonly ty: Float64Array;
+  private readonly ts: Float64Array;
+  private readonly tvx: Float64Array;
+  private readonly tvy: Float64Array;
+  private readonly tl: Float64Array;
+  private readonly tl2: Float64Array;
+  private curved = false;
+  private chord: XY = { x: 1, y: 0 };
+  private windowCm = 0;
+
+  /** Room for runs of up to `points` vertices. */
+  constructor(points: number) {
+    const a = (): Float64Array => new Float64Array(points + 2);
+    this.x = a();
+    this.y = a();
+    this.s = a();
+    this.l = a();
+    this.ux = a();
+    this.uy = a();
+    this.tx = a();
+    this.ty = a();
+    this.ts = a();
+    this.tvx = a();
+    this.tvy = a();
+    this.tl = a();
+    this.tl2 = a();
+  }
+
+  /** Takes up a run; false when one of its segments has no direction (`unit`'s floor), which no run of a ring has. */
+  load(run: Run, windowCm: number): boolean {
+    const pts = run.points;
+    const n = pts.length;
+    this.n = n;
+    this.curved = isCurved(run);
+    this.chord = run.dir;
+    this.dx = run.dir.x;
+    this.dy = run.dir.y;
+    this.windowCm = windowCm;
+    for (let i = 0; i < n; i += 1) {
+      this.x[i] = pts[i].x;
+      this.y[i] = pts[i].y;
+    }
+    let acc = 0;
+    for (let i = 0; i + 1 < n; i += 1) {
+      const dx = this.x[i + 1] - this.x[i];
+      const dy = this.y[i + 1] - this.y[i];
+      const l = Math.sqrt(dx * dx + dy * dy);
+      const vx = dx * DIR_SCALE;
+      const vy = dy * DIR_SCALE;
+      const v = Math.sqrt(vx * vx + vy * vy);
+      const ux = quotient(vx, v, NaN);
+      const uy = quotient(vy, v, NaN);
+      if (Number.isNaN(ux) || Number.isNaN(uy)) return false;
+      this.s[i] = acc;
+      this.l[i] = l;
+      this.ux[i] = ux;
+      this.uy[i] = uy;
+      acc += l;
+    }
+    this.s[n - 1] = acc;
+    if (this.curved) this.loadTangent(run);
+    return true;
+  }
+
+  private loadTangent(run: Run): void {
+    this.m = 0;
+    this.push(run.a);
+    for (const p of run.points) this.push(p);
+    this.push(run.b);
+    this.ts[0] = 0;
+    for (let i = 0; i + 1 < this.m; i += 1) {
+      const dx = this.tx[i + 1] - this.tx[i];
+      const dy = this.ty[i + 1] - this.ty[i];
+      this.tvx[i] = dx;
+      this.tvy[i] = dy;
+      this.tl2[i] = dx * dx + dy * dy;
+      this.tl[i] = Math.sqrt(dx * dx + dy * dy);
+      this.ts[i + 1] = this.ts[i] + this.tl[i];
+    }
+  }
+
+  private push(p: XY): void {
+    const m = this.m;
+    if (m > 0 && this.tx[m - 1] === p.x && this.ty[m - 1] === p.y) return;
+    this.tx[m] = p.x;
+    this.ty[m] = p.y;
+    this.m = m + 1;
+  }
+
+  /** The arc length of vertex i. */
+  vertexAt(i: number): number {
+    return this.s[i];
+  }
+
+  /** The run's segments' count. */
+  get segments(): number {
+    return this.n - 1;
+  }
+
+  /** The length of segment i. */
+  segmentLength(i: number): number {
+    return this.l[i];
+  }
+
+  /**
+   * To arc length s, which lies on segment `from` or a later one: the point and the direction there, and the value
+   * returned (K − point) · direction, whose sign a foot changes.
+   */
+  at(s: number, from: number, K: XY): number {
+    const last = this.n - 2;
+    let i = from;
+    while (i < last && !(s <= this.s[i] + this.l[i])) i += 1;
+    const over = s - this.s[i];
+    const k = over < 0 ? 0 : over > this.l[i] ? this.l[i] : over;
+    this.px = this.x[i] + this.ux[i] * k;
+    this.py = this.y[i] + this.uy[i] * k;
+    if (this.curved) this.tangent();
+    return (K.x - this.px) * this.dx + (K.y - this.py) * this.dy;
+  }
+
+  /** `runTangent(run, point, windowCm)` at the walk's point. */
+  private tangent(): void {
+    this.dx = this.chord.x;
+    this.dy = this.chord.y;
+    const m = this.m;
+    if (m < 2) return;
+    const { px, py, tx, ty, ts, tvx, tvy, tl, tl2 } = this;
+    let bestD = Infinity;
+    let bestS = 0;
+    for (let i = 0; i + 1 < m; i += 1) {
+      const t = unitClamp(quotient((px - tx[i]) * tvx[i] + (py - ty[i]) * tvy[i], tl2[i], 0));
+      const fx = tx[i] + tvx[i] * t - px;
+      const fy = ty[i] + tvy[i] * t - py;
+      const d = fx * fx + fy * fy;
+      if (d < bestD) {
+        bestD = d;
+        bestS = ts[i] + tl[i] * t;
+      }
+    }
+    const total = ts[m - 1];
+    const s0 = bestS - this.windowCm;
+    const s1 = bestS + this.windowCm;
+    const c0 = s0 < 0 ? 0 : s0 > total ? total : s0;
+    const c1 = s1 < 0 ? 0 : s1 > total ? total : s1;
+    let i = 0;
+    while (i + 2 < m && ts[i + 1] < c0) i += 1;
+    const t0 = quotient(c0 - ts[i], ts[i + 1] - ts[i], 0);
+    const x0 = tx[i] + tvx[i] * t0;
+    const y0 = ty[i] + tvy[i] * t0;
+    i = 0;
+    while (i + 2 < m && ts[i + 1] < c1) i += 1;
+    const t1 = quotient(c1 - ts[i], ts[i + 1] - ts[i], 0);
+    const vx = (tx[i] + tvx[i] * t1 - x0) * DIR_SCALE;
+    const vy = (ty[i] + tvy[i] * t1 - y0) * DIR_SCALE;
+    const v = Math.sqrt(vx * vx + vy * vy);
+    const dx = quotient(vx, v, NaN);
+    const dy = quotient(vy, v, NaN);
+    if (!(v < Infinity) || Number.isNaN(dx) || Number.isNaN(dy)) return;
+    this.dx = dx;
+    this.dy = dy;
+  }
+}
+
+/**
  * The perpendicular foot from K on a run (§4.6 step 5; C-0222 (8)): the point p of the run's own vertices' polyline
  * where K − p is perpendicular to the run's direction there — its chord, or on a curved run its tangent over the ±
  * window (*Sides*) — found by bisection on arc length between samples (every vertex and edge midpoint) where
  * (K − p) · direction changes sign; the root nearest K (ties: the lower arc length). A foot within half a lattice unit
  * of the run's ends falls outside it. Null when no foot falls inside the run.
  */
-function footOn(sides: FaceSides, r: number, K: XY): { foot: XY; dir: XY } | null {
+function footOn(sides: FaceSides, r: number, K: XY, walk: RunWalk): { foot: XY; dir: XY } | null {
   const run = sides.runs[r];
-  const pts = run.points;
-  const total = lineLength(pts);
+  const total = lineLength(run.points);
   if (!(total > 2 * TOUCH_CM)) return null;
-  const at = (s: number): { p: XY; d: XY; g: number } | null => {
-    const q = pointAtLength(pts, s);
-    if (q === null) return null;
-    const d = sideDir(sides, run, q.p);
-    return { p: q.p, d, g: dot(sub(K, q.p), d) };
-  };
-  const samples: number[] = [];
-  let acc = 0;
-  for (let i = 0; i + 1 < pts.length; i += 1) {
-    const l = len(sub(pts[i + 1], pts[i]));
-    samples.push(acc, acc + l / 2);
-    acc += l;
-  }
-  samples.push(total);
-  let best: { foot: XY; dir: XY; d2: number } | null = null;
-  let prev = at(samples[0]);
-  for (let i = 1; i < samples.length; i += 1) {
-    const cur = at(samples[i]);
-    if (prev === null || cur === null) {
-      prev = cur;
-      continue;
-    }
-    if (prev.g > 0 !== cur.g > 0) {
-      let lo = samples[i - 1];
-      let hi = samples[i];
-      let gLo = prev.g;
-      for (let k = 0; k < FOOT_STEPS; k += 1) {
-        const mid = (lo + hi) / 2;
-        const m = at(mid);
-        if (m === null) break;
-        if (m.g > 0 === gLo > 0) {
-          lo = mid;
-          gLo = m.g;
-        } else hi = mid;
+  if (!walk.load(run, sides.windowCm)) return null;
+  let found = false;
+  let bestD2 = Infinity;
+  let footX = 0;
+  let footY = 0;
+  let dirX = 0;
+  let dirY = 0;
+  let s0 = 0;
+  let g0 = walk.at(0, 0, K);
+  const n = walk.segments;
+  for (let i = 0; i < n; i += 1) {
+    // An arc length read here lies on segment i, or is its start, which `pointAtLength` takes as the end of the one before.
+    const from = i === 0 ? 0 : i - 1;
+    // The segment's midpoint, then its end: the two samples of each edge.
+    for (let half = 0; half < 2; half += 1) {
+      const s1 = half === 0 ? walk.vertexAt(i) + walk.segmentLength(i) / 2 : i + 1 === n ? total : walk.vertexAt(i + 1);
+      const g1 = walk.at(s1, from, K);
+      if (g0 > 0 !== g1 > 0) {
+        const positive = g0 > 0;
+        let lo = s0;
+        let hi = s1;
+        for (let k = 0; k < FOOT_STEPS; k += 1) {
+          const mid = (lo + hi) / 2;
+          // The two ends are neighbouring doubles: `mid` is one of them, whose sign is known, so no step moves again.
+          if (mid === lo || mid === hi) break;
+          if (walk.at(mid, from, K) > 0 === positive) lo = mid;
+          else hi = mid;
+        }
+        const s = (lo + hi) / 2;
+        walk.at(s, from, K);
+        if (s > TOUCH_CM && s < total - TOUCH_CM) {
+          const ex = K.x - walk.px;
+          const ey = K.y - walk.py;
+          const d2 = ex * ex + ey * ey;
+          if (!found || d2 < bestD2) {
+            found = true;
+            bestD2 = d2;
+            footX = walk.px;
+            footY = walk.py;
+            dirX = walk.dx;
+            dirY = walk.dy;
+          }
+        }
       }
-      const s = (lo + hi) / 2;
-      const root = at(s);
-      if (root !== null && s > TOUCH_CM && s < total - TOUCH_CM) {
-        const e = sub(K, root.p);
-        const d2 = dot(e, e);
-        if (best === null || d2 < best.d2) best = { foot: root.p, dir: root.d, d2 };
-      }
+      s0 = s1;
+      g0 = g1;
     }
-    prev = cur;
   }
-  return best === null ? null : { foot: best.foot, dir: best.dir };
+  return found ? { foot: { x: footX, y: footY }, dir: { x: dirX, y: dirY } } : null;
 }
 
 /**
@@ -770,8 +969,14 @@ function footOn(sides: FaceSides, r: number, K: XY): { foot: XY; dir: XY } | nul
 export function farSide(sides: FaceSides, K: XY, u1: XY): FarPlan | null {
   let best: FarPlan | null = null;
   let bestScore = -1;
+  let most = 0;
+  for (const run of sides.runs) if (run.points.length > most) most = run.points.length;
+  const walk = new RunWalk(most);
   for (let r = 0; r < sides.runs.length; r += 1) {
-    const ft = footOn(sides, r, K);
+    // A straight run has one direction, wherever the foot falls: one that does not face the leg needs no foot.
+    const run = sides.runs[r];
+    if (!isCurved(run) && !(dot(leftOf(run.dir), u1) < 0)) continue;
+    const ft = footOn(sides, r, K, walk);
     if (ft === null) continue;
     const inward = leftOf(ft.dir);
     if (!(dot(inward, u1) < 0)) continue;
@@ -812,23 +1017,34 @@ export function arrivalDot2(cells: CutCells): number {
  * (C-0222 (9), C-0406 (1): this floor is the reach rule for the planner and the ladder alike).
  */
 function spineHit(face: KerbFace, from: XY, dir: XY): { spine: number; t: number; point: XY; seg: number } | null {
-  let best: { spine: number; t: number; point: XY; seg: number } | null = null;
-  (face.spines ?? []).forEach((sp, si) => {
-    const reach = 2 * sp.halfWidthCm + LATTICE.attractCm;
-    const pts = sp.points;
+  const spines = face.spines ?? [];
+  let bestT = Infinity;
+  let bestSpine = -1;
+  let bestSeg = -1;
+  for (let si = 0; si < spines.length; si += 1) {
+    const reach = 2 * spines[si].halfWidthCm + LATTICE.attractCm;
+    const pts = spines[si].points;
     for (let i = 0; i + 1 < pts.length; i += 1) {
       const a = pts[i];
       const b = pts[i + 1];
-      const e = sub(b, a);
-      const den = cross(dir, e);
-      const w = sub(a, from);
-      const t = ratio(cross(w, e), den, 'length');
-      const u = ratio(cross(w, dir), den, 'length');
-      if (!t.ok || !u.ok || !(u.value >= 0 && u.value <= 1) || !(t.value >= 0 && t.value <= reach)) continue;
-      if (best === null || t.value < best.t) best = { spine: si, t: t.value, point: along(from, dir, t.value), seg: i };
+      const ex = b.x - a.x;
+      const ey = b.y - a.y;
+      const den = dir.x * ey - dir.y * ex;
+      const wx = a.x - from.x;
+      const wy = a.y - from.y;
+      // Under the floor both are NaN, which fails the range tests: no hit.
+      const u = quotient(wx * dir.y - wy * dir.x, den, NaN);
+      if (!(u >= 0 && u <= 1)) continue;
+      const t = quotient(wx * ey - wy * ex, den, NaN);
+      if (!(t >= 0 && t <= reach)) continue;
+      if (bestSpine < 0 || t < bestT) {
+        bestT = t;
+        bestSpine = si;
+        bestSeg = i;
+      }
     }
-  });
-  return best;
+  }
+  return bestSpine < 0 ? null : { spine: bestSpine, t: bestT, point: along(from, dir, bestT), seg: bestSeg };
 }
 
 /** An end extended to its spine, or kept on the kerb or the hole (step 7, before any portal slide). */
@@ -883,7 +1099,7 @@ function slideEnd(face: KerbFace, sides: FaceSides, end: EndPlan, from: XY, cell
   const total = lineLength(line);
   const sE = lengthAt(line, end.point);
   const gaps = (sp.portals ?? []).map((p) => ({
-    s: lengthAt(line, p.at),
+    s: lengthAtKept(line, p.at),
     gap: portalReach(cells, p, newLaneCm),
   }));
   // Inside a gap other than `own`: a gap's edge is never inside its own gap, although (g.s ± gap) − g.s can round a
@@ -1111,10 +1327,8 @@ export function planCut(face: KerbFace, ctx: PlanContext, streams: PlanStreams):
   const base = { stop, minorCm, attempt };
   if (minorCm < stop.tauCm) return ok({ kind: 'block', ...base, draws: draws.used });
 
-  const fr = frameOf(rings, attempt * cells.ladderTurnCdeg, ctx.slope, cells.slope);
-  if (!fr.ok) return err(fr.code, fr.detail);
-  const frame = fr.value;
-  const sides = faceSides(rings, cells.turnTolCdeg, ctx.cornerScaleCm ?? cornerScale(face), cells.tangentWindowCm);
+  const frame = frameOf(rings[0], box.value, attempt * cells.ladderTurnCdeg, ctx.slope, cells.slope);
+  const sides = sidesOf(rings, cells.turnTolCdeg, ctx.cornerScaleCm ?? cornerScale(face), cells.tangentWindowCm);
   const holed = rings.length > 1;
   const failed = (start: StartPlan | null, corner: CornerPlan | null, why: string): KernelResult<CutPlan> =>
     err<CutPlan>('E_NOT_TWO_CROSSINGS', why, { kind: 'failed', ...base, draws: draws.used, frame, sides, start, corner });

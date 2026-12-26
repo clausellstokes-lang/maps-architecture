@@ -1,6 +1,6 @@
 # rewrite-V03 — routing state (for resume)
 
-Inputs gathered 2026-09-29 ~20:05. Scratch: /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/V03/ (unit.json, inv.json, inv-compact.tsv, rulings.md, edges-v03.md, handoffs-full.md, f-items.md).
+Inputs gathered 2026-09-29 ~20:05. Scratch: /private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/V03/ (unit.json, inv.json, inv-compact.tsv, rulings.md, edges-v03.md, handoffs-full.md, f-items.md).
 
 ## Rulings to apply (canon)
 - MC-01: BuildingInput.lot -> BuildingInput.plot; prose 'lot' -> 'plot'.

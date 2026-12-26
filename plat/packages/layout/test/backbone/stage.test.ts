@@ -4,6 +4,7 @@
 // NetworkStrategy's S4 part.
 import { describe, expect, it } from 'vitest';
 import { STAGES, type Kernel, type KernelTx, type LatticePoint } from '@plat/kernel';
+import type { Gate } from '@plat/model';
 import { baseNetwork, commitS3Slice, createRegistry, NETWORK_STRATEGY_ID, register, routeGraph, routesFromSlice, runS4, s3Slice, s4Stage, siteContext, type PipelineStage } from '../../src/index.js';
 import { heightsOf, onGateSide } from '../../src/backbone/stage.js';
 import type { RoutePoint } from '../../src/backbone/types.js';
@@ -52,7 +53,7 @@ describe('S4 as a Stage (§4.1, §14)', () => {
           return k.tx(t, fn);
         }) as Kernel['tx'],
       };
-      const r = runS4({ slice, commit: c.value, kernel: proxy });
+      const r = runS4({ slice: c.value.slice, commit: c.value, kernel: proxy });
       if (!r.ok) throw new Error(`S4 refused: ${r.detail}`);
       const edges = edgesWith(plat, 'way')
         .map((e) => `${String(e.a.x)},${String(e.a.y)}>${String(e.b.x)},${String(e.b.y)}:${e.rows.map((x) => `${x.role}/${x.entity}`).join()}`)
@@ -72,6 +73,28 @@ describe('S4 as a Stage (§4.1, §14)', () => {
   });
 });
 
+describe("S4's gate list (§2.7; c-03 S6, Q275)", () => {
+  it("hands on every gate of S3's commit: the main ones with their way and junction, then the others as S3 wrote them, in its order", { timeout: 60_000 }, () => {
+    const site = smallSite(5);
+    const slice = s3Slice(site);
+    const { k } = kernelFor(site);
+    const c = commitS3Slice(slice, k);
+    if (!c.ok) throw new Error('S3 refused');
+    const mains = c.value.gates;
+    expect(mains.every((g) => g.kind === 'main')).toBe(true);
+    // Two water gates as `waterGateOf` records them: their own junction, no way, two bank vertices.
+    const water = [0, 1].map((i): Gate => ({ ...mains[0], id: `gate:w${String(i)}`, junction: `gate:w${String(i)}`, way: null, kind: 'water', banks: [{ role: 'gate_end', entity: `gate:w${String(i)}`, ordinal: 0 }, { role: 'gate_end', entity: `gate:w${String(i)}`, ordinal: 1 }] }));
+    const r = runS4({ slice: c.value.slice, commit: { ...c.value, gates: [...mains, ...water] }, kernel: k });
+    if (!r.ok) throw new Error(`S4 refused: ${r.detail}`);
+    expect(r.value.gates.map((g) => g.id)).toEqual([...mains, ...water].map((g) => g.id));
+    expect(r.value.gates.slice(mains.length)).toEqual(water);
+    for (const g of r.value.gates.slice(0, mains.length)) {
+      expect(r.value.network.ways.map((w) => w.id), g.id).toContain(g.way);
+      expect(r.value.network.junctions.map((j) => j.id), g.id).toContain(g.junction);
+    }
+  });
+});
+
 describe('the base NetworkStrategy, its S4 part (§4.12)', () => {
   it('grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice', { timeout: 60_000 }, () => {
     expect(NETWORK_STRATEGY_ID).toBe('base');
@@ -82,11 +105,11 @@ describe('the base NetworkStrategy, its S4 part (§4.12)', () => {
     if (!c.ok) throw new Error('S3 refused');
     const water = { bodies: [], bridges: [] };
     const ctx = siteContext(site) as never;
-    const later = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 2, ctx, k, { slice, commit: c.value });
+    const later = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 2, ctx, k, { slice: c.value.slice, commit: c.value });
     expect(later.ok).toBe(false);
     const bare = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 1, ctx, k);
     expect(bare.ok).toBe(false);
-    const grown = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 1, ctx, k, { slice, commit: c.value });
+    const grown = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 1, ctx, k, { slice: c.value.slice, commit: c.value });
     expect(grown.ok).toBe(true);
     if (grown.ok) {
       expect(grown.value.network.ways.length).toBe(2 * slice.gates.length);
@@ -112,7 +135,7 @@ describe("routesFromSlice's off-gate count (C-0236 (9))", () => {
     const cy = line.reduce((a, p) => a + p.y, 0) / line.length;
     const scaled = (f: number): typeof c.value => ({ ...c.value, traced: { ...c.value.traced, line: line.map((p) => ({ x: Math.round(cx + (p.x - cx) * f), y: Math.round(cy + (p.y - cy) * f) }) as typeof p) } });
     const ids = (part: 'in' | 'out'): string[] => c.value.gates.filter((g) => g.kind === 'main').map((g) => `${g.id}/${part}`).sort();
-    expect(routesFromSlice(slice, c.value, rg).wallCrossings).toEqual([]);
+    expect(routesFromSlice(c.value.slice, c.value, rg).wallCrossings).toEqual([]);
     expect(routesFromSlice(slice, scaled(1.02), rg).wallCrossings.slice().sort()).toEqual(ids('out'));
     expect(routesFromSlice(slice, scaled(0.98), rg).wallCrossings.slice().sort()).toEqual(ids('in'));
   });
@@ -183,5 +206,23 @@ describe("onGateSide's hold and its guard (c-03 S3, S4)", () => {
     const r = onGateSide(over, [{ at: 1, bridge: 'bridge:0' }], SQUARE, true);
     expect(keys(r.points)).toEqual(['2000,9500', '2500,9000', '3000,8500', '4000,7500', '9500,3500', '10000,5000']);
     expect(r.spans).toEqual([{ at: 1, bridge: 'bridge:0' }]);
+    // A span after it moves up by the points that went: the point beyond the wall, and the loop's two (c-03 S6; N-s5c-2).
+    const after = [...out.slice(0, 6), { ...deck(17_000, 7600, 0) }, { ...deck(18_000, 7800, 1) }, { at: P(19_000, 8000), pin: 'frame' as const }];
+    const o = onGateSide(after, [{ at: 6, bridge: 'bridge:0' }], SQUARE, false);
+    expect(keys(o.points)).toEqual(['10000,5000', '10500,3500', '16000,7500', '17000,7600', '18000,7800', '19000,8000']);
+    expect(o.spans).toEqual([{ at: 3, bridge: 'bridge:0' }]);
+  });
+
+  // The join (8 000, 3 000) → (10 000, 5 000) lies on y = x − 5 000: the part's node (9 000, 4 036) stands 25.5 cm off it,
+  // (9 000, 4 037) 26.2 (c-03 S6; N-s5-1).
+  it("cuts the join where it passes a node of the part within attractCm, or keeps the part as given where that loop holds a held point; a spur the part came in with is not the hold's", () => {
+    const course = (y: number, x: RoutePoint = at(8000, 3000)): RoutePoint[] => [attach(2000, 8000), at(4000, 7500), at(9000, y), at(2000, 6000), x, at(10_100, 3000), gate(10_000, 5000)];
+    expect(keys(onGateSide(course(4036), [], SQUARE, true).points)).toEqual(['2000,8000', '4000,7500', '9000,4036', '10000,5000']);
+    expect(keys(onGateSide(course(4037), [], SQUARE, true).points)).toEqual(['2000,8000', '4000,7500', '9000,4037', '2000,6000', '8000,3000', '10000,5000']);
+    const held = course(4036, { at: P(8000, 3000), held: true });
+    expect(onGateSide(held, [], SQUARE, true).points).toEqual(held);
+    // The attach point's held spur (4 000, 5 000), which `withoutSpurs` cuts later: the gate is held to its side all the same.
+    const spurred = [attach(5000, 5000), { at: P(4000, 5000), held: true }, { at: P(8000, 5010), held: true }, at(10_050, 5000), gate(10_000, 5000)];
+    expect(keys(onGateSide(spurred, [], SQUARE, true).points)).toEqual(['5000,5000', '4000,5000', '8000,5010', '10000,5000']);
   });
 });

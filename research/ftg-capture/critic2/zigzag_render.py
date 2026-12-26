@@ -55,10 +55,10 @@ for MODE in ('zz','raw'):
         d=fields(v); pd=fields(one(d,2)); p=T((dec(uv(pd,1)),dec(uv(pd,2)))); dr.ellipse([p[0]-3,p[1]-3,p[0]+3,p[1]+3],fill=(0,0,0))
     # frame
     dr.rectangle([0,0,S-1,S-1],outline=(255,0,0))
-    im.save(f'/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/map_{MODE}.png')
+    im.save(f'/private/tmp/claude-502/-Users-owner-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/map_{MODE}.png')
     if MODE=='zz':
         # crop centre 2 km x 2 km around (0,200m) at 2x
-        im2=im.crop((300,200,700,600)).resize((1200,1200),Image.NEAREST); im2.save('/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/map_zz_centre.png')
+        im2=im.crop((300,200,700,600)).resize((1200,1200),Image.NEAREST); im2.save('/private/tmp/claude-502/-Users-owner-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/map_zz_centre.png')
 print('rendered')
 # scale bar measurement in the two screenshots
 for f in ('captures/ftg/2026-09-21T05-23-58/steps/001-load-settlement.png','captures/ftg/2026-09-21T05-23-58/steps/007-building-level.png'):

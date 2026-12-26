@@ -1,0 +1,20 @@
+corridor.test.ts with probe/oracle.diff. wa = without line 8; ref-wt = lines 7 to 9
+== wa
+     × seed 957349493: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no 
+     × seed 2306189499: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no
+     × seed 4102748823: the stage-2 strip whose trace spikes at a gate is laid (Q37 / Q52 class B; refused "closed no strip face" before the round), both sides typed, no
+     × seed 1842059696 (stage 1, the arterial bending along the wall 10 – 47 m from its gate): no corridor point of a stop in a strip face, both sides of every enceint
+     × seed 2537277803 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 3901ms
+     × seed 889845538 (stage 1): no corridor point of a stop in a strip face, both sides of every enceinte typed 3138ms
+     × seed 1671642301 (stage 2's inner strip at the stand-in corridor's far end): no corridor point of a stop in a strip face, both sides of every enceinte typed 3714ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ [ 1, +0 ], [ 2, 183 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+AssertionError: expected [ [ 1, +0 ], [ 2, 156 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+AssertionError: expected [ [ 1, +0 ], [ 2, 223 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+AssertionError: expected [ [ 1, +0 ], [ 2, 100 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+AssertionError: expected [ [ 1, +0 ], [ 2, 201 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+AssertionError: expected [ [ 1, +0 ], [ 2, 46 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+AssertionError: expected [ [ 1, +0 ], [ 2, 124 ] ] to deeply equal [ [ 1, +0 ], [ 2, +0 ] ]
+      Tests  7 failed | 25 passed (32)
+== ref-wt
+      Tests  32 passed (32)

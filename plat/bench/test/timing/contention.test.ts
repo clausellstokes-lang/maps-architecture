@@ -29,6 +29,7 @@ import {
   type MachineSample,
   type ProcessRow,
 } from '../../src/timing/contention.js';
+import { expectReport, foundScore } from '../timing-phase/scoreStates.js';
 
 // ------------------------------------------------------------------------------------------------------------ helpers
 
@@ -429,14 +430,13 @@ describe('the detector over every process on this machine (C-0103)', () => {
     expect(m.loadAverage).toBeGreaterThanOrEqual(0);
   });
 
-  it('with reference-score.json at null every stamp is contended with the reason "no reference score"', () => {
+  it('a stamp taken with the committed reference-score.json: at null contended with the reason "no reference score"; written, its score and no such reason', () => {
     const r = contention();
-    expect(r.authority).toBe('contended');
     expect(r.readings).toBe('measured');
-    expect(r.reasons[0]).toBe(NO_REFERENCE_SCORE);
-    expect(r.referenceScore).toBeNull();
+    expectReport(r);
     const q = contention({ machine: quiet(sampleMachine(), []), calibration: { before: 100, after: 100 } });
-    expect(q.reasons).toEqual([NO_REFERENCE_SCORE]);
+    expect(q.reasons).toEqual(foundScore() === null ? [NO_REFERENCE_SCORE] : []);
+    expectReport(q);
     expect(q.readings).toBe('built');
   });
 

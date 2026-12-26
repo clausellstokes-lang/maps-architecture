@@ -4,7 +4,7 @@
 // the pick contour reads) and the water pull: every edge's cost × (1 − w_water · q(x)), q at the edge's midpoint — a
 // soft term (§4.5's contract), so at weight 0 the field is byte-identical to the field without it. The road set is a
 // set of edges, so the field is a function of the lattice and the routes alone, never of the routes' order. The
-// threshold t sorts the land nodes by T (ties by index) and accumulates their cell areas to the stage's land, exact to
+// threshold t sorts the land nodes' costs T and accumulates their cell areas to the stage's land, exact to
 // one cell; capped at the largest T the nucleus reaches inside the frame (the shortfall reported). A node inside water
 // is never land (a deck's nodes included). Choices: C-0201.
 import { dijkstraTree } from '@plat/kernel';
@@ -88,23 +88,25 @@ export function fieldT(lattice: Lattice, routes: readonly Pick<GateRoute, 'nodes
 }
 
 /**
- * t for a stage's land (§4.2 S3 (6); §4.4 S5a): the land nodes (interior, reached) sorted by T, ties by index, their
+ * t for a stage's land (§4.2 S3 (6); §4.4 S5a): the land nodes (interior, reached) in the order of their cost T, their
  * cell areas accumulated to the nearest whole cell of `areaCm2`; capped at the largest T reached.
  */
 export function stageThreshold(field: Field, areaCm2: number): Threshold {
   const { lattice, T } = field;
   const cell = lattice.cellAreaCm2;
-  const nodes: number[] = [];
-  for (let i = 0; i < T.length; i += 1) if (lattice.interior[i] === 1 && lattice.water[i] === 0 && T[i] < Infinity) nodes.push(i);
-  nodes.sort((a, b) => T[a] - T[b] || a - b);
+  // The land nodes' costs in order: the threshold reads the costs alone, never whose they are.
+  const costs = new Float64Array(T.length);
+  let m = 0;
+  for (let i = 0; i < T.length; i += 1) if (lattice.interior[i] === 1 && lattice.water[i] === 0 && T[i] < Infinity) costs[m++] = T[i];
+  const land = costs.subarray(0, m).sort((a, b) => a - b);
   const want = Math.max(1, Math.round(quot(areaCm2, cell, 'area', 'threshold')));
-  if (nodes.length === 0) return { t: 0, landCm2: 0, askedCm2: areaCm2, capped: true, shortfallCm2: areaCm2 };
-  if (want > nodes.length) {
-    const land = nodes.length * cell;
-    return { t: T[nodes[nodes.length - 1]], landCm2: land, askedCm2: areaCm2, capped: true, shortfallCm2: areaCm2 - land };
+  if (m === 0) return { t: 0, landCm2: 0, askedCm2: areaCm2, capped: true, shortfallCm2: areaCm2 };
+  if (want > m) {
+    const landCm2 = m * cell;
+    return { t: land[m - 1], landCm2, askedCm2: areaCm2, capped: true, shortfallCm2: areaCm2 - landCm2 };
   }
-  const t = T[nodes[want - 1]];
+  const t = land[want - 1];
   let count = want;
-  while (count < nodes.length && T[nodes[count]] <= t) count += 1;
+  while (count < m && land[count] <= t) count += 1;
   return { t, landCm2: count * cell, askedCm2: areaCm2, capped: false, shortfallCm2: 0 };
 }

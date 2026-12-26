@@ -1,0 +1,5 @@
+import { replay } from './rep.ts'; import { distToRing } from 'PLAT/packages/layout/src/enceinte/plane.ts'; (globalThis as any).__F = { engine: 'exact', merge: 100 };
+const x = process.argv[2]; let inp: any, raw: any, sm: any; try { replay(x, (t, d) => { if (t === 'in') inp = d; if (t === 'smooth') sm = d.line; if (t === 'reoffset') { raw = d.line; throw new Error('stop'); } if (t === 'raw' && !raw) raw = d.line; }); } catch {} 
+// where the outline is farthest from the boundary, or (pins lost) the outline without pins and the pin farthest inside
+import { reoffset } from 'PLAT/packages/layout/src/enceinte/rungs.ts'; const u: any = reoffset(sm, 4000, [], inp.core); const L = u.value; let m = 0, at: any; for (let i = 0; i < L.length; i++) { const d = distToRing(L[i], inp.ring0); if (d > m) { m = d; at = L[i]; } } let pm = 0, pa: any; for (const s of inp.pins) { const [a, b] = s.split(',').map(Number); const d = distToRing({ x: a, y: b }, L); if (d > pm) { pm = d; pa = { x: a, y: b }; } }
+console.log(JSON.stringify({ band: m, at, pin: pm, pa, fill: L, smooth: sm, ring0: inp.ring0, gates: inp.gates.map((g: any) => g.at) }));

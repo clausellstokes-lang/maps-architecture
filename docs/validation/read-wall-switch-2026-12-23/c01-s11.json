@@ -1,0 +1,117 @@
+{
+ "ready": false,
+ "why": "one blocker with a tried cure (it changes a number of M0-c-01 S10 LINE 1), then ready with these edits; and the census mark @@CENSUS in `this` must be filled",
+ "reads": "wip/child-river-towns @ e6d09999",
+ "edits": [
+  {
+   "place": "this",
+   "old": "(i) ways.json's `graph` row (M0-s-02's table) gains",
+   "new": "(i) ways.json's `graph` row (M0-s-02's table; its version stays 1 and golden.json's hash is re-pinned, calibratable-census.json and its count go from 182 to 184) gains",
+   "why": "A higher version is refused for this table by handover.ts; two calibratable cells change the census test."
+  },
+  {
+   "place": "this",
+   "old": "provenance 'measured, docs/validation/spec-river-towns-2026-12-23/F', the first and the fourth calibratable;",
+   "new": "provenance 'own', a note naming docs/validation/spec-river-towns-2026-12-23/F, the first and the fourth calibratable;",
+   "why": "tables/src/cell/provenance.ts refuses 'measured, ...': the table would not load."
+  },
+  {
+   "place": "this",
+   "old": "(ii) the kernel's CONCERNS gains one id at its end, 'site.land' (M0-a's registry/ids.ts): no other stream's numbers may move;",
+   "new": "(ii) the kernel's concern registry gains one row at its end, 'site.land', id 93 (M0-d-01's: concerns.json, ids.ts generated from it, test/rng/registry.snapshot.json, and registry.test.ts's 'view.weather is the last'), with its line in the table of docs/ARCHITECTURE.md §6.1; and pipeline/base.ts (M0-x-04) names it in S3's `streamKeys`, which test/pipeline/base/table.test.ts holds: no other stream's numbers move, each concern has a stream of its own;",
+   "why": "The item is M0-d-01, the file is generated, and two more places hold the list."
+  },
+  {
+   "place": "this",
+   "old": "THE DESIGN'S SENTENCES: F/README §6.",
+   "new": "THE DESIGN'S SENTENCES: F/README §6 (there 'the frame's own stream' reads: the concern `site.land` of S3 under the town's key).",
+   "why": "The town's key, not the frame's: two towns on one frame have two lands."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "drawn ONCE in a fixed order before the first edge:",
+   "new": "opened by `site.stream(CONCERNS['site.land'])` and not by the stream `buildLattice` is handed (that is `route`, the jitter's), drawn ONCE in a fixed order before the first edge:",
+   "why": "`buildLattice` has one stream argument; the natural slip is to draw the land from it and move every lattice point."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "PINS: both strengths 0:",
+   "new": "THE RULE OF M0-c-01 S10 LINE 1 (a road keeps its own radius) READS 2.5 IN PLACE OF 1.5 from this line on: a cheap furlong makes one way out far cheaper a metre, and at 1.5 the roads of a whole side run to it. PINS: on flat CITY 1 to 30 no outer course ends more than 20 degrees off its pick's bearing (at 1.5: 22 of 209, in 18 towns; flat 3 has six of its seven first gates within 67 degrees), and no sector without a gate is wider than 110 degrees (at 1.5: 178 on flat 3); both strengths 0:",
+   "why": "Blocker: see findings."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "MUTANTS: the grain on the routes and not on T;",
+   "new": "MUTANTS: the 1.5 kept; the grain on the routes and not on T;",
+   "why": "Its mutant."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "or a triangle of the lattice would fold or fall under 0.5 of a square metre's double area; the moved points are the slice's lattice from then on (S4, the strips and S5 read them).",
+   "new": "or a triangle of the lattice would fold or its area fall under 50 square metres (270 when regular), or it has fewer than six neighbours; the moved points are the slice's lattice from then on (S4, the strips and S5 read them). ONE LATTICE: `slice.lattice`, `slice.field.lattice` and the level set's are the same object after the move, and `levelset.ts`'s remembered selection (M0-c-01 S9) of that field is dropped with it. WHAT GOES WITH THE POINTS: `length` of every edge at a moved node is measured anew; the weights stay as priced, for the courses were chosen by them; `minCostPerCm` is lowered to the least weight over new length, or S4's ladder and S5b search with a bound that is too high.",
+   "why": "The trial moves the points and nothing else: 1 276 to 4 826 edges a town carry an old length, up to twice the new, so S4 reads wrong grades; and 4 to 148 edges a town cost less than the bound, 41 % less at worst, so A* no longer gives the cheapest course. The trial's floor is 1 000 000 in doubled cm2, that is 50 m2, not half a square metre."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "no triangle folds;",
+   "new": "no triangle folds; after the move every edge's `length` is the distance of its two points and none costs less than `minCostPerCm` times it (red in the trial);",
+   "why": "Its pin."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "MUTANTS: a long step beside a closed node;",
+   "new": "MUTANTS: the lengths or the bound left as they were; a long step beside a closed node;",
+   "why": "Its mutant."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "`resolveOffDecks` and S4's ladder keep six",
+   "new": "`resolveOffDecks` (it still calls `gateRoutes` and so keeps the radius of S10 LINE 1) and S4's ladder keep six",
+   "why": "Else it reads as a contradiction of S10; it is none."
+  },
+  {
+   "place": "lines[2].required_change",
+   "old": "S10's report count of pairs that meet, part and meet again is then 0 inside and is asserted so.",
+   "new": "S10's report count of pairs that meet, part and meet again is then 0 inside and is asserted so. S4'S OWN MERGING (backbone/graph.ts `foldParallel`, 40 m) STILL RUNS AFTER IT and still finds runs two rows apart: over the CITY towns the count and length of its `folds` with an inward part are reported, before and after.",
+   "why": "Measured below."
+  }
+ ],
+ "findings": [
+  {
+   "grade": "blocker",
+   "text": "WITH THE LAND THE ROADS BUNCH AGAIN. M0-c-01 S10 LINE 1 takes a road's own radius only where it costs at most 1.5 times as much a metre as the cheapest way out. The land's factors alone differ by more than that (grain 2, ground 1.8 each way), so the rule gives way on flat ground, where it was written for slopes. Flat CITY 1 to 30, S1 to S4 on the trial: 22 of 209 outer roads end more than 20 degrees off their pick, in 18 towns; without the land none of 112 (16 towns). FLAT 3, one of FR's eight: picks at 218, 36, 307, 126, 173, 351, 80 degrees, gates at 218, 36, 196, 151, 173, 170, 163 (six within 67 degrees); the wall has no gate over 178 degrees, five roads end at one place of the map's edge and S4 folds 2.4 km of them. River 1, 2, 3, 9, 12: 8 of 35. At 2.5: flat 0 of 210, widest sector 109; folds outside 5 433 to 326 m. A second cure, the 1.5 held against the cost WITHOUT the land's factors, is right on flat and river (2 of 210, 0 of 35) and wrong on relief-3000 1, 2, 3, 7, where the roads gather at two or three ends: not that one. Class 1."
+  },
+  {
+   "grade": "should",
+   "text": "The move of the middle nodes leaves the lattice's lengths and the search's bound behind (13 towns, all of them). Class 2: S4 re-solves few roads."
+  },
+  {
+   "grade": "should",
+   "text": "Three facts of the seams are wrong or missing: the provenance text does not load, the registry is M0-d-01's and generated, `streamKeys` and three tests hold the list."
+  },
+  {
+   "grade": "note",
+   "text": "(a) THE STREAM. 'site.land' is a concern of its own under S3 and the town's key, so no standing draw moves, by the way streams are keyed (kernel/test/gate/registries.test.ts holds it). S3's re-roll changes the land as well: one more reason to say it in the header. The trial draws by a hash of forty lattice points instead: the towns of the entry's figures are not the towns the built round will give, and every named seed must be chosen after it."
+  },
+  {
+   "grade": "note",
+   "text": "(b) EVERY READER FINDS NEIGHBOURS. 13 towns (flat 1, 3, 7, 11, 12; river 1, 2, 9, 16; relief-60 4, 5; relief-3000 1, 7): 0 steps between nodes that are no neighbours, 0 nodes twice in a route, 0 gates whose edge is not at `routeIndex`, 0 crossings of two routes away from a common node, 0 towns refused, 0 walls fallen back."
+  },
+  {
+   "grade": "note",
+   "text": "(c) AFTER 'MET, OR SIDE BY SIDE'. Inside, S4 still folds 0 to 3 runs a flat town, mostly 26 to 70 m, one of 218 m on river 2: streets two lattice rows (about 43 m) apart where the rule asks for one row. So the hook that the rule cures can still come, shorter. On relief-3000 13 to 20 folds a town, nearly all outside. No proposal; the report line shows it."
+  },
+  {
+   "grade": "note",
+   "text": "S3 on the trial takes 15 s on river 1 and 16, 13 to 16 on relief-3000 (four side by side; river 16 alone 14.5). On river 16 `buildLattice` is 8.2 s of it, on the old lattice code, and 4.6 are the long steps, each of which prices water and decks again; the turn search is 3.9. The bar 'today plus one second' was measured on flat 1 only. It must be read on a river town."
+  }
+ ],
+ "ran": [
+  "its trial (F/land.diff at e6d09999, the values of the entry) on the base a5db35e3: the towns named above, S1 to S4 or S5"
+ ],
+ "not_ran": [
+  "its pins on axes, length over width, or time on the head's lattice",
+  "M0-c-04 S9 LINE 6 and 7 apart from the 13 towns that build",
+  "relief-60 with 2.5 in full, see c01-s11-angles.txt"
+ ]
+}

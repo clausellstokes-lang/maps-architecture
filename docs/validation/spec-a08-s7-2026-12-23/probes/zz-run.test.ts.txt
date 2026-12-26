@@ -1,0 +1,8 @@
+
+import { it } from 'vitest'; import { loadOracles, runFuzz } from '../../src/index.js';
+it('runner', { timeout: 3_600_000 }, async () => { await loadOracles();
+  for (const i of [634, 4424, 8752]) { const t = Date.now(); const r = runFuzz('offsetFace', 1, { first: i }); console.log('offsetFace', i, r.ok, r.hangs, r.invalid, Date.now() - t, 'ms', JSON.stringify(r.failures).slice(0, 300)); }
+  { const r = runFuzz('buffer', 1, { first: 815 }); console.log('buffer 815', r.ok, r.invalid); }
+  for (const p of (process.env.ZP ?? '').split(',')) { const r: any = runFuzz(p, Number(process.env.ZN)); const why: any = {}; for (const f of r.failures) { const k = f.reason.replace(/[-\d.]+/g, '#').slice(0, 90); why[k] = (why[k] ?? 0) + 1; }
+    console.log(JSON.stringify((globalThis as any).zz)); (globalThis as any).zz = {}; console.log(p, JSON.stringify({ ok: r.ok, crashes: r.crashes, hangs: r.hangs, invalid: r.invalid, refusals: r.refusals, warnings: r.warnings }), JSON.stringify(why), JSON.stringify(r.failures.slice(0, 4).map((f: any) => [f.index, f.reason.slice(0, 160)]))); }
+});

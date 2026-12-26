@@ -71,7 +71,7 @@
   {
    "check": "disk",
    "passed": true,
-   "receipt": "df -h /Users/cstokes: 8.1 GiB free before and after; capture folder 34 MB"
+   "receipt": "df -h /Users/owner: 8.1 GiB free before and after; capture folder 34 MB"
   }
  ],
  "account_limit": "not reached: premium account (J164, unlimited); no counter shown; list 16 rows before, 17 after (BIG_TOWN 7, BIG_CITY 6, METROPOLIS 4); no payment, upgrade, limit, sign-in or terms prompt appeared.",

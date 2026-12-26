@@ -81,7 +81,7 @@ export interface Grown {
   areaCm2: number;
   perimeterCm: number;
   turns: number;
-  /** Merged into another district (its seed order), or −1. */
+  /** Merged into another district (its seed order), or −1; a scrap a wall strip took: `STRIP_TOOK` (./grow.ts). */
   mergedInto: number;
 }
 
@@ -90,7 +90,23 @@ export interface MergeRecord {
   readonly from: number;
   readonly into: number;
   readonly sharedCm: number;
+  /** The area of the district that went (`from`), as it went. */
   readonly areaCm2: number;
+  /**
+   * What let it go, absent for the floor's merge across a passing edge: 'street', the floor's merge across an arterial;
+   * 'scrap', a scrap to a district across a setback line or although the union has a hole; 'count', the count step.
+   */
+  readonly by?: 'street' | 'scrap' | 'count';
+}
+
+/** One scrap given to a wall strip: it is no district, and its faces take the strip's owner. */
+export interface ScrapRecord {
+  /** Its seed order. */
+  readonly from: number;
+  readonly strip: Id;
+  readonly sharedCm: number;
+  /** The strip lies across the wall line (the last resort), not on the scrap's own side. */
+  readonly acrossWall: boolean;
 }
 
 /** The grower's result (§4.5 *Grower*; F-WORK's rung, C-0085). */
@@ -108,7 +124,9 @@ export interface GrowResult {
   readonly merges: MergeRecord[];
   /** The leftover rule's seeds (their seed orders). */
   readonly leftovers: number[];
-  /** Districts left below the floor: rate < 1 (kept, §4.5), or with no neighbour across an edge that passes the test. */
+  /** The scraps given to wall strips, in the order they went. */
+  readonly scraps: ScrapRecord[];
+  /** Districts left below the floor: rate < 1 (kept, §4.5), no lawful partner, or the stop at N_d − 1 reached. */
   readonly belowFloor: number[];
 }
 
@@ -143,7 +161,7 @@ export interface S6Report {
   readonly nd: number;
   readonly bandHa: readonly [number, number];
   readonly seeds: number;
-  /** Sited features with no claimable face left to seed (their ids). */
+  /** Sited features not seeded: no claimable face left, no seat within the wards' reach, or beyond the wards' limit. */
   readonly seedsDropped: readonly Id[];
   readonly leftovers: number;
   readonly merges: number;
@@ -151,8 +169,13 @@ export interface S6Report {
   /** N_q and L (§4.5 *Quarters*). */
   readonly nq: number;
   readonly districts: number;
-  /** Coarse faces inside the perimeter that no district holds (0: containment by construction). */
+  /** Coarse faces inside the perimeter that neither a district holds nor a strip took (0: containment by construction). */
   readonly unowned: number;
+  /**
+   * The scraps given to a wall strip of their own side and their faces; and, apart from them, those given to a strip
+   * across the wall line.
+   */
+  readonly scraps: { readonly toStrips: number; readonly faces: number; readonly acrossWall: number; readonly acrossWallFaces: number };
 }
 
 /** What S6 writes (the data keys it declares). */

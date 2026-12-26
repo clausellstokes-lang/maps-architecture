@@ -1,0 +1,92 @@
+diff --git a/plat/packages/layout/src/growth/capacity.ts b/plat/packages/layout/src/growth/capacity.ts
+index 32efe2e0..87b15c40 100644
+--- a/plat/packages/layout/src/growth/capacity.ts
++++ b/plat/packages/layout/src/growth/capacity.ts
+@@ -426,12 +426,12 @@ export function capacityStep(state: GrowthState, k: number, streams: GrowthStrea
+     return ok({ ...base, topUp: 'skipped_walled', shortfallCm2: check.shortfallCm2, rungs: [{ cause: 'F-BUDGET-STAGE', rung: 'accept_shortfall', shortfallCm2: check.shortfallCm2, why: 'walled' }] });
+   }
+   // The level set grown by the shortfall at the stage's measured built share (§5.2's "at the stage's measured plot
+-  // density"), nested on the stage's own selection.
++  // density"), nested on the stage's own selection and taking the water by the same reach (or the river strip grows back).
+   const extra = check.builtCm2 >= 1 ? quot(check.shortfallCm2 * check.landCm2, check.builtCm2, 'area', 'top-up land') : check.shortfallCm2;
+   const site = state.slice.site;
+   const stagesHa = site.land.stagesHa.slice();
+   stagesHa[k - 1] += quot(extra, HA_CM2, 'count', 'top-up ha');
+-  const grown = stageBoundary(state.field, k, { stagesHa }, { enclosure: b.set.selected });
++  const grown = stageBoundary(state.field, k, { stagesHa }, { enclosure: b.set.selected, ...(b.spanReachCm === undefined ? {} : { spanReachCm: b.spanReachCm }) });
+   const rungs: BudgetRung[] = [{ cause: 'F-BUDGET-STAGE', rung: 'top_up', shortfallCm2: check.shortfallCm2 }];
+   // The rim's streets continue the stage's acceptance index (§6.3; no lineage key reused).
+   const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });
+diff --git a/plat/packages/layout/test/growth/s5cd/reach.test.ts b/plat/packages/layout/test/growth/s5cd/reach.test.ts
+new file mode 100644
+index 00000000..6604571b
+--- /dev/null
++++ b/plat/packages/layout/test/growth/s5cd/reach.test.ts
+@@ -0,0 +1,33 @@
++// M0-c-05 (J868, J873; M0-c-04 S9 LINE 2): an unwalled stage's edge takes a river only between two chosen banks. Its
++// top-up lays the edge anew, so it must ask for the water by the reach the stage's own boundary was laid with, or the
++// strip up the river grows back.
++import { describe, expect, it, vi } from 'vitest';
++import type { StageBoundary, StageBoundaryOptions } from '../../../src/growth/boundary.js';
++
++const asked: (StageBoundaryOptions | undefined)[] = [];
++vi.mock('../../../src/growth/boundary.js', async (original) => {
++  const real = await original<typeof import('../../../src/growth/boundary.js')>();
++  return { ...real, stageBoundary: (...args: Parameters<typeof real.stageBoundary>) => (asked.push(args[3]), real.stageBoundary(...args)) };
++});
++const { flatFixture } = await import('../../../src/index.js');
++const { capacityCheck, capacityStep } = await import('../../../src/growth/capacity.js');
++const { growthStreams } = await import('../../../src/growth/proposals.js');
++const { grownRun } = await import('./support.js');
++
++describe("S5d's top-up lays the edge with its stage's reach over water", () => {
++  it('hands on the reach the stage\'s boundary carries, and none where it carries none', { timeout: 120_000 }, () => {
++    for (const reach of [undefined, 15_000]) {
++      const g = grownRun(flatFixture(1, { frameAreaHa: 400, walledHa: 60 }));
++      const state = g.run.state;
++      const k = 3;
++      const b = state.stages[k - 1].boundary as StageBoundary;
++      const { spanReachCm: _own, ...rest } = b;
++      state.stages[k - 1].boundary = reach === undefined ? rest : { ...rest, spanReachCm: reach };
++      const need = capacityCheck({ state, k }).landByBand.map((l) => l * 1.3);
++      asked.length = 0;
++      const r = capacityStep(state, k, growthStreams(state.slice), { demand: { bandsCm2: need } });
++      expect(r.ok && r.value.topUp).not.toBe('none');
++      expect(asked.map((o) => o?.spanReachCm)).toEqual([reach]);
++    }
++  });
++});
+diff --git a/plat/packages/testkit/src/edge/rows.ts b/plat/packages/testkit/src/edge/rows.ts
+index 386ed7a0..fd39e937 100644
+--- a/plat/packages/testkit/src/edge/rows.ts
++++ b/plat/packages/testkit/src/edge/rows.ts
+@@ -81,7 +81,13 @@ function s5Refusal(run: ChainRun, home: S5Sub, problems: string[], unmet: string
+ 
+ // ---- EP-04 ----------------------------------------------------------------------------------------------------------------
+ 
+-/** EP-04/S5b (§4.4 S5b): N_k ≤ c adds no primary — no pick, no road, nothing short, and the stream not drawn. */
++/**
++ * The draws `spawnPrimaries` takes whatever it needs (M0-c-04 S9): 32 rows of one per whole degree. A stage that wants no
++ * pick takes them too, so that what a stage needs never moves the next stage's numbers.
++ */
++const DRAW_BLOCK = 32 * 360;
++
++/** EP-04/S5b (§4.4 S5b): N_k ≤ c adds no primary — no pick, no road, nothing short, and the stream moved by its one block. */
+ function runEp04S5b(seed: number): EdgeOutcome {
+   return firstStanding(seed, ep04S5bAttempt);
+ }
+@@ -101,12 +107,12 @@ function ep04S5bAttempt(seed: number): Attempt {
+   let calls = 0;
+   for (const g of owed) {
+     if (g.picks.length !== 0 || g.roads.length !== 0 || g.short !== 0) problems.push(`stage ${String(g.k)}: N_k ${String(g.count.n)} ≤ c ${String(g.crossings.length)} yet ${String(g.picks.length)} picks, ${String(g.roads.length)} roads, short ${String(g.short)}`);
+-    // the home's function itself, for every N_k from 0 to c: no pick and no draw
++    // the home's function itself, for every N_k from 0 to c: no pick, and the block of draws, no more and no less
+     for (let n = 0; n <= g.crossings.length; n += 1) {
+       const c = counting(mainRoadStream(slice));
+       const picks = spawnPrimaries(g.boundary as NonNullable<typeof g.boundary>, n, g.crossings, c.stream);
+       calls += 1;
+-      if (picks.length !== 0 || c.draws() !== 0) problems.push(`spawnPrimaries(N_k ${String(n)} ≤ c ${String(g.crossings.length)}) gave ${String(picks.length)} picks and drew ${String(c.draws())} times`);
++      if (picks.length !== 0 || c.draws() !== DRAW_BLOCK) problems.push(`spawnPrimaries(N_k ${String(n)} ≤ c ${String(g.crossings.length)}) gave ${String(picks.length)} picks and drew ${String(c.draws())} times`);
+     }
+   }
+   return { outcome: outcome('defined', 'S5b: N_k ≤ c adds none', problems, { stages: owed.length, calls }), unmet, lawful };

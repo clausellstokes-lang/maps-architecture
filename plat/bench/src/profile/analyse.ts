@@ -8,7 +8,7 @@ import { shortPath, SourceMap } from './sourcemap.js';
 import type { CallFrame, CpuProfile, ProfileRecord, Sources } from './types.js';
 
 /** R7's named functions (analyse.mjs's --fns default), with putBack added: growth.ts's savepoint split reads it. */
-export const NAMED_FNS: readonly string[] = 'ladderOn,kerbFace,kerbSeed,kerb,readKerb,readOn,censusRead,restagedRead,dryInsert,dryRegion,splitsOn,readFace,insertChain,rewalk,reparent,query,collect,gridCandidates,takeSavepoint,restoreSavepoint,opSave,putBack,rollback,splitFace,connectHole,tryCandidate,planCut,judge,mint,mintOne,relevant,makeBlock,junctionAt,spinePortals,pointLocate,(garbage collector)'.split(',');
+export const NAMED_FNS: readonly string[] = 'ladderOn,kerbFace,kerbSeeds,partSeeds,kerb,readKerb,readOn,censusRead,restagedRead,dryInsert,dryRegion,splitsOn,readFace,insertChain,rewalk,reparent,query,collect,gridCandidates,takeSavepoint,restoreSavepoint,opSave,putBack,rollback,splitFace,connectHole,tryCandidate,planCut,judge,mint,mintOne,relevant,makeBlock,junctionAt,spinePortals,pointLocate,(garbage collector)'.split(',');
 
 export interface AnalyseOptions {
   /** The window's cut count (0: no windows). */

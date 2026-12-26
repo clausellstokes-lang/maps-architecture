@@ -1,0 +1,95 @@
+## isl2.mts, 1 200 sequences
+today: {"commits":6735,"demoting":220,"badSequences":48,"kinds":{"two L# records share one view face":47,"L# face #'s holes are not its view face's (# recorded, # in the view)":1},"thr":{},"seeds":[5,10,38,79,97]}
+first form: {"commits":6795,"demoting":222,"badSequences":0,"kinds":{},"thr":{},"seeds":[]}
+first form: digest of all committed arenas 2f2b1ddceb3f3b273a34453f
+filed form: {"commits":6795,"demoting":222,"badSequences":0,"kinds":{},"thr":{},"seeds":[]}
+filed form: digest of all committed arenas 2f2b1ddceb3f3b273a34453f
+
+## isl3.mts, 1 200 sequences
+today: {"commits":6950,"demoting":219,"badSequences":23,"kinds":{"two L# records share one view face":23},"thr":{},"seeds":[71,91,210,296,383]}
+first form: {"commits":6976,"demoting":219,"badSequences":0,"kinds":{},"thr":{},"seeds":[]}
+first form: digest of all committed arenas 8691977a9ab45ccaa562672f
+filed form: {"commits":6976,"demoting":219,"badSequences":0,"kinds":{},"thr":{},"seeds":[]}
+filed form: digest of all committed arenas 8691977a9ab45ccaa562672f
+
+## multi.mts, 150 sequences
+today: {"commits":1456,"demoting":204,"mostDemotedInOne":16,"bad":76,"refused":{"E_KEPT":685},"kinds":{"L# face #'s holes are not its view face's (# recorded, # in the view)":25,"two L# records share one view face":34,"an L# view face (outer ring from (#, #)) holds an L# edge but has no record":17},"thr":{},"seeds":[1,2,3,4,6,10,12,13]} digest 343cba700b48802b3b3c5feb
+first form: {"commits":1527,"demoting":262,"mostDemotedInOne":16,"bad":0,"refused":{"E_KEPT":685},"kinds":{},"thr":{},"seeds":[]} digest 89110ea73f9ce95804cb41e9
+filed form: {"commits":1527,"demoting":262,"mostDemotedInOne":16,"bad":0,"refused":{"E_KEPT":685},"kinds":{},"thr":{},"seeds":[]} digest 89110ea73f9ce95804cb41e9
+
+## two.mts
+today: two calls true,true,true,true,true -> THROWS tx 8/L1/callback/commit: arena: half-edge 10 is finer than L2: it bounds no level-2 face problems 0
+today: two batches true,true,true,true,true -> true,true problems 1 the check itself throws: arena: half-edge 10 is finer than L2: it bounds no level-2 face
+today: one call true,true,true,true,true -> true problems 3 two L2 records share one view face | L2 face 1's holes are not its view face's (0 recorded, 1 in the view) | L3 face 0's holes are not its view face's (1 recorded, 3 in the view)
+first form: two calls true,true,true,true,true -> true problems 0
+first form: two batches true,true,true,true,true -> true,true problems 0
+first form: one call true,true,true,true,true -> true problems 0
+filed form: two calls true,true,true,true,true -> true problems 0
+filed form: two batches true,true,true,true,true -> true,true problems 0
+filed form: one call true,true,true,true,true -> true problems 0
+
+## cells.mts
+today: n 4 put 12 ok true   ms 28.8 work 80 problems 7 two L2 records share one view face
+today: n 8 put 24 ok true   ms 47.3 work 160 problems 11 two L2 records share one view face
+today: n 16 put 48 ok true   ms 38.3 work 320 problems 19 two L2 records share one view face
+today: n 32 put 96 ok true   ms 66.0 work 640 problems 35 two L2 records share one view face
+today: n 64 put 192 ok true   ms 133.0 work 1280 problems 67 two L2 records share one view face
+today: n 120 put 360 ok true   ms 203.3 work 2400 problems 123 two L2 records share one view face
+first form: n 4 put 12 ok true   ms 50.4 work 138 problems 0
+first form: n 8 put 24 ok true   ms 46.7 work 690 problems 0
+first form: n 16 put 48 ok true   ms 85.3 work 4578 problems 0
+first form: n 32 put 96 ok true   ms 219.5 work 34242 problems 0
+first form: n 64 put 192 ok true   ms 710.6 work 267138 problems 0
+first form: n 120 put 360 ok false {"ok":false,"code":"E_WORK_LIMIT","detail":"tx.facesWalked"}  ms 2326.4 work  problems 0
+filed form: n 4 put 12 ok true   ms 28.7 work 62 problems 0
+filed form: n 8 put 24 ok true   ms 32.7 work 122 problems 0
+filed form: n 16 put 48 ok true   ms 53.1 work 242 problems 0
+filed form: n 32 put 96 ok true   ms 58.7 work 482 problems 0
+filed form: n 64 put 192 ok true   ms 82.0 work 962 problems 0
+filed form: n 120 put 360 ok true   ms 188.3 work 1802 problems 0
+
+## one-entity.mts
+today: n 64 chains 128 ok true  ms 274.7 work 1156 problems 3 two L2 records share one view face
+today: n 128 chains 256 ok true  ms 278.8 work 2308 problems 3 two L2 records share one view face
+today: n 256 chains 512 ok true  ms 1164.3 work 4612 problems 3 two L2 records share one view face
+today: n 512 chains 1024 ok true  ms 2723.5 work 9220 problems 3 two L2 records share one view face
+first form: n 64 chains 128 ok true  ms 335.0 work 968 problems 0
+first form: n 128 chains 256 ok true  ms 356.7 work 1928 problems 0
+first form: n 256 chains 512 ok true  ms 948.0 work 3848 problems 0
+first form: n 512 chains 1024 ok true  ms 2640.3 work 7688 problems 0
+filed form: n 64 chains 128 ok true  ms 150.7 work 714 problems 0
+filed form: n 256 chains 512 ok true  ms 1002.5 work 2826 problems 0
+
+## hand.mts
+today (with the new row of the suite):
+four steps                             committed, demoted 1, work 22; 3 problems: two L2 records share one view face; DOES NOT LOAD: corrupt-cache: two L2 face rows claim one ring; checkCI face-records
+four steps, closed                     committed, demoted 4, work 69; 3 problems: two L2 records share one view face; DOES NOT LOAD: corrupt-cache: two L2 face rows claim one ring; checkCI face-records
+H1                                     committed, demoted 4, work 41; 1 problems: L3 face 1's holes are not its view face's (2 recorded, 1 in the view); DOES NOT LOAD: corrupt-cache: two L3 face rows claim one ring; checkCI face-records
+H2                                     THROWS tx 8/L1/callback/commit: arena: half-edge 23 is finer than L2: it bounds no level-2 face
+H2, one level apart                    committed, demoted 8, work 63; 1 problems: L2 face 1's holes are not its view face's (2 recorded, 1 in the view); DOES NOT LOAD: corrupt-cache: two L2 face rows claim one ring; checkCI face-records
+two chains of one entity               committed, demoted 2, work 40; 3 problems: two L2 records share one view face; DOES NOT LOAD: corrupt-cache: two L2 face rows claim one ring; checkCI face-records
+two entities, two calls of one batch   THROWS tx 8/L1/callback/commit: arena: half-edge 10 is finer than L2: it bounds no level-2 face
+riders at two levels                   committed, demoted 2, work 46; 6 problems: two L2 records share one view face; DOES NOT LOAD: corrupt-cache: two L2 face rows claim one ring; checkCI face-records
+filed form:
+four steps                             committed, demoted 1, work 21; sound; loads, equal; checkCI nothing
+four steps, closed                     committed, demoted 4, work 59; sound; loads, equal; checkCI nothing
+H1                                     committed, demoted 4, work 39; sound; loads, equal; checkCI nothing
+H2                                     committed, demoted 8, work 97; sound; loads, equal; checkCI nothing
+H2, one level apart                    committed, demoted 8, work 58; sound; loads, equal; checkCI nothing
+two chains of one entity               committed, demoted 2, work 32; sound; loads, equal; checkCI nothing
+two entities, two calls of one batch   committed, demoted 2, work 41; sound; loads, equal; checkCI nothing
+riders at two levels                   committed, demoted 2, work 41; sound; loads, equal; checkCI nothing
+
+## multi.mts, what the new row says
+today: {
+ "L# face #'s holes are not its view face's (# r => face-records": 4,
+ "L# face #'s holes are not its view face's (# r + two L# records share one view face => face-records,nesting": 19,
+ "an L# view face (outer ring from (#, #)) holds => face-records,nesting": 17,
+ "L# face #'s holes are not its view face's (# r + two L# records share one view face => face-records": 17,
+ "two L# records share one view face => face-records,nesting": 5,
+ "L# face #'s holes are not its view face's (# r => face-records,nesting": 7,
+ "L# face #'s holes are not its view face's (# r + an L# view face (outer ring from (#, #)) holds + two L# records share one view face => face-records": 2,
+ "L# face #'s holes are not its view face's (# r + an L# view face (outer ring from (#, #)) holds + two L# records share one view face => face-records,nesting": 4,
+ "L# face #'s holes are not its view face's (# r + an L# view face (outer ring from (#, #)) holds => face-records": 1
+}
+filed form: {}

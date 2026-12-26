@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json,re,hashlib,collections,os
-ROOT='/Users/cstokes/Desktop/Maps'; W=f'{ROOT}/docs/validation/coherence/work/vol-V03-V04'
-SC='/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/v0304'
+ROOT='/Users/owner/Desktop/Maps'; W=f'{ROOT}/docs/validation/coherence/work/vol-V03-V04'
+SC='/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/v0304'
 items=[json.loads(l) for l in open(f'{W}/items.jsonl') if l.strip()]
 finds=[json.loads(l) for l in open(f'{W}/findings.jsonl') if l.strip()]
 SRC={'V03':'docs/volumes/V03-interiors.md','V04':'docs/volumes/V04-underground.md'}

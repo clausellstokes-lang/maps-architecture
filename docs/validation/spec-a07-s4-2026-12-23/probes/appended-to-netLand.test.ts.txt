@@ -1,0 +1,17 @@
+import { appendFileSync as zzAppend } from 'node:fs';
+import { splitFace as zzSplit } from '../../src/faces2/index.js';
+describe('zz fixture N-s3c-1', () => {
+  it('the thin triangle beside a split pair', () => {
+    const zz = (t: string): void => zzAppend('/home/user/maps-scratch/a07s4/work/partA.txt', t + '\n');
+    const a = arena([[900, 100], [3200, 100], [3200, 1000], [900, 1000]], [950, 300], [[[1150, 500], [1150, 300]], [[1100, 520], [1100, 800]]], [[[1000, 500], [3000, 500], [3000, 900]]]);
+    const inner = faceAt(a.p, 1, 2500, 600);
+    const made = commit(a.p, 1, (o) => zzSplit(o, inner, lattice([[1100, 520], [1150, 500]]), { rows: DB }));
+    zz(`fixture: the thin cut ${made.ok ? 'ok' : made.code}`);
+    const f = faceAt(a.p, 1, 950, 300);
+    for (const [x, y] of [[1100, 500], [1090, 500], [1110, 500], [1125, 500], [1100, 474], [1100, 476], [1100, 480], [1095, 475], [1105, 475], [1090, 474], [1075, 500]] as const) {
+      let said = '';
+      try { const r = both({ p: a.p, f }, [[x, y], [x, 100]]); said = `${r.code} ${r.detail.slice(0, 90)} at ${JSON.stringify(r.at)}`; } catch (e) { said = 'DIFFER ' + String((e as Error).message).replace(/\s+/g, ' ').slice(0, 260); }
+      zz(`fixture (${x}, ${y})-(${x}, 100): ${said}`);
+    }
+  });
+});

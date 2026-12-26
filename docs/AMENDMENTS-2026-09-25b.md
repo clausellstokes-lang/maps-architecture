@@ -475,9 +475,9 @@ Owner rules received while workflows/06-fix-all.js was running. Apply AFTER it c
     generation, and FTG's "regenerate area" is a re-roll. The static baseline is unchanged when no epoch passes.
 
 32. **Provenance: the current generators' compiled code was read for understanding (owner directive 2026-09-27; apply in
-    the pass after 09 — 09's routing is closed).** Owner: "oh read them. don't hesitate. we captured it, we read it, unless
-    we directly copy their code line by line, that is copyright. but to read them and to understand their logic, that is
-    another thing entirely." Program's interpretation: §17.1's clean-room chain gains one sentence of provenance — from
+    the pass after 09 — 09's routing is closed).** Owner: research readers may read the published
+    programs of the studied generators to understand how they work; nothing is copied from them.
+    Program's interpretation: §17.1's clean-room chain gains one sentence of provenance — from
     2026-09-27 the captured bundles of MFCG, the Village Generator, Neighbourhood, Fantasy Manor, Dwellings and the FTG
     client were READ by reader lanes (research/findings/code-*.md) to understand their logic; no code, constant table,
     grammar, palette, wordlist or asset was copied; the reader-tier findings join the os-*.md files behind the implementer

@@ -25,7 +25,7 @@ applied (`docs/AMENDMENTS-2026-10-17m.md`, `-n.md`, `-o.md`, records `docs/valid
 `lens-n.md`, `lens-o.md`); and the targets as they now stand after files m–p (each md5 equal to the after-md5 the
 lens-p record gives, `docs/validation/coherence/lens-p.md:54-59`: V13 `32b526d5…`, the proposal `f509e32a…`, the brief
 `645dc230…`, the base `d0f1b84b…`, the index `157f091c…`, the summary `163f7a0b…`). The host repository
-(`clausellstokes-lang/settlement-engine` at `81f1cd96`) was not read by the writing seat; the reviser read it,
+(`settlement-engine` at `81f1cd96`) was not read by the writing seat; the reviser read it,
 read-only, to verify the review's issues (the host paths the review record and the items' evidence give). The
 records' host fact — that the host's design re-derives its ports "on founding events" through a receipted re-canonize
 (`research/sf/fp-physical-integration.md:19`; `research/sf/fp-simulator.md:726-728`) — means, in the host, a harbour or

@@ -17,7 +17,7 @@
 //          into plat/packages/tables/data/ (M0-b-05a's hand-over).
 // phase b  NG's recorded faces read through M0-k-05's `loadNgFaces` (a refused record stops the run naming it), each run
 //          through our S8 at --seeds derivation seeds (ngruns.ts): T34-1 – T41-1 on the runs (tbars.ts); σ re-read
-//          under the frame rule; the fillet share ± 0.05 against the row; the corner (≥ 80 %) and arrival (≥ 95 %)
+//          under the frame rule; the fillet share ± 0.05 against the recorded faces' own; the corner (≥ 80 %) and arrival (≥ 95 %)
 //          clauses re-judged on our cuts with M0-b-04's metric functions, the rows beside; the block-area KS against the
 //          blocks row and the cut-length KS against the cut-lengths-per-face row by the band rule's distribution clause
 //          (⟨M-1⟩ cells: a missing row fails); NG's own shares on the same faces reported beside; and the cut.flattenM
@@ -65,7 +65,7 @@ import { frameCuts, parseFrameRule, ruleText, sigmaUnder, type FrameRule } from 
 import { runNgTask, type NgRecord, type NgTask } from './ngruns.js';
 import { runNgTasks } from './pool.js';
 import { summaryOf, type InputFile, type NgComparisonReport, type NgRecordedSummary, type OursSummary, type WrittenTable } from './report.js';
-import { absoluteClause, ARRIVAL_MIN, CORNER_MIN, holds, judgedReport, oursOf, reportClauses, type Clause } from './verdicts.js';
+import { absoluteClause, ARRIVAL_MIN, CORNER_MIN, holds, judgedReport, oursOf, recordedFillet, reportClauses, type Clause } from './verdicts.js';
 
 export { CellWriteRefusal, compactJson, readCellsFile, sameShape, tableText, writeCells, CELLS_SCHEMA, type CellChange, type CellEdit, type CellsFile, type RawTable } from './cells.js';
 export { MAX_RULE_ATTEMPTS, frameCuts, parseFrameRule, ruleText, sigmaUnder, type FrameRule, type RuleCut } from './frame.js';
@@ -391,6 +391,15 @@ export function ngMetricCuts(faces: readonly NgFace[]): MetricCut[] {
   return out;
 }
 
+/**
+ * The reference's fillet share over the cuts inside its recorded faces, EACH CUT ONCE: the faces are nested, and a cut stands in the record
+ * of every face around it (807 records of 239 one-bend cuts, 111 of them rounded). A cut is known by its template and its four measures.
+ */
+export function recordedFilletShare(file: NgFacesFile): number | null {
+  const cuts = new Map(file.faces.flatMap((f) => f.cuts.filter((c) => c.bends === 1).map((c) => [`${f.template} ${String(c.lengthCm)} ${String(c.cornerT)} ${String(c.arrivalCdeg)}`, c.fillet === 1] as const)));
+  return cuts.size === 0 ? null : [...cuts.values()].filter((x) => x).length / cuts.size;
+}
+
 /** NG's own shares on its faces by the same metric functions (reported beside ours). */
 export function ngRecordedOf(file: NgFacesFile): NgRecordedSummary {
   const cuts = ngMetricCuts(file.faces);
@@ -459,7 +468,7 @@ export function judgeB(input: { baselines: BaselinesInput; rule: FrameRule; ng: 
   const notReplayed = ran.filter((r) => !r.replayed).length;
   const missed = records.reduce((a, r) => a + r.missed, 0);
   const clauses: Clause[] = [runClause(records.length, setupRefused, s8Refused, all.length, true), replayClause(ran.length, notReplayed, missed, all.length)];
-  clauses.push(...reportClauses(parity, ours, baselines.rows, gate));
+  clauses.push(...reportClauses(parity, ours, baselines.rows, gate).map((c) => (c.id === 'cut.fillet/all' ? recordedFillet(c, recordedFilletShare(ng)) : c)));
   for (const k of sigmaKeys) if (!ours.entries.some((e) => e.metric === 'cut.sigma' && e.key === k && e.notApplicable === undefined)) clauses.push(missingKey('cut.sigma', k));
   const sum = oursSummary(records.length, setupRefused, s8Refused, notReplayed, missed, all, rule);
   const beside = (m: string): Clause | undefined => clauses.find((c) => c.metric === m && c.key === 'all');

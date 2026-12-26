@@ -1,0 +1,25 @@
+import json
+R='/home/user/maps-architecture/'; OUT=[]
+def one(t,a,b):
+    assert t.count(a)==1,(t.count(a),a[:110]); return t.replace(a,b)
+row=("| J891 | **THE THIRD LINK OF THE ROADS' ARM; WHAT ITS BUILDER AND THE STUDY OF THE RIVER TOWNS ASKED IS RULED.** (1) Arm A stands at `wip/wall-group` 583eff26: M0-c-01 S9 with its check, S15 as built, M0-c-03 S6 as built BEFORE its check has ended (what the check still mends is joined by a three-way merge, as for M0-c-02 S8 and S9 on arm B), and the seam that names 'site.land' in S3's stream list. Child GR checks S15; child GJ builds M0-c-01 S11 and then M0-c-03 S7 without a stop between the two, a hand-back for each. "
+"(2) A bar of an order that was read by a trial on a few towns, and that the builder's figures show to be no law of all ground, stays as a pin on the ground the builder names: three of LINE 2 of S15 (a climb of at most 1.3 times the steepest edge: 1.33 to 1.41 on some cones; turns of 60 degrees; legs under 40 m). "
+"(3) Q316 is LINE 5 of M0-c-01 S11, the first to be built there: water between two banks of the ROUNDED town is the town's. A strip of the town behind the river stays however thin it is (11 of 500 towns, all but one under 0.25 ha): the rule against it that was tried puts the edge into the river or moves a gate by 113 to 534 m. "
+"(4) That later main roads find no way more often on very steep towns since S15 (Q321, class 1) is no failing line of S15: M0-c-04 S9 lays those roads with the same search and counts them on three trees. "
+"(5) M0-a-08 S7 has one more loan: the row of the kernel boundary's list that names the file it deletes (M0-d-07's record goes with its landing) "
+"| the finished build is joined within a quarter of an hour of its hand-back, so the longest arm never waits for a check; the town without a map is cured by the round that touches the same file anyway | (1) S11 waits for the checks of S15 and of M0-c-03 S6; (2) the bars as laws, with a search that may not climb; (3) a rule of its own for thin strips, with a smoothing of the shore; (4) a further round of S15 |")
+p=R+'docs/PROGRESS.md'; L=open(p,encoding='utf-8').read().split('\n'); assert not any(l.startswith('| J891 |') for l in L)
+k=max(i for i,l in enumerate(L) if l.startswith('| J890 |')); assert L[k].rstrip().count(' | ')==row.count(' | '),(L[k].rstrip().count(' | '),row.count(' | ')); L.insert(k+1,row); OUT.append((p,'\n'.join(L)))
+p=R+'docs/HANDOFF.md'; t=open(p,encoding='utf-8').read(); L=t.split('\n')
+L[2]=one(L[2],'2026-12-25 10:10Z (J890)','2026-12-25 11:35Z (J891)'); t='\n'.join(L)
+t=one(t,"(1) THE CHAIN: S9 is built; GL checks it and GJ builds the next round (lane number 15), both on `wip/wall-group` @ f526b721 (J888).","(1) THE CHAIN: M0-c-01 S9 is checked (GL: right, two pins owed, now in S11), S15 is built (GJ) and in its check (GR, on `wip/wall-group` @ 10aaf49c).")
+t=one(t,"ARM A (roads, GJ): at its hand-back of S15 the link is made as in tools/session/seat/README.md, what GL's check mended joined first; then GJ builds M0-c-01 S11 (entry 234; with seams-5c) and M0-c-03 S7 (entry 235; needs GK's M0-c-03 S6 on the tree).","ARM A (roads, GJ): `wip/wall-group` @ 583eff26 (J891) = S15 + the head + GL's check + GK's M0-c-03 S6 as of its snapshot 11:04Z (rows L-1200, C-0670; its verdict is not in it) + seams-5c (L-1201); on it GJ builds M0-c-01 S11 (entry 234, five lines: LINE 5 = Q316) and then M0-c-03 S7 (entry 235), a hand-back for each. When GK hands back, its notes, verdict, rows and records are joined there and what changed under plat/packages is told to GJ.")
+t=one(t,"M0-c-01 S11's LINE 4 gains the two pins that GL's check found missing (its verdict file names them) BEFORE GJ starts it. ","TOWNS WITHOUT A MAP (the hunt): Q316 is in S11; child FR writes the lines for Q317 (a wall along a river) and Q318 (steep main streets). ")
+OUT.append((p,t))
+p=R+'docs/validation/spec-river-towns-2026-12-23/round-c04-s9.json'; raw=open(p,encoding='utf-8').read(); d=json.loads(raw); assert json.dumps(d,ensure_ascii=False,indent=1)+('\n' if raw.endswith('\n') else '')==raw,'layout'
+a="The count must not rise, and a town that is refused after and was not before is listed with its reason"
+d['this']=one(d['this'],a,"COUNTED BESIDE IT (queue row Q321, class 1): the later main roads each stage leaves `unserved`, by reason, on relief-3000 CITY 1 to 15, relief-60 at the test size 1 to 40 and CITY flat, river and relief-60 1 to 15, on the base and with this round. M0-c-01 S10 raised them on steep towns (relief-3000 18 to 41 over 15 towns, relief-60 at the test size 2 to 8 over 40), for it lays the first streets by the new search while the later ones were still laid by the old; with LINES 3 and 6 the sum is to be no larger than before that round, and what stays above it is explained road by road. Of the refusals: the count must not rise, and a town that is refused after and was not before is listed with its reason")
+OUT.append((p,json.dumps(d,ensure_ascii=False,indent=1)+('\n' if raw.endswith('\n') else '')))
+p=R+'docs/M0-FIX-QUEUE.md'
+for p,s in OUT: open(p,'w',encoding='utf-8').write(s)
+print('written',len(OUT))

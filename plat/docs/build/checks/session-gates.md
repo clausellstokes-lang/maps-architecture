@@ -60,6 +60,71 @@ tests (J176: calibrate 3, host 2); (g) Q202. **Read: no red is the landings'.**
 
 **Read: declared reds only.**
 
+## main4 @ e3537513: M0-b-02 S3, M0-d-04 S4, M0-c-03 S5, session/s1-speed-1 (landings 110 to 112; 2026-12-23, two halves, `linux:Intel(R) Xeon(R) Processor @ 2.30GHz:4cpu:16gib` and `@ 2.10GHz`)
+
+| step | half 1 (seed 1797989747) | half 2 (seed 1797989282, 2 launches) |
+|---|---|---|
+| install, build | 0, 0 | 0, 0 |
+| lint, scan, verify | 0; 119 hits, 119 allowed; 527 records, 2 183 paths | in half 1 |
+| NEAR | 64 files, 821 passed | in half 1 |
+| RELATED | 244 files, 3 826 of 3 831 passed, 1 skipped, 4 red: the canary, Q152 (closing twice, dryrun) | 244 files, 3 767 of 3 770 passed, 3 red: Q152 (hardening-s15, restage twice) |
+| SCANS | 12 files, 127 of 132 passed, 5 red: J176 (calibrate 3, host 2) | 11 files, 81 passed |
+| FULL-ONLY | 32/32, 4/4, 25/25, s5-commits 8/8, representation 2/2 | 32/32, 4/4, 25/25, s5-later-rungs 0/7: Q202 |
+
+**Read: declared reds only.** From e3537513 to b65b65aa only documents and tools changed, so the reading holds for b65b65aa.
+
+## main5 @ a2be00a5: landings 113 to 117 (M0-a-09 S22, M0-c-02 S7, M0-a-07 S2 and S3, M0-t-00 S3, with their seams; 2026-12-23, two halves, `linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib`)
+
+| step | half 1 (seed 1798010717) | half 2 (seed 1798000771) |
+|---|---|---|
+| install, build | 0, 0 | 0, 0 |
+| lint, scan, verify | 0; 119 hits, 119 allowed; 537 records, 2 272 paths | in half 1 |
+| NEAR | 108 files, 1 406 of 1 425 passed, 19 red: J176 (calibrate 3, host 2, timing 8), Q152 (all six) | in half 1 |
+| RELATED | 227 files, 3 008 of 3 020 passed, 4 red: Q152 (dryrun, hardening-s15), the two trims of Q296 | 227 files, 2 953 of 2 964 passed, 10 red: J176 (host 2), the canary, Q152 (closing twice, restage twice), Q173's old pins (held 1, q173 2) |
+| SCANS | 12 files, 100 of 103 passed, 3 red: J176 (calibrate) | 12 files, 117 passed |
+| FULL-ONLY | 32/32, 4/4, 25/25, s5-commits 15/15, representation 2/2 | 32/32, 4/4, 25/25, s5-later-rungs 8/8 (Q202 is cured) |
+
+**Read: declared reds, and the two trims of Q296.** They count streets of two named river towns that the 114th landing moved; found by the next gate, on the list since J876.
+
+## main6 @ fdc2be31: landings 118 to 122 (M0-a-09 S24, M0-e-04 S7, M0-c-01 S8, M0-a-06 S11, M0-a-08 S6) and session/s5-speed-1, on top of main5 (2026-12-23, three parts, `linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib`)
+
+| step | part 1 (seed 1798014622) | part 2 (seed 1798010465) | part 3 (seed 1798010470) |
+|---|---|---|---|
+| install, build | 0, 0 | 0, 0 | 0, 0 |
+| lint, scan, verify | 0; 120 hits, 120 allowed; 544 records, 2 311 paths | in part 1 | in part 1 |
+| NEAR | 216 files, 3 471 of 3 482 passed, 1 skipped, 10 red: J176 (host 2), Q152 (all six), the two trims of Q296 | in part 1 | in part 1 |
+| RELATED | 185 files, 2 954 of 2 956 passed, 2 red: Q152 (closing twice) | 185 files, 2 934 of 2 939 passed, 4 red: q173 twice, the two trims of Q296 | 184 files, 2 732 of 2 746 passed, 6 red: the canary, Q152 (dryrun, hardening-s15, restage twice), held 1 |
+| SCANS | 8 files, 74 of 77 passed, 3 red: J176 (calibrate) | 8 files, 72 passed | 7 files, 58 of 60 passed, 2 red: J176 (host) |
+| FULL-ONLY | 32/32, 4/4, s5-commits 15/15 | 32/32, 25/25, s5-later-rungs 8/8 | 4/4, 25/25, representation 2/2 |
+
+**Read: declared reds, and the two trims of Q296.** q173.test.ts still expects two refusals that the 114th landing cured, and held.test.ts the 700 points of an outline that has 695 since then; the 129th landing (23d5c254) corrected all three.
+
+## main7 @ f5194b3e: landings 123 to 129 (M0-d-04 S5, M0-b-03 S9, M0-a-11 S9, M0-b-03 S10, M0-b-02 S4, M0-c-05 S8, M0-c-04 S7) with session/wall-seams-1 and session/wall-seams-2, on top of main6 (2026-12-23, three parts, `linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib`)
+
+| step | part 1 (near 1897456805, related 1798025235) | part 2 (seed 1798021819) | part 3 (seed 1798021818) |
+|---|---|---|---|
+| install, build | 0, 0 | 0, 0 | 0, 0 |
+| lint, scan, verify | 0; 120 hits, 120 allowed; 552 records, 2 357 paths | in part 1 | in part 1 |
+| NEAR | 205 files, 2 255 of 2 259 passed, 4 red: the two trims of Q296, selection twice | in part 1 | in part 1 |
+| RELATED | 186 files, 2 324 of 2 339 passed, 8 red: Q152 (dryrun, hardening-s15, restage twice), the two trims of Q296, selection twice | 185 files, 3 479 of 3 488 passed, 1 red: the canary | 185 files, 2 878 of 2 880 passed, 2 red: Q152 (closing twice) |
+| SCANS | 7 files, 63 of 66 passed, 3 red: J176 (calibrate) | 7 files, 43 passed | 7 files, 73 of 75 passed, 2 red: J176 (host) |
+| FULL-ONLY | s3-fwall-60-default 32/32, s3-fwall-3000-coarse 4/4, s5-commits 15/15 | 32/32, 25/25, s5-later-rungs 8/8 | 4/4, 25/25, representation 2/2 |
+
+**Read: declared reds, the two trims of Q296, and one false alarm.** The two selection tests (layout/test/siting/selection.test.ts) read the package's sources for writes to a kept selection and took a field the 127th landing fills in its own new object for one; session/scan-own-fields-1 (a373bd0e) taught them the difference, and they are green since.
+
+## main8 @ 2f250207: landings 130 to 133 (M0-a-07 S4, M0-a-06 S14, M0-c-03 S6, M0-a-05 S18) with session/wall-cells-1, session/gate-weights-1, session/a05s18-seam-1 and -2, on top of main7 (2026-12-25, three parts)
+
+| step | part 1 (near -1969586716, related 1798223865) | part 2 (seed 1798215468) | part 3 (seed 1798215476) |
+|---|---|---|---|
+| install, build | 0, 0 | 0, 0 | 0, 0 |
+| lint, scan, verify | 0; 120 hits, 120 allowed; 556 records, 2 378 paths | in part 1 | in part 1 |
+| NEAR | 215 files, 4 061 of 4 069 passed, 7 red: Q152 (closing twice, dryrun, hardening-s15, restage twice), Q332 (the ladder's main run at seed 20261112) | in part 1 | in part 1 |
+| RELATED | 193 files, 3 169 of 3 170 passed, 1 red: Q211's old case, a refusal that M0-a-05 S18 cured | 193 files, 2 466 of 2 482 passed, 8 red: the canary, Q152 (dryrun, hardening-s15, restage twice), the two trims of Q296, Q346 | 192 files, 3 600 of 3 609 passed, 2 red: Q152 (closing twice) |
+| SCANS | 7 files, 69 of 72 passed, 3 red: J176 (calibrate) | 7 files, 65 passed | 6 files, 34 of 36 passed, 2 red: J176 (host) |
+| FULL-ONLY | s3-fwall-60-default 32/32, s3-fwall-3000-coarse 4/4, s5-commits 15/15 | s3-fwall-60-coarse 32/32, s3-degenerate-3000-default 25/25, s5-later-rungs 8/8 | s3-fwall-3000-default 4/4, s3-degenerate-3000-coarse 25/25, representation 2/2 |
+
+**Read: declared reds, and two that came with M0-a-05 S18.** Q332: a chain that is taken back leaves its writes in the batch's index log (a false alarm of one drawn network). Q346: the gate route may end a chain beside the vertex it was asked on, and an area comes out wrong in one drawn case of 1 000. Both go to M0-a-05 S22. The tree is not taken into the main line before that repair has landed; the next gate runs over both.
+
 ## Small gates run beside the managing session (lint, build, the whole `landed:verify`, then the named tests at full strength, one worker a part)
 
 | commit | what | tests | outcome |

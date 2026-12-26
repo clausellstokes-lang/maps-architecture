@@ -1,6 +1,7 @@
 // M0-f-01's host tests (C-0025, C-0075, C-0114): the host record names §12.1's reference machine on both Node legs
-// (arm64 natively, x64 under Rosetta 2), and the reference-score file exists at null, is written once and only from an
-// authoritative run whose stamp was measured (fix round 1: the run's ContentionReport or TimingResult, never built).
+// (arm64 natively, x64 under Rosetta 2), and the reference-score file is the null form or a whole record and
+// nothing between (Q255), is written once and only from an authoritative run whose stamp was measured (fix round 1: the
+// run's ContentionReport or TimingResult, never built).
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -19,6 +20,9 @@ import {
   type HostRecord,
 } from '../../src/host/index.js';
 import { contention } from '../../src/timing/contention.js';
+import { CALIBRATE_VERSION } from '../../src/calibrate/index.js';
+import { scoreFileProblems } from '../../src/timing-phase/scoreFile.js';
+import { NULL_SCORE_TEXT } from '../timing-phase/scoreStates.js';
 
 const RECORD_TS = fileURLToPath(new URL('../../src/host/record.ts', import.meta.url));
 const GIB = 1024 * 1024 * 1024;
@@ -71,12 +75,44 @@ describe('the host record (§12.1)', () => {
 });
 
 describe('the reference score (C-0075)', () => {
-  it('exists at null in bench/src/host/reference-score.json', () => {
+  it('is the null form or a whole record in bench/src/host/reference-score.json, nothing between', () => {
     expect(REFERENCE_SCORE_PATH.endsWith(join('bench', 'src', 'host', 'reference-score.json'))).toBe(true);
-    const raw = JSON.parse(readFileSync(REFERENCE_SCORE_PATH, 'utf8')) as Record<string, unknown>;
-    expect(raw['score']).toBeNull();
-    expect(REFERENCE_SCORE.score).toBeNull();
-    expect(readReferenceScore().score).toBeNull();
+    const text = readFileSync(REFERENCE_SCORE_PATH, 'utf8');
+    expect(scoreFileProblems(text)).toEqual([]);
+    expect(REFERENCE_SCORE).toEqual(readReferenceScore());
+    // half-written files, each refused by the rule: the seven Q255 names (of them the reader refuses only the null host:
+    // M0-f-01's source stays) and one for each other clause of the rule
+    const whole = { score: 15.837, unit: 'ms', calibrateVersion: CALIBRATE_VERSION, host, measuredAt: '2026-12-29T21:03:11.114Z', writtenBy: 'M0-t-01', calibration: { scores: [15.843, 15.831], drift: 0.0007 } };
+    expect(scoreFileProblems(JSON.stringify(whole))).toEqual([]);
+    expect(scoreFileProblems(NULL_SCORE_TEXT)).toEqual([]);
+    const without = (k: string): string => JSON.stringify(Object.fromEntries(Object.entries(whole).filter(([x]) => x !== k)));
+    const besideNull = 'not null beside a null score';
+    // each row is held to the whole list of its reasons, so that no other clause can stand in for the one it is about
+    const half: [string, string, string[]][] = [
+      ['no host', without('host'), ['host: no host record']],
+      ['host null', JSON.stringify({ ...whole, host: null }), ['host: no host record']],
+      ['no calibration', without('calibration'), ['calibration: not two scores above 0']],
+      ['three calibrate scores', JSON.stringify({ ...whole, calibration: { scores: [15.843, 15.831, 15.837] } }), ['calibration: not two scores above 0']],
+      ['a calibrate score of 0', JSON.stringify({ ...whole, calibration: { scores: [0, 31.674] } }), ['calibration: not two scores above 0']],
+      // the score is the mean of 100 and 106: the 5 % clause alone refuses it
+      ['drift 6 %', JSON.stringify({ ...whole, score: 103, calibration: { scores: [100, 106], drift: 0.06 } }), ['calibration: two scores more than 5 % apart']],
+      ['a score that is not the mean', JSON.stringify({ ...whole, score: 15.9 }), ['score: not the mean of its two calibrate scores']],
+      ['no score', without('score'), ['score: no finite number above 0']],
+      ['a score of 0', JSON.stringify({ ...whole, score: 0 }), ['score: no finite number above 0']],
+      ['a score below 0', JSON.stringify({ ...whole, score: -15.837 }), ['score: no finite number above 0']],
+      ['a score that is not finite', JSON.stringify(whole).replace('"score":15.837', '"score":1e999'), ['score: no finite number above 0']],
+      ['another version', JSON.stringify({ ...whole, calibrateVersion: CALIBRATE_VERSION + 1 }), ["calibrateVersion: not the source's"]],
+      ['no date', without('measuredAt'), ['measuredAt: no date']],
+      ['a date that does not parse', JSON.stringify({ ...whole, measuredAt: 'the night of the run' }), ['measuredAt: no date']],
+      ['no writer', without('writtenBy'), ['writtenBy: no writer']],
+      ['another unit', JSON.stringify({ ...whole, unit: 's' }), ['unit: not ms']],
+      [
+        'a null score beside a host',
+        JSON.stringify({ ...whole, score: null }),
+        ['calibrateVersion', 'host', 'measuredAt', 'writtenBy', 'calibration'].map((k) => `${k}: ${besideNull}`),
+      ],
+    ];
+    for (const [name, text, reasons] of half) expect(scoreFileProblems(text), name).toEqual(reasons);
   });
 
   const host = hostRecord();
@@ -85,7 +121,7 @@ describe('the reference score (C-0075)', () => {
     mkdirSync(base, { recursive: true });
     const dir = mkdtempSync(join(base, 'f01-ref-'));
     const path = join(dir, 'reference-score.json');
-    writeFileSync(path, readFileSync(REFERENCE_SCORE_PATH, 'utf8'));
+    writeFileSync(path, NULL_SCORE_TEXT);
     return { dir, path };
   };
 

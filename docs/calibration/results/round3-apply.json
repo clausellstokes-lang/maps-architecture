@@ -2,18 +2,18 @@
  "id": "m1/round3-apply",
  "status": "landed",
  "records": [
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E15-baselines.md (sha256 554c26ba...; outcome and sections 1-3, 6-12 restated; new section 13 'Round 3'; D16-D24, F7, F8)",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E15-baselines.json (2ca99a4a...; written by rows.py; round3 block, bands[id].stability on 60 rows, heldRows empty)",
-  "/Users/cstokes/Desktop/Maps/research/baselines/candidates/baselines.json (784e2373...; 491 rows = the landing's 478 + 13 appended; 60 notes carry R-50's marker)",
-  "/Users/cstokes/Desktop/Maps/research/baselines/plan.py (e7b4ac16...), plan.json (748707c3...), metrics.m-1.json (ee191172...): water.channelWidth in the registry twin; mfcgRecordedDraw block (R-51)",
-  "/Users/cstokes/Desktop/Maps/research/baselines/rows.py (e7509b38...), bands.py (f5d3bbc7...), cross_check.py (03c6d5c1...): W-15's tools continued (R-47 (a))",
-  "/Users/cstokes/Desktop/Maps/research/baselines/measure_mfcg.py (2a46bcef...): new --plan-widths mode (R-51 (4)); fixture and plan outputs unchanged",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E07-mfcg-signature.widths.json (new, 4e4c1907...) and E07-mfcg-signature.md section 11 (4c972376...)",
-  "/Users/cstokes/Desktop/Maps/docs/digest-candidate/01-ng-sigma-frame.md, 04-hollow-block-definition.md, 06-deep-interior-shares.md, 09-ftg-city-family.md (restated on the applied design)",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E17-implementer-digest.md (cbba04d6...; section 1 bytes and hashes corrected, section 4 receipts filled, D5 history, section 9 'Round 3')",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/results/W-15.json (042a9910...; status partial -> landed, continuedBy m1/round3-apply)",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/results/round3-apply.json (this file)",
-  "scratch: /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/m1r3/apply/ (backup/ of every file before its first edit, mirror/, dry runs, indep.py, scan and doc_checks outputs)"
+  "/Users/owner/Desktop/Maps/docs/calibration/E15-baselines.md (sha256 554c26ba...; outcome and sections 1-3, 6-12 restated; new section 13 'Round 3'; D16-D24, F7, F8)",
+  "/Users/owner/Desktop/Maps/docs/calibration/E15-baselines.json (2ca99a4a...; written by rows.py; round3 block, bands[id].stability on 60 rows, heldRows empty)",
+  "/Users/owner/Desktop/Maps/research/baselines/candidates/baselines.json (784e2373...; 491 rows = the landing's 478 + 13 appended; 60 notes carry R-50's marker)",
+  "/Users/owner/Desktop/Maps/research/baselines/plan.py (e7b4ac16...), plan.json (748707c3...), metrics.m-1.json (ee191172...): water.channelWidth in the registry twin; mfcgRecordedDraw block (R-51)",
+  "/Users/owner/Desktop/Maps/research/baselines/rows.py (e7509b38...), bands.py (f5d3bbc7...), cross_check.py (03c6d5c1...): W-15's tools continued (R-47 (a))",
+  "/Users/owner/Desktop/Maps/research/baselines/measure_mfcg.py (2a46bcef...): new --plan-widths mode (R-51 (4)); fixture and plan outputs unchanged",
+  "/Users/owner/Desktop/Maps/docs/calibration/E07-mfcg-signature.widths.json (new, 4e4c1907...) and E07-mfcg-signature.md section 11 (4c972376...)",
+  "/Users/owner/Desktop/Maps/docs/digest-candidate/01-ng-sigma-frame.md, 04-hollow-block-definition.md, 06-deep-interior-shares.md, 09-ftg-city-family.md (restated on the applied design)",
+  "/Users/owner/Desktop/Maps/docs/calibration/E17-implementer-digest.md (cbba04d6...; section 1 bytes and hashes corrected, section 4 receipts filled, D5 history, section 9 'Round 3')",
+  "/Users/owner/Desktop/Maps/docs/calibration/results/W-15.json (042a9910...; status partial -> landed, continuedBy m1/round3-apply)",
+  "/Users/owner/Desktop/Maps/docs/calibration/results/round3-apply.json (this file)",
+  "scratch: /private/tmp/claude-502/-Users-owner-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/m1r3/apply/ (backup/ of every file before its first edit, mirror/, dry runs, indep.py, scan and doc_checks outputs)"
  ],
  "checks": [
   {

@@ -5,9 +5,9 @@
 
 Seat run 2026-09-27 (lane `code/_critic`, Opus 5.5 standing in for Fable) over `code-mfcg.md`, `code-village.md`,
 `code-neighbourhood.md`, `code-manor.md`, `code-dwellings.md`, `code-ftg-client.md`. Nothing outside
-`/Users/cstokes/Desktop/Maps` and this session's scratchpad was consulted. Working notes and scripts:
+`/Users/owner/Desktop/Maps` and this session's scratchpad was consulted. Working notes and scripts:
 `scratchpad/critic/` (`notes.md`, `copyaudit.py`, `sim_overlap.py`, `sim_runs.py`); scratchpad =
-`/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/` (session-local,
+`/private/tmp/claude-502/-Users-owner-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/` (session-local,
 reader-tier). Verdict vocabulary: `_critic-ftg.md`'s RESOLVED / RECONCILED / OPEN for contradictions; CONFIRMED /
 CORRECTED / REJECTED for re-derivations.
 
@@ -51,8 +51,8 @@ per-lot figures must not calibrate anything (P2, R10).
     2·10⁶-draw Monte Carlo check.
   * The NG reader's `sim/code_checks.py`, re-run: identical rms and fillet counts.
   * The Dwellings reader's `sim/shape.py` with the 13 recorded arguments: output byte-identical to `shape.out.txt`.
-  * A repository scan for reference code outside `captures/`: none. The one hit is a 2026-09-21 prose summary in
-    `_workflow-results`.
+  * A repository scan for reference code outside `captures/`. Its one hit is a 2026-09-21 prose summary in
+    `_workflow-results`; it did not report the excerpts in the three `os-*.md` notes (§4).
 * **Not done:**
   * No FM replay re-run (the reader re-ran it at 04:39).
   * No new capture.
@@ -197,7 +197,8 @@ Each row is one claim re-read in the named class (our words; nothing transcribed
 * FM's other scripts share 0–1.1 %.
 * The Python harnesses (NG, Dwellings, FTG) are different languages; Dwellings reads its templates from the bundle at
   run time.
-* No reference code exists in the repository outside `captures/`.
+* Reference code does stand in the repository outside `captures/`: `os-model.md`, `os-geometry.md` and
+  `os-wards-render.md` quote excerpts of TownGeneratorOS by Oleg Dolya (watabou), licensed under the GNU GPL v3.
 
 **Out of scope, noted once:** `profile-mfcg.md` quotes one statement of the 2017 open-source ancestor verbatim (its §4.4
 discussion of the 0.75 constant). That is profile-tier, pre-existing and inside the implementer firewall, and it is

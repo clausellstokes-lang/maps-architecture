@@ -21440,7 +21440,7 @@
     "V11-0547"
    ],
    "where": "§9 J-V11.28",
-   "claim": "The decision records that the 280 kind rows were written from 'the V08 lane's export in the session scratchpad' - a source outside /Users/cstokes/Desktop/Maps (STANDALONE rule, principle (6)); the build source is the committed manifest (registry row 77), which the decision says replaces it.",
+   "claim": "The decision records that the 280 kind rows were written from 'the V08 lane's export in the session scratchpad' - a source outside /Users/owner/Desktop/Maps (STANDALONE rule, principle (6)); the build source is the committed manifest (registry row 77), which the decision says replaces it.",
    "hint": "Cite research/sf and the committed catalogue manifest as the source; drop the scratchpad reference."
   },
   {

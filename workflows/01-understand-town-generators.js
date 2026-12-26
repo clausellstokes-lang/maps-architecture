@@ -7,7 +7,7 @@ export const meta = {
   ],
 }
 
-const ROOT = '/Users/cstokes/Desktop/Maps'
+const ROOT = '/Users/owner/Desktop/Maps'
 // The script has no filesystem access: each reader resolves its own slice from research/worklists.json
 // (every list there is sorted oldest → newest). slice = [key, from, to) — counts verified before launch.
 const sl = (key, from, to) => ({ key, from, to })

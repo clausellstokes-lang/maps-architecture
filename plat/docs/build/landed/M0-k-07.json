@@ -1,23 +1,23 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-k-07",
-  "lane": "session/a06s10-seams-1",
-  "lanes": ["build/M0-k-07", "session/a06s10-seams-1"],
+  "lane": "session/gate-weights-1",
+  "lanes": ["build/M0-k-07", "session/a06s10-seams-1", "session/e04s7-seam-1", "session/wall-seams-1", "session/wall-seams-2", "session/gate-weights-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-22T21:43:10.865Z",
+  "date": "2026-12-25T10:39:18.527Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/testkit/baselines/denylist-allow.json (handed over from M0-k-06; the reviewed entries, each with its written reason)", "plat/docs/build/summaries/M0-k-07.json"],
   "counts": { "created": 2, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
     { "path": "plat/docs/build/summaries/M0-k-07.json", "status": "created", "sha256": "8a75f8df28fdddf91421402cd1d4c9a8593cd6d4eb646f2daf4451a2003e80c5", "size": 4604 },
-    { "path": "plat/packages/testkit/baselines/denylist-allow.json", "status": "created", "sha256": "99637ad40602f2300b334fdcbec8d4eb0192f75fb3ccbe93e83561c05d0abce7", "size": 50075 }
+    { "path": "plat/packages/testkit/baselines/denylist-allow.json", "status": "created", "sha256": "014986092b5cf34aa1298434a43634b6d81dcd6a5712df9ba2133c3508ccd0f2", "size": 51103 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0904", "L-0915"],
-      "lines": ["5b483ca593f20126", "d3c3a20c6d2ab3ed"],
+      "ids": ["L-0904", "L-0915", "L-0963", "L-0993", "L-0994", "L-0999"],
+      "lines": ["5b483ca593f20126", "d3c3a20c6d2ab3ed", "2730ce007e64b849", "1671f93e79e3ec08", "ca2458017efacf40", "b9b32cc97f11cadd"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

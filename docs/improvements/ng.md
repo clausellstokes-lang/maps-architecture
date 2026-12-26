@@ -1,5 +1,15 @@
 # Weakness ledger — watabou's Neighbourhood generator (NG)
 
+> **Note of 2026-12-23.** The passages below were written before three claims about other makers' programs were
+> withdrawn on 2026-09-27 (`docs/AMENDMENTS-2026-09-27c.md`, items 42, 49 and 50). Where a passage still states one of
+> them, this is true instead:
+> (1) NG does not lose 42 % of its lot leaves by a failure. It builds a lot only when the lot has frontage, passes a shape
+> test and stays clear of the neighbourhood's outline; the leaves without frontage are the court, by design (item 42).
+> (2) What we called FTG's lots (441 m² in every class, 53 % of the buildings inside one) are lawn patches. FTG never sends
+> lots or plots, so there is no evidence here that its plot areas lack a gradient (item 49).
+> (3) What we called FTG's entrance (2.99 m from the road; absent on 3.9 % and 10.0 % of the buildings) is the point where a
+> building's night light is drawn. FTG sends no doors, so there is no evidence here of buildings without one (item 50).
+
 Lane: `improvements/ng` (Opus weakness miner). Started 2026-09-25. STATUS: COMPLETE (2026-09-25) — §1 summary, §2 ledger (41 entries in 10 groups), §3 restraint register, §4 top-15, §5 deferrals; Appendix H = the per-source harvest the ledger was built from. **Plus the Plot-granularity addendum at the end of the file** (2026-09-25, written after the owner's PLOT GRANULARITY ruling): 3 more entries NG-PG-1..3, restraint items K13–K14, and one new measurement (PG-A1).
 
 Purpose: the raw material for designing something BETTER than NG. Product-scope reminder (owner, 2026-09-25): NG is the reference for **STAGE 2** (the base town/city composed of NG-class neighbourhood close-ups with consistent seams). The base (MFCG/FTG fusion) is built first; NG items are *stage-2 readiness*; stage-3 (Fantasy-Manor-style buildings on lots) and VG items are "not precluded / hooks present" checks, never requirements. Every ledger entry therefore carries a scope tag:
@@ -29,7 +39,7 @@ Progress log (incremental, so partial work survives an account switch):
 ## §1 Summary (outcome first)
 
 NG's weaknesses share one root: it is an **area-filling subdivider whose only inputs are (seed, tags)**. It has no boundary input, no context (no water, walls, terrain or neighbours), no persistent model (every Enter rebuilds model and view from scratch), no metric scale, and no semantics (no uses, occupants, points of interest or street names). The users' requests follow from that root, and so does the creator's own reason for abandoning composition: "there are many things in the city generator that are not supported in NG (e.g. rivers, city walls) … I lost interest in NG" (100431269). Across the 24 distinct commenters on NG's own threads:
-- 10 asked for neighbourhoods composed into a city, a city-to-district zoom, or districts that "congruently fit together … and all the roads would connect" (Javin Bond asked the same elsewhere, making 11);
+- 10 asked for neighbourhoods composed into a city, a city-to-district zoom, or districts that "congruently fit together … and all the roads would connect" (a user asked the same elsewhere, making 11);
 - 5 asked for landmarks or "what is where";
 - 5 across the corpus asked for building-level zoom.
 
@@ -91,7 +101,7 @@ The "Beat" and "Measure" lines are design proposals and are always PLAUSIBLE unt
 - Risk: hollow courtyards and partly built frontages are part of NG's charm ("some blocks are partially built", vnd B2.2). Keep them as parameterised outcomes, not accidents.
 
 **NG-RB-2 — The hole-aware twisted bisection is "still pretty glitchy". Its retries are local but have no known cap or fallback, and its MFCG sibling hangs or crashes on concave input.** BASE · CONFIRMED
-- Who: C ("still pretty glitchy, but it works", 70917627; "For complex concave shapes it often produces far from perfect results and such defects as collapsed or intersecting edges can easily break it completely", 87882877); R (RA-3: "Alternative cut" 4.1 %/3.7 %, "Trying again" ≈ 1 %); U×1 (Daniel's crash report: "the variable `rect` ends up null", 61026228).
+- Who: C ("still pretty glitchy, but it works", 70917627; "For complex concave shapes it often produces far from perfect results and such defects as collapsed or intersecting edges can easily break it completely", 87882877); R (RA-3: "Alternative cut" 4.1 %/3.7 %, "Trying again" ≈ 1 %); U×1 (a user's crash report: "the variable `rect` ends up null", 61026228).
 - Evid.: H1.4, H3.5, H4.4, H7.1.
 - Impact: stage-2 districts are exactly the hard inputs — concave, with holes (plazas, keeps, courtyards, ring roads), clipped by walls and water. MFCG's failure modes include "Browser not responding" and empty areas inside walls.
 - Cause:
@@ -141,7 +151,7 @@ The "Beat" and "Measure" lines are design proposals and are always PLAUSIBLE unt
 ### 2.2 Geometric quality and realism
 
 **NG-GQ-1 — The street network is a tree of T-junctions: no crossroads, no through-routes across ring bands, no inherited hierarchy.** BASE · STAGE-2 · CONFIRMED
-- Who: R; U×1 (Heath Rezabek: planned streets "crossing in squared off X shapes", 49191011).
+- Who: R; U×1 (a user: planned streets "crossing in squared off X shapes", 49191011).
 - Evid.:
   - `Block = Street + 1 − R` (a cut tree);
   - "every junction lies on an earlier-drawn road: 361/361" (BG-2);
@@ -212,7 +222,7 @@ The "Beat" and "Measure" lines are design proposals and are always PLAUSIBLE unt
   - R;
   - C (the ring template clipped by "an independently-generated patch outline", vnd B2.3 [SHOWN 419786]);
   - C ("I can generate a 'district' of any shape this way", 49191011 comment);
-  - U×11 composition requests (H9 U1, including Callum Macleod's city "based on a pre-defined shape").
+  - U×11 composition requests (H9 U1, including a user's city "based on a pre-defined shape").
 - Evid.: H3.11, H3.12, H1.6, H6.3.
 - Impact: two NG hoods can never share a street, so a city cannot be composed from them.
 - Cause: `<template>.createShape` owns the outline; nothing is fixed at the edge.
@@ -287,7 +297,7 @@ The "Beat" and "Measure" lines are design proposals and are always PLAUSIBLE unt
 **NG-VC-1 — Neighbourhood character is controlled by 4 tag slots; wealth, class and function cannot be expressed.** BASE · STAGE-2 · CONFIRMED
 - Who:
   - C ("there aren't many tools for this: it can only choose different values for the minimum and maximum street widths, the average building and block size, and some other variables", 70917627 comment);
-  - U×1, asked twice (T Mexx 2022, 2025: "wealthy, clean, large homes spaced out more … poorer part … smaller, dense, squalid shacks"; "economic tags … density, size, and proximity of the buildings and perhaps alleys").
+  - U×1, asked twice (one user, 2022 and 2025: "wealthy, clean, large homes spaced out more … poorer part … smaller, dense, squalid shacks"; "economic tags … density, size, and proximity of the buildings and perhaps alleys").
 - Evid.: H3.2, H7.2.
 - Impact: every hood feels like the same place in a different shape.
 - Cause: the parameter surface is a handful of hidden constants behind size and template tags.
@@ -325,7 +335,7 @@ The "Beat" and "Measure" lines are design proposals and are always PLAUSIBLE unt
 - Who:
   - C ("This makes them look like temples more than I'd like. Also their shapes are not diverse enough", 64375271);
   - C (the top wish was "large special buildings - temples, palaces and such", 58808794);
-  - U×2 (C.R. Shelidon: "all houses and no fun"; Tubal: "generate areas around a central landmark").
+  - U×2 (a user: "all houses and no fun"; another user: "generate areas around a central landmark").
 - Evid.: H6.5, H7.9, H9 U3.
 - Impact: a landmark has no function to hang a scene on.
 - Cause: landmarks are `Manor` or large-building content chosen by weight and distance.
@@ -357,7 +367,7 @@ The "Beat" and "Measure" lines are design proposals and are always PLAUSIBLE unt
 - Who:
   - R ("there is no incremental update path", §2);
   - C (the name "can be edited and rerolled" is the only edit, 59046807 body);
-  - U×2 workarounds: John Doty rerolls until it looks right, then exports to "a program where I can tweak it more"; Robert Conley assembles "slices" by hand.
+  - U×2 workarounds: a user rerolls until it looks right, then exports to "a program where I can tweak it more"; another user assembles "slices" by hand.
 - Evid.: H3.1, H9 W1–W2.
 - Impact: a nearly right map cannot be fixed. The owner's EVOLUTION hook (grow, extend, convert) needs an incremental pipeline, and NG has none.
 - Cause: a stateless demo architecture ("not a full-fledged generator … I chose not to spend time on UI, customisation features", 58808794).
@@ -515,7 +525,7 @@ The "Beat" and "Measure" lines are design proposals and are always PLAUSIBLE unt
 - Who:
   - R (exactly one `fillText` per map, H8.1);
   - C (planned "street names, POIs etc.", 53106327 comment — never shipped);
-  - U×3 ("where every baker is located", Allen Call; "visual indicators … an alley or a large shop", Matt Wallis; landmarks, C.R. Shelidon).
+  - U×3 ("where every baker is located", a user; "visual indicators … an alley or a large shop", another user; landmarks, a third user).
 - Impact: at the one scale where streets and houses are individually legible, nothing can be named or measured.
 - Cause: the demo scope.
 - Beat:
@@ -545,7 +555,7 @@ The "Beat" and "Measure" lines are design proposals and are always PLAUSIBLE unt
 
 **NG-DM-1 — No addressable entity model: no stable ids, no per-building objects, links by URL only, and the PM handoff is lossy.** BASE · CONFIRMED
 - Who:
-  - U×1 (Javin Bond's wishlist: buildings as "unique 'object[s]' … stored in the JSON", neighbourhoods "dropped into the 'cities'", masks per layer, OBJ, 103335095);
+  - U×1 (a user's wishlist: buildings as "unique 'object[s]' … stored in the JSON", neighbourhoods "dropped into the 'cities'", masks per layer, OBJ, 103335095);
   - U×5 building zoom (H9 U2);
   - C (integration "via GET method requests", 382428; PM "approximates irregular polygons with squares", 70917627).
 - Evid.: H2.8, H7.10.
@@ -595,7 +605,7 @@ The "Beat" and "Measure" lines are design proposals and are always PLAUSIBLE unt
 **NG-SC-1 — No content: no uses, occupants, shops or points of interest.** BASE · CONFIRMED
 - Who:
   - C ("They look better, but they don't provide more information per square unit"; "what kind of action takes place exactly in a neighbourhood? … turf wars?", 59046807 body);
-  - U×5 (H9 U3; Allen Call keeps "RNG based formula on spreadsheets" for stores and services and matches them to the map by hand).
+  - U×5 (H9 U3; a user keeps "RNG based formula on spreadsheets" for stores and services and matches them to the map by hand).
 - Evid.: H6.8, H9 W4.
 - FTG contrast: buildings and people are decided before any geometry (C12 upheld); a dependency graph of ≈ 209 building kinds; ≈ 3.4 people and 5 sub-locations per ≈ 103 m² building (`_critic-ftg.md` §4).
 - Impact: users run adventures in neighbourhoods (chases, curfews, guard or thief campaigns — H9 U9), but the map cannot answer "who lives here, where is the smith".
@@ -608,7 +618,7 @@ The "Beat" and "Measure" lines are design proposals and are always PLAUSIBLE unt
 - Risk: clutter, and FTG's weight (server-side generation of ≈ 3–7 s per city). Keep content optional at close zoom and generate it lazily.
 
 **NG-SC-2 — No age, decay or ruins; no lifecycle.** LATER (EVOLUTION) · CONFIRMED
-- Who: U×1 (Rocky Weaver: ruin percentage, hollow fragmented footprints with rubble, 64375271); C ("in Neighbourhoods this needs to be more concrete … NG seems to me a better candidate", 64375271) — never shipped.
+- Who: U×1 (a user: ruin percentage, hollow fragmented footprints with rubble, 64375271); C ("in Neighbourhoods this needs to be more concrete … NG seems to me a better candidate", 64375271) — never shipped.
 - Impact: every neighbourhood looks freshly built; the "wall demolished, suburb absorbed" evolution the owner wants has no representation.
 - Cause: no entity state.
 - Beat: a lifecycle state per entity (built, altered, converted, ruined, demolished) with an event log. Ruins are a rendering of state, not a separate generator.
@@ -633,14 +643,14 @@ The "Beat" and "Measure" lines are design proposals and are always PLAUSIBLE unt
 - Risk: none.
 
 **NG-UX-3 — Hopping between generators to get detail is lossy and manual.** BASE · STAGE-3 · CONFIRMED
-- Who: U×1 (T Mexx: "'zoom in' from region all the way down to floor plan", 100431269); U×1 (Pinguid: previously had to "slice and dice the city-scale image", 58808794); C (PM "is not designed to visualized 'palaces' or 'cathedrals'", 70917627).
+- Who: U×1 (a user: "'zoom in' from region all the way down to floor plan", 100431269); U×1 (a user: previously had to "slice and dice the city-scale image", 58808794); C (PM "is not designed to visualized 'palaces' or 'cathedrals'", 70917627).
 - Impact: continuity is lost at every hop — names, shapes, what is where.
 - Beat: nested navigation inside one library; each level derived deterministically from the level above plus its sub-seed; footprints identical across levels.
 - Measure: information preserved across levels (ids, names, footprints identical); 0 hops outside the tool.
 - Risk: none.
 
 **NG-UX-4 (restraint entry) — One-click simplicity is NG's strength.** BASE · CONFIRMED
-- Who: R (a new map in 10–96 ms of model and view time; tags only); U×1 (John Doty: "I love your generators because I can tweak the settings and re-roll a bit until I find something").
+- Who: R (a new map in 10–96 ms of model and view time; tags only); U×1 (a user: "I love your generators because I can tweak the settings and re-roll a bit until I find something").
 - Impact of losing it: users who want a quick map leave.
 - Beat: every improvement above ships behind defaults that reproduce a good NG-like hood in one action.
 - Measure: default path = 1 action to a finished map; p95 time to first map ≤ 0.5 s for a medium hood.
@@ -684,7 +694,7 @@ The list is ranked by the value to the owner's product; base-applicable items ra
 | 11 | **Per-lot building-generator interface** (stage-3 hook): lot polygon + access edges + context vector → composition (wings, L/T/U, courtyard, outbuildings) lazily from the lot's sub-seed; class rules as data; heights stored | GQ-3, RS-2 | C ("shapes are not diverse enough"), R | STAGE-3 hook + BASE data | plan-type entropy per district class; Spearman(wealth, footprint) > 0.5; streetwall continuity preserved | 99 % single-wing rectangles; lossy handoff to Procgen Mansion |
 | 12 | **Render architecture for city-scale fidelity**: retained display list, batched/instanced hatching, per-block or per-tile caches, flat arrays, lazy close-up detail | SP-1, RS-3 | R, C (`Details` as a speed lever) | BASE | ms per building, render ops per frame and GPU uploads within budget at each LOD | rasterising 73–111 ms > generating; up to 528 uploads; hatch = 55–80 % of ops |
 | 13 | **Labels and names tied to features**: streets, squares and landmarks named from destinations and uses; LOD-thinned; metric scale bar | LT-1, LT-2 | C (promised "street names, POIs"), U×3, R | BASE | name–feature consistency 100 %; 0 label collisions; ≥ 90 % of named streets labelled at neighbourhood LOD | one title, random name |
-| 14 | **Round-trip saves and exports**: seed + inputs + override/edit log; native JSON + GeoJSON in metres; per-layer export (underground / ground / sky → VTT levels) | ED-3, DM-4 | C (edits not savable; JSON one-way), U×1 (Javin Bond) | BASE (+LATER layer hook) | save → load → render byte-identical; schema covers every model field | (seed, tags) permalink; one-way JSON for City Viewer |
+| 14 | **Round-trip saves and exports**: seed + inputs + override/edit log; native JSON + GeoJSON in metres; per-layer export (underground / ground / sky → VTT levels) | ED-3, DM-4 | C (edits not savable; JSON one-way), U×1 | BASE (+LATER layer hook) | save → load → render byte-identical; schema covers every model field | (seed, tags) permalink; one-way JSON for City Viewer |
 | 15 | **Functional squares and landmarks + context templates** (market crossroads, church forecourt, bridgehead, quay, gate approach, "around a landmark"), chosen from the district's context | GQ-7, VC-3, VC-4 | C (planned Junction/Park/River bank/Bridge/Port never built), U×2 (landmark-centred hoods) | BASE / STAGE-2 | rule satisfaction ≥ 95 %; every base district type has ≥ 1 template | 4 templates; squares are shapes only |
 
 **Why this order.**
@@ -812,7 +822,7 @@ Naming / RNG / determinism (what NG gets RIGHT — restraint list)
 
 - H6.1 NG's charter [STATED 53106327 comment]: "a pretty compact thing … for testing the 'recursive bisection with a twist' algorithm before transplanting it into MFCG." Curved streets had been moved to "an alternative city generator-editor" because retrofitting MFCG was "too risky" (34822131) — that alternative became NG. → NG was never designed as a context-aware close-up of a city.
 - H6.2 Bent cuts cut district→blocks AND block→buildings; "occasionally they spawn very weird ones which need to be filtered out" [STATED 58808794] — degenerate footprints are discarded, not repaired. Near-parallel adjacent cuts leave hairline slivers that "survive as alleys" [SHOWN 49191011/09, 11].
-- H6.3 Junctions are almost all T, never X [SHOWN]; user Heath Rezabek (49191011, 2021-03-25) proposes "planned wide streets crossing in X shapes with organic streets filling in" — not adopted. Creator: "I can generate a 'district' of any shape this way" — the bisection accepts an arbitrary boundary (so the arbitrary-boundary input a stage-2 design needs exists in principle; the product never exposed it).
+- H6.3 Junctions are almost all T, never X [SHOWN]; a user (49191011, 2021-03-25) proposes "planned wide streets crossing in X shapes with organic streets filling in" — not adopted. Creator: "I can generate a 'district' of any shape this way" — the bisection accepts an arbitrary boundary (so the arbitrary-boundary input a stage-2 design needs exists in principle; the product never exposed it).
 - H6.4 Uneven streetwall [STATED 58808794]: "I like the result a lot, although I have my doubts about the method I use for it" — method withheld; [INFERRED] the street polygon and the building polygons disagree afterwards.
 - H6.5 Large buildings [STATED 64375271]: landmarks, one per block, "often fails to fill it all" (planned fix: trees around it); they "tend to be at some distance from each other"; cupolas make them read as temples; shapes "not diverse enough"; `secular` tag suppresses them. → landmark function is ambiguous (temple? hall?) and footprints are thin in variety.
 - H6.6 Templates Area / Street / Square; planned but never built: Junction, Park, River bank, Bridge, Port [STATED 64375271]. The water/bridge/port templates are exactly the context NG lacks (H4.1).
@@ -830,7 +840,7 @@ Naming / RNG / determinism (what NG gets RIGHT — restraint list)
 ### H7. From `watabou-extra-b.md` (32 other watabou posts 2022-07 → 2026-08; NG 1.2.x, NG's demotion, Urban Places)
 
 - H7.1 Ring template = a test harness, not a goal [STATED 70917627]: "adding this template wasn't my goal, but a mean to test 'twisted bisection of polygons with holes'" — "still pretty glitchy, but it works"; destined for MFCG. (Recorded: AC 4 %, TA 1 % retries, H3.5.)
-- H7.2 Neighbourhood CHARACTER control is thin [STATED 70917627 comment, reply to a request for socio-economic neighbourhood classes]: "The generator does try to convey a different feeling (it's a little broader than 'class') … However, with the current algorithm/approach, there aren't many tools for this: it can only choose different values for the minimum and maximum street widths, the average building and block size, and some other variables." Same request again, unanswered, for Urban Places [USERS: T Mexx, 141198168: "economic tags changing density, building size, proximity and alley frequency"].
+- H7.2 Neighbourhood CHARACTER control is thin [STATED 70917627 comment, reply to a request for socio-economic neighbourhood classes]: "The generator does try to convey a different feeling (it's a little broader than 'class') … However, with the current algorithm/approach, there aren't many tools for this: it can only choose different values for the minimum and maximum street widths, the average building and block size, and some other variables." Same request again, unanswered, for Urban Places [USERS: a user, 141198168: "economic tags changing density, building size, proximity and alley frequency"].
 - H7.3 MFCG ↔ NG integration [STATED 70917627 comment]: "popular request … will be implemented in some form", but "Most likely, it won't be possible to reproduce a district in Neighbourhood Generator exactly as it looks in MFCG, and it really bother me." (Later abandoned: "I lost interest in NG", H4.1.) → the composition seam problem is creator-acknowledged as unsolved.
 - H7.4 NG 1.2.1 = pure transplant [STATED 99067664]: "faster and more stable", gradients dropped for trees, presets more contrast, "internal settings adjusted to make streets and buildings look more like their counterparts in the city generator"; NG excluded from Arcana. 106975409: NG demoted; its successor Urban Places is "focused less on filling an area with blocks (because it's clearly a domain of MFCG), more on creating relatively small urban locations with their own character". → the creator himself concluded NG's area-filling approach competes with MFCG and lacks "character".
 - H7.5 Why NG could not grow (the successor's stated advantages, 136013772): on a persistent base mesh "more diverse content (e.g. water, fortifications) can be added naturally", "an editor (to mark blocks, water areas etc.) can be implemented relatively easily", "the concept of the warp tools is also applicable here" — i.e. NG's area-filling subdivider could not add water/walls/editing naturally. UP: "Once the map is created, the base mesh is 'fixed' in a number of ways … rivers now tend to be more uniform in width" (138099329).
@@ -838,7 +848,7 @@ Naming / RNG / determinism (what NG gets RIGHT — restraint list)
 - H7.7 UP: `WALL` tag "much harder than I could expect. There's nothing special about the algorithms, but for a long time, all the results looked wrong" (139540343); `RIGID` 90° turns but "on average, places without this tag look better"; `STREET` highway tag; constant-width rivers with perpendicular bridges; squares get "more right angles" + a monument at the "nexus" to read as planned; grid ≈ 25 m, cell size in metres (145997186) — the only metric statement in the family.
 - H7.8 Roofs: NG draws "fake" gable roofs that "for my eye … look better than mathematically correct hip roofs" (101173551) — restraint: correctness lost to appearance by the creator's choice; straight-skeleton ridges look good only at medium map scale ("on small maps … imperfections … more visible, and on large maps all the roof details blend together").
 - H7.9 NG 1.2.0 features (70917627): NG→Procgen Mansion handoff now passes house SHAPE, not just size; road surfaces Plain/Cobbles/Tiles; `Road width` ratio (drawn centre vs. true building-to-building width); dashed schematic roads; large buildings get spires/dormers, trees planted around them when the plot is much bigger than the building, "mutually spaced apart"; `Details` checkbox (roof hatching + tree shading) doubles as a SPEED lever; multi-colour style parameters.
-- H7.10 Power-user data-model wishlist [USER Javin Bond, 103335095 comment, unanswered]: per-building objects in the JSON "so a mansion can be dropped into a neighbourhood; neighbourhoods droppable into cities; cities droppable into the realm map; SVG masks for every layer; simple OBJ export for shadow maps; layered, UV-mapped OBJs". → exactly the nested city ⊃ neighbourhood ⊃ building hierarchy the owner's stage 2/3 wants.
+- H7.10 Power-user data-model wishlist [USER, 103335095 comment, unanswered]: per-building objects in the JSON "so a mansion can be dropped into a neighbourhood; neighbourhoods droppable into cities; cities droppable into the realm map; SVG masks for every layer; simple OBJ export for shadow maps; layered, UV-mapped OBJs". → exactly the nested city ⊃ neighbourhood ⊃ building hierarchy the owner's stage 2/3 wants.
 - H7.11 Labels: curved labels ignore holes; wild curvature not smoothed (109092851) — relevant because NG has no street labels at all (H3.21).
 - H7.12 Editing honesty (§4 item 13): "Editability is bolted on late and is expensive" — in UP the name is "the only thing about the place you can currently change" (145997186).
 - H7.13 Design rulings to respect (restraint): "correctness loses to appearance" (fake gables, `RIGID` off by default, labels unsmoothed); "busier is fine; noisier is not"; scale-dependent detail; "ship the imperfect auto-placement plus a manual override".
@@ -859,21 +869,21 @@ NG itch devlogs: only 2 comments in 6 threads (praise; one French request for a 
 
 | theme | who (distinct users) | n | representative words (≤ 1 short quote each) | creator's answer |
 |---|---|---|---|---|
-| U1 compose neighbourhoods into a city / link MFCG districts to NG / NG-fidelity city / roads matching across seams / "zoom in" | Callum Macleod (49191011, city from a pre-defined shape), Pinguid (49191011, 58808794), Vicky Radcliffe (58808794), Matt Wallis (58808794), T Mexx (58808794, 70917627, 100431269), Moritz Hackl (59046807), C.R. Shelidon (59046807), Robert Conley (59046807), Rin Vindor (59046807), Simen Lande (59046807), Javin Bond (103335095) | **11** | Matt Wallis: districts "that can congruently fit together … and all the roads would connect" | visual-noise objection (58808794); "will be implemented in some form … won't be possible to reproduce a district … exactly" (70917627); finally "I lost interest in NG" (100431269) → District View substitute |
-| U2 building-level zoom (any building → its plan) | T Mexx (100431269: "right click in ANY building for its floor plan"), Javin Bond (103335095), Kevin Cork (86093774), Marius (64375271), T. Hill-Hand (MFCG devlog 22717: drawn polygon → floor plan) | **5** | T Mexx: "Cities really seem to need two different levels of Zoom" | PM handoff exists but "Procgen Mansion approximates irregular polygons with squares" and large buildings "will look not like you expect them to" (70917627 body) |
-| U3 landmarks / points of interest / "what is where" (shops, bakers, a bank, a temple avenue) | C.R. Shelidon ("all houses and no fun made Jack a dull boy"), Tubal ×3 comments (areas around a central landmark), Allen Call (map ↔ store spreadsheets; players asking where every baker is), Matt Wallis (visual indicators of an alley or a large shop), Vicky Radcliffe (building counts to populate) | **5** | Tubal: "generate areas around a central landmark, instead of … generic neighbourhoods" | large buildings added 1.1.0/1.2.0 (no function); street names/POIs promised in 53106327 ("street names, POIs etc.") — never shipped |
-| U4 neighbourhood character by wealth/class/function | T Mexx (70917627 in 2022; again for UP 141198168 in 2025) | 1 (×2) | "wealthy, clean, large homes spaced out more, while a poorer part of town might be smaller, dense, squalid shacks" | "there aren't many tools for this" — only min/max street width, average building and block size |
-| U5 ruins | Rocky Weaver (64375271) | 1 | percentage slider; hollow fragmented footprints + rubble | "NG seems to me a better candidate"; never shipped |
-| U6 X-crossroads / planned main streets vs organic fill | Heath Rezabek (49191011) | 1 | planned streets "drawn first, crossing in squared off X shapes" | not adopted |
-| U7 bug | Tubal (64375271): Tags → Generate gives a blank map | 1 | — | fixed |
-| U8 style | doubledy (itch 419965) | 1 | forest / LOTR style | — |
-| U9 usefulness affirmed + use cases | Pinguid, John Doty, Vicky Radcliffe, Allen Call, C.R. Shelidon, Robert Conley, Moritz Hackl, Rin Vindor, Simen Lande | **9** | Allen Call: chase scenes, home cities, "where every baker is located"; C.R. Shelidon: curfew/plague quarantine, jurisdiction-split investigations; Robert Conley: neighbourhood-life campaigns, city guards, thieves | creator: "what kind of action takes place exactly in a neighbourhood? … turf wars?" (59046807 body) |
+| U1 compose neighbourhoods into a city / link MFCG districts to NG / NG-fidelity city / roads matching across seams / "zoom in" | a user (49191011, city from a pre-defined shape), a user (49191011, 58808794), a user (58808794), a user (58808794), a user (58808794, 70917627, 100431269), a user (59046807), a user (59046807), a user (59046807), a user (59046807), a user (59046807), a user (103335095) | **11** | a user: districts "that can congruently fit together … and all the roads would connect" | visual-noise objection (58808794); "will be implemented in some form … won't be possible to reproduce a district … exactly" (70917627); finally "I lost interest in NG" (100431269) → District View substitute |
+| U2 building-level zoom (any building → its plan) | a user (100431269: "right click in ANY building for its floor plan"), a user (103335095), a user (86093774), a user (64375271), a user (MFCG devlog 22717: drawn polygon → floor plan) | **5** | a user: "Cities really seem to need two different levels of Zoom" | PM handoff exists but "Procgen Mansion approximates irregular polygons with squares" and large buildings "will look not like you expect them to" (70917627 body) |
+| U3 landmarks / points of interest / "what is where" (shops, bakers, a bank, a temple avenue) | a user ("all houses and no fun made Jack a dull boy"), a user ×3 comments (areas around a central landmark), a user (map ↔ store spreadsheets; players asking where every baker is), a user (visual indicators of an alley or a large shop), a user (building counts to populate) | **5** | a user: "generate areas around a central landmark, instead of … generic neighbourhoods" | large buildings added 1.1.0/1.2.0 (no function); street names/POIs promised in 53106327 ("street names, POIs etc.") — never shipped |
+| U4 neighbourhood character by wealth/class/function | a user (70917627 in 2022; again for UP 141198168 in 2025) | 1 (×2) | "wealthy, clean, large homes spaced out more, while a poorer part of town might be smaller, dense, squalid shacks" | "there aren't many tools for this" — only min/max street width, average building and block size |
+| U5 ruins | a user (64375271) | 1 | percentage slider; hollow fragmented footprints + rubble | "NG seems to me a better candidate"; never shipped |
+| U6 X-crossroads / planned main streets vs organic fill | a user (49191011) | 1 | planned streets "drawn first, crossing in squared off X shapes" | not adopted |
+| U7 bug | a user (64375271): Tags → Generate gives a blank map | 1 | — | fixed |
+| U8 style | a user (itch 419965) | 1 | forest / LOTR style | — |
+| U9 usefulness affirmed + use cases | nine users | **9** | a user: chase scenes, home cities, "where every baker is located"; another user: curfew/plague quarantine, jurisdiction-split investigations; a third user: neighbourhood-life campaigns, city guards, thieves | creator: "what kind of action takes place exactly in a neighbourhood? … turf wars?" (59046807 body) |
 
 Workarounds users describe (the demand signal behind them):
-- W1 reroll-until-right then export to another program to tweak (John Doty, 58808794) → no in-generator editing; the only editable property is the name (59046807 body: "The name of a neighbourhood can be edited and rerolled").
-- W2 assemble a city by hand from NG slices / collage (Robert Conley, C.R. Shelidon, 59046807) and, before NG, "slice and dice the city-scale image" of MFCG (Pinguid, 58808794).
-- W3 hop generators for a region → city → floor-plan "zoom" workflow (T Mexx, 100431269); MFCG's own editing is "a slog because it focuses on an entire city at once" (Robert Conley).
-- W4 external spreadsheets for shops/services matched to the map by hand (Allen Call, 59046807); LionHeart5 in MFCG devlog 22717 asks for a demographics generator tied to a map with distance scale.
+- W1 reroll-until-right then export to another program to tweak (a user, 58808794) → no in-generator editing; the only editable property is the name (59046807 body: "The name of a neighbourhood can be edited and rerolled").
+- W2 assemble a city by hand from NG slices / collage (two users, 59046807) and, before NG, "slice and dice the city-scale image" of MFCG (a user, 58808794).
+- W3 hop generators for a region → city → floor-plan "zoom" workflow (a user, 100431269); MFCG's own editing is "a slog because it focuses on an entire city at once" (a user).
+- W4 external spreadsheets for shops/services matched to the map by hand (a user, 59046807); a user in MFCG devlog 22717 asks for a demographics generator tied to a map with distance scale.
 
 Creator statements surfaced only in the raw bodies/threads (verified verbatim):
 - C1 "It is still just a place to test stuff, not a full-fledged generator. That's why I chose not to spend time on UI, customisation features etc." (58808794 body).
@@ -881,7 +891,7 @@ Creator statements surfaced only in the raw bodies/threads (verified verbatim):
 - C3 "functionalities of the neighbourhood generator and the city generator overlap too much … They look better, but they don't provide more information per square unit" (59046807 body).
 - C4 "I have a couple of ideas on how to improve NG … but since I am planning to exclude this one from the Arcana, it's probably not worth spending time on them." (99067664 body) — NG is abandoned except for transplants.
 - C5 MFCG "Continuous" layout option [STATED, MFCG devlog 34104 thread]: "Every district has a set of parameters affecting its layout … on one side of a street buildings are tiny and on the opposite side buildings are huge. When the 'Continuous' option is checked, the generator tries to change these parameters across districts gradually to avoid abrupt shifts." → the district-SEAM problem is known in the family; its fix is parameter interpolation across districts (evidence for stage-2 seam design).
-- C6 Clean-room consonance: asked for the source to feed an AI assistant, the creator refuses ("they're just going to feed the code to Claude or whatever. No.", watabou-manor/158074424 thread) — consistent with our standing clean-room rule; no weakness, recorded so no future lane asks.
+- C6 Clean-room consonance: asked for the source to feed an AI assistant, the creator refuses ("they're just going to feed the code to Claude or whatever. No.", watabou-manor/158074424 thread) — a wish we follow: his programs are not opened again by any seat (2026-12-23, J866).
 
 ### H10. Our recordings, re-counted for this ledger (captures/neighbourhood/*, no bundle opened)
 
@@ -911,8 +921,8 @@ Lane `improvements/ng-plot-granularity` (same Opus weakness-miner seat as the le
 To veto, delete this section.
 
 Sources re-opened and checked verbatim for this section:
-- `watabou-extra/70917627/post.md`: T Mexx's comment (2022-09-04), the creator's reply (2022-09-05), and the body passages on large buildings and the ring fallback;
-- `watabou-extra/141198168/post.md`: the body, and T Mexx's comment of 2025-10-15, which has no reply among the 2 archived comments;
+- `watabou-extra/70917627/post.md`: a user's comment (2022-09-04), the creator's reply (2022-09-05), and the body passages on large buildings and the ring fallback;
+- `watabou-extra/141198168/post.md`: the body, and the same user's comment of 2025-10-15, which has no reply among the 2 archived comments;
 - `watabou-extra/64375271/post.md`: the body passage on large buildings;
 - findings: `profile-neighbourhood.md` §3.2–§3.5, §3.8, §3.10; `_critic-vg-ng.md` row "pn §9 Q1"; `os-wards-render.md` §4, §4.1, §4.4, §6.2; `_critic-os.md` rows 81, 84, 96, 101; `mfcg-devlogs-a.md` §2.10, §2.29; `profile-mfcg.md` §4.7, §12.1, ST-4; `watabou-extra-a.md` §2.1; `ftg-posts-a.md` §2.12;
 - `docs/improvements/ftg.md` GEO-1 census.
@@ -969,7 +979,7 @@ What the table shows:
 **NG-PG-1 — Plot granularity is one constant per neighbourhood: building and lot size do not respond to wealth, district type, density or position, and there is no detached regime.** BASE · STAGE-2 · CONFIRMED
 - Who:
   - C. Asked for socio-economic classes, the creator named the only knobs: "minimum and maximum street widths, the average building and block size, and some other variables" (70917627 reply).
-  - U×1, asking twice. T Mexx in 2022: "wealthy, clean, large homes spaced out more, while a poorer part of town might be smaller, dense, squalid shacks" (70917627). In 2025, unanswered: "Wealthier areas would have larger disconnected buildings while impoverished slums would be quite dense with adjacent buildings and more alleys than green space between streets" (141198168). This is the one user request in the corpus that states the owner's ruling almost word for word.
+  - U×1, asking twice. A user in 2022: "wealthy, clean, large homes spaced out more, while a poorer part of town might be smaller, dense, squalid shacks" (70917627). In 2025, unanswered: "Wealthier areas would have larger disconnected buildings while impoverished slums would be quite dense with adjacent buildings and more alleys than green space between streets" (141198168). This is the one user request in the corpus that states the owner's ruling almost word for word.
   - R: PG-A1.
 - Evid.:
   - PG-A1: Spearman −0.06 to +0.02; Moran's I −0.04 to +0.03; 95–99 % of footprints attached.
@@ -978,7 +988,7 @@ What the table shows:
 - Impact:
   - A patrician quarter and a slum differ only by seed and hidden constants, and within a hood no street is richer than another.
   - There are no detached houses with gardens, no hovels in yards and no large town houses on wide plots.
-  - Neither the owner's "prosperous joins, poor splits" nor T Mexx's request can be expressed.
+  - Neither the owner's "prosperous joins, poor splits" nor that user's request can be expressed.
 - Cause:
   - the recursion stops at a per-hood threshold;
   - block content is a weighted draw ([INFERRED] the weight is probably conditioned on block area, §3.3);
@@ -1044,7 +1054,7 @@ What the table shows:
 **NG-PG-3 — Alleys and back lanes are not a designed output: the only alleys are slivers left by near-parallel cuts, block interiors have no access, and alley density does not respond to density or wealth.** BASE · LATER (SEWER) · CONFIRMED (no alley class; accidental slivers) / PLAUSIBLE (interiors without access)
 - Who:
   - C [SHOWN]: near-parallel cuts leave hairline slivers that, in NG, survive as alleys rather than being removed (the findings reader's description of 49191011 images 09 and 11, `watabou-extra-a.md` §2.1).
-  - U×1: T Mexx wants slums with "more alleys than green space between streets" (141198168).
+  - U×1: a user wants slums with "more alleys than green space between streets" (141198168).
   - R.
 - Evid.:
   - NG draws its streets in one colour with no casing, and has no alley or lane stroke (H8.2).

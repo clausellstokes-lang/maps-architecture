@@ -234,14 +234,14 @@ describe("the composition equals the items' own through S5 (M0-c-01 … M0-c-05)
     const c = commitS3Slice(slice, k);
     expect(c.ok).toBe(true);
     if (!c.ok) return;
-    const s4 = runS4({ slice, commit: c.value, kernel: k });
+    const s4 = runS4({ slice: c.value.slice, commit: c.value, kernel: k });
     expect(s4.ok).toBe(true);
     if (!s4.ok) return;
-    const s5 = runS5({ slice, commit: c.value, s4: s4.value, kernel: k });
+    const s5 = runS5({ slice: c.value.slice, commit: c.value, s4: s4.value, kernel: k });
     expect(s5.ok).toBe(true);
     if (!s5.ok) return;
     const ps = r.model.data.get('s3.slice') as S3Slice;
-    expect(canonicalText([ps.plaza, ps.gates, ps.gateSites, ps.levelSet.outline, ps.destinations])).toBe(canonicalText([slice.plaza, slice.gates, slice.gateSites, slice.levelSet.outline, slice.destinations]));
+    expect(canonicalText([ps.plaza, ps.gates, ps.gateSites, ps.levelSet.outline, ps.destinations])).toBe(canonicalText([c.value.slice.plaza, c.value.slice.gates, c.value.slice.gateSites, c.value.slice.levelSet.outline, c.value.slice.destinations]));
     const s4p = r.model.data.get('s4') as typeof s4.value;
     expect(canonicalText(s4p.network.ways)).toBe(canonicalText(s4.value.network.ways));
     const s5p = r.model.data.get('s5') as { growth: typeof s5.value.growth; capacity: typeof s5.value.capacity; prune: typeof s5.value.prune };
@@ -407,7 +407,7 @@ describe("S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (
     expect(heads([...two].reverse())).toEqual(ends([...order].reverse()));
   });
 
-  it('the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and S6 seeds their deck ends in S4’s order', { timeout: 900_000 }, () => {
+  it('the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and every deck end reaches S6 in S4’s order: one grows its ward, three are left out by name', { timeout: 900_000 }, () => {
     // the full CITY size of §12.2 (C-0016): the 25 km² frame, 220 ha walled; S8 is not needed to read S6's seeds
     const south: BaseBlueprint = { ...RIVER_BLUEPRINT, site: { ...RIVER_BLUEPRINT.site, river: { inflowBearingCdeg: 18_000, mouth: 'none' } } };
     const registry = createRegistry();
@@ -427,13 +427,40 @@ describe("S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (
       ['bridge:19', 'way:0', 'through'],
     ]);
     const s6 = r.model.data.get('s6') as S6Output;
-    expect(s6.grow.grown.filter((g) => g.seed.kind === 'bridgehead').map((g) => g.seed.feature)).toEqual(['bridge:18/end:0', 'bridge:18/end:1', 'bridge:19/end:0', 'bridge:19/end:1']);
+    // gates and deck ends share at most N_d ÷ 3 wards, the smallest seats first (C-0565): a deck end left out stands in
+    // the report's list, so none is lost on the way
+    expect(s6.grow.grown.filter((g) => g.seed.kind === 'bridgehead').map((g) => g.seed.feature)).toEqual(['bridge:19/end:1']);
+    expect(s6.report.seedsDropped.filter((d) => d.startsWith('bridge:'))).toEqual(['bridge:18/end:0', 'bridge:18/end:1', 'bridge:19/end:0']);
   });
 });
 
 describe("S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5))", () => {
-  it('river at seed 5: S4 builds bridge:8 on a through way, both deck ends seed S6 as bridgeheads; withholding S4’s bridges moves S6 and only S6', { timeout: 900_000 }, () => {
-    const r = runOf('river:5', RIVER, 5);
+  it('river at seed 11: S4 builds bridge:17 on a through way, both deck ends reach S6 as bridgeheads and one grows its ward; withholding S4’s bridges moves S6 and only S6', { timeout: 900_000 }, () => {
+    // both runs leave S8 out: nothing of it is read here
+    const runOn = (withBridges: boolean): ReturnType<typeof run> => {
+      const registry = createRegistry();
+      registerBase(registry);
+      const stages = registry.products.get('base')?.stages ?? [];
+      stages.splice(
+        stages.findIndex((s) => stageText(s.id) === 'S8'),
+        1,
+      );
+      if (!withBridges) {
+        const i = stages.findIndex((s) => stageText(s.id) === 'S6');
+        const own = stages[i];
+        stages[i] = {
+          ...own,
+          inputsOf: (m, sc) => {
+            const x = own.inputsOf(m, sc) as { bridges?: unknown } | null;
+            if (x === null) return null;
+            const { bridges: _b, ...rest } = x;
+            return rest;
+          },
+        };
+      }
+      return run(registry, { ...RIVER, seed: 11 } as never, { kind: 'all' }, { arenas: () => [baseArena(RIVER)] });
+    };
+    const r = runOn(true);
     expect(r.report.bugs).toEqual([]);
     // S1 lays crossing sites only; S4 returns them one for one, `built` where it spanned one (C-0076)
     const s1 = r.model.data.get('s1') as { water: WaterSet };
@@ -441,33 +468,21 @@ describe("S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.
     expect(s1.water.bridges.every((b) => b.state === 'site')).toBe(true);
     const bridges = r.model.data.get('bridges') as Bridge[];
     expect(bridges.map((b) => b.id)).toEqual(s1.water.bridges.map((b) => b.id));
-    expect(bridges.filter((b) => b.state === 'built').map((b) => [b.id, b.way])).toEqual([['bridge:8', 'way:5']]);
-    expect((r.model.data.get('ways') as Way[]).find((w) => w.id === 'way:5')?.class).toBe('through');
-    // S6 seeded a bridgehead ward at each deck end of the built bridge
+    expect(bridges.filter((b) => b.state === 'built').map((b) => [b.id, b.way])).toEqual([['bridge:17', 'way:1']]);
+    expect((r.model.data.get('ways') as Way[]).find((w) => w.id === 'way:1')?.class).toBe('through');
+    // both deck ends of the built bridge reach S6: one grows its ward, the other stands in the report's list (C-0565)
     const s6 = r.model.data.get('s6') as S6Output;
     const heads = (o: S6Output): (string | undefined)[] => o.grow.grown.filter((g) => g.seed.kind === 'bridgehead').map((g) => g.seed.feature);
-    expect(heads(s6)).toEqual(['bridge:8/end:0', 'bridge:8/end:1']);
+    const left = (o: S6Output): readonly string[] => o.report.seedsDropped.filter((d) => d.startsWith('bridge:'));
+    expect([heads(s6), left(s6)]).toEqual([['bridge:17/end:0'], ['bridge:17/end:1']]);
     // the same run with S6 given no `bridges` key: S1's sites stand in (C-0267's fallback), so no bridgehead is sited
-    const registry = createRegistry();
-    registerBase(registry);
-    const stages = registry.products.get('base')?.stages ?? [];
-    const i = stages.findIndex((s) => stageText(s.id) === 'S6');
-    const own = stages[i];
-    stages[i] = {
-      ...own,
-      inputsOf: (m, sc) => {
-        const x = own.inputsOf(m, sc) as { bridges?: unknown } | null;
-        if (x === null) return null;
-        const { bridges: _b, ...rest } = x;
-        return rest;
-      },
-    };
-    const w = run(registry, { ...RIVER, seed: 5 } as never, { kind: 'all' }, { arenas: () => [baseArena(RIVER)] });
+    const w = runOn(false);
     expect(w.report.bugs).toEqual([]);
     for (const s of ['S1', 'S3', 'S4', 'S5']) expect(w.model.stageRoots.get(s), s).toEqual(r.model.stageRoots.get(s));
     const s6w = w.model.data.get('s6') as S6Output;
-    expect(heads(s6w)).toEqual([]);
-    expect(s6w.report.seeds).toBe(s6.report.seeds - 2);
+    expect([heads(s6w), left(s6w)]).toEqual([[], []]);
+    // the ward's seed goes to the remainder: the law's number of seeds, with the bridge or without
+    expect(s6w.report.seeds).toBe(s6.report.seeds);
     expect(canonicalText(w.model.data.get('districts'))).not.toBe(canonicalText(r.model.data.get('districts')));
     expect(w.model.stageRoots.get('S6')).not.toEqual(r.model.stageRoots.get('S6'));
   });

@@ -13,7 +13,7 @@
 Lane `amendments-c/verify-determinism-r1`, 2026-09-28. Read-only lane: the design files were not touched.
 Design read: `docs/ARCHITECTURE.md` sha256 `024c57dabc6b93c8…` (17 050 lines; §5 l. 6793, §6 l. 7030, §7 l. 7791–9495),
 rationale `33b21ca8cdc15789…`; the before is `docs/archive/ARCHITECTURE-pre-amendments-c-repair-r1-2026-09-28.md`
-(`7f4c0e25…`). Scratch: `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/vd1/`
+(`7f4c0e25…`). Scratch: `/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/vd1/`
 (`live57.md`, `pre57.md`, the word diff `wd57.diff`, `dc-567.out`).
 
 ## 1 Outcome

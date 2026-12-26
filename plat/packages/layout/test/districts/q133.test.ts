@@ -6,7 +6,8 @@
 // sliver past its tolerance (B2). Pinned two ways: the eight seeds derived through S6 on the base pipeline (S8 dropped;
 // about 26 s a seed, most of it S1 – S5 and the buffer rung), and the captured perimeter inputs of all thirteen runs
 // (`fixtures/q133-inputs.json`: S5's last boundary and the frame as S6 received them) through settlementPerimeter, each
-// on its rung. M0-x-06's self-touching plant at seed 3009257304 is unlawful input (S5's boundary pinched at one vertex
+// on its rung. Since M0-a-08 S6 (C-0568) an overlay that refuses E_INVARIANT is made once more in one exact pass, so class A
+// stands on the overlay rung; the buffer rung is left to B2 and to the unlawful plant. M0-x-06's self-touching plant at seed 3009257304 is unlawful input (S5's boundary pinched at one vertex
 // into two counter-clockwise lobes): repaired, read as the lobes' union, on the buffer rung.
 import { readFileSync } from 'node:fs';
 import { STAGES, type LatticePoint } from '@plat/kernel';
@@ -66,12 +67,13 @@ describe('Q133 and Q122’s S6 class: the captured perimeter inputs stand on the
     for (const id of ['integrated-195', 'site-relief-60-default-172']) expect(perimeterOf(input(id)).rung, id).toBe('overlay');
   });
 
-  it('A and B2 on the site spike (relief-60 183 in both configurations, relief-3000 77): the buffer rung stands', { timeout: 300_000 }, () => {
-    for (const id of ['site-relief-60-default-183', 'site-relief-60-coarse-183', 'site-relief-3000-default-77']) expect(perimeterOf(input(id)).rung, id).toBe('buffer');
+  it('A on the site spike (relief-60 183 in both configurations, relief-3000 77): the refused overlay is made in one exact pass — the overlay rung', { timeout: 300_000 }, () => {
+    for (const id of ['site-relief-60-default-183', 'site-relief-60-coarse-183', 'site-relief-3000-default-77']) expect(perimeterOf(input(id)).rung, id).toBe('overlay');
   });
 
-  it('A and B2 on the long run (integrated 253: B2’s 9° spike; 751: A’s bridge over collapsed segments): the buffer rung stands', { timeout: 300_000 }, () => {
-    for (const id of ['integrated-253', 'integrated-751']) expect(perimeterOf(input(id)).rung, id).toBe('buffer');
+  it('A and B2 on the long run (751: A’s bridge over collapsed segments, the overlay rung; 253: B2’s 9° spike, the buffer rung)', { timeout: 300_000 }, () => {
+    expect(perimeterOf(input('integrated-751')).rung).toBe('overlay');
+    expect(perimeterOf(input('integrated-253')).rung).toBe('buffer');
   });
 
   it('x-06’s self-touching plant (3009257304, unlawful input: two counter-clockwise lobes meeting at one vertex): the buffer rung stands, the lobes’ union offset', { timeout: 120_000 }, () => {
@@ -80,8 +82,12 @@ describe('Q133 and Q122’s S6 class: the captured perimeter inputs stand on the
     expect(perimeterOf(i).rung).toBe('buffer');
   });
 
-  it('every captured input names the rung it stands on', () => {
-    for (const i of INPUTS) expect(['overlay', 'buffer'], i.id).toContain(i.rung);
+  it('every captured input names the rung it stands on: B2 and the unlawful plant on the buffer rung, the rest on the overlay’s', () => {
+    for (const i of INPUTS) expect(i.rung, i.id).toBe(i.class === 'B2' || i.class === 'unlawful' ? 'buffer' : 'overlay');
+  });
+
+  it('the remaining captured inputs of the long run stand on the rung the fixture names', { timeout: 300_000 }, () => {
+    for (const id of ['integrated-73', 'integrated-243', 'integrated-310', 'integrated-476', 'integrated-999']) expect(perimeterOf(input(id)).rung, id).toBe(input(id).rung);
   });
 });
 
@@ -108,7 +114,8 @@ describe('Q133: the long run’s eight seeds derive through S6 and commit (the b
       const s6 = d.s6;
       expect(s6, `seed ${String(seed)}`).toBeDefined();
       if (s6 === undefined) continue;
-      expect(s6.districts.length, `seed ${String(seed)}`).toBeGreaterThan(20);
+      // the count law on the integrated run (Q217): N_d ± 1
+      expect(Math.abs(s6.districts.length - s6.report.nd), `seed ${String(seed)}: ${String(s6.districts.length)}`).toBeLessThanOrEqual(1);
       expect(s6.report.unowned, `seed ${String(seed)}`).toBe(0);
       expect(s6.report.landHa, `seed ${String(seed)}`).toBeGreaterThan(200);
       expect(simpleCcw(s6.perimeter), `seed ${String(seed)}`).toBe(true);
@@ -116,7 +123,7 @@ describe('Q133: the long run’s eight seeds derive through S6 and commit (the b
       expect(w === 0 || w === 1, `seed ${String(seed)}`).toBe(true);
       if (w === 1) buffered.push(seed);
     }
-    // on the tree of round S4: every seed but 195 (B1, the overlay rung) stands on the buffer rung
-    expect(buffered).toEqual([73, 243, 253, 310, 476, 751, 999]);
+    // class A's seeds left the buffer rung with M0-a-08 S6 (on the tree of round S4 it held every seed but 195)
+    expect(buffered).toEqual([253, 476]);
   });
 });

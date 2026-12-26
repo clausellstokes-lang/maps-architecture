@@ -87,15 +87,15 @@ function closedChain(ring: readonly LatticePoint[]): LatticePoint[] {
  * with the pins put back; E_DEGENERATE `empty` when nothing is left, `fixed` when a pin is lost.
  */
 export function reoffset(line: readonly LatticePoint[], radiusCm: number, pins: readonly LatticePoint[], core: readonly (readonly XY[])[]): KernelResult<LatticePoint[]> {
-  const region = booleans('union', [ccw(line)], [], 'nonzero');
+  const region = booleans('union', [ccw(line)], [], 'nonzero', { by: 'overlay' });
   if (!region.ok) return err(region.code, region.detail);
-  const grown = buffer(region.value.map((r) => closedChain(openRing(r))), radiusCm, 'round', 'round');
+  const grown = buffer(region.value.map((r) => closedChain(openRing(r))), radiusCm, 'round', 'round', { by: 'overlay' });
   if (!grown.ok) return err(grown.code, grown.detail);
-  const dilated = booleans('union', region.value, grown.value, 'nonzero');
+  const dilated = booleans('union', region.value, grown.value, 'nonzero', { by: 'overlay' });
   if (!dilated.ok) return err(dilated.code, dilated.detail);
-  const rim = buffer(dilated.value.map((r) => closedChain(openRing(r))), radiusCm, 'round', 'round');
+  const rim = buffer(dilated.value.map((r) => closedChain(openRing(r))), radiusCm, 'round', 'round', { by: 'overlay' });
   if (!rim.ok) return err(rim.code, rim.detail);
-  const closed = booleans('difference', dilated.value, rim.value, 'nonzero');
+  const closed = booleans('difference', dilated.value, rim.value, 'nonzero', { by: 'overlay' });
   if (!closed.ok) return err(closed.code, closed.detail);
   const outer = outerOf(closed.value, core);
   if (outer === null) return { ok: false, code: 'E_DEGENERATE', detail: 'empty' };
@@ -109,7 +109,7 @@ export function reoffset(line: readonly LatticePoint[], radiusCm: number, pins: 
  * E_DEGENERATE `empty` / `fixed` as `reoffset`.
  */
 export function unionOuter(line: readonly LatticePoint[], pins: readonly LatticePoint[], core: readonly (readonly XY[])[]): KernelResult<LatticePoint[]> {
-  const region = booleans('union', [ccw(line)], [], 'nonzero');
+  const region = booleans('union', [ccw(line)], [], 'nonzero', { by: 'overlay' });
   if (!region.ok) return err(region.code, region.detail);
   const outer = outerOf(region.value, core);
   if (outer === null) return { ok: false, code: 'E_DEGENERATE', detail: 'empty' };

@@ -27,7 +27,7 @@ Everything below that quotes a call count is exact, taken from `coverage/gen-N.c
 6. **The citadel is repaired, not rejected.** The 2017 code threw `"Bad citadel shape!"` when `compactness < 0.75`; the live build runs `Castle.equalize()` in a loop, tracing `Equalizing... <compactness>` — and **every traced value is strictly below 0.75**, in monotonically rising sequences. `[STATED]` + `[INFERRED]`
 7. **Buildings are drawn as footprint + offset roof.** `BuildingPainter.g` → `GraphicsExtender.drawPolygon` in `colorDark`; `BuildingPainter.drawRoof` → `GraphicsExtender.drawPolygonAt` in `colorRoof` — counts match 1:1 (B1: 36 480 roofs = 36 480 `drawPolygonAt`). `[SHOWN]`
 8. **The palette is data, not code.** Six JSON colour schemes ship as assets (`default/ink/bw/vivid/modern/natural.json`), each with 13 keys including `tintStrength`, `tintMethod` ∈ {Brightness, Spectrum, Overlay} and `weathering`. Every colour seen in the draw record is literally one of `default.json`'s values. `[STATED]`
-9. **Naming is Tracery + 4 Markov corpora, and the grammar ships verbatim** (`grammar.json`, 4 401 bytes, reproduced in §9). It is *conditioned on the city's own features* via `CASTLE?-`, `WALLS?-`, `COAST?-`, `RIVER?-`, `PLAZA?-`, `TEMPLE?-`, `UNIQUE?-`, `COMPACT?-` guards. `[STATED]`
+9. **Naming is Tracery + 4 Markov corpora, and the grammar ships as a data asset** (`grammar.json`, 4 401 bytes, described in §9). It is *conditioned on the city's own features* via `CASTLE?-`, `WALLS?-`, `COAST?-`, `RIVER?-`, `PLAZA?-`, `TEMPLE?-`, `UNIQUE?-`, `COMPACT?-` guards. `[STATED]`
 10. **Generation is cheap; rendering and text are not.** For size 80 the model costs 125–260 ms while a single frame's OpenFL/Canvas replay costs 100–230 ms and shader/texture work another ~60 ms. Generation for size 25 is 11–82 ms. `[STATED]` + `[SHOWN]`
 
 ---
@@ -529,71 +529,15 @@ Checked across all 7 coverage samples; **OK** = identical in all seven.
 * **`com.watabou.tracery.*`** is a Haxe port of Kate Compton's Tracery with extensions: `Grammar.{loadFromRawObj, addAutoRules, addExternal, addModifiers, pushRules, popRules, selectRule, validateRule, eval, createRoot, expand, flatten, clearState}`, `Symbol`, `RuleSet`, `TraceryNode`, `NodeAction` (with `createUndo` — rules can be pushed and undone), `DeckRuleSelector` (draw-without-replacement selection, so a name isn't repeated), `ExtSymbol`, `ModsEngBasic`.
 * **`Namer.{reset, cityName, nameDistricts, getDistrictNoun, getDirection, merge}`** — `nameDistricts` once per city; `getDistrictNoun`/`getDirection` once per district.
 
-### 9.1 `Assets/grammar.json` — the complete naming grammar, verbatim
+### 9.1 `Assets/grammar.json` — the naming grammar
 
 Captured at `captures/mfcg/2026-09-21T05-06-58/profile/network/bodies/0015-5ba58ea2.json` (4 401 bytes). Syntax extensions beyond stock Tracery: `{a|b|c}` inline choice, `{suffix}` optional suffix, `0.5?-x` probability guard, `FLAG?-x` / `!FLAG?-x` feature guard, `@sym` alias, `#[_:…]_.merge#` merge modifier, `#x.s#` plural modifier.
 
-```json
-{
-  "city": ["#proper#{ #feature#}", "#[_:#adjPlace# #feature#]_.merge#"],
-  "feature": ["{hill|mount|rock}", "{wood|grove}", "field", "cliff{s}", "vale",
-    "CASTLE?-{castle|keep|tower|hold}", "WALLS?-{wall|gate}", "TEMPLE?-church",
-    "PLAZA?-{market|fair}", "RIVER?-{river|falls|water|0.5?-ford}",
-    "COAST?-{sea|lake|coast|shore|beach|strand|wharf|port}"],
-  "district": ["{0.5?-#proper#|#adjPlace#} #place#", "{0.2?-#proper#|#adjObj#} #obj#",
-    "0.2?-{#adj#|#proper#} #districtNoun#", "0.1?-#proper#",
-    "0.1?-the {#obj#|0.3?-#obj.s#}", "0.05?-#number# #obj.s#",
-    "0.05?-#color# #obj.s# #districtNoun#"],
-  "centralDistrict": ["old #cityName#", "old #districtNoun#", "{trade|merchants|market} #districtNoun#"],
-  "castleDistrict": ["COMPACT?-{castle|0.5?-citadel|0.2?-fortress}",
-                     "!COMPACT?-{castle|military|upper} #districtNoun#"],
-  "docksDistrict": ["UNIQUE?-the #docksNoun#", "UNIQUE&0.5?-#docksNoun# #districtNoun#",
-                    "!UNIQUE?-{#adj#|#dir#} docks"],
-  "parkDistrict": ["UNIQUE?-the #parkNoun#", "{#adj#|#proper#} #parkNoun#"],
-  "bridgeDistrict": ["#[_:#adj# #bridgeNoun#]_.merge#", "0.5?-#proper# #bridgeNoun#"],
-  "gateDistrict": ["#[_:#adj# #gateNoun#]_.merge#", "0.5?-#proper# #gateNoun#"],
-  "bankDistrict": "#adj# #bankNoun#",
-  "sprawlDistrict": ["UNIQUE?-new #cityName#", "UNIQUE?-the slums",
-                     "#dir# {#cityName#|slums}", "#district#", "#district#"],
-  "docksNoun": ["docks","port","harbour"],
-  "bridgeNoun": ["bridge","0.2?-ford","0.2?-crossing","0.1?-ferry"],
-  "gateNoun": ["gate","0.5?-road","0.1?-way"],
-  "bankNoun": ["bank","side","0.2?-wharf"],
-  "parkNoun": ["green","hill","0.5?-garden{s}","0.2?-park","0.1?-grove"],
-  "adj": ["@adjObj","@adjPlace"],
-  "adjObj": ["new","old","free","iron","silver","golden","copper","stone","timber","silk","wool",
-    "cotton","{char|ember|ash}","pearl","clay","bone","glass","egg","milk","bread","salt","spice",
-    "{beer|ale|mead}","wine","honey","cattle","fish","chicken","cherry","apple","oak","ivy","elm",
-    "rose","#occupation.s#","@color"],
-  "adjPlace": ["#dir#","new","old","free","far","high","low","middle","long","deep",
-    "{spirit|ghost}","{fairy|fey}","haunted","night","noon","dawn","dusk","twilight","misty",
-    "clear","rainy","forest","COAST?-sea","great","little","#occupation.s#","#occupation.s#","@color"],
-  "color": ["white","black","green","grey","red","purple","blue","light","dark","bright","{pale|ashen}"],
-  "occupation": ["tanner","cobbler","barber","carpenter","mason","merchant","tailor","artist","smith",
-    "potter","hermit","bard","hunter","fool","weaver","artisan","baker","butcher","brewer","scholar",
-    "scribe","witch","shepherd","farmer","murderer","beggar","thief","smuggler","cutter",
-    "WALLS?-{king|lord}","CASTLE?-{knight|soldier|archer}","TEMPLE?-{priest|nun|pilgrim|prophet}",
-    "COAST?-{fisher|sailor}"],
-  "noun": ["@obj","@place"],
-  "obj": ["{spring|brook}","{orchard|garden}","heath","rock","cliff","tower","{hall|lodge}","mill",
-    "{church|chapel|shrine|temple}","well","{market|fair}","wall","court","forge","crown","cross",
-    "crest","shade","star","ring","stair","arch","horn","knot"],
-  "place": ["town","sprawl","village","side","end","reach","point","borough","edge","mile","yard",
-    "water","street{s}","square","{walk|row}","steps","pass","{valley|vale}","ridge","hill","mire",
-    "field","{wood|grove|park}","hook","market"],
-  "number": ["{two|twin}","three","four","@0.1?-rareNumber"],
-  "rareNumber": ["five","six","seven","ten"],
-  "proper": "#prop1##prop2#",
-  "prop1": ["amber","ash","black","candle","cloud","dagger","dark","down","dragon","ever","fen",
-    "frost","green","grey","grim","mist","moon","red","sky","star","stone","storm","under","wolf"],
-  "prop2": ["bark","bloom","crest","church","fall","fire","heart","hill","key","light","rise","soul",
-    "tide","way","well","wind","wood"],
-  "compound": "#adjNoun.merge#",
-  "adjNoun": "#adj# #noun#",
-  "dir": ["#north#","#south#","#east#","#west#"],
-  "north": "north{ern}", "south": "south{ern}", "east": "east{ern}", "west": "west{ern}"
-}
-```
+The grammar has 36 named rules: city names and their feature words, one rule for each district type, the nouns those
+district names use, word lists (adjectives, colours, occupations, objects, places, numbers), two-part proper names and
+the four compass directions. Its guards are of two kinds. Chance guards carry a weight of 0.05, 0.1, 0.2, 0.3 or 0.5;
+feature guards ask for a castle, walls, a temple, a plaza, a river or a coast, and the flags `UNIQUE` and `COMPACT` are
+asked for both ways (set and not set). The grammar itself is not printed here.
 
 ### 9.2 Every district type has its own rule — and this maps 1:1 onto the model
 
@@ -857,7 +801,7 @@ The stress cases. Show: a **meandering river with a widening delta mouth** into 
 * Every millisecond figure is from `captures/mfcg/*/[pass]/console.jsonl` (the build's own `Stopwatch`) or `report.md`'s cpuprofile digests.
 * Every colour, width, font and layer-order claim is from `captures/mfcg/*/draw/gen-*.draw.json` (`rec.log = [[t_ms, op, "WxH", style, segs, lineWidth?]]`).
 * Ancestor claims are from `reference/TownGeneratorOS/Source/com/watabou/towngenerator/building/{Model,CurtainWall,Topology,Cutter,Patch}.hx`, `wards/{Ward,Castle,Farm,Market}.hx`, `geom/{Polygon,Voronoi,Graph,GeomUtils}.hx`, `utils/Random.hx`, `mapping/{Palette,PatchView}.hx`.
-* The four asset files quoted in full (`grammar.json`, `default.json`, and the five other schemes) are at `captures/mfcg/2026-09-21T05-06-58/profile/network/bodies/`; `network/index.jsonl` maps URL → body file. **No `*.js` body was opened.**
+* The asset files described or quoted here (`grammar.json`, `default.json`, and the five other schemes) are at `captures/mfcg/2026-09-21T05-06-58/profile/network/bodies/`; `network/index.jsonl` maps URL → body file. **No `*.js` body was opened.**
 
 ---
 

@@ -13,7 +13,7 @@ base itself is wrong). Source: `research/sf/fp-realm-review.md` (the synthesis s
 the review of the host's simulator against the world regime: 59 findings RR-1 – RR-59 merged from the eight dimensions'
 127 verified findings and 36 missed items, and the rulings J-RR.1 – J-RR.57), itself built on
 `research/sf/fp-simulator.md` and `research/sf/fp-physical-integration.md`. The host repository
-(`clausellstokes-lang/settlement-engine` at `origin/master` `81f1cd96`) was read, never written.
+(`settlement-engine` at `origin/master` `81f1cd96`) was read, never written.
 
 **Revised 2026-10-17** after two adversarial reviews of this file and its review note: 51 issues, each verified against
 the host's code and this repository's targets and accepted, partly accepted or rejected with its reason in

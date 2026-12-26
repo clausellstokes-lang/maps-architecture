@@ -1,7 +1,7 @@
 # Retrovalidation 2026-10-18 — lenses-verify (the verifier)
 
 Lane: `retrovalidation/lenses-verify` (opus; J390, Fable-checked). Family "lenses": `research/sf/lens-implications.md`
-(613 lines, carries the J375 notice). Host: `/home/user/clausellstokes-lang/settlement-engine`, `master` =
+(613 lines, carries the J375 notice). Host: `settlement-engine`, `master` =
 `origin/master` = `81f1cd963553f226b222714914ff34584e9911b8` (read from `.git/refs`; no git command run).
 
 ## Method

@@ -1,0 +1,30 @@
+--- /home/user/maps-scratch/a07s4/orig/netRecord.test.ts	2026-12-23 04:42:12.738876703 +0000
++++ /home/user/wt-a07s4/plat/packages/kernel/test/faces/netRecord.test.ts	2026-12-23 05:35:21.073811363 +0000
+@@ -258,18 +258,18 @@
+     expect(record(build, [square, triangle], [above]).net.splits).toHaveLength(2);
+     expect(record(build, [square, triangle, between], [{ in: between, cut: [[1200, 1000], [1500, 1300]] }, below, above]).record.sources).toHaveLength(3);
+     for (const [one, two] of [[below, above], [above, below]] as const) {
+-      const p = build();
+-      const net = readNet(p, 1, [square, triangle].map(([x, y]) => faceAt(p, 1, x, y)));
+-      const at = (c: typeof one): number => net.faceRef.indexOf(faceAt(p, 1, ...c.in));
+-      expect(cutNet(net, at(one), lattice(one.cut), row(0)).ok).toBe(true);
+-      const before = netFields(net);
+-      expect(cutNet(net, at(two), lattice(two.cut), row(1))).toMatchObject({ ok: false, code: 'E_NOT_TWO_CROSSINGS', detail: OUTSIDE_JOIN });
+-      expect(netFields(net)).toBe(before);
+-      // The insertion makes both.
+-      for (const c of [one, two]) expect(commit(p, 1, (o) => splitFace(o, faceAt(p, 1, ...c.in), lattice(c.cut), { rows: row(2) })).value).toHaveLength(2);
++      expect(record(build, [square, triangle], [one, two]).record.sources).toHaveLength(2);
+     }
+   });
+ 
++  it('zz a landing 25 to 26 cm from the bend of an earlier cut: proved, loaded, equal', () => {
++    const build = (): Plat => { const p = framed(); commit(p, 1, (o) => insertChain(o, lattice([[1000, 500], [3000, 500], [3000, 1800], [1000, 1800]]), [{ role: 'district_bound', entity: 'r:1' }], 'mandatory', { closed: true })); return p; };
++    const r = record(build, [[2000, 1000]], [{ in: [2000, 1000], cut: [[1000, 1500], [1527, 1066], [3000, 1700]] }, { in: [2000, 900], cut: [[1000, 1000], [3000, 1150]] }, { in: [1100, 1200], cut: [[1527, 1035], [1527, 1066]] }]).record;
++    const L = Array.from(r.rows).map((s, e) => (s >= 0 ? Math.hypot(r.x[r.origin[2 * e]] - r.x[r.origin[2 * e + 1]], r.y[r.origin[2 * e]] - r.y[r.origin[2 * e + 1]]) : 1e9));
++    expect(Math.min(...L)).toBeLessThanOrEqual(26);
++    expect(Math.min(...L)).toBeGreaterThanOrEqual(25);
++  });
++
+   it('a net with no cut has no record, and a row names a vertex of a face that was cut', () => {
+     const p = halves2();
+     const net = readNet(p, 1, [faceAt(p, 1, 1200, 600)]);

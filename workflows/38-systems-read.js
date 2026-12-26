@@ -10,7 +10,7 @@ export const meta = {
   ],
 }
 
-const HOST = '/home/user/clausellstokes-lang/settlement-engine'
+const HOST = '/home/user/<owner>/settlement-engine'
 const MAPS = '/home/user/maps-architecture'
 const notice = (seat) => `> PENDING FABLE REVIEW — written by Opus 5.5 standing in for the Fable seat ${seat}; to be retrovalidated overall at the next opportunity (owner, 2026-10-17, J375)`
 const COMMON = `

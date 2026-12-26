@@ -2,9 +2,9 @@
  "id": "m1/rulings-3",
  "status": "landed",
  "records": [
-  "/Users/cstokes/Desktop/Maps/docs/calibration/M-1-rulings-3.md (sha256 dc1108e1d0fc34ff...; R-50..R-54, DC-39..DC-41, rows N-26 and N-31, appendix A the 50 marked rows, appendix B the plan.py block)",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/results/rulings-3.json",
-  "scratch: /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/m1r3/r50-markers.json (sha256 c70c88400a62e862...), r50-markers.md, appendix-a.md, doc_checks.out, scan-research.out, scan-m0.out"
+  "/Users/owner/Desktop/Maps/docs/calibration/M-1-rulings-3.md (sha256 dc1108e1d0fc34ff...; R-50..R-54, DC-39..DC-41, rows N-26 and N-31, appendix A the 50 marked rows, appendix B the plan.py block)",
+  "/Users/owner/Desktop/Maps/docs/calibration/results/rulings-3.json",
+  "scratch: /private/tmp/claude-502/-Users-owner-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/m1r3/r50-markers.json (sha256 c70c88400a62e862...), r50-markers.md, appendix-a.md, doc_checks.out, scan-research.out, scan-m0.out"
  ],
  "checks": [
   {

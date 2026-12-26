@@ -1,0 +1,6 @@
+to S5: without 14 with 15 of 15
+('relief-60', 'city', 95) S3 E_SELF_INTERSECT F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the bound | 
+clean code = prototype on 15 of 15
+S3 ms 5371 3150
+
+[exited with code 0]

@@ -1,5 +1,5 @@
 import re,glob,collections
-exec(open(S:='/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/volumes/cov.py').read().split('import glob')[0])
+exec(open(S:='/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/volumes/cov.py').read().split('import glob')[0])
 files={f[:3]:open(f).read().split('\n') for f in glob.glob('V*.md')}
 def heads(lines):
     h=[];cur2=cur3=''

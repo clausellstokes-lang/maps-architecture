@@ -1,0 +1,40 @@
+{
+ "schema": "plat.table-cells/1",
+ "provenance": "M-1 2026-10-04",
+ "tables": {
+  "granularity": [
+   {
+    "row": "poor",
+    "cell": "depthM",
+    "value": [
+     14.5,
+     28
+    ]
+   },
+   {
+    "row": "modest",
+    "cell": "depthM",
+    "value": [
+     22,
+     42
+    ]
+   },
+   {
+    "row": "prosperous",
+    "cell": "depthM",
+    "value": [
+     30.5,
+     56
+    ]
+   },
+   {
+    "row": "rich",
+    "cell": "depthM",
+    "value": [
+     36.5,
+     84
+    ]
+   }
+  ]
+ }
+}

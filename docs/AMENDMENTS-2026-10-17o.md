@@ -24,7 +24,7 @@ piety and the religion lens's host facts); the other system notes' §8 and §9 w
 as applied (`docs/AMENDMENTS-2026-10-17m.md`, items 659–779, record `docs/validation/coherence/realm-m.md`;
 `docs/AMENDMENTS-2026-10-17n.md`, items 780–837, record `docs/validation/coherence/lens-n.md`); and
 `research/sf/fp-realm-review.md` (its rulings J-RR.n and its §5 bracket). The host repository
-(`clausellstokes-lang/settlement-engine` at `81f1cd96`) was not re-read by the writing seat: a host fact below is the
+(`settlement-engine` at `81f1cd96`) was not re-read by the writing seat: a host fact below is the
 cited notes', their host citations kept in the *Evidence* lines as the notes give them, and a fact a note gives only in
 its "[INFERRED]" or "could add" lists is tagged **[STATED note, INFERRED there]**, never taken for a host fact; the
 reviser re-read the host where a review issue cited it, each such line tagged **[OBSERVED host]** (the review record at

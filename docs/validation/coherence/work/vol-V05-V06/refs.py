@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # reference census for a volume: python3 refs.py V05  (writes refs-V05.json in this dir)
 import re,sys,json,os,collections
-D='/Users/cstokes/Desktop/Maps/docs'; W=os.path.dirname(os.path.abspath(__file__))
+D='/Users/owner/Desktop/Maps/docs'; W=os.path.dirname(os.path.abspath(__file__))
 VOLS={'01':'V01-neighbourhoods.md','02':'V02-buildings.md','03':'V03-interiors.md','04':'V04-underground.md','05':'V05-sky.md','06':'V06-evolution.md','07':'V07-village.md','08':'V08-settlementforge.md','09':'V09-application.md','10':'V10-clerk.md','11':'V11-content.md','12':'V12-calibration.md'}
 def secs(path, base=False):
     S=set()
@@ -88,7 +88,7 @@ for i,l in enumerate(lines,1):
         if int(k)>=200: add('fitem', k, ('**'+k+'.**') in AMF, i, l)
         else: add('gitem', k, ('**'+k+'.**') in AMG or ('**'+k+' ') in AMG or ('\n'+k+'.') in AMG or ('item '+k) in AMG, i, l)
     for m in re.finditer(r'`?((?:docs|research|scratchpad)/[\w./-]+\.(?:md|out|json|txt|py))',l):
-        p=m.group(1); full='/Users/cstokes/Desktop/Maps/'+p
+        p=m.group(1); full='/Users/owner/Desktop/Maps/'+p
         add('file', p, os.path.exists(full), i, l)
 out={'volume':'V'+vol,'counts':collections.Counter(r['kind'] for r in res.values()),'unresolved':[r for r in res.values() if not r['ok']],'all':list(res.values())}
 json.dump(out,open(f'{W}/refs-V{vol}.json','w'),indent=1,ensure_ascii=False)

@@ -95,8 +95,9 @@ describe('phase a on the fixture (seed 1, the test size)', () => {
     const r = a.report as FusionStatisticsReport;
     expect(r.item).toBe('M0-c-07');
     expect(r.phase).toBe('a');
-    expect(r.clauses.filter((c) => c.gating && c.verdict === 'pass').map((c) => c.id)).toEqual(['junction.angles/all/median', 'junction.angles/all/p5', 'junction.share4/all', 'sgd.tShare/all']);
-    expect(r.failing).toEqual(['sgd.deadEnds/all', 'blockc.perHa/all', 'block.courtShare/all@NG']);
+    expect(r.clauses.filter((c) => c.gating && c.verdict === 'pass').map((c) => c.id)).toEqual(['junction.angles/all/median', 'junction.angles/all/p5', 'junction.share4/all']);
+    expect(r.clauses.find((c) => c.id === 'sgd.tShare/all')?.verdict).toBe('reported');
+    expect(r.failing).toEqual(['blockc.perHa/all', 'block.courtShare/all@NG']);
     expect(r.shift?.m0c06).toBe(true);
     expect(r.shift?.direction).toBe('none');
     expect((r.beside['m0c06'] as { pass: boolean }).pass).toBe(true);

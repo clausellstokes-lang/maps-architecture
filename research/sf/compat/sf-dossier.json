@@ -3,7 +3,7 @@
  "written": "2026-10-03",
  "status": "PENDING FABLE REVIEW (Opus-produced)",
  "settlementforge": {
-  "checkout": "/Users/cstokes/Desktop/settlement-engine (read with git show / ls-tree / diff / archive only; no git status; working tree never read)",
+  "checkout": "/Users/owner/Desktop/settlement-engine (read with git show / ls-tree / diff / archive only; no git status; working tree never read)",
   "commit": "00b648c9df136cd0e4e861f996e56cbadad7ab6b",
   "commitDate": "2026-10-02 19:14:39 -0400",
   "commitSubject": "Merge pull request #59 (fp/batch-7-2026-10-02), origin/master",

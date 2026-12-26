@@ -1,0 +1,23 @@
+{
+ "reads": "workflows/lane-prompts/session-fix-cloud/specs.json, round M0-c-02 S9 (the same places stand after amend-s9.json)",
+ "edits": [
+  {
+   "place": "lines[0].required_change",
+   "old": "and `near`, the arena's vertices in a box (water.ts's `VerticesIn`), it gives `line`",
+   "new": "`near`, the arena's vertices in a box (water.ts's `VerticesIn`), and `frame`, the map's border as a ring with a clearance in cm (optional; the callers of M0-c-02 S10 and M0-c-04 S9 hand it with the outer strip's width), it gives `line`",
+   "why": "the wall leaves the map: s10.json, first finding"
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "no moved point stands in water or within 2 m of the core;",
+   "new": "no moved point stands in water, within 2 m of the core, or outside `frame` or nearer to it than its clearance (a point at no offset stands always: the edge is lawful);",
+   "why": "the wall leaves the map: s10.json, first finding"
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "MUTANTS THAT MUST DIE: THE GATE'S SLIDE LEFT OUT (P3);",
+   "new": "(P14) A ring that fills a square map (12 ha, sides 346 m, its corners rounded, 16 m inside the border, two gates), with `frame` and a clearance of 15 m: no vertex of the line nearer than 15 m to the border; without `frame` at least one is nearer. MUTANTS THAT MUST DIE: the border no law (P14); THE GATE'S SLIDE LEFT OUT (P3);",
+   "why": "its pin; the hand ring is a proposal, not run"
+  }
+ ]
+}

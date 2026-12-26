@@ -1,0 +1,80 @@
+('relief-60', '', 'N1') 1 wall 2 WATER gate 9.2 wide 124 adjacent True
+('relief-60', '', 'N1') 1 wall 2 WATER gate -1.9 wide 23 adjacent True
+('relief-60', '', 'N1') 1 wall 2 WATER gate 5.4 wide 23 adjacent True
+('relief-60', '', 'N1') 1 wall 2 WATER gate -36.1 wide 38 adjacent True
+('relief-60', '', 'N1') 11 wall 2 WATER gate 9.7 wide 29 adjacent True
+('relief-60', '', 'N1') 11 wall 2 WATER gate -9.7 wide 27 adjacent True
+('relief-60', '', 'N1') 12 wall 2 WATER gate -17.8 wide 30 adjacent True
+('relief-60', '', 'N1') 12 wall 2 WATER gate -18.3 wide 33 adjacent True
+('relief-60', '', 'N1') 13 wall 2 WATER gate 14.3 wide 24 adjacent True
+('relief-60', '', 'N1') 13 wall 2 WATER gate -41.3 wide 25 adjacent True
+('relief-60', '', 'N1') 15 wall 1 gate [69024, 72] 11.7
+('relief-60', '', 'N1') 15 wall 2 WATER gate -25.9 wide 36 adjacent True
+('relief-60', '', 'N1') 15 wall 2 WATER gate -29.4 wide 31 adjacent True
+('relief-60', '', 'N1') 15 wall 2 WATER gate -10.9 wide 39 adjacent True
+('relief-60', '', 'N1') 15 wall 2 WATER gate 5.1 wide 30 adjacent True
+('relief-60', '', 'N1') 156 wall 2 WATER gate -16.9 wide 83 adjacent True
+('relief-60', '', 'N1') 156 wall 2 WATER gate -44.7 wide 87 adjacent True
+('relief-60', '', 'N1') 156 wall 2 WATER gate 5.1 wide 82 adjacent True
+('relief-60', '', 'N1') 156 wall 2 WATER gate 7.8 wide 34 adjacent True
+('relief-60', '', 'N1') 42 wall 2 WATER gate -18.5 wide 95 adjacent True
+('relief-60', '', 'N1') 42 wall 2 WATER gate -40.5 wide 28 adjacent True
+('relief-60', '', 'N1') 9 wall 2 WATER gate 10.3 wide 23 adjacent True
+('relief-60', '', 'N1') 9 wall 2 WATER gate -5.5 wide 23 adjacent True
+('relief-60c', '', 'N1') 197 wall 1 gate [-37543, 61042] 59.3
+('relief-60c', '', 'N1') 197 wall 1 gate [33817, -66587] 41.0
+('relief-60c', '', 'N1') 197 wall 1 gate [64752, 30048] 33.6
+('relief-60c', '', 'N1') 197 wall 1 gate [-50213, -52783] 50.0
+('relief-60c', '', 'N1') 197 wall 1 gate [-59643, 12612] 24.4
+('relief-60c', '', 'N1') 197 wall 1 gate [25237, 69802] 43.0
+('relief-60c', '', 'N1') 197 wall 1 gate [67756, -25889] 29.7
+('relief-60c', '', 'N1') 239 wall 2 WATER gate -10.6 wide 36 adjacent True
+('relief-60c', '', 'N1') 239 wall 2 WATER gate 6.2 wide 34 adjacent True
+('relief-60c', '', 'N1') 242 wall 2 WATER gate -15.7 wide 38 adjacent True
+('relief-60c', '', 'N1') 242 wall 2 WATER gate 8.3 wide 66 adjacent True
+('relief-60c', '', 'N1') 242 wall 2 WATER gate 9.2 wide 41 adjacent True
+('relief-60c', '', 'N1') 242 wall 2 WATER gate -17.1 wide 34 adjacent True
+('relief-60c', '', 'N1') 91 wall 2 WATER gate -1.8 wide 34 adjacent True
+('relief-60c', '', 'N1') 91 wall 2 WATER gate -19.4 wide 150 adjacent True
+('river', '', 'N1') 11 wall 2 WATER gate -7.3 wide 42 adjacent True
+('river', '', 'N1') 11 wall 2 WATER gate -15.7 wide 18 adjacent True
+('river', '', 'N1') 13 wall 2 WATER gate -12.9 wide 26 adjacent True
+('river', '', 'N1') 13 wall 2 WATER gate -31.1 wide 27 adjacent True
+('river', '', 'N1') 16 wall 2 WATER gate 7.8 wide 28 adjacent True
+('river', '', 'N1') 16 wall 2 WATER gate -26.8 wide 28 adjacent True
+('river', '', 'N1') 20 wall 2 WATER gate -6.3 wide 22 adjacent True
+('river', '', 'N1') 20 wall 2 WATER gate 5.3 wide 21 adjacent True
+('river', '', 'N1') 303 wall 2 WATER gate -12.9 wide 86 adjacent True
+('river', '', 'N1') 303 wall 2 WATER gate 5.4 wide 36 adjacent True
+('river', '', 'N1') 9 wall 2 WATER gate 6.4 wide 34 adjacent True
+('river', '', 'N1') 9 wall 2 WATER gate -4.6 wide 27 adjacent True
+flat  N1 | towns 23 bad 0 walls 46 fallback 0 | o60 0 tip 154.0/153 turn med 1.54 max 1.83 hull 1.0 | gates 345 out>10 0 worst 5 moved med 30.6 max 53 | water 0 out>10 0 worst 0 | off gate 0 | side 64.1 verts/km 18.4 halved 0 | up 0.0 m fall 0.0->0.0 crest 0.0->0.0 bank 0.0->0.0 | S3 3181 S5 6823
+   nudged edge: beyond 35.6 cm 0.00% worst wall 0.0% (seed 1) farthest 0.1 m (seed 19) walls with >5 m 0 of 46 refused 0 | one laying 423 ms, most 1002
+   bad []
+   fallback []
+   held []
+   off []
+relief-3000  N1 | towns 15 bad 0 walls 30 fallback 0 | o60 0 tip 161.0/144 turn med 1.08 max 1.22 hull 1.0 | gates 225 out>10 0 worst 9 moved med 26.63 max 116 | water 0 out>10 0 worst 0 | off gate 0 | side 63.7 verts/km 18.9 halved 0 | up 31.1 m fall 180.01->181.5 crest 0.0->0.0 bank 0.0->0.0 | S3 5723 S5 9174
+   nudged edge: beyond 35.6 cm 0.00% worst wall 0.0% (seed 1) farthest 0.0 m (seed 12) walls with >5 m 0 of 30 refused 0 | one laying 639 ms, most 1069
+   bad []
+   fallback []
+   held []
+   off []
+relief-60  N1 | towns 17 bad 0 walls 34 fallback 0 | o60 1 tip 153.0/107 turn med 1.78 max 2.76 hull 1.01 | gates 255 out>10 1 worst 12 moved med 27.37 max 85 | water 22 out>10 2 worst 14 | off gate 0 | side 62.65 verts/km 19.0 halved 1 | up 0.15 m fall -0.04->0.04 crest 0.13->0.15 bank 0.04->0.03 | S3 7621 S5 8893
+   nudged edge: beyond 35.6 cm 0.00% worst wall 0.0% (seed 1) farthest 0.2 m (seed 2) walls with >5 m 0 of 34 refused 0 | one laying 935 ms, most 3734
+   bad []
+   fallback []
+   held [(13, 2, ['water 0: 14 out, the band']), (15, 1, ['gate 4: turns 11.7 outward']), (9, 2, ['water 0: turns 10.3 outward'])]
+   off []
+relief-60c  N1 | towns 4 bad 1 walls 7 fallback 2 | o60 1 tip 139/118 turn med 2.16 max 3.19 hull 1.02 | gates 52 out>10 7 worst 59 moved med 27.52 max 60 | water 8 out>10 0 worst 9 | off gate 0 | side 62.1 verts/km 20.6 halved 1 | up 0.15 m fall -0.2->-0.1 crest 0.12->0.13 bank 0.11->0.07 | S3 18069.5 S5 9534.0
+   nudged edge: beyond 35.6 cm 0.63% worst wall 4.3% (seed 239) farthest 1.0 m (seed 239) walls with >5 m 0 of 6 refused 0 | one laying 1454 ms, most 2294
+   bad [(197, '["S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the b')]
+   fallback [(197, 1, 'wet side at -35974,58275'), (197, 2, 'wet side at -26964,69683')]
+   held []
+   off []
+river  N1 | towns 23 bad 0 walls 46 fallback 0 | o60 0 tip 154.0/132 turn med 1.63 max 2.1 hull 1.0 | gates 345 out>10 0 worst 5 moved med 29.91 max 47 | water 12 out>10 0 worst 8 | off gate 0 | side 63.85 verts/km 18.6 halved 0 | up 0.03 m fall 0.0->0.01 crest 0.14->0.14 bank 0.01->0.01 | S3 5183 S5 9034
+   nudged edge: beyond 35.6 cm 0.00% worst wall 0.0% (seed 1) farthest 0.3 m (seed 3) walls with >5 m 0 of 46 refused 0 | one laying 730 ms, most 2577
+   bad []
+   fallback []
+   held [(20, 1, ['water 1: turns 25.3 outward'])]
+   off []

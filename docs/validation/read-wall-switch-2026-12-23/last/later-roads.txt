@@ -1,0 +1,33 @@
+## keep
+flat 1 [] [(0, 0), (0, 0), (0, 0)] [(1189, 'fork', 148, 'border', 700, 'within100', 0), (1986, 'fork', 1566, 'border', 240, 'within100', 0), (916, 'fork', 32, 'border', 910, 'within100', 100), (1627, 'fork', 568, 'border', 140, 'within100', 0)]
+flat 2 [] [(0, 0), (0, 0)] [(1679, 'fork', 69, 'border', 1670, 'within100', 150), (1200, 'fork', 946, 'border', 210, 'within100', 110)]
+flat 3 [] [(0, 0), (0, 0), (0, 0)] [(1575, 'fork', 773, 'border', 590, 'within100', 0), (1464, 'fork', 1233, 'border', 210, 'within100', 100), (80, 'fork', 77, 'border', 80, 'within100', 0)]
+flat 4 [] [(0, 0), (0, 0)] [(1580, 'fork', 314, 'border', 290, 'within100', 100), (1986, 'fork', 927, 'border', 220, 'within100', 0), (76, 'fork', 27, 'border', 70, 'within100', 0)]
+flat 7 [] [(0, 0), (0, 0), (0, 0)] [(1090, 'fork', 978, 'border', 150, 'within100', 0), (1682, 'fork', 636, 'border', 180, 'within100', 100), (1112, 'fork', 1013, 'border', 170, 'within100', 100)]
+flat 8 [] [(0, 0), (0, 0), (0, 0)] [(1422, 'fork', 633, 'border', 360, 'within100', 0), (1829, 'fork', 486, 'border', 350, 'within100', 100), (1252, 'fork', 940, 'border', 250, 'within100', 0), (822, 'fork', 680, 'border', 170, 'within100', 0)]
+flat 9 [] [(0, 0), (0, 0), (0, 0)] [(1767, 'fork', 502, 'border', 550, 'within100', 100), (1469, 'fork', 725, 'border', 220, 'within100', 0), (1640, 'fork', 699, 'border', 170, 'within100', 0), (1181, 'fork', 686, 'border', 170, 'within100', 110)]
+flat 10 [] [(0, 0), (0, 0)] [(1395, 'fork', 211, 'border', 1150, 'within100', 100), (879, 'fork', 622, 'border', 140, 'within100', 0), (1342, 'fork', 1167, 'border', 140, 'within100', 0)]
+river 16 [] [(0, 0), (0, 1), (0, 2)] [(1383, 'fork', 995, 'border', 170, 'within100', 100), (268, 'fork', 96, 'border', 260, 'within100', 60), (1593, 'fork', 581, 'border', 170, 'within100', 110)]
+roads 29 border m 10100 forks <300 m of border 7 m within 100 m of a road past the first 200 1440
+## v-fint
+flat 1 [] [(0, 0), (0, 0), (0, 0)] [(1200, 'fork', 298, 'border', 150, 'within100', 0), (1986, 'fork', 1566, 'border', 240, 'within100', 0), (916, 'fork', 32, 'border', 910, 'within100', 100), (1627, 'fork', 568, 'border', 140, 'within100', 0)]
+flat 2 [] [(0, 0), (0, 0)] [(2510, 'fork', 780, 'border', 1270, 'within100', 100), (1200, 'fork', 946, 'border', 210, 'within100', 110)]
+flat 3 [] [(0, 0), (0, 0), (0, 0)] [(1661, 'fork', 1209, 'border', 300, 'within100', 0), (1464, 'fork', 1233, 'border', 210, 'within100', 100), (80, 'fork', 77, 'border', 80, 'within100', 0)]
+flat 4 [] [(0, 0), (0, 0)] [(1365, 'fork', 193, 'border', 380, 'within100', 110), (1986, 'fork', 927, 'border', 220, 'within100', 0), (76, 'fork', 27, 'border', 70, 'within100', 0)]
+flat 7 [] [(0, 0), (0, 0), (0, 0)] [(1203, 'fork', 1069, 'border', 160, 'within100', 0), (1723, 'fork', 763, 'border', 180, 'within100', 90), (1112, 'fork', 1013, 'border', 170, 'within100', 100)]
+flat 8 [] [(0, 0), (0, 0), (0, 0)] [(1411, 'fork', 994, 'border', 210, 'within100', 0), (1797, 'fork', 448, 'border', 350, 'within100', 90), (1252, 'fork', 940, 'border', 250, 'within100', 0), (398, 'fork', 300, 'border', 160, 'within100', 0)]
+flat 9 [] [(0, 0), (0, 0), (0, 0)] [(1767, 'fork', 502, 'border', 550, 'within100', 100), (1337, 'fork', 665, 'border', 220, 'within100', 0), (1640, 'fork', 699, 'border', 170, 'within100', 0), (1170, 'fork', 726, 'border', 170, 'within100', 100)]
+flat 10 [] [(0, 0), (0, 0)] [(1316, 'fork', 145, 'border', 1150, 'within100', 100), (1155, 'fork', 891, 'border', 140, 'within100', 0), (1342, 'fork', 1167, 'border', 140, 'within100', 0)]
+river 16 [] [(0, 0), (0, 1), (0, 2)] [(1436, 'fork', 1103, 'border', 170, 'within100', 90), (791, 'fork', 719, 'border', 170, 'within100', 0), (1535, 'fork', 545, 'border', 170, 'within100', 90)]
+roads 29 border m 8710 forks <300 m of border 7 m within 100 m of a road past the first 200 1280
+## v-both
+flat 1 [] [(0, 0), (0, 0), (0, 0)] [(1289, 'fork', 522, 'border', 150, 'within100', 0), (1986, 'fork', 1566, 'border', 240, 'within100', 0), (624, 'fork', 502, 'border', 190, 'within100', 110), (1627, 'fork', 568, 'border', 140, 'within100', 0)]
+flat 2 [] [(0, 0), (0, 0)] [(2510, 'fork', 780, 'border', 1270, 'within100', 100), (1200, 'fork', 946, 'border', 210, 'within100', 110)]
+flat 3 [] [(0, 0), (0, 0), (0, 0)] [(1661, 'fork', 1209, 'border', 300, 'within100', 0), (1464, 'fork', 1233, 'border', 210, 'within100', 100), (1185, 'fork', 505, 'border', 760, 'within100', 150)]
+flat 4 [] [(0, 0), (0, 0)] [(1980, 'fork', 783, 'border', 570, 'within100', 0), (1986, 'fork', 927, 'border', 220, 'within100', 0), (765, 'fork', 508, 'border', 170, 'within100', 110)]
+flat 7 [] [(0, 0), (0, 0), (0, 0)] [(1203, 'fork', 1069, 'border', 160, 'within100', 0), (1723, 'fork', 763, 'border', 180, 'within100', 90), (1112, 'fork', 1013, 'border', 170, 'within100', 100)]
+flat 8 [] [(0, 0), (0, 0), (0, 0)] [(1411, 'fork', 994, 'border', 210, 'within100', 0), (2048, 'fork', 616, 'border', 350, 'within100', 100), (1252, 'fork', 940, 'border', 250, 'within100', 0), (641, 'fork', 519, 'border', 170, 'within100', 0)]
+flat 9 [] [(0, 0), (0, 0), (0, 0)] [(1767, 'fork', 502, 'border', 550, 'within100', 100), (1337, 'fork', 665, 'border', 220, 'within100', 0), (1640, 'fork', 699, 'border', 170, 'within100', 0), (1170, 'fork', 726, 'border', 170, 'within100', 100)]
+flat 10 [] [(0, 0), (0, 0)] [(1682, 'fork', 506, 'border', 140, 'within100', 0), (1155, 'fork', 891, 'border', 140, 'within100', 0), (1342, 'fork', 1167, 'border', 140, 'within100', 0)]
+river 16 [] [(0, 0), (0, 1), (0, 2)] [(1436, 'fork', 1103, 'border', 170, 'within100', 90), (791, 'fork', 719, 'border', 170, 'within100', 0), (1535, 'fork', 545, 'border', 170, 'within100', 90)]
+roads 29 border m 7960 forks <300 m of border 0 m within 100 m of a road past the first 200 1350

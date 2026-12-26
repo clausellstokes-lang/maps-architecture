@@ -1,0 +1,59 @@
+A1 finer chain ok=true L2 faces live=1; load: E_KEPT subdivision: an L2 face lies in the source face 1 (kept content); crossings=[]; healthy
+A1 the door splitFace on the same: E_KEPT a chain vertex inside a finer face at (1500, 1000) (kept content)
+A13 up=0 chain ok=true proof=ok; load: ok; crossings=[]; healthy
+A13 up=1 chain ok=true proof=ok; load: ok; crossings=[]; healthy
+A13 up=2 chain ok=true proof=ok; load: ok; crossings=[]; healthy
+A13 up=3 chain ok=true proof=ok; load: ok; crossings=["(0,2000)-(1974,2003) x (2000,2000)-(1000,2087)","(2000,2000)-(1000,2087) x (1974,0)-(1974,2003)"]; UNHEALTHY: expected [ …(2) ] to deeply equal []
+Q283b face=2 splitFace: E_NOT_TWO_CROSSINGS the insertion bent the judged cut between (0, 1420) and (12, 1394): an end found no clear place on its edge and fell back along the boundary (§3.6 (2); C-0214); arena unchanged=true
+A1 finer chain ok=true L2 faces live=1; load: E_KEPT subdivision: an L2 face lies in the source face 1 (kept content); crossings=[]; healthy
+A1 the door splitFace on the same: E_KEPT a chain vertex inside a finer face at (1500, 1000) (kept content)
+A13 up=0 chain ok=true proof=ok; load: ok; crossings=[]; healthy
+A13 up=1 chain ok=true proof=ok; load: E_INVARIANT subdivision bend: a vertex put into a coarser edge stands off its route at the edge (1974, 2001)–(0, 2000); crossings=[]; healthy
+A13 up=2 chain ok=true proof=ok; load: E_INVARIANT subdivision bend: a vertex put into a coarser edge stands off its route at the edge (1974, 2002)–(0, 2000); crossings=[]; healthy
+A13 up=3 chain ok=true proof=ok; load: E_INVARIANT subdivision bend: a vertex put into a coarser edge stands off its route at the edge (1974, 2003)–(0, 2000); crossings=[]; healthy
+Q283b face=2 splitFace: E_NOT_TWO_CROSSINGS the insertion bent the judged cut between (0, 1420) and (12, 1394): an end found no clear place on its edge and fell back along the boundary (§3.6 (2); C-0214); arena unchanged=true
+---- second run (A13 repaired) ----
+source guard: sources on the left (LLLLLLLL), guard reads both: exchanged  source: an outline edge bounds a face of another source at; lawful proved; door E_INVARIANT
+source guard: sources on the left (LLLLLLLL), guard reads left only: exchanged  source: an outline edge bounds a face of another source at; lawful proved; door -
+source guard: sources on the left (LLLLLLLL), guard reads right only: exchanged PROVED; lawful proved; door -
+source guard: sources on the right (RRRRRRRR), guard reads both: exchanged  source: an outline edge bounds a face of another source at; lawful proved; door E_INVARIANT
+source guard: sources on the right (RRRRRRRR), guard reads left only: exchanged PROVED; lawful proved; door -
+source guard: sources on the right (RRRRRRRR), guard reads right only: exchanged  source: an outline edge bounds a face of another source at; lawful proved; door -
+fixture: the thin cut undefined
+fixture (1100, 500)-(1100, 100): E_NOT_TWO_CROSSINGS the cut touches or crosses the boundary edge (1000, 500)–(1150, 500) (§3.6 (2), (3)) at []
+fixture (1090, 500)-(1090, 100): E_NOT_TWO_CROSSINGS the cut touches or crosses the boundary edge (1000, 500)–(1150, 500) (§3.6 (2), (3)) at []
+fixture (1110, 500)-(1110, 100): E_NOT_TWO_CROSSINGS the cut touches or crosses the boundary edge (1000, 500)–(1150, 500) (§3.6 (2), (3)) at []
+fixture (1125, 500)-(1125, 100): E_NOT_TWO_CROSSINGS the cut passes through or within attractCm of the boundary vertex (1150, 300) (§3.6 (2); C at []
+fixture (1100, 474)-(1100, 100): E_NOT_TWO_CROSSINGS the insertion would bend the judged cut (§3.6 (2); C-0214) at []
+fixture (1100, 476)-(1100, 100): E_NOT_TWO_CROSSINGS the insertion would bend the judged cut (§3.6 (2); C-0214) at []
+fixture (1100, 480)-(1100, 100): E_NOT_TWO_CROSSINGS the insertion would bend the judged cut (§3.6 (2); C-0214) at []
+fixture (1095, 475)-(1095, 100): E_NOT_TWO_CROSSINGS the insertion would bend the judged cut (§3.6 (2); C-0214) at []
+fixture (1105, 475)-(1105, 100): E_NOT_TWO_CROSSINGS the insertion would bend the judged cut (§3.6 (2); C-0214) at []
+fixture (1090, 474)-(1090, 100): E_NOT_TWO_CROSSINGS the insertion would bend the judged cut (§3.6 (2); C-0214) at []
+fixture (1075, 500)-(1075, 100): ok  at [[1075,500],[1075,100]]
+A1 finer chain ok=true L2 faces live=1; load: E_KEPT subdivision: an L2 face lies in the source face 1 (kept content); crossings=[]; healthy
+A1 the door splitFace on the same: E_KEPT a chain vertex inside a finer face at (1500, 1000) (kept content)
+A13 up=0 chain ok=true proof=ok; load: ok; crossings=[]; healthy
+A13 up=1 chain ok=true proof=ok; load: ok; crossings=[]; healthy
+A13 up=2 chain ok=true proof=ok; load: ok; crossings=[]; healthy
+A13 up=3 chain ok=true proof=ok; load: E_INVARIANT subdivision bend: a vertex put into a standing edge passes an edge that leaves its end at the edge (1974, 2003)–(0, 2000); crossings=[]; healthy
+Q283b face=2 splitFace: E_NOT_TWO_CROSSINGS the insertion bent the judged cut between (0, 1420) and (12, 1394): an end found no clear place on its edge and fell back along the boundary (§3.6 (2); C-0214); arena unchanged=true
+---- second run (A13 repaired) ----
+source guard: sources on the left (LLLLLLLL), guard reads both: exchanged  source: an outline edge bounds a face of another source at; lawful proved; door E_INVARIANT
+source guard: sources on the left (LLLLLLLL), guard reads left only: exchanged  source: an outline edge bounds a face of another source at; lawful proved; door -
+source guard: sources on the left (LLLLLLLL), guard reads right only: exchanged PROVED; lawful proved; door -
+source guard: sources on the right (RRRRRRRR), guard reads both: exchanged  source: an outline edge bounds a face of another source at; lawful proved; door E_INVARIANT
+source guard: sources on the right (RRRRRRRR), guard reads left only: exchanged PROVED; lawful proved; door -
+source guard: sources on the right (RRRRRRRR), guard reads right only: exchanged  source: an outline edge bounds a face of another source at; lawful proved; door -
+fixture: the thin cut undefined
+fixture (1100, 500)-(1100, 100): E_NOT_TWO_CROSSINGS the cut touches or crosses the boundary edge (1000, 500)–(1150, 500) (§3.6 (2), (3)) at []
+fixture (1090, 500)-(1090, 100): E_NOT_TWO_CROSSINGS the cut touches or crosses the boundary edge (1000, 500)–(1150, 500) (§3.6 (2), (3)) at []
+fixture (1110, 500)-(1110, 100): E_NOT_TWO_CROSSINGS the cut touches or crosses the boundary edge (1000, 500)–(1150, 500) (§3.6 (2), (3)) at []
+fixture (1125, 500)-(1125, 100): E_NOT_TWO_CROSSINGS the cut passes through or within attractCm of the boundary vertex (1150, 300) (§3.6 (2); C at []
+fixture (1100, 474)-(1100, 100): E_NOT_TWO_CROSSINGS the insertion would bend the judged cut (§3.6 (2); C-0214) at []
+fixture (1100, 476)-(1100, 100): E_NOT_TWO_CROSSINGS the insertion would bend the judged cut (§3.6 (2); C-0214) at []
+fixture (1100, 480)-(1100, 100): E_NOT_TWO_CROSSINGS the insertion would bend the judged cut (§3.6 (2); C-0214) at []
+fixture (1095, 475)-(1095, 100): E_NOT_TWO_CROSSINGS the insertion would bend the judged cut (§3.6 (2); C-0214) at []
+fixture (1105, 475)-(1105, 100): E_NOT_TWO_CROSSINGS the insertion would bend the judged cut (§3.6 (2); C-0214) at []
+fixture (1090, 474)-(1090, 100): E_NOT_TWO_CROSSINGS the insertion would bend the judged cut (§3.6 (2); C-0214) at []
+fixture (1075, 500)-(1075, 100): ok  at [[1075,500],[1075,100]]

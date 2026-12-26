@@ -14,7 +14,7 @@ original finding, the evidence it cites (numbers re-derived where a cheap re-der
 and the owner's rules; a class-B row on every verdict row, re-deriving each verdict that decided a design question or
 whose quoted evidence is doubted. Corrections to the design are blocks in `docs/fable-review/main/blocks-rendering.md`
 (BLOCK PROTOCOL); corrections to a row's file are appended review sections; no existing text of any row file is edited.
-Scratch: `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/`.
+Scratch: `/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/`.
 
 ## PROGRESS
 

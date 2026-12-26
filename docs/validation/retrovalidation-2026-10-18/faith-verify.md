@@ -1,7 +1,7 @@
 # Retrovalidation 2026-10-18 — faith-verify (the verifier)
 
 Lane: `retrovalidation/faith-verify` (opus; J390, Fable-checked). Family "faith": `research/sf/faith-system.md`
-(1,516 lines, carries the J375 notice). Host: `/home/user/clausellstokes-lang/settlement-engine`, local `master` =
+(1,516 lines, carries the J375 notice). Host: `settlement-engine`, local `master` =
 `origin/master` = `81f1cd963553f226b222714914ff34584e9911b8` (read from `.git/refs`, no git command run).
 
 ## Method

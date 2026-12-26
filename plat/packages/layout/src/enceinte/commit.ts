@@ -147,6 +147,8 @@ export interface S3Commit {
   readonly waterGates: readonly WaterGate[];
   readonly traced: Traced;
   readonly strips: StripsLaid;
+  /** The slice as its wall was laid: every later stage reads this one, never the slice the commit was handed. */
+  readonly slice: S3Slice;
 }
 
 /**
@@ -164,7 +166,7 @@ export function traceWithStrips(
   water: WaterSet,
   costField: CostField | undefined,
   plaza: Reservation,
-): KernelResult<{ enceinte: Enceinte; gates: readonly Gate[]; waterGates: readonly WaterGate[]; traced: Traced; strips: StripsLaid }> {
+): KernelResult<{ enceinte: Enceinte; gates: readonly Gate[]; waterGates: readonly WaterGate[]; traced: Traced; strips: StripsLaid; slice: S3Slice }> {
   const site = slice.site;
   const ctx = siteContext(site);
   const traced = baseEnceinte.trace(
@@ -216,7 +218,7 @@ export function traceWithStrips(
   if (!strips.ok) return err(strips.code, strips.detail);
   return {
     ok: true,
-    value: { enceinte: t.enceinte, gates: t.gates, waterGates: t.waterGates, traced: t, strips: strips.value },
+    value: { enceinte: t.enceinte, gates: t.gates, waterGates: t.waterGates, traced: t, strips: strips.value, slice },
     warnings: [...traced.warnings, ...strips.warnings],
   };
 }

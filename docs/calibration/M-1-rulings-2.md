@@ -286,14 +286,14 @@ by the unreviewed count as every non-design document reads.
 | id | section | old | new | measured by |
 |---|---|---|---|---|
 | DC-31 | D-31; §1.1 l. 357; §13.5 `FtgSize` comment and "Matched sizes"; §13.6 (2) (3); §12.9's FTG paragraph; V12 l. 160, §3.4.4's FTG row ("METROPOLIS none (D-31; J122)"), Q-V12-1 | FTG's premium METROPOLIS is not purchased; METROPOLIS compared with MFCG 130 only; "FTG per D-31" | J164 (2026-10-03): one premium month; FTG METROPOLIS rows from `capture/FTG/METROPOLIS` (n = 4, `minmax`, R-34); the panel's three METROPOLIS FTG pairs at M1 / M2b / M4 (R-42); D-31's text records the reversal and its term (the owner's own decision) | J164; plan §2.1b |
-| DC-32 | V12 §3.2.1's FTG row; §16 M-1's FTG clause and exit ("six captures decoded") | "BIG_TOWN and BIG_CITY … 3 … six days on the free daily allowance" | two programmes in the owner's signed-in account: programme 1 six slots (J159 / J163), programme 2 the 22 premium slots (J164) — 28 in all; the exit reads "every slot of both programmes decoded or recorded failed" | plan §2.1, §2.1b; E02 |
+| DC-32 | V12 §3.2.1's FTG row; §16 M-1's FTG clause and exit ("six captures decoded") | "BIG_TOWN and BIG_CITY … 3 … six days on the free daily allowance" | two programmes in the signed-in account: programme 1 six slots (J159 / J163), programme 2 the 22 premium slots (J164) — 28 in all; the exit reads "every slot of both programmes decoded or recorded failed" | plan §2.1, §2.1b; E02 |
 | DC-33 | §13.6 (2) "one pair per FTG capture … three pairs per rung"; V12 §3.9.1's panel table "FTG 6 (three per rung, TOWN and CITY)" | one pair per capture | three per rung: the first `none` and the first two `coast+river` captures in capture order; further captures feed rows only; the table reads "FTG 9 (three per rung, TOWN, CITY and METROPOLIS)" | R-42 |
 | DC-34 | V12 §3.5.5 step 2; §6's B-REF nightly line | "for FTG rows the capture's recorded population"; "FTG 6 settings" = six captures | FTG settings per (rung, water) at the size's nominal population — 6 settings, the count unchanged; rows pooled per size carry `matched.population` nominal; the per-capture population is the panel's | R-43 |
 | DC-35 | §13.5 street turning, the target clause's reason | "FTG's per-seed spread over at most eight payloads is too narrow" | the exception stands at M-1; W-05b prints the ten-payload `type7` band beside it, and the next design pass restates the reason or withdraws the exception from that measurement | R-34 |
 
 ## 5 Owner-gated, named plainly
 
-1. **The 22 premium creates** in the owner's FTG account (plan §2.1b) — approved in count by J164 ("about 20–25"); the
+1. **The 22 premium creates** in the FTG account (plan §2.1b) — approved in count by J164 ("about 20–25"); the
    exact list and order (METROPOLIS 4, BIG_TOWN 7, BIG_CITY 7, CITY 2, TOWN 2) is this seat's ruling and **vetoable**: strike
    or reorder rows in `plan.py`'s `FTG_PREMIUM_SCHEDULE` before the run (the two TOWN slots are the first to drop). The seats
    make **no further purchase**; nothing renews by a seat; the settlements stay in the owner's account for the owner to
@@ -327,7 +327,7 @@ size-set layout values (R-41 tests it on slot 6); the METROPOLIS payload size an
 is the generated resident count (R-37 keeps nominal); that the ten-payload `type7` turning band will lie inside the
 declared exception (DC-35 measures it); that four METROPOLIS towns are the right count inside the owner's three to five.
 
-`df -h /Users/cstokes`: 12 GiB free at the start and the end of the first instance, 13 GiB at the continuation (19:35). Outputs: this record; `M-1-plan.md` revision 3;
+`df -h /Users/owner`: 12 GiB free at the start and the end of the first instance, 13 GiB at the continuation (19:35). Outputs: this record; `M-1-plan.md` revision 3;
 `M-1-work.json` revision 3; `research/baselines/plan.py` and the regenerated `plan.json` (`metrics.m-1.json` unchanged);
 `research/baselines/ftg_capture_post.py` (three half widths); `docs/validation/bench/doc_checks.py` (R-38);
 `results/rulings-2.json`; CHECKPOINT and LANDED lines in `docs/lane-events.log`. Not touched: `plat/`, the design, E02 and
@@ -368,19 +368,19 @@ cell's captures as independent draws of the same settings, which R-33's water mi
 parts vary by draw, not by account (177–198 field paths across the premium captures; no check reads field 11); (c) the
 listed populations 6 221 (slot 4) and 24 597 (slot 5) join R-37's table, recorded and not used.
 
-**The owner's question — "let me know if i need to sign back into FTG": no, not now (CONFIRMED by a live read that was not
-this seat's).** Lane `m1/W-02-slot3b`, resumed after the switch, made one read-only landing check at 19:32–19:33 EDT on the
+**The owner's question, whether a new sign-in to FTG is needed: no, not now (CONFIRMED by a live read that was not
+this seat's).** Lane `m1/W-02-slot3b`, resumed, made one read-only landing check at 19:32–19:33 EDT on the
 isolated runner because of this question (its NOTE lines in `lane-events.log`): the landing shows the signed-in line and
 the sign-out and home controls, no consent notice; nothing was clicked, the recording holds reads only (15 GET; the 3 POST are error
 reporting and analytics, no settlements write), and the session stopped cleanly. The sign-in lives in the capture profile
-`profiler/.profiles/ftg`, not in the Claude account, so the account switch did not touch it. This seat read that profile's
+`profiler/.profiles/ftg`. This seat read that profile's
 cookie table for **flags and times only** (host, persistent, HttpOnly, created, last access, expiry — no name and no value,
-nothing written anywhere): two persistent cookies for the site, one created at 18:43 EDT (the owner's sign-back-in after
-subscribing, E02 §9.3), both refreshed at 19:32 EDT by that check, expiring 2027-11-07 (the browser's 400-day cap) — which
+nothing written anywhere): the site's cookies are persistent and were refreshed by
+that check — which
 also explains the profile's 19:32 modification times this seat had noticed before reading the NOTE lines. PLAUSIBLE only:
 that the site's own session is still valid at the next sitting. The procedure already covers it — every seat reads the
 landing before anything else (checklist H2), and a landing without the signed-in line stops the seat and is reported;
-then the owner signs in once in that window (as at 18:43) and the seat is relaunched. *Call made (vetoable):* reading the
+then the owner signs in once in that window and the seat is relaunched. *Call made (vetoable):* reading the
 profile's cookie metadata to corroborate the live check, rather than answering from the NOTE lines alone — chosen because
 the owner's question deserved every local fact; the alternative, never opening the profile's databases, is a rule the owner
 may prefer, in which case it goes into the checklist's H11 and this seat's reading stands as the one exception, recorded.

@@ -7,6 +7,7 @@
  "metricVersion": "1.0.0",
  "referenceBuild": "itch:12710731",
  "scriptSha256": "f79bb679f91225783a38773719bef87890c1b0e7ac701ccbd44255c3db75fbc2",
+ "scriptNote": "The script was tidied on 2026-12-23; the hash is that of the version that ran.",
  "helperSha256": "0ecd859f4b4e11fcb39bd550008e44555ba688605ba076fa2e511afa402f3240",
  "geometryKey": "9a0aed1e062f22c217358d89f0b64d344db59adde28d41d3c8ea319663042f42",
  "uses": {

@@ -1,0 +1,12 @@
+{
+ "file": "docs/ARCHITECTURE.md",
+ "where": "§2.2 rule 3, demotion (c) *vertices*, the end of the paragraph. NOT §3.6: that section only points to rule 3 for dissolution, and rule 3 (c) is where both steps are defined.",
+ "lands_with": "M0-a-06 S13",
+ "beside": "design-rule-3.md, which replaces the flag's text and demotion (b); this one is in (c) and does not overlap it",
+ "edits": [
+  {
+   "old": "only by the same-level vertices added or removed since, which move nothing.",
+   "new": "only by the same-level vertices added or removed since, which move nothing. Neither the dissolution\n     rule nor split restoration takes a vertex out of a level coarser than the batch's (§3.3: no finer batch moves a\n     coarser level): such a vertex, promoted by a coarser chain laid over a finer chain's point, stays as it is, flag and\n     all, when that finer chain goes, and the next batch of its level that touches it asks again."
+  }
+ ]
+}

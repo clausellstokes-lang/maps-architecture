@@ -6,8 +6,8 @@
 // across the chain boundary), an antenna — a seam way's dead-end tip inside a district, carrying an earlier stage's
 // junction, with a portal 44 cm from the tip (seeds 20, 39, 44 and 23 (i), CONFIRMED: `antennaCut` started the lane AT
 // the tip), and an interior way's junction with a boundary arterial (seed 23 (ii)).
-import { outgoing, pointLocate, splitThrough, STAGES, type KernelTx, type LatticePoint, type Plat } from '@plat/kernel';
-import type { Portal, Seam } from '@plat/model';
+import { LATTICE, outgoing, pointLocate, splitThrough, STAGES, type KernelTx, type LatticePoint, type Plat } from '@plat/kernel';
+import type { Portal, Seam, Way } from '@plat/model';
 import { describe, expect, it } from 'vitest';
 import {
   chainRuns,
@@ -27,6 +27,7 @@ import {
   vertexPoints,
   waysAt,
   widthCells,
+  type Candidate,
   type KerbFace,
   type KerbSpine,
 } from '../../../src/index.js';
@@ -76,8 +77,8 @@ function mergeSeams(f: Fixture): Seam[] {
   return out;
 }
 
-/** The arc length of q along a polyline (q on it). */
-function along(line: readonly LatticePoint[], q: { x: number; y: number }): number {
+/** The arc length of q along a polyline (q on it), and q's distance from it. */
+function onLine(line: readonly LatticePoint[], q: { x: number; y: number }): { s: number; off: number } {
   let acc = 0;
   let best = Infinity;
   let at = 0;
@@ -93,8 +94,9 @@ function along(line: readonly LatticePoint[], q: { x: number; y: number }): numb
     }
     acc += l;
   }
-  return at;
+  return { s: at, off: best };
 }
+const along = (line: readonly LatticePoint[], q: { x: number; y: number }): number => onLine(line, q).s;
 
 // ---- a seam run of two ways with a bend at V, a portal 44 cm past it -----------------------------------------------------
 
@@ -124,8 +126,33 @@ function bend(pastCm: number, opts: { merged?: boolean; seed?: number } = {}): {
   return { f, seams, west };
 }
 
+/**
+ * How far an end near V stands from the portal of `bend(pastCm)`, along the boundary through V: on way:a, back to V and
+ * on along way:b; on way:b, along it. Null for an end on neither.
+ */
+function toPortal(f: Fixture, pastCm: number, q: { x: number; y: number }): number | null {
+  const run = (id: string): LatticePoint[] => chainRuns(f.plat, GROUND, { role: 'way', entity: id })[0];
+  const a = onLine(run('way:a'), q);
+  const b = onLine(run('way:b'), q);
+  if (Math.min(a.off, b.off) > 1) return null;
+  return b.off <= a.off ? Math.abs(b.s - pastCm) : along(run('way:a'), V) - a.s + pastCm;
+}
+
+/** Both ends of every lane. */
+function laneEnds(f: Fixture, lanes: readonly Way[]): LatticePoint[] {
+  return lanes.flatMap((lane) => chainRuns(f.plat, GROUND, lane.spine).flatMap((run) => [run[0], run[run.length - 1]]));
+}
+
+/** The distances to the portal (`toPortal`) of the lane ends within 15 m of V on the boundary. */
+function nearV(f: Fixture, lanes: readonly Way[], pastCm: number): number[] {
+  return laneEnds(f, lanes)
+    .filter((q) => Math.hypot(q.x - V.x, q.y - V.y) < 1_500)
+    .map((q) => toPortal(f, pastCm, q))
+    .filter((d) => d !== null);
+}
+
 describe('the gap a spine’s end slides by reads the portals of every seam chain through its end vertices (N-57 (1)(a))', () => {
-  it('the bend: way:a carries no portal of its own, and the portal 44 cm past V on way:b stands at V on way:a’s line (clipped at its end); 20 m past V it is out of reach', { timeout: 120_000 }, () => {
+  it('the bend: way:a carries no portal of its own, and the portal 44 cm past V on way:b stands at V on way:a’s line (clipped at its end) with its 44 cm past it (Q108); 20 m past V it is out of reach', { timeout: 120_000 }, () => {
     const { f, seams } = bend(44);
     const runA = chainRuns(f.plat, GROUND, { role: 'way', entity: 'way:a' })[0];
     expect(runA[runA.length - 1]).toEqual(V);
@@ -135,8 +162,8 @@ describe('the gap a spine’s end slides by reads the portals of every seam chai
     expect(kerbPortals(f.plat, GROUND, sa as Seam, 'way:a')).toEqual([]);
     const sp = spinePortals(f.plat, GROUND, seams, 'way:a', runA, [], REACH);
     expect(sp.bounding).toBe(true);
-    expect(sp.portals).toEqual([{ at: V, laneWidthCm: 500 }]);
-    // way:b reads its own portal where it is.
+    expect(sp.portals).toEqual([{ at: V, laneWidthCm: 500, pastCm: 44 }]);
+    // way:b reads its own portal where it is: on the spine itself, so nothing past a vertex.
     const runB = chainRuns(f.plat, GROUND, { role: 'way', entity: 'way:b' })[0];
     expect(spinePortals(f.plat, GROUND, seams, 'way:b', runB, [], REACH).portals).toEqual([{ at: P(20_000, 15_044), laneWidthCm: 500 }]);
     const far = bend(2_000);
@@ -144,62 +171,126 @@ describe('the gap a spine’s end slides by reads the portals of every seam chai
     expect(spinePortals(far.f.plat, GROUND, far.seams, 'way:a', runFar, [], REACH).portals).toEqual([]);
   });
 
-  it('an end planned on way:a 2 m before V slides out of the gap along way:a (≥ the gap from V); the old reading left it there', { timeout: 120_000 }, () => {
-    const { f, seams } = bend(44);
+  /**
+   * A cut square to way:a ending `beforeCm` before V, on the bend with the portal `pastCm` past V: as the ladder plans it
+   * now, and as the old reading (way:a's own chain only) did; each end on way:a by its distance before V.
+   */
+  function cutBeforeV(pastCm: number, beforeCm: number): { f: Fixture; fresh: Candidate | null; old: number | null; before: (c: Candidate) => number } {
+    const { f, seams } = bend(pastCm);
     const at = pointLocate(f.plat, GROUND, 1, P(5_000, H / 2));
-    expect(at.on).toBe('face');
-    if (at.on !== 'face') return;
+    if (at.on !== 'face') throw new Error('bend: no face west of V');
     const rings = kerbNow(f.k, at.face).filter((r) => r.length >= 3);
     const area = (r: readonly LatticePoint[]): number => r.reduce((s, q, i) => s + q.x * r[(i + 1) % r.length].y - r[(i + 1) % r.length].x * q.y, 0);
     const outer = rings.filter((r) => area(r) > 0).sort((x, y) => area(y) - area(x))[0];
     const runA = chainRuns(f.plat, GROUND, { role: 'way', entity: 'way:a' })[0];
     const total = along(runA, V);
-    // way:a's unit direction and its west normal; the kerb point on its corridor 2 m before V, and the far kerb point
-    // on the ring road's kerb along the normal (a cut square to way:a).
+    // way:a's unit direction and its west normal; the kerb point on its corridor, and the far kerb point on the ring
+    // road's kerb along the normal (a cut square to way:a).
     const d = { x: 9_000 / Math.hypot(9_000, 15_000), y: 15_000 / Math.hypot(9_000, 15_000) };
     const n = { x: -d.y, y: d.x };
-    const onA = { x: V.x - 200 * d.x, y: V.y - 200 * d.y };
+    const onA = { x: V.x - beforeCm * d.x, y: V.y - beforeCm * d.y };
     const kerbA = { x: onA.x + 500 * n.x, y: onA.y + 500 * n.y };
     const t = (kerbA.x - 310) / -n.x;
     const kerbW = { x: 310, y: kerbA.y + t * n.y };
-    const spine = (portals: KerbSpine['portals'], bounding: boolean): KerbFace => ({ rings: [outer], spines: [{ points: runA, halfWidthCm: 500, bounding, ...(portals === undefined ? {} : { portals }) }] });
+    const cut = (portals: KerbSpine['portals'], bounding: boolean): Candidate | null =>
+      straightCandidate({ rings: [outer], spines: [{ points: runA, halfWidthCm: 500, bounding, ...(portals === undefined ? {} : { portals }) }] }, [outer], kerbW, kerbA, [0, 0], CELLS, NEW_LANE, 'c');
+    const before = (c: Candidate): number => total - along(runA, c.ends[1].point);
     const sp = spinePortals(f.plat, GROUND, seams, 'way:a', runA, [], REACH);
-    const fresh = straightCandidate(spine(sp.portals, sp.bounding), [outer], kerbW, kerbA, [0, 0], CELLS, NEW_LANE, 'c');
-    const old = straightCandidate(spine(kerbPortals(f.plat, GROUND, seamOfSpine(seams, 'way:a') as Seam, 'way:a'), true), [outer], kerbW, kerbA, [0, 0], CELLS, NEW_LANE, 'c');
-    expect(old).not.toBeNull();
-    expect(total - along(runA, old?.ends[1].point ?? V)).toBeLessThan(250);
+    const old = cut(kerbPortals(f.plat, GROUND, seamOfSpine(seams, 'way:a') as Seam, 'way:a'), true);
+    return { f, fresh: cut(sp.portals, sp.bounding), old: old === null ? null : before(old), before };
+  }
+
+  it('an end planned on way:a 2 m before V slides along way:a until it stands the gap from the PORTAL, through V (Q108); the old reading left it there', { timeout: 120_000 }, () => {
+    const { f, fresh, old } = cutBeforeV(44, 200);
+    expect(old).toBeLessThan(250);
     const gap = portalGap(CELLS, 500, NEW_LANE);
-    // Slid out of the gap along way:a, square to it (else it would be refused: the next rung), never within the gap of V.
+    // Slid along way:a, square to it (else it would be refused: the next rung), to the gap's edge.
     expect(fresh).not.toBeNull();
     if (fresh !== null) {
       expect(fresh.ends[1].kind).toBe('spine');
-      expect(total - along(runA, fresh.ends[1].point)).toBeGreaterThanOrEqual(gap - 1);
+      // The gap from the portal, not from V: neither the 44 cm more the vertex reading kept nor any less.
+      const d = toPortal(f, 44, fresh.ends[1].point) ?? 0;
+      expect(d).toBeGreaterThanOrEqual(gap - 2 * LATTICE.unitCm);
+      expect(d).toBeLessThanOrEqual(gap + 2 * LATTICE.unitCm);
       expect(fresh.ends[1].slidCm).toBeGreaterThan(0);
     }
   });
 
+  it('a portal 990 cm past V, nearly the whole gap: an end planned 5 cm before V slides out of the insertion’s attraction to V, so no lane is laid at V', { timeout: 120_000 }, () => {
+    const { fresh, old, before } = cutBeforeV(990, 5);
+    expect(old).toBeLessThan(10);
+    expect(fresh).not.toBeNull();
+    if (fresh !== null) {
+      expect(before(fresh)).toBeGreaterThan(LATTICE.attractCm);
+      expect(before(fresh)).toBeLessThan(LATTICE.attractCm + 4 * LATTICE.unitCm);
+    }
+  });
+
   for (const seed of [7, 13]) {
-    it(`S8 on the bend (seed ${String(seed)}): every lane end near V keeps the gap of the portal 44 cm past it (before this round: ends 48–49 cm from V on way:a), and the row holds`, { timeout: 300_000 }, () => {
+    it(`S8 on the bend (seed ${String(seed)}): every lane end near V stands the gap from the portal 44 cm past it, through V, and one that slid no more than that (Q108), and the row holds`, { timeout: 300_000 }, () => {
       const { f, seams } = bend(44, { seed });
       const r = runS8({ ...f.input, seams }, { report: undefined } as never);
       if (!r.ok) throw new Error(`S8 refused: ${r.code} ${r.detail}`);
       expect(seamPortalProblems(f.input, GROUND, r.value.infill.seams, r.value.lanes)).toEqual([]);
       // The gap the planner slides by (the lane band's top) less the lattice's centimetre on each vertex.
       const gap = portalGap(CELLS, 500, NEW_LANE);
-      let near = 0;
-      for (const lane of r.value.lanes) {
-        for (const run of chainRuns(f.plat, GROUND, lane.spine)) {
-          for (const q of [run[0], run[run.length - 1]]) {
-            const d = Math.hypot(q.x - V.x, q.y - V.y);
-            if (d >= 1_500) continue;
-            near += 1;
-            expect(d).toBeGreaterThanOrEqual(gap - 2);
-          }
-        }
-      }
-      expect(near).toBeGreaterThan(0);
+      const ds = nearV(f, r.value.lanes, 44);
+      expect(ds.length).toBeGreaterThan(0);
+      for (const d of ds) expect(d).toBeGreaterThanOrEqual(gap - 2 * LATTICE.unitCm);
+      expect(ds.some((d) => d <= gap + 2 * LATTICE.unitCm)).toBe(true);
+    });
+
+    it(`S8 on the bend with the portal 990 cm past V, nearly the whole gap (seed ${String(seed)}): the reach at V keeps its floor — no lane is laid at V — and the row holds`, { timeout: 300_000 }, () => {
+      const { f, seams } = bend(990, { seed });
+      const r = runS8({ ...f.input, seams }, { report: undefined } as never);
+      if (!r.ok) throw new Error(`S8 refused: ${r.code} ${r.detail}`);
+      expect(seamPortalProblems(f.input, GROUND, r.value.infill.seams, r.value.lanes)).toEqual([]);
+      expect(r.value.infill.report.refused).toEqual([]);
+      expect(laneEnds(f, r.value.lanes).filter((q) => q.x === V.x && q.y === V.y)).toEqual([]);
+      for (const d of nearV(f, r.value.lanes, 990)) expect(d).toBeGreaterThanOrEqual(portalGap(CELLS, 500, NEW_LANE) - 2 * LATTICE.unitCm);
     });
   }
+
+  it('the slid end takes the nearer edge of the gap wherever the portal stands: an edge is never inside its own gap, whatever its arc length rounds to (C-0406 (3), the ladder’s half)', () => {
+    // A 200 m spine sloped 3 in 20, its face 120 m deep on its left, a portal 76 – 81 m along it, a straight cut square to
+    // the spine ending `off` cm from the portal: it slides to the edge on its own side. (g.s + gap) − g.s falls a hair
+    // under the gap at about one portal in four.
+    const l = Math.hypot(20_000, 3_000);
+    const u = { x: 20_000 / l, y: 3_000 / l };
+    const n = { x: -u.y, y: u.x };
+    const at = (s: number, h: number): { x: number; y: number } => ({ x: u.x * s + n.x * h, y: u.y * s + n.y * h });
+    const snapAt = (s: number, h: number): LatticePoint => P(Math.round(at(s, h).x), Math.round(at(s, h).y));
+    const ring = [snapAt(0, 300), snapAt(l, 300), snapAt(l, 12_000), snapAt(0, 12_000)];
+    const points = [P(0, 0), P(20_000, 3_000)];
+    const gap = portalGap(CELLS, 340, NEW_LANE);
+    const wrong: string[] = [];
+    let cases = 0;
+    let rounded = 0;
+    for (let s = 7_600; s < 8_100; s += 5) {
+      const portal = snapAt(s, 0);
+      const sP = along(points, portal);
+      const face: KerbFace = { rings: [ring], spines: [{ points, halfWidthCm: 300, bounding: true, portals: [{ at: portal, laneWidthCm: 340 }] }] };
+      if (sP + gap - sP < gap || sP - (sP - gap) < gap) rounded += 1;
+      for (const off of [-900, -500, -120, 120, 500, 900]) {
+        cases += 1;
+        const c = straightCandidate(face, [ring], at(sP + off, 12_000), at(sP + off, 300), [0, 0], CELLS, NEW_LANE, 'c');
+        const end = c === null ? null : along(points, c.ends[1].point) - sP;
+        if (end === null || Math.abs(end - Math.sign(off) * gap) > 1e-3) wrong.push(`${String(s)} ${String(off)}: ${String(end)}`);
+      }
+    }
+    expect(cases).toBe(600);
+    expect(rounded).toBeGreaterThan(10);
+    expect(wrong).toEqual([]);
+  });
+
+  it('the antenna’s tip reads a cross-chain portal at its distance past the way’s other end: 970 cm along the way and 44 cm on, the tip is free; at the vertex itself it is not (Q108)', () => {
+    const face = (pastCm?: number): KerbFace => ({ rings: [], spines: [{ points: [P(0, 0), P(0, 970)], halfWidthCm: 300, bounding: true, portals: [{ at: P(0, 0), laneWidthCm: 340, ...(pastCm === undefined ? {} : { pastCm }) }] }] });
+    expect(portalGap(CELLS, 340, NEW_LANE)).toBe(1_000);
+    expect(tipInPortalGap(face(44), P(0, 970), CELLS, NEW_LANE)).toBe(false);
+    expect(tipInPortalGap(face(), P(0, 970), CELLS, NEW_LANE)).toBe(true);
+    expect(tipInPortalGap(face(0), P(0, 970), CELLS, NEW_LANE)).toBe(true);
+    expect(tipInPortalGap(face(29), P(0, 970), CELLS, NEW_LANE)).toBe(true);
+  });
 
   it('the antenna’s tip: a tip inside a portal’s gap on its own way is refused (it cannot slide); outside every gap it is kept', { timeout: 120_000 }, () => {
     const line = [P(0, 0), P(0, 10_000)];
@@ -384,12 +475,12 @@ describe('an end on the junction of an interior way and a boundary arterial read
     expect(continuationBounds(f.plat, f.seams, 'district:other', 'way:int', j)).toBe(false);
   });
 
-  it('an interior way ending at J reads a portal 3 m up the arterial at J, and turns bounding for the gap; none without it', { timeout: 120_000 }, () => {
+  it('an interior way ending at J reads a portal 3 m up the arterial at J, 3 m past it (Q108), and turns bounding for the gap; none without it', { timeout: 120_000 }, () => {
     const g = junction(300);
     const run = chainRuns(g.f.plat, GROUND, { role: 'way', entity: 'way:int' })[0];
     const sp = spinePortals(g.f.plat, GROUND, g.f.seams, 'way:int', run, [], REACH);
     expect(sp.bounding).toBe(true);
-    expect(sp.portals).toEqual([{ at: J, laneWidthCm: 340 }]);
+    expect(sp.portals).toEqual([{ at: J, laneWidthCm: 340, pastCm: 300 }]);
     const none = spinePortals(f.plat, GROUND, f.seams, 'way:int', chainRuns(f.plat, GROUND, { role: 'way', entity: 'way:int' })[0], [], REACH);
     expect(none).toEqual({ portals: [], bounding: false });
   });

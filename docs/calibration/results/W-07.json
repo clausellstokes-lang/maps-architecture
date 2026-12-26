@@ -66,7 +66,7 @@
   {
    "check": "disk above 1 GB",
    "passed": true,
-   "receipt": "df -h /Users/cstokes: 15 GB free before and after (8.0 MB written)"
+   "receipt": "df -h /Users/owner: 15 GB free before and after (8.0 MB written)"
   }
  ],
  "rows": 18,

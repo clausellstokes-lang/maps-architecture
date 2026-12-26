@@ -2,8 +2,8 @@
 
 Validator: Fable 5.1. Document: docs/ARCHITECTURE.md, sha256 87588d349c3da25575e915034412627bb4671c9b4696d74675b42d7f7316c31d
 (17 297 lines; §2 is l. 469–2451 — the task's l. 363–2080 predate the pass-c text). Rationale file read where §2's J rows cite it.
-Standalone and clean-room kept: nothing outside /Users/cstokes/Desktop/Maps opened; no captured bundle opened.
-Scratch: /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/retrovalidation/.
+Standalone and clean-room kept: nothing outside /Users/owner/Desktop/Maps opened; no captured bundle opened.
+Scratch: /private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/retrovalidation/.
 
 ## PROGRESS ledger (one line per section: planned | done)
 

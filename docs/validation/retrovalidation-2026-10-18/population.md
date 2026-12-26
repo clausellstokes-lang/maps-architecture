@@ -2,7 +2,7 @@
 
 Lane: `retrovalidation/population` (fable; J392). Target: `research/sf/population-system.md` (1,091 lines, read whole by this seat, lines 1-1091, before any ruling).
 Input: `docs/validation/retrovalidation-2026-10-18/population-verify.md` (49 lines, read whole; 18 findings F1–F18, every one re-checked at the host by this seat).
-Host: `/home/user/clausellstokes-lang/settlement-engine` at `81f1cd96`, read-only; no git command run.
+Host: `settlement-engine` at `81f1cd96`, read-only; no git command run.
 
 Status: COMPLETE (started 2026-10-18 00:53Z; the host re-checks done by 01:04Z (CHECKPOINT line); the record written whole at its LANDED line).
 

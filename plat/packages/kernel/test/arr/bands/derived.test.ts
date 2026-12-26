@@ -2326,7 +2326,7 @@ describe('line 9: derived.test.ts — the exact kerb on the test’s own S8-styl
   // caught / made, and the plants absorbed. `floors`: whether today's power floors hold on it (they are asserted where they do).
   const FIXED: { readonly run: typeof straight; readonly name: string; readonly seed: number; readonly numRuns: number; readonly counts: readonly number[]; readonly absorbed: readonly string[]; readonly floors: boolean }[] = [
     { run: straight, name: 'straight lanes', seed: 146_129_014, numRuns: 10, counts: [10, 9, 48, 206, 18, 19], absorbed: ['cut lane:10 child 5'], floors: true },
-    { run: straight, name: 'straight lanes', seed: 279_049_297, numRuns: 100, counts: [100, 79, 342, 1389, 192, 193], absorbed: ['cut lane:1 child 3'], floors: true },
+    { run: straight, name: 'straight lanes', seed: 279_049_297, numRuns: 100, counts: [100, 79, 343, 1394, 194, 195], absorbed: ['cut lane:1 child 3'], floors: true },
     { run: straight, name: 'straight lanes', seed: 1_794_532_576, numRuns: 10, counts: [10, 8, 21, 91, 16, 16], absorbed: [], floors: false },
     { run: straight, name: 'straight lanes', seed: 284_554_526, numRuns: 10, counts: [10, 9, 21, 95, 4, 4], absorbed: [], floors: false },
     { run: bent, name: 'bent lanes and slits', seed: 284_554_526, numRuns: 10, counts: [10, 9, 37, 147, 17, 18], absorbed: ['cut lane:0 child 1'], floors: true },

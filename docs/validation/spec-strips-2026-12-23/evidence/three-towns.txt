@@ -1,0 +1,13 @@
+wa = head + S7 + FR's rounding; wb = the same + lines 1 to 3, 6, 7 and M0-c-01 S7; last number: the rounding's reach in m, 0 = today's edge
+wa relief-60c 239 150 15.5s {"S1":2838,"S3":4756,"S4":956,"S5":6794} walls 7+0 off0 8+2 off2
+wb relief-60c 239 150 16.1s {"S1":2790,"S3":4903,"S4":1123,"S5":7071} walls 7+0 off0 8+2 off2
+wa relief-60c 239 0 30.7s {"S1":2933,"S3":27728,"S4":0,"S5":0} walls S3 E_INVARIANT trace: gate gate:2 is not on the committed trace at its point (§4.2 S3 (9))
+wb relief-60c 239 0 128.0s {"S1":2907,"S3":27653,"S4":887,"S5":96419} walls 7+0 off0 8+2 off2
+wa relief-60c 242 150 52.6s {"S1":19216,"S3":7595,"S4":965,"S5":24702} walls 7+0 off2 S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the late
+wb relief-60c 242 150 57.4s {"S1":24561,"S3":10903,"S4":1126,"S5":20707} walls 7+0 off2 S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the la
+wa relief-60c 242 0 97.9s {"S1":21555,"S3":76214,"S4":0,"S5":0} walls S3 E_SELF_INTERSECT F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBui
+wb relief-60c 242 0 366.9s {"S1":18999,"S3":91601,"S4":844,"S5":255268} walls 7+0 off0 8+2 off4
+wa relief-60 42 150 31.7s {"S1":14006,"S3":8362,"S4":930,"S5":8223} walls 7+0 off0 8+4 off0
+wb relief-60 42 150 38.7s {"S1":17512,"S3":10375,"S4":1647,"S5":8997} walls 7+0 off0 8+4 off0
+wa relief-60 42 0 398.2s {"S1":16805,"S3":5434,"S4":1526,"S5":374231} walls 7+0 off0 S5 E_SELF_INTERSECT F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later r
+wb relief-60 42 0 291.2s {"S1":20988,"S3":6266,"S4":1527,"S5":262269} walls 7+0 off0 8+2 off2

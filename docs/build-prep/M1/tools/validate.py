@@ -12,6 +12,10 @@ load = lambda p: json.load(open(os.path.join(F, p)))
 LATER = {r'\bWeb(GL|GPU)\b': 'M4', r'\bPixi': 'M4', r'\bundo\b|\bredo\b': 'M2a', r'\bGeoJSON\b': 'M3a', r'\bUVTT\b|\bdd2vtt\b': 'M3b',
          r'\bparchment\b': 'M2b', r'\bNew random\b': 'M2a', r'\bS9b\b|\bS7c\b': 'M5', r'\bS12c\b': 'M2b', r'\bfloor plans?\b|\binteriors?\b': 'M6-P',
          r'\bsewer network\b': 'M6-U', r'\broof forms?\b': 'M2b', r'\bepoch step': 'M6-E', r'\bcompound site plans?\b': 'M2b', r'\bfrozenImport\b': 'M3a'}
+# folders that M0's last rounds change, and the only items that may own a path there (M1.md section 11, choices row M1-C-0062)
+LASTROUNDS = {'plat/packages/layout/src/growth/': {'M1-net-04', 'M1-net-10'}, 'plat/packages/layout/src/backbone/': {'M1-net-05'},
+              'plat/packages/layout/src/enceinte/': {'M1-wall-01', 'M1-wall-04', 'M1-wall-05'}, 'plat/packages/layout/src/siting/': {'M1-sit-07'},
+              'plat/packages/layout/src/districts/': {'M1-dist-01'}, 'plat/packages/layout/src/infill/': {'M1-dist-02'}, 'plat/packages/site/src/water/': {'M1-site-06'}}
 KEYS = [('clauses', 'clause'), ('handdowns', 'handdown'), ('compounding', 'compounding'), ('gaps', 'gap'), ('shares', 'share'), ('bars', 'bar')]
 
 def universe():
@@ -24,7 +28,16 @@ def universe():
     u['bar'] = {b['id']: b for b in load('refresh/bars.json')['bars']}
     return u
 
-def check(ix, work, u, exports, m0):
+def intree(p): return os.path.exists(os.path.join(R, p))
+
+def folders(x):
+    """the module and test folders of the packages that the texts of x name: 'site/src/water/', 'plat/packages/site/src/water/', 'bench/src/cost'"""
+    if isinstance(x, dict): return set().union(*map(folders, x.values()))
+    if isinstance(x, list): return set().union(*map(folders, x))
+    if not isinstance(x, str): return set()
+    return {f"plat/{'' if p == 'bench' else 'packages/'}{p}/{s}/{f}/" for p, s, f in re.findall(r'(?<![\w/.-])(?:plat/)?(?:packages/)?([a-z]+)/(src|test)/([\w-]+)(?![\w-]|\.[a-z])', x)}
+
+def check(ix, work, u, exports, m0, there=intree):
     red, items = [], ix['items']
     ids = {}
     for i in items:
@@ -45,6 +58,21 @@ def check(ix, work, u, exports, m0):
             q = q.rsplit('/', 1)[0]
             if q in where and where[q] != a: red.append(f'path {p} ({a}) lies under {q} ({where[q]})')
             elif q in where: red.append(f'{a} owns {p} and its parent {q}')
+    raw = {p: i['id'] for i in items for p in i.get('owns', [])}
+    whole = tuple(p for p in raw if p.endswith('/'))
+    made = lambda d: there(d) or d.startswith(whole) or d + 'index.ts' in raw  # in the tree, or the plan makes the folder
+    for p, a in raw.items():
+        for d, own1 in LASTROUNDS.items():
+            if (p.startswith(d) or p.endswith('/') and d.startswith(p)) and a not in own1: red.append(f"{a} owns {p}; only {', '.join(sorted(own1))} may own a path under {d}, which M0's last rounds change")
+        m = re.match(r'(plat/(?:packages/[\w-]+|bench)/)src/.', p)
+        up1 = p.rstrip('/').rsplit('/', 1)[0] + '/'
+        if m and there(m.group(1) + 'package.json') and not made(up1): red.append(f'{a} owns {p}, but the folder {up1} is not in the tree and no item makes it')
+    for x in items + (work or []):
+        for d in sorted(folders(x)):
+            if not made(d) and not there(d[:-1] + '.ts') and not any(p.startswith(d) or p == d[:-1] + '.ts' for p in raw): red.append(f"{x['id']} names the folder {d}, which is not in the tree and no item makes")
+    for i in items:
+        for p in i.get('restates', []):
+            if not there(p): red.append(f"{i['id']} restates {p}, which is not in the tree")
     anc, state = {}, {}
     def up(i, path=()):
         if i in path: red.append('cycle: ' + ' > '.join(path[path.index(i):] + (i,))); return set()
@@ -91,7 +119,7 @@ def check(ix, work, u, exports, m0):
         if x['id'] in w: red.append(f"{x['id']} written twice")
         w[x['id']] = x
         if x['id'] not in ids: red.append(f"{x['id']} is written but not in the index")
-    made = {n: x['id'] for x in work for n in x.get('creates', [])}
+    maker = {n: x['id'] for x in work for n in x.get('creates', [])}
     seen = {}
     for x in work:
         for n in x.get('creates', []):
@@ -118,7 +146,7 @@ def check(ix, work, u, exports, m0):
         for n in x.get('extends', []):
             pkg, _, nm = n.partition(':')
             if nm in exports.get(pkg, []): continue
-            m = made.get(n)
+            m = maker.get(n)
             if m is None: red.append(f'{a} rests on {n}, which does not exist and no item creates')
             elif m != a and m not in anc.get(a, set()): red.append(f'{a} rests on {n}, made by {m}, which it does not depend on')
         body = ' '.join([x.get('title', ''), x.get('builds', '')] + list(map(str, x.get('creates', []))))
@@ -152,7 +180,8 @@ def selftest():
     ix = dict(items=[mk(1, 1, clauses=[1], bars=['T1-1']), mk(2, 2, clauses=[2], dependsOn=['M1-a-01'], firstPicture=True), mk(3, 3, dependsOn=['M1-a-02'])], firstGolden='M1-a-03', ruledOut={})
     wk = [dict(id=f'M1-a-0{n}', title='t', sections=['§4.2 S3'], builds='b', interfaces=['x'], tests=[dict(id='T1-1', what='t')], exitBars=[dict(bar='0 misses', when='here')], checker='c', extends=[], creates=[]) for n in (1, 2, 3)]
     ex = {'@plat/a': ['Old']}
-    assert check(ix, wk, u, ex, {'M0-a-01'})[0] == [], check(ix, wk, u, ex, set())[0]
+    old = {'plat/packages/site/package.json', 'plat/packages/site/src/', 'plat/packages/site/src/water/', 'plat/packages/site/test/a.test.ts'}
+    assert check(ix, wk, u, ex, {'M0-a-01'}, old.__contains__)[0] == [], check(ix, wk, u, ex, set(), old.__contains__)[0]
     P = [('owned by', lambda i, w: i['items'][1].update(owns=['plat/a/1/'])), ('lies under', lambda i, w: i['items'][1].update(owns=['plat/a/1/x.ts'])),
          ('no M1 item', lambda i, w: i['items'][1].update(dependsOn=['M1-z-09'])), ('cycle', lambda i, w: i['items'][0].update(dependsOn=['M1-a-03'])),
          ('no later than', lambda i, w: i['items'][1].update(wave=1)), ('no M0 item', lambda i, w: i['items'][1].update(waitsFor=['M0-q-99'])),
@@ -163,10 +192,14 @@ def selftest():
          ('exists today', lambda i, w: w[0].update(creates=['@plat/a:Old'])), ('without a scopeNote', lambda i, w: w[0].update(builds='the undo stack')),
          ('does not own', lambda i, w: i['items'][1].update(takesOver=[{'path': 'plat/zz', 'from': 'M1-a-01'}])),
          ('differs from the index', lambda i, w: w[1].update(dependsOn=[])),
+         ('may own a path under', lambda i, w: i['items'][1].update(owns=['plat/packages/site/src/water/x.ts'])),
+         ('is not in the tree and no item makes it', lambda i, w: i['items'][1].update(owns=['plat/packages/site/src/warter/x.ts'])),
+         ('names the folder', lambda i, w: w[0].update(builds='reads site/src/warter/ and site/src/water/')),
+         ('restates', lambda i, w: i['items'][1].update(restates=['plat/packages/site/test/b.test.ts'])),
          ('neither its tests', lambda i, w: w[0].update(tests=[dict(id='u', what='v')])), ('section without', lambda i, w: w[0].update(sections=['§4']))]
     for want, f in P:
         i, w = copy.deepcopy(ix), copy.deepcopy(wk); f(i, w)
-        r = check(i, w, u, ex, {'M0-a-01'})[0]
+        r = check(i, w, u, ex, {'M0-a-01'}, old.__contains__)[0]
         assert any(want in x for x in r), (want, r)
     print(f'self-test: {len(P)} planted faults, each caught')
 

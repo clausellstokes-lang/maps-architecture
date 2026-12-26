@@ -1,0 +1,60 @@
+// the record's part and its work limit
+import { appendFileSync } from 'node:fs';
+import fc from 'fast-check';
+import { it } from 'vitest';
+import { compareFaceKeys } from '../../src/faces/common.js';
+import { splitFace } from '../../src/faces/index.js';
+import { err } from '../../src/num/index.js';
+import { tx } from '../../src/tx/index.js';
+import { openTx } from '../../src/tx/state.js';
+import { arbCut, arbNetCase, buildNetCase, cutPoints } from './netSupport.js';
+import { bits } from '../tx/support.js';
+import { pt, spec } from './support.js';
+
+const OUT = '/home/user/maps-scratch/a07s4/work2/q283.txt';
+it('counts', () => {
+  const Z = (globalThis as unknown as { __zz: Record<string, number> }).__zz;
+  for (const seed of (process.env.SEEDS ?? '9001').split(',').map(Number)) {
+    for (const k of Object.keys(Z)) Z[k] = 0;
+    const n: Record<string, number> = {};
+    const count = (k: string, by = 1): void => { n[k] = (n[k] ?? 0) + by; };
+    const cases = fc.sample(fc.tuple(arbNetCase, fc.array(arbCut, { minLength: 12, maxLength: 12 })), { numRuns: Number(process.env.RUNS ?? 400), seed });
+    for (const [c, draws] of cases) {
+      const b = buildNetCase(c);
+      if (b === null) continue;
+      draws.forEach((d, j) => {
+        const f = b.faces[j % b.faces.length];
+        const cut = cutPoints(b.p, f, d);
+        const before = bits(b.p);
+        const ask = (limit: number): { code: string; total: number; again: boolean } => {
+          const a0 = Z.again;
+          let total = 0;
+          let code = '';
+          try {
+            tx(b.p, { ...spec(1), workLimit: limit }, (o) => {
+              const s = splitFace(o, f, cut.map(([x, y]) => pt(x, y)), { rows: [{ role: 'district_bound', entity: `cut:${j}` }] });
+              total = openTx(o).work.total;
+              code = s.ok ? 'ok' : s.code;
+              if (s.ok) {
+                const other = s.value[0] === f ? s.value[1] : s.value[0];
+                if (!s.value.includes(f)) count('recordGone');
+                else if (compareFaceKeys(b.p, 1, f, other) > 0) count('largerKey');
+              }
+              return err<null>('E_STRUCTURAL', 'asks only');
+            });
+          } catch (e) { code = 'throw ' + String((e as Error).message).slice(0, 80); }
+          return { code, total, again: Z.again > a0 };
+        };
+        const r = ask(spec(1).workLimit);
+        count('cuts'); count(r.code);
+        if (r.again) {
+          const lim = ask(Math.ceil(r.total * 0.75));
+          count(`limit between: ${lim.code}`);
+          appendFileSync(OUT, `  again: total ${r.total}; ${JSON.stringify({ seed, cut, half: b.faces.length })}\n`);
+        }
+        if (bits(b.p) !== before) count('WROTE');
+      });
+    }
+    appendFileSync(OUT, `seed ${seed} ${JSON.stringify(n)} zz ${JSON.stringify(Z)}\n`);
+  }
+}, 580000);

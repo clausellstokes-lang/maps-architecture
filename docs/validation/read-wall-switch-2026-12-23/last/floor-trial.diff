@@ -1,0 +1,49 @@
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index 26938abf..c8e7dc24 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -875,16 +875,28 @@ function courses(
+     };
+     // How far outside the edge each standing vertex lies, along its road.
+     const arcOf = new Map<string, number>();
++    const priceOf = new Map<string, number>();
++    const nodeAt = new Map<string, number>();
++    for (const [node, i] of outsideSourceOf) { const c = cand[i].at; nodeAt.set(`${String(c.x)},${String(c.y)}`, node); }
++    const fint = (globalThis as { __FINT?: number }).__FINT;
++    const rimM = (globalThis as { __FRIM?: number }).__FRIM ?? 0;
+     for (const line of standingLines) for (const run of line.runs) {
+       const inEdge = run.points.map((q) => insideRing(boundary.set.outline, q, true));
+       for (const step of [1, -1]) {
+         let arc = -1;
++        let price = 0;
++        let dens = -1;
+         for (let i = step === 1 ? 0 : run.points.length - 1; i >= 0 && i < run.points.length; i += step) {
+           const q = run.points[i];
+-          if (inEdge[i]) arc = 0;
++          if (inEdge[i]) { arc = 0; price = 0; }
+           else if (arc >= 0) {
+             const p = run.points[i - step];
+-            arc += Math.sqrt((q.x - p.x) ** 2 + (q.y - p.y) ** 2);
++            const l = Math.sqrt((q.x - p.x) ** 2 + (q.y - p.y) ** 2);
++            arc += l;
++            const nd = nodeAt.get(`${String(q.x)},${String(q.y)}`);
++            if (nd !== undefined) dens = density(nd);
++            price += l * (dens > 0 ? dens : lattice.minCostPerCm);
++            priceOf.set(`${String(q.x)},${String(q.y)}`, price);
+             arcOf.set(`${String(q.x)},${String(q.y)}`, arc);
+           }
+         }
+@@ -892,7 +904,12 @@ function courses(
+     }
+     for (const [node, i] of [...outsideSourceOf].sort((a, b) => a[0] - b[0])) {
+       const arc = arcOf.get(`${String(cand[i].at.x)},${String(cand[i].at.y)}`);
+-      if (arc !== undefined && arc >= 6000) forks.push({ node, cost: share * 0.01 * arc * density(node) });
++      if (arc !== undefined && arc >= 6000) {
++        const c = cand[i].at;
++        const f = lattice.frame;
++        if (rimM > 0 && Math.min(c.x - f.minX, f.maxX - c.x, c.y - f.minY, f.maxY - c.y) < rimM * 100) continue;
++        forks.push({ node, cost: share * 0.01 * (fint === 1 ? (priceOf.get(`${String(c.x)},${String(c.y)}`) as number) : arc * density(node)) });
++      }
+     }
+   }
+   /** One candidate's course, or why it has none. */

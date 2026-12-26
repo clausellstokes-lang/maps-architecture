@@ -31,6 +31,7 @@ import argparse, json, os, re, subprocess, sys
 
 R = '/home/user/maps-architecture'
 NOTE = ' Renumbered from {old} (collision) by the session at the cloud transplant. |'
+SETTLED = '2026-12-01'  # rows and log lines older than this may be reworded on the head without coming back
 
 
 def git(*a, check=True):
@@ -49,6 +50,20 @@ def run(cmd, cwd=R):
     return r.returncode, (r.stdout + r.stderr)
 
 
+def owns_kept(name, given):
+    """The owns a record is re-landed with: those given, and every path the HEAD's record of that name owns that still stands
+    (J874: at the hundred and twenty-fifth landing a notes record given its notes path alone lost five evidence files, and no
+    record claimed them any more). No owns given = the item's own, from M0-work.json: nothing to add."""
+    if not given:
+        return []
+    old = git('show', f'HEAD:plat/docs/build/landed/{name}.json', check=False)
+    paths = [o.split(' ')[0] for o in json.loads(old).get('owns', [])] if old else []
+    more = [p for p in paths if p not in given and os.path.exists(f'{R}/{p}')]
+    if more:
+        print(f'  owns of {name} kept from the HEAD\'s record:', ', '.join(more))
+    return list(given) + more
+
+
 def ledger_rows(text, prefix):
     return [l for l in text.splitlines(keepends=True) if l.startswith(f'| {prefix}-')]
 
@@ -61,9 +76,14 @@ def new_rows(branch, path, prefix):
     mine = open(f'{R}/{path}', encoding='utf-8').read()
     mine_ids = {row_id(l) for l in ledger_rows(mine, prefix)}
     mine_lines = set(ledger_rows(mine, prefix))
+    # a row the head has reworded since the child began is the same row: same id, same seat, same date (J866). Only rows
+    # older than this month are compared so; a young row that differs is shown and handled as before.
+    head = lambda l: tuple(c.strip() for c in l.split('|')[1:4])
+    old = {head(l) for l in ledger_rows(mine, prefix)}
+    dated = lambda l: any(re.fullmatch(r'20\d\d-\d\d-\d\d', c) and c < SETTLED for c in head(l))
     out = []
     for l in ledger_rows(show(branch, path), prefix):
-        if l in mine_lines:
+        if l in mine_lines or (dated(l) and head(l) in old):
             continue
         out.append((row_id(l), row_id(l) in mine_ids, l))
     return out
@@ -108,7 +128,11 @@ def insert_rows(path, prefix, rows):
 
 def lane_lines_missing(branch):
     mine = set(open(f'{R}/docs/lane-events.log', encoding='utf-8').read().splitlines())
-    lines = [l for l in show(branch, 'docs/lane-events.log').splitlines() if l and l not in mine]
+    # a settled line the head has reworded is the same line: same time and lane (J866)
+    key = lambda l: re.match(r'(20\d\d-\d\d-\d\d[T ][\d:]+Z?) +(\S+)', l).groups() if re.match(r'20\d\d-\d\d-\d\d[T ][\d:]+Z? +\S', l) else l
+    old = {key(l) for l in mine if l[:10] < SETTLED}
+    lines = [l for l in show(branch, 'docs/lane-events.log').splitlines()
+             if l and l not in mine and not (l[:10] < SETTLED and key(l) in old)]
     # A seat whose working directory was plat/ may have written its lines into plat/docs/lane-events.log (child EA,
     # J805): the stray file is never landed, its lines belong to the lane log — taken with the others, in time order.
     seen = mine | set(lines)
@@ -256,7 +280,7 @@ def land(args):
     for rec in list(args.pre_records) + list(args.records):
         parts = rec.split('=')
         name, lane = parts[0], parts[1]
-        owns = ''.join(f' --owns {o}' for o in parts[2].split(',')) if len(parts) > 2 else ''
+        owns = ''.join(f' --owns {o}' for o in owns_kept(name, parts[2].split(',') if len(parts) > 2 else []))
         fp = f'{R}/plat/docs/build/landed/{name}.json'
         have = json.load(open(fp, encoding='utf-8')).get('lanes', []) if os.path.isfile(fp) else []
         for carried in [x for x in head_lanes.get(name, []) if x not in have and x != lane]:
@@ -276,11 +300,14 @@ def land(args):
         print('verify', name, '|', (lines[-1] if lines else '')[:160])
         if rc != 0:
             sys.exit(f'verify failed for {name}')
-    # the WHOLE verify too (J789): a row or a path that no record claims fails only this one
+    # the WHOLE verify too (J789): a row or a path that no record claims fails only this one. A failure of it, or of the scan, is
+    # said again in the last line and ends the tool with an error (J874: it stood in the middle of the log and was pushed unread)
+    bad = []
     rc, out = run('corepack pnpm landed:verify -- flow-7', cwd=f'{R}/plat')
     lines = [l for l in out.strip().splitlines() if 'ELIFECYCLE' not in l and 'landed:verify note' not in l]
     print('verify WHOLE |', (lines[-1] if lines else '')[:200])
     if rc != 0:
+        bad.append('the whole landed:verify FAILS')
         print('WARNING: the whole landed:verify FAILS on this tree — read it before the commit is pushed:')
         for l in lines[-6:]:
             print('   ', l[:300])
@@ -289,6 +316,7 @@ def land(args):
     lines = [l for l in out.splitlines() if ' hits (' in l or ' unreviewed' in l]
     print('content scan |', (lines[-1] if lines else out.strip()[-200:])[:200])
     if rc != 0:
+        bad.append('the content scan has an unreviewed hit')
         print('WARNING: the content scan has an unreviewed hit — reword the text or review the hit before the commit is pushed:')
         for l in [l for l in out.splitlines() if l.startswith('UNREVIEWED') or 'unreviewed' in l][:12]:
             print('   ', l[:200])
@@ -327,6 +355,8 @@ def land(args):
     # 6. commit
     git('commit', '-q', '-F', args.msg)
     print('landing commit', git('rev-parse', '--short', 'HEAD').strip())
+    if bad:
+        sys.exit('NOT CLEAN, DO NOT PUSH YET: ' + '; '.join(bad) + ' (see the WARNING above)')
 
 
 def main():

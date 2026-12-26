@@ -1,0 +1,60 @@
+
+> plat-workspace@0.0.0 bench /home/user/maps-scratch/wt-cells/plat
+> tsx --conditions=plat-source scripts/bench.mjs -- bentcut-ng --phase b --frame recorded --attempts 3 --workers 1
+
+bentcut-ng: phase b; frame recorded, attempts 0 – 2; seed 1; 5 seeds per face; 1 worker(s)
+bentcut-ng: the cut.flattenM search over 21 values
+bentcut-ng: gate run: pass; ours 2732 — 1870 faces: 0 not built, 0 refused by S8; 2732 cuts measured
+bentcut-ng: gate replay: pass; ours 0, reference 0 — 1870 districts measured: 0 not replayed (S8's own run stood, its cuts unmeasured); 0 of 2732 planner cuts missed by the replay (the bound 0)
+bentcut-ng: beside cut.sigma/all: pass; ours 0.08497781430453452, reference 0.09 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: gate cut.sigma/plain: pass; ours 0.0847409469627741, reference 0.084 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: gate cut.sigma/ring: fail; ours 0.06639637095728029, reference 0.094 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.sigma/template-area: pass; ours 0.08646611539705423, reference 0.078 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.sigma/template-ring: pass; ours 0.08431816735580283, reference 0.094 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.sigma/template-square: pass; ours 0.07823254259085853, reference 0.098 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.sigma/template-street: fail; ours 0.07987958267674387, reference 0.102 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.cornerMid/all: reported; ours 0.9975369458128078, reference 0.8828 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.cornerMid/plain: reported; ours 0.9975124378109452, reference 0.9412 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.cornerMid/ring: reported; ours 1, reference 0.867 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.cornerMid/template-area: reported; ours 1, reference 0.9412 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.cornerMid/template-ring: reported; ours 0.9972677595628415, reference 0.867 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.cornerMid/template-square: reported; ours 1, reference 1 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.cornerMid/template-street: reported; ours 1, reference 0.875 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.arrival85/all: reported; ours 1, reference 0.9737 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.arrival85/plain: reported; ours 1, reference 0.9774 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.arrival85/ring: reported; ours 1, reference 0.9696 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.arrival85/template-area: reported; ours 1, reference 0.9891 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.arrival85/template-ring: reported; ours 1, reference 0.9696 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.arrival85/template-square: reported; ours 1, reference 0.9619 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.arrival85/template-street: reported; ours 1, reference 0.9588 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: gate cut.fillet/all: fail; ours 0.6872037914691943, reference 0.5376 — fillet share within ± 0.05 of the row (§13.5 bent-cut row)
+bentcut-ng: beside cut.fillet/plain: fail; ours 0.6889952153110048, reference 0.5842 — fillet share within ± 0.05 of the row (§13.5 bent-cut row)
+bentcut-ng: beside cut.fillet/ring: pass; ours 0.5, reference 0.4872 — fillet share within ± 0.05 of the row (§13.5 bent-cut row)
+bentcut-ng: beside cut.fillet/template-area: fail; ours 0.6666666666666666, reference 0.5706 — fillet share within ± 0.05 of the row (§13.5 bent-cut row)
+bentcut-ng: beside cut.fillet/template-ring: fail; ours 0.6923076923076923, reference 0.4872 — fillet share within ± 0.05 of the row (§13.5 bent-cut row)
+bentcut-ng: beside cut.fillet/template-square: pass; ours 0.5555555555555556, reference 0.5741 — fillet share within ± 0.05 of the row (§13.5 bent-cut row)
+bentcut-ng: beside cut.fillet/template-street: fail; ours 0.5, reference 0.6211 — fillet share within ± 0.05 of the row (§13.5 bent-cut row)
+bentcut-ng: gate cut.length/all: pass; ours 0.2233118342617023
+bentcut-ng: gate cut.length/plain: pass; ours 0.18537587292893332
+bentcut-ng: gate cut.length/ring: pass; ours 0.3142857142857143
+bentcut-ng: gate cut.length/template-area: fail; ours 0.3358956440717447
+bentcut-ng: gate cut.length/template-ring: pass; ours 0.2549836639992424
+bentcut-ng: gate cut.length/template-square: pass; ours 0.11372549019607842
+bentcut-ng: gate cut.length/template-street: pass; ours 0.3454545454545454
+bentcut-ng: gate block.area/all: pass; ours 0.22183145766345125
+bentcut-ng: gate block.area/template-area: pass; ours 0.3990458433867077
+bentcut-ng: gate block.area/template-ring: pass; ours 0.2364844375851441
+bentcut-ng: gate block.area/template-square: pass; ours 0.20942982456140347
+bentcut-ng: gate block.area/template-street: pass; ours 0.3125
+bentcut-ng: gate corner: pass; ours 0.9970760233918129, reference 0.8 — absolute on ours over 2052 cuts (C-0073, C-0081); the row beside: 0.8828
+bentcut-ng: gate arrival: pass; ours 1, reference 0.95 — absolute on ours over 2732 cuts (C-0073, C-0081); the row beside: 0.9737
+bentcut-ng: gate T34-1: pass; ours 0, reference 0 — 19597 checked, 0 failed
+bentcut-ng: gate T36-1: pass; ours 0, reference 0 — 10481 checked, 0 failed
+bentcut-ng: gate T37-1: pass; ours 0, reference 0 — 9726 checked, 0 failed
+bentcut-ng: gate T38-1: pass; ours 0, reference 0 — 8811 checked, 0 failed
+bentcut-ng: gate T39-1: pass; ours 0, reference 0 — 14498 checked, 0 failed
+bentcut-ng: gate T40-1: pass; ours 0, reference 0 — 5042 checked, 0 failed
+bentcut-ng: gate T41-1: pass; ours 0, reference 0 — 10921 checked, 0 failed
+bentcut-ng: gate flatten: pass; ours 0.703971119133574, reference 0.7017391304347826 — cut.flattenM 1.9 m: one-bend share 0.7040 against NG's 0.7017 over 1150 recorded cuts (± 0.0270)
+bentcut-ng: failing: cut.sigma/ring, cut.fillet/all, cut.length/template-area; report /home/user/maps-scratch/out/cells/bentcut-ng/report-b.json (585 s CONTENDED, never judged)
+ ELIFECYCLE  Command failed with exit code 1.

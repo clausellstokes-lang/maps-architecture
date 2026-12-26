@@ -82,9 +82,9 @@ describe('S5a, k = 1', () => {
     const { k } = kernelFor(site);
     const c = commitS3Slice(slice, k);
     if (!c.ok) throw new Error(c.detail);
-    const s4 = runS4({ slice, commit: c.value, kernel: k });
+    const s4 = runS4({ slice: c.value.slice, commit: c.value, kernel: k });
     if (!s4.ok) throw new Error(s4.detail);
-    const g = growthStart({ slice, commit: c.value, s4: s4.value, kernel: k });
+    const g = growthStart({ slice: c.value.slice, commit: c.value, s4: s4.value, kernel: k });
     expect(g.field).toBe(slice.field);
     expect(g.enclosure).toBe(slice.levelSet.selected);
     expect(g.lastWithLand).toBe(1);

@@ -8,7 +8,8 @@
 //   * the run's own figures as LITERALS (s22-rungs.json, keyed to this build's run): the second-rung reads and operations, the
 //     refused networks, the MIXED faces — read and commit on different rungs — with their distances and thin verdicts, and the
 //     faces of corridorUnion's commits with a difference piece that is NOT THIN; each count within its bound (rulings Q2:
-//     second-rung reads ≤ 9, operations ≤ 44, refused on both ≤ 4), the second rung reached.
+//     second-rung reads ≤ 9, operations ≤ 44, refused on both ≤ 4), the second rung reached. The bounds are of S22's own run
+//     (9, 43, 4); since a chain that closed no route takes the gates (M0-a-05 S18) the same networks give 1, 1 and 0.
 // THE THIN BAR (rulings Q3, Q7) IS NOT MET AND NOT ASSERTED: `thick` holds the faces that miss it. By ruling (n) that is the
 // session's to rule (a declared class, or a defect); the literal keeps the record from drifting. No mixed face is among them.
 // A smaller run (PLAT_FUZZ_RUNS) draws a prefix of the same networks and is held to the literals' prefix.
@@ -85,30 +86,30 @@ describe('LINE 6 (A): the B-FUZZ bands population on the ladder', () => {
     const second = RUN.second.filter((c) => c.op === 'kerb').length;
     const operations = RUN.counts.main.ops[2] + RUN.counts.widened.ops[2];
     const both = RUN.counts.main.ops[0] + RUN.counts.widened.ops[0] + RUN.counts.main.reads[0] + RUN.counts.widened.reads[0];
-    expect([second, operations, both]).toEqual([9, 43, 4]);
+    expect([second, operations, both]).toEqual([1, 1, 0]);
     expect(second).toBeLessThanOrEqual(9);
     expect(operations).toBeLessThanOrEqual(44);
     expect(both).toBeLessThanOrEqual(4);
-    expect([RUN.mixed.length, RUN.thick.length]).toEqual([46, 20]);
+    expect([RUN.mixed.length, RUN.thick.length]).toEqual([3, 20]);
     expect(RUN.mixed.filter((m) => m.thick > 0)).toEqual([]);
     expect(RUN.thick.filter((m) => m.read !== 1 || m.commit !== 1)).toEqual([]);
   });
 
   it('the thin bar has teeth: a second-rung commit moved 30 cm is not thin against the read of any mixed face that has a block, and unmoved it is (the first mixed network of the run)', () => {
-    const first = RUN.mixed.find((m) => m.family === 'main' && m.read === 1 && m.commit === 2) as FaceRow & { readonly input: Parameters<typeof network>[0] };
+    const first = RUN.mixed.find((m) => m.family === 'widened' && m.read === 1 && m.commit === 2) as FaceRow & { readonly input: Parameters<typeof wideNetwork>[0] };
     const judged = (plantCm: number): Population => {
       const acc = new Population();
       acc.plantCm = plantCm;
-      ladderNetwork(() => network(first.input), first.input, first.index, acc);
+      ladderNetwork(() => wideNetwork(first.input), first.input, first.index, acc);
       return acc;
     };
     const [plain, moved] = [judged(0), judged(30)];
     expect(plain.mixed.length).toBeGreaterThan(0);
     expect(plain.thick).toEqual([]);
     expect(moved.mixed.length).toBe(plain.mixed.length);
-    // face by face; the second is covered whole — no block on either rung, so nothing to move
-    expect(plain.mixed.map((m) => [m.face, m.cm, m.pieces, m.thick])).toEqual([[0, 0, 0, 0], [1, 0, 0, 0], [3, 3, 1, 0]]);
-    expect(moved.mixed.map((m) => [m.face, m.cm, m.pieces, m.thick])).toEqual([[0, 30, 2, 1], [1, 0, 0, 0], [3, 30, 2, 1]]);
+    // face by face; the third is covered whole — no block on either rung, so nothing to move
+    expect(plain.mixed.map((m) => [m.face, m.cm, m.pieces, m.thick])).toEqual([[0, 0.73, 1, 0], [1, 72.01, 1, 0], [2, 0, 0, 0]]);
+    expect(moved.mixed.map((m) => [m.face, m.cm, m.pieces, m.thick])).toEqual([[0, 30, 2, 1], [1, 51.62, 2, 2], [2, 0, 0, 0]]);
   });
 
   for (const family of ['main', 'widened'] as const) {

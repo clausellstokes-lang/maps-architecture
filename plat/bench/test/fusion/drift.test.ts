@@ -688,12 +688,14 @@ describe('S8 ≡ S9 on the river fixture (N-59’s routed finding; C-0437 (3), (
     expect(f2.driftSeedless).toBe(0);
   });
 
-  it('flat fusion seed 5 (test size): a seedless stop part counted, never drift; the record’s counts are its blocks’ (C-0439 (3))', { timeout: 600_000 }, () => {
-    // On the landed engine the test size’s one seedless stop part (32 runs scanned: flat and river, both runs, seeds
-    // 1 – 8) is flat fusion 5’s: a split child’s parent kerb less the spine band keeps a part with no seed.
+  it('flat fusion seed 5 (test size): a split child whose kerb falls in two parts holds a seed in each; the record’s counts are its blocks’ (C-0439 (3), C-0570)', { timeout: 600_000 }, () => {
+    // Up to M0-b-03's round S9 this run held the test size’s one seedless stop part (32 runs scanned: flat and river, both
+    // runs, seeds 1 – 8): a split child’s parent kerb less the spine band kept a part with no seed. Each part has its own
+    // seed since, so none is left; how a seedless part is counted stays pinned by the block fixtures above.
     const { h, sums } = recounted(derive('fusion', 5, TEST_SIZE));
     expect({ blocks: h.blocks, split: h.split, compared: h.compared, drifted: h.drifted, driftBeyond: h.driftBeyond, driftSeedless: h.driftSeedless }).toEqual(sums);
-    expect(h.driftSeedless).toBeGreaterThanOrEqual(1);
+    expect(h.split).toBeGreaterThan(0);
+    expect(h.driftSeedless).toBe(0);
     expect({ beyond: h.beyond, driftBeyond: h.driftBeyond, s9Refused: h.s9Refused, kerbReads: h.kerbReads }).toEqual({ beyond: 0, driftBeyond: 0, s9Refused: 0, kerbReads: 0 });
   });
 });

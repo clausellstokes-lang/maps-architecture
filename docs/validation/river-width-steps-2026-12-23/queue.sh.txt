@@ -1,0 +1,20 @@
+cd /home/user/maps-scratch/river-steps
+until [ $(ls flow/*.done | wc -l) = 12 ]; do sleep 3; done
+mkdir -p q
+cat > jobs <<J
+gaps
+s4 0 relief-3000 default 13
+s4 1 relief-3000 default 13
+s4 0 relief-60 coarse 5
+s4 1 relief-60 coarse 5
+s4 0 relief-60 default 20
+s4 1 relief-60 default 20
+s1 relief-60 default
+s1 relief-60 coarse
+s1 relief-3000 default
+s1 relief-3000 coarse
+J
+one(){ n=$(echo $* | tr ' ' '-'); [ -f q/$n.done ] && return; rm -f q/$n.jsonl
+ case $1 in gaps) node gaps.mjs q281.list /home/user/maps-scratch/waves/build-M0-e-03-s7/cap q/$n.jsonl;; s4) node town$2.mjs $3 $4 $5 S4 q/$n.jsonl;; s1) node town1.mjs $2 $3 $(seq -s, 0 99) S1 q/$n.jsonl;; esac > q/$n.log 2>&1 && touch q/$n.done; }
+export -f one
+xargs -P 2 -L1 bash -c 'one "$@"' _ < jobs

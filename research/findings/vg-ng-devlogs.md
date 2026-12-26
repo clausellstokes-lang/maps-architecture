@@ -9,7 +9,7 @@ crops made locally for detail work). No captured JavaScript bundle was opened.
 `[INFERRED]` my reconstruction, reasoning given · `[NAMED-ONLY]` feature announced, no method given.
 
 **Source-path convention.** All devlog citations are `<generator>/<devlog-id>-<slug>`, relative to
-`/Users/cstokes/Desktop/Maps/research/devlogs/`. Images are cited as `…/images/NN.ext`.
+`/Users/owner/Desktop/Maps/research/devlogs/`. Images are cited as `…/images/NN.ext`.
 
 ---
 
@@ -198,8 +198,8 @@ lattice-regular with small jitter. A re-implementer can get this by tagging a fr
 field parcels as orchard and stamping a jittered lattice of tree instances clipped to the parcel.
 
 **UNKNOWN.** Selection rule (what fraction of parcels; proximity requirement to the settlement);
-row spacing; whether orchards are ever enclosed (a commenter asked for "walled Orchards" — `613514`
-comment by *Maseiken* — and got no reply, so presumably not).
+row spacing; whether orchards are ever enclosed (a commenter asked for "walled Orchards" — `613514` —
+and got no reply, so presumably not).
 
 ---
 
@@ -428,7 +428,7 @@ Images: `736720/images/01.jpg` (Wyma's Rise, pop. 240) + my crop `palisade_gate.
    gatehouse boxes — so the exported representation is a **polyline plus gate positions**, and the
    post/bead texture is purely a 2-D style flourish.
 
-**Failure modes and the creator's stated limits.** `613514` comments, creator reply to *Andonome*:
+**Failure modes and the creator's stated limits.** `613514` comments, creator reply to a user:
 *"villages in this generator are quite often placed on top of (or next to) a hill, so with a palisade
 this will give us a natural motte and some kind of bailey. However, right now I'm not planning to
 implement keeps, bridges, ditches or anything like that."* — two facts: (a) **village sites are biased
@@ -517,7 +517,7 @@ X-ray of what the JSON must contain. Legible in it:
 - Ground as a plane (no terrain in this viewer render, though VG itself has a heightfield — so either
   elevation is not exported or City Viewer ignores it). `[INFERRED]`
 
-**Integration mechanism.** `382428` comments, creator reply to *BoJustBo*: *"Developing one giant …
+**Integration mechanism.** `382428` comments, creator reply to a user: *"Developing one giant …
 application is significantly more difficult for me than several smaller ones with the same
 functionality. And so far all the integration users requested could be implemented via GET method
 requests."* — **cross-generator integration is done by encoding the handoff in URL query parameters**,
@@ -693,14 +693,14 @@ in smaller small-caps. Toggleable (`N`). Population values observed: 96, 180, 24
 
 | Source | Fact | Tag |
 |---|---|---|
-| `613514` (watabou → Murlynd) | **Map scale: "I don't have an exact value, but yeah, about 300 or maybe 200 meters"** for a 300×300 map. So the whole VG map is a ~200–300 m square — a *village and its immediate fields*, not a parish. | `[STATED]` |
-| `613514` (watabou → Murlynd) | Tree colour variety comes from the Style dialog: *"you can specify more than one colour for trees. In this case there are five of them."* | `[STATED]` |
-| `613514` (watabou → Andonome) | Villages are "quite often placed on top of (or next to) a hill", so palisade + hill ≈ motte and bailey for free; keeps/bridges/ditches explicitly out of scope. | `[STATED]` |
-| `382428` (watabou → BoJustBo) | Integration = GET request parameters; no plan for a merged mega-app. | `[STATED]` |
-| `426543` (watabou → stormelemental13) | **"Ruin" is a roof type**, and the random-style button can assign it. | `[STATED]` |
-| `426543` (scott2020, unanswered) | Wish-list revealing what VG *lacked* as of that version: dirt/wear, villages built around rocks and big trees, livestock enclosures, **wells**, roof-type variety, tree-type/colour variety. (Wells and tree colours later exist; livestock and wear apparently never.) | user request |
-| `613514` (RKB81Labs, unanswered) | Asked for the algorithm, and for separate drop-downs for biomes/seasons/day-night. No reply — **watabou does not publish algorithms on itch**; they go to Patreon or nowhere. | — |
-| `541652` (jgkane) | Users treat VG output as a base for 3-D landscape work (Vue d'Esprit) — an export-consumer signal. | — |
+| `613514` (watabou → a user) | **Map scale: "I don't have an exact value, but yeah, about 300 or maybe 200 meters"** for a 300×300 map. So the whole VG map is a ~200–300 m square — a *village and its immediate fields*, not a parish. | `[STATED]` |
+| `613514` (watabou → a user) | Tree colour variety comes from the Style dialog: *"you can specify more than one colour for trees. In this case there are five of them."* | `[STATED]` |
+| `613514` (watabou → a user) | Villages are "quite often placed on top of (or next to) a hill", so palisade + hill ≈ motte and bailey for free; keeps/bridges/ditches explicitly out of scope. | `[STATED]` |
+| `382428` (watabou → a user) | Integration = GET request parameters; no plan for a merged mega-app. | `[STATED]` |
+| `426543` (watabou → a user) | **"Ruin" is a roof type**, and the random-style button can assign it. | `[STATED]` |
+| `426543` (a user, unanswered) | Wish-list revealing what VG *lacked* as of that version: dirt/wear, villages built around rocks and big trees, livestock enclosures, **wells**, roof-type variety, tree-type/colour variety. (Wells and tree colours later exist; livestock and wear apparently never.) | user request |
+| `613514` (a user, unanswered) | Asked for the algorithm, and for separate drop-downs for biomes/seasons/day-night. No reply — **watabou does not publish algorithms on itch**; they go to Patreon or nowhere. | — |
+| `541652` (a user) | Users treat VG output as a base for 3-D landscape work (Vue d'Esprit) — an export-consumer signal. | — |
 
 ---
 

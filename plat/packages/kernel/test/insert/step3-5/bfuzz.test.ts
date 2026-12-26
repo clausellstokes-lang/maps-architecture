@@ -33,7 +33,8 @@
 // N-55 (2) (session round S7, C-0302): after every committed chain the arena holds no dissolvable vertex
 // (`dissolvableProblems`, support.ts — a `split` vertex of degree 2 between identical rows, which a later removal would
 // dissolve): a chain's own point that folds back onto its own edge carries no flag, and every other split still has the
-// chain that made it.
+// chain that made it. Round S21 (C-0711): beside it the three oracles of the `shape` row (shapeOracle.ts): no point due a
+// row without one, no row that no insertion was due, no row that guards nothing.
 import { createHash } from 'node:crypto';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
@@ -42,9 +43,11 @@ import type { InsertTx } from '../../../src/insert/classes.js';
 import type { Warning } from '../../../src/num/index.js';
 import type { Level } from '../../../src/types/index.js';
 import { CaseLog, ClassTally, countedRefusal, FUZZ_PARAMS, recordCounts, refusalCap, refusalClassOf } from './caps.js';
+import { asked, CERTIFY_COMMITS, certifyChain, cutText, soundness } from './certifyChain.js';
 import { genChain } from './gen.js';
 import { fidelityProblems } from './fidelity.js';
-import { allProblems, contentPrint, dissolvableProblems, framed, generator, ins, intIn, TIMEOUT, tx } from './support.js';
+import { dissolvableProblems, ins } from './shapeOracle.js';
+import { allProblems, contentPrint, framed, generator, intIn, TIMEOUT, tx } from './support.js';
 
 /** §3.6 *Chain classes*: the precision codes — an optional chain's only (§3.1); a mandatory chain never takes one. */
 const PRECISION = new Set(['E_BELOW_MIN_EDGE', 'E_BELOW_MIN_ANGLE']);
@@ -56,9 +59,10 @@ const SIDE = 4000;
 /**
  * The hard timeout of each property (0 hangs): M0-a-04's 600 s, or more where PLAT_FUZZ_RUNS makes the run longer — a
  * few times the CONTENDED cost per case measured at 10⁴ (≈ 17, 5 and 3 ms), so a hang still fails at the nightly size.
+ * With PLAT_CERTIFY_COMMITS every chain's certificate is asked too, about a second a case under load: 3 s a case then.
  */
 const RUNS = fc.readConfigureGlobal().numRuns ?? 10_000;
-const hardTimeout = (msPerCase: number): number => Math.max(TIMEOUT, RUNS * msPerCase);
+const hardTimeout = (msPerCase: number): number => Math.max(TIMEOUT, RUNS * (CERTIFY_COMMITS ? 3000 : msPerCase));
 
 /** N-44 (3): the cap on E_INVARIANT refusals per property — the family's measured residual plus seed noise (caps.ts, C-0217). */
 const CAP = { random: refusalCap('random', RUNS), constructive: refusalCap('constructive', RUNS), mandatory: refusalCap('mandatory', RUNS) };
@@ -84,6 +88,8 @@ interface Outcome {
   readonly code?: string;
   /** A refusal's detail. */
   readonly detail?: string;
+  /** A counted refusal's band certificate: does it prove that no lawful route exists (certificate.ts)? */
+  readonly certified?: boolean;
   /** A commit's warnings (the same-seed pins read them). */
   readonly warnings?: readonly Warning[];
 }
@@ -100,7 +106,10 @@ function insertJudged(p: Plat, c: Case, entity: string, validate = true): Outcom
   t.warnings.push({ code: 'W_PLACED', count: 1 }); // a warning an earlier op of the batch reported: a refusal keeps it
   const warningsBefore = copy(t.warnings);
   const before = validate ? contentPrint(p) : '';
-  const r = ins(t, c.points, [{ role: 'way', entity }], c.cls, { closed: c.closed, ...(c.pinned === undefined ? {} : { pinned: c.pinned }) });
+  const opts = { closed: c.closed, ...(c.pinned === undefined ? {} : { pinned: c.pinned }) };
+  const sound = soundness(p, c.level, c.cls, c.points, opts);
+  const r = ins(t, c.points, [{ role: 'way', entity }], c.cls, opts);
+  sound(r.ok);
   if (caseLog.logging) {
     const outcome = r.ok ? `ok ${JSON.stringify(r.warnings)} ${r.value.placed.map((v) => `${p.vertices.x[v]},${p.vertices.y[v]}`).join(' ')}` : `${r.code} ${r.detail}`;
     const cls = !r.ok && countedRefusal(r.code, r.detail) ? refusalClassOf(r.detail) : '-';
@@ -117,12 +126,16 @@ function insertJudged(p: Plat, c: Case, entity: string, validate = true): Outcom
       expect(isVertexLive(p, v)).toBe(true);
       expect(p.vertices.level[v]).toBeLessThanOrEqual(c.level);
     }
-    const opts = { closed: c.closed, ...(c.pinned === undefined ? {} : { pinned: c.pinned }) };
     expect(fidelityProblems(p, c.level, c.cls, c.points, opts, r.value.placed, entity)).toEqual([]);
     expect(dissolvableProblems(p), 'no dissolvable vertex after a commit (N-55 (2))').toEqual([]);
   }
   if (validate) expect(allProblems(p)).toEqual([]);
-  return r.ok ? { ok: true, warnings: r.warnings } : { ok: false, code: r.code, detail: r.detail };
+  if (r.ok) return { ok: true, warnings: r.warnings };
+  if (!countedRefusal(r.code, r.detail)) return { ok: false, code: r.code, detail: r.detail };
+  // A refusal the bound caused (round S18, LINE 3; N-58): proven by the band certificate, or open.
+  const cut = certifyChain(p, c.level, c.cls, c.points, opts);
+  caseLog.refused(entity, r.code, r.detail, cutText(cut));
+  return { ok: false, code: r.code, detail: r.detail, certified: cut !== null };
 }
 
 /**
@@ -139,14 +152,14 @@ class Tally {
     if (o.ok || !countedRefusal(o.code ?? '', o.detail ?? '')) return false;
     if (o.code === 'E_INVARIANT') this.invariant += 1;
     else this.optional += 1;
-    this.classes.add(o.detail ?? '');
+    this.classes.add(o.detail ?? '', o.certified === true);
     return true;
   }
   get total(): number {
     return this.invariant + this.optional;
   }
   toString(): string {
-    return `counted ${this.total} (E_INVARIANT ${this.invariant}, optional E_BELOW_MIN_EDGE N-43 ${this.optional})`;
+    return `counted ${this.total} (E_INVARIANT ${this.invariant}, optional E_BELOW_MIN_EDGE N-43 ${this.optional}; certified ${this.classes.certified}, open ${this.classes.open})${CERTIFY_COMMITS ? `; certificate sound on ${asked.commits} commits so far` : ''}`;
   }
 }
 
@@ -485,9 +498,10 @@ describe('§13.1: mandatory chains never rejected for precision over 10⁶ rando
 // S12, C-0456: the slice's retracing chains now commit by the cut back's built forms — a ring's seam walked again, the
 // cut back within the corner bound at a tip, its routes along an edge at x, a removed candidate landed again — and an
 // open chain's end whose placement falls back beyond the bound stays on the edge it meets, the end rule W; S9's was
-// 3e8ec437…).
+// 3e8ec437…; re-recorded by round S21, C-0711: the chains' own points on other chains' runs carry their `shape` rows — the
+// slice's prints without those rows are the ones S12's digest, 045e8cc2…, was taken of).
 describe('N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row)', () => {
-  const GOLDEN = '045e8cc2c427ffc2248274f9a587bfb6394130ac1011d4a7263ffebf1fe5d712';
+  const GOLDEN = 'd70d95c80f463161d1cdbcfcd56cb4e5f220bc290ec4d3bfca9c4939e17f0951';
   it('400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena', () => {
     const h = createHash('sha256');
     const one = (p: Plat, c: Case, entity: string): void => {

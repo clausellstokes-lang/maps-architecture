@@ -11,7 +11,7 @@ export const meta = {
   ],
 }
 
-const ROOT = '/Users/cstokes/Desktop/Maps'
+const ROOT = '/Users/owner/Desktop/Maps'
 const ARGS = (typeof args === 'object' && args) ? args : {}
 const CAP = ARGS.captureDir || 'captures/dwellings/2026-09-26T22-56-56'
 const EXPORTS = ARGS.exports === true
@@ -19,7 +19,7 @@ const DATE = ARGS.date || '2026-09-26'
 const FABLE_MODEL = ARGS.fableModel || 'fable'
 const OPUS_MODEL = ARGS.opusModel || 'opus'
 const MAX_LANES = ARGS.maxLanes || 2
-const SCRATCH = '/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad'
+const SCRATCH = '/private/tmp/claude-502/-Users-owner-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad'
 
 let liveLanes = 0
 const laneQueue = []

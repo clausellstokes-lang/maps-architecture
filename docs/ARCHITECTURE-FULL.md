@@ -6,7 +6,7 @@
 
 | file | sha256 (16) | lines |
 |---|---|---|
-| `docs/ARCHITECTURE.md` | bde83871142e521b | 24962 |
+| `docs/ARCHITECTURE.md` | 560766e3fbf73e5f | 25000 |
 | `docs/volumes/INDEX.md` | f444e98f6f48e0e8 | 262 |
 | `docs/volumes/V01-neighbourhoods.md` | 4e91e64b71cf8619 | 3772 |
 | `docs/volumes/V02-buildings.md` | e55b173f223febdf | 4256 |
@@ -19,7 +19,7 @@
 | `docs/volumes/V09-application.md` | 311a3630139b5a4f | 5072 |
 | `docs/volumes/V10-clerk.md` | 1717fa2eb3dd375a | 3583 |
 | `docs/volumes/V11-content.md` | a840dbb9b1f1f705 | 5622 |
-| `docs/volumes/V12-calibration.md` | 4ac05be82a9f20f9 | 3593 |
+| `docs/volumes/V12-calibration.md` | 893e7aaf055bf0c2 | 3593 |
 | `docs/volumes/V13-world.md` | 123aa2bb33bcead9 | 4839 |
 | `docs/volumes/V14-sites.md` | c020f1f3ee917373 | 3342 |
 
@@ -444,8 +444,8 @@ milestone the owner has not rated keeps building but never claims "at parity" or
 milestone is a viewable town; editing comes directly after it, because the owner ranks editability first. The effort
 is computed once in §16: the base with stage 2, and the whole program with every volume's milestone.
 
-**Clean room** (§17). We read the references' programs to understand how they work, never copying them. The
-programmers work from this design set and a cleaned digest of the research — never from the references' code, word
+**Clean room** (§17). We have read the references' programs to understand how they work, and nothing of them was copied into the design or the product; they are
+not opened again (§17.1 (1)). The programmers work from this design set and a cleaned digest of the research — never from the references' code, word
 lists or palettes — and every library is permissively licensed, so the licence of our own code, private for now, stays
 the owner's to choose (§17.3).
 
@@ -672,7 +672,7 @@ interface RungProfile {
 | VILLAGE | [400, 1 500) (700) | 200–300 | 19.9 km² (4.5 km), the territory law; minimum 4.0 km² | as THORP | × 0.95 / 0.95 / 0 | 1.0 / 0.8 / +5 points | VG large map, `dense` | none / never / never |
 | TOWN | [1 500, 10 000) (5 000) | 1 200–1 500 | 4 km² (2.0 km) | 2 stages; walled core 0.90 of buildings, ribbon 0.10 | 1.10 / 1.10 / 0 | 0.8 / 1.0 / +5 points | MFCG size 40; FTG BIG_TOWN (≈ 5 600) | none / `law` / `law`: at most 1, above 6 000 people, chance 0.2 |
 | CITY | [10 000, 30 000) (20 000) | 4 500–6 000 | 25 km² (5.0 km) | 3 stages; 0.55 / 0.33 walled, ribbon 0.12 | 1.00 / 1.00 / 0 | 1.0 / 0.6 / 0 | MFCG size 80; FTG BIG_CITY (24 500) | possible / `always` / `law`: at most 2 |
-| METROPOLIS | [30 000, 120 000] (50 000) | 12 000–15 000 | 64 km² (8.0 km) | 4 stages; 0.30 / 0.30 / 0.28 walled, ribbon 0.12 | 0.90 / 0.95 / +1 | 1.2 / 0.4 / −3 points | MFCG size 130; FTG METROPOLIS (49 500; the owner's premium month, D-31) | possible / `always` / `law`: at most 3 |
+| METROPOLIS | [30 000, 120 000] (50 000) | 12 000–15 000 | 64 km² (8.0 km) | 4 stages; 0.30 / 0.30 / 0.28 walled, ribbon 0.12 | 0.90 / 0.95 / +1 | 1.2 / 0.4 / −3 points | MFCG size 130; FTG METROPOLIS (49 500; the premium month, D-31) | possible / `always` / `law`: at most 3 |
 
 The village rows are volume 7's (its §2.1 gives their households and dwellings, J-V7.1); the THORP floor of 1 admits
 SettlementForge's smallest thorps. **The layers column** (items 13, 14, 65; J-A13.01, J-A65.01) holds each rung's data
@@ -1054,13 +1054,17 @@ Rules that make it the single spatial truth:
 
    **Dissolution.** `clearFiner` (regeneration, undo) and `removeEdges` remove edges and roles, then dissolve each vertex
    left with degree 2 that carries the `split` flag, no vertex role and no pin, and whose two remaining edges carry
-   identical role sets and one birth level.
+   identical role sets and one birth level, on a run it split (demotion (b), below). Where its rows alone name that run,
+   it leaves only within 1.42 cm (twice the hot pixel) of the edge restored, and only if that edge comes within `minEdge`
+   of no vertex of the run's level or coarser but its own two ends; else it stays, flag and all, and a later batch asks
+   again. A finer vertex is never read there: the clearance row (§3.10) refuses a removal that would leave one too near
+   an edge.
 
    **The `split` flag** marks a vertex whose dissolution restores exactly the edge it was created on. It is set when the
    vertex is created on an existing edge (a split foot, a crossing, every Steiner vertex) and cleared (a) by a promotion
    that makes it a coarse chain's own vertex — a prepared contact (§3.3 rule 3) or a stretch end (§3.4); (b) by a move
    of it, or of the nearest vertex beside it on a run it split, as §3.6's "split flag under moves" states; (c) by a
-   removal that breaks the run it split (demotion (b)) or leaves the vertex to its own chain alone (*The `shape` row*,
+   removal that breaks every run it split (demotion (b)) or leaves the vertex to its own chain alone (*The `shape` row*,
    below). A promotion onto the route it already lies on (§3.6 candidate (b)) keeps it. A chain's own shape vertices
    never carry it.
 
@@ -1096,12 +1100,17 @@ Rules that make it the single spatial truth:
    * (a) *edges:* an edge whose remaining rows are all above its birth level takes the lowest of them — a quay on an old
      shore stretch, left with its `way` row when a moved river takes the `shore` and `bank` rows, becomes L1, as does a
      wall on an old bank, so the L0 view stays land and water only (rule 1);
-   * (b) *flags:* a `split` vertex keeps its flag only while a run it split survives the batch whole — a pair of its
-     incident edges of its lowest incident level that it lies on (within the hot pixel, 0.71 cm, of a segment joining a
-     vertex of the run on one side of it to one on the other: the two edges of a chain's own corner are no such pair)
-     and that carried identical rows of that level before the batch (the rows the batch strips left out) still exists
-     after it, at one level, with identical rows (a crossing has two such pairs, a T-junction one); otherwise the
-     flag is cleared (where a quay left the old shore stretch it shared, that point becomes a shape vertex of the quay; a
+   * (b) *flags:* a `split` vertex keeps its flag while a run it split survives the batch: while two of its incident
+     edges of one level, on such a run, are after the batch two live edges of one level that carry a row of that level in
+     common. Whatever else rides along, begins or ends on either side does not matter, and a row the batch itself wrote on
+     both sides counts, so a rekey renames a run and does not break it. Pairs of every level are read; two edges of
+     different levels, before or after the batch, are no pair. *A run it split* is one the vertex lies on, within the hot
+     pixel (0.71 cm) of the segment between its two neighbours (the two edges of a chain's own corner are no such pair),
+     or one its rows name: an entity with a row on both edges, on exactly two of the vertex's edges, without a `shape` row
+     there, the vertex within 1.42 cm of that segment. Both are read on the arena as the batch found it, in the level
+     view of the pair: its rows, its edges, and as neighbours the next vertices of that level or coarser along the run.
+     Where no such run survives, the flag is cleared (where a quay left the old shore stretch it shared, that point becomes
+     a shape vertex of the quay; a
      quay that shared the whole stretch on both sides of a street end keeps that end restorable). A vertex from which
      the batch strips its last vertex role row other than knot rows and `shape` rows loses its kernel `pinned` flag,
      since a pin guards
@@ -1115,18 +1124,25 @@ Rules that make it the single spatial truth:
      over land by moved water takes its way's level at once when its `deck_end` rows are L1 (a preparation batch placed
      them), and keeps L0, with no L0 edge at it, while they are L0 (an L0 batch placed them; which batches place them at
      which level is §4.2 S1 (5)'s), until F-REDERIVE removes the deck's `deck` and `deck_end` rows (§7.3 (b) 9). Then
-     the dissolution rule; then **split restoration**: a `split` vertex whose incident edges of its level or coarser are
+     the dissolution rule and **split restoration**, asked of each vertex in this one pass, so that a coarse level comes
+     out the same whether or not a finer one is there: a `split` vertex whose incident edges of its level or coarser are
      exactly two, of one level, with identical rows of its level or coarser, and which carries no vertex role row of its
      level or coarser and no pin but still meets finer edges or carries finer vertex role rows (the vertex dissolution
      would take but for that finer geometry), takes the lowest level among those finer edges and rows and keeps its
-     flag. The flag is the whole guard: it stands only while neither the vertex nor its neighbours on the run have
-     moved since it split the run (clearing (b)), so restoring it gives the run's route before its promotion, changed
-     only by the same-level vertices added or removed since, which move nothing.
+     flag, under the same bound and with the same clear edge as the dissolution. The flag stands only while neither the
+     vertex nor its neighbours on the run have moved since it split the run (clearing (b)), so restoring it gives the
+     run's route before its promotion, changed only by the same-level vertices added or removed since, which move
+     nothing by more than that bound. Neither the dissolution rule nor split restoration takes a vertex out of a level
+     coarser than the batch's (§3.3: no finer batch moves a coarser level): such a vertex, promoted by a coarser chain
+     laid over a finer chain's point, stays as it is, flag and all, when that finer chain goes, and the next batch of its
+     level that touches it asks again. Two kinds of vertex stay on a run for good, both lawful: a chain's own point that
+     stood first, with another chain laid along it later; and a split that stood farther than 1.42 cm off what its
+     neighbours left when they went.
 
    So a plot-line end or footprint corner that II.1 (3)'s neighbour step promoted to L2 returns to its level when the
    street is removed — by an undo, the district's reroll or any later edit — and the kerb's L2 route, index and digest
    are those before the step (restored vertex for vertex on 100 000 of 100 000 random routes,
-   `docs/validation/bench/fixall_kernel_r4_checks.out` A, and, with the flag as the whole guard, by construction for any
+   `docs/validation/bench/fixall_kernel_r4_checks.out` A, and, with the flag and the bound as the guard, by construction for any
    number of later same-level vertices on that route). A promoted vertex that a move has unflagged stays in the coarser
    route, which is then its true shape. Each demotion re-indexes the items it changes (§3.3 "No item changes in place")
    and re-walks the faces beside a demoted edge at the levels it no longer bounds (§3.6 step 5); the per-level digests
@@ -4879,7 +4895,8 @@ either op form and the caller's `workLimit`; and no `clearRegion` or `prepared`.
 failure class (§5.2); `repair` (tier 2) first runs the kernel's local repair on the overlay — `absorbSliver` on each
 face below its class floor (§3.6) — checks again and rejects as `reject` does if a failure remains; `downgrade`
 (tier 4) commits nothing and returns the code for the stage's ladder to take its simpler-primitive rung. An edit's
-batches use `reject`; their dry run reports the code (§7.1).
+batches use `reject`; their dry run reports the code (§7.1). A commit that §3.10's role-consistency row refuses carries,
+beside its text, the role key of the chain it names (`refused`: role, entity, ordinal); no other refusal has one (C-0567).
 
 **The savepoint and the dry run (O(change)).** Every store into an arena column passes one door, `arena/write.ts`: one
 typed setter per column, which records (column, slot, old value) in the arena's undo log while a batch is open on the
@@ -4912,7 +4929,10 @@ where no entry names it. The **stage image** the pipeline runner takes before a 
 (`takeSavepoint` / `restoreSavepoint`) stays an O(arena) image: taken once a stage, it is the oracle the frames are tested
 against, the only restore that moves the restore generation (C-0299, C-0313), and it is put back only between batches
 (refused while a batch is open on the arena). The frames are kernel-internal at M0 (`mark` / `undoTo` in `tx/`, by path;
-`opSave` / `rollback` keep their names and callers, and no `dryRun` is offered): exporting them is a later public-API row.
+`opSave` / `rollback` keep their names and callers): exporting them is a later public-API row. What a caller has is the
+batch-level dry run, `Kernel.dryRun(tx, fn)` (§14, C-0567): a batch opened on an arena that has none open, `fn` run on its
+overlay, everything undone and `fn`'s own result returned (`E_WORK_LIMIT` over the batch's limit). It runs no commit row,
+writes no record, moves no version and calls no listener, and a value read inside it is dead after it.
 
 * **One level per transaction.** A batch creates vertices, edges, owners and roles of its own level only, plus the
   Steiner vertices, promotions and demotions of §2.2 rule 3; it may clear finer content inside its faces (`clearFiner`,
@@ -5198,6 +5218,7 @@ retypeEdges(tx, ref: ChainRef | EdgeSetRef | StretchRef, add: RoleRow[], remove:
   // the EVO conversion primitive (wall → way) on role sets; an added row coarser than an edge of the ref is E_LEVEL, and `remove` re-levels as removeEdges does.
   // `rekey` moves the ref's (role, from) rows, knot rows and vertex roles to `to` (a StretchRef's, its ends being the cut vertices), renumbering each entity's knots from 0 in chain order;
   // where the moved edges meet edges that keep `from` it first cuts each profile (cut knots), and where they meet edges already carrying `to` it joins them (§2.2 rule 5);
+  // `from` and `to` lie at one level (E_LEVEL otherwise), and an edge that already carries `to` keeps one row, `to`'s profile holding there (C-0567);
   // it returns both entities' new profiles — a scalar where a part has no knots left — which the caller writes into both records in the same edit
 setOwner(tx, faces: FaceId[], owner: Id): KernelResult<void>
 splitFace(tx, face: FaceId, cut: Point[] /* a bent cut is 2–3 vertices */): KernelResult<[FaceId, FaceId]>   // children ordered: left of the directed cut first (§3.6)
@@ -5217,9 +5238,9 @@ resolveVertexAt(key: PlatKey, at: LatticePoint, sig: VertexSig, carry: CarryMap 
 signature(key: PlatKey, v: VertexRef | LatticePoint): VertexSig             // what an edit stores beside a position
 sampleProfile(p: ChainProfile, owner: Id, key: PlatKey, atCm: Cm | 'perVertex'): number[] | string[]   // a knot profile sampled by arc length along the owner's own-level route, interpolated as §2.2 rule 5 states (a ring cyclically; a step profile's categorical values as strings); a chain that resolves to no edge gives []
 kerb(face: FaceId /* L1, committed or in the open overlay */): KernelResult<Ring[]>   // §3.7's kerb: what corridorUnion commits
-booleans(op: 'union'|'intersection'|'difference'|'xor', a: Ring[], b: Ring[], fill: 'nonzero'|'evenodd'): KernelResult<Ring[]>   // §3.7
+booleans(op: 'union'|'intersection'|'difference'|'xor', a: Ring[], b: Ring[], fill: 'nonzero'|'evenodd', opts?: { by?: 'overlay'|'repair'|'exact' /* the engine, §3.7; absent = 'repair' */ }): KernelResult<Ring[]>   // §3.7
 tileRings(rings: Ring[] /* world lattice rings, counter-clockwise, in the caller's clip order (§2.6) */): KernelResult<Ring[][]>   // the seed clip (below): per input ring its pieces, counter-clockwise, none where the rings before it cover it; no rings → []
-buffer(chains: Point[][], halfWidthCm: Cm | Cm[] /* per input point of these transient chains */, joins: 'round'|'square'|'miter', ends: 'round'|'square'|'flat'): KernelResult<Ring[]>   // §3.7
+buffer(chains: Point[][], halfWidthCm: Cm | Cm[] /* per input point of these transient chains */, joins: 'round'|'square'|'miter', ends: 'round'|'square'|'flat', opts?: { by?: 'overlay'|'repair'|'exact' }): KernelResult<Ring[]>   // §3.7
 offsetFace(face: FaceId, perEdgeCm: Cm[]): KernelResult<Ring[]>             // face − ⋃ buffer(edgeᵢ, dᵢ) (§3.7)
 insetRing(face: FaceId, dCm: Cm): KernelResult<Ring[]>                      // uniform, on the half-plane path for a face checked convex (§3.7)
 skeleton(rings: Ring[], use: 'roof'|'spine'|'regions'): KernelResult<Skeleton>   // §3.8: validated output (arcs, nodes with offset times, the face of each input edge) or a typed downgrade
@@ -5686,7 +5707,8 @@ whole-step validation. The rules, in the order the step applies them:
   the segment between its endpoints (a re-seated Steiner vertex keeps its flag, so a later `clearFiner` dissolves it and
   the next derivation meets the clean coarser edge); and (b′) of every flagged vertex it does **not** move that is of the
   same level as a run it split — a same-level split foot or crossing, or a vertex promoted onto that run — when the
-  nearest vertex of that level or coarser beside it along that run moves in the step (a re-seat or a slide included):
+  nearest vertex of that level or coarser beside it along that run moves in the step (a re-seat or a slide included;
+  a run is here two edges of one level at the vertex that carry a row of that level in common, as in §2.2 rule 3 (b)):
   the run's line has moved from under it, so dissolving it, or restoring it by demotion, would no longer give the edge it
   split. A Steiner vertex of a coarser run keeps its flag, because it is re-seated with that run. So a warped same-level
   T-junction or crossing becomes a shape vertex of the warped chains — whether the warp moved it or only the chain around
@@ -5696,7 +5718,8 @@ whole-step validation. The rules, in the order the step applies them:
   rule, in the order above) and the **whole step** is validated: every edge incident to a moved vertex — including edges
   between two moved vertices and the edges at re-seated or sliding Steiner vertices — is at least `minEdge` long and is
   tested against the index for crossings; every unmoved vertex is tested against the triangles swept by the moved edges;
-  no two vertices may land on one lattice point; no held vertex moved; the clearance invariant holds; and the edit
+  no two vertices may land on one lattice point; no held vertex moved; every re-seated or sliding vertex that moves, or
+  an end of whose route moves, stands within the placement bound of its route (§3.10); the clearance invariant holds; and the edit
   layer's `recordCheck` passes (§7.4's held point records, §2.6's wing-carrying rule and rule 4's tiered test, run after
   the kernel's own checks pass and stopping at the first failing building in address order). On failure the step's
   strength is halved globally — deterministic, at most 8 halvings, after which the step is a reported no-op. The commit
@@ -5723,9 +5746,13 @@ extends the strip by the half-width beyond its end point (gates, bridgeheads); a
 edges to their meeting point, cut square at twice the half-width from the vertex where they would meet farther (the
 miter limit); a `flat` end stops the strip at its end point. Where the half-width varies along a stored chain it is
 sampled from the chain's knot profile at each segment's two ends and the segment's strip is the trapezoid between them
-(§2.2 rule 5). Every output takes and returns integer coordinates and is produced by the same insertion rules as every
-other chain, so it obeys the same attraction, placement, `minEdge` and clearance (GEO-35) with no re-snap round trip,
-and on every host it is the same TypeScript code producing the same integers — no host can compute a different town.
+(§2.2 rule 5). Every output takes and returns integer coordinates, and on every host it is the same TypeScript code
+producing the same integers — no host can compute a different town. Where the scratch overlay commits, an output is made
+by the same insertion rules as every other chain and obeys the same attraction, placement, `minEdge` and clearance
+(GEO-35) with no re-snap round trip; where the overlay refuses a lawful input (`E_INVARIANT`), the operation is made once
+more in one exact pass over the segments, without an arena (C-0568). A result is a set of lattice rings, exact within the
+hot pixel, and may hold an edge shorter than `minEdge`: what enters an arena goes through `insertChain`, which alone holds
+attraction, placement, `minEdge` and clearance.
 
 **The kerb, defined once (GEO-20).** For an L1 face F, `kerb(F) = F − ⋃ buffer(spineᵢ, half-widthᵢ)` over F's bounding
 spines — every spine incident to F, on a route edge of its boundary or through a route vertex of it, whose buffer meets
@@ -5884,7 +5911,11 @@ where the angular order at a node does not alternate, two edges within 1° of on
 parallel pair first, if that makes it alternate. *Coalescing:* besides, both tolerances are read at the event itself —
 every edge collapse that close to the earliest event joins it, and a split whose point lies within 1 cm of an end of the
 edge it meets is that end vertex's event; a split is a candidate only up to the earliest event found so far plus that
-scale. A face no reading validates reports the first reading's failure, and all its readings share one work limit, each
+scale. *Fine:* a ring set for which that reading gives no validated graph is read a last time, under a quarter of the work
+limit's floor kept for it, with only coincident events joined and the coalescing acting on the finished graph alone;
+where that graph, coalesced within 1 cm or less, crosses itself on the validator's millimetre grid, the nearest interior
+node is moved back across, to 1.5 mm, where that can be done in a bounded number of sweeps. No arc or face label is
+changed by the move, and the validator, unchanged, judges the result. A face no reading validates reports the first reading's failure, and all its readings share one work limit, each
 running under what the earlier ones left.
 The event queue runs under a work limit of 4 · (n + r) + 64 events
 for n vertices and r reflex vertices — a correct run needs at most about n + r — and exceeding it is `E_WORK_LIMIT`, a
@@ -6003,6 +6034,7 @@ the same block (§11.1).
 | kept content: no finer face made by a stage before the batch's `rederivesFrom` — nor, in a clear-region batch, any finer face outside the region — was cleared, crossed, split or re-owned (a move keeps nothing, §3.6) | hard | batch-local | the stage ranks and region test of the batch's removed and changed finer faces (§3.3) |
 | role consistency: every role the registry declares linear (`way`, `wall`, `shore`, `tunnel` …) forms, per entity, the connected simple chains or rings the entity declares; no structural role is lost by an absorption or merge | hard | batch-local | the commit record's role keys |
 | every stored reference resolves — each `FaceRef`, `ChainRef`, `EdgeSetRef`, `VertexRef` held by a live entity finds geometry, every indexed role of §2.2 rule 7's registry other than a knot role finds exactly one vertex or edge set per ordinal (a link's two `link_end` ordinals and a raised way's two feet each in the part its end names, §3.4), every `ChainProfile`'s knots lie on its chain in ordinal order with at least one knot per ring, every `shape` row stands on a split vertex its entity passes, where a third edge or another entity's row is (§2.2 rule 3: its entity's rows on at least two of the vertex's edges, and not alone on a vertex of exactly two, read in the row's level view), and no geometry carries a dead entity | hard | stage end, save | the reverse indexes; a failure returns `E_INVARIANT` naming the reference — in generation a stage's bug (its property tests, §13.2), after an edit F-REDERIVE's (§5.2) |
+| a level's records are its view's faces: a face with an edge of the level on a ring has exactly one record, and a record lists exactly its face's rings (§2.2 rule 2) | hard | stage end, save | the whole arena, level by level: no half-edge on the rings of two records; every half-edge of the level itself on a record's ring, L0's outside apart; a ring no record lists is a hole of no recorded face, by the index and an exact test on one edge's midpoint; a record's outer ring winds counter-clockwise, and each hole lies in the outer ring and in no other hole |
 | frozen base complete: at every pool freeze, after the freeze has rebuilt each static partition whose grid or tombstone set was not empty (§3.3 pool step 1), every level's dynamic grid and every partition's tombstone set is empty — every item lives in a static partition the copy carries | hard | at the freeze, at every pool size | two counts per level, O(levels), after the rebuild |
 | index levels and freshness: a batch wrote no index of a level coarser than its own, except the promotions and demotions it made, and left no static item of what it deleted, re-levelled, changed or moved to another partition unfiltered — each is tombstoned in the partition its home entry named and its successor lives in the grid of its current level (§3.3) | hard | batch-local | the batch's index writes against its level and the commit record's `promoted` and `demoted` lists; each deleted, re-levelled, changed or re-partitioned item that had a static copy found in the tombstone set of the partition that held it (in a pool worker, the overlay's set for that partition) |
 | pool scope: no district overlay wrote outside its district's scope; no two overlays, and no concurrent eager write, touched one base record | hard | at the pool merge | the overlays' copied-record lists against each other and against the live arena's changes since the freeze (§3.3) |
@@ -11127,6 +11159,9 @@ every building, plot and district has a permanent address that follows it, separ
 | `walls.condition` | 0 | S3's and S7's generation-time condition of each enceinte run (§7.7 DR41, item 114 (d); a village palisade's in VS3, V07 §3.4 (8)): keyed by the enceinte's lineage with the stretch's index along the trace (V06 §3.7.2 (2)'s cut at `walls.dismantleStretchM`) as the creation index — one uniform choosing the run's condition by V11's `walls.condition` generation shares, then, for a `patched` run, one choosing its material among the `walls.patchMaterials` rows admitted for the enceinte's kind and culture by weight; no draw while `walls.condition.atGeneration` is false, and none under history-first generation, whose replay gives the condition (V06 §3.7.7 (5)) |
 | `plan.damage` | 0 | geometry-free; non-rerollable by salt; epoch component 0. Item 123's damage thresholds (§6.3 *Plan damage*): one uniform per plan element, keyed by (the building's lineage, the element's id) at the stage id its `plan.*` concerns carry, no rung counter, reroll or salt entering — fixed for the element's life, never re-drawn; read by every reader that draws a plan's damage: §2.6 step 7's damage layer, V03 (the plan's drawing per state, its exports, the panel lines), V02 (the exterior), V04 (cellars, crypts and underground buildings), §8.6 and §11.1 |
 | `view.weather` | 0 | view only; non-rerollable. The weather timeline (item 124; *The weather stream*, below): keyed from the session seed by the spell index, never from the seed key; the spell's marks (§8.2's *Weather effects*: positions, lengths and sways) on further keys of the same concern — the spell's entity key folded through the one mixer with the frame's world-aligned cell as structured components — so a mark stays put while its spell lasts; read by §8.4's per-frame weather layer and §8.2's effect marks, which §8.8 places above the tiles — never by a stage, a digest, a tile key or an export |
+| `site.land` | default | S3's land (§4.3 *Lattice and costs*): the grain and the quality of the ground that an edge's cost is multiplied by, keyed by the root's key — drawn once, before the lattice's first edge and in one fixed order, their count set by the frame alone; no draw while both strengths of the `graph` row are 0 |
+| `stages.rings` | default | S2's enclosing rings (§1.1's stage rows), keyed by the root's key — two uniforms once, always both and in this order: the first says one ring or two, the second how much the enclosed land grew between them; neither reads the size. The site fixture draws them at M0 under S2's stage id |
+| `growth.weight` | default | S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each course that leaves it draws the stage's land, keyed by the root's key — 65 uniforms at once, the first the root's and number i course i's, so that one course more moves no other's number; then 193 at once, the first the root's and three for each stretch between two of those courses: where the stage's land lies along the enclosure too |
 | `world.recipe` | default | V13: W0's template draw by the world root and the op ordinal; W1's noise by the op index and the cell position (from M-W1) |
 | `world.climate` | default | V13: W3's moisture start jitter by the coarse row |
 | `world.resources` | default | V13: W5's per-cell draws by the rule ordinal and the cell |
@@ -19169,7 +19204,7 @@ city band's, ≈ 1.9 KB per building; §11.1); both count with the export-time p
   ≈ 11–15 µs per building, from its size-80 profile) and ≈ 3× at METROPOLIS (932 ms against 300–352 ms at 13 091); at
   MFCG's size-200 stress count (31 951 buildings, 236 ms plus replay) PLAT's law gives ≈ 2.1 s, ≈ 3–3.6×.
 * **FTG.** The side-by-side sizes are FTG's BIG_TOWN, BIG_CITY and METROPOLIS, from M-1's captures in the owner's
-  signed-in account (§13.6; METROPOLIS from the owner's premium month, D-31). FTG's CITY preset (9 500 people, 2 798
+  signed-in account (§13.6; METROPOLIS from the premium month, D-31). FTG's CITY preset (9 500 people, 2 798
   buildings), as captured: the server answers in 2.9–3.2 s,
   the client is building the scene 6.4–7.0 s after the click, and loading a finished settlement costs 2.0 s of busy time
   (ftg-payload-visual; its 4.6 s "client busy during create" figure is not a time to first map). M-1's row times the server up to the layout request: a median of 4.27 s over three captures, from 2.77 to 5.25 s (§13.5).
@@ -21161,7 +21196,7 @@ interface Baseline {
   metricVersion: string; supersedes?: string; sample: { family: string; indices?: [0, number]; captures?: string[]; failed?: { index: number; reason: string }[] };
   estimator: 'single' | 'minmax' | 'type7'; spreadKS?: { p90: number; pairs: number }; scale: 'metric' | 'free'; evidence?: 'record' | 'surveyed' | 'drawn'; frameN?: number;   // V12 §2.3
 }
-type FtgSize = 'BIG_TOWN' | 'BIG_CITY' | 'CITY' | 'METROPOLIS';   // FTG's size presets: BIG_TOWN, BIG_CITY and METROPOLIS the matched pairs (§1.1's RungProfile.matched; METROPOLIS from the owner's premium month, D-31), CITY its timed preset (the generation-time row)
+type FtgSize = 'BIG_TOWN' | 'BIG_CITY' | 'CITY' | 'METROPOLIS';   // FTG's size presets: BIG_TOWN, BIG_CITY and METROPOLIS the matched pairs (§1.1's RungProfile.matched; METROPOLIS from the premium month, D-31), CITY its timed preset (the generation-time row)
 interface ParityReport {                 // written by the parity CLI per run; read by milestone exits, §13.9's CalibrationRun and the release notes
   runId: string; date: string; outputVersion: string; generatorVersion: string; baselines: Hash128 /* hash of the baselines.json it read */; metricsVersion: string;
   rows: { metric: string; metricVersion: string; baselineIds: string[]; role: Baseline['role']; rung: Rung;
@@ -21201,7 +21236,7 @@ gates nothing, and enters `known-defects.json` with the reason; the parity CLI r
 baseline row as *fail*, never as *pass*.
 
 **Matched sizes** (§12.2, §13.6): TOWN ↔ MFCG size 40 and FTG BIG_TOWN; CITY ↔ MFCG size 80 and FTG BIG_CITY;
-METROPOLIS ↔ MFCG size 130 and FTG METROPOLIS (the owner's premium month, D-31). MFCG numbers come from its plain-option size sweep (walls, citadel, plaza and
+METROPOLIS ↔ MFCG size 130 and FTG METROPOLIS (the premium month, D-31). MFCG numbers come from its plain-option size sweep (walls, citadel, plaza and
 temple on; shanty town, parks, river and coast off; its JSON export is in metres, the internal unit 4.00 m). **Curves**
 are measured after both sides are resampled at a 10 m arc-length step, so neither FTG's 25–40 m placement steps nor
 PLAT's smoothed vertex spacing enters a number. **FTG's two CITY captures:** where an FTG cell below gives two values
@@ -21308,7 +21343,7 @@ flattering seeds, and it never lets a milestone claim the eye's verdict without 
      1 … 2³¹ − 2, the state range of MFCG's Park–Miller stream (`research/findings/profile-mfcg.md`), by the
      research-side panel script (check vector: `d5-mfcg/M1/TOWN/none/0` → 1965791931); MFCG draws `none` with its plain
      options and `coast+river` with its river and coast on.
-   * **Against FTG** (M1, M2b, M4; TOWN, CITY and METROPOLIS, the last from the owner's premium month, D-31). FTG cannot
+   * **Against FTG** (M1, M2b, M4; TOWN, CITY and METROPOLIS, the last from the premium month, D-31). FTG cannot
      be seeded — its server draws its own seed — so a milestone has **one pair per panel capture** at the rung's matched
      size (BIG_TOWN for TOWN, BIG_CITY for CITY, METROPOLIS for METROPOLIS), each used once: three pairs per rung, the
      size's first capture with FTG's water options nearest to `none` and its first two nearest to `coast+river`, in
@@ -21890,6 +21925,7 @@ interface GranularityLaw  { bands(ctx: ContextVector, rung: RungProfile): { fron
 interface Kernel { plat(key: PlatKey): Plat; view(key: ArenaKey, level: Level): LevelView /* a transient arena has level 0 only */; resolve(ref: GeomRef, key: PlatKey): Resolved /* role references exist only on plat arenas */; geom: GeomOps; index: SpatialIndex;
   // transientArena, readBack, release and a transient arena's services are §3.4's; ArenaKey = PlatKey | TransientKey (§3.3); a transient arena is read through readBack and view, never as a Plat
   tx<T>(tx: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>): KernelResult<T>   // exactly one form: tx.ops (declared) or fn (callback), §3.3
+  dryRun<T>(tx: KernelTx, fn: (overlay: Overlay) => KernelResult<T>): KernelResult<T>   // a batch always undone; fn's own result (§3.3, *The savepoint and the dry run*)
 }   // KernelTx (§3.3) carries `stage` and `rederivesFrom`; the services resolveVertexAt, signature and sampleProfile are §3.4's
 interface Rng { stream(entityKey: Hash128, stage: number /* u16 stage id; STAGE_VIEW = 0xffff for paint programs and furniture */, concern: ConcernId, opts: StreamOpts): Stream }
 // StageContext.stream is rng.stream with the calling stage's id and the entity's cached key; paint programs and furniture call rng.stream with STAGE_VIEW.
@@ -22488,7 +22524,7 @@ calibratable column exits with `plat calibrate register --check` green over it (
 
 | milestone | content | exit criteria (executed, not asserted) | est. |
 |---|---|---|---|
-| **M-1 — calibration and the clean-room inputs** | `docs/CONFIDENCE.md` §6 **#5** FTG face recovery (block sizes inside rings, dividing-road position vs OBB, plot depth and frontage, FTG's plot share of land) and **#10** NG adjacent-footprint pairing; **#2** the NG size sweep; the NG baselines of `docs/IMPROVEMENTS.md` §7.2 (detour index, 4-way share, cycles per km², plot minimum-width distribution, streetwall gap per 100 m); NG's hollow-block frequency and MFCG's inner-lot removal; **the MFCG sweep at ten seeds per matched size by the capture plan's formula (V12 §3.2.1)** (40 / 80 / 130, plain options, plus a river-and-coast variant) with lot-orientation coherence, wall alignment, walled and ribbon shares, district areas, gates, towers, castle and plaza, and every ⟨M-1⟩ number of §13.5 — streetwall continuity on dense frontages, lots per block, T / Y share, intramural dead ends, blocks per ha, inner-lot removal and street-edge recoverability on its plain renders (the metric of §8.5, implemented research-side and cross-checked against the product's implementation on M1's golden renders within 0.01); **FTG captures in the owner's signed-in account, two programmes** — programme 1, six slots at BIG_TOWN and BIG_CITY, three of each (one with FTG's water options nearest to `none`, two nearest to `coast+river`; J159, J163), and programme 2, the premium month's 22 slots (J164: METROPOLIS 4, BIG_TOWN 7, BIG_CITY 7, CITY 2, TOWN 2), 28 in all — each capture's id (its folder name), `WaterSetting` and recorded population (the residents its decoded payload holds) recorded in its README for §13.6 (2)'s pairs, decoded with the existing tools; outline anisotropy and turning per 100 m after 10 m resampling on every FTG payload; NG block counts per template at `medium` from the vertex captures; the variety dispersions of MFCG and FTG; **`baselines.json`** generated research-side with `referenceBuild` on every row and committed into `plat/`; **the sanitised implementer digest**, written by one seat and checked by another; the hashed content deny-list; `CLEAN-ROOM.md`'s seat ledger (§17.1); the plot-depth rows and the regimes' block-depth minimums behind §4.6 step 1's per-face stop threshold re-fitted under that reading on NG's vertex captures and the MFCG sweep before any block band is signed (item 34; J-A34.01); volume 12's rig share (V12 §8) | every §13.5 baseline row present with its provenance — or, for an ⟨M-1⟩ number M-1 could not measure, the row made descriptive and entered in `known-defects.json` by §13.5's ⟨M-1⟩ rule — and every band computed by the band rule; a `docs/calibration/` record per experiment; every slot of both FTG programmes decoded or recorded failed, each decoded capture with its resident count or §13.6 (2)'s nominal fallback, marked; the digest checker's report shows 0 code excerpts, 0 reference word lists, palettes or tables and 0 deny-list hits; the re-fitted depth rows recorded with provenance "M-1 ⟨date⟩" | 2.5–4 pw |
+| **M-1 — calibration and the clean-room inputs** | `docs/CONFIDENCE.md` §6 **#5** FTG face recovery (block sizes inside rings, dividing-road position vs OBB, plot depth and frontage, FTG's plot share of land) and **#10** NG adjacent-footprint pairing; **#2** the NG size sweep; the NG baselines of `docs/IMPROVEMENTS.md` §7.2 (detour index, 4-way share, cycles per km², plot minimum-width distribution, streetwall gap per 100 m); NG's hollow-block frequency and MFCG's inner-lot removal; **the MFCG sweep at ten seeds per matched size by the capture plan's formula (V12 §3.2.1)** (40 / 80 / 130, plain options, plus a river-and-coast variant) with lot-orientation coherence, wall alignment, walled and ribbon shares, district areas, gates, towers, castle and plaza, and every ⟨M-1⟩ number of §13.5 — streetwall continuity on dense frontages, lots per block, T / Y share, intramural dead ends, blocks per ha, inner-lot removal and street-edge recoverability on its plain renders (the metric of §8.5, implemented research-side and cross-checked against the product's implementation on M1's golden renders within 0.01); **FTG captures in the signed-in account, two programmes** — programme 1, six slots at BIG_TOWN and BIG_CITY, three of each (one with FTG's water options nearest to `none`, two nearest to `coast+river`; J159, J163), and programme 2, the premium month's 22 slots (J164: METROPOLIS 4, BIG_TOWN 7, BIG_CITY 7, CITY 2, TOWN 2), 28 in all — each capture's id (its folder name), `WaterSetting` and recorded population (the residents its decoded payload holds) recorded in its README for §13.6 (2)'s pairs, decoded with the existing tools; outline anisotropy and turning per 100 m after 10 m resampling on every FTG payload; NG block counts per template at `medium` from the vertex captures; the variety dispersions of MFCG and FTG; **`baselines.json`** generated research-side with `referenceBuild` on every row and committed into `plat/`; **the sanitised implementer digest**, written by one seat and checked by another; the hashed content deny-list; `CLEAN-ROOM.md`'s seat ledger (§17.1); the plot-depth rows and the regimes' block-depth minimums behind §4.6 step 1's per-face stop threshold re-fitted under that reading on NG's vertex captures and the MFCG sweep before any block band is signed (item 34; J-A34.01); volume 12's rig share (V12 §8) | every §13.5 baseline row present with its provenance — or, for an ⟨M-1⟩ number M-1 could not measure, the row made descriptive and entered in `known-defects.json` by §13.5's ⟨M-1⟩ rule — and every band computed by the band rule; a `docs/calibration/` record per experiment; every slot of both FTG programmes decoded or recorded failed, each decoded capture with its resident count or §13.6 (2)'s nominal fallback, marked; the digest checker's report shows 0 code excerpts, 0 reference word lists, palettes or tables and 0 deny-list hits; the re-fitted depth rows recorded with provenance "M-1 ⟨date⟩" | 2.5–4 pw |
 | **M0 — kernel, bent cut, fusion, determinism and site spikes** (risk retirement) | (a) `@plat/kernel`: lattice, predicates, one arena per layer with the levels as views, role and owner tables and reference resolution, attraction and contact semantics, batched transactions with stage-end index partitions, booleans / buffers / bands on the arrangement with the CI oracles, OBB / LIR, snap rounding, the straight skeleton with its validator and exact OBB roofs; (b) the **bent-cut transaction** with the hole slit — §4.6's restatement of NG 1.2.2's mechanism (items 34–40) — calibrated on NG's vertex captures after NG's signature is re-measured on curved, round-joined, triangular, C-shaped and holed faces: its comparison with NG's distributions on the same faces is the check of the adopted corner-first rule (the far-side fallback no longer exists), and `cut.flattenM` is calibrated there (J-A37.01); (c) the **fused-layout spike**: S4 routing + S5 growth + S8 infill on a flat synthetic site at CITY face counts; (d) the **determinism spike**: structured stream keys, lineage-hash minting, the Merkle digest, `dmath`, the time-dilation shim, the allowlist lint with its vendored scan; (e) the **site-and-fields spike**: S1 + S4 + S6 with §12.4's mechanisms; (f) the CI tiers timed on the runner (§13.8) | (a) B-FUZZ 0 crashes / hangs / invalid outputs on 10⁶ random inputs per primitive and on the whole constructive set (§13.1); insert + snap + attract + re-walk ≤ 8 µs per proposal, or §3.7's miss rule applied before M1; S11's geometry share ≤ 3 µs per plot median; §3.7's bars (i)–(ii) and §3.8's bar, with their pre-decided fallbacks applied before M1 if a bar fails; op-order determinism (§13.2); (b) σ — a measured output of step 2's position law, read in the frame NG's was measured in — within ± 0.02 of 0.084 (plain faces) and 0.094 (ring faces) on NG's formula seeds (M-1; 0.066 and 0.098 on the two fixture maps), corner within 0.10 of mid-course on ≥ 80 %, arrival ≥ 85° on ≥ 95 %, the fillet share within ± 0.05 of NG's (§13.5), block-area and cut-length KS by the band rule, and the item-34–41 bars §13.8's schedule gives M0 (b) — on curved, round-joined, triangular, C-shaped and holed faces; (c) **the fusion gate**: S4 + S5 + S8 ≤ 100 ms at CITY, block-area and junction-degree distributions inside the NG bands on the same district shapes and the MFCG street-signature rows of §13.5, no turn cliff, 0 whole-map restarts on 1 000 seeds — if it fails, §4.4's fallback applies before M1; (d) digests identical on Node x86 / arm64, Chromium, Firefox and WebKit, workers on and off, 100 seeds; every stream key distinct; ≤ 0.1 µs per structured key; digest maintenance ≤ 5 % of stage time and a full recompute ≤ 150 ms at CITY; (e) S1 + S4 + S6 ≤ 50 ms at CITY, or §12.4's coarsening fallback applied and re-measured; (f) each CI tier inside its budget, or §13.8's fallback applied | 9–12 pw |
 | **M1 — a viewable MFCG/FTG-class town** (the first product milestone) | S0–S11 with row / detached / hovel site plans and heights (compounds in M2b), at all three rungs (§1.1: METROPOLIS is in the goldens, B-CITY, the determinism tests and the diagnostic panel; M2b measures and tunes it); S3 reservations and gate sites; S5 with each trace before its stage's growth; S7 walls / gates / towers / castle; the eager allocation; S13a names with the quarter merge tree (quarter labels at the city band, district names at the district band); the `ink` preset at the city and district bands on the Canvas2D tile pyramid (its close-up and building bands at M2b); SVG / PNG export; **the `.plat` writer and reader for generated towns** (§2.9, §3.9) — the manifest, the content-addressed chunks with §3.9's geometry layout, gzip compression and an empty log, the root check of a document of the running output version with its corrupt-cache regeneration (§2.9 steps 3 and 5), and §2.9 step 2's frozen view of a document of another output version (its `frozenImport` rebase with M3a's rebases); the records digest joins the snapshot at M2a (§2.9 step 5); permalinks marked *preview* (§13.3); the report panel with delivery tiers; the B-CITY harness in the PR and nightly tiers; **the output-version stamp, the shift, cascade and milestone records in `plat/goldens/`, and the stage-isolated golden tooling with the per-stop placement digests (§13.3)**; `SeamContract` on every district; the derivation pool; the milestone-1 gate list of `docs/IMPROVEMENTS.md` §5.1 (O2, O6, O3, O11 schema + PNG / SVG, O1, O4, O5, O18 with a flat field, O17 basic, O8 basic, O12 ink, O16-core). **Named work items:** the M1 content, authored fresh — roster rows for the M1 classes, households, the naming grammar and word lists, the era table, the `ink` palette (≈ 3–4 pw of the estimate); the app shell — one click, basic panel, report, gazetteer and "features in view", the keymap, the accessibility contract, context-help skeleton (≈ 2–3 pw); the transient arena's open, read-back and release (§3.4), `RungProfile.layers` with `Features.sewers` resolved at S0 (§1.1, II.7.1), the emulation marker on every default cell and the parity presets `MFCG` / `FTG` (§7.6) (≈ 1 pw); `factTier` over the registry's dossier paths, the derivation table as an index and its totality bar (item 20 (h), §7.7); the geology flag's S0 draw and S1 resolution with the relief toggle's S0 pick (item 65; §4.2 S0, S1 (10); J-A65.49, J-A65.02), so `Terrain.geology` and the relief class are in the first golden, as `Features.sewers` is; the `ink` palette on the owner-opened corpus targets with its measurement code (item 69, §8.2); `@plat/port` in the tests only — the `DossierDigest`, one SettlementForge adapter for the line `fp-integration-2026-09-23` and the creation half, the binding table's shape and key law, the `tables/dossier/*` rows, the typed circumstance slices, `Institution.powers` and `Assignment.state` as schema, the one-way seed and the inert-export bar, the ignore-list, the refusal below 1 500 and above the cap — with the frozen dossier fixtures and B-DOSSIER-lite (items 73–86, §14, §7.7) (≈ 2.5–3 pw); the oasis and spring features at S0–S1 (item 111); §8.8's per-map zoom-out limit on the pyramid with §9.5's framing and the exports framed within it (item 116); §12's comfort-level timing at TOWN and CITY (item 119); volume 1's M1 schema — `Block.content`, `Block.overrides`, `HoodPlace`'s registry row, `DistrictContext`, `Recipe.product`, the three concerns' ids and the `S8.seed` stage id (file f item 345) — and the way-naming context's features in S13a with `hood.constants`' row (V01 §8.1; ≈ 0.5 pw inside the O9 line and the content line's naming grammar); volume 12's rig share — the metric registry and the calibration register with its lint (V12 §8; +1.75–2.25 pw) | the **D-5 protocol's first run** (diagnostic, §13.6) with its threshold panel; on B-CITY-lite (200 seeds × 4 water settings): 0 tier-6 omissions of requested features and degraded ≤ 5 %, plots with access 100 %, population ± 5 %; **the fusion gate re-run on B-CITY-lite's river, coast and relief configurations with the reordered stages** — pre-decided fallbacks: on time, §4.4's class-boundary move (growth stops at district-scale secondaries everywhere; lanes infill-only), then the CITY model budget re-declared at the measured p95 as a D-18 amendment for the owner's veto; on statistics, the infill band table gains a slope class (face mean slope < 5 %, 5–15 %, > 15 %) calibrated on NG's faces, and the gate re-runs; model within §12.3 at TOWN and CITY with the pool measurement (§12.3's pool rule and its pre-decided outcomes); the label-composition measurement (§8.9); the figure-ground metrics against MFCG's M-1 recoverability, contrast matrix, `ink` symbolisation census, label floors and counts and hairline fidelity (§8.3, §8.5, §9.4); B-ZOOM's role continuity across `ink`'s city → district switch; placement digests identical on Node x86 and in the nightly five-engine run; the walled share and extramural ribbon share in MFCG's band (§13.5); the between-seed dispersion against MFCG's and FTG's; the B-EDIT-lite identity fixtures (≥ 99.9 %); the document-size test (≤ 320 B per building at CITY) and the generated-town round trip — save → load → save byte-identical over the canonical form on B-CITY-lite's towns (§2.9); **a document saved by a test build labelled with an earlier output version opens as a frozen view with no mismatch message**; the control-continuity sweep; the parity report by the band rule; every district carries a complete `SeamContract`; the scripted tasks of §13.4 that M1 supports, keyboard-only included; the first-map, settle and re-raster runs at TOWN and CITY band bottom / default / top (§12.5); the model max clause at TOWN and CITY, judged on confirmed outliers (§12.3); the furniture and snap query round trip (§8.9); the sliced-raster census rows (§8.3); the pan-and-zoom run during an A2 export (§8.9, §12.7); the stamp-tile asset load (§8.10, §12.7); the stamp tiles' seam check (§8.3); the sliced-placement census row, and the export's placement stepped in class 4 during the pan-and-zoom export run (§8.3, §8.9); the pin-pass B-ZOOM fixture (§9.2); the harbour pick's measurement on B-CITY walled coastal seeds — p99 of harbour route ÷ the least-cost path with the wall ignored ≤ 1.5, and if it fails the detour guard becomes the default (§4.2 S3 (4), (7)); the SVG export's transient-list peak (§12.8); memory within §12.8's lines at TOWN and CITY on generated towns at pool sizes 0 and 3 (the load-verification case is M2a's); the font-feature test (§9.2); the SVG and PNG export budgets (§12.7); the bars §13.8's schedule gives M1, B-DOSSIER-lite green among them; the `ink` palette inside its corpus targets on the measurement render (§13.4, item 69); §5.5's accounted last resort (F-LAST) built on `@plat/api`'s worker host before M1's first public preview — OFF in CI, its host fault-injection suite (§5.5 (7)) green, the record and result-envelope seam settled with KI-3's consumer contract in M1's spec, `lastResort.budgetPer10k`'s first value measured on M1's first towns (KI-4) | 40.25–52.25 pw |
 | **M2a — the editing core** (D-7: before the second preset) | the log and the one replay fold over M1's document format; locks and pins; scoped faithful regeneration; the named actions (Regenerate keep settings, Adjust with the fate report, New random, Same kind new seed); undo / redo as logged events with per-session stacks, the independence check and unshared truncation (§7.4); per-document sessions (§7.4); load verification over M1's reader with both mismatch choices (§2.9 steps 3–4) and, with the keep, §6.4's link rule (a rebased town offered as its `.plat` file); replay with S13a per event (§7.3); dry-run validation with conflicts returned as actions; `setAttr`, `delete`, `merge`, `split`, `join`; the app's selection, context panel, lock and the keymap's pointer idioms; B-EDIT at 10³ (PR) and 10⁴ (nightly) with the oracle once per sequence; item 101's T9 `shape` and T10 `hold` on the canvas with the dry-run report's ghost, count badge and variations (≈ 1–1.5 pw); item 126's layout — the wide and medium classes only, the medium layout held at its 600 × 480 minimum (§1.1; volume 9's AP2) | O9 (a), (b), (d); the oracle's (i)–(iii) green on 10⁴ sequences; a CITY district undo ≤ 30 ms; per-edit validation and fixed-scope edit cost flat within ± 20 % from TOWN to CITY (METROPOLIS joins at M2b, which measures it); "recover from a mistaken regenerate" in one undo; the verification reference mix within §12.6's V + 10 %; open-to-editable within T(B) at TOWN and CITY, and the corrupt-cache fixture — a snapshot with one moved footprint and an unchanged `model.digest` reported and loaded by replay, never verified (§2.9 step 3); the records-mismatch fixture and the §6.2 (iii) keep-and-save gating fixture (§13.2); **a `keptSnapshot`-rebased town's link refused, its `.plat` file offered (§6.4)**; on the reference 300-edit CITY document, an edit made 100 ms after the state becomes editable applies within its §12.6 cost + 10 ms with pool size ≥ 1 (§2.9 step 3); memory at CITY while that document is load-verified, with a district regeneration and a Re-derive from S3 applied during it, within §12.8's line at pool sizes 0 and 3 — or §12.8's fallbacks applied; the rebased-document size test — a CITY document rebased by keeping the saved town, after 20 edits, ≤ 1.25 × the unrebased document, or §2.9's block-group fallback applied; the pipeline session of item 101's first-five-minutes test (§13.4), recorded and not gating | 10–13.5 pw |
@@ -22645,10 +22681,12 @@ licence, is pinned and is credited in a generated notices file, so the licence o
    seats also read the captured bundles of MFCG 12710731, VG 1.6.9 (itch 19365073), NG 1.2.2
    (itch 11441280), Fantasy Manor 1.0.0 (build 890), Dwellings (itch 17195045) and the FTG client of the 2026-09-25
    capture — to understand their logic, never to reuse it: no code, constant table, grammar, palette, word list or asset
-   was copied. What they wrote (`research/findings/code-*.md`, the critic `_critic-code.md` and `research/findings/code-impact.md`, which traces every adopted idea to its source) are research files behind the same firewall as every other finding, never an
+   was copied into the design or the product. What they wrote (`research/findings/code-*.md`, the critic `_critic-code.md` and `research/findings/code-impact.md`, which traces every adopted idea to its source) are research files behind the same firewall as every other finding, never an
    implementer's input; the checks of (2) and the scan of (5) stay in the build gate unchanged; and a mechanism the
    readings show to differ from an earlier inference of this document reaches it only as our own re-derivation,
    carrying (6)'s `(code)` provenance (items 33–61; J-A32.01). Design seats read those files — never a bundle (Appendix A).
+   Since 2026-12-23 no seat opens these programs again, out of respect for the wish of one of their makers, who has said
+   in public that he does not want his code given to an AI; what the readings found stays behind the same firewall (J866).
 2. **The implementer digest.** A digest seat writes `plat/docs/digest/` from the research: behaviours, measured numbers
    (each with its `baselines.json` id or finding reference) and the creators' stated ideas — no code excerpts, no
    reference word lists, grammars, palettes, tables or identifiers. A separate checker seat, which reads only the digest,
@@ -24621,7 +24659,7 @@ one mark, *superseded by* or *amended by*, and the governing row keeps the reaso
 | J-S8 | implementer inputs: the architecture set (the base, INDEX.md, the volumes their milestone builds), a checked digest, a separate repository, numbers-only baselines | §17.1, D-29 |
 | J-S9 | a hashed deny-list of tokens, ordered 3-grams, colour values and file bytes | §17.1 |
 | J-S10 | a proprietary default licence | §17.3, D-22 |
-| J-S11 | FTG's free BIG_TOWN and BIG_CITY sizes and no purchase — *amended by J164* (the owner's premium month, D-31) | D-31 |
+| J-S11 | FTG's free BIG_TOWN and BIG_CITY sizes and no purchase — *amended by J164* (the premium month, D-31) | D-31 |
 | J-S12 | 1 500 inhabitants as the base's floor and the village ceiling | §1.1, D-33 |
 | J-S13 | modest per-rung granularity and greenery modifiers in one `RungProfile` table | §1.1 |
 | J-S14 | economy, personality, stats and the family tree in the module, flagged for veto | D-32 |
@@ -70625,7 +70663,7 @@ record among them; and the edges of every mechanism here (V12 §3.16).
 | §6.4 | table versions, output versions, retention, stage isolation |
 | §11.1 (item 447) | the neutral measurement profile `MeasureInput` (V12 §2.2) |
 | §14 (item 521) | where the code lives |
-| D-2, D-5, D-30, D-31 | the historical packs' keys (V12 §3.10.3); the gates; METROPOLIS against MFCG and, from the owner's premium month, FTG (J164) |
+| D-2, D-5, D-30, D-31 | the historical packs' keys (V12 §3.10.3); the gates; METROPOLIS against MFCG and, from the premium month, FTG (J164) |
 | §2.7 `Enceinte.closure` and `.condition` (items 575, 114); II.7.3, II.7.5, II.7.6 (item 109); §4.11 | the enclosure, the underground profile, the crypt, catacomb and sweep metrics (V12 §2.2, V12 §3.4.2) |
 | §2.7 and §3.4 with item 110's `RetainingWall`, raised ways and deck plots (items 244, 245); §5.3's deck invariant | the profile's item-110 kinds; the `raised.*`, `retaining.*`, `deck.*`, `tier.*` metrics |
 | §13.2's T101-6 | the known-city fixtures' engine (V12 §3.14) |
@@ -70674,7 +70712,7 @@ T-V4-50, V06's T-V6-40, V11's T-V11-25), and item 110 (f)'s:
 Also out of scope: an editor sitting on the application itself (V09 §7.4 reuses only the protocol's shape); the game-master
 trial's running and its `TrialRecord` (V09 §7.6 — this volume enters its findings into the calibration record, V12 §2.14); SettlementForge's inputs (V08) — calibration
 never *targets* a dossier fact, reads dossier fields only as fixture inputs of its bars and guards (V12 §1b), and never
-re-signs the dossier row sets (§13.9 (7)); any FTG purchase beyond the owner's one premium month (D-31; J164, Q-V12-1).
+re-signs the dossier row sets (§13.9 (7)); any FTG purchase beyond the one premium month (D-31; J164, Q-V12-1).
 
 ## 1b Wiring table
 
@@ -71526,7 +71564,7 @@ buildings are its sample as recorded (V02 §7.4). The plan at M-1:
 | reference | settings | per setting | cost | note |
 |---|---|---|---|---|
 | MFCG (build 12710731) | sizes 40 / 80 / 130 with §13.5's plain options; size 80 with river and coast (stress, descriptive) | 10 plain (J-V12.3); 5 stress | ≈ 35 exports × ≈ 7 s wall | one load per seed (the JSON fetched by its URL key, the SVG saved from the app's export window); JSON, SVG and screenshot per seed |
-| FTG (server of the capture date) | the owner's signed-in account, slots in capture order: programme 1, BIG_TOWN and BIG_CITY, one capture with water options nearest `none` and two nearest `coast+river` each (§13.6 (2); J159, J163); programme 2, the premium month's 22 slots (J164); and the recorded family `capture/FTG/CITY`, the two earlier CITY payloads, one usable and one at a declared non-default setting in `sample.failed` | BIG_TOWN and BIG_CITY 10 each (4 `none`, 6 `coast+river`), METROPOLIS 4 (1 / 3), CITY 2 planned and 2 recorded, TOWN 2 (research-side numbers, no row) | 28 slots, one create each | each capture's resident count recorded |
+| FTG (server of the capture date) | the signed-in account, slots in capture order: programme 1, BIG_TOWN and BIG_CITY, one capture with water options nearest `none` and two nearest `coast+river` each (§13.6 (2); J159, J163); programme 2, the premium month's 22 slots (J164); and the recorded family `capture/FTG/CITY`, the two earlier CITY payloads, one usable and one at a declared non-default setting in `sample.failed` | BIG_TOWN and BIG_CITY 10 each (4 `none`, 6 `coast+river`), METROPOLIS 4 (1 / 3), CITY 2 planned and 2 recorded, TOWN 2 (research-side numbers, no row) | 28 slots, one create each | each capture's resident count recorded |
 | NG 1.2.2 | `medium`, templates area / street / square / ring | 5 | the vertex-capture sessions of `docs/CONFIDENCE.md` §6 #2 | declared, 0.35 m a model unit (V12 §2.2) |
 | VG 1.6.9 | V07 §7's tag sets | V07's counts | V07's recordings | V07's rows |
 | Fantasy Manor 1.0.0 (build 890) | the free frame | 41 buildings (as captured) | none new | counts only (V02 §7.4) |
@@ -71769,7 +71807,7 @@ report reads the rows whose `metricVersion` equals the running registry's.
 | reference and pinned build | our setting | rungs | what gates (role as §13.5 or the volume states) | tier |
 |---|---|---|---|---|
 | MFCG 12710731 | the matched population (V12 §3.5.5), water `none`, parity preset `MFCG` for P rows; stress rows at `coast+river` | TOWN (size 40), CITY (80), METROPOLIS (130) | street signature, walled and ribbon shares, anchors, gates, recoverability and streetwall ⟨M-1⟩, markets ⟨M-1⟩, draw style (`ink`), labels (weakness), variety (floor); cover, footprints and time descriptive | nightly; milestone |
-| FTG (server of each capture, request hash) | per rung and water setting at the size's nominal population (V12 §3.5.5), parity preset `FTG` | TOWN (BIG_TOWN), CITY (BIG_CITY), METROPOLIS (METROPOLIS, the owner's premium month; D-31, J164) | turning, junctions, runs, footprints, outline, towers and gates, water, trees (weakness), time (weakness), variety (floor); population and wealth descriptive | nightly; milestone |
+| FTG (server of each capture, request hash) | per rung and water setting at the size's nominal population (V12 §3.5.5), parity preset `FTG` | TOWN (BIG_TOWN), CITY (BIG_CITY), METROPOLIS (METROPOLIS, the premium month; D-31, J164) | turning, junctions, runs, footprints, outline, towers and gates, water, trees (weakness), time (weakness), variety (floor); population and wealth descriptive | nightly; milestone |
 | NG 1.2.2 (itch 11441280) | the base's bent cut on the same face shapes (M0, M1); a district opened at neighbourhood LOD (M5, §13.6 (2)'s search) | the neighbourhood band | bent-cut signature, junction angles (organic), blocks and template counts, court share, party walls, Moran (weakness), hood time | M0 spike; nightly from M1; M5 |
 | VG 1.6.9 (19365073) | V07's settings under the `VG` preset | THORP, HAMLET, VILLAGE | V07 §7's rows | V07's tiers from V-M4 |
 | Fantasy Manor (build 890) | the free frame, `FM` preset | the building band | V02 T-V2-31 | V02's tiers from M6c |
@@ -73774,7 +73812,7 @@ V-M4), and before the SettlementForge stage M-SF (V08, J-V8.39; item 529); its l
 
 ### 8.3 Risks, spikes and their pre-decided outcomes
 
-1. **Small reference samples make noisy bands** (FTG had three captures per size before the owner's premium month; ten
+1. **Small reference samples make noisy bands** (FTG had three captures per size before the premium month; ten
    per matched size and four at METROPOLIS after it). *Spike S-V12-1 (M-1, 1–2 days):*
    bootstrap the ten MFCG seeds per size — draw ten with replacement 1 000 times, recompute each target band, and count how
    often a fixed candidate value's verdict flips. *Pre-decided:* above 10 % of target rows flipping in over 5 % of draws,

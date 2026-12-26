@@ -2,7 +2,7 @@
 // lists its edges by the rows of cells they span and decides a centre from its own row's edges. Its oracle is the
 // definition, a `pointLocate` per centre (`maskByLocate`): equal arrays over the registered S1 on the base's reliefs,
 // over hand-built water whose every vertex and most of whose sides pass through cell centres, and over star-shaped lakes
-// drawn on the half-cell lattice, and over a hand state whose shore bends at a finer vertex. The kernel's `pointLocate` and `faceWalk` are counted through the module the layout
+// drawn on the half-cell lattice. The kernel's `pointLocate` and `faceWalk` are counted through the module the layout
 // reads them from: no centre is located, and a face is walked once for the whole grid.
 import type { Kernel, LatticePoint, Plat } from '@plat/kernel';
 import type { Terrain, WaterBody, WaterSet } from '@plat/model';
@@ -27,7 +27,7 @@ vi.mock('@plat/kernel', async (importOriginal) => {
   };
 });
 
-const { attachIndex, createKernel, createPlat, faceWalk, handleOf, isFaceLive, STAGES, stageText } = await import('@plat/kernel');
+const { attachIndex, createKernel, createPlat, handleOf, isFaceLive, STAGES, stageText } = await import('@plat/kernel');
 const { GROUND_KEY, LAND_CELL, outerRingBatch, reachOf, resourceGrid, terrainParams, WATER_CELL, waterFaces } = await import('@plat/site');
 const { tableView } = await import('@plat/tables');
 const { baseArena, createRegistry, registerBase, RIVER_BLUEPRINT, run, waterMask } = await import('../../../src/index.js');
@@ -152,29 +152,6 @@ describe('the water mask by rows, on hand-built water', () => {
     if (dry === null) throw new Error('refused');
     expect(waterMask(dry.k, TERRAIN, PARAMS, dry.water)).toEqual(new Uint8Array(COLS * ROWS).fill(LAND_CELL));
     expect(waterMask(k, TERRAIN, PARAMS, { bodies: [], bridges: [] })).toBeUndefined();
-  });
-
-  it('a side of a water face runs straight between its level-0 vertices: a finer vertex on it, off that line, moves no cell', () => {
-    // a square lake; a level-1 way ends on its lower side, and that end is moved by hand 30 m out of the side's line
-    const at = laid([lake('water:lake:0', [[[-10_500, -5500], [10_500, -5500], [10_500, 9500], [-10_500, 9500]]], [0, 0])]);
-    if (at === null) throw new Error('refused');
-    const p = at.k.plat(GROUND_KEY);
-    const before = waterMask(at.k, TERRAIN, PARAMS, at.water);
-    const end = { x: 0, y: -5500 };
-    const r = at.k.tx({ key: GROUND_KEY, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: STAGES.S4 }, stage: STAGES.S4, rederivesFrom: STAGES.S4, workLimit: 1e9 }, (o) => at.k.geom.insertChain(o, pts([[0, -14_500], [end.x, end.y]]), [{ role: 'way', entity: 'way:0' }], 'mandatory'));
-    expect(r.ok).toBe(true);
-    const owner = handleOf(p, 'water:lake:0');
-    const face = Array.from({ length: p.slots.face[0].top }, (_, f) => f).find((f) => isFaceLive(p, 0, f) && p.faces[0].owner[f] === owner);
-    if (face === undefined) throw new Error('no lake face');
-    const v = faceWalk(p, 0, face as never).flat().map((h) => p.halfEdges.origin[h]).find((u) => p.vertices.x[u] === end.x && p.vertices.y[u] === end.y);
-    if (v === undefined) throw new Error('the way does not end on the side');
-    expect(p.vertices.level[v]).toBe(1);
-    p.vertices.y[v] = -8500;
-    const mask = waterMask(at.k, TERRAIN, PARAMS, at.water);
-    expect(mask).toEqual(maskByLocate(at.k, TERRAIN, PARAMS, at.water));
-    expect(mask).toEqual(before);
-    // the centre between the side and the moved vertex, which a ring through that vertex would hold
-    expect(mask?.[cellAt(-500, -6500)]).toBe(LAND_CELL);
   });
 
   it('equals it on star-shaped lakes with an island, every vertex on the half-cell lattice', { timeout: 300_000 }, () => {

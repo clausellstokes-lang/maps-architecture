@@ -1,0 +1,55 @@
+diff --git a/plat/packages/layout/src/growth/capacity.ts b/plat/packages/layout/src/growth/capacity.ts
+index 87b15c40..c83d3d42 100644
+--- a/plat/packages/layout/src/growth/capacity.ts
++++ b/plat/packages/layout/src/growth/capacity.ts
+@@ -431,7 +431,8 @@ export function capacityStep(state: GrowthState, k: number, streams: GrowthStrea
+   const site = state.slice.site;
+   const stagesHa = site.land.stagesHa.slice();
+   stagesHa[k - 1] += quot(extra, HA_CM2, 'count', 'top-up ha');
+-  const grown = stageBoundary(state.field, k, { stagesHa }, { enclosure: b.set.selected, ...(b.spanReachCm === undefined ? {} : { spanReachCm: b.spanReachCm }) });
++  // A ribbon grows on over the field its own boundary was laid by (its cost along the gate roads); every other stage over T.
++  const grown = stageBoundary(b.ribbon === true ? b.source : state.field, k, { stagesHa }, { enclosure: b.set.selected, ...(b.spanReachCm === undefined ? {} : { spanReachCm: b.spanReachCm }) });
+   const rungs: BudgetRung[] = [{ cause: 'F-BUDGET-STAGE', rung: 'top_up', shortfallCm2: check.shortfallCm2 }];
+   // The rim's streets continue the stage's acceptance index (§6.3; no lineage key reused).
+   const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });
+diff --git a/plat/packages/layout/test/growth/s5cd/ribbon.test.ts b/plat/packages/layout/test/growth/s5cd/ribbon.test.ts
+new file mode 100644
+index 00000000..aba6b0bb
+--- /dev/null
++++ b/plat/packages/layout/test/growth/s5cd/ribbon.test.ts
+@@ -0,0 +1,35 @@
++// M0-c-05 (M0-c-04 S10): a ribbon is laid over a field of its own (the cost along the gate roads), so its top-up grows it
++// over that field; every other stage's top-up reads T as the stage's own roads left it.
++import { describe, expect, it, vi } from 'vitest';
++import type { StageBoundary } from '../../../src/growth/boundary.js';
++import type { Field } from '../../../src/index.js';
++
++const asked: Field[] = [];
++vi.mock('../../../src/growth/boundary.js', async (original) => {
++  const real = await original<typeof import('../../../src/growth/boundary.js')>();
++  return { ...real, stageBoundary: (...args: Parameters<typeof real.stageBoundary>) => (asked.push(args[0]), real.stageBoundary(...args)) };
++});
++const { flatFixture } = await import('../../../src/index.js');
++const { capacityCheck, capacityStep } = await import('../../../src/growth/capacity.js');
++const { growthStreams } = await import('../../../src/growth/proposals.js');
++const { grownRun } = await import('./support.js');
++
++describe("S5d's top-up reads the field its stage was laid by", () => {
++  it("a ribbon's own, and T for any other stage", { timeout: 120_000 }, () => {
++    for (const ribbon of [true, false]) {
++      const state = grownRun(flatFixture(1, { frameAreaHa: 400, walledHa: 60 })).run.state;
++      const k = state.stages.length;
++      const { ribbon: _own, ...b } = state.stages[k - 1].boundary as StageBoundary;
++      // A field that is not T: the one the stage began with, as an object of its own.
++      const own: Field = { ...b.source };
++      state.stages[k - 1].boundary = { ...b, source: own, ...(ribbon ? { ribbon } : {}) };
++      const need = capacityCheck({ state, k }).landByBand.map((l) => l * 1.3);
++      asked.length = 0;
++      const r = capacityStep(state, k, growthStreams(state.slice), { demand: { bandsCm2: need } });
++      expect(r.ok && r.value.topUp).toBe('grown');
++      expect(asked.length).toBe(1);
++      expect(asked[0] === own).toBe(ribbon);
++      expect(asked[0] === state.field).toBe(!ribbon);
++    }
++  });
++});

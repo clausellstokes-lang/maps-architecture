@@ -5,7 +5,7 @@
 // for a non-⟨M-1⟩ cell without a row, `fail` "⟨M-1⟩ row missing" for an ⟨M-1⟩ one, `reported` for a descriptive row,
 // `notApplicable` for V12's forms. On that report the harness applies §13.5's row-specific bands (`override`, N-d):
 //   cut.sigma      σ within ± 0.02 of the row's value (its p50), plain and ring faces (§16 M0 (b));
-//   cut.fillet     the fillet share within ± 0.05 of the row's value (§13.5);
+//   cut.fillet     the fillet share within ± 0.05 of the row's value (§13.5); in phase b of the recorded faces' own cuts (`recordedFillet`);
 //   cut.cornerMid  the row reported beside ours (C-0081); the clause itself is absolute — ours ≥ 0.80 — and judged
 //   cut.arrival85  on ours with no row (C-0073); likewise ours ≥ 0.95;
 // and the distributions (block.area, cut.length) keep the band rule's distribution clause (ours ≤ 1.25 × the row's
@@ -151,6 +151,18 @@ function clauseOf(r: ParityRow, key: string, gating: boolean, rows: readonly Bas
 export function reportClauses(report: ParityReport, ours: ParityOurs, rows: readonly Baseline[], gate: (metric: string, key: string) => boolean): Clause[] {
   if (report.rows.length !== ours.entries.length) throw new Error(`bentcut-ng: ${String(report.rows.length)} report rows for ${String(ours.entries.length)} entries (one NG row per entry expected)`);
   return report.rows.map((r, i) => clauseOf(r, ours.entries[i].key, gate(r.metric, ours.entries[i].key), rows));
+}
+
+/**
+ * Phase b's fillet clause: our share within ± 0.05 of the reference's OVER THE CUTS INSIDE THE RECORDED FACES, the set our cuts are
+ * made on (111 of 239, 0.464), not of the row's, which counts every street of its maps (0.538; J857). The row stays in the note.
+ */
+export function recordedFillet(c: Clause, recorded: number | null): Clause {
+  if (c.ours === null || (c.verdict !== 'pass' && c.verdict !== 'fail')) return c;
+  if (recorded === null) return { ...c, verdict: 'fail', note: 'no recorded cut with a fillet to compare with (fail-safe)' };
+  const [lo, hi] = [recorded - FILLET_TOL, recorded + FILLET_TOL];
+  const row = c.reference === null ? '' : `; the row, every street: ${String(c.reference)}`;
+  return { ...c, verdict: c.ours >= lo - 1e-12 && c.ours <= hi + 1e-12 ? 'pass' : 'fail', reference: recorded, band: { lo, hi }, note: `fillet share within ± 0.05 of the reference's on the recorded faces (J857)${row}` };
 }
 
 /** An absolute clause on ours (C-0073): pass when the share is at least the bound; notApplicable on no cut. */

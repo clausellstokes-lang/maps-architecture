@@ -1,0 +1,35 @@
+diff --git a/plat/packages/layout/src/siting/rounded.ts b/plat/packages/layout/src/siting/rounded.ts
+index 5ed30e4c2..7a47d7d18 100644
+--- a/plat/packages/layout/src/siting/rounded.ts
++++ b/plat/packages/layout/src/siting/rounded.ts
+@@ -184,6 +184,21 @@ function widest(adjacency: Int32Array, sources: readonly number[], value: Float6
+  * part that the rounding cut off joins again, whole, as the level falls past the neck that led to it.
+  */
+ export function roundSelection(field: Field, chosen: Uint8Array, opts: RoundOptions): Rounded {
++  if ((globalThis as any).__CURE === 0) return roundOnce(field, chosen, opts, null);
++  let more: Uint8Array | null = null; let out = roundOnce(field, chosen, opts, null);
++  const { water } = field.lattice;
++  for (let g = 0; g < 12 && water.includes(1); g += 1) {
++    const sp = spannedWater(field, out.selected, opts.reachCm); let fresh = 0;
++    const next: Uint8Array = more === null ? new Uint8Array(sp.length) : more.slice();
++    for (let i = 0; i < sp.length; i += 1) if (sp[i] === 1 && next[i] === 0) { next[i] = 1; if (out.selected[i] === 0) fresh += 1; }
++    (globalThis as any).__CURED = [...((globalThis as any).__CURED ?? []), fresh];
++    if (fresh === 0) break;
++    more = next; out = roundOnce(field, chosen, opts, more);
++  }
++  return out;
++}
++
++function roundOnce(field: Field, chosen: Uint8Array, opts: RoundOptions, more: Uint8Array | null): Rounded {
+   const { lattice } = field;
+   const { interior, water, rim, adjacency } = lattice;
+   const { reachCm, keep } = opts;
+@@ -192,7 +207,7 @@ export function roundSelection(field: Field, chosen: Uint8Array, opts: RoundOpti
+   if (water.includes(1)) {
+     const open = landShare(field, chosen, reachCm, true);
+     const spanned = spannedWater(field, chosen, reachCm);
+-    for (let i = 0; i < n; i += 1) if (water[i] === 1 && spanned[i] === 0) share[i] = Math.min(share[i], open[i]);
++    for (let i = 0; i < n; i += 1) if (water[i] === 1 && spanned[i] === 0 && more?.[i] !== 1) share[i] = Math.min(share[i], open[i]);
+   }
+   for (let i = 0; i < n; i += 1) {
+     if (interior[i] !== 1) share[i] = NaN;

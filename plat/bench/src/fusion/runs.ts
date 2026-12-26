@@ -66,6 +66,8 @@ export interface FixtureSize {
   readonly frameHa?: number;
   /** The walled land (ha); default §12.2's 220. */
   readonly walledHa?: number;
+  /** The town's walls; default the rung's row (`BaseBlueprint.rings`). */
+  readonly rings?: BaseBlueprint['rings'];
   /** The base's river fixture (M0-x-04's RIVER_BLUEPRINT site and terrain) in place of the flat one — a probe's and a
    * test's reading of the harness on water and bridge faces (N-59; C-0437 (4)); the gate's runs are flat (C-0264 (3)). */
   readonly river?: boolean;
@@ -77,6 +79,7 @@ export function fixtureBlueprint(size: FixtureSize = {}): BaseBlueprint {
     ...(size.river === true ? RIVER_BLUEPRINT : FLAT_BLUEPRINT),
     size: { ...FLAT_BLUEPRINT.size, ...(size.frameHa === undefined ? {} : { areaHa: size.frameHa }) },
     ...(size.walledHa === undefined ? {} : { walledHa: size.walledHa }),
+    ...(size.rings === undefined ? {} : { rings: size.rings }),
   };
 }
 

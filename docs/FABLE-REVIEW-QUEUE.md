@@ -13,7 +13,7 @@ produced. Everything else is listed here and carries a marker line in the file i
 - **B — Opus-role work no Fable seat has checked yet.** Readers, measurements, surveyors, verifiers and tool changes that
   landed after the relevant Fable critic had run (or whose Fable check was itself a stand-in).
 
-**When Fable is available (2026-09-27: it is):** run `Workflow({ scriptPath: "/Users/cstokes/Desktop/Maps/workflows/15-fable-review-b.js", args: { "maxLanes": 4, "date": "<today>" } })`
+**The run this queue was made for is over (stopped on 2026-09-27) and is not run again. It was:** `Workflow({ scriptPath: "/Users/owner/Desktop/Maps/workflows/15-fable-review-b.js", args: { "maxLanes": 4, "date": "<today>" } })`
 (the extension of `05-fable-review.js` to every family in this queue; `args.families` selects area seats, `run: "sf"` reviews the
 dossier-survey rows once the survey has landed). Area reviewers (per part: the fix-all rows and the amendments-b/hand-fix rows; red team;
 code readings; evidence; integration; manager and corpus; sf) and one reconciler review every PENDING row, apply corrections by

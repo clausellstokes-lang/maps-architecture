@@ -37,14 +37,19 @@ M0-c-01 S6 and M0-c-05 S6 as the pattern (python3: the `rounds` list; read both 
   packages/kernel/test/arr/bands (closing.test.ts ×2, dryrun.test.ts, hardening-s15.test.ts, restage.test.ts ×2); Q191 —
   seed-dependent, the same item's derived.test.ts 'bent lanes and slits …' at full strength at seeds 2 and 4 (the session's batch 3);
   Q282 — seed-dependent, testkit's arr-bands/agreement-corridor.test.ts 'the built blocks and the bands, by attraction' (seed
-  20261223; M0-a-09 S23); on a base older than f5edbc58 also derived.test.ts 'straight lanes …' and testkit's
-  arr-bands/agreement-tilerings.test.ts; Q211 and Q212 — seed-dependent, kernel/test/arr/booleans-buffers/buffer.test.ts's
-  property over random chains and testkit's arr-booleans-buffers/agreement-buffer.test.ts's cap on insertChain's refusals; Q226 —
-  seed-dependent, kernel/test/insert/step3-5/bfuzz.test.ts's mandatory chains (the test's judge, not the router); Q263 —
-  seed-dependent, kernel/test/warp/bfuzz.test.ts (seed 1797976715; M0-a-13 S4 fixes it); J176 — bench/test/calibrate, host and
+  20261223) and 'a dead-end spine on a spine-less boundary' (seed 177365909; both M0-a-09 S23); on a base older than f5edbc58 also derived.test.ts 'straight lanes …' and testkit's
+  arr-bands/agreement-tilerings.test.ts; on a base older than e7a78d2d also two seed-dependent tests of M0-a-08's
+  (kernel's arr/booleans-buffers/buffer.test.ts, testkit's arr-booleans-buffers/agreement-buffer.test.ts); on a base older than c9993a748 also Q226 —
+  seed-dependent, kernel/test/insert/step3-5/bfuzz.test.ts's mandatory chains (the test's judge, not the router); on a base older than 217a6779f
+  also Q263 — seed-dependent, kernel/test/warp/bfuzz.test.ts (seed 1797976715; fixed by M0-a-13 S4); J176 — bench/test/calibrate, host and
   timing (the owner's MacBook Air as the reference machine); bench/test/site/summary.test.ts's canary (J772 (7): no seat re-runs
-  or edits a summary); Q202 — the seven 'later rungs' cases of packages/layout/test/enceinte/s5seeds.test.ts, at FULL strength
-  only (M0-c-02 S7 fixes them); Q229 — three tests that stand at vitest's 5 000 ms default on a slow container, base and tree
+  or edits a summary); Q296 — packages/layout/test/growth/s5cd/trim.test.ts, 'the trim on the runs the
+  closing check met' (two cases); Q295 — packages/kernel/test/arr/bands/derived.test.ts, 'straight lanes on B-FUZZ's chord networks'
+  (seed 40507, full strength; M0-a-09 S23); Q332 — the same folder's ladderfuzz.test.ts, 'main ladder at seed
+  20261112' at full strength alone (M0-a-05 S22 LINE 4); on a tree with c9993a748 or wip/kernel-base but without 2f2502071 also ladder.test.ts ×3,
+  ladderfuzz.test.ts ×2 and derived.test.ts at seed 279049297 (old counts); on a tree with c9993a748 also packages/kernel/test/arr/booleans-buffers/buffer.test.ts
+  'Q211: the chain the scratch overlay finds no route on …' (it expects a refusal S18 cured), Q346 — packages/testkit/test/kernel/arr-booleans-buffers/agreement-buffer.test.ts at
+  PLAT_FUZZ_SEED=1798215468 with 1 000 runs, and Q329 — kernel/test/arr/bands/bfuzz.test.ts at PLAT_FUZZ_SEED=3; Q229 — three tests that stand at vitest's 5 000 ms default on a slow container, base and tree
   alike: packages/kernel/test/facade/stubs.test.ts 'every notBuilt … is a refused row's site …', packages/layout/test/growth/s5cd/growth.test.ts 'on a bent arterial at growthArea's spacing …' and
   packages/layout/test/siting/lattice.test.ts 'on flat ground away from the plaza each edge costs its length …' (the session's batch 3 and M0-c-05 S9).
 
@@ -54,7 +59,7 @@ another lawful input, a file outside the owns, a missed second site of the same 
 FOLDER/review.md with numbered changes. Fold every one that stands; say why for each that does not.
 
 **F. Deliver.** FOLDER holds README.md (what each line rests on, the measurements, what was left out and why, the open
-questions each with your recommendation), spec-<ID>-<TAG>.json per entry, review.md and the measured output that is quoted. Commit
+questions each with your recommendation, every new fault you met with its class by ledger row J870: 1 it matters, 2 rare or hidden, 3 tests, tools, records), spec-<ID>-<TAG>.json per entry, review.md and the measured output that is quoted. Commit
 FOLDER alone (never plat/) on top of the design branch's head and push it to NEW. Then ONE message to PARENT with the
 claude-code-remote send_message tool, at most 3 000 characters, in plain sentences: per entry its lines (row, defect, fix, shift
 or not), the questions that need the parent's ruling with your recommendation, NEW @ <hash>. Then stop until the parent writes.

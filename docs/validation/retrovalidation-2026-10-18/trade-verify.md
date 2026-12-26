@@ -5,7 +5,7 @@ Lane: retrovalidation/trade-verify (opus; J390, Fable-checked). Verifier seat un
 ## Method
 
 - Read `research/sf/trade-system.md` whole (1,307 lines) before characterizing.
-- Host: `/home/user/clausellstokes-lang/settlement-engine`, HEAD = `81f1cd963553f226b222714914ff34584e9911b8` (read from `.git/HEAD` → `refs/heads/master`; no git command run). Read-only.
+- Host: `settlement-engine`, HEAD = `81f1cd963553f226b222714914ff34584e9911b8` (read from `.git/HEAD` → `refs/heads/master`; no git command run). Read-only.
 - Every cited host path:line opened with `sed -n`; every count recomputed with `wc -l` / `grep -c`; every quoted phrase re-found with `grep`.
 - Findings recorded as they were found (below). Read-only probes (`node`, importing host modules from the scratchpad, nothing written to the host): `normalizeGood` over 22 labels (catalog rows, service exports, stress imports, transit and slave labels); `INSTITUTION_FINISHED_GOODS_DEMAND`; `SUPPLY_CHAIN_NEEDS` per-group chain counts; `generateEconomicState` for the §3.5 probe town on road / crossroads / mountain_pass / port / isolated under a stub seeded RNG (reproduces seat B: identical exports on the four connected classes, Moderate / Comfortable / Moderate / Comfortable / Poor, isolated town 11 exports + one finished-goods import).
 - Status: COMPLETE.

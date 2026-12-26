@@ -2,7 +2,7 @@
 
 > Fable-reviewed 2026-10-18: PASS-WITH-CORRECTIONS — the substance holds at 81f1cd96; 20 verifier findings accepted (5 amended), 4 own findings fixed, 0 readings overturned (lane retrovalidation/prosperity; J392)
 
-Synthesis seat `research/sf-prosperity`. Host: `/home/user/clausellstokes-lang/settlement-engine` at `origin/master`
+Synthesis seat `research/sf-prosperity`. Host: `settlement-engine` at `origin/master`
 `81f1cd96`, read-only (HEAD detached, tree clean; nothing written there). Map module: `/home/user/maps-architecture` at
 `7d7f562`. Two reading seats returned structured readings: a CODE seat (16 mechanisms; it ran the preset table and the
 ladders from its scratchpad) and a DOCS seat (19 mechanisms; every document claim checked against code; it ran the preset

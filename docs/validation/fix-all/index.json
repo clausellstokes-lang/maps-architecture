@@ -3323,7 +3323,7 @@
   "claim": "Human-subject criteria have no subjects, and D-5 has no protocol",
   "claim_full": "Human-subject criteria have no subjects: O16 (c) \"≥ 90 % of testers\" and S2's blind preference test with n ≥ 20 raters presuppose a tester pool, but the program has one human, the owner; D-5 makes the owner's eye the acceptance for \"mastered\" without a protocol.",
   "required_change": "Replace tester counts with scripted task checks (actions and time per task, measured by the browser harness); move preference testing into the written D-5 protocol (IMP-4) with the owner as the declared rater.",
-  "evidence": "ARCH §15.2 O16 full (c), S2 row (by reference to IMPROVEMENTS §3.2), D-5; IMPROVEMENTS O16 (c), S2; owner profile in `docs/OWNER-INSTRUCTIONS-2026-09-25.md` (\"I know nothing about coding\"; all judgment delegated).",
+  "evidence": "ARCH §15.2 O16 full (c), S2 row (by reference to IMPROVEMENTS §3.2), D-5; IMPROVEMENTS O16 (c), S2; owner profile in `docs/OWNER-INSTRUCTIONS-2026-09-25.md` (all judgment delegated).",
   "staged_by_owner": false,
   "note": "",
   "batch_hint": "S1"

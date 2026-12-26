@@ -12,7 +12,7 @@ capture pass, so every recorded count in `captures/manor/**` was produced by thi
 minified** (readable identifiers, one statement per line) · **application metadata** name "Fantasy Manor", package
 `com.watabou.manor`, version 1.0.0, build 890 · **class map** `scratchpad/code/manor/classes.tsv` · **per-class extracts**
 `scratchpad/code/manor/classes/` · **extraction script** `scratchpad/code/manor/extract.py`
-(scratchpad = `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/`).
+(scratchpad = `/private/tmp/claude-502/-Users-owner-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/`).
 
 **Grades.** `[READ]` = seen in the bundle (class and method named); `[INFERRED]` = our reconstruction or a consequence we
 derived; `[STATED]` = the author's words elsewhere; `[CHECKED]` = a rule read in the bundle, restated in our own words as a
@@ -656,7 +656,7 @@ therefore CONFIRMED by this seat's own reading and execution. PLAUSIBLE stays PL
 restatement's statistics, the stone survivorship, the crash's visible effect); the timing is released as a restatement
 measurement (evidence gate, J-Fcode-5). No correction is needed. Note: §9's scratchpad path names the reader session; the
 extracts and harness this review used are the mirror at
-`/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/code/manor/`.
+`/private/tmp/claude-502/-Users-owner-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/code/manor/`.
 
 ## Fable review (2026-09-27) — B-code/manor (critic)
 

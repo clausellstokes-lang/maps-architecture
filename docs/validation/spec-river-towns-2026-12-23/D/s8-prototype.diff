@@ -1,0 +1,388 @@
+diff -ru s7/plat/packages/layout/src/enceinte/trace.ts fix/plat/packages/layout/src/enceinte/trace.ts
+--- s7/plat/packages/layout/src/enceinte/trace.ts	2026-12-22 19:29:41.421033607 +0000
++++ fix/plat/packages/layout/src/enceinte/trace.ts	2026-12-22 20:10:12.075069581 +0000
+@@ -29,13 +29,15 @@
+ import { err, simplify, STAGES, type Cm, type Kernel, type KernelResult, type KernelTx, type LatticePoint, type PlatKey, type Polygon, type StageId, type VertexRef } from '@plat/kernel';
+ import type { Enceinte, Gate, GateSite, Id, Reservation, Terrain, WaterSet } from '@plat/model';
+ import { classifyArcs } from './closure.js';
+-import { bandBreaches, bandLimit, ccw, d2, departure, distToRing, footOn, lat, openRing, sideDeparture, sideHolds, TOUCH_CM } from './plane.js';
++import { bandBreaches, bandLimit, ccw, d2, departure, distToRing, footOn, lat, openRing, segD2, sideDeparture, sideHolds, TOUCH_CM } from './plane.js';
+ import { keepsFloor, pinFloors, pullAndPin, smoothKeptSimple, smoothPinned, terrainCost, untangle, type Pulled } from './pull.js';
+ import { defectOf, placePins, reoffset, rungVerdict, unionOuter } from './rungs.js';
+ import type { EnceinteContext, EnceinteStrategy, TraceOptions, TracePolicy, Traced, TraceReport, WallRung, WaterGate, XY } from './types.js';
+ import { arenaVertices, crossWater, generated, GROUND, waterGateOf, waterRings } from './water.js';
+ import { wetSides, type WetSides } from './wet.js';
+ 
++const T = (tag: string, d: unknown): void => { (globalThis as unknown as { __T?: (t: string, d: unknown) => void }).__T?.(tag, d); };
++
+ /** The registered name of the base's strategy (§4.12). */
+ export const ENCEINTE_STRATEGY_ID = 'base';
+ 
+@@ -133,6 +135,7 @@
+ ): KernelResult<Enceinte & { readonly traced: Traced }> {
+   if (policy.waterfront !== 'open') throw new Error(`notBuilt('M1'): the ${policy.waterfront} waterfront and its quay-access and sea gates (§4.4 *Water and the waterfront*; §4b; C-0087)`);
+   if (policy.placement !== 'aroundAll') throw new Error(`notBuilt('M1'): an aroundStage trace, an open chain anchored on the previous enceinte (§4.4; §4b)`);
++  T('args', { a: [boundary, gateSites, reservations, terrain, water, policy], opts, epoch: ctx.epoch, plat: k.plat(opts.key ?? GROUND) });
+   const arena = opts.key ?? GROUND;
+   const stage = opts.stage ?? 1;
+   const encId: Id = opts.enceinteId ?? `enceinte:${String(stage)}`;
+@@ -172,6 +175,7 @@
+   // (2) Pull and pin. Each gate holds its floor (C-0505; Q173): the pulled trace crosses each arterial as the picked
+   // boundary did, so neither the pull nor the smoothing closes the line into a spike at a gate — the simplify's floor
+   // (100°) there, or the boundary's own angle where that is sharper.
++  T('in', { encId, stage, ring0, gates: gateSites.map((g) => ({ o: g.ordinal, at: g.at })), ring, pins: [...pins], keep: [...crossed.keep], crossings: crossed.crossings, waters, core, band });
+   const mask = pinMask(ring, pins);
+   const floors = pinFloors(ring, pinMask(ring, gatePins), cells.minAngleCdeg);
+   const floorAt = new Map<string, number>();
+@@ -183,6 +187,8 @@
+   // (3) Smooth, then F-WALL's trace rungs where the smoothed trace self-touches or crosses the core. The band is held
+   // against the boundary as given (`ring0`), never the ring after the water splice (C-0232 (3)).
+   let line: LatticePoint[] = openRing(smoothPinned(pulled.line, mask, cells.smoothPasses, ring0, band, barred, wet, floors));
++  T('pulled', { line: pulled.line, off: pulled.offsetsCm });
++  T('smooth', { line });
+   const rungs: WallRung[] = [];
+   let pull: Pulled = pulled;
+   // A line whose angle at a gate is under the gate's floor does not hold either (C-0505: the rung's line crosses that
+@@ -200,6 +206,7 @@
+     const re = reoffset(l, band, on, core);
+     const reWhy = re.ok ? accept(re.value) : re.detail === 'fixed' ? 'pin_lost' : 'empty';
+     rungs.push(reWhy === null ? { rung: 'reoffset', cause, radiusCm: band, held: true } : { rung: 'reoffset', cause, radiusCm: band, held: false, why: reWhy });
++    T('reoffset', { why: reWhy, det: re.ok ? null : re.detail, from: l, line: re.ok ? re.value : null });
+     if (re.ok && reWhy === null) return re.value;
+     const un = unionOuter(l, on, core);
+     let unWhy: WallRung['why'] | null = un.ok ? null : un.detail === 'fixed' ? 'pin_lost' : 'empty';
+@@ -208,6 +215,7 @@
+       cand = simplifyInBand(un.value, ring0, band, cells, barred, pins, floorAt) ?? un.value;
+       unWhy = accept(cand);
+     }
++    T('union', { why: unWhy, raw: un.ok ? un.value : null, line: cand });
+     rungs.push(unWhy === null ? { rung: 'union_simplify', cause, radiusCm: 0, held: true } : { rung: 'union_simplify', cause, radiusCm: 0, held: false, why: unWhy });
+     return unWhy === null && cand !== null ? cand : null;
+   };
+@@ -226,18 +234,19 @@
+     // — the insertion would attract them together, §3.6 step 2). The first line that passes every check of a rung's trace (`rungVerdict`) is
+     // taken; a boundary as given that itself fails them keeps the refusal below, the later rungs' class (M1, C-0085).
+     const fixedKeys = new Set<string>([...gatePins, ...crossed.crossings.flatMap((c) => [c.entry, c.exit, ...c.course].map((q) => key(q)))]);
+-    const idx = fixed === null ? mergedNear(ring, fixedKeys, wet) : [];
++    const stepped = new Map<number, LatticePoint>();
++    const idx = fixed === null ? mergedNear(ring, fixedKeys, wet, stepped) : [];
+     const bases: { ring: LatticePoint[]; mask: Uint8Array; pinPoints: LatticePoint[]; pulled: Pulled; floors: Float64Array }[] = [];
+     if (fixed === null) {
+-      bases.push({ ring, mask, pinPoints, pulled, floors });
+-      if (idx.length < ring.length) {
+-        const r2 = idx.map((i) => ring[i]);
+-        const offs = idx.map((i) => pulled.offsetsCm[i]);
++      if ((globalThis as any).__SKIP0 !== true) bases.push({ ring, mask, pinPoints, pulled, floors });
++      if (idx.length < ring.length || stepped.size > 0) {
++        const r2 = idx.map((i) => stepped.get(i) ?? ring[i]);
++        const offs = idx.map((i) => (stepped.has(i) ? 0 : pulled.offsetsCm[i]));
+         bases.push({
+           ring: r2,
+           mask: Uint8Array.from(idx.map((i) => mask[i])),
+           pinPoints: r2.filter((q) => pins.has(key(q))),
+-          pulled: { line: idx.map((i) => pulled.line[i]), offsetsCm: offs, moved: offs.filter((o) => o !== 0).length, maxOffsetCm: Math.max(0, ...offs.map((o) => Math.abs(o))) },
++          pulled: { line: idx.map((i) => stepped.get(i) ?? pulled.line[i]), offsetsCm: offs, moved: offs.filter((o) => o !== 0).length, maxOffsetCm: Math.max(0, ...offs.map((o) => Math.abs(o))) },
+           floors: pinFloors(r2, pinMask(r2, gatePins), cells.minAngleCdeg),
+         });
+       }
+@@ -249,6 +258,7 @@
+       for (const { p, smooth } of retries) {
+         const again = smooth ? openRing(smoothKeptSimple(p.line, b.mask, cells.smoothPasses, ring0, band, barred, wet, b.floors)) : openRing([...b.ring]);
+         const why = accept(again);
++        T('retry', { base: bases.indexOf(b), i: retries.findIndex((q) => q.p === p && q.smooth === smooth), why, line: again, p: p.line });
+         const cand = why === null ? again : why === 'self_touch' || why === 'core' ? rungsOn(again, why, b.pinPoints) : null;
+         if (cand !== null) {
+           fixed = cand;
+@@ -261,6 +271,7 @@
+       return { ok: false, code: 'E_SELF_INTERSECT', detail: `F-WALL: the trace ${defect === 'core' ? 'crosses the core' : 'touches itself'} after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)` };
+     }
+     line = fixed;
++    T('fixed', { line });
+   }
+ 
+   // The topology-preserving simplify: the water and the reservations its obstacles, the pins kept, and held within the
+@@ -321,6 +332,7 @@
+     }
+   });
+   const chain = { role: 'wall', entity: encId };
++  T('final', { line, pinned, knots, plat: k.plat(arena) });
+   const committed = k.tx(l1Spec(arena, opts.batchStage ?? STAGES.S5), (o) => {
+     const ins = k.geom.insertChain(o, line, [chain], 'mandatory', { closed: true, pinned, knots });
+     if (!ins.ok) return err(ins.code, ins.detail);
+@@ -354,6 +366,7 @@
+     if (wetEdge !== null) return err('E_INVARIANT', `water: the committed wall edge ${wetEdge} lies over water or a reservation and carries no wall_gate (§4.4 *Water and the waterfront*; N-54 (1))`);
+     return { ok: true, value: ins.value, warnings: ins.warnings };
+   });
++  T('committed', { ok: committed.ok, code: committed.ok ? null : committed.detail, plat: k.plat(arena), k });
+   if (!committed.ok) return err(committed.code, committed.detail);
+ 
+   // Every main gate on the committed trace exactly (lattice equality; §4.2 S3 (9)'s test). A water gate's banks are proved
+@@ -400,7 +413,7 @@
+  * whose dropping would lay the side that replaces it over a barred ring (`wet`; a graze's shore vertex kept) — else both
+  * stay; the wrap (the last against the first) likewise. Returns the kept indices, in ring order.
+  */
+-function mergedNear(ring: readonly LatticePoint[], fixed: ReadonlySet<string>, wet: WetSides): number[] {
++export function mergedNear(ring: readonly LatticePoint[], fixed: ReadonlySet<string>, wet: WetSides, back: Map<number, LatticePoint> = new Map()): number[] {
+   const n = ring.length;
+   const out: number[] = [];
+   const t2 = TOUCH_CM * TOUCH_CM;
+@@ -424,6 +437,32 @@
+     else if (!fixed.has(key(ring[out[0]])) && !wet.over(ring[z], ring[out[1]])) out.shift();
+     else break;
+   }
++  // A short side (under twice the touch) whose two neighbours touch each other — an acute corner cut a hand's breadth from
++  // its tip, the tip a pin — loses its free end (Q202's seed 42).
++  for (let i = 0; i < out.length && out.length > 3; ) {
++    const m = out.length;
++    const at = (d: number): number => (i + d) % m;
++    const [p0, a, b, q] = [out[at(0)], out[at(1)], out[at(2)], out[at(3)]];
++    const pt = (j: number): LatticePoint => back.get(j) ?? ring[j];
++    if (d2(pt(a), pt(b)) < 4 * t2 && segD2(pt(p0), pt(a), pt(b), pt(q)) <= t2) {
++      const step = (v: number, away: number, pin: number, far: number): boolean => {
++        const l = Math.sqrt(d2(pt(v), pt(away)));
++        for (let c = 1; c <= 4 * TOUCH_CM && c < l; c += 1) {
++          const w = lat({ x: pt(v).x + ((pt(away).x - pt(v).x) * c) / l, y: pt(v).y + ((pt(away).y - pt(v).y) * c) / l });
++          if (segD2(pt(away), w, pt(pin), pt(far)) <= (TOUCH_CM + 1) * (TOUCH_CM + 1)) continue;
++          if (wet.over(pt(away), w) || wet.over(w, pt(pin))) return false;
++          back.set(v, w);
++          return true;
++        }
++        return false;
++      };
++      if (!fixed.has(key(ring[b])) && !wet.over(ring[a], ring[q])) { out.splice(at(2), 1); i = 0; continue; }
++      if (!fixed.has(key(ring[a])) && !wet.over(ring[p0], ring[b])) { out.splice(at(1), 1); i = 0; continue; }
++      if (!fixed.has(key(ring[b])) && step(b, q, a, p0)) { i = 0; continue; }
++      if (!fixed.has(key(ring[a])) && step(a, p0, b, q)) { i = 0; continue; }
++    }
++    i += 1;
++  }
+   return out;
+ }
+ 
+diff -ru s7/plat/packages/layout/src/enceinte/water.ts fix/plat/packages/layout/src/enceinte/water.ts
+--- s7/plat/packages/layout/src/enceinte/water.ts	2026-12-22 19:29:41.421033607 +0000
++++ fix/plat/packages/layout/src/enceinte/water.ts	2026-12-22 20:10:32.097106243 +0000
+@@ -35,7 +35,7 @@
+ import { GROUND_KEY } from '@plat/site';
+ import { bandLimit, ccw, crossParams, d2, dist, distToRing, inside, lat, openRing, sideHolds, TOUCH_CM } from './plane.js';
+ import type { WaterGate, XY } from './types.js';
+-import { WET_TOL_CM } from './wet.js';
++import { WET_TOL_CM, wetSides } from './wet.js';
+ 
+ /** A water face's outer ring with its body, and its holes (islands; none when absent). */
+ export interface WaterRing {
+@@ -238,7 +238,7 @@
+  * pair with the least shore walked. Returns the shore points walked from the entry (in trace order, the last the
+  * crossing's bank 0) and from the exit (in walking order, the last its bank 1), or null when no pair holds.
+  */
+-function bankRoute(water: WaterRing, entry: LatticePoint, ja: number, exit: LatticePoint, jb: number, band: BankRouteBand): { into: LatticePoint[]; from: LatticePoint[] } | null {
++function bankRoute(water: WaterRing, entry: LatticePoint, ja: number, exit: LatticePoint, jb: number, band: BankRouteBand, clear?: (a: LatticePoint, b: LatticePoint) => boolean): { into: LatticePoint[]; from: LatticePoint[] } | null {
+   const ring = water.ring;
+   const limit = bandLimit(band.bandCm);
+   type End = { walk: LatticePoint[]; count: number; len: number };
+@@ -268,6 +268,7 @@
+     for (let i = 0; i < eb.count && !shared; i += 1) shared = walked.has(k(eb.walk[i]));
+     if (shared) continue;
+     if (!sideHolds(a, b, band.ring, limit) || !chordInWater(water, a, b)) continue;
++    if (clear !== undefined && !clear(a, b)) continue;
+     return { into: ea.walk.slice(0, ea.count), from: eb.walk.slice(0, eb.count) };
+   }
+   return null;
+@@ -384,7 +385,7 @@
+  * Returns the new ring, the crossings in boundary order and the keys of every point the trace must keep (the bank
+  * points, the shore points a routed crossing walks and any boundary point kept in the water).
+  */
+-export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], near?: VerticesIn, band?: BankRouteBand): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string> } {
++export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], near?: VerticesIn, band?: BankRouteBand, along: ReadonlySet<number> = new Set()): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string> } {
+   const n = ring.length;
+   const keep = new Set<string>();
+   const cuts: { s: number; t: number; w: number; j: number; u: number }[] = [];
+@@ -412,6 +413,10 @@
+   const out: LatticePoint[] = [];
+   const crossings: WaterCrossing[] = [];
+   const ringOf: WaterRing[] = [];
++  const cutOf: number[] = [];
++  const walked: { into: LatticePoint[]; from: LatticePoint[]; forced: boolean }[] = [];
++  const src = near ?? ringVertices(waters);
++  const free = (p: LatticePoint, q: LatticePoint): boolean => contactOn(landing(p, src), landing(q, src), src) === null;
+   const push = (p: LatticePoint): void => {
+     const last = out[out.length - 1];
+     if (last === undefined || last.x !== p.x || last.y !== p.y) out.push(p);
+@@ -475,8 +480,8 @@
+     const pinnedInside = between.some((v) => pins.has(`${String(v.x)},${String(v.y)}`));
+     const chord = !pinnedInside && chordInWater(w, entry, end);
+     // A chord leaving the water, no main gate between the banks: routed along its banks within the band (C-0324).
+-    if (!chord && !pinnedInside && band !== undefined && waters[a.w] === w && waters[b.w] === w && (entry.x !== end.x || entry.y !== end.y)) {
+-      const route = bankRoute(w, entry, a.j, end, b.j, band);
++    if ((!chord || along.has(i)) && !pinnedInside && band !== undefined && waters[a.w] === w && waters[b.w] === w && (entry.x !== end.x || entry.y !== end.y)) {
++      const route = bankRoute(w, entry, a.j, end, b.j, band, along.has(i) ? free : undefined);
+       if (route !== null) {
+         const kept = [entry, ...route.into, ...[...route.from].reverse(), end];
+         for (const v of kept) keep.add(`${String(v.x)},${String(v.y)}`);
+@@ -487,6 +492,8 @@
+         const bank1 = route.from.length === 0 ? end : route.from[route.from.length - 1];
+         crossings.push({ body: w.body, entry: bank0, exit: bank1, chord: true, course: [bank0, bank1], clear: false, routed: true });
+         ringOf.push(w);
++        cutOf.push(i);
++        walked.push({ into: [entry, ...route.into], from: [end, ...route.from], forced: along.has(i) });
+         continue;
+       }
+     }
+@@ -506,13 +513,68 @@
+     if (course[course.length - 1].x !== end.x || course[course.length - 1].y !== end.y) course.push(end);
+     crossings.push({ body: w.body, entry, exit: end, chord, course, clear: false });
+     ringOf.push(w);
++    cutOf.push(i);
++    walked.push({ into: [], from: [], forced: false });
+   }
+   // Each chord's banks settled on the existing vertices, so the insertion lays it as one edge between them (N-54 (1)).
+   const shore = new Set<string>();
+   for (const w of waters) for (const ring of [w.ring, ...(w.holes ?? [])]) for (const q of ring) shore.add(`${String(q.x)},${String(q.y)}`);
+-  const src = near ?? ringVertices(waters);
+   const moved = new Map<string, LatticePoint>();
+   const k = (q: XY): string => `${String(q.x)},${String(q.y)}`;
++  while (out.length > 1 && k(out[0]) === k(out[out.length - 1])) out.pop();
++  // A walk back over a stretch the trace already follows is cut back to the vertex it returns to (§3.6's rule for a
++  // route that re-enters its own path): the farthest walked point met before the entry (after the exit) on the ring.
++  const banks = new Set(crossings.flatMap((c) => [k(c.entry), k(c.exit)]));
++  walked.forEach((w, wi) => {
++    for (const [pts, step] of [[w.into, -1], [w.from, 1]] as const) {
++      if (pts.length < 2) continue;
++      const own = pts[pts.length - 1];
++      cut: for (let q = pts.length - 1; q >= 1; q -= 1) {
++        const m = out.length;
++        const other = step === -1 ? crossings[wi].exit : crossings[wi].entry;
++        // the walk's own occurrence of pts[q]: from the bank backwards along the walk
++        const bankAt = out.findIndex((v, a) => k(v) === k(own) && k(out[(a - step + m) % m]) === k(other));
++        if (bankAt < 0) break;
++        const from = (bankAt + step * (pts.length - 1 - q) + 2 * m) % m;
++        if (k(out[from]) !== k(pts[q])) continue;
++        const drop: number[] = [from];
++        for (let d = 1; d < m; d += 1) {
++          const a = (from + step * d + d * m) % m;
++          if (k(out[a]) === k(pts[q])) {
++            if (drop.some((x) => pins.has(k(out[x])))) break cut;
++            const gone = new Set(drop);
++            const left = out.filter((_v, x) => !gone.has(x));
++            const still = new Set(left.map(k));
++            for (const x of drop) if (!still.has(k(out[x]))) keep.delete(k(out[x]));
++            out.splice(0, out.length, ...left);
++            break cut;
++          }
++          if (banks.has(k(out[a])) && k(out[a]) !== k(own)) break;
++          drop.push(a);
++        }
++      }
++    }
++  });
++  if (along.size > 0 && band !== undefined) {
++    const wet = wetSides(waters.map((w) => w.ring), waters.length, crossings.map((c) => c.course));
++    const limit = bandLimit(band.bandCm);
++    walked.forEach((w) => {
++      if (!w.forced) return;
++      for (const [pts, step] of [[w.into, -1], [w.from, 1]] as const) {
++        if (pts.length < 2) continue;
++        const m = out.length;
++        const bank = out.findIndex((q) => k(q) === k(pts[pts.length - 1]));
++        const run = pts.map((_q, d) => (bank + step * d + 2 * m) % m);
++        if (bank < 0 || run.some((x, d) => k(out[x]) !== k(pts[pts.length - 1 - d]))) continue;
++        const land = out[(bank + step * pts.length + 2 * m) % m];
++        const drop = run.slice(1);
++        if (drop.some((x) => pins.has(k(out[x]))) || wet.over(land, out[bank]) || !sideHolds(land, out[bank], band.ring, limit)) continue;
++        for (const x of drop) keep.delete(k(out[x]));
++        const gone = new Set(drop);
++        out.splice(0, out.length, ...out.filter((_v, x) => !gone.has(x)));
++      }
++    });
++  }
+   const settled = crossings.map((c, i): WaterCrossing => {
+     if (!c.chord) return c;
+     const s = settleChord(c.entry, c.exit, ringOf[i], shore, src);
+@@ -527,7 +589,23 @@
+     const m = moved.get(q);
+     kept.add(m === undefined ? q : k(m));
+   }
+-  return { ring: openRing(out.map(swap)), crossings: settled, keep: kept };
++  const ringS = openRing(out.map(swap));
++  if (band !== undefined) {
++    const wet = wetSides(waters.map((w) => w.ring), waters.length, settled.map((c) => c.course));
++    const again = new Set(along);
++    settled.forEach((c, i) => {
++      if (c.entry === crossings[i].entry && c.exit === crossings[i].exit) return;
++      const m = ringS.length;
++      const e = ringS.findIndex((q) => k(q) === k(c.entry));
++      const x = ringS.findIndex((q) => k(q) === k(c.exit));
++      if (e < 0 || x < 0 || wet.over(ringS[(e + m - 1) % m], c.entry) || wet.over(c.exit, ringS[(x + 1) % m])) {
++        if (!along.has(cutOf[i])) again.add(cutOf[i]);
++        else settled[i] = { ...c, clear: false };
++      }
++    });
++    if (again.size > along.size) return crossWater(ring, pins, waters, near, band, again);
++  }
++  return { ring: ringS, crossings: settled, keep: kept };
+ }
+ 
+ /** The water gate record of crossing `i` (C-0087): kind `water`, way null, its banks the two `gate_end` vertices. */
+diff -ru s7/plat/packages/layout/src/siting/slice.ts fix/plat/packages/layout/src/siting/slice.ts
+--- s7/plat/packages/layout/src/siting/slice.ts	2026-12-22 19:29:41.426676382 +0000
++++ fix/plat/packages/layout/src/siting/slice.ts	2026-12-22 19:47:05.137043595 +0000
+@@ -19,12 +19,12 @@
+ // The stage-1 boundary keeps the main plaza inside and clear (`keepClear`, Q122; C-0496): the lattice triangles within
+ // the attraction distance of the reservation are selected whole, so the boundary S3's trace pins never crosses the core
+ // it must enclose (§4.2 S3 (9), F-WALL) — where T alone already holds them (every flat CITY seed), nothing moves.
+-import { CONCERNS, STAGES, type LatticePoint } from '@plat/kernel';
++import { LATTICE, CONCERNS, STAGES, type LatticePoint } from '@plat/kernel';
+ import type { Destination, GateSite } from '@plat/model';
+ import { workLimitOf, loadWorkLimits } from '@plat/tables';
+ import { fieldT, stageThreshold, type FieldOptions } from './field.js';
+ import { gateCount, gatePicks, gatesOnBoundary } from './gates.js';
+-import { bearingCdeg, HA_CM2, quot } from './geom.js';
++import { bearingCdeg, distToSegment2, HA_CM2, latticeAt, quot } from './geom.js';
+ import { buildLattice, inWater, siteCosts } from './lattice.js';
+ import { levelSet } from './levelset.js';
+ import { plaza as drawPlaza } from './plaza.js';
+@@ -225,9 +225,18 @@
+ ): S3Slice {
+   // The gates (a route that never leaves the selection gives none: reported with the unserved).
+   const gates: Gate[] = [];
+-  for (const g of b.gates) if (g !== null) gates.push(g);
++  const moved: [LatticePoint, LatticePoint][] = [];
++  for (const g of b.gates) if (g !== null) {
++    const at = clearOfShore(lattice, g);
++    if (at !== g.at) moved.push([g.at, at]);
++    gates.push(g);
++  }
+   // The boundary's outline keeps the gates as its vertices (the trace pins them, M0-c-02).
+   const set = levelSet(b.field, b.threshold.t, { pins: gates.map((g) => g.at), keepClear: reservedRings(lattice) });
++  for (const [from, to] of moved) {
++    set.outline = set.outline.map((q) => (q.x === from.x && q.y === from.y ? to : q));
++    for (const g of gates) if (g.at === from) g.at = to;
++  }
+   const gateSites: GateSite[] = gates.map((g) => ({ ordinal: g.ordinal, at: g.at, bearingCdeg: g.bearingCdeg as GateSite['bearingCdeg'], kind: 'main', forced: false }));
+   const destinations: Destination[] = [];
+   thePlaza.ring.forEach((p: LatticePoint, i: number) => destinations.push({ id: `plaza:0/attach:${String(i)}`, kind: 'plaza_attach', at: p }));
+@@ -256,3 +265,24 @@
+     },
+   };
+ }
++
++/** Twice the attraction distance (cm): nearer a shore, the insertion would lay the gate on the shore, not at its point. */
++const GATE_CLEAR_CM = LATTICE.attractCm + 1;
++
++function clearOfShore(lattice: Lattice, g: Gate): LatticePoint {
++  const d = (p: { x: number; y: number }): number => {
++    let best = Infinity;
++    for (const face of lattice.costs.water.faces) for (let i = 0; i < face.length; i += 1) best = Math.min(best, distToSegment2(p, face[i], face[i + 1 === face.length ? 0 : i + 1]));
++    return best;
++  };
++  const need = GATE_CLEAR_CM * GATE_CLEAR_CM;
++  if (d(g.at) > need) return g.at;
++  const u = lattice.points[g.edge[0]];
++  const v = lattice.points[g.edge[1]];
++  const l = Math.sqrt((v.x - u.x) * (v.x - u.x) + (v.y - u.y) * (v.y - u.y));
++  for (let s = 1; s < l * 0.45; s += 1) for (const sg of [-1, 1]) {
++    const q = latticeAt(g.at.x + quot(sg * s * (v.x - u.x), l, 'length', 'gate shift'), g.at.y + quot(sg * s * (v.y - u.y), l, 'length', 'gate shift'));
++    if (d(q) > need && !inWater(lattice, q)) return q;
++  }
++  return g.at;
++}

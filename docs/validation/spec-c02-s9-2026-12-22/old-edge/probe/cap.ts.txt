@@ -1,0 +1,19 @@
+// node cap.mjs <dir> <S3|S5> kind:cfg:seed:size ... : each town's inputs to its first (S3) or first and second (S5) trace, stored
+import { writeFileSync, existsSync } from 'node:fs'; import { serialize } from 'node:v8'; import { zstdCompressSync } from 'node:zlib';
+import { encodeArena, stageText, err } from '@plat/kernel';
+import { baseArena, createRegistry, registerBase, run } from '@plat/layout';
+import { spikeRegistry } from 'PLAT/bench/src/site/compose.ts'; import { fixtureNamed, sized } from 'PLAT/bench/src/site/fixtures.ts'; import { fixtureBlueprint } from 'PLAT/bench/src/fusion/runs.ts';
+const [dir, upto, ...towns] = process.argv.slice(2); const G = globalThis as any;
+export function blue(kind: string, cfg: string, size: string): any { const t = size === 'test'; if (['fusion', 'integrated', 'river'].includes(kind)) return fixtureBlueprint({ ...(t ? { frameHa: 900, walledHa: 30 } : {}), ...(kind === 'river' ? { river: true } : {}) } as any); const b = sized(fixtureNamed(kind)!.blueprint, t ? 'test' : 'city') as any; return cfg === 'coarse' ? { ...b, river: 'coarse' } : b; }
+G.__F = JSON.parse(process.env.FORM ?? '{}');
+for (const spec of towns) {
+  const name = spec.replaceAll(':', '-'); const [kind, cfg, seed, size] = spec.split(':'); if (existsSync(`${dir}/${name}.json`)) continue;
+  let n = 0; const want = upto === 'S3' ? 1 : 2; const stages: Record<string, string> = {}; const ms: Record<string, number> = {}; const t0 = Date.now(); let last = t0; let stop = false;
+  G.__T = (t: string, d: any) => { if (t !== 'args' || d.opts.bandSlackCm) return; const st = d.opts.stage ?? 1; if (st > want || st <= n) return; n = st; const { plat, ...r } = d; writeFileSync(`${dir}/${name}.t${n}`, zstdCompressSync(serialize({ ...r, chunks: encodeArena(plat), key: plat.key }))); ms['t' + n] = Date.now() - t0; if (n === want) { stop = true; throw new Error('done'); } };
+  const bp = blue(kind, cfg, size);
+  const cap: any = { preHeights: null, terrainWarnings: [], river: null, stageMs: new Map(), batches: [], s6Faces: 0, commits: new Map() };
+  const reg: any = cfg === 'coarse' ? spikeRegistry({ config: 'coarse' }, cap) : (() => { const r = createRegistry(); registerBase(r); return r; })();
+  const prod = reg.products.get('base'); prod.stages.splice(0, prod.stages.length, ...prod.stages.map((s: any) => { const nm = stageText(s.id); return { ...s, run: (i: unknown, c: any) => { if (!['S1', 'S3', 'S4', 'S5'].includes(nm)) return err('E_INVARIANT', 'stop'); const r = s.run(i, c); stages[nm] = r.ok ? 'ok' : `${r.code} ${r.detail}`; ms[nm] = Date.now() - last; last = Date.now(); return r; } }; }));
+  let ex = ''; try { run(reg, { ...bp, seed: Number(seed) }, { kind: 'all' } as any, { arenas: () => [baseArena(bp)] } as any); } catch (e) { if (!stop) ex = String(e).slice(0, 300); }
+  writeFileSync(`${dir}/${name}.json`, JSON.stringify({ town: spec, traces: n, stages, ms, ex })); console.log(JSON.stringify({ town: spec, traces: n, stages, ms, ex }));
+}

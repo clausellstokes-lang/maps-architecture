@@ -4,7 +4,7 @@
   python3 tools/progress.py                      # refresh the lane tables
   python3 tools/progress.py --log "text …"       # refresh + append a timestamped entry to the hand log
 
-A new session (any account) can trust the tables: a lane is LANDED only if its output file exists on disk.
+A new session (any session) can trust the tables: a lane is LANDED only if its output file exists on disk.
 """
 import datetime, glob, json, os, sys
 
@@ -109,7 +109,7 @@ def table():
         a = sum(1 for r in pend if r.split("|")[2].strip() == "A"); b = len(pend) - a
         out += [f"### Fable review queue — {len(pend)} pending ({a} class A stand-in, {b} class B unchecked) of {len(rows)}", "",
                 "Owner, 2026-09-25: \"mark everything that has not gone through the touch of Fable for review next time we have Fable\".",
-                "Fable review: `Workflow({ scriptPath: \".../workflows/15-fable-review-b.js\", args: {...} })` (05 extended to every family; J76: it runs before pass c). Details: docs/FABLE-REVIEW-QUEUE.md.", ""]
+                "The review run of this queue (workflows/15-fable-review-b.js) is over and is not run again. Details: docs/FABLE-REVIEW-QUEUE.md.", ""]
     caps = sorted(glob.glob(os.path.join(BASE, "captures", "*", "2*")))
     out += ["### Captures on disk", ""] + [f"- `{os.path.relpath(c, BASE)}`" + (" (report.md ✓)" if os.path.exists(os.path.join(c, 'report.md')) else "") for c in caps] + [""]
     ev = os.path.join(BASE, "docs", "lane-events.log")

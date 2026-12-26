@@ -1,0 +1,92 @@
+// ---- zz: the second reading's probes (scratch) ------------------------------------------------------------------------------
+import { appendFileSync as zzAppend } from 'node:fs';
+import { isHalfEdgeLive as zzLive } from '../../src/arena/index.js';
+import { segmentsMeet as zzMeet } from '../../src/num/exact.js';
+import { framed as zzFramed } from './support.js';
+const ZZ = '/home/user/maps-scratch/a07s4/work/partA.txt';
+const zz = (s: string): void => zzAppend(ZZ, s + '\n');
+function zzCross(p: Plat): string[] {
+  const O = p.halfEdges.origin;
+  const [X, Y] = [p.vertices.x, p.vertices.y];
+  const live: number[] = [];
+  for (let e = 0; e < p.slots.pair.top; e++) if (zzLive(p, 2 * e)) live.push(e);
+  const out: string[] = [];
+  for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
+    const [a, b, u, v] = [O[2 * live[i]], O[2 * live[i] + 1], O[2 * live[j]], O[2 * live[j] + 1]];
+    if (a === u || a === v || b === u || b === v) continue;
+    if (zzMeet(X[a], Y[a], X[b], Y[b], X[u], Y[u], X[v], Y[v])) out.push(`(${X[a]},${Y[a]})-(${X[b]},${Y[b]}) x (${X[u]},${Y[u]})-(${X[v]},${Y[v]})`);
+  }
+  return out;
+}
+function zzHealth(p: Plat): string {
+  try { content(p); return 'healthy'; } catch (e) { return 'UNHEALTHY: ' + String((e as Error).message).replace(/\s+/g, ' ').slice(0, 300); }
+}
+describe('zz probes', () => {
+  it('A1: a finer chain inside a source, crossed by the plan', () => {
+    const p = halves();
+    const c = attempt(p, 2, (o) => insertChain(o, [pt(1000, 500), pt(2000, 500)], [{ role: 'plot_line', entity: 'w:2' }], 'mandatory'));
+    const r = threeFaces(p);
+    let said = '';
+    try { const x = attempt(p, 1, (o) => loadSubdivision(o, r)); said = x.ok ? 'ok' : `${x.code} ${x.detail}`; } catch (e) { said = 'throw ' + String((e as Error).message).slice(0, 200); }
+    zz(`A1 finer chain ok=${c.ok}${c.ok ? '' : ' ' + c.code + ' ' + c.detail} L2 faces live=${p.slots.face[2].live}; load: ${said}; crossings=${JSON.stringify(zzCross(p))}; ${zzHealth(p)}`);
+    const q = halves();
+    attempt(q, 2, (o) => insertChain(o, [pt(1000, 500), pt(2000, 500)], [{ role: 'plot_line', entity: 'w:2' }], 'mandatory'));
+    const d = attempt(q, 1, (o) => splitFace(o, faceAt(q, 1, 1000, 1000), [pt(1500, 0), pt(1500, 1000), pt(1500, 2000)], { rows: [{ role: 'district_bound', entity: 'd:1' }] }));
+    zz(`A1 the door splitFace on the same: ${d.ok ? 'ok' : d.code + ' ' + d.detail}`);
+  });
+  it('A13: a vertex put into an outline edge, 3 cm beyond an edge that leaves the end outside the source', () => {
+    for (const up of [0, 1, 2, 3]) {
+      const p = halves();
+      const c = attempt(p, 1, (o) => insertChain(o, [pt(2000, 2000), pt(1000, 2087)], [{ role: 'way', entity: 'way:5' }], 'mandatory'));
+      const f = faceAt(p, 1, 1000, 1000);
+      const s: P = [1974, 2000];
+      const r = plan(p, [f], [
+        { outer: [[0, 0], [1974, 0], s, [0, 2000]] },
+        { outer: [[1974, 0], [4000, 0], [4000, 2000], [2000, 2000], s] },
+      ]);
+      const sv = r.x.findIndex((x, i) => x === 1974 && r.y[i] === 2000);
+      r.y[sv] = 2000 + up;
+      const proof = proveSubdivision(r);
+      let said = '';
+      try { const x = attempt(p, 1, (o) => loadSubdivision(o, r)); said = x.ok ? 'ok' : `${x.code} ${x.detail}`; } catch (e) { said = 'throw ' + String((e as Error).message).slice(0, 200); }
+      zz(`A13 up=${up} chain ok=${c.ok} proof=${proof.ok ? 'ok' : proof.detail}; load: ${said}; crossings=${JSON.stringify(zzCross(p))}; ${zzHealth(p)}`);
+    }
+  });
+  it('Q283 (b): the thin face of N-s2-1', () => {
+    const p = zzFramed();
+    commit(p, 1, (o) => insertChain(o, [pt(4000, 0), pt(0, 1472)], [{ role: 'way', entity: 'way:1' }], 'mandatory'));
+    commit(p, 1, (o) => insertChain(o, [pt(0, 1354), pt(32, 1460)], [{ role: 'way', entity: 'way:2' }], 'mandatory'));
+    const f = faceAt(p, 1, 5, 1430);
+    const stood = bits(p);
+    let said = '';
+    try { const x = attempt(p, 1, (o) => splitFace(o, f, [pt(0, 1420), pt(12, 1394)], { rows: [{ role: 'district_bound', entity: 'd:1' }] })); said = x.ok ? 'ok' : `${x.code} ${x.detail}`; } catch (e) { said = 'throw ' + String((e as Error).message).slice(0, 200); }
+    zz(`Q283b face=${f} splitFace: ${said}; arena unchanged=${bits(p) === stood}`);
+  });
+});
+
+describe('zz source guard', () => {
+  it('each side by itself', () => {
+    zz('---- second run (A13 repaired) ----');
+    const p = zzFramed();
+    commit(p, 1, (o) => insertChain(o, [pt(1000, 0), pt(1000, 4000)], [{ role: 'way', entity: 'way:1' }], 'mandatory'));
+    commit(p, 1, (o) => insertChain(o, [pt(3000, 0), pt(3000, 4000)], [{ role: 'way', entity: 'way:2' }], 'mandatory'));
+    const [west, east] = [faceAt(p, 1, 500, 2000), faceAt(p, 1, 3500, 2000)];
+    const drawn = (right: boolean, swap: boolean): Draft => {
+      const r = plan(p, [west, east], [{ outer: [[0, 0], [1000, 0], [1000, 4000], [0, 4000]] }, { source: 1, outer: [[3000, 0], [4000, 0], [4000, 4000], [3000, 4000]] }]);
+      if (right) for (const q of r.outline) turn(r, q);
+      if (swap) for (const f of r.faces) f.source = 1 - f.source;
+      return r;
+    };
+    for (const right of [false, true]) {
+      const sidesOf = drawn(right, false).outline.map((q) => (q.sides[0] >= 0 ? 'L' : '') + (q.sides[1] >= 0 ? 'R' : '')).join('');
+      for (const sides of [undefined, [0], [1]] as const) {
+        (globalThis as { zzSides?: readonly (0 | 1)[] }).zzSides = sides;
+        const bad = proveSubdivision(drawn(right, true));
+        const good = proveSubdivision(drawn(right, false));
+        const loaded = sides === undefined ? load(p, drawn(right, true)).code : '-';
+        zz(`source guard: sources on the ${right ? 'right' : 'left'} (${sidesOf}), guard reads ${sides === undefined ? 'both' : sides[0] === 0 ? 'left only' : 'right only'}: exchanged ${bad.ok ? 'PROVED' : bad.detail.slice(11, 70)}; lawful ${good.ok ? 'proved' : good.detail}; door ${loaded}`);
+      }
+      (globalThis as { zzSides?: readonly (0 | 1)[] }).zzSides = undefined;
+    }
+  });
+});

@@ -11,8 +11,8 @@ problem is fixed here by a block in docs/fable-review/main/blocks-redteam.md (BL
 a RATIONALE-A entry per ruling; (d) a verdict per row. The fix-round dispositions of the findings are read from
 docs/ARCHITECTURE-VALIDATION.md (§R1–§R5) and re-checked against the live text at the cited sections.
 
-Standalone and clean-room rules kept: nothing outside /Users/cstokes/Desktop/Maps was opened; no captured bundle was
-opened (this seat is not the code-readings seat). Scratch: /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/
+Standalone and clean-room rules kept: nothing outside /Users/owner/Desktop/Maps was opened; no captured bundle was
+opened (this seat is not the code-readings seat). Scratch: /private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/
 (val-rows.txt: the validation record's rows for every red-team id; per-lens extracts and re-derivation scripts named in
 each row's section). Queue statuses and the `> PENDING FABLE REVIEW` marker lines are the reconciler's to change.
 

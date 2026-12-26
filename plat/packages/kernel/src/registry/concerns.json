@@ -1,7 +1,7 @@
 {
   "$comment": "The concern registry of §6.1 (G-P6) — versioned data inside @plat/kernel (C-0005), append-only: each row keeps the u16 id it was appended with; ids are never renumbered or reused; a new concern is a reviewed change appended at the end (C-0020). Rows in §6.1's table order, one per concern; `row` is the table row it shares; `cap` the attempt cap as the table writes it (\"default\" or a number; null for a retired id); `keyedBy` the table cell verbatim, the one statement of how its draws are keyed; `readers` the reader stages or programs the cell names; `reservedUntil` the milestone whose item lands the first reader (no field: read at M0). ConcernId constants are generated from this file into ids.ts (test/rng/gen-registry.ts). Item M0-d-01.",
   "registry": "concerns",
-  "version": 1,
+  "version": 3,
   "rows": [
     {
       "id": 0,
@@ -1195,6 +1195,42 @@
       ],
       "keyedBy": "view only; non-rerollable. The weather timeline (item 124; *The weather stream*, below): keyed from the session seed by the spell index, never from the seed key; the spell's marks (§8.2's *Weather effects*: positions, lengths and sways) on further keys of the same concern — the spell's entity key folded through the one mixer with the frame's world-aligned cell as structured components — so a mark stays put while its spell lasts; read by §8.4's per-frame weather layer and §8.2's effect marks, which §8.8 places above the tiles — never by a stage, a digest, a tile key or an export",
       "reservedUntil": "M3b"
+    },
+    {
+      "id": 93,
+      "name": "site.land",
+      "row": 66,
+      "cap": "default",
+      "rerollable": false,
+      "retired": false,
+      "readers": [
+        "S3"
+      ],
+      "keyedBy": "S3's land (§4.3 *Lattice and costs*): the grain and the quality of the ground that an edge's cost is multiplied by, keyed by the root's key — drawn once, before the lattice's first edge and in one fixed order, their count set by the frame alone; no draw while both strengths of the `graph` row are 0"
+    },
+    {
+      "id": 94,
+      "name": "stages.rings",
+      "row": 67,
+      "cap": "default",
+      "rerollable": false,
+      "retired": false,
+      "readers": [
+        "S2"
+      ],
+      "keyedBy": "S2's enclosing rings (§1.1's stage rows), keyed by the root's key — two uniforms once, always both and in this order: the first says one ring or two, the second how much the enclosed land grew between them; neither reads the size. The site fixture draws them at M0 under S2's stage id"
+    },
+    {
+      "id": 95,
+      "name": "growth.weight",
+      "row": 68,
+      "cap": "default",
+      "rerollable": false,
+      "retired": false,
+      "readers": [
+        "S5"
+      ],
+      "keyedBy": "S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each course that leaves it draws the stage's land, keyed by the root's key — 65 uniforms at once, the first the root's and number i course i's, so that one course more moves no other's number; then 193 at once, the first the root's and three for each stretch between two of those courses: where the stage's land lies along the enclosure too"
     }
   ]
 }

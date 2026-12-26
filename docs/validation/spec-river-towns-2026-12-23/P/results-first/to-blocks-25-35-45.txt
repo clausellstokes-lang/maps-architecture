@@ -1,0 +1,81 @@
+== 25
+  b flat 2: districts 29 refused [] | blocks 1470 {'stop': 1464, 'court': 6} med 1494 m2 | over 7000: 0, 0.0 ha, largest 5048 | no road within 15 m 0 | uncut 0: [] | residue 1.41 ha built 233 ha | S8 1.8 min
+  b river 4: districts 28 refused [] | blocks 1471 {'stop': 1467, 'court': 4, 'empty': 1} med 1423 m2 | over 7000: 2, 1.7 ha, largest 9047 | no road within 15 m 0 | uncut 0: [] | residue 0.89 ha built 230 ha | S8 1.8 min
+  b relief-60 5: districts 29 refused [] | blocks 1498 {'stop': 1493, 'court': 5} med 1422 m2 | over 7000: 0, 0.0 ha, largest 5720 | no road within 15 m 0 | uncut 0: [] | residue 1.01 ha built 233 ha | S8 1.7 min
+  b flat 10: districts 28 refused [] | blocks 1460 {'stop': 1452, 'court': 8} med 1435 m2 | over 7000: 1, 0.7 ha, largest 7091 | no road within 15 m 0 | uncut 0: [] | residue 1.81 ha built 231 ha | S8 1.6 min
+  b flat 3: districts 30 refused [] | blocks 1316 {'stop': 1313, 'court': 3} med 1582 m2 | over 7000: 1, 0.7 ha, largest 7146 | no road within 15 m 0 | uncut 0: [] | residue 0.68 ha built 232 ha | S8 1.5 min
+  b river 2: districts 30 refused [] | blocks 1468 {'stop': 1462, 'court': 6, 'empty': 1} med 1455 m2 | over 7000: 1, 0.8 ha, largest 8154 | no road within 15 m 0 | uncut 0: [] | residue 1.36 ha built 233 ha | S8 1.6 min
+  b river 1: districts 30 refused [] | blocks 1312 {'stop': 1308, 'court': 4, 'empty': 1} med 1600 m2 | over 7000: 0, 0.0 ha, largest 6704 | no road within 15 m 0 | uncut 0: [] | residue 0.53 ha built 231 ha | S8 1.3 min
+  b river 8: districts 29 refused [] | blocks 1349 {'stop': 1347, 'empty': 2, 'court': 2} med 1551 m2 | over 7000: 1, 0.8 ha, largest 7757 | no road within 15 m 0 | uncut 0: [] | residue 0.35 ha built 230 ha | S8 1.5 min
+  b relief-60 7: districts 29 refused [] | blocks 1317 {'stop': 1313, 'court': 4, 'empty': 1} med 1614 m2 | over 7000: 2, 1.5 ha, largest 7451 | no road within 15 m 0 | uncut 0: [] | residue 1.10 ha built 232 ha | S8 1.6 min
+  b relief-60 3: districts 31 refused [] | blocks 1308 {'stop': 1307, 'empty': 2, 'court': 1} med 1608 m2 | over 7000: 2, 1.7 ha, largest 8442 | no road within 15 m 0 | uncut 0: [] | residue 0.35 ha built 229 ha | S8 1.5 min
+b {'n': 10, 'b': 13969, 'big': 10, 'bigha': 7.8, 'noroad': 0, 'uncut': 0, 'uncutha': 0.0, 'ref': 0, 'worst': (9047, 'river 4')} minutes a town 1.8
+river 4 stop 7776 road 0.0 at (740, 316) outside wall 88.3 thin 32.6 [('leftover', 0.85, 2)] near lane start 667.1
+river 4 stop 9047 road 1.5 at (-167, 1707) outside wall 771.5 thin 29.2 [('leftover', 1.91, 2)] near lane start 754.9
+flat 10 stop 7091 road 1.6 at (-64, 484) inside wall 328.3 thin 22.3 [] near lane start 680.3
+flat 3 stop 7146 road 1.5 at (-83, 605) outside wall 18.1 thin 29.2 [] near lane start 1.5
+river 2 stop 8154 road 1.4 at (-1220, 463) outside wall 150.6 thin 27.7 [('leftover', 1.8, 2)] near lane start None
+river 8 stop 7757 road 1.5 at (353, 614) outside wall 15.0 thin 27.6 [] near lane start 1.5
+relief-60 7 stop 7451 road 1.6 at (-468, -233) inside wall 126.6 thin 37.0 [] near lane start 439.2
+relief-60 7 stop 7123 road 0.0 at (978, 320) inside wall 79.8 thin 34.9 [] near lane start 508.9
+relief-60 3 stop 8442 road 1.5 at (-603, 1554) outside wall 921.6 thin 27.1 [('leftover', 1.76, 2)] near lane start 934.1
+relief-60 3 stop 8345 road 1.5 at (-574, 1570) outside wall 933.5 thin 27.1 [('leftover', 1.76, 2)] near lane start 939.9
+flat 2 fork 106 45 left 0.53/d0.41/o0.34 right 0.53/d0.41/o0.34 sides 3
+river 4 road 175 34 left 0.79/d0.64/o1.00 right 0.94/d0.89/o1.00 sides 3
+flat 10 road 178 36 left 0.61/d0.49/o1.00 right 1.00/d1.00/o1.00 sides 3
+clusters land covered by blocks 0.977
+== 35
+  b flat 10: districts 31 refused [] | blocks 1740 {'stop': 1732, 'court': 8, 'empty': 2} med 1377 m2 | over 7000: 1, 1.0 ha, largest 9517 | no road within 15 m 0 | uncut 0: [] | residue 2.12 ha built 268 ha | S8 2.0 min
+  b flat 2: districts 34 refused [] | blocks 1744 {'stop': 1742, 'empty': 1, 'court': 2} med 1438 m2 | over 7000: 1, 0.9 ha, largest 8543 | no road within 15 m 0 | uncut 0: [] | residue 0.53 ha built 269 ha | S8 2.1 min
+  b relief-60 5: districts 38 refused [] | blocks 1750 {'stop': 1742, 'court': 8, 'empty': 1} med 1407 m2 | over 7000: 0, 0.0 ha, largest 6246 | no road within 15 m 0 | uncut 0: [] | residue 1.70 ha built 269 ha | S8 2.1 min
+  b river 4: districts 33 refused [] | blocks 1708 {'stop': 1700, 'court': 8, 'empty': 1} med 1435 m2 | over 7000: 2, 1.6 ha, largest 7777 | no road within 15 m 0 | uncut 0: [] | residue 1.37 ha built 270 ha | S8 2.2 min
+  b flat 3: districts 32 refused [] | blocks 1585 {'stop': 1582, 'court': 3, 'unresolved': 1, 'empty': 2} med 1536 m2 | over 7000: 1, 0.7 ha, largest 7032 | no road within 15 m 0 | uncut 0: [] | residue 0.24 ha built 267 ha | S8 1.7 min
+  b river 2: districts 34 refused [] | blocks 1707 {'stop': 1703, 'court': 4, 'empty': 1} med 1455 m2 | over 7000: 0, 0.0 ha, largest 5908 | no road within 15 m 0 | uncut 0: [] | residue 0.49 ha built 269 ha | S8 1.8 min
+  b river 8: districts 33 refused [] | blocks 1628 {'stop': 1623, 'empty': 2, 'court': 5} med 1501 m2 | over 7000: 0, 0.0 ha, largest 5149 | no road within 15 m 0 | uncut 0: [] | residue 0.89 ha built 266 ha | S8 1.7 min
+  b relief-60 7: districts 35 refused [] | blocks 1594 {'stop': 1592, 'court': 2, 'empty': 2} med 1540 m2 | over 7000: 1, 0.7 ha, largest 7450 | no road within 15 m 0 | uncut 1: [(2043, 'ribbon', (2056, 780))] | residue 0.30 ha built 268 ha | S8 1.8 min
+  b river 1: districts 35 refused [] | blocks 1585 {'stop': 1576, 'empty': 2, 'court': 9} med 1543 m2 | over 7000: 0, 0.0 ha, largest 6828 | no road within 15 m 0 | uncut 0: [] | residue 2.01 ha built 267 ha | S8 1.7 min
+  b relief-60 3: districts 35 refused [] | blocks 1568 {'stop': 1564, 'court': 4, 'empty': 2, 'unresolved': 1} med 1542 m2 | over 7000: 3, 2.5 ha, largest 8442 | no road within 15 m 0 | uncut 0: [] | residue 0.85 ha built 266 ha | S8 1.9 min
+b {'n': 10, 'b': 16609, 'big': 9, 'bigha': 7.3, 'noroad': 0, 'uncut': 1, 'uncutha': 0.2, 'ref': 0, 'worst': (9517, 'flat 10')} minutes a town 2.1
+flat 10 stop 9517 road 1.5 at (238, -1478) outside wall 593.1 thin 32.5 [('leftover', 1.97, 2)] near lane start 588.9
+flat 2 stop 8543 road 1.5 at (-853, -160) outside wall 15.0 thin 36.4 [] near lane start None
+river 4 stop 7777 road 0.0 at (744, 314) outside wall 90.9 thin 32.6 [('leftover', 0.85, 2)] near lane start 672.1
+river 4 stop 7775 road 1.7 at (210, -200) inside wall 445.3 thin 35.9 [] near lane start 897.5
+flat 3 stop 7032 road 1.5 at (-84, 604) outside wall 18.1 thin 29.2 [] near lane start 1.5
+relief-60 7 stop 7450 road 1.5 at (-468, -233) inside wall 126.6 thin 37.0 [] near lane start 427.1
+relief-60 3 stop 8442 road 1.5 at (-603, 1554) outside wall 921.6 thin 27.1 [('leftover', 1.76, 2)] near lane start 934.1
+relief-60 3 stop 8345 road 1.5 at (-574, 1570) outside wall 933.5 thin 27.1 [('leftover', 1.76, 2)] near lane start 939.9
+relief-60 3 stop 8161 road 1.4 at (1620, -287) outside wall 824.5 thin 26.8 [] near lane start 1538.7
+flat 10 road 178 36 left 0.61/d0.49/o1.00 right 1.00/d1.00/o1.00 sides 3
+flat 2 fork 192 37 left 1.00/d1.00/o1.00 right 0.33/d0.22/o0.99 sides 3
+river 4 road 175 34 left 0.79/d0.64/o1.00 right 0.94/d0.89/o1.00 sides 3
+relief-60 7 fork 147 45 left 0.56/d1.00/o1.00 right - sides 1
+clusters land covered by blocks 0.981
+== 45
+  b flat 2: districts 35 refused [] | blocks 2082 {'stop': 2075, 'court': 7, 'empty': 1} med 1426 m2 | over 7000: 0, 0.0 ha, largest 6443 | no road within 15 m 0 | uncut 0: [] | residue 1.35 ha built 316 ha | S8 2.3 min
+  b flat 10: districts 34 refused [] | blocks 2119 {'stop': 2109, 'empty': 3, 'court': 10} med 1360 m2 | over 7000: 2, 1.7 ha, largest 9517 | no road within 15 m 0 | uncut 0: [] | residue 1.57 ha built 316 ha | S8 2.1 min
+  b relief-60 5: districts 38 refused [] | blocks 2078 {'stop': 2072, 'court': 6} med 1390 m2 | over 7000: 0, 0.0 ha, largest 6435 | no road within 15 m 0 | uncut 0: [] | residue 1.87 ha built 319 ha | S8 2.2 min
+  b river 4: districts 36 refused [] | blocks 2125 {'stop': 2120, 'court': 5, 'empty': 2} med 1364 m2 | over 7000: 2, 1.9 ha, largest 9325 | no road within 15 m 0 | uncut 0: [] | residue 0.68 ha built 320 ha | S8 2.5 min
+  b river 8: districts 37 refused [] | blocks 1987 {'stop': 1983, 'empty': 2, 'court': 4, 'unresolved': 1} med 1450 m2 | over 7000: 0, 0.0 ha, largest 5173 | no road within 15 m 0 | uncut 0: [] | residue 1.03 ha built 314 ha | S8 2.0 min
+  b river 2: districts 36 refused [] | blocks 2109 {'stop': 2103, 'court': 6} med 1376 m2 | over 7000: 1, 0.7 ha, largest 7294 | no road within 15 m 0 | uncut 0: [] | residue 1.45 ha built 318 ha | S8 2.3 min
+  b flat 3: districts 35 refused [] | blocks 2005 {'stop': 2003, 'court': 2, 'empty': 1} med 1425 m2 | over 7000: 0, 0.0 ha, largest 5900 | no road within 15 m 0 | uncut 0: [] | residue 0.16 ha built 316 ha | S8 2.3 min
+  b relief-60 7: districts 37 refused [] | blocks 1970 {'stop': 1966, 'court': 4} med 1455 m2 | over 7000: 2, 1.4 ha, largest 7450 | no road within 15 m 0 | uncut 0: [] | residue 0.74 ha built 317 ha | S8 2.3 min
+  b river 1: districts 37 refused [] | blocks 1903 {'stop': 1897, 'empty': 1, 'court': 6} med 1514 m2 | over 7000: 2, 1.6 ha, largest 8306 | no road within 15 m 0 | uncut 0: [] | residue 1.64 ha built 316 ha | S8 1.8 min
+  b relief-60 3: districts 41 refused [] | blocks 1958 {'stop': 1952, 'court': 6, 'empty': 2} med 1468 m2 | over 7000: 3, 2.5 ha, largest 8456 | no road within 15 m 0 | uncut 0: [] | residue 0.95 ha built 317 ha | S8 2.1 min
+b {'n': 10, 'b': 20336, 'big': 12, 'bigha': 9.8, 'noroad': 0, 'uncut': 0, 'uncutha': 0.0, 'ref': 0, 'worst': (9517, 'flat 10')} minutes a town 2.4
+flat 10 stop 7204 road 0.0 at (-1767, 51) outside wall 1076.3 thin 28.2 [] near lane start 1132.1
+flat 10 stop 9517 road 1.5 at (238, -1478) outside wall 593.1 thin 32.5 [('leftover', 1.97, 2)] near lane start 584.9
+river 4 stop 9229 road 1.5 at (-192, 1682) outside wall 741.7 thin 29.3 [('leftover', 1.91, 2)] near lane start 725.0
+river 4 stop 9325 road 1.5 at (319, 1051) outside wall 262.1 thin 29.7 [('leftover', 1.03, 2)] near lane start 245.4
+river 2 stop 7294 road 1.4 at (-1401, 964) outside wall 557.9 thin 27.2 [('leftover', 0.81, 2)] near lane start None
+relief-60 7 stop 7450 road 1.6 at (-468, -233) inside wall 126.6 thin 37.0 [] near lane start 421.3
+relief-60 7 stop 7038 road 1.3 at (-797, 1450) outside wall 711.8 thin 32.1 [] near lane start 990.8
+river 1 stop 7860 road 1.5 at (-714, -22) inside wall 8.0 thin 33.7 [] near lane start None
+river 1 stop 8306 road 1.6 at (1013, -573) outside wall 142.7 thin 35.2 [] near lane start None
+relief-60 3 stop 8442 road 0.0 at (-603, 1554) outside wall 921.6 thin 27.1 [('leftover', 1.76, 2)] near lane start 934.1
+relief-60 3 stop 8345 road 1.5 at (-574, 1570) outside wall 933.5 thin 27.1 [('leftover', 1.76, 2)] near lane start 939.9
+relief-60 3 stop 8456 road 1.5 at (1639, -314) outside wall 849.1 thin 26.9 [] near lane start 1526.2
+flat 2 fork 192 37 left 1.00/d1.00/o1.00 right 0.33/d0.22/o0.99 sides 3
+river 4 road 175 34 left 0.79/d0.64/o1.00 right 0.94/d0.89/o1.00 sides 3
+clusters land covered by blocks 0.985
+
+[exited with code 0]

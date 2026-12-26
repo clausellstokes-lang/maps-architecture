@@ -31,6 +31,17 @@ export function countLaw(aHa: number, cells: DistrictCells = districtCells()): C
   return { n, meanHa: mean.value, bandHa: [cells.band[0] * mean.value, cells.band[1] * mean.value] };
 }
 
+/**
+ * The most gate and bridgehead wards among N_d seeds (Q217): with W of them holding next to nothing, the other N_d − W
+ * districts hold the whole of A inside the band's top (t × A ÷ N_d) only while W ≤ N_d × (t − 1) ÷ t — a third of N_d at
+ * the shipped 1.5; a safe bound, not a fit. At least one.
+ */
+export function wardLimit(nd: number, cells: DistrictCells = districtCells()): number {
+  const t = cells.band[1];
+  const w = ratio(nd * (t - 1), t, 'count');
+  return w.ok ? Math.max(1, Math.floor(w.value)) : 1;
+}
+
 /** §4.5's N_q = round(1.37 · B^0.267) (B ≥ 1 buildings; at least one quarter). */
 export function quarterCount(buildings: number, cells: DistrictCells = districtCells()): number {
   if (!(buildings >= 1 && Number.isFinite(buildings))) throw new RangeError(`quarterCount: B is a building count ≥ 1, got ${String(buildings)}`);

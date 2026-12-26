@@ -111,7 +111,7 @@ function fixture(): { plat: Plat; k: Kernel; water: WaterSet; ways: string[]; si
   const route: S4Route = { id: 'gate:9/out', order: 0, part: 'outward', class: 'through', points, spans: [{ at: xs.length, bridge: DECK.id }], from: { kind: 'gate', id: 'gate:9' }, to: { kind: 'bearing', bearingCdeg: 9000 as never } };
   const r = commitRoutes([route], k, { tables: site.tables, rung: 'CITY', spacingCm: 2500, water: [POND], bridges: water.bridges });
   if (!r.ok) throw new Error(`proof.test: the way was refused: ${r.code} ${r.detail}`);
-  return { plat, k, water, ways: r.value.network.ways.map((w) => w.id), site, slice, commit: c.value };
+  return { plat, k, water, ways: r.value.network.ways.map((w) => w.id), site, slice: c.value.slice, commit: c.value };
 }
 
 /** The live vertices on a `setback` edge of `enceinte`. */
