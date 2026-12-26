@@ -1,0 +1,21 @@
+high 5 11.818 3599 88 closed  25.31 21.54
+high 2 coarse=1 10.071 2310 95 closed  25.57 23.03 21.11
+relief 10 6.437 2040 72 closed  
+relief 7 coarse=1 10.251 8081 39 closed  24.85 19.73
+relief 11 8.844 2253 60 closed  21.47
+high 6 24.205 19240 134 closed  22.74
+relief 8 coarse=1 12.63 6949 57   
+relief 12 14.165 6914 216 closed  20.92
+relief 13 13.753 8515 75 closed  23.31
+relief 9 coarse=1 12.658 8371 44 closed  19.53
+high 7 19.407 14207 136 closed  23.77
+relief 14 5.975 1973 91 closed  23.88
+relief 10 coarse=1 5.82 1976 57 closed  
+relief 15 15.848 8566 124 closed  24.15
+high 8 25.282 16735 106 closed  25.05 22.55
+high 3 coarse=1 15.967 12172 227 closed  25.59 22.65 22.2
+relief 16 12.751 8982 101 closed  22.06 19.86
+relief 11 coarse=1 7.356 1870 59 closed  26.03
+relief 17 9.945 6846 87 closed  
+high 9 16.348 12775 165 closed  
+done 20 40 errors 0

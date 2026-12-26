@@ -1,0 +1,4 @@
+part 0 35 exit 0
+part 65 100 exit 0
+part 100 135 exit 0
+part 35 65 exit 0

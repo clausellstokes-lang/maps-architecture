@@ -1,0 +1,36 @@
+relief60 1 rings=drawn coarse=1 15.232 6164  30.45
+relief60 10 9.437 4748  28.82 24.35
+relief60 12 rings=drawn 10.752 5254  28.21 24.52
+relief60 14 rings=drawn 6.08 2080  31.49 23.88
+relief60 16 rings=drawn 11.371 7308  36.77 23.58 19.86
+relief60 17 rings=drawn 10.212 6802  28.56
+relief60 19 rings=drawn 8.135 5311  26.95 25.53
+relief60 2 test=1 2.159 825  10.32
+relief60 26 rings=drawn 5.415 1429  36.43 24
+relief60 38 test=1 2.948 1173  9.92
+relief60 4 rings=drawn 5.17 1705  30.24 20.49
+relief60 43 rings=drawn 10.011 6231  28.93 25.98
+relief60 46 rings=drawn 7.816 5434  34.14 22.75
+relief60 5 rings=drawn 5.452 2324  29.23
+relief60 54 rings=drawn 8.881 5427  31.25 22.08
+relief60 57 rings=drawn 4.767 1726  30.77 25.66 22.93
+relief60 58 rings=drawn 5.399 1974  29.15 21.33
+relief60 6 rings=drawn 9.751 6964  28.17
+relief60 61 rings=drawn 7.268 2284  38.18
+relief60 62 rings=drawn 12.906 6046  54.06 29.67
+relief60 64 rings=drawn 18.752 10952  31.98
+relief60 65 rings=drawn 5.989 2055  36.03
+relief60 66 rings=drawn 9.9 7801  28.59 20.05
+relief60 74 rings=drawn 16.605 7546  32.28 21.79 21.71
+relief60 79 rings=drawn 5.333 1778  34.18 23.18
+relief60 9 rings=drawn 9.8 6364  29.45 19.64
+river 1 7.847 5044  26.77 20.12
+river 1 rings=drawn 7.611 4825  26.77 20.12
+river 10 4.206 1667  27.58
+river 10 area=240 1.711 208  28.85
+river 10 area=300 2.455 531  35.91 32.85 23.01
+river 10 rings=drawn 4.54 1773  27.58
+river 13 9.219 5707  26.9
+river 13 rings=drawn 8.621 5295  26.9
+river 14 4.726 1970  26.9
+done 65 100 errors 0

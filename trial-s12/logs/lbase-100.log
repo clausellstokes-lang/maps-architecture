@@ -1,0 +1,36 @@
+river 14 rings=drawn 6.687 2664  26.9
+river 2 area=240 2.332 407  31.4 20.5
+river 2 area=300 1.914 289  91.51 21.51
+river 2 area=400 2.171 570  102.72 21.46
+river 22 5.681 2310  28.63
+river 22 rings=drawn 5.151 2143  28.63
+river 23 8.766 4538  29.39 22.55
+river 23 rings=drawn 8.003 4212  29.39 22.55
+river 24 7.215 4895  26.74
+river 24 rings=drawn 7.321 5050  26.74
+river 27 6.865 4892  33.08
+river 27 rings=drawn 8.002 6061  33.08
+river 29 6.836 4454  28.66 21
+river 29 rings=drawn 6.629 4384  28.66 21
+river 3 8.068 5889  41.96
+river 3 area=240 1.356 877  30.19 24.68 19.98
+river 3 area=400 2.424 1805  29.58 20.77
+river 3 rings=drawn 8.054 5900  41.96
+river 30 10.18 7814  30.39 24.02
+river 30 rings=drawn 11.216 8729  30.39 24.02
+river 4 area=240 2.009 273  38.24
+river 413 11.079 6223  27.32
+river 5 6.098 2405  29.94 23.75
+river 5 area=300 2.346 624  27.99 27.83
+river 5 rings=drawn 6.995 3050  29.94 23.75
+river 5 south=1 8.517 2559  30.11
+river 5 south=1 rings=drawn 7.895 2256  30.11
+river 7 9.699 7576  38.89 21.82 20.6
+river 7 rings=drawn 9.171 6399  38.89 21.82 20.6
+river 8 12.784 8221  29.73
+river 8 area=240 2.264 1092  28.7
+river 8 area=400 2.331 1363  25.69 23.55 20.92
+river 8 rings=drawn 12.904 8482  29.73
+river 9 11.698 6868  38.85 20.74
+river 9 rings=drawn 12.562 8384  38.85 20.74
+done 100 135 errors 0

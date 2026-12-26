@@ -1,0 +1,140 @@
+relief 1
+relief 1 coarse=1
+high 1
+relief 2
+relief 2 coarse=1
+relief 3
+high 2
+high 1 coarse=1
+relief 4
+relief 3 coarse=1
+relief 5
+high 3
+relief 4 coarse=1
+relief 6
+relief 7
+relief 5 coarse=1
+high 4
+relief 8
+relief 6 coarse=1
+relief 9
+high 5
+high 2 coarse=1
+relief 10
+relief 7 coarse=1
+relief 11
+high 6
+relief 8 coarse=1
+relief 12
+relief 13
+relief 9 coarse=1
+high 7
+relief 14
+relief 10 coarse=1
+relief 15
+high 8
+high 3 coarse=1
+relief 16
+relief 11 coarse=1
+relief 17
+high 9
+relief 12 coarse=1
+relief 18
+relief 19
+relief 13 coarse=1
+high 10
+relief 20
+relief 14 coarse=1
+relief 21
+high 11
+high 4 coarse=1
+relief 22
+relief 15 coarse=1
+relief 23
+high 12
+relief 16 coarse=1
+relief 24
+relief 25
+relief 17 coarse=1
+high 13
+relief 26
+relief 18 coarse=1
+relief 27
+high 14
+high 5 coarse=1
+relief 28
+relief 19 coarse=1
+relief 29
+high 15
+relief 20 coarse=1
+relief 30
+relief 31
+relief 21 coarse=1
+high 16
+relief 32
+relief 22 coarse=1
+relief 33
+high 17
+high 6 coarse=1
+relief 34
+relief 23 coarse=1
+relief 35
+high 18
+relief 24 coarse=1
+relief 36
+relief 37
+relief 25 coarse=1
+high 19
+relief 38
+relief 26 coarse=1
+relief 39
+high 20
+high 7 coarse=1
+relief 40
+relief 27 coarse=1
+relief 41
+high 21
+relief 28 coarse=1
+relief 42
+relief 43
+relief 29 coarse=1
+high 22
+relief 44
+relief 30 coarse=1
+relief 45
+high 23
+high 8 coarse=1
+relief 46
+relief 31 coarse=1
+relief 47
+high 24
+relief 32 coarse=1
+relief 48
+relief 49
+relief 33 coarse=1
+high 25
+relief 50
+relief 34 coarse=1
+relief 51
+high 26
+high 9 coarse=1
+relief 52
+relief 35 coarse=1
+relief 53
+high 27
+relief 36 coarse=1
+relief 54
+relief 55
+relief 37 coarse=1
+high 28
+relief 56
+relief 38 coarse=1
+relief 57
+high 29
+high 10 coarse=1
+relief 58
+relief 39 coarse=1
+relief 59
+high 30
+relief 40 coarse=1
+relief 60
