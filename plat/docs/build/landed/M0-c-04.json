@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-04",
-  "lane": "session/wall-group-16",
-  "lanes": ["build/M0-c-04", "build/M0-c-04-fix1", "build/M0-c-04-fix-s1", "build/M0-c-04-fix-s2", "build/M0-c-04-fix-s3", "build/M0-c-04-consolidate-1", "build/M0-c-04-fix-s4", "build/M0-c-04-fix-s5", "build/M0-c-04-fix-s6", "session/c04s6-seams-1", "session/e02s2-seams-1", "build/M0-c-04-fix-s7", "session/wall-seams-1", "session/wall-group-3", "session/wall-group-5", "session/wall-group-6", "build/M0-c-04-fix-s9", "session/wall-group-7", "session/wall-group-11", "build/M0-c-04-fix-s10", "build/M0-c-01-fix-s18", "session/wall-group-13", "build/M0-c-04-fix-s14", "session/wall-group-16"],
+  "lane": "build/M0-c-04-fix-s15",
+  "lanes": ["build/M0-c-04", "build/M0-c-04-fix1", "build/M0-c-04-fix-s1", "build/M0-c-04-fix-s2", "build/M0-c-04-fix-s3", "build/M0-c-04-consolidate-1", "build/M0-c-04-fix-s4", "build/M0-c-04-fix-s5", "build/M0-c-04-fix-s6", "session/c04s6-seams-1", "session/e02s2-seams-1", "build/M0-c-04-fix-s7", "session/wall-seams-1", "session/wall-group-3", "session/wall-group-5", "session/wall-group-6", "build/M0-c-04-fix-s9", "session/wall-group-7", "session/wall-group-11", "build/M0-c-04-fix-s10", "build/M0-c-01-fix-s18", "session/wall-group-13", "build/M0-c-04-fix-s14", "session/wall-group-16", "build/M0-c-04-fix-s15"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-26T00:58:18.026Z",
+  "date": "2026-12-26T01:43:26.954Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/growth/boundary.ts", "plat/packages/layout/src/growth/mainRoads.ts", "plat/packages/layout/src/growth/clusters.ts", "plat/packages/layout/src/growth/shared.ts", "plat/packages/layout/src/growth/wallside.ts", "plat/packages/layout/test/growth/s5ab/"],
   "counts": { "created": 48, "changed": 0, "unchanged": 0, "deleted": 0 },
@@ -50,7 +50,7 @@
     { "path": "plat/packages/layout/test/growth/s5ab/stage1.test.ts", "status": "created", "sha256": "2e1debfb50ba3a03d39a24ac048439bf716e61ec2706db0356a3f51128ba3a5e", "size": 7305 },
     { "path": "plat/packages/layout/test/growth/s5ab/support.ts", "status": "created", "sha256": "b304a2f5c47c6952897a8729fcc791c3ef67eca752b42056f2a64c15d5fef9e7", "size": 9448 },
     { "path": "plat/packages/layout/test/growth/s5ab/top-up.test.ts", "status": "created", "sha256": "2dd876e793bca55ed4a6bd6c947f5a8c1fe3ca8c82c2e93ca1cf3b71d8cb8e90", "size": 6864 },
-    { "path": "plat/packages/layout/test/growth/s5ab/towns-case.ts", "status": "created", "sha256": "7160fad71efb06587e85bcc688e14791d4a6bedcbff867c14b3e84cc4cb7e2c0", "size": 8419 },
+    { "path": "plat/packages/layout/test/growth/s5ab/towns-case.ts", "status": "created", "sha256": "6abc7c688cab9ee95867e884ea26e2dc9db71c91b5509317448aa868c5081037", "size": 8482 },
     { "path": "plat/packages/layout/test/growth/s5ab/towns-flat.test.ts", "status": "created", "sha256": "7299f7657e1be9c903289dda4d51bed0b43587dd0644232068d73d6de0eb998e", "size": 141 },
     { "path": "plat/packages/layout/test/growth/s5ab/towns-named.test.ts", "status": "created", "sha256": "82baf4b661ea22cf80a051cdf399e5cbfaed86a763f14666287663032d1f669c", "size": 4742 },
     { "path": "plat/packages/layout/test/growth/s5ab/towns-relief-60.test.ts", "status": "created", "sha256": "1804baa5620d04d668936a7aa02926610d02b470a2771d441f01dd7de78d6bdd", "size": 128 },
@@ -62,14 +62,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0268", "L-0279", "L-0360", "L-0372", "L-0393", "L-0511", "L-0708", "L-0765", "L-0825", "L-0828", "L-0830", "L-0991", "L-0993", "L-1171", "L-1172", "L-1202", "L-1206", "L-1208", "L-1212", "L-1280", "L-1281", "L-1330", "L-1350", "L-1351"],
-      "lines": ["2ac99534690301d5", "0a0c8a897091427f", "b3d57b9ee1d2bd5e", "772b76bacce237e7", "0fc55083b62c9560", "e524726d2c84398c", "88ed84958201406d", "ac4acf44f1c43bb5", "d0f30881d850b9e5", "d6e5a37cc0ae0da9", "69d817c18ef83a77", "13fe1eb11485db26", "1671f93e79e3ec08", "0c5b900be91692f9", "52040bfbcb7a4eb9", "c671fca9c4fe86c0", "6095789e7095aca5", "cb3a8a64d772afe0", "396a4ec7b47a1587", "7241f5ee3e21c9fd", "971ee3cd211e17dc", "9065379fa03cac87", "8cd2ea36444846b9", "9de340c11c6b522c"],
+      "ids": ["L-0268", "L-0279", "L-0360", "L-0372", "L-0393", "L-0511", "L-0708", "L-0765", "L-0825", "L-0828", "L-0830", "L-0991", "L-0993", "L-1171", "L-1172", "L-1202", "L-1206", "L-1208", "L-1212", "L-1280", "L-1281", "L-1330", "L-1350", "L-1351", "L-1430"],
+      "lines": ["2ac99534690301d5", "0a0c8a897091427f", "b3d57b9ee1d2bd5e", "772b76bacce237e7", "0fc55083b62c9560", "e524726d2c84398c", "88ed84958201406d", "ac4acf44f1c43bb5", "d0f30881d850b9e5", "d6e5a37cc0ae0da9", "69d817c18ef83a77", "13fe1eb11485db26", "1671f93e79e3ec08", "0c5b900be91692f9", "52040bfbcb7a4eb9", "c671fca9c4fe86c0", "6095789e7095aca5", "cb3a8a64d772afe0", "396a4ec7b47a1587", "7241f5ee3e21c9fd", "971ee3cd211e17dc", "9065379fa03cac87", "8cd2ea36444846b9", "9de340c11c6b522c", "aeff160570d4de85"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0244", "C-0248", "C-0285", "C-0292", "C-0303", "C-0354", "C-0452", "C-0475", "C-0501", "C-0575", "C-0750", "C-0770", "C-0790", "C-0800", "C-0801"],
-      "lines": ["a2b20aab4f07de05", "f158608849e882fa", "b51faa50a3b6ab09", "e9eb5616446dacf1", "abb886e6d6c62690", "b83fd873a9fc5128", "296e69a6000fa43e", "8bfd7c191d9c0aeb", "b0d0e944b85db7a6", "07ddcd26249597f0", "a12ad73bf961e1aa", "4edf42504925c10f", "482702ab02d00aa0", "36a3b9641d525fb4", "7056cdbfb559c96c"],
+      "ids": ["C-0244", "C-0248", "C-0285", "C-0292", "C-0303", "C-0354", "C-0452", "C-0475", "C-0501", "C-0575", "C-0750", "C-0770", "C-0790", "C-0800", "C-0801", "C-0860"],
+      "lines": ["a2b20aab4f07de05", "f158608849e882fa", "b51faa50a3b6ab09", "e9eb5616446dacf1", "abb886e6d6c62690", "b83fd873a9fc5128", "296e69a6000fa43e", "8bfd7c191d9c0aeb", "b0d0e944b85db7a6", "07ddcd26249597f0", "a12ad73bf961e1aa", "4edf42504925c10f", "482702ab02d00aa0", "36a3b9641d525fb4", "7056cdbfb559c96c", "65184a8bbda8cfad"],
       "removed": []
     }
   ]

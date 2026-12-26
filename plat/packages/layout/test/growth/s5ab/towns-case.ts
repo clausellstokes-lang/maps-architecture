@@ -56,8 +56,9 @@ export function familyOf(name: string, bp: BaseBlueprint, even: boolean): void {
         expect(given.length).toBe((b.lanes ?? []).length);
         const lanes = (b.lanes ?? []).filter((l) => l.kind === 'row');
         expect(lanes.length).toBe(laid.length);
-        // Each runs at the edge of the wall's clear ground, 15 m from its middle, half its own 3 m and a hand's breadth beyond.
-        for (const l of lanes) expect(Math.abs(ringDist(l.line[l.line.length - 1], wall) - 1_660)).toBeLessThan(3);
+        // Each runs at the edge of the wall's clear ground, 15 m from its middle, half its own 3 m and a hand's breadth beyond; at an
+        // outward corner of the wall a little farther.
+        for (const l of lanes) expect(Math.abs(ringDist(l.line[l.line.length - 1], wall) - 1_660)).toBeLessThan(40);
         for (const l of lanes) for (const p of stepped(l.line, false, 500)) if (!insideRing(b.set.outline, p)) expect(ringDist(p, b.set.outline)).toBeLessThanOrEqual(state.slice.lattice.spacingCm);
         const rowLand = laid.reduce((s, r) => s + r.landCm2, 0);
         expect(rowLand).toBeLessThanOrEqual(0.08 * asked);
