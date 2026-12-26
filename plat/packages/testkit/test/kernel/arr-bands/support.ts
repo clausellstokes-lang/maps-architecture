@@ -36,7 +36,7 @@ import {
   type TileOverlap,
   type Warning,
 } from '@plat/kernel';
-import { arb, fuzzRuns } from '../../../src/fuzz/index.js';
+import { arb, fuzzParams, fuzzRuns } from '../../../src/fuzz/index.js';
 import { constructiveCase } from '../../../src/constructive/index.js';
 import type { ConstructiveInput } from '../../../src/constructive/types.js';
 import {
@@ -54,6 +54,18 @@ import { ORACLE_ENGINES, type OracleEngine, type Ring } from '../../../src/oracl
 
 /** The size of an agreement run: PLAT_FUZZ_RUNS cases per operation (10⁴ on a PR, 10⁶ nightly; C-0057). */
 export const RUNS = fuzzRuns();
+
+/** The agreement properties of the band operations, each with a seed family of its own (`bandParams`). */
+export const BAND_OPS = ['corridorUnion', 'deadEnd', 'widened', 'tileRings'] as const;
+
+/**
+ * A run's fast-check parameters (L10 (ii); the form of arr-booleans-buffers' `agreementParams`, L18): its size, and its seed —
+ * PLAT_FUZZ_SEED's when set (the replay, C-0057), else the fixed H32 seed of `arr-bands/agreement/<op>` — so a run at one size
+ * draws the same cases every time.
+ */
+export function bandParams(op: (typeof BAND_OPS)[number], numRuns: number = RUNS): { numRuns: number; seed: number } {
+  return { numRuns, seed: fuzzParams(`arr-bands/agreement/${op}`).seed };
+}
 
 /** A run's hard timeout (0 hangs): an hour, or 300 ms a case where the run is longer. */
 export const TIMEOUT = Math.max(3_600_000, RUNS * 300);

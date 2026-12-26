@@ -7,7 +7,7 @@ import fc from 'fast-check';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadOracles } from '../../../src/oracles/index.js';
 import { dedupe, ringProblems } from '../../../src/oracles/rings.js';
-import { corridorCaseArb, deadEndCaseArb, judgeCorridor, loopsOf, newHarness, oracleBands, oursCorridor, RUNS, TIMEOUT, verdict, widenedCaseArb, type CorridorCase } from './support.js';
+import { bandParams, corridorCaseArb, deadEndCaseArb, judgeCorridor, loopsOf, newHarness, oracleBands, oursCorridor, RUNS, TIMEOUT, verdict, widenedCaseArb, type CorridorCase } from './support.js';
 
 beforeAll(async () => {
   await loadOracles();
@@ -20,7 +20,7 @@ describe('corridorUnion agrees with the oracles’ F − ⋃ buffer(spine, half-
       fc.property(corridorCaseArb, (c) => {
         judgeCorridor(h, c);
       }),
-      { numRuns: RUNS },
+      bandParams('corridorUnion'),
     );
     verdict(h, 'corridorUnion');
     verdict(h, 'corridorUnion-bands');
@@ -217,7 +217,7 @@ describe('corridorUnion agrees with the oracles’ F − ⋃ buffer(spine, half-
         cases += 1;
         judgeCorridor(h, c, 'deadEnd');
       }),
-      { numRuns: runs },
+      bandParams('deadEnd', runs),
     );
     for (const op of ['deadEnd', 'deadEnd-bands']) {
       const line = h.report.line(op);
@@ -244,7 +244,7 @@ describe('corridorUnion agrees with the oracles’ F − ⋃ buffer(spine, half-
         cases += 1;
         judgeCorridor(h, c, 'widened');
       }),
-      { numRuns: runs },
+      bandParams('widened', runs),
     );
     for (const op of ['widened', 'widened-bands']) {
       const line = h.report.line(op);

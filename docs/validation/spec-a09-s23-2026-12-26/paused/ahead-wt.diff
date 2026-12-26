@@ -1,0 +1,784 @@
+diff --git a/plat/bench/test/zz/five.mts b/plat/bench/test/zz/five.mts
+new file mode 100644
+index 000000000..32b1c645c
+--- /dev/null
++++ b/plat/bench/test/zz/five.mts
+@@ -0,0 +1,12 @@
++// (23) Necks in outer rings of five corners. five.mts town <json> | net <family> <seed> <runs>
++import { readFileSync } from 'node:fs'; const W = process.cwd(); const K = `${W}/packages/kernel/src`; const [what, ...a] = process.argv.slice(2);
++const nk: any = await import(`${K}/arr/necks5.ts`); const kb: any = await import(`${K}/arr/kerb.ts`); const num: any = await import(`${K}/num/index.ts`); const G = globalThis as any;
++const c: any = { regions: 0, outer: 0, five: 0, cutFive: 0, closedAt6: 0, closedAt5: 0, closedAt4: 0, ms6: 0, ms5: 0 }; const rows: string[] = [];
++const m2 = (r: any) => (num.area2(r) / 2e4).toFixed(2); const T = (r: any) => r.map((q: any) => `${q.x},${q.y}`).join(' ');
++const width = (r: any[]) => { let best = Infinity; for (let i = 0; i < r.length; i += 1) for (let j = 0; j < r.length; j += 1) { const k = (j + 1) % r.length; if (j === i || k === i) continue; const A = r[j], B = r[k], p = r[i]; if ((B.x - A.x) * (p.y - A.y) - (B.y - A.y) * (p.x - A.x) <= 0) continue; const l = (B.x - A.x) ** 2 + (B.y - A.y) ** 2; const t = Math.max(0, Math.min(1, ((p.x - A.x) * (B.x - A.x) + (p.y - A.y) * (B.y - A.y)) / l)); const d = Math.hypot(A.x + t * (B.x - A.x) - p.x, A.y + t * (B.y - A.y) - p.y); if (t > 0 && t < 1 && d < best) best = d; } return best; };
++const look = (region: any[], tag: string, cb?: () => string): void => { c.regions += 1; G.__MIN = 6; let t = performance.now(); const six = nk.closeNecks(region); c.ms6 += performance.now() - t; G.__MIN = 5; t = performance.now(); const five = nk.closeNecks(region); c.ms5 += performance.now() - t; G.__MIN = 4; const four = nk.closeNecks(region); const o = six.rings.filter((r: any) => num.area2(r) > 0); c.outer += o.length; const f = o.filter((r: any) => r.length === 5); c.five += f.length; c.closedAt6 += six.closed; c.closedAt5 += five.closed; c.closedAt4 += four.closed; if (five.closed > six.closed) { const lost = f.filter((r: any) => !five.rings.some((z: any) => T(z) === T(r))); c.cutFive += lost.length; for (const r of lost) { G.__MIN = 5; const p = nk.closeNecks([r]).rings; rows.push(`${tag}: ${width(r).toFixed(1)} cm wide, ${m2(r)} m2 into ${p.map(m2).join(' + ')}; ${T(r)}${cb ? cb() : ''}`); } } };
++if (what === 'town') { const io: any = await import(`${K}/io/index.ts`); const kn: any = await import(`${K}/index.ts`); const txm: any = await import(`${K}/tx/index.ts`); const ar: any = await import(`${K}/arena/index.ts`); const L: any = await import(`${W}/packages/layout/src/index.ts`); const J = JSON.parse(readFileSync(a[0], 'utf8')); const p = io.decodeArena(J.chunks.map((x: any) => ({ ...x, bytes: new Uint8Array(Buffer.from(x.bytes, 'base64')) })), { layer: 'ground', part: 0 }, { index: { gridCellCm: J.cell } }).value; const ws = L.spineWidthsOf(new Map(J.widths)); const ds = new Set(J.districts);
++  txm.tx(p, { key: { layer: 'ground', part: 0 }, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: kn.STAGES.S8 }, stage: kn.STAGES.S8, rederivesFrom: kn.STAGES.S8, workLimit: 1e9 }, (o: any) => { for (let f = 0; f < p.slots.face[1].top; f += 1) { if (!ar.isFaceLive(p, 1, f)) continue; const h = p.faces[1].owner[f]; if (h < 0 || !ds.has(ar.idOf(p, h))) continue; const r = kb.exactRead(o, f, ws); if (r.ok) look(r.value.region, `${J.kind} ${J.seed} face ${f}`); } return { ok: true, value: null, warnings: [] }; });
++} else { const fc: any = (await import(`${W}/packages/kernel/test/zz/fc.ts`)).default; const S: any = await import(`${W}/packages/kernel/test/arr/bands/support.ts`); const C: any = await import(`${W}/packages/kernel/test/arr/bands/corpus.ts`); const cu: any = await import(`${K}/arr/corridorUnion.ts`); const txm: any = await import(`${K}/tx/index.ts`); let i = 0; fc.assert(fc.property(fc.array(a[0] === 'main' ? C.chordArb : C.wayArb, { minLength: 1, maxLength: 3 }), (x: any) => { const at = i++; const n = a[0] === 'main' ? S.network(x) : S.wideNetwork(x); const ws = S.widthsOf(n.table); const X: [number, any][] = []; S.readIn(n.p, 1, (o: any) => { for (const f of n.faces) { const r = kb.exactRead(o, f, ws); if (r.ok) X.push([f, r.value.region]); } return null; });
++    let v: any = null; for (const [f, r] of X) look(r, `${a[0]} ${a[1]} ${at}/${f}`, () => { if (v === null) { kb.setServedMode(n.p, 'ladder'); const q = txm.tx(n.p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, n.faces, ws)); v = q.ok ? q.value.value : false; } if (v === false) return '; commit refused'; const b = v.blocks.filter((z: number) => n.p.faces[2].parent[z] === f); return `; region ${r.filter((z: any) => num.area2(z) > 0).length} parts, the commit leaves ${b.length} blocks`; }); }), { seed: +a[1], numRuns: +a[2] }); }
++c.ms6 = Math.round(c.ms6); c.ms5 = Math.round(c.ms5); console.log(what, a.slice(0, 2).join(' ').replace(/.*towns\//, ''), JSON.stringify(c)); for (const r of rows.slice(0, 7)) console.log('   ', r);
+diff --git a/plat/bench/test/zz/necks9.mts b/plat/bench/test/zz/necks9.mts
+new file mode 100644
+index 000000000..247e56061
+--- /dev/null
++++ b/plat/bench/test/zz/necks9.mts
+@@ -0,0 +1 @@
++const W = process.cwd(); const rf: any = await import(`${W}/packages/testkit/src/invariants/runFuzz.ts`); const o: any = await import(`${W}/packages/testkit/src/oracles/index.ts`); const j: any = await import(`${W}/packages/testkit/src/invariants/regionJudge.ts`); await o.loadOracles(); const [name, first, n] = process.argv.slice(2); const t = performance.now(); const r = rf.runFuzz(name, +n, { first: +first }); console.log(name, first, n, 'cap', j.neckCap(+n), 'notes', JSON.stringify(r.notes), 'invalid', r.invalid, `${Math.round((performance.now() - t) / 1000)} s`);
+diff --git a/plat/bench/test/zz/replay.mts b/plat/bench/test/zz/replay.mts
+new file mode 100644
+index 000000000..1c9aa6afd
+--- /dev/null
++++ b/plat/bench/test/zz/replay.mts
+@@ -0,0 +1,32 @@
++// S9 on a finished town (its arena written by towns.mts): replay.mts <plat dir> <town.json> <served|exact>. One corridorUnion a district.
++import { readFileSync } from 'node:fs';
++const [W, file, mode] = process.argv.slice(2);
++const K = `${W}/packages/kernel/src`; const B = `${W}/bench/src/fusion`;
++const io: any = await import(`${K}/io/index.ts`); const kn: any = await import(`${K}/index.ts`); const kerbm: any = await import(`${K}/arr/kerb.ts`); const cu: any = await import(`${K}/arr/corridorUnion.ts`); const bu: any = await import(`${K}/arr/bandUnion.ts`); const txm: any = await import(`${K}/tx/index.ts`);
++const H: any = await import(`${B}/hausdorff.ts`); const D: any = await import(`${B}/drift.ts`); const L: any = await import(`${W}/packages/layout/src/index.ts`);
++const T = JSON.parse(readFileSync(file, 'utf8')); const G = { layer: 'ground', part: 0 };
++const dec = io.decodeArena(T.chunks.map((c: any) => ({ ...c, bytes: new Uint8Array(Buffer.from(c.bytes, 'base64')) })), G, { index: { gridCellCm: T.cell } });
++if (!dec.ok) throw new Error(`${dec.code} ${dec.detail}`);
++const p = dec.value; const widths = L.spineWidthsOf(new Map(T.widths));
++if (mode === 'exact') kerbm.setServedMode?.(p, 'ladder');
++const log = kerbm.openLadderLog?.(p) ?? null;
++const spec = (level: number): any => ({ key: G, level, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: kn.STAGES.S8 }, stage: kn.STAGES.S8, rederivesFrom: kn.STAGES.S8, workLimit: 1_000_000_000 });
++const pieces: any[] = [];
++for (const b of T.blocks) { const land = b.land; if (land === undefined) { b.seeds.forEach((s: any) => pieces.push({ block: b.block, seed: s, stop: null })); continue; } const halves = land.filter((x: any) => x.kind === 'half'); b.seeds.forEach((s: any, i: number) => pieces.push({ block: b.block, seed: s, stop: halves.length > 0 ? halves[i]?.kerb : b.kerb })); for (const x of land.filter((y: any) => y.kind === 'further')) pieces.push({ block: b.block, seed: x.seed, stop: x.kerb }); }
++let t0 = performance.now(); let readMs = 0;
++const reader = mode === 'exact' ? kerbm.exactRead : kerbm.readKerb;
++const rr = txm.tx(p, spec(1), (o: any) => { for (const q of pieces) { const at = kn.pointLocate(p, G, 1, q.seed); if (at.on !== 'face') { q.why = `seed on ${at.on}`; continue; } const r = reader(o, at.face, widths); if (!r.ok) { q.why = `read ${r.code} ${r.detail}`; continue; } const rings = r.value.kerb; q.read = rings.find((x: any) => H.area2(x) > 0 && D.inRing(q.seed, x)) ?? null; q.holes = q.read ? rings.filter((x: any) => H.area2(x) < 0 && x.some((z: any) => D.inRing(z, q.read))) : []; } return { ok: true, value: null, warnings: [] }; });
++if (!rr.ok) throw new Error(rr.detail);
++readMs = performance.now() - t0; t0 = performance.now();
++const refused: string[] = []; const band1 = new Set<number>(), band2 = new Set<number>(); let along = 0; const kinds: Record<string, number> = {};
++for (const id of T.districts) { const r = txm.tx(p, spec(2), (o: any) => cu.corridorUnion(o, { owner: id, level: 1 }, widths)); if (!r.ok) refused.push(`${id} ${r.code} ${r.detail}`); else { for (const f of r.value.value.band) band2.add(f); for (const f of r.value.value.wholeBand) band1.add(f); } if (r.ok) for (const c of bu.bandClosings(p)) kinds[c.kind] = (kinds[c.kind] ?? 0) + 1; }
++const commitMs = performance.now() - t0; along;
++const BOUND = 2 * Math.SQRT2 * 26; const out = { town: `${T.kind} ${T.seed}`, mode, districts: T.districts.length, refused, pieces: pieces.length, noRead: 0, noS9: 0, exact: 0, w1: 0, beyond: 0, sliverBeyond: 0, readVsStopMax: 0, ops: log?.ops, closings: kinds, readMs: Math.round(readMs), commitMs: Math.round(commitMs) } as any; const far: string[] = [];
++for (const q of pieces) { if (!q.read) { out.noRead += 1; far.push(`${q.block} no read ${q.why ?? ''}`); continue; }
++  if (q.stop) { const c = H.compareBoundaries([q.stop], [q.read]); if (c.cm > out.readVsStopMax) out.readVsStopMax = +c.cm.toFixed(2); }
++  const at = kn.pointLocate(p, G, 2, q.seed); if (at.on !== 'face') { out.noS9 += 1; continue; } const s9 = kn.faceRings(p, at.level, at.face); if (at.level !== 2) q.l1 = true; if ((at.level === 2 ? band2 : band1).has(at.face)) { out.calledRoad = (out.calledRoad ?? 0) + 1; far.unshift(`ROAD ${q.block} seed ${q.seed.x},${q.seed.y} area ${q.stop ? (Math.abs(H.area2(q.stop)) / 2e4).toFixed(1) : ''}`); }
++  if (q.stop && q.stop.length >= 3) { const o = H.boundaryLoops(s9).find((r: any) => H.area2(r) > 0 && D.inRing(q.seed, r)) ?? s9[0]; const A = D.ringRegion(q.stop), Z = D.ringRegion(o); const a = D.sliver(A, Z, BOUND), z = D.sliver(Z, A, BOUND); const w = Math.max(a.cm, z.cm); const h = H.compareBoundaries([q.stop], [o]).cm; out.stopJudged = (out.stopJudged ?? 0) + 1; const bk = !(a.within && z.within) ? 'BEYOND' : w > 26 ? 'to73' : w > 5 ? 'to26' : 'to5'; (out.stopSliver ??= {})[bk] = (out.stopSliver[bk] ?? 0) + 1; if (h > BOUND) out.stopHausBeyond = (out.stopHausBeyond ?? 0) + 1; if (bk === 'BEYOND') far.unshift(`STOP ${q.block} sliver ${a.cm.toFixed(0)} / ${z.cm.toFixed(0)} hausdorff ${h.toFixed(0)} areas ${(Math.abs(H.area2(q.stop)) / 2e4).toFixed(0)} ${(Math.abs(H.area2(o)) / 2e4).toFixed(0)} seed ${q.seed.x},${q.seed.y}`); }
++  const c = H.compareBoundaries([q.read, ...q.holes], s9); if (c.cm === 0) out.exact += 1; if (c.cm <= 1) out.w1 += 1; if (c.cm <= BOUND) continue; out.beyond += 1;
++  const outer = H.boundaryLoops(s9).filter((r: any) => D.inRing(q.seed, r))[0] ?? s9[0]; const A = D.ringRegion(q.read), Z = D.ringRegion(outer); const s1 = D.sliver(A, Z, BOUND), s2 = D.sliver(Z, A, BOUND); if (!(s1.within && s2.within)) out.sliverBeyond += 1;
++  (s1.within && s2.within ? far.push.bind(far) : far.unshift.bind(far))(`${s1.within && s2.within ? '' : 'WIDE '}${q.block} ${c.cm.toFixed(0)} cm; sliver ${s1.cm.toFixed(1)} / ${s2.cm.toFixed(1)}; seed ${q.seed.x},${q.seed.y}${q.l1 ? ' L1 face' : ''}`); }
++console.log(JSON.stringify(out)); for (const x of far.slice(0, 12)) console.log('  ', x);
+diff --git a/plat/bench/test/zz/towns.mts b/plat/bench/test/zz/towns.mts
+new file mode 100644
+index 000000000..4eb56ad26
+--- /dev/null
++++ b/plat/bench/test/zz/towns.mts
+@@ -0,0 +1,73 @@
++// Whole towns through S8: one JSON line a town. node --conditions=plat-source --import tsx bench/test/zz/towns.mts <kind> <seeds> <out.jsonl> [today|new] [s9]
++// kinds: flat, river, relief-60, relief-60c, relief-3000, relief-3000c (all CITY through S6), fusion (the stand-in districts); a trailing @t: the test size.
++import * as L from '@plat/layout';
++import { obb, stageText } from '@plat/kernel';
++import { appendFileSync } from 'node:fs';
++import { coarseRiverStrategy } from '../../src/site/compose.ts';
++import { RELIEF_60, RELIEF_3000, riverOn } from '../../src/site/fixtures.ts';
++import { instrument, newInstruments, runRegistry } from '../../src/fusion/runs.ts';
++import { metricDocOf, s8s9 } from '../../src/fusion/measure.ts';
++import { streetGraph } from '@plat/testkit';
++const G = globalThis as any; if (process.env.THICK) G.__THICK = Number(process.env.THICK);
++const [kindAt, seedsText, out, form = 'new', s9 = ''] = process.argv.slice(2);
++const [kind, small] = kindAt.split('@');
++const seeds = seedsText.split(',').flatMap((s) => { const [a, b] = s.split('-').map(Number); return b === undefined ? [a] : Array.from({ length: b - a + 1 }, (_, i) => a + i); });
++const m2 = (r: any[]): number => Math.abs(r.reduce((s, a, i) => { const b = r[(i + 1) % r.length]; return s + a.x * b.y - b.x * a.y; }, 0)) / 20000;
++const med = (a: number[]): number => { const s = a.slice().sort((x, y) => x - y); return s.length === 0 ? 0 : s[Math.floor(s.length / 2)]; };
++for (const seed of seeds) {
++  const t0 = performance.now();
++  try {
++    let bp: any = kind === 'river' ? L.RIVER_BLUEPRINT : kind === 'flat' || kind === 'fusion' ? L.FLAT_BLUEPRINT : { ...riverOn((kind.startsWith('relief-60') ? RELIEF_60 : RELIEF_3000) as never), ...(kind.endsWith('c') ? { river: 'coarse' } : {}) };
++    if (small === 't') bp = { ...bp, size: { ...bp.size, areaHa: 900 }, walledHa: 30 };
++    bp = { ...bp, seed };
++    const ins = newInstruments();
++    const reg = runRegistry(kind === 'fusion' ? 'fusion' : 'integrated', ins, {});
++    if (kind.endsWith('c')) reg.river.set('coarse', coarseRiverStrategy({} as never));
++    const tries: Record<string, number> = {};
++    let tx = 0;
++    G.__CUTS = tries;
++    const stages = reg.products.get('base')!.stages;
++    stages.forEach((s: any, i: number) => { if (stageText(s.id) !== 'S8') return; stages[i] = { ...s, run: (inp: any, ctx: any) => { const k = ctx.kernel; const w = { ...ctx, kernel: Object.freeze({ ...k, tx: (...a: any[]) => { tx += 1; return k.tx(...a); } }), ...(ctx.batch === undefined ? {} : { batch: (...a: any[]) => { tx += 1; return ctx.batch(...a); } }) }; return s.run(inp, w); } }; });
++    instrument(reg, ins);
++    const { model, report } = L.run(reg, bp, { kind: 'all' }, { arenas: () => [L.baseArena(bp)] });
++    const D: any = { kind: kind === 'fusion' ? 'fusion' : 'integrated', seed, model, report, ins, registered: [] };
++    const data = model.data; const inf: any = data.get('infill');
++    if (inf === undefined) { appendFileSync(out, JSON.stringify({ kind: kindAt, seed, form, none: report.bugs.map((b: any) => `${b.stage}:${b.cls} ${String(b.detail ?? '').slice(0, 200)}`), ms: Object.fromEntries(ins.stamps) }) + '\n'); console.log(kindAt, seed, form, 'no S8'); continue; }
++    const blocks: any[] = data.get('blocks') as any; const lanes: any[] = data.get('lanes') as any;
++    const area = inf.blockFaces.map((b: any) => (b.kerb.length < 3 ? 0 : m2(b.kerb)) + (b.land ?? []).filter((x: any) => x.kind === 'further').reduce((s: number, x: any) => s + m2(x.kerb), 0));
++    const land = area.reduce((s: number, a: number) => s + a, 0);
++    const doc = metricDocOf(D); const g = streetGraph(doc);
++    const segs = doc.ways.flatMap((w: any) => w.line.slice(1).map((b: any, i: number) => [w.line[i], b]));
++    const cell = 5000; const grid = new Map<string, any[]>();
++    for (const s of segs) { const [a, b] = s; for (let x = Math.floor((Math.min(a.x, b.x) - 1500) / cell); x <= Math.floor((Math.max(a.x, b.x) + 1500) / cell); x += 1) for (let y = Math.floor((Math.min(a.y, b.y) - 1500) / cell); y <= Math.floor((Math.max(a.y, b.y) + 1500) / cell); y += 1) { const q = `${x},${y}`; (grid.get(q) ?? grid.set(q, []).get(q)!).push(s); } }
++    const nearRoad = (p: any): boolean => (grid.get(`${Math.floor(p.x / cell)},${Math.floor(p.y / cell)}`) ?? []).some(([a, b]) => { const dx = b.x - a.x, dy = b.y - a.y, l = dx * dx + dy * dy; const t = l === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l)); return Math.hypot(a.x + t * dx - p.x, a.y + t * dy - p.y) <= 1500; });
++    const far = inf.blockFaces.map((b: any, i: number) => ({ b, i })).filter(({ b }: any) => b.kerb.length >= 3 && !b.kerb.some((q: any, i: number) => { const z = b.kerb[(i + 1) % b.kerb.length]; const n = Math.max(1, Math.ceil(Math.hypot(z.x - q.x, z.y - q.y) / 500)); for (let k = 0; k < n; k += 1) if (nearRoad({ x: q.x + ((z.x - q.x) * k) / n, y: q.y + ((z.y - q.y) * k) / n })) return true; return false; }));
++    const why: Record<string, number> = {}; const took: Record<string, number> = {}; let calls = 0; let cand = 0; let most = 0;
++    for (const d of inf.report.districts) { calls += d.work.kernelCalls; cand += d.work.candidates; for (const f of d.faces) most = Math.max(most, f.kernelCalls); for (const r of d.rungs) { if (r.outcome === 'refused' || r.outcome === 'none') why[`${r.rung}:${r.why ?? 'none'}`] = (why[`${r.rung}:${r.why ?? 'none'}`] ?? 0) + 1; else took[r.rung] = (took[r.rung] ?? 0) + 1; } }
++    const byHow: Record<string, [number, number]> = {}; inf.blockFaces.forEach((b: any, i: number) => { const h = (byHow[b.how] ??= [0, 0]); h[0] += 1; h[1] += area[i]; });
++    const big = area.filter((a: number) => a > 7000);
++    const laneKm = inf.report.districts.flatMap((d: any) => d.laneLengths).reduce((s: number, l: any) => s + l.lengthCm, 0) / 1e5;
++    const inner: Record<string, number> = {}; for (const b of blocks) if (b.depthClass === 'deep') inner[b.interior] = (inner[b.interior] ?? 0) + 1;
++    const thin = inf.blockFaces.map((b: any, i: number) => (b.kerb.length < 3 ? null : [L.localThickness([b.kerb]).thicknessCm / 100, area[i]])).filter((x: any) => x !== null) as [number, number][];
++    const turns = (l: any[]): number[] => { const o: number[] = []; for (let i = 1; i + 1 < l.length; i += 1) { const u = Math.atan2(l[i].y - l[i - 1].y, l[i].x - l[i - 1].x), v = Math.atan2(l[i + 1].y - l[i].y, l[i + 1].x - l[i].x); let d = Math.abs(v - u); if (d > Math.PI) d = 2 * Math.PI - d; if (d > Math.PI / 60) o.push((d * 180) / Math.PI); } return o; };
++    const laneIds = new Set(lanes.map((w: any) => w.id)); const form2: Record<string, number> = { straight: 0, sharp: 0, curved: 0, streetSharp: 0 };
++    for (const w of doc.ways as any[]) { const t = turns(w.line); if (laneIds.has(w.id.split('#')[0])) form2[t.length === 0 ? 'straight' : t.length === 1 ? 'sharp' : 'curved'] += 1; form2.streetSharp += t.filter((x) => x > 20).length; }
++    const outline = { points: inf.blockFaces.reduce((n: number, b: any) => n + b.kerb.length, 0), turning: inf.blockFaces.reduce((n: number, b: any) => n + (b.kerb.length < 3 ? 0 : turns([...b.kerb, b.kerb[0], b.kerb[1]]).length), 0) };
++    const rec: any = { form2, outline, small6: area.filter((q: number) => q > 0 && q < 600).length, small4: area.filter((q: number) => q > 0 && q < 400).length,
++      thin: [6, 8, 10, 12, 14].map((t) => [t, thin.filter(([w]) => w < t).length, Math.round(thin.filter(([w]) => w < t).reduce((s, x) => s + x[1], 0))]),
++      kind: kindAt, seed, form, s8: +((ins.stamps.get('S8') ?? 0) / 1000).toFixed(2), ms: Object.fromEntries([...ins.stamps].map(([k, v]) => [k, Math.round(v)])), root: [...(model.stageRoots?.get('S8') ?? [])].join('.'), rootS6: [...(model.stageRoots?.get('S6') ?? model.stageRoots?.get('S5') ?? [])].join('.'),
++      districts: inf.report.districts.length, blocks: blocks.length, ha: +(land / 1e4).toFixed(2), perHa: +(blocks.length / (land / 1e4)).toFixed(3), median: Math.round(med(area)), p99: Math.round(area.slice().sort((a: number, b: number) => a - b)[Math.floor(area.length * 0.99)] ?? 0), max: Math.round(Math.max(0, ...area)),
++      big: big.length, bigHa: +(big.reduce((s: number, a: number) => s + a, 0) / 1e4).toFixed(2), byHow: Object.fromEntries(Object.entries(byHow).map(([k, [n, a]]) => [k, [n, +(a / 1e4).toFixed(2)]])), noEdge: inf.blockFaces.filter((b: any) => b.kerb.length < 3).length, noSeed: inf.blockFaces.filter((b: any) => b.seeds.length === 0).length, farRoad: far.map(({ b, i }: any) => [Math.round(area[i]), b.kerb[0].x, b.kerb[0].y]),
++      lanes: lanes.length, laneKm: +laneKm.toFixed(2), inner, refused: inf.report.refused, why, took, calls, cand, most, tx, cuts: { ...tries }, commit: took.commit ?? 0,
++      nodes: g.nodes.filter((n: any) => n.degree >= 3).length, four: g.nodes.filter((n: any) => n.degree === 4).length, five: g.nodes.filter((n: any) => n.degree > 4).length, dead: g.nodes.filter((n: any) => n.degree === 1).length, bugs: report.bugs.map((b: any) => `${b.stage}:${b.cls} ${String(b.detail ?? '').slice(0, 200)}`), warn: (report.warnings ?? []).map((w: any) => [w.code, w.count]),
++      bigs: inf.blockFaces.map((b: any, i: number) => ({ b, i })).filter(({ i }: any) => area[i] > 7000).map(({ b, i }: any) => { const o: any = obb(b.kerb); return [Math.round(area[i]), ins.bandOf.get(blocks[i].district) ?? '', b.how, o.ok ? Math.round(o.value.minorCm / 100) : 0, o.ok ? Math.round(o.value.majorCm / 100) : 0, o.ok ? +(m2(b.kerb) / ((o.value.minorCm * o.value.majorCm) / 1e4)).toFixed(2) : 0, blocks[i].interior, b.kerb[0].x, b.kerb[0].y]; }),
++      unresolved: inf.blockFaces.map((b: any, i: number) => [b, i]).filter(([b]: any) => b.how === 'unresolved').map(([b, i]: any) => [Math.round(area[i]), b.kerb[0]?.x, b.kerb[0]?.y]),
++    };
++    if (process.env.ARENA) { const { encodeArena } = await import('../../../packages/kernel/src/io/encode.ts'); const { writeFileSync } = await import('node:fs'); const pl: any = (model as any).kernel.plat({ layer: 'ground', part: 0 });
++      writeFileSync(`${process.env.ARENA}/${kindAt}-${seed}.json`, JSON.stringify({ kind: kindAt, seed, cell: pl.index?.levels.map((l: any) => l.dynamic.cellCm), chunks: (encodeArena(pl) as any[]).map((c) => ({ ...c, bytes: Buffer.from(c.bytes).toString('base64') })), districts: (data.get('districts') as any[]).map((x: any) => x.id), widths: [...((await import('../../src/fusion/measure.ts')) as any).widthMap?.(D) ?? []], blocks: inf.blockFaces, ways: (doc.ways as any[]).map((w: any) => ({ id: w.id, line: w.line })) })); }
++    if (s9 === 's9') { const h = s8s9(D); rec.s9 = { missesAll: h.misses.slice(0, 3).map((x: any) => `${x.block} ${x.why.slice(0, 400)}`), blocks: h.blocks, compared: h.compared, zero: h.zero, beyond: h.beyond, driftBeyond: h.driftBeyond, refused: h.s9Refused, kerbReads: h.kerbReads, maxCm: h.maxCm, misses: h.misses.filter((x: any) => x.beyond).map((x: any) => `${x.block} ${x.why.slice(0, 260)}`) }; }
++    if (process.env.DUMP) appendFileSync(process.env.DUMP, JSON.stringify({ kind: kindAt, seed, form, blocks: inf.blockFaces.map((b: any, i: number) => ({ r: b.kerb.map((q: any) => [q.x, q.y]), in: blocks[i].interior, how: b.how })), ways: doc.ways.map((w: any) => ({ c: w.class, l: w.line.map((q: any) => [q.x, q.y]) })) }) + '\n');
++    appendFileSync(out, JSON.stringify(rec) + '\n');
++    console.log(kindAt, seed, form, `S8 ${rec.s8}s total ${((performance.now() - t0) / 1000).toFixed(0)}s blocks ${rec.blocks} /ha ${rec.perHa} med ${rec.median} big ${rec.big} how ${JSON.stringify(rec.byHow)} ref ${rec.refused.length} commit ${rec.commit} far ${rec.farRoad.length} noEdge ${rec.noEdge} dead ${rec.dead} bugs ${rec.bugs.join(';')} ${rec.s9 === undefined ? '' : JSON.stringify({ ...rec.s9, misses: undefined })}`);
++  } catch (e) { appendFileSync(out, JSON.stringify({ kind: kindAt, seed, form, thrown: String((e as Error).stack).slice(0, 600) }) + '\n'); console.log(kindAt, seed, form, 'THROWN', String((e as Error).stack).slice(0, 500)); }
++}
+diff --git a/plat/bench/test/zz/unrec.mts b/plat/bench/test/zz/unrec.mts
+new file mode 100644
+index 000000000..f2f5508a8
+--- /dev/null
++++ b/plat/bench/test/zz/unrec.mts
+@@ -0,0 +1,9 @@
++// The L1 faces whose exact region, necks closed as S8 closes them, has a part S8 recorded no piece for. unrec.mts <town.json>
++import { readFileSync } from 'node:fs'; const W = process.cwd(); const K = `${W}/packages/kernel/src`; const B = `${W}/bench/src/fusion`;
++const io: any = await import(`${K}/io/index.ts`); const kn: any = await import(`${K}/index.ts`); const kb: any = await import(`${K}/arr/kerb.ts`); const nk: any = await import(`${K}/arr/necks.ts`); const txm: any = await import(`${K}/tx/index.ts`); const D: any = await import(`${B}/drift.ts`); const H: any = await import(`${B}/hausdorff.ts`); const L: any = await import(`${W}/packages/layout/src/index.ts`); const ar: any = await import(`${K}/arena/index.ts`);
++const T = JSON.parse(readFileSync(process.argv[2], 'utf8')); const G = { layer: 'ground', part: 0 }; const p = io.decodeArena(T.chunks.map((c: any) => ({ ...c, bytes: new Uint8Array(Buffer.from(c.bytes, 'base64')) })), G, { index: { gridCellCm: T.cell } }).value; const widths = L.spineWidthsOf(new Map(T.widths));
++const seeds: any[] = T.blocks.flatMap((b: any) => [...b.seeds.map((s: any) => ({ b: b.block, how: b.how, s, land: b.land?.map((x: any) => x.kind).join() })), ...(b.land ?? []).filter((x: any) => x.kind === 'further').map((x: any) => ({ b: b.block, how: b.how, s: x.seed }))]);
++const byFace = new Map<number, any[]>(); for (const s of seeds) { const at = kn.pointLocate(p, G, 1, s.s); if (at.on === 'face') (byFace.get(at.face) ?? byFace.set(at.face, []).get(at.face)!).push(s); } const ds = new Set(T.districts); let n = 0, m2 = 0, joined = 0; const rows: any[] = [];
++txm.tx(p, { key: G, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: kn.STAGES.S8 }, stage: kn.STAGES.S8, rederivesFrom: kn.STAGES.S8, workLimit: 1e9 }, (o: any) => { for (let f = 0; f < p.slots.face[1].top; f += 1) { if (!ar.isFaceLive(p, 1, f)) continue; const h = p.faces[1].owner[f]; if (h < 0 || !ds.has(ar.idOf(p, h))) continue; const r = kb.exactRead(o, f, widths); if (!r.ok) continue; const cl = nk.closeNecks(r.value.region); const outer = cl.rings.filter((q: any) => H.area2(q) > 0); if (outer.length > r.value.region.filter((q: any) => H.area2(q) > 0).length) joined += 1;
++  const here = byFace.get(f) ?? []; const lost = outer.filter((q: any) => !here.some((s) => D.inRing(s.s, q))); for (const q of lost) { const a = Math.abs(H.area2(q)) / 2e4; n += 1; m2 += a; let per = 0; q.forEach((z: any, i: number) => { const y = q[(i + 1) % q.length]; per += Math.hypot(y.x - z.x, y.y - z.y); }); rows.push([a, `${a.toFixed(1)} m2, about ${(200 * a / (per / 100) / 100).toFixed(1)} m wide, at ${q[0].x},${q[0].y}; its face has ${outer.length} parts, recorded ${here.map((s) => `${s.b.slice(6, 12)} ${s.how} ${s.land ?? ''}`).join('; ') || 'NOTHING'}; necks closed ${cl.closed ?? ''} dropped ${JSON.stringify(cl.dropped ?? 0).slice(0, 60)}`]); } } return { ok: true, value: null, warnings: [] }; });
++console.log(T.kind, T.seed, 'parts without a record', n, m2.toFixed(0), 'm2; faces a neck cut', joined); rows.sort((a, b) => b[0] - a[0]); for (const r of rows.slice(0, 7)) console.log('   ', r[1]);
+diff --git a/plat/packages/kernel/src/arr/bandUnion.ts b/plat/packages/kernel/src/arr/bandUnion.ts
+index fe7ce1b40..3b00e5c1d 100644
+--- a/plat/packages/kernel/src/arr/bandUnion.ts
++++ b/plat/packages/kernel/src/arr/bandUnion.ts
+@@ -150,6 +150,11 @@ function insideRings(rings: readonly (readonly XY[])[], q: XY): boolean {
+   return windsRound(rings, q);
+ }
+ 
++/** Is the point a vertex of the face's route rings? */
++function routeVertex(rings: readonly (readonly XY[])[], q: XY): boolean {
++  return rings.some((r) => r.some((z) => z.x === q.x && z.y === q.y));
++}
++
+ /** The kerb's outline pieces off F's boundary: closed rings, or open runs between two boundary contacts. */
+ export function outlinePieces(read: KerbRead): { points: LatticePoint[]; closed: boolean }[] {
+   const out: { points: LatticePoint[]; closed: boolean }[] = [];
+@@ -318,6 +323,7 @@ export type Closing =
+   | { readonly kind: 'chord'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly tip: LatticePoint; readonly chordCm: number }
+   | { readonly kind: 'along'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly tip: LatticePoint }
+   | { readonly kind: 'pinned'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly dropped: readonly LatticePoint[] }
++  | { readonly kind: 'slid'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly dropped: readonly LatticePoint[] }
+   | { readonly kind: 'folded'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly widthCm: number };
+ 
+ /** Each arena's closings of its last band op (kept beside the arena, never on it; a diagnostic, as savepoint.ts's RESTORES). */
+@@ -375,6 +381,36 @@ export function runVertex(t: OpenTx, rings: readonly LatticePoint[][], outline:
+   return null;
+ }
+ 
++/**
++ * A contact no vertex can stand at (F's boundary there runs within minEdge of other geometry), SLID along the kerb's own run on
++ * F's boundary to the first place that holds one, attractCm a step: the piece then ends there, and what is cut off lies within
++ * attractCm of the line from the contact to the piece's next vertex kept (a tip is cut by its width, never by its length). Null where the run holds no such place.
++ */
++function slidContact(t: OpenTx, rings: readonly LatticePoint[][], outline: readonly Ring[], c: LatticePoint, rest: readonly LatticePoint[]): KernelResult<{ at: LatticePoint; from: number } | null> {
++  const p = t.plat;
++  for (const r of rings) {
++    for (let i = 0; i < r.length; i += 1) {
++      const a = r[i];
++      const b = r[(i + 1) % r.length];
++      if (nearestOn(c, a, b).d2 > ON_BOUNDARY_SQ) continue;
++      for (const e of [a, b]) {
++        const len = Math.sqrt(dist2(e.x, e.y, c.x, c.y));
++        if (len === 0 || !onBoundary(outline, { x: (c.x + e.x) * 0.5, y: (c.y + e.y) * 0.5 })) continue;
++        for (let d = LATTICE.attractCm; d < len; d += LATTICE.attractCm) {
++          const q = { x: Math.round(c.x + ((e.x - c.x) * d) / len), y: Math.round(c.y + ((e.y - c.y) * d) / len) } as LatticePoint;
++          let from = 0;
++          while (from < rest.length - 1 && dist2(rest[from].x, rest[from].y, c.x, c.y) <= d * d) from += 1;
++          if ([q, ...rest.slice(0, from)].some((z) => nearestOn(z, c, rest[from]).d2 > ATTRACT_SQ)) break;
++          const v = pinContact(t, rings, q, PIN_SQ);
++          if (!v.ok) return err(v.code, v.detail);
++          if (v.value !== null) return ok({ at: pointOf(p, v.value), from }, v.warnings);
++        }
++      }
++    }
++  }
++  return ok(null);
++}
++
+ /** The number of edges at a vertex (its outgoing half-edges). */
+ function degree(p: Plat, v: VertexId): number {
+   return [...outgoing(p, v)].length;
+@@ -486,7 +522,7 @@ export function closeEnds(
+  * vertices (null where it collapsed to one point), or the contact that cannot be pinned within attractCm.
+  */
+ function insertPinned(
+-  t: OpenTx, rings: readonly LatticePoint[][], face: FaceId, index: number, piece: Piece, rows: readonly RoleRow[], pinnedEnds: ReadonlySet<string>, log: Closing[],
++  t: OpenTx, rings: readonly LatticePoint[][], outline: readonly Ring[], face: FaceId, index: number, piece: Piece, rows: readonly RoleRow[], pinnedEnds: ReadonlySet<string>, log: Closing[],
+ ): KernelResult<{ points: LatticePoint[]; ends: VertexId[] | null; unpinned: LatticePoint | null }> {
+   const p = t.plat;
+   const q = piece.points;
+@@ -521,7 +557,18 @@ function insertPinned(
+     if (!marked[k]) continue;
+     const at = pin(k);
+     if (!at.ok) return err(at.code, at.detail);
+-    if (at.value === null) return ok({ points: pts, ends: null, unpinned: contact[k] }, warnings);
++    if (at.value === null) {
++      const rest = k === 0 ? pts : pts.slice().reverse();
++      const slid = rest.length === 0 ? ok(null) : slidContact(t, rings, outline, contact[k], rest);
++      if (!slid.ok) return err(slid.code, slid.detail);
++      if (slid.value === null) return ok({ points: pts, ends: null, unpinned: contact[k] }, warnings);
++      warnings.push(...slid.warnings);
++      const { at: q2, from } = slid.value;
++      log.push({ kind: 'slid', face, piece: index, end: k, contact: contact[k], pin: q2, dropped: rest.slice(0, from) });
++      if (k === 0) pts.splice(0, from, q2);
++      else pts.splice(pts.length - from, from, q2);
++      continue;
++    }
+     if (k === 0) pts.unshift(at.value);
+     else pts.push(at.value);
+   }
+@@ -586,6 +633,7 @@ export function bandCore(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec):
+     const plant = switchedOn(t, spec.widths);
+     ladderLog(t.plat)?.enters();
+     if (plant !== null) return ladderCore(t, faces, spec, plant);
++    if ((globalThis as any).process?.env.EXACT === '1' && spec.quiet !== true) return ladderCore(t, faces, spec);
+   }
+   return engineRun(t, faces, spec);
+ }
+@@ -796,7 +844,7 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
+   const warnings: Warning[] = [];
+   const log: Closing[] = [];
+   const alongs: Along[] = [];
+-  const openEnds: { read: Read; piece: number; points: LatticePoint[]; v: VertexId }[] = [];
++  const openEnds: { read: Read; piece: number; end: 0 | 1; points: LatticePoint[]; v: VertexId }[] = [];
+   // a sliver piece (within attractCm of F's boundary) whose end no closing could close is folded on the next run
+   const foldable = (read: Read, i: number, piece: Piece): boolean => !pinned.has(foldKey(read.face, i)) && pieceWidth(read.rings, piece.points) <= LATTICE.attractCm;
+   if (spec.quiet !== true) CLOSINGS.set(p, log);
+@@ -828,7 +876,7 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
+       let placed: readonly VertexId[];
+       if (!piece.closed && (pinned.has(endKey(read.face, i, 0)) || pinned.has(endKey(read.face, i, 1)))) {
+         // N-57 (2): an end the last run could not close at its contact is pinned, its beside vertices dropped
+-        const pf = insertPinned(t, read.rings, read.face, i, piece, rows, pinned, log);
++        const pf = insertPinned(t, read.rings, read.kerb, read.face, i, piece, rows, pinned, log);
+         if (!pf.ok) return err(pf.code, pf.detail);
+         warnings.push(...pf.warnings);
+         const u = pf.value.unpinned;
+@@ -861,11 +909,13 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
+       // would leave its strip one face with the block beside it: refused, the batch put back, never committed; a tip
+       // the insertion left across F's boundary is judged once every face's outline is in (another face's piece may
+       // reach it)
+-      for (const v of ends.value.ends) {
++      for (const k of [0, 1] as const) {
++        const v = ends.value.ends[k];
+         if (degree(p, v) !== 1) continue;
+         const q = pointOf(p, v);
++        if (routeVertex(read.rings, q)) continue;
+         if (!insideRings(read.rings, q)) {
+-          openEnds.push({ read, piece: i, points: piece.points, v });
++          openEnds.push({ read, piece: i, end: k, points: piece.points, v });
+           continue;
+         }
+         if (foldable(read, i, piece)) return ok({ reads, retry: [foldKey(read.face, i)], alongs }, warnings);
+@@ -893,6 +943,8 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
+   for (const e of openEnds) {
+     if (degree(p, e.v) !== 1) continue;
+     const q = pointOf(p, e.v);
++    const key = endKey(e.read.face, e.piece, e.end);
++    if (!pinned.has(key)) return ok({ reads, retry: [key], alongs }, warnings);
+     if (foldable(e.read, e.piece, { points: e.points, closed: false })) return ok({ reads, retry: [foldKey(e.read.face, e.piece)], alongs }, warnings);
+     return err('E_INVARIANT', `outline: piece ${String(e.piece)} of the face ${String(e.read.face)} ends on a dangling tip at (${String(q.x)}, ${String(q.y)}), off the face's boundary (N-57 (2))`);
+   }
+@@ -1062,7 +1114,7 @@ function readBack(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, reads:
+       // leaves it all band — and so does a kerb sliver thinner than attractCm that the commit folded onto F's boundary
+       // (nothing of it left inside F): F is judged as its children are, at a point strictly inside it (C-0218 (7))
+       const outline = read.kerb;
+-      const inside = outline.length === 0 ? false : insideKerb(p, 1, read.face, outline, false);
++      const inside = outline.length === 0 ? false : insideKerb(p, 1, read.face, outline);
+       if (inside !== false) whole.push(read.face);
+       else wholeBand.push(read.face);
+       continue;
+diff --git a/plat/packages/kernel/src/arr/necks5.ts b/plat/packages/kernel/src/arr/necks5.ts
+new file mode 100644
+index 000000000..5dd22ebc7
+--- /dev/null
++++ b/plat/packages/kernel/src/arr/necks5.ts
+@@ -0,0 +1,280 @@
++// Necks of a region closed as the insertion closes them (M0-a-09, hardening round S24, line 2; J824, J827, J848). A
++// by-path, kernel-internal module: `arr/index.ts` and the package barrel do not re-export it, and no caller outside its
++// tests reads it yet.
++//
++// WHY. The exact region (exactPlain.ts) keeps a passage however narrow it is. Laid by the insertion, a vertex within
++// `attractCm` of an edge is drawn onto it, so a passage narrower than that is closed and the one face becomes two. A
++// reader that has to foresee what the insertion will leave takes `closeNecks` of the region; the region itself is as it
++// was.
++//
++// THE RULES. All lengths are exact on the lattice; A is `attractCm`, 26 cm.
++//   (1) Only an outer ring (positive area) is cut, and only one of six vertices or more. Holes pass through.
++//   (2) A NECK is a vertex p = r[i] and a stretch r[j] → r[j + 1] of the same ring that does not end in p, p strictly left
++//       of the stretch (the region's inside lies between them), the distance from p to its foot on the stretch (clamped
++//       to the stretch) at most A, A included.
++//   (3) THE CUT at (i, j): q is the foot, each coordinate rounded to the lattice from its exact quotient, a half away from
++//       zero. Part one is r[i] … r[j], then q unless q equals r[j] or r[i]; part two is r[i], r[j + 1] … r[i − 1], where
++//       r[j + 1] is left out if it equals q. So q belongs to part one alone, and the sliver r[i], q, r[j + 1] is given up.
++//       WHERE THE SLIVER IS NOT FREE — another vertex of the ring, or a hole, stands in it, so that part two's new edge
++//       would cross the ring or leave a hole outside both parts — nothing is given up: q belongs to both parts. So it does
++//       WHERE THE SLIVER DOES NOT TURN LEFT, which can be only where q is r[j + 1] itself: the sliver is then r[i], q,
++//       r[j + 2], and where the ring bends at q away from r[i] it lies outside part two; the stretch runs into it from q
++//       and would cross the new edge r[i] → r[j + 2], or end under it. (Where r[i], q, r[j + 2] are in line there is
++//       nothing to give up, and q stays as a point of part two.) A pair (i, j) is no neck where even so a new edge would
++//       meet the ring or a hole off its own ends, or where a part would not have fewer points than the ring; nor where a
++//       new edge of a part that is no crumb would cross another ring of the region as it then stands (q, rounded, may stand
++//       up to 0.7 cm off its stretch, on a neighbour's ground).
++//   (4) A neck counts only if both parts (with the sliver given up, and as they are cut) are WIDE: three vertices or more,
++//       positive area, and twice the area more than A times the longer side of the part's box. (Else the vertex merely
++//       stands near a corner of its own ring.)
++//   (5) The neck of least exact squared distance is cut first; on a tie the lowest i, then the lowest j, counted from the
++//       ring's canonical start.
++//   (6) Both parts go through the rules again until no neck is left. It ends: each part has fewer points than the ring
++//       (by rule (3); where the sliver is given up it is so by itself: the two have at most two points more than the
++//       ring, and each at least three). Where anything was cut or dropped, all the rings go through once more, till nothing
++//       is: a neighbour that stood in a new edge's way may be gone.
++//   (7) A CRUMB is dropped before it is searched: an outer ring of area at most 4 A² (2 704 cm²), or of area under 2 m²
++//       with twice the area at most A times its box's longer side. A hole of a crumb goes with it: without the ring round
++//       it, it would bound nothing.
++//   (8) The result is canonical rings in the kernel's ring order; where nothing is cut or dropped, it is the input itself.
++// `closed` counts the cuts, `dropped` the crumbs. `towardsHole` counts, on the result, the pairs of an outer ring and a
++// hole of it whose least distance is at most A: a passage between a ring and its hole is reported, not closed (closing it
++// would open the hole to the outside, one ring where there were two). A hole is of the outer ring of least area that
++// holds it.
++import { insideOrOnRing, onLatticeSegment, segmentsMeet } from '../num/exact.js';
++import { area2, LATTICE, orient2d } from '../num/index.js';
++import type { LatticePoint } from '../types/index.js';
++import { roundedAlong } from './exactPlain.js';
++import { canonicalRing, compareRings, type Ring } from './winding.js';
++
++/** What `closeNecks` gives: the rings, the necks cut, the crumbs dropped, the passages to a hole it only reports. */
++export interface NecksClosed {
++  readonly rings: readonly Ring[];
++  readonly closed: number;
++  readonly dropped: number;
++  readonly towardsHole: number;
++}
++
++/** A: the insertion's reach. */
++const A = LATTICE.attractCm;
++/** A crumb by size alone, as twice an area: 2 · 4 A². */
++const CRUMB = 8 * A * A;
++/** The area under which a thin ring is a crumb, twice: 2 · 2 m². */
++const THIN = 40_000;
++
++/** An exact squared distance num ÷ den. */
++interface Squared {
++  readonly num: bigint;
++  readonly den: bigint;
++}
++
++/** The squared distance from p to the closed segment a–b, or null where it is more than A² (exact on lattice points). */
++function withinReach(p: LatticePoint, a: LatticePoint, b: LatticePoint): Squared | null {
++  if (Math.min(a.x, b.x) > p.x + A || Math.max(a.x, b.x) < p.x - A || Math.min(a.y, b.y) > p.y + A || Math.max(a.y, b.y) < p.y - A) return null;
++  const ux = b.x - a.x;
++  const uy = b.y - a.y;
++  const l2 = ux * ux + uy * uy;
++  const t = (p.x - a.x) * ux + (p.y - a.y) * uy;
++  let sq: Squared;
++  if (t <= 0 || t >= l2) {
++    const e = t <= 0 ? a : b;
++    sq = { num: BigInt((p.x - e.x) * (p.x - e.x) + (p.y - e.y) * (p.y - e.y)), den: 1n };
++  } else {
++    const o = BigInt(orient2d(a.x, a.y, b.x, b.y, p.x, p.y));
++    sq = { num: o * o, den: BigInt(l2) };
++  }
++  return sq.num <= BigInt(A * A) * sq.den ? sq : null;
++}
++
++/** p's foot on the closed segment a–b, rounded to the lattice (rule (3)). */
++function footOn(p: LatticePoint, a: LatticePoint, b: LatticePoint): LatticePoint {
++  const ux = b.x - a.x;
++  const uy = b.y - a.y;
++  const l2 = ux * ux + uy * uy;
++  const t = (p.x - a.x) * ux + (p.y - a.y) * uy;
++  if (t <= 0) return a;
++  if (t >= l2) return b;
++  return { x: roundedAlong(a.x, ux, t, l2), y: roundedAlong(a.y, uy, t, l2) } as LatticePoint;
++}
++
++function samePoint(a: LatticePoint, b: LatticePoint): boolean {
++  return a.x === b.x && a.y === b.y;
++}
++
++/**
++ * Does the new edge a–b keep clear of the ring u: does no edge of u meet it, but at an end the two share (and there they
++ * do not run along each other)? The edge `gone` of u (−1: none) is the one the cut takes away.
++ */
++function clear(a: LatticePoint, b: LatticePoint, u: Ring, gone: number): boolean {
++  if (samePoint(a, b)) return true;
++  const x0 = Math.min(a.x, b.x);
++  const x1 = Math.max(a.x, b.x);
++  const y0 = Math.min(a.y, b.y);
++  const y1 = Math.max(a.y, b.y);
++  const inside = (q: LatticePoint, s: LatticePoint, t: LatticePoint): boolean => !samePoint(q, s) && !samePoint(q, t) && onLatticeSegment(s.x, s.y, t.x, t.y, q.x, q.y);
++  for (let k = 0; k < u.length; k += 1) {
++    if (k === gone) continue;
++    const c = u[k];
++    const d = u[k + 1 === u.length ? 0 : k + 1];
++    if ((c.x < x0 && d.x < x0) || (c.x > x1 && d.x > x1) || (c.y < y0 && d.y < y0) || (c.y > y1 && d.y > y1)) continue;
++    if (samePoint(c, a) || samePoint(c, b) || samePoint(d, a) || samePoint(d, b)) {
++      if (inside(c, a, b) || inside(d, a, b) || inside(a, c, d) || inside(b, c, d)) return false;
++    } else if (segmentsMeet(a.x, a.y, b.x, b.y, c.x, c.y, d.x, d.y)) return false;
++  }
++  return true;
++}
++
++/** Does the segment a–b cross an edge of the ring u, each properly (at no end of either)? */
++function crosses(a: LatticePoint, b: LatticePoint, u: Ring): boolean {
++  return u.some((c, k) => {
++    const d = u[k + 1 === u.length ? 0 : k + 1];
++    if (Math.max(c.x, d.x) <= Math.min(a.x, b.x) || Math.min(c.x, d.x) >= Math.max(a.x, b.x) || Math.max(c.y, d.y) <= Math.min(a.y, b.y) || Math.min(c.y, d.y) >= Math.max(a.y, b.y)) return false;
++    const sc = orient2d(a.x, a.y, b.x, b.y, c.x, c.y);
++    const sd = orient2d(a.x, a.y, b.x, b.y, d.x, d.y);
++    if (!((sc > 0 && sd < 0) || (sc < 0 && sd > 0))) return false;
++    const sa = orient2d(c.x, c.y, d.x, d.y, a.x, a.y);
++    const sb = orient2d(c.x, c.y, d.x, d.y, b.x, b.y);
++    return (sa > 0 && sb < 0) || (sa < 0 && sb > 0);
++  });
++}
++
++/** Is q strictly inside the triangle a, b, c (counter-clockwise)? */
++function inTriangle(q: LatticePoint, a: LatticePoint, b: LatticePoint, c: LatticePoint): boolean {
++  return orient2d(a.x, a.y, b.x, b.y, q.x, q.y) > 0 && orient2d(b.x, b.y, c.x, c.y, q.x, q.y) > 0 && orient2d(c.x, c.y, a.x, a.y, q.x, q.y) > 0;
++}
++
++/** The longer side of a ring's box. */
++function sideOf(r: Ring): number {
++  let x0 = Infinity;
++  let y0 = Infinity;
++  let x1 = -Infinity;
++  let y1 = -Infinity;
++  for (const q of r) {
++    x0 = Math.min(x0, q.x);
++    y0 = Math.min(y0, q.y);
++    x1 = Math.max(x1, q.x);
++    y1 = Math.max(y1, q.y);
++  }
++  return Math.max(x1 - x0, y1 - y0);
++}
++
++/** Rule (4). */
++function wide(r: Ring): boolean {
++  if (r.length < 3) return false;
++  const twice = area2(r);
++  return twice > 0 && twice > A * sideOf(r);
++}
++
++/** Rule (7), for a ring of positive area. */
++function crumb(r: Ring, twice: number): boolean {
++  return twice <= CRUMB || (twice < THIN && twice <= A * sideOf(r));
++}
++
++/** The two parts of the cut at vertex i and stretch j (rule (3)), or null where the pair is no neck; `others`: the other outer rings. */
++function cutAt(r: Ring, i: number, j: number, holes: readonly Ring[], others: readonly Ring[]): [Ring, Ring] | null {
++  const n = r.length;
++  const p = r[i];
++  const q = footOn(p, r[j], r[(j + 1) % n]);
++  const one: Ring = [];
++  for (let k = i; k !== (j + 1) % n; k = (k + 1) % n) one.push(r[k]);
++  if (!samePoint(q, r[j]) && !samePoint(q, p)) one.push(q);
++  const atEnd = samePoint(q, r[(j + 1) % n]);
++  const rest: Ring = [];
++  for (let k = (j + (atEnd ? 2 : 1)) % n; k !== i; k = (k + 1) % n) rest.push(r[k]);
++  const two: Ring = [p, ...rest];
++  if (!wide(one) || !wide(two)) return null;
++  const free = (a: LatticePoint, b: LatticePoint, gone: number): boolean => clear(a, b, r, gone) && holes.every((h) => clear(a, b, h, -1));
++  if (!free(p, q, j) || !free(r[j], q, j)) return null;
++  // (q is rounded: the two new edges at q may stand on another ring's ground. A part that is a crumb is dropped, they with it)
++  const offOthers = (part: Ring, a: LatticePoint): boolean => crumb(part, area2(part)) || !others.some((u) => crosses(p, q, u) || crosses(a, q, u));
++  if (!offOthers(one, r[j])) return null;
++  // the sliver p, q, rest[0]. Where q is the stretch's end, the stretch stays whole in part one: the new edge is asked
++  // against it as against every other, and the sliver has to turn left (else it is outside part two)
++  const sliverFree = atEnd ? orient2d(p.x, p.y, q.x, q.y, rest[0].x, rest[0].y) > 0 && free(p, rest[0], -1) : free(p, rest[0], j);
++  if (sliverFree && !holes.some((h) => h.some((v) => inTriangle(v, p, q, rest[0])))) return [one, two];
++  const whole: Ring = [p, q, ...rest];
++  return !samePoint(q, p) && (atEnd || free(q, rest[0], j)) && one.length < n && whole.length < n && wide(whole) && offOthers(whole, rest[0]) ? [one, whole] : null;
++}
++
++/** The two parts of a canonical ring's narrowest neck, or null where it has none (rules (2), (4), (5)). */
++function narrowest(r: Ring, holes: readonly Ring[], others: readonly Ring[]): [Ring, Ring] | null {
++  const n = r.length;
++  let best: Squared | null = null;
++  let parts: [Ring, Ring] | null = null;
++  for (let i = 0; i < n; i += 1) {
++    const p = r[i];
++    for (let j = 0; j < n; j += 1) {
++      const k = j + 1 === n ? 0 : j + 1;
++      if (j === i || k === i) continue;
++      const sq = withinReach(p, r[j], r[k]);
++      if (sq === null || orient2d(r[j].x, r[j].y, r[k].x, r[k].y, p.x, p.y) <= 0) continue;
++      if (best !== null && sq.num * best.den >= best.num * sq.den) continue;
++      const cut = cutAt(r, i, j, holes, others);
++      if (cut === null) continue;
++      best = sq;
++      parts = cut;
++    }
++  }
++  return parts;
++}
++
++/** Is the least distance between two rings that do not cross at most A? (It is met at a vertex of one of them.) */
++function nearRings(a: Ring, b: Ring): boolean {
++  const toward = (s: Ring, t: Ring): boolean => s.some((p) => t.some((q, k) => withinReach(p, q, t[k + 1 === t.length ? 0 : k + 1]) !== null));
++  return toward(a, b) || toward(b, a);
++}
++
++/** The region's rings with every neck closed (see the module comment): canonical rings in, canonical rings out. */
++export function closeNecks(rings: readonly Ring[]): NecksClosed {
++  let last = pass(rings);
++  let closed = last.closed;
++  let dropped = last.dropped;
++  while (last.closed > 0 || last.dropped > 0) {
++    last = pass(last.rings);
++    closed += last.closed;
++    dropped += last.dropped;
++  }
++  return { rings: last.rings, closed, dropped, towardsHole: last.towardsHole };
++}
++
++/** Every ring once through the rules, and its parts. */
++function pass(rings: readonly Ring[]): NecksClosed {
++  const holes: Ring[] = [];
++  const outer: { ring: Ring; twice: number; stays: boolean }[] = [];
++  let closed = 0;
++  let dropped = 0;
++  const todo: Ring[] = [];
++  for (const r of rings) {
++    if (area2(r) > 0) todo.push(r);
++    else holes.push(r);
++  }
++  while (todo.length > 0) {
++    const ring = canonicalRing(todo.pop() as Ring);
++    const twice = area2(ring);
++    if (crumb(ring, twice)) {
++      dropped += 1;
++      outer.push({ ring, twice, stays: false });
++      continue;
++    }
++    const cut = ring.length >= ((globalThis as any).__MIN ?? 6) ? narrowest(ring, holes, [...todo, ...outer.filter((o) => o.stays).map((o) => o.ring)]) : null;
++    if (cut === null) {
++      outer.push({ ring, twice, stays: true });
++      continue;
++    }
++    closed += 1;
++    todo.push(cut[0], cut[1]);
++  }
++  // each hole with the least outer ring that holds it
++  const left: Ring[] = [];
++  let towardsHole = 0;
++  for (const h of holes) {
++    let of: (typeof outer)[number] | null = null;
++    for (const o of outer) if ((of === null || o.twice < of.twice) && h.every((q) => insideOrOnRing(o.ring, q.x, q.y, 'nonZero'))) of = o;
++    if (of !== null && !of.stays) continue;
++    left.push(h);
++    if (of !== null && nearRings(of.ring, h)) towardsHole += 1;
++  }
++  if (closed === 0 && dropped === 0) return { rings, closed, dropped, towardsHole };
++  for (const o of outer) if (o.stays) left.push(o.ring);
++  return { rings: left.map(canonicalRing).sort(compareRings), closed, dropped, towardsHole };
++}
+diff --git a/plat/packages/kernel/src/arr/tileRings.ts b/plat/packages/kernel/src/arr/tileRings.ts
+index 6d4f9faf4..c421edaae 100644
+--- a/plat/packages/kernel/src/arr/tileRings.ts
++++ b/plat/packages/kernel/src/arr/tileRings.ts
+@@ -15,6 +15,8 @@
+ // rounding left with no area has none. A piece is exact within the hot pixel and may hold an edge shorter than `minEdge`;
+ // nothing is attracted, so no result carries a warning. Readings: C-0212.
+ import { area2, err, ok, type KernelResult, type Warning } from '../num/index.js';
++import { HOT_PIXEL_CM } from '../index/index.js';
++import { windingNumber } from '../num/exact.js';
+ import type { LatticePoint } from '../types/index.js';
+ import { cutRegion, type WindingReader } from './onePass.js';
+ import { type Ring } from './winding.js';
+@@ -47,13 +49,42 @@ export function tileRings(rings: readonly (readonly LatticePoint[])[]): KernelRe
+   if (rings.length === 0) return ok([]);
+   const r = cutRegion(rings.map((ring) => [ring]), rings.map((_, i) => firstIs(i)), 'thirdEdge');
+   if (!r.ok) return err(r.code, r.detail);
+-  for (let i = 0; i < rings.length; i += 1) {
+-    const hole = r.value[i].find((piece) => area2(piece) < 0);
+-    if (hole !== undefined) {
+-      // a ring of a region starts at its lowest-leftmost vertex
+-      const refusal: TileOverlap = { ok: false, code: 'E_DEGENERATE', detail: 'overlap', ring: i, at: { x: hole[0].x, y: hole[0].y }, warnings: [] };
+-      return refusal;
++  const out = r.value.map((ps) => ps.slice());
++  for (let i = 0; i < out.length; i += 1) {
++    for (const hole of r.value[i].filter((piece) => area2(piece) < 0)) {
++      const fill = sliverOf(out, i, hole);
++      if (fill === null) {
++        // a ring of a region starts at its lowest-leftmost vertex
++        const refusal: TileOverlap = { ok: false, code: 'E_DEGENERATE', detail: 'overlap', ring: i, at: { x: hole[0].x, y: hole[0].y }, warnings: [] };
++        return refusal;
++      }
++      out[i] = out[i].filter((q) => q !== hole);
++      for (const [j, q] of fill) out[j] = out[j].filter((z) => z !== q);
+     }
+   }
+-  return r;
++  return ok(out, r.warnings);
++}
++
++/** A hole no wider than this (cm: twice its area over its length) is the rounding's own: a hot pixel either way. */
++const REACH_CM = 2 * HOT_PIXEL_CM;
++
++/**
++ * What the rounding of a joint cut off inside a hole of ring i (Q353): the pieces of other rings that lie in it, each of a ring that
++ * keeps another piece; the hole is then filled and those slivers go to ring i. Null where the hole is wider than the
++ * rounding reaches, or is all that is left of a ring: that ring lies inside ring i as drawn, and the piece is refused.
++ */
++function sliverOf(pieces: readonly (readonly Ring[])[], i: number, hole: Ring): [number, Ring][] | null {
++  let len = 0;
++  for (let k = 0; k < hole.length; k += 1) {
++    const b = hole[(k + 1) % hole.length];
++    len += Math.sqrt((b.x - hole[k].x) * (b.x - hole[k].x) + (b.y - hole[k].y) * (b.y - hole[k].y));
++  }
++  if (-area2(hole) > REACH_CM * len) return null;
++  const back = hole.slice().reverse();
++  const inside: [number, Ring][] = [];
++  for (let j = 0; j < pieces.length; j += 1) {
++    if (j === i) continue;
++    for (const q of pieces[j]) if (q.every((z) => back.some((h) => h.x === z.x && h.y === z.y) || windingNumber(back, z.x, z.y) !== 0)) inside.push([j, q]);
++  }
++  return inside.every(([j]) => pieces[j].length > inside.filter(([k]) => k === j).length) ? inside : null;
+ }
+diff --git a/plat/packages/kernel/test/zz/fc.ts b/plat/packages/kernel/test/zz/fc.ts
+new file mode 100644
+index 000000000..e3c79eb77
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/fc.ts
+@@ -0,0 +1 @@
++export { default } from 'fast-check';
+diff --git a/plat/packages/kernel/test/zz/nets.mts b/plat/packages/kernel/test/zz/nets.mts
+new file mode 100644
+index 000000000..cc13eb668
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/nets.mts
+@@ -0,0 +1,25 @@
++// Runs named inputs of the B-FUZZ bands family on a tree, as served and with the ladder switched on; commit only (kerb reads apart).
++// node --conditions=plat-source --import tsx nets.mts <plat dir>
++import fc from 'fast-check';
++const W = process.argv[2];
++const K = `${W}/packages/kernel`;
++const S: any = await import(`${K}/test/arr/bands/support.ts`);
++const C: any = await import(`${K}/test/arr/bands/corpus.ts`);
++const kerbm: any = await import(`${K}/src/arr/kerb.ts`);
++const cu: any = await import(`${K}/src/arr/corridorUnion.ts`);
++const txm: any = await import(`${K}/src/tx/index.ts`);
++const pick = (arb: any, seed: number, at: number[]): any[] => { const out: any[] = []; let i = 0; const max = Math.max(...at) + 1; fc.assert(fc.property(arb, (c: any) => { if (at.includes(i)) out.push([i, c]); i += 1; }), { seed, numRuns: max }); return out; };
++const main = fc.array(C.chordArb, { minLength: 1, maxLength: 3 });
++const cases: [string, any][] = [];
++for (const [seed, at] of [[20261112, [1940, 7793]], [1012, [3340, 6166]]] as const) for (const [i, c] of pick(main, seed, at as any)) cases.push([`main ${seed} ${i}`, c]);
++// Q329: found by its three origins
++{ let i = 0; fc.assert(fc.property(main, (c: any) => { const a = c.map((x: any) => x.a).join(); if (/15213/.test(a) && /12867/.test(a) && /4479/.test(a)) cases.push([`Q329 seed 3 ${i}`, c]); i += 1; }), { seed: 3, numRuns: 10000 }); }
++for (const [name, c] of cases) for (const mode of [null, 'ladder']) {
++  const n = S.network(c); const ws = S.widthsOf(n.table);
++  if (mode) kerbm.setServedMode(n.p, mode);
++  const reads = S.readIn(n.p, 1, (o: any) => n.faces.map((f: number) => { const k = kerbm.kerb(o, f, ws); return k.ok ? 'ok' : `${f}: ${k.code} ${k.detail}`; }));
++  const r = txm.tx(n.p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, n.faces, ws));
++  const log = mode ? kerbm.ladderLog(n.p) : null;
++  console.log(name, mode ?? 'served', '| reads', reads.filter((x: string) => x !== 'ok').join('; ') || 'all ok', '| commit', r.ok ? 'ok' : `${r.code} ${r.detail}`, log ? JSON.stringify(log.lastOp) : '');
++  if (mode === null) console.log('   INPUT', JSON.stringify(c));
++}
+diff --git a/plat/packages/kernel/test/zz/rung1.mts b/plat/packages/kernel/test/zz/rung1.mts
+new file mode 100644
+index 000000000..03f8673df
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/rung1.mts
+@@ -0,0 +1,26 @@
++// How often the FIRST rung (the exact read, laid by the commit's engine) refuses on the B-FUZZ bands families: rung1.mts <plat> <family> <seed> <runs>
++import fc from 'fast-check';
++import { appendFileSync } from 'node:fs';
++const [W, family, seedT, runsT] = process.argv.slice(2);
++const K = `${W}/packages/kernel`;
++const S: any = await import(`${K}/test/arr/bands/support.ts`);
++const C: any = await import(`${K}/test/arr/bands/corpus.ts`);
++const kerbm: any = await import(`${K}/src/arr/kerb.ts`);
++const cu: any = await import(`${K}/src/arr/corridorUnion.ts`);
++const bu: any = await import(`${K}/src/arr/bandUnion.ts`);
++const txm: any = await import(`${K}/src/tx/index.ts`);
++const arb = fc.array(family === 'main' ? C.chordArb : C.wayArb, { minLength: 1, maxLength: 3 });
++let i = 0; const t0 = performance.now();
++const n = { nets: 0, reads: 0, readRefused: 0, corr: [0, 0, 0], band: [0, 0, 0] }; const rows: any[] = [];
++fc.assert(fc.property(arb as any, (c: any) => {
++  const at = i++; const net = family === 'main' ? S.network(c) : S.wideNetwork(c); const ws = S.widthsOf(net.table); const p = net.p; n.nets += 1;
++  kerbm.setServedMode(p, 'ladder'); const log = kerbm.ladderLog(p);
++  S.readIn(p, 1, (o: any) => { for (const f of net.faces) { n.reads += 1; const r = kerbm.exactRead(o, f, ws); if (!r.ok) { n.readRefused += 1; rows.push({ family, seed: +seedT, at, op: 'read', f, why: `${r.code} ${r.detail}`, c }); } } return null; });
++  const r = txm.tx(p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, net.faces, ws));
++  n.corr[log.lastOp.rung] += 1; if (log.lastOp.rung !== 1) rows.push({ family, seed: +seedT, at, op: 'corridorUnion', rung: log.lastOp.rung, why: log.lastOp.why, c });
++  if (!r.ok) return; const ch = S.firstBand(net.table); if (ch.length === 0) return;
++  txm.tx(p, S.spec(3, S.AT_S9), (o: any) => bu.bandUnion(o, ch, net.faces, 'band', 'band:1'));
++  n.band[log.lastOp.rung] += 1; if (log.lastOp.rung !== 1) rows.push({ family, seed: +seedT, at, op: 'bandUnion', rung: log.lastOp.rung, why: log.lastOp.why, c });
++}), { seed: +seedT, numRuns: +runsT, endOnFailure: true });
++console.log(JSON.stringify({ family, seed: +seedT, ...n, s: Math.round((performance.now() - t0) / 1000) }));
++for (const r of rows) { console.log('  ', r.at, r.op, r.rung ?? '', r.why); appendFileSync(`/home/user/maps-scratch/waves/rung1-${W.includes('ahead') ? 'ahead' : 'head'}.jsonl`, JSON.stringify(r) + '\n'); }
+diff --git a/plat/packages/kernel/test/zz/tiles.mts b/plat/packages/kernel/test/zz/tiles.mts
+new file mode 100644
+index 000000000..4434cf097
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/tiles.mts
+@@ -0,0 +1,16 @@
++// Q353. Rings of 12 cm (irregular), the overlap refusals sorted: is the hole's ground a piece SPLIT OFF an earlier ring that has another piece? tiles.mts <plat> <seed> <n>
++import fc from 'fast-check';
++const [W, seedT, nT] = process.argv.slice(2); const TH: any = await import(`${W}/packages/kernel/test/arr/bands/thin.ts`); const K = `${W}/packages/kernel/src`;
++const t: any = await import(`${K}/arr/tileRings.ts`); const op: any = await import(`${K}/arr/onePass.ts`); const num: any = await import(`${K}/num/index.ts`);
++const ring = (R: number) => fc.record({ x: fc.integer({ min: 0, max: 26 }), y: fc.integer({ min: 0, max: 26 }), a: fc.uniqueArray(fc.integer({ min: 0, max: 359 }), { minLength: 3, maxLength: 9 }), r: fc.array(fc.integer({ min: 3, max: R }), { minLength: 9, maxLength: 9 }) }).map(({ x, y, a, r }) => a.sort((p, q) => p - q).map((d, i) => ({ x: Math.round(x + r[i] * Math.cos((d * Math.PI) / 180)), y: Math.round(y + r[i] * Math.sin((d * Math.PI) / 180)) })));
++const arb = fc.array(ring(12), { minLength: 2, maxLength: 5 });
++const n: any = { n: 0, ok: 0, over: 0, other: 0, disc: 0, sliver: 0, splitOff: 0, whole: 0, empty: 0 }; const areas: number[] = []; const show: string[] = [];
++const inR = (q: any, r: any[]) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i, i += 1) if (r[i].y > q.y !== r[j].y > q.y && q.x < ((r[j].x - r[i].x) * (q.y - r[i].y)) / (r[j].y - r[i].y) + r[i].x) c = !c; return c; };
++const key = (r: any[]) => r.map((q) => `${q.x},${q.y}`).sort().join(' ');
++fc.assert(fc.property(arb, (rs: any) => { const rings = rs.filter((r: any) => num.area2(r) > 0); if (rings.length < 2) return; n.n += 1; const r = t.tileRings(rings); if (r.ok) { n.ok += 1; const A2 = r.value.flat().reduce((z: number, q: any) => z + num.area2(q), 0); const U = op.cutRegion(rings.map((q: any) => [q]), [(w: any) => w.some((z: number) => z !== 0)], 'thirdEdge').value.flat().reduce((z: number, q: any) => z + num.area2(q), 0); if (Math.abs(A2 - U) > 0) { n.areaOff = (n.areaOff ?? 0) + 1; n.worst = Math.max(n.worst ?? 0, Math.abs(A2 - U) / 2); } if (r.value.flat().some((q: any) => num.area2(q) <= 0)) n.notCcw = (n.notCcw ?? 0) + 1; return; } if (r.detail !== 'overlap') { n.other += 1; return; } n.over += 1;
++  const cut = op.cutRegion(rings.map((q: any) => [q]), rings.map((_: any, i: number) => (w: any) => { for (let j = 0; j < i; j += 1) if (w[j] !== 0) return false; return w[i] !== 0; }), 'thirdEdge').value;
++  const holes = cut[r.ring].filter((p: any) => num.area2(p) < 0); const h = holes[0]; const A = -num.area2(h) / 2; const per = h.reduce((s: number, q: any, i: number) => s + Math.hypot(q.x - h[(i + 1) % h.length].x, q.y - h[(i + 1) % h.length].y), 0); const width = (2 * A) / per; // the disc a hole of this area and length can hold is at most A / (per / 2)
++  if (width > 1.42) { n.disc += 1; return; } n.sliver += 1; if (!TH.holdsNoDisc([h.slice().reverse()], Math.SQRT2)) n.averageHidesDisc = (n.averageHidesDisc ?? 0) + 1; areas.push(A);
++  const mine: [number, any][] = []; cut.forEach((ps: any[], j: number) => ps.forEach((p) => { if (j !== r.ring && num.area2(p) > 0 && p.every((q: any) => h.some((z: any) => z.x === q.x && z.y === q.y) || inR(q, h))) mine.push([j, p]); }));
++  const thin = TH.holdsNoDisc([h.slice().reverse()], Math.SQRT2); if (thin && (mine.length === 0 || mine.every(([j]) => cut[j].filter((p: any) => num.area2(p) > 0).length > 1))) n.curable = (n.curable ?? 0) + 1; if (mine.length === 0) n.empty += 1; else if (mine.every(([j]) => cut[j].filter((p: any) => num.area2(p) > 0).length > 1)) n.splitOff += 1; else n.whole += 1; if (show.length < 3) show.push(JSON.stringify({ rings, ring: r.ring, h, mine }).replace(/"/g, '')); }), { seed: +seedT, numRuns: +nT });
++console.log(JSON.stringify(n), 'areas', areas.sort((a, b) => a - b).filter((_, i) => i % Math.max(1, Math.floor(areas.length / 12)) === 0).join(' ')); for (const s of show) console.log(s.slice(0, 800));
+diff --git a/plat/packages/kernel/test/zz/wings.mts b/plat/packages/kernel/test/zz/wings.mts
+new file mode 100644
+index 000000000..b8fc155de
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/wings.mts
+@@ -0,0 +1,9 @@
++// (24) tileRings on rings a caller may lawfully pass: building wings (rectangles 2 to 15 m, one turn, laid side by side, over each other or a corner in). wings.mts <plat> <seed> <n> <min cm> <max cm>
++import fc from 'fast-check'; const [W, seedT, nT, loT, hiT] = process.argv.slice(2); const K = `${W}/packages/kernel/src`; const t: any = await import(`${K}/arr/tileRings.ts`); const op: any = await import(`${K}/arr/onePass.ts`); const num: any = await import(`${K}/num/index.ts`); const TH: any = await import(`${W}/packages/kernel/test/arr/bands/thin.ts`);
++const lo = +loT, hi = +hiT; const wing = fc.record({ w: fc.integer({ min: lo, max: hi }), d: fc.integer({ min: lo, max: hi }), side: fc.integer({ min: 0, max: 3 }), slide: fc.integer({ min: -1000, max: 1000 }), over: fc.constantFrom(0, 0, 1, 2, 5, -1, -20, -100), tilt: fc.constantFrom(0, 0, 0, 1, 2, 90, 450) });
++const arb = fc.record({ turn: fc.integer({ min: 0, max: 8999 }), first: wing, rest: fc.array(wing, { minLength: 1, maxLength: 4 }), order: fc.boolean() });
++const n: any = { n: 0, ok: 0, over: 0, wide: 0, roundingOnly: 0, whole: 0 }; const areas: number[] = []; let show = '';
++fc.assert(fc.property(arb, (c: any) => { const rot = (x: number, y: number, a: number) => ({ x: x * Math.cos(a) - y * Math.sin(a), y: x * Math.sin(a) + y * Math.cos(a) }); const rect = (x: number, y: number, w: number, d: number, tilt: number) => [[0, 0], [w, 0], [w, d], [0, d]].map(([p, q]) => { const z = rot(p - w / 2, q - d / 2, (tilt / 100) * Math.PI / 180); return { x: x + w / 2 + z.x, y: y + d / 2 + z.y }; });
++  const rs = [rect(0, 0, c.first.w, c.first.d, 0)]; for (const r of c.rest) { const s = (r.slide / 1000) * (r.side % 2 === 0 ? c.first.w : c.first.d); rs.push(r.side === 0 ? rect(s, -r.d - r.over, r.w, r.d, r.tilt) : r.side === 1 ? rect(c.first.w + r.over, s, r.w, r.d, r.tilt) : r.side === 2 ? rect(s, c.first.d + r.over, r.w, r.d, r.tilt) : rect(-r.w - r.over, s, r.w, r.d, r.tilt)); }
++  const a = (c.turn / 100) * Math.PI / 180; const rings = rs.map((r) => r.map((q) => { const z = rot(q.x, q.y, a); return { x: Math.round(z.x), y: Math.round(z.y) }; })).filter((r) => num.area2(r) > 0); if (c.order) rings.reverse(); n.n += 1; const r = t.tileRings(rings); if (r.ok) { n.ok += 1; return; } n.over += 1; const cut = op.cutRegion(rings.map((q: any) => [q]), rings.map((_: any, i: number) => (w: any) => { for (let j = 0; j < i; j += 1) if (w[j] !== 0) return false; return w[i] !== 0; }), 'thirdEdge').value; const h = cut[r.ring].filter((p: any) => num.area2(p) < 0); if (h.every((z: any) => TH.holdsNoDisc([z.slice().reverse()], Math.SQRT2))) { n.roundingOnly += 1; areas.push(-num.area2(h[0]) / 2); if (!show) show = JSON.stringify({ rings, ring: r.ring, h }).replace(/"/g, ''); } else n.wide += 1; }), { seed: +seedT, numRuns: +nT });
++console.log(`${lo}-${hi} cm`, JSON.stringify(n), 'hole areas cm2', areas.sort((x, y) => x - y).slice(0, 12).join(' ')); if (show) console.log(show.slice(0, 600));
+diff --git a/plat/packages/testkit/test/kernel/arr-bands/zzt.test.ts b/plat/packages/testkit/test/kernel/arr-bands/zzt.test.ts
+new file mode 100644
+index 000000000..63c1d1cc7
+--- /dev/null
++++ b/plat/packages/testkit/test/kernel/arr-bands/zzt.test.ts
+@@ -0,0 +1,15 @@
++import fc from 'fast-check';
++import { beforeAll, it } from 'vitest';
++import { tileRings } from '../../../../kernel/src/arr/tileRings.js';
++import { cutRegion } from '../../../../kernel/src/arr/onePass.js';
++import { loadOracles } from '../../../src/oracles/index.js';
++beforeAll(async () => { await loadOracles(); });
++const area2 = (r: readonly { x: number; y: number }[]): number => r.reduce((s, a, i) => { const b = r[(i + 1) % r.length]; return s + a.x * b.y - b.x * a.y; }, 0);
++it('zzt', { timeout: 100000 }, async () => {
++  const S = (await import('./support.js')) as Record<string, unknown>; const arb = (S.tileCaseArb ?? S.tilesArb) as fc.Arbitrary<{ rings: { x: number; y: number }[][]; source: string }>;
++  let n = 0; let over = 0; const small: string[] = []; const areas: number[] = [];
++  fc.assert(fc.property(arb, (c) => { n += 1; const r = tileRings(c.rings as never); if (r.ok || r.detail !== 'overlap') return; over += 1; const i = (r as unknown as { ring: number }).ring;
++    const cut = cutRegion((c.rings as never[]).map((q) => [q]) as never, c.rings.map((_, k) => (w: readonly number[]) => { for (let j = 0; j < k; j += 1) if (w[j] !== 0) return false; return w[k] !== 0; }) as never, 'thirdEdge') as unknown as { value: { x: number; y: number }[][][] };
++    const h = cut.value[i].filter((q) => area2(q) < 0); const big = Math.max(...h.map((q) => -area2(q) / 2)); areas.push(big); if (big < 100) small.push(JSON.stringify({ src: c.source, ring: i, h, rings: c.rings }).replace(/"/g, '')); }), { seed: Number(process.env.S ?? 1), numRuns: 40000 });
++  console.info('ZZT', n, over, small.length, areas.sort((a, b) => a - b).slice(0, 10).join(' ')); for (const s of small.slice(0, 4)) console.info('ZZT', s.slice(0, 900));
++});

@@ -124,14 +124,10 @@
 // The exact kerb beside the read (round 2 of the kernel amendment z, item 986; rounds S18 – S22): §3.7's X(F) — F less
 // its spines' buffers, computed exactly on the lattice coordinates, nothing inserted into any arena — is this module's
 // last section (`exactRegion`, `exactKeyContentOfRead`, `exactRegionOfKey`). Nothing served reads it in this round.
-// Beside it stand THE EXACT READ (`exactRead`: X with the spine map and the splits, as a read that refuses typed) and THE
-// READ LADDER (`ladderRead`: rung 1 the exact read laid by bandUnion.ts's engine on a view of the open transaction, read
-// back and undone, `layOne`; rung 2 the construction's read), built and measured by round S22 and SERVING NOTHING UNTIL ROUND
-// 2B-B: `kerb` answers with the ladder only in a debug build, on an arena `setServedMode` switched.
-// A test may observe the served reads through `setReadShadow`, called as each read starts and once its served outcome is
-// fixed (`readKerb`, right after the census is set): the observer computes what it likes beside the read on the read's own
-// face record, writes nothing and serves nothing. No module of the kernel installs one, so in a production build the hook
-// stays null and every read is served exactly as without it.
+// Beside it stands THE EXACT READ (`exactRead`: X with the spine map and the splits, as a read that refuses typed), built and
+// measured by round S22 and SERVING NOTHING YET: `kerb` answers with it (the construction's read where it refuses) only in a
+// debug build, on an arena `setServedMode` switched. The lay of one face and its view, the read ladder and the read observer
+// of rounds S20 and S22 had no reader but their own tests and left with round S23.
 import {
   faceWalk,
   handleOf,
@@ -158,7 +154,6 @@ import { cutKnot, knotLines, routeLines } from '../tx/profile.js';
 import { check, openTx, type OpenTx } from '../tx/state.js';
 import type { Overlay } from '../tx/index.js';
 import type { ChainProfile, ChainRef, Cm, Level, LatticePoint } from '../types/index.js';
-import { layOne } from './bandUnion.js';
 import { bufferParts, SAGITTA_CM } from './buffer.js';
 import { canonicalRing, compareRings, dropStraight, simpleLoops, type Ring } from './winding.js';
 
@@ -508,6 +503,23 @@ function boxOf(rings: readonly (readonly LatticePoint[])[]): { x0: number; y0: n
 }
 
 /**
+ * THE LINE TEST (one home, round S23: `straightRun` and the exact kerb's ring rule read it): where the lattice point Q
+ * stands on the line P – R within the hot pixel and strictly between P and R, its place along it (0 < t < 1); else null.
+ * Strictly between on the integers themselves, never on the rounded quotient. (exactPlain.ts keeps a copy of its own: its
+ * rule forbids the import.)
+ */
+export function straightAt(P: LatticePoint, Q: LatticePoint, R: LatticePoint): number | null {
+  const dx = R.x - P.x;
+  const dy = R.y - P.y;
+  const l2 = dx * dx + dy * dy;
+  if (!(l2 > 0)) return null;
+  const o = orient2d(P.x, P.y, R.x, R.y, Q.x, Q.y);
+  if (o * o > HOT_PIXEL_CM * HOT_PIXEL_CM * l2) return null;
+  const along = (Q.x - P.x) * dx + (Q.y - P.y) * dy;
+  return along > 0 && along < l2 ? div(along, l2) : null;
+}
+
+/**
  * A run with its STRAIGHT-THROUGH vertices dropped (round S16, the faithful read): a vertex within the hot pixel of the
  * straight line between the kept vertices round it, between them, whose half-width is the line's own there (within the
  * hot pixel of the linear sample between theirs) — a crossing of another chain on a straight spine, which bends nothing
@@ -520,18 +532,8 @@ export function straightRun(line: Spine['lines'][number]): Spine['lines'][number
   const n = line.points.length;
   if (n < 3) return line;
   const straight = (a: number, i: number, b: number): boolean => {
-    const P = line.points[a];
-    const Q = line.points[i];
-    const R = line.points[b];
-    const dx = R.x - P.x;
-    const dy = R.y - P.y;
-    const l2 = dx * dx + dy * dy;
-    if (!(l2 > 0)) return false;
-    const o = orient2d(P.x, P.y, R.x, R.y, Q.x, Q.y);
-    if (o * o > HOT_PIXEL_CM * HOT_PIXEL_CM * l2) return false;
-    const t = div((Q.x - P.x) * dx + (Q.y - P.y) * dy, l2);
-    if (t === null || !(t > 0 && t < 1)) return false;
-    return Math.abs(line.hw[a] + t * (line.hw[b] - line.hw[a]) - line.hw[i]) <= HOT_PIXEL_CM;
+    const t = straightAt(line.points[a], line.points[i], line.points[b]);
+    return t !== null && Math.abs(line.hw[a] + t * (line.hw[b] - line.hw[a]) - line.hw[i]) <= HOT_PIXEL_CM;
   };
   // the order the run is walked in: an open run from its start; a ring from its first vertex that turns
   let order: number[];
@@ -1812,8 +1814,8 @@ function restagedRead(d: Dry, f: ReturnType<typeof readFace>, st: Staged): Kerne
  * crossings paired off (even-odd: outer ring and holes), and the midpoint of the widest interval over all those lines.
  * A point deep in the face's widest cross-section stays inside the region the face stands for when attraction bent its
  * outline by a few centimetres at one vertex — which an ear's centroid beside that vertex does not (C-0218 (10)). Null
- * where the face has no interval (never for a face of positive area). bandUnion's read-back (the dry-run's labels
- * take the deepest candidate, `labelPoint`).
+ * where the face has no interval (never for a face of positive area). The dry-run's labels take the deepest candidate
+ * (`labelPoint`); bandUnion.ts's read-back classes every face by area (rounds S14, S23) and reads no point.
  */
 export function interiorPoint(p: Plat, level: Level, c: FaceId): XY | null {
   const X = p.vertices.x;
@@ -1924,28 +1926,6 @@ const CENSUS = new WeakMap<Plat, LastRead>();
  */
 export function kerbCensus(p: Plat): LastRead | null {
   return CENSUS.get(p) ?? null;
-}
-
-/**
- * A debug observer beside each served read (round S20; the module comment): `start` as the read starts, before its face
- * is read; `done` once its served outcome is fixed (right after the census is set), with the read's own face record, its
- * construction read, whether it was restaged, its splits and the census. It must write nothing.
- */
-export interface ReadShadow {
-  /** Told of the open transaction and the widths the reads that follow on it are made with (`kerb`, bandUnion.ts's engine). */
-  on?(t: OpenTx, widths: SpineWidths): void;
-  start(): void;
-  done(p: Plat, face: FaceId, f: ReturnType<typeof readFace>, vertexContacts: boolean, read: ReturnType<typeof censusRead>, restaged: boolean, sp: ReturnType<typeof splitsOn> | null, last: LastRead): void;
-}
-
-/** The installed observer (null: none — every production build). */
-let readShadow: ReadShadow | null = null;
-
-/** Installs the read observer (null: none) and returns the one it replaced (setFrameObserver's form, tx/frames.ts). */
-export function setReadShadow(s: ReadShadow | null): ReadShadow | null {
-  const was = readShadow;
-  readShadow = s;
-  return was;
 }
 
 /**
@@ -2192,8 +2172,6 @@ function readQuality(rings: readonly Ring[], spines: ReadonlyMap<string, Spine>)
 export function readKerb(o: Overlay, face: FaceId, widths: SpineWidths, cache?: Map<string, Spine | null>, vertexContacts = true): KernelResult<KerbRead> {
   const t = openTx(o);
   const p = t.plat;
-  const sh = readShadow;
-  if (sh !== null) sh.start();
   const f = readFace(p, face, widths, cache, vertexContacts);
   let { read, refusedAt } = readOn(t, face, f, false);
   let faithful: LastRead['faithful'] = 'none';
@@ -2220,7 +2198,6 @@ export function readKerb(o: Overlay, face: FaceId, widths: SpineWidths, cache?: 
     }
   }
   CENSUS.set(p, { face, reaching: read.census?.reaching ?? [], refusedAt, faithful });
-  if (sh !== null) sh.done(p, face, f, vertexContacts, read, read.staged !== undefined, sp, CENSUS.get(p) as LastRead);
   const k = read.k;
   if (!k.ok) return err(k.code, k.detail);
   const spines = read.spines;
@@ -2267,19 +2244,19 @@ export function splitsOn(p: Plat, edges: readonly RouteEdge[][], spines: Readonl
  */
 export function kerb(tx: Overlay, face: FaceId, widths: SpineWidths): KernelResult<Ring[]> {
   if (typeof PLAT_DEBUG_BUILD === 'undefined' || PLAT_DEBUG_BUILD !== false) {
-    const switched = switchedRead(tx, face, widths);
-    if (switched !== null) return switched;
+    const x = switchedOn(openTx(tx).plat) === null ? null : exactRead(tx, face, widths);
+    if (x !== null && x.ok) return ok(x.value.kerb, x.value.warnings);
   }
   const r = readKerb(tx, face, widths);
   if (!r.ok) return err(r.code, r.detail);
   return ok(r.value.kerb, r.value.warnings);
 }
 
-// ---- the exact read, the read ladder and the debug switch (round S22) ---------------------------------------------------
+// ---- the exact read and the debug switch (rounds S22, S23) ---------------------------------------------------------------
 //
 // NOTHING SERVED CALLS WHAT THIS SECTION HOLDS (the module comment): `exactRead` is the first rung's read — X(F) with the
-// spine map and the splits the engine lays —, `ladderRead` the two rungs of a face's read, `setServedMode` the debug
-// build's one-arena switch that serves the ladder there. A production build drops all of it.
+// spine map and the splits the engine lays —, `setServedMode` the debug build's one-arena switch that serves it there. A
+// production build drops all of it.
 
 /**
  * The refusals the exact read types (N-45 (a); J264): the message of every `check` of the exact region's code that a read
@@ -2333,72 +2310,38 @@ export function exactRead(o: Overlay, face: FaceId, widths: SpineWidths, cache?:
   return ok({ face, rings: f.rings, edges: f.edges, spines, kerb: sp.value.rings, splits: sp.value.splits, warnings: [], region: x.value, ...census });
 }
 
-/** A test's plants on the ladders (`setServedMode`, `ladderRead`): none is ever given outside a test. */
+/** A test's plants on the commit ladder (`setServedMode`, bandUnion.ts `ladderCore`): none is ever given outside a test. */
 export interface LadderPlant {
-  /** The work limit of the lay of a face (none: the batch's declared limit). */
-  readonly layLimit?: (face: FaceId) => number | undefined;
-  /** Refuse the lay of a face, once laid. */
-  readonly layRefuses?: (face: FaceId) => boolean;
   /** Refuse the first rung of an operation on these faces, once it has written. */
   readonly firstRungRefuses?: (faces: readonly FaceId[]) => boolean;
   /** Told of the transaction where a first rung refused and was undone, before the second starts (it must write nothing). */
   readonly betweenRungs?: (t: OpenTx) => void;
 }
 
-/**
- * THE READ LADDER (round S22; unserved): rung 1 — the exact read of F (`exactRead`), laid by the commit's own engine for F
- * alone on a view of the open transaction, the built faces read back and everything undone (bandUnion.ts `layOne`);
- * where either refuses — the lay's own work limit included: the limit is the view's, the batch untouched — rung 2: the
- * construction's read of F, its region and warnings; where both refuse, the construction's refusal verbatim. The rung is
- * recorded beside the arena (`ladderLog`).
- */
-export function ladderRead(o: Overlay, face: FaceId, widths: SpineWidths, plant: LadderPlant = {}): KernelResult<Ring[]> {
-  const p = openTx(o).plat;
-  const x = exactRead(o, face, widths);
-  const lay = x.ok
-    ? layOne(o, face, x.value, widths, { workLimit: plant.layLimit?.(face), ...(plant.layRefuses?.(face) === true ? { refuse: 'planted: the lay refuses' } : {}) })
-    : err<Ring[]>(x.code, x.detail);
-  if (lay.ok) {
-    LADDER.get(p)?.read({ face, rung: 1, why: null });
-    return lay;
-  }
-  const r = readKerb(o, face, widths);
-  LADDER.get(p)?.read({ face, rung: r.ok ? 2 : 0, why: `${lay.code} ${lay.detail}` });
-  return r.ok ? ok(r.value.kerb, r.value.warnings) : err(r.code, r.detail);
-}
-
-/** One ladder outcome: the rung that served (0: both refused) and why the first rung refused (null: it served). */
+/** One operation's outcome: the rung that served (0: both refused) and why the first rung refused (null: it served). */
 export interface RungRecord {
   readonly rung: 0 | 1 | 2;
   readonly why: string | null;
 }
 
 /**
- * The ladders' diagnostic of one arena, kept beside it, never on it (as `kerbCensus`; a debug build's alone): the reads and
- * operations by the rung that served them (index 0: refused on both rungs), the operations the batch's work limit left with
- * one rung, the engine's operations and its runs (`mostRuns`: the most runs one operation took), the exact reads and lays
- * made, and the last read's and operation's records. Opened by `openLadderLog`; null until then.
+ * The commit ladder's diagnostic of one arena, kept beside it, never on it (as `kerbCensus`; a debug build's alone): the
+ * operations by the rung that served them (index 0: refused on both rungs), those the batch's work limit left with one
+ * rung, the engine's operations and its runs (`mostRuns`: the most runs one operation took), the exact reads made, and the
+ * last operation's record. Opened by `openLadderLog`; null until then.
  */
 export class LadderLog {
-  readonly reads: [number, number, number] = [0, 0, 0];
   readonly ops: [number, number, number] = [0, 0, 0];
   doomed = 0;
   operations = 0;
   runs = 0;
   mostRuns = 0;
   exactReads = 0;
-  lays = 0;
-  lastRead: (RungRecord & { readonly face: FaceId }) | null = null;
   lastOp: RungRecord | null = null;
   private runsHere = 0;
 
-  count(what: 'exactReads' | 'lays' | 'doomed'): void {
+  count(what: 'exactReads' | 'doomed'): void {
     this[what] += 1;
-  }
-
-  read(r: RungRecord & { readonly face: FaceId }): void {
-    this.reads[r.rung] += 1;
-    this.lastRead = r;
   }
 
   op(r: RungRecord): void {
@@ -2439,9 +2382,10 @@ export function openLadderLog(p: Plat): LadderLog | null {
 const SERVED = new WeakMap<Plat, LadderPlant>();
 
 /**
- * THE DEBUG SWITCH (round S22): serve the ladder on ONE arena — `kerb` the read ladder, the band engine the commit ladder —
- * or, with null, the construction again. Honoured only in a debug build (returns whether it was); the state is the arena's,
- * so two arenas in one process never see each other's mode. Absent, every arena is served the construction in one rung.
+ * THE DEBUG SWITCH (round S22): serve the ladder on ONE arena — `kerb` the exact read (the construction's where it
+ * refuses), the band engine the commit ladder — or, with null, the construction again. Honoured only in a debug build
+ * (returns whether it was); the state is the arena's, so two arenas in one process never see each other's mode. Absent,
+ * every arena is served the construction in one rung.
  */
 export function setServedMode(p: Plat, mode: 'ladder' | null, plant: LadderPlant = {}): boolean {
   if (!DEBUG_BUILD) return false;
@@ -2453,16 +2397,9 @@ export function setServedMode(p: Plat, mode: 'ladder' | null, plant: LadderPlant
   return true;
 }
 
-/** The plants of the arena's ladder where the switch serves it, else null; the read observer told of the transaction. */
-export function switchedOn(t: OpenTx, widths: SpineWidths): LadderPlant | null {
-  if (readShadow?.on !== undefined) readShadow.on(t, widths);
-  return SERVED.get(t.plat) ?? null;
-}
-
-/** `kerb`'s guard in a debug build: the read ladder where the switch serves it on this arena, else null. */
-function switchedRead(o: Overlay, face: FaceId, widths: SpineWidths): KernelResult<Ring[]> | null {
-  const plant = switchedOn(openTx(o), widths);
-  return plant === null ? null : ladderRead(o, face, widths, plant);
+/** The plants of the arena's ladder where the switch serves it, else null. */
+export function switchedOn(p: Plat): LadderPlant | null {
+  return SERVED.get(p) ?? null;
 }
 
 // ---- the junctions and their corridor_split chains -------------------------------------------------------------------
@@ -3045,7 +2982,13 @@ function exactPixelEntry(Ax: number, Ay: number, Bx: number, By: number, Cx: num
   let lo: Bound = { n: 0, d: 1, closed: true };
   let hi: Bound = { n: 1, d: 1, closed: true };
   const axis = (A: number, B: number, C: number): boolean => {
-    // the pixel's sides on this axis: C − 1 closed where C > 0, C + 1 closed where C < 0 (a half rounds away from zero)
+    // the pixel's sides on this axis: C − 1 closed where C > 0, C + 1 closed where C < 0 (a half rounds away from zero).
+    // THREE EQUIVALENTS, on record so that no one hunts them again (notes row 196). PX0a (`loIn = C >= 0`) and PX0b
+    // (`hiIn = C <= 0`), the pixel at 0 closed on one side: a lattice segment meets a side of the open pixel (−½, ½)² only
+    // by crossing it inside the other axis's open range, so it enters the interior anyway, and the corners stay excluded
+    // by the other axis. CHK, `exactRegion`'s two planarity checks removed: with every segment routed through every hot
+    // pixel it meets, rounded pieces meet at hot-pixel centres alone (Hobby), so on every input neither check fires; they
+    // stay as the guard that refuses, should that law ever be broken.
     const loIn = C > 0;
     const hiIn = C < 0;
     const dd = B - A;
@@ -3448,24 +3391,6 @@ function exactRingText(r: readonly LatticePoint[]): string {
 }
 
 /**
- * Is the vertex i of the ring straight-through on the line from vertex a to vertex b (straightRun's line test, kerb.ts:
- * within HOT_PIXEL_CM of the line a–b, strictly between a and b)?
- */
-function exactStraightOn(ring: readonly LatticePoint[], a: number, i: number, b: number): boolean {
-  const P = ring[a];
-  const Q = ring[i];
-  const R = ring[b];
-  const dx = R.x - P.x;
-  const dy = R.y - P.y;
-  const l2 = dx * dx + dy * dy;
-  if (!(l2 > 0)) return false;
-  const o = orient2d(P.x, P.y, R.x, R.y, Q.x, Q.y);
-  if (o * o > HOT_PIXEL_CM * HOT_PIXEL_CM * l2) return false;
-  const t = (Q.x - P.x) * dx + (Q.y - P.y) * dy;
-  return t > 0 && t < l2;
-}
-
-/**
  * THE RING RULE (the module comment, step (5)): the ring without each maximal run v₁ … v_k of consecutive vertices that
  * are straight-through against the kept neighbours u and w AND whose polygon (u, v₁, …, v_k, w) one of the parts holds
  * (`coveredBy`). Walked from the ring's first vertex that cannot go alone (in readFace's canonical order), greedily: from
@@ -3476,7 +3401,7 @@ function exactRingRule(ring: readonly LatticePoint[], parts: readonly Ring[]): L
   const n = ring.length;
   if (n < 4 || parts.length === 0) return ring.slice();
   const goes = (a: number, b: number, span: number): boolean => {
-    for (let s = 1; s < span; s += 1) if (!exactStraightOn(ring, a, (a + s) % n, b)) return false;
+    for (let s = 1; s < span; s += 1) if (straightAt(ring[a], ring[(a + s) % n], ring[b]) === null) return false;
     const poly: LatticePoint[] = [];
     for (let s = 0; s <= span; s += 1) poly.push(ring[(a + s) % n]);
     return coveredBy(parts, poly);
@@ -3511,7 +3436,7 @@ export function exactKeyContent(p: Plat, face: FaceId, widths: SpineWidths, vert
 
 /**
  * exactKeyContent on a face record already read (round S20, line 3): steps (2) – (6) on `f` as given — the served read's
- * own record where the shadow calls it (no second readFace, so the caller's widths callback is not asked again).
+ * record (`exactRead`'s, a test's), read once: the caller's widths callback is not asked again.
  */
 export function exactKeyContentOfRead(f: ReturnType<typeof readFace>, vertexContacts: boolean): KernelResult<ExactKeyContent> {
   const partsOf = (s: Spine): KernelResult<Ring[]> => spineParts(s, boxOf(f.rings), true);

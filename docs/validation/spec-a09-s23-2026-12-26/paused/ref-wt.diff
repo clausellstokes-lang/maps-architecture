@@ -1,0 +1,822 @@
+diff --git a/plat/packages/kernel/src/arr/bandUnion.ts b/plat/packages/kernel/src/arr/bandUnion.ts
+index fe7ce1b40..c96ef7936 100644
+--- a/plat/packages/kernel/src/arr/bandUnion.ts
++++ b/plat/packages/kernel/src/arr/bandUnion.ts
+@@ -150,6 +150,11 @@ function insideRings(rings: readonly (readonly XY[])[], q: XY): boolean {
+   return windsRound(rings, q);
+ }
+ 
++/** Is the point a vertex of the face's route rings? */
++function routeVertex(rings: readonly (readonly XY[])[], q: XY): boolean {
++  return rings.some((r) => r.some((z) => z.x === q.x && z.y === q.y));
++}
++
+ /** The kerb's outline pieces off F's boundary: closed rings, or open runs between two boundary contacts. */
+ export function outlinePieces(read: KerbRead): { points: LatticePoint[]; closed: boolean }[] {
+   const out: { points: LatticePoint[]; closed: boolean }[] = [];
+@@ -318,6 +323,7 @@ export type Closing =
+   | { readonly kind: 'chord'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly tip: LatticePoint; readonly chordCm: number }
+   | { readonly kind: 'along'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly tip: LatticePoint }
+   | { readonly kind: 'pinned'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly dropped: readonly LatticePoint[] }
++  | { readonly kind: 'slid'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly dropped: readonly LatticePoint[] }
+   | { readonly kind: 'folded'; readonly face: FaceId; readonly piece: number; readonly end: 0 | 1; readonly contact: LatticePoint; readonly pin: LatticePoint; readonly widthCm: number };
+ 
+ /** Each arena's closings of its last band op (kept beside the arena, never on it; a diagnostic, as savepoint.ts's RESTORES). */
+@@ -375,6 +381,36 @@ export function runVertex(t: OpenTx, rings: readonly LatticePoint[][], outline:
+   return null;
+ }
+ 
++/**
++ * A contact no vertex can stand at (F's boundary there runs within minEdge of other geometry), SLID along the kerb's own run on
++ * F's boundary to the first place that holds one, attractCm a step: the piece then ends there, and what is cut off lies within
++ * attractCm of the line from the contact to the piece's next vertex kept (a tip is cut by its width, never by its length). Null where the run holds no such place.
++ */
++function slidContact(t: OpenTx, rings: readonly LatticePoint[][], outline: readonly Ring[], c: LatticePoint, rest: readonly LatticePoint[]): KernelResult<{ at: LatticePoint; from: number } | null> {
++  const p = t.plat;
++  for (const r of rings) {
++    for (let i = 0; i < r.length; i += 1) {
++      const a = r[i];
++      const b = r[(i + 1) % r.length];
++      if (nearestOn(c, a, b).d2 > ON_BOUNDARY_SQ) continue;
++      for (const e of [a, b]) {
++        const len = Math.sqrt(dist2(e.x, e.y, c.x, c.y));
++        if (len === 0 || (process.env.MUT !== 'stretch') && !onBoundary(outline, { x: (c.x + e.x) * 0.5, y: (c.y + e.y) * 0.5 })) continue;
++        for (let d = LATTICE.attractCm; d < len; d += LATTICE.attractCm) {
++          const q = { x: Math.round(c.x + ((e.x - c.x) * d) / len), y: Math.round(c.y + ((e.y - c.y) * d) / len) } as LatticePoint;
++          let from = 0;
++          while (from < rest.length - 1 && dist2(rest[from].x, rest[from].y, c.x, c.y) <= d * d) from += 1;
++          if ([q, ...rest.slice(0, from)].some((z) => nearestOn(z, c, rest[from]).d2 > ATTRACT_SQ)) break;
++          const v = pinContact(t, rings, q, PIN_SQ);
++          if (!v.ok) return err(v.code, v.detail);
++          if (v.value !== null) return ok({ at: pointOf(p, v.value), from: process.env.MUT === 'drop' ? 0 : from }, v.warnings);
++        }
++      }
++    }
++  }
++  return ok(null);
++}
++
+ /** The number of edges at a vertex (its outgoing half-edges). */
+ function degree(p: Plat, v: VertexId): number {
+   return [...outgoing(p, v)].length;
+@@ -486,7 +522,7 @@ export function closeEnds(
+  * vertices (null where it collapsed to one point), or the contact that cannot be pinned within attractCm.
+  */
+ function insertPinned(
+-  t: OpenTx, rings: readonly LatticePoint[][], face: FaceId, index: number, piece: Piece, rows: readonly RoleRow[], pinnedEnds: ReadonlySet<string>, log: Closing[],
++  t: OpenTx, rings: readonly LatticePoint[][], outline: readonly Ring[], face: FaceId, index: number, piece: Piece, rows: readonly RoleRow[], pinnedEnds: ReadonlySet<string>, log: Closing[],
+ ): KernelResult<{ points: LatticePoint[]; ends: VertexId[] | null; unpinned: LatticePoint | null }> {
+   const p = t.plat;
+   const q = piece.points;
+@@ -521,7 +557,19 @@ function insertPinned(
+     if (!marked[k]) continue;
+     const at = pin(k);
+     if (!at.ok) return err(at.code, at.detail);
+-    if (at.value === null) return ok({ points: pts, ends: null, unpinned: contact[k] }, warnings);
++    if (at.value === null) {
++      const rest = k === 0 ? pts : pts.slice().reverse();
++      const slid = rest.length === 0 ? ok(null) : slidContact(t, rings, outline, contact[k], rest);
++      if (!slid.ok) return err(slid.code, slid.detail);
++      if (slid.value === null) return ok({ points: pts, ends: null, unpinned: contact[k] }, warnings);
++      warnings.push(...slid.warnings);
++      const { at: q2, from } = slid.value;
++      if (process.env.ZZ === '1') console.log('ZZSLID', pieceWidth(rings, piece.points).toFixed(1), JSON.stringify({ c: contact[k], q2, from, piece: piece.points }));
++      log.push({ kind: 'slid', face, piece: index, end: k, contact: contact[k], pin: q2, dropped: rest.slice(0, from) });
++      if (k === 0) pts.splice(0, from, q2);
++      else pts.splice(pts.length - from, from, q2);
++      continue;
++    }
+     if (k === 0) pts.unshift(at.value);
+     else pts.push(at.value);
+   }
+@@ -586,6 +634,7 @@ export function bandCore(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec):
+     const plant = switchedOn(t, spec.widths);
+     ladderLog(t.plat)?.enters();
+     if (plant !== null) return ladderCore(t, faces, spec, plant);
++    if ((globalThis as any).process?.env.EXACT === '1' && spec.quiet !== true) return ladderCore(t, faces, spec);
+   }
+   return engineRun(t, faces, spec);
+ }
+@@ -796,7 +845,7 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
+   const warnings: Warning[] = [];
+   const log: Closing[] = [];
+   const alongs: Along[] = [];
+-  const openEnds: { read: Read; piece: number; points: LatticePoint[]; v: VertexId }[] = [];
++  const openEnds: { read: Read; piece: number; end: 0 | 1; points: LatticePoint[]; v: VertexId }[] = [];
+   // a sliver piece (within attractCm of F's boundary) whose end no closing could close is folded on the next run
+   const foldable = (read: Read, i: number, piece: Piece): boolean => !pinned.has(foldKey(read.face, i)) && pieceWidth(read.rings, piece.points) <= LATTICE.attractCm;
+   if (spec.quiet !== true) CLOSINGS.set(p, log);
+@@ -828,7 +877,7 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
+       let placed: readonly VertexId[];
+       if (!piece.closed && (pinned.has(endKey(read.face, i, 0)) || pinned.has(endKey(read.face, i, 1)))) {
+         // N-57 (2): an end the last run could not close at its contact is pinned, its beside vertices dropped
+-        const pf = insertPinned(t, read.rings, read.face, i, piece, rows, pinned, log);
++        const pf = insertPinned(t, read.rings, read.kerb, read.face, i, piece, rows, pinned, log);
+         if (!pf.ok) return err(pf.code, pf.detail);
+         warnings.push(...pf.warnings);
+         const u = pf.value.unpinned;
+@@ -861,11 +910,13 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
+       // would leave its strip one face with the block beside it: refused, the batch put back, never committed; a tip
+       // the insertion left across F's boundary is judged once every face's outline is in (another face's piece may
+       // reach it)
+-      for (const v of ends.value.ends) {
++      for (const k of [0, 1] as const) {
++        const v = ends.value.ends[k];
+         if (degree(p, v) !== 1) continue;
+         const q = pointOf(p, v);
++        if (process.env.MUT === 'one' ? onBoundary(read.rings, q) : routeVertex(read.rings, q)) continue;
+         if (!insideRings(read.rings, q)) {
+-          openEnds.push({ read, piece: i, points: piece.points, v });
++          openEnds.push({ read, piece: i, end: k, points: piece.points, v });
+           continue;
+         }
+         if (foldable(read, i, piece)) return ok({ reads, retry: [foldKey(read.face, i)], alongs }, warnings);
+@@ -893,6 +944,8 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
+   for (const e of openEnds) {
+     if (degree(p, e.v) !== 1) continue;
+     const q = pointOf(p, e.v);
++    const key = endKey(e.read.face, e.piece, e.end);
++    if (!pinned.has(key)) return ok({ reads, retry: [key], alongs }, warnings);
+     if (foldable(e.read, e.piece, { points: e.points, closed: false })) return ok({ reads, retry: [foldKey(e.read.face, e.piece)], alongs }, warnings);
+     return err('E_INVARIANT', `outline: piece ${String(e.piece)} of the face ${String(e.read.face)} ends on a dangling tip at (${String(q.x)}, ${String(q.y)}), off the face's boundary (N-57 (2))`);
+   }
+@@ -1062,7 +1115,7 @@ function readBack(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, reads:
+       // leaves it all band — and so does a kerb sliver thinner than attractCm that the commit folded onto F's boundary
+       // (nothing of it left inside F): F is judged as its children are, at a point strictly inside it (C-0218 (7))
+       const outline = read.kerb;
+-      const inside = outline.length === 0 ? false : insideKerb(p, 1, read.face, outline, false);
++      const inside = outline.length === 0 ? false : insideKerb(p, 1, read.face, outline);
+       if (inside !== false) whole.push(read.face);
+       else wholeBand.push(read.face);
+       continue;
+diff --git a/plat/packages/kernel/src/arr/kerb.ts b/plat/packages/kernel/src/arr/kerb.ts
+index cbccd40c1..f1951a3cd 100644
+--- a/plat/packages/kernel/src/arr/kerb.ts
++++ b/plat/packages/kernel/src/arr/kerb.ts
+@@ -2462,6 +2462,7 @@ export function switchedOn(t: OpenTx, widths: SpineWidths): LadderPlant | null {
+ /** `kerb`'s guard in a debug build: the read ladder where the switch serves it on this arena, else null. */
+ function switchedRead(o: Overlay, face: FaceId, widths: SpineWidths): KernelResult<Ring[]> | null {
+   const plant = switchedOn(openTx(o), widths);
++  if (plant === null && (globalThis as any).process?.env.EXACT === '1') { const x = exactRead(o, face, widths); if (x.ok) return ok(x.value.kerb, x.value.warnings); }
+   return plant === null ? null : ladderRead(o, face, widths, plant);
+ }
+ 
+diff --git a/plat/packages/kernel/test/arr/bands/definition.ts b/plat/packages/kernel/test/arr/bands/definition.ts
+index b3bf5d1fd..90108f586 100644
+--- a/plat/packages/kernel/test/arr/bands/definition.ts
++++ b/plat/packages/kernel/test/arr/bands/definition.ts
+@@ -291,7 +291,9 @@ export function spinesOf(F: readonly (readonly XY[])[], chains: readonly TruthCh
+         const b = r[(i + 1) % r.length];
+         const da = toPolyline(a, route, c.closed);
+         if (da <= HOT_PIXEL_CM) touches = true;
+-        if (da <= HOT_PIXEL_CM && toPolyline(b, route, c.closed) <= HOT_PIXEL_CM && toPolyline({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, route, c.closed) <= HOT_PIXEL_CM) carries = true;
++        // both are rounded: F's vertex, and the recorded route's own T vertex (Q295)
++        const on = 2 * HOT_PIXEL_CM;
++        if (da <= on && toPolyline(b, route, c.closed) <= on && toPolyline({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, route, c.closed) <= on) carries = true;
+       }
+     }
+     if (carries) edge.push(c);
+@@ -769,7 +771,9 @@ function cappedTruth(F: readonly (readonly XY[])[], chains: readonly TruthChain[
+         const b = r[(i + 1) % r.length];
+         const da = toPolyline(a, route, c.closed);
+         if (da <= HOT_PIXEL_CM) touches = true;
+-        if (da <= HOT_PIXEL_CM && toPolyline(b, route, c.closed) <= HOT_PIXEL_CM && toPolyline({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, route, c.closed) <= HOT_PIXEL_CM) carries = true;
++        // both are rounded: F's vertex, and the recorded route's own T vertex (Q295)
++        const on = 2 * HOT_PIXEL_CM;
++        if (da <= on && toPolyline(b, route, c.closed) <= on && toPolyline({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, route, c.closed) <= on) carries = true;
+       }
+     }
+     if (carries) edge.push(c);
+diff --git a/plat/packages/kernel/test/zz/adv.mts b/plat/packages/kernel/test/zz/adv.mts
+new file mode 100644
+index 000000000..0a95afd3a
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/adv.mts
+@@ -0,0 +1,16 @@
++// adversarial clusters: many ways ending close together on one frame side. adv.mts <W> <kind> <seed> <n> <out>
++import {writeFileSync} from 'node:fs'; import {createHash} from 'node:crypto';
++const [W, kind, seedT, nT, out]=process.argv.slice(2); const K=`/home/user/maps-scratch/${W}/plat/packages/kernel`;
++const S:any=await import(`${K}/test/arr/bands/support.ts`),k:any=await import(`${K}/src/arr/kerb.ts`),bu:any=await import(`${K}/src/arr/bandUnion.ts`),cu:any=await import(`${K}/src/arr/corridorUnion.ts`),txm:any=await import(`${K}/src/tx/index.ts`),T:any=await import(`${K}/test/arr/bands/thin.ts`);
++let s=(+seedT*2654435761)>>>0; const rnd=()=>{s=(s+0x6D2B79F5)>>>0; let t=s; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296;}; const I=(a:number,b:number)=>a+Math.floor(rnd()*(b-a+1));
++const H=(x:string)=>createHash('sha256').update(x).digest('hex').slice(0,16); const rows:any[]=[]; const cnt:any={}; const inc=(q:string)=>cnt[q]=(cnt[q]??0)+1; const t0=Date.now();
++for(let i=0;i<+nT;i++){ const base=kind==='corner'?I(0,60):I(0,16000); const m=I(2,5); const c:any[]=[]; for(let j=0;j<m;j++){const near=rnd()<0.75; const a=near?(base+I(-300,300)+16000)%16000:I(0,15999); const b=rnd()<0.5?(base+4000+I(0,8000))%16000:(base+I(300,900))%16000; c.push({a,b,hw:rnd()<0.5?I(1,40):I(1,600),knots:rnd()<0.4?[I(1,300),I(1,300)]:null,ends:rnd()<0.5?'round':'square'});}
++ if(kind==='sliver'){c.length=0; const d1=I(30,500),d2=d1+I(-60,60); c.push({a:16000-d1,b:4000+d2,hw:Math.max(1,Math.min(600,Math.round((d1+d2)/2)+I(-30,30))),knots:rnd()<0.6?[Math.max(1,d1+I(-26,26)),Math.max(1,d2+I(-26,26))]:null,ends:'round'}); const mm=I(1,3); for(let j=0;j<mm;j++){const x=I(0,4000);c.push({a:x,b:rnd()<0.6?12000-x+I(-700,700):I(4000,12000),hw:rnd()<0.6?I(1,30):I(1,300),knots:null,ends:'square'});}}
++ const n=S.network(c),p=n.p,ws=S.widthsOf(n.table); if(Object.keys(n.table).length===0)continue; const X=new Map(); if(W!=='spec-wt')S.readIn(p,1,(o:any)=>{for(const f of n.faces){const x=(process.env.EXACT==='1'?k.exactRead:k.readKerb)(o,f,ws); if(x.ok)X.set(f,x.value.kerb);}return null;});
++ const a=txm.tx(p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,ws)); const r:any={at:i,c1:JSON.stringify(bu.bandClosings(p)),r1:a.ok?H(JSON.stringify([a.value.value,a.warnings])):`REF ${a.code} ${a.detail}`,s1:H(S.state(p)),r2:'-',s2:'-',c2:'-',c};
++ if(!a.ok)inc(a.detail.replace(/[-\d.]+/g,'#').slice(0,90));
++ if(r.c1.includes('slid')){inc('slid'); let h=''; if(a.ok){try{S.healthy(p); const te=S.tilesExactly(p,2,n.faces); if(te.length)h+=' TILE '+te[0]; const sp=S.spursOf(p,2,n.faces); if(sp.length)h+=' SPUR';}catch(e:any){h=' UNHEALTHY '+String(e.message).slice(0,200);}
++   const v=a.value.value; for(const f of new Set(bu.bandClosings(p).filter((q:any)=>q.kind==='slid').map((q:any)=>q.face)) as any){const com=v.whole.includes(f)?S.ringsOf(p,1,f):v.blocks.filter((q:any)=>p.faces[2].parent[q]===f).flatMap((q:any)=>S.ringsOf(p,2,q)); const d=X.has(f)?T.differencePieces(X.get(f),com):[]; const th=d.filter((q:any)=>T.eroded(q.piece).length>0); const a2=th.map((q:any)=>q.side+(Math.abs(Number(S.area2Of(q.piece)))/2e4).toFixed(2)); if(th.length)h+=` THICK f${f} ${a2.join(' ')}m2`;}}
++  console.log('slid',i,a.ok?'ok':a.detail.slice(0,120),bu.bandClosings(p).filter((q:any)=>q.kind==='slid').map((q:any)=>`f${q.face}p${q.piece} (${q.contact.x},${q.contact.y})->(${q.pin.x},${q.pin.y}) drop ${q.dropped.length}`).join('; '),h,h?JSON.stringify(c):'');}
++ rows.push(r);}
++writeFileSync(out,JSON.stringify(rows)); console.log(W,kind,seedT,rows.length,JSON.stringify(cnt),(Date.now()-t0)/1000);
+diff --git a/plat/packages/kernel/test/zz/base4.mts b/plat/packages/kernel/test/zz/base4.mts
+new file mode 100644
+index 000000000..3f7b3b31e
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/base4.mts
+@@ -0,0 +1,3 @@
++import {readFileSync} from 'node:fs'; const K='/home/user/maps-scratch/spec-wt/plat/packages/kernel';
++const S:any=await import(`${K}/test/arr/bands/support.ts`),bu:any=await import(`${K}/src/arr/bandUnion.ts`),cu:any=await import(`${K}/src/arr/corridorUnion.ts`),k:any=await import(`${K}/src/arr/kerb.ts`),txm:any=await import(`${K}/src/tx/index.ts`);
++for(const mode of [null,'ladder'])for(const c of JSON.parse(readFileSync('/home/user/maps-architecture/docs/validation/spec-a09-s23-2026-12-26/cases.json','utf8'))){ if(!Array.isArray(c.input)||!/no (362|636|379|4319) /.test(c.name))continue; const n=c.name.startsWith('main')?S.network(c.input):S.wideNetwork(c.input); const p=n.p; k.setServedMode(p,mode); const r=txm.tx(p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,S.widthsOf(n.table))); const l1=k.ladderLog(p)?.lastOp?.rung; let b:any=null; if(r.ok)b=txm.tx(p,S.spec(3,S.AT_S9),(o:any)=>bu.bandUnion(o,S.firstBand(n.table),n.faces,'band','band:1')); console.log('spec-wt',mode??'served',c.name,'corr',r.ok?'ok':r.detail.slice(0,60),l1,'band',b===null?'-':b.ok?'ok':b.detail.slice(0,60),k.ladderLog(p)?.lastOp?.rung);}
+diff --git a/plat/packages/kernel/test/zz/cases.mts b/plat/packages/kernel/test/zz/cases.mts
+new file mode 100644
+index 000000000..c42d709bb
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/cases.mts
+@@ -0,0 +1,8 @@
++// The four closing cases, on both reads.
++const W = process.argv[2]; const K = `${W}/packages/kernel`; import fc from 'fast-check'; import { readFileSync } from 'node:fs';
++const S: any = await import(`${K}/test/arr/bands/support.ts`); const kerbm: any = await import(`${K}/src/arr/kerb.ts`); const cu: any = await import(`${K}/src/arr/corridorUnion.ts`); const bu: any = await import(`${K}/src/arr/bandUnion.ts`); const txm: any = await import(`${K}/src/tx/index.ts`);
++const seen = new Set(); for (const r of readFileSync('/home/user/maps-scratch/waves/rung1-head.jsonl', 'utf8').trim().split('\n').map((l) => JSON.parse(l))) { const id = `${r.family} ${r.seed} ${r.at} ${r.op}`; if (seen.has(id)) continue; seen.add(id);
++  for (const mode of ['ladder', null]) { const n = r.family === 'main' ? S.network(r.c) : S.wideNetwork(r.c); const p = n.p; const ws = S.widthsOf(n.table); if (mode) kerbm.setServedMode(p, mode); const log = mode ? kerbm.ladderLog(p) : null;
++    const a = txm.tx(p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, n.faces, ws)); let out = `corr ${a.ok ? 'ok' : a.detail} rung ${log?.lastOp.rung}`; const cl = () => JSON.stringify(bu.bandClosings(p).map((c: any) => [c.kind, c.contact, c.pin, c.tip, c.dropped?.length])); out += cl();
++    if (a.ok) { S.healthy(p); out += ` tiles ${S.tilesExactly(p, 2, n.faces).length} spurs ${S.spursOf(p, 2, n.faces).length}`; const ch = S.firstBand(n.table); if (ch.length) { const b = txm.tx(p, S.spec(3, S.AT_S9), (o: any) => bu.bandUnion(o, ch, n.faces, 'band', 'band:1')); out += ` | band ${b.ok ? 'ok' : b.detail} rung ${log?.lastOp.rung} ${log?.lastOp.why ?? ''}${cl()}`; if (b.ok) { S.healthy(p); out += ` tiles ${S.tilesExactly(p, 3, n.faces).length} spurs ${S.spursOf(p, 3, n.faces).length}`; } } }
++    console.log(id, mode ?? 'construction', out.slice(0, 900)); } }
+diff --git a/plat/packages/kernel/test/zz/cm.mts b/plat/packages/kernel/test/zz/cm.mts
+new file mode 100644
+index 000000000..86b4ef687
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/cm.mts
+@@ -0,0 +1,8 @@
++// slide past another piece's contact: search small synthetic nets where slidContact is offered runs past other contacts. Uses instrumented bandUnion.
++const K='/home/user/maps-scratch/ref-wt/plat/packages/kernel'; const S:any=await import(`${K}/test/arr/bands/support.ts`),bu:any=await import(`${K}/src/arr/bandUnion.ts`),cu:any=await import(`${K}/src/arr/corridorUnion.ts`),k:any=await import(`${K}/src/arr/kerb.ts`),txm:any=await import(`${K}/src/tx/index.ts`),T:any=await import(`${K}/test/arr/bands/thin.ts`);
++let s=(+process.argv[2]*2654435761)>>>0; const rnd=()=>{s=(s+0x6D2B79F5)>>>0; let t=s; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296;}; const I=(a:number,b:number)=>a+Math.floor(rnd()*(b-a+1));
++const cnt:any={nets:0,slid:0,ref:0}; const t0=Date.now(); const {createHash}=await import('node:crypto'); const {writeFileSync}=await import('node:fs'); const rows:any[]=[]; while(cnt.nets<3000){ // perturb 4319 and 379
++ const base=rnd()<0.5?[{a:15213,b:5,hw:39,knots:[298,223],ends:'square'},{a:12867,b:6,hw:65,knots:null,ends:'square'},{a:4479,b:47,hw:19,knots:[146,7],ends:'round'}]:[{a:7283,b:47,hw:462,knots:[126,6],ends:'square'},{a:13038,b:7970,hw:351,knots:[6,369],ends:'square'},{a:7520,b:33,hw:3,knots:null,ends:'round'}];
++ const c:any[]=base.map((w:any)=>({...w,a:Math.max(0,w.a+I(-60,60)),b:Math.max(0,w.b+I(-12,12)),hw:Math.max(1,w.hw+I(-4,4)),knots:w.knots&&w.knots.map((q:number)=>Math.max(1,q+I(-8,8)))})); if(rnd()<0.7)c.push({a:I(20,500),b:I(8000,12000),hw:I(1,60),knots:null,ends:'square'}); if(rnd()<0.3)c.push({a:I(20,700),b:I(4300,12000),hw:I(1,30),knots:null,ends:'round'});
++ cnt.nets++; const n=S.network(c),p=n.p,ws=S.widthsOf(n.table); const r=txm.tx(p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,ws)); rows.push([createHash('sha256').update(S.state(p)).digest('hex').slice(0,12),r.ok?JSON.stringify(bu.bandClosings(p).filter((q:any)=>q.kind==='slid')):r.detail,c]);}
++writeFileSync(process.argv[3],JSON.stringify(rows));
+diff --git a/plat/packages/kernel/test/zz/cm2.mts b/plat/packages/kernel/test/zz/cm2.mts
+new file mode 100644
+index 000000000..d25bb2378
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/cm2.mts
+@@ -0,0 +1,8 @@
++// slide past another piece's contact: search small synthetic nets where slidContact is offered runs past other contacts. Uses instrumented bandUnion.
++const K='/home/user/maps-scratch/ref-wt/plat/packages/kernel'; const S:any=await import(`${K}/test/arr/bands/support.ts`),bu:any=await import(`${K}/src/arr/bandUnion.ts`),cu:any=await import(`${K}/src/arr/corridorUnion.ts`),k:any=await import(`${K}/src/arr/kerb.ts`),txm:any=await import(`${K}/src/tx/index.ts`),T:any=await import(`${K}/test/arr/bands/thin.ts`);
++let s=(+process.argv[2]*2654435761)>>>0; const rnd=()=>{s=(s+0x6D2B79F5)>>>0; let t=s; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296;}; const I=(a:number,b:number)=>a+Math.floor(rnd()*(b-a+1));
++const cnt:any={nets:0,slid:0,ref:0}; const t0=Date.now(); const {createHash}=await import('node:crypto'); const {writeFileSync}=await import('node:fs'); const rows:any[]=[]; while(cnt.nets<4500){ // perturb 4319 and 379
++ const base=rnd()<0.5?[{a:15213,b:5,hw:39,knots:[298,223],ends:'square'},{a:12867,b:6,hw:65,knots:null,ends:'square'},{a:4479,b:47,hw:19,knots:[146,7],ends:'round'}]:[{a:7283,b:47,hw:462,knots:[126,6],ends:'square'},{a:13038,b:7970,hw:351,knots:[6,369],ends:'square'},{a:7520,b:33,hw:3,knots:null,ends:'round'}];
++ const c:any[]=base.map((w:any)=>({...w,a:Math.max(0,w.a+I(-60,60)),b:Math.max(0,w.b+I(-12,12)),hw:Math.max(1,w.hw+I(-4,4)),knots:w.knots&&w.knots.map((q:number)=>Math.max(1,q+I(-8,8)))})); if(rnd()<0.7)c.push({a:I(20,500),b:I(8000,12000),hw:I(1,60),knots:null,ends:'square'}); if(rnd()<0.3)c.push({a:I(20,700),b:I(4300,12000),hw:I(1,30),knots:null,ends:'round'});
++ cnt.nets++; if(cnt.nets<3000)continue; const n=S.network(c),p=n.p,ws=S.widthsOf(n.table); const r=txm.tx(p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,ws)); rows.push([createHash('sha256').update(S.state(p)).digest('hex').slice(0,12),r.ok?JSON.stringify(bu.bandClosings(p).filter((q:any)=>q.kind==='slid')):r.detail,c]);}
++writeFileSync(process.argv[3],JSON.stringify(rows));
+diff --git a/plat/packages/kernel/test/zz/cmp.mts b/plat/packages/kernel/test/zz/cmp.mts
+new file mode 100644
+index 000000000..e8d3c9bf5
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/cmp.mts
+@@ -0,0 +1,20 @@
++// compare base spec-wt against ref-wt (prototype A) per network: base-committed operations equal? cmp.mts <family> <seed> <n> 
++import fc from 'fast-check'; import {appendFileSync} from 'node:fs';
++const [family, seedT, nT, skipT]=process.argv.slice(2);
++const load=async(W:string)=>{const K=`/home/user/maps-scratch/${W}/plat/packages/kernel`; return {S:await import(`${K}/test/arr/bands/support.ts`) as any,cu:await import(`${K}/src/arr/corridorUnion.ts`) as any,bu:await import(`${K}/src/arr/bandUnion.ts`) as any,txm:await import(`${K}/src/tx/index.ts`) as any};};
++const C:any=await import('/home/user/maps-scratch/spec-wt/plat/packages/kernel/test/arr/bands/corpus.ts');
++const A=await load('spec-wt'), B=await load('ref-wt');
++let t0=0;
++const run=(M:any,c:any)=>{const {S,cu,bu,txm}=M; const n=family==='main'?S.network(c):S.wideNetwork(c); const p=n.p; const a=txm.tx(p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,S.widthsOf(n.table)));
++ const r1=a.ok?JSON.stringify([a.value.value,a.warnings]):`REF ${a.code} ${a.detail}`; const s1=S.state(p); const cl1=JSON.stringify(bu.bandClosings(p)); let r2='-',s2='-',cl2='-'; const ch=S.firstBand(n.table);
++ if(a.ok&&ch.length){const b=txm.tx(p,S.spec(3,S.AT_S9),(o:any)=>bu.bandUnion(o,ch,n.faces,'band','band:1')); r2=b.ok?JSON.stringify([b.value.value,b.warnings]):`REF ${b.code} ${b.detail}`; s2=S.state(p); cl2=JSON.stringify(bu.bandClosings(p));} return {r1,s1,r2,s2,cl1,cl2};};
++let i=0,nn=0; const cnt:any={corrRefBase:0,corrRefNew:0,bandRefBase:0,bandRefNew:0,corrShift:0,bandArenaShift:0,bandLabelShift:0,slid:0}; const t=Date.now();
++fc.assert(fc.property(fc.array(family==='main'?C.chordArb:C.wayArb,{minLength:1,maxLength:3}) as any,(c:any)=>{const at=i++; if(at<+(skipT??0))return; nn++; const a=run(A,c),b=run(B,c);
++ const ra=a.r1.startsWith('REF'),rb=b.r1.startsWith('REF'); cnt.corrRefBase+=+ra; cnt.corrRefNew+=+rb;
++ if(!ra&&(a.r1!==b.r1||a.s1!==b.s1)){cnt.corrShift++; console.log('CORR SHIFT',at,JSON.stringify(c),'\n  ',a.cl1,'\n  ',b.cl1, b.r1.slice(0,200));}
++ if(ra&&!rb)console.log('cured corr',at,a.r1,b.cl1); if(ra&&rb&&a.r1!==b.r1)console.log('ref text',at,a.r1,'|',b.r1);
++ if(!ra&&!rb){const qa=a.r2.startsWith('REF'),qb=b.r2.startsWith('REF'); cnt.bandRefBase+=+qa; cnt.bandRefNew+=+qb; if(qa&&!qb)console.log('cured band',at,a.r2,b.cl2);
++  if(!qa&&a.s2!==b.s2){cnt.bandArenaShift++;console.log('BAND ARENA SHIFT',at,JSON.stringify(c),'\n  ',a.cl2,'\n  ',b.cl2,b.r2.slice(0,200));} else if(!qa&&a.r2!==b.r2)cnt.bandLabelShift++;}
++ if(b.cl1.includes('slid')||b.cl2.includes('slid')){cnt.slid++;console.log('slid',at,b.cl1.slice(0,600),b.cl2.slice(0,600));}
++}),{seed:+seedT,numRuns:+nT});
++console.log(JSON.stringify({family,seed:seedT,nn,...cnt,s:(Date.now()-t)/1000}));
+diff --git a/plat/packages/kernel/test/zz/cr.mts b/plat/packages/kernel/test/zz/cr.mts
+new file mode 100644
+index 000000000..f54dbee8d
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/cr.mts
+@@ -0,0 +1,12 @@
++// slide past another piece's contact: search small synthetic nets where slidContact is offered runs past other contacts. Uses instrumented bandUnion.
++const K='/home/user/maps-scratch/ref-wt/plat/packages/kernel'; const S:any=await import(`${K}/test/arr/bands/support.ts`),bu:any=await import(`${K}/src/arr/bandUnion.ts`),cu:any=await import(`${K}/src/arr/corridorUnion.ts`),k:any=await import(`${K}/src/arr/kerb.ts`),txm:any=await import(`${K}/src/tx/index.ts`),T:any=await import(`${K}/test/arr/bands/thin.ts`);
++let s=(+process.argv[2]*2654435761)>>>0; const rnd=()=>{s=(s+0x6D2B79F5)>>>0; let t=s; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296;}; const I=(a:number,b:number)=>a+Math.floor(rnd()*(b-a+1));
++const cnt:any={nets:0,slid:0,ref:0}; const t0=Date.now(); while(Date.now()-t0<100000){ // perturb 4319 and 379
++ const base=rnd()<0.5?[{a:15213,b:5,hw:39,knots:[298,223],ends:'square'},{a:12867,b:6,hw:65,knots:null,ends:'square'},{a:4479,b:47,hw:19,knots:[146,7],ends:'round'}]:[{a:7283,b:47,hw:462,knots:[126,6],ends:'square'},{a:13038,b:7970,hw:351,knots:[6,369],ends:'square'},{a:7520,b:33,hw:3,knots:null,ends:'round'}];
++ const c:any[]=base.map((w:any)=>({...w,a:Math.max(0,w.a+I(-60,60)),b:Math.max(0,w.b+I(-12,12)),hw:Math.max(1,w.hw+I(-4,4)),knots:w.knots&&w.knots.map((q:number)=>Math.max(1,q+I(-8,8)))})); if(rnd()<0.7)c.push({a:I(20,500),b:I(8000,12000),hw:I(1,60),knots:null,ends:'square'}); if(rnd()<0.3)c.push({a:I(20,700),b:I(4300,12000),hw:I(1,30),knots:null,ends:'round'});
++ cnt.nets++; const n=S.network(c),p=n.p,ws=S.widthsOf(n.table); const X=new Map(); S.readIn(p,1,(o:any)=>{for(const f of n.faces){const x=k.exactRead(o,f,ws); if(x.ok)X.set(f,x.value.kerb);}return null;}); const r=txm.tx(p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,ws)); if(!r.ok){cnt.ref++; if(cnt.ref<4)console.log('REF',r.detail.slice(0,150),JSON.stringify(c)); continue;}
++ const sl=bu.bandClosings(p).filter((q:any)=>q.kind==='slid'); if(!sl.length)continue; cnt.slid++; if(sl.some((q:any)=>q.dropped.length))cnt.dropped=(cnt.dropped??0)+1; let bad=''; try{S.healthy(p); if(S.tilesExactly(p,2,n.faces).length)bad+=' TILE'; if(S.spursOf(p,2,n.faces).length)bad+=' SPUR';}catch{bad+=' UNHEALTHY';}
++ for(const f of new Set(sl.map((q:any)=>q.face)) as any){const v=r.value.value; const com=v.whole.includes(f)?S.ringsOf(p,1,f):v.blocks.filter((q:any)=>p.faces[2].parent[q]===f).flatMap((q:any)=>S.ringsOf(p,2,q)); const th=T.differencePieces(X.get(f),com).filter((q:any)=>T.eroded(q.piece).length>0); if(th.length)bad+=` THICK f${f} `+th.map((q:any)=>q.side+(Math.abs(Number(S.area2Of(q.piece)))/2e4).toFixed(2)+'m2').join(',');}
++ if(bad){cnt.bad=(cnt.bad??0)+1; if(cnt.bad<6)console.log('BAD',bad,sl.map((q:any)=>`f${q.face}p${q.piece}(${q.contact.x},${q.contact.y})->(${q.pin.x},${q.pin.y})d${q.dropped.length}`).join(';'),JSON.stringify(c));}
++ for(const q of sl){const L=Math.hypot(q.pin.x-q.contact.x,q.pin.y-q.contact.y); cnt.maxL=Math.max(cnt.maxL??0,Math.round(L));}
++} console.log(JSON.stringify(cnt));
+diff --git a/plat/packages/kernel/test/zz/diff.py b/plat/packages/kernel/test/zz/diff.py
+new file mode 100644
+index 000000000..c2d9855d2
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/diff.py
+@@ -0,0 +1,14 @@
++import json,sys
++A=json.load(open(sys.argv[1]));B=json.load(open(sys.argv[2])); from collections import Counter
++k=Counter(); R=lambda s:s.startswith('REF')
++for a,b in zip(A,B):
++    k['cRef0']+=R(a['r1']);k['cRef1']+=R(b['r1']);k['bRef0']+=R(a['r2']);k['bRef1']+=R(b['r2'])
++    if not R(a['r1']) and (a['r1'],a['s1'])!=(b['r1'],b['s1']): k['CORRSHIFT']+=1; print('CORRSHIFT',a['at'],json.dumps(a.get('c') or b.get('c')),a['c1'][:400],'|',b['c1'][:400],b['r1'][:150])
++    if R(a['r1']) and not R(b['r1']): print('cured',a['at'],a['r1'][:160],b['c1'][:500])
++    if a['r1']==b['r1'] or not(R(a['r1']) or R(b['r1'])):
++        if a['s1']==b['s1'] and not R(a['r2']) and a['s2']!=b['s2']: k['BANDSHIFT']+=1; print('BANDSHIFT',a['at'],json.dumps(a.get('c') or b.get('c')),a['c2'][:400],'|',b['c2'][:400],b['r2'][:150])
++        elif not R(a['r2']) and a['r2']!=b['r2']: k['label']+=1
++        if R(a['r2']) and not R(b['r2']): print('cured band',a['at'],a['r2'][:160],b['c2'][:500])
++    if 'slid' in b['c1']+b['c2']: k['slid']+=1
++    if 'folded' in a['c1']+a['c2']: k['foldBase']+=1
++print(sys.argv[1:],dict(k))
+diff --git a/plat/packages/kernel/test/zz/dump.mts b/plat/packages/kernel/test/zz/dump.mts
+new file mode 100644
+index 000000000..634a65c38
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/dump.mts
+@@ -0,0 +1,8 @@
++import fc from 'fast-check'; import {writeFileSync} from 'node:fs'; import {createHash} from 'node:crypto';
++const [W, family, seedT, nT, out, onlyT]=process.argv.slice(2); const K=`/home/user/maps-scratch/${W}/plat/packages/kernel`;
++const S:any=await import(`${K}/test/arr/bands/support.ts`),C:any=await import(`${K}/test/arr/bands/corpus.ts`),cu:any=await import(`${K}/src/arr/corridorUnion.ts`),bu:any=await import(`${K}/src/arr/bandUnion.ts`),txm:any=await import(`${K}/src/tx/index.ts`);
++const H=(s:string)=>createHash('sha256').update(s).digest('hex').slice(0,16); const rows:any[]=[]; let i=0; const t=Date.now();
++fc.assert(fc.property(fc.array(family==='main'?C.chordArb:C.wayArb,{minLength:1,maxLength:3}) as any,(c:any)=>{const at=i++; const n=family==='main'?S.network(c):S.wideNetwork(c); const p=n.p; const a=txm.tx(p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,S.widthsOf(n.table)));
++ const r:any={at,c1:JSON.stringify(bu.bandClosings(p))}; r.r1=a.ok?H(JSON.stringify([a.value.value,a.warnings])):`REF ${a.code} ${a.detail}`; r.s1=H(S.state(p)); r.r2='-'; r.s2='-'; r.c2='-'; const ch=S.firstBand(n.table);
++ if(a.ok&&ch.length){const b=txm.tx(p,S.spec(3,S.AT_S9),(o:any)=>bu.bandUnion(o,ch,n.faces,'band','band:1')); r.r2=b.ok?H(JSON.stringify([b.value.value,b.warnings])):`REF ${b.code} ${b.detail}`; r.s2=H(S.state(p)); r.c2=JSON.stringify(bu.bandClosings(p));} if(r.r1.startsWith('REF')||r.r2.startsWith('REF')||r.c1!=='[]'||(r.c2!=='-'&&r.c2!=='[]'))r.c=c; rows.push(r);
++}),{seed:+seedT,numRuns:+nT}); writeFileSync(out,JSON.stringify(rows)); console.log(W,family,seedT,nT,process.env.EXACT??'',(Date.now()-t)/1000);
+diff --git a/plat/packages/kernel/test/zz/entries.py b/plat/packages/kernel/test/zz/entries.py
+new file mode 100644
+index 000000000..619254882
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/entries.py
+@@ -0,0 +1,69 @@
++import json,re
++R='/home/user/maps-architecture/'; F=R+'docs/validation/spec-a09-s23-2026-12-26/'
++d=json.load(open(R+'workflows/lane-prompts/session-fix-cloud/specs.json'))
++base=[x for x in d['rounds'] if x['id']=='M0-a-09' and x['round']=='S24'][-1]['session']
++rules=base[base.index('THE RULES OF A HARDENING ROUND'):base.index(' THIS ROUND:')]
++tail=base[base.index('THE SCAN TESTS (J812)'):]
++REDS=("THE HEAD'S DECLARED REDS (2026-12-26), notes never a failing line of yours unless a line below names them: Q152 - six tests of packages/kernel/test/arr/bands (closing.test.ts x2, dryrun.test.ts, hardening-s15.test.ts, restage.test.ts x2); "
++"Q191 - seed-dependent, derived.test.ts 'bent lanes and slits' at full strength, about one draw in 300 (C-0557's (5)); Q282 - seed-dependent, testkit's arr-bands/agreement-corridor.test.ts at seeds 20261223 and 177365909; Q295 - derived.test.ts 'straight lanes' at seed 40507; "
++"Q329 - arr/bands/bfuzz.test.ts at seed 3; Q332 - ladderfuzz.test.ts 'main ladder at seed 20261112' at full strength; Q346 - arr-booleans-buffers/agreement-buffer.test.ts at seed 1798215468 with 1 000 runs; J176 - bench/test/calibrate, host and timing; bench/test/site/summary.test.ts's canary (J772 (7)); "
++"Q229 - tests at vitest's 5 000 ms default on a slow container; Q296 - packages/layout/test/growth/s5cd/trim.test.ts (two cases). A red outside this list is re-run alone at its seed, and on the round's base in a mirror, before it is charged to the round.")
++DOC='docs/validation/spec-a09-s23-2026-12-26/'
++def session(item,tag,intro,this,src):
++    r=rules.replace('Hardening round S24',f'Hardening round {tag}')
++    t=tail.replace('S24',tag).replace('s24',tag.lower()).replace('M0-a-09',item)
++    return (f"This round was opened by the SESSION as {item}'s HARDENING ROUND {tag} (J237 (2): the M0 hardening phase's fix rounds, batched per owning item; J238: M0 is the bedrock - the default for an M0 row is FIX with an exact precaution and a pin; J567: the bar is an independent closing check's PASS on the evidence). {intro} "
++     "Each 'failing line' below is one open queue row routed to this item (docs/M0-FIX-QUEUE.md) or a row of its notes; its evidence names the SOURCE you MUST read whole before fixing; the fix shape and the pin are the session's reading, binding unless the source or the code shows it wrong - then say so in your notes and do what the finding needs. "
++     +r+' THIS ROUND: '+this+' FILES of the managing seat that this entry names and a seat may open: '+src+' '+REDS+' '+t)
++def L(line,ev,req): return {'line':line,'evidence':ev,'required_change':req}
++A={'id':'M0-a-09','from':23,'round':'S23'}
++A['session']=session('M0-a-09','S23',"It is the FIRST OF TWO LEGS (the second is S28, on the tree of the one change); it is built on the working line at once.",
++ "SEVEN LINES. NO MAP MOVES: no stage calls corridorUnion, bandUnion or `kerb` through what is changed here; every stage root and every corridorUnion result the base commits is byte-equal; one DECLARED shift, bandUnion's face labels (LINE 2), which has no caller in M0. THE CONSTRUCTION STAYS SERVED; the exact read stays behind the debug switch until S28. OWNS: plat/packages/kernel/src/arr/{bandUnion,corridorUnion,kerb,tileRings,exactPlain,necks,index}.ts, plat/packages/kernel/test/arr/bands/, plat/packages/testkit/test/kernel/arr-bands/. NOT YOURS: kernel/src/insert/, kernel/src/tx/, packages/layout, bench. API frozen: `Closing` gains one kind (a diagnostic that arr/index.ts does not export).",
++ DOC+'prototype-a.diff, '+DOC+'README.md, '+DOC+'cases.json, docs/validation/2b-spec-2026-11-12/v4/derived40507-cases.json.')
++A['lines']=[
++L("LINE 1 - Q329 and its two neighbours: A LAWFUL CORRIDOR IS REFUSED 'ends on a dangling tip' (N-57 (2)) for two different reasons, and one of them is untrue.",
++  "bandUnion.ts `writeOutlines`, the post-condition after `closeEnds`, and `insertPinned`. (i) The tip IS a vertex of the face's own route: a dead-end way's own end, on which a kerb hugging it (half-width 1 cm) is folded (widened family, seed 20261112 network 362 at (1149, 2640); seed 3 network 636 at (1483, 3114)); it has one edge because the piece's edge is the route's. `insideRings` is false there and the tip is then judged as one 'left across F's boundary'. (ii) The contact has nowhere to stand: seed 3 network 4319 (Q329), contact (129, 0), the way's strip there 10 cm wide, so the insertion sets the end on (129, 36), across the way; no pin holds within attractCm. The same for bandUnion at seed 3 network 379. Inputs: "+DOC+"cases.json.",
++  "(a) A tip that equals a vertex of the face's route rings is closed. (b) A tip left across the boundary that no other outline reached is pinned first on the op's next run, before any refusal. (c) In `insertPinned`, a contact no vertex can stand at is SLID along the kerb's own run on F's boundary (only where the stretch from the contact lies on the kerb's outline), attractCm a step, to the first place `pinContact` holds; the piece's vertices nearer the contact than that are dropped; allowed only while every dropped vertex and the new end lie within attractCm of the line from the contact to the next vertex kept: a tip is cut by its WIDTH, never by its length. New `Closing` kind 'slid'. The refusals stay for what is left, their texts verbatim. PINS: the four networks commit, on the construction's reading and on the exact one, `healthy`, tiled exactly, no spur; 4319's end stands at (259, 0); 379's at (594, 487). `closingsBeyond` judges a slid end by width. NO SHIFT: over 1 500 main and 700 widened networks at seed 3 the results and arenas of every operation the base commits are equal (base digests main 96ef3451c3fef820838c9893, widened 0e722ba4b0fb6ffb1719cb77, tools/noshift.mts.txt). MUTANTS: (a) by onBoundary (1 cm) in place of the vertex; (b) without the retry; (c) measured from the contact's distance (4319 red); (c) without the test that the stretch lies on the outline; the drop left out. CENSUS: corridorUnion's own refusals at seeds 3 and 20261112 fall, none rises."),
++L("LINE 2 - A FACE IN WHICH NOTHING WAS WRITTEN IS CALLED BLOCK OR BAND BY ONE POINT. Class 2 in bandUnion today (no caller); it would be class 1 on the day the exact read is served.",
++  "bandUnion.ts `readBack`, `insideKerb(p, 1, read.face, outline, false)`: where every outline piece collapses, F is read at its interior point. With the exact read a kerb thinner than attractCm all round holds that very point: widened seed 20261112 networks 190/0, 332/0 (87 m2), 551/2, 577/4 and five more: a face that is all road is given back as `whole`, one built block. The construction never shows it at L2 (0 of 2 200 networks), but bandUnion at L3 labels 78 faces against their area there, shares of the kerb from 0.057 to 0.934. S22's thin bar cannot see it: the lay it compares with makes the same mistake.",
++  "The face is judged by area, as its children are (`shareInside` > 0.5); `byArea` and the point branch go; `interiorPoint` stays for its other readers. PINS: the four networks named, committed on the exact read: `wholeBand`, not `whole`; one bandUnion network of each direction, the share of the kerb written beside it (main seed 3 no 67 face 0: whole to wholeBand; no 135 face 0: wholeBand to whole). DECLARED SHIFT: bandUnion's `whole` / `wholeBand` alone; corridorUnion equal on the construction. MUTANT: the point put back (red on 332). REPORTED, not cured: a strip 28 cm wide and 50 m long whose face is 49 % kerb is still called band (main 20261112 no 3395; widened 1012 no 1344): 2 of about 40 000 faces, 0 in 6 806 blocks of five towns."),
++L("LINE 3 - THE ONE-FACE LAY, ITS VIEW, THE READ LADDER AND THE SHADOW ARE USED BY THEIR OWN TESTS ALONE (J842 (6), J893 (8)): deleted. Q223 closes with the view.",
++  "On the head and on the tree of the one change (wip/whole-ahead @ 5c2905ac): `layOne`, `viewOf`, VIEW_SHARED / VIEW_OWN / VIEW_KEYS_CLASSED, `setLayHook`, `LayRecord`, UNOWNED, `ladderRead`, `setReadShadow` / `ReadShadow` have no reader outside kernel/test/arr/bands. The new block cutter reads `exactRegionOfRecord` and `closeNecks`; S9 is `corridorUnion`; the drift check needs neither (README, the decision).",
++  "DELETE from bandUnion.ts: the lay, the view and its key lists, `walkRings` if it has no other reader, EngineSpec's `reads` and `quiet`; from kerb.ts: `ladderRead`, `ReadShadow`, `setReadShadow` and `switchedOn`'s call of it, LadderPlant's `layLimit` and `layRefuses`, LadderLog's `lays` and `reads`. DELETE the tests with them: lay.test.ts, shadow.ts, shadow.test.ts, observer.ts, observer.test.ts, watch.ts, closedlist.ts, closedlist.test.ts, the read-ladder parts of ladder.test.ts, population.ts and ladderfuzz.test.ts (`hausdorffFast` moves to the file that still reads it); of definition.ts the arena form where no reader is left. KEEP: `exactRead`, `ladderCore`, `setServedMode`, `bandClosings`, the thin measure. On a switched arena `kerb` now serves `exactRead` (the construction where it refuses). ROWS THAT FALL AWAY, each closed in the notes in these words, 'gone with the lay (S23 LINE 3)': notes 266, 268, 270 and 273; Q204 (a), (c), (e); S9-c1's way of a case. PIN: a test over the code of packages/kernel/src (comments and strings stripped, a violation planted, J812) finds none of the deleted names; the production bundle is smaller, its size before and after quoted. The import-order test of kerb.ts and bandUnion.ts (lay.test.ts (ix)) moves to ladder.test.ts."),
++L("LINE 4 - THE FIRST RUNG OF THE COMMIT, still behind the switch, with the cases that made it: Q90's three, Q282's two, notes 267 and 269.",
++  "Q90: main 20261112 no 1940, main 1012 nos 3340 and 6166 are refused today (KEPT_DEEP, CENSUS_DEEP) and commit on the first rung, every `exactRead` ok. Q282: both curved faces commit (2 blocks with 6 and with 8 bands) and agree with both outside libraries once `kerb` and the commit read exactly. First-rung census with LINE 1: corridorUnion in 74 000 networks (main 3, 7, 11, 12, 13; widened 3, 7, 11, 20261112) misses it once, main 13 no 8297, refused on BOTH rungs and today: insertChain's 'no route from (0, 1557) to (0, 3903)', class E; bandUnion misses it 5 times and commits on the second: main 3 nos 931 and 2377, main 7 no 9995, main 12 no 952, main 13 no 9735, every one insertChain's. They are M0-a-05's (S24), named as a seam; they are why the construction stays as the second rung.",
++  "PINS, on a switched arena: the five cases commit on rung 1, healthy, tiled, judged by the oracles where testkit has them; s22-rungs.json re-made (second rungs, refused, thick; the counts written as literals, none above the old). Note 267: closing.test.ts's planted outline of 'seed 1012 draw 3369' run through `ladderCore` with its first rung planted to refuse, so that rung 2's second look (`offRead`) is told from none. Note 269: `EngineSpec.refuse` goes; the plant is `ladderCore`'s own argument. MUTANTS: rung 2 without its second look; the first rung reading the construction; the undo between the rungs left out."),
++L("LINE 5 - Q295: THE TEST'S TRUTH LOSES A STREET. The derived edge is right on both networks of seed 40507.",
++  "definition.ts `spinesOf`: a chain carries an edge of F where F's two vertices and their middle lie within one hot pixel of the chain's recorded route. That route is bent by the lattice point of a later landing (derived.test.ts puts each lane's end into it), F's vertex is rounded too, to the other side: way:1 of the case is 0.60 to 0.66 cm from the straight line and further than 0.71 from the bent one, so the oracle drops a street 3.5 m wide each way and calls (3161, 1643), 17 cm from its axis, kerb.",
++  "Two hot pixels for `carries` (both points are rounded), one for `touches`. PINS: both cases of derived40507-cases.json as fixed cases, whole; the property at seed 40507 at full strength. MUTANT: one hot pixel put back (both red). CONTROL: a chain 2 cm beside an edge of F carries nothing. No kernel source is touched."),
++L("LINE 6 - Q191's second form and L10 (ii): a property that fails about once in 300 full-size draws without a defect, and three that draw another set on every run.",
++  "C-0557 (5): 6 of 186 362 networks are stored as one run although no leg passes within attractCm of the other point (nearest 26.8 to 55 cm): the oracle keeps the placed points and the read, which follows the stored run, fails. L10 (ii): testkit's arr-bands properties (agreement-corridor.test.ts x3, agreement-tilerings.test.ts) pass no seed.",
++  "Q191: such a network is recognised by what the ARENA holds, not by a distance: the way's own rows walk as one run with an end that is no end of the placed points. The oracle then takes the stored route, as C-0557 (1) does for the first form; counted, the bound max(1, networks / 50) kept. PIN: one of the six as a fixed case (find it with the property at the seeds C-0557 names). MUTANT: the distance rule alone. L10: the form of arr-booleans-buffers' `fuzzParams`: a fixed literal while PLAT_FUZZ_SEED is unset, the set seed otherwise, with the test that says so."),
++L("LINE 7 - Q178 (d), rows 182, 184 and 196: one home for the line test, one literal, three equivalents on record. These go in because the round opens both files.",
++  "kerb.ts `exactStraightOn` restates the inner test of `straightRun` without its half-width clause; no literal has a lane that lands ON a standing vertex; mutants PX0a, PX0b and CHK of S19 were judged equivalent.",
++  "182: one predicate for both, NO SHIFT (X byte-equal on the fixtures and 100 chord networks). exactPlain.ts keeps its own copy: its rule forbids the import. 184: one literal, a lane that ends at the crossing vertex of two ways of other entities, its flat end read by hand. 196: a comment at the pixel rule names the three with their reason. MUTANTS: the predicate without its strict between-ness; the literal's end read round.")]
++B={'id':'M0-a-09','from':28,'round':'S28'}
++B['session']=session('M0-a-09','S28',"It is the SECOND LEG, built on the tree of the one change once S23 is in it and M0-b-03 S13 stands; M0-a-08 S9 runs with it and one closing check reads both.",
++ "FOUR LINES. A DECLARED SHIFT of what `kerb`, `corridorUnion` and `bandUnion` answer. NO STREET, LANE OR BLOCK MOVES: after the switch no stage of M0 calls them but the old ladder behind the commit rung, which 33 and 5 whole cities never took; every stage root is equal before and after. SEAMS, done by the session in the same landing, because their files are not this item's: (S1) bench/src/fusion/measure.ts `s8s9` (M0-c-06) compares S8's RECORDED edge with S9's block by the sliver clause it already has (`driftBeyond`) and reads no `kerb`: `beyond`, `zero` and the floor of 0.95 go, because they compared two answers of one engine; (S2) testkit's kerbPrimitive (M0-k-04) allows an edge under minEdge: `outputProblems(r.value)` in place of `(r.value, true)`; (S3) tx/types.ts and tx.ts (M0-a-06): `firstStop?: number` in KernelTx, finite and at least 0, at most workLimit; (S4) the layout's S9 receipt and the fusion summary carry the rung (Q224).",
++ DOC+'README.md, '+DOC+'cases.json, docs/validation/s8-switch-2026-12-25/README.md.')
++B['lines']=[
++L("LINE 1 - S9 COMMITS BY THE CONSTRUCTION, a dry run that refuses lawful land and lies farther from the plan: Q336, Q335, Q282, Q90, Q251.",
++  "`bandCore` runs `engineRun` on `readKerb`. On five finished cities of the tree (relief-60 3 and 7, relief-3000 16, coarse 49 and 100; 6 806 pieces, 138 districts) the first rung refuses no district, takes no second rung, gives no block back as road, and no sliver between S8's recorded edge and S9's block is wider than 73.5 cm. relief-60 7, today against first rung: pieces within 5 cm 660 against 1 131, over 26 cm 22 against 1; the commits 30.8 against 13.8 s, the reads 25.6 against 3.3 s. Q251: B-FUZZ's kerb input 275 (0-based) 12.0 s against 0.04 s. Q336's and Q335's own towns no longer show either fault, with either method: the roads there have moved since.",
++  "SERVE THE LADDER: `bandCore` is `ladderCore`; `kerb` returns `exactRead`'s rings and warnings, the construction's where that refuses; `setServedMode` is kept with 'construction' as the control, debug builds only. `BandResult` gains `readonly rung: 1 | 2` (rulings Q1 of round 2B; Q224). PINS: Q90's three and Q282's cases served, unswitched; input 275 as a fixture with a bound on COUNTED WORK (the batch's counters and insertChain's calls: 0 for a read), never on time; a district case for Q336 (KEPT_DEEP on the construction, committed here) from Q90's network 3340. Each pin of the folder that holds a served value of the construction is judged once: re-pointed to `readKerb` where it is about the construction, re-recorded only after the definition oracle has judged the difference. BAR: 0 second rungs, 0 refused districts, `driftBeyond` 0 on the bench's CITY seeds and on four of the five cities named. MUTANTS: the construction served; the rung reported 1 on rung 2; the arena not put back between the rungs."),
++L("LINE 2 - A PIECE THAT COLLAPSES LEAVES NO WORD: the result says 'nothing was attracted' though a sliver of the block is gone.",
++  "bandUnion.ts `writeOutlines`: insertChain's E_DEGENERATE `empty` is passed over and a fold is logged, neither with a warning. The construction warned by accident (its dry run had moved something). testkit's dead-end family, seed 177365909 case 988: a triangle of 133 by 14 cm is folded, the case is held to the strict side and fails on `faces`. Case 25 of the same run fails on today's method too: the outside library joins two blocks through a neck under 1 cm.",
++  "Both places add W_ATTRACTED with the piece's first contact. In the item's own judge (testkit's arr-bands/support.ts) an unattracted case whose face counts differ passes where the oracle's rings, their necks under two hot pixels cut, have ours. PINS: the two cases fixed; the property green at seeds 177365909 and 20261223 at full strength. MUTANTS: the warning left out (988 red); the neck rule at 26 cm (a real joined pair, planted, must fail)."),
++L("LINE 3 - A2-13: THE FIRST RUNG HAS NO STOP OF ITS OWN, so a first rung that runs away spends the batch's limit and the second is never tried.",
++  "bandUnion.ts `ladderCore`: `if (t.failed !== null || t.work.total > t.workLimit)` ends the operation. M1 has the law ready (`sharedLimit`: limit and firstStop) and nothing reads it (docs/validation/m1-plan-review-2026-12-23/README.md).",
++  "With seam S3 in: where `t.spec.firstStop` is given, the first rung runs under min(workLimit, work so far + firstStop); if that stop is what it hit and the batch's own limit is not reached, the arena is put back by a savepoint of the ladder's own (the exit after `dropSpurs` puts nothing back), `failed` is cleared and rung 2 runs under the batch's limit. The work stays charged. Absent: as today, byte for byte. PINS: a stop hit in an insertion, and one hit in `dropSpurs`, each: rung 2 commits, equal to the construction's run on a copy; a batch limit hit in rung 1 is refused as today. MUTANTS: `failed` not cleared; the savepoint left out; the stop counted from 0. No stage gives the number in M0."),
++L("LINE 4 - TWO FIXTURES THAT HOLD WHAT IS KNOWN AND NOT CURED HERE: the thin bar's face without a cause, and Q357.",
++  "THE FACE (main 20261112 no 7793 face 1, 26.5 m2): X is right and the lay was; the COMMIT loses it. Face 2's outline, a sliver 11 cm wide, collapses onto the frame and leaves its vertices there; the corner (39, 1167) of face 1's ring, 16 cm from its edge, then finds no clear place at its foot (23, 1167), and insertChain's placement falls back onto the edge's end (0, 2332), 11.6 m off, without a warning or a refusal. 2 of 23 007 faces differ from X by more than 73.5 cm; none in five cities. Tried and dropped: leaving such slivers out (wide differences 183 to 318 of 18 379). Q357: one of 753 240 insertions of whole towns leaves a vertex on the other side; nothing reads the side.",
++  "7793 as a fixed case that holds today's loss as a number (26.5 m2, 1 face) and names the seam: the placement's fallback in kernel/src/insert (M0-a-05). When the case turns green the test asks for its own change. Q357: the case trio-classC-capture (vertex (10467, -11989)) on the first rung: every face tiled, the block's area within a sliver of X's; the side itself is not asserted. No source changes in this line.")]
++C={'id':'M0-a-08','from':9,'round':'S9'}
++C['session']=session('M0-a-08','S9',"It runs with M0-a-09 S28 on the tree of the one change (M0-a-08 S7 and S8 are in it); one closing check reads both.",
++ "ONE LINE. NO MAP MOVES: `tileRings` has no caller under any src/. The file kernel/src/arr/tileRings.ts belongs to M0-a-09, its engine (onePass.ts) to this item: the session lends the file to this round, and S28 leaves it alone.",
++ DOC+'prototype-q353.diff, '+DOC+'README.md.')
++C['lines']=[L("LINE 1 - Q353: `tileRings` REFUSES `overlap` WHERE ONLY THE ROUNDING OF A JOINT LEFT A HOLE.",
++  "tileRings.ts: any piece with a clockwise ring is refused. 59 000 cases of 2 to 5 rings of 12 cm (tools/tiles.mts.txt, seed 1): 448 refused; in 69 a hot pixel fits the hole; of the 379 slivers 210 are ground cut off an EARLIER ring that keeps another piece, 19 are ground of no ring, 150 are all that is left of an earlier ring, which lies inside as drawn.",
++  "A hole no wider than two hot pixels (twice its area at most 2 x HOT_PIXEL_CM times its length; sqrt only) is filled where every piece of another ring in it belongs to a ring that keeps a piece outside; those slivers go to the ring that is refused today. Every other hole is refused as now, text and vertex unchanged. PROTOTYPE: 448 to 232 (seed 1), 210 left at seed 2; its remainder of 13 and 8 refusals of the first kind must be explained case by case and cured or proved. PINS: one case each: cut off, of no ring, a ring wholly inside (refused), a hole a hot pixel fits (refused); over the drawn family the pieces are counter-clockwise, disjoint, and their area is the union's within 2 cm2 a case; Q206's cases unmoved. MUTANTS: the width test left out; the 'keeps another piece' test left out; the sliver left with its old ring as well (area red). COST: a call without a hole does nothing new.")]
++for n,e in (('spec-M0-a-09-S23.json',A),('spec-M0-a-09-S28.json',B),('spec-M0-a-08-S9.json',C)): json.dump([e],open(F+n,'w'),indent=1,ensure_ascii=False); print(n,len(e['lines']),len(json.dumps(e)))
+diff --git a/plat/packages/kernel/test/zz/far.mts b/plat/packages/kernel/test/zz/far.mts
+new file mode 100644
+index 000000000..5225824dc
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/far.mts
+@@ -0,0 +1,7 @@
++// The wide differences of the widened family: F, X, the commit on both methods. far.mts <plat> <seed> <at/face> ...
++import fc from 'fast-check'; const [W, seedT, ...want] = process.argv.slice(2); const K = `${W}/packages/kernel`;
++const S: any = await import(`${K}/test/arr/bands/support.ts`); const C: any = await import(`${K}/test/arr/bands/corpus.ts`); const TH: any = await import(`${K}/test/arr/bands/thin.ts`); const kerbm: any = await import(`${K}/src/arr/kerb.ts`); const cu: any = await import(`${K}/src/arr/corridorUnion.ts`); const txm: any = await import(`${K}/src/tx/index.ts`);
++const at = new Map(want.map((w) => w.split('/').map(Number) as [number, number])); const T = (r: any) => r.map((x: any) => x.map((q: any) => `${q.x},${q.y}`).join(' ')).join(' | '); let i = 0;
++fc.assert(fc.property(fc.array((process.env.MAIN ? C.chordArb : C.wayArb), { minLength: 1, maxLength: 3 }) as any, (c: any) => { const k = i++; const f = at.get(k); if (f === undefined) return; console.log(`== ${k}/${f}`, JSON.stringify(c));
++  for (const mode of ['ladder', null]) { const net = (process.env.MAIN ? S.network(c) : S.wideNetwork(c)); const p = net.p; const ws = S.widthsOf(net.table); if (mode) { console.log('F', T(S.ringsOf(p, 1, f))); S.readIn(p, 1, (o: any) => { const x = kerbm.exactRead(o, f, ws); console.log('X', T(x.value.kerb)); const q = kerbm.readKerb(o, f, ws); console.log('construction reads', q.ok ? T(q.value.kerb) : q.detail); return null; }); kerbm.setServedMode(p, 'ladder'); }
++    (globalThis as any).__TIP = null; const r = txm.tx(p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, net.faces, ws)); if (!r.ok) { console.log(mode ?? 'today', r.detail); continue; } const v = r.value.value; console.log(mode ? 'FIRST RUNG' : 'TODAY', v.whole.includes(f) ? 'whole' : v.wholeBand.includes(f) ? 'wholeBand' : T(v.blocks.filter((b: number) => p.faces[2].parent[b] === f).flatMap((b: number) => S.ringsOf(p, 2, b)))); } }), { seed: +seedT, numRuns: Math.max(...at.keys()) + 1 });
+diff --git a/plat/packages/kernel/test/zz/four.mts b/plat/packages/kernel/test/zz/four.mts
+new file mode 100644
+index 000000000..fefd29708
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/four.mts
+@@ -0,0 +1,5 @@
++import {readFileSync} from 'node:fs'; import {createHash} from 'node:crypto'; const K='/home/user/maps-scratch/ref-wt/plat/packages/kernel';
++const S:any=await import(`${K}/test/arr/bands/support.ts`),bu:any=await import(`${K}/src/arr/bandUnion.ts`),cu:any=await import(`${K}/src/arr/corridorUnion.ts`),txm:any=await import(`${K}/src/tx/index.ts`);
++const H=(x:string)=>createHash('sha256').update(x).digest('hex').slice(0,10);
++for(const c of JSON.parse(readFileSync('/home/user/maps-architecture/docs/validation/spec-a09-s23-2026-12-26/cases.json','utf8'))){ if(!Array.isArray(c.input)||!/no (362|636|379|4319|2049|8011|8325|9469) /.test(c.name))continue; const n=c.name.startsWith('main')?S.network(c.input):S.wideNetwork(c.input); const p=n.p; const a=txm.tx(p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,S.widthsOf(n.table))); let t=a.ok?'ok':a.detail; const show=()=>bu.bandClosings(p).map((q:any)=>`${q.kind} (${q.contact.x},${q.contact.y})->(${q.pin.x},${q.pin.y})d${q.dropped?.length}`).join(';'); t+=' '+show();
++ let hh='';const chk=(l:number)=>{try{S.healthy(p); hh+=S.tilesExactly(p,l,n.faces).length+'/'+S.spursOf(p,l,n.faces).length+' ';}catch{hh+='UNHEALTHY ';}}; if(a.ok){chk(2); const b=txm.tx(p,S.spec(3,S.AT_S9),(o:any)=>bu.bandUnion(o,S.firstBand(n.table),n.faces,'band','band:1')); t+=' | '+(b.ok?'ok':b.detail.slice(0,90))+' '+show(); chk(3);} console.log(c.name.slice(0,34),H(S.state(p)),hh,t.slice(0,260)); }
+diff --git a/plat/packages/kernel/test/zz/four2.mts b/plat/packages/kernel/test/zz/four2.mts
+new file mode 100644
+index 000000000..0869827cf
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/four2.mts
+@@ -0,0 +1,5 @@
++import {readFileSync} from 'node:fs'; import {createHash} from 'node:crypto'; const K='/home/user/maps-scratch/ref-wt/plat/packages/kernel';
++const S:any=await import(`${K}/test/arr/bands/support.ts`),bu:any=await import(`${K}/src/arr/bandUnion.ts`),cu:any=await import(`${K}/src/arr/corridorUnion.ts`),txm:any=await import(`${K}/src/tx/index.ts`);
++const kk:any=await import(`${K}/src/arr/kerb.ts`); const H=(x:string)=>createHash('sha256').update(x).digest('hex').slice(0,10);
++for(const c of JSON.parse(readFileSync('/home/user/maps-architecture/docs/validation/spec-a09-s23-2026-12-26/cases.json','utf8'))){ if(!Array.isArray(c.input)||!/no (362|636|379|4319|2049|8011|8325|9469) /.test(c.name))continue; const n=c.name.startsWith('main')?S.network(c.input):S.wideNetwork(c.input); const p=n.p; kk.setServedMode(p,'ladder'); const lg=kk.ladderLog(p); const a=txm.tx(p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,S.widthsOf(n.table))); const r1=lg.lastOp; let t='R'+r1.rung+(r1.why??'').slice(0,90)+' '+(a.ok?'ok':a.detail); const show=()=>bu.bandClosings(p).map((q:any)=>`${q.kind} (${q.contact.x},${q.contact.y})->(${q.pin.x},${q.pin.y})d${q.dropped?.length}`).join(';'); t+=' '+show();
++ let hh='';const chk=(l:number)=>{try{S.healthy(p); hh+=S.tilesExactly(p,l,n.faces).length+'/'+S.spursOf(p,l,n.faces).length+' ';}catch{hh+='UNHEALTHY ';}}; if(a.ok){chk(2); const b=txm.tx(p,S.spec(3,S.AT_S9),(o:any)=>bu.bandUnion(o,S.firstBand(n.table),n.faces,'band','band:1')); t+=' | R'+lg.lastOp.rung+(b.ok?'ok':b.detail.slice(0,90))+' '+show(); chk(3);} console.log(c.name.slice(0,34),H(S.state(p)),hh,t.slice(0,260)); }
+diff --git a/plat/packages/kernel/test/zz/l2.mts b/plat/packages/kernel/test/zz/l2.mts
+new file mode 100644
+index 000000000..d75234f90
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/l2.mts
+@@ -0,0 +1,2 @@
++import fc from 'fast-check'; const W=process.argv[2]; const K=`/home/user/maps-scratch/${W}/plat/packages/kernel`; const S:any=await import(`${K}/test/arr/bands/support.ts`),C:any=await import(`${K}/test/arr/bands/corpus.ts`),k:any=await import(`${K}/src/arr/kerb.ts`),cu:any=await import(`${K}/src/arr/corridorUnion.ts`),txm:any=await import(`${K}/src/tx/index.ts`); let i=0; const want=new Set([190,332,551,577]);
++fc.assert(fc.property(fc.array(C.wayArb,{minLength:1,maxLength:3}) as any,(c:any)=>{const at=i++; if(!want.has(at))return; const n=S.wideNetwork(c); k.setServedMode(n.p,'ladder'); const r=txm.tx(n.p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,S.widthsOf(n.table))); console.log(W,at,r.ok?`whole ${r.value.value.whole} wholeBand ${r.value.value.wholeBand}`:r.detail,'rung',k.ladderLog(n.p).lastOp.rung);}),{seed:20261112,numRuns:600});
+diff --git a/plat/packages/kernel/test/zz/lolli.mts b/plat/packages/kernel/test/zz/lolli.mts
+new file mode 100644
+index 000000000..eda854318
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/lolli.mts
+@@ -0,0 +1,5 @@
++const K='/home/user/maps-scratch/'+process.argv[2]+'/plat/packages/kernel/src'; const t:any=await import(`${K}/arr/tileRings.ts`),num:any=await import(`${K}/num/index.ts`);
++const P=(x:number,y:number)=>({x,y}); const F=3000,h=25;
++const r0=[P(-200,-200),P(-100,-200),P(-100,0),P(F,-1),P(F,-h),P(F+2*h,-h),P(F+2*h,h),P(F,h),P(F,0),P(10,0),P(-100,1),P(-100,200),P(-200,200)];
++const r1=[P(0,-500),P(F+500,-500),P(F+500,500),P(0,500)];
++for(const [n,rs] of [['earlier ring',[r0,r1]]] as any){const r=t.tileRings(rs); console.log(n,r.ok?'OK':r.detail+' ring '+r.ring+' at '+JSON.stringify(r.at)); if(r.ok)r.value.forEach((ps:any,i:number)=>console.log(' ring',i,'areas cm2',ps.map((p:any)=>num.area2(p)/2).join(' '),'as drawn',num.area2(rs[i])/2));}
+diff --git a/plat/packages/kernel/test/zz/nets.mts b/plat/packages/kernel/test/zz/nets.mts
+new file mode 100644
+index 000000000..cc13eb668
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/nets.mts
+@@ -0,0 +1,25 @@
++// Runs named inputs of the B-FUZZ bands family on a tree, as served and with the ladder switched on; commit only (kerb reads apart).
++// node --conditions=plat-source --import tsx nets.mts <plat dir>
++import fc from 'fast-check';
++const W = process.argv[2];
++const K = `${W}/packages/kernel`;
++const S: any = await import(`${K}/test/arr/bands/support.ts`);
++const C: any = await import(`${K}/test/arr/bands/corpus.ts`);
++const kerbm: any = await import(`${K}/src/arr/kerb.ts`);
++const cu: any = await import(`${K}/src/arr/corridorUnion.ts`);
++const txm: any = await import(`${K}/src/tx/index.ts`);
++const pick = (arb: any, seed: number, at: number[]): any[] => { const out: any[] = []; let i = 0; const max = Math.max(...at) + 1; fc.assert(fc.property(arb, (c: any) => { if (at.includes(i)) out.push([i, c]); i += 1; }), { seed, numRuns: max }); return out; };
++const main = fc.array(C.chordArb, { minLength: 1, maxLength: 3 });
++const cases: [string, any][] = [];
++for (const [seed, at] of [[20261112, [1940, 7793]], [1012, [3340, 6166]]] as const) for (const [i, c] of pick(main, seed, at as any)) cases.push([`main ${seed} ${i}`, c]);
++// Q329: found by its three origins
++{ let i = 0; fc.assert(fc.property(main, (c: any) => { const a = c.map((x: any) => x.a).join(); if (/15213/.test(a) && /12867/.test(a) && /4479/.test(a)) cases.push([`Q329 seed 3 ${i}`, c]); i += 1; }), { seed: 3, numRuns: 10000 }); }
++for (const [name, c] of cases) for (const mode of [null, 'ladder']) {
++  const n = S.network(c); const ws = S.widthsOf(n.table);
++  if (mode) kerbm.setServedMode(n.p, mode);
++  const reads = S.readIn(n.p, 1, (o: any) => n.faces.map((f: number) => { const k = kerbm.kerb(o, f, ws); return k.ok ? 'ok' : `${f}: ${k.code} ${k.detail}`; }));
++  const r = txm.tx(n.p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, n.faces, ws));
++  const log = mode ? kerbm.ladderLog(n.p) : null;
++  console.log(name, mode ?? 'served', '| reads', reads.filter((x: string) => x !== 'ok').join('; ') || 'all ok', '| commit', r.ok ? 'ok' : `${r.code} ${r.detail}`, log ? JSON.stringify(log.lastOp) : '');
++  if (mode === null) console.log('   INPUT', JSON.stringify(c));
++}
+diff --git a/plat/packages/kernel/test/zz/noshift.mts b/plat/packages/kernel/test/zz/noshift.mts
+new file mode 100644
+index 000000000..1dcb41f92
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/noshift.mts
+@@ -0,0 +1,7 @@
++// Today's method: a digest of every commit's arena (L2, L3) over a fuzz family; and the networks refused. noshift.mts <plat> <family> <seed> <runs>
++import fc from 'fast-check'; import { createHash } from 'node:crypto'; const [W, family, seedT, runsT] = process.argv.slice(2); const K = `${W}/packages/kernel`;
++const S: any = await import(`${K}/test/arr/bands/support.ts`); const C: any = await import(`${K}/test/arr/bands/corpus.ts`); const cu: any = await import(`${K}/src/arr/corridorUnion.ts`); const bu: any = await import(`${K}/src/arr/bandUnion.ts`); const txm: any = await import(`${K}/src/tx/index.ts`);
++const h = createHash('sha256'); let i = 0; const ref: string[] = []; const { writeFileSync } = await import('node:fs'); const rows: string[] = [];
++fc.assert(fc.property(fc.array(family === 'main' ? C.chordArb : C.wayArb, { minLength: 1, maxLength: 3 }) as any, (c: any) => { const at = i++; const n = family === 'main' ? S.network(c) : S.wideNetwork(c); const p = n.p; const a = txm.tx(p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, n.faces, S.widthsOf(n.table)));
++  let t = a.ok ? JSON.stringify([a.value.value, a.warnings]) : `${a.code} ${a.detail}`; if (!a.ok) ref.push(`${at}:corr`); else { const ch = S.firstBand(n.table); if (ch.length) { const b = txm.tx(p, S.spec(3, S.AT_S9), (o: any) => bu.bandUnion(o, ch, n.faces, 'band', 'band:1')); t += b.ok ? JSON.stringify([b.value.value, b.warnings]) : `${b.code} ${b.detail}`; if (!b.ok) ref.push(`${at}:band`); } } t += S.state(p); rows.push(createHash('sha256').update(t).digest('hex').slice(0, 16)); h.update(t); }), { seed: +seedT, numRuns: +runsT });
++writeFileSync(`/home/user/maps-scratch/waves/noshift-${W.includes('proto') ? 'proto' : 'head'}-${family}-${seedT}.json`, JSON.stringify(rows)); console.log(W.includes('proto') ? 'proto' : 'head ', family, seedT, h.digest('hex').slice(0, 24), 'refused', ref.join(' '));
+diff --git a/plat/packages/kernel/test/zz/q251.mts b/plat/packages/kernel/test/zz/q251.mts
+new file mode 100644
+index 000000000..d12c4a6ae
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/q251.mts
+@@ -0,0 +1,7 @@
++import fc from 'fast-check';
++const W = process.argv[2]; const pr: any = await import(`${W}/packages/testkit/src/invariants/primitives.ts`); const fz: any = await import(`${W}/packages/testkit/src/fuzz/index.ts`); const rf: any = await import(`${W}/packages/testkit/src/invariants/runFuzz.ts`);
++const t: any[] = []; for (const [f, n] of [[273, 1], [274, 1], [275, 1], [276, 1]]) { const a = performance.now(); const r = rf.runFuzz('kerb', n, { first: f, timeoutMs: 60000 }); t.push([f, Math.round(performance.now() - a), r.crashes, r.hangs, r.invalid, JSON.stringify(r.refused)]); }
++console.log(process.env.EXACT ?? 'served', JSON.stringify(t));
++const prim = pr.primitiveNamed('kerb'); const v: any[] = fc.sample(prim.arbitrary(), { seed: fz.seedFamily(prim.family, 0) | 0, numRuns: 277 }); if (process.env.EXACT) console.log(JSON.stringify(v[275]).slice(0, 900));
++{ const r = rf.runFuzz('kerb', 1, { first: 275, timeoutMs: 60000 }); console.log('WHY', JSON.stringify(r.failures).slice(0, 700)); }
++{ const r = rf.runFuzz('kerb', 1000, { first: 0, timeoutMs: 20000 }); console.log('KERB 1000', r.crashes, r.hangs, r.invalid, JSON.stringify(r.refused), r.failures.slice(0, 8).map((f: any) => `${f.index}: ${f.reason.slice(0, 200)}`).join('\n')); }
+diff --git a/plat/packages/kernel/test/zz/replay.mts b/plat/packages/kernel/test/zz/replay.mts
+new file mode 100644
+index 000000000..1c9aa6afd
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/replay.mts
+@@ -0,0 +1,32 @@
++// S9 on a finished town (its arena written by towns.mts): replay.mts <plat dir> <town.json> <served|exact>. One corridorUnion a district.
++import { readFileSync } from 'node:fs';
++const [W, file, mode] = process.argv.slice(2);
++const K = `${W}/packages/kernel/src`; const B = `${W}/bench/src/fusion`;
++const io: any = await import(`${K}/io/index.ts`); const kn: any = await import(`${K}/index.ts`); const kerbm: any = await import(`${K}/arr/kerb.ts`); const cu: any = await import(`${K}/arr/corridorUnion.ts`); const bu: any = await import(`${K}/arr/bandUnion.ts`); const txm: any = await import(`${K}/tx/index.ts`);
++const H: any = await import(`${B}/hausdorff.ts`); const D: any = await import(`${B}/drift.ts`); const L: any = await import(`${W}/packages/layout/src/index.ts`);
++const T = JSON.parse(readFileSync(file, 'utf8')); const G = { layer: 'ground', part: 0 };
++const dec = io.decodeArena(T.chunks.map((c: any) => ({ ...c, bytes: new Uint8Array(Buffer.from(c.bytes, 'base64')) })), G, { index: { gridCellCm: T.cell } });
++if (!dec.ok) throw new Error(`${dec.code} ${dec.detail}`);
++const p = dec.value; const widths = L.spineWidthsOf(new Map(T.widths));
++if (mode === 'exact') kerbm.setServedMode?.(p, 'ladder');
++const log = kerbm.openLadderLog?.(p) ?? null;
++const spec = (level: number): any => ({ key: G, level, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: kn.STAGES.S8 }, stage: kn.STAGES.S8, rederivesFrom: kn.STAGES.S8, workLimit: 1_000_000_000 });
++const pieces: any[] = [];
++for (const b of T.blocks) { const land = b.land; if (land === undefined) { b.seeds.forEach((s: any) => pieces.push({ block: b.block, seed: s, stop: null })); continue; } const halves = land.filter((x: any) => x.kind === 'half'); b.seeds.forEach((s: any, i: number) => pieces.push({ block: b.block, seed: s, stop: halves.length > 0 ? halves[i]?.kerb : b.kerb })); for (const x of land.filter((y: any) => y.kind === 'further')) pieces.push({ block: b.block, seed: x.seed, stop: x.kerb }); }
++let t0 = performance.now(); let readMs = 0;
++const reader = mode === 'exact' ? kerbm.exactRead : kerbm.readKerb;
++const rr = txm.tx(p, spec(1), (o: any) => { for (const q of pieces) { const at = kn.pointLocate(p, G, 1, q.seed); if (at.on !== 'face') { q.why = `seed on ${at.on}`; continue; } const r = reader(o, at.face, widths); if (!r.ok) { q.why = `read ${r.code} ${r.detail}`; continue; } const rings = r.value.kerb; q.read = rings.find((x: any) => H.area2(x) > 0 && D.inRing(q.seed, x)) ?? null; q.holes = q.read ? rings.filter((x: any) => H.area2(x) < 0 && x.some((z: any) => D.inRing(z, q.read))) : []; } return { ok: true, value: null, warnings: [] }; });
++if (!rr.ok) throw new Error(rr.detail);
++readMs = performance.now() - t0; t0 = performance.now();
++const refused: string[] = []; const band1 = new Set<number>(), band2 = new Set<number>(); let along = 0; const kinds: Record<string, number> = {};
++for (const id of T.districts) { const r = txm.tx(p, spec(2), (o: any) => cu.corridorUnion(o, { owner: id, level: 1 }, widths)); if (!r.ok) refused.push(`${id} ${r.code} ${r.detail}`); else { for (const f of r.value.value.band) band2.add(f); for (const f of r.value.value.wholeBand) band1.add(f); } if (r.ok) for (const c of bu.bandClosings(p)) kinds[c.kind] = (kinds[c.kind] ?? 0) + 1; }
++const commitMs = performance.now() - t0; along;
++const BOUND = 2 * Math.SQRT2 * 26; const out = { town: `${T.kind} ${T.seed}`, mode, districts: T.districts.length, refused, pieces: pieces.length, noRead: 0, noS9: 0, exact: 0, w1: 0, beyond: 0, sliverBeyond: 0, readVsStopMax: 0, ops: log?.ops, closings: kinds, readMs: Math.round(readMs), commitMs: Math.round(commitMs) } as any; const far: string[] = [];
++for (const q of pieces) { if (!q.read) { out.noRead += 1; far.push(`${q.block} no read ${q.why ?? ''}`); continue; }
++  if (q.stop) { const c = H.compareBoundaries([q.stop], [q.read]); if (c.cm > out.readVsStopMax) out.readVsStopMax = +c.cm.toFixed(2); }
++  const at = kn.pointLocate(p, G, 2, q.seed); if (at.on !== 'face') { out.noS9 += 1; continue; } const s9 = kn.faceRings(p, at.level, at.face); if (at.level !== 2) q.l1 = true; if ((at.level === 2 ? band2 : band1).has(at.face)) { out.calledRoad = (out.calledRoad ?? 0) + 1; far.unshift(`ROAD ${q.block} seed ${q.seed.x},${q.seed.y} area ${q.stop ? (Math.abs(H.area2(q.stop)) / 2e4).toFixed(1) : ''}`); }
++  if (q.stop && q.stop.length >= 3) { const o = H.boundaryLoops(s9).find((r: any) => H.area2(r) > 0 && D.inRing(q.seed, r)) ?? s9[0]; const A = D.ringRegion(q.stop), Z = D.ringRegion(o); const a = D.sliver(A, Z, BOUND), z = D.sliver(Z, A, BOUND); const w = Math.max(a.cm, z.cm); const h = H.compareBoundaries([q.stop], [o]).cm; out.stopJudged = (out.stopJudged ?? 0) + 1; const bk = !(a.within && z.within) ? 'BEYOND' : w > 26 ? 'to73' : w > 5 ? 'to26' : 'to5'; (out.stopSliver ??= {})[bk] = (out.stopSliver[bk] ?? 0) + 1; if (h > BOUND) out.stopHausBeyond = (out.stopHausBeyond ?? 0) + 1; if (bk === 'BEYOND') far.unshift(`STOP ${q.block} sliver ${a.cm.toFixed(0)} / ${z.cm.toFixed(0)} hausdorff ${h.toFixed(0)} areas ${(Math.abs(H.area2(q.stop)) / 2e4).toFixed(0)} ${(Math.abs(H.area2(o)) / 2e4).toFixed(0)} seed ${q.seed.x},${q.seed.y}`); }
++  const c = H.compareBoundaries([q.read, ...q.holes], s9); if (c.cm === 0) out.exact += 1; if (c.cm <= 1) out.w1 += 1; if (c.cm <= BOUND) continue; out.beyond += 1;
++  const outer = H.boundaryLoops(s9).filter((r: any) => D.inRing(q.seed, r))[0] ?? s9[0]; const A = D.ringRegion(q.read), Z = D.ringRegion(outer); const s1 = D.sliver(A, Z, BOUND), s2 = D.sliver(Z, A, BOUND); if (!(s1.within && s2.within)) out.sliverBeyond += 1;
++  (s1.within && s2.within ? far.push.bind(far) : far.unshift.bind(far))(`${s1.within && s2.within ? '' : 'WIDE '}${q.block} ${c.cm.toFixed(0)} cm; sliver ${s1.cm.toFixed(1)} / ${s2.cm.toFixed(1)}; seed ${q.seed.x},${q.seed.y}${q.l1 ? ' L1 face' : ''}`); }
++console.log(JSON.stringify(out)); for (const x of far.slice(0, 12)) console.log('  ', x);
+diff --git a/plat/packages/kernel/test/zz/rung1.mts b/plat/packages/kernel/test/zz/rung1.mts
+new file mode 100644
+index 000000000..03f8673df
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/rung1.mts
+@@ -0,0 +1,26 @@
++// How often the FIRST rung (the exact read, laid by the commit's engine) refuses on the B-FUZZ bands families: rung1.mts <plat> <family> <seed> <runs>
++import fc from 'fast-check';
++import { appendFileSync } from 'node:fs';
++const [W, family, seedT, runsT] = process.argv.slice(2);
++const K = `${W}/packages/kernel`;
++const S: any = await import(`${K}/test/arr/bands/support.ts`);
++const C: any = await import(`${K}/test/arr/bands/corpus.ts`);
++const kerbm: any = await import(`${K}/src/arr/kerb.ts`);
++const cu: any = await import(`${K}/src/arr/corridorUnion.ts`);
++const bu: any = await import(`${K}/src/arr/bandUnion.ts`);
++const txm: any = await import(`${K}/src/tx/index.ts`);
++const arb = fc.array(family === 'main' ? C.chordArb : C.wayArb, { minLength: 1, maxLength: 3 });
++let i = 0; const t0 = performance.now();
++const n = { nets: 0, reads: 0, readRefused: 0, corr: [0, 0, 0], band: [0, 0, 0] }; const rows: any[] = [];
++fc.assert(fc.property(arb as any, (c: any) => {
++  const at = i++; const net = family === 'main' ? S.network(c) : S.wideNetwork(c); const ws = S.widthsOf(net.table); const p = net.p; n.nets += 1;
++  kerbm.setServedMode(p, 'ladder'); const log = kerbm.ladderLog(p);
++  S.readIn(p, 1, (o: any) => { for (const f of net.faces) { n.reads += 1; const r = kerbm.exactRead(o, f, ws); if (!r.ok) { n.readRefused += 1; rows.push({ family, seed: +seedT, at, op: 'read', f, why: `${r.code} ${r.detail}`, c }); } } return null; });
++  const r = txm.tx(p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, net.faces, ws));
++  n.corr[log.lastOp.rung] += 1; if (log.lastOp.rung !== 1) rows.push({ family, seed: +seedT, at, op: 'corridorUnion', rung: log.lastOp.rung, why: log.lastOp.why, c });
++  if (!r.ok) return; const ch = S.firstBand(net.table); if (ch.length === 0) return;
++  txm.tx(p, S.spec(3, S.AT_S9), (o: any) => bu.bandUnion(o, ch, net.faces, 'band', 'band:1'));
++  n.band[log.lastOp.rung] += 1; if (log.lastOp.rung !== 1) rows.push({ family, seed: +seedT, at, op: 'bandUnion', rung: log.lastOp.rung, why: log.lastOp.why, c });
++}), { seed: +seedT, numRuns: +runsT, endOnFailure: true });
++console.log(JSON.stringify({ family, seed: +seedT, ...n, s: Math.round((performance.now() - t0) / 1000) }));
++for (const r of rows) { console.log('  ', r.at, r.op, r.rung ?? '', r.why); appendFileSync(`/home/user/maps-scratch/waves/rung1-${W.includes('ahead') ? 'ahead' : 'head'}.jsonl`, JSON.stringify(r) + '\n'); }
+diff --git a/plat/packages/kernel/test/zz/thick.mts b/plat/packages/kernel/test/zz/thick.mts
+new file mode 100644
+index 000000000..1d2055114
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/thick.mts
+@@ -0,0 +1,10 @@
++// thick faces, X (exactRead) against the commit's blocks, first rung (EXACT=1): thick.mts <family> <seed> <n> <from> <to>
++import fc from 'fast-check'; const [family,seedT,nT,f0,f1]=process.argv.slice(2); const K='/home/user/maps-scratch/ref-wt/plat/packages/kernel';
++const S:any=await import(`${K}/test/arr/bands/support.ts`),C:any=await import(`${K}/test/arr/bands/corpus.ts`),T:any=await import(`${K}/test/arr/bands/thin.ts`),k:any=await import(`${K}/src/arr/kerb.ts`),bu:any=await import(`${K}/src/arr/bandUnion.ts`),cu:any=await import(`${K}/src/arr/corridorUnion.ts`),txm:any=await import(`${K}/src/tx/index.ts`);
++let i=0; const thick:any[]=[],thickLay:any[]=[]; let faces=0,eq=0;
++fc.assert(fc.property(fc.array(family==='main'?C.chordArb:C.wayArb,{minLength:1,maxLength:3}) as any,(c:any)=>{const at=i++; if(at<+f0||at>=+f1)return; const n=family==='main'?S.network(c):S.wideNetwork(c); const p=n.p,ws=S.widthsOf(n.table);
++ const X=new Map(),L=new Map(); S.readIn(p,1,(o:any)=>{for(const f of n.faces){const x=k.exactRead(o,f,ws); if(!x.ok)continue; X.set(f,x.value.kerb); const l=bu.layOne(o,f,x.value,ws); if(l.ok)L.set(f,l.value);} return null;});
++ const r=txm.tx(p,S.spec(2,S.AT_S9),(o:any)=>cu.corridorUnion(o,n.faces,ws)); if(!r.ok)return; const v=r.value.value;
++ for(const f of n.faces){if(!X.has(f))continue; faces++; const com=v.whole.includes(f)?S.ringsOf(p,1,f):v.blocks.filter((q:any)=>p.faces[2].parent[q]===f).flatMap((q:any)=>S.ringsOf(p,2,q)); const x=X.get(f); if(JSON.stringify(S.normals(x).sort())===JSON.stringify(S.normals(com).sort())){eq++;continue;}
++  if(T.thinDifference(x,com).thick.length)thick.push([at,f]); if(L.has(f)&&T.thinDifference(L.get(f),com).thick.length)thickLay.push([at,f]);}
++}),{seed:+seedT,numRuns:+nT}); console.log(JSON.stringify({family,seed:seedT,f0,f1,faces,eq,thickX:thick.length,thickLay:thickLay.length,X:thick,L:thickLay}));
+diff --git a/plat/packages/kernel/test/zz/thin.mts b/plat/packages/kernel/test/zz/thin.mts
+new file mode 100644
+index 000000000..43250bf8a
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/thin.mts
+@@ -0,0 +1,10 @@
++// The thin bar's face without a cause: main 20261112 7793 face 1: X, the lay, the committed block.
++import fc from 'fast-check'; const W = process.argv[2]; const K = `${W}/packages/kernel`;
++const S: any = await import(`${K}/test/arr/bands/support.ts`); const kerbm: any = await import(`${K}/src/arr/kerb.ts`); const cu: any = await import(`${K}/src/arr/corridorUnion.ts`); const bu: any = await import(`${K}/src/arr/bandUnion.ts`); const txm: any = await import(`${K}/src/tx/index.ts`);
++const c = [{ a: 11068, b: 47, hw: 461, knots: [401, 205], ends: 'square' }, { a: 13668, b: 31, hw: 16, knots: null, ends: 'round' }, { a: 12118, b: 8011, hw: 429, knots: null, ends: 'round' }];
++const n = S.network(c); const ws = S.widthsOf(n.table); const T = (r: any) => r.map((x: any) => x.map((q: any) => `${q.x},${q.y}`).join(' '));
++console.log('F', T(S.ringsOf(n.p, 1, 1)));
++S.readIn(n.p, 1, (o: any) => { const x = kerbm.exactRead(o, 1, ws); console.log('X', T(x.value.region)); console.log('kerb', T(x.value.kerb), 'splits', T(x.value.splits)); console.log('spines', [...x.value.spines.keys()]); console.log('lay', T(bu.layOne(o, 1, x.value, ws).value)); const k = kerbm.readKerb(o, 1, ws); console.log('construction', k.ok ? T(k.value.kerb) : k.detail); return null; });
++kerbm.setServedMode(n.p, 'ladder'); (globalThis as any).__TIP = (...a: any[]) => console.log(...a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)));
++const r = txm.tx(n.p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, n.faces, ws)); const v = r.value.value; console.log('committed', v.blocks.filter((b: number) => n.p.faces[2].parent[b] === 1).map((b: number) => T(S.ringsOf(n.p, 2, b))), JSON.stringify(bu.bandClosings(n.p))); console.log('warnings', JSON.stringify(r.warnings));
++for (const f of n.faces) console.log('face', f, T(S.ringsOf(n.p, 1, f)));
+diff --git a/plat/packages/kernel/test/zz/tiles.mts b/plat/packages/kernel/test/zz/tiles.mts
+new file mode 100644
+index 000000000..fe6f766ba
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/tiles.mts
+@@ -0,0 +1,16 @@
++// Q353. Rings of 12 cm (irregular), the overlap refusals sorted: is the hole's ground a piece SPLIT OFF an earlier ring that has another piece? tiles.mts <plat> <seed> <n>
++import fc from 'fast-check';
++const [W, seedT, nT] = process.argv.slice(2); const K = `${W}/packages/kernel/src`;
++const t: any = await import(`${K}/arr/tileRings.ts`); const op: any = await import(`${K}/arr/onePass.ts`); const num: any = await import(`${K}/num/index.ts`);
++const ring = (R: number) => fc.record({ x: fc.integer({ min: 0, max: 26 }), y: fc.integer({ min: 0, max: 26 }), a: fc.uniqueArray(fc.integer({ min: 0, max: 359 }), { minLength: 3, maxLength: 9 }), r: fc.array(fc.integer({ min: 3, max: R }), { minLength: 9, maxLength: 9 }) }).map(({ x, y, a, r }) => a.sort((p, q) => p - q).map((d, i) => ({ x: Math.round(x + r[i] * Math.cos((d * Math.PI) / 180)), y: Math.round(y + r[i] * Math.sin((d * Math.PI) / 180)) })));
++const arb = fc.array(ring(12), { minLength: 2, maxLength: 5 });
++const n: any = { n: 0, ok: 0, over: 0, other: 0, disc: 0, sliver: 0, splitOff: 0, whole: 0, empty: 0 }; const areas: number[] = []; const show: string[] = [];
++const inR = (q: any, r: any[]) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i, i += 1) if (r[i].y > q.y !== r[j].y > q.y && q.x < ((r[j].x - r[i].x) * (q.y - r[i].y)) / (r[j].y - r[i].y) + r[i].x) c = !c; return c; };
++const key = (r: any[]) => r.map((q) => `${q.x},${q.y}`).sort().join(' ');
++fc.assert(fc.property(arb, (rs: any) => { const rings = rs.filter((r: any) => num.area2(r) > 0); if (rings.length < 2) return; n.n += 1; const r = t.tileRings(rings); if (r.ok) { n.ok += 1; return; } if (r.detail !== 'overlap') { n.other += 1; return; } n.over += 1;
++  const cut = op.cutRegion(rings.map((q: any) => [q]), rings.map((_: any, i: number) => (w: any) => { for (let j = 0; j < i; j += 1) if (w[j] !== 0) return false; return w[i] !== 0; }), 'thirdEdge').value;
++  const holes = cut[r.ring].filter((p: any) => num.area2(p) < 0); const h = holes[0]; const A = -num.area2(h) / 2; const per = h.reduce((s: number, q: any, i: number) => s + Math.hypot(q.x - h[(i + 1) % h.length].x, q.y - h[(i + 1) % h.length].y), 0); const width = (2 * A) / per; // the disc a hole of this area and length can hold is at most A / (per / 2)
++  if (width > 1.42) { n.disc += 1; return; } n.sliver += 1; areas.push(A);
++  const mine: [number, any][] = []; cut.forEach((ps: any[], j: number) => ps.forEach((p) => { if (j !== r.ring && num.area2(p) > 0 && p.every((q: any) => h.some((z: any) => z.x === q.x && z.y === q.y) || inR(q, h))) mine.push([j, p]); }));
++  if (mine.length === 0) n.empty += 1; else if (mine.every(([j]) => cut[j].filter((p: any) => num.area2(p) > 0).length > 1)) n.splitOff += 1; else n.whole += 1; if (show.length < 3) show.push(JSON.stringify({ rings, ring: r.ring, h, mine }).replace(/"/g, '')); }), { seed: +seedT, numRuns: +nT });
++console.log(JSON.stringify(n), 'areas', areas.sort((a, b) => a - b).filter((_, i) => i % Math.max(1, Math.floor(areas.length / 12)) === 0).join(' ')); for (const s of show) console.log(s.slice(0, 800));
+diff --git a/plat/packages/kernel/test/zz/tip.mts b/plat/packages/kernel/test/zz/tip.mts
+new file mode 100644
+index 000000000..4e2dea9a8
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/tip.mts
+@@ -0,0 +1,13 @@
++// The two dangling tips: every insertChain of the engine and its result. tip.mts <plat> <q329|w362>
++const [W, which] = process.argv.slice(2); const K = `${W}/packages/kernel`;
++const S: any = await import(`${K}/test/arr/bands/support.ts`); const kerbm: any = await import(`${K}/src/arr/kerb.ts`); const cu: any = await import(`${K}/src/arr/corridorUnion.ts`); const bu: any = await import(`${K}/src/arr/bandUnion.ts`); const txm: any = await import(`${K}/src/tx/index.ts`);
++import { readFileSync } from 'node:fs';
++const Q = [{ a: 15213, b: 5, hw: 39, knots: [298, 223], ends: 'square' }, { a: 12867, b: 6, hw: 65, knots: null, ends: 'square' }, { a: 4479, b: 47, hw: 19, knots: [146, 7], ends: 'round' }];
++const rows = which === 'q329' ? null : readFileSync('/home/user/maps-scratch/waves/rung1-head.jsonl', 'utf8').trim().split('\n').map((l) => JSON.parse(l)).find((r) => r.at === 362 && r.family === 'widened');
++const n = which === 'q329' ? S.network(Q) : S.wideNetwork(rows.c); if (rows) console.log(JSON.stringify(rows.c));
++const ws = S.widthsOf(n.table); const f0 = which === 'q329' ? 0 : 3;
++(globalThis as any).__TIP = (...a: any[]) => console.log(...a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)));
++S.readIn(n.p, 1, (o: any) => { const x = kerbm.exactRead(o, f0, ws); if (x.ok) { console.log('F', S.ringsOf(n.p, 1, f0).map((r: any) => r.map((q: any) => `${q.x},${q.y}`).join(' '))); console.log('X', x.value.region.map((r: any) => r.map((q: any) => `${q.x},${q.y}`).join(' '))); console.log('pieces', bu.outlinePieces(x.value).map((q: any) => `${q.closed} ${q.points.map((z: any) => `${z.x},${z.y}`).join(' ')}`)); } return null; });
++kerbm.setServedMode(n.p, 'ladder');
++const r = txm.tx(n.p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, n.faces, ws));
++console.log(r.ok ? 'ok' : r.detail, JSON.stringify(kerbm.ladderLog(n.p).lastOp));
+diff --git a/plat/packages/kernel/test/zz/towns.mts b/plat/packages/kernel/test/zz/towns.mts
+new file mode 100644
+index 000000000..4eb56ad26
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/towns.mts
+@@ -0,0 +1,73 @@
++// Whole towns through S8: one JSON line a town. node --conditions=plat-source --import tsx bench/test/zz/towns.mts <kind> <seeds> <out.jsonl> [today|new] [s9]
++// kinds: flat, river, relief-60, relief-60c, relief-3000, relief-3000c (all CITY through S6), fusion (the stand-in districts); a trailing @t: the test size.
++import * as L from '@plat/layout';
++import { obb, stageText } from '@plat/kernel';
++import { appendFileSync } from 'node:fs';
++import { coarseRiverStrategy } from '../../src/site/compose.ts';
++import { RELIEF_60, RELIEF_3000, riverOn } from '../../src/site/fixtures.ts';
++import { instrument, newInstruments, runRegistry } from '../../src/fusion/runs.ts';
++import { metricDocOf, s8s9 } from '../../src/fusion/measure.ts';
++import { streetGraph } from '@plat/testkit';
++const G = globalThis as any; if (process.env.THICK) G.__THICK = Number(process.env.THICK);
++const [kindAt, seedsText, out, form = 'new', s9 = ''] = process.argv.slice(2);
++const [kind, small] = kindAt.split('@');
++const seeds = seedsText.split(',').flatMap((s) => { const [a, b] = s.split('-').map(Number); return b === undefined ? [a] : Array.from({ length: b - a + 1 }, (_, i) => a + i); });
++const m2 = (r: any[]): number => Math.abs(r.reduce((s, a, i) => { const b = r[(i + 1) % r.length]; return s + a.x * b.y - b.x * a.y; }, 0)) / 20000;
++const med = (a: number[]): number => { const s = a.slice().sort((x, y) => x - y); return s.length === 0 ? 0 : s[Math.floor(s.length / 2)]; };
++for (const seed of seeds) {
++  const t0 = performance.now();
++  try {
++    let bp: any = kind === 'river' ? L.RIVER_BLUEPRINT : kind === 'flat' || kind === 'fusion' ? L.FLAT_BLUEPRINT : { ...riverOn((kind.startsWith('relief-60') ? RELIEF_60 : RELIEF_3000) as never), ...(kind.endsWith('c') ? { river: 'coarse' } : {}) };
++    if (small === 't') bp = { ...bp, size: { ...bp.size, areaHa: 900 }, walledHa: 30 };
++    bp = { ...bp, seed };
++    const ins = newInstruments();
++    const reg = runRegistry(kind === 'fusion' ? 'fusion' : 'integrated', ins, {});
++    if (kind.endsWith('c')) reg.river.set('coarse', coarseRiverStrategy({} as never));
++    const tries: Record<string, number> = {};
++    let tx = 0;
++    G.__CUTS = tries;
++    const stages = reg.products.get('base')!.stages;
++    stages.forEach((s: any, i: number) => { if (stageText(s.id) !== 'S8') return; stages[i] = { ...s, run: (inp: any, ctx: any) => { const k = ctx.kernel; const w = { ...ctx, kernel: Object.freeze({ ...k, tx: (...a: any[]) => { tx += 1; return k.tx(...a); } }), ...(ctx.batch === undefined ? {} : { batch: (...a: any[]) => { tx += 1; return ctx.batch(...a); } }) }; return s.run(inp, w); } }; });
++    instrument(reg, ins);
++    const { model, report } = L.run(reg, bp, { kind: 'all' }, { arenas: () => [L.baseArena(bp)] });
++    const D: any = { kind: kind === 'fusion' ? 'fusion' : 'integrated', seed, model, report, ins, registered: [] };
++    const data = model.data; const inf: any = data.get('infill');
++    if (inf === undefined) { appendFileSync(out, JSON.stringify({ kind: kindAt, seed, form, none: report.bugs.map((b: any) => `${b.stage}:${b.cls} ${String(b.detail ?? '').slice(0, 200)}`), ms: Object.fromEntries(ins.stamps) }) + '\n'); console.log(kindAt, seed, form, 'no S8'); continue; }
++    const blocks: any[] = data.get('blocks') as any; const lanes: any[] = data.get('lanes') as any;
++    const area = inf.blockFaces.map((b: any) => (b.kerb.length < 3 ? 0 : m2(b.kerb)) + (b.land ?? []).filter((x: any) => x.kind === 'further').reduce((s: number, x: any) => s + m2(x.kerb), 0));
++    const land = area.reduce((s: number, a: number) => s + a, 0);
++    const doc = metricDocOf(D); const g = streetGraph(doc);
++    const segs = doc.ways.flatMap((w: any) => w.line.slice(1).map((b: any, i: number) => [w.line[i], b]));
++    const cell = 5000; const grid = new Map<string, any[]>();
++    for (const s of segs) { const [a, b] = s; for (let x = Math.floor((Math.min(a.x, b.x) - 1500) / cell); x <= Math.floor((Math.max(a.x, b.x) + 1500) / cell); x += 1) for (let y = Math.floor((Math.min(a.y, b.y) - 1500) / cell); y <= Math.floor((Math.max(a.y, b.y) + 1500) / cell); y += 1) { const q = `${x},${y}`; (grid.get(q) ?? grid.set(q, []).get(q)!).push(s); } }
++    const nearRoad = (p: any): boolean => (grid.get(`${Math.floor(p.x / cell)},${Math.floor(p.y / cell)}`) ?? []).some(([a, b]) => { const dx = b.x - a.x, dy = b.y - a.y, l = dx * dx + dy * dy; const t = l === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l)); return Math.hypot(a.x + t * dx - p.x, a.y + t * dy - p.y) <= 1500; });
++    const far = inf.blockFaces.map((b: any, i: number) => ({ b, i })).filter(({ b }: any) => b.kerb.length >= 3 && !b.kerb.some((q: any, i: number) => { const z = b.kerb[(i + 1) % b.kerb.length]; const n = Math.max(1, Math.ceil(Math.hypot(z.x - q.x, z.y - q.y) / 500)); for (let k = 0; k < n; k += 1) if (nearRoad({ x: q.x + ((z.x - q.x) * k) / n, y: q.y + ((z.y - q.y) * k) / n })) return true; return false; }));
++    const why: Record<string, number> = {}; const took: Record<string, number> = {}; let calls = 0; let cand = 0; let most = 0;
++    for (const d of inf.report.districts) { calls += d.work.kernelCalls; cand += d.work.candidates; for (const f of d.faces) most = Math.max(most, f.kernelCalls); for (const r of d.rungs) { if (r.outcome === 'refused' || r.outcome === 'none') why[`${r.rung}:${r.why ?? 'none'}`] = (why[`${r.rung}:${r.why ?? 'none'}`] ?? 0) + 1; else took[r.rung] = (took[r.rung] ?? 0) + 1; } }
++    const byHow: Record<string, [number, number]> = {}; inf.blockFaces.forEach((b: any, i: number) => { const h = (byHow[b.how] ??= [0, 0]); h[0] += 1; h[1] += area[i]; });
++    const big = area.filter((a: number) => a > 7000);
++    const laneKm = inf.report.districts.flatMap((d: any) => d.laneLengths).reduce((s: number, l: any) => s + l.lengthCm, 0) / 1e5;
++    const inner: Record<string, number> = {}; for (const b of blocks) if (b.depthClass === 'deep') inner[b.interior] = (inner[b.interior] ?? 0) + 1;
++    const thin = inf.blockFaces.map((b: any, i: number) => (b.kerb.length < 3 ? null : [L.localThickness([b.kerb]).thicknessCm / 100, area[i]])).filter((x: any) => x !== null) as [number, number][];
++    const turns = (l: any[]): number[] => { const o: number[] = []; for (let i = 1; i + 1 < l.length; i += 1) { const u = Math.atan2(l[i].y - l[i - 1].y, l[i].x - l[i - 1].x), v = Math.atan2(l[i + 1].y - l[i].y, l[i + 1].x - l[i].x); let d = Math.abs(v - u); if (d > Math.PI) d = 2 * Math.PI - d; if (d > Math.PI / 60) o.push((d * 180) / Math.PI); } return o; };
++    const laneIds = new Set(lanes.map((w: any) => w.id)); const form2: Record<string, number> = { straight: 0, sharp: 0, curved: 0, streetSharp: 0 };
++    for (const w of doc.ways as any[]) { const t = turns(w.line); if (laneIds.has(w.id.split('#')[0])) form2[t.length === 0 ? 'straight' : t.length === 1 ? 'sharp' : 'curved'] += 1; form2.streetSharp += t.filter((x) => x > 20).length; }
++    const outline = { points: inf.blockFaces.reduce((n: number, b: any) => n + b.kerb.length, 0), turning: inf.blockFaces.reduce((n: number, b: any) => n + (b.kerb.length < 3 ? 0 : turns([...b.kerb, b.kerb[0], b.kerb[1]]).length), 0) };
++    const rec: any = { form2, outline, small6: area.filter((q: number) => q > 0 && q < 600).length, small4: area.filter((q: number) => q > 0 && q < 400).length,
++      thin: [6, 8, 10, 12, 14].map((t) => [t, thin.filter(([w]) => w < t).length, Math.round(thin.filter(([w]) => w < t).reduce((s, x) => s + x[1], 0))]),
++      kind: kindAt, seed, form, s8: +((ins.stamps.get('S8') ?? 0) / 1000).toFixed(2), ms: Object.fromEntries([...ins.stamps].map(([k, v]) => [k, Math.round(v)])), root: [...(model.stageRoots?.get('S8') ?? [])].join('.'), rootS6: [...(model.stageRoots?.get('S6') ?? model.stageRoots?.get('S5') ?? [])].join('.'),
++      districts: inf.report.districts.length, blocks: blocks.length, ha: +(land / 1e4).toFixed(2), perHa: +(blocks.length / (land / 1e4)).toFixed(3), median: Math.round(med(area)), p99: Math.round(area.slice().sort((a: number, b: number) => a - b)[Math.floor(area.length * 0.99)] ?? 0), max: Math.round(Math.max(0, ...area)),
++      big: big.length, bigHa: +(big.reduce((s: number, a: number) => s + a, 0) / 1e4).toFixed(2), byHow: Object.fromEntries(Object.entries(byHow).map(([k, [n, a]]) => [k, [n, +(a / 1e4).toFixed(2)]])), noEdge: inf.blockFaces.filter((b: any) => b.kerb.length < 3).length, noSeed: inf.blockFaces.filter((b: any) => b.seeds.length === 0).length, farRoad: far.map(({ b, i }: any) => [Math.round(area[i]), b.kerb[0].x, b.kerb[0].y]),
++      lanes: lanes.length, laneKm: +laneKm.toFixed(2), inner, refused: inf.report.refused, why, took, calls, cand, most, tx, cuts: { ...tries }, commit: took.commit ?? 0,
++      nodes: g.nodes.filter((n: any) => n.degree >= 3).length, four: g.nodes.filter((n: any) => n.degree === 4).length, five: g.nodes.filter((n: any) => n.degree > 4).length, dead: g.nodes.filter((n: any) => n.degree === 1).length, bugs: report.bugs.map((b: any) => `${b.stage}:${b.cls} ${String(b.detail ?? '').slice(0, 200)}`), warn: (report.warnings ?? []).map((w: any) => [w.code, w.count]),
++      bigs: inf.blockFaces.map((b: any, i: number) => ({ b, i })).filter(({ i }: any) => area[i] > 7000).map(({ b, i }: any) => { const o: any = obb(b.kerb); return [Math.round(area[i]), ins.bandOf.get(blocks[i].district) ?? '', b.how, o.ok ? Math.round(o.value.minorCm / 100) : 0, o.ok ? Math.round(o.value.majorCm / 100) : 0, o.ok ? +(m2(b.kerb) / ((o.value.minorCm * o.value.majorCm) / 1e4)).toFixed(2) : 0, blocks[i].interior, b.kerb[0].x, b.kerb[0].y]; }),
++      unresolved: inf.blockFaces.map((b: any, i: number) => [b, i]).filter(([b]: any) => b.how === 'unresolved').map(([b, i]: any) => [Math.round(area[i]), b.kerb[0]?.x, b.kerb[0]?.y]),
++    };
++    if (process.env.ARENA) { const { encodeArena } = await import('../../../packages/kernel/src/io/encode.ts'); const { writeFileSync } = await import('node:fs'); const pl: any = (model as any).kernel.plat({ layer: 'ground', part: 0 });
++      writeFileSync(`${process.env.ARENA}/${kindAt}-${seed}.json`, JSON.stringify({ kind: kindAt, seed, cell: pl.index?.levels.map((l: any) => l.dynamic.cellCm), chunks: (encodeArena(pl) as any[]).map((c) => ({ ...c, bytes: Buffer.from(c.bytes).toString('base64') })), districts: (data.get('districts') as any[]).map((x: any) => x.id), widths: [...((await import('../../src/fusion/measure.ts')) as any).widthMap?.(D) ?? []], blocks: inf.blockFaces, ways: (doc.ways as any[]).map((w: any) => ({ id: w.id, line: w.line })) })); }
++    if (s9 === 's9') { const h = s8s9(D); rec.s9 = { missesAll: h.misses.slice(0, 3).map((x: any) => `${x.block} ${x.why.slice(0, 400)}`), blocks: h.blocks, compared: h.compared, zero: h.zero, beyond: h.beyond, driftBeyond: h.driftBeyond, refused: h.s9Refused, kerbReads: h.kerbReads, maxCm: h.maxCm, misses: h.misses.filter((x: any) => x.beyond).map((x: any) => `${x.block} ${x.why.slice(0, 260)}`) }; }
++    if (process.env.DUMP) appendFileSync(process.env.DUMP, JSON.stringify({ kind: kindAt, seed, form, blocks: inf.blockFaces.map((b: any, i: number) => ({ r: b.kerb.map((q: any) => [q.x, q.y]), in: blocks[i].interior, how: b.how })), ways: doc.ways.map((w: any) => ({ c: w.class, l: w.line.map((q: any) => [q.x, q.y]) })) }) + '\n');
++    appendFileSync(out, JSON.stringify(rec) + '\n');
++    console.log(kindAt, seed, form, `S8 ${rec.s8}s total ${((performance.now() - t0) / 1000).toFixed(0)}s blocks ${rec.blocks} /ha ${rec.perHa} med ${rec.median} big ${rec.big} how ${JSON.stringify(rec.byHow)} ref ${rec.refused.length} commit ${rec.commit} far ${rec.farRoad.length} noEdge ${rec.noEdge} dead ${rec.dead} bugs ${rec.bugs.join(';')} ${rec.s9 === undefined ? '' : JSON.stringify({ ...rec.s9, misses: undefined })}`);
++  } catch (e) { appendFileSync(out, JSON.stringify({ kind: kindAt, seed, form, thrown: String((e as Error).stack).slice(0, 600) }) + '\n'); console.log(kindAt, seed, form, 'THROWN', String((e as Error).stack).slice(0, 500)); }
++}
+diff --git a/plat/packages/kernel/test/zz/tr.mts b/plat/packages/kernel/test/zz/tr.mts
+new file mode 100644
+index 000000000..1a17f1da3
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/tr.mts
+@@ -0,0 +1,10 @@
++import fc from 'fast-check'; const [seedT,nT]=process.argv.slice(2); const K='/home/user/maps-scratch/ahead-wt/plat/packages/kernel/src'; const t:any=await import(`${K}/arr/tileRings.ts`),op:any=await import(`${K}/arr/onePass.ts`),num:any=await import(`${K}/num/index.ts`);
++const ring=(R:number)=>fc.record({x:fc.integer({min:0,max:26}),y:fc.integer({min:0,max:26}),a:fc.uniqueArray(fc.integer({min:0,max:359}),{minLength:3,maxLength:9}),r:fc.array(fc.integer({min:3,max:R}),{minLength:9,maxLength:9})}).map(({x,y,a,r}:any)=>a.sort((p:number,q:number)=>p-q).map((d:number,i:number)=>({x:Math.round(x+r[i]*Math.cos((d*Math.PI)/180)),y:Math.round(y+r[i]*Math.sin((d*Math.PI)/180))})));
++const wn=(r:any[],x:number,y:number)=>{let w=0;for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];const s=(b.x-a.x)*(y-a.y)-(b.y-a.y)*(x-a.x); if(a.y<=y){if(b.y>y&&s>0)w++;}else if(b.y<=y&&s<0)w--;}return w;};
++const H:any={}; const area=(rs:any[],_:boolean)=>{const E:any[]=[];for(const r of rs)for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];if(a.y!==b.y)E.push([a,b]);} const ys=new Set<number>();for(const [a,b] of E){ys.add(a.y);ys.add(b.y);} for(let i=0;i<E.length;i++)for(let j=0;j<i;j++){const [a,b]=E[i],[c,d]=E[j];const D=(b.x-a.x)*(d.y-c.y)-(b.y-a.y)*(d.x-c.x);if(!D)continue;const t=((c.x-a.x)*(d.y-c.y)-(c.y-a.y)*(d.x-c.x))/D;if(t>=0&&t<=1)ys.add(a.y+t*(b.y-a.y));} const Y=[...ys].sort((p,q)=>p-q);let A=0;for(let k=0;k+1<Y.length;k++){const h=Y[k+1]-Y[k];if(h<1e-9)continue;const y=(Y[k]+Y[k+1])/2;const iv:any[]=[];for(const r of rs){const xs:any[]=[];for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];if((a.y<y)===(b.y<y))continue;xs.push([a.x+(y-a.y)*(b.x-a.x)/(b.y-a.y),b.y>a.y?1:-1]);}xs.sort((p,q)=>p[0]-q[0]);let w=0,st=0;for(const [x,v] of xs){const o=w;w+=v;if(o===0&&w!==0)st=x;else if(o!==0&&w===0)iv.push([st,x]);}}iv.sort((p,q)=>p[0]-q[0]);let e=-1e9;for(const [a,b] of iv){if(b>e){A+=h*(b-Math.max(a,e));e=b;}}}return A;};
++const n:any={n:0,cured:0,refused:0,okBefore:0,moved:0,cw:0,overlap:0,lostArea:0,gainArea:0,emptied:0,maxd:0}; const ex:any[]=[];
++fc.assert(fc.property(fc.array(ring(12),{minLength:2,maxLength:5}),(rs:any)=>{const rings=rs.filter((r:any)=>num.area2(r)>0); if(rings.length<2)return; n.n++; const cut=op.cutRegion(rings.map((q:any)=>[q]),rings.map((_:any,i:number)=>(w:any)=>{for(let j=0;j<i;j++)if(w[j]!==0)return false;return w[i]!==0;}),'thirdEdge'); if(!cut.ok)return; const had=cut.value.some((ps:any)=>ps.some((p:any)=>num.area2(p)<0)); const r=t.tileRings(rings); if(!r.ok){n.refused++;return;} if(!had){n.okBefore++; if(JSON.stringify(r.value)!==JSON.stringify(cut.value))n.moved++; if(n.okBefore%10!==0)return;} else n.cured++;
++ const all=r.value.flat(); if(all.some((p:any)=>num.area2(p)<=0))n.cw++; const S=(v:any)=>v.flat().reduce((s:number,p:any)=>s+num.area2(p),0)/2; const u=cut.value.map((ps:any)=>ps); let hole=0; const before=S(cut.value),after=S(r.value); 
++ const d=area(all,true)-area(rings,true); const k=had?'cured':'plain'; (H[k]??=[]).push(d); if(had&&Math.abs(d)>2&&ex.length<3)ex.push({d,rings,cut:cut.value,out:r.value});
++ if(r.value.some((ps:any,i:number)=>ps.length===0&&cut.value[i].length>0))n.emptied++;
++}),{seed:+seedT,numRuns:+nT}); console.log(JSON.stringify(n)); for(const k in H){const v=H[k].map(Math.abs).sort((a:number,b:number)=>a-b);console.log(k,v.length,'median',v[v.length>>1].toFixed(2),'p90',v[Math.floor(v.length*.9)].toFixed(2),'max',v[v.length-1].toFixed(2),'over2',v.filter((x:number)=>x>2).length);} for(const e of ex)console.log(JSON.stringify(e).replace(/"/g,'').slice(0,1500));
+diff --git a/plat/packages/kernel/test/zz/wide.mts b/plat/packages/kernel/test/zz/wide.mts
+new file mode 100644
+index 000000000..468bec4a2
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/wide.mts
+@@ -0,0 +1,9 @@
++// How far a committed block stands from X: per face the widest part of the difference (erosion test of thin.ts), first rung. wide.mts <plat> <family> <seed> <runs>
++import fc from 'fast-check'; const [W, family, seedT, runsT] = process.argv.slice(2); const K = `${W}/packages/kernel`;
++const S: any = await import(`${K}/test/arr/bands/support.ts`); const C: any = await import(`${K}/test/arr/bands/corpus.ts`); const TH: any = await import(`${K}/test/arr/bands/thin.ts`); const kerbm: any = await import(`${K}/src/arr/kerb.ts`); const cu: any = await import(`${K}/src/arr/corridorUnion.ts`); const bu: any = await import(`${K}/src/arr/bandUnion.ts`); const txm: any = await import(`${K}/src/tx/index.ts`);
++const n = { nets: 0, faces: 0, thick: 0, refused: 0, rung2: 0, folded: 0, slid: 0 }; const rows: string[] = []; let i = 0;
++fc.assert(fc.property(fc.array(family === 'main' ? C.chordArb : C.wayArb, { minLength: 1, maxLength: 3 }) as any, (c: any) => { const at = i++; const net = family === 'main' ? S.network(c) : S.wideNetwork(c); const p = net.p; const ws = S.widthsOf(net.table); n.nets += 1; const X = new Map<number, any>();
++  S.readIn(p, 1, (o: any) => { for (const f of net.faces) { const r = kerbm.exactRead(o, f, ws); if (r.ok) X.set(f, r.value.kerb); } return null; }); if (!process.env.TODAY) kerbm.setServedMode(p, 'ladder'); const r = txm.tx(p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, net.faces, ws)); if (!r.ok) { n.refused += 1; return; } if (!process.env.TODAY && kerbm.ladderLog(p).lastOp.rung !== 1) n.rung2 += 1;
++  for (const q of bu.bandClosings(p)) if (q.kind === 'folded' || q.kind === 'slid') n[q.kind as 'folded'] += 1;
++  const v = r.value.value; for (const f of net.faces) { n.faces += 1; const got = v.whole.includes(f) ? S.ringsOf(p, 1, f) : v.blocks.filter((b: number) => p.faces[2].parent[b] === f).flatMap((b: number) => S.ringsOf(p, 2, b)); const d = { thick: TH.differencePieces(X.get(f), got).map((q: any) => q.piece).filter((q: any) => TH.eroded(q, 36.77).length > 0) }; if (d.thick.length > 0) { n.thick += 1; const a = d.thick.map((q: any) => Math.abs(q.reduce((s: number, r: any) => s + Number(S.area2(r)), 0)) / 2e4); rows.push(`${at}/${f}: ${a.map((x: number) => x.toFixed(2)).join(' ')} m2`); } } }), { seed: +seedT, numRuns: +runsT });
++console.log(process.env.TODAY ? 'construction' : 'exact rung', family, seedT, JSON.stringify(n), rows.slice(0, 16).join('; '));
+diff --git a/plat/packages/kernel/test/zz/wide2.mts b/plat/packages/kernel/test/zz/wide2.mts
+new file mode 100644
+index 000000000..94c397a69
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/wide2.mts
+@@ -0,0 +1,37 @@
++// S9 on a finished town (its arena written by towns.mts): replay.mts <plat dir> <town.json> <served|exact>. One corridorUnion a district.
++import { readFileSync } from 'node:fs';
++const [W, file, mode] = process.argv.slice(2);
++const K = `${W}/packages/kernel/src`; const B = `${W}/bench/src/fusion`;
++const io: any = await import(`${K}/io/index.ts`); const kn: any = await import(`${K}/index.ts`); const kerbm: any = await import(`${K}/arr/kerb.ts`); const cu: any = await import(`${K}/arr/corridorUnion.ts`); const bu: any = await import(`${K}/arr/bandUnion.ts`); const txm: any = await import(`${K}/tx/index.ts`);
++const H: any = await import(`${B}/hausdorff.ts`); const D: any = await import(`${B}/drift.ts`); const L: any = await import(`${W}/packages/layout/src/index.ts`);
++const T = JSON.parse(readFileSync(file, 'utf8')); const G = { layer: 'ground', part: 0 };
++const dec = io.decodeArena(T.chunks.map((c: any) => ({ ...c, bytes: new Uint8Array(Buffer.from(c.bytes, 'base64')) })), G, { index: { gridCellCm: T.cell } });
++if (!dec.ok) throw new Error(`${dec.code} ${dec.detail}`);
++const p = dec.value; const widths = L.spineWidthsOf(new Map(T.widths));
++if (mode === 'exact') kerbm.setServedMode?.(p, 'ladder');
++const log = kerbm.openLadderLog?.(p) ?? null;
++const spec = (level: number): any => ({ key: G, level, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: kn.STAGES.S8 }, stage: kn.STAGES.S8, rederivesFrom: kn.STAGES.S8, workLimit: 1_000_000_000 });
++const pieces: any[] = [];
++for (const b of T.blocks) { const land = b.land; if (land === undefined) { b.seeds.forEach((s: any) => pieces.push({ block: b.block, seed: s, stop: null })); continue; } const halves = land.filter((x: any) => x.kind === 'half'); b.seeds.forEach((s: any, i: number) => pieces.push({ block: b.block, seed: s, stop: halves.length > 0 ? halves[i]?.kerb : b.kerb })); for (const x of land.filter((y: any) => y.kind === 'further')) pieces.push({ block: b.block, seed: x.seed, stop: x.kerb }); }
++let t0 = performance.now(); let readMs = 0;
++const reader = mode === 'exact' ? kerbm.exactRead : kerbm.readKerb;
++const rr = txm.tx(p, spec(1), (o: any) => { for (const q of pieces) { const at = kn.pointLocate(p, G, 1, q.seed); if (at.on !== 'face') { q.why = `seed on ${at.on}`; continue; } const r = reader(o, at.face, widths); if (!r.ok) { q.why = `read ${r.code} ${r.detail}`; continue; } const rings = r.value.kerb; q.read = rings.find((x: any) => H.area2(x) > 0 && D.inRing(q.seed, x)) ?? null; q.holes = q.read ? rings.filter((x: any) => H.area2(x) < 0 && x.some((z: any) => D.inRing(z, q.read))) : []; } return { ok: true, value: null, warnings: [] }; });
++if (!rr.ok) throw new Error(rr.detail);
++readMs = performance.now() - t0; t0 = performance.now();
++const refused: string[] = []; const band1 = new Set<number>(), band2 = new Set<number>(); let along = 0; const kinds: Record<string, number> = {};
++for (const id of T.districts) { const r = txm.tx(p, spec(2), (o: any) => cu.corridorUnion(o, { owner: id, level: 1 }, widths)); if (!r.ok) refused.push(`${id} ${r.code} ${r.detail}`); else { for (const f of r.value.value.band) band2.add(f); for (const f of r.value.value.wholeBand) band1.add(f); } if (r.ok) for (const c of bu.bandClosings(p)) kinds[c.kind] = (kinds[c.kind] ?? 0) + 1; }
++const commitMs = performance.now() - t0; along;
++const BOUND = 2 * Math.SQRT2 * 26; const out = { town: `${T.kind} ${T.seed}`, mode, districts: T.districts.length, refused, pieces: pieces.length, noRead: 0, noS9: 0, exact: 0, w1: 0, beyond: 0, sliverBeyond: 0, readVsStopMax: 0, ops: log?.ops, closings: kinds, readMs: Math.round(readMs), commitMs: Math.round(commitMs) } as any; const far: string[] = [];
++for (const q of pieces) { if (!q.read) { out.noRead += 1; far.push(`${q.block} no read ${q.why ?? ''}`); continue; }
++  if (q.stop) { const c = H.compareBoundaries([q.stop], [q.read]); if (c.cm > out.readVsStopMax) out.readVsStopMax = +c.cm.toFixed(2); }
++  const at = kn.pointLocate(p, G, 2, q.seed); if (at.on !== 'face') { out.noS9 += 1; continue; } const s9 = kn.faceRings(p, at.level, at.face); if (at.level !== 2) q.l1 = true; if ((at.level === 2 ? band2 : band1).has(at.face)) { out.calledRoad = (out.calledRoad ?? 0) + 1; far.unshift(`ROAD ${q.block} seed ${q.seed.x},${q.seed.y} area ${q.stop ? (Math.abs(H.area2(q.stop)) / 2e4).toFixed(1) : ''}`); }
++  if (q.stop && q.stop.length >= 3) { const o = H.boundaryLoops(s9).find((r: any) => H.area2(r) > 0 && D.inRing(q.seed, r)) ?? s9[0]; const A = D.ringRegion(q.stop), Z = D.ringRegion(o); const a = D.sliver(A, Z, BOUND), z = D.sliver(Z, A, BOUND); const w = Math.max(a.cm, z.cm); const h = H.compareBoundaries([q.stop], [o]).cm; out.stopJudged = (out.stopJudged ?? 0) + 1; const bk = !(a.within && z.within) ? 'BEYOND' : w > 26 ? 'to73' : w > 5 ? 'to26' : 'to5'; (out.stopSliver ??= {})[bk] = (out.stopSliver[bk] ?? 0) + 1; if (h > BOUND) out.stopHausBeyond = (out.stopHausBeyond ?? 0) + 1; if (bk === 'BEYOND') far.unshift(`STOP ${q.block} sliver ${a.cm.toFixed(0)} / ${z.cm.toFixed(0)} hausdorff ${h.toFixed(0)} areas ${(Math.abs(H.area2(q.stop)) / 2e4).toFixed(0)} ${(Math.abs(H.area2(o)) / 2e4).toFixed(0)} seed ${q.seed.x},${q.seed.y}`); }
++  {const nh=s9.filter((r:any)=>H.area2(r)<0).length; if(nh>0||q.holes.length>0)out.withHoles=(out.withHoles??0)+1; if(nh!==q.holes.length)out.holeCountDiffers=(out.holeCountDiffers??0)+1;} const c = H.compareBoundaries([q.read, ...q.holes], s9); if (c.cm === 0) out.exact += 1; if (c.cm <= 1) out.w1 += 1; if (c.cm <= BOUND) continue; out.beyond += 1;
++  const outer = H.boundaryLoops(s9).filter((r: any) => D.inRing(q.seed, r))[0] ?? s9[0]; const A = D.ringRegion(q.read), Z = D.ringRegion(outer); const s1 = D.sliver(A, Z, BOUND), s2 = D.sliver(Z, A, BOUND); if (!(s1.within && s2.within)) { out.sliverBeyond += 1; const ar=(r:any)=>(Math.abs(H.area2(r))/2e4).toFixed(1); console.log('  areas m2: read',ar(q.read),'holes',q.holes.length,'S8 stop',q.stop?ar(q.stop):'-','S9 outer',ar(outer),'S9 rings',s9.length, 'other seeds in the read ring', pieces.filter((z)=>z!==q&&D.inRing(z.seed,q.read)).length); }
++  (s1.within && s2.within ? far.push.bind(far) : far.unshift.bind(far))(`${s1.within && s2.within ? '' : 'WIDE '}${q.block} ${c.cm.toFixed(0)} cm; sliver ${s1.cm.toFixed(1)} / ${s2.cm.toFixed(1)}; seed ${q.seed.x},${q.seed.y}${q.l1 ? ' L1 face' : ''}`); }
++console.log(JSON.stringify(out)); for(const x of far.filter((z:string)=>z.startsWith("WIDE")))console.log(x);
++
++// every L2 block face S9 left, and whether a recorded piece's seed lies in it
++{ const bl:any[]=[]; for(let c=0;c<p.slots.face[2].top;c++){ if(!kn.isFaceLive(p,2,c)||band2.has(c)) continue; const par=p.faces[2].parent[c]; if(band1.has(par))continue; const own=p.faces[1].owner[par]; if(own<0||!T.districts.includes(kn.idOf(p,own)))continue; const rs=kn.faceRings(p,2,c); const outer2=rs.reduce((a:any,b:any)=>H.area2(b)>H.area2(a)?b:a); const has=pieces.filter((q)=>D.inRing(q.seed,outer2)).length; bl.push({c,par,m2:rs.reduce((s:number,r:any)=>s+H.area2(r),0)/2e4,has,at:outer2[0]}); }
++ const un=bl.filter((b)=>b.has===0).sort((a,b)=>b.m2-a.m2); console.log('S9 block faces',bl.length,'without a recorded piece',un.length,'m2',un.reduce((s,b)=>s+b.m2,0).toFixed(0),JSON.stringify(un.slice(0,6)));
++ for(const q of pieces){ if(!/64bjdb9283q73/.test(q.block))continue; const at=kn.pointLocate(p,G,1,q.seed); console.log(q.block,'L1 face',at.face,'children',JSON.stringify(bl.filter((b)=>b.par===at.face)),'land',JSON.stringify(T.blocks.find((b:any)=>b.block===q.block)?.land?.map((x:any)=>[x.kind,(Math.abs(H.area2(x.kerb??[]))/2e4).toFixed(0)]))); } }

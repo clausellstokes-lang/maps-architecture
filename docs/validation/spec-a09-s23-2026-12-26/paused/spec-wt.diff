@@ -1,0 +1,108 @@
+diff --git a/plat/bench/test/zz_q251.mts b/plat/bench/test/zz_q251.mts
+new file mode 100644
+index 000000000..bced28792
+--- /dev/null
++++ b/plat/bench/test/zz_q251.mts
+@@ -0,0 +1,11 @@
++// Q251: B-FUZZ's kerb input: the served read (the construction) and the exact read, ms and work.
++import fc from 'fast-check';
++const W = process.argv[2]; const pr: any = await import(`${W}/packages/testkit/src/invariants/primitives.ts`); const fz: any = await import(`${W}/packages/testkit/src/fuzz/index.ts`); const kerbm: any = await import(`${W}/packages/kernel/src/arr/kerb.ts`);
++const io: any = await import(`${W}/packages/kernel/src/index.ts`); const S: any = await import(`${W}/packages/kernel/test/arr/bands/support.ts`);
++const prim = pr.primitiveNamed('kerb'); const v: any[] = fc.sample(prim.arbitrary(), { seed: fz.seedFamily(prim.family, 0) | 0, numRuns: 277 });
++for (const i of [274, 275, 276]) { const c = v[i]; const p = S.crossing === undefined ? null : null; p;
++  const xs = c.face.map((q: any) => q.x), ys = c.face.map((q: any) => q.y); const ar: any = await import(`${W}/packages/kernel/src/arena/index.ts`); const ix: any = await import(`${W}/packages/kernel/src/index/index.ts`); const tx: any = await import(`${W}/packages/kernel/src/tx/index.ts`); const ins: any = await import(`${W}/packages/kernel/src/insert/insertChain.ts`);
++  const a = ar.createPlat({ layer: 'ground', part: 0 }, { widthCm: 1 << 24, heightCm: 1 << 24, aspect: 1, marginShare: 0 }); ix.attachIndex(a, { gridCellCm: 1024 }); const m = 5000; const x0 = Math.min(...xs) - m, x1 = Math.max(...xs) + m, y0 = Math.min(...ys) - m, y1 = Math.max(...ys) + m;
++  tx.tx(a, S.spec(0), (o: any) => ins.insertChain(o, [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }], [{ role: 'margin', entity: 't:1' }], 'mandatory', { closed: true })); const r = tx.tx(a, S.spec(1), (o: any) => ins.insertChain(o, c.face, [{ role: 'way', entity: 'way:0' }], 'mandatory', { closed: true })); if (!r.ok) { console.log(i, r.detail); continue; }
++  const w = (q: any) => (q.role === 'way' ? { halfWidthCm: c.d[0] } : null); let f = -1; for (let g = 0; g < a.slots.face[1].top; g += 1) if (ar.isFaceLive(a, 1, g)) { const R = S.ringsOf(a, 1, g); if (!R[0].some((q: any) => q.x === x0) && S.area2(R[0]) !== 0n && (f < 0 || S.ringsOf(a, 1, f)[0].length < R[0].length)) f = g; }
++  S.readIn(a, 1, (o: any) => { const t = performance.now(); const e = kerbm.exactRead(o, f, w); const t1 = performance.now(); const k = kerbm.readKerb(o, f, w); const t2 = performance.now(); console.log(i, 'pts', c.face.length, 'hw', c.d[0], 'exact', e.ok, (t1 - t).toFixed(1), 'ms | construction', k.ok, (t2 - t1).toFixed(0), 'ms', 'v', S.ringsOf(a, 1, f)[0]?.length, 'rings', e.ok ? e.value.kerb.length : ''); return null; }); if (i === 275) console.log(JSON.stringify(c).slice(0, 700)); }
+diff --git a/plat/packages/kernel/test/zz/diffone.mts b/plat/packages/kernel/test/zz/diffone.mts
+new file mode 100644
+index 000000000..d116ea55f
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/diffone.mts
+@@ -0,0 +1,9 @@
++// What differs between two trees on networks <at...> of seed 3: diffone.mts <family> <at> ...
++import fc from 'fast-check'; const [w, family, ...atT] = process.argv.slice(2); const want = atT.map(Number); const R = '/home/user/maps-scratch';
++const nets: [number, any][] = []; let i = 0; const C: any = await import(`${R}/${w}/plat/packages/kernel/test/arr/bands/corpus.ts`);
++fc.assert(fc.property(fc.array(family === 'main' ? C.chordArb : C.wayArb, { minLength: 1, maxLength: 3 }) as any, (c: any) => { const at = i++; if (want.includes(at)) nets.push([at, c]); }), { seed: 3, numRuns: Math.max(...want) + 1 });
++for (const [at, c] of nets) { const out: string[][] = []; { const K = `${R}/${w}/plat/packages/kernel`; const S: any = await import(`${K}/test/arr/bands/support.ts`); const cu: any = await import(`${K}/src/arr/corridorUnion.ts`); const bu: any = await import(`${K}/src/arr/bandUnion.ts`); const txm: any = await import(`${K}/src/tx/index.ts`); const kb: any = await import(`${K}/src/arr/kerb.ts`);
++    const n = family === 'main' ? S.network(c) : S.wideNetwork(c); const p = n.p; const l: string[] = []; const say = (nm: string, r: any, lv: number): void => { if (!r.ok) { l.push(`${nm} ${r.detail}`); return; } const v = r.value.value; for (const k of ['whole', 'wholeBand']) for (const f of v[k]) l.push(`${nm} ${k} ${f} F ${S.ringsOf(p, 1, f).map((q: any) => q.map((z: any) => `${z.x},${z.y}`).join(' ')).join('|')}`); l.push(`${nm} blocks ${v.blocks.length} strips ${v.strips.length} wedges ${v.wedges.length}`); l.push(`${nm} warnings ${JSON.stringify(r.warnings)}`); l.push(`${nm} closings ${JSON.stringify(bu.bandClosings(p))}`); };
++    const reads = S.readIn(p, 1, (o: any) => n.faces.map((f: number) => { const k = kb.readKerb(o, f, S.widthsOf(n.table)); return k.ok ? `kerb ${f} ${k.value.kerb.map((q: any) => q.map((z: any) => `${z.x},${z.y}`).join(' ')).join('|')}` : k.detail; })); l.push(...reads);
++    say('corr', txm.tx(p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, n.faces, S.widthsOf(n.table))), 2); const ch = S.firstBand(n.table); if (ch.length) say('band', txm.tx(p, S.spec(3, S.AT_S9), (o: any) => bu.bandUnion(o, ch, n.faces, 'band', 'band:1')), 3); out.push(l); }
++  for (const x of out[0]) console.log(`${at} ${x}`); }
+diff --git a/plat/packages/kernel/test/zz/nets.mts b/plat/packages/kernel/test/zz/nets.mts
+new file mode 100644
+index 000000000..cc13eb668
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/nets.mts
+@@ -0,0 +1,25 @@
++// Runs named inputs of the B-FUZZ bands family on a tree, as served and with the ladder switched on; commit only (kerb reads apart).
++// node --conditions=plat-source --import tsx nets.mts <plat dir>
++import fc from 'fast-check';
++const W = process.argv[2];
++const K = `${W}/packages/kernel`;
++const S: any = await import(`${K}/test/arr/bands/support.ts`);
++const C: any = await import(`${K}/test/arr/bands/corpus.ts`);
++const kerbm: any = await import(`${K}/src/arr/kerb.ts`);
++const cu: any = await import(`${K}/src/arr/corridorUnion.ts`);
++const txm: any = await import(`${K}/src/tx/index.ts`);
++const pick = (arb: any, seed: number, at: number[]): any[] => { const out: any[] = []; let i = 0; const max = Math.max(...at) + 1; fc.assert(fc.property(arb, (c: any) => { if (at.includes(i)) out.push([i, c]); i += 1; }), { seed, numRuns: max }); return out; };
++const main = fc.array(C.chordArb, { minLength: 1, maxLength: 3 });
++const cases: [string, any][] = [];
++for (const [seed, at] of [[20261112, [1940, 7793]], [1012, [3340, 6166]]] as const) for (const [i, c] of pick(main, seed, at as any)) cases.push([`main ${seed} ${i}`, c]);
++// Q329: found by its three origins
++{ let i = 0; fc.assert(fc.property(main, (c: any) => { const a = c.map((x: any) => x.a).join(); if (/15213/.test(a) && /12867/.test(a) && /4479/.test(a)) cases.push([`Q329 seed 3 ${i}`, c]); i += 1; }), { seed: 3, numRuns: 10000 }); }
++for (const [name, c] of cases) for (const mode of [null, 'ladder']) {
++  const n = S.network(c); const ws = S.widthsOf(n.table);
++  if (mode) kerbm.setServedMode(n.p, mode);
++  const reads = S.readIn(n.p, 1, (o: any) => n.faces.map((f: number) => { const k = kerbm.kerb(o, f, ws); return k.ok ? 'ok' : `${f}: ${k.code} ${k.detail}`; }));
++  const r = txm.tx(n.p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, n.faces, ws));
++  const log = mode ? kerbm.ladderLog(n.p) : null;
++  console.log(name, mode ?? 'served', '| reads', reads.filter((x: string) => x !== 'ok').join('; ') || 'all ok', '| commit', r.ok ? 'ok' : `${r.code} ${r.detail}`, log ? JSON.stringify(log.lastOp) : '');
++  if (mode === null) console.log('   INPUT', JSON.stringify(c));
++}
+diff --git a/plat/packages/kernel/test/zz/noshift.mts b/plat/packages/kernel/test/zz/noshift.mts
+new file mode 100644
+index 000000000..1dcb41f92
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/noshift.mts
+@@ -0,0 +1,7 @@
++// Today's method: a digest of every commit's arena (L2, L3) over a fuzz family; and the networks refused. noshift.mts <plat> <family> <seed> <runs>
++import fc from 'fast-check'; import { createHash } from 'node:crypto'; const [W, family, seedT, runsT] = process.argv.slice(2); const K = `${W}/packages/kernel`;
++const S: any = await import(`${K}/test/arr/bands/support.ts`); const C: any = await import(`${K}/test/arr/bands/corpus.ts`); const cu: any = await import(`${K}/src/arr/corridorUnion.ts`); const bu: any = await import(`${K}/src/arr/bandUnion.ts`); const txm: any = await import(`${K}/src/tx/index.ts`);
++const h = createHash('sha256'); let i = 0; const ref: string[] = []; const { writeFileSync } = await import('node:fs'); const rows: string[] = [];
++fc.assert(fc.property(fc.array(family === 'main' ? C.chordArb : C.wayArb, { minLength: 1, maxLength: 3 }) as any, (c: any) => { const at = i++; const n = family === 'main' ? S.network(c) : S.wideNetwork(c); const p = n.p; const a = txm.tx(p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, n.faces, S.widthsOf(n.table)));
++  let t = a.ok ? JSON.stringify([a.value.value, a.warnings]) : `${a.code} ${a.detail}`; if (!a.ok) ref.push(`${at}:corr`); else { const ch = S.firstBand(n.table); if (ch.length) { const b = txm.tx(p, S.spec(3, S.AT_S9), (o: any) => bu.bandUnion(o, ch, n.faces, 'band', 'band:1')); t += b.ok ? JSON.stringify([b.value.value, b.warnings]) : `${b.code} ${b.detail}`; if (!b.ok) ref.push(`${at}:band`); } } t += S.state(p); rows.push(createHash('sha256').update(t).digest('hex').slice(0, 16)); h.update(t); }), { seed: +seedT, numRuns: +runsT });
++writeFileSync(`/home/user/maps-scratch/waves/noshift-${W.includes('proto') ? 'proto' : 'head'}-${family}-${seedT}.json`, JSON.stringify(rows)); console.log(W.includes('proto') ? 'proto' : 'head ', family, seedT, h.digest('hex').slice(0, 24), 'refused', ref.join(' '));
+diff --git a/plat/packages/kernel/test/zz/rung1.mts b/plat/packages/kernel/test/zz/rung1.mts
+new file mode 100644
+index 000000000..03f8673df
+--- /dev/null
++++ b/plat/packages/kernel/test/zz/rung1.mts
+@@ -0,0 +1,26 @@
++// How often the FIRST rung (the exact read, laid by the commit's engine) refuses on the B-FUZZ bands families: rung1.mts <plat> <family> <seed> <runs>
++import fc from 'fast-check';
++import { appendFileSync } from 'node:fs';
++const [W, family, seedT, runsT] = process.argv.slice(2);
++const K = `${W}/packages/kernel`;
++const S: any = await import(`${K}/test/arr/bands/support.ts`);
++const C: any = await import(`${K}/test/arr/bands/corpus.ts`);
++const kerbm: any = await import(`${K}/src/arr/kerb.ts`);
++const cu: any = await import(`${K}/src/arr/corridorUnion.ts`);
++const bu: any = await import(`${K}/src/arr/bandUnion.ts`);
++const txm: any = await import(`${K}/src/tx/index.ts`);
++const arb = fc.array(family === 'main' ? C.chordArb : C.wayArb, { minLength: 1, maxLength: 3 });
++let i = 0; const t0 = performance.now();
++const n = { nets: 0, reads: 0, readRefused: 0, corr: [0, 0, 0], band: [0, 0, 0] }; const rows: any[] = [];
++fc.assert(fc.property(arb as any, (c: any) => {
++  const at = i++; const net = family === 'main' ? S.network(c) : S.wideNetwork(c); const ws = S.widthsOf(net.table); const p = net.p; n.nets += 1;
++  kerbm.setServedMode(p, 'ladder'); const log = kerbm.ladderLog(p);
++  S.readIn(p, 1, (o: any) => { for (const f of net.faces) { n.reads += 1; const r = kerbm.exactRead(o, f, ws); if (!r.ok) { n.readRefused += 1; rows.push({ family, seed: +seedT, at, op: 'read', f, why: `${r.code} ${r.detail}`, c }); } } return null; });
++  const r = txm.tx(p, S.spec(2, S.AT_S9), (o: any) => cu.corridorUnion(o, net.faces, ws));
++  n.corr[log.lastOp.rung] += 1; if (log.lastOp.rung !== 1) rows.push({ family, seed: +seedT, at, op: 'corridorUnion', rung: log.lastOp.rung, why: log.lastOp.why, c });
++  if (!r.ok) return; const ch = S.firstBand(net.table); if (ch.length === 0) return;
++  txm.tx(p, S.spec(3, S.AT_S9), (o: any) => bu.bandUnion(o, ch, net.faces, 'band', 'band:1'));
++  n.band[log.lastOp.rung] += 1; if (log.lastOp.rung !== 1) rows.push({ family, seed: +seedT, at, op: 'bandUnion', rung: log.lastOp.rung, why: log.lastOp.why, c });
++}), { seed: +seedT, numRuns: +runsT, endOnFailure: true });
++console.log(JSON.stringify({ family, seed: +seedT, ...n, s: Math.round((performance.now() - t0) / 1000) }));
++for (const r of rows) { console.log('  ', r.at, r.op, r.rung ?? '', r.why); appendFileSync(`/home/user/maps-scratch/waves/rung1-${W.includes('ahead') ? 'ahead' : 'head'}.jsonl`, JSON.stringify(r) + '\n'); }

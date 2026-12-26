@@ -15,7 +15,9 @@
 // (round), the square beyond it (square) or nothing (a junction's flat end) — no chords, no snap; with one half-width
 // throughout it is exactly the points within hw of the route.
 //
-// F's SPINES: the chains whose placed route carries a route edge of F within HOT_PIXEL_CM (edge spines), and the chains
+// F's SPINES: the chains whose placed route carries a route edge of F within 2 · HOT_PIXEL_CM (edge spines; two hot pixels,
+// for both are rounded: F's vertex, and the recorded route's own vertex where a later lane landed — Q295: F's edge stood 0.60
+// to 0.66 cm from the street's straight line, on the other side of it than the bent route, and the street was lost), and the chains
 // that pass a route vertex of F only (vertex-only), kept where their buffer covers a grid sample of F lying in no edge
 // spine's buffer; judgement (2) reads every chain incident to F (a vertex contact whose buffer covers no grid sample — a
 // junction end's corner poking a few centimetres past the chain it meets — still bounds X there).
@@ -291,7 +293,9 @@ export function spinesOf(F: readonly (readonly XY[])[], chains: readonly TruthCh
         const b = r[(i + 1) % r.length];
         const da = toPolyline(a, route, c.closed);
         if (da <= HOT_PIXEL_CM) touches = true;
-        if (da <= HOT_PIXEL_CM && toPolyline(b, route, c.closed) <= HOT_PIXEL_CM && toPolyline({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, route, c.closed) <= HOT_PIXEL_CM) carries = true;
+        // both points are rounded: F's vertex, and the recorded route's own T vertex (Q295)
+        const on = 2 * HOT_PIXEL_CM;
+        if (da <= on && toPolyline(b, route, c.closed) <= on && toPolyline({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, route, c.closed) <= on) carries = true;
       }
     }
     if (carries) edge.push(c);
@@ -400,19 +404,14 @@ export function judge(F: readonly (readonly XY[])[], chains: readonly TruthChain
 // row, joined at their shared vertices; its route vertices — level ≤ 1 — in order), a scalar half-width from the
 // caller's widths, its declared ends, and its junction ends by `endsOf` above, the chains through each incident chain's
 // end vertices read the same way for the end rule, onFrame := the end vertex lies on the arena's FRAME RING (an edge of
-// level 0 carrying a row of the role `margin`, the role every stage lays the frame ring with). Then the oracle's own
-// spinesOf and judgement, CAPPED (S18R-10 (2)): each chain's buffer pieces kept where they meet F's box grown by
-// MARGIN_CM (a piece is within its half-width of the chain, so the pieces left out are farther than the margin from every
-// point of F), bucketed with F's and X's segments on a uniform grid, and the samples per face capped at CAP_SAMPLES (the
-// step max(GRID_CM, √(area ⁄ CAP_SAMPLES))). It imports nothing of arr/ beyond the two constants above.
+// level 0 carrying a row of the role `margin`, the role every stage lays the frame ring with). The oracle's own spinesOf and
+// judge (above, uncapped) then read it. It imports nothing of arr/ beyond the two constants above. (Round S20's capped
+// judgement and its truth at one point had no reader but the observer and left with it: round S23, LINE 3.)
 // A face is UNJUDGED — never a pass, never a fault — where: a widths answer is not a scalar ('profile reading'); an
 // incident chain's rows do not walk as one run ('not one run'), or walk as one only by passing a vertex twice
 // ('retracing route'); or the arena has no frame ring ('unreadable frame'). An incident chain that ends on the frame ring
 // where another chain's level-1 row runs along the frame through that end — unjudged until round S22 — is judged by the
 // ruled end rule (`endsOf`'s frame clause: the end is flat) and named in the truth (`frameSideEnds`).
-
-/** The samples per face the arena form judges at most (the step grows above GRID_CM to keep under it). */
-export const CAP_SAMPLES = 4000;
 
 /** Why the arena form leaves a face unjudged. */
 export type Unjudged = 'profile reading' | 'retracing route' | 'not one run' | 'unreadable frame';
@@ -428,9 +427,6 @@ export interface ArenaTruth {
   readonly chains: TruthChain[];
   /** The incident chains' ends on the frame ring that another chain's level-1 row passes (round S22: flat, reported). */
   readonly frameSideEnds: string[];
-  /** The sample step and F's area (cm²). */
-  readonly step: number;
-  readonly area: number;
 }
 
 /** The frame-ring test per arena, cached (the frame ring is written by the first batch and never moved). */
@@ -538,7 +534,7 @@ function walkChain(p: Plat, key: string, seed: number): { ok: true; verts: numbe
 
 /**
  * THE ARENA FORM's truth of F (the comment above): F's L1 route rings, the chains incident to F walked from the arena
- * with their widths and ends, the end rule's chains through their ends, and the sample step — or why F is unjudged.
+ * with their widths and ends, and the end rule's chains through their ends — or why F is unjudged.
  */
 export function truthOfFace(p: Plat, face: FaceId, widths: ArenaWidths): { ok: true; value: ArenaTruth } | { ok: false; unjudged: Unjudged; detail: string } {
   if (!isFaceLive(p, 1, face)) return { ok: false, unjudged: 'not one run', detail: `face ${String(face)} is not a live L1 face` };
@@ -624,236 +620,5 @@ export function truthOfFace(p: Plat, face: FaceId, widths: ArenaWidths): { ok: t
   }
   const all = endsOf([...chains, ...ctx], (q) => frameAt.get(`${String(q.x)},${String(q.y)}`) ?? false);
   const truth = all.slice(0, chains.length);
-  let area = 0;
-  for (const r of F) for (let i = 0; i < r.length; i += 1) area += r[i].x * r[(i + 1) % r.length].y - r[(i + 1) % r.length].x * r[i].y;
-  area = Math.abs(area) / 2;
-  return { ok: true, value: { F, chains: truth, frameSideEnds: [...frameSideEnds], step: Math.max(GRID_CM, Math.sqrt(area / CAP_SAMPLES)), area } };
-}
-
-/** A uniform grid of boxes: the items whose box lies within r of a point. */
-class Buckets<T> {
-  private readonly cells = new Map<number, T[]>();
-  constructor(private readonly cell: number) {}
-  private key(i: number, j: number): number {
-    return (i + 1_048_576) * 2_097_152 + (j + 1_048_576);
-  }
-  add(item: T, x0: number, y0: number, x1: number, y1: number): void {
-    const c = this.cell;
-    for (let i = Math.floor(x0 / c); i <= Math.floor(x1 / c); i += 1) {
-      for (let j = Math.floor(y0 / c); j <= Math.floor(y1 / c); j += 1) {
-        const k = this.key(i, j);
-        const got = this.cells.get(k);
-        if (got === undefined) this.cells.set(k, [item]);
-        else got.push(item);
-      }
-    }
-  }
-  near(q: XY, r: number): T[] {
-    const c = this.cell;
-    const i0 = Math.floor((q.x - r) / c);
-    const i1 = Math.floor((q.x + r) / c);
-    const j0 = Math.floor((q.y - r) / c);
-    const j1 = Math.floor((q.y + r) / c);
-    if (i0 === i1 && j0 === j1) return this.cells.get(this.key(i0, j0)) ?? [];
-    const out = new Set<T>();
-    for (let i = i0; i <= i1; i += 1) for (let j = j0; j <= j1; j += 1) for (const it of this.cells.get(this.key(i, j)) ?? []) out.add(it);
-    return [...out];
-  }
-}
-
-/** A piece's box. */
-function pieceBox(pc: Piece): [number, number, number, number] {
-  const pts = pc.kind === 'poly' ? pc.pts : [{ x: pc.c.x - pc.r, y: pc.c.y - pc.r }, { x: pc.c.x + pc.r, y: pc.c.y + pc.r }];
-  let x0 = Infinity;
-  let y0 = Infinity;
-  let x1 = -Infinity;
-  let y1 = -Infinity;
-  for (const q of pts) {
-    x0 = Math.min(x0, q.x);
-    y0 = Math.min(y0, q.y);
-    x1 = Math.max(x1, q.x);
-    y1 = Math.max(y1, q.y);
-  }
-  return [x0, y0, x1, y1];
-}
-
-/** The rings' box. */
-function ringsBox(rs: readonly (readonly XY[])[]): [number, number, number, number] {
-  let x0 = Infinity;
-  let y0 = Infinity;
-  let x1 = -Infinity;
-  let y1 = -Infinity;
-  for (const r of rs) {
-    for (const q of r) {
-      x0 = Math.min(x0, q.x);
-      y0 = Math.min(y0, q.y);
-      x1 = Math.max(x1, q.x);
-      y1 = Math.max(y1, q.y);
-    }
-  }
-  return [x0, y0, x1, y1];
-}
-
-/** A chain's buffer, clipped to the box (its pieces that meet it) and bucketed: signed depths within `R` of a point. */
-class NearBuffer {
-  private readonly b: Buckets<Piece>;
-  readonly pieces: Piece[];
-  constructor(c: TruthChain, box: readonly [number, number, number, number], cell: number) {
-    this.b = new Buckets<Piece>(cell);
-    this.pieces = [];
-    for (const pc of bufferOf(c)) {
-      const [x0, y0, x1, y1] = pieceBox(pc);
-      if (x1 < box[0] || x0 > box[2] || y1 < box[1] || y0 > box[3]) continue;
-      this.pieces.push(pc);
-      this.b.add(pc, x0, y0, x1, y1);
-    }
-  }
-  /** bufferDepth over the pieces whose box lies within R of q; −R where none does (q farther than R from the buffer). */
-  depth(q: XY, R: number): number {
-    let d = -R;
-    for (const pc of this.b.near(q, R)) d = Math.max(d, pieceDepth(pc, q));
-    return d;
-  }
-}
-
-/** Ring segments bucketed: the distance to the rings within R of a point (R where none is nearer). */
-class NearRings {
-  private readonly b: Buckets<readonly [XY, XY]>;
-  constructor(rs: readonly (readonly XY[])[], cell: number) {
-    this.b = new Buckets(cell);
-    for (const r of rs) {
-      for (let i = 0; i < r.length; i += 1) {
-        const a = r[i];
-        const c = r[(i + 1) % r.length];
-        this.b.add([a, c], Math.min(a.x, c.x), Math.min(a.y, c.y), Math.max(a.x, c.x), Math.max(a.y, c.y));
-      }
-    }
-  }
-  dist(q: XY, R: number): number {
-    let d = R;
-    for (const [a, c] of this.b.near(q, R)) d = Math.min(d, toSegment(q, a, c).d);
-    return d;
-  }
-}
-
-/** The grid samples inside F at `step` (gridOf's at GRID_CM). */
-export function gridOfStep(F: readonly (readonly XY[])[], step: number): XY[] {
-  const [x0, y0, x1, y1] = ringsBox(F);
-  const out: XY[] = [];
-  for (let y = y0 + step / 2; y < y1; y += step) for (let x = x0 + step / 2; x < x1; x += step) if (insideRings(F, { x, y })) out.push({ x, y });
-  return out;
-}
-
-/**
- * The arena form's reading of the truth at a face's `step` (judgeCapped's and truthAtOf's one reading): spinesOf's rules
- * (edge spines, touching, vertex-only kept by a sample no edge spine's buffer covers) over the samples at `step`, each
- * chain's buffer clipped to F's box grown by MARGIN_CM + 1 and bucketed, F's segments bucketed.
- */
-function cappedTruth(F: readonly (readonly XY[])[], chains: readonly TruthChain[], step: number): { R: number; cell: number; samples: XY[]; edge: TruthChain[]; touching: TruthChain[]; all: TruthChain[]; near: TruthChain[]; bufOf: (c: TruthChain) => NearBuffer; fRings: NearRings } {
-  const [bx0, by0, bx1, by1] = ringsBox(F);
-  const R = MARGIN_CM + 1;
-  const box = [bx0 - R, by0 - R, bx1 + R, by1 + R] as const;
-  const cell = Math.max(50, step * 2);
-  const samples = gridOfStep(F, step);
-  // spinesOf's rules (edge spines, touching, vertex-only kept by a sample no edge spine's buffer covers)
-  const edge: TruthChain[] = [];
-  const touching: TruthChain[] = [];
-  for (const c of chains) {
-    if (c.hw === null) continue;
-    let carries = false;
-    let touches = false;
-    const route = c.route ?? c.points;
-    for (const r of F) {
-      for (let i = 0; i < r.length && !carries; i += 1) {
-        const a = r[i];
-        const b = r[(i + 1) % r.length];
-        const da = toPolyline(a, route, c.closed);
-        if (da <= HOT_PIXEL_CM) touches = true;
-        if (da <= HOT_PIXEL_CM && toPolyline(b, route, c.closed) <= HOT_PIXEL_CM && toPolyline({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, route, c.closed) <= HOT_PIXEL_CM) carries = true;
-      }
-    }
-    if (carries) edge.push(c);
-    else if (touches) touching.push(c);
-  }
-  const nb = new Map<TruthChain, NearBuffer>();
-  const bufOf = (c: TruthChain): NearBuffer => {
-    let b = nb.get(c);
-    if (b === undefined) {
-      b = new NearBuffer(c, box, cell);
-      nb.set(c, b);
-    }
-    return b;
-  };
-  const vertex = touching.filter((c) => samples.some((q) => bufOf(c).depth(q, R) > 0 && edge.every((e) => bufOf(e).depth(q, R) < 0)));
-  return { R, cell, samples, edge, touching, all: [...edge, ...vertex], near: [...edge, ...touching], bufOf, fRings: new NearRings(F, cell) };
-}
-
-/**
- * spinesOf and judge, CAPPED (the arena form; the comment above): the same rules at the face's `step`, each chain's
- * buffer clipped to F's box grown by MARGIN_CM and every distance read from bucketed pieces and segments.
- */
-export function judgeCapped(F: readonly (readonly XY[])[], chains: readonly TruthChain[], X: readonly (readonly LatticePoint[])[], step: number, exempt: (ring: readonly LatticePoint[]) => boolean | null = () => null): Verdict & { readonly step: number } {
-  const { R, cell, samples, all, near, bufOf, fRings } = cappedTruth(F, chains, step);
-  const reach = (_c: TruthChain): number => R;
-  const xRings = new NearRings(X, cell);
-  const misses: string[] = [];
-  let judged = 0;
-  for (const q of samples) {
-    if (fRings.dist(q, R) <= MARGIN_CM) continue;
-    let depth = -Infinity;
-    for (const c of all) depth = Math.max(depth, bufOf(c).depth(q, reach(c)));
-    if (Math.abs(depth) <= MARGIN_CM) continue;
-    if (X.length > 0 && xRings.dist(q, R) <= MARGIN_CM) continue;
-    judged += 1;
-    const want = depth < 0;
-    const got = X.length > 0 && insideRings(X, q);
-    if (want !== got) misses.push(`(${q.x}, ${q.y}) ${want ? 'kerb' : 'band'} read as ${got ? 'kerb' : 'band'}`);
-  }
-  const vertexFaults: string[] = [];
-  for (const r of X) {
-    for (const v of r) {
-      let nearBoundary = fRings.dist(v, R) <= MARGIN_CM;
-      for (const c of near) {
-        const d = bufOf(c).depth(v, reach(c));
-        if (d > MARGIN_CM) vertexFaults.push(`(${v.x}, ${v.y}) ${d.toFixed(2)} cm deep in ${c.key}`);
-        if (Math.abs(d) <= MARGIN_CM) nearBoundary = true;
-      }
-      if (!nearBoundary) vertexFaults.push(`(${v.x}, ${v.y}) farther than the margin from every boundary`);
-    }
-  }
-  const simplicity: string[] = [];
-  for (const r of X) {
-    const ex = exempt(r);
-    if (ex === null ? !simpleRing(r) : !ex) simplicity.push(r.map((q) => `${q.x},${q.y}`).join(' '));
-  }
-  return { misses, vertexFaults, simplicity, judged, samples: samples.length, spines: all.map((c) => c.key), step };
-}
-
-/** The truth at one point (J785 (2) (b)): in the region, out of it, or within MARGIN_CM of the truth's own boundary. */
-export type PointTruth = 'in' | 'out' | 'undecided';
-
-/**
- * THE TRUTH AT A POINT (the session's ruling J785 (2) (b), the local arbitration's): the arena form's truth — its chains
- * (truthOfFace's), its spines (spinesOf's rules at the face's step, as judgeCapped reads them), the oracle's buffer depth
- * (its pieces, clipped and bucketed) and its insideRings on F's route rings — says IN (inside F and in no spine's
- * buffer) or OUT; a point within MARGIN_CM of F's rings, or whose depth in the nearest buffer is within MARGIN_CM of 0,
- * is UNDECIDED. spinesOf's vertex rule is read at the point too: a chain touching F whose buffer covers the point, where no
- * edge spine's does, is a vertex spine by that rule (the point is a point of F) even where the capped grid — a step of
- * √(area ⁄ CAP_SAMPLES), up to metres at CITY — has no sample in its poke (round S20's trial at fusion 1: way 4's band
- * beside a round end, missed by a 194 cm grid, read as kerb at four reads' witnesses until this rule was read here).
- */
-export function truthAtOf(F: readonly (readonly XY[])[], chains: readonly TruthChain[], step: number): (q: XY) => PointTruth {
-  const { R, edge, touching, all, bufOf, fRings } = cappedTruth(F, chains, step);
-  const rest = touching.filter((c) => !all.includes(c));
-  return (q) => {
-    if (fRings.dist(q, R) <= MARGIN_CM) return 'undecided';
-    let depth = -Infinity;
-    for (const c of all) depth = Math.max(depth, bufOf(c).depth(q, R));
-    for (const c of rest) {
-      const d = bufOf(c).depth(q, R);
-      if (d > 0 && edge.every((e) => bufOf(e).depth(q, R) < 0)) depth = Math.max(depth, d);
-    }
-    if (Math.abs(depth) <= MARGIN_CM) return 'undecided';
-    return insideRings(F, q) && depth < 0 ? 'in' : 'out';
-  };
+  return { ok: true, value: { F, chains: truth, frameSideEnds: [...frameSideEnds] } };
 }
