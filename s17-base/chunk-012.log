@@ -1,0 +1,167 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/j-base/plat
+
+ ❯ |layout| test/growth/s5ab/foot.test.ts (4 tests | 1 failed) 394931ms
+   ✓ a walled stage: off the line its own wall will stand on (2)
+     ✓ the frame open only back along the wall: no point of the road beyond 80 m from its gate within 45 m of the edge, inside or out 5295ms
+     ✓ where the land outside is a neck of 45 m beside the edge the road goes through it all the same, and near its gate the foot is no bar 2588ms
+   ❯ a stage without a wall: off the last wall (1)
+     × its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall to the frame, from 260 m off it and round to its far side among them 10809ms
+   ✓ the river family (1)
+     ✓ river CITY 1 to 20: at most half of the metres at a wall's foot, and no more roads missing 376231ms
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 4 failed) 129436ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 47783ms
+     × the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 13357ms
+     ✓ the S5b roads: ways after S4's, a T junction on a standing way, an end at the frame, rows in the arena 17ms
+     ✓ T is one field: stage 1 stands on S3's, stage 2 reads it as made anew of S4's roads, S5b re-settles that one, never a new one; the ribbon's own is another 15980ms
+     ✓ pins the junction each S5b road leaves on seed 2 11845ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 4797ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 8767ms
+   ❯ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad and growth.weight streams 5201ms
+     × a wall across every course: every destination unserved invalid, its faults named, no road committed 5472ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 5505ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     × N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 3710ms
+     × a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2) 4623ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (a made case) 2371ms
+ ✓ |layout| test/growth/s5ab/guards.test.ts (16 tests) 28ms
+ ✓ |layout| test/growth/s5ab/held-unit.test.ts (2 tests) 3906ms
+   ✓ what the held enclosure takes (N-49, N-60; C-0475 (2)) (2)
+     ✓ every dry node inside the standing wall or its clearance that T reaches, and no dry node it does not 2334ms
+     ✓ the water along which the wall runs: the next edge holds the wall in the river, not its dry bank alone 1565ms
+ ✓ |layout| test/growth/s5ab/given-lanes.test.ts (5 tests) 935ms
+   ✓ the lanes given to a stage (5)
+     ✓ are laid as they are, in their order, before the first street: class lane, a T on the road, an end 400ms
+     ✓ none given: the batch is the one it was, draw for draw 454ms
+ ❯ |layout| test/growth/s5ab/held-coarse.test.ts (16 tests | 1 failed) 461534ms
+   ❯ towns whose second wall was refused for its edge commit S5 (C-0475 (2); N-92) (16)
+     ✓ relief-60 coarse seed 88: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 24207ms
+     ✓ relief-60 coarse seed 178: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 23456ms
+     ✓ relief-60 coarse seed 188: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 21607ms
+     ✓ relief-60 coarse seed 196: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 17934ms
+     × relief-60 coarse seed 197: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 73221ms
+     ✓ relief-60 coarse seed 1: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 27192ms
+     ✓ relief-60 coarse seed 239: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 25585ms
+     ✓ relief-60 default seed 1: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 29873ms
+     ✓ relief-60 default seed 11: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 18671ms
+     ✓ relief-60 default seed 12: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 23196ms
+     ✓ relief-60 default seed 15: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 32462ms
+     ✓ relief-60 default seed 23: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 23173ms
+     ✓ relief-60 default seed 42: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 18901ms
+     ✓ relief-60 default seed 44: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 47863ms
+     ✓ relief-60 default seed 47: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 22066ms
+     ✓ river default seed 239: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course 32117ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/foot.test.ts > a stage without a wall: off the last wall > its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall to the frame, from 260 m off it and round to its far side among them
+AssertionError: expected 8 to be greater than 20
+ ❯ test/growth/s5ab/foot.test.ts:115:23
+    113|     }
+    114|     // The stage's own edge, on which no wall will stand, is no line t…
+    115|     expect(byTheEdge).toBeGreaterThan(20);
+       |                       ^
+    116|   });
+    117| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled
+AssertionError: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ test/growth/s5ab/growth.test.ts:43:24
+     41|     if (s1.boundary !== null) expect(withPins(s1.boundary, []).set.sel…
+     42|     // Stage 2: N_2 = 8 by the land law on 220 ha, c = 7 (S4's seven a…
+     43|     expect(s2.count.n).toBe(8);
+       |                        ^
+     44|     expect(s2.crossings.length).toBe(7);
+     45|     expect(s2.roads.length).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > the steps and the Stage declarations > a wall across every course: every destination unserved invalid, its faults named, no road committed
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/growth/s5ab/growth.test.ts:255:85
+    253|       expect(u.faults?.length).toBeGreaterThan(0);
+    254|     }
+    255|     expect(r3.value.unserved.some((u) => u.faults?.every((x) => x === …
+       |                                                                                     ^
+    256|     expect(state.ways.length).toBe(ways);
+    257|     expect(b.plat.version).toBe(version);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1)
+AssertionError: expected 1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 1
+
+ ❯ test/growth/s5ab/growth.test.ts:300:62
+    298|     expect(s2.count.n).toBeLessThanOrEqual(s2.crossings.length);
+    299|     expect([s2.picks.length, s2.short, s2.roads.length]).toEqual([0, 0…
+    300|     expect(s2.gates.filter((x) => x.kind === 'main').length).toBe(s2.c…
+       |                                                              ^
+    301|   });
+    302|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 2: stage 2: N_k 7 is not the land law on 199.9977416864688 ha",
++ ]
+
+ ❯ test/growth/s5ab/growth.test.ts:306:27
+    304|     // The land shared evenly: with one great suburb seed 2's ring has…
+    305|     const g = grow(flatFixture(2, { frameAreaHa: 240, walledHa: 200, .…
+    306|     expect(violations(g)).toEqual([]);
+       |                           ^
+    307|     const s3 = g.growth.stages[2];
+    308|     expect(s3.boundary?.capped).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |layout| test/growth/s5ab/held-coarse.test.ts > towns whose second wall was refused for its edge commit S5 (C-0475 (2); N-92) > relief-60 coarse seed 197: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course
+TypeError: .toMatch() expects to receive a string, but got object
+ ❯ test/growth/s5ab/held-coarse.test.ts:33:68
+     31|       expect(roundBreaks(d.growth)).toEqual([]);
+     32|       const course = d.growth.stages[1].trace?.traced.report.course;
+     33|       if (config === 'coarse' && seed === 197) expect(course?.why).toM…
+       |                                                                    ^
+     34|       else expect(course).toMatchObject({ laid: true, why: null });
+     35|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  6 failed | 50 passed (56)
+   Start at  05:40:02
+   Duration  1003.40s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/s17-base/chunk-012.json

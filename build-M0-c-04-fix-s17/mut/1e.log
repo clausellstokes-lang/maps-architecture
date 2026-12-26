@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/off-roads.test.ts (11 tests | 1 failed) 3522ms
+   ❯ a later wall's road whose bearing leads it beside a standing one (5)
+     × takes other ground at 1.4 times its plain way's cost: clear of that road within 400 m, to a node of the frame beside none; with the factor that way would cost over 1.5 times 3490ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (11)
+   Start at  06:30:47
+   Duration  8.34s (transform 48%, tests 43%, import 8%)
+
+  Transform  |layout| transforming modules took 3.95s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1503208620 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1503208620 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/off-roads.test.ts > a later wall's road whose bearing leads it beside a standing one > takes other ground at 1.4 times its plain way's cost: clear of that road within 400 m, to a node of the frame beside none; with the factor that way would cost over 1.5 times
+AssertionError: expected { way: 'way:1', …(1) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "at": {
+    "x": 45000,
+    "y": -3000,
+  },
+  "way": "way:1",
+}
+
+ ❯ test/growth/s5ab/off-roads.test.ts:91:18
+     89|     // The valley so narrow that the way to the other ground lies on t…
+     90|     const { r, run, share, dear } = laid(town([EAST], [{ line: [[29_00…
+     91|     expect(r.to).toBeUndefined();
+       |                  ^
+     92|     expect(r.points[r.points.length - 1].x).toBe(150_000);
+     93|     expect(r.points[r.points.length - 1].y).toBeGreaterThan(20_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

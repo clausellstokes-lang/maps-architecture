@@ -1,0 +1,1 @@
+RED on-road: ['× its road ends on that road in a T, on the vertex cheapest to reach, though it left the same way; the wall has the gate, and no way is split 4711ms'] ["AssertionError: expected { kind: 'bearing', bearingCdeg: 9007 } to deeply equal { kind: 'junction', id: 'junction:3' }"]

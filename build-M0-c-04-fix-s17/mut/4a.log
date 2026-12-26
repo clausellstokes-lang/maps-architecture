@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/fork-ends.test.ts (5 tests | 1 failed) 7384ms
+   ❯ a fork that would run beside the road it leaves (4)
+     × at up to 1.5 times the first one's cost: over that the first stands 4947ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (5)
+   Start at  06:51:29
+   Duration  14.67s (tests 51%, import 30%, transform 19%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1119608208 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1119608208 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/fork-ends.test.ts > a fork that would run beside the road it leaves > at up to 1.5 times the first one's cost: over that the first stands
+AssertionError: expected { x: 150000, y: 37350 } to deeply equal { x: 150000, y: 10296 }
+
+- Expected
++ Received
+
+  {
+    "x": 150000,
+-   "y": 10296,
++   "y": 37350,
+  }
+
+ ❯ test/growth/s5ab/fork-ends.test.ts:53:27
+     51|     expect(near.cost / first.cost).toBeLessThanOrEqual(1.5);
+     52|     const dear = one(alone(farther(1.35)));
+     53|     expect(endOf(dear.r)).toEqual(endOf(first.r));
+       |                           ^
+     54|     expect(dear.run).toBeGreaterThan(400);
+     55|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

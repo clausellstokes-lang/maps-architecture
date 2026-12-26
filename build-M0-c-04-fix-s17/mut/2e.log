@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/on-road.test.ts (17 tests | 1 failed) 35010ms
+   ❯ a gate shut in by a standing road, its way to the frame closed (6)
+     × nor on one whose arms it would meet at 20 degrees, but on the next, though farther; at 60 degrees on that one 7139ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (17)
+   Start at  07:03:44
+   Duration  39.08s (tests 90%, transform 8%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1681937011 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1681937011 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/on-road.test.ts > a gate shut in by a standing road, its way to the frame closed > nor on one whose arms it would meet at 20 degrees, but on the next, though farther; at 60 degrees on that one
+AssertionError: expected { x: 79351, y: 425 } to deeply equal { x: 56000, y: -60000 }
+
+- Expected
++ Received
+
+  {
+-   "x": 56000,
+-   "y": -60000,
++   "x": 79351,
++   "y": 425,
+  }
+
+ ❯ ended test/growth/s5ab/on-road.test.ts:55:40
+     53|   const others = stoodBefore(t.state, st, r);
+     54|   if (r.to === undefined) throw new Error('on-road.test: the road runs…
+     55|   if (vertex !== null) expect(r.to.at).toEqual(at(vertex));
+       |                                        ^
+     56|   expect(r.to.way).toBe(way);
+     57|   expect(r.points[r.points.length - 1]).toEqual(r.to.at);
+ ❯ test/growth/s5ab/on-road.test.ts:140:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

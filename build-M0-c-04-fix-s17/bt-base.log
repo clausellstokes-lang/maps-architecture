@@ -1,0 +1,250 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-04-fix-s17/based/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1377441150 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1377441150 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/beside-towns-1.test.ts (8 tests | 8 failed) 120023ms
+   ❯ a later wall's road takes other ground where it would run beside a standing one (3)
+     × river CITY 9: its second wall's second road; none ends on another, every gate stands 25545ms
+     × river CITY 16: its second wall's first road, that ran 1.6 km 21 m beside another 21640ms
+     × river CITY 36: its second wall's third road 19104ms
+   ❯ no later road runs side by side with another: the base's, byte for byte (5)
+     × river CITY 1: two walls 19511ms
+     × river CITY 2: one wall 7125ms
+     × flat CITY 1: two walls 13971ms
+     × flat CITY 2: its one road that parts from none stays by its pick, for another start is asked for a pick alone that finds no road 5953ms
+     × relief-60 CITY 2: one wall 7171ms
+ ❯ |layout| test/growth/s5ab/beside-towns-3.test.ts (7 tests | 7 failed) 221736ms
+   ❯ the second wall on a hill of 3 000 m: eight gates of eight (5)
+     × relief-3000 CITY 1: four were left out; through S6 41745ms
+     × relief-3000 CITY 3: five were left out 34384ms
+     × relief-3000 CITY 8: five were left out; no two of its roads at one vertex 41680ms
+     × relief-3000 CITY 16: six were left out 25359ms
+     × relief-3000 CITY 25: none of its later roads lies in the foot of the wall, where 522 m did 53501ms
+   ❯ the forks of the last stage (2)
+     × relief-60 CITY 5: one that ran beside another moves, as many as before 8643ms
+     × relief-3000 CITY 22: three in one valley, 25 m apart, find no other place and stand as on the base 16418ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-1.test.ts > a later wall's road takes other ground where it would run beside a standing one > river CITY 9: its second wall's second road; none ends on another, every gate stands
+AssertionError: expected '737cbc107e0f' to be 'R9' // Object.is equality
+
+Expected: "R9"
+Received: "737cbc107e0f"
+
+ ❯ test/growth/s5ab/beside-towns.ts:65:96
+     63|     }
+     64|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+     65|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+       |                                                                                                ^
+     66|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+     67|     const ends = second.roads.filter((r) => r.to !== undefined).length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-1.test.ts > a later wall's road takes other ground where it would run beside a standing one > river CITY 16: its second wall's first road, that ran 1.6 km 21 m beside another
+AssertionError: expected '1a441e1f96d4' to be 'R16' // Object.is equality
+
+Expected: "R16"
+Received: "1a441e1f96d4"
+
+ ❯ test/growth/s5ab/beside-towns.ts:65:96
+     63|     }
+     64|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+     65|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+       |                                                                                                ^
+     66|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+     67|     const ends = second.roads.filter((r) => r.to !== undefined).length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-1.test.ts > a later wall's road takes other ground where it would run beside a standing one > river CITY 36: its second wall's third road
+AssertionError: expected '4d296b342ff2' to be 'R36' // Object.is equality
+
+Expected: "R36"
+Received: "4d296b342ff2"
+
+ ❯ test/growth/s5ab/beside-towns.ts:65:96
+     63|     }
+     64|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+     65|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+       |                                                                                                ^
+     66|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+     67|     const ends = second.roads.filter((r) => r.to !== undefined).length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-1.test.ts > no later road runs side by side with another: the base's, byte for byte > river CITY 1: two walls
+AssertionError: expected 'febecb4dfa7a' to be 'S1' // Object.is equality
+
+Expected: "S1"
+Received: "febecb4dfa7a"
+
+ ❯ test/growth/s5ab/beside-towns.ts:64:57
+     62|       }
+     63|     }
+     64|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+       |                                                         ^
+     65|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     66|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-1.test.ts > no later road runs side by side with another: the base's, byte for byte > river CITY 2: one wall
+AssertionError: expected '21d7b944ff6e' to be 'S2' // Object.is equality
+
+Expected: "S2"
+Received: "21d7b944ff6e"
+
+ ❯ test/growth/s5ab/beside-towns.ts:64:57
+     62|       }
+     63|     }
+     64|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+       |                                                         ^
+     65|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     66|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-1.test.ts > no later road runs side by side with another: the base's, byte for byte > flat CITY 1: two walls
+AssertionError: expected '642959c7b522' to be 'S3' // Object.is equality
+
+Expected: "S3"
+Received: "642959c7b522"
+
+ ❯ test/growth/s5ab/beside-towns.ts:64:57
+     62|       }
+     63|     }
+     64|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+       |                                                         ^
+     65|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     66|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-1.test.ts > no later road runs side by side with another: the base's, byte for byte > flat CITY 2: its one road that parts from none stays by its pick, for another start is asked for a pick alone that finds no road
+AssertionError: expected '7dd7171c3593' to be 'S4' // Object.is equality
+
+Expected: "S4"
+Received: "7dd7171c3593"
+
+ ❯ test/growth/s5ab/beside-towns.ts:64:57
+     62|       }
+     63|     }
+     64|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+       |                                                         ^
+     65|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     66|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-1.test.ts > no later road runs side by side with another: the base's, byte for byte > relief-60 CITY 2: one wall
+AssertionError: expected '34b1fddc0e92' to be 'S5' // Object.is equality
+
+Expected: "S5"
+Received: "34b1fddc0e92"
+
+ ❯ test/growth/s5ab/beside-towns.ts:64:57
+     62|       }
+     63|     }
+     64|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+       |                                                         ^
+     65|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     66|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-3.test.ts > the second wall on a hill of 3 000 m: eight gates of eight > relief-3000 CITY 1: four were left out; through S6
+AssertionError: expected 0 to be greater than or equal to 4
+ ❯ test/growth/s5ab/beside-towns.ts:69:52
+     67|     const ends = second.roads.filter((r) => r.to !== undefined).length;
+     68|     if (typeof kept.ends === 'number') expect(ends).toBe(kept.ends);
+     69|     else if (kept.ends !== undefined) expect(ends).toBeGreaterThanOrEq…
+       |                                                    ^
+     70|     if (kept.gates !== undefined) {
+     71|       expect([second.walled, second.unserved, second.short]).toEqual([…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-3.test.ts > the second wall on a hill of 3 000 m: eight gates of eight > relief-3000 CITY 3: five were left out
+AssertionError: way:28: expected 1457.357302793611 to be less than or equal to 410
+ ❯ test/growth/s5ab/beside-towns.ts:66:173
+     64|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+     65|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     66|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+       |                                                                                                                                                                             ^
+     67|     const ends = second.roads.filter((r) => r.to !== undefined).length;
+     68|     if (typeof kept.ends === 'number') expect(ends).toBe(kept.ends);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-3.test.ts > the second wall on a hill of 3 000 m: eight gates of eight > relief-3000 CITY 8: five were left out; no two of its roads at one vertex
+AssertionError: expected 0 to be greater than or equal to 5
+ ❯ test/growth/s5ab/beside-towns.ts:69:52
+     67|     const ends = second.roads.filter((r) => r.to !== undefined).length;
+     68|     if (typeof kept.ends === 'number') expect(ends).toBe(kept.ends);
+     69|     else if (kept.ends !== undefined) expect(ends).toBeGreaterThanOrEq…
+       |                                                    ^
+     70|     if (kept.gates !== undefined) {
+     71|       expect([second.walled, second.unserved, second.short]).toEqual([…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-3.test.ts > the second wall on a hill of 3 000 m: eight gates of eight > relief-3000 CITY 16: six were left out
+AssertionError: expected 0 to be greater than or equal to 6
+ ❯ test/growth/s5ab/beside-towns.ts:69:52
+     67|     const ends = second.roads.filter((r) => r.to !== undefined).length;
+     68|     if (typeof kept.ends === 'number') expect(ends).toBe(kept.ends);
+     69|     else if (kept.ends !== undefined) expect(ends).toBeGreaterThanOrEq…
+       |                                                    ^
+     70|     if (kept.gates !== undefined) {
+     71|       expect([second.walled, second.unserved, second.short]).toEqual([…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-3.test.ts > the second wall on a hill of 3 000 m: eight gates of eight > relief-3000 CITY 25: none of its later roads lies in the foot of the wall, where 522 m did
+AssertionError: expected 0 to be greater than or equal to 1
+ ❯ test/growth/s5ab/beside-towns.ts:69:52
+     67|     const ends = second.roads.filter((r) => r.to !== undefined).length;
+     68|     if (typeof kept.ends === 'number') expect(ends).toBe(kept.ends);
+     69|     else if (kept.ends !== undefined) expect(ends).toBeGreaterThanOrEq…
+       |                                                    ^
+     70|     if (kept.gates !== undefined) {
+     71|       expect([second.walled, second.unserved, second.short]).toEqual([…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-3.test.ts > the forks of the last stage > relief-60 CITY 5: one that ran beside another moves, as many as before
+AssertionError: way:107: expected 762.7405408116331 to be less than or equal to 410
+ ❯ test/growth/s5ab/beside-towns.ts:66:173
+     64|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+     65|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     66|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+       |                                                                                                                                                                             ^
+     67|     const ends = second.roads.filter((r) => r.to !== undefined).length;
+     68|     if (typeof kept.ends === 'number') expect(ends).toBe(kept.ends);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-3.test.ts > the forks of the last stage > relief-3000 CITY 22: three in one valley, 25 m apart, find no other place and stand as on the base
+AssertionError: expected 'd3b240fe4123' to be 'S6' // Object.is equality
+
+Expected: "S6"
+Received: "d3b240fe4123"
+
+ ❯ test/growth/s5ab/beside-towns.ts:64:57
+     62|       }
+     63|     }
+     64|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+       |                                                         ^
+     65|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     66|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  15 failed (15)
+   Start at  06:01:15
+   Duration  348.98s (tests 98%, transform 1%)
+

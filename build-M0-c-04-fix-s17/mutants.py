@@ -1,0 +1,53 @@
+# name, line, [(old,new)], tests (files), pattern
+F1=['off-roads','own-vertex']; 
+B="packages/layout/test/growth/s5ab/"
+M=[
+# LINE 1
+('1a','every road of a walled stage laid off the roads',[("    if ('why' in own ? !mayEnd : run === null) return own;","    if ('why' in own ? !mayEnd : run === null && !walled) return own;"),("walled && run !== null ? offRoads","walled ? offRoads")],['off-roads','beside-towns-1:river CITY 1:'],),
+('1b','the bound left out',[("const OFF_ROADS_MOST = 1.5;","const OFF_ROADS_MOST = Infinity;")],['off-roads']),
+('1c','the bound read on the cost with the factor',[("course === null || costAlong(lattice, course.nodes) > OFF","course === null || course.nodes.slice(1).reduce((c, w, i) => c + costAlong(lattice, [course.nodes[i], w]) * (beside[w] === 1 && near[w] !== 1 ? FORK_BESIDE : 1), 0) > OFF")],['off-roads']),
+('1d','the gate\'s own ground dear',[("      markBeside(lattice, near, [v]);\n","")],['off-roads','beside-towns-1:river CITY (9|16|36):']),
+('1e','the frame\'s node beside a road taken',[("nearestReached(lattice, [v], factor, rims.filter((w) => beside[w] !== 1), rim)","nearestReached(lattice, [v], factor, rims, rim)")],['off-roads']),
+('1f','the roads of the same stage not among the standing ones',[("      mainSegs.push(...segsOf(course.points, false));\n","")],['off-roads','on-road']),
+('1g','the run read inside the edge too',[("const at = pick === null || pick.outside ? 0 : Math.max(0, points.findIndex((p) => same(p, pick.at)));","const at = 0;")],['off-roads']),
+('1h','all the ground asked first',[("for (const ground of stageFoot === null ? [outside] : [offTheFoot, outside]) {","for (const ground of stageFoot === null ? [outside] : [outside, offTheFoot]) {")],['off-roads','on-road']),
+('1i','the foot not dear in the second search',[("|| clear[v] !== 1 ? FORK_BESIDE : 1","? FORK_BESIDE : 1")],['beside-towns-4:relief-60 CITY 15:']),
+('1j','the 60 m about a shared point left out of the measure',[("shared.some((o) => d2(o, m) < SIDE_OFF_CM * SIDE_OFF_CM) || ","")],['off-roads']),
+('1k','the ground beside a standing road not dear',[("  if (walled) markBeside(lattice, beside, standingCourses(state)","  if (false as boolean) markBeside(lattice, beside, standingCourses(state)")],['off-roads']),
+# LINE 2
+('2a','case (i) asked at each place before the next',[("const take = (a: number, mayEnd: boolean): 'laid' | 'failed' | 'passed' => {","const take = (a: number, may: boolean): 'laid' | 'failed' | 'passed' => {\n      const mayEnd = may || true;")],['on-road']),
+('2b','the 60 m from the edge left out',[("distToRing(at, boundary.set.outline) < FORK_OUT_CM || ","")],['on-road']),
+('2c','the gates\' distance left out',[(".every((q) => d2(q, at) > apart2);",".every((q) => d2(q, at) > 0);")],['on-road']),
+('2d','the junctions\' distance left out',[("d2(q, at) < mergeCm * mergeCm)) return false","d2(q, at) === 0)) return false")],['on-road']),
+('2e','the angle left out',[(">= leastCdeg);",">= 0);")],['on-road']),
+('2f','the roads of the same stage no places',[("if (!(main.has(way) || out.some((x) => x.wayId === way)) || ","if (!main.has(way) || ")],['on-road']),
+('2g','the far end left of kind end',[("kind: r.to === undefined ? 'end' : 'T'","kind: 'end'")],['on-road']),
+('2h','Way.to a bearing',[("to: x.to === null ? { kind: 'bearing'","to: x.to !== undefined ? { kind: 'bearing'")],['on-road']),
+('2i','the vertex free for a later road',[("      if (course.to !== null) left.add(placeOf(course.to.at));\n",""),("out.flatMap((x) => [x.points[0], x.points[x.points.length - 1]])","out.flatMap((x) => [x.points[0]])")],['on-road','beside-towns-3:relief-3000 CITY (1|8|16):','beside-towns-2:relief-60 CITY 16']),
+('2j','the end met by an earlier segment too',[("if (stop !== null && i + 2 === pts.length && (same","if (stop !== null && (same")],['on-road']),
+('2k','a forked road let end so',[],[]),
+('2l','a last-stage road left out though it may end on another',[("    if ('why' in own ? !mayEnd : run === null) return own;","    if ('why' in own ? !mayEnd || !walled : run === null) return own;")],['on-road']),
+('2m','the first door tried alone',[("const STOP_TRIES = 24;","const STOP_TRIES = 0;")],['on-road']),
+('2n','the dearest vertex first in case (i)',[("doors.sort((a, b) => a.rank - b.rank","doors.sort((a, b) => b.rank - a.rank")],['on-road']),
+('2p','what was asked twice told twice',[("const told: RouteRung[] = mayEnd ? [] : state.report.rungs;","const told: RouteRung[] = state.report.rungs;")],['on-road']),
+('2q','the second asking in another order',[("      failed.length = 0;\n","")],['on-road','later-roads:the re-draws']),
+('2r','the last side may lie within the reach of the way it ends on',[("i < pts.length - (stop === null ? 0 : 1); i += 1) for (const s of ws) if (distToSegment2(pts[i]","i < pts.length - (stop === null ? 0 : 2); i += 1) for (const s of ws) if (distToSegment2(pts[i]")],['on-road:the line of']),
+# LINE 3
+('3a','the taken vertex free again',[("      left.add(placeOf(course.from.at));\n","      if (!walled) left.add(placeOf(course.from.at));\n")],['own-vertex']),
+('3b','the 40 m asked of every road',[("      if (found !== null && left.has(placeOf(cand[leaves.get(found[0]) as number].at))) {\n","      if (found !== null) {\n        const q0 = cand[leaves.get(found[0]) as number].at;\n        if (!left.has(placeOf(q0)) && walled && out.some((x) => d2(x.from.at, q0) < nearCm * nearCm)) return { why: 'no_source' };\n      }\n      if (found !== null && left.has(placeOf(cand[leaves.get(found[0]) as number].at))) {\n")],['own-vertex']),
+('3c','the 40 m left out',[("d2(x.from.at, q) < nearCm * nearCm)) return { why: 'no_source' };","d2(x.from.at, q) < 0)) return { why: 'no_source' };")],['own-vertex']),
+('3d','the pick given up at once',[("        clearIn = clear(offSources(sources), end, free, 'in');\n","        if (walled) return { why: 'no_source' };\n        clearIn = clear(offSources(sources), end, free, 'in');\n")],['own-vertex']),
+('3e','the fork asked for one start alone',[("const FORK_STARTS = 8;","const FORK_STARTS = 0;")],['own-vertex']),
+('3f','the vertex not dropped',[("const rest = free.filter((s) => s.from !== from);","const rest = free.filter((s) => s.from !== from || again > 0);")],['own-vertex']),
+('3g','the starts asked at the first asking already',[("mayEnd ? FORK_STARTS : 0)","FORK_STARTS)")],['beside-towns-4:relief-3000 CITY 79:']),
+# LINE 4
+('4a','the bound left out',[("if (r === null || (plain !== null && costAlong(lattice, r.nodes) > OFF_ROADS_MOST * costAlong(lattice, plain.nodes))) continue;","if (r === null) continue;")],['fork-ends']),
+('4b','the 60 m left out',[("return sideRunOf(points, at, mainSegs, stop === null ? [points[0]] : [points[0], stop]);","return sideRunOf(points, at, mainSegs, pick === null ? [] : stop === null ? [points[0]] : [points[0], stop]);")],['fork-ends']),
+('4c','the 250 m left out',[("const FORK_NEXT_CM = 25_000;","const FORK_NEXT_CM = 1;")],['fork-ends']),
+('4d','a node beside a road taken',[("ends = ends.filter((v) => beside[v] !== 1 && d2(","ends = rims.filter((v) => ends.includes(v) || beside[v] === 1).filter((v) => d2(")],['beside-towns-4:relief-60 CITY (15|20):']),
+('4e','the road it leaves not among the standing ones',[("      const run = sideRun(r.points, null);","      const run = sideRunOf(r.points, 0, mainSegs.filter((s) => lines.every((l) => l.way !== r.from.way || l.runs.every((q) => q.points.every((p) => !same(p, s[0]))))), [r.points[0]]);")],['fork-ends']),
+('4f','the pick left out where no node serves',[("    return plain;\n  };\n  /**\n   * A fork's road over","    return null;\n  };\n  /**\n   * A fork's road over")],['fork-ends']),
+('4g','the order by cost',[("      const to = nearestReached(lattice, free.map((s) => s.node), openGround, ends, bearing);\n      if (to === -1) break;","      let to = nearestReached(lattice, free.map((s) => s.node), openGround, ends, bearing);\n      if (to === -1) break;\n      if (tried > 0) {\n        let least = Infinity;\n        for (const v of ends) if (v % 7 === 0) {\n          const c = forkCourse(lattice, free, v, openGround, limit).course;\n          const cost = c === null ? Infinity : costAlong(lattice, c.nodes);\n          if (cost < least) [to, least] = [v, cost];\n        }\n      }")],['beside-towns-2:river CITY 84:']),
+('4i','the bound left out, on a town',[("if (r === null || (plain !== null && costAlong(lattice, r.nodes) > OFF_ROADS_MOST * costAlong(lattice, plain.nodes))) continue;","if (r === null) continue;")],['beside-towns-4:relief-60 CITY 20:']),
+('4h','one node more alone',[("const FORK_ENDS = 8;","const FORK_ENDS = 1;")],['fork-ends']),
+]

@@ -1,0 +1,1 @@
+RED own-vertex: ['× the next vertex 45 m on: the second road leaves there 2569ms'] ['AssertionError: expected [ { x: 16263, y: -16263 }, …(1) ] to deeply equal [ { x: 16263, y: -16263 }, …(1) ]']

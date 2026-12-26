@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/off-roads.test.ts (11 tests | 1 failed) 8704ms
+   ❯ a later wall's road whose bearing leads it beside a standing one (5)
+     × and not at 1.6 times: it ends on the standing road then 4984ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (11)
+   Start at  06:28:50
+   Duration  14.90s (tests 59%, transform 36%, import 5%)
+
+  Transform  |layout| transforming modules took 5.20s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2142110203 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2142110203 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/off-roads.test.ts > a later wall's road whose bearing leads it beside a standing one > and not at 1.6 times: it ends on the standing road then
+AssertionError: expected undefined to be 'way:1' // Object.is equality
+
+- Expected:
+"way:1"
+
++ Received:
+undefined
+
+ ❯ test/growth/s5ab/off-roads.test.ts:109:27
+    107|     expect(share).toBeGreaterThan(1.55);
+    108|     expect(share).toBeLessThan(1.65);
+    109|     expect(own.r.to?.way).toBe('way:1');
+       |                           ^
+    110|   });
+    111|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

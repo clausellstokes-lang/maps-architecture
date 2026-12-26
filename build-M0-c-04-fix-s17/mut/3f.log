@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/own-vertex.test.ts (6 tests | 1 failed) 9202ms
+   ❯ a fork whose first step would lie on its own way (3)
+     × leaves by another vertex, where the farther way leads off the road at once 2406ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (6)
+   Start at  06:50:32
+   Duration  16.28s (tests 57%, import 27%, transform 15%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 390242510 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=390242510 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/own-vertex.test.ts > a fork whose first step would lie on its own way > leaves by another vertex, where the farther way leads off the road at once
+AssertionError: expected [ Array(2) ] to deeply equal [ [], [ true ] ]
+
+- Expected
++ Received
+
+  [
+-   [],
+    [
+-     true,
++     {
++       "faults": [
++         "way",
++       ],
++       "pick": 0,
++       "stage": 2,
++       "why": "invalid",
++     },
+    ],
++   [],
+  ]
+
+ ❯ test/growth/s5ab/own-vertex.test.ts:65:58
+     63|   it('leaves by another vertex, where the farther way leads off the ro…
+     64|     const st = town([...way(near, 1), ...way(near + 6, 1.7)], true).st…
+     65|     expect([st.unserved, st.roads.map((r) => r.forked)]).toEqual([[], …
+       |                                                          ^
+     66|     expect([road[near + 6], road[near + 7]].map(xy)).toContainEqual(st…
+     67|     // It does not come near the road it left again.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

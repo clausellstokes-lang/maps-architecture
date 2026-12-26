@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/on-road.test.ts (17 tests | 1 failed | 14 skipped) 16ms
+   ❯ the line of such a road (`roadFault`, `smoothestLawful`) (3)
+     × meets the standing way at its last vertex, by its last side alone 13ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 skipped (17)
+   Start at  06:49:20
+   Duration  3.11s (transform 75%, import 23%, setup 1%, tests 1%)
+
+  Transform  |layout| transforming modules took 2.18s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1283001728 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1283001728 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/on-road.test.ts > the line of such a road (`roadFault`, `smoothestLawful`) > meets the standing way at its last vertex, by its last side alone
+AssertionError: expected null to be 'way' // Object.is equality
+
+- Expected:
+"way"
+
++ Received:
+null
+
+ ❯ test/growth/s5ab/on-road.test.ts:301:108
+    299|     // The last side along the way it ends on; its last vertex but one…
+    300|     expect(roadFault([J, P(12_000, 3_000), P(20_000, 3_000), Z], J, nu…
+    301|     expect(roadFault([J, P(12_000, 3_000), P(19_980, 3_000), Z], J, nu…
+       |                                                                                                            ^
+    302|     expect(roadFault([J, P(12_000, 3_000), P(19_960, 3_000), Z], J, nu…
+    303|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

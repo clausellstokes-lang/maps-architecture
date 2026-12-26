@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/beside-towns-2.test.ts (8 tests | 1 failed | 7 skipped) 20065ms
+   ❯ a later wall's road ends on a standing main road, the forks of the last stage beside none (5)
+     × river CITY 84: two gates' roads become one, and the fork beside it moves 20055ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  07:07:24
+   Duration  23.40s (tests 86%, transform 12%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2055544144 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2055544144 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-2.test.ts > a later wall's road ends on a standing main road, the forks of the last stage beside none > river CITY 84: two gates' roads become one, and the fork beside it moves
+AssertionError: expected '10506f060a99' to be '231bc716d133' // Object.is equality
+
+Expected: "231bc716d133"
+Received: "10506f060a99"
+
+ ❯ test/growth/s5ab/beside-towns.ts:68:58
+     66|     }
+     67|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+     68|     if (kept.whole !== undefined) expect(roadsDigest(g)).toBe(kept.who…
+       |                                                          ^
+     69|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     70|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

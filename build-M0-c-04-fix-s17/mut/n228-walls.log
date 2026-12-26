@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1783577781 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1783577781 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 1 failed | 12 skipped) 4113ms
+   ❯ the steps and the Stage declarations (3)
+     × a wall across every course: no road crosses it — each ends on a standing road within it or leaves one beyond it — and a destination no road serves is unserved invalid, its faults named, nothing of it committed 4110ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > the steps and the Stage declarations > a wall across every course: no road crosses it — each ends on a standing road within it or leaves one beyond it — and a destination no road serves is unserved invalid, its faults named, nothing of it committed
+AssertionError: expected [ [ false, true ], …(2) ] to deeply equal [ [ true, false ], [ false, true ] ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,13 @@
+  [
+    [
++     false,
+      true,
++   ],
++   [
+      false,
++     true,
+    ],
+    [
+      false,
+      true,
+    ],
+
+ ❯ test/growth/s5ab/growth.test.ts:251:71
+    249|     // between the wall and the frame ((4), another start), and the th…
+    250|     const ring = state.stages[0].wall ?? [];
+    251|     expect(r3.value.roads.map((r) => [r.to !== undefined, r.forked])).…
+       |                                                                       ^
+    252|     for (const r of r3.value.roads) expect(new Set(r.points.map((q) =>…
+    253|     expect(r3.value.unserved.length).toBe(r3.value.picks.length - r3.v…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  07:55:46
+   Duration  7.35s (tests 57%, transform 36%, import 6%)
+
+  Transform  |layout| transforming modules took 2.63s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

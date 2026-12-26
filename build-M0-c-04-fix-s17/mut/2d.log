@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/on-road.test.ts (16 tests | 1 failed) 18305ms
+   ❯ a gate shut in by a standing road, its way to the frame closed (6)
+     × nor on one 7 m from a junction; 9 m from it on that one 3812ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (16)
+   Start at  06:36:28
+   Duration  22.68s (tests 81%, transform 16%, import 3%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -473084736 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-473084736 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/on-road.test.ts > a gate shut in by a standing road, its way to the frame closed > nor on one 7 m from a junction; 9 m from it on that one
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/growth/s5ab/on-road.test.ts:108:76
+    106|       const st = t.step();
+    107|       ended(t, st, st.roads[0], null);
+    108|       expect(st.roads[0].to?.at.x === 52_000 && st.roads[0].to.at.y ==…
+       |                                                                            ^
+    109|     }
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

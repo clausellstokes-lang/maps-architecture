@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/fork-ends.test.ts (0 test)
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  06:54:28
+   Duration  7.22s (setup 49%, transform 45%, worker 6%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1255744203 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1255744203 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/fork-ends.test.ts [ packages/layout/test/growth/s5ab/fork-ends.test.ts ]
+AssertionError: expected [ false, [], [ false ] ] to deeply equal [ false, [], [ true ] ]
+
+- Expected
++ Received
+
+  [
+    false,
+    [],
+    [
+-     true,
++     false,
+    ],
+  ]
+
+ ❯ one test/growth/s5ab/fork-ends.test.ts:23:67
+     21| function one(t: GateTown): { r: MainRoad; run: number; cost: number } {
+     22|   const st = t.step();
+     23|   expect([st.walled, st.unserved, st.roads.map((r) => r.forked)]).toEq…
+       |                                                                   ^
+     24|   const [r] = st.roads;
+     25|   return { r, run: runM(r, stoodBefore(t.state, st, r)), cost: costAlo…
+ ❯ test/growth/s5ab/fork-ends.test.ts:29:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

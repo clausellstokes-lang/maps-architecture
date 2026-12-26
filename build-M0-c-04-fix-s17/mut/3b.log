@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/own-vertex.test.ts (6 tests | 1 failed) 7113ms
+   ❯ a walled stage: a road, the one vertex near both of two gates (3)
+     × two roads that would leave two vertices 28 m apart of themselves do so, as on the base 2214ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (6)
+   Start at  06:49:35
+   Duration  13.85s (tests 52%, import 25%, transform 23%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 698757329 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=698757329 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/own-vertex.test.ts > a walled stage: a road, the one vertex near both of two gates > two roads that would leave two vertices 28 m apart of themselves do so, as on the base
+AssertionError: expected 48983.34567993493 to be less than 4000
+ ❯ test/growth/s5ab/own-vertex.test.ts:39:23
+     37|     const [a, b] = st.roads.map((r) => r.from.at);
+     38|     expect(off(a, b)).toBeGreaterThan(2_600);
+     39|     expect(off(a, b)).toBeLessThan(4_000);
+       |                       ^
+     40|     expect(roadsDigest(t.state)).toBe('9762931b11d8');
+     41|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/on-road.test.ts (16 tests | 1 failed) 62400ms
+   ❯ a gate whose way would run beside a standing road, no other ground left (3)
+     × a second road of the stage ends on the first, which itself ends on another; no two in one vertex, and none starts there 3397ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (16)
+   Start at  06:38:13
+   Duration  65.99s (tests 95%, transform 4%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1718049705 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1718049705 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/on-road.test.ts > a gate whose way would run beside a standing road, no other ground left > a second road of the stage ends on the first, which itself ends on another; no two in one vertex, and none starts there
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/growth/s5ab/on-road.test.ts:206:29
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

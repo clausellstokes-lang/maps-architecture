@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/on-road.test.ts (17 tests | 1 failed) 78108ms
+   ❯ the line of such a road (`roadFault`, `smoothestLawful`) (3)
+     × meets the standing way at its last vertex, by its last side alone 8ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (17)
+   Start at  07:05:18
+   Duration  81.55s (tests 96%, transform 3%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1187190413 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1187190413 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/on-road.test.ts > the line of such a road (`roadFault`, `smoothestLawful`) > meets the standing way at its last vertex, by its last side alone
+AssertionError: expected null to be 'way' // Object.is equality
+
+- Expected:
+"way"
+
++ Received:
+null
+
+ ❯ test/growth/s5ab/on-road.test.ts:298:127
+    296|     // By an earlier side too: it comes to the vertex, passes and retu…
+    297|     expect(roadFault([J, P(12_000, 3_000), P(20_000, 3_000), P(16_000,…
+    298|     expect(roadFault([J, P(12_000, 3_000), P(24_000, 3_000), P(24_000,…
+       |                                                                                                                               ^
+    299|     // The last side along the way it ends on; its last vertex but one…
+    300|     expect(roadFault([J, P(12_000, 3_000), P(20_000, 3_000), Z], J, nu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

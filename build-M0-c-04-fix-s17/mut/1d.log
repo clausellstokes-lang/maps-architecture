@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/off-roads.test.ts (12 tests | 1 failed) 5930ms
+   ❯ a later wall's road whose bearing leads it beside a standing one (6)
+     × leaves its gate the short way though a standing road passes 60 m from that: the ground within three steps of the gate's outside node is not dear 2342ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (12)
+   Start at  07:02:32
+   Duration  9.87s (tests 61%, transform 33%, import 6%)
+
+  Transform  |layout| transforming modules took 3.19s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1281385406 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1281385406 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/off-roads.test.ts > a later wall's road whose bearing leads it beside a standing one > leaves its gate the short way though a standing road passes 60 m from that: the ground within three steps of the gate's outside node is not dear
+AssertionError: expected 4426 to be less than 2500
+ ❯ test/growth/s5ab/off-roads.test.ts:111:48
+    109|     const first = r.nodes.slice(r.nodes.indexOf(r.pick.edge[1])).map((…
+    110|     expect(first.length).toBeGreaterThan(1);
+    111|     expect(Math.max(...first.map((p) => p.y))).toBeLessThan(2_500);
+       |                                                ^
+    112|   });
+    113|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

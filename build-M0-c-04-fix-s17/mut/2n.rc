@@ -1,0 +1,1 @@
+RED on-road: ['× its road ends on that road in a T, on the vertex cheapest to reach, though it left the same way; the wall has the gate, and no way is split 4618ms'] ['AssertionError: expected { x: 40000, y: -30000 } to deeply equal { x: 52000, y: +0 }']

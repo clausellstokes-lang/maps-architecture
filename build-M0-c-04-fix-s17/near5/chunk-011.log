@@ -1,0 +1,65 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/clusters.test.ts (25 tests) 3855ms
+   ✓ on a round town with four gate roads (10)
+     ✓ 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another 507ms
+     ✓ how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road 664ms
+   ✓ the ground and the lanes (4)
+     ✓ a river along one side: no cluster stands on it, nor has its lane over it 860ms
+     ✓ steep ground, or the edge of the frame, under any of its plots: none 343ms
+     ✓ a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 394ms
+ ✓ |layout| test/growth/s5ab/boundary.test.ts (18 tests) 4072ms
+   ✓ stageBoundary (9)
+     ✓ stage 1 is S3's contour: its threshold, its selection, its contour 1560ms
+     ✓ stage k ≥ 2: {T ≤ t_k} ∪ enclosure(k − 1) holds stages 1 … k's land within one cell and the enclosure 992ms
+     ✓ a walled stage's boundary is rounded over the enclosure it is handed, and withPins lays the same set again 607ms
+     ✓ an unwalled stage's boundary takes water by the reach it is asked with, and carries it to withPins; a dry town's is the same 502ms
+ ✓ |layout| test/growth/s5ab/beside-towns-1.test.ts (7 tests) 97745ms
+   ✓ a later wall's road takes other ground where it would run beside a standing one (3)
+     ✓ river CITY 9: its second wall's second road; none ends on another, every gate stands 21288ms
+     ✓ river CITY 16: its second wall's first road, that ran 1.6 km 21 m beside another 15405ms
+     ✓ river CITY 36: its second wall's third road 14734ms
+   ✓ no later road runs side by side with another: the base's, byte for byte (4)
+     ✓ river CITY 1: two walls 17314ms
+     ✓ river CITY 2: one wall 5866ms
+     ✓ flat CITY 1: two walls 15758ms
+     ✓ relief-60 CITY 2: one wall 7373ms
+ ✓ |layout| test/growth/s5ab/beside-towns-2.test.ts (8 tests) 168800ms
+   ✓ a later wall's road ends on a standing main road, the forks of the last stage beside none (5)
+     ✓ river CITY 20: two gates' roads become one outside the wall; through S6 26896ms
+     ✓ river CITY 84: two gates' roads become one, and the fork beside it moves 22845ms
+     ✓ relief-60 CITY 1: one road 38299ms
+     ✓ relief-60 CITY 16: one road, and at most 110 m of them in the foot of the wall 23015ms
+     ✓ flat CITY 3: one road, and a fork moves 15546ms
+   ✓ no two later roads of a stage leave one vertex (1)
+     ✓ river CITY 19: one at another vertex now, every gate stands 17728ms
+   ✓ a fork that would run beside another road goes to another place at the map's edge (2)
+     ✓ river CITY 5: as many as before 7951ms
+     ✓ river CITY 35: as many as before 16509ms
+ ✓ |layout| test/growth/s5ab/beside-towns-3.test.ts (7 tests) 196753ms
+   ✓ the second wall on a hill of 3 000 m: eight gates of eight (5)
+     ✓ relief-3000 CITY 1: four were left out; through S6 44240ms
+     ✓ relief-3000 CITY 3: five were left out 28226ms
+     ✓ relief-3000 CITY 8: five were left out; no two of its roads at one vertex 44192ms
+     ✓ relief-3000 CITY 16: six were left out 30186ms
+     ✓ relief-3000 CITY 25: none of its later roads lies in the foot of the wall, where 522 m did 27934ms
+   ✓ the forks of the last stage (2)
+     ✓ relief-60 CITY 5: one that ran beside another moves, as many as before 7425ms
+     ✓ relief-3000 CITY 22: three in one valley, 25 m apart, find no other place and stand as on the base 14541ms
+ ✓ |layout| test/growth/s5ab/far-bank-more.test.ts (7 tests) 98649ms
+   ✓ the far bank hangs on the town by its bridge, and has streets: river CITY (7)
+     ✓ 23 17382ms
+     ✓ 31 16463ms
+     ✓ 42 10613ms
+     ✓ 84 17739ms
+     ✓ 91 14793ms
+     ✓ 413 13717ms
+     ✓ 76, whose river bounds no wall: one part 7937ms
+
+ Test Files  6 passed (6)
+      Tests  72 passed (72)
+   Start at  07:09:39
+   Duration  578.81s (tests 99%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s17/near5/chunk-011.json

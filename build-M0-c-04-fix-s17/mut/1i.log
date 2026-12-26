@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/beside-towns-4.test.ts (3 tests | 1 failed | 2 skipped) 26368ms
+   ❯ later main roads, to the point (3)
+     × relief-60 CITY 15: in a strip between wall and river the later roads keep off the foot as off the ground beside a road; a fork tries no place at the frame beside a road 26357ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  07:03:13
+   Duration  30.82s (tests 86%, transform 12%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -30558819 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-30558819 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-4.test.ts > later main roads, to the point > relief-60 CITY 15: in a strip between wall and river the later roads keep off the foot as off the ground beside a road; a fork tries no place at the frame beside a road
+AssertionError: expected '89ecbbe10bb0' to be '2df9623f98e8' // Object.is equality
+
+Expected: "2df9623f98e8"
+Received: "89ecbbe10bb0"
+
+ ❯ test/growth/s5ab/beside-towns.ts:68:58
+     66|     }
+     67|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+     68|     if (kept.whole !== undefined) expect(roadsDigest(g)).toBe(kept.who…
+       |                                                          ^
+     69|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     70|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

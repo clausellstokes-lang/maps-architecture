@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/on-road.test.ts (16 tests | 1 failed) 4311ms
+   ❯ a gate shut in by a standing road, its way to the frame closed (6)
+     × its road ends on that road in a T, on the vertex cheapest to reach, though it left the same way; the wall has the gate, and no way is split 4298ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (16)
+   Start at  06:39:20
+   Duration  8.45s (tests 52%, transform 40%, import 7%)
+
+  Transform  |layout| transforming modules took 3.34s · 40% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2053781306 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2053781306 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/on-road.test.ts > a gate shut in by a standing road, its way to the frame closed > its road ends on that road in a T, on the vertex cheapest to reach, though it left the same way; the wall has the gate, and no way is split
+AssertionError: expected [ { id: 'junction:3', …(4) } ] to match object [ { kind: 'T', …(1) } ]
+(9 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    {
+      "arms": [
+        "way:1",
+        "way:2",
+      ],
+-     "kind": "T",
++     "kind": "end",
+    },
+  ]
+
+ ❯ ended test/growth/s5ab/on-road.test.ts:64:59
+     62|   expect(r.way.to).toEqual({ kind: 'junction', id: r.end });
+     63|   expect(verticesWith(t.state.kernel.plat(GROUND), 'junction', r.end))…
+     64|   expect(t.state.junctions.filter((j) => j.id === r.end)).toMatchObjec…
+       |                                                           ^
+     65|   const p = t.state.kernel.plat(GROUND);
+     66|   let there = 0;
+ ❯ test/growth/s5ab/on-road.test.ts:81:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

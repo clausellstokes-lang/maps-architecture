@@ -1,0 +1,1 @@
+RED on-road: ['× a second road of the stage ends on the first, which itself ends on another; no two in one vertex, and none starts there 3397ms'] ['AssertionError: expected 1 to be 2 // Object.is equality']

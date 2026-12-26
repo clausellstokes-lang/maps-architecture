@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/on-road.test.ts (16 tests | 1 failed) 4716ms
+   ❯ a gate shut in by a standing road, its way to the frame closed (6)
+     × its road ends on that road in a T, on the vertex cheapest to reach, though it left the same way; the wall has the gate, and no way is split 4711ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (16)
+   Start at  06:39:29
+   Duration  8.52s (tests 56%, transform 37%, import 6%)
+
+  Transform  |layout| transforming modules took 3.13s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2080086044 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2080086044 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/on-road.test.ts > a gate shut in by a standing road, its way to the frame closed > its road ends on that road in a T, on the vertex cheapest to reach, though it left the same way; the wall has the gate, and no way is split
+AssertionError: expected { kind: 'bearing', bearingCdeg: 9007 } to deeply equal { kind: 'junction', id: 'junction:3' }
+
+- Expected
++ Received
+
+  {
+-   "id": "junction:3",
+-   "kind": "junction",
++   "bearingCdeg": 9007,
++   "kind": "bearing",
+  }
+
+ ❯ ended test/growth/s5ab/on-road.test.ts:62:20
+     60|   expect(angleAtEnd(r, others)).toBeGreaterThanOrEqual(30);
+     61|   // One vertex, the two ways' rows on its sides, one junction of the …
+     62|   expect(r.way.to).toEqual({ kind: 'junction', id: r.end });
+       |                    ^
+     63|   expect(verticesWith(t.state.kernel.plat(GROUND), 'junction', r.end))…
+     64|   expect(t.state.junctions.filter((j) => j.id === r.end)).toMatchObjec…
+ ❯ test/growth/s5ab/on-road.test.ts:81:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

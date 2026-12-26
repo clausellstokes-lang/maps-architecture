@@ -1,0 +1,154 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/backbone/outward.test.ts (26 tests | 5 failed) 94203ms
+   ✓ a through-road that ends less than 1 m from the map edge is brought onto it (c-03 S7, LINE 1) (9)
+     ✓ frameEnds: the frame point takes the node's place under 1 m, stands beyond it from 1 m on; a node past the line goes to its foot; one on the line stays 3ms
+     ✓ a made route: 63 cm inside and 9 cm beyond it ends on the line, with no point more; 2 m inside it gets the extra point; on the line it is unchanged 3643ms
+     ✓ across water it ends at its node, 63 cm short of the line as 2 m short of it (C-0250) 2906ms
+     ✓ straight on across water, dry to the nearest side: it ends at that side (LINE 4) 1205ms
+     ✓ dry straight on, across water to the nearest side: it ends at the point straight on, as with no water (LINE 4) 1090ms
+     ✓ a road out given up for water has no row in the record `outward`; the other gates keep theirs 1159ms
+     ✓ flat CITY 1: each road out reaches the map border 3308ms
+     ✓ flat CITY 2: each road out reaches the map border 2906ms
+     ✓ flat CITY 3: each road out reaches the map border 1722ms
+   ❯ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (8)
+     ✓ own end on this bank, round the river: the new course ends there 871ms
+     ✓ own end across the river: it ends at the rim node nearest to it that the ground reaches, over no bridge, and the rung says so 782ms
+     ✓ water before the frame at that rim node: the nearest one with dry ground there, and the road ends on the edge (LINE 4) 838ms
+     × a route kept as given is unchanged, and the record holds its own nodes for it, the last inside the edge first 742ms
+     × to that rim node the course stays dry, though a bridge it could use would shorten it 747ms
+     × no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder 698ms
+     ✓ rimByGround: the lower index on a tie, the start itself where it is the only one, -1 where the ground reaches none 50ms
+     × river CITY 9: no outward course ends within 5 degrees of west; the one solved again goes down along the river 5226ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (9)
+     ✓ frameEnds: straight on where that is at most two lattice steps away, then the foot on the nearest side; an edge nearly along the frame gives the foot alone 0ms
+     ✓ toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins 1ms
+     ✓ rimByGround: a node with dry ground before the frame goes before a nearer one without; of equals the nearest, then the lower index 40ms
+     ✓ a cut that would fall in the middle of a bridge moves on to its far bank 740ms
+     ✓ flat CITY 61: no last piece of a road out is longer than 60 m (4 097 m on the way of gate:1 before) 3311ms
+     × river CITY 10: every road out ends on the map border, one of them straight on where the nearest side is across water 3762ms
+     ✓ flat CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge 13122ms
+     ✓ river CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge 18205ms
+     ✓ relief-60 CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge 27114ms
+ ✓ |layout| test/backbone/route.test.ts (18 tests) 1040ms
+ ✓ |layout| test/backbone/simple.test.ts (1 test) 3551ms
+   ✓ no committed S4 way meets itself except at its ends (c-03 S5) (1)
+     ✓ at any seed of the small sites and frames; and S4 refuses none of them for a way that branches 3549ms
+ ✓ |layout| test/backbone/junctions.test.ts (5 tests) 11ms
+ ✓ |layout| test/backbone/span.test.ts (4 tests) 3455ms
+   ✓ a route through a crossing site lays the span and the Bridge becomes built (C-0076) (4)
+     ✓ seed 1: the span through the two deck_end vertices, the Bridge built, the far site still a site 1496ms
+     ✓ seed 2: the span through the two deck_end vertices, the Bridge built, the far site still a site 1076ms
+     ✓ seed 3: the span through the two deck_end vertices, the Bridge built, the far site still a site 680ms
+ ✓ |layout| test/backbone/smooth.test.ts (5 tests) 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > a route kept as given is unchanged, and the record holds its own nodes for it, the last inside the edge first
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/backbone/outward.test.ts:272:62
+    270|       expect(row?.nodes).toEqual(nodes.slice(g.routeIndex));
+    271|       expect(r.slice.levelSet.selected[row?.nodes[0] ?? -1]).toBe(1);
+    272|       expect(r.slice.levelSet.selected[row?.nodes[1] ?? -1]).toBe(0);
+       |                                                              ^
+    273|     }
+    274|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > to that rim node the course stays dry, though a bridge it could use would shorten it
+AssertionError: expected [ [ 'bridge:1', false ] ] to deeply equal [ [ 'bridge:1', true ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "bridge:1",
+-     true,
++     false,
+    ],
+  ]
+
+ ❯ test/backbone/outward.test.ts:319:147
+    317|     if (!dryWay.ok || !wetWay.ok) throw new Error('the case has no suc…
+    318|     expect(wetWay.cost).toBeLessThan(dryWay.cost);
+    319|     expect(crossingsOf(rg, wetWay.nodes).map((q) => [q.deck.id, approa…
+       |                                                                                                                                                   ^
+    320|   });
+    321|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder
+AssertionError: expected [ { route: 'gate:1/out', …(5) }, …(2) ] to deeply equal [ { route: 'gate:1/out', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -12,13 +12,11 @@
+      "route": "gate:1/out",
+      "rung": "extra_bridge",
+      "why": "notBuilt(M1)",
+    },
+    {
+-     "from": "bridge:0",
+      "held": true,
+      "route": "gate:1/out",
+-     "rung": "another_site",
+-     "target": "rim",
+-     "to": "bridge:1",
++     "rung": "unserved",
++     "why": "no path",
+    },
+  ]
+
+ ❯ test/backbone/outward.test.ts:331:51
+    329|     const { points, rim } = made.lattice;
+    330|     const r = routesFromSlice(made, commit, rg);
+    331|     expect(r.rungs.filter((x) => x.route === id)).toEqual([
+       |                                                   ^
+    332|       { route: id, rung: 'another_site', from: SLANT.id, to: null, hel…
+    333|       { route: id, rung: 'extra_bridge', held: false, why: 'notBuilt(M…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > river CITY 9: no outward course ends within 5 degrees of west; the one solved again goes down along the river
+AssertionError: expected 0 to be greater than 0
+ ❯ test/backbone/outward.test.ts:391:26
+    389|     rowsAreRoads('river 9', s4);
+    390|     const again = s4.report.rungs.filter((x) => x.held);
+    391|     expect(again.length).toBeGreaterThan(0);
+       |                          ^
+    392|     for (const x of again) expect(x.target).toBe('bank');
+    393|     for (const q of s4.routes.filter((x) => x.part === 'outward')) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > river CITY 10: every road out ends on the map border, one of them straight on where the nearest side is across water
+AssertionError: expected 0 to be greater than 0
+ ❯ test/backbone/outward.test.ts:570:18
+    568|       if (places.length === 2 && key(places[0].at) === key(end) && !we…
+    569|     }
+    570|     expect(live).toBeGreaterThan(0);
+       |                  ^
+    571|   });
+    572|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  5 failed | 54 passed (59)
+   Start at  06:40:58
+   Duration  110.26s (tests 93%, transform 4%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s17/near5/chunk-001.json

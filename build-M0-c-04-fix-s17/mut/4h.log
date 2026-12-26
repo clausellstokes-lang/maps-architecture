@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/fork-ends.test.ts (5 tests | 1 failed) 2438ms
+   ❯ a fork that would run beside the road it leaves (4)
+     × else goes to the next node of the frame 250 m or more away: its run is under 400 m, though the one next to the first would do 2392ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (5)
+   Start at  06:55:40
+   Duration  9.44s (import 49%, tests 26%, transform 24%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1219162080 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1219162080 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/fork-ends.test.ts > a fork that would run beside the road it leaves > else goes to the next node of the frame 250 m or more away: its run is under 400 m, though the one next to the first would do
+AssertionError: expected 496.76836624761194 to be less than or equal to 400
+ ❯ test/growth/s5ab/fork-ends.test.ts:39:17
+     37|     const { r, run, cost } = one(alone(null));
+     38|     expect(run).toBeGreaterThan(300);
+     39|     expect(run).toBeLessThanOrEqual(400);
+       |                 ^
+     40|     // The 60 m about its start are the reason that it stands: with th…
+     41|     expect(besideM(r.points, [[{ x: 0, y: 0 }, { x: 150_000, y: 0 }]])…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

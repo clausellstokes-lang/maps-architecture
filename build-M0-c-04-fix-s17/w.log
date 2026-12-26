@@ -1,0 +1,85 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -57164049 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-57164049 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/beside-towns-2.test.ts (8 tests | 1 failed | 7 skipped) 16809ms
+   ❯ a later wall's road ends on a standing main road, the forks of the last stage beside none (5)
+     × river CITY 84: two gates' roads become one, and the fork beside it moves 16807ms
+ ❯ |layout| test/growth/s5ab/beside-towns-4.test.ts (3 tests | 3 failed) 57941ms
+   ❯ later main roads, to the point (3)
+     × relief-60 CITY 15: in a strip between wall and river the later roads keep off the foot as off the ground beside a road; a fork tries no place at the frame beside a road 23879ms
+     × relief-60 CITY 20: a fork of 600 m stands beside no other for a way five times as long 24721ms
+     × relief-3000 CITY 79: a last road leaves by its own place, for another start is asked for a fork alone whose pick finds no road at any 9340ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-2.test.ts > a later wall's road ends on a standing main road, the forks of the last stage beside none > river CITY 84: two gates' roads become one, and the fork beside it moves
+AssertionError: expected '231bc716d133' to be 'W84' // Object.is equality
+
+Expected: "W84"
+Received: "231bc716d133"
+
+ ❯ test/growth/s5ab/beside-towns.ts:68:58
+     66|     }
+     67|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+     68|     if (kept.whole !== undefined) expect(roadsDigest(g)).toBe(kept.who…
+       |                                                          ^
+     69|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     70|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-4.test.ts > later main roads, to the point > relief-60 CITY 15: in a strip between wall and river the later roads keep off the foot as off the ground beside a road; a fork tries no place at the frame beside a road
+AssertionError: expected '2df9623f98e8' to be 'W15' // Object.is equality
+
+Expected: "W15"
+Received: "2df9623f98e8"
+
+ ❯ test/growth/s5ab/beside-towns.ts:68:58
+     66|     }
+     67|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+     68|     if (kept.whole !== undefined) expect(roadsDigest(g)).toBe(kept.who…
+       |                                                          ^
+     69|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     70|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-4.test.ts > later main roads, to the point > relief-60 CITY 20: a fork of 600 m stands beside no other for a way five times as long
+AssertionError: expected '0def68b380a4' to be 'W20' // Object.is equality
+
+Expected: "W20"
+Received: "0def68b380a4"
+
+ ❯ test/growth/s5ab/beside-towns.ts:68:58
+     66|     }
+     67|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+     68|     if (kept.whole !== undefined) expect(roadsDigest(g)).toBe(kept.who…
+       |                                                          ^
+     69|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     70|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/beside-towns-4.test.ts > later main roads, to the point > relief-3000 CITY 79: a last road leaves by its own place, for another start is asked for a fork alone whose pick finds no road at any
+AssertionError: expected '12ad7b1f5b1a' to be 'W79' // Object.is equality
+
+Expected: "W79"
+Received: "12ad7b1f5b1a"
+
+ ❯ test/growth/s5ab/beside-towns.ts:68:58
+     66|     }
+     67|     if (kept.same !== undefined) expect(roadsDigest(g)).toBe(kept.same…
+     68|     if (kept.whole !== undefined) expect(roadsDigest(g)).toBe(kept.who…
+       |                                                          ^
+     69|     if (kept.second !== undefined) expect(roadsDigest({ ...g, stages: …
+     70|     if (kept.clear !== undefined) for (const st of later) if (st.walle…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 7 skipped (11)
+   Start at  07:00:58
+   Duration  78.67s (tests 95%, transform 4%, import 1%)
+

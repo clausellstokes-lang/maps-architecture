@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/on-road.test.ts (16 tests | 1 failed) 70656ms
+   ❯ a road of the last stage with no place to fork at (2)
+     × that has no way on ends on a standing one, though it leaves one outside the edge 3857ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (16)
+   Start at  06:44:48
+   Duration  74.04s (tests 96%, transform 4%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 321613984 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=321613984 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/on-road.test.ts > a road of the last stage with no place to fork at > that has no way on ends on a standing one, though it leaves one outside the edge
+AssertionError: expected [ false, …(2) ] to deeply equal [ false, [], [ [ false, true ] ] ]
+
+- Expected
++ Received
+
+  [
+    false,
+-   [],
+    [
+-     [
+-       false,
+-       true,
++     {
++       "pick": 0,
++       "stage": 2,
++       "why": "outer",
++     },
+    ],
+-   ],
++   [],
+  ]
+
+ ❯ test/growth/s5ab/on-road.test.ts:254:87
+    252|     const t = last(3_000);
+    253|     const st = t.step();
+    254|     expect([st.walled, st.unserved, st.roads.map((r) => [r.forked, r.p…
+       |                                                                                       ^
+    255|     ended(t, st, st.roads[0], null);
+    256|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

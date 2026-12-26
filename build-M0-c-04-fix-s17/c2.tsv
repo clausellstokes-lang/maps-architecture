@@ -1,0 +1,169 @@
+town	pairs45	m45	pairs100	m100	pairs130	m130	gates stand/asked by wall	left out	ends on another	streets off a gate	left one vertex	m at the foot of a wall	S5 ms	against base
+river-9	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	8652	moved side1
+river-16	0	0	0	0	0	0	5/5 7/7	-	0	0	0	0	7430	moved side1 fork1
+river-20	0	0	0	0	0	0	4/4 8/8	-	1	0	0	12	8255	moved side1 fork1
+river-30	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	9584	moved fork1
+river-36	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	8167	moved side1
+river-84	0	0	0	0	0	0	5/5 7/7	-	1	0	0	0	8113	moved side1 fork1
+relief-60-1	0	0	0	0	0	0	5/5 7/7	-	1	0	0	5	11770	moved side1 fork1
+relief-60-15	0	0	0	0	1	412	4/4 6/7	-	1	0	0	349	10207	moved side2 fork2
+relief-60-16	0	0	0	0	0	0	5/5 8/8	-	1	0	0	100	9939	moved side2 fork1
+relief-60-83	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	13310	same 
+relief-60c-1	0	0	0	0	0	0	5/5 6/7	invalid	2	0	0	1	10521	moved side1 none1
+relief-3000-1	0	0	1	1165	1	1236	6/6 8/8	-	5	0	0	0	23075	moved side4 none2 fork1
+relief-3000-3	0	0	0	0	0	0	4/4 8/8	-	3	0	0	24	13087	moved side3
+relief-3000-11	2	1862	2	2660	3	3259	2/8	-	0	0	0	0	6342	moved none8 fork2
+relief-3000-16	0	0	0	0	0	0	4/5 8/8	-	7	0	0	6	14944	moved side3 none4
+relief-3000-79	1	168	0	0	1	443	5/8	-	0	0	0	0	3600	moved fork1
+flat-1	0	0	0	0	0	0	6/6 8/8	-	0	0	0	0	7682	same 
+flat-2	0	0	0	0	0	0	8/8	-	0	0	0	0	3065	same 
+flat-3	0	0	0	0	0	0	4/4 8/8	-	1	0	0	0	7285	moved side1 fork1
+flat-4	0	0	0	0	0	0	8/8	-	0	0	0	0	2988	same 
+flat-5	0	0	0	0	0	0	8/8	-	0	0	0	0	3372	same 
+flat-6	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	7452	same 
+flat-7	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	7309	same 
+flat-8	0	0	0	0	0	0	6/6 7/8	-	1	0	0	31	7536	moved side1
+flat-9	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	8246	moved fork1
+flat-10	0	0	0	0	0	0	8/8	-	0	0	0	0	3530	same 
+flat-11	0	0	0	0	0	0	8/8	-	0	0	0	0	3366	same 
+flat-12	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	7982	same 
+flat-13	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	7286	moved fork1
+flat-14	0	0	0	0	0	0	8/8	-	0	0	0	0	3582	same 
+flat-15	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	9134	same 
+river-1	0	0	0	0	0	0	6/6 8/8	-	0	0	0	10	8175	same 
+river-2	0	0	0	0	0	0	8/8	-	0	0	0	0	3388	same 
+river-3	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	9653	moved fork1
+river-4	0	0	0	0	0	0	8/8	-	0	0	0	0	3198	same 
+river-5	0	0	0	0	0	0	8/8	-	0	0	0	0	4354	moved fork1
+river-6	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	8173	same 
+river-7	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	7430	same 
+river-8	0	0	0	0	0	0	6/6 8/8	-	1	0	0	0	9616	moved side1
+river-10	0	0	0	0	0	0	8/8	-	0	0	0	0	3355	same 
+river-11	0	0	0	0	0	0	8/8	-	0	0	0	0	3343	same 
+river-12	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	8259	same 
+river-13	0	0	0	0	0	0	4/4 7/7	-	0	0	0	0	9267	same 
+river-14	0	0	0	0	0	0	8/8	-	0	0	0	0	3845	same 
+river-15	0	0	0	0	0	0	5/5 8/8	-	0	0	0	18	8385	same 
+river-17	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	9253	same 
+river-18	0	0	0	0	0	0	8/8	-	0	0	0	0	3463	same 
+river-19	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	9328	moved r31
+river-21	0	0	0	0	1	437	5/5 8/8	-	0	0	0	0	12246	moved side1 fork1
+river-22	0	0	0	0	0	0	8/8	-	0	0	0	0	5095	same 
+river-23	0	0	0	0	0	0	4/4 6/7	-	0	0	0	0	9403	same 
+river-24	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	10315	moved fork1
+river-25	0	0	0	0	0	0	5/5 8/8	-	1	0	0	0	9269	moved side1
+river-26	0	0	0	0	0	0	8/8	-	0	0	0	0	3604	same 
+river-27	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	9131	same 
+river-28	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	9052	moved fork2
+river-29	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	8649	same 
+river-31	0	0	0	0	0	0	4/4 6/7	-	0	0	0	48	12329	moved fork1
+river-32	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	9982	moved fork1
+river-33	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	9916	same 
+river-34	0	0	0	0	0	0	7/7	-	0	0	0	0	5708	same 
+river-35	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	10658	moved fork1
+river-37	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	10544	same 
+river-38	0	0	0	0	0	0	6/6 8/8	-	0	0	0	10	44694	moved fork1
+river-39	0	0	0	0	0	0	4/4 8/8	-	0	0	0	45	19391	same 
+river-40	0	0	0	0	0	0	5/5 8/8	-	0	0	0	13	19756	same 
+river-41	0	0	0	0	0	0	8/8	-	0	0	0	0	3024	same 
+river-42	0	0	0	0	0	0	7/7	-	0	0	0	0	3261	same 
+river-43	0	0	0	0	0	0	4/4 8/8	-	1	0	0	24	10096	moved fork1 side1
+river-44	0	0	0	0	0	0	8/8	-	0	0	0	0	3359	same 
+river-45	0	0	0	0	0	0	6/6 8/8	-	0	0	0	0	6830	same 
+river-46	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	8810	same 
+river-47	0	0	0	0	0	0	8/8	-	0	0	0	0	3561	moved fork1
+river-48	0	0	0	0	0	0	5/5 8/8	-	1	0	0	0	7224	moved side1
+river-49	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	7236	moved fork1
+river-50	0	0	0	0	0	0	8/8	-	0	0	0	0	2889	same 
+river-51	0	0	0	0	0	0	5/5 8/8	-	0	0	0	13	6989	same 
+river-52	0	0	0	0	0	0	8/8	-	0	0	0	0	2682	same 
+river-53	0	0	0	0	0	0	6/6 8/8	-	0	0	0	0	7745	same 
+river-54	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	8545	same 
+river-55	0	0	0	0	0	0	6/6 8/8	-	0	0	0	0	7654	same 
+river-56	0	0	0	0	0	0	8/8	-	0	0	0	0	3176	same 
+river-57	0	0	0	0	0	0	8/8	-	0	0	0	0	3197	same 
+river-58	0	0	0	0	0	0	8/8	-	0	0	0	0	3669	same 
+river-59	0	0	0	0	0	0	8/8	-	0	0	0	0	3792	same 
+river-60	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	7527	same 
+relief-60-2	0	0	0	0	0	0	8/8	-	0	0	0	0	3016	same 
+relief-60-3	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	10038	moved fork1
+relief-60-4	0	0	0	0	0	0	8/8	-	0	0	0	0	3186	same 
+relief-60-5	0	0	0	0	0	0	8/8	-	0	0	0	0	4646	moved fork1
+relief-60-6	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	9856	same 
+relief-60-7	0	0	0	0	0	0	4/4 8/8	-	0	0	0	2	6872	same 
+relief-60-8	0	0	0	0	0	0	6/6 7/8	-	0	0	0	0	7832	same 
+relief-60-9	0	0	0	0	0	0	4/4 7/7	-	0	0	0	0	10324	moved fork1
+relief-60-10	0	0	0	0	0	0	8/8	-	0	0	0	0	3461	same 
+relief-60-11	0	0	0	0	0	0	7/7	-	0	0	0	0	3690	moved fork1
+relief-60-12	0	0	0	0	0	0	4/4 6/7	-	0	0	0	0	8445	moved fork1
+relief-60-13	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	10819	same 
+relief-60-14	0	0	0	0	0	0	8/8	-	0	0	0	0	3482	same 
+relief-60-17	0	0	0	0	0	0	4/4 7/7	-	0	0	0	0	7857	same 
+relief-60-18	0	0	0	0	0	0	8/8	-	0	0	0	0	2813	same 
+relief-60-19	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	7662	same 
+relief-60-20	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	10322	moved fork1
+relief-60-21	0	0	0	0	0	0	5/5 8/8	-	0	0	0	8	8039	same 
+relief-60-22	0	0	0	0	0	0	8/8	-	0	0	0	0	3100	same 
+relief-60-23	0	0	0	0	0	0	4/4 8/8	-	0	0	0	71	8073	same 
+relief-60-24	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	7786	same 
+relief-60-25	0	0	0	0	0	0	5/5 8/8	-	1	0	0	0	9196	moved side2
+relief-60-26	0	0	0	0	0	0	8/8	-	0	0	0	0	2380	same 
+relief-60-27	0	0	0	0	0	0	4/4 8/8	-	1	0	0	6	6740	moved side1
+relief-60-28	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	5724	same 
+relief-60-29	0	0	0	0	0	0	5/5 8/8	-	2	0	0	0	5944	moved side2
+relief-60-30	0	0	0	0	0	0	4/4 8/8	-	0	0	0	6	7255	moved fork1
+relief-60c-2	0	0	0	0	0	0	8/8	-	0	0	0	0	2532	same 
+relief-60c-3	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	9521	moved fork1
+relief-60c-4	0	0	0	0	0	0	8/8	-	0	0	0	0	2682	same 
+relief-60c-5	0	0	0	0	0	0	8/8	-	0	0	0	0	3252	moved fork1
+relief-60c-6	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	7633	same 
+relief-60c-7	0	0	0	0	0	0	4/4 8/8	-	0	0	0	2	5861	same 
+relief-60c-8	0	0	0	0	0	0	6/6 7/8	-	0	0	0	0	7919	same 
+relief-60c-9	0	0	0	0	0	0	4/4 8/8	-	0	0	0	0	7753	moved side1 fork1
+relief-60c-10	0	0	0	0	0	0	8/8	-	0	0	0	0	2973	same 
+relief-60c-11	0	0	0	0	1	532	7/7	-	0	0	0	0	2985	moved fork1
+relief-60c-12	0	0	0	0	0	0	4/4 6/7	-	0	0	0	0	7243	same 
+relief-60c-13	0	0	0	0	0	0	4/4 7/7	-	0	0	0	0	7214	moved fork2
+relief-60c-14	0	0	0	0	0	0	8/8	-	0	0	0	0	3015	same 
+relief-60c-15	0	0	0	0	1	406	4/4 6/7	-	2	0	0	424	8730	moved side3 fork3
+relief-60c-16	0	0	0	0	0	0	5/5 8/8	-	1	0	0	96	7445	moved side2 fork1
+relief-60c-17	0	0	0	0	0	0	4/4 7/7	-	0	0	0	0	6799	same 
+relief-60c-18	0	0	0	0	0	0	8/8	-	0	0	0	0	2898	same fork1
+relief-60c-19	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	7547	same 
+relief-60c-20	0	0	0	0	0	0	4/4 8/8	-	1	0	0	0	9442	moved side1 fork1
+relief-60c-21	0	0	0	0	0	0	5/5 8/8	-	0	0	0	8	7780	same 
+relief-60c-22	0	0	0	0	0	0	8/8	-	0	0	0	0	2722	same 
+relief-60c-23	0	0	0	0	0	0	4/4 8/8	-	0	0	0	22	7660	same 
+relief-60c-24	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	7329	same 
+relief-60c-25	1	230	0	0	0	0	5/5 8/8	-	1	0	0	0	7101	moved side1
+relief-60c-26	0	0	0	0	0	0	8/8	-	0	0	0	0	2180	same 
+relief-60c-27	0	0	0	0	0	0	4/4 8/8	-	1	0	0	6	6150	moved side1
+relief-60c-28	0	0	0	0	0	0	5/5 8/8	-	0	0	0	0	6588	same 
+relief-60c-29	0	0	0	0	0	0	5/5 8/8	-	2	0	0	0	5936	moved side2
+relief-60c-30	0	0	0	0	0	0	4/4 8/8	-	0	0	0	6	8351	moved fork1
+relief-3000-2	0	0	0	0	0	0	4/8	-	0	0	0	0	3601	same 
+relief-3000-4	0	0	0	0	0	0	5/8	-	0	0	0	0	3480	same 
+relief-3000-5	0	0	1	552	2	2467	4/8	-	0	0	0	0	4933	same fork1
+relief-3000-6	0	0	0	0	2	1075	3/4 8/8	-	3	1	0	0	10245	moved side3
+relief-3000-7	0	0	0	0	0	0	4/4 8/8	-	4	0	0	0	10035	moved side4
+relief-3000-8	2	1145	1	982	3	1901	5/6 8/8	-	7	0	0	0	20617	moved side4 none3 r31
+relief-3000-9	0	0	0	0	0	0	4/4 8/8	-	4	0	0	13	7971	moved side4
+relief-3000-10	0	0	0	0	0	0	6/8	-	0	2	0	0	3124	same 
+relief-3000-12	0	0	0	0	0	0	5/5 8/8	-	2	0	0	9	10784	moved side2
+relief-3000-13	0	0	0	0	0	0	4/5 8/8	-	4	0	0	48	13082	moved side4
+relief-3000-14	0	0	0	0	1	419	7/8	-	0	0	0	0	3040	same 
+relief-3000-15	0	0	0	0	0	0	5/5 8/8	-	4	0	0	0	7416	moved side4
+relief-3000-17	0	0	0	0	0	0	4/4 8/8	-	4	0	0	0	7441	moved side4 fork2
+relief-3000-18	0	0	0	0	0	0	5/8	-	0	0	0	0	2612	same 
+relief-3000-19	0	0	0	0	0	0	5/5 8/8	-	4	0	0	34	9711	moved side3 none1 fork1
+relief-3000-20	0	0	0	0	0	0	4/4 8/8	-	4	1	0	3	14501	moved side4
+relief-3000-21	0	0	0	0	0	0	5/5 8/8	-	5	0	0	15	12058	moved side5
+relief-3000-22	2	1571	2	2144	3	2676	4/8	-	0	0	0	0	4002	same fork2
+relief-3000-23	0	0	0	0	0	0	4/4 8/8	-	3	0	0	12	9536	moved side3
+relief-3000-24	0	0	0	0	0	0	5/5 8/8	-	4	0	0	0	10948	moved side4 fork1
+relief-3000-25	1	223	0	0	0	0	4/5 8/8	-	4	0	0	0	12674	moved side4 fork1
+relief-3000-26	0	0	0	0	0	0	6/8	-	0	0	0	0	2819	same 
+relief-3000-27	0	0	0	0	0	0	3/4 8/8	-	4	0	0	14	9350	moved side4
+relief-3000-28	0	0	0	0	0	0	5/5 8/8	-	4	1	0	0	8029	moved side4
+relief-3000-29	0	0	0	0	0	0	4/5 8/8	-	5	0	0	0	8938	moved side2 none3
+relief-3000-30	1	354	1	581	1	987	4/4 8/8	-	4	0	0	0	11195	moved side4

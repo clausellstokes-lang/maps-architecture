@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/on-road.test.ts (16 tests | 1 failed) 9720ms
+   ❯ a gate shut in by a standing road, its way to the frame closed (6)
+     × not on a vertex 90 m from another gate, but on the next; at 115 m on that one 3793ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (16)
+   Start at  06:36:13
+   Duration  14.14s (tests 70%, transform 26%, import 4%)
+
+  Transform  |layout| transforming modules took 3.57s · 26% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 402620467 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=402620467 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/on-road.test.ts > a gate shut in by a standing road, its way to the frame closed > not on a vertex 90 m from another gate, but on the next; at 115 m on that one
+AssertionError: expected { x: 28960, y: -28960 } to deeply equal { x: 60000, y: -29000 }
+
+- Expected
++ Received
+
+  {
+-   "x": 60000,
+-   "y": -29000,
++   "x": 28960,
++   "y": -28960,
+  }
+
+ ❯ ended test/growth/s5ab/on-road.test.ts:55:40
+     53|   const others = stoodBefore(t.state, st, r);
+     54|   if (r.to === undefined) throw new Error('on-road.test: the road runs…
+     55|   if (vertex !== null) expect(r.to.at).toEqual(at(vertex));
+       |                                        ^
+     56|   expect(r.to.way).toBe(way);
+     57|   expect(r.points[r.points.length - 1]).toEqual(r.to.at);
+ ❯ test/growth/s5ab/on-road.test.ts:98:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/on-road.test.ts (17 tests | 1 failed) 48656ms
+   ❯ two gates shut in by one road (1)
+     × each nearest to one and the same vertex: the first ends there, the second on another 3107ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (17)
+   Start at  07:04:24
+   Duration  52.87s (tests 92%, transform 6%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 474188588 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=474188588 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/on-road.test.ts > two gates shut in by one road > each nearest to one and the same vertex: the first ends there, the second on another
+AssertionError: expected [ 'junction:3', 'junction:5' ] to deeply equal [ 'junction:3' ]
+
+- Expected
++ Received
+
+  [
+    "junction:3",
++   "junction:5",
+  ]
+
+ ❯ ended test/growth/s5ab/on-road.test.ts:70:119
+     68|     if (!isVertexLive(p, v) || p.vertices.x[v] !== r.to.at.x || p.vert…
+     69|     there += 1;
+     70|     expect(rowsOn(p, 'vertex', v).map((x) => rowKey(p, x)).filter((k) …
+       |                                                                                                                       ^
+     71|   }
+     72|   expect(there).toBe(1);
+ ❯ test/growth/s5ab/on-road.test.ts:171:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

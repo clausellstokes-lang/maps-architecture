@@ -1,0 +1,1 @@
+RED on-road: ['× each nearest to one and the same vertex: the first ends there, the second on another 3107ms'] ["AssertionError: expected [ 'junction:3', 'junction:5' ] to deeply equal [ 'junction:3' ]"]

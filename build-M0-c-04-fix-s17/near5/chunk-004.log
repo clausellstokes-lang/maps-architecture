@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/districts/q217.test.ts (33 tests) 36979ms
+   ✓ the bars on real towns (M0-c-04’s three stages, two enceintes; §16 M0 (e)) (3)
+     ✓ growthRun seed 1: |L − N_d| ≤ 1 inside the last wall, the wards’ median below the town’s, no face unowned 16869ms
+     ✓ growthRun seed 2: |L − N_d| ≤ 1 inside the last wall, the wards’ median below the town’s, no face unowned 4803ms
+     ✓ growthRun seed 3: |L − N_d| ≤ 1 inside the last wall, the wards’ median below the town’s, no face unowned 12983ms
+   ✓ a scrap at the stage: its strip owns it, no seam names it, S8 cuts nothing in it (3)
+     ✓ the strip of its own side, else the one across the wall line; counted with its faces, those across the wall apart; `unowned` 0 and containment 100 % 371ms
+     ✓ S8 on every district: none refused, lanes and blocks laid, and neither in the scrap 1335ms
+ ✓ |layout| test/districts/ribbon.test.ts (21 tests) 2514ms
+   ✓ LINE 1: the perimeter round a ribbon is the ribbon’s own edge (8)
+     ✓ the same boundary round no ribbon keeps the cell’s 50 m, whatever walls stand; `ribbon` false and an empty `loose` are nothing 362ms
+ ✓ |layout| test/districts/q133.test.ts (8 tests) 90400ms
+   ✓ Q133 and Q122’s S6 class: the captured perimeter inputs stand on their rungs (C-0458) (7)
+     ✓ the remaining captured inputs of the long run stand on the rung the fixture names 425ms
+   ✓ Q133: the long run’s eight seeds derive through S6 and commit (the base pipeline, S8 dropped) (1)
+     ✓ seeds 73 195 243 253 310 476 751 999: no bug, S6's districts hold every coarse face inside a simple perimeter; which is the last stage's own edge with the land inside the last wall 89320ms
+ ✓ |layout| test/districts/ribbon-towns.test.ts (4 tests) 33825ms
+   ✓ flat CITY with the rings a seed draws, S1 to S6 (3)
+     ✓ seed 1: the last stage’s districts hold its land, less what of the strips lies on it, and no more 16284ms
+     ✓ seeds 1 and 3: the law’s number of districts inside the last wall, give or take one; those outside named apart; none on two sides 15279ms
+   ✓ a ribbon S5d’s top-up grew (1)
+     ✓ is still the perimeter, with the land inside the last wall: the boundary made anew keeps its mark, and S6 is told 2240ms
+ ✓ |layout| test/districts/seeds.test.ts (4 tests) 94ms
+ ✓ |layout| test/districts/quarters.test.ts (6 tests) 7ms
+
+ Test Files  6 passed (6)
+      Tests  76 passed (76)
+   Start at  06:45:48
+   Duration  171.05s (tests 96%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-c-04-fix-s17/near5/chunk-004.json

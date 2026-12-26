@@ -1,0 +1,87 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 3 failed) 99245ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     × the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 10126ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     × N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 2438ms
+     × a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2) 3644ms
+ ❯ |layout| test/growth/s5ab/towns-named.test.ts (13 tests | 1 failed) 212949ms
+   ❯ a share of 0.45 outside, on ten towns (10)
+     × river 8: no land of a road farther out than 1 225 m, and none short 30253ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the CITY fixture > the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled
+AssertionError: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ test/growth/s5ab/growth.test.ts:43:24
+     41|     if (s1.boundary !== null) expect(withPins(s1.boundary, []).set.sel…
+     42|     // Stage 2: N_2 = 8 by the land law on 220 ha, c = 7 (S4's seven a…
+     43|     expect(s2.count.n).toBe(8);
+       |                        ^
+     44|     expect(s2.crossings.length).toBe(7);
+     45|     expect(s2.roads.length).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1)
+AssertionError: expected 1 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 1
+
+ ❯ test/growth/s5ab/growth.test.ts:302:62
+    300|     expect(s2.count.n).toBeLessThanOrEqual(s2.crossings.length);
+    301|     expect([s2.picks.length, s2.short, s2.roads.length]).toEqual([0, 0…
+    302|     expect(s2.gates.filter((x) => x.kind === 'main').length).toBe(s2.c…
+       |                                                              ^
+    303|   });
+    304|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/growth.test.ts > S5a / S5b on the frames whose stages take the other branches > a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 2: stage 2: N_k 7 is not the land law on 199.9977416864688 ha",
++ ]
+
+ ❯ test/growth/s5ab/growth.test.ts:308:27
+    306|     // The land shared evenly: with one great suburb seed 2's ring has…
+    307|     const g = grow(flatFixture(2, { frameAreaHa: 240, walledHa: 200, .…
+    308|     expect(violations(g)).toEqual([]);
+       |                           ^
+    309|     const s3 = g.growth.stages[2];
+    310|     expect(s3.boundary?.capped).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-named.test.ts > a share of 0.45 outside, on ten towns > river 8: no land of a road farther out than 1 225 m, and none short
+AssertionError: expected 16915010330.371056 to be greater than 17800000000
+ ❯ test/growth/s5ab/towns-named.test.ts:67:43
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 39 passed (43)
+   Start at  07:57:47
+   Duration  216.19s (tests 98%, transform 2%)
+

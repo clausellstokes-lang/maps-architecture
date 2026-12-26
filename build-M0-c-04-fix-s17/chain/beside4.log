@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  07:51:48
+   Duration  57.86s (tests 95%, transform 5%, import 1%)
+

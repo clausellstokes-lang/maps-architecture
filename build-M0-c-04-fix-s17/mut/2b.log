@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/on-road.test.ts (16 tests | 1 failed) 25495ms
+   ❯ a gate shut in by a standing road, its way to the frame closed (6)
+     × nor on one 50 m beyond the edge; at 70 m on that one 3825ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (16)
+   Start at  06:35:42
+   Duration  29.99s (tests 86%, transform 12%, import 2%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 463735322 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=463735322 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/on-road.test.ts > a gate shut in by a standing road, its way to the frame closed > nor on one 50 m beyond the edge; at 70 m on that one
+AssertionError: expected 3944.6285041807582 to be greater than or equal to 6000
+ ❯ ended test/growth/s5ab/on-road.test.ts:58:37
+     56|   expect(r.to.way).toBe(way);
+     57|   expect(r.points[r.points.length - 1]).toEqual(r.to.at);
+     58|   expect(ringDist(r.to.at, t.edge)).toBeGreaterThanOrEqual(6_000);
+       |                                     ^
+     59|   expect(off(r.to.at, r.pick.at)).toBeGreaterThan(10_000);
+     60|   expect(angleAtEnd(r, others)).toBeGreaterThanOrEqual(30);
+ ❯ test/growth/s5ab/on-road.test.ts:120:7
+ ❯ test/growth/s5ab/on-road.test.ts:116:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

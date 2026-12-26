@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/own-vertex.test.ts (6 tests | 1 failed) 2674ms
+   ❯ a walled stage: a road, the one vertex near both of two gates (3)
+     × the next vertex 45 m on: the second road leaves there 2644ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (6)
+   Start at  06:50:01
+   Duration  11.56s (import 39%, transform 37%, tests 24%)
+
+  Transform  |layout| transforming modules took 4.16s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 526712362 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=526712362 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/own-vertex.test.ts > a walled stage: a road, the one vertex near both of two gates > the next vertex 45 m on: the second road leaves there
+AssertionError: expected [ { x: 16263, y: -16263 }, …(1) ] to deeply equal [ { x: 16263, y: -16263 }, …(1) ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,9 @@
+    {
+      "x": 16263,
+      "y": -16263,
+    },
+    {
+-     "x": 19445,
+-     "y": -19445,
++     "x": -18385,
++     "y": 18385,
+    },
+  ]
+
+ ❯ test/growth/s5ab/own-vertex.test.ts:22:44
+     20|     const st = ring(a, b).step();
+     21|     expect(st.unserved).toEqual([]);
+     22|     expect(st.roads.map((r) => r.from.at)).toEqual([xy(a), xy(b)]);
+       |                                            ^
+     23|     expect(st.redraws).toBe(0);
+     24|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

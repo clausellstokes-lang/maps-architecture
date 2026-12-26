@@ -1,0 +1,10 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -413237259 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-413237259 draws the same cases (Q96, C-0057)
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 6 skipped (7)
+   Start at  06:16:05
+   Duration  45.73s (tests 88%, transform 10%, import 2%)
+

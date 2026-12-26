@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s17/plat
+
+ ❯ |layout| test/growth/s5ab/fork-ends.test.ts (5 tests | 1 failed) 17ms
+   ❯ a fork that would run beside the road it leaves (4)
+     × stands where the land is open 135 m to either side alone, as between two waters 14ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (5)
+   Start at  06:51:55
+   Duration  6.47s (import 56%, transform 44%)
+
+  Transform  |layout| transforming modules took 2.75s · 44% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 18514895 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=18514895 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/fork-ends.test.ts > a fork that would run beside the road it leaves > stands where the land is open 135 m to either side alone, as between two waters
+AssertionError: expected 378.7765755470755 to be greater than 450
+ ❯ test/growth/s5ab/fork-ends.test.ts:32:23
+     30|
+     31|   it('stands where the land is open 135 m to either side alone, as bet…
+     32|     expect(first.run).toBeGreaterThan(450);
+       |                       ^
+     33|     expect(endOf(first.r).x).toBe(150_000);
+     34|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
