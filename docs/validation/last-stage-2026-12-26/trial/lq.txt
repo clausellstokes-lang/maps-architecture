@@ -1,0 +1,8 @@
+flat 8
+relief-3000 18
+relief-60 15
+relief-60 31
+relief-60 38
+relief-60 52
+relief-60 8
+river 52
