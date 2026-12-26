@@ -1,0 +1,147 @@
+cone 0.3 2 new 942ffb861477a69a old split b97d73e814379b79
+cone 0.3 7 new d8007f27e7dc9428 old split c26681de23437517
+cone 0.6 6 new 62db440e3c99c7f2 old split dad8020af1ef4b3f
+cone 0.3 1 near laid [0,0,4979] solved [[15418,43],[24789,42],[37322,46]] meet 3
+cone 0.3 2 near laid [0,0,0,0] solved [[17407,42],[58809,27],[16222,40],[21483,36]] meet 1
+cone 0.3 3 near laid [0,0] solved [[17629,32],[12407,39]] meet 0
+cone 0.3 4 near laid [0,0,0,0] solved [[34025,44],[35677,45],[50780,38],[32814,46]] meet 3
+cone 0.3 5 near laid [0,0,0,0] solved [[36063,47],[33726,43],[23416,40],[9502,54]] meet 2
+cone 0.3 6 near laid [0,0] solved [[48779,37],[35681,48]] meet 1
+cone 0.3 7 near laid [0,0] solved [[34348,28],[35174,28]] meet 1
+cone 0.3 8 near laid [0,0,5079] solved [[4833,19],[0,31],[43278,37]] meet 1
+cone 0.3 9 near laid [0,0] solved [[31400,30],[14463,42]] meet 0
+cone 0.3 10 near laid [0,0,0,0] solved [[40855,45],[4407,43],[28129,40],[58669,53]] meet 2
+cone 0.3 11 near laid [0,0,0,0] solved [[9499,28],[9697,36],[18753,42],[30183,32]] meet 3
+cone 0.3 12 near laid [0,0] solved [[18924,52],[41991,52]] meet 1
+cone 0.6 1 near laid [0,0,5161] solved [[70856,50],[52080,58],[79311,64]] meet 3
+cone 0.6 2 near laid [0,0,0,5225] solved [[66384,43],[32359,49],[79368,43],[67487,47]] meet 3
+cone 0.6 3 near laid [0,14177] solved [[79379,55],[98819,57]] meet 1
+cone 0.6 4 near laid [0,0,0,4769] solved [[54229,52],[65729,54],[78872,45],[122104,62]] meet 6
+cone 0.6 5 near laid [0,0,0,0] solved [[62989,50],[43709,46],[68168,63],[67170,54]] meet 6
+cone 0.6 6 near laid [0,0] solved [[53712,58],[60905,44]] meet 0
+cone 0.6 7 near laid [0,0] solved [[50513,41],[61299,45]] meet 1
+cone 0.6 8 near laid [0,0,0] solved [[55160,41],[54677,43],[69642,34]] meet 1
+cone 0.6 9 near laid [0,0] solved [[26169,41],[62055,42]] meet 1
+cone 0.6 10 near laid [0,0,0,0] solved [[69833,63],[45564,67],[47549,67],[95789,52]] meet 6
+cone 0.6 11 near laid [0,0,0,0] solved [[65431,53],[48190,52],[65498,42],[39816,39]] meet 6
+cone 0.6 12 near laid [0,0] solved [[119168,62],[71956,64]] meet 1
+cone 1 1 near laid [0,12694,12694] solved [[138970,38],[109206,38],[84932,45]] meet 3
+cone 1 2 near laid [0,0,0,7006] solved [[121932,37],[80047,43],[54041,41],[91135,41]] meet 6
+cone 1 3 near laid [0,14177] solved [[103144,44],[106863,49]] meet 1
+cone 1 4 near laid [0,0,0,10087] solved [[71240,44],[108488,40],[114382,41],[128141,48]] meet 6
+cone 1 5 near laid [0,0,4354,0] solved [[128041,48],[89980,39],[108912,34],[74146,50]] meet 3
+cone 1 6 near laid [129056,85467] solved [[129056,48],[59962,44]] meet 1
+cone 1 7 near laid [0,0] solved [[87796,38],[64720,40]] meet 1
+cone 1 8 near laid [0,0,14543] solved [[77951,34],[52583,34],[96733,34]] meet 3
+cone 1 9 near laid [0,0] solved [[98525,29],[86966,28]] meet 1
+cone 1 10 near laid [2302,2302,2302,2302] solved [[129612,49],[146630,57],[93921,49],[77499,44]] meet 6
+cone 1 11 near laid [0,0,0,0] solved [[42503,28],[103464,33],[133444,32],[40801,43]] meet 3
+cone 1 12 near laid [136583,114124] solved [[148488,60],[81969,50]] meet 1
+cone 2 1 near laid [25689,16205,16205] solved [[207139,41],[132455,48],[109774,45]] meet 3
+cone 2 2 near laid [0,0,4309,5749] solved [[94677,29],[158890,37],[145354,31],[163433,30]] meet 2
+cone 2 3 near laid [10506,4305] solved [[120647,42],[132841,32]] meet 1
+cone 2 4 near laid [0,0,0,10087] solved [[160739,35],[119474,40],[153925,47],[156943,42]] meet 6
+cone 2 5 near laid [0,0,0,0] solved [[158929,43],[138300,45],[130473,38],[111726,52]] meet 3
+cone 2 6 near laid [160617,145341] solved [[160618,49],[182954,44]] meet 1
+cone 2 7 near laid [0,0] solved [[105306,34],[115426,28]] meet 1
+cone 2 8 near laid [7565,7565,7565] solved [[142764,43],[103709,34],[153810,41]] meet 3
+cone 2 9 near laid [0,0] solved [[126432,29],[158270,35]] meet 1
+cone 2 10 near laid [100497,63376,78559,63376] solved [[185698,45],[128543,48],[135777,46],[218890,46]] meet 6
+cone 2 11 near laid [0,4626,0,10377] solved [[139139,44],[210301,44],[214683,45],[79428,38]] meet 6
+cone 2 12 near laid [117739,166537] solved [[160699,44],[201256,50]] meet 0
+flat 1 steps back [false,false,false,true,false,false] digest 774a336f6597b729 land 105.87160561264763
+flat 2 steps back [true,false,false,false,true,false,false,false] digest 2d2724dfc52058aa land 220.02457914898395
+flat 3 steps back [false,true,false,false] digest 782ba44c80c234cd land 54.50547385068311
+flat 4 steps back [false,false,false,false,false,false,false,false] digest 08e5e75d4e400e96 land 220.02457914898395
+flat 5 steps back [false,false,true,false,false,false,false,false] digest 957bd3f1cd8a6729 land 220.02457914898395
+flat 6 steps back [false,false,false,false] digest 3fcfcc67ad2c8d7a land 52.61104327990465
+flat beside hits [[57,5,0],[65,6,0],[149,3,0],[237,4,0],[298,6,0]]
+tilt 1 even [] plain []
+tilt 2 even ["redraw:4","redraw:7","redraw:7","redraw:7","drop:7","reroute:6"] plain ["redraw:6","redraw:7","redraw:7","redraw:7","reroute:6"]
+tilt 3 even [] plain ["redraw:3","redraw:3","redraw:3","drop:3"]
+tilt 4 even ["redraw:5","redraw:5","redraw:6","redraw:6","redraw:6","drop:6","reroute:1"] plain ["redraw:5","redraw:5","redraw:6","redraw:6","redraw:6","drop:6","redraw:4","redraw:7","reroute:1"]
+tilt 5 even [] plain []
+tilt 6 even [] plain []
+tilt 7 even [] plain []
+tilt 8 even ["reroute:5"] plain []
+tilt 9 even [] plain []
+tilt 10 even ["reroute:2","reroute:3"] plain ["reroute:7"]
+tilt 11 even ["reroute:5"] plain ["redraw:5","redraw:5","reroute:6"]
+tilt 12 even [] plain ["redraw:2","redraw:3","redraw:3","redraw:3","drop:3","redraw:4","redraw:4"]
+tilt 13 even [] plain ["reroute:3"]
+tilt 14 even ["redraw:7","redraw:7","redraw:7","drop:7","reroute:6"] plain ["redraw:4"]
+tilt 15 even ["reroute:0"] plain ["redraw:2","redraw:2","redraw:2","drop:2"]
+tilt 16 even ["reroute:2"] plain ["redraw:4"]
+tilt 17 even [] plain ["reroute:0"]
+tilt 18 even ["redraw:6","redraw:6","redraw:7","redraw:7","redraw:7","drop:7","reroute:6"] plain ["redraw:4","redraw:5","redraw:5","redraw:5","drop:5","redraw:6","redraw:7","redraw:7","redraw:7","drop:7"]
+tilt 19 even ["redraw:4"] plain []
+tilt 20 even [] plain []
+tilt 21 even [] plain []
+tilt 22 even [] plain ["redraw:7","redraw:7","redraw:7","drop:7"]
+tilt 23 even [] plain ["redraw:2","redraw:2","redraw:3","redraw:3","redraw:3"]
+tilt 24 even [] plain ["reroute:3"]
+small 1 middles [5,5,14] [5,6,14]
+small 2 middles [20,21,5,10] [20,22,6,10]
+small 3 middles [5,8] [5,10]
+deck 1 bank false wet [] [] [{"widthM":13.43,"role":"crossed"}]
+deck 2 bank true wet [] [] [{"widthM":33.34,"role":"wide"}]
+deck 3 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 4 bank false wet [] [] [{"widthM":25.55,"role":"far"}]
+deck 5 bank false wet [] [] [{"widthM":32.05,"role":"far"}]
+deck 6 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 7 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 8 bank false wet [] [] [{"widthM":16.98,"role":"crossed"}]
+deck 9 bank false wet [] [] [{"widthM":14.92,"role":"crossed"}]
+deck 10 bank false wet [] [] [{"widthM":16.59,"role":"far"}]
+deck 11 bank false wet [] [] [{"widthM":29.16,"role":"far"}]
+deck 12 bank true wet [] [] [{"widthM":30.58,"role":"wide"}]
+deck 13 bank true wet [] [] [{"widthM":23.23,"role":"piece","ha":0,"depthM":0}]
+deck 14 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 15 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 16 bank false wet [] [] [{"widthM":23.19,"role":"crossed"}]
+deck 17 bank true wet [] [] [{"widthM":20.22,"role":"first","ha":0.4,"depthM":54}]
+deck 18 bank false wet [] [] [{"widthM":39.19,"role":"far"}]
+deck 19 bank false wet [] [] [{"widthM":19.91,"role":"crossed"}]
+deck 20 bank false wet [] [] [{"widthM":17.27,"role":"crossed"}]
+deck 21 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 22 bank false wet [] [] [{"widthM":17.69,"role":"near"}]
+deck 23 bank true wet [] [] [{"widthM":29.42,"role":"wide"}]
+deck 24 bank false wet [] [] [{"widthM":13.13,"role":"crossed"}]
+deck 25 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 26 bank false wet [] [] [{"widthM":13.21,"role":"crossed"}]
+deck 27 bank false wet [] [] [{"widthM":30.07,"role":"crossed"}]
+deck 28 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 29 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 30 bank false wet [] [] [{"widthM":28.5,"role":"far"}]
+deck 31 bank true wet [] [] [{"widthM":18.37,"role":"wide"}]
+deck 32 bank false wet [] ["redraw:2"] [{"widthM":25.3,"role":"far"}]
+deck 33 bank false wet [] [] [{"widthM":11.82,"role":"crossed"}]
+deck 34 bank false wet [] [] [{"widthM":26.35,"role":"far"}]
+deck 35 bank false wet [] [] [{"widthM":16.51,"role":"far"}]
+deck 36 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 37 bank false wet [] ["redraw:2"] [{"widthM":16.1,"role":"crossed"}]
+deck 38 bank false wet [] [] [{"widthM":25.78,"role":"near"}]
+deck 39 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 40 bank false wet [] [] [{"widthM":21.19,"role":"crossed"}]
+deck 41 bank false wet [] [] [{"widthM":19.76,"role":"far"}]
+deck 42 bank false wet [] [] [{"widthM":32.26,"role":"far"}]
+deck 43 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 44 bank false wet [] [] [{"widthM":10.41,"role":"crossed"}]
+deck 45 bank false wet [] [] [{"widthM":23.99,"role":"far"}]
+deck 46 bank false wet [] [] [{"widthM":15.81,"role":"crossed"}]
+deck 47 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 48 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 49 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 50 bank false wet [] [] [{"widthM":17.59,"role":"far"}]
+deck 51 bank false wet [] [] [{"widthM":31.37,"role":"far"}]
+deck 52 bank false wet [] [] [{"widthM":null,"role":"far"}]
+deck 53 bank false wet [1] [] [{"widthM":26.87,"role":"near"}]
+edge river 1 sharpest 14.812673693604097 bank null []
+edge river 9 sharpest 13.34951911513906 bank 1 []
+edge river 23 sharpest 71.25692413205297 bank 1 [[168,-444,71.3],[173,-442,58.9],[-326,305,60],[167,-442,65.5]]
+edge r60 1 sharpest 59.3953575709628 bank 1 [[637,-208,58],[641,-204,59.4],[644,-200,57]]
+edge r60 2 sharpest 28.076720342084627 bank null []
+edge r60 12 sharpest 93.88647249376254 bank 1 [[-157,371,64.3],[-161,368,80.1],[-162,365,78.2],[-159,360,61.6],[-237,-620,69.3],[-239,-624,88.6],[-240,-628,93.9],[-235,-629,77.4]]
+fold 23 pts 281 viol 755 least way m 810 chords 393.72499105522905 686.1156697813421 worst 39.73267474337896 bank false
+fold 188 pts 350 viol 0 least way m null chords null 0 worst 0 bank false
+fold 95 pts 588 viol 1183 least way m 2650 chords 1311.5486899262949 1454.5918061111543 worst 89.51400911305012 bank true

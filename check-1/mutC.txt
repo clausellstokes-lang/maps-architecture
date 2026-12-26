@@ -1,0 +1,12 @@
+== no-pair: 0 green, 1 red
+   RED wide.test.ts | a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at  | AssertionError: expected { x: -8185, y: -3401 } to deeply equal { x: -8495, y: -2470 } ['wide.test.ts:259']
+== no-edge: 0 green, 1 red
+   RED wide.test.ts | a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at  | AssertionError: expected { x: -39246, y: -24811 } to deeply equal { x: -40352, y: -25802 } ['wide.test.ts:259']
+== twins-none: 7 green, 2 red
+   RED decks.test.ts | the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) | AssertionError: expected [] to deeply equal [ 1 ] ['decks.test.ts:70']
+   RED decks.test.ts | smallSite(6), river at x 80–120 m, decks at y 0 and 280 m, four picks given: one deck re-solve of gate 3, one  | AssertionError: expected [] to deeply equal [ Array(1) ] ['decks.test.ts:149']
+== jitter: 11 green, 4 red
+   RED picks.test.ts | a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number,  | AssertionError: expected 0.8120870590209961 to be 0.9802787899971008 // Object.is equality ['picks.test.ts:127']
+   RED picks.test.ts | never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate pla | AssertionError: expected [ { ordinal: +0, …(4) } ] to have a length of 2 but got 1 ['picks.test.ts:183']
+   RED picks.test.ts | a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the wa | AssertionError: expected { x: -33036, y: -14073 } to deeply equal { x: 7340, y: -32388 } ['picks.test.ts:227']
+   RED picks.test.ts | seed 15, river at x 80–120 m, decks at y 0 m and at y -280 m: no pick or gate on water, every route served, N  | AssertionError: expected +0 to be 1 // Object.is equality ['picks.test.ts:295']

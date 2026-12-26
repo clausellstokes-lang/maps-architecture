@@ -1,0 +1,24 @@
+1 n 3 ha 14.433828 near 45313,25849,44160 -> 0,0,4979 backs 42,43,41 -> 0,0,0 meet 3 0x1:in+out 0x2:in+out 1x2:in+out rungs  ca1045c3407dcce9
+2 n 4 ha 30 near 46987,60720,53186,48430 -> 0,0,0,0 backs 40,27,38,36 -> 0,0,0,0 meet 1 0x3:in+out rungs  942ffb861477a69a
+3 n 2 ha 7.435307 near 19097,36962 -> 0,0 backs 32,37 -> 0,0 meet 0  rungs  f23fb38823649c90
+4 n 4 ha 30 near 29702,45157,45726,71784 -> 0,0,0,0 backs 45,44,38,46 -> 0,1,0,1 meet 3 0x1:in+out 0x2:in+out 1x2:in+out rungs  e54d96b5e9cca284
+5 n 4 ha 30 near 49570,69431,42470,42086 -> 0,0,0,0 backs 44,42,40,53 -> 0,0,0,0 meet 2 1x2:in+out 0x3:in+out rungs  664e9b2a64135767
+6 n 2 ha 7.172808 near 67722,37834 -> 0,0 backs 35,47 -> 0,0 meet 1 0x1:in+out rungs  a26dd8e902b30805
+7 n 2 ha 7.415548 near 37815,34873 -> 0,0 backs 28,29 -> 0,0 meet 1 0x1:in+out rungs reroute d8007f27e7dc9428
+8 n 3 ha 14.043849 near 10642,19006,36513 -> 0,0,5079 backs 18,31,36 -> 0,0,1 meet 1 0x2:in+out rungs reroute c16b54d4f8e9f72c
+9 n 2 ha 6.720979 near 27230,26680 -> 0,0 backs 29,41 -> 0,0 meet 0  rungs  1fd6697087429b40
+10 n 4 ha 30 near 28854,28643,22325,90008 -> 0,0,0,0 backs 43,43,38,53 -> 0,0,0,0 meet 2 0x2:in+out 1x3:in+out rungs  2bedf4ea669eee2a
+11 n 4 ha 30 near 15254,46104,25132,37193 -> 0,0,0,0 backs 29,35,42,29 -> 0,0,0,0 meet 3 0x1:in+out 0x3:in+out 1x3:in+out rungs  c4ebd364179f5ff9
+12 n 2 ha 10.046257 near 34681,27879 -> 0,0 backs 50,52 -> 0,0 meet 1 0x1:in+out rungs  746eee1201ead706
+13 n 2 ha 7.89258 near 14422,28708 -> 0,0 backs 32,30 -> 0,0 meet 1 0x1:in+out rungs  6a19b2d001843c32
+14 n 4 ha 30 near 36337,29858,10001,22770 -> 0,0,0,0 backs 31,26,40,30 -> 0,0,0,0 meet 1 0x2:in+out rungs  47aaaec4358994ba
+15 n 3 ha 11.037525 near 34043,24214,48426 -> 0,0,0 backs 39,44,28 -> 0,0,0 meet 1 0x1:in+out rungs  ec816e6010751ea2
+16 n 3 ha 12.349077 near 10252,50464,20247 -> 0,0,0 backs 28,33,38 -> 0,0,0 meet 3 0x1:in+out 0x2:in+out 1x2:in+out rungs  77331300cba6fa7b
+17 n 2 ha 6.191566 near 17744,33440 -> 0,0 backs 32,32 -> 0,0 meet 1 0x1:in+out rungs  b3be3139adbc881b
+18 n 4 ha 30 near 35153,7453,34746,67259 -> 0,0,0,0 backs 39,33,34,35 -> 0,0,0,0 meet 2 0x2:in+out 1x3:in+out rungs  e9170f51691084a7
+19 n 2 ha 7.691816 near 36351,42981 -> 0,0 backs 51,45 -> 0,0 meet 1 0x1:in+out rungs reroute b60c65cee1ac85fc
+20 n 2 ha 6.652732 near 5051,69422 -> 0,0 backs 37,47 -> 0,0 meet 1 0x1:in+out rungs reroute 8e86c9773bcb5f76
+21 n 2 ha 8.437435 near 35343,17446 -> 0,0 backs 27,36 -> 0,0 meet 1 0x1:in+out rungs  d26f27dff35c4194
+22 n 4 ha 30 near 44282,15716,10569,48057 -> 0,0,0,0 backs 41,42,32,43 -> 0,0,0,0 meet 3 0x1:in+out 0x2:in+out 1x2:in+out rungs  169d5643359341b7
+23 n 2 ha 6.580694 near 20561,31949 -> 0,0 backs 33,41 -> 0,0 meet 1 0x1:in+out rungs  5726f93ed9c13892
+24 n 3 ha 10.89538 near 38394,55763,29433 -> 0,0,0 backs 45,41,47 -> 0,0,0 meet 3 0x1:in+out 0x2:in+out 1x2:in+out rungs  93d8f18ed9844c06

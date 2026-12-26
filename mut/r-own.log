@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-build
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1989214367 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1989214367 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 5158ms
+   ❯ a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) (2)
+     × its one target is the rim node it had, by the least-cost way outside the stage 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) > its one target is the rim node it had, by the least-cost way outside the stage
+AssertionError: expected 46055 to be 46059 // Object.is equality
+
+- Expected
++ Received
+
+- 46059
++ 46055
+
+ ❯ test/siting/radius.test.ts:207:38
+    205|     const re = s.report.gateRungs.filter((r) => r.rung === 'reroute');
+    206|     expect(re.length).toBeGreaterThan(0);
+    207|     for (const r of re) expect(r.to).toBe(r.from);
+       |                                      ^
+    208|     // The nearest of all rim nodes, outside the stage, is another one…
+    209|     const { route } = rerouted(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  04:13:56
+   Duration  12.74s (tests 41%, transform 34%, import 24%)
+
+  Transform  |layout| transforming modules took 4.25s · 34% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

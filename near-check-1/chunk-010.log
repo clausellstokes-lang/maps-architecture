@@ -1,0 +1,161 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/ladders/table.test.ts (15 tests) 46ms
+ ❯ |testkit| test/ladders/rungs-s8.test.ts (12 tests | 1 failed) 18754ms
+   ❯ each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) (7)
+     ✓ cut/reflex — the L’s top face is split at its reflex vertex first: the pre-cut takes, nothing else 1393ms
+     ✓ cut/turned-frame — the top face’s attempt-0 plan is refused and the frame turned once cuts (its turn 36°) 67ms
+     ✓ cut/mean-normal — the three frames refused, rung (b) cuts the face 283ms
+     ✓ cut/court — a face within (d)’s area bound that no rung cuts becomes a court block (the substitution, C-0036) 34ms
+     ✓ above (d)’s bound — F-CUT concave #106 (seed 1), 2.08 × e_hi²: every rung before (c) and every straight foot refused, (c) cuts it, never a court (§4.6 step 8 (d); M0-b-03 N-3) 304ms
+     ✓ cut/slide — a yard with two pads, above (d)’s bound: (a) and (b) refused, (c)’s foot slid 3 steps past refused feet, W_CUT_SLID 3 in S8’s record and in a generation report 45ms
+     × cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip 5835ms
+   ✓ S8’s warnings in the generation report (§5.4) (1)
+     ✓ the small flat town (seed 2) through the base chain, S8 on one district: the report’s S8 entry holds every code and count of the district’s record, no other stage any of them 7928ms
+   ✓ F-WORK on S8’s cut counters (C-0085) (1)
+     ✓ work/cut — two districts under cut.recursionDepth floor 2: the recursion stops at depth 2, work_cut with the count, the faces there blocks 492ms
+   ✓ the plain district and the reader (3)
+     ✓ plain/s8 — a 200 m × 150 m rectangle district takes no F-CUT rung beyond (a) at attempt 0, no work_cut 586ms
+     ✓ plain/s8-convex — a regular hexagon district (110 m radius; convex, not a rectangle) takes no F-CUT rung beyond (a) at attempt 0, no work_cut (notes row 8) 1778ms
+     ✓ readS8 counts a rung where it took: refusals, attempt-0 cuts and the deep spine are not counted; W_CUT_SLID summed; work_cut per record 1ms
+ ✓ |testkit| test/ladders/rungs-river.test.ts (8 tests) 3326ms
+   ✓ F-RIVER on S1’s RiverStrategy (5)
+     ✓ river/sink — a 3 m sink on the valley’s axis: carved deeper (rung 1, tier 2), within carveMaxCm, delivered full 608ms
+     ✓ river/ridge — a one-row ridge the hydrology cannot see: the carve plan fails past the second knot, re-traced from the last good knot (rung 2) 432ms
+     ✓ work/hydro — hydro.cells floor 1: the hydrology one step coarser (R12-5’s cell), work_cut with the count 910ms
+   ✓ F-WALL’s trace rungs on the registered EnceinteStrategy (2)
+     ✓ wall/union-simplify — a bent slot whose walls the smoothing carries over each other, a gate on its wall: the union-simplify holds 724ms
+ ❯ |testkit| test/ladders/rungs-route.test.ts (4 tests | 4 failed) 10097ms
+   ❯ F-ROUTE on S4’s Stage object (the small river town, seed 2) (4)
+     × route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved 3546ms
+     × route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held 2398ms
+     × route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path) 1902ms
+     × work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085) 2248ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/ladders/rungs-route.test.ts > F-ROUTE on S4’s Stage object (the small river town, seed 2) > route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved
+AssertionError: expected { 'S1 F-RIVER carve': 10, …(1) } to deeply equal { 'S1 F-RIVER carve': 10, …(3) }
+
+- Expected
++ Received
+
+  {
+    "S1 F-RIVER carve": 10,
+-   "S3/S5a trace F-WALL union_simplify": 1,
+-   "S4/S5b F-ROUTE another_site": 1,
+-   "S4/S5b F-ROUTE unserved": 1,
++   "S4/S5b F-ROUTE unserved": 2,
+  }
+
+ ❯ test/ladders/rungs-route.test.ts:31:22
+     29|     const r = riverTown();
+     30|     expect(r.bugs).toBe(0);
+     31|     expect(r.leaves).toEqual({ ...RIVER_BASE, 'S4/S5b F-ROUTE another_…
+       |                      ^
+     32|     expect(fixture('route/another-site').run()).toEqual(r.leaves);
+     33|     expect(r.rungs).toContainEqual({ route: 'gate:1/out', rung: 'anoth…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |testkit| test/ladders/rungs-route.test.ts > F-ROUTE on S4’s Stage object (the small river town, seed 2) > route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held
+AssertionError: expected { 'S1 F-RIVER carve': 10, …(1) } to deeply equal { 'S1 F-RIVER carve': 10, …(4) }
+
+- Expected
++ Received
+
+  {
+    "S1 F-RIVER carve": 10,
+-   "S3/S5a trace F-WALL union_simplify": 1,
+-   "S4/S5b F-ROUTE another_site": 1,
+-   "S4/S5b F-ROUTE slope": 1,
+-   "S4/S5b F-ROUTE unserved": 1,
++   "S4/S5b F-ROUTE unserved": 2,
+  }
+
+ ❯ test/ladders/rungs-route.test.ts:41:22
+     39|   it('route/slope — through’s grade limit 0.01 %: the re-solve relaxes…
+     40|     const r = riverTown({ gradeLimits: { through: 0.0001 } });
+     41|     expect(r.leaves).toEqual({ ...RIVER_BASE, 'S4/S5b F-ROUTE another_…
+       |                      ^
+     42|     expect(r.rungs.filter((x) => x.rung === 'slope')).toEqual([{ route…
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |testkit| test/ladders/rungs-route.test.ts > F-ROUTE on S4’s Stage object (the small river town, seed 2) > route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path)
+AssertionError: expected { 'S1 F-RIVER carve': 10, …(1) } to deeply equal { 'S1 F-RIVER carve': 10, …(3) }
+
+- Expected
++ Received
+
+  {
+    "S1 F-RIVER carve": 10,
+-   "S3/S5a trace F-WALL union_simplify": 1,
+-   "S4/S5b F-ROUTE slope": 3,
+    "S4/S5b F-ROUTE unserved": 2,
+  }
+
+ ❯ test/ladders/rungs-route.test.ts:47:22
+     45|   it('route/unserved — every class limited: through → primary → track …
+     46|     const r = riverTown({ gradeLimits: { through: 0.0001, primary: 0.0…
+     47|     expect(r.leaves).toEqual({ ...RIVER_BASE, 'S4/S5b F-ROUTE slope': …
+       |                      ^
+     48|     const out = r.rungs.filter((x) => x.route === 'gate:1/out');
+     49|     expect(out.filter((x) => x.rung === 'slope').map((x) => [x.fromCla…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |testkit| test/ladders/rungs-route.test.ts > F-ROUTE on S4’s Stage object (the small river town, seed 2) > work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085)
+AssertionError: expected { 'S1 F-RIVER carve': 10, …(1) } to deeply equal { 'S1 F-RIVER carve': 10, …(3) }
+
+- Expected
++ Received
+
+  {
+    "S1 F-RIVER carve": 10,
+-   "S3/S5a trace F-WALL union_simplify": 1,
+    "S4/S5b F-ROUTE unserved": 2,
+-   "S4/S5b F-WORK work_cut": 1,
+  }
+
+ ❯ test/ladders/rungs-route.test.ts:59:22
+     57|   it('work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_…
+     58|     const r = riverTown({ routeNodesLimit: 1 });
+     59|     expect(r.leaves).toEqual({ ...RIVER_BASE, 'S4/S5b F-ROUTE unserved…
+       |                      ^
+     60|     const cut = r.rungs.filter((x) => x.rung === 'work_cut');
+     61|     expect(cut).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |testkit| test/ladders/rungs-s8.test.ts > each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) > cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip
+AssertionError: expected { 'S4/S5b F-ROUTE unserved': 2, …(1) } to deeply equal { 'S8 F-CUT antenna': 1 }
+
+- Expected
++ Received
+
+  {
+-   "S8 F-CUT antenna": 1,
++   "S4/S5b F-ROUTE unserved": 2,
++   "S8 F-CUT a@attempt>=1": 1,
+  }
+
+ ❯ test/ladders/rungs-s8.test.ts:163:42
+    161|
+    162|   it('cut/antenna — the small flat town (seed 5): a face whose ring ca…
+    163|     expect(fixture('cut/antenna').run()).toEqual({ 'S8 F-CUT antenna':…
+       |                                          ^
+    164|     const run = ladderChain({ blueprint: ladderSmallFlat(), seed: 5, u…
+    165|     const rep = (run.model.data.get('infill') as S8Output['infill']).r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  5 failed | 34 passed (39)
+   Start at  05:04:21
+   Duration  43.27s (tests 76%, transform 15%, import 9%)
+
+JSON report written to /home/user/maps-scratch/batch/near-check-1/chunk-010.json

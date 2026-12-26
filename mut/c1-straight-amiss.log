@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-build
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -769815778 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-769815778 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (25 tests | 2 failed) 19620ms
+   ❯ a course that needs nothing stands as it is, but for its way through the gate (C-0603, C-0604) (2)
+     × a road runs straight through its gate: where it goes the way of the gate's edge again within four steps, it does so first 489ms
+   ❯ a course keeps off the boundary (C-0604) (3)
+     × flat CITY 2 and 4: the street inside is not made straight along the wall 933ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a course that needs nothing stands as it is, but for its way through the gate (C-0603, C-0604) > a road runs straight through its gate: where it goes the way of the gate's edge again within four steps, it does so first
+AssertionError: expected [ 3, 4 ] to deeply equal [ 4, 3 ]
+
+- Expected
++ Received
+
+  [
+-   4,
+    3,
++   4,
+  ]
+
+ ❯ test/siting/course.test.ts:315:46
+    313|           if (inside && along([d, ...solved.slice(0, again)]) > along(…
+    314|             kept += 1;
+    315|             expect(mine.slice(0, again + 1)).toEqual(solved.slice(0, a…
+       |                                              ^
+    316|             continue;
+    317|           }
+ ❯ test/siting/course.test.ts:297:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a course keeps off the boundary (C-0604) > flat CITY 2 and 4: the street inside is not made straight along the wall
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/siting/course.test.ts:360:28
+    358|       // Straight on from the gate the next node would stand beside th…
+    359|       expect(beside(s, s.lattice.adjacency[6 * u + ((d + 3) % 6)])).to…
+    360|       expect(beside(s, v)).toBe(false);
+       |                            ^
+    361|     }
+    362|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 23 passed (25)
+   Start at  03:35:52
+   Duration  23.99s (tests 82%, transform 15%, import 3%)
+

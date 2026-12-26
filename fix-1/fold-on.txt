@@ -1,0 +1,7 @@
+23 len 2806.8 pairs 755 first d 580.0 way 1180.0 miss 0.0; chord 393.7..686.1 way 810.0..1400.0 worst miss 39.7 d 650.3 way 1400.0 least ratio 0.461 d 484.3 way 1050.0
+38 len 3906.2 pairs 350 first d 846.0 way 1716.2 miss 2.1; chord 811.1..963.9 way 1646.2..1950.0 worst miss 21.2 d 841.9 way 1746.2 least ratio 0.482 d 841.9 way 1746.2
+64 len 2624.9 pairs 101 first d 643.2 way 1310.0 miss 1.8; chord 613.8..643.2 way 1250.0..1310.0 worst miss 20.0 d 625.0 way 1310.0 least ratio 0.477 d 625.0 way 1310.0
+95 len 5872.0 pairs 1183 first d 1454.6 way 2930.0 miss 0.4; chord 1311.5..1454.6 way 2650.0..2932.0 worst miss 89.5 d 1365.5 way 2930.0 least ratio 0.466 d 1365.5 way 2930.0
+127 len 3564.9 pairs 1110 first d 874.3 way 1780.0 miss 5.7; chord 744.4..876.1 way 1510.0..1780.0 worst miss 104.1 d 775.9 way 1780.0 least ratio 0.436 d 775.9 way 1780.0
+169 len 5761.7 pairs 706 first d 1427.0 way 2880.0 miss 3.0; chord 1314.4..1427.3 way 2650.0..2880.0 worst miss 40.9 d 1389.1 way 2880.0 least ratio 0.482 d 1389.1 way 2880.0
+188 len 3499.1 pairs 0 least ratio 0.508 d 888.0 way 1749.1

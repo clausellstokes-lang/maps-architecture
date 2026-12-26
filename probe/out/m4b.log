@@ -1,0 +1,35 @@
+== w-six:       Tests  1 failed | 11 skipped (12)
+ FAIL  |layout| test/siting/wide.test.ts > a course at 30 degrees to an axis is straight (C-0604) > the deck rule's re-solve keeps the six directions: no middle node in its course
+      AssertionError: expected [ 3643, 3484, 3406, 3328, 3169, …(15) ] to deeply equal []
+== w-pair:       Tests  1 failed | 11 skipped (12)
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, at the map's rim, and where a triangle would get too small
+      AssertionError: expected { x: -8185, y: -3401 } to deeply equal { x: -8495, y: -2470 }
+== w-edge:       Tests  1 failed | 11 skipped (12)
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, at the map's rim, and where a triangle would get too small
+      AssertionError: expected { x: 13292, y: -20330 } to deeply equal { x: 14006, y: -19297 }
+== f-off:       Tests  3 failed | 10 passed (13)
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6))
+      AssertionError: expected [] to deeply equal [ 5 ]
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3)
+      AssertionError: expected 0 to be greater than 0
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2)
+      AssertionError: expected [] to deeply equal [ { rung: 'reroute', …(5) } ]
+== f-heur:       Tests  3 failed | 10 passed (13)
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6))
+      AssertionError: expected [] to deeply equal [ 5 ]
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3)
+      AssertionError: expected 0 to be greater than 0
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2)
+      AssertionError: expected [] to deeply equal [ 'work_cut' ]
+== n-half:       Tests  2 failed | 7 passed (9)
+ FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside
+      AssertionError: expected [ Array(148) ] to deeply equal [ Array(144) ]
+ FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside
+      AssertionError: expected [ Array(240) ] to deeply equal [ Array(238) ]
+== l-stream:       Tests  1 failed | 11 skipped (12)
+ FAIL  |layout| test/siting/land.test.ts > what the draw hangs on (C-0604) > both strengths 0: no stream is opened, every edge costs `edgeCost` alone, and the slice is that of the sources without the land
+      AssertionError: expected { furlongs: { …(5) }, …(2) } to be null
+== l-digest:       Tests  1 passed | 11 skipped (12)
+== k-limit:       Tests  1 failed | 24 passed (25)
+ FAIL  |layout| test/siting/gates.test.ts > gate routes (§4.2 S3 (5)) > F-WORK (C-0085): a route whose search reaches route.nodes' limit takes F-ROUTE's unserved rung, reported work_cut with the count
+      AssertionError: expected 51 to be 50 // Object.is equality

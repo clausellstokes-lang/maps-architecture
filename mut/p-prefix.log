@@ -1,0 +1,251 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 841615831 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=841615831 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/picks.test.ts (15 tests | 6 failed) 3923ms
+   ❯ nested picks (§4.2 S3 (4)) (11)
+     × a smaller N is a prefix of a larger one on the same contour and stream 85ms
+     × holds on the flat fixture's own pick contour: the 6 gates' picks extend the first 3 1551ms
+     × draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are 2ms
+     × a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there 1ms
+   ❯ §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) (2)
+     × a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only 190ms
+   ❯ picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) (2)
+     × seed 15, river at x 80–120 m, decks at y 0 m and at y -280 m: no pick or gate on water, every route served, N gates 243ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a smaller N is a prefix of a larger one on the same contour and stream
+Error: Property failed after 2 tests
+{ seed: 841615831, path: "1:0:0:0:0:2:0:2:0:2:1:0", endOnFailure: true }
+Counterexample: [[0,0,0,0],2,1]
+Shrunk 11 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ Object.assert ../../tools/vitest/fuzz-seed.mjs:62:38
+     60|   const fc = real.default ?? real;
+     61|   const runners = {
+     62|     assert: (property, params) => fc.assert(property, withRunSeed(para…
+       |                                      ^
+     63|     check: (property, params) => fc.check(property, withRunSeed(params…
+     64|     sample: (generator, params) => fc.sample(generator, withRunSeed(pa…
+ ❯ test/siting/picks.test.ts:48:8
+
+Caused by: AssertionError: expected [ { ordinal: +0, node: 4201, …(3) } ] to deeply equal [ { ordinal: +0, node: 2923, …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 17290,
+-       "y": -22014,
++       "x": 20044,
++       "y": 13473,
+      },
+      "forced": false,
+-     "node": 2923,
++     "node": 4201,
+      "ordinal": 0,
+      "ranked": [
+-       2923,
+-       4184,
++       4201,
++       4839,
+        2842,
+-       2762,
++       2430,
+      ],
+    },
+  ]
+
+ ❯ test/siting/picks.test.ts:56:36
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ Object.assert ../../tools/vitest/fuzz-seed.mjs:62:38
+ ❯ test/siting/picks.test.ts:48:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > holds on the flat fixture's own pick contour: the 6 gates' picks extend the first 3
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": -58327,
+-       "y": -3089,
++       "x": -60066,
++       "y": -4333,
+      },
+      "forced": false,
+-     "node": 22885,
++     "node": 22684,
+      "ordinal": 0,
+      "ranked": [
+-       22885,
+-       18689,
+-       17492,
+-       17693,
++       22684,
++       20118,
++       17695,
++       20522,
+      ],
+    },
+    {
+      "at": {
+-       "x": 57023,
+-       "y": 15,
++       "x": 60251,
++       "y": 4294,
+      },
+      "forced": false,
+-     "node": 23132,
++     "node": 23532,
+      "ordinal": 1,
+      "ranked": [
+-       23132,
+        23532,
+        23332,
+-       23931,
++       23732,
++       22729,
+      ],
+    },
+    {
+      "at": {
+-       "x": -58,
+-       "y": 55845,
++       "x": 4730,
++       "y": -43042,
+      },
+      "forced": false,
+-     "node": 28307,
++     "node": 19111,
+      "ordinal": 2,
+      "ranked": [
+-       28307,
++       19111,
++       28105,
++       18709,
+        18910,
+-       18708,
+-       18909,
+      ],
+    },
+  ]
+
+ ❯ test/siting/picks.test.ts:70:33
+     68|     const three = gatePicks(contour, 3, s.site.stream(CONCERNS['gate.p…
+     69|     const placed = (ps: readonly GatePick[]): unknown[] => ps.map((p) …
+     70|     expect(s.picks.slice(0, 3)).toEqual(placed(three));
+       |                                 ^
+     71|   });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are
+AssertionError: expected 239950723 to be 906311693 // Object.is equality
+
+- Expected
++ Received
+
+- 906311693
++ 239950723
+
+ ❯ test/siting/picks.test.ts:111:24
+    109|       const s2 = streamFromKey([5, 6, 7, 8]);
+    110|       for (let i = 0; i < 3 * 360; i += 1) s2.float01();
+    111|       expect(s1.u32()).toBe(s2.u32());
+       |                        ^
+    112|     }
+    113|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there
+AssertionError: expected 0.8120870590209961 to be 0.9802787899971008 // Object.is equality
+
+- Expected
++ Received
+
+- 0.9802787899971008
++ 0.8120870590209961
+
+ ❯ test/siting/picks.test.ts:127:35
+    125|       const best = Math.max(...cands.map((i) => u[degreeOf(i)]));
+    126|       const [p] = gatePicks(CONTOUR, 1, streamFromKey([k, 2, 3, 4]));
+    127|       expect(u[degreeOf(p.node)]).toBe(best);
+       |                                   ^
+    128|       expect(p.node).toBe(Math.min(...cands.filter((i) => u[degreeOf(i…
+    129|       degrees.add(degreeOf(p.node));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) > a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only
+AssertionError: expected { x: -37591, y: -2393 } to deeply equal { x: 7340, y: -32388 }
+
+- Expected
++ Received
+
+  {
+-   "x": 7340,
+-   "y": -32388,
++   "x": -37591,
++   "y": -2393,
+  }
+
+ ❯ test/siting/picks.test.ts:227:19
+    225|     expect(s.solvedRoutes).toEqual(solved);
+    226|     const g = s.gates.find((q) => q.ordinal === 0);
+    227|     expect(g?.at).toEqual(P(7_340, -32_388));
+       |                   ^
+    228|     if (g === undefined) return;
+    229|     expect(meetsWater(L, L.points[g.edge[0]], L.points[g.edge[1]])).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) > seed 15, river at x 80–120 m, decks at y 0 m and at y -280 m: no pick or gate on water, every route served, N gates
+AssertionError: expected 19445 to be 19281 // Object.is equality
+
+- Expected
++ Received
+
+- 19281
++ 19445
+
+ ❯ test/siting/picks.test.ts:324:44
+    322|       }
+    323|       expect(s.report.gateRungs).toEqual([]);
+    324|       expect(s.report.work['route.nodes']).toBe(work);
+       |                                            ^
+    325|       expect(s.report.unserved).toEqual([]);
+    326|       expect(s.n).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 9 passed (15)
+   Start at  04:16:41
+   Duration  8.53s (tests 47%, transform 43%, import 10%)
+
+  Transform  |layout| transforming modules took 3.58s · 43% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

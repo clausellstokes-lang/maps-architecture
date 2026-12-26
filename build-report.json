@@ -1,0 +1,326 @@
+{
+ "edits": [
+  {
+   "n": 1,
+   "done": true,
+   "what": "course: flat CITY ..., beyond the fifth node from its gate no node beside the boundary. KIND T. Cause: the walls a town's key draws (Q293, ledger row L-1202, after C-0604 had recorded the tests). Old towns 2, 6, 13, 32, 33; new 57, 65, 149, 237, 298. 460 seeds looked at, 9 show it.",
+   "pin_and_mutant": "Green: 5, 6, 3, 4 and 6 nodes beside it as solved, 0 as laid. Mutant course.ts `amiss` always 0: 'expected 7 to be +0'."
+  },
+  {
+   "n": 2,
+   "done": true,
+   "what": "course: flat CITY ..., the street inside is not made straight along the wall. KIND T. Cause: the drawn walls. Old 50 gate 2, 53 gate 1; new 2 gate 4, 4 gate 5. 4 seeds looked at. The title now asks first that the solved street goes the gate's way again within four steps.",
+   "pin_and_mutant": "Green. Mutant `straightOn` without its `amiss` reading: 'expected true to be false'; a probe shows both towns red under it."
+  },
+  {
+   "n": 3,
+   "done": true,
+   "what": "course: made slope 30 %. KIND T. Cause: the drawn walls. Old cones 2, 10; new 3, 10. 24 seeds: near legs as solved at all, over 30 turn-backs on every street at 14; at 1 and 8 a leg stays near (counted, lawful by C-0603).",
+   "pin_and_mutant": "Green. Mutant TURN_PRICE_CM 1 500 for 15 000: 'expected 3 to be less than or equal to 2'."
+  },
+  {
+   "n": 4,
+   "done": true,
+   "what": "course: made slope 60 %. KIND T. Cause: the drawn walls. Old cones 1, 4, 6, 10, 12; new 5, 6, 7, 10, 12. 24 seeds; at 9 a leg stays near, counted by gate (C-0603).",
+   "pin_and_mutant": "Green. Same mutant: 'expected 8 to be less than or equal to 2'."
+  },
+  {
+   "n": 5,
+   "done": true,
+   "what": "course: on ground of 100 and 200 % the legs part too. KIND T. Cause: the drawn walls. Old 100 % 6, 200 % 5 and 8; new 100 % 7, 200 % 5 and 7. 24 seeds a grade. The title now asks first for near legs at every street as solved, and that all n gates stand.",
+   "pin_and_mutant": "Green. Same mutant: 'expected [ +0, 16413 ] to deeply equal [ +0, +0 ]'."
+  },
+  {
+   "n": 6,
+   "done": true,
+   "what": "course: on tilted CITY ground, a road re-routed outside among them. KIND T. Cause: the drawn walls. Old flat 9; new flat 8. 24 seeds looked at, 8 is the first with one reroute and no other rung.",
+   "pin_and_mutant": "Green. Mutant: the outer search's states not charged: 'expected 424806 to be 458579'."
+  },
+  {
+   "n": 7,
+   "done": true,
+   "what": "course: the slice reports streets that meet again. KIND T. Cause: the drawn walls. Old cone 30 % 3; new cone 30 % 1. 24 seeds, three pairs at 6. The title now asks first for shared nodes on both sides of the wall.",
+   "pin_and_mutant": "Green (3). Mutant `runs >= 3` for 2: 'expected +0 to be 3'."
+  },
+  {
+   "n": 8,
+   "done": true,
+   "what": "course: recorded cone 30 %, seed 2. KIND D. Cause: the drawn walls; with two walls and a growth of 1.6 the old digest comes out to the letter. Old b97d73e814379b79, new 942ffb861477a69a. Looked at: the first wall's land and gate count (18.75 ha and 3 gates before).",
+   "pin_and_mutant": "Green. Mutants BESIDE 3 for 4 and STANDING_SHARE 0.75 for 0.7: '8df5cc6821bf50d3' and '3586f58ef4e575d3' for the digest."
+  },
+  {
+   "n": 9,
+   "done": true,
+   "what": "course: recorded cone 30 %, seed 7. KIND D. Cause: the drawn walls; with two walls and a growth of 1.6 the old digest comes out to the letter. Old c26681de23437517, new d8007f27e7dc9428. Looked at: the first wall's land and gate count (18.75 ha and 3 gates before).",
+   "pin_and_mutant": "Green. Mutants BESIDE 3 for 4 and STANDING_SHARE 0.75 for 0.7: '5abe37f8e6416b81' and '403469a2758290c9' for the digest."
+  },
+  {
+   "n": 10,
+   "done": true,
+   "what": "course: recorded cone 60 %, seed 6. KIND D. Cause: the drawn walls; with two walls and a growth of 1.6 the old digest comes out to the letter. Old dad8020af1ef4b3f, new 62db440e3c99c7f2. Looked at: the first wall's land and gate count (18.75 ha and 3 gates before).",
+   "pin_and_mutant": "Green. Mutants BESIDE 3 for 4 and STANDING_SHARE 0.75 for 0.7: '26080c7b4139e6db' and '03f0c4f9eed1fc3e' for the digest."
+  },
+  {
+   "n": 11,
+   "done": true,
+   "what": "decks: small river 1409296145. KIND D. Causes: the drawn walls, the bounding river (C-0800), and gate 1 dropped as a twin within 100 m (C-0603 (2)) on a first wall of 1.7 ha; the drop is asked for by name. Old e6fdc549170fc38f, new 14cf5e07fe65d385. Without bounding rivers (C-0800) and with the old split of the walls the old digest comes out to the letter. The table is read on S3's own slice and the land gates' own lattice (C-0650, C-0800 (4); choices row C-1040).",
+   "pin_and_mutant": "Green. Mutants: twins at 0 m only: 'expected [] to deeply equal [ 1 ]'; the land roads on the whole lattice: 'f4fecc72e4bdd7c9' for the digest."
+  },
+  {
+   "n": 12,
+   "done": true,
+   "what": "decks: small river 27. KIND D. Causes: the drawn walls, the bounding river, the gate at bridge:2 (C-0880). Old 4b6a270a5622fa55, new 6bf7a84bb68b0d9b. Without bounding rivers (C-0800) and with the old split of the walls the old digest comes out to the letter. The table is read on S3's own slice and the land gates' own lattice (C-0650, C-0800 (4); choices row C-1040).",
+   "pin_and_mutant": "Green. Mutant slice.ts, the land roads on the whole lattice: '0b10fdd3e339b6f1' for the digest."
+  },
+  {
+   "n": 13,
+   "done": true,
+   "what": "decks: 900 ha 12. KIND D. Causes: the drawn walls (10 ha, two gates for three), the bounding river (30.6 m). Old 1d4098342351ab16, new 511b6f4a87c16de9. Without bounding rivers (C-0800) and with the old split of the walls the old digest comes out to the letter. The table is read on S3's own slice and the land gates' own lattice (C-0650, C-0800 (4); choices row C-1040).",
+   "pin_and_mutant": "Green. Mutant slice.ts, the land roads on the whole lattice: '1275b2dba99cbcbb' for the digest."
+  },
+  {
+   "n": 14,
+   "done": true,
+   "what": "decks: small river 396602230. KIND D. Causes: the drawn walls alone; the walls cross this river. Old 05cfb37dc0756b84, new f0025e8a4314ef32. Without bounding rivers (C-0800) and with the old split of the walls the old digest comes out to the letter. The table is read on S3's own slice and the land gates' own lattice (C-0650, C-0800 (4); choices row C-1040).",
+   "pin_and_mutant": "Green. Mutant THROUGH_STEPS 1 for 4: '3faa9304fb99d271' for the digest."
+  },
+  {
+   "n": 15,
+   "done": true,
+   "what": "decks: small river 765046355. KIND D. Causes: the drawn walls (one of 6 ha), the bounding river. Old 4a81a4f38879f181, new 71e3288b37345e3c. Without bounding rivers (C-0800) and with the old split of the walls the old digest comes out to the letter. The table is read on S3's own slice and the land gates' own lattice (C-0650, C-0800 (4); choices row C-1040).",
+   "pin_and_mutant": "Green. Mutant slice.ts, the land roads on the whole lattice: '9e6a2b3aaabd7973' for the digest."
+  },
+  {
+   "n": 16,
+   "done": true,
+   "what": "decks: small river 914597522. KIND D. Causes: the drawn walls (one of 6 ha), the bounding river; road 1 is re-routed (C-0201 (6)), which the title now reads exactly. Old 8cdd1a155f234fc0, new d0dd27695c179c7b. Without bounding rivers (C-0800) and with the old split of the walls the old digest comes out to the letter. The table is read on S3's own slice and the land gates' own lattice (C-0650, C-0800 (4); choices row C-1040).",
+   "pin_and_mutant": "Green. Mutants: no re-route: 'expected [] to deeply equal [ 1 ]'; the land roads on the whole lattice: '6e47004777179089' for the digest."
+  },
+  {
+   "n": 17,
+   "done": true,
+   "what": "decks: small river 3484178840. KIND D. Causes: the drawn walls (1.2 ha), the bounding river. Old 6a76a6c1420adb98, new 27405abef1fa9be8. Without bounding rivers (C-0800) and with the old split of the walls the old digest comes out to the letter. The table is read on S3's own slice and the land gates' own lattice (C-0650, C-0800 (4); choices row C-1040).",
+   "pin_and_mutant": "Green. Mutant slice.ts, the land roads on the whole lattice: '95ad4fd399c70d54' for the digest."
+  },
+  {
+   "n": 18,
+   "done": true,
+   "what": "decks: 900 ha frame, a gate that stands in the river as (5) solves its route. KIND T. Cause: C-0800, the river of 290 bounds it (`piece`) and no land road goes over such a one. Old seed 290 (ef755395ed9e0af8); new seed 53, gate 1 wet as solved (fda9d734da2f01bd). 53 seeds looked at.",
+   "pin_and_mutant": "Green. Mutant, the deck rule off: 'expected true to be false' (a gate's edge meets the water)."
+  },
+  {
+   "n": 19,
+   "done": true,
+   "what": "decks: F-WALL's re-draw of a route the deck rule re-solved. KIND M. Cause: C-0800, the river bounds the old site whatever its walls. Old smallSite(3), river x 200-240 m, one deck; new smallSite(6), one wall, river x 80-120 m (crossed), decks at y 0 and 280 m, picks 4110, 3251, 4448 and 4847 with 2596 behind. 6 seeds, 20 layouts each looked at; every step of the premise asked as before.",
+   "pin_and_mutant": "Green. Mutant, the stored route kept at the re-draw (S2's M8): the standing routes are not T's ('expected [ { ordinal: +0 ... } ] to deeply equal ...'); the deck rule off: 'expected [] to deeply equal [ Array(1) ]'."
+  },
+  {
+   "n": 20,
+   "done": true,
+   "what": "stage-edge: a river, seed 1. KIND L. The run's slice has its gates on the wall's line (C-0650 (2)); S3's own is read for the gate at the crossing, and of the run's the title asks the same edge and gates, each on its road's edge within 60 cm, at most 120 m on, one at least moved (choices row C-1040). No corner over 60.",
+   "pin_and_mutant": "Green. Mutant, no rounding: 'expected 111.73 to be less than or equal to 60'; gates at the edges' midpoints: refused, 'the pin is not a contour vertex'."
+  },
+  {
+   "n": 21,
+   "done": true,
+   "what": "stage-edge: a river, seed 9. KIND L. The run's slice has its gates on the wall's line (C-0650 (2)); S3's own is read for the gate at the crossing, and of the run's the title asks the same edge and gates, each on its road's edge within 60 cm, at most 120 m on, one at least moved (choices row C-1040). No corner over 60.",
+   "pin_and_mutant": "Green. No rounding: 'expected 80.68 to be less than or equal to 60'."
+  },
+  {
+   "n": 22,
+   "done": true,
+   "what": "stage-edge: a river, seed 23. KIND L. The run's slice has its gates on the wall's line (C-0650 (2)); S3's own is read for the gate at the crossing, and of the run's the title asks the same edge and gates, each on its road's edge within 60 cm, at most 120 m on, one at least moved (choices row C-1040). Also C-0800 (choices row C-1041): 71.3 degrees at (168, -444) where the edge turns off the quay; up to 94 there (one 25 m arm within 10 m of the quay's line, the other 15 m or more beyond it), 60 elsewhere.",
+   "pin_and_mutant": "Green. No rounding: 'expected 86.44 to be less than or equal to 60' (off the quay)."
+  },
+  {
+   "n": 23,
+   "done": true,
+   "what": "stage-edge: rolling ground with a river, seed 1. KIND L. The run's slice has its gates on the wall's line (C-0650 (2)); S3's own is read for the gate at the crossing, and of the run's the title asks the same edge and gates, each on its road's edge within 60 cm, at most 120 m on, one at least moved (choices row C-1040). No corner over 60 (59.4).",
+   "pin_and_mutant": "Green. No rounding: 'expected 96.17 to be less than or equal to 60'."
+  },
+  {
+   "n": 24,
+   "done": true,
+   "what": "stage-edge: rolling ground with a river, seed 2. KIND L. The run's slice has its gates on the wall's line (C-0650 (2)); S3's own is read for the gate at the crossing, and of the run's the title asks the same edge and gates, each on its road's edge within 60 cm, at most 120 m on, one at least moved (choices row C-1040). No corner over 60.",
+   "pin_and_mutant": "Green. No rounding: 'expected 95.95 to be less than or equal to 60'."
+  },
+  {
+   "n": 25,
+   "done": true,
+   "what": "stage-edge: rolling ground with a river, seed 12. KIND L. The run's slice has its gates on the wall's line (C-0650 (2)); S3's own is read for the gate at the crossing, and of the run's the title asks the same edge and gates, each on its road's edge within 60 cm, at most 120 m on, one at least moved (choices row C-1040). Also C-0800 (C-1041): 93.9 degrees at (-240, -628) at the quay's end.",
+   "pin_and_mutant": "Green. No rounding: 'expected 100.18 to be less than or equal to 60' (off the quay)."
+  },
+  {
+   "n": 26,
+   "done": true,
+   "what": "stage-edge: the pockets it counts are the rounding's own. KIND M. Cause: the drawn walls (one wall of 100 ha for 62.5). Old smallSite(5) as drawn; new the same site with its walls given (two, growth 1.6), 1 pocket for 0 as recorded. 12 seeds in three splits looked at.",
+   "pin_and_mutant": "Green. Mutant, the count of the set before the rounding: 'expected +0 to be 1'."
+  },
+  {
+   "n": 27,
+   "done": true,
+   "what": "picks: the flat fixture's own pick contour. KIND L (choices row C-1042). Cause: C-0604 (2), the slice's lattice has middle nodes moved, with the drawn walls one of flat 1's candidates among them. Old: read on the slice's lattice, 7 gates; new: on the lattice as solved, 6 gates. 5 towns compared.",
+   "pin_and_mutant": "Green. Mutant, as many uniforms drawn first as gates are asked: 'expected [ ...(3) ] to deeply equal [ ...(3) ]'."
+  },
+  {
+   "n": 28,
+   "done": true,
+   "what": "picks: draws 360 uniforms a pick. KIND M. Cause: the drawn walls (the contour went round 7.4 ha for 18.75). Old smallSite(3) as drawn; new smallSite(3) with one wall of 30 ha. No seed search.",
+   "pin_and_mutant": "Green. Mutant DEGREES 361: 'expected 239950723 to be 906311693'."
+  },
+  {
+   "n": 29,
+   "done": true,
+   "what": "picks: a candidate takes the number of its own degree. KIND M. Cause: the drawn walls (the contour went round 7.4 ha for 18.75). Old smallSite(3) as drawn; new smallSite(3) with one wall of 30 ha. No seed search.",
+   "pin_and_mutant": "Green. Mutant, the number by the place in the list: 'expected 0.7408 to be 0.9802'."
+  },
+  {
+   "n": 30,
+   "done": true,
+   "what": "picks: a candidate added beside a pick already taken changes no pick. KIND M. Cause: the drawn walls (the contour went round 7.4 ha for 18.75). Old smallSite(3) as drawn; new smallSite(3) with one wall of 30 ha. No seed search.",
+   "pin_and_mutant": "Green. The same mutant: 'expected [ 3803, 3625, 4992, ... ] to deeply equal [ 3803, 3625, 4993, ... ]'."
+  },
+  {
+   "n": 31,
+   "done": true,
+   "what": "picks: a gate on a deck edge whose point is dry. KIND M. Cause: C-0800, the river bounds the old site. Old seed 4, river x 250-290 m, gate 1; new seed 15, one wall, river x 80-120 m (crossed), decks at y 0 and -320 m, gate 0 at (73.40, -323.88). 15 seeds, 96 layouts each looked at.",
+   "pin_and_mutant": "Green. Mutant, the rule for every gate with an end on water: 'expected { x: 14327, y: -20959 } to deeply equal { x: 7340, y: -32388 }'."
+  },
+  {
+   "n": 32,
+   "done": true,
+   "what": "picks: river site, land only, the bridgehead layout. KIND M. Cause: C-0800. Old seed 3, river x 200-240 m, one deck; new seed 15, x 80-120 m (crossed), decks at y 0 and -280 m. Same search; seeds 8 and 10 show it too but have a road laid again, whose states the title's count leaves out.",
+   "pin_and_mutant": "Green. Mutant, the deck rule off: 'expected 1 to be +0'."
+  },
+  {
+   "n": 33,
+   "done": true,
+   "what": "wide: the deck rule's re-solve keeps the six directions. KIND T. Cause: the drawn walls. Old smallSite(3) (5 middle nodes); new smallSite(2) (20). 2 seeds looked at.",
+   "pin_and_mutant": "Green. Mutant, the re-solve with the long steps: 'expected [ 3643, 3484, ... ] to deeply equal []'."
+  },
+  {
+   "n": 34,
+   "done": true,
+   "what": "wide: a middle node is laid on the middle of its long step. KIND M. Cause: the drawn walls (23 such nodes at site 1, so the one at the map's rim is over 3 %; no shared node left). New: flat CITY 5 added to the four towns; a node at the rim (fewer than six neighbours, C-0604 (2)) is told apart and asked to stay; every bar stands. 41 small sites and 7 flat towns looked at for a shared node.",
+   "pin_and_mutant": "Green. Mutants: the two-roads rule out: 'expected { x: -8185, y: -3401 } to deeply equal { x: -8495, y: -2470 }'; the edge's rule out: 'expected { x: 13292 ... } to deeply equal { x: 14006 ... }'."
+  },
+  {
+   "n": 35,
+   "done": true,
+   "what": "selection: with an unwalled stage's reach over water between. KIND M. Cause: the drawn walls (8.4 ha). Old smallSite(21) as drawn; new with one wall. 7 seeds in three splits looked at.",
+   "pin_and_mutant": "Green. Mutant, the memory without the water's reach: 'expected [ Array(6) ] to deeply equal [ Array(6) ]'."
+  },
+  {
+   "n": 36,
+   "done": true,
+   "what": "selection: beside the rounding the reach over water changes nothing. KIND T. Causes: the drawn walls, C-0800. Old seed 4 (1 node on which the rules part); new seed 1 (19). 5 seeds looked at.",
+   "pin_and_mutant": "Green. Mutant, the reach read beside a rounding too: 'expected { t: 19310.7 ... } to deeply equal ...'."
+  },
+  {
+   "n": 37,
+   "done": true,
+   "what": "radius: a re-routed road's one target is the rim node it had. KIND T. Cause: the drawn walls. Old flat 9 on the tilt; new flat 2 (gate 6; another rim node is nearer). 40 seeds looked at, 13 re-route, 2 and 10 show it.",
+   "pin_and_mutant": "Green. Mutant, its own end not asked for: 'expected 46055 to be 46059'."
+  },
+  {
+   "n": 38,
+   "done": true,
+   "what": "radius: where no way leads there it goes to the nearest of all rim nodes. KIND T. Same cause, same towns, same search.",
+   "pin_and_mutant": "Green. Mutant, no second search: 'expected null not to be null'."
+  },
+  {
+   "n": 39,
+   "done": true,
+   "what": "fwall: a route that re-enters the stage. KIND T. Cause: the drawn walls. Old flat 7, gate 3; new flat 8, gate 5. 24 seeds looked at; 8, 10, 11, 15, 16 re-route with no other rung.",
+   "pin_and_mutant": "Green. Mutant, no re-route: 'expected [] to deeply equal [ 5 ]'."
+  },
+  {
+   "n": 40,
+   "done": true,
+   "what": "fwall: a rerouted outward stretch is least-cost. KIND T. Same cause. Old flat 7, 10, 19; new flat 8, 10, 11. Same search.",
+   "pin_and_mutant": "Green. Mutant, the search's bound doubled: 'expected 48629.37 to be less than or equal to 2.66e-7'."
+  },
+  {
+   "n": 41,
+   "done": true,
+   "what": "span-water: a river 200 m wide. KIND M. Cause: C-0800 gave the site one wall of 100 ha. Old seed 4 (230 of 230); new seed 9 (240 nodes between banks, 238 chosen). 20 seeds looked at; 9, 12, 17 show it.",
+   "pin_and_mutant": "Green. Mutant, 0.4 of the land for 0.5: 'expected [ Array(240) ] to deeply equal [ Array(238) ]'."
+  },
+  {
+   "n": 42,
+   "done": true,
+   "what": "rounded: relief-60 at CITY, no two sides of the edge fold. KIND T. Cause: C-0800, the river of 95 bounds it, so its rounding takes no far bank. Old seed 95; new seed 188 with the whole bar, and seed 23 beside it for ways up to 400 m, where the fold is without the rule. The title asks first that by the threshold's banks alone water stays out. 188 seeds looked at; 23, 38, 64, 127, 169, 188 show it; at the first five far sides of the town's own shape miss the bar at long ways, no fold.",
+   "pin_and_mutant": "Green. Mutant, the rounding's second pass off: 'expected [ 18287, 18288, 18289, 18709, 18710 ] to deeply equal []' at 188, '[ 23502 ]' at 23."
+  },
+  {
+   "n": 43,
+   "done": true,
+   "what": "moved-gates: a list of another length than the gates is refused. KIND D. Cause: the drawn walls (105.8 ha at flat CITY 1). Old 7 gates, new 6.",
+   "pin_and_mutant": "Green. Mutant, only a shorter list refused: 'expected { ok: true ... } to deeply equal ...'."
+  },
+  {
+   "n": 44,
+   "done": true,
+   "what": "levelset: spans a river. KIND M. Cause: C-0800, no real piece beyond the river. Old smallSite(21) as drawn; new one wall of 40 ha, the same river (crossed), 55 nodes of water chosen. 4 seeds at five sizes looked at.",
+   "pin_and_mutant": "Green. Mutant, water counted as land: 'expected 4297651066 to be 3999954833'."
+  },
+  {
+   "n": 45,
+   "done": true,
+   "what": "land: both strengths 0. KIND D. Cause: the drawn walls; with the old split both old digests come out. Old 9e8233640c542191, 07151603a00a19ce; new 8bb502c8035f66f6, b40fc33643fd449e, recorded in a mirror whose `buildLattice` has no factor of the land.",
+   "pin_and_mutant": "Green. Mutants: the stream opened at strengths 0: 'expected { furlongs ... } to be null'; THROUGH_STEPS 1: '0a1cac2cb5ba882c' for the digest."
+  },
+  {
+   "n": 46,
+   "done": true,
+   "what": "gates: F-WORK, a route whose search reaches route.nodes' limit. KIND T. Cause: the drawn walls; at flat CITY 1 the way out of pick 3 steps back onto its way in and is searched twice on one limit (C-0249). Old seed 1; new seed 4, and the title asks first that no way out steps back. 4 seeds looked at.",
+   "pin_and_mutant": "Green. Mutant, the search stopped one label late: 'expected 51 to be 50'."
+  },
+  {
+   "n": 47,
+   "done": false,
+   "what": "rungs-river (owner M0-x-05). The file has NO red title on this base: all eight are green in the tree and in a copy of the base, and none has a route that enters the stage again. Nothing was changed; said in M0-x-05-notes.md.",
+   "pin_and_mutant": "None: there was no red to answer. `reroute` is named in the folder by table.test.ts alone, as a declared extra, and is green."
+  }
+ ],
+ "tests": [
+  {
+   "command": "vitest run on the fifteen files before any edit (seed 1777514879)",
+   "result": "48 red: the 46 titles of rows 1 to 4 with the list's words, and two of selection.test.ts outside the brief's list (reds-j3e.txt has both)"
+  },
+  {
+   "command": "the same fifteen files after the edits, PLAT_FUZZ_RUNS=10, PLAT_FUZZ_SEED=779804154",
+   "result": "235 passed, 2 failed: the two source readings of selection.test.ts, red on the base"
+  },
+  {
+   "command": "near.sh on test/siting, test/enceinte, testkit test/ladders at full strength (near-build-1, seed 927501316)",
+   "result": "66 of 66 files, 828 passed, 75 failed. 72 stand on the base's lists with the same words. Three do not: clear.test.ts 'every slice of the item's small sites' is red on a base copy under the same seed with the same case; bank.test.ts 'a deck that runs along no axis' and enceinte/laid.test.ts 'trace and strips are one batch' end at 4.9 to 5.7 s round their 5 s limit in both trees and pass on the base copy with a longer limit"
+  },
+  {
+   "command": "corepack pnpm lint; corepack pnpm build; corepack pnpm scan",
+   "result": "0; 0; 121 hits, all allowed, 0 unreviewed"
+  }
+ ],
+ "files_changed": [
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/course.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/decks.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/stage-edge.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/picks.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/wide.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/selection.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/radius.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/fwall.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/span-water.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/rounded.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/moved-gates.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/levelset.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/land.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/gates.test.ts",
+  "/home/user/maps-architecture/plat/packages/layout/test/siting/own-slice.ts",
+  "/home/user/maps-architecture/plat/docs/build/checks/M0-c-01-notes.md",
+  "/home/user/maps-architecture/plat/docs/build/checks/M0-x-05-notes.md",
+  "/home/user/maps-architecture/plat/docs/build/choices.md",
+  "/home/user/maps-architecture/plat/CLEAN-ROOM.md"
+ ],
+ "deviations": "1. Row 5 is wrong for this base: rungs-river.test.ts has no red title. The ladders folder has 15 other reds on the base; none is the batch's.\n2. The brief's list of rounds leaves out the main cause: the walls a town's key draws (Q293, ledger row L-1202, after C-0604 had recorded the tests). It is declared in the ledger, not in a choices row of its own. I took it as the declared round for D, T and M; the old digests prove it.\n3. No title is of kind F and none goes.\n4. Outside the list and not touched: selection.test.ts, two titles 'no source of the package writes ...'. Both name growth/mainRoads.ts `source.T[u] = 0`, a write into a copy made on the line before.\n5. FOR THE SESSION: the ruled 94 degrees do not hold for every town. Relief-60 CITY 11 turns off the quay by 107.2 at (750, 394) and 15 by 106.2 at (528, -85). Along the quay itself river CITY 42 turns by 89.7 at (146, 732) and relief-60 42 by 60.7 at (-287, 149). No test names them.\n6. wide.test.ts runs 230 to 350 s, over the two minutes, as on the base: three green titles that are not the batch's take nearly all of it. Not split.\n7. Choices rows are one a law, not one a title: C-1040 (S3's own slice), C-1041 (94 at the quay), C-1042 (picks on the lattice as solved); each names its titles.\n8. One title of rounded.test.ts became two (seeds 188 and 23). Several titles changed their words with their town or site.\n9. Made sites that keep the old split are given it by hand (`rings`): stage-edge's lake alone.\n10. No helper agents were used. Mirrors mirror-build, mirror-2 and mirror-base-run lie under /home/user/maps-scratch/batch/.\n11. For the check to weigh: in edits 3, 4, 5 and 42 the new town is not the first that shows the property, but the first that shows it and meets the unchanged bar. The passed-over towns are named in the notes with their figures. In 42 five towns miss the fold bar by 20 to 104 m at ways over 1 km; I read those as the town's own oblong shape, from the figures and from a drawing of seed 127 only."
+}

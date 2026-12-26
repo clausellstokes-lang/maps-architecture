@@ -1,0 +1,83 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2116715539 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2116715539 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/fwall.test.ts (13 tests | 3 failed) 3673ms
+   ❯ F-WALL's gate rungs (C-0085) (13)
+     × a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 664ms
+     × a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3) 990ms
+     × a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 192ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6))
+AssertionError: expected [] to deeply equal [ 5 ]
+
+- Expected
++ Received
+
+- [
+-   5,
+- ]
++ []
+
+ ❯ test/siting/fwall.test.ts:182:38
+    180|     const s = s3Slice(onPlane(8));
+    181|     const re = s.report.gateRungs.filter((r) => r.rung === 'reroute');
+    182|     expect(re.map((r) => r.ordinal)).toEqual([5]);
+       |                                      ^
+    183|     for (const r of re) {
+    184|       expect(r.to).not.toBe(-1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/siting/fwall.test.ts:218:29
+    216|       const blocked = twelve(L, off(new Set([...sel.keys()].filter((v)…
+    217|       const rerouted = new Set(s.report.gateRungs.filter((r) => r.rung…
+    218|       expect(rerouted.size).toBeGreaterThan(0);
+       |                             ^
+    219|       for (const ordinal of rerouted) {
+    220|         const r = s.solvedRoutes.find((q) => q.ordinal === ordinal) as…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2)
+AssertionError: expected [] to deeply equal [ { rung: 'reroute', …(5) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "attempt": 1,
+-     "from": 3271,
+-     "ordinal": 0,
+-     "rung": "reroute",
+-     "to": 3271,
+-     "with": -1,
+-   },
+- ]
++ []
+
+ ❯ test/siting/fwall.test.ts:249:35
+    247|     expect(gateRoutes(plazaTree(lattice), picks, { nodeLimit: limit - …
+    248|     const free = s3Slice(site, { requestedN: 1, picks });
+    249|     expect(free.report.gateRungs).toEqual([{ rung: 'reroute', ordinal:…
+       |                                   ^
+    250|     expect(free.solvedRoutes[0].charged - first.charged).toBeGreaterTh…
+    251|     const s = s3Slice(site, { requestedN: 1, picks, routeNodesLimit: l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 10 passed (13)
+   Start at  04:12:51
+   Duration  9.05s (transform 46%, tests 42%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 4.07s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,168 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-build
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1557763097 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1557763097 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/decks.test.ts (9 tests | 1 failed) 10221ms
+   ❯ F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6)) (1)
+     × smallSite(6), river at x 80–120 m, decks at y 0 and 280 m, four picks given: one deck re-solve of gate 3, one re-draw, T the field of the standing routes, no second re-draw 506ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6)) > smallSite(6), river at x 80–120 m, decks at y 0 and 280 m, four picks given: one deck re-solve of gate 3, one re-draw, T the field of the standing routes, no second re-draw
+AssertionError: expected [ { ordinal: +0, …(8) }, …(3) ] to deeply equal [ { ordinal: +0, …(8) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -248,71 +248,76 @@
+      "ordinal": 2,
+      "pickAt": 12,
+    },
+    {
+      "attach": {
+-       "x": 787,
+-       "y": -4294,
++       "x": 1848,
++       "y": 3961,
+      },
+-     "attachIndex": 4,
+-     "bearingCdeg": 20206,
+-     "charged": 1027,
+-     "cost": 107468.53148491913,
++     "attachIndex": 1,
++     "bearingCdeg": 2148,
++     "charged": 1003,
++     "cost": 113199.81500114189,
+      "middles": [
+-       2756,
+-       2353,
+-       1954,
+-       1712,
+-       1473,
+-       1069,
++       4043,
++       4283,
++       4524,
++       4683,
++       5327,
++       5570,
++       6052,
++       6293,
++       7097,
+      ],
+      "nodes": [
+-       3561,
+-       3481,
+-       3400,
+-       3319,
+-       3238,
+-       3157,
+-       3077,
+-       2997,
+-       2917,
+-       2836,
+-       2756,
+-       2676,
+-       2596,
+-       2515,
+-       2434,
+-       2353,
+-       2274,
+-       2193,
+-       2113,
+-       2033,
+-       1954,
+-       1873,
+-       1792,
+-       1712,
+-       1633,
+-       1553,
+-       1473,
+-       1392,
+-       1311,
+-       1230,
+-       1149,
+-       1069,
+-       989,
+-       909,
+-       828,
+-       748,
+-       667,
+-       587,
+-       506,
+-       425,
+-       345,
+-       264,
+-       183,
+-       102,
+-       24,
++       3881,
++       3962,
++       4043,
++       4123,
++       4203,
++       4283,
++       4363,
++       4444,
++       4524,
++       4603,
++       4683,
++       4764,
++       4845,
++       4846,
++       4847,
++       4927,
++       5008,
++       5088,
++       5168,
++       5248,
++       5327,
++       5408,
++       5489,
++       5570,
++       5649,
++       5730,
++       5810,
++       5890,
++       5971,
++       6052,
++       6132,
++       6213,
++       6293,
++       6373,
++       6453,
++       6533,
++       6614,
++       6695,
++       6776,
++       6857,
++       6937,
++       7017,
++       7097,
++       7177,
++       7258,
++       7339,
++       7418,
+      ],
+      "ordinal": 3,
+-     "pickAt": 12,
++     "pickAt": 14,
+    },
+  ]
+
+ ❯ test/siting/decks.test.ts:154:28
+    152|     // route as (5) solves it, and T is their field byte for byte (not…
+    153|     const standing = gateRoutes(tree, s.picks, { nodeLimit: limit }).r…
+    154|     expect(s.solvedRoutes).toEqual(standing);
+       |                            ^
+    155|     expect(Buffer.from(s.field.T.buffer).equals(Buffer.from(fieldT(L, …
+    156|     // Four gates, all on ground, none unserved.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  03:46:57
+   Duration  14.64s (tests 71%, transform 25%, import 4%)
+

@@ -1,0 +1,200 @@
+61 n 8 ha 220 far 0 -> 0 inside  rungs 
+62 n 6 ha 93.448726 far 0 -> 0 inside  rungs 
+63 n 4 ha 55.06106 far 0 -> 0 inside 0(again 1) rungs 
+64 n 4 ha 45.982357 far 0 -> 0 inside  rungs 
+65 n 8 ha 220 far 6 -> 0 inside  rungs reroute
+66 n 4 ha 50.541636 far 0 -> 0 inside  rungs 
+67 n 8 ha 220 far 0 -> 0 inside 6(again 1) rungs 
+68 n 6 ha 105.691403 far 0 -> 0 inside  rungs 
+69 n 8 ha 220 far 0 -> 0 inside  rungs 
+70 n 8 ha 220 far 0 -> 0 inside 0(again 1) 7(again 1) rungs 
+71 n 5 ha 82.083088 far 0 -> 0 inside  rungs 
+72 n 4 ha 45.590391 far 0 -> 0 inside  rungs 
+73 n 5 ha 65.080003 far 0 -> 0 inside  rungs 
+74 n 5 ha 79.20759 far 0 -> 0 inside  rungs 
+75 n 5 ha 70.110272 far 0 -> 0 inside  rungs 
+76 n 8 ha 220 far 0 -> 0 inside  rungs 
+77 n 4 ha 50.442394 far 0 -> 0 inside  rungs 
+78 n 8 ha 220 far 0 -> 0 inside  rungs 
+79 n 8 ha 220 far 0 -> 0 inside 2(again 1) rungs 
+80 n 4 ha 44.261209 far 0 -> 0 inside 2(again 1) 3(again 1) rungs 
+81 n 5 ha 77.354976 far 2 -> 0 inside 2(again 1) rungs 
+82 n 6 ha 91.91784 far 0 -> 0 inside 0(again 1) rungs 
+83 n 4 ha 55.348064 far 0 -> 0 inside 0(again 1) 1(again 3) rungs 
+84 n 5 ha 86.02891 far 0 -> 0 inside 3(again 1) rungs 
+85 n 8 ha 220 far 0 -> 0 inside 4(again 2) 5(again 1) rungs 
+86 n 5 ha 79.392904 far 0 -> 0 inside 3(again 1) rungs 
+87 n 5 ha 65.163467 far 0 -> 0 inside  rungs 
+88 n 5 ha 58.157432 far 0 -> 0 inside 0(again 2) rungs 
+89 n 5 ha 68.157162 far 0 -> 0 inside 4(again 1) rungs 
+90 n 4 ha 49.755152 far 0 -> 0 inside  rungs 
+91 n 4 ha 50.344709 far 0 -> 0 inside  rungs 
+92 n 4 ha 45.838936 far 0 -> 0 inside  rungs 
+93 n 4 ha 45.887993 far 0 -> 0 inside 1(again 1) rungs 
+94 n 5 ha 55.964415 far 0 -> 0 inside  rungs 
+95 n 8 ha 220 far 0 -> 0 inside 0(again 1) 2(again 1) 4(again 2) rungs 
+96 n 8 ha 220 far 0 -> 0 inside  rungs 
+97 n 8 ha 220 far 0 -> 0 inside 0(again 1) 5(again 2) 7(again 1) rungs 
+98 n 5 ha 59.186532 far 0 -> 0 inside 3(again 1) rungs 
+99 n 5 ha 70.360013 far 0 -> 0 inside  rungs 
+100 n 5 ha 88.29905 far 0 -> 0 inside  rungs 
+101 n 5 ha 63.501701 far 0 -> 0 inside  rungs 
+102 n 5 ha 70.317572 far 0 -> 0 inside 2(again 2) rungs 
+103 n 6 ha 95.691303 far 0 -> 0 inside  rungs 
+104 n 8 ha 220 far 0 -> 0 inside 1(again 1) 5(again 1) rungs 
+105 n 5 ha 69.974386 far 0 -> 0 inside  rungs 
+106 n 8 ha 220 far 0 -> 0 inside  rungs 
+107 n 8 ha 220 far 0 -> 0 inside  rungs 
+108 n 6 ha 92.73248 far 0 -> 0 inside 3(again 1) rungs 
+109 n 5 ha 83.587212 far 0 -> 0 inside  rungs 
+110 n 4 ha 51.515621 far 0 -> 0 inside  rungs 
+111 n 5 ha 59.01776 far 0 -> 0 inside 0(again 1) 4(again 1) rungs 
+112 n 5 ha 61.266053 far 0 -> 0 inside  rungs 
+113 n 6 ha 92.836033 far 0 -> 0 inside 0(again 1) rungs 
+114 n 4 ha 46.254905 far 0 -> 0 inside  rungs 
+115 n 5 ha 67.852604 far 0 -> 0 inside 4(again 1) rungs 
+116 n 4 ha 54.549912 far 0 -> 0 inside  rungs 
+117 n 8 ha 220 far 0 -> 0 inside 1(again 1) 3(again 2) 4(again 1) rungs 
+118 n 8 ha 220 far 0 -> 0 inside  rungs 
+119 n 4 ha 49.370165 far 0 -> 0 inside 0(again 1) rungs 
+120 n 8 ha 220 far 0 -> 0 inside 2(again 2) 6(again 1) rungs 
+121 n 5 ha 74.167835 far 0 -> 0 inside  rungs 
+122 n 4 ha 45.915368 far 0 -> 0 inside  rungs 
+123 n 5 ha 78.812446 far 0 -> 0 inside  rungs 
+124 n 5 ha 86.366911 far 0 -> 0 inside 1(again 2) rungs 
+125 n 8 ha 220 far 0 -> 0 inside 2(again 1) rungs reroute
+126 n 4 ha 46.151956 far 0 -> 0 inside  rungs 
+127 n 5 ha 80.2153 far 0 -> 0 inside  rungs 
+128 n 4 ha 54.129775 far 0 -> 0 inside 2(again 1) rungs 
+129 n 8 ha 220 far 0 -> 0 inside  rungs 
+130 n 4 ha 52.838956 far 0 -> 0 inside  rungs 
+131 n 5 ha 88.663518 far 0 -> 0 inside 2(again 1) rungs 
+132 n 5 ha 73.316419 far 0 -> 0 inside  rungs 
+133 n 5 ha 88.549408 far 0 -> 0 inside  rungs 
+134 n 8 ha 220 far 0 -> 0 inside 0(again 1) rungs 
+135 n 6 ha 94.790974 far 0 -> 0 inside  rungs 
+136 n 5 ha 90.051292 far 0 -> 0 inside  rungs 
+137 n 4 ha 47.882125 far 0 -> 0 inside  rungs 
+138 n 5 ha 74.530286 far 0 -> 0 inside  rungs 
+139 n 5 ha 82.296664 far 0 -> 0 inside  rungs 
+140 n 4 ha 55.371278 far 0 -> 0 inside 3(again 2) rungs 
+141 n 5 ha 57.86726 far 0 -> 0 inside  rungs 
+142 n 8 ha 220 far 0 -> 0 inside 7(again 1) rungs 
+143 n 4 ha 53.62298 far 0 -> 0 inside  rungs 
+144 n 5 ha 59.555076 far 0 -> 0 inside 3(again 1) rungs 
+145 n 5 ha 66.22524 far 0 -> 0 inside 2(again 1) 3(again 1) rungs 
+146 n 5 ha 88.080745 far 0 -> 0 inside  rungs 
+147 n 8 ha 220 far 0 -> 0 inside  rungs 
+148 n 5 ha 67.973294 far 0 -> 0 inside  rungs 
+149 n 8 ha 220 far 3 -> 0 inside 5(again 1) rungs 
+150 n 4 ha 52.529273 far 1 -> 0 inside  rungs 
+151 n 4 ha 53.014345 far 0 -> 0 inside  rungs 
+152 n 8 ha 220 far 0 -> 0 inside 1(again 1) rungs 
+153 n 5 ha 73.282758 far 0 -> 0 inside 3(again 1) rungs 
+154 n 5 ha 91.009829 far 0 -> 0 inside  rungs 
+155 n 5 ha 62.484444 far 0 -> 0 inside 1(again 1) rungs 
+156 n 4 ha 49.649069 far 0 -> 0 inside 0(again 1) rungs 
+157 n 8 ha 220 far 0 -> 0 inside 6(again 1) rungs 
+158 n 4 ha 44.316921 far 0 -> 0 inside  rungs 
+159 n 5 ha 85.569249 far 0 -> 0 inside  rungs 
+160 n 8 ha 220 far 0 -> 0 inside  rungs 
+161 n 4 ha 47.708667 far 0 -> 0 inside 2(again 1) rungs 
+162 n 4 ha 51.506136 far 0 -> 0 inside 0(again 1) rungs 
+163 n 6 ha 98.406199 far 0 -> 0 inside 1(again 1) rungs 
+164 n 6 ha 96.671775 far 0 -> 0 inside 3(again 1) rungs 
+165 n 5 ha 70.354767 far 0 -> 0 inside  rungs 
+166 n 8 ha 220 far 0 -> 0 inside  rungs 
+167 n 6 ha 102.267844 far 0 -> 0 inside 5(again 1) rungs 
+168 n 5 ha 89.32933 far 0 -> 0 inside 0(again 2) 1(again 1) rungs 
+169 n 8 ha 220 far 0 -> 0 inside  rungs 
+170 n 4 ha 49.463381 far 0 -> 0 inside  rungs 
+171 n 4 ha 47.246881 far 0 -> 0 inside  rungs 
+172 n 5 ha 71.636498 far 0 -> 0 inside  rungs 
+173 n 8 ha 220 far 0 -> 0 inside  rungs 
+174 n 8 ha 220 far 0 -> 0 inside 7(again 1) rungs 
+175 n 5 ha 79.579627 far 0 -> 0 inside  rungs 
+176 n 5 ha 62.885856 far 0 -> 0 inside  rungs 
+177 n 8 ha 220 far 0 -> 0 inside  rungs 
+178 n 8 ha 220 far 0 -> 0 inside 7(again 1) rungs 
+179 n 5 ha 79.260659 far 0 -> 0 inside  rungs 
+180 n 4 ha 49.419151 far 0 -> 0 inside  rungs 
+181 n 5 ha 79.065493 far 0 -> 0 inside  rungs 
+182 n 4 ha 50.546981 far 0 -> 0 inside 0(again 2) rungs 
+183 n 6 ha 95.673079 far 0 -> 0 inside 2(again 1) 4(again 2) rungs 
+184 n 4 ha 46.73094 far 0 -> 0 inside  rungs 
+185 n 5 ha 70.572297 far 0 -> 0 inside 4(again 1) rungs 
+186 n 4 ha 50.461918 far 0 -> 0 inside 2(again 1) rungs 
+187 n 6 ha 108.17965 far 0 -> 0 inside  rungs 
+188 n 5 ha 82.934503 far 0 -> 0 inside 0(again 1) 3(again 1) 4(again 1) rungs 
+189 n 4 ha 44.042072 far 0 -> 0 inside  rungs 
+190 n 4 ha 50.472766 far 0 -> 0 inside 3(again 1) rungs 
+191 n 8 ha 220 far 0 -> 0 inside  rungs 
+192 n 5 ha 64.139145 far 0 -> 0 inside  rungs 
+193 n 4 ha 54.289415 far 0 -> 0 inside  rungs 
+194 n 4 ha 45.66506 far 0 -> 0 inside  rungs 
+195 n 4 ha 53.573362 far 0 -> 0 inside  rungs 
+196 n 4 ha 44.829185 far 0 -> 0 inside  rungs 
+197 n 4 ha 52.430254 far 0 -> 0 inside  rungs 
+198 n 8 ha 220 far 0 -> 0 inside  rungs 
+199 n 4 ha 51.177791 far 0 -> 0 inside  rungs 
+200 n 5 ha 66.258244 far 0 -> 0 inside  rungs 
+201 n 8 ha 220 far 0 -> 0 inside 3(again 3) rungs 
+202 n 8 ha 220 far 0 -> 0 inside 5(again 2) rungs 
+203 n 5 ha 69.856823 far 0 -> 0 inside 4(again 1) rungs 
+204 n 8 ha 220 far 0 -> 0 inside 2(again 1) rungs 
+205 n 8 ha 220 far 0 -> 0 inside 2(again 1) rungs 
+206 n 5 ha 78.039775 far 0 -> 0 inside  rungs 
+207 n 5 ha 70.616262 far 0 -> 0 inside  rungs 
+208 n 4 ha 51.551922 far 0 -> 0 inside  rungs 
+209 n 5 ha 81.748302 far 0 -> 0 inside 4(again 2) rungs 
+210 n 5 ha 67.472115 far 0 -> 0 inside  rungs reroute
+211 n 5 ha 59.776721 far 0 -> 0 inside  rungs 
+212 n 6 ha 98.546611 far 0 -> 0 inside 5(again 1) rungs 
+213 n 5 ha 61.419524 far 0 -> 0 inside 4(again 1) rungs 
+214 n 4 ha 53.976501 far 0 -> 0 inside 2(again 1) rungs 
+215 n 5 ha 60.046219 far 0 -> 0 inside 0(again 1) rungs 
+216 n 5 ha 67.573131 far 0 -> 0 inside 1(again 1) rungs 
+217 n 6 ha 92.02861 far 0 -> 0 inside 3(again 2) rungs 
+218 n 5 ha 78.521856 far 0 -> 0 inside 4(again 2) rungs 
+219 n 8 ha 220 far 0 -> 0 inside 0(again 2) rungs 
+220 n 5 ha 67.103684 far 0 -> 0 inside  rungs 
+221 n 8 ha 220 far 0 -> 0 inside 0(again 2) rungs reroute
+222 n 5 ha 77.391714 far 0 -> 0 inside  rungs 
+223 n 4 ha 44.675979 far 0 -> 0 inside  rungs 
+224 n 4 ha 51.39794 far 0 -> 0 inside  rungs 
+225 n 4 ha 52.080049 far 0 -> 0 inside 0(again 1) rungs 
+226 n 5 ha 60.232832 far 0 -> 0 inside  rungs 
+227 n 8 ha 220 far 0 -> 0 inside  rungs 
+228 n 4 ha 47.080459 far 0 -> 0 inside  rungs 
+229 n 5 ha 91.64122 far 0 -> 0 inside  rungs 
+230 n 5 ha 86.046033 far 0 -> 0 inside 3(again 1) rungs 
+231 n 5 ha 81.669819 far 0 -> 0 inside  rungs 
+232 n 8 ha 220 far 0 -> 0 inside  rungs 
+233 n 5 ha 65.931843 far 0 -> 0 inside 4(again 1) rungs 
+234 n 8 ha 220 far 0 -> 0 inside 4(again 1) rungs 
+235 n 8 ha 220 far 0 -> 0 inside  rungs 
+236 n 8 ha 220 far 0 -> 0 inside 2(again 2) 7(again 1) rungs 
+237 n 8 ha 220 far 4 -> 0 inside  rungs 
+238 n 5 ha 57.170358 far 0 -> 0 inside 0(again 3) 1(again 1) rungs 
+239 n 5 ha 67.225593 far 0 -> 0 inside 3(again 2) rungs 
+240 n 4 ha 48.608307 far 0 -> 0 inside  rungs 
+241 n 5 ha 68.327214 far 0 -> 0 inside 1(again 1) rungs 
+242 n 8 ha 220 far 2 -> 0 inside 1(again 3) 4(again 1) rungs reroute
+243 n 8 ha 220 far 0 -> 0 inside 2(again 2) rungs 
+244 n 4 ha 48.417178 far 0 -> 0 inside  rungs 
+245 n 8 ha 220 far 0 -> 0 inside 4(again 1) rungs 
+246 n 8 ha 220 far 0 -> 0 inside  rungs 
+247 n 5 ha 60.940366 far 0 -> 0 inside 1(again 1) rungs 
+248 n 8 ha 220 far 0 -> 0 inside 0(again 1) 4(again 1) rungs 
+249 n 5 ha 56.532256 far 0 -> 0 inside  rungs 
+250 n 5 ha 78.636991 far 0 -> 0 inside 1(again 1) rungs 
+251 n 6 ha 93.708996 far 0 -> 0 inside 1(again 1) 3(again 2) 5(again 1) rungs 
+252 n 4 ha 45.460352 far 0 -> 0 inside 2(again 1) rungs 
+253 n 8 ha 220 far 0 -> 0 inside 5(again 2) rungs 
+254 n 8 ha 220 far 0 -> 0 inside 7(again 1) rungs 
+255 n 5 ha 59.733406 far 0 -> 0 inside 1(again 1) 2(again 2) rungs 
+256 n 5 ha 76.676711 far 0 -> 0 inside  rungs 
+257 n 6 ha 103.679748 far 0 -> 0 inside  rungs 
+258 n 8 ha 220 far 0 -> 0 inside 5(again 1) 6(again 1) rungs 
+259 n 8 ha 220 far 0 -> 0 inside 0(again 2) rungs 
+260 n 4 ha 48.319195 far 0 -> 0 inside  rungs 

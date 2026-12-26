@@ -1,0 +1,62 @@
+== green: 173 green, 2 red
+   RED selection.test.ts | no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; n | AssertionError: expected [ Array(1) ] to deeply equal [] ['selection.test.ts:219']
+   RED selection.test.ts | it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy wri | AssertionError: expected [ …(13) ] to deeply equal [ …(12) ] ['selection.test.ts:244']
+== fold: 0 green, 2 red
+   RED rounded.test.ts | relief-60 at CITY, seed 188: S3 commits, and no two sides of the edge fold onto one another | AssertionError: expected [ 18287, 18288, 18289, 18709, 18710 ] to deeply equal [] ['rounded.test.ts:622']
+   RED rounded.test.ts | relief-60 at CITY, seed 23: S3 commits, and no two sides of the edge fold onto one another | AssertionError: expected [ 23502 ] to deeply equal [] ['rounded.test.ts:622']
+== price0: 0 green, 3 red
+   RED course.test.ts | 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not | AssertionError: expected [ +0, 20423 ] to deeply equal [ +0, +0 ] ['course.test.ts:156']
+   RED course.test.ts | 60 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not | AssertionError: expected [ 16383, 10926, 10926, 45773 ] to deeply equal [ +0, +0, +0, +0 ] ['course.test.ts:156']
+   RED course.test.ts | on ground of 100 and 200 % the legs part too | AssertionError: expected [ 12949, 29362 ] to deeply equal [ +0, +0 ] ['course.test.ts:191']
+== amiss-street: 0 green, 1 red
+   RED course.test.ts | flat CITY 2 and 4: the street inside is not made straight along the wall | AssertionError: expected true to be false // Object.is equality ['course.test.ts:361']
+== amiss-none: 0 green, 1 red
+   RED course.test.ts | flat CITY 57, 65, 149, 237 and 298: beyond the fifth node from its gate no course has a node beside the boundary, though | AssertionError: expected 7 to be +0 // Object.is equality ['course.test.ts:338']
+== meet3: 0 green, 1 red
+   RED course.test.ts | the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among t | AssertionError: expected +0 to be 3 // Object.is equality ['course.test.ts:504']
+== beside2: 0 green, 3 red
+   RED course.test.ts | the cone at 30 %, seed 2 | AssertionError: expected 'b07f3ed92483e978' to be '942ffb861477a69a' // Object.is equality ['course.test.ts:514']
+   RED course.test.ts | the cone at 30 %, seed 7 | AssertionError: expected 'ff8b39a6ace95199' to be 'd8007f27e7dc9428' // Object.is equality ['course.test.ts:514']
+   RED course.test.ts | the cone at 60 %, seed 6 | AssertionError: expected '90e8692103baac06' to be '62db440e3c99c7f2' // Object.is equality ['course.test.ts:514']
+== nodeck: 21 green, 3 red
+   RED decks.test.ts | the 900 ha river frame at seed 53: gate 1 stands in the river as (5) solves its route | AssertionError: expected true to be false // Object.is equality ['decks.test.ts:76']
+   RED decks.test.ts | smallSite(6), river at x 80–120 m, decks at y 0 and 280 m, four picks given: one deck re-solve of gate 3, one re-draw, T | AssertionError: expected [] to deeply equal [ Array(1) ] ['decks.test.ts:149']
+   RED picks.test.ts | seed 15, river at x 80–120 m, decks at y 0 m and at y -280 m: no pick or gate on water, every route served, N gates | AssertionError: expected 1 to be +0 // Object.is equality ['picks.test.ts:274']
+== deckall: 0 green, 1 red
+   RED picks.test.ts | a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only | AssertionError: expected { x: 14327, y: -20959 } to deeply equal { x: 7340, y: -32388 } ['picks.test.ts:227']
+== noreroute: 0 green, 6 red
+   RED course.test.ts | on tilted CITY ground, a road re-routed outside among them, the same holds | AssertionError: expected [] to deeply equal [ 'reroute' ] ['course.test.ts:266']
+   RED decks.test.ts | the small river frame at seed 914597522 (Q52 D) | AssertionError: expected [] to deeply equal [ 1 ] ['decks.test.ts:92']
+   RED fwall.test.ts | a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6) | AssertionError: expected [] to deeply equal [ 5 ] ['fwall.test.ts:182']
+   RED fwall.test.ts | a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N | AssertionError: expected 0 to be greater than 0 ['fwall.test.ts:218']
+   RED radius.test.ts | its one target is the rim node it had, by the least-cost way outside the stage | AssertionError: expected 0 to be greater than 0 ['radius.test.ts:206']
+   RED radius.test.ts | where no way leads there it goes to the nearest of all rim nodes | TypeError: Cannot read properties of undefined (reading 'ordinal') ['radius.test.ts:198']
+== anyrim: 10 green, 1 red
+   RED radius.test.ts | its one target is the rim node it had, by the least-cost way outside the stage | AssertionError: expected 46055 to be 46059 // Object.is equality ['radius.test.ts:207']
+== long: 0 green, 1 red
+   RED wide.test.ts | the deck rule's re-solve keeps the six directions: no middle node in its course | AssertionError: expected [ 3643, 3484, 3406, 3328, 3169, …(15) ] to deeply equal [] ['wide.test.ts:151']
+== pair: 0 green, 1 red
+   RED wide.test.ts | a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside | AssertionError: expected { x: -8185, y: -3401 } to deeply equal { x: -8495, y: -2470 } ['wide.test.ts:259']
+== notriangle: 0 green, 1 red
+   RED wide.test.ts | a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside | AssertionError: expected 4 to be less than or equal to 0.6599999999999999 ['wide.test.ts:268']
+== span3: 7 green, 2 red
+   RED span-water.test.ts | a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside | AssertionError: expected [ Array(148) ] to deeply equal [ Array(144) ] ['span-water.test.ts:73']
+   RED span-water.test.ts | a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside | AssertionError: expected [ Array(240) ] to deeply equal [ Array(238) ] ['span-water.test.ts:73']
+== memspan: 10 green, 3 red
+   RED selection.test.ts | with an unwalled stage's reach over water between, on a town with a river | AssertionError: expected [ Array(6) ] to deeply equal [ Array(6) ] ['selection.test.ts:148']
+   RED selection.test.ts | no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; n | AssertionError: expected [ Array(1) ] to deeply equal [] ['selection.test.ts:219']
+   RED selection.test.ts | it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy wri | AssertionError: expected [ …(13) ] to deeply equal [ …(12) ] ['selection.test.ts:244']
+== spanround: 0 green, 1 red
+   RED selection.test.ts | beside the rounding the reach over water changes nothing, on a town where the two rules differ | AssertionError: expected { t: 19310.727183297447, …(9) } to deeply equal { t: 19310.727183297447, …(9) } ['selection.test.ts:162']
+== wetland: 0 green, 1 red
+   RED levelset.test.ts | spans a river: the water the selection reaches from its banks is selected, never counted as land, and the boundary cross | AssertionError: expected 4297651066.280277 to be 3999954833.7293763 // Object.is equality ['levelset.test.ts:185']
+== filled: 0 green, 1 red
+   RED stage-edge.test.ts | the pockets it counts are the rounding's own, on a town where the set before it has another number of them | AssertionError: expected +0 to be 1 // Object.is equality ['stage-edge.test.ts:126']
+== late: 0 green, 1 red
+   RED gates.test.ts | F-WORK (C-0085): a route whose search reaches route.nodes' limit takes F-ROUTE's unserved rung, reported work_cut with t | AssertionError: expected 51 to be 50 // Object.is equality ['gates.test.ts:331']
+== slack: 0 green, 1 red
+   RED moved-gates.test.ts | a list of another length than the gates is refused | AssertionError: expected { ok: true, value: { …(17) }, …(1) } to deeply equal { Object (ok, code, ...) } ['moved-gates.test.ts:112']
+== draws: 14 green, 1 red
+   RED picks.test.ts | draws 360 uniforms a pick, one per whole degree of bearing, however many candidates there are | AssertionError: expected 239950723 to be 906311693 // Object.is equality ['picks.test.ts:111']
+== stored: 0 green, 1 red
+   RED decks.test.ts | smallSite(6), river at x 80–120 m, decks at y 0 and 280 m, four picks given: one deck re-solve of gate 3, one re-draw, T | AssertionError: expected [ { ordinal: +0, …(8) }, …(3) ] to deeply equal [ { ordinal: +0, …(8) }, …(3) ] ['decks.test.ts:154']

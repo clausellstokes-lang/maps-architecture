@@ -1,0 +1,44 @@
+straight 2 gate 4
+straight 4 gate 5
+straight 4 gate 6
+sel 1 [{"widthM":60,"role":"piece","ha":2.1,"depthM":118}]
+sel 2 [{"widthM":60,"role":"piece","ha":2.5,"depthM":130}]
+sel 3 [{"widthM":60,"role":"piece","ha":2.9,"depthM":124}]
+sel 4 [{"widthM":60,"role":"piece","ha":3.1,"depthM":132}]
+sel 5 [{"widthM":60,"role":"piece","ha":2.4,"depthM":127}]
+pocket 1 [[0,0],[0,0],[0,0]]
+pocket 2 [[0,0],[0,0],[0,0]]
+pocket 3 [[0,0],[0,0],[0,0]]
+pocket 4 [[0,0],[0,0],[0,0]]
+pocket 5 [[0,0],[0,0],[1,0]]
+pocket 6 [[0,0],[0,0],[0,0]]
+pocket 7 [[0,0],[0,0],[0,0]]
+pocket 8 [[0,0],[0,0],[0,0]]
+prefix 1 solved true own false
+prefix 2 solved true own true
+prefix 3 solved true own true
+prefix 7 solved true own true
+prefix 20251005 solved true own false
+bank itself 23
+bank itself 38
+bank itself 64
+limit 1 6 own [129056,85467]
+limit 1 6 2000000 [0,0]
+limit 2 6 own [160617,145341]
+limit 2 6 2000000 [0,0]
+limit 2 10 own [100497,63376,78559,63376]
+limit 2 10 2000000 [0,0,0,0]
+bank itself 127
+limit 2 8 own [7565,7565,7565]
+limit 2 8 2000000 [7565,7565,7565]
+bank itself 169
+bank itself 188
+banks all [23,38,64,127,169,188]
+limit 1 6 own [129056,85467]
+limit 1 6 2000000 [0,0]
+limit 2 6 own [160617,145341]
+limit 2 6 2000000 [0,0]
+limit 2 10 own [100497,63376,78559,63376]
+limit 2 10 2000000 [0,0,0,0]
+limit 2 8 own [7565,7565,7565]
+limit 2 8 2000000 [7565,7565,7565]

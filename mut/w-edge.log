@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 71017779 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=71017779 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/wide.test.ts (12 tests | 1 failed | 11 skipped) 3554ms
+   ❯ the lattice the roads lie on (C-0604) (6)
+     × a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, at the map's rim, and where a triangle would get too small 3552ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, at the map's rim, and where a triangle would get too small
+AssertionError: expected { x: 13292, y: -20330 } to deeply equal { x: 14006, y: -19297 }
+
+- Expected
++ Received
+
+  {
+-   "x": 14006,
+-   "y": -19297,
++   "x": 13292,
++   "y": -20330,
+  }
+
+ ❯ test/siting/wide.test.ts:259:50
+    257|       L.points.forEach((p, v) => {
+    258|         const [was, ends] = [before.points[v], may.get(v)];
+    259|         if (ends === undefined) return expect(p).toEqual(was);
+       |                                                  ^
+    260|         const [a, b] = ends.map((u) => L.points[u]);
+    261|         if (Math.hypot(p.x - (a.x + b.x) / 2, p.y - (a.y + b.y) / 2) <…
+ ❯ test/siting/wide.test.ts:257:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  04:12:41
+   Duration  8.56s (transform 49%, tests 42%, import 8%)
+
+  Transform  |layout| transforming modules took 4.13s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

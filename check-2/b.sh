@@ -1,0 +1,4 @@
+export PATH=/root/.local/bin:/opt/node24/bin:$PATH; cd /home/user/maps-scratch/batch/mirror-check2-base
+PLAT_FUZZ_SEED=164172727 corepack pnpm exec vitest run --maxWorkers=1 --reporter=json --outputFile=/home/user/maps-scratch/batch/check-2/base4.json packages/layout/test/siting/bank.test.ts packages/layout/test/siting/clear.test.ts packages/layout/test/enceinte/laid.test.ts > /home/user/maps-scratch/batch/check-2/base4.log 2>&1
+cd /home/user/maps-architecture/plat; PLAT_FUZZ_SEED=164172727 corepack pnpm exec vitest run --maxWorkers=1 --testTimeout=60000 --reporter=json --outputFile=/home/user/maps-scratch/batch/check-2/tree4.json packages/layout/test/siting/bank.test.ts packages/layout/test/enceinte/laid.test.ts > /home/user/maps-scratch/batch/check-2/tree4.log 2>&1
+echo done > /home/user/maps-scratch/batch/check-2/b.done

@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-build
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1313119809 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1313119809 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/picks.test.ts (15 tests | 1 failed) 3644ms
+   ❯ picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) (2)
+     × seed 15, river at x 80–120 m, decks at y 0 m and at y -280 m: no pick or gate on water, every route served, N gates 203ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) > seed 15, river at x 80–120 m, decks at y 0 m and at y -280 m: no pick or gate on water, every route served, N gates
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/siting/picks.test.ts:274:41
+    272|       for (const g of s.gates) {
+    273|         const [u, v] = g.edge;
+    274|         expect(L.water[u] + L.water[v]).toBe(0);
+       |                                         ^
+    275|         expect(meetsWater(L, L.points[u], L.points[v])).toBe(false);
+    276|         expect(insideRing(band, g.at, true)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  04:12:48
+   Duration  8.34s (tests 45%, transform 44%, import 10%)
+
+  Transform  |layout| transforming modules took 3.61s · 44% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

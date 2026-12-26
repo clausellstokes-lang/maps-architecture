@@ -1,0 +1,132 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-build
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1555419057 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1555419057 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/picks.test.ts (15 tests | 5 failed) 3081ms
+   ❯ nested picks (§4.2 S3 (4)) (11)
+     × a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there 13ms
+     × a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick 4ms
+     × never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-0604) 632ms
+   ❯ §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) (2)
+     × a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only 304ms
+   ❯ picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) (2)
+     × seed 15, river at x 80–120 m, decks at y 0 m and at y -280 m: no pick or gate on water, every route served, N gates 162ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there
+AssertionError: expected 0.740876317024231 to be 0.9802787899971008 // Object.is equality
+
+- Expected
++ Received
+
+- 0.9802787899971008
++ 0.740876317024231
+
+ ❯ test/siting/picks.test.ts:127:35
+    125|       const best = Math.max(...cands.map((i) => u[degreeOf(i)]));
+    126|       const [p] = gatePicks(CONTOUR, 1, streamFromKey([k, 2, 3, 4]));
+    127|       expect(u[degreeOf(p.node)]).toBe(best);
+       |                                   ^
+    128|       expect(p.node).toBe(Math.min(...cands.filter((i) => u[degreeOf(i…
+    129|       degrees.add(degreeOf(p.node));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick
+AssertionError: expected [ 3803, 3625, 4992, 2514, 4522 ] to deeply equal [ 3803, 3625, 4993, 2514, 3084 ]
+
+- Expected
++ Received
+
+  [
+    3803,
+    3625,
+-   4993,
++   4992,
+    2514,
+-   3084,
++   4522,
+  ]
+
+ ❯ test/siting/picks.test.ts:157:40
+    155|       expect(pickCandidates(more).length).toBe(cands.size + 1);
+    156|       const again = gatePicks(more, 5, streamFromKey([k, 7, 7, 7]));
+    157|       expect(again.map((p) => p.node)).toEqual(picks.map((p) => p.node…
+       |                                        ^
+    158|     }
+    159|     expect(tried).toBeGreaterThan(20);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-0604)
+AssertionError: expected [ { ordinal: +0, …(4) } ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/siting/picks.test.ts:183:27
+    181|       expect(pickCandidates(pickSet).some((u) => plaza.has(u))).toBe(f…
+    182|       expect(slice.report.unserved).toEqual([]);
+    183|       expect(slice.gates).toHaveLength(slice.n);
+       |                           ^
+    184|     }
+    185|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) > a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only
+AssertionError: expected { x: -12055, y: -33669 } to deeply equal { x: 7340, y: -32388 }
+
+- Expected
++ Received
+
+  {
+-   "x": 7340,
+-   "y": -32388,
++   "x": -12055,
++   "y": -33669,
+  }
+
+ ❯ test/siting/picks.test.ts:227:19
+    225|     expect(s.solvedRoutes).toEqual(solved);
+    226|     const g = s.gates.find((q) => q.ordinal === 0);
+    227|     expect(g?.at).toEqual(P(7_340, -32_388));
+       |                   ^
+    228|     if (g === undefined) return;
+    229|     expect(meetsWater(L, L.points[g.edge[0]], L.points[g.edge[1]])).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) > seed 15, river at x 80–120 m, decks at y 0 m and at y -280 m: no pick or gate on water, every route served, N gates
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/siting/picks.test.ts:295:21
+    293|         expect(Math.abs(L.points[v].y - deckY)).toBeLessThanOrEqual(L.…
+    294|       }
+    295|       expect(heads).toBe(bridgehead ? 1 : 0);
+       |                     ^
+    296|       // The re-solved route keeps its pick and is a different route f…
+    297|       expect(s.routes.map((r) => r.ordinal)).toEqual(solved.map((r) =>…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 10 passed (15)
+   Start at  04:12:29
+   Duration  7.83s (transform 48%, tests 40%, import 11%)
+
+  Transform  |layout| transforming modules took 3.66s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

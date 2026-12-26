@@ -1,0 +1,67 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1366726845 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1366726845 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/decks.test.ts (9 tests | 2 failed) 11168ms
+   ❯ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (8)
+     × the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 728ms
+   ❯ F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6)) (1)
+     × smallSite(6), river at x 80–120 m, decks at y 0 and 280 m, four picks given: one deck re-solve of gate 3, one re-draw, T the field of the standing routes, no second re-draw 487ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C)
+AssertionError: expected [] to deeply equal [ 1 ]
+
+- Expected
++ Received
+
+- [
+-   1,
+- ]
++ []
+
+ ❯ test/siting/decks.test.ts:70:93
+     68|       const L = unlaid(slice);
+     69|       expect(L.costs.water.faces.length).toBeGreaterThan(0);
+     70|       expect(slice.report.gateRungs.filter((g) => g.rung === 'drop').m…
+       |                                                                                             ^
+     71|       expect(slice.report.unserved).toEqual([]);
+     72|       for (const { gates } of [slice, laid]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > F-WALL's re-draw of a route the deck rule re-solved: the re-draw replaces the route T reads (C-0397 (1); C-0201 (6)) > smallSite(6), river at x 80–120 m, decks at y 0 and 280 m, four picks given: one deck re-solve of gate 3, one re-draw, T the field of the standing routes, no second re-draw
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "attempt": 1,
+-     "from": 4847,
+-     "ordinal": 3,
+-     "rung": "redraw",
+-     "to": 2596,
+-     "with": 2,
+-   },
+- ]
++ []
+
+ ❯ test/siting/decks.test.ts:149:32
+    147|     expect(apart(g1b[3], g1b[2])).toBeLessThanOrEqual(10_000);
+    148|     // One re-draw rung, of gate 3 against gate 2, and no second re-dr…
+    149|     expect(s.report.gateRungs).toEqual([{ rung: 'redraw', ordinal: 3, …
+       |                                ^
+    150|     expect(s.picks.map((p) => p.node)).toEqual([4110, 3251, 4448, FAR]…
+    151|     // The re-draw replaces the route T reads: the standing routes are…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  03:47:27
+   Duration  15.26s (tests 74%, transform 22%, import 4%)
+

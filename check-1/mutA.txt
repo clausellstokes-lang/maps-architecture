@@ -1,0 +1,57 @@
+== off-ignored: 2 green, 1 red
+   RED course.test.ts | flat CITY 57, 65, 149, 237 and 298: beyond the fifth node from its gate no course has a node beside the bounda | AssertionError: expected 7 to be +0 // Object.is equality ['course.test.ts:337']
+   green the road outside is made straight through the gate, beside the boundary or not: the small river towns 400 and 
+   green flat CITY 2 and 4: the street inside is not made straight along the wall
+== straight-any: 2 green, 1 red
+   green flat CITY 57, 65, 149, 237 and 298: beyond the fifth node from its gate no course has a node beside the bounda
+   green the road outside is made straight through the gate, beside the boundary or not: the small river towns 400 and 
+   RED course.test.ts | flat CITY 2 and 4: the street inside is not made straight along the wall | AssertionError: expected true to be false // Object.is equality ['course.test.ts:360']
+== never-laid: 4 green, 8 red
+   RED course.test.ts | 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not | AssertionError: expected [ 12786, 20738 ] to deeply equal [ +0, +0 ] ['course.test.ts:156']
+   RED course.test.ts | 60 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not | AssertionError: expected [ 62988, 48762, 68168, 67171 ] to deeply equal [ +0, +0, +0, +0 ] ['course.test.ts:156']
+   RED course.test.ts | on a plane a street winds in bends and does not wriggle: 60 degrees or more no oftener than twice its turn-bac | AssertionError: expected 1 to be greater than 3 ['course.test.ts:180']
+   RED course.test.ts | on ground of 100 and 200 % the legs part too | AssertionError: expected [ 93308, 64722 ] to deeply equal [ +0, +0 ] ['course.test.ts:190']
+   green what no price parts is counted by gate, and refuses nothing
+   RED course.test.ts | a course whose first leg outside turns back at the gate's edge gets one that does not | AssertionError: expected [ 1, +0, +0 ] to deeply equal [ +0, +0, +0 ] ['course.test.ts:218']
+   RED course.test.ts | a road laid again goes round the stage, though straight through it would be shorter | AssertionError: expected [ Array(136) ] to not deeply equal [ Array(136) ] ['course.test.ts:233']
+   green the streets are laid in the gates' order, whatever the order of the picks
+   green beside a river no street takes a crossing it did not have
+   RED course.test.ts | on tilted CITY ground, a road re-routed outside among them, the same holds | AssertionError: expected 372739 to be greater than 372739 ['course.test.ts:270']
+   green pairs whose shared nodes make two runs or more
+   RED course.test.ts | the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the la | AssertionError: expected [ true, false ] to deeply equal [ true, true ] ['course.test.ts:501']
+== meet-ends: 1 green, 1 red
+   RED course.test.ts | pairs whose shared nodes make two runs or more | AssertionError: expected 1 to be +0 // Object.is equality ['course.test.ts:487']
+   green the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the la
+== limit-late: 0 green, 1 red
+   RED gates.test.ts | F-WORK (C-0085): a route whose search reaches route.nodes' limit takes F-ROUTE's unserved rung, reported work_ | AssertionError: expected 51 to be 50 // Object.is equality ['gates.test.ts:331']
+== gate-slack: 0 green, 1 red
+   RED moved-gates.test.ts | a list of another length than the gates is refused | AssertionError: expected { Object (ok, code, ...) } to deeply equal { Object (ok, code, ...) } ['moved-gates.test.ts:112']
+== half-land: 7 green, 2 red
+   RED span-water.test.ts | a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land ins | AssertionError: expected [ Array(148) ] to deeply equal [ Array(144) ] ['span-water.test.ts:73']
+   RED span-water.test.ts | a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land ins | AssertionError: expected [ Array(240) ] to deeply equal [ Array(238) ] ['span-water.test.ts:73']
+== no-spread: 1 green, 0 red
+   green spans a river: the water the selection reaches from its banks is selected, never counted as land, and the boun
+== memory-span: 10 green, 1 red
+   green with pins A, then B, then A
+   green with another threshold between
+   green with other rings kept clear between: none, one on the edge of the selection, another there, both; and a ring a
+   green with a second field between, on the same lattice object, at the same threshold, with other costs
+   green with a rounding at the same threshold between, and none between two roundings: neither hands out the other
+   green with another reach, other nodes held (by the array handed in) and a later stage between
+   RED selection.test.ts | with an unwalled stage's reach over water between, on a town with a river | AssertionError: expected [ Array(6) ] to deeply equal [ Array(6) ] ['selection.test.ts:148']
+   green beside the rounding the reach over water changes nothing, on a town where the two rules differ
+   green an empty selection, asked twice
+   green two calls that differ in pins alone take the selection once
+   green after S3 to S5 of the small fixture every stage holds the level set a fresh field gives
+== span-beside: 9 green, 2 red
+   green with pins A, then B, then A
+   green with another threshold between
+   green with other rings kept clear between: none, one on the edge of the selection, another there, both; and a ring a
+   green with a second field between, on the same lattice object, at the same threshold, with other costs
+   green with a rounding at the same threshold between, and none between two roundings: neither hands out the other
+   green with another reach, other nodes held (by the array handed in) and a later stage between
+   RED selection.test.ts | with an unwalled stage's reach over water between, on a town with a river | AssertionError: expected { t: 50754.66444974654, …(9) } to deeply equal { t: 50754.66444974654, …(9) } ['selection.test.ts:151']
+   RED selection.test.ts | beside the rounding the reach over water changes nothing, on a town where the two rules differ | AssertionError: expected { t: 19310.727183297447, …(9) } to deeply equal { t: 19310.727183297447, …(9) } ['selection.test.ts:162']
+   green an empty selection, asked twice
+   green two calls that differ in pins alone take the selection once
+   green after S3 to S5 of the small fixture every stage holds the level set a fresh field gives

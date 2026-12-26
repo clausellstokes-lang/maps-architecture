@@ -1,0 +1,11 @@
+HIT 6 x0 8000 Y 28000 picks 4110,3251,4448 DECK 4847 FAR 2596 twin 5537 [{"rung":"redraw","ordinal":3,"with":2,"attempt":1,"from":4847,"to":2596}] gates 4 same true [{"widthM":40,"role":"crossed"}]
+HIT 6 x0 8000 Y 28000 picks 4110,3251,4367 DECK 4847 FAR 2596 twin 7501 [{"rung":"redraw","ordinal":3,"with":2,"attempt":1,"from":4847,"to":2596}] gates 4 same true [{"widthM":40,"role":"crossed"}]
+HIT 6 x0 8000 Y 28000 picks 4110,2596,4448 DECK 4847 FAR 3170 twin 5798 [{"rung":"redraw","ordinal":3,"with":2,"attempt":1,"from":4847,"to":3170}] gates 4 same true [{"widthM":40,"role":"crossed"}]
+HIT 6 x0 8000 Y 28000 picks 4110,2596,4367 DECK 4847 FAR 3090 twin 7219 [{"rung":"redraw","ordinal":3,"with":2,"attempt":1,"from":4847,"to":3090}] gates 4 same true [{"widthM":40,"role":"crossed"}]
+HIT 6 x0 8000 Y 28000 picks 3251,2596,4448 DECK 4847 FAR 4270 twin 5880 [{"rung":"redraw","ordinal":3,"with":2,"attempt":1,"from":4847,"to":4270}] gates 4 same true [{"widthM":40,"role":"crossed"}]
+HIT 6 x0 8000 Y 28000 picks 3251,2596,4367 DECK 4847 FAR 4351 twin 7820 [{"rung":"redraw","ordinal":3,"with":2,"attempt":1,"from":4847,"to":4351}] gates 4 same true [{"widthM":40,"role":"crossed"}]
+HIT 6 x0 8000 Y 28000 picks 4110,3251,4448 DECK 4848 FAR 2596 twin 6269 [{"rung":"redraw","ordinal":3,"with":2,"attempt":1,"from":4848,"to":2596}] gates 4 same true [{"widthM":40,"role":"crossed"}]
+HIT 6 x0 8000 Y 28000 picks 4110,3251,4367 DECK 4848 FAR 2596 twin 8188 [{"rung":"redraw","ordinal":3,"with":2,"attempt":1,"from":4848,"to":2596}] gates 4 same true [{"widthM":40,"role":"crossed"}]
+HIT 6 x0 8000 Y 28000 picks 4110,2596,4367 DECK 4848 FAR 3090 twin 7917 [{"rung":"redraw","ordinal":3,"with":2,"attempt":1,"from":4848,"to":3090}] gates 4 same true [{"widthM":40,"role":"crossed"}]
+HIT 6 x0 8000 Y 28000 picks 3251,2596,4367 DECK 4848 FAR 4351 twin 7976 [{"rung":"redraw","ordinal":3,"with":2,"attempt":1,"from":4848,"to":4351}] gates 4 same true [{"widthM":40,"role":"crossed"}]
+looked 240 crossed 123

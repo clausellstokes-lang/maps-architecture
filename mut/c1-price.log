@@ -1,0 +1,188 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-build
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2128354975 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2128354975 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (25 tests | 9 failed) 20148ms
+   ❯ a street on a made slope (C-0603) (10)
+     × 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not 570ms
+     × 60 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not 1202ms
+     × on ground of 100 and 200 % the legs part too 340ms
+     × a course whose first leg outside turns back at the gate's edge gets one that does not 284ms
+   ❯ the search over directions and the choice (src/siting/course.ts; C-0603) (5)
+     × a course that visits a node twice is no candidate: the next price is tried, and the best simple one kept, else the one given 63ms
+   ❯ streets that meet, part and meet again are counted (C-0603) (2)
+     × the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among them 2ms
+   ❯ the courses as recorded (round S11) (3)
+     × the cone at 30 %, seed 2 8ms
+     × the cone at 30 %, seed 7 145ms
+     × the cone at 60 %, seed 6 488ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > 30 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not
+AssertionError: expected 3 to be less than or equal to 2
+ ❯ test/siting/course.test.ts:162:50
+    160|           const was = s.solvedRoutes[i].nodes;
+    161|           expect(bends(l, was).backs.length).toBeGreaterThan(30);
+    162|           expect(bends(l, r.nodes).backs.length).toBeLessThanOrEqual(2…
+       |                                                  ^
+    163|         });
+    164|       }
+ ❯ test/siting/course.test.ts:159:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > 60 %, the plaza at the top: today's legs stand under 40 m apart, the new ones do not
+AssertionError: expected 8 to be less than or equal to 2
+ ❯ test/siting/course.test.ts:162:50
+    160|           const was = s.solvedRoutes[i].nodes;
+    161|           expect(bends(l, was).backs.length).toBeGreaterThan(30);
+    162|           expect(bends(l, r.nodes).backs.length).toBeLessThanOrEqual(2…
+       |                                                  ^
+    163|         });
+    164|       }
+ ❯ test/siting/course.test.ts:159:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > on ground of 100 and 200 % the legs part too
+AssertionError: expected [ +0, 16413 ] to deeply equal [ +0, +0 ]
+
+- Expected
++ Received
+
+  [
+    0,
+-   0,
++   16413,
+  ]
+
+ ❯ test/siting/course.test.ts:190:31
+    188|       lawful(s);
+    189|       expect(s.gates).toHaveLength(s.n);
+    190|       expect(s.report.nearCm).toEqual(s.gates.map(() => 0));
+       |                               ^
+    191|     }
+    192|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > a course whose first leg outside turns back at the gate's edge gets one that does not
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    0,
+    0,
+  ]
+
+ ❯ test/siting/course.test.ts:218:43
+    216|         const [inward, outward] = [r.nodes.slice(0, g.routeIndex + 1),…
+    217|         const about = [headings(s.lattice, inward, r.middles).slice(-1…
+    218|         expect(bendsBy30(about).slice(4)).toEqual([0, 0, 0]);
+       |                                           ^
+    219|       });
+    220|     }
+ ❯ test/siting/course.test.ts:209:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the search over directions and the choice (src/siting/course.ts; C-0603) > a course that visits a node twice is no candidate: the next price is tried, and the best simple one kept, else the one given
+AssertionError: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ test/siting/course.test.ts:464:38
+    462|       if (loops === 3) expect(kept.nodes).toEqual(part);
+    463|       else {
+    464|         expect(kept.bends.turnBacks).toBe(0);
+       |                                      ^
+    465|         expect(kept.bends.nearCm).toBeLessThan(bendsOf(part.map((v) =>…
+    466|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > streets that meet, part and meet again are counted (C-0603) > the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among them
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+
+- Expected
++ Received
+
+  [
+    true,
+-   true,
++   false,
+  ]
+
+ ❯ test/siting/course.test.ts:501:32
+    499|     // Two of its streets share nodes inside the wall and nodes in the…
+    500|     const both = (side: number): boolean => s.routes[1].nodes.some((v)…
+    501|     expect([both(1), both(0)]).toEqual([true, true]);
+       |                                ^
+    502|     expect(s.report.meetAgain).toBe(meetAgain(s.routes));
+    503|     expect(s.report.meetAgain).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 30 %, seed 2
+AssertionError: expected 'cd1efdc6f5842637' to be '942ffb861477a69a' // Object.is equality
+
+Expected: "942ffb861477a69a"
+Received: "cd1efdc6f5842637"
+
+ ❯ test/siting/course.test.ts:513:41
+    511|   for (const [grade, seed, digest] of [[0.3, 2, '942ffb861477a69a'], […
+    512|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    513|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    514|     });
+    515|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 30 %, seed 7
+AssertionError: expected 'e0d63f22e38ccb98' to be 'd8007f27e7dc9428' // Object.is equality
+
+Expected: "d8007f27e7dc9428"
+Received: "e0d63f22e38ccb98"
+
+ ❯ test/siting/course.test.ts:513:41
+    511|   for (const [grade, seed, digest] of [[0.3, 2, '942ffb861477a69a'], […
+    512|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    513|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    514|     });
+    515|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 60 %, seed 6
+AssertionError: expected '35b2c19ea7a53515' to be '62db440e3c99c7f2' // Object.is equality
+
+Expected: "62db440e3c99c7f2"
+Received: "35b2c19ea7a53515"
+
+ ❯ test/siting/course.test.ts:513:41
+    511|   for (const [grade, seed, digest] of [[0.3, 2, '942ffb861477a69a'], […
+    512|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    513|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    514|     });
+    515|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 16 passed (25)
+   Start at  03:36:53
+   Duration  25.07s (tests 81%, transform 16%, import 3%)
+

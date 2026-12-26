@@ -1,0 +1,94 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/course.test.ts (62 tests) 384980ms
+   ✓ the shape on hand rings (18)
+     ✓ P1: on level ground the points keep their places on the edge, and no side is over 77 m 1248ms
+     ✓ P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 1464ms
+     ✓ P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 5237ms
+     ✓ P3: a gate on a tip of 25 degrees slides along its street to the straight side 1620ms
+     ✓ P4: a slanting river is crossed by the shortest chord the slides allow 1087ms
+     ✓ a wide river: the ends slide only as far as the whole chord keeps the band 1889ms
+     ✓ a slid crossing keeps the clearance too: a river that narrows outward 1826ms
+     ✓ P12: a gate with a river's bank inside its arm turns outward, and is told with its angle 842ms
+     ✓ P5: between a crossing and a gate 28 m from it stands no point 750ms
+     ✓ a street that ends just outside the edge draws its side out to it 469ms
+     ✓ P11: two streets that change places between the edge and the side: the gates stand in the side's order 394ms
+     ✓ two ways that cross a side less than a metre apart are one crossing: the side is not moved for them (N-109) 481ms
+     ✓ a point the ground draws inward stops 2 m short of the core (N-111) 16170ms
+     ✓ gates at one place, alone on the ring, leave the whole ring to its points 422ms
+     ✓ a pond across the edge is passed on dry land 547ms
+   ✓ the stored CITY edges (22)
+     ✓ P6: flat-1-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 13001ms
+     ✓ P6: relief-3000-7-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 5826ms
+     ✓ P6: relief-3000-8-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 15942ms
+     ✓ P6: relief-60-1-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 28007ms
+     ✓ P6: relief-60-5-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 37089ms
+     ✓ P6: relief-60-42-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 47213ms
+     ✓ P6: relief-60-156-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 34236ms
+     ✓ P6: relief-60-coarse-197-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 14017ms
+     ✓ P6: relief-60-coarse-242-wall1: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 60074ms
+     ✓ P6: river-9-wall2: no place of the wall moves by more than 30 cm when the edge moves by a centimetre 22332ms
+     ✓ P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore 1267ms
+     ✓ P7, P9, P12, P14: relief-3000-7-wall1: in few steps, every outward turn told, no end beside a corner of its shore 669ms
+     ✓ P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore 1804ms
+     ✓ P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore 3730ms
+     ✓ P7, P9, P12, P14: relief-60-5-wall2: in few steps, every outward turn told, no end beside a corner of its shore 4180ms
+     ✓ P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 5431ms
+     ✓ P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore 4112ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 1438ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore 7090ms
+     ✓ P7, P9, P12, P14: river-9-wall2: in few steps, every outward turn told, no end beside a corner of its shore 2446ms
+     ✓ P15: a gate whose street meets its side far along the wall stands there, on its street 1510ms
+     ✓ P8: the input is unchanged, two calls and the edge the other way round give the same bytes 2586ms
+   ✓ P10: why there is no course, and what is left as it was (16)
+     ✓ touches itself: two rounds joined by a neck 6 m wide 301ms
+     ✓ over the core: a core that reaches farther across the edge than the wall can go round it 1009ms
+     ✓ over water: a pond lies across the edge, and a gate in it stays where it was 908ms
+     ✓ out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 623ms
+     ✓ a gate whose street misses its side keeps its place, and the reason is given 516ms
+     ✓ no gate stands within 54 cm of water 1958ms
+     ✓ a side stands half a metre clear of water 1332ms
+     ✓ a gate whose street meets its side more than 120 m away keeps its place, told once with its turn 849ms
+     ✓ a gate whose street cuts its side beyond the band keeps its place, and the reason is given 636ms
+     ✓ a crossing whose cheapest chord cannot be cleared takes the next 1821ms
+     ✓ a crossing no pair of ends clears stays as it was found, and the reason is given 795ms
+   ✓ a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) (4)
+     ✓ an edge 30 m behind a waving bank: 15 m at the least, on level ground and on ground that rises 10 m to the bank; without it 3 m and none 3263ms
+     ✓ an edge that stands nearer than asked: the wall keeps what the edge keeps, less half a metre, and a course is given 2342ms
+     ✓ a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course 3849ms
+     ✓ told of none, the course is that without the word 15550ms
+ ✓ |layout| test/enceinte/crossing.test.ts (16 tests) 1507ms
+   ✓ the two towns' own inputs, frozen (relief-60 `coarse`, CITY; C-0567) (2)
+     ✓ seed 242, stage 1: four crossings, each clear, no side of the ring over the water 690ms
+     ✓ seed 239, stage 2: no vertex of the ring twice, every kept point on it, every crossing clear 526ms
+ ✓ |layout| test/enceinte/frame.test.ts (6 tests) 1837ms
+   ✓ the strips at the frame: a corridor cap on the border, and the frame refusal (2)
+     ✓ a frame-arc gate whose corridor's flat cap lies on the map border: every setback vertex inside the frame 1116ms
+   ✓ EP-20 seed 496296019 (wall × frame; N-54 (1) Q6) (1)
+     ✓ the seed's trace, stops and frame: the strips laid, every setback vertex inside the frame (it was 125 cm beyond) 471ms
+ ✓ |layout| test/enceinte/fwall.test.ts (18 tests) 6891ms
+   ✓ F-WALL's trace rung (C-0085, C-0650) (7)
+     ✓ a bent slot 2 m wide, lawful as given, that the smoothing makes touch itself: the union holds it, the gates on it 842ms
+   ✓ the repairs the overlay refused, stored (C-0650 line 5; relief-60, relief-3000 and river towns at CITY) (9)
+     ✓ relief-3000-coarse-2-city.t2 (579 points): the exact union gives a line, and simplified it is lawful 675ms
+     ✓ relief-3000-coarse-8-city.t1 (427 points): the exact union gives a line, and simplified it is lawful 406ms
+     ✓ relief-60-coarse-10-city.t2 (664 points): the exact union gives a line, and simplified it is lawful 739ms
+     ✓ relief-60-default-1-city.t2 (807 points): the exact union gives a line, and simplified it is lawful 1079ms
+     ✓ relief-60-default-11-city.t2 (330 points): the exact union gives a line, and simplified it is lawful 552ms
+     ✓ relief-60-default-11-city.t2 (330 points): the exact union gives a line, and simplified it is lawful 394ms
+     ✓ river-default-1-city.t2 (641 points): the exact union gives a line, and simplified it is lawful 787ms
+     ✓ river-default-12-city.t1 (483 points): the exact union gives a line, and simplified it is lawful 442ms
+     ✓ river-default-5-city.t1 (495 points): the exact union gives a line, and simplified it is lawful 404ms
+ ✓ |layout| test/enceinte/gatefloor.test.ts (4 tests) 26176ms
+   ✓ (c) property over the item's own seeds: no committed trace carries an angle under its gate's floor (C-0556) (2)
+     ✓ the small flat site, seeds 1 – 12, on its course and traced on its edge: every gate at or above its floor 18127ms
+     ✓ property: the smoothing with floors keeps every gate's floor, where the free smoothing breaks some (fast-check) 7923ms
+ ✓ |layout| test/enceinte/exact-lines.test.ts (12 tests) 230ms
+
+ Test Files  6 passed (6)
+      Tests  118 passed (118)
+   Start at  04:21:56
+   Duration  431.65s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/batch/near-build-1/chunk-001.json

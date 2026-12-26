@@ -1,0 +1,87 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1633822697 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1633822697 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (25 tests | 4 failed) 21043ms
+   ❯ a street on a made slope (C-0603) (10)
+     × on tilted CITY ground, a road re-routed outside among them, the same holds 1218ms
+   ❯ the courses as recorded (round S11) (3)
+     × the cone at 30 %, seed 2 7ms
+     × the cone at 30 %, seed 7 216ms
+     × the cone at 60 %, seed 6 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > a street on a made slope (C-0603) > on tilted CITY ground, a road re-routed outside among them, the same holds
+AssertionError: expected 424806 to be 458579 // Object.is equality
+
+- Expected
++ Received
+
+- 458579
++ 424806
+
+ ❯ test/siting/course.test.ts:269:42
+    267|     lawful(s);
+    268|     // route.nodes: the tree, then every search of every route, those …
+    269|     expect(s.report.work['route.nodes']).toBe(plazaTree(unlaid(s)).set…
+       |                                          ^
+    270|     expect(s.routes.reduce((a, r) => a + r.charged, 0)).toBeGreaterTha…
+    271|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 30 %, seed 2
+AssertionError: expected 'f4a915313c9d2a9a' to be '942ffb861477a69a' // Object.is equality
+
+Expected: "942ffb861477a69a"
+Received: "f4a915313c9d2a9a"
+
+ ❯ test/siting/course.test.ts:513:41
+    511|   for (const [grade, seed, digest] of [[0.3, 2, '942ffb861477a69a'], […
+    512|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    513|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    514|     });
+    515|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 30 %, seed 7
+AssertionError: expected 'c4993386929e25f2' to be 'd8007f27e7dc9428' // Object.is equality
+
+Expected: "d8007f27e7dc9428"
+Received: "c4993386929e25f2"
+
+ ❯ test/siting/course.test.ts:513:41
+    511|   for (const [grade, seed, digest] of [[0.3, 2, '942ffb861477a69a'], […
+    512|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    513|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    514|     });
+    515|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 60 %, seed 6
+AssertionError: expected '684e520174ab090f' to be '62db440e3c99c7f2' // Object.is equality
+
+Expected: "62db440e3c99c7f2"
+Received: "684e520174ab090f"
+
+ ❯ test/siting/course.test.ts:513:41
+    511|   for (const [grade, seed, digest] of [[0.3, 2, '942ffb861477a69a'], […
+    512|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    513|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    514|     });
+    515|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 21 passed (25)
+   Start at  03:37:21
+   Duration  25.35s (tests 84%, transform 14%, import 3%)
+

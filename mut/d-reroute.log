@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-build
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1309595946 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1309595946 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/decks.test.ts (9 tests | 1 failed) 11549ms
+   ❯ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (8)
+     × the small river frame at seed 914597522 (Q52 D) 389ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/decks.test.ts > §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) > the small river frame at seed 914597522 (Q52 D)
+AssertionError: expected [] to deeply equal [ 1 ]
+
+- Expected
++ Received
+
+- [
+-   1,
+- ]
++ []
+
+ ❯ test/siting/decks.test.ts:92:96
+     90|       // T is the field of the routes as (5) solved them, the re-solve…
+     91|       // into the stage as it was up to its gate and from there on out…
+     92|       expect(slice.report.gateRungs.filter((g) => g.rung === 'reroute'…
+       |                                                                                                ^
+     93|       slice.solvedRoutes.filter((r) => mine.has(r.ordinal)).forEach((r…
+     94|         if (!rerouted.includes(r.ordinal)) return expect(r.nodes).toEq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  03:47:28
+   Duration  15.61s (tests 75%, transform 21%, import 4%)
+

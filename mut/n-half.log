@@ -1,0 +1,87 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 406046886 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=406046886 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/span-water.test.ts (9 tests | 2 failed) 4826ms
+   ❯ an unwalled stage takes the water between its own banks and no other (C-0602) (9)
+     × a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 467ms
+     × a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 376ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside
+AssertionError: expected [ Array(148) ] to deeply equal [ Array(144) ]
+
+- Expected
++ Received
+
+@@ -5,18 +5,22 @@
+    5947,
+    6067,
+    6068,
+    6187,
+    6188,
++   6189,
+    6308,
+    6309,
++   6310,
+    6428,
+    6429,
+    6430,
++   6431,
+    6548,
+    6549,
+    6550,
++   6551,
+    6668,
+    6669,
+    6670,
+    6671,
+    6789,
+
+ ❯ test/siting/span-water.test.ts:73:41
+     71|       const spanned = wet.filter((i) => between(L, plain.selected, i));
+     72|       const want = spanned.filter((i) => halfChosen(L, plain.selected,…
+     73|       expect(wetNodes(L, set.selected)).toEqual(want);
+       |                                         ^
+     74|       expect(wet.length).toBeGreaterThan(spanned.length);
+     75|       if (width > 6_000) expect(spanned.length).toBeGreaterThan(want.l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/span-water.test.ts > an unwalled stage takes the water between its own banks and no other (C-0602) > a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside
+AssertionError: expected [ Array(240) ] to deeply equal [ Array(238) ]
+
+- Expected
++ Received
+
+@@ -235,6 +235,8 @@
+    10150,
+    10151,
+    10152,
+    10153,
+    10154,
++   10155,
++   10156,
+  ]
+
+ ❯ test/siting/span-water.test.ts:73:41
+     71|       const spanned = wet.filter((i) => between(L, plain.selected, i));
+     72|       const want = spanned.filter((i) => halfChosen(L, plain.selected,…
+     73|       expect(wetNodes(L, set.selected)).toEqual(want);
+       |                                         ^
+     74|       expect(wet.length).toBeGreaterThan(spanned.length);
+     75|       if (width > 6_000) expect(spanned.length).toBeGreaterThan(want.l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  04:13:12
+   Duration  9.85s (tests 50%, transform 42%, import 7%)
+
+  Transform  |layout| transforming modules took 4.09s · 42% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

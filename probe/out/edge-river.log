@@ -1,0 +1,63 @@
+river 1 bugs - ha 105.848073 rings 1 n 6 gates 6 sharp 14.8 river [{"widthM":37.96,"role":"far"}] bridge undefined quay 0 over55  moved gates m 26,31,21,26,22,10
+river 2 bugs - ha 220 rings 1 n 8 gates 8 sharp 25.1 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 39,39,12,33,16,27,9,26
+river 3 bugs - ha 54.525582 rings 1 n 4 gates 4 sharp 18.9 river [{"widthM":42.87,"role":"far"}] bridge undefined quay 0 over55  moved gates m 25,13,15,30
+river 4 bugs - ha 220 rings 1 n 8 gates 8 sharp 23.4 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 37,37,17,3,28,28,31,38
+river 5 bugs - ha 220 rings 1 n 8 gates 8 sharp 23.9 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 36,41,4,16,18,38,21,32
+river 6 bugs - ha 52.600595 rings 1 n 4 gates 4 sharp 31.4 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 41,38,26,18
+river 7 bugs - ha 54.380686 rings 1 n 4 gates 4 sharp 19.6 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 35,30,24,14
+river 8 bugs - ha 102.988229 rings 1 n 6 gates 6 sharp 21.3 river [{"widthM":21.6,"role":"far"}] bridge undefined quay 0 over55  moved gates m 32,22,1,21,29,33
+river 9 bugs - ha 49.287179 rings 1 n 4 gates 4 sharp 13.3 river [{"widthM":22.62,"role":"piece","ha":0,"depthM":0}] bridge bridge:18 quay 3000 over55  moved gates m 23,24,10,11
+river 10 bugs - ha 220 rings 1 n 8 gates 8 sharp 22.5 river [{"widthM":19.08,"role":"far"}] bridge undefined quay 0 over55  moved gates m 41,21,27,38,23,29,34,23
+river 11 bugs - ha 220 rings 1 n 8 gates 8 sharp 34.7 river [{"widthM":19.95,"role":"crossed"}] bridge undefined quay 0 over55  moved gates m 45,24,20,5,29,36,11,40
+river 12 bugs - ha 73.672553 rings 1 n 5 gates 5 sharp 18.1 river [{"widthM":43.19,"role":"far"}] bridge undefined quay 0 over55  moved gates m 33,17,17,13,24
+river 13 bugs - ha 57.878917 rings 1 n 4 gates 4 sharp 77.1 river [{"widthM":26.78,"role":"wide"}] bridge bridge:22 quay 18500 over55 63.1@(54,-508) off 184.8/184.8/204.2 ; 77.1@(54,-513) off 184.5/185.2/209.2 ; 69.3@(57,-515) off 184.4/189.3/214.2 moved gates m 28,0,28,9
+river 14 bugs - ha 220 rings 1 n 8 gates 8 sharp 21.4 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 31,40,19,42,31,33,15,29
+river 15 bugs - ha 80.941848 rings 1 n 5 gates 5 sharp 19.6 river [{"widthM":54.07,"role":"far"}] bridge undefined quay 0 over55  moved gates m 31,42,17,12,24
+river 16 bugs - ha 90.559898 rings 1 n 5 gates 5 sharp 29.1 river [{"widthM":27.63,"role":"wide"}] bridge bridge:18 quay 3000 over55  moved gates m 33,40,22,24,26
+river 17 bugs - ha 45.40482 rings 1 n 4 gates 4 sharp 13.5 river [{"widthM":54.55,"role":"far"}] bridge undefined quay 0 over55  moved gates m 24,18,29,22
+river 18 bugs - ha 220 rings 1 n 8 gates 8 sharp 24.4 river [{"widthM":24.26,"role":"far"}] bridge undefined quay 0 over55  moved gates m 25,35,25,30,36,13,33,27
+river 19 bugs - ha 56.406652 rings 1 n 5 gates 5 sharp 31.9 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 28,42,18,23,16
+river 20 bugs - ha 48.786698 rings 1 n 4 gates 4 sharp 93.7 river [{"widthM":21.64,"role":"first","ha":0,"depthM":0}] bridge bridge:19 quay 3000 over55 93.7@(322,-470) off 36.0/34.0/59.0 ; 79.5@(323,-465) off 35.6/39.0/64.0 ; 58.9@(324,-460) off 35.1/44.0/69.0 ; 63.3@(-33,-379) off 74.6/51.6/37.7 ; 81.0@(-29,-382) off 69.9/47.0/36.2 ; 85.3@(-25,-382) off 65.3/43.3/34.7 ; 69.4@(-23,-378) off 60.6/41.2/33.2 ; 63.8@(313,-468) off 35.9/34.6/50.1 ; 83.0@(318,-469) off 36.0/34.2/55.1 moved gates m 14,38,27,6
+river 21 bugs - ha 61.874524 rings 1 n 5 gates 5 sharp 26.3 river [{"widthM":16.44,"role":"crossed"}] bridge undefined quay 0 over55  moved gates m 40,33,17,18,33
+river 22 bugs - ha 220 rings 1 n 8 gates 8 sharp 24.1 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 10,29,31,18,41,24,11,25
+river 23 bugs - ha 48.258421 rings 1 n 4 gates 4 sharp 71.3 river [{"widthM":36.61,"role":"wide"}] bridge bridge:22 quay 3000 over55 71.3@(168,-444) off 33.3/36.3/61.1 ; 58.9@(173,-442) off 33.9/41.3/66.0 ; 60.0@(-326,305) off 69.4/44.7/35.9 ; 65.5@(167,-442) off 33.0/36.0/58.6 moved gates m 19,29,38,9
+river 24 bugs - ha 79.899455 rings 1 n 5 gates 5 sharp 22.8 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 1,5,8,33,36
+river 25 bugs - ha 64.006362 rings 1 n 5 gates 5 sharp 15.9 river [{"widthM":37.18,"role":"far"}] bridge undefined quay 0 over55  moved gates m 25,20,29,35,41
+river 26 bugs - ha 220 rings 1 n 8 gates 8 sharp 25.0 river [{"widthM":19.05,"role":"crossed"}] bridge undefined quay 0 over55  moved gates m 14,27,28,36,37,20,36,34
+river 27 bugs - ha 45.594028 rings 1 n 4 gates 4 sharp 14.1 river [{"widthM":30.01,"role":"crossed"}] bridge undefined quay 0 over55  moved gates m 17,8,15,28
+river 28 bugs - ha 73.082083 rings 1 n 5 gates 5 sharp 25.9 river [{"widthM":28.78,"role":"crossed"}] bridge undefined quay 0 over55  moved gates m 28,15,34,42,29
+river 29 bugs - ha 68.17106 rings 1 n 5 gates 5 sharp 22.4 river [{"widthM":15.86,"role":"crossed"}] bridge undefined quay 0 over55  moved gates m 67,25,17,17,23
+river 30 bugs - ha 50.755055 rings 1 n 4 gates 4 sharp 21.1 river [{"widthM":26.88,"role":"far"}] bridge undefined quay 0 over55  moved gates m 31,35,20,18
+river 31 bugs - ha 47.116859 rings 1 n 4 gates 4 sharp 83.7 river [{"widthM":24.33,"role":"wide"}] bridge bridge:17 quay 3000 over55 59.9@(350,302) off 70.3/45.3/35.8 ; 72.1@(349,307) off 65.3/40.4/35.0 ; 59.6@(344,308) off 60.3/39.0/34.2 ; 70.2@(-58,316) off 31.3/34.4/55.4 ; 83.7@(-60,320) off 31.4/35.5/60.3 ; 70.0@(-65,318) off 32.1/40.5/65.3 moved gates m 18,34,30,33
+river 32 bugs - ha 85.762836 rings 1 n 5 gates 5 sharp 25.2 river [{"widthM":22.6,"role":"far"}] bridge undefined quay 0 over55  moved gates m 16,13,38,39,7
+river 33 bugs - ha 73.680397 rings 1 n 5 gates 5 sharp 16.4 river [{"widthM":35.05,"role":"far"}] bridge undefined quay 0 over55  moved gates m 15,17,38,27,21
+river 34 bugs - ha 220 rings 1 n 7 gates 7 sharp 90.8 river [{"widthM":31.71,"role":"wide"}] bridge bridge:17 quay 3000 over55 62.6@(-703,21) off 30.7/30.0/45.0 ; 81.9@(-708,23) off 30.8/29.6/50.0 ; 90.8@(-712,24) off 30.9/30.1/54.9 ; 75.5@(-714,19) off 30.8/35.1/59.9 moved gates m 10,23,24,34,29,22,4
+river 35 bugs - ha 55.176847 rings 1 n 4 gates 4 sharp 17.3 river [{"widthM":27.05,"role":"far"}] bridge undefined quay 0 over55  moved gates m 14,28,27,25
+river 36 bugs - ha 78.566428 rings 1 n 5 gates 5 sharp 23.3 river [{"widthM":18.78,"role":"far"}] bridge undefined quay 0 over55  moved gates m 11,47,16,23,39
+river 37 bugs - ha 79.845269 rings 1 n 5 gates 5 sharp 34.2 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 24,38,30,26,14
+river 38 bugs - ha 102.124341 rings 1 n 6 gates 6 sharp 20.4 river [{"widthM":42.35,"role":"near"}] bridge undefined quay 0 over55  moved gates m 25,3,27,22,19,39
+river 39 bugs - ha 44.58995 rings 1 n 4 gates 4 sharp 19.3 river [{"widthM":32.81,"role":"far"}] bridge undefined quay 0 over55  moved gates m 23,48,25,15
+river 40 bugs - ha 72.799312 rings 1 n 5 gates 5 sharp 17.1 river [{"widthM":18.31,"role":"crossed"}] bridge undefined quay 0 over55  moved gates m 21,30,28,32,35
+river 41 bugs - ha 220 rings 1 n 8 gates 8 sharp 24.4 river [{"widthM":21.99,"role":"far"}] bridge undefined quay 0 over55  moved gates m 35,38,25,30,41,45,47,32
+river 42 bugs - ha 220 rings 1 n 7 gates 7 sharp 89.7 river [{"widthM":30.53,"role":"wide"}] bridge bridge:17 quay 3000 over55 63.9@(1033,400) off 65.6/40.7/31.5 ; 77.3@(1032,405) off 60.6/35.7/30.7 ; 66.2@(1027,405) off 55.6/34.0/30.2 ; 74.6@(149,729) off 29.0/30.1/34.8 ; 89.7@(146,732) off 28.8/30.7/33.7 ; 80.1@(142,729) off 28.6/34.9/32.6 ; 60.9@(139,725) off 29.0/37.2/31.4 moved gates m 13,11,9,22,29,29,11
+river 43 bugs - ha 46.539851 rings 1 n 4 gates 4 sharp 29.1 river [{"widthM":37.93,"role":"far"}] bridge undefined quay 0 over55  moved gates m 39,36,16,9
+river 44 bugs - ha 220 rings 1 n 8 gates 8 sharp 34.7 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 26,18,3,17,5,9,19,41
+river 45 bugs - ha 99.574768 rings 1 n 6 gates 6 sharp 29.4 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 26,20,43,38,37,29
+river 46 bugs - ha 46.213518 rings 1 n 4 gates 4 sharp 28.7 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 36,31,18,26
+river 47 bugs - ha 220 rings 1 n 8 gates 8 sharp 27.8 river [{"widthM":46.73,"role":"near"}] bridge undefined quay 0 over55  moved gates m 16,6,39,29,37,15,37,40
+river 48 bugs - ha 58.357213 rings 1 n 5 gates 5 sharp 13.8 river [{"widthM":19.18,"role":"far"}] bridge undefined quay 0 over55  moved gates m 31,36,23,29,16
+river 49 bugs - ha 67.747424 rings 1 n 5 gates 5 sharp 25.1 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 16,22,32,36,17
+river 50 bugs - ha 220 rings 1 n 8 gates 8 sharp 21.4 river [{"widthM":22.47,"role":"far"}] bridge undefined quay 0 over55  moved gates m 23,24,15,23,30,33,29,33
+river 51 bugs - ha 78.428824 rings 1 n 5 gates 5 sharp 20.7 river [{"widthM":39.06,"role":"far"}] bridge undefined quay 0 over55  moved gates m 39,15,21,11,19
+river 52 bugs - ha 220 rings 1 n 8 gates 8 sharp 16.1 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 31,43,37,18,55,26,24,21
+river 53 bugs - ha 94.47555 rings 1 n 6 gates 6 sharp 20.6 river [{"widthM":null,"role":"far"}] bridge undefined quay 0 over55  moved gates m 27,28,34,12,36,25
+river 54 bugs - ha 55.66677 rings 1 n 5 gates 5 sharp 20.6 river [{"widthM":28.91,"role":"far"}] bridge undefined quay 0 over55  moved gates m 25,28,42,26,13
+river 55 bugs - ha 104.75117 rings 1 n 6 gates 6 sharp 25.3 river [{"widthM":20.83,"role":"far"}] bridge undefined quay 0 over55  moved gates m 34,40,22,5,16,11
+river 56 bugs - ha 220 rings 1 n 8 gates 8 sharp 32.6 river [{"widthM":25.46,"role":"crossed"}] bridge undefined quay 0 over55  moved gates m 24,34,39,39,35,35,24,26
+river 57 bugs - ha 220 rings 1 n 8 gates 8 sharp 18.0 river [{"widthM":37.61,"role":"far"}] bridge undefined quay 0 over55  moved gates m 35,17,23,31,29,36,6,35
+river 58 bugs - ha 220 rings 1 n 8 gates 8 sharp 21.9 river [{"widthM":28.33,"role":"crossed"}] bridge undefined quay 0 over55  moved gates m 37,38,3,4,28,46,24,32
+river 59 bugs - ha 220 rings 1 n 8 gates 8 sharp 21.5 river [{"widthM":57.98,"role":"far"}] bridge undefined quay 0 over55  moved gates m 22,21,50,29,28,34,27,28
+river 60 bugs - ha 44.359684 rings 1 n 4 gates 4 sharp 20.1 river [{"widthM":35.22,"role":"crossed"}] bridge undefined quay 0 over55  moved gates m 42,41,36,39
+river 61 bugs - ha 220 rings 1 n 8 gates 8 sharp 21.0 river [{"widthM":33.79,"role":"far"}] bridge undefined quay 0 over55  moved gates m 27,35,41,24,17,31,9,30
+river 62 bugs - ha 93.448726 rings 1 n 5 gates 4 sharp 87.9 river [{"widthM":39.96,"role":"wide"}] bridge bridge:26 quay 3000 over55 68.3@(-174,-652) off 28.5/30.4/54.7 ; 56.3@(-169,-651) off 28.8/35.2/59.7 ; 57.4@(396,-54) off 34.9/30.0/30.1 ; 63.4@(-121,512) off 30.2/32.0/49.4 ; 81.8@(-123,516) off 30.3/32.7/54.3 ; 87.9@(-125,519) off 30.4/34.6/59.2 ; 72.1@(-130,517) off 30.6/39.5/64.2 ; 64.9@(-175,-651) off 28.5/30.3/53.2 moved gates m 1,19,30,3
+river 63 bugs - ha 55.06106 rings 1 n 4 gates 4 sharp 23.8 river [{"widthM":54.38,"role":"far"}] bridge undefined quay 0 over55  moved gates m 39,35,31,34

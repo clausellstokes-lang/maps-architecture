@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/join.test.ts (17 tests) 50656ms
+   ✓ in the land: two roads that come together are one from there to the frame (5)
+     ✓ a pair with water between the two is not joined, a deck over it or not 1017ms
+   ✓ the courses of whole towns (C-0604) (4)
+     ✓ flat CITY 1 to 10 and small sites: no two streets meet, part and meet again, inside or outside; the middle nodes go with the joined way 17746ms
+     ✓ relief-3000 at CITY, seed 1: no such pair inside 10080ms
+     ✓ relief-3000 at CITY, seed 2: no such pair inside 14230ms
+     ✓ relief-3000 at CITY, seed 3: no such pair inside 7349ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 57128ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 1801ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ a reservation inside the frame beside water, its attach nodes with it 1174ms
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 449ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: under a tenth of the vertex reads that every side takes 53313ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 8774ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 555ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 639ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 3006ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 2290ms
+   ✓ the segment distance (geom.ts distToSegment, distToSegment2) (2)
+     ✓ equals √ of the squared form bit for bit on the folder's fixtures: every lattice point against the deck and the plaza's sides 1194ms
+ ✓ |layout| test/siting/land.test.ts (12 tests) 37207ms
+   ✓ the land's factor (C-0604) (3)
+     ✓ every edge of the lattice costs `edgeCost` times it, and so does every long step, by a second reading of the rule 1329ms
+     ✓ T, the pick contour and the threshold read the same weights as the routes 1300ms
+   ✓ what the draw hangs on (C-0604) (5)
+     ✓ one stream, 'site.land', opened once: three uniforms a furlong, then one a corner of each noise, by the frame alone 1173ms
+     ✓ one more town stage, one more pick or another walled area leaves the land as it is 623ms
+     ✓ both strengths 0: no stream is opened, every edge costs `edgeCost` alone, and the slice is that of the sources without the land 768ms
+   ✓ what the land does to a town (C-0604) (3)
+     ✓ flat CITY 1 to 30, the rings drawn: at most 6 of the 170 outer roads end more than 20 degrees off their gate, no side of a first wall stands bare 30021ms
+     ✓ flat CITY 1 to 20: the median length over width of the edge of all the walled land is at least 1.2 1426ms
+     ✓ the picks keep their own stream: their draws are those of a town without the land 353ms
+ ✓ |layout| test/siting/moved-gates.test.ts (7 tests) 8612ms
+   ✓ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     ✓ each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was 1355ms
+     ✓ the gates' own points give a slice equal to the one given 2189ms
+     ✓ gates that moved off a shore too: their own points give the same slice 384ms
+     ✓ small sites, each gate slid by up to 40 m either way: as many gates, each on its route at the point given 4671ms
+ ✓ |layout| test/siting/levelset.test.ts (36 tests) 7259ms
+   ✓ the level set (C-0017) (36)
+     ✓ seed 1, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 1908ms
+     ✓ seed 1: T's own set is the interior nodes with T ≤ t₁, its crossings edge midpoints, its outline smoothed twice 323ms
+     ✓ seed 7, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 1456ms
+     ✓ seed 7: T's own set is the interior nodes with T ≤ t₁, its crossings edge midpoints, its outline smoothed twice 404ms
+     ✓ seed 20251005, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 1185ms
+     ✓ spans a river: the water the selection reaches from its banks is selected, never counted as land, and the boundary crosses the river (C-0201 (8)) 521ms
+
+ Test Files  6 passed (6)
+      Tests  100 passed (100)
+   Start at  04:58:48
+   Duration  182.53s (tests 93%, import 3%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/batch/near-check-1/chunk-006.json

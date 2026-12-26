@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -693282727 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-693282727 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/wide.test.ts (12 tests | 1 failed | 11 skipped) 561ms
+   ❯ a course at 30 degrees to an axis is straight (C-0604) (3)
+     × the deck rule's re-solve keeps the six directions: no middle node in its course 560ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > a course at 30 degrees to an axis is straight (C-0604) > the deck rule's re-solve keeps the six directions: no middle node in its course
+AssertionError: expected [ 3643, 3484, 3406, 3328, 3169, …(15) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   3643,
++   3484,
++   3406,
++   3328,
++   3169,
++   3092,
++   2853,
++   2775,
++   2459,
++   2061,
++   1982,
++   1904,
++   1825,
++   1827,
++   1749,
++   1670,
++   1592,
++   1515,
++   1356,
++   1358,
++ ]
+
+ ❯ test/siting/wide.test.ts:151:35
+    149|     const pick = s.picks[0] as GatePick;
+    150|     const off = resolveOffDecks(L, pick, new Uint8Array(L.points.lengt…
+    151|     expect(off.routes[0].middles).toEqual([]);
+       |                                   ^
+    152|     expect(s.solvedRoutes[0].middles.length).toBeGreaterThan(5);
+    153|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  04:12:19
+   Duration  5.21s (transform 75%, import 12%, tests 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.77s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

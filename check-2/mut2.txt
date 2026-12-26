@@ -1,0 +1,64 @@
+== foldonly0: 2 green, 0 red
+   green relief-60 at CITY, seed 188: S3 commits, and no two sides of the edge fold onto one another
+   green relief-60 at CITY, seed 23: S3 commits, and no two sides of the edge fold onto one another
+== foldonly: 1 green, 1 red
+   green relief-60 at CITY, seed 188: S3 commits, and no two sides of the edge fold onto one another
+   RED zz-fold.test.ts | relief-60 at CITY, seed 23: S3 commits, and no two sides of the edge fold onto one another | AssertionError: expected 2436.397446703879 to be greater than 2500 ['zz-fold.test.ts:638']
+== spanseeds: 1 green, 8 red
+   RED zz-span.test.ts | seed 1: a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land insid | AssertionError: expected 225 to be greater than 225 ['zz-span.test.ts:83']
+   RED zz-span.test.ts | seed 2: a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land insid | AssertionError: expected 253 to be greater than 253 ['zz-span.test.ts:83']
+   RED zz-span.test.ts | seed 3: a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land insid | AssertionError: expected 237 to be greater than 237 ['zz-span.test.ts:83']
+   RED zz-span.test.ts | seed 4: a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land insid | AssertionError: expected 230 to be greater than 230 ['zz-span.test.ts:83']
+   RED zz-span.test.ts | seed 5: a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land insid | AssertionError: expected 255 to be greater than 255 ['zz-span.test.ts:83']
+   RED zz-span.test.ts | seed 6: a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land insid | AssertionError: expected 252 to be greater than 252 ['zz-span.test.ts:83']
+   RED zz-span.test.ts | seed 7: a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land insid | AssertionError: expected 182 to be greater than 182 ['zz-span.test.ts:83']
+   RED zz-span.test.ts | seed 8: a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land insid | AssertionError: expected 235 to be greater than 235 ['zz-span.test.ts:83']
+   green seed 9: a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land insid
+== noround: 3 green, 3 red
+   green a river, seed 1 at CITY: the same
+   green a river, seed 9 at CITY: the same
+   green a river, seed 23 at CITY: the same
+   RED stage-edge.test.ts | rolling ground with a river, seed 1 at CITY: the same | AssertionError: expected true to be false // Object.is equality ['stage-edge.test.ts:89']
+   RED stage-edge.test.ts | rolling ground with a river, seed 2 at CITY: the same | AssertionError: expected 65.1630074243767 to be less than or equal to 60 ['stage-edge.test.ts:40']
+   RED stage-edge.test.ts | rolling ground with a river, seed 12 at CITY: the same | AssertionError: expected 74.65270088069303 to be less than or equal to 60 ['stage-edge.test.ts:40']
+== midpoint: 1 green, 5 red
+   RED stage-edge.test.ts | a river, seed 1 at CITY: the same | AssertionError: expected 63.6821179448375 to be less than or equal to 60 ['stage-edge.test.ts:40']
+   green a river, seed 9 at CITY: the same
+   RED stage-edge.test.ts | a river, seed 23 at CITY: the same | AssertionError: expected 76.48504099243291 to be less than or equal to 60 ['stage-edge.test.ts:40']
+   RED stage-edge.test.ts | rolling ground with a river, seed 1 at CITY: the same | AssertionError: expected 76.38094776186244 to be less than or equal to 60 ['stage-edge.test.ts:40']
+   RED stage-edge.test.ts | rolling ground with a river, seed 2 at CITY: the same | AssertionError: expected 69.05483473208301 to be less than or equal to 60 ['stage-edge.test.ts:40']
+   RED stage-edge.test.ts | rolling ground with a river, seed 12 at CITY: the same | AssertionError: expected 88.12073115436124 to be less than or equal to 60 ['stage-edge.test.ts:40']
+== whole: 3 green, 6 red
+   RED decks.test.ts | the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) | AssertionError: expected 'f4fecc72e4bdd7c9' to be '14cf5e07fe65d385' // Object.is equality ['decks.test.ts:101']
+   RED decks.test.ts | the small river frame at seed 27 (M0-c-03 N-c1c-3) | AssertionError: expected '0b10fdd3e339b6f1' to be '6bf7a84bb68b0d9b' // Object.is equality ['decks.test.ts:101']
+   RED decks.test.ts | the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) | AssertionError: expected '1275b2dba99cbcbb' to be '511b6f4a87c16de9' // Object.is equality ['decks.test.ts:101']
+   RED decks.test.ts | the small river frame at seed 765046355 (Q52 D) | AssertionError: expected '9e6a2b3aaabd7973' to be '71e3288b37345e3c' // Object.is equality ['decks.test.ts:101']
+   RED decks.test.ts | the small river frame at seed 914597522 (Q52 D) | AssertionError: expected '6e47004777179089' to be 'd0dd27695c179c7b' // Object.is equality ['decks.test.ts:101']
+   RED decks.test.ts | the small river frame at seed 3484178840 (Q52 D) | AssertionError: expected '95ad4fd399c70d54' to be '27405abef1fa9be8' // Object.is equality ['decks.test.ts:101']
+== twins: 7 green, 2 red
+   RED decks.test.ts | the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) | AssertionError: expected [] to deeply equal [ 1 ] ['decks.test.ts:70']
+   RED decks.test.ts | smallSite(6), river at x 80–120 m, decks at y 0 and 280 m, four picks given: one deck re-solve of gate 3, one re-draw, T | AssertionError: expected [] to deeply equal [ Array(1) ] ['decks.test.ts:149']
+== degree: 10 green, 5 red
+   RED picks.test.ts | a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest | AssertionError: expected 0.8120870590209961 to be 0.9802787899971008 // Object.is equality ['picks.test.ts:127']
+   RED picks.test.ts | bearingDraws: one number a degree, the first draw north, whole centidegrees up to 35 999 | AssertionError: expected +0 to be 0.000002682209014892578 // Object.is equality ['picks.test.ts:138']
+   RED picks.test.ts | never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-060 | AssertionError: expected [ { ordinal: +0, …(4) } ] to have a length of 2 but got 1 ['picks.test.ts:183']
+   RED picks.test.ts | a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only | AssertionError: expected { x: -33036, y: -14073 } to deeply equal { x: 7340, y: -32388 } ['picks.test.ts:227']
+   RED picks.test.ts | seed 15, river at x 80–120 m, decks at y 0 m and at y -280 m: no pick or gate on water, every route served, N gates | AssertionError: expected +0 to be 1 // Object.is equality ['picks.test.ts:295']
+== perplace: 10 green, 5 red
+   RED picks.test.ts | a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest | AssertionError: expected 0.740876317024231 to be 0.9802787899971008 // Object.is equality ['picks.test.ts:127']
+   RED picks.test.ts | a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick | AssertionError: expected [ 3803, 3625, 4992, 2514, 4522 ] to deeply equal [ 3803, 3625, 4993, 2514, 3084 ] ['picks.test.ts:157']
+   RED picks.test.ts | never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-060 | AssertionError: expected [ { ordinal: +0, …(4) } ] to have a length of 2 but got 1 ['picks.test.ts:183']
+   RED picks.test.ts | a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only | AssertionError: expected { x: -12055, y: -33669 } to deeply equal { x: 7340, y: -32388 } ['picks.test.ts:227']
+   RED picks.test.ts | seed 15, river at x 80–120 m, decks at y 0 m and at y -280 m: no pick or gate on water, every route served, N gates | AssertionError: expected +0 to be 1 // Object.is equality ['picks.test.ts:295']
+== landopen: 0 green, 1 red
+   RED land.test.ts | both strengths 0: no stream is opened, every edge costs `edgeCost` alone, and the slice is that of the sources without t | AssertionError: expected { furlongs: { …(5) }, …(2) } to be null ['land.test.ts:185']
+== nospread: 1 green, 0 red
+   green spans a river: the water the selection reaches from its banks is selected, never counted as land, and the boundary cross
+== through1: 14 green, 7 red
+   RED decks.test.ts | the small river frame at seed 27 (M0-c-03 N-c1c-3) | AssertionError: expected 'b61363b91b095887' to be '6bf7a84bb68b0d9b' // Object.is equality ['decks.test.ts:101']
+   RED decks.test.ts | the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) | AssertionError: expected '2535d9a31178e618' to be '511b6f4a87c16de9' // Object.is equality ['decks.test.ts:101']
+   RED decks.test.ts | the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) | AssertionError: expected '3faa9304fb99d271' to be 'f0025e8a4314ef32' // Object.is equality ['decks.test.ts:101']
+   RED decks.test.ts | the small river frame at seed 765046355 (Q52 D) | AssertionError: expected '4d422174f387ffa1' to be '71e3288b37345e3c' // Object.is equality ['decks.test.ts:101']
+   RED decks.test.ts | the small river frame at seed 914597522 (Q52 D) | AssertionError: expected 'f147902c410b09af' to be 'd0dd27695c179c7b' // Object.is equality ['decks.test.ts:101']
+   RED decks.test.ts | the 900 ha river frame at seed 53: gate 1 stands in the river as (5) solves its route | AssertionError: expected '195c16c136c49246' to be 'fda9d734da2f01bd' // Object.is equality ['decks.test.ts:101']
+   RED land.test.ts | both strengths 0: no stream is opened, every edge costs `edgeCost` alone, and the slice is that of the sources without t | AssertionError: expected '0a1cac2cb5ba882c' to be '8bb502c8035f66f6' // Object.is equality ['land.test.ts:191']

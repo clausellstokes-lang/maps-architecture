@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/rounded.test.ts (29 tests) 62062ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (5)
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 560ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1530ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 2173ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 5768ms
+   ✓ a bank the rounding takes itself: the water between two banks of the result is the town's (C-0604) (5)
+     ✓ a river 60 m wide along the edge, both banks chosen: no water between two banks of the result is left out 4925ms
+     ✓ it holds always: random land on random rivers, straight or bent, and the land stays the nearest to what is asked 16495ms
+     ✓ without water, and where the first pass leaves no such node, the values are the first pass's 457ms
+     ✓ relief-60 at CITY, seed 188: S3 commits, and no two sides of the edge fold onto one another 17919ms
+     ✓ relief-60 at CITY, seed 23: S3 commits, and no two sides of the edge fold onto one another 11615ms
+ ✓ |layout| test/siting/rings.test.ts (11 tests) 7578ms
+   ✓ the walls of a town by the option (3)
+     ✓ without it the walls are drawn; two walls and a growth of 1.6 give the split of the CITY row 556ms
+   ✓ the walls drawn by the town's key (8)
+     ✓ is the town's own whatever its size and its frame, and the run's as the bare fixture's 4799ms
+     ✓ walls given by hand keep the town's own limit and its own draw for the town between, but where they name them 1648ms
+ ✓ |layout| test/siting/radius.test.ts (11 tests) 6231ms
+   ✓ a road leaves along its own radius (§4.2 S3 (4); C-0603) (9)
+     ✓ flat CITY 1 to 10: at most 12 of 70 outer courses within 5 degrees of one of the four axes (an even spread has 7.8) 4930ms
+   ✓ a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) (2)
+     ✓ its one target is the rim node it had, by the least-cost way outside the stage 343ms
+     ✓ where no way leads there it goes to the nearest of all rim nodes 358ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 5151ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 2097ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 1248ms
+     ✓ seed 7: the slice's plaza is at the nucleus and its vertices are the attach points 801ms
+     ✓ seed 20251005: the slice's plaza is at the nucleus and its vertices are the attach points 856ms
+ ✓ |layout| test/siting/picks.test.ts (15 tests) 5141ms
+   ✓ nested picks (§4.2 S3 (4)) (11)
+     ✓ holds on the flat fixture's own pick contour: the 6 gates' picks extend the first 3 2226ms
+     ✓ never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-0604) 1444ms
+   ✓ §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) (2)
+     ✓ a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only 371ms
+ ✓ |layout| test/siting/one-selection.test.ts (2 tests) 345ms
+
+ Test Files  6 passed (6)
+      Tests  76 passed (76)
+   Start at  04:59:54
+   Duration  98.79s (tests 89%, import 7%, transform 4%)
+
+JSON report written to /home/user/maps-scratch/batch/near-check-1/chunk-007.json

@@ -1,0 +1,146 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1336003595 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1336003595 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/picks.test.ts (15 tests | 1 failed) 3729ms
+   ❯ picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) (2)
+     × seed 8, river at x 80–120 m, decks at y 0 m and at y -300 m: no pick or gate on water, every route served, N gates 233ms
+ ❯ |layout| test/siting/fwall.test.ts (13 tests | 1 failed) 6513ms
+   ❯ F-WALL's gate rungs (C-0085) (13)
+     × a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 793ms
+ ❯ |layout| test/siting/radius.test.ts (11 tests | 1 failed) 5733ms
+   ❯ a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) (2)
+     × its one target is the rim node it had, by the least-cost way outside the stage 284ms
+ ❯ |layout| test/siting/selection.test.ts (13 tests | 2 failed) 26454ms
+   ❯ no source of the package writes what a kept selection stands on (2)
+     × no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 9675ms
+     × it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 7298ms
+ ❯ |layout| test/siting/wide.test.ts (12 tests | 1 failed) 228367ms
+   ❯ the lattice the roads lie on (C-0604) (6)
+     × a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, at the map's rim, and where a triangle would get too small 8718ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6))
+AssertionError: expected [ 5 ] to deeply equal [ 3 ]
+
+- Expected
++ Received
+
+  [
+-   3,
++   5,
+  ]
+
+ ❯ test/siting/fwall.test.ts:182:38
+    180|     const s = s3Slice(onPlane(8));
+    181|     const re = s.report.gateRungs.filter((r) => r.rung === 'reroute');
+    182|     expect(re.map((r) => r.ordinal)).toEqual([5]);
+       |                                      ^
+    183|     for (const r of re) {
+    184|       expect(r.to).not.toBe(-1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |layout| test/siting/picks.test.ts > picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) > seed 8, river at x 80–120 m, decks at y 0 m and at y -300 m: no pick or gate on water, every route served, N gates
+AssertionError: expected 21563 to be 21387 // Object.is equality
+
+- Expected
++ Received
+
+- 21387
++ 21563
+
+ ❯ test/siting/picks.test.ts:323:44
+    321|       }
+    322|       expect(s.report.gateRungs).toEqual([]);
+    323|       expect(s.report.work['route.nodes']).toBe(work);
+       |                                            ^
+    324|       expect(s.report.unserved).toEqual([]);
+    325|       expect(s.n).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |layout| test/siting/radius.test.ts > a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) > its one target is the rim node it had, by the least-cost way outside the stage
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/siting/radius.test.ts:216:96
+    214|     const rim = l.points.map((_, i) => i).filter((i) => l.rim[i] === 1…
+    215|     const nearest = astar(twelve(l, off(new Set([...sel.keys()].filter…
+    216|     expect(nearest.ok && nearest.value.nodes[nearest.value.nodes.lengt…
+       |                                                                                                ^
+    217|   });
+    218|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "growth/mainRoads.ts: source.T[u] = 0",
++ ]
+
+ ❯ test/siting/selection.test.ts:219:22
+    217|   it('no write to a field\'s T, a lattice\'s points, adjacency, water …
+    218|     const r = readKeptArrays();
+    219|     expect(r.writes).toEqual([]);
+       |                      ^
+    220|     expect(r.moved).toEqual([]);
+    221|     // The reading reached the arrays under their other names too.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value
+AssertionError: expected [ …(13) ] to deeply equal [ …(12) ]
+
+- Expected
++ Received
+
+@@ -9,6 +9,7 @@
+    "siting/levelset.ts: f.T = new Float64Array(0)",
+    "siting/levelset.ts: f.lattice.adjacency.set([1], 0)",
+    "siting/levelset.ts: z8(s).reverse()",
+    "siting/levelset.ts: s.contour.length = 0",
+    "siting/levelset.ts: f.lattice.costs.reservations[0].ring.push(f.lattice.points[0])",
++   "growth/mainRoads.ts: source.T[u] = 0",
+  ]
+
+ ❯ test/siting/selection.test.ts:244:22
+    242|     const r = readKeptArrays({ 'siting/levelset.ts': plants.join('\n')…
+    243|     const at = (texts: string[]): string[] => texts.map((x) => `siting…
+    244|     expect(r.writes).toEqual(at([
+       |                      ^
+    245|       's.selected[0] = 1', 'sel[1] = 1', 'a[2] ^= 1', 'points.pop()', …
+    246|       'z8(s).reverse()', 's.contour.length = 0', 'f.lattice.costs.rese…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |layout| test/siting/wide.test.ts > the lattice the roads lie on (C-0604) > a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, at the map's rim, and where a triangle would get too small
+AssertionError: expected 421 to be greater than 500
+ ❯ test/siting/wide.test.ts:274:24
+    272|       sound(s);
+    273|     }
+    274|     expect(seen.moved).toBeGreaterThan(500);
+       |                        ^
+    275|     expect(seen.shared).toBeGreaterThan(0);
+    276|     expect(seen.edge).toBeGreaterThan(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  5 failed | 3 passed (8)
+      Tests  6 failed | 126 passed (132)
+   Start at  04:01:34
+   Duration  232.01s (tests 95%, transform 3%, import 2%)
+

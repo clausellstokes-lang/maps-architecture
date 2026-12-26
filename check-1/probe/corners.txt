@@ -1,0 +1,54 @@
+river 1 bugs 0 bank false {"limitM":24.60422127360836,"rivers":[{"widthM":37.96,"role":"far"}]} gates 6
+    14.8 at -575 150 river m from before/at/after 792.9 774.6 761.8
+    14.5 at 460 -652 river m from before/at/after 1268.3 1288.9 1305.5
+    14.2 at 463 -648 river m from before/at/after 1272.6 1292.5 1308.4
+    14.0 at 456 -655 river m from before/at/after 1263.9 1285.0 1302.4
+    13.7 at -575 145 river m from before/at/after 789.2 771.8 759.7
+    13.6 at 612 -185 river m from before/at/after 1515.1 1527.6 1535.1
+    13.5 at -157 -576 river m from before/at/after 666.4 681.9 701.9
+    13.2 at 612 -190 river m from before/at/after 1512.3 1525.4 1533.7
+river 9 bugs 0 bank true {"limitM":39.90636252068592,"rivers":[{"widthM":22.62,"role":"piece","ha":0,"depthM":0}],"gates":{"frontShare":0,"nLand":4,"n":4,"bridge":"bridge:18"}} gates 4
+    13.3 at -34 518 river m from before/at/after 1178.9 1191.7 1199.6
+    12.8 at -29 519 river m from before/at/after 1176.1 1189.5 1198.3
+    12.7 at -86 500 river m from before/at/after 1200.9 1207.3 1208.7
+    12.4 at -39 517 river m from before/at/after 1181.8 1193.6 1200.9
+    12.1 at -24 519 river m from before/at/after 1173.1 1187.1 1196.8
+    11.7 at 61 -453 river m from before/at/after 414.0 407.8 407.9
+    11.2 at 259 425 river m from before/at/after 939.8 964.2 987.3
+    10.9 at -44 516 river m from before/at/after 1184.4 1195.3 1202.2
+river 23 bugs 0 bank true {"limitM":16.237603494193085,"rivers":[{"widthM":36.61,"role":"wide"}],"gates":{"frontShare":0.33445217256990734,"nLand":4,"n":4,"bridge":"bridge:22"}} gates 4
+    71.3 at 168 -444 river m from before/at/after 33.3 36.3 61.1
+    65.5 at 167 -442 river m from before/at/after 33.0 36.0 58.6
+    60.0 at -326 305 river m from before/at/after 69.4 44.7 35.9
+    58.9 at 173 -442 river m from before/at/after 33.9 41.3 66.0
+    52.5 at -326 301 river m from before/at/after 64.4 42.4 34.7
+    51.7 at 164 -438 river m from before/at/after 32.5 35.4 53.7
+    48.5 at -321 308 river m from before/at/after 74.3 49.6 37.4
+    43.9 at 178 -441 river m from before/at/after 34.5 46.2 71.0
+relief 1 bugs 0 bank true {"limitM":24.60422127360836,"rivers":[{"widthM":36.04,"role":"wide"}],"gates":{"frontShare":0.2653251656820621,"nLand":6,"n":5,"bridge":"bridge:52"}} gates 5
+    59.4 at 641 -204 river m from before/at/after 26.7 35.1 59.4
+    58.0 at 637 -208 river m from before/at/after 26.6 31.0 54.5
+    57.0 at 644 -200 river m from before/at/after 26.4 39.7 64.2
+    49.4 at -344 -483 river m from before/at/after 62.9 42.3 37.9
+    47.9 at 633 -210 river m from before/at/after 26.6 28.6 49.7
+    45.7 at 645 -196 river m from before/at/after 26.8 44.7 69.0
+    45.0 at -348 -481 river m from before/at/after 67.7 45.8 38.2
+    43.0 at -339 -483 river m from before/at/after 58.1 40.9 36.8
+relief 2 bugs 0 bank false {"limitM":20.821659420020353,"rivers":[{"widthM":null,"role":"far"}]} gates 8
+    28.1 at -466 1099 river m from before/at/after 3750.2 3734.3 3711.1
+    26.2 at -516 1102 river m from before/at/after 3711.1 3687.9 3663.0
+    26.2 at -462 1097 river m from before/at/after 3753.3 3737.9 3715.7
+    23.2 at -553 1086 river m from before/at/after 3673.0 3648.1 3626.0
+    22.2 at -511 1102 river m from before/at/after 3715.7 3692.6 3668.0
+    22.1 at -471 1099 river m from before/at/after 3747.1 3729.6 3706.5
+    22.0 at 397 -811 river m from before/at/after 3067.0 3090.9 3115.7
+    21.5 at 354 -825 river m from before/at/after 3028.4 3047.9 3071.8
+relief 12 bugs 0 bank true {"limitM":22.94829282647278,"rivers":[{"widthM":31.63,"role":"wide"}],"gates":{"frontShare":0.32616852950746855,"nLand":5,"n":4,"bridge":"bridge:28"}} gates 4
+    93.9 at -240 -628 river m from before/at/after 32.2 38.8 62.1
+    88.6 at -239 -624 river m from before/at/after 31.3 36.4 57.4
+    80.1 at -161 368 river m from before/at/after 58.5 33.5 28.7
+    78.2 at -162 365 river m from before/at/after 53.5 31.0 28.6
+    77.4 at -235 -629 river m from before/at/after 33.2 43.3 66.8
+    69.3 at -237 -620 river m from before/at/after 31.0 35.3 52.7
+    64.3 at -157 371 river m from before/at/after 63.5 38.5 29.3
+    61.6 at -159 360 river m from before/at/after 48.5 30.4 28.8

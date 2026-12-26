@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2124257719 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2124257719 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/gates.test.ts (25 tests | 1 failed) 15701ms
+   ❯ gate routes (§4.2 S3 (5)) (10)
+     × F-WORK (C-0085): a route whose search reaches route.nodes' limit takes F-ROUTE's unserved rung, reported work_cut with the count 1847ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/gates.test.ts > gate routes (§4.2 S3 (5)) > F-WORK (C-0085): a route whose search reaches route.nodes' limit takes F-ROUTE's unserved rung, reported work_cut with the count
+AssertionError: expected 51 to be 50 // Object.is equality
+
+- Expected
++ Received
+
+- 50
++ 51
+
+ ❯ test/siting/gates.test.ts:331:23
+    329|     for (const u of solved.unserved) {
+    330|       expect(u.code).toBe('work_cut');
+    331|       expect(u.count).toBe(50);
+       |                       ^
+    332|       expect(u.limit).toBe(50);
+    333|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 passed (25)
+   Start at  04:13:37
+   Duration  21.45s (tests 74%, transform 20%, import 6%)
+

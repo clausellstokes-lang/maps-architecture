@@ -1,0 +1,31 @@
+MUT={
+'beside3':('course.ts',[("const BESIDE = [1, 4, 2.5, 2]","const BESIDE = [1, 3, 2.5, 2]")],['course'],'as recorded'),
+'whole-lattice':('slice.ts',[("const tree = bank === null ? whole : plazaTree(land);","const tree = whole;")],['decks'],''),
+'no-slide':('slice.ts',[("  return ok({\n    ...slice,\n    gates,","  return ok({\n    ...slice,\n    gates: slice.gates,")],['stage-edge'],'a river'),
+'no-deck-rule':('slice.ts',[("let k = b.gates.findIndex((g) => g !== null && inWater(lattice, g.at));","let k = b.gates.findIndex((g) => g !== null && meetsWater(lattice, lattice.points[g.edge[0]], lattice.points[g.edge[1]]));"),("import { buildLattice, inWater, nearShore,","import { buildLattice, inWater, meetsWater, nearShore,")],['picks'],'stands as'),
+
+'midpoint':('levelset.ts',[("const f = rounded === undefined ? 0.5 : crossingAt(rounded, u, v);","const f = 0.5;")],['stage-edge'],'a river'),
+
+'no-spread-all':('levelset.ts',[("if (ru > t || selected[u] === 1) continue;","if (ru > 0 || selected[u] === 1) continue;")],['levelset','span-water','picks','field','one-selection','selection'],''),
+
+'off-ignored':('course.ts',[(" || off - best.off;",";")],['course'],'keeps off the boundary'),
+'straight-any':('course.ts',[(" && amiss(all) <= amiss(nodes) ? all : nodes"," ? all : nodes")],['course'],'keeps off the boundary'),
+'never-laid':('course.ts',[("if (part.length < 2 || (best","if (part.length < 2 || part.length > 1 || (best")],['course'],'on a made slope|meet, part and meet'),
+'meet-ends':('course.ts',[("if (runs >= 2) pairs += 1;","if (runs >= 1) pairs += 1;")],['course'],'meet, part and meet'),
+'straddle-open':('routes.ts',[("if (selected[u] !== selected[v] && weights[e] < Infinity && meetsWater(","if (false && selected[u] !== selected[v] && weights[e] < Infinity && meetsWater(")],['decks','picks'],''),
+'resolve-long':('routes.ts',[("plazaTree({ ...lattice, long: undefined, graph","plazaTree({ ...lattice, graph")],['wide'],'keeps the six directions'),
+'reroute-nearest':('routes.ts',[("leastCourse(lattice, [from], [own], toOwn.h, outside);","leastCourse(lattice, [from], rimNodes(lattice), toAny.h, outside);")],['radius','fwall'],''),
+'reroute-greedy':('routes.ts',[("return perCm * distance(p, target);","return 1.6 * perCm * distance(p, target);")],['fwall','radius'],''),
+'one-pass':('rounded.ts',[("if (!again) return rounded;","if (!again || again) return rounded;")],['rounded'],'relief-60 at CITY'),
+'limit-late':('routes.ts',[("if (search.count >= limit) throw","if (search.count > limit) throw")],['gates'],'F-WORK'),
+'no-pair':('wide.ts',[(" || pair.get(v) === null","")],['wide'],'a middle node is laid'),
+'no-edge':('wide.ts',[(" || besideEdge(v)) continue"," || edge[v] === 1) continue")],['wide'],'a middle node is laid'),
+'half-land':('levelset.ts',[("spanned[i] === 1 && share[i] >= 0.5)","spanned[i] === 1)")],['span-water'],''),
+'no-spread':('levelset.ts',[("if (ru > t || selected[u] === 1) continue;","if (ru > 0 || selected[u] === 1) continue;")],['levelset'],'spans a river'),
+'memory-span':('levelset.ts',[("had.span === span && ","")],['selection'],'whatever it was asked'),
+'span-beside':('levelset.ts',[("const span = round === undefined ? opts.spanReachCm : undefined;","const span = opts.spanReachCm;"),("} else if (span !== undefined) filled","}\n  if (span !== undefined) filled")],['selection'],'whatever it was asked'),
+'twins-none':('slice.ts',[("if (dx * dx + dy * dy <= apartCm * apartCm)","if (dx * dx + dy * dy <= 1)")],['decks'],''),
+'no-round':('slice.ts',[("  return { reachCm: site.tables.table('walls').num('trace', 'edgeReachM') * 100, first: true };","  return { reachCm: site.tables.table('walls').num('trace', 'edgeReachM') * 30, first: true };")],['stage-edge'],'a river'),
+'gate-slack':('slice.ts',[("points.length !== slice.gates.length","points.length > slice.gates.length")],['moved-gates'],'another length'),
+'jitter':('gates.ts',[("draw(bearing[c])","draw((bearing[c] + 100) % 36_000)")],['picks'],''),
+}

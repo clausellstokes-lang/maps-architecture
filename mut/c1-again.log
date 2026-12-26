@@ -1,0 +1,90 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 339445269 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=339445269 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/course.test.ts (25 tests | 4 failed) 21725ms
+   ❯ streets that meet, part and meet again are counted (C-0603) (2)
+     × pairs whose shared nodes make two runs or more 13ms
+     × the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among them 1ms
+   ❯ the courses as recorded (round S11) (3)
+     × the cone at 30 %, seed 2 5ms
+     × the cone at 30 %, seed 7 161ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/course.test.ts > streets that meet, part and meet again are counted (C-0603) > pairs whose shared nodes make two runs or more
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/siting/course.test.ts:488:44
+    486|     const of = (...lists: number[][]): number => meetAgain(lists.map((…
+    487|     expect(of([1, 2, 3, 4], [1, 2, 5, 6])).toBe(0);
+    488|     expect(of([1, 2, 3, 4], [1, 5, 3, 6])).toBe(1);
+       |                                            ^
+    489|     // Both ends of a step of one, joined by a detour of the other.
+    490|     expect(of([1, 2, 3], [1, 2, 9, 3])).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > streets that meet, part and meet again are counted (C-0603) > the slice reports them, of its routes as laid: whole routes, one that meets another inside and again in the land among them
+AssertionError: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ test/siting/course.test.ts:503:32
+    501|     expect([both(1), both(0)]).toEqual([true, true]);
+    502|     expect(s.report.meetAgain).toBe(meetAgain(s.routes));
+    503|     expect(s.report.meetAgain).toBe(3);
+       |                                ^
+    504|     expect(s3Slice(smallSite(1, { tables: EVEN })).report.meetAgain).t…
+    505|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 30 %, seed 2
+AssertionError: expected '69f2a92aede377d7' to be '942ffb861477a69a' // Object.is equality
+
+Expected: "942ffb861477a69a"
+Received: "69f2a92aede377d7"
+
+ ❯ test/siting/course.test.ts:513:41
+    511|   for (const [grade, seed, digest] of [[0.3, 2, '942ffb861477a69a'], […
+    512|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    513|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    514|     });
+    515|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/siting/course.test.ts > the courses as recorded (round S11) > the cone at 30 %, seed 7
+AssertionError: expected 'd231b64b409112ab' to be 'd8007f27e7dc9428' // Object.is equality
+
+Expected: "d8007f27e7dc9428"
+Received: "d231b64b409112ab"
+
+ ❯ test/siting/course.test.ts:513:41
+    511|   for (const [grade, seed, digest] of [[0.3, 2, '942ffb861477a69a'], […
+    512|     it(`the cone at ${String(grade * 100)} %, seed ${String(seed)}`, (…
+    513|       expect(digestOf(on(grade, seed))).toBe(digest);
+       |                                         ^
+    514|     });
+    515|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 21 passed (25)
+   Start at  03:36:53
+   Duration  26.96s (tests 81%, transform 16%, import 3%)
+

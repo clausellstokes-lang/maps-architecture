@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 74515597 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=74515597 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/levelset.test.ts (36 tests | 1 failed | 35 skipped) 524ms
+   ❯ the level set (C-0017) (36)
+     × spans a river: the water the selection reaches from its banks is selected, never counted as land, and the boundary crosses the river (C-0201 (8)) 522ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/levelset.test.ts > the level set (C-0017) > spans a river: the water the selection reaches from its banks is selected, never counted as land, and the boundary crosses the river (C-0201 (8))
+AssertionError: expected 4297651066.280277 to be 3999954833.7293763 // Object.is equality
+
+- Expected
++ Received
+
+- 3999954833.7293763
++ 4297651066.280277
+
+ ❯ test/siting/levelset.test.ts:185:25
+    183|     let land = 0;
+    184|     for (let i = 0; i < L.points.length; i += 1) if (set.selected[i] =…
+    185|     expect(set.landCm2).toBe(land * L.cellAreaCm2);
+       |                         ^
+    186|     expect(Math.abs(set.landCm2 - s.site.land.stagesHa[0] * 1e8)).toBe…
+    187|     // One closed, simple ring around land and the water between, cros…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 35 skipped (36)
+   Start at  04:16:29
+   Duration  4.84s (transform 75%, import 13%, tests 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.47s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

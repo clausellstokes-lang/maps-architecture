@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ↓ |layout| test/enceinte/s5seeds.test.ts (26 tests | 26 skipped)
+
+ Test Files  1 skipped (1)
+      Tests  26 skipped (26)
+   Start at  05:49:46
+   Duration  6.59s (transform 86%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 5.43s · 86% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/batch/near-check-2/s5-later-rungs.json

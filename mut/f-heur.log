@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/batch/mirror-2
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1287678918 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1287678918 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/siting/fwall.test.ts (13 tests | 2 failed) 4427ms
+   ❯ F-WALL's gate rungs (C-0085) (13)
+     × a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3) 1057ms
+     × a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 197ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3)
+AssertionError: expected 48629.36685735016 to be less than or equal to 2.6622468635857416e-7
+ ❯ test/siting/fwall.test.ts:227:39
+    225|         const best = tree.dist[r.nodes[r.nodes.length - 1]];
+    226|         expect(best).toBeLessThan(Infinity);
+    227|         expect(Math.abs(cost - best)).toBeLessThanOrEqual(best * 1e-12…
+       |                                       ^
+    228|         expect(L.rim[r.nodes[r.nodes.length - 1]]).toBe(1);
+    229|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/fwall.test.ts > F-WALL's gate rungs (C-0085) > a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2)
+AssertionError: expected 228 to be greater than 712
+ ❯ test/siting/fwall.test.ts:250:58
+    248|     const free = s3Slice(site, { requestedN: 1, picks });
+    249|     expect(free.report.gateRungs).toEqual([{ rung: 'reroute', ordinal:…
+    250|     expect(free.solvedRoutes[0].charged - first.charged).toBeGreaterTh…
+       |                                                          ^
+    251|     const s = s3Slice(site, { requestedN: 1, picks, routeNodesLimit: l…
+    252|     expect(s.report.gateRungs).toEqual([{ rung: 'reroute', ordinal: 0,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  04:14:26
+   Duration  9.53s (tests 48%, transform 41%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.85s · 41% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

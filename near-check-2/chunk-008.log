@@ -1,0 +1,717 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/siting/selection.test.ts (13 tests | 2 failed) 27047ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (11)
+     ✓ with pins A, then B, then A 125ms
+     ✓ with another threshold between 85ms
+     ✓ with other rings kept clear between: none, one on the edge of the selection, another there, both; and a ring added to the list handed in 206ms
+     ✓ with a second field between, on the same lattice object, at the same threshold, with other costs 79ms
+     ✓ with a rounding at the same threshold between, and none between two roundings: neither hands out the other 319ms
+     ✓ with another reach, other nodes held (by the array handed in) and a later stage between 628ms
+     ✓ with an unwalled stage's reach over water between, on a town with a river 797ms
+     ✓ beside the rounding the reach over water changes nothing, on a town where the two rules differ 573ms
+     ✓ an empty selection, asked twice 42ms
+     ✓ two calls that differ in pins alone take the selection once 11ms
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 6082ms
+   ❯ no source of the package writes what a kept selection stands on (2)
+     × no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 9521ms
+     × it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value 8142ms
+ ❯ |layout| test/siting/shore.test.ts (38 tests | 31 failed) 19330ms
+   ❯ a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) (8)
+     × gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 2165ms
+     × gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1092ms
+     × gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there 1344ms
+     × gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there 1239ms
+     × every gate of the site beside a pond of its own: each moves, and the outline holds them all 1150ms
+     ✓ a gate 26.x cm from the shore moves; one a centimetre past 27 cm stands 223ms
+     × a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it 207ms
+     ✓ the same gate with a second shore along the dry part of its edge: never set in the water, its route solved again off the edge 294ms
+   ✓ the step of a gate along its edge (gates.ts `clearPoint`; C-0601) (2)
+     ✓ a gate 10 cm short of either node, the nearest clear point of its line past that node: the point given lies between the two, and none is given where none does 9ms
+     ✓ a pond whose corner stands abeam of the gate: of two clear points equally far the one towards the inside node 1ms
+   ❯ the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0601) (2)
+     × small site 3, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds 77ms
+     × small site 3, gate 1: with clear points on that side alone, none holds and the route leaves by another edge 65ms
+   ✓ an edge that hugs the shore from end to end is shut and the route solved again (C-0601) (2)
+     ✓ small site 16, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it 1327ms
+     ✓ every edge shut for a route stays shut: hugging ponds laid beside each edge it turns to, up to the cap of three re-solves, then the route is unserved 672ms
+   ✓ every gate of a small site with a random pond beside a gate (C-0601) (1)
+     ✓ stands clear of the shore, strictly between the nodes of its own edge, at one point in every record 7563ms
+   ❯ a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) (23)
+     × small site 1 151ms
+     × small site 2 111ms
+     × small site 3 108ms
+     × small site 7 97ms
+     × small site 11 108ms
+     × small site 13 105ms
+     × the capped site 4 55ms
+     × small flat frame 81 20ms
+     × small flat frame 136 19ms
+     × small flat frame 1229 15ms
+     × small flat frame 1484 13ms
+     × small flat frame 1902 23ms
+     × small flat frame 2402 21ms
+     × small flat frame 2466 19ms
+     × small flat frame 2643 10ms
+     × small flat frame 3529 12ms
+     × small flat frame 3716 16ms
+     × small flat frame 19818 13ms
+     × river site 3 322ms
+     × river site 4 211ms
+     × river site 21, deck at 0 157ms
+     × river site 21, deck at 200 m 161ms
+     × river site 25 128ms
+ ✓ |layout| test/siting/wide.test.ts (12 tests) 274403ms
+   ✓ the long steps of a lattice (C-0604) (3)
+     ✓ one between every two neighbouring directions whose four short edges are open and take no deck, at the cost of its own straight segment 812ms
+   ✓ a course at 30 degrees to an axis is straight (C-0604) (3)
+     ✓ the deck rule's re-solve keeps the six directions: no middle node in its course 410ms
+   ✓ the lattice the roads lie on (C-0604) (6)
+     ✓ a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, at the map's rim, and where a triangle would get too small 11508ms
+     ✓ no open edge of a slice's lattice meets water off a deck, or the plaza: river CITY 11, 18, 25 and 59, relief-60 CITY 9, 11, 15, 34, 64 and 88, small river towns 103375ms
+     ✓ flat CITY 1 to 20: the slice's lattice sound, no two roads across one another but at a node, the axes no longer seen 41873ms
+     ✓ river CITY 1 to 20: the same lattice and no road across another 116055ms
+ ✓ |layout| test/siting/stage-edge.test.ts (13 tests) 80237ms
+   ✓ a walled stage 1 stands on its rounded edge (C-0602) (13)
+     ✓ flat, seed 1: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 1043ms
+     ✓ flat, seed 7: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 712ms
+     ✓ flat, seed 20251005: no outward corner over 60 degrees where T's own edge has them, the threshold's land, the gates on the line 772ms
+     ✓ a river, seed 1 at CITY: the same 8209ms
+     ✓ a river, seed 9 at CITY: the same 9453ms
+     ✓ a river, seed 23 at CITY: the same 9023ms
+     ✓ rolling ground with a river, seed 1 at CITY: the same 25672ms
+     ✓ rolling ground with a river, seed 2 at CITY: the same 5225ms
+     ✓ rolling ground with a river, seed 12 at CITY: the same 18992ms
+     ✓ the reach is the table's: 150 m as shipped, and another where a view gives another 518ms
+ ✓ |layout| test/siting/span-water.test.ts (9 tests) 4204ms
+   ✓ an unwalled stage takes the water between its own banks and no other (C-0602) (9)
+     ✓ a river 60 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 735ms
+     ✓ a river 100 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 579ms
+     ✓ a river 200 m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside 459ms
+     ✓ a lake 200 m wide inside the town leaves one ring, whether the reach spans it or not 325ms
+     ✓ a dry field is the same, byte for byte, with the reach given 1148ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 1521ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ fields drawn at random, with ties, water, a rim and nodes never reached; the field is not written 312ms
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 1200ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 33 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "growth/mainRoads.ts: source.T[u] = 0",
++ ]
+
+ ❯ test/siting/selection.test.ts:219:22
+    217|   it('no write to a field\'s T, a lattice\'s points, adjacency, water …
+    218|     const r = readKeptArrays();
+    219|     expect(r.writes).toEqual([]);
+       |                      ^
+    220|     expect(r.moved).toEqual([]);
+    221|     // The reading reached the arrays under their other names too.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/33]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none, nor an object's own first value
+AssertionError: expected [ …(13) ] to deeply equal [ …(12) ]
+
+- Expected
++ Received
+
+@@ -9,6 +9,7 @@
+    "siting/levelset.ts: f.T = new Float64Array(0)",
+    "siting/levelset.ts: f.lattice.adjacency.set([1], 0)",
+    "siting/levelset.ts: z8(s).reverse()",
+    "siting/levelset.ts: s.contour.length = 0",
+    "siting/levelset.ts: f.lattice.costs.reservations[0].ring.push(f.lattice.points[0])",
++   "growth/mainRoads.ts: source.T[u] = 0",
+  ]
+
+ ❯ test/siting/selection.test.ts:244:22
+    242|     const r = readKeptArrays({ 'siting/levelset.ts': plants.join('\n')…
+    243|     const at = (texts: string[]): string[] => texts.map((x) => `siting…
+    244|     expect(r.writes).toEqual(at([
+       |                      ^
+    245|       's.selected[0] = 1', 'sel[1] = 1', 'a[2] ^= 1', 'points.pop()', …
+    246|       'z8(s).reverse()', 's.contour.length = 0', 'f.lattice.costs.rese…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > gate 0, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected [ { x: 17355, y: -2038 } ] to deeply equal [ { x: 19503, y: -2001 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": 19503,
+-     "y": -2001,
++     "x": 17355,
++     "y": -2038,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:87:92
+     85|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     86|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     87|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     88| }
+     89|
+ ❯ test/siting/shore.test.ts:119:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > gate 1, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected [ { x: 17320, y: -421 } ] to deeply equal [ { x: 19427, y: 278 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": 19427,
+-     "y": 278,
++     "x": 17320,
++     "y": -421,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:87:92
+     85|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     86|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     87|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     88| }
+     89|
+ ❯ test/siting/shore.test.ts:119:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > gate 2, the pond's shore leaving the road outwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected [ { x: 17354, y: -421 } ] to deeply equal [ { x: 19427, y: 278 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": 19427,
+-     "y": 278,
++     "x": 17354,
++     "y": -421,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:87:92
+     85|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     86|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     87|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     88| }
+     89|
+ ❯ test/siting/shore.test.ts:119:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > gate 1, the pond's shore leaving the road inwards: the nearest clear point, one point in every record, committed there
+AssertionError: expected [ { x: 17323, y: -421 } ] to deeply equal [ { x: 19427, y: 278 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": 19427,
+-     "y": 278,
++     "x": 17323,
++     "y": -421,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:87:92
+     85|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     86|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     87|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     88| }
+     89|
+ ❯ test/siting/shore.test.ts:119:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > every gate of the site beside a pond of its own: each moves, and the outline holds them all
+AssertionError: expected [ { x: -16738, y: -6456 } ] to deeply equal [ { x: -19840, y: -6544 } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "x": -19840,
+-     "y": -6544,
++     "x": -16738,
++     "y": -6456,
+    },
+  ]
+
+ ❯ expectCommits test/siting/shore.test.ts:87:92
+     85|   const r = commitS3Slice(s, k, { outerRing: 'present', water: { bodie…
+     86|   expect(r.ok ? 'committed' : `${r.code} ${r.detail}`).toBe('committed…
+     87|   for (const g of s.gates) expect(verticesWith(plat, 'gate', `gate:${S…
+       |                                                                                            ^
+     88| }
+     89|
+ ❯ test/siting/shore.test.ts:137:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601) > a dry gate on a deck edge, 20 cm short of the bank, moves away from the water, never across it
+AssertionError: expected { x: -34394, y: -7641 } to deeply equal { x: 24112, y: 4445 }
+
+- Expected
++ Received
+
+  {
+-   "x": 24112,
+-   "y": 4445,
++   "x": -34394,
++   "y": -7641,
+  }
+
+ ❯ test/siting/shore.test.ts:164:87
+    162|     const s = s3Slice(smallSite(4, { water: { faces: [band], decks: [{…
+    163|     const g = gateOf(s, 1);
+    164|     expect(crossingPoint(s.lattice.points, g.edge[0], g.edge[1], s.lev…
+       |                                                                                       ^
+    165|     expect(insideRing(band, s.lattice.points[g.edge[1]], true)).toBe(t…
+    166|     expect(g.at.x).toBe(x0 - 28);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0601) > small site 3, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/siting/shore.test.ts:235:81
+    233|     const first = nearest(dry, g, [pond]);
+    234|     expect(first.at.length).toBe(1);
+    235|     expect(outlineHolds(dry, swapped(dry.levelSet.outline, g.at, first…
+       |                                                                                 ^
+    236|     const want = nearest(dry, g, [pond], (p) => outlineHolds(dry, swap…
+    237|     expect(want.cm).toBeGreaterThan(first.cm);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0601) > small site 3, gate 1: with clear points on that side alone, none holds and the route leaves by another edge
+AssertionError: expected [ { x: 12799, y: 8760 } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "x": 12799,
++     "y": 8760,
++   },
++ ]
+
+ ❯ test/siting/shore.test.ts:250:106
+    248|     const pond = pondBeside(dry, g, -300, Math.floor(gapToOutside(dry,…
+    249|     expect(nearest(dry, g, [pond]).at.length).toBe(1);
+    250|     expect(nearest(dry, g, [pond], (p) => outlineHolds(dry, swapped(dr…
+       |                                                                                                          ^
+    251|     const s = s3Slice(wet(3, [pond]));
+    252|     expect(s.gates.length).toBe(dry.gates.length);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small site 1
+AssertionError: expected '490fd8a8dcbf3d8e' to be 'b2cd2ddc70d495bc' // Object.is equality
+
+Expected: "b2cd2ddc70d495bc"
+Received: "490fd8a8dcbf3d8e"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small site 2
+AssertionError: expected 'f2470784a7dfed6c' to be '78dfdef8920b9122' // Object.is equality
+
+Expected: "78dfdef8920b9122"
+Received: "f2470784a7dfed6c"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small site 3
+AssertionError: expected 'f3f94e3a3b8c0c1c' to be '97686d730e85bdc0' // Object.is equality
+
+Expected: "97686d730e85bdc0"
+Received: "f3f94e3a3b8c0c1c"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small site 7
+AssertionError: expected '0fb485de2a4feb17' to be '6d6cd00cbdede741' // Object.is equality
+
+Expected: "6d6cd00cbdede741"
+Received: "0fb485de2a4feb17"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small site 11
+AssertionError: expected 'a54ba2be33a05a75' to be 'b631cdad7bd24b9a' // Object.is equality
+
+Expected: "b631cdad7bd24b9a"
+Received: "a54ba2be33a05a75"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small site 13
+AssertionError: expected '7a277b005fa570ba' to be 'a651ffe8689fda76' // Object.is equality
+
+Expected: "a651ffe8689fda76"
+Received: "7a277b005fa570ba"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > the capped site 4
+AssertionError: expected '800b9395b22dddf7' to be '0b28ded31dfdef20' // Object.is equality
+
+Expected: "0b28ded31dfdef20"
+Received: "800b9395b22dddf7"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small flat frame 81
+AssertionError: expected 'f23eee288d3a6ac4' to be '60379ac109874ee3' // Object.is equality
+
+Expected: "60379ac109874ee3"
+Received: "f23eee288d3a6ac4"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small flat frame 136
+AssertionError: expected 'c8f6343ad2cf9af7' to be 'f0f7327047a72a89' // Object.is equality
+
+Expected: "f0f7327047a72a89"
+Received: "c8f6343ad2cf9af7"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small flat frame 1229
+AssertionError: expected '0468c5ae8c09e852' to be '5a349590a8550041' // Object.is equality
+
+Expected: "5a349590a8550041"
+Received: "0468c5ae8c09e852"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small flat frame 1484
+AssertionError: expected '8b132e6e44b96d53' to be '101c99c36e4dc1ec' // Object.is equality
+
+Expected: "101c99c36e4dc1ec"
+Received: "8b132e6e44b96d53"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small flat frame 1902
+AssertionError: expected '0d66b161019cb6fc' to be 'e981a536badba6d8' // Object.is equality
+
+Expected: "e981a536badba6d8"
+Received: "0d66b161019cb6fc"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small flat frame 2402
+AssertionError: expected 'c1ee75d337891738' to be '9be2a93cc15f7f0a' // Object.is equality
+
+Expected: "9be2a93cc15f7f0a"
+Received: "c1ee75d337891738"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small flat frame 2466
+AssertionError: expected '79564311cac5f8b6' to be '7dc82fe27869d207' // Object.is equality
+
+Expected: "7dc82fe27869d207"
+Received: "79564311cac5f8b6"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small flat frame 2643
+AssertionError: expected 'ded0284b92b07d4b' to be 'e3632e56582c3810' // Object.is equality
+
+Expected: "e3632e56582c3810"
+Received: "ded0284b92b07d4b"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small flat frame 3529
+AssertionError: expected '8f784cf9b6ade7c6' to be '31a1a4ebde776efd' // Object.is equality
+
+Expected: "31a1a4ebde776efd"
+Received: "8f784cf9b6ade7c6"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small flat frame 3716
+AssertionError: expected 'ef34b59882f126d7' to be 'e029ace8ee9b5fd7' // Object.is equality
+
+Expected: "e029ace8ee9b5fd7"
+Received: "ef34b59882f126d7"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > small flat frame 19818
+AssertionError: expected '6eadbfc4e16074d8' to be 'f2aa4347ddf84dbc' // Object.is equality
+
+Expected: "f2aa4347ddf84dbc"
+Received: "6eadbfc4e16074d8"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > river site 3
+AssertionError: expected '4a1a59dc97cb42cd' to be 'a6eb73c62ed0a599' // Object.is equality
+
+Expected: "a6eb73c62ed0a599"
+Received: "4a1a59dc97cb42cd"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > river site 4
+AssertionError: expected '2164df52e9e67865' to be '5dc5b9edadfae135' // Object.is equality
+
+Expected: "5dc5b9edadfae135"
+Received: "2164df52e9e67865"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > river site 21, deck at 0
+AssertionError: expected 'e5588fcfa7e105da' to be '641b4f0c009f5ccb' // Object.is equality
+
+Expected: "641b4f0c009f5ccb"
+Received: "e5588fcfa7e105da"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > river site 21, deck at 200 m
+AssertionError: expected '99b38e0303921d1e' to be '371b3d1b5b5a7202' // Object.is equality
+
+Expected: "371b3d1b5b5a7202"
+Received: "99b38e0303921d1e"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/33]⎯
+
+ FAIL  |layout| test/siting/shore.test.ts > a slice with no gate beside a shore: every gate where the line crosses its edge, the slice as recorded, byte for byte (C-0601, C-0602) > river site 25
+AssertionError: expected '7005a9494d6e779c' to be 'a6d4d03056e902d5' // Object.is equality
+
+Expected: "a6d4d03056e902d5"
+Received: "7005a9494d6e779c"
+
+ ❯ test/siting/shore.test.ts:363:27
+    361|       const s = s3Slice(site(), opts);
+    362|       for (const g of s.gates) expect(g.at).toEqual(crossingPoint(s.la…
+    363|       expect(digestOf(s)).toBe(digest);
+       |                           ^
+    364|     });
+    365|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/33]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  33 failed | 57 passed (90)
+   Start at  05:59:00
+   Duration  416.60s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/batch/near-check-2/chunk-008.json

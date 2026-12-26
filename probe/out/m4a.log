@@ -1,0 +1,41 @@
+== p-prefix:       Tests  1 failed | 14 passed (15)
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a smaller N is a prefix of a larger one on the same contour and stream
+      Error: Property failed after 1 tests
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError: the mutant changes nothing
+== p-degree:       Tests  5 failed | 10 passed (15)
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a candidate takes the number of its own degree: the first pick stands in the degree with the greatest number, the lowest node there
+      AssertionError: expected 0.740876317024231 to be 0.9802787899971008 // Object.is equality
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > a candidate added beside a pick already taken, which its gap keeps from ever winning, changes no pick
+      AssertionError: expected [ 3803, 3625, 4992, 2514, 4522 ] to deeply equal [ 3803, 3625, 4993, 2514, 3084 ]
+ FAIL  |layout| test/siting/picks.test.ts > nested picks (§4.2 S3 (4)) > never a node inside the plaza, though the contour runs past its side: every pick is reached and every gate placed (C-0604)
+      AssertionError: expected [ { ordinal: +0, …(4) } ] to have a length of 2 but got 1
+ FAIL  |layout| test/siting/picks.test.ts > §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) > a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only
+      AssertionError: expected { x: -12055, y: -33669 } to deeply equal { x: 7340, y: -32388 }
+ FAIL  |layout| test/siting/picks.test.ts > picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) > seed 15, river at x 80–120 m, decks at y 0 m and at y -280 m: no pick or gate on water, every route served, N gates
+      AssertionError: expected +0 to be 1 // Object.is equality
+== p-dry:       Tests  1 failed | 14 passed (15)
+ FAIL  |layout| test/siting/picks.test.ts > §4.2 S3 (7)'s deck rule excludes a straddling deck edge in both directions (C-0397) > a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only
+      AssertionError: expected { x: 14327, y: -20959 } to deeply equal { x: 7340, y: -32388 }
+== p-head:       Tests  1 failed | 14 passed (15)
+ FAIL  |layout| test/siting/picks.test.ts > picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204) > seed 15, river at x 80–120 m, decks at y 0 m and at y -280 m: no pick or gate on water, every route served, N gates
+      AssertionError: expected 1 to be +0 // Object.is equality
+== s-span:       Tests  1 failed | 10 passed | 2 skipped (13)
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > with an unwalled stage's reach over water between, on a town with a river
+      AssertionError: expected [ Array(6) ] to deeply equal [ Array(6) ]
+== s-round:       Tests  2 failed | 9 passed | 2 skipped (13)
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > with an unwalled stage's reach over water between, on a town with a river
+      AssertionError: expected [ Array(6) ] to deeply equal [ Array(6) ]
+ FAIL  |layout| test/siting/selection.test.ts > levelSet answers as on a fresh field, whatever it was asked before > beside the rounding the reach over water changes nothing, on a town where the two rules differ
+      AssertionError: expected { t: 19310.727183297447, …(9) } to deeply equal { t: 19310.727183297447, …(9) }
+== v-spread:       Tests  36 passed (36)
+== g-length:       Tests  1 failed | 6 passed (7)
+ FAIL  |layout| test/siting/moved-gates.test.ts > withGatesAt: a slice takes its gates' new places (C-0602) > a list of another length than the gates is refused
+      AssertionError: expected { ok: true, value: { …(17) }, …(1) } to deeply equal { Object (ok, code, ...) }
+== r-own:       Tests  1 failed | 10 passed (11)
+ FAIL  |layout| test/siting/radius.test.ts > a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) > its one target is the rim node it had, by the least-cost way outside the stage
+      AssertionError: expected 46055 to be 46059 // Object.is equality
+== r-none:       Tests  1 failed | 10 passed (11)
+ FAIL  |layout| test/siting/radius.test.ts > a road re-routed outside keeps its end (§4.2 S3 (7); C-0603) > where no way leads there it goes to the nearest of all rim nodes
+      AssertionError: expected null not to be null
