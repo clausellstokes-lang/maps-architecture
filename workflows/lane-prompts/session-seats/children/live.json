@@ -849,7 +849,7 @@
    "session": "session_01FE9mEueDS64f2gmUQ9eri4",
    "branch": "wip/child-river-walls",
    "created": "2026-12-25T16:40:19Z",
-   "round": "walls that stop at the river and walls that share one line (Q339, Q341, Q344, J896, J897): texts M0-c-01 S18, M0-c-04 S14, S16 with fresh readers; then builds them itself on wip/wall-joined-2 @ ccc53f284, BUILDONLY (NEXT 20, 21, 23; ids L-1350, C-0800 on)",
+   "round": "M0-c-04 S16 (walls that come close share one line), its closing check",
    "lanes": [
     "spec/river-walls",
     "build/M0-c-01-fix-s18",
@@ -858,7 +858,7 @@
    ],
    "base": "9a20da63f (M0-c-04 S16 as built)",
    "ids": "S16: L-1353, C-0803 on; S23: NEXT 25, L-1354, C-0805 on",
-   "again": "the closing check of M0-c-04 S16 (fable, maxRounds 1; source sound so far). M0-c-04 S23 is bound on this branch and is built by a child of its own (HS)",
+   "again": "only the closing check of M0-c-04 S16 (fable, no further round) is left, at work since 03:05Z; then it hands back and stops (S23 is built by HS)",
    "class": 1,
    "plain": "later walls that share a line with the older wall; the land that is lost there grows back",
    "launch": "tools/session/seat/gy-create.json"
@@ -1209,6 +1209,23 @@
    "class": 1,
    "plain": "the block cutter: no block longer than 160 m, no large piece left whole",
    "launch": "workflows/lane-prompts/session-seats/children/launches/ht.md"
+  },
+  {
+   "letter": "HS",
+   "session": "session_01FE9mEwUFi1DhE5zqKdteTj",
+   "branch": "wip/child-c04s23",
+   "created": "2026-12-26T05:19Z",
+   "round": "M0-c-04 S23 (walls that come close share one line; ground outside the last wall that no road reaches)",
+   "lanes": [
+    "build/M0-c-04-fix-s23",
+    "check/M0-c-04-close-s23"
+   ],
+   "base": "eb6b5101b (wip/wall-joined-3, with S20)",
+   "ids": "NEXT 25; L-2080, C-1200 on",
+   "again": "launches/hs.md; the entry (five lines) stands in specs.json, `from` 23; evidence docs/validation/walls-at-rivers-2026-12-25/s23/",
+   "class": 1,
+   "plain": "two walls that come close become one line; no houses where no road goes",
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hs.md"
   }
  ],
  "runs": [
