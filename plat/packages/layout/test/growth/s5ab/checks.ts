@@ -4,8 +4,11 @@
 // land a walled stage's rounded set holds itself, that set's outline round and outside the last wall, its wall the line of
 // its course; and of the later roads, how far apart they leave and that none crosses its stage's edge twice. Since S10: the
 // field of a ribbon, recomputed here, its count and its crossings on the edge before it; where a forked road starts and that it
-// meets its stage's edge nowhere; and that no two roads of an unwalled stage leave one vertex.
-import { fieldT, levelSet } from '../../../src/index.js';
+// meets its stage's edge nowhere; and that no two roads of an unwalled stage leave one vertex. Since S15 a ribbon's field is shared among
+// its roads by the numbers of the town's own stream, both read here anew; it stands at 0 on the rows' nodes, and the loose clusters'
+// land is off what the threshold is asked for.
+import { CONCERNS, createRng, STAGES, type StageId } from '@plat/kernel';
+import { fieldT, levelSet, type GrowthStage, type Site } from '../../../src/index.js';
 import { area, cross, insideRing, lengthInside, meetings, ringDist, roleEdges, segDist, verticesWith, type Grown } from './support.js';
 
 const HA = 100_000_000;
@@ -45,6 +48,8 @@ export function violations(g: Grown): string[] {
     // within one cell (unless capped), and holds the previous enclosure.
     let asked = 0;
     for (let j = 0; j < st.k; j += 1) asked += g.site.land.stagesHa[j] * HA;
+    // The threshold is asked for the loose clusters' land less, those among them too that a later road took away.
+    for (const c of st.outside?.clusters.clusters ?? []) asked -= c.landCm2;
     let n = 0;
     const T = b.source.T;
     for (let i = 0; i < T.length; i += 1) {
@@ -75,9 +80,20 @@ export function violations(g: Grown): string[] {
     } else if (b.spanReachCm !== 15_000 || b.roundReachCm !== undefined) say(`stage ${String(st.k)}: unwalled, its boundary's reaches ${String(b.spanReachCm)} and ${String(b.roundReachCm)}`);
     // (2) The field the stage read. A stage with no wall before it, or walled: T as it stood, one field, the roads' as S4 laid them
     // re-settled by the earlier stages' roads, equal to a full recompute. A ribbon: its own, recomputed here.
-    const full = st.walled ? fieldT(lattice, [...standing, ...roadsSoFar], slice.field.a).T : ribbonOf(lattice, prevSel, [...g.s4.outward, ...roadsSoFar], g.site.tables.table('regimes').num(st.regime, 'a'));
+    const roads = [...g.s4.outward, ...roadsSoFar];
+    const share = st.walled ? null : sharesOf(g.site, landOfNodes(lattice, prevSel), st, prevSel, roads, g.s4.outward.length);
+    const full = share === null ? fieldT(lattice, [...standing, ...roadsSoFar], slice.field.a).T : sharedField(lattice, prevSel, roads, g.site.tables.table('regimes').num(st.regime, 'a'), share.weights, share.reaches).T;
     let diff = 0;
-    for (let i = 0; i < T.length; i += 1) if (!Object.is(full[i], T[i])) diff += 1;
+    let rows = 0;
+    for (let i = 0; i < T.length; i += 1) {
+      if (Object.is(full[i], T[i])) continue;
+      if (share !== null && T[i] === 0 && prevSel[i] !== 1) rows += cell;
+      else diff += 1;
+    }
+    // Beside it, 0 on the nodes of the rows that stand, whose land they say (a row's node may stand at 0 as a road's first).
+    const said = (st.outside?.rows.rows ?? []).reduce((sum, r) => sum + (r.dropped === null ? r.landCm2 : 0), 0);
+    if (rows > said + 1 || rows < said - roads.length * cell - 1) say(`stage ${String(st.k)}: ${String(rows)} cm² of its field stand at 0 beside the enclosure, its rows say ${String(said)}`);
+    if (share !== null && (Math.abs(share.fall - (st.outside?.fall ?? 0)) > 1e-12 || JSON.stringify(share.ranked) !== JSON.stringify(st.outside?.roads.map((r) => [r.place, r.weight])))) say(`stage ${String(st.k)}: its roads by rank ${JSON.stringify(st.outside?.roads.map((r) => [r.place, r.weight]))}, here ${JSON.stringify(share.ranked)}`);
     if (diff > 0) say(`stage ${String(st.k)}: the field it read differs from a full recompute at ${String(diff)} nodes`);
     if ((b.ribbon === true) === st.walled) say(`stage ${String(st.k)}: walled ${String(st.walled)}, its boundary's ribbon ${String(b.ribbon)}`);
     // (3) S5b: N_k by its rule; N_k − c spawned and served when N_k > c, none when N_k ≤ c.
@@ -299,6 +315,105 @@ export function ribbonOf(L: Grown['slice']['lattice'], enclosure: Uint8Array, ro
     }
   }
   return T;
+}
+
+/** The town's shares of the land outside, from its own stream: the fall, and each road's weight and reach by its place in the list. */
+export function sharesOf(site: Site, enclosureCm2: number, st: Pick<GrowthStage, 'k'>, enclosure: Uint8Array, roads: readonly { readonly nodes: readonly number[] }[], old: number): { fall: number; ranked: [number, number][]; weights: number[]; reaches: number[] } {
+  const stream = createRng().stream(site.townKey, STAGES.S5 as StageId, CONCERNS['growth.weight'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
+  const u = Array.from({ length: 65 }, () => stream.float01());
+  const law = site.tables.table('walls');
+  const [lo, hi] = law.pair('gateLaw', 'outsideFall');
+  const fall = lo + (hi - lo) * u[0];
+  const own = [...new Set(gatesOf(enclosure, roads).values())];
+  const group = (from: number, to: number): number[] => own.filter((i) => i >= from && i < to).sort((i, j) => u[1 + j] - u[1 + i] || i - j);
+  const order = [...group(0, old), ...group(old, roads.length)];
+  const asked = site.land.stagesHa.slice(0, st.k).reduce((s, ha) => s + ha * HA, 0) - enclosureCm2;
+  let left = order.length;
+  const part = (n: number): number => asked * (fall ** (n - 1) / order.slice(0, n).reduce((s, _r, i) => s + fall ** i, 0));
+  while (left > 1 && part(left) < law.num('gateLaw', 'outsideLeastHa') * HA) left -= 1;
+  const weights = roads.map(() => 0);
+  const reaches = roads.map(() => 0);
+  const [near, far] = law.pair('gateLaw', 'suburbReachM');
+  let w = 1;
+  for (const i of order.slice(0, left)) {
+    weights[i] = w;
+    reaches[i] = Math.round(100 * near + 100 * (far - near) * Math.sqrt(w));
+    w *= fall;
+  }
+  return { fall, ranked: order.map((i) => [i, weights[i]]), weights, reaches };
+}
+
+/** The first nodes of the roads outside `enclosure`, each with its road's place, one that two share the earlier one's. */
+function gatesOf(enclosure: Uint8Array, roads: readonly { readonly nodes: readonly number[] }[]): Map<number, number> {
+  const out = new Map<number, number>();
+  roads.forEach(({ nodes }, i) => {
+    nodes.forEach((v, j) => {
+      if (enclosure[v] !== 1 && (enclosure[nodes[j - 1]] === 1 || enclosure[nodes[j + 1]] === 1) && !out.has(v)) out.set(v, i);
+    });
+  });
+  return out;
+}
+
+/**
+ * `ribbonOf`'s field with each road's own price a step, 1 ÷ the root of its weight, and its reach (absent: none), and each node's road,
+ * recomputed here: the open node of the least value is settled next, of two the lower, and hands on its road.
+ */
+export function sharedField(L: Grown['slice']['lattice'], enclosure: Uint8Array, roads: readonly { readonly nodes: readonly number[] }[], a: number, weight: readonly number[], reach?: readonly number[]): { T: Float64Array; from: Int32Array } {
+  const { offsets, targets, weights } = L.graph;
+  const steps = new Set(roads.flatMap(({ nodes }) => nodes.slice(1).flatMap((v, i) => [`${String(nodes[i])} ${String(v)}`, `${String(v)} ${String(nodes[i])}`])));
+  const wet = (p: Pt, q: Pt): boolean => L.costs.water.faces.some((f) => insideRing(f, p) || insideRing(f, q) || meetings([[p, q]], f).length > 0);
+  const T = Float64Array.from(enclosure, () => Infinity);
+  const from = Int32Array.from(enclosure, () => -1);
+  const settled = new Uint8Array(enclosure.length);
+  // Open nodes by value, ascending, in one sorted list of buckets a metre of cost wide.
+  const open = new Map<number, Set<number>>();
+  const bucket = (v: number): number => Math.floor(T[v] / 100);
+  const put = (v: number): void => {
+    const b = open.get(bucket(v)) ?? new Set<number>();
+    open.set(bucket(v), b.add(v));
+  };
+  const first = new Map<number, number>();
+  for (const [v, i] of gatesOf(enclosure, roads)) {
+    if (!first.has(i)) first.set(i, v);
+    if (!(weight[i] > 0)) continue;
+    T[v] = 0;
+    from[v] = i;
+    put(v);
+  }
+  for (let at = 0, left = open.size > 0; left; ) {
+    const here = open.get(at);
+    if (here === undefined || here.size === 0) {
+      open.delete(at);
+      left = open.size > 0;
+      at += 1;
+      continue;
+    }
+    let u = -1;
+    for (const v of here) if (u < 0 || T[v] < T[u] || (T[v] === T[u] && v < u)) u = v;
+    here.delete(u);
+    settled[u] = 1;
+    // 1 ÷ the weight on millionths, as the kernel's checked division takes it.
+    const stretch = Math.sqrt(1_000_000 / (weight[from[u]] * 1_000_000));
+    for (let e = offsets[u]; e < offsets[u + 1]; e += 1) {
+      const v = targets[e];
+      if (settled[v] === 1 || enclosure[v] === 1 || !(weights[e] < Infinity)) continue;
+      const along = steps.has(`${String(u)} ${String(v)}`);
+      const c = T[u] + (along ? weights[e] * (1 / a) : weights[e]) * stretch;
+      if (!(c < T[v]) || (!along && wet(L.points[u], L.points[v]))) continue;
+      if (T[v] < Infinity) open.get(bucket(v))?.delete(v);
+      T[v] = c;
+      from[v] = from[u];
+      put(v);
+    }
+  }
+  for (let v = 0; v < T.length; v += 1) {
+    if (enclosure[v] === 1) T[v] = 0;
+    else if (reach !== undefined && from[v] >= 0) {
+      const g = L.points[first.get(from[v]) as number];
+      if ((L.points[v].x - g.x) ** 2 + (L.points[v].y - g.y) ** 2 > reach[from[v]] ** 2) T[v] = Infinity;
+    }
+  }
+  return { T, from };
 }
 
 /** The ways that stood before stage k's S5b (S4's and the earlier stages' S5b roads); `main`: the primary and through ones alone. */

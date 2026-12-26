@@ -114,13 +114,15 @@ describe('the enclosure of stage k − 1 is held with the standing wall (C-0475 
         if (s3.boundary === null || b2 === null) throw new Error('held.test: stage 2 or stage 3 has no boundary');
         const land = d.growth.slice.site.land;
         const T = s3.boundary.source;
-        const plain = stageBoundary(T, 3, land, { enclosure: b2.set.selected, spanReachCm: REACH_CM });
+        // The loose clusters laid are off the land asked of the level set (S15), one a later road took away among them.
+        const lessCm2 = s3.outside?.clusters.clusters.reduce((s, c) => s + c.landCm2, 0) ?? 0;
+        const plain = stageBoundary(T, 3, land, { enclosure: b2.set.selected, spanReachCm: REACH_CM, lessCm2 });
         expect(s3.boundary.askedCm2).toBe(plain.askedCm2); // S5d topped nothing up: the boundary is S5a's own
         expect(s3.boundary.threshold.t).toBe(plain.threshold.t);
         expect(differing(s3.boundary.set.selected, plain.set.selected)).toBe(0);
         expect(s3.boundary.enclosureCm2).toBe(plain.enclosureCm2);
         // Not vacuous on this seed: over the held enclosure the boundary is another one, by its nodes.
-        const held = stageBoundary(T, 3, land, { enclosure: heldSet(d.growth, T, b2.set.selected, true), spanReachCm: REACH_CM });
+        const held = stageBoundary(T, 3, land, { enclosure: heldSet(d.growth, T, b2.set.selected, true), spanReachCm: REACH_CM, lessCm2 });
         expect(differing(held.set.selected, plain.set.selected)).toBeGreaterThan(0);
       }
     });

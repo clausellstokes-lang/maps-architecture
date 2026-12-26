@@ -4,7 +4,8 @@
 //        held with the wall standing before it, that wall's clearance and the water inside it (`heldEnclosure`), so its
 //        trace is never handed a boundary through that wall; an unwalled stage's over the previous selection, taking water
 //        only between two of its own banks, and where the town has a wall a RIBBON: its land taken along the main roads that
-//        stand, by a field of its own (./boundary.ts `ribbonField`; `heldBoundary`);
+//        stand, by a field of its own (./boundary.ts `ribbonField`; `heldBoundary`), shared unevenly among those roads by the numbers of one
+//        stream (`growth.weight`), with a few rows of plots along the wall (./wallside.ts) and loose clusters beyond (./clusters.ts);
 //   S5b: N_k by the gate law of §4.2 S3 (4) on the land inside the stage's enceinte (walled; fewer where a river bounds it,
 //        no other waterfront's nor a closed arc's reduction at M0, C-0032's slice) or one primary per `mainRoadSpacingM` of
 //        boundary (unwalled); the crossings c of the existing ways with the boundary on ground part 0 (M0 has no raised way);
@@ -90,7 +91,11 @@ import {
   planGates,
   resettleT,
   ribbonField,
+  roadOrder,
+  roadSources,
+  roadWeights,
   stageBoundary,
+  suburbReach,
   traceStage,
   wayLines,
   withPins,
@@ -100,7 +105,9 @@ import {
   type StageTraceResult,
   type WayLine,
 } from './boundary.js';
+import { CLUSTER_DRAWS, crossedClusters, looseClusters, withClusters, type ClustersReport } from './clusters.js';
 import { idNumber } from './proposals.js';
+import { even, ROW_DRAWS, wallRows, type RowsReport } from './wallside.js';
 
 // ---- N_k ------------------------------------------------------------------------------------------------------------------
 
@@ -316,6 +323,28 @@ export interface LongBridge {
   readonly widthM: number;
 }
 
+/** A main road that leaves the last wall, in the order the roads take the land outside. */
+export interface OutsideRoad {
+  /** Its place in the list of all standing main roads: S4's by gate, then S5b's in the order they were laid. */
+  readonly place: number;
+  readonly rank: number;
+  /** 1 for the first, each next `fall` times the one before; 0: its gate stands bare. */
+  readonly weight: number;
+  /** The land settled from it (ha), the rows' not counted. */
+  readonly landHa: number;
+  /** How far from its gate its land may lie, and does (cm); 0 for a bare one. */
+  readonly reachCm: number;
+  readonly farthestCm: number;
+}
+
+/** How a ribbon's land was shared out: the town's fall and its roads by rank, the rows along the wall, the loose clusters. */
+export interface OutsideReport {
+  readonly fall: number;
+  readonly roads: readonly OutsideRoad[];
+  readonly rows: RowsReport;
+  readonly clusters: ClustersReport;
+}
+
 /** One growth stage's S5a / S5b record. */
 export interface GrowthStage {
   readonly k: number;
@@ -350,6 +379,8 @@ export interface GrowthStage {
   gates: Gate[];
   /** The stage's wall line (walled; stage 1: S3's trace). */
   wall: readonly LatticePoint[] | null;
+  /** How its land was shared out (a ribbon's; absent: any other stage). */
+  outside?: OutsideReport;
 }
 
 /** The S5 state between the sub-steps: T as it stands, the enclosure, the network and the stages so far. */
@@ -1412,6 +1443,11 @@ export function mainRoadStream(slice: S3Slice): Stream {
   return createRng().stream(slice.site.townKey, STAGES.S5 as StageId, CONCERNS['growth.mainroad'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
 }
 
+/** The stream the land outside the last wall is shared by, outside the pipeline's runner: the town root's `growth.weight` under S5. */
+export function weightStream(slice: S3Slice): Stream {
+  return createRng().stream(slice.site.townKey, STAGES.S5 as StageId, CONCERNS['growth.weight'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
+}
+
 /**
  * The enclosure of stage k − 1 that a walled stage k's boundary holds (§4.4 S5a *Boundary*: "the union keeps the stages
  * nested even where a moat raised T just outside the previous wall"): the previous stage's selection and, where an
@@ -1519,7 +1555,7 @@ function unwalledLattice(state: GrowthState, bank: Bank): { lattice: Lattice; lo
 /**
  * Stage k's boundary (§4.4 S5a). An unwalled stage's: the level set over the previous selection, its water taken by
  * `edgeReachCm`; it lays no trace, and may leave points of the wall before it outside; where the town has a wall it is a ribbon,
- * its land taken over a field of its own from the main roads that stand (`ribbonField`), T untouched. A walled stage's: rounded by the same
+ * its land taken over a field of its own from the main roads that stand (`outsideWall`), T untouched. A walled stage's: rounded by the same
  * reach, always over the held enclosure (`heldEnclosure`), so that it keeps its clearance from the wall before it and not
  * only off it. Where a river bounds the later walls (`S3Slice.bankLater`) a walled stage is laid on its own field
  * (`walledField`) and an unwalled one over its own lattice (`unwalledLattice`), a ribbon's field too; where none does, both on T's
@@ -1527,16 +1563,15 @@ function unwalledLattice(state: GrowthState, bank: Bank): { lattice: Lattice; lo
  * hold more than stages 1 … k ask (then `t_k` is 0 and the land the held set's, over `askedCm2`); the enclosure's land, the
  * land the stage adds and the fold read the previous selection, the held nodes being land the stage adds.
  */
-function heldBoundary(state: GrowthState, k: number, walled: boolean): { boundary: StageBoundary; longBridges: LongBridge[] } {
+function heldBoundary(state: GrowthState, k: number, walled: boolean, weight: Stream): { readonly boundary: StageBoundary; readonly longBridges: LongBridge[]; readonly outside?: OutsideReport } {
   const { bankLater: bank, site } = state.slice;
   const reachCm = edgeReachCm(site);
   if (!walled) {
     const { lattice, longBridges } = bank === null ? { lattice: null, longBridges: [] } : unwalledLattice(state, bank);
-    const field = lattice === null ? state.field : { ...state.field, lattice };
-    const asked = { enclosure: state.enclosure, spanReachCm: reachCm };
-    if (lastWall(state) === null) return { boundary: stageBoundary(field, k, site.land, asked), longBridges };
-    const along = ribbonField(field, state.enclosure, standingCourses(state), stageA(site, k - 1));
-    return { boundary: { ...stageBoundary(along, k, site.land, asked), ribbon: true }, longBridges };
+    const ground = lattice === null ? state.field : { ...state.field, lattice };
+    const wall = lastWall(state);
+    if (wall === null) return { boundary: stageBoundary(ground, k, site.land, { enclosure: state.enclosure, spanReachCm: reachCm }), longBridges };
+    return { ...outsideWall(state, ground, k, wall, weight), longBridges };
   }
   const held = heldEnclosure(state);
   const b = stageBoundary(bank === null ? state.field : walledField(state, k, bank, held), k, site.land, { enclosure: held, roundReachCm: reachCm });
@@ -1545,18 +1580,108 @@ function heldBoundary(state: GrowthState, k: number, walled: boolean): { boundar
   return { boundary: { ...b, enclosureCm2, addedCm2, folded: b.capped && addedCm2 <= 0 }, longBridges: [] };
 }
 
+/** The numbers drawn for the roads: the town's fall, then one for each road of the list; the most roads they serve. */
+const ROAD_DRAWS = 65;
+
+/**
+ * The boundary of the last, unwalled stage outside `wall` (§4.4 S5a), over T on that stage's own `ground`, and how its land was shared out. Three blocks are read off
+ * `growth.weight` in turn, each of its full length even where little of it is needed: the roads', the rows', the clusters'.
+ *   * THE ROADS (./boundary.ts): those that leave the enclosure, ranked, each with its weight and its reach; the field from them.
+ *   * THE ROWS along the wall (./wallside.ts): the field held at 0 on their nodes, and the level set taken once more for the same
+ *     land. No row: the boundary as it was.
+ *   * THE CLUSTERS (./clusters.ts): rings beside the outline; the level set taken once more for that much less land.
+ * RangeError where more than 64 main roads stand.
+ */
+function outsideWall(state: GrowthState, ground: Field, k: number, wall: readonly LatticePoint[], weight: Stream): { readonly boundary: StageBoundary; readonly outside: OutsideReport } {
+  const site = state.slice.site;
+  const { lattice } = ground;
+  const { enclosure, kernel } = state;
+  const block = (n: number): number[] => Array.from({ length: n }, () => weight.float01());
+  const [roadDraw, rowDraw, clusterDraw] = [block(ROAD_DRAWS), block(ROW_DRAWS), block(CLUSTER_DRAWS)];
+  const cells = site.tables.table('walls');
+  const cm = (cell: string): readonly [number, number] => {
+    const [lo, hi] = cells.pair('gateLaw', cell);
+    return [lo * 100, hi * 100];
+  };
+  const cm2 = (cell: string): readonly [number, number] => {
+    const [lo, hi] = cells.pair('gateLaw', cell);
+    return [lo * HA_CM2, hi * HA_CM2];
+  };
+  // The roads that leave, ranked and weighed.
+  const courses = standingCourses(state);
+  if (courses.length >= ROAD_DRAWS) throw new RangeError(`S5a: ${String(courses.length)} main roads stand before stage ${String(k)}, more than ${String(ROAD_DRAWS - 1)}`);
+  const sources = roadSources(enclosure, courses);
+  const order = roadOrder([...new Set(sources.values())], state.outward.length, roadDraw.slice(1));
+  const fall = even(cells.pair('gateLaw', 'outsideFall'), roadDraw[0]);
+  let askedCm2 = -landOf(ground, enclosure);
+  for (const ha of site.land.stagesHa.slice(0, k)) askedCm2 += ha * HA_CM2;
+  const byRank = roadWeights(order.length, fall, askedCm2, cells.num('gateLaw', 'outsideLeastHa') * HA_CM2);
+  const reach = cm('suburbReachM');
+  const weights = courses.map(() => 0);
+  const reaches = courses.map(() => 0);
+  order.forEach((i, rank) => {
+    weights[i] = byRank[rank];
+    if (byRank[rank] > 0) reaches[i] = suburbReach(byRank[rank], reach);
+  });
+  const field = ribbonField(ground, enclosure, courses, stageA(site, k - 1), weights, reaches);
+  const asked = { enclosure, spanReachCm: edgeReachCm(site) };
+  let boundary: StageBoundary = { ...stageBoundary(field, k, site.land, asked), ribbon: true };
+  let rows: RowsReport = { chance: even(cells.pair('gateLaw', 'lotsChance'), rowDraw[0]), stretches: [], rows: [] };
+  let clusters: ClustersReport = { wanted: 0, clusters: [], fell: [] };
+  let held: readonly number[] = [];
+  if (!boundary.folded) {
+    const main = mainWays(state);
+    const ways = wayLines(kernel, state.ways.filter((w) => main.has(w.id)).map((w) => w.id), state.key);
+    // The lane's middle runs a hand's breadth clear of the wall's outer strip.
+    const faceCm = stripWidths(cells.row('era.default')).outer + site.tables.table('ways').pair('lane', `widthM.${site.rung}`)[0] * 50 + 10;
+    const along = wallRows({ lattice, wall, faceCm, enclosure, outline: boundary.set.outline, askedCm2, ways, courses, cells: { chance: cells.pair('gateLaw', 'lotsChance'), lengthCm: cm('lotsLengthM'), depthCm: cm('lotsDepthM'), share: cells.num('gateLaw', 'lotsShare') }, draw: rowDraw });
+    rows = { chance: along.chance, stretches: along.stretches, rows: along.rows };
+    held = along.nodes;
+    let source = field;
+    if (held.length > 0) {
+      source = { ...field, T: field.T.slice() };
+      for (const u of held) source.T[u] = 0;
+      boundary = { ...stageBoundary(source, k, site.land, asked), ribbon: true };
+    }
+    clusters = looseClusters({
+      kernel, lattice, wall, outline: boundary.set.outline, lanes: along.lanes, askedCm2, ways, courses,
+      cells: { everyCm2: cells.num('gateLaw', 'looseEveryHa') * HA_CM2, count: cells.pair('gateLaw', 'looseCount'), sizeCm2: cm2('looseSizeHa'), largeCm2: cm2('looseLargeHa'), largeShare: cells.num('gateLaw', 'looseLargeShare'), gapCm: cm('looseGapM'), share: cells.num('gateLaw', 'looseShare') },
+      draw: clusterDraw,
+    });
+    let lessCm2 = 0;
+    for (const c of clusters.clusters) lessCm2 += c.landCm2;
+    if (lessCm2 > 0) boundary = { ...stageBoundary(source, k, site.land, { ...asked, lessCm2 }), ribbon: true };
+    boundary = withClusters(boundary, along.lanes, clusters.clusters);
+  }
+  // Each road's land, and how far from its gate it lies.
+  const first = new Map<number, number>();
+  for (const [v, i] of sources) if (!first.has(i)) first.set(i, v);
+  const row = new Set(held);
+  const nodes = courses.map(() => 0);
+  const farthest = courses.map(() => 0);
+  field.from.forEach((i, u) => {
+    if (i < 0 || boundary.set.selected[u] !== 1 || lattice.interior[u] !== 1 || lattice.water[u] !== 0 || row.has(u)) return;
+    nodes[i] += 1;
+    farthest[i] = Math.max(farthest[i], d2(lattice.points[u], lattice.points[first.get(i) as number]));
+  });
+  const roads = order.map((i, rank): OutsideRoad => ({ place: i, rank, weight: weights[i], landHa: quot(nodes[i] * lattice.cellAreaCm2, HA_CM2, 'area', 'land in ha'), reachCm: reaches[i], farthestCm: Math.sqrt(farthest[i]) }));
+  return { boundary, outside: { fall, roads, rows, clusters } };
+}
+
 /**
  * S5a's boundary and S5b for stage k ≥ 2 (see the header): the stage's record appended to `state` (its boundary with the
  * destinations kept, its crossings, picks, roads and the unserved), T re-settled by the new roads. A folded stage is
- * recorded with its quota moved to the last stage with land. Refused with the kernel's code when S5b's batch is.
+ * recorded with its quota moved to the last stage with land. Refused with the kernel's code when S5b's batch is. `stream` is the
+ * picks'; `weight` the one a ribbon's land is shared out by, read by such a stage alone. A loose cluster that one of the stage's new
+ * roads passes or whose lane it meets goes, and no other land is taken for it.
  */
-export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): KernelResult<GrowthStage> {
+export function mainRoadsStep(state: GrowthState, k: number, stream: Stream, weight: Stream = weightStream(state.slice)): KernelResult<GrowthStage> {
   const site = state.slice.site;
   const K = site.land.stagesHa.length;
   if (!(Number.isInteger(k) && k >= 2 && k <= K)) throw new RangeError(`mainRoadsStep: k is a stage 2 … ${String(K)}, got ${String(k)}`);
   if (state.stages.length !== k - 1) throw new RangeError(`mainRoadsStep: stage ${String(k)} follows stage ${String(state.stages.length)}`);
   const walled = stageWalled(site, k);
-  const { boundary: b0, longBridges } = heldBoundary(state, k, walled);
+  const { boundary: b0, longBridges, outside } = heldBoundary(state, k, walled, weight);
   const rec: GrowthStage = {
     k,
     regime: site.land.regimes[k - 1],
@@ -1575,6 +1700,7 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
     trace: null,
     gates: [],
     wall: null,
+    ...(outside === undefined ? {} : { outside }),
   };
   if (b0.folded) {
     rec.boundary = null;
@@ -1621,6 +1747,11 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
     const r = resettleT(state.field, rec.roads, state.pull === undefined ? {} : { pull: state.pull });
     state.field = r.field;
     rec.lowered = r.lowered.length;
+  }
+  if (outside !== undefined && outside.clusters.clusters.length > 0) {
+    const clusters = crossedClusters(outside.clusters.clusters, rec.roads);
+    rec.outside = { ...outside, clusters: { ...outside.clusters, clusters } };
+    rec.boundary = withClusters(rec.boundary, (b0.lanes ?? []).filter((l) => l.kind === 'row'), clusters);
   }
   state.stages.push(rec);
   return ok(rec, committed.warnings);
@@ -1833,7 +1964,7 @@ function inputsOf(model: unknown, _scope: Scope): S5Input {
 
 /**
  * S5b as §14's Stage for stage k (declared form; F-ROUTE its ladder): S5a's boundary and the main roads, its picks from
- * the town root's `growth.mainroad` stream. Registered with S5a, S5c and S5d under the one S5 id by M0-x-04 (§4.1: each
+ * the town root's `growth.mainroad` stream, the shares of the land outside a wall from its `growth.weight`. Registered with S5a, S5c and S5d under the one S5 id by M0-x-04 (§4.1: each
  * stage k runs S5a – S5d in order; C-0244).
  */
 export function s5bStage(k: number): Stage<S5Input, GrowthStage, EnceinteEnv> {
@@ -1842,7 +1973,7 @@ export function s5bStage(k: number): Stage<S5Input, GrowthStage, EnceinteEnv> {
     version: '1',
     inputs: ['s5.growth'],
     outputs: ['s5.growth', 'ways', 'junctions'],
-    streamKeys: ['growth.mainroad'],
+    streamKeys: ['growth.mainroad', 'growth.weight'],
     invariants: [],
     ladder: [{ failureClass: 'F-ROUTE', rungs: ['another_site', 'extra_bridge', 'slope', 'unserved'] }],
     workLimits: laws(),
@@ -1853,8 +1984,8 @@ export function s5bStage(k: number): Stage<S5Input, GrowthStage, EnceinteEnv> {
     txForm: 'declared' as const,
     inputsOf,
     run(input: S5Input, ctx: StageContext<EnceinteEnv>): KernelResult<GrowthStage> {
-      const concern = CONCERNS['growth.mainroad'];
-      return mainRoadsStep(input.growth, k, ctx.stream(concern, TOWN_HANDLE, ctx.streamOpts(concern, TOWN_HANDLE)));
+      const [picks, weight] = (['growth.mainroad', 'growth.weight'] as const).map((c) => ctx.stream(CONCERNS[c], TOWN_HANDLE, ctx.streamOpts(CONCERNS[c], TOWN_HANDLE)));
+      return mainRoadsStep(input.growth, k, picks, weight);
     },
   });
 }

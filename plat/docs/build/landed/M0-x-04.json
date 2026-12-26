@@ -1,16 +1,16 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-x-04",
-  "lane": "session/wall-group-12",
-  "lanes": ["build/M0-x-04", "build/M0-x-04-fix1", "build/M0-x-04-fix-s1", "build/M0-x-04-fix-s2", "build/M0-x-04-fix-s3", "build/M0-x-04-fix-s4", "session/s1-speed-1", "session/e04s7-seam-1", "session/wall-seams-1", "session/wall-seams-2", "session/wall-group-4", "session/wall-group-6", "session/wall-group-7", "session/wall-group-12"],
+  "lane": "session/wall-group-16",
+  "lanes": ["build/M0-x-04", "build/M0-x-04-fix1", "build/M0-x-04-fix-s1", "build/M0-x-04-fix-s2", "build/M0-x-04-fix-s3", "build/M0-x-04-fix-s4", "session/s1-speed-1", "session/e04s7-seam-1", "session/wall-seams-1", "session/wall-seams-2", "session/wall-group-4", "session/wall-group-6", "session/wall-group-7", "session/wall-group-12", "session/wall-group-16"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T22:42:23.143Z",
+  "date": "2026-12-26T00:58:20.341Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/pipeline/base.ts", "plat/packages/layout/test/pipeline/base/", "plat/packages/layout/src/pipeline/index.ts (handed over from M0-x-02: the base.ts re-export line, C-0095)"],
   "counts": { "created": 11, "changed": 1, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/packages/layout/src/pipeline/base.ts", "status": "created", "sha256": "e92f3a7adca1adcba648cce152fc262c4822280c3f49aac3b9c239a34f8b4c03", "size": 59573 },
+    { "path": "plat/packages/layout/src/pipeline/base.ts", "status": "created", "sha256": "3b4411e336fc51abc8b882d1d613a61f9258b899b1f8cec2e9a8d0935c08fcd6", "size": 59768 },
     { "path": "plat/packages/layout/src/pipeline/index.ts", "status": "changed", "sha256": "0bb743c7defc818b87006f352307a4359aee664b69f97519741e365c7568f20f", "size": 1479 },
     { "path": "plat/packages/layout/test/pipeline/base/door.test.ts", "status": "created", "sha256": "1e90286f07a49d27852f6c0aee605f1fccfc36389df0880b6dc9f341a2c7fc32", "size": 8427 },
     { "path": "plat/packages/layout/test/pipeline/base/guard.test.ts", "status": "created", "sha256": "f0ea830e9141d8ef0136f743a6f8484ff5098c9dde155b65ac88b2b684a629dc", "size": 5959 },
@@ -19,15 +19,15 @@
     { "path": "plat/packages/layout/test/pipeline/base/order.test.ts", "status": "created", "sha256": "a28cc80bbc830d8903b2b56ece90ece35b2d0c436349f7bcd8d43967394b1ffa", "size": 2406 },
     { "path": "plat/packages/layout/test/pipeline/base/run.test.ts", "status": "created", "sha256": "22921dc5ae0f8a8b838ae0b4dec3c906ae024ea0e9d6d63bdc4def6634559f31", "size": 39825 },
     { "path": "plat/packages/layout/test/pipeline/base/support.ts", "status": "created", "sha256": "8a2a8bbe8c927c0878c6bd3065000d568978f1724afd7f36855a304ad4ba6b52", "size": 1397 },
-    { "path": "plat/packages/layout/test/pipeline/base/table.test.ts", "status": "created", "sha256": "01f54d060971eac9a67e9c04a60de646245eb5fba644879f1f9c3764cd384c62", "size": 24820 },
+    { "path": "plat/packages/layout/test/pipeline/base/table.test.ts", "status": "created", "sha256": "2644ea6a892f18b0fa2af46249dcdf2de7ca2290f75584932d334aa715c1b02d", "size": 24837 },
     { "path": "plat/packages/layout/test/pipeline/base/view.test.ts", "status": "created", "sha256": "30773cba7e2074537ec306c069ae464e7d604fb62792357abac63ad8a1d52f38", "size": 4229 },
     { "path": "plat/packages/layout/test/pipeline/base/watermask.test.ts", "status": "created", "sha256": "d163c7b86afbdcc47f47cb29c23a13d0d114d827dfdabe28e44a0ef3be4fa5a3", "size": 12218 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0325", "L-0328", "L-0330", "L-0691", "L-0735", "L-0786", "L-0926", "L-0932", "L-0963", "L-0993", "L-0994", "L-1201", "L-1202", "L-1207"],
-      "lines": ["1cac0684d57a7e20", "567b1650a863c65e", "91ce45ce497cba70", "4ec483970fae343a", "fb2dd78bd2312769", "1f92d1d8789e8102", "8a581ffcc33a1655", "5b0f7aab16cf507a", "2730ce007e64b849", "1671f93e79e3ec08", "ca2458017efacf40", "6300ed3377cc3481", "c671fca9c4fe86c0", "a5928ba7a7a48067"],
+      "ids": ["L-0325", "L-0328", "L-0330", "L-0691", "L-0735", "L-0786", "L-0926", "L-0932", "L-0963", "L-0993", "L-0994", "L-1201", "L-1202", "L-1207", "L-1212"],
+      "lines": ["1cac0684d57a7e20", "567b1650a863c65e", "91ce45ce497cba70", "4ec483970fae343a", "fb2dd78bd2312769", "1f92d1d8789e8102", "8a581ffcc33a1655", "5b0f7aab16cf507a", "2730ce007e64b849", "1671f93e79e3ec08", "ca2458017efacf40", "6300ed3377cc3481", "c671fca9c4fe86c0", "a5928ba7a7a48067", "396a4ec7b47a1587"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

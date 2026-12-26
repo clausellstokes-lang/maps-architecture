@@ -3025,6 +3025,9 @@
    "owns": [
     "plat/packages/layout/src/growth/boundary.ts",
     "plat/packages/layout/src/growth/mainRoads.ts",
+    "plat/packages/layout/src/growth/clusters.ts",
+    "plat/packages/layout/src/growth/shared.ts",
+    "plat/packages/layout/src/growth/wallside.ts",
     "plat/packages/layout/test/growth/s5ab/"
    ],
    "sections": [

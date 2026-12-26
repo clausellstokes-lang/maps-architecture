@@ -1,21 +1,21 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-05",
-  "lane": "session/wall-group-15",
-  "lanes": ["build/M0-c-05", "build/M0-c-05-fix1", "build/M0-c-05-fix2", "build/M0-c-05-fix3", "build/M0-c-05-fix-s1", "build/M0-c-05-consolidate-1", "build/M0-c-05-fix-s2", "build/M0-c-05-fix-s3", "build/M0-c-05-fix-s4", "build/M0-c-05-fix-s5", "build/M0-c-05-fix-s6", "build/M0-c-05-fix-s7", "build/M0-c-05-fix-s8", "session/s5-speed-1", "session/c05s8-seam-1", "session/wall-seams-1", "session/wall-group-7", "session/c04s10-scope-1", "build/M0-c-05-fix-s9", "build/M0-c-04-fix-s14", "build/M0-c-05-fix-s10", "session/wall-group-15"],
+  "lane": "session/wall-group-16",
+  "lanes": ["build/M0-c-05", "build/M0-c-05-fix1", "build/M0-c-05-fix2", "build/M0-c-05-fix3", "build/M0-c-05-fix-s1", "build/M0-c-05-consolidate-1", "build/M0-c-05-fix-s2", "build/M0-c-05-fix-s3", "build/M0-c-05-fix-s4", "build/M0-c-05-fix-s5", "build/M0-c-05-fix-s6", "build/M0-c-05-fix-s7", "build/M0-c-05-fix-s8", "session/s5-speed-1", "session/c05s8-seam-1", "session/wall-seams-1", "session/wall-group-7", "session/c04s10-scope-1", "build/M0-c-05-fix-s9", "build/M0-c-04-fix-s14", "build/M0-c-05-fix-s10", "session/wall-group-15", "session/wall-group-16"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-26T00:40:22.921Z",
+  "date": "2026-12-26T00:58:19.271Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/growth/proposals.ts", "plat/packages/layout/src/growth/heading.ts", "plat/packages/layout/src/growth/legality.ts", "plat/packages/layout/src/growth/capacity.ts", "plat/packages/layout/src/growth/prune.ts", "plat/packages/layout/src/growth/index.ts", "plat/packages/layout/test/growth/s5cd/", "plat/packages/testkit/test/layout/growth-s5cd/ (the growth-drift, turn-cliff and junction clauses measured by M0-k-05's METRICS — one metricVersion — and the derivation-unit re-run through M0-d-08's harness; C-0122)"],
   "counts": { "created": 36, "changed": 1, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/packages/layout/src/growth/capacity.ts", "status": "created", "sha256": "9444ecb439bf974ab534cbbb9647d103112b897181f0c5b94e9b03a60924e095", "size": 27746 },
+    { "path": "plat/packages/layout/src/growth/capacity.ts", "status": "created", "sha256": "ebf2b8f0f418dd26b4cf7c4b2d2f91dd6c69d5a3ad54119b39ec72f1472557ea", "size": 28061 },
     { "path": "plat/packages/layout/src/growth/heading.ts", "status": "created", "sha256": "a7151d064de918efcd6d9b42a7d9beddf615a34ee06de606d8bdd83987f5ff45", "size": 5486 },
     { "path": "plat/packages/layout/src/growth/index.ts", "status": "changed", "sha256": "59de8c1fba52d7201f0ae7d0ed86e5462bf47c95a7907b6c98e7fbe08877b6c6", "size": 3236 },
     { "path": "plat/packages/layout/src/growth/legality.ts", "status": "created", "sha256": "638c55b7870c83f54bcb7bb4555f628b26d2adf398b876dc35f1f57757c3f6a2", "size": 41900 },
-    { "path": "plat/packages/layout/src/growth/proposals.ts", "status": "created", "sha256": "bb3afef32de147e74cefe69ad85335ce3606d4a9189ba36ca0509025835b8f94", "size": 55407 },
-    { "path": "plat/packages/layout/src/growth/prune.ts", "status": "created", "sha256": "1f3295ee0561e64983e3a8891176fa65ce7008570570fe530a6bb6b0e52dd6bc", "size": 18273 },
+    { "path": "plat/packages/layout/src/growth/proposals.ts", "status": "created", "sha256": "2ec77dcb887563dab288b4b7fc9009f01ae8456f00e38e8ce16140fe51d5e529", "size": 60524 },
+    { "path": "plat/packages/layout/src/growth/prune.ts", "status": "created", "sha256": "89f7a72327b56bf83097abd36bef5bd2a4de7de32dbf9552bcc7644d6f6cbc34", "size": 18300 },
     { "path": "plat/packages/layout/test/growth/s5cd/capacity.test.ts", "status": "created", "sha256": "76706790ce0fb81bc82c343dc7d2e43e736c051c1dad12d9a2241839f16c7683", "size": 17226 },
     { "path": "plat/packages/layout/test/growth/s5cd/city.test.ts", "status": "created", "sha256": "a2cafd6785e29e0536619a760dfc5f29b0385e13d8a05250c3c207222dcc8e29", "size": 12480 },
     { "path": "plat/packages/layout/test/growth/s5cd/crossed.test.ts", "status": "created", "sha256": "13d5751edd0bb4575b9b46cc9f7dcba1952e30b896b9c9a45b7a8a8536ae9c26", "size": 29423 },
@@ -51,8 +51,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0293", "L-0305", "L-0315", "L-0319", "L-0322", "L-0509", "L-0575", "L-0814", "L-0837", "L-0839", "L-0888", "L-0906", "L-0959", "L-0960", "L-0988", "L-0990", "L-0993", "L-1202", "L-1211", "L-1351", "L-1370", "L-1372"],
-      "lines": ["c1c07c5d462fe1af", "89204c73d51ca1ff", "8e41d75297615eef", "6cc344318869cd21", "3279329bbb098a91", "b62413c3f055156e", "1c3e63f7957da2b2", "053f6e16a828164c", "6eda2a442d4b3402", "7b35e2d1b6684e96", "aef4d5be6a1cb737", "c3b67f2ccdbcbb42", "0b148737c2687a5b", "d75ea99f2a955c04", "1913b35b0dc54ee5", "07c2220f7f3d4a2d", "1671f93e79e3ec08", "c671fca9c4fe86c0", "a600e42e51c09def", "9de340c11c6b522c", "72737dfd66249e2a", "032dbad0fb60f9f8"],
+      "ids": ["L-0293", "L-0305", "L-0315", "L-0319", "L-0322", "L-0509", "L-0575", "L-0814", "L-0837", "L-0839", "L-0888", "L-0906", "L-0959", "L-0960", "L-0988", "L-0990", "L-0993", "L-1202", "L-1211", "L-1212", "L-1351", "L-1370", "L-1372"],
+      "lines": ["c1c07c5d462fe1af", "89204c73d51ca1ff", "8e41d75297615eef", "6cc344318869cd21", "3279329bbb098a91", "b62413c3f055156e", "1c3e63f7957da2b2", "053f6e16a828164c", "6eda2a442d4b3402", "7b35e2d1b6684e96", "aef4d5be6a1cb737", "c3b67f2ccdbcbb42", "0b148737c2687a5b", "d75ea99f2a955c04", "1913b35b0dc54ee5", "07c2220f7f3d4a2d", "1671f93e79e3ec08", "c671fca9c4fe86c0", "a600e42e51c09def", "396a4ec7b47a1587", "9de340c11c6b522c", "72737dfd66249e2a", "032dbad0fb60f9f8"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

@@ -2,64 +2,25 @@
 // collar round it (M0-c-04 hardening round S10, lines 3 and 4; §4.4 S5a *Boundary*, S5b, the stage regimes' `a`). On made ground —
 // a lattice without jitter, the walled land a disc, one road or two along a row of the lattice, a river with a bridge — the shape
 // and the place of the land; on whole flat towns how near it lies to the roads; and the count of its main roads, read off the
-// edge before it whatever the ribbon's own outline is.
+// edge before it whatever the ribbon's own outline is. The towns share their land evenly (`EVEN_SHARES`): how it is shared since round
+// S15 is shares.test.ts's.
 import { describe, expect, it } from 'vitest';
 import { STAGES, type KernelTx, type LatticePoint, type StageId } from '@plat/kernel';
-import { buildLattice, flatFixture, growthStart, mainRoadsStep, mainRoadStream, runS5, traceStep, type FlatFixtureOptions, type GrowthState, type Lattice, type Site } from '../../../src/index.js';
+import { flatFixture, growthStart, mainRoadsStep, mainRoadStream, runS5, traceStep, type FlatFixtureOptions, type GrowthState } from '../../../src/index.js';
 import { HA_CM2, landOf, ribbonField, stageBoundary, withPins, type StageBoundary } from '../../../src/growth/boundary.js';
 import { mainRoadCount } from '../../../src/growth/mainRoads.js';
 import { drawRings } from '../../../src/fixtures/flat.js';
-import { siteCosts } from '../../../src/siting/lattice.js';
 import type { Field } from '../../../src/siting/types.js';
-import { EVEN_GROUND, tablesWith } from '../../siting/support.js';
 import { ribbonOf } from './checks.js';
-import { area, baseRun, grow, GROUND, P, regimesWith, roleEdges, segDist } from './support.js';
-
-const EVEN_ROWS = tablesWith({ ...EVEN_GROUND, 'lattice/route/jitterM': 0 });
-/** The radius of a walled town of 220 ha (cm). */
-const WALLED_CM = 83_700;
-
-/** Made ground: the town a disc about the origin; a river of `wideCm` from `fromCm` east of it, bridged at `deckY`. */
-interface Ground {
-  readonly lattice: Lattice;
-  readonly town: Uint8Array;
-  readonly beyondCm: number;
-}
-function ground(river?: { readonly fromCm: number; readonly wideCm: number; readonly deckY: number }): Ground {
-  let water: Site['water'] | undefined;
-  if (river !== undefined) {
-    const [x0, x1] = [river.fromCm, river.fromCm + river.wideCm];
-    water = { faces: [[P(x0, -240_000), P(x1, -240_000), P(x1, 240_000), P(x0, 240_000)]], decks: [{ id: 'bridge:1', a: P(x0, river.deckY), b: P(x1, river.deckY) }] };
-  }
-  const site = flatFixture(1, { tables: EVEN_ROWS, ...(water === undefined ? {} : { water }) });
-  const lattice = buildLattice(site, siteCosts(site, []));
-  const town = Uint8Array.from(lattice.points, (p, i) => (Math.hypot(p.x, p.y) <= WALLED_CM && lattice.water[i] === 0 ? 1 : 0));
-  return { lattice, town, beyondCm: river === undefined ? 0 : river.fromCm + river.wideCm };
-}
-
-function nodeAt(l: Lattice, x: number, y: number): number {
-  let best = 0;
-  l.points.forEach((p, i) => {
-    if (Math.hypot(p.x - x, p.y - y) < Math.hypot(l.points[best].x - x, l.points[best].y - y)) best = i;
-  });
-  return best;
-}
-
-/** From `from`, `steps` steps in the lattice's directions in turn (0 east, 1 north-east, 2 north-west), or to the map's edge. */
-function walk(l: Lattice, from: number, dirs: readonly number[], steps = Infinity): number[] {
-  const out = [from];
-  for (let i = 0; i < steps; i += 1) {
-    const v = l.adjacency[6 * out[out.length - 1] + dirs[i % dirs.length]];
-    if (v === -1) break;
-    out.push(v);
-  }
-  return out;
-}
+import { ground, nodeAt, walk, WALLED_CM, type Ground } from './made.js';
+import { area, baseRun, EVEN_SHARES, gateLawWith, grow, GROUND, P, regimesWith, roleEdges, segDist } from './support.js';
 
 /** The land of `ha` beside the town along `roads`, `a` the ratio, and its nodes. */
 function ribbonLaid(g: Ground, roads: readonly (readonly number[])[], ha: number, a = 4): { b: StageBoundary; own: LatticePoint[]; hectares: number } {
   const T: Field = { lattice: g.lattice, T: new Float64Array(g.lattice.points.length), road: new Uint8Array(g.lattice.graph.targets.length), a: 1.3 };
   const field = ribbonField(T, g.town, roads.map((nodes) => ({ nodes })), a);
+  // With weights that are all 1 it is the same field to the last bit.
+  expect([...ribbonField(T, g.town, roads.map((nodes) => ({ nodes })), a, roads.map(() => 1)).T]).toEqual([...field.T]);
   expect([...field.T]).toEqual([...ribbonOf(g.lattice, g.town, roads.map((nodes) => ({ nodes })), a)]);
   expect(field.a).toBe(a);
   const b = stageBoundary(field, 2, { stagesHa: [landOf(T, g.town) / HA_CM2, ha] }, { enclosure: g.town, spanReachCm: 15_000 });
@@ -198,17 +159,17 @@ function besideRoads(state: GrowthState): number {
 
 describe('the last stage of flat towns', () => {
   for (const seed of [1, 7, 101]) {
-    it(`CITY ${String(seed)}, its own walls and 30 ha outside: nine tenths of that land within 100 m of a main road`, { timeout: 120_000 }, () => {
+    it(`CITY ${String(seed)}, its own walls and 30 ha outside, shared evenly: nine tenths of that land within 100 m of a main road`, { timeout: 120_000 }, () => {
       const site = flatFixture(seed);
       const rings = drawRings(site.townKey, site.rungProfile.stageRows);
-      const state = town(seed, { rings: { ...rings, outside: 0.12 } });
+      const state = town(seed, { rings: { ...rings, outside: 0.12 }, tables: gateLawWith(EVEN_SHARES) });
       expect(state.stages.at(-1)?.boundary?.ribbon).toBe(true);
       expect(besideRoads(state)).toBeGreaterThanOrEqual(0.9);
     });
   }
 
   it('with one wall it is the second stage, along the gate roads as well, and its boundary says so with other pins too', { timeout: 120_000 }, () => {
-    const state = town(2, { rings: { walls: 1, outside: 0.12 } });
+    const state = town(2, { rings: { walls: 1, outside: 0.12 }, tables: gateLawWith(EVEN_SHARES) });
     const [, b] = state.stages.map((s) => s.boundary);
     if (b === null) throw new Error('ribbon.test: no second stage');
     expect([state.stages.length, b.ribbon, withPins(b, []).ribbon]).toEqual([2, true, true]);

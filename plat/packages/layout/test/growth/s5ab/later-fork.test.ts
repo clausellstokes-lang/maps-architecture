@@ -8,6 +8,7 @@ import { dijkstra, graphFromEdges, STAGES, type KernelTx, type LatticePoint, typ
 import type { Way } from '@plat/model';
 import { commitS3Slice, flatFixture, growthStart, mainRoadsStep, mainRoadStream, s3Slice, traceStep, type GrowthStage, type GrowthState, type Lattice, type S4Output } from '../../../src/index.js';
 import { drawRings } from '../../../src/fixtures/flat.js';
+import { withPins, type StageBoundary } from '../../../src/growth/boundary.js';
 import { forkCourse } from '../../../src/growth/mainRoads.js';
 import { bendsOf } from '../../../src/siting/course.js';
 import { leastCourse, leastPerCm, type StepFactor } from '../../../src/siting/wide.js';
@@ -297,8 +298,9 @@ describe('the last roads of flat towns', () => {
         expect(beyond.get(keyOf(r.from.at))).toBeGreaterThanOrEqual(6_000);
         expect(alongWall(r.points, lastWall(g), 6_000)).toBe(0);
       }
-      // The outline is the one the roads were picked on: a forked road's pick is no vertex of it.
-      for (const r of st.roads.filter((x) => x.forked)) expect(st.boundary?.set.outline).not.toContainEqual(r.pick.at);
+      // The outline is the one the roads were picked on: it keeps the picks of the other kind alone.
+      const b = st.boundary as StageBoundary;
+      expect(b.set.outline).toEqual(withPins(b, st.roads.filter((r) => !r.forked && !r.pick.outside).map((r) => r.pick.at)).set.outline);
     }
     // One road of the eighteen, on 2: its course ran on beside the road it left, which is no lawful line, so it leaves by its pick.
     expect(other).toBeLessThanOrEqual(1);

@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-e-04",
-  "lane": "session/wall-group-12",
-  "lanes": ["build/M0-e-04", "build/M0-e-04-fix1", "build/M0-e-04-int-g13-fix1", "build/M0-e-04-fix-s1", "build/M0-e-04-fix-s2", "build/M0-e-04-consolidate-1", "build/M0-e-04-fix-s3", "build/M0-e-04-fix-s4", "build/M0-e-04-fix-s5", "build/M0-e-04-fix-s7", "build/M0-e-04-fix-s6", "session/a08s6-seam-1", "session/wall-seams-1", "session/wall-group-8", "session/wall-group-12"],
+  "lane": "session/wall-group-16",
+  "lanes": ["build/M0-e-04", "build/M0-e-04-fix1", "build/M0-e-04-int-g13-fix1", "build/M0-e-04-fix-s1", "build/M0-e-04-fix-s2", "build/M0-e-04-consolidate-1", "build/M0-e-04-fix-s3", "build/M0-e-04-fix-s4", "build/M0-e-04-fix-s5", "build/M0-e-04-fix-s7", "build/M0-e-04-fix-s6", "session/a08s6-seam-1", "session/wall-seams-1", "session/wall-group-8", "session/wall-group-12", "session/wall-group-16"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T22:42:21.640Z",
+  "date": "2026-12-26T00:58:21.442Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/districts/", "plat/packages/layout/test/districts/", "plat/packages/testkit/test/layout/districts/ (the grower's renumbering identity through M0-d-08's harness; C-0122)"],
   "counts": { "created": 34, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -35,7 +35,7 @@
     { "path": "plat/packages/layout/test/districts/q133.test.ts", "status": "created", "sha256": "839b3e985361ad5d728fe0a0cb356b6d342c70072e8dab3b817b35b2fd0a5ca4", "size": 9236 },
     { "path": "plat/packages/layout/test/districts/q217.test.ts", "status": "created", "sha256": "ff21b8ecf65bc8fc21ed35e20caeac0aad93660163b0088046f4c4ca716da3ab", "size": 30904 },
     { "path": "plat/packages/layout/test/districts/quarters.test.ts", "status": "created", "sha256": "d177d02d9096dba066005e5e9ba9b475e2f9435e3b72dd4c92d3c32758726c04", "size": 5360 },
-    { "path": "plat/packages/layout/test/districts/ribbon-towns.test.ts", "status": "created", "sha256": "238bcd442a2ad8a5e304ca778e3990b72d40a498a3c4cdd0b57133ce95332fb0", "size": 8415 },
+    { "path": "plat/packages/layout/test/districts/ribbon-towns.test.ts", "status": "created", "sha256": "b413f401ed646916b4e3ea45ebd9f74d17b1fb4f0cf8cce529de3110814b7987", "size": 8823 },
     { "path": "plat/packages/layout/test/districts/ribbon.test.ts", "status": "created", "sha256": "38a38ef926a3e997e75b54ebaa7d3e32b2c34e804c3e2c3b6304c82fac5e434d", "size": 25579 },
     { "path": "plat/packages/layout/test/districts/seeds.test.ts", "status": "created", "sha256": "772ad31c97850eb1439104d54835007f0959dac571479909882ef491d573f9dc", "size": 8099 },
     { "path": "plat/packages/layout/test/districts/stage.test.ts", "status": "created", "sha256": "ff00370484f4cfc1c8a81929bcd7edaded76df15b972ead83ad9f7df04bd5b65", "size": 39837 },
@@ -49,8 +49,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0269", "L-0285", "L-0304", "L-0326", "L-0405", "L-0523", "L-0583", "L-0718", "L-0756", "L-0924", "L-0961", "L-0972", "L-0993", "L-1203", "L-1207"],
-      "lines": ["fcdc76abb69a477f", "c94bc23ef23ea507", "4d8cc33e055c4653", "8737725ead479bfb", "44b360b85c63cfb2", "de1e88f7b9a7bc31", "9614556281d597da", "8619dba0f9484757", "09d0fcb9fb1d75be", "6d7e4da39a85b78e", "27313112dc173f9f", "2907f0318dee4549", "1671f93e79e3ec08", "fca01b25f5b6724c", "a5928ba7a7a48067"],
+      "ids": ["L-0269", "L-0285", "L-0304", "L-0326", "L-0405", "L-0523", "L-0583", "L-0718", "L-0756", "L-0924", "L-0961", "L-0972", "L-0993", "L-1203", "L-1207", "L-1212"],
+      "lines": ["fcdc76abb69a477f", "c94bc23ef23ea507", "4d8cc33e055c4653", "8737725ead479bfb", "44b360b85c63cfb2", "de1e88f7b9a7bc31", "9614556281d597da", "8619dba0f9484757", "09d0fcb9fb1d75be", "6d7e4da39a85b78e", "27313112dc173f9f", "2907f0318dee4549", "1671f93e79e3ec08", "fca01b25f5b6724c", "a5928ba7a7a48067", "396a4ec7b47a1587"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

@@ -14,7 +14,11 @@
 // * an unwalled stage outside a wall is a RIBBON: its land lies along the gate roads, not round the wall. The caller hands
 //   `stageBoundary` a field of the stage's own in T's place (`ribbonField`): least cost outside the enclosure from the points where
 //   the standing main roads leave it, those roads at 1 ÷ the regime's own `a`. T is not touched by it. The boundary says so
-//   (`StageBoundary.ribbon`), and `source` is that field: S5d's top-up grows the stage over it;
+//   (`StageBoundary.ribbon`), and `source` is that field: S5d's top-up grows the stage over it. The roads share the land
+//   unevenly: ranked (`roadOrder`), each takes the land of the one before it times one number a town (`roadWeights`), by the root of
+//   which its way costs more, and ends at a reach of its own from its gate (`suburbReaches`); a road whose part would be too small
+//   has none. Beside the outline a boundary may carry rows of plots along the wall (./wallside.ts), whose land is in it and whose
+//   lanes are in `lanes`, and loose clusters (./clusters.ts), a ring each in `loose`, whose land no lattice node holds;
 // * stage 1's boundary is S3's contour and S5a commits S3's trace for it unchanged: `traceStage1` lays the registered
 //   strategy's trace and the strip stand-in by the enceinte's `traceWithStrips`, the calls `commitS3Slice` makes;
 // * T is one field: S3's, made once anew from the roads as S4 laid them when S5 begins (./mainRoads.ts `growthStart`), then
@@ -42,7 +46,6 @@ import {
   BinaryHeap,
   CONCERNS,
   dest,
-  dijkstraTree,
   err,
   ok,
   outgoing,
@@ -103,40 +106,126 @@ export function unionField(T: Field, enclosure: Uint8Array | null): Field {
   return { lattice: T.lattice, T: t, road: T.road, a: T.a };
 }
 
+/** A ribbon's own field, with the road each node was settled from: its place in the list handed in, −1 where none (the enclosure, and what no road reaches). */
+export interface RibbonField extends Field {
+  readonly from: Int32Array;
+}
+
+/** A road by its lattice course. */
+type Course = { readonly nodes: readonly number[] };
+
+/**
+ * The nodes the roads leave `enclosure` by (§4.4 S5a), each with its road's place in the list: a node of a road outside it whose
+ * neighbour on that road lies inside it, road by road and along its nodes; one that two roads share is the earlier one's. A road
+ * that leaves twice has two, and one with none of its own does not count as leaving.
+ */
+export function roadSources(enclosure: Uint8Array, roads: readonly Course[]): Map<number, number> {
+  const out = new Map<number, number>();
+  roads.forEach(({ nodes }, road) => {
+    for (let i = 1; i < nodes.length; i += 1) {
+      const [u, v] = [nodes[i - 1], nodes[i]];
+      if (enclosure[u] === enclosure[v]) continue;
+      const at = enclosure[u] === 1 ? v : u;
+      if (!out.has(at)) out.set(at, road);
+    }
+  });
+  return out;
+}
+
+/**
+ * The roads that leave the last wall in the order they take its land in, before any of them falls out: first the `old` ones, S4's,
+ * which reached the land before the first wall, then S5b's; within each group the larger number first, ties by place. `leaving` and
+ * `numbers` go by a road's place in the list of all standing roads.
+ */
+export function roadOrder(leaving: readonly number[], old: number, numbers: readonly number[]): number[] {
+  return [...leaving].sort((i, j) => Number(i >= old) - Number(j >= old) || numbers[j] - numbers[i] || i - j);
+}
+
+/**
+ * The weight of each of `n` roads by its rank: 1, and each next the one before times `fall`. While more than one road has a weight
+ * and the last one's part of `landCm2` is under `leastCm2`, that one gets 0 and the others share its part.
+ */
+export function roadWeights(n: number, fall: number, landCm2: number, leastCm2: number): number[] {
+  const out: number[] = [];
+  for (let rank = 0, w = 1; rank < n; rank += 1, w *= fall) out.push(w);
+  for (let last = n - 1; last > 0; last -= 1) {
+    let sum = 0;
+    for (const w of out) sum += w;
+    if (landCm2 * out[last] >= leastCm2 * sum) break;
+    out[last] = 0;
+  }
+  return out;
+}
+
+/** How far from its gate a road's land may lie (whole cm): from the first of the pair to the second by the root of its weight. */
+export function suburbReach(weight: number, reachCm: readonly [number, number]): number {
+  return Math.round(reachCm[0] + (reachCm[1] - reachCm[0]) * Math.sqrt(weight));
+}
+
 /**
  * The field an unwalled stage outside a wall takes its land by (§4.4 S5a; a ribbon): the least cost over the lattice's edges
  * from the points where the standing main roads leave `enclosure`, the last stage's selected nodes. The weights are the
  * lattice's own; an edge along one of `roads` costs 1/`a` of its weight, `a` the stage's own regime's. The sources, at 0, are
- * the nodes of a road outside the enclosure whose neighbour on that road lies inside it; the enclosure stands at 0 too, and no
- * edge leads into it or out of it, so the land starts at the gates and not at the wall. An edge that meets water is open only
- * where one of the roads takes it: the far bank is reached along the road. +∞ where no road leads out.
+ * `roadSources`'; the enclosure stands at 0 too, and no edge leads into it or out of it, so the land starts at the gates and not
+ * at the wall. An edge that meets water is open only where one of the roads takes it: the far bank is reached along the road. +∞
+ * where no road leads out.
+ *
+ * `weights`, a number for each road by its place, shares the land out: every step of what is settled from a road costs more by
+ * the root of 1 ÷ its weight, since land goes with the square of the reach, and a road of weight 0 is no source, though its edges
+ * stay cheap for the others. A node belongs to the road it is first settled from. `reachesCm`, by place too: a node farther than its
+ * road's reach from the first of that road's sources, in a straight line, is no land at any threshold. Absent: all 1, and no reach.
  */
-export function ribbonField(T: Field, enclosure: Uint8Array, roads: readonly { readonly nodes: readonly number[] }[], a: number): Field {
+export function ribbonField(T: Field, enclosure: Uint8Array, roads: readonly Course[], a: number, weights?: readonly number[], reachesCm?: readonly number[]): RibbonField {
   if (!(a >= 1 && a < Infinity)) throw new RangeError(`ribbonField: the anisotropy ratio a is ≥ 1 and finite, got ${String(a)}`);
   const { lattice } = T;
   const g = lattice.graph;
   const road = roadSet(lattice, roads.map((r) => ({ nodes: [...r.nodes] })));
-  const sources = new Set<number>();
-  for (const { nodes } of roads) {
-    for (let i = 1; i < nodes.length; i += 1) {
-      const [u, v] = [nodes[i - 1], nodes[i]];
-      if (enclosure[u] !== enclosure[v]) sources.add(enclosure[u] === 1 ? v : u);
-    }
-  }
   const alongRoad = quot(1, a, 'count', 'road multiplier');
-  const weights = new Float64Array(g.weights.length).fill(Infinity);
-  for (let u = 0; u < g.n; u += 1) {
-    if (enclosure[u] === 1) continue;
+  // The kernel's division refuses a denominator under 1: 1 ÷ the weight is taken on millionths.
+  const stretch = roads.map((_, i) => {
+    const w = weights === undefined ? 1 : weights[i];
+    return w > 0 ? Math.sqrt(quot(1_000_000, w * 1_000_000, 'count', 'road weight')) : Infinity;
+  });
+  const cost = (u: number, e: number): number => {
+    const v = g.targets[e];
+    if (enclosure[v] === 1 || !(g.weights[e] < Infinity)) return Infinity;
+    if (road[e] === 1) return g.weights[e] * alongRoad;
+    return meetsWater(lattice, lattice.points[u], lattice.points[v]) ? Infinity : g.weights[e];
+  };
+  const dist = new Float64Array(g.n).fill(Infinity);
+  const from = new Int32Array(g.n).fill(-1);
+  const done = new Uint8Array(g.n);
+  const heap = new BinaryHeap();
+  const first = new Map<number, number>();
+  for (const [v, i] of roadSources(enclosure, roads)) {
+    if (!first.has(i)) first.set(i, v);
+    if (stretch[i] === Infinity) continue;
+    dist[v] = 0;
+    from[v] = i;
+    heap.push(v, 0);
+  }
+  while (heap.size > 0) {
+    const u = heap.pop();
+    if (done[u] === 1) continue;
+    done[u] = 1;
     for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
       const v = g.targets[e];
-      if (enclosure[v] === 1 || !(g.weights[e] < Infinity)) continue;
-      if (road[e] === 1) weights[e] = g.weights[e] * alongRoad;
-      else if (!meetsWater(lattice, lattice.points[u], lattice.points[v])) weights[e] = g.weights[e];
+      if (done[v] === 1) continue;
+      const c = dist[u] + cost(u, e) * stretch[from[u]];
+      if (!(c < dist[v])) continue;
+      dist[v] = c;
+      from[v] = from[u];
+      heap.push(v, c);
     }
   }
-  const dist = sources.size === 0 ? new Float64Array(g.n).fill(Infinity) : dijkstraTree({ n: g.n, offsets: g.offsets, targets: g.targets, weights }, [...sources].sort((p, q) => p - q)).dist;
-  for (let u = 0; u < g.n; u += 1) if (enclosure[u] === 1) dist[u] = 0;
-  return { lattice, T: dist, road, a };
+  for (let u = 0; u < g.n; u += 1) {
+    if (enclosure[u] === 1) dist[u] = 0;
+    else if (reachesCm !== undefined && from[u] >= 0) {
+      const [p, q] = [lattice.points[u], lattice.points[first.get(from[u]) as number]];
+      if ((p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y) > reachesCm[from[u]] * reachesCm[from[u]]) dist[u] = Infinity;
+    }
+  }
+  return { lattice, T: dist, road, a, from };
 }
 
 /** The stage boundary's options: the previous stage's enclosure (k ≥ 2), the points the outline keeps as vertices. */
@@ -149,13 +238,22 @@ export interface StageBoundaryOptions {
   readonly roundReachCm?: number;
   /** An unwalled stage's reach over water (cm; the same cell): read at k ≥ 2, and not beside `roundReachCm`. */
   readonly spanReachCm?: number;
+  /** The land of the loose clusters that stand (cm²): off the land asked of the threshold, `askedCm2` the full figure. */
+  readonly lessCm2?: number;
+}
+
+/** A lane S5c lays before its queue starts: its line, the way it leaves at its first point, and the land that asked for it. */
+export interface GivenLane {
+  readonly line: readonly LatticePoint[];
+  readonly way: Id;
+  readonly kind: 'row' | 'cluster';
 }
 
 /** A stage's boundary (§4.4 S5a *Boundary*). */
 export interface StageBoundary {
   readonly k: number;
-  /** The field the stage's land was taken by: T as it stood when the stage began, a ribbon's own (`ribbonField`). */
-  readonly source: Field;
+  /** The field the stage's land was taken by: T as it stood when the stage began, a ribbon's own (`ribbonField`; `from` each node's road). */
+  readonly source: Field & Partial<Pick<RibbonField, 'from'>>;
   /** The union field the threshold and the level set read (T held at 0 on the enclosure). */
   readonly field: Field;
   readonly threshold: Threshold;
@@ -181,6 +279,12 @@ export interface StageBoundary {
   readonly spanReachCm?: number;
   /** The last, unwalled stage of a town with a wall: its land lies along the gate roads (absent: any other stage). */
   readonly ribbon?: true;
+  /** A ribbon's lanes given to S5c, in the order they are laid: the rows', then the clusters' (absent: none). */
+  readonly lanes?: readonly GivenLane[];
+  /** A ribbon's loose clusters: a counter-clockwise ring for each, beside the outline and clear of it (absent: none). */
+  readonly loose?: readonly (readonly LatticePoint[])[];
+  /** The land of the clusters that stand (cm²), those joined to the outline since among them: in no node of `set`, and off the stage's quota. */
+  readonly looseCm2?: number;
 }
 
 /** What `levelSet` is asked for a boundary beside its field, its threshold and its pins. */
@@ -200,7 +304,7 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
   let asked = 0;
   for (let j = 0; j < k; j += 1) asked += quotas.stagesHa[j] * HA_CM2;
   const field = unionField(T, k >= 2 ? enclosure : null);
-  const threshold = stageThreshold(field, asked);
+  const threshold = stageThreshold(field, asked - (opts.lessCm2 ?? 0));
   let reach: Pick<StageBoundary, 'roundReachCm' | 'held' | 'spanReachCm'> = {};
   if (opts.roundReachCm !== undefined) reach = { roundReachCm: opts.roundReachCm, held: k >= 2 ? enclosure : null };
   else if (opts.spanReachCm !== undefined && k >= 2) reach = { spanReachCm: opts.spanReachCm };
