@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/base-wt/plat
+
+ ❯ |kernel| test/insert/step3-5/lifecycle.test.ts (33 tests | 2 failed) 5214ms
+   ❯ N-22: ownShapeVertex on a second op of the chain's key — the pair and the level clauses keep the split flag (§2.2 rule 3; C-0302) (3)
+     × the level clause, east to west: an L2 `base:0` V crossing the key's L1 run twice keeps both crossings' split flags 31ms
+     × the level clause, west to east: an L2 `base:0` V crossing the key's L1 run twice keeps both crossings' split flags 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > N-22: ownShapeVertex on a second op of the chain's key — the pair and the level clauses keep the split flag (§2.2 rule 3; C-0302) > the level clause, east to west: an L2 `base:0` V crossing the key's L1 run twice keeps both crossings' split flags
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > N-22: ownShapeVertex on a second op of the chain's key — the pair and the level clauses keep the split flag (§2.2 rule 3; C-0302) > the level clause, west to east: an L2 `base:0` V crossing the key's L1 run twice keeps both crossings' split flags
+Error: base:0 refused: E_LEVEL (kerb, base:0) stands at L1: an L2 batch gives no key a second level (§3.4)
+ ❯ insertKerb test/insert/step3-5/lifecycle.test.ts:266:20
+    264|   const note = watchInsertion(p, level, [{ role: 'kerb', entity }]);
+    265|   const r = tx(p, spec(level, { rederivesFrom: 0 as never }), (o) => i…
+    266|   if (!r.ok) throw new Error(`${entity} refused: ${r.code} ${r.detail}…
+       |                    ^
+    267|   note((r.value.value as ChainInsert).placed);
+    268|   return { placed: (r.value.value as ChainInsert).placed, warnings: r.…
+ ❯ test/insert/step3-5/lifecycle.test.ts:439:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 115 passed (117)
+   Start at  03:57:10
+   Duration  160.85s (tests 95%, transform 3%, import 2%)
+

@@ -1,0 +1,8 @@
+{"c":"-5203/random/731","rows":[{"way":"way:b1","npts":319,"cls":"E","verdict":"open","text":"open","old":false,"noLeak":false}]}
+{"c":"-5407/random/5143","rows":[{"way":"way:x","npts":323,"cls":"W","verdict":"open","text":"open","old":false,"noLeak":false}]}
+{"c":"-5623/random/3587","rows":[{"way":"way:b1","npts":8,"cls":"S","verdict":"certified","text":"certified: (1291, 2354) → (2308, 3216) cut by (2538, 1643)–(194, 3515) L0 no seat","old":true,"noLeak":null}]}
+{"c":"-5801/constructive/9085","rows":[{"way":"way:5","npts":6,"cls":"P","verdict":"certified","text":"certified: (158, 2310) → (1467, 2167) cut by (169, 841)–(1058, 2388) L2 unsplittable","old":true,"noLeak":null}]}
+{"c":"-6007/mandatory/4201","rows":[{"way":"way:b1","npts":8,"cls":"D","verdict":"certified","text":"certified: (3798, 2184) → (780, 3311) cut by (2022, 3235)–(1066, 1503) L1 no seat","old":true,"noLeak":null}]}
+{"c":"-6203/constructive/1916","rows":[{"way":"way:3","npts":2,"cls":"S","verdict":"certified","text":"certified: (3063, 157) → (3970, 2187) cut by (3785, 835)–(3201, 971) L2 no seat","old":true,"noLeak":null}]}
+{"c":"-6203/random/386","rows":[{"way":"way:x","npts":4,"cls":"W","verdict":"certified","text":"certified: (2558, 2436) → (3317, 2397) cut by (2959, 2192)–(2854, 2509) L1 no seat; (2478, 2326)–(2854, 2509) L1","old":true,"noLeak":null}]}
+{"c":"-6607/mandatory/9428","rows":[{"way":"way:m","npts":4,"cls":"S","verdict":"open","text":"open","old":false,"noLeak":false}]}

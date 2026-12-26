@@ -1,0 +1,79 @@
+-5203/random/731/way:b1	optional	281	segments	crosses, 23 cm	
+-5407/mandatory/4984/way:m	mandatory	8	segments	crosses, 0 cm	
+-5407/random/4610/way:x	optional	273	segments	crosses, 21 cm	
+-5407/random/5143/way:x	mandatory	272	segments	crosses, 25 cm	
+-5623/mandatory/6738/way:m	mandatory	10	segments	MUST MEET 335 cm	(([3182, 1231], [2309, 3500]), ([1877, 3088], [2795, 3241]))
+-5623/random/4863/way:b0	mandatory	8	segments	MUST MEET 584 cm	(([1290, 455], [661, 3817]), ([1354, 3289], [149, 2243]))
+-5801/random/7792/way:b1	optional	265	segments	crosses, 27 cm	
+-6007/mandatory/4201/way:b1	mandatory	7	segments	MUST MEET 744 cm	(([3331, 1815], [658, 2676]), ([3051, 2797], [1635, 426]))
+-6007/random/1315/way:b1	optional	257	segments	crosses, 24 cm	
+-6007/random/4912/way:x	mandatory	10	segments	MUST MEET 685 cm	(([983, 593], [2855, 3414]), ([1377, 2426], [3158, 1049]))
+-6203/mandatory/3206/way:m	mandatory	8	segments	MUST MEET 1245 cm	(([3715, 1115], [1278, 2780]), ([3478, 3024], [1700, 313]))
+-6203/random/2105/way:x	optional	274	segments	crosses, 30 cm	
+-6203/random/348/way:x	optional	221	segments	crosses, 29 cm	
+-6421/mandatory/6680/way:b1	mandatory	8	segments	MUST MEET 1042 cm	(([3587, 292], [2331, 3630]), ([4027, 2671], [547, 2498]))
+-6421/random/1795/way:x	mandatory	5	segments	no crossing	
+-6607/random/6114/way:x	optional	266	segments	crosses, 28 cm	
+-6607/random/6565/way:b1	mandatory	7	segments	MUST MEET 1180 cm	(([3957, -74], [984, 2591]), ([3240, 3959], [1050, 483]))
+-6607/random/7516/way:x	optional	292	segments	crosses, 24 cm	
+-6803/random/1707/way:b1	mandatory	287	segments	crosses, 24 cm	
+-6803/random/2874/way:b1	mandatory	6	segments	MUST MEET 1005 cm	(([275, 2730], [2029, 714]), ([158, 229], [2133, 2265]))
+-6803/random/6832/way:x	mandatory	8	segments	MUST MEET 449 cm	(([951, 734], [1941, 2081]), ([3075, 660], [462, 2637]))
+-7001/mandatory/160/way:m	mandatory	8	segments	MUST MEET 450 cm	(([1673, 3551], [2303, 1627]), ([3108, 2101], [1234, 3297]))
+-7001/random/2335/way:x	optional	272	segments	crosses, 31 cm	
+-7001/random/468/way:x	optional	266	segments	crosses, 28 cm	
+-7001/random/617/way:x	mandatory	9	segments	MUST MEET 1265 cm	(([1930, 918], [328, 3448]), ([2318, 3950], [40, 1012]))
+-7001/random/6762/way:b2	optional	250	segments	crosses, 36 cm	
+-7207/mandatory/2126/way:b1	mandatory	4	segments	MUST MEET 717 cm	(([3834, 522], [1257, 3707]), ([2418, 3412], [1699, 464]))
+-7207/mandatory/9589/way:b1	mandatory	7	segments	MUST MEET 218 cm	(([2148, 3782], [1406, 3288]), ([3473, 3195], [1180, 3820]))
+-7207/random/4449/way:b1	optional	277	segments	crosses, 29 cm	
+-7207/random/7053/way:b1	mandatory	8	segments	MUST MEET 996 cm	(([1476, 997], [3691, 3071]), ([1124, 2477], [3345, 880]))
+-7411/random/14/way:b1	mandatory	8	segments	MUST MEET 855 cm	(([1281, 792], [3377, 2850]), ([3354, 534], [1468, 2174]))
+-7411/random/7481/way:x	mandatory	6	segments	MUST MEET 1119 cm	(([2039, 3833], [3052, 1408]), ([3955, 2522], [515, 2541]))
+-7411/random/9470/way:x	optional	276	segments	crosses, 24 cm	
+-7603/random/4254/way:b1	mandatory	278	segments	crosses, 23 cm	
+-8009/random/4473/way:x	optional	276	segments	crosses, 29 cm	
+-8009/random/8868/way:b2	optional	10	segments	MUST MEET 615 cm	(([1233, 1719], [3293, 2504]), ([1542, 418], [2348, 3649]))
+-8009/random/9434/way:b1	optional	287	segments	crosses, 29 cm	
+20261013/mandatory/7785/way:b1	mandatory	9	segments	MUST MEET 1245 cm	(([3583, -71], [1410, 3638]), ([3177, 3084], [874, 920]))
+20261013/random/5257/way:x	optional	268	segments	crosses, 25 cm	
+20261013/random/764/way:b2	optional	10	segments	MUST MEET 767 cm	(([3238, 1570], [201, 2959]), ([1619, 1467], [3468, 3672]))
+5101/mandatory/1293/way:m	mandatory	10	segments	MUST MEET 625 cm	(([794, 3953], [946, 51]), ([1524, 1265], [120, 2558]))
+5101/random/151/way:x	optional	288	segments	crosses, 26 cm	
+5101/random/3845/way:x	optional	269	segments	crosses, 23 cm	
+5101/random/5022/way:b1	optional	269	segments	crosses, 29 cm	
+5101/random/6594/way:x	mandatory	6	segments	no crossing	
+5101/random/7936/way:x	optional	253	segments	crosses, 27 cm	
+5101/random/8292/way:x	mandatory	7	segments	MUST MEET 339 cm	(([335, 1736], [2064, 1444]), ([856, 833], [670, 2023]))
+5309/constructive/6910/way:3	mandatory	5	segments	MUST MEET 519 cm	(([1122, 3922], [2803, 2207]), ([2490, 3526], [1629, 2663]))
+5309/random/4428/way:x	optional	254	segments	crosses, 28 cm	
+5309/random/564/way:b1	mandatory	4	segments	MUST MEET 257 cm	(([1230, 3722], [2882, 437]), ([2439, 1890], [1261, 586]))
+5309/random/564/way:x	mandatory	8	segments	crosses, 2 cm	
+5309/random/6041/way:b1	mandatory	9	segments	MUST MEET 1183 cm	(([3813, 1480], [1472, 600]), ([1603, 3349], [3110, -48]))
+5501/random/7096/way:b2	optional	292	segments	crosses, 29 cm	
+5501/random/9299/way:b1	mandatory	9	segments	MUST MEET 1090 cm	(([286, 1345], [3925, 3930]), ([928, 3138], [3117, 1391]))
+5903/mandatory/8359/way:m	mandatory	4	segments	crosses, 23 cm	
+5903/random/3659/way:b2	mandatory	261	segments	crosses, 25 cm	
+5903/random/7029/way:b2	optional	284	segments	crosses, 24 cm	
+6301/mandatory/4014/way:b1	optional	7	segments	MUST MEET 326 cm	(([3780, 1769], [1830, 1724]), ([2480, 1413], [3938, 2930]))
+6301/mandatory/7848/way:m	mandatory	8	segments	crosses, 45 cm	
+6301/random/5662/way:x	optional	256	segments	crosses, 29 cm	
+6301/random/9016/way:x	mandatory	269	segments	crosses, 23 cm	
+6521/mandatory/2178/way:m	mandatory	8	segments	MUST MEET 924 cm	(([0, 1975], [3385, 822]), ([594, 3952], [2815, -55]))
+6703/random/1372/way:b1	mandatory	274	segments	crosses, 26 cm	
+6907/random/1709/way:b2	optional	256	segments	crosses, 33 cm	
+6907/random/2503/way:x	mandatory	267	segments	crosses, 28 cm	
+6907/random/4637/way:b2	optional	272	segments	crosses, 35 cm	
+6907/random/6795/way:b2	optional	270	segments	crosses, 27 cm	
+7103/random/2832/way:x	optional	266	segments	crosses, 26 cm	
+7103/random/4398/way:x	mandatory	6	segments	MUST MEET 352 cm	(([169, 311], [3227, 800]), ([2272, 2330], [1768, 210]))
+7103/random/7701/way:x	mandatory	8	segments	MUST MEET 1019 cm	(([1919, -11], [1764, 3027]), ([809, 1756], [3144, 2132]))
+7307/mandatory/5928/way:m	mandatory	3	segments	MUST MEET 210 cm	(([3500, 3268], [41, 2137]), ([2838, 3272], [1052, 672]))
+7307/random/2020/way:b1	mandatory	294	segments	crosses, 25 cm	
+7307/random/2812/way:x	optional	264	segments	crosses, 27 cm	
+7703/random/561/way:b1	optional	285	segments	crosses, 23 cm	
+7901/random/3102/way:b1	optional	4	segments	MUST MEET 836 cm	(([2957, 2538], [301, 2399]), ([1932, 3322], [2530, 299]))
+7901/random/36/way:b1	optional	273	segments	crosses, 23 cm	
+8101/mandatory/3470/way:m	mandatory	7	segments	MUST MEET 517 cm	(([709, 1662], [2766, 177]), ([3220, 1504], [364, 1089]))
+8101/random/6829/way:x	optional	263	segments	crosses, 26 cm	
+8101/random/9365/way:b1	mandatory	4	segments	no crossing	

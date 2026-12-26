@@ -1,0 +1,269 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/spec-wt/plat
+
+ ❯ |kernel| test/insert/step3-5/gateEnds.test.ts (13 tests | 2 failed) 12495ms
+   ❯ LINE 5 (iv): the two cases round S18 committed — the search gives no path from the vertex step 2 names (2)
+     × integrated-751: asked at (57875, 80875), it belongs on (57875, 80875); neither reading of the pass finds one path 140ms
+     × flat-8: asked at (-83683, 16569), it belongs on (-83676, 16571); neither reading of the pass finds one path 311ms
+ ❯ |kernel| test/insert/step3-5/fifthPass.test.ts (11 tests | 2 failed) 7490ms
+   ❯ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     × the source 1512ms
+     × a comment naming a fifth attempt inside passes is not one 793ms
+ ❯ |kernel| test/insert/step3-5/certificate.test.ts (24 tests | 5 failed) 22264ms
+   ❯ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (18)
+     × integrated-751: connected before the gate route commits it (round S18 did; since round S22 the refusal is open) 372ms
+   ❯ LINE 3 (round S18): what the certificate leaves open (1)
+     × a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) 46ms
+   ❯ LINE 3 (round S18): what the certificate cuts (5)
+     × integrated-999: cut by the unsplittable arm (-80450, 37397)–(-80658, 37491) L0 unsplittable, and refused for the bound 72ms
+     × site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 537ms
+     × site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 320ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut > integrated-751: connected before the gate route commits it (round S18 did; since round S22 the refusal is open)
+AssertionError: expected { segment: [ …(2) ], walls: [ …(2) ] } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "segment": [
+    [
+      57853,
+      80850,
+    ],
+    [
+      57875,
+      80875,
+    ],
+  ],
+  "walls": [
+    "(57932, 80820)–(57798, 80924) L0 no seat",
+    "(57798, 80924)–(57853, 80850) L0",
+  ],
+}
+
+ ❯ test/insert/step3-5/certificate.test.ts:69:80
+     67|     it(`${c.name}: connected before the gate route commits it${REGISTE…
+     68|       const { p, last } = standing(c);
+     69|       expect(certifyChain(p, last.level, last.cls, last.points, optsOf…
+       |                                                                                ^
+     70|     }, TIMEOUT);
+     71|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate leaves open > a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut)
+AssertionError: expected { …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "segment": [
+    [
+      1889,
+      2292,
+    ],
+    [
+      2216,
+      1404,
+    ],
+  ],
+  "walls": [
+    "(2078, 1995)–(1868, 2063) L0 unsplittable",
+    "(2078, 1995)–(2366, 1901) L0 no seat",
+  ],
+}
+
+ ❯ test/insert/step3-5/certificate.test.ts:83:56
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate cuts > integrated-999: cut by the unsplittable arm (-80450, 37397)–(-80658, 37491) L0 unsplittable, and refused for the bound
+AssertionError: expected { segment: [ …(2) ], walls: [ …(3) ] } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "segment": [
+    [
+      -80536,
+      37333,
+    ],
+    [
+      -80509,
+      37588,
+    ],
+  ],
+  "walls": [
+    "(-80541, 37240)–(-80536, 37333) L0",
+    "(-80450, 37397)–(-80658, 37491) L0",
+    "(-80398, 37403)–(-80658, 37491) L0 no seat",
+  ],
+}
+
+ ❯ test/insert/step3-5/certificate.test.ts:116:98
+    114|       expect(cut?.segment).toEqual(segment);
+    115|       expect(cut?.walls).toContain(wall);
+    116|       expect(certifyChain(p, last.level, last.cls, last.points, optsOf…
+       |                                                                                                  ^
+    117|       const r = insert(p, last);
+    118|       expect(r.ok ? 'ok' : countedRefusal(r.code, r.detail)).toBe(true…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate cuts > site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate cuts > site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound
+AssertionError: expected { segment: [ …(2) ], walls: [ …(7) ] } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "segment": [
+    [
+      84990,
+      17737,
+    ],
+    [
+      85629,
+      18941,
+    ],
+  ],
+  "walls": [
+    "(85106, 17971)–(84990, 17737) L0",
+    "(85210, 18212)–(85106, 17971) L0",
+    "(85302, 18457)–(85210, 18212) L0",
+    "(85380, 18707)–(85302, 18457) L0",
+    "(85442, 18765)–(85676, 18614) L0",
+    "(85637, 18699)–(85387, 18811) L0 no seat",
+    "(85442, 18765)–(85637, 18699) L0",
+  ],
+}
+
+ ❯ test/insert/step3-5/certificate.test.ts:116:98
+    114|       expect(cut?.segment).toEqual(segment);
+    115|       expect(cut?.walls).toContain(wall);
+    116|       expect(certifyChain(p, last.level, last.cls, last.points, optsOf…
+       |                                                                                                  ^
+    117|       const r = insert(p, last);
+    118|       expect(r.ok ? 'ok' : countedRefusal(r.code, r.detail)).toBe(true…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |kernel| test/insert/step3-5/fifthPass.test.ts > LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) > the source
+AssertionError: expected { calls: [ …(7) ], others: [], …(1) } to deeply equal { calls: [ …(6) ], others: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "before": [
+      "if (!result.ok && boundRefusal(result) && !reentered(result))",
+      "ctx.chainPath = 'back';",
+      "ctx.endRules = true;",
++     "const meter = (globalThis as { __att?: unknown[]; }).__att;",
++     "const w0 = tx.work.total;",
++     "const again = (r: KernelResult<ChainInsert>): boolean => !r.ok && (!reentered(r) || ctx.fifth?.viaPorts === true) && r.code !== 'E_WORK_LIMIT';",
+    ],
+    "calls": [
+      "inBound: (true, strip)",
+      "inBound: (true, strip)",
+      "passes: (false)",
+      "passes: (true)",
+      "insertChain: (true, null, true)",
+      "insertChain: (true, null, true, true)",
++     "insertChain: (true, null, true, true, true)",
+    ],
+    "others": [],
+  }
+
+ ❯ test/insert/step3-5/fifthPass.test.ts:83:29
+     81|   const source = ts.sys.readFile(FILE) as string;
+     82|   it('the source', () => {
+     83|     expect(reachOf(source)).toEqual(WANT);
+       |                             ^
+     84|   }, TIMEOUT);
+     85|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |kernel| test/insert/step3-5/fifthPass.test.ts > LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) > a comment naming a fifth attempt inside passes is not one
+AssertionError: expected { calls: [ …(7) ], others: [], …(1) } to deeply equal { calls: [ …(6) ], others: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "before": [
+      "if (!result.ok && boundRefusal(result) && !reentered(result))",
+      "ctx.chainPath = 'back';",
+      "ctx.endRules = true;",
++     "const meter = (globalThis as { __att?: unknown[]; }).__att;",
++     "const w0 = tx.work.total;",
++     "const again = (r: KernelResult<ChainInsert>): boolean => !r.ok && (!reentered(r) || ctx.fifth?.viaPorts === true) && r.code !== 'E_WORK_LIMIT';",
+    ],
+    "calls": [
+      "inBound: (true, strip)",
+      "inBound: (true, strip)",
+      "passes: (false)",
+      "passes: (true)",
+      "insertChain: (true, null, true)",
+      "insertChain: (true, null, true, true)",
++     "insertChain: (true, null, true, true, true)",
+    ],
+    "others": [],
+  }
+
+ ❯ test/insert/step3-5/fifthPass.test.ts:101:188
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5 (iv): the two cases round S18 committed — the search gives no path from the vertex step 2 names > integrated-751: asked at (57875, 80875), it belongs on (57875, 80875); neither reading of the pass finds one path
+ FAIL  |kernel| test/insert/step3-5/gateEnds.test.ts > LINE 5 (iv): the two cases round S18 committed — the search gives no path from the vertex step 2 names > flat-8: asked at (-83683, 16569), it belongs on (-83676, 16571); neither reading of the pass finds one path
+AssertionError: expected [ …(3) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -13,6 +13,14 @@
+        "a": -1,
+        "b": -1,
+      },
+      "paths": [],
+    },
++   {
++     "ended": true,
++     "ends": {
++       "a": -1,
++       "b": -1,
++     },
++     "paths": [],
++   },
+  ]
+
+ ❯ test/insert/step3-5/gateEnds.test.ts:208:24
+    206|       searches.length = 0;
+    207|       expect(insert(p, last).ok).toBe(false);
+    208|       expect(searches).toEqual([{ ends: { a: -1, b: -1 }, paths: [], e…
+       |                        ^
+    209|     }, TIMEOUT);
+    210|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+
+ Test Files  3 failed | 29 passed (32)
+      Tests  9 failed | 691 passed (700)
+   Start at  03:53:22
+   Duration  226.74s (tests 97%, import 2%, transform 2%)
+

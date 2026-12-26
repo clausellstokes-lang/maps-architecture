@@ -1,0 +1,40 @@
+-5203/random/731/way:b1	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (31.0 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (31.0 cm)
+-5407/random/4610/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-5623/mandatory/6738/way:m	E_INVARIANT (way, way:m) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-5801/random/7792/way:b1	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (35.7 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (35.7 cm)
+-6007/random/1315/way:b1	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (28.3 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (28.3 cm)
+-6203/mandatory/3206/way:m	E_INVARIANT (way, way:m) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-6203/random/348/way:x	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (28.6 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (28.6 cm)
+-6421/random/1795/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-6607/random/6565/way:b1	E_LEVEL a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)	E_LEVEL a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-6803/random/1707/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-6803/random/6832/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-7001/random/2335/way:x	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (26.1 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (26.1 cm)
+-7001/random/617/way:x	E_INVARIANT insert: no route from (44, 47) to (2318, 3950) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBui	E_INVARIANT insert: no route from (44, 47) to (2318, 3950) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBui
+-7207/mandatory/2126/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-7207/random/4449/way:b1	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (32.7 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (32.7 cm)
+-7411/random/14/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-7411/random/9470/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-8009/random/4473/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-8009/random/9434/way:b1	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (28.0 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (28.0 cm)
+20261013/random/5257/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+5101/mandatory/1293/way:m	E_INVARIANT insert: no route from (1524, 1265) to (120, 2558) keeps clearance (§3.10) within the fidelity bound (N-43); class S (not	E_INVARIANT insert: no route from (1524, 1265) to (120, 2558) keeps clearance (§3.10) within the fidelity bound (N-43); class S (not
+5101/random/3845/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+5101/random/6594/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+5101/random/8292/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+5309/random/4428/way:x	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (27.7 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (27.7 cm)
+5309/random/564/way:x	COMMITS	COMMITS
+5501/random/7096/way:b2	E_INVARIANT (way, way:b2) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+5903/mandatory/8359/way:m	E_INVARIANT (way, way:m) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+5903/random/7029/way:b2	E_INVARIANT (way, way:b2) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+6301/mandatory/7848/way:m	E_INVARIANT (way, way:m) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+6301/random/9016/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+6703/random/1372/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+6907/random/2503/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+6907/random/6795/way:b2	E_INVARIANT (way, way:b2) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+7103/random/4398/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+7307/mandatory/5928/way:m	E_INVARIANT (way, way:m) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+7307/random/2812/way:x	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (28.0 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (28.0 cm)
+7901/random/3102/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+8101/mandatory/3470/way:m	E_INVARIANT (way, way:m) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+8101/random/9365/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS

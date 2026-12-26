@@ -1,0 +1,47 @@
+diff --git a/plat/packages/kernel/src/insert/insertChain.ts b/plat/packages/kernel/src/insert/insertChain.ts
+index fd313996..e57e7e30 100644
+--- a/plat/packages/kernel/src/insert/insertChain.ts
++++ b/plat/packages/kernel/src/insert/insertChain.ts
+@@ -66,7 +66,7 @@
+ //
+ // Readings: C-0177, C-0202, C-0209, C-0215, C-0217, C-0221, C-0302, C-0423.
+ // Rulings: N-37 – N-46, N-53, N-55, N-61 (checks/M0-spec-notes.md).
+-import {
++import { rowsOfKey,
+   addRole,
+   compareVertices,
+   handleOf,
+@@ -1615,6 +1615,24 @@ function writeShapeRows(ctx: ChainCtx, placed: readonly VertexId[]): void {
+   for (const [v, entity] of due) addRole(p, v, { role: SHAPE, entity }, n);
+ }
+ 
++/**
++ * A key stands at one level (§3.4; round S24, Q297): a chain whose key — role, entity, ordinal — already stands at another
++ * level than the batch's is unlawful input, refused by name before anything is read, charged or written. Its row would
++ * leave a coarser and a finer run of one key on one edge or end to end, which neither §3.10's level row, a rekey nor a
++ * removal can read. The key's rows are read by their chain, no index query. The first such row's text, or null.
++ */
++function secondLevel(p: Plat, roles: readonly RoleRow[], n: Level): string | null {
++  for (const r of roles) {
++    const h = handleOf(p, r.entity);
++    if (h < 0) continue;
++    for (const row of rowsOfKey(p, roleIdOf(r.role), h, r.ordinal ?? 0)) {
++      const m = p.roles.level[row];
++      if (m !== n) return `(${r.role}, ${r.entity}) stands at L${m}: an L${n} batch gives no key a second level (§3.4)`;
++    }
++  }
++  return null;
++}
++
+ /**
+  * §3.4's `insertChain(tx, points, roles, cls, opts)` (see the module comment). `roles` are the chain's edge rows, every
+  * new and shared edge gaining each at the batch's level; `opts.knots` its vertex rows.
+@@ -1632,6 +1650,8 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+     check(k.role !== SHAPE, 'a knot row is no shape row: the role is kernel-internal (§2.2 rule 3)');
+     check(k.entity !== undefined || roles.length > 0, 'a knot row without an entity takes the chain\'s own, which its first row names');
+   }
++  const two = secondLevel(p, roles, n);
++  if (two !== null) return err('E_LEVEL', two);
+   const d = decimate(tx, points, cls, opts);
+   if (!d.ok) return passOn(d);
+   const dec = d.value;

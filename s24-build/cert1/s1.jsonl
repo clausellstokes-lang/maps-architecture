@@ -1,0 +1,4 @@
+{"c":"-5203/constructive/7689","rows":[]}
+{"c":"-5407/random/4610","rows":[{"way":"way:x","npts":324,"cls":"E","verdict":"open","text":"open","old":false,"noLeak":false}]}
+{"c":"-5623/mandatory/6738","rows":[{"way":"way:m","npts":10,"cls":"S","verdict":"open","text":"open","old":false,"noLeak":false}]}
+{"c":"-5801/constructive/5498","rows":[{"way":"way:5","npts":3,"cls":"S","verdict":"certified","text":"certified: (291, 2716) → (374, 2437) cut by (256, 2573)–(420, 2607) L0 unsplittable; (1486, 2987)–(256, 2573) L0 no seat","old":false,"noLeak":null}]}

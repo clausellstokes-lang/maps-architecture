@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/base-wt/plat
+
+ ❯ |kernel| test/tx/demotion.test.ts (21 tests | 1 failed) 14557ms
+   ❯ Q230: a chain removed under a finer one that shares its edges, past a level with records of its own (16)
+     × an L4 ring of the entity goes with its L2 ring: the own child at L3 that held the L4 records has an L3 edge now, and stays 40ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/tx/demotion.test.ts > Q230: a chain removed under a finer one that shares its edges, past a level with records of its own > an L4 ring of the entity goes with its L2 ring: the own child at L3 that held the L4 records has an L3 edge now, and stays
+AssertionError: x at L4: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ built test/tx/demotion.test.ts:43:73
+     41| function built(puts: readonly Put[]): Plat {
+     42|   const p = framed();
+     43|   for (const c of puts) expect(put(p, c), `${c.entity} at L${c.level}`…
+       |                                                                         ^
+     44|   return p;
+     45| }
+ ❯ test/tx/demotion.test.ts:90:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 25 passed (26)
+      Tests  1 failed | 557 passed (558)
+   Start at  03:57:10
+   Duration  169.29s (tests 87%, import 8%, transform 4%, setup 1%)
+

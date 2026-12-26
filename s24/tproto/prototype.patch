@@ -1,0 +1,1716 @@
+diff --git a/plat/packages/kernel/src/arr/index.ts b/plat/packages/kernel/src/arr/index.ts
+index ac12898c..eedbf6ba 100644
+--- a/plat/packages/kernel/src/arr/index.ts
++++ b/plat/packages/kernel/src/arr/index.ts
+@@ -10,3 +10,4 @@ export { kerb, type SpineEnd, type SpineWidth, type SpineWidths } from './kerb.j
+ export { corridorUnion, opCorridorUnion } from './corridorUnion.js';
+ export { bandUnion, opBandUnion, type BandChain, type BandResult } from './bandUnion.js';
+ export { tileRings, type TileOverlap } from './tileRings.js';
++export { plainBuffer, plainRegion } from './plain.js';
+diff --git a/plat/packages/kernel/src/arr/plain.ts b/plat/packages/kernel/src/arr/plain.ts
+new file mode 100644
+index 00000000..15035c63
+--- /dev/null
++++ b/plat/packages/kernel/src/arr/plain.ts
+@@ -0,0 +1,132 @@
++// A region cut in ONE exact pass on plain integer coordinates (prototype, child FA; Q129) — child EY's engine
++// (docs/validation/s8-plan-first-2026-12-22/proto/region2.ts, itself arr/kerbExact.ts's exactRegion on flat arrays): one
++// arrangement of every input segment, each crossing rounded once, every segment through the rounding cells it meets, the
++// windings summed. No arena, no insertion, no attraction: a vertex is an input vertex or one rounded crossing.
++import type { LatticePoint } from '../types/index.js';
++import { ok, type KernelResult } from '../num/index.js';
++import { bufferParts, type EndKind, type JoinKind } from './buffer.js';
++import { canonicalRing, compareRings, dropStraight, emptyResult, simpleLoops, type Ring } from './winding.js';
++
++const rh = (v: number): number => (v < 0 ? -Math.round(-v) : Math.round(v)) + 0;
++const orient = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number): number => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
++function pixel(ax: number, ay: number, bx: number, by: number, cx: number, cy: number): boolean { // does a-b meet the rounding cell of c (exact on doubled coordinates)
++  let lo = 0; let ld = 1; let lc = true; let hi = 1; let hd = 1; let hc = true;
++  for (let k = 0; k < 2; k += 1) { const A = 2 * (k === 0 ? ax : ay); const B = 2 * (k === 0 ? bx : by); const C = 2 * (k === 0 ? cx : cy); const li = C > 0; const hiI = C < 0; const d = B - A;
++    if (d === 0) { if (!((li ? C - 1 <= A : C - 1 < A) && (hiI ? A <= C + 1 : A < C + 1))) return false; continue; }
++    const ln = d > 0 ? C - 1 - A : A - C - 1; const hn = d > 0 ? C + 1 - A : A - C + 1; const dd = d > 0 ? d : -d; const lcl = d > 0 ? li : hiI; const hcl = d > 0 ? hiI : li;
++    const a = ln * ld - lo * dd; if (a > 0 || (a === 0 && !lcl)) { lo = ln; ld = dd; lc = lcl; } const b = hn * hd - hi * dd; if (b < 0 || (b === 0 && !hcl)) { hi = hn; hd = dd; hc = hcl; } }
++  const z = lo * hd - hi * ld; return z < 0 || (z === 0 && lc && hc);
++}
++let CX = 0;
++let CY = 0;
++function crossAt(ax: number, ay: number, bx: number, by: number, cx: number, cy: number, dx: number, dy: number): boolean {
++  const o1 = orient(ax, ay, bx, by, cx, cy); const o2 = orient(ax, ay, bx, by, dx, dy); if (!((o1 > 0 && o2 < 0) || (o1 < 0 && o2 > 0))) return false;
++  const o3 = orient(cx, cy, dx, dy, ax, ay); const o4 = orient(cx, cy, dx, dy, bx, by); if (!((o3 > 0 && o4 < 0) || (o3 < 0 && o4 > 0))) return false;
++  const t = o3 / (o3 - o4); let x = ax + t * (bx - ax); let y = ay + t * (by - ay);
++  // a double decides unless it stands within 1e-6 of a half: then exactly
++  const fx = Math.abs(Math.abs(x - Math.trunc(x)) - 0.5); const fy = Math.abs(Math.abs(y - Math.trunc(y)) - 0.5);
++  if (fx < 1e-6 || fy < 1e-6) { const D = BigInt(o3 - o4); const q = (a: number, d: number): number => { let N = BigInt(a) * D + BigInt(o3) * BigInt(d); let E = D; if (E < 0n) { N = -N; E = -E; } const neg = N < 0n; if (neg) N = -N; const k = Number((2n * N + E) / (2n * E)); return neg ? -k : k; }; x = q(ax, bx - ax); y = q(ay, by - ay); CX = x + 0; CY = y + 0; return true; }
++  CX = rh(x); CY = rh(y); return true;
++}
++let N = 0; let cap = 4096;
++let AX = new Float64Array(cap); let AY = new Float64Array(cap); let BX = new Float64Array(cap); let BY = new Float64Array(cap); let OP = new Uint8Array(cap);
++function segReset(): void { N = 0; }
++function seg(ax: number, ay: number, bx: number, by: number, op: number): void {
++  if (ax === bx && ay === by) return; if (N === cap) { const g = (a: Float64Array): Float64Array => { const b = new Float64Array(2 * cap); b.set(a); return b; }; AX = g(AX); AY = g(AY); BX = g(BX); BY = g(BY); const o = new Uint8Array(2 * cap); o.set(OP); OP = o; cap *= 2; }
++  AX[N] = ax; AY[N] = ay; BX[N] = bx; BY[N] = by; OP[N] = op; N += 1;
++}
++const SP = 8388608; const ST = 16777216; const key = (x: number, y: number): number => (x + SP) * ST + (y + SP);
++function region2(): LatticePoint[][] {
++  const n = N; const hs: number[] = []; for (let i = 0; i < n; i += 1) hs.push(key(AX[i], AY[i]), key(BX[i], BY[i]));
++  // The crossings, met band by band of the height: a pair is read once, in the band where the later of the two begins.
++  let lowY = Infinity; let highY = -Infinity; for (let i = 0; i < n; i += 1) { lowY = Math.min(lowY, AY[i], BY[i]); highY = Math.max(highY, AY[i], BY[i]); }
++  const bands = Math.max(1, Math.min(1024, Math.ceil(n / 24))); const bi = bands / (highY - lowY + 1); const bandOf = (y: number): number => Math.floor((y - lowY) * bi);
++  const mn = new Float64Array(n); const b0 = new Int32Array(n); const inBand: number[][] = Array.from({ length: bands }, () => []);
++  for (let i = 0; i < n; i += 1) mn[i] = Math.min(AX[i], BX[i]);
++  const order = new Int32Array(n); for (let i = 0; i < n; i += 1) order[i] = i; order.sort((a, b) => mn[a] - mn[b]);
++  for (const i of order) { b0[i] = bandOf(Math.min(AY[i], BY[i])); const z = bandOf(Math.max(AY[i], BY[i])); for (let q = b0[i]; q <= z; q += 1) inBand[q].push(i); }
++  for (let q = 0; q < bands; q += 1) { const l = inBand[q];
++    for (let k = 0; k < l.length; k += 1) { const s = l[k]; const ax = AX[s]; const ay = AY[s]; const bx = BX[s]; const by = BY[s]; const x1 = ax > bx ? ax : bx; const y0 = ay < by ? ay : by; const y1 = ay < by ? by : ay;
++      for (let m = k + 1; m < l.length; m += 1) { const u = l[m]; if (mn[u] > x1) break; if ((b0[s] > b0[u] ? b0[s] : b0[u]) !== q) continue; const c = AY[u]; const d = BY[u]; if ((c < y0 && d < y0) || (c > y1 && d > y1)) continue; if (crossAt(ax, ay, bx, by, AX[u], c, BX[u], d)) hs.push(key(CX, CY)); } } }
++  const sorted = Float64Array.from(hs).sort(); let H = 0; for (let i = 0; i < sorted.length; i += 1) if (i === 0 || sorted[i] !== sorted[i - 1]) { sorted[H] = sorted[i]; H += 1; }
++  const hx = new Float64Array(H); const hy = new Float64Array(H); for (let i = 0; i < H; i += 1) { const q = Math.floor(sorted[i] / ST); hx[i] = q - SP; hy[i] = sorted[i] - q * ST - SP; }
++  // The rounding cells' centres in a grid of cells, each cell's in their order.
++  let gx0 = Infinity; let gx1 = -Infinity; let gy0 = Infinity; let gy1 = -Infinity; for (let i = 0; i < H; i += 1) { if (hx[i] < gx0) gx0 = hx[i]; if (hx[i] > gx1) gx1 = hx[i]; if (hy[i] < gy0) gy0 = hy[i]; if (hy[i] > gy1) gy1 = hy[i]; }
++  const gc = Math.max(16, Math.sqrt(((gx1 - gx0 + 1) * (gy1 - gy0 + 1)) / Math.max(1, H)) * 1.5); const gw = Math.floor((gx1 - gx0) / gc) + 1; const gh = Math.floor((gy1 - gy0) / gc) + 1;
++  const gs = new Int32Array(gw * gh + 1); const cellOf = new Int32Array(H); for (let i = 0; i < H; i += 1) { cellOf[i] = Math.floor((hy[i] - gy0) / gc) * gw + Math.floor((hx[i] - gx0) / gc); gs[cellOf[i] + 1] += 1; } for (let i = 0; i < gw * gh; i += 1) gs[i + 1] += gs[i]; const gf = gs.slice(); const gi = new Int32Array(H); for (let i = 0; i < H; i += 1) gi[gf[cellOf[i]]++] = i;
++  const eachIn = (x0: number, y0: number, x1: number, y1: number, f: (i: number) => void): void => { const c0 = Math.max(0, Math.floor((x0 - gx0) / gc)); const c1 = Math.min(gw - 1, Math.floor((x1 - gx0) / gc)); const r1 = Math.min(gh - 1, Math.floor((y1 - gy0) / gc)); for (let r = Math.max(0, Math.floor((y0 - gy0) / gc)); r <= r1; r += 1) for (let e = gs[r * gw + c0]; e < gs[r * gw + c1 + 1]; e += 1) { const i = gi[e]; if (hx[i] >= x0 && hx[i] <= x1 && hy[i] >= y0 && hy[i] <= y1) f(i); } };
++  // pieces between corner ids, the lattice-lower end first; windings summed
++  const sum = new Map<number, number>(); const pa: number[] = []; const pb: number[] = []; const c0: number[] = []; const c1: number[] = [];
++  const add = (a: number, b: number, op: number): void => { const f = hy[a] < hy[b] || (hy[a] === hy[b] && hx[a] < hx[b]); const p = f ? a : b; const q = f ? b : a; const k = p * H + q; let e = sum.get(k); if (e === undefined) { e = pa.length; sum.set(k, e); pa.push(p); pb.push(q); c0.push(0); c1.push(0); } if (op === 0) c0[e] += f ? 1 : -1; else c1[e] += f ? 1 : -1; };
++  const met: number[] = []; const mt: number[] = [];
++  for (let s = 0; s < n; s += 1) {
++    const ax = AX[s]; const ay = AY[s]; const bx = BX[s]; const by = BY[s]; const dx = bx - ax; const dy = by - ay; const lim = 0.75 * (dx * dx + dy * dy); const x1 = Math.max(ax, bx) + 1; const y0 = Math.min(ay, by) - 1; const y1 = Math.max(ay, by) + 1; met.length = 0; mt.length = 0;
++    eachIn(Math.min(ax, bx) - 1, y0, x1, y1, (i) => { const y = hy[i]; const o = dx * (y - ay) - dy * (hx[i] - ax); if (o * o > lim) return; if (!pixel(ax, ay, bx, by, hx[i], y)) return; const t = hx[i] * dx + y * dy; let j = met.length; met.push(i); mt.push(t); while (j > 0 && (mt[j - 1] > t || (mt[j - 1] === t && met[j - 1] > i))) { mt[j] = mt[j - 1]; met[j] = met[j - 1]; j -= 1; } mt[j] = t; met[j] = i; });
++    for (let i = 0; i + 1 < met.length; i += 1) {
++      const a = met[i]; const b = met[i + 1]; const ex = hx[b] - hx[a]; const ey = hy[b] - hy[a];
++      if (Math.abs(ex) <= 1 && Math.abs(ey) <= 1) { add(a, b, OP[s]); continue; }
++      let prev = a; const inner: number[] = []; const lx = Math.min(hx[a], hx[b]); const ux = Math.max(hx[a], hx[b]); const ly = Math.min(hy[a], hy[b]); const uy = Math.max(hy[a], hy[b]);
++      eachIn(lx, ly, ux, uy, (q) => { if (q !== a && q !== b && ex * (hy[q] - hy[a]) - ey * (hx[q] - hx[a]) === 0) inner.push(q); });
++      if (inner.length > 1) inner.sort((u, v) => (hx[u] - hx[v]) * ex + (hy[u] - hy[v]) * ey); for (const q of inner) { add(prev, q, OP[s]); prev = q; } add(prev, b, OP[s]);
++    }
++  }
++  // the pieces that carry a winding
++  let m = 0; for (let e = 0; e < pa.length; e += 1) if (c0[e] !== 0 || c1[e] !== 0) { pa[m] = pa[e]; pb[m] = pb[e]; c0[m] = c0[e]; c1[m] = c1[e]; m += 1; } if (m === 0) return [];
++  const org = new Int32Array(2 * m); for (let e = 0; e < m; e += 1) { org[2 * e] = pa[e]; org[2 * e + 1] = pb[e]; }
++  const head = new Int32Array(H + 1); for (let h = 0; h < 2 * m; h += 1) head[org[h] + 1] += 1; for (let i = 0; i < H; i += 1) head[i + 1] += head[i]; const fill = head.slice(); const list = new Int32Array(2 * m); for (let h = 0; h < 2 * m; h += 1) { list[fill[org[h]]] = h; fill[org[h]] += 1; }
++  const DX = new Float64Array(2 * m); const DY = new Float64Array(2 * m); const half = new Uint8Array(2 * m); for (let h = 0; h < 2 * m; h += 1) { DX[h] = hx[org[h ^ 1]] - hx[org[h]]; DY[h] = hy[org[h ^ 1]] - hy[org[h]]; half[h] = DY[h] > 0 || (DY[h] === 0 && DX[h] > 0) ? 0 : 1; }
++  const nxt = new Int32Array(2 * m);
++  for (let v = 0; v < H; v += 1) { const s = head[v]; const e = head[v + 1]; for (let i = s + 1; i < e; i += 1) { const h = list[i]; let j = i; while (j > s) { const g = list[j - 1]; const lt = half[h] !== half[g] ? half[h] < half[g] : DX[h] * DY[g] - DY[h] * DX[g] > 0; if (!lt) break; list[j] = g; j -= 1; } list[j] = h; } for (let i = s; i < e; i += 1) nxt[list[i] ^ 1] = list[i === s ? e - 1 : i - 1]; }
++  // the cycles' windings: one ray a connected part, then across the edges
++  const cyc = new Int32Array(2 * m).fill(-1); const starts: number[] = []; for (let h0 = 0; h0 < 2 * m; h0 += 1) { if (cyc[h0] >= 0) continue; const id = starts.length; starts.push(h0); let h = h0; do { cyc[h] = id; h = nxt[h]; } while (h !== h0); }
++  const C = starts.length; const w0 = new Int32Array(C); const w1 = new Int32Array(C); const done = new Uint8Array(C); const stack: number[] = [];
++  for (let c = 0; c < C; c += 1) {
++    if (done[c] === 1) continue; const h = starts[c]; const a = org[h]; const b = org[h ^ 1]; const mx = hx[a] + hx[b]; const my = hy[a] + hy[b]; let r0 = 0; let r1 = 0;
++    for (let i = 0; i < m; i += 1) { if (i === h >> 1) continue; const p = pa[i]; const q = pb[i]; const py = 2 * hy[p]; const qy = 2 * hy[q]; if (py <= my && my < qy) { if (orient(2 * hx[p], py, 2 * hx[q], qy, mx, my) > 0) { r0 += c0[i]; r1 += c1[i]; } } else if (qy <= my && my < py && orient(2 * hx[p], py, 2 * hx[q], qy, mx, my) < 0) { r0 -= c0[i]; r1 -= c1[i]; } }
++    const sg = (h & 1) === 0 ? 1 : -1; if (hy[b] > hy[a] || (hy[b] === hy[a] && hx[b] < hx[a])) { r0 += sg * c0[h >> 1]; r1 += sg * c1[h >> 1]; }
++    w0[c] = r0; w1[c] = r1; done[c] = 1; stack.push(c); while (stack.length > 0) { const z = stack.pop() as number; const s0 = starts[z]; let g = s0; do { const o = cyc[g ^ 1]; if (done[o] === 0) { const sgn = (g & 1) === 0 ? 1 : -1; w0[o] = w0[z] - sgn * c0[g >> 1]; w1[o] = w1[z] - sgn * c1[g >> 1]; done[o] = 1; stack.push(o); } g = nxt[g]; } while (g !== s0); }
++  }
++  const kept = (h: number): boolean => w0[cyc[h]] !== 0 && w1[cyc[h]] === 0; const bnd = (h: number): boolean => kept(h) && !kept(h ^ 1);
++  const B: number[] = []; for (let h = 0; h < 2 * m; h += 1) if (bnd(h)) B.push(h); const od = (u: number, v: number): number => hy[org[u]] - hy[org[v]] || hx[org[u]] - hx[org[v]] || hy[org[u ^ 1]] - hy[org[v ^ 1]] || hx[org[u ^ 1]] - hx[org[v ^ 1]]; B.sort(od);
++  const lv = new Uint8Array(H); for (const h of B) if (lv[org[h]] < 2) lv[org[h]] += 1; const touch = new Set<number>(); for (let v = 0; v < H; v += 1) if (lv[v] > 1) touch.add(key(hx[v], hy[v]));
++  const seen = new Uint8Array(2 * m); const rings: Ring[] = [];
++  for (const h0 of B) { if (seen[h0] === 1) continue; const vs: number[] = []; let h = h0; do { seen[h] = 1; vs.push(org[h]); let g = nxt[h]; while (!bnd(g)) g = nxt[g ^ 1]; h = g; } while (h !== h0);
++    for (const loop of simpleLoops(vs)) { const r = dropStraight(loop.map((v) => ({ x: hx[v], y: hy[v] }) as LatticePoint), (q) => touch.has(key(q.x, q.y))); if (r.length < 3 || ar2(r) === 0) continue; rings.push(canonicalRing(r)); } }
++  return rings.map(unspiked).filter((q) => q.length >= 3 && ar2(q) !== 0).sort(compareRings) as LatticePoint[][];
++}
++function ar2(r: readonly { x: number; y: number }[]): number { let a = 0; const o = r[0]; for (let i = 1; i + 1 < r.length; i += 1) a += (r[i].x - o.x) * (r[i + 1].y - o.y) - (r[i].y - o.y) * (r[i + 1].x - o.x); return a; }
++
++function unspiked(ring: Ring): Ring {
++  let pts = ring.slice();
++  for (let changed = true; changed && pts.length >= 3; ) {
++    changed = false;
++    for (let i = 0; i < pts.length; i += 1) {
++      const a = pts[(i + pts.length - 1) % pts.length];
++      const v = pts[i];
++      const b = pts[(i + 1) % pts.length];
++      if (orient(a.x, a.y, v.x, v.y, b.x, b.y) === 0 && (v.x - a.x) * (b.x - v.x) + (v.y - a.y) * (b.y - v.y) < 0) {
++        pts = [...pts.slice(0, i), ...pts.slice(i + 1)];
++        changed = true;
++        break;
++      }
++    }
++  }
++  return pts.length < 3 ? pts : canonicalRing(pts);
++}
++
++/** The region inside `keep` (non-zero) and inside no part of `less`, as rings: outer counter-clockwise, holes clockwise. */
++export function plainRegion(keep: readonly (readonly LatticePoint[])[], less: readonly (readonly LatticePoint[])[] = []): Ring[] {
++  segReset();
++  for (const [op, set] of [[0, keep], [1, less]] as const) {
++    for (const r of set) for (let i = 0; i < r.length; i += 1) seg(r[i].x, r[i].y, r[i + 1 === r.length ? 0 : i + 1].x, r[i + 1 === r.length ? 0 : i + 1].y, op);
++  }
++  return region2() as Ring[];
++}
++
++/** §3.4's buffer cut in one exact pass: the same strips, joins and ends as `buffer`, united without an arrangement. */
++export function plainBuffer(chains: readonly (readonly LatticePoint[])[], halfWidthCm: number, joins: JoinKind, ends: EndKind): KernelResult<Ring[]> {
++  const parts = bufferParts(chains, halfWidthCm, joins, ends);
++  if (!parts.ok) return parts;
++  const r = plainRegion(parts.value);
++  return r.length === 0 ? emptyResult([]) : ok(r, []);
++}
+diff --git a/plat/packages/kernel/src/arr/winding.ts b/plat/packages/kernel/src/arr/winding.ts
+index 82aa2a83..dcca0617 100644
+--- a/plat/packages/kernel/src/arr/winding.ts
++++ b/plat/packages/kernel/src/arr/winding.ts
+@@ -38,6 +38,7 @@ import {
+   type VertexId,
+ } from '../arena/index.js';
+ import { attachIndex } from '../index/index.js';
++import { lightIndex } from '../index/light.js';
+ import { addWarning, insertTx, type InsertTx } from '../insert/classes.js';
+ import { insertChain } from '../insert/insertChain.js';
+ import { area2, degenerate, err, LATTICE, ok, orient2d, type KernelResult, type Warning } from '../num/index.js';
+@@ -155,6 +156,7 @@ export function buildOverlay(operands: readonly (readonly (readonly LatticePoint
+   }
+   const plat = createPlat(SCRATCH_KEY, { widthCm: (2 * LATTICE.rangeCm) as Cm, heightCm: (2 * LATTICE.rangeCm) as Cm, aspect: 1, marginShare: 0 });
+   attachIndex(plat, { gridCellCm: segments.length === 0 ? 64 : gridCellFor(minX, minY, maxX, maxY, segments.length) });
++  if (segments.length > 0) plat.light = lightIndex(minX - FRAME_MARGIN_CM, minY - FRAME_MARGIN_CM, maxX + FRAME_MARGIN_CM, maxY + FRAME_MARGIN_CM, segments.length);
+   const tx: InsertTx = insertTx(plat, 0);
+   // The frame (C-0196 (1)): a box FRAME_MARGIN_CM beyond the inputs, inserted first, so every input ring lands inside one
+   // bounded face record and a ring that encloses an earlier one takes it as its hole (the unbounded outside of an L0
+@@ -539,8 +541,8 @@ export function windingLabels(overlay: ScratchOverlay): WindingLabels {
+   const p = overlay.plat;
+   const k = overlay.operands;
+   const half = 2 * p.slots.pair.top;
+-  const faceOf = new Int32Array(half).fill(-2);
+-  for (let f = 0; f < p.slots.face[0].top; f += 1) {
++  const faceOf = p.light !== undefined ? overlayFaces(p) : new Int32Array(half).fill(-2);
++  if (p.light === undefined) for (let f = 0; f < p.slots.face[0].top; f += 1) {
+     if (!isFaceLive(p, 0, f)) continue;
+     for (const ring of faceWalk(p, 0, f)) for (const h of ring) faceOf[h] = f;
+   }
+@@ -575,6 +577,88 @@ export function windingLabels(overlay: ScratchOverlay): WindingLabels {
+   return { operands: k, faceOf, winding, consistent };
+ }
+ 
++/**
++ * The face left of every live half-edge of a scratch overlay, read once from its rotations: every counter-clockwise
++ * cycle is a face, every other one a hole of the smallest face that holds it — the face across the nearest edge to the
++ * left of its leftmost vertex — or the unbounded outside (−1); −2 for a slot that is not live.
++ */
++export function overlayFaces(p: Plat): Int32Array {
++  const half = 2 * p.slots.pair.top;
++  const out = new Int32Array(half).fill(-2);
++  const next = p.halfEdges.next;
++  const O = p.halfEdges.origin;
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const cycle = new Int32Array(half).fill(-1);
++  const first: number[] = [];
++  const outer: boolean[] = [];
++  for (let h0 = 0; h0 < half; h0 += 1) {
++    if (cycle[h0] >= 0 || !isHalfEdgeLive(p, h0)) continue;
++    const c = first.length;
++    // The leftmost vertex's half-edge (ties the lowest): where the cycle's nesting is read.
++    let left = h0;
++    let a2 = 0;
++    const x0 = X[O[h0]];
++    const y0 = Y[O[h0]];
++    let h = h0;
++    do {
++      cycle[h] = c;
++      const a = O[h];
++      const b = O[h ^ 1];
++      a2 += (X[a] - x0) * (Y[b] - y0) - (X[b] - x0) * (Y[a] - y0);
++      if (X[a] < X[O[left]] || (X[a] === X[O[left]] && Y[a] < Y[O[left]])) left = h;
++      h = next[h];
++    } while (h !== h0);
++    first.push(left);
++    outer.push(a2 > 0);
++  }
++  // Each hole's holder: the cycle on the near side of the nearest edge to the left of its leftmost vertex.
++  const face = new Int32Array(first.length).fill(-3);
++  const resolve = (c: number): number => {
++    if (face[c] !== -3) return face[c];
++    if (outer[c]) return (face[c] = c);
++    const v = O[first[c]];
++    const px = X[v];
++    const py = Y[v];
++    // The edges the ray (−∞, px) × {py + ε} crosses: half-open in y; compared exactly by orientation at the crossing height.
++    let best = -1;
++    for (let e = 0; e < half; e += 2) {
++      if (cycle[e] < 0) continue;
++      const a = O[e];
++      const b = O[e + 1];
++      if ((Y[a] > py) === (Y[b] > py)) continue;
++      const [lo, hi] = Y[a] < Y[b] ? [a, b] : [b, a];
++      // Strictly left of p, or through p and leaving to its left above.
++      const o = orient2d(X[lo], Y[lo], X[hi], Y[hi], px, py);
++      if (o >= 0 || lo === v) continue;
++      if (best < 0 || rightOf(p, lo, hi, best, py)) best = Y[a] < Y[b] ? e : e + 1;
++    }
++    // `best` runs upward: the ray's origin side is on its right, its twin's left.
++    face[c] = best < 0 ? -1 : -4;
++    if (best >= 0) face[c] = resolve(cycle[best ^ 1]);
++    return face[c];
++  };
++  for (let h = 0; h < half; h += 1) if (cycle[h] >= 0) out[h] = resolve(cycle[h]);
++  return out;
++}
++
++/** At the height just above y, does the upward edge lo → hi stand right of the upward half-edge g? Exact (BigInt on a near tie). */
++function rightOf(p: Plat, lo: VertexId, hi: VertexId, g: number, y: number): boolean {
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const O = p.halfEdges.origin;
++  const c = O[g];
++  const d = O[g ^ 1];
++  const x1 = X[lo] + ((y - Y[lo]) * (X[hi] - X[lo])) / (Y[hi] - Y[lo]);
++  const x2 = X[c] + ((y - Y[c]) * (X[d] - X[c])) / (Y[d] - Y[c]);
++  if (Math.abs(x1 - x2) > 1e-3) return x1 > x2;
++  const D1 = BigInt(Y[hi] - Y[lo]);
++  const D2 = BigInt(Y[d] - Y[c]);
++  const u = (BigInt(X[lo]) * D1 + BigInt(y - Y[lo]) * BigInt(X[hi] - X[lo])) * D2 - (BigInt(X[c]) * D2 + BigInt(y - Y[c]) * BigInt(X[d] - X[c])) * D1;
++  if (u !== 0n) return u > 0n;
++  return BigInt(X[hi] - X[lo]) * D2 > BigInt(X[d] - X[c]) * D1;
++}
++
+ /** Is the lattice point a lower-left of b (y, then x: the kernel's vertex order, §3.3)? */
+ function before(a: LatticePoint, b: LatticePoint): boolean {
+   return a.y < b.y || (a.y === b.y && a.x < b.x);
+diff --git a/plat/packages/kernel/src/index/light.ts b/plat/packages/kernel/src/index/light.ts
+new file mode 100644
+index 00000000..05833cb0
+--- /dev/null
++++ b/plat/packages/kernel/src/index/light.ts
+@@ -0,0 +1,176 @@
++// The scratch overlay's index (prototype, child FA; Q129): a one-level uniform grid over a scratch arena's vertices and
++// edges, appended to and never edited. An entry is a hint, never an answer: a query reads the arena itself — the slot
++// live, the point in the box, the segment meeting it — so an entry left behind by a split, a rollback or a reused slot
++// is filtered, and the answer is the one `query` gives at L0 over the dynamic grid (each item once, in canonical order).
++import { VERTEX_FREE, type Plat } from '../arena/plat.js';
++import type { HalfEdgeId, VertexId } from '../arena/index.js';
++import { segmentMeetsBox } from './query.js';
++import type { Box } from './items.js';
++
++export interface LightIndex {
++  readonly x0: number;
++  readonly y0: number;
++  readonly inv: number;
++  readonly cols: number;
++  readonly rows: number;
++  /** Per cell: the first entry, or −1; entries chain by `next`. */
++  readonly vHead: Int32Array;
++  readonly eHead: Int32Array;
++  vNext: number[];
++  vSlot: number[];
++  eNext: number[];
++  eSlot: number[];
++  /** Per pair slot: the stamp of the query that last saw it. */
++  seen: number[];
++  seenV: number[];
++  stamp: number;
++}
++
++declare module '../arena/plat.js' {
++  interface Plat {
++    /** Set on a scratch overlay's arena alone (one level, L0): its index. */
++    light?: LightIndex;
++  }
++}
++
++export function lightIndex(minX: number, minY: number, maxX: number, maxY: number, segments: number): LightIndex {
++  const w = maxX - minX + 1;
++  const h = maxY - minY + 1;
++  // About one cell per segment and never below 1 m, the grid at most 256 × 256.
++  let cell = 100;
++  while (cell * cell * Math.max(16, segments) < w * h || w > 256 * cell || h > 256 * cell) cell *= 1.5;
++  const inv = 1 / cell;
++  const cols = Math.floor(w * inv) + 1;
++  const rows = Math.floor(h * inv) + 1;
++  return { x0: minX, y0: minY, inv, cols, rows, vHead: new Int32Array(cols * rows).fill(-1), eHead: new Int32Array(cols * rows).fill(-1), vNext: [], vSlot: [], eNext: [], eSlot: [], seen: [], seenV: [], stamp: 0 };
++}
++
++function col(g: LightIndex, x: number): number {
++  const c = Math.floor((x - g.x0) * g.inv);
++  return c < 0 ? 0 : c >= g.cols ? g.cols - 1 : c;
++}
++function row(g: LightIndex, y: number): number {
++  const c = Math.floor((y - g.y0) * g.inv);
++  return c < 0 ? 0 : c >= g.rows ? g.rows - 1 : c;
++}
++
++export function lightVertex(p: Plat, g: LightIndex, v: VertexId): void {
++  while (g.seenV.length <= v) g.seenV.push(0);
++  const c = row(g, p.vertices.y[v]) * g.cols + col(g, p.vertices.x[v]);
++  // The slot already heads this cell (a rollback re-entering it): nothing to add.
++  for (let e = g.vHead[c]; e >= 0; e = g.vNext[e]) if (g.vSlot[e] === v) return;
++  g.vNext.push(g.vHead[c]);
++  g.vHead[c] = g.vSlot.length;
++  g.vSlot.push(v);
++}
++
++export function lightEdge(p: Plat, g: LightIndex, pair: number): void {
++  while (g.seen.length <= pair) g.seen.push(0);
++  const O = p.halfEdges.origin;
++  const a = O[2 * pair];
++  const b = O[2 * pair + 1];
++  const ax = p.vertices.x[a];
++  const ay = p.vertices.y[a];
++  const bx = p.vertices.x[b];
++  const by = p.vertices.y[b];
++  const r0 = row(g, Math.min(ay, by));
++  const r1 = row(g, Math.max(ay, by));
++  const lx = Math.min(ax, bx);
++  const hx = Math.max(ax, bx);
++  const slope = ay === by ? 0 : (bx - ax) / (by - ay);
++  const cell = 1 / g.inv;
++  for (let r = r0; r <= r1; r += 1) {
++    let x0 = lx;
++    let x1 = hx;
++    if (r0 !== r1) {
++      // The segment's x-range over the row, a centimetre wide of it.
++      const y0 = g.y0 + r * cell;
++      const u = ax + (Math.max(y0 - 1, Math.min(ay, by)) - ay) * slope;
++      const w = ax + (Math.min(y0 + cell + 1, Math.max(ay, by)) - ay) * slope;
++      x0 = Math.max(lx, Math.min(u, w) - 1);
++      x1 = Math.min(hx, Math.max(u, w) + 1);
++    }
++    const c0 = col(g, x0);
++    const c1 = col(g, x1);
++    for (let c = c0; c <= c1; c += 1) {
++      const at = r * g.cols + c;
++      if (g.eHead[at] >= 0 && g.eSlot[g.eHead[at]] === pair) continue;
++      g.eNext.push(g.eHead[at]);
++      g.eHead[at] = g.eSlot.length;
++      g.eSlot.push(pair);
++    }
++  }
++}
++
++/** The live vertices in the closed box, by (y, x). */
++export function lightVertices(p: Plat, g: LightIndex, box: Box): VertexId[] {
++  const out: VertexId[] = [];
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const F = p.vertices.flags;
++  const stamp = ++g.stamp;
++  const c0 = col(g, box.minX);
++  const c1 = col(g, box.maxX);
++  const r1 = row(g, box.maxY);
++  for (let r = row(g, box.minY); r <= r1; r += 1) {
++    for (let c = c0; c <= c1; c += 1) {
++      for (let e = g.vHead[r * g.cols + c]; e >= 0; e = g.vNext[e]) {
++        const v = g.vSlot[e];
++        const x = X[v];
++        const y = Y[v];
++        if (x < box.minX || x > box.maxX || y < box.minY || y > box.maxY || (F[v] & VERTEX_FREE) !== 0 || g.seenV[v] === stamp) continue;
++        g.seenV[v] = stamp;
++        let i = out.length;
++        out.push(v);
++        while (i > 0 && (Y[out[i - 1]] > y || (Y[out[i - 1]] === y && X[out[i - 1]] > x))) {
++          out[i] = out[i - 1];
++          i -= 1;
++        }
++        out[i] = v;
++      }
++    }
++  }
++  return out;
++}
++
++/** The live edges meeting the closed box, each as its half-edge leaving its lower end, by their two ends. */
++export function lightEdges(p: Plat, g: LightIndex, box: Box): HalfEdgeId[] {
++  const out: HalfEdgeId[] = [];
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const O = p.halfEdges.origin;
++  const stamp = ++g.stamp;
++  const c0 = col(g, box.minX);
++  const c1 = col(g, box.maxX);
++  const r1 = row(g, box.maxY);
++  const before = (h: HalfEdgeId, k: HalfEdgeId): boolean => {
++    const a = O[h];
++    const c = O[k];
++    if (a !== c) return Y[a] !== Y[c] ? Y[a] < Y[c] : X[a] < X[c];
++    const b = O[h ^ 1];
++    const d = O[k ^ 1];
++    return Y[b] !== Y[d] ? Y[b] < Y[d] : X[b] < X[d];
++  };
++  for (let r = row(g, box.minY); r <= r1; r += 1) {
++    for (let c = c0; c <= c1; c += 1) {
++      for (let e = g.eHead[r * g.cols + c]; e >= 0; e = g.eNext[e]) {
++        const s = g.eSlot[e];
++        if (g.seen[s] === stamp) continue;
++        g.seen[s] = stamp;
++        const a = O[2 * s];
++        if (a < 0) continue;
++        const b = O[2 * s + 1];
++        if (!segmentMeetsBox(X[a], Y[a], X[b], Y[b], box)) continue;
++        const h = Y[a] < Y[b] || (Y[a] === Y[b] && X[a] < X[b]) ? 2 * s : 2 * s + 1;
++        let i = out.length;
++        out.push(h);
++        while (i > 0 && before(h, out[i - 1])) {
++          out[i] = out[i - 1];
++          i -= 1;
++        }
++        out[i] = h;
++      }
++    }
++  }
++  return out;
++}
+diff --git a/plat/packages/kernel/src/index/query.ts b/plat/packages/kernel/src/index/query.ts
+index 670f10ef..c2d0acc7 100644
+--- a/plat/packages/kernel/src/index/query.ts
++++ b/plat/packages/kernel/src/index/query.ts
+@@ -45,6 +45,7 @@ import {
+   type ItemKind,
+   type RoutePiece,
+ } from './items.js';
++import { lightEdges, lightVertices } from './light.js';
+ import { indexOf, type SpatialIndex } from './spatial.js';
+ 
+ /** Which kinds a query returns (all three by default). */
+@@ -221,6 +222,9 @@ export function query(p: Plat, key: PlatKey, level: Level, box: Box, kinds: Quer
+   debugCheck(sameKey(key, p.key), `query on arena ${keyName(p.key)} was handed the key ${keyName(key)}`);
+   check(isLevel(level), 'a query level is 0 … 4');
+   checkBox(box);
++  if (p.light !== undefined) {
++    return { ...stamp(p), level, vertices: kinds.vertices === true ? lightVertices(p, p.light, box) : [], edges: kinds.edges === true ? lightEdges(p, p.light, box) : [], faces: [] };
++  }
+   const idx = indexOf(p);
+   const wantV = kinds.vertices === true;
+   const wantE = kinds.edges === true;
+diff --git a/plat/packages/kernel/src/index/spatial.ts b/plat/packages/kernel/src/index/spatial.ts
+index 28c9da11..02a0ff37 100644
+--- a/plat/packages/kernel/src/index/spatial.ts
++++ b/plat/packages/kernel/src/index/spatial.ts
+@@ -22,10 +22,13 @@ import { compareKeys, debugAssertions, LEVELS, type Five, type Plat } from '../a
+ import { five } from '../arena/plat.js';
+ import type { Level } from '../types/index.js';
+ import { createGrid, gridPut, gridTake, type GridEntry, type UniformGrid } from './grid.js';
++import { lightEdge, lightVertex, type LightIndex } from './light.js';
+ import {
+   check,
+   homeOf,
+   isItemLive,
++  ITEM_EDGE,
++  ITEM_VERTEX,
+   itemBox,
+   itemKey,
+   keyKind,
+@@ -256,19 +259,29 @@ export function gridDelete(p: Plat, item: ItemRef): boolean {
+   return true;
+ }
+ 
++/** The scratch overlay's index (light.ts): appended to; a stale entry is filtered by the query's exact tests. */
++function lightPut(p: Plat, item: ItemRef): void {
++  const g = p.light as LightIndex;
++  if (item.kind === ITEM_VERTEX) lightVertex(p, g, item.slot);
++  else if (item.kind === ITEM_EDGE) lightEdge(p, g, item.slot);
++}
++
+ /** A new item (a fresh slot, or one freed and reused): into the grid of its level. */
+ export function indexAdd(p: Plat, item: ItemRef): void {
++  if (p.light !== undefined) return lightPut(p, item);
+   gridInsert(p, item);
+ }
+ 
+ /** An item changed at its level or moved to another partition: its static copy tombstoned, its successor in the grid. */
+ export function indexChange(p: Plat, item: ItemRef): void {
++  if (p.light !== undefined) return lightPut(p, item);
+   tombstone(p, item);
+   gridInsert(p, item);
+ }
+ 
+ /** A deleted item (call it before its slot is reallocated): its static copy tombstoned, its grid entry removed. */
+ export function indexDelete(p: Plat, item: ItemRef): void {
++  if (p.light !== undefined) return;
+   tombstone(p, item);
+   gridDelete(p, item);
+ }
+diff --git a/plat/packages/kernel/src/insert/insertChain.ts b/plat/packages/kernel/src/insert/insertChain.ts
+index 602fba1d..d1f7b114 100644
+--- a/plat/packages/kernel/src/insert/insertChain.ts
++++ b/plat/packages/kernel/src/insert/insertChain.ts
+@@ -83,7 +83,7 @@ import { segmentCloserThan } from './placement.js';
+ import { decimate, segmentsMeet, type Knot } from './decimate.js';
+ import { carriesRow } from './splitThrough.js';
+ import { rewalk, TX_FACES_WALKED } from './rewalk.js';
+-import { clearanceProblem, OVER_LIMIT, recordHolding, RETRACE_DETAIL, routeAlongExisting, share, snapRound } from './snapRound.js';
++import { clearanceProblem, OVER_LIMIT, recordHolding, RETRACE_DETAIL, routeAlongExisting, share, snapRound, writeEdge } from './snapRound.js';
+ import {
+   applyLanding,
+   carriesOwnKey,
+@@ -738,6 +738,52 @@ function finerNear(ctx: ChainCtx, pt: LatticePoint): KernelResult<VertexId | nul
+   return ok(null);
+ }
+ 
++/** The prototype's probe: what the router charges a segment on clear ground, printed instead of taking the short way. */
++const LOG: ((s: string) => void) | null = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.FA_CLEARLOG === '1' ? (s) => { (globalThis as { console?: { log(s: string): void } }).console?.log(`CLEAR ${s}`); } : null;
++/** The operations steps 2 – 4 charge such a segment. */
++const CLEAR_CHARGE: readonly (readonly [string, number])[] = [[INSERT_ATTRACT_QUERIES, 7]];
++
++/** Holds the arena nothing finer than the batch (no kept content to look for)? */
++function clearLevel(p: Plat, n: Level): boolean {
++  for (let l = n + 1; l <= 4; l++) if (p.slots.face[l as Level].top > 0) return false;
++  return true;
++}
++
++/**
++ * Is the ground from prev to `q` clear: the step at least twice `attractCm` long and turning at most a right angle off
++ * the chain's last edge, itself longer than `attractCm`; no other vertex or edge within `attractCm` and a centimetre?
++ */
++function clearGround(ctx: ChainCtx, pprev: VertexId, prev: VertexId, q: LatticePoint): boolean {
++  const { p, tx, n } = ctx;
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const O = p.halfEdges.origin;
++  const ax = X[prev];
++  const ay = Y[prev];
++  const ux = X[pprev] - ax;
++  const uy = Y[pprev] - ay;
++  const dx = q.x - ax;
++  const dy = q.y - ay;
++  if (dx * dx + dy * dy < 4 * ATTRACT_SQ || ux * ux + uy * uy < 4 * ATTRACT_SQ || ux * dx + uy * dy > 0) return false;
++  const h0 = p.vertices.out[prev];
++  if (h0 < 0 || O[h0 ^ 1] !== pprev || p.halfEdges.next[h0 ^ 1] !== h0) return false;
++  const reach = ATTRACT + 1;
++  const near = query(p, tx.key, 4, segmentBox(ax, ay, q.x, q.y, reach), { vertices: true, edges: true });
++  for (const v of near.vertices) {
++    if (p.vertices.level[v] > n) return false;
++    if (v !== prev && v !== pprev && segmentDistance(X[v], Y[v], ax, ay, q.x, q.y) <= reach) return false;
++  }
++  for (const h of near.edges) {
++    if (h >> 1 === h0 >> 1) continue;
++    const a = O[h];
++    const b = O[h ^ 1];
++    if (p.halfEdges.level[h >> 1] > n || segmentsMeet(ax, ay, q.x, q.y, X[a], Y[a], X[b], Y[b])) return false;
++    if (segmentDistance(ax, ay, X[a], Y[a], X[b], Y[b]) <= reach || segmentDistance(q.x, q.y, X[a], Y[a], X[b], Y[b]) <= reach) return false;
++    if (segmentDistance(X[a], Y[a], ax, ay, q.x, q.y) <= reach || segmentDistance(X[b], Y[b], ax, ay, q.x, q.y) <= reach) return false;
++  }
++  return true;
++}
++
+ /** How far a free chain vertex may be re-landed (C-0209): §3.6's attracted bound √2 · attractCm, squared (exact). */
+ const RELAND_SQ = 2 * ATTRACT_SQ;
+ /** How many times a segment no route keeps in bound is halved at most (the split route, C-0215: up to four pieces). */
+@@ -837,6 +883,12 @@ function rollback(ctx: ChainCtx, log: IndexLog, m: Mark): void {
+   const p = ctx.p;
+   for (let i = ctx.undo.length - 1; i >= m.undo; i--) ctx.undo[i]();
+   ctx.undo.length = m.undo;
++  if (p.light === undefined) reenter(p, log, m);
++  restoreJournals(ctx, m);
++}
++
++/** The index items written since the mark re-entered as the arena now stands. */
++function reenter(p: Plat, log: IndexLog, m: Mark): void {
+   const seen = new Set<string>();
+   for (const w of log.writes.slice(m.log)) {
+     const key = `${w.kind}:${w.level}:${w.slot}`;
+@@ -846,6 +898,10 @@ function rollback(ctx: ChainCtx, log: IndexLog, m: Mark): void {
+     if (isItemLive(p, item)) indexChange(p, item);
+     else indexDelete(p, item);
+   }
++}
++
++/** The journals and both warning lists back at the mark. */
++function restoreJournals(ctx: ChainCtx, m: Mark): void {
+   const J = ctx.tx.journal;
+   J.vertices.length = m.vertices;
+   J.pairs.length = m.pairs;
+@@ -878,12 +934,17 @@ function rollback(ctx: ChainCtx, log: IndexLog, m: Mark): void {
+  * ends out of each other's one-ring, so a third vertex beside the split edge (its one-ring reached the far end through a
+  * neighbour) is judged too, not only the chain's own new edges. The first problem found, or null.
+  */
+-function wholeProblem(ctx: ChainCtx, m: Mark, also: readonly VertexId[] = []): string | null {
++function wholeProblem(ctx: ChainCtx, m: Mark, also: readonly VertexId[] = [], clear: ReadonlySet<VertexId> | null = null): string | null {
+   const p = ctx.p;
+-  const pairs = new Set<number>(ctx.journal.newPairs.slice(m.newPairs));
++  let own = ctx.journal.newPairs.slice(m.newPairs);
++  if (clear !== null && clear.size > 0) {
++    // An edge laid on clear ground kept every distance when it was laid; what came nearer since was judged as it came.
++    own = own.filter((e) => !clear.has(p.halfEdges.origin[2 * e + 1]) || p.halfEdges.origin[2 * e] < 0);
++  }
++  const pairs = new Set<number>(own);
+   const ends: VertexId[] = [...also];
+   for (const v of ctx.tx.journal.vertices.slice(m.vertices)) {
+-    if (!isVertexLive(p, v)) continue;
++    if (!isVertexLive(p, v) || (clear !== null && clear.has(v) && outgoing(p, v).length === 2 && outgoing(p, v).every((h) => clear.has(p.halfEdges.origin[h ^ 1])))) continue;
+     ends.push(v);
+     for (const h of outgoing(p, v)) {
+       pairs.add(h >> 1);
+@@ -1385,6 +1446,8 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+   const pairsFrom = journal.newPairs.length;
+   const ctx: ChainCtx = { tx, p, n, cls, rows: roles, warnings: [], journal, pairsFrom, txPairsFrom: tx.journal.pairs.length, maxPass: 0, strict: false, undo: [], own: ownRunOf(p, roles, n) };
+   const landed = new Array<VertexId>(dec.points.length).fill(-1);
++  /** The vertices laid on clear ground by the pass under way. */
++  const clear = new Set<VertexId>();
+ 
+   // The index writes this op makes are read from the batch's log (the transaction's when open, else one opened here).
+   const idx = indexOf(p);
+@@ -1694,6 +1757,8 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+       let prevLand: Mark | null = null;
+       // The fifth pass (round S14, LINE 2): how many in-bound landings step 2 found for prev (`ctx.fifthPick`).
+       let prevPicks = 0;
++      const watching = ctx.chainPath === 'watch' && ctx.extended !== true && ctx.own == null && clearLevel(p, n);
++      let logged: { s0: Map<string, number>; at: LatticePoint; w: number; nv: number } | null = null;
+       for (let j = 0; j < k; j++) {
+         const idx = vs[j];
+         let v = landed[idx];
+@@ -1702,6 +1767,35 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+         const landedNow = v < 0;
+         let picks = 0;
+         const nextIdx = j + 1 < k ? vs[j + 1] : run.closed ? vs[0] : -1;
++        // Clear ground (Q129, child FA's prototype): nothing stands within the insertion's reach of the segment but the
++        // chain's own last edge, which turns away from it — steps 2 – 4 would place the point where it lies and join it.
++        if (v < 0 && watching && prev >= 0 && pprev >= 0 && clearGround(ctx, pprev, prev, dec.points[idx])) {
++          const s0 = LOG === null ? null : new Map(tx.work.counts);
++          if (LOG === null) {
++            const at = dec.points[idx];
++            v = allocVertex(p, at, n, 0);
++            const fresh = v;
++            ctx.undo.push(() => {
++              setVerticesOut(p, fresh, -1);
++              freeVertex(p, fresh);
++            });
++            indexAdd(p, { kind: ITEM_VERTEX, level: n, slot: v });
++            tx.journal.vertices.push(v);
++            writeEdge(ctx, prev, v, 0);
++            for (const [k, c] of CLEAR_CHARGE) charge(tx, k, c);
++            clear.add(v);
++            landed[idx] = v;
++            pprev = prev;
++            pprevIdx = prevIdx;
++            prevLand = null;
++            prevPicks = 0;
++            prev = v;
++            prevIdx = idx;
++            prevMark = null;
++            continue;
++          }
++          logged = { s0: s0 as Map<string, number>, at: dec.points[idx], w: ctx.warnings.length, nv: tx.journal.vertices.length };
++        }
+         const nextPt = nextIdx >= 0 ? (landed[nextIdx] >= 0 ? pointOf(p, landed[nextIdx]) : dec.points[nextIdx]) : null;
+         if (v < 0) {
+           const pt = dec.points[idx];
+@@ -1766,6 +1860,12 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+             mark = null;
+           }
+         }
++        if (logged !== null && LOG !== null) {
++          const d: string[] = [];
++          for (const [k, c] of tx.work.counts) if (c !== (logged.s0.get(k) ?? 0)) d.push(`${k}+${c - (logged.s0.get(k) ?? 0)}`);
++          LOG(`${d.join(' ')}${p.vertices.x[v] === logged.at.x && p.vertices.y[v] === logged.at.y ? '' : ' MOVED'}${ctx.warnings.length !== logged.w ? ' WARNED' : ''}${tx.journal.vertices.length !== logged.nv + 1 ? ' VERTS' : ''}`);
++          logged = null;
++        }
+         pprev = prev;
+         pprevIdx = prevIdx;
+         prevLand = landMark;
+@@ -1824,9 +1924,10 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+     }
+     // §3.10's clearance on the final arena round everything the chain wrote, whole: a gap no route closed is refused
+     // E_INVARIANT, never committed and never thrown (C-0215).
+-    const problem = wholeProblem(ctx, start);
++    const problem = wholeProblem(ctx, start, [], clear);
+     if (problem !== null) return refuse({ code: 'E_INVARIANT', detail: `insert: ${problem}` });
+-    const rw = rewalk(tx, { pairs: journal.newPairs.slice(pairsFrom) }, ctx.undo);
++    // A scratch overlay's faces are read once, after its last chain (arr/winding.ts): no record is kept between chains.
++    const rw = p.light !== undefined ? ok(null) : rewalk(tx, { pairs: journal.newPairs.slice(pairsFrom) }, ctx.undo);
+     if (!rw.ok) return refuse(rw);
+     // A chain whose route retraced its own path (item 130 (d) on the chain's path) and was not cut back is not committed
+     // by a watching pass: insertChain reads the refusal and routes it again with the cut back, or as before (`passes`).
+@@ -1864,6 +1965,7 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+     ctx.endStretch = false;
+     ctx.fifthPick = null;
+     landed.fill(-1);
++    clear.clear();
+     foldWarnings(tx.warnings, d.warnings);
+     foldWarnings(ctx.warnings, d.warnings);
+     try {
+diff --git a/plat/packages/kernel/src/insert/rewalk.ts b/plat/packages/kernel/src/insert/rewalk.ts
+index 814ada9a..3f174831 100644
+--- a/plat/packages/kernel/src/insert/rewalk.ts
++++ b/plat/packages/kernel/src/insert/rewalk.ts
+@@ -37,7 +37,7 @@ import {
+   type Plat,
+   type VertexId,
+ } from '../arena/index.js';
+-import { homeOf, HOT_PIXEL_CM, indexAdd, indexChange, ITEM_FACE, query } from '../index/index.js';
++import { faceMeetsBox, homeOf, HOT_PIXEL_CM, indexAdd, indexChange, ITEM_FACE, query } from '../index/index.js';
+ import { area2, err, ok, orient2d, type KernelResult } from '../num/index.js';
+ import type { Cm, LatticePoint, Level } from '../types/index.js';
+ import { charge, check, workLimitHit, type InsertTx } from './classes.js';
+@@ -109,6 +109,9 @@ function insideRing(p: Plat, ring: readonly HalfEdgeId[], qx2: number, qy2: numb
+   return inside;
+ }
+ 
++/** How many new edges one reading of the index serves. */
++const ASKED_TOGETHER = 16;
++
+ /**
+  * `rewalk(touched)` (§3.6 step 5) on the transaction's arena at its level (see the module comment). It reads only the
+  * rings the new edges touch — an untouched ring of a region is walked only where the region splits into several faces
+@@ -183,10 +186,26 @@ export function rewalk(tx: InsertTx, touched: Touched, undo?: (() => void)[]): K
+   };
+   // The candidates are asked `REACH` past each new edge: the index reads a record on its level-n route, the regions below
+   // by its walk through any finer Steiner vertex (the S8 survey of Q53's mismatch, C-0349 (3)).
+-  for (const e of touched.pairs) {
+-    const a = O[2 * e];
+-    const b = O[2 * e + 1];
+-    for (const f of query(p, tx.key, n, segmentBox(X[a], Y[a], X[b], Y[b], REACH), { faces: true }).faces) addRecord(f);
++  // The index is read once for up to ASKED_TOGETHER new edges, over the box of their boxes; each edge in turn then takes
++  // the records that meet its own box, in the reading's order: the records and their order are those of one reading an edge.
++  for (let i0 = 0; i0 < touched.pairs.length; i0 += ASKED_TOGETHER) {
++    const boxes = touched.pairs.slice(i0, i0 + ASKED_TOGETHER).map((e) => segmentBox(X[O[2 * e]], Y[O[2 * e]], X[O[2 * e + 1]], Y[O[2 * e + 1]], REACH));
++    const all = { ...boxes[0] };
++    for (const b of boxes) {
++      all.minX = Math.min(all.minX, b.minX);
++      all.minY = Math.min(all.minY, b.minY);
++      all.maxX = Math.max(all.maxX, b.maxX);
++      all.maxY = Math.max(all.maxY, b.maxY);
++    }
++    let left = query(p, tx.key, n, all, { faces: true }).faces.filter((f) => !recordRegion.has(f));
++    for (const b of boxes) {
++      if (left.length === 0) break;
++      left = left.filter((f) => {
++        if (boxes.length > 1 && !faceMeetsBox(p, n, f, n, b)) return true;
++        addRecord(f);
++        return false;
++      });
++    }
+   }
+   const oldRing = (r: Region, i: number): HalfEdgeId[] => {
+     let ring = r.oldRings[i];
+diff --git a/plat/packages/kernel/src/insert/snapRound.ts b/plat/packages/kernel/src/insert/snapRound.ts
+index 558f6e25..ce707f41 100644
+--- a/plat/packages/kernel/src/insert/snapRound.ts
++++ b/plat/packages/kernel/src/insert/snapRound.ts
+@@ -420,7 +420,7 @@ export function clearanceProblem(ctx: ChainCtx, pairs: readonly number[], splitE
+ }
+ 
+ /** Writes the new edge a → b (checked): linked, the chain's rows, its route-edge item, the journal. */
+-function writeEdge(ctx: ChainCtx, a: VertexId, b: VertexId, acute: number): void {
++export function writeEdge(ctx: ChainCtx, a: VertexId, b: VertexId, acute: number): void {
+   const p = ctx.p;
+   const h = linkEdge(p, a, b, ctx.n);
+   ctx.undo.push(() => {
+diff --git a/plat/packages/kernel/src/warp/simplify.ts b/plat/packages/kernel/src/warp/simplify.ts
+index 2714f996..99ef826f 100644
+--- a/plat/packages/kernel/src/warp/simplify.ts
++++ b/plat/packages/kernel/src/warp/simplify.ts
+@@ -47,14 +47,12 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
+   if (n < 2 || distinct < 2) return err('E_DEGENERATE', 'empty');
+   // The obstacles' edges in a packed index, and their vertices.
+   const oseg: number[] = [];
+-  const opts: number[] = [];
+   for (const ring of obstacles) {
+     for (let i = 0; i < ring.length; i++) {
+       const a = ring[i];
+       const b = ring[(i + 1) % ring.length];
+       check(Number.isInteger(a.x) && Number.isInteger(a.y), 'an obstacle is a ring of lattice points');
+       oseg.push(a.x, a.y, b.x, b.y);
+-      opts.push(a.x, a.y);
+     }
+   }
+   const m = oseg.length / 4;
+@@ -102,6 +100,17 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
+     const ay = Y(a);
+     const cx = X(c);
+     const cy = Y(c);
++    const ix = X(i);
++    const iy = Y(i);
++    // The boxes of the new segment and of the triangle it cuts off: what lies wholly beside them meets neither.
++    const x0 = Math.min(ax, cx);
++    const x1 = Math.max(ax, cx);
++    const y0 = Math.min(ay, cy);
++    const y1 = Math.max(ay, cy);
++    const tx0 = Math.min(x0, ix);
++    const tx1 = Math.max(x1, ix);
++    const ty0 = Math.min(y0, iy);
++    const ty1 = Math.max(y1, iy);
+     // The chain's other segments.
+     for (let j = 0; j < n; j++) {
+       if (alive[j] === 0 || next[j] < 0 || j === i || next[j] === i) continue;
+@@ -120,6 +129,7 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
+         if (orient2d(sx, sy, X(o), Y(o), X(t), Y(t)) === 0 && (X(o) - sx) * (X(t) - sx) + (Y(o) - sy) * (Y(t) - sy) > 0) return false;
+         continue;
+       }
++      if ((jx < x0 && kx < x0) || (jx > x1 && kx > x1) || (jy < y0 && ky < y0) || (jy > y1 && ky > y1)) continue;
+       if (segmentsMeet(ax, ay, cx, cy, jx, jy, kx, ky)) return false;
+     }
+     // The obstacles (through the index).
+@@ -129,31 +139,43 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
+       }
+     }
+     // Nothing changes side: the cut-off triangle holds no other vertex.
+-    const ix = X(i);
+-    const iy = Y(i);
+     for (let j = 0; j < n; j++) {
+       if (alive[j] === 0 || j === i || j === a || j === c) continue;
++      const jx = X(j);
++      const jy = Y(j);
++      if (jx < tx0 || jx > tx1 || jy < ty0 || jy > ty1) continue;
+       if (inTriangle(X(j), Y(j), ax, ay, ix, iy, cx, cy)) return false;
+     }
+-    for (let k = 0; k < opts.length; k += 2) if (inTriangle(opts[k], opts[k + 1], ax, ay, ix, iy, cx, cy)) return false;
++    // An obstacle's vertices are its edges' first ends: the edges whose boxes meet the triangle's hold every one inside it.
++    if (tree !== null) {
++      for (const e of searchPacked(tree, tx0, ty0, tx1, ty1)) {
++        const px = oseg[4 * e];
++        const py = oseg[4 * e + 1];
++        if (px >= tx0 && px <= tx1 && py >= ty0 && py <= ty1 && inTriangle(px, py, ax, ay, ix, iy, cx, cy)) return false;
++      }
++    }
+     return true;
+   };
++  // Each vertex's effective area, +∞ where it may not go: taken again only where a neighbour went.
++  const areas = new Float64Array(n);
++  const weigh = (i: number): void => {
++    areas[i] = removable(i) ? Math.abs(orient2d(X(prev[i]), Y(prev[i]), X(i), Y(i), X(next[i]), Y(next[i]))) : Infinity;
++  };
++  for (let i = 0; i < n; i++) weigh(i);
+   for (;;) {
++    if (closed && count <= 3) break;
+     let best = -1;
+     let bestArea = Infinity;
+     for (let i = 0; i < n; i++) {
+-      if (!removable(i)) continue;
+-      const a = prev[i];
+-      const c = next[i];
+-      const area = Math.abs(orient2d(X(a), Y(a), X(i), Y(i), X(c), Y(c)));
+-      if (area < bestArea) {
+-        bestArea = area;
++      if (areas[i] < bestArea) {
++        bestArea = areas[i];
+         best = i;
+       }
+     }
+     if (best < 0) break;
+     if (!allowed(best)) {
+       refused[best] = 1;
++      areas[best] = Infinity;
+       continue;
+     }
+     const a = prev[best];
+@@ -164,6 +186,9 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
+     count--;
+     refused[a] = 0;
+     refused[c] = 0;
++    areas[best] = Infinity;
++    weigh(a);
++    weigh(c);
+   }
+   const out: Point[] = [];
+   let start = 0;
+diff --git a/plat/packages/layout/src/backbone/route.ts b/plat/packages/layout/src/backbone/route.ts
+index ffc8e95c..77ee963f 100644
+--- a/plat/packages/layout/src/backbone/route.ts
++++ b/plat/packages/layout/src/backbone/route.ts
+@@ -110,8 +110,19 @@ export function solve(rg: RouteGraph, sources: readonly number[], targets: reado
+   const excluded = opts.excludedDecks ?? new Set<string>();
+   const mask = opts.mask;
+   const weights = new Float64Array(g.weights.length);
++  const plainEdges = limit === undefined && excluded.size === 0;
+   for (let u = 0; u < g.n; u += 1) {
+-    for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
++    const e0 = g.offsets[u];
++    const e1 = g.offsets[u + 1];
++    if (mask !== undefined && mask[u] !== 1) {
++      for (let e = e0; e < e1; e += 1) weights[e] = Infinity;
++      continue;
++    }
++    if (plainEdges) {
++      for (let e = e0; e < e1; e += 1) weights[e] = mask !== undefined && mask[g.targets[e]] !== 1 ? Infinity : g.weights[e];
++      continue;
++    }
++    for (let e = e0; e < e1; e += 1) {
+       let w = g.weights[e];
+       const v = g.targets[e];
+       if (mask !== undefined && (mask[u] !== 1 || mask[v] !== 1)) w = Infinity;
+diff --git a/plat/packages/layout/src/enceinte/commit.ts b/plat/packages/layout/src/enceinte/commit.ts
+index 18cbc0ec..6b8f49ee 100644
+--- a/plat/packages/layout/src/enceinte/commit.ts
++++ b/plat/packages/layout/src/enceinte/commit.ts
+@@ -16,6 +16,7 @@ import { quot } from '../siting/geom.js';
+ import { PLAZA_AREA_BAND_HA } from '../siting/plaza.js';
+ import type { S3Slice, Site } from '../siting/types.js';
+ import { lat, unitOf } from './plane.js';
++import { PLAIN } from './plain.js';
+ import { layStrips, toFrame } from './strips.js';
+ import { baseEnceinte } from './trace.js';
+ import type { CostField, EnceinteContext, StripsLaid, StripStop, Traced, WaterGate, XY } from './types.js';
+@@ -212,7 +213,13 @@ export function traceWithStrips(
+   // Every water face stops the strips (the river is a water gate's corridor, C-0087; a shore the trace follows carries
+   // no strip on its water side): the stop names the body.
+   for (const r of rings) stops.push({ kind: 'water', gate: r.body, ring: r.ring });
+-  const strips = layStrips(t.enceinte, site.tables.table('walls').row('era.default'), k, { key: arena, stops, frame: site.frameRing, corridors });
++  const lay = (cut: 'plain' | 'overlay') => layStrips(t.enceinte, site.tables.table('walls').row('era.default'), k, { key: arena, stops, frame: site.frameRing, corridors, cut });
++  let strips = lay('plain');
++  // The ladder: strips the plain cut cannot close are laid as before, on the overlay's lines (nothing of the first try is written).
++  if (!strips.ok && (PLAIN.lines || PLAIN.corridors)) {
++    (globalThis as { __faBack?: number }).__faBack = ((globalThis as { __faBack?: number }).__faBack ?? 0) + 1;
++    strips = lay('overlay');
++  }
+   if (!strips.ok) return err(strips.code, strips.detail);
+   return {
+     ok: true,
+diff --git a/plat/packages/layout/src/enceinte/plain.ts b/plat/packages/layout/src/enceinte/plain.ts
+new file mode 100644
+index 00000000..91675ab1
+--- /dev/null
++++ b/plat/packages/layout/src/enceinte/plain.ts
+@@ -0,0 +1,3 @@
++/** The prototype's switches (FA_PLAIN: 1 all, or letters): l the setback lines, c the corridors, r the trace's rungs, cut on plain geometry in place of the overlay. */
++const v = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.FA_PLAIN ?? '';
++export const PLAIN = { lines: v === '1' || v.includes('l'), corridors: v === '1' || v.includes('c'), rungs: v === '1' || v.includes('r') };
+diff --git a/plat/packages/layout/src/enceinte/plane.ts b/plat/packages/layout/src/enceinte/plane.ts
+index 664cba80..593ef7e9 100644
+--- a/plat/packages/layout/src/enceinte/plane.ts
++++ b/plat/packages/layout/src/enceinte/plane.ts
+@@ -4,6 +4,7 @@
+ // than + − × ÷ and √ through the kernel's dmath (§6.5 (2)). No arena is read here.
+ import { LATTICE, orient2d, snap, type LatticePoint } from '@plat/kernel';
+ import { insideRing, quot, segmentsMeet } from '../siting/geom.js';
++import { ringDist, type RingDist } from './ringdist.js';
+ import type { XY } from './types.js';
+ 
+ /**
+@@ -116,6 +117,8 @@ export function inside(ring: readonly XY[], q: XY): boolean {
+ 
+ /** The distance of p from the closed ring's line. */
+ export function distToRing(p: XY, ring: readonly XY[]): number {
++  const g = ringDist(ring);
++  if (g !== null) return Math.sqrt(g.d2(p.x, p.y));
+   let best = Infinity;
+   for (let i = 0; i < ring.length; i += 1) {
+     const f = footOn(p, ring[i], ring[i + 1 === ring.length ? 0 : i + 1]);
+@@ -221,11 +224,33 @@ export function bandLimit(bandCm: number): number {
+ export const BAND_STEP_COARSE_CM = 100;
+ export const BAND_STEP_FINE_CM = 10;
+ 
++/**
++ * `segmentDepartureBound(a, b, ring, stepCm) <= limitCm` without its value: the same samples, the ones a nearer sample
++ * already bounds passed over (a distance moves by at most the distance moved: from a sample at d, no sample within
++ * `room` of it can reach the limit; a hundredth of a centimetre is kept for the doubles).
++ */
++function boundHolds(a: XY, b: XY, ring: RingDist, stepCm: number, limitCm: number): boolean {
++  const l = dist(a, b);
++  const n = Math.max(1, Math.ceil(quot(l, stepCm, 'length', 'departure step')));
++  const half = quot(l, 2 * n, 'length', 'departure spacing');
++  const gap = 2 * half;
++  for (let s = 0; s <= n; ) {
++    const t = s / n;
++    const d = Math.sqrt(ring.d2(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y)));
++    if (!(d + half <= limitCm)) return false;
++    const room = limitCm - half - d - 0.01;
++    s += room > gap && gap > 0 ? Math.max(1, Math.floor(room / gap)) : 1;
++  }
++  return true;
++}
++
+ /**
+  * Does segment ab provably keep within `limitCm` of the ring? Its bound at 1 m first; where that is above the limit, its
+  * bound at 10 cm (C-0232 (2)). False means "not proved", never "proved outside".
+  */
+ export function sideHolds(a: XY, b: XY, ring: readonly XY[], limitCm: number): boolean {
++  const g = ringDist(ring, true);
++  if (g !== null) return boundHolds(a, b, g, BAND_STEP_COARSE_CM, limitCm) || boundHolds(a, b, g, BAND_STEP_FINE_CM, limitCm);
+   if (segmentDepartureBound(a, b, ring, BAND_STEP_COARSE_CM) <= limitCm) return true;
+   return segmentDepartureBound(a, b, ring, BAND_STEP_FINE_CM) <= limitCm;
+ }
+diff --git a/plat/packages/layout/src/enceinte/ringdist.ts b/plat/packages/layout/src/enceinte/ringdist.ts
+new file mode 100644
+index 00000000..d3e2d913
+--- /dev/null
++++ b/plat/packages/layout/src/enceinte/ringdist.ts
+@@ -0,0 +1,133 @@
++// The distance of points from one ring, through a grid of its sides (prototype, child FA; Q129): the same least squared
++// distance `distToRing` takes over every side, read over the sides near the point alone. A side is passed over only
++// when its box lies farther than the best found, so the side that gives the minimum is always read, and the double
++// returned is the one the whole scan returns.
++import type { XY } from './types.js';
++
++export class RingDist {
++  private readonly n: number;
++  private readonly ax: Float64Array;
++  private readonly ay: Float64Array;
++  private readonly dx: Float64Array;
++  private readonly dy: Float64Array;
++  private readonly l2: Float64Array;
++  private readonly x0: number;
++  private readonly y0: number;
++  private readonly cell: number;
++  private readonly cols: number;
++  private readonly rows: number;
++  private readonly start: Int32Array;
++  private readonly items: Int32Array;
++  private readonly seen: Uint32Array;
++  private stamp = 0;
++  /** The side that gave the last answer: the first guess of the next. */
++  private hint = 0;
++
++  constructor(ring: readonly XY[]) {
++    const n = ring.length;
++    this.n = n;
++    this.ax = new Float64Array(n);
++    this.ay = new Float64Array(n);
++    this.dx = new Float64Array(n);
++    this.dy = new Float64Array(n);
++    this.l2 = new Float64Array(n);
++    let x0 = Infinity;
++    let y0 = Infinity;
++    let x1 = -Infinity;
++    let y1 = -Infinity;
++    for (let i = 0; i < n; i += 1) {
++      const a = ring[i];
++      const b = ring[i + 1 === n ? 0 : i + 1];
++      this.ax[i] = a.x;
++      this.ay[i] = a.y;
++      this.dx[i] = b.x - a.x;
++      this.dy[i] = b.y - a.y;
++      this.l2[i] = this.dx[i] * this.dx[i] + this.dy[i] * this.dy[i];
++      if (a.x < x0) x0 = a.x;
++      if (a.y < y0) y0 = a.y;
++      if (a.x > x1) x1 = a.x;
++      if (a.y > y1) y1 = a.y;
++    }
++    const w = x1 - x0 + 1;
++    const h = y1 - y0 + 1;
++    const cell = Math.max(100, Math.sqrt((w * h) / Math.max(1, n)) * 0.75);
++    this.x0 = x0;
++    this.y0 = y0;
++    this.cell = cell;
++    this.cols = Math.floor(w / cell) + 1;
++    this.rows = Math.floor(h / cell) + 1;
++    const count = new Int32Array(this.cols * this.rows + 1);
++    const each = (i: number, f: (c: number) => void): void => {
++      const c0 = Math.floor((Math.min(this.ax[i], this.ax[i] + this.dx[i]) - x0) / cell);
++      const c1 = Math.floor((Math.max(this.ax[i], this.ax[i] + this.dx[i]) - x0) / cell);
++      const r0 = Math.floor((Math.min(this.ay[i], this.ay[i] + this.dy[i]) - y0) / cell);
++      const r1 = Math.floor((Math.max(this.ay[i], this.ay[i] + this.dy[i]) - y0) / cell);
++      for (let r = r0; r <= r1; r += 1) for (let c = c0; c <= c1; c += 1) f(r * this.cols + c);
++    };
++    for (let i = 0; i < n; i += 1) each(i, (c) => (count[c + 1] += 1));
++    for (let c = 1; c < count.length; c += 1) count[c] += count[c - 1];
++    this.start = Int32Array.from(count);
++    this.items = new Int32Array(count[count.length - 1]);
++    for (let i = 0; i < n; i += 1) each(i, (c) => (this.items[count[c]++] = i));
++    this.seen = new Uint32Array(n);
++  }
++
++  private side(i: number, px: number, py: number): number {
++    const l2 = this.l2[i];
++    let t = l2 < 1 ? 0 : ((px - this.ax[i]) * this.dx[i] + (py - this.ay[i]) * this.dy[i]) / l2;
++    if (t < 0) t = 0;
++    if (t > 1) t = 1;
++    const ex = this.ax[i] + t * this.dx[i] - px;
++    const ey = this.ay[i] + t * this.dy[i] - py;
++    return ex * ex + ey * ey;
++  }
++
++  /** The least squared distance of (px, py) from the ring's sides. */
++  d2(px: number, py: number): number {
++    if (this.n === 0) return Infinity;
++    let best = this.side(this.hint, px, py);
++    const { cell, cols, rows, x0, y0 } = this;
++    const cx = Math.floor((px - x0) / cell);
++    const cy = Math.floor((py - y0) / cell);
++    this.stamp += 1;
++    // Cells in growing squares round the point's own: a square k cells out holds nothing nearer than (k − 1) cells.
++    for (let k = 0; ; k += 1) {
++      const near = (k - 1) * cell;
++      if (k > 0 && near > 0 && near * near > best * 1.000001 + 1) break;
++      if (cx - k < 0 && cy - k < 0 && cx + k >= cols && cy + k >= rows && k > 0 && cx - k + 1 < 0 && cy - k + 1 < 0 && cx + k - 1 >= cols && cy + k - 1 >= rows) break;
++      for (let r = Math.max(0, cy - k); r <= Math.min(rows - 1, cy + k); r += 1) {
++        const whole = r === cy - k || r === cy + k;
++        for (let c = Math.max(0, cx - k); c <= Math.min(cols - 1, cx + k); c += whole ? 1 : Math.max(1, cx + k - c)) {
++          if (!whole && c !== cx - k && c !== cx + k) continue;
++          const at = r * cols + c;
++          for (let e = this.start[at]; e < this.start[at + 1]; e += 1) {
++            const i = this.items[e];
++            if (this.seen[i] === this.stamp) continue;
++            this.seen[i] = this.stamp;
++            const d = this.side(i, px, py);
++            if (d < best) {
++              best = d;
++              this.hint = i;
++            }
++          }
++        }
++      }
++    }
++    return best;
++  }
++}
++
++/** The rings read often, each with its index: a ring is indexed from its eighth reading on (rings here are never edited). */
++const INDEX = new WeakMap<readonly XY[], { uses: number; dist: RingDist | null }>();
++
++export function ringDist(ring: readonly XY[], now = false): RingDist | null {
++  if (ring.length < 12) return null;
++  let e = INDEX.get(ring);
++  if (e === undefined) {
++    e = { uses: 0, dist: null };
++    INDEX.set(ring, e);
++  }
++  e.uses += 1;
++  if (e.dist === null && (now || e.uses > 8)) e.dist = new RingDist(ring);
++  return e.dist;
++}
+diff --git a/plat/packages/layout/src/enceinte/rungs.ts b/plat/packages/layout/src/enceinte/rungs.ts
+index 6602badf..5c22cc04 100644
+--- a/plat/packages/layout/src/enceinte/rungs.ts
++++ b/plat/packages/layout/src/enceinte/rungs.ts
+@@ -13,8 +13,9 @@
+ // Both build only through the kernel's `buffer` and `booleans` (§3.7); a rung whose result fails the caller's checks is
+ // reported `held: false` and the next rung runs; the later rungs (open chains anchored on a barrier, arterial diversion,
+ // posterns, the setback cut) are M1's and the raised-way rung M3a's (C-0085), so a trace no M0 rung repairs is refused.
+-import { booleans, buffer, err, type KernelResult, type LatticePoint, type Ring } from '@plat/kernel';
++import { booleans, buffer, bufferParts, ok, plainRegion, err, type KernelResult, type LatticePoint, type Ring } from '@plat/kernel';
+ import { area2, bandBreaches, bandLimit, ccw, crossesCore, d2, footOn, inside, lat, openRing, selfTouches, TOUCH_CM } from './plane.js';
++import { PLAIN } from './plain.js';
+ import type { XY } from './types.js';
+ import type { WetSides } from './wet.js';
+ 
+@@ -87,6 +88,20 @@ function closedChain(ring: readonly LatticePoint[]): LatticePoint[] {
+  * with the pins put back; E_DEGENERATE `empty` when nothing is left, `fixed` when a pin is lost.
+  */
+ export function reoffset(line: readonly LatticePoint[], radiusCm: number, pins: readonly LatticePoint[], core: readonly (readonly XY[])[]): KernelResult<LatticePoint[]> {
++  if (PLAIN.rungs) {
++    // The closing in two cuts: the line with its strips and joins at the radius; that region less its own rim's.
++    const base = plainRegion([ccw(line)]);
++    const parts = bufferParts(base.map((r) => closedChain(openRing(r))), radiusCm, 'round', 'round');
++    if (!parts.ok) return err(parts.code, parts.detail);
++    const dilated = plainRegion([...base, ...parts.value]);
++    const rim = bufferParts(dilated.map((r) => closedChain(openRing(r))), radiusCm, 'round', 'round');
++    if (!rim.ok) return err(rim.code, rim.detail);
++    const outer = outerOf(plainRegion(dilated, rim.value), core);
++    if (outer === null) return { ok: false, code: 'E_DEGENERATE', detail: 'empty' };
++    const placed = placePins(outer, pins);
++    if (placed === null) return { ok: false, code: 'E_DEGENERATE', detail: 'fixed' };
++    return { ok: true, value: placed.map((p) => lat(p)), warnings: [] };
++  }
+   const region = booleans('union', [ccw(line)], [], 'nonzero');
+   if (!region.ok) return err(region.code, region.detail);
+   const grown = buffer(region.value.map((r) => closedChain(openRing(r))), radiusCm, 'round', 'round');
+@@ -109,7 +124,7 @@ export function reoffset(line: readonly LatticePoint[], radiusCm: number, pins:
+  * E_DEGENERATE `empty` / `fixed` as `reoffset`.
+  */
+ export function unionOuter(line: readonly LatticePoint[], pins: readonly LatticePoint[], core: readonly (readonly XY[])[]): KernelResult<LatticePoint[]> {
+-  const region = booleans('union', [ccw(line)], [], 'nonzero');
++  const region = PLAIN.rungs ? ok(plainRegion([ccw(line)])) : booleans('union', [ccw(line)], [], 'nonzero');
+   if (!region.ok) return err(region.code, region.detail);
+   const outer = outerOf(region.value, core);
+   if (outer === null) return { ok: false, code: 'E_DEGENERATE', detail: 'empty' };
+diff --git a/plat/packages/layout/src/enceinte/strips.ts b/plat/packages/layout/src/enceinte/strips.ts
+index af83e4a7..b7ca9ab6 100644
+--- a/plat/packages/layout/src/enceinte/strips.ts
++++ b/plat/packages/layout/src/enceinte/strips.ts
+@@ -38,10 +38,11 @@
+ // The frame proof (C-0282 (7); §4.13's wall × frame law, never a line past the map border): given the frame, every
+ // setback vertex lies inside the frame or on its border, before the batch and inside it; one beyond it refuses the
+ // strips E_INVARIANT, nothing written.
+-import { buffer, err, isHalfEdgeLive, LATTICE, orient2d, rowKey, rowsOn, STAGES, type HalfEdgeId, type Kernel, type KernelResult, type LatticePoint, type PlatKey } from '@plat/kernel';
++import { buffer, plainBuffer, err, isHalfEdgeLive, LATTICE, orient2d, rowKey, rowsOn, STAGES, type HalfEdgeId, type Kernel, type KernelResult, type LatticePoint, type PlatKey } from '@plat/kernel';
+ import type { Enceinte, Id, Way } from '@plat/model';
+ import type { Row } from '@plat/tables';
+ import { insideRing, quot } from '../siting/geom.js';
++import { PLAIN } from './plain.js';
+ import { area2, ccw, clipOutside, crossParams, d2, dist, distToRing, footOn, inside, lat, openRing, unitOf, type Piece } from './plane.js';
+ import { l1Spec, stripOwner } from './trace.js';
+ import type { StripsLaid, StripStop, XY } from './types.js';
+@@ -79,6 +80,8 @@ export interface LayStripsOptions {
+    * `wayHalfWidthCm` (or the widest given way stop's) as before; default none.
+    */
+   readonly ways?: readonly Pick<Way, 'id' | 'width'>[];
++  /** How the lines and corridors are cut: `plain` in one exact pass (the default where the switch is on), `overlay` as before. */
++  readonly cut?: 'plain' | 'overlay';
+ }
+ 
+ /**
+@@ -113,8 +116,8 @@ export function traceLine(enceinte: Pick<Enceinte, 'trace'>, k: Kernel, key: Pla
+ }
+ 
+ /** A way's corridor as a region: the buffer of the way's centreline by its half-width (flat ends). */
+-function corridorRings(s: Extract<StripStop, { kind: 'way' }>): KernelResult<XY[][]> {
+-  const b = buffer([s.path.map((q) => lat(q))], s.halfWidthCm, 'round', 'flat');
++function corridorRings(s: Extract<StripStop, { kind: 'way' }>, plain: boolean): KernelResult<XY[][]> {
++  const b = (plain ? plainBuffer : buffer)([s.path.map((q) => lat(q))], s.halfWidthCm, 'round', 'flat');
+   if (!b.ok) return err(b.code, b.detail);
+   return { ok: true, value: b.value.map((r) => openRing(r)), warnings: [] };
+ }
+@@ -369,12 +372,19 @@ function intrudes(c: Extract<StripStop, { kind: 'way' }>, trace: readonly XY[],
+     // The path's two free ends: a flat end holds no point deeper than the slack within the slack of it.
+     const skip0 = i === 0 ? CORRIDOR_SLACK_CM + 1 : -1;
+     const skip1 = i + 2 === path.length ? CORRIDOR_SLACK_CM + 1 : -1;
+-    for (let s = 0; s <= n; s += 1) {
+-      const along = quot(s * len, n, 'count', 'corridor sample');
+-      if (along < skip0 || len - along < skip1) continue;
+-      for (const o of [-deep, -deep * 0.5, 0, deep * 0.5, deep]) {
++    const pitch = len / n;
++    const widest = Math.max(widths.inner, widths.outer);
++    for (const o of [-deep, -deep * 0.5, 0, deep * 0.5, deep]) {
++      for (let s = 0; s <= n; s += 1) {
++        const along = quot(s * len, n, 'count', 'corridor sample');
++        if (along < skip0 || len - along < skip1) continue;
+         const q = { x: a.x + u.x * along - u.y * o, y: a.y + u.y * along + u.x * o };
+         const dt = distToRing(q, trace);
++        // A sample clear of both bands by a margin clears the samples within that margin of it.
++        if (dt >= widest) {
++          if (dt - widest > pitch + 0.01) s += Math.floor((dt - widest - 0.01) / pitch);
++          continue;
++        }
+         const inner = inside(trace, q);
+         if (dt >= (inner ? widths.inner : widths.outer)) continue;
+         if (frame !== undefined && !insideRing(frame, q, true)) continue;
+@@ -423,7 +433,7 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
+       regions.push([[...s.ring]]);
+       continue;
+     }
+-    const c = corridorRings(s);
++    const c = corridorRings(s, PLAIN.corridors && opts.cut !== 'overlay');
+     if (!c.ok) return err(c.code, c.detail);
+     corridors.set(regions.length, { stop: s, rings: c.value });
+     regions.push(c.value);
+@@ -454,7 +464,7 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
+   }
+   for (const x of extras) {
+     if (!intrudes(x, trace, widths, regions, opts.frame)) continue;
+-    const c = corridorRings(x);
++    const c = corridorRings(x, PLAIN.corridors && opts.cut !== 'overlay');
+     if (!c.ok) return err(c.code, c.detail);
+     corridors.set(regions.length, { stop: x, rings: c.value });
+     regions.push(c.value);
+@@ -472,7 +482,7 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
+     regions.push([[{ x: -big, y: -big }, { x: big, y: -big }, { x: big, y: big }, { x: -big, y: big }], [...f]]);
+   }
+   const lines = (w: number): { inner: XY[][]; outer: XY[][] } | null => {
+-    const b = buffer([closedTrace], w, 'round', 'round');
++    const b = (PLAIN.lines && opts.cut !== 'overlay' ? plainBuffer : buffer)([closedTrace], w, 'round', 'round');
+     if (!b.ok) return null;
+     const inner: XY[][] = [];
+     const outer: XY[][] = [];
+diff --git a/plat/packages/layout/src/enceinte/trace.ts b/plat/packages/layout/src/enceinte/trace.ts
+index c8b8d315..8e6a4db0 100644
+--- a/plat/packages/layout/src/enceinte/trace.ts
++++ b/plat/packages/layout/src/enceinte/trace.ts
+@@ -137,7 +137,10 @@ export function traceBase(
+   const stage = opts.stage ?? 1;
+   const encId: Id = opts.enceinteId ?? `enceinte:${String(stage)}`;
+   const cells = wallCells(ctx);
+-  const band = cells.bandCm;
++  const full = cells.bandCm;
++  // The band the trace is made in: the whole of it, or — the trace run again after its insertion carried it over — the
++  // band less the reach an insertion may move a line by.
++  const band = full - (opts.bandSlackCm ?? 0);
+   const epoch = ctx.epoch;
+ 
+   // (1) Barrier closure: every arc open at M0 (the barrier table's rows are V11's).
+@@ -319,9 +322,9 @@ export function traceBase(
+     const run = wallRun.view === 'edges' && wallRun.runs.length === 1 ? wallRun.runs[0].map((h) => ({ x: pl.vertices.x[pl.halfEdges.origin[h]], y: pl.vertices.y[pl.halfEdges.origin[h]] })) : [];
+     const placed = run.length >= 3 ? run : ins.value.placed.map((v) => ({ x: pl.vertices.x[v], y: pl.vertices.y[v] }));
+     const outAt = run.length >= 3
+-      ? placed.findIndex((q, i) => sideDeparture(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, band) > band)
+-      : placed.findIndex((q, i) => !sideHolds(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, band));
+-    if (outAt >= 0) return err('E_INVARIANT', `band: the inserted trace departs from its boundary by more than ${String(band)} cm from ${key(placed[outAt])} (§4.2 S3 (9); C-0232)`);
++      ? placed.findIndex((q, i) => sideDeparture(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, full) > full)
++      : placed.findIndex((q, i) => !sideHolds(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, full));
++    if (outAt >= 0) return err('E_INVARIANT', `band: the inserted trace departs from its boundary by more than ${String(full)} cm from ${key(placed[outAt])} (§4.2 S3 (9); C-0232)`);
+     for (const w of wgs) {
+       const banks = w.banks as [VertexRef, VertexRef];
+       const r = k.geom.retypeEdges(o, { chain, from: banks[0], to: banks[1] }, [{ role: 'wall_gate', entity: w.id }], []);
+diff --git a/plat/packages/layout/src/enceinte/types.ts b/plat/packages/layout/src/enceinte/types.ts
+index fc10b06c..03008364 100644
+--- a/plat/packages/layout/src/enceinte/types.ts
++++ b/plat/packages/layout/src/enceinte/types.ts
+@@ -40,6 +40,8 @@ export type CostField = (p: XY) => number;
+ 
+ /** The base strategy's options beside §4.12's parameters (each with the base's default). */
+ export interface TraceOptions {
++  /** How much of the band the trace leaves to its own insertion (cm; default 0): set where a first trace was carried over it. */
++  readonly bandSlackCm?: number;
+   /** The arena the trace is committed in (default the ground's, ground part 0). */
+   readonly key?: PlatKey;
+   /** The enceinte's address (default `enceinte:<stage>`). */
+diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
+index 31f3a312..d8468a4e 100644
+--- a/plat/packages/layout/src/growth/boundary.ts
++++ b/plat/packages/layout/src/growth/boundary.ts
+@@ -51,6 +51,7 @@ import type { ChainRef, Enceinte, Gate, GateSite, Id, Reservation, WaterSet, Way
+ import { commitS3Batch, PLAZA_ID, siteContext, traceWithStrips, type S3Batch, type S3Commit } from '../enceinte/commit.js';
+ import { crossParams, distToRing, lat, selfTouches, TOUCH_CM, unitOf } from '../enceinte/plane.js';
+ import { layStrips, stripWidths, traceLine } from '../enceinte/strips.js';
++import { PLAIN } from '../enceinte/plain.js';
+ import { baseEnceinte, l1Spec } from '../enceinte/trace.js';
+ import type { CostField, StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
+ import { GROUND, waterRings, type WaterRing } from '../enceinte/water.js';
+@@ -347,6 +348,22 @@ export interface BoundaryCrossing {
+ export function boundaryCrossings(outline: readonly XY[], lines: readonly WayLine[], centre: XY): BoundaryCrossing[] {
+   const out: BoundaryCrossing[] = [];
+   const n = outline.length;
++  // The outline's sides by the rows their boxes meet: a way's edge reads the sides of its own rows alone.
++  let y0 = Infinity;
++  let y1 = -Infinity;
++  for (const q of outline) {
++    if (q.y < y0) y0 = q.y;
++    if (q.y > y1) y1 = q.y;
++  }
++  const R = Math.max(1, Math.min(512, n));
++  const inv = R / (y1 - y0 + 1);
++  const rowOf = (y: number): number => Math.min(R - 1, Math.max(0, Math.floor((y - y0) * inv)));
++  const sidesAt: number[][] = Array.from({ length: R }, () => []);
++  for (let i = 0; i < n; i += 1) {
++    const c = outline[i].y;
++    const d = outline[i + 1 === n ? 0 : i + 1].y;
++    for (let r = rowOf(Math.min(c, d)); r <= rowOf(Math.max(c, d)); r += 1) sidesAt[r].push(i);
++  }
+   for (const line of lines) {
+     const mine: BoundaryCrossing[] = [];
+     for (const run of line.runs) {
+@@ -354,7 +371,11 @@ export function boundaryCrossings(outline: readonly XY[], lines: readonly WayLin
+         const a = run.points[j];
+         const b = run.points[j + 1];
+         const hits: BoundaryCrossing[] = [];
+-        for (let i = 0; i < n; i += 1) {
++        if (Math.max(a.y, b.y) < y0 || Math.min(a.y, b.y) > y1) continue;
++        const r0 = rowOf(Math.min(a.y, b.y));
++        const r1 = rowOf(Math.max(a.y, b.y));
++        const sides = r0 === r1 ? sidesAt[r0] : [...new Set(sidesAt.slice(r0, r1 + 1).flat())];
++        for (const i of sides) {
+           const c = outline[i];
+           const d = outline[i + 1 === n ? 0 : i + 1];
+           if (Math.max(a.x, b.x) < Math.min(c.x, d.x) || Math.min(a.x, b.x) > Math.max(c.x, d.x) || Math.max(a.y, b.y) < Math.min(c.y, d.y) || Math.min(a.y, b.y) > Math.max(c.y, d.y)) continue;
+@@ -549,7 +570,7 @@ export function traceStage(
+     forced: false,
+   }));
+   const spans = standingSpans(kernel, arena, water);
+-  const host = withinTraceBatch(kernel, (o) => {
++  const hostOf = () => withinTraceBatch(kernel, (o) => {
+     const again = placeGateVertices(kernel, arena, o, crossings, outline, wet);
+     if (!again.ok) return err(again.code, `S5a: the gate vertices could not be put on their ways: ${again.detail}`);
+     const moved = again.value.placed.findIndex((q, i) => q.x !== placed[i].x || q.y !== placed[i].y);
+@@ -557,7 +578,8 @@ export function traceStage(
+     return ok(null);
+   }, () => brokenSpan(kernel, arena, spans), 'S5a: the trace');
+   const ctx = siteContext(site);
+-  const traced = baseEnceinte.trace(
++  let host = hostOf();
++  const traceIn = (bandSlackCm: number) => baseEnceinte.trace(
+     boundary,
+     sites,
+     [plaza],
+@@ -571,10 +593,17 @@ export function traceStage(
+       stage: k,
+       enceinteId: opts.enceinteId ?? `enceinte:${String(k)}`,
+       core: [previousLine],
++      bandSlackCm,
+       batchStage: STAGES.S5,
+       ...(opts.costField === undefined ? {} : { costField: opts.costField }),
+     },
+   );
++  let traced = traceIn(0);
++  if (!traced.ok && traced.detail.startsWith(CARRIED_OVER)) {
++    host = hostOf();
++    const again = traceIn(INSERTION_REACH_CM);
++    if (again.ok) traced = again;
++  }
+   if (!traced.ok) return err(traced.code, traced.detail);
+   // The trace committed through the armed batch and no other (C-0452 (14)): the splits and the span proof ran there.
+   if (host.batches() !== 1) return err('E_INVARIANT', `S5a: the trace committed through ${String(host.batches())} batches of S5a's seam, not its one (C-0452 (14))`);
+@@ -587,12 +616,17 @@ export function traceStage(
+   const widths = stripWidths(era);
+   const rings = waterRings(water, kernel, arena);
+   const stops = stageStops(t.enceinte, kernel, arena, half, 4 * (widths.inner + widths.outer), rings);
+-  const proved = withinTraceBatch(kernel, () => ok(null), () => {
++  const proved = () => withinTraceBatch(kernel, () => ok(null), () => {
+     const s = brokenSpan(kernel, arena, spans);
+     if (!s.ok) return err(s.code, `S5a's strips: ${s.detail}`);
+     return wetSetback(kernel, arena, t.enceinte.id, rings);
+   }, "S5a's strips");
+-  const strips = layStrips(t.enceinte, era, proved.kernel, { key: arena, stops, frame: site.frameRing, ...(opts.ways === undefined ? {} : { ways: opts.ways }) });
++  const lay = (cut: 'plain' | 'overlay') => layStrips(t.enceinte, era, proved().kernel, { key: arena, stops, frame: site.frameRing, cut, ...(opts.ways === undefined ? {} : { ways: opts.ways }) });
++  let strips = lay('plain');
++  if (!strips.ok && (PLAIN.lines || PLAIN.corridors)) {
++    (globalThis as { __faBack?: number }).__faBack = ((globalThis as { __faBack?: number }).__faBack ?? 0) + 1;
++    strips = lay('overlay');
++  }
+   if (!strips.ok) return err(strips.code, strips.detail);
+   const gateWays = crossings.map((c) => c.way);
+   const gates: Gate[] = t.gates.map((g) => {
+@@ -603,6 +637,10 @@ export function traceStage(
+   return ok({ enceinte: t.enceinte, gates, waterGates: t.waterGates, traced: t, strips: strips.value, gateWays, boundary }, [...traced.warnings, ...strips.warnings]);
+ }
+ 
++/** The refusal of a trace its insertion carried over the band, and the farthest an insertion may move a line (2 · √2 · attractCm). */
++const CARRIED_OVER = 'band: the inserted trace departs';
++const INSERTION_REACH_CM = 74;
++
+ /** Where each crossing's gate vertex stands on its way: its point, the way's direction there, and the bridge it heads. */
+ interface GatePlan {
+   readonly placed: readonly LatticePoint[];
+diff --git a/plat/packages/layout/src/growth/capacity.ts b/plat/packages/layout/src/growth/capacity.ts
+index 1c5d5e3f..db2b7478 100644
+--- a/plat/packages/layout/src/growth/capacity.ts
++++ b/plat/packages/layout/src/growth/capacity.ts
+@@ -17,12 +17,13 @@
+ //     S5c grows the added rim (then its prune and trim); a walled stage's arc re-trace is M1's — its shortfall is
+ //     accepted and reported (C-0254 (11)); a capped stage has no reachable land left, so it takes none. The remainder is
+ //     reported, never a restart.
+-import { area2, compareKeys, CONCERNS, err, faceRings, faceWalk, idOf, isFaceLive, ok, pointLocate, rowKey, rowsOn, STAGES, type FaceId, type KernelResult, type LatticePoint, type StageId } from '@plat/kernel';
++import { area2, compareKeys, CONCERNS, err, faceRings, faceWalk, idOf, isFaceLive, ok, rowKey, rowsOn, STAGES, type FaceId, type KernelResult, type LatticePoint, type StageId } from '@plat/kernel';
+ import type { Id, Rung, Scope, Stage, StageContext } from '@plat/model';
+ import { TOWN_ROOT as TOWN_HANDLE } from '@plat/site';
+ import { bandOf, loadTable, type BandCuts } from '@plat/tables';
+ import type { EnceinteEnv } from '../enceinte/types.js';
+ import { quot } from '../siting/geom.js';
++import { faceLocator } from './cells.js';
+ import { HA_CM2, stageBoundary, type StageBoundary } from './boundary.js';
+ import { growthStart, mainRoadsStep, mainRoadStream, traceStep, type GrowthInput, type GrowthState, type S5Input } from './mainRoads.js';
+ import type { XY } from './legality.js';
+@@ -145,10 +146,7 @@ export function capacityCheck(stage: StageRef, demand?: CapacityDemand, opts: {
+   // Cells → faces (a cell on a vertex or an edge read 1 cm off it, toward +x then +y).
+   const cellsAll = new Map<FaceId, number>();
+   const cellsK = new Map<FaceId, number>();
+-  const at = (x: number, y: number): FaceId | null => {
+-    const l = pointLocate(p, key, 1, { x, y } as LatticePoint);
+-    return l.on === 'face' && l.level === 1 ? l.face : null;
+-  };
++  const at = faceLocator(p);
+   for (let i = 0; i < lattice.points.length; i += 1) {
+     const s = stageOf[i];
+     if (s === 0 || lattice.interior[i] !== 1 || lattice.water[i] !== 0) continue;
+diff --git a/plat/packages/layout/src/growth/cells.ts b/plat/packages/layout/src/growth/cells.ts
+new file mode 100644
+index 00000000..01626327
+--- /dev/null
++++ b/plat/packages/layout/src/growth/cells.ts
+@@ -0,0 +1,79 @@
++// The L1 face left of a lattice point's nearest edge, read from one list of the L1 faces' edges (prototype, child FA; Q129;
++// the form is child EY's `locator`): `pointLocate` answers one point over the index and a face walk; S5d asks it for every
++// cell of the grown land. The rings are walked once, each edge entered in the rows of height it spans, and a point reads
++// its own row: the nearest edge to its left, exact by `orient2d`.
++import { faceWalk, isFaceLive, orient2d, type FaceId, type Plat } from '@plat/kernel';
++
++const ROWS = 512;
++
++/** The L1 face holding a point strictly inside it; null on an edge, on a vertex and outside every L1 face. */
++export function faceLocator(p: Plat): (x: number, y: number) => FaceId | null {
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const O = p.halfEdges.origin;
++  // The edges, each from its lower to its upper end, with the face on their side of growing x (−1 none).
++  const ax: number[] = [];
++  const ay: number[] = [];
++  const bx: number[] = [];
++  const by: number[] = [];
++  const right: number[] = [];
++  const at = new Map<number, number>();
++  let y0 = Infinity;
++  let y1 = -Infinity;
++  for (let f = 0; f < p.slots.face[1].top; f += 1) {
++    if (!isFaceLive(p, 1, f)) continue;
++    for (const ring of faceWalk(p, 1, f)) {
++      for (const h of ring) {
++        const a = O[h];
++        const b = O[h ^ 1];
++        let e = at.get(h >> 1);
++        if (e === undefined) {
++          e = ax.length;
++          at.set(h >> 1, e);
++          const up = Y[a] <= Y[b];
++          const lo = up ? a : b;
++          const hi = up ? b : a;
++          ax.push(X[lo]);
++          ay.push(Y[lo]);
++          bx.push(X[hi]);
++          by.push(Y[hi]);
++          right.push(-1);
++          y0 = Math.min(y0, Y[lo]);
++          y1 = Math.max(y1, Y[hi]);
++        }
++        // A half-edge running down has its own face, on its left, on the side of growing x.
++        if (Y[b] < Y[a]) right[e] = f;
++      }
++    }
++  }
++  const step = Math.max(1, Math.ceil((y1 - y0 + 1) / ROWS));
++  const rows: number[][] = Array.from({ length: ROWS }, () => []);
++  for (let e = 0; e < ax.length; e += 1) {
++    const last = Math.floor((by[e] - y0) / step);
++    for (let r = Math.floor((ay[e] - y0) / step); r <= last; r += 1) rows[r].push(e);
++  }
++  return (x, y) => {
++    if (!(y >= y0 && y <= y1)) return null;
++    let best = -1;
++    let bestX = -Infinity;
++    for (const e of rows[Math.floor((y - y0) / step)]) {
++      if (ay[e] > y || by[e] < y) continue;
++      if (ay[e] === by[e]) {
++        if (Math.min(ax[e], bx[e]) <= x && x <= Math.max(ax[e], bx[e])) return null;
++        continue;
++      }
++      const o = orient2d(ax[e], ay[e], bx[e], by[e], x, y);
++      if (o === 0) return null;
++      if (by[e] === y || o > 0) continue;
++      const w = bx[e] - ax[e];
++      const g = by[e] - ay[e];
++      const xs = ax[e] + (w * (y - ay[e])) / g;
++      // Two edges leaving one lower end: the one further to the right.
++      if (xs > bestX || (xs === bestX && best >= 0 && w * (by[best] - ay[best]) > (bx[best] - ax[best]) * g)) {
++        bestX = xs;
++        best = e;
++      }
++    }
++    return best < 0 || right[best] < 0 ? null : right[best];
++  };
++}
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index 3a8a8ea3..7adf8597 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -585,7 +585,12 @@ interface NodeGrid {
+   cellOf(x: number, y: number): [number, number];
+ }
+ 
++/** Each lattice's grid, built once: every growth stage reads the one lattice. */
++const GRIDS = new WeakMap<Lattice, NodeGrid>();
++
+ function nodeGrid(lattice: Lattice): NodeGrid {
++  const had = GRIDS.get(lattice);
++  if (had !== undefined) return had;
+   const s = lattice.spacingCm;
+   const f = lattice.frame;
+   const cols = Math.ceil(quot(f.maxX - f.minX, s, 'length', 'grid')) + 1;
+@@ -599,7 +604,9 @@ function nodeGrid(lattice: Lattice): NodeGrid {
+     if (l === undefined) buckets.set(key, [i]);
+     else l.push(i);
+   }
+-  return { cols, buckets, cellOf };
++  const grid: NodeGrid = { cols, buckets, cellOf };
++  GRIDS.set(lattice, grid);
++  return grid;
+ }
+ 
+ /** Every lattice edge that meets one of the segments made impassable in `weights` (S5b's roads never cross a way). */
+diff --git a/plat/packages/layout/src/siting/field.ts b/plat/packages/layout/src/siting/field.ts
+index f4e0c9c2..387f466e 100644
+--- a/plat/packages/layout/src/siting/field.ts
++++ b/plat/packages/layout/src/siting/field.ts
+@@ -94,17 +94,19 @@ export function fieldT(lattice: Lattice, routes: readonly Pick<GateRoute, 'nodes
+ export function stageThreshold(field: Field, areaCm2: number): Threshold {
+   const { lattice, T } = field;
+   const cell = lattice.cellAreaCm2;
+-  const nodes: number[] = [];
+-  for (let i = 0; i < T.length; i += 1) if (lattice.interior[i] === 1 && lattice.water[i] === 0 && T[i] < Infinity) nodes.push(i);
+-  nodes.sort((a, b) => T[a] - T[b] || a - b);
++  // The land nodes' costs in order: only the costs are read, so no node index is sorted with them.
++  const costs = new Float64Array(T.length);
++  let m = 0;
++  for (let i = 0; i < T.length; i += 1) if (lattice.interior[i] === 1 && lattice.water[i] === 0 && T[i] < Infinity) costs[m++] = T[i];
++  const nodes = costs.subarray(0, m).sort();
+   const want = Math.max(1, Math.round(quot(areaCm2, cell, 'area', 'threshold')));
+   if (nodes.length === 0) return { t: 0, landCm2: 0, askedCm2: areaCm2, capped: true, shortfallCm2: areaCm2 };
+   if (want > nodes.length) {
+     const land = nodes.length * cell;
+-    return { t: T[nodes[nodes.length - 1]], landCm2: land, askedCm2: areaCm2, capped: true, shortfallCm2: areaCm2 - land };
++    return { t: nodes[nodes.length - 1], landCm2: land, askedCm2: areaCm2, capped: true, shortfallCm2: areaCm2 - land };
+   }
+-  const t = T[nodes[want - 1]];
++  const t = nodes[want - 1];
+   let count = want;
+-  while (count < nodes.length && T[nodes[count]] <= t) count += 1;
++  while (count < nodes.length && nodes[count] <= t) count += 1;
+   return { t, landCm2: count * cell, askedCm2: areaCm2, capped: false, shortfallCm2: 0 };
+ }
+diff --git a/plat/packages/layout/src/siting/geom.ts b/plat/packages/layout/src/siting/geom.ts
+index e1ed21df..5f156654 100644
+--- a/plat/packages/layout/src/siting/geom.ts
++++ b/plat/packages/layout/src/siting/geom.ts
+@@ -90,6 +90,8 @@ export function insideRing(ring: readonly XY[], q: XY, onRing = false): boolean
+   for (let i = 0; i < ring.length; i += 1) {
+     const a = ring[i];
+     const b = ring[i + 1 === ring.length ? 0 : i + 1];
++    // A side wholly above or below q neither holds it nor counts.
++    if ((a.y > q.y && b.y > q.y) || (a.y < q.y && b.y < q.y)) continue;
+     const o = orient2d(a.x, a.y, b.x, b.y, q.x, q.y);
+     if (o === 0 && Math.min(a.x, b.x) <= q.x && q.x <= Math.max(a.x, b.x) && Math.min(a.y, b.y) <= q.y && q.y <= Math.max(a.y, b.y)) return onRing;
+     if (a.y > q.y !== b.y > q.y) {
+@@ -101,6 +103,8 @@ export function insideRing(ring: readonly XY[], q: XY, onRing = false): boolean
+ 
+ /** Do the closed segments ab and cd meet (touch or cross)? Exact through orient2d. */
+ export function segmentsMeet(a: XY, b: XY, c: XY, d: XY): boolean {
++  // Segments whose boxes lie apart never meet.
++  if ((a.x > b.x ? a.x : b.x) < (c.x < d.x ? c.x : d.x) || (a.x < b.x ? a.x : b.x) > (c.x > d.x ? c.x : d.x) || (a.y > b.y ? a.y : b.y) < (c.y < d.y ? c.y : d.y) || (a.y < b.y ? a.y : b.y) > (c.y > d.y ? c.y : d.y)) return false;
+   const o1 = Math.sign(orient2d(a.x, a.y, b.x, b.y, c.x, c.y));
+   const o2 = Math.sign(orient2d(a.x, a.y, b.x, b.y, d.x, d.y));
+   const o3 = Math.sign(orient2d(c.x, c.y, d.x, d.y, a.x, a.y));
+diff --git a/plat/packages/layout/src/siting/levelset.ts b/plat/packages/layout/src/siting/levelset.ts
+index 21ce7445..9937312e 100644
+--- a/plat/packages/layout/src/siting/levelset.ts
++++ b/plat/packages/layout/src/siting/levelset.ts
+@@ -330,6 +330,46 @@ function pinIndices(ring: readonly LatticePoint[], pins: readonly LatticePoint[]
+   return out;
+ }
+ 
++/** A selection with what the outline reads of it, whatever its pins: the exact contour's guards and their obstacles. */
++interface Selection {
++  readonly t: number;
++  readonly clear: readonly (readonly XY[])[];
++  readonly selected: Uint8Array;
++  readonly filled: number;
++  readonly land: number;
++  readonly rings: { ring: LatticePoint[]; edges: [number, number][] }[];
++  readonly obstacles: Polygon[];
++  readonly inside: Set<number> | null;
++  readonly outside: Set<number> | null;
++}
++
++/** The last selection taken of each field: a stage takes one boundary's outline again for every pin it adds. */
++const LAST = new WeakMap<Field, Selection>();
++
++function selection(field: Field, t: number, clear: readonly (readonly XY[])[]): Selection {
++  const had = LAST.get(field);
++  if (had !== undefined && had.t === t && had.clear.length === clear.length && had.clear.every((r, i) => r === clear[i])) return had;
++  const { lattice } = field;
++  const { selected, filled } = selectNodes(field, t, clear);
++  let count = 0;
++  for (let i = 0; i < selected.length; i += 1) if (lattice.water[i] === 0) count += selected[i];
++  const rings = marchingRings(field, selected);
++  let g: { inside: Set<number>; outside: Set<number> } | null = null;
++  const obstacles: Polygon[] = [];
++  if (rings.length > 0) {
++    let best = rings[0];
++    for (const r of rings) if (area2Of(r.ring) > area2Of(best.ring)) best = r;
++    g = guards(best.edges);
++    for (const i of [...g.inside, ...g.outside].sort((a, b) => a - b)) {
++      const p = lattice.points[i];
++      obstacles.push([p, latticeAt(p.x + 1, p.y), latticeAt(p.x, p.y + 1)]);
++    }
++  }
++  const s: Selection = { t, clear, selected, filled, land: count * lattice.cellAreaCm2, rings, obstacles, inside: g === null ? null : g.inside, outside: g === null ? null : g.outside };
++  LAST.set(field, s);
++  return s;
++}
++
+ /**
+  * The level set of `field` at `t` (C-0017): the selection, the exact contour (the largest ring by area when the
+  * marching finds several; `rings` counts them) and its outline, simplified and Chaikin-smoothed with `pins` kept.
+@@ -337,11 +377,7 @@ function pinIndices(ring: readonly LatticePoint[], pins: readonly LatticePoint[]
+ export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): LevelSet {
+   const { lattice } = field;
+   const clear = opts.keepClear ?? [];
+-  const { selected, filled } = selectNodes(field, t, clear);
+-  let count = 0;
+-  for (let i = 0; i < selected.length; i += 1) if (lattice.water[i] === 0) count += selected[i];
+-  const land = count * lattice.cellAreaCm2;
+-  const rings = marchingRings(field, selected);
++  const { selected, filled, land, rings, obstacles, inside, outside } = selection(field, t, clear);
+   if (rings.length === 0) {
+     return { field, t, selected, filled, landCm2: land, contour: [], contourEdges: [], rings: 0, outline: [], smoothPasses: 0 };
+   }
+@@ -355,15 +391,10 @@ export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): L
+     }
+   }
+   const contour = best.ring;
+-  const g = guards(best.edges);
++  const g = { inside: inside as Set<number>, outside: outside as Set<number> };
+   const pins = pinIndices(contour, opts.pins ?? []);
+ 
+   // Simplify: the topology-preserving Visvalingam of §3.4 with every guard node a tiny obstacle (no node changes side).
+-  const obstacles: Polygon[] = [];
+-  for (const i of [...g.inside, ...g.outside].sort((a, b) => a - b)) {
+-    const p = lattice.points[i];
+-    obstacles.push([p, latticeAt(p.x + 1, p.y), latticeAt(p.x, p.y + 1)]);
+-  }
+   const closed = [...contour, contour[0]];
+   const simple = simplify(closed, lattice.spacingCm as Cm, 0, obstacles, pins);
+   let simplified: LatticePoint[] = contour;

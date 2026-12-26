@@ -1,0 +1,39 @@
+-5407/mandatory/4984/way:m	COMMITS	COMMITS
+-5407/random/5143/way:x	E_LEVEL a new edge of an L4 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)	E_LEVEL a new edge of an L4 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-5623/random/4863/way:b0	E_INVARIANT insert: no route from (1354, 3289) to (149, 2243) keeps clearance (§3.10) within the fidelity bound (N-43); class S (not	E_INVARIANT insert: no route from (1354, 3289) to (149, 2243) keeps clearance (§3.10) within the fidelity bound (N-43); class S (not
+-6007/mandatory/4201/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-6007/random/4912/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-6203/random/2105/way:x	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (31.3 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (31.3 cm)
+-6421/mandatory/6680/way:b1	E_LEVEL a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)	E_LEVEL a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-6607/random/6114/way:x	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (34.0 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (34.0 cm)
+-6607/random/7516/way:x	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (38.0 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (38.0 cm)
+-6803/random/2874/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-7001/mandatory/160/way:m	E_INVARIANT (way, way:m) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-7001/random/468/way:x	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (36.4 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (36.4 cm)
+-7001/random/6762/way:b2	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (36.7 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (36.7 cm)
+-7207/mandatory/9589/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-7207/random/7053/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-7411/random/7481/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-7603/random/4254/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+-8009/random/8868/way:b2	E_BELOW_MIN_ANGLE a corner below minFaceAngle at (1542, 418)–(1905, 1872)	E_BELOW_MIN_ANGLE a corner below minFaceAngle at (1542, 418)–(1905, 1872)
+20261013/mandatory/7785/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+20261013/random/764/way:b2	E_INVARIANT (way, way:b2) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+5101/random/151/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+5101/random/5022/way:b1	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (34.0 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (34.0 cm)
+5101/random/7936/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+5309/constructive/6910/way:3	E_INVARIANT (way, way:3) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+5309/random/564/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+5309/random/6041/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+5501/random/9299/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+5903/random/3659/way:b2	E_INVARIANT (way, way:b2) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+6301/mandatory/4014/way:b1	E_BELOW_MIN_ANGLE a corner below minFaceAngle at (3938, 2930)–(1217, 2014)	E_BELOW_MIN_ANGLE a corner below minFaceAngle at (3938, 2930)–(1217, 2014)
+6301/random/5662/way:x	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (26.8 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (26.8 cm)
+6521/mandatory/2178/way:m	E_INVARIANT insert: no route from (594, 3952) to (3148, 278) keeps clearance (§3.10) within the fidelity bound (N-43); class D (notB	E_INVARIANT insert: no route from (594, 3952) to (3148, 278) keeps clearance (§3.10) within the fidelity bound (N-43); class D (notB
+6907/random/1709/way:b2	E_INVARIANT (way, way:b2) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+6907/random/4637/way:b2	E_INVARIANT (way, way:b2) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+7103/random/2832/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+7103/random/7701/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+7307/random/2020/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+7703/random/561/way:b1	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (29.8 cm)	E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (29.8 cm)
+7901/random/36/way:b1	E_INVARIANT (way, way:b1) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS
+8101/random/6829/way:x	E_INVARIANT (way, way:x) branches: a linear role forms simple chains or rings (§3.10 role consistency)	COMMITS

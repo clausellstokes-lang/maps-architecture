@@ -1,0 +1,37 @@
+diff --git a/plat/packages/kernel/src/tx/writers.ts b/plat/packages/kernel/src/tx/writers.ts
+index 13fa4ee48..b17cbe5bf 100644
+--- a/plat/packages/kernel/src/tx/writers.ts
++++ b/plat/packages/kernel/src/tx/writers.ts
+@@ -123,6 +123,12 @@ interface Found extends Routes {
+   readonly kls: readonly KnotLine[];
+ }
+ 
++/** The text of a key whose rows stand at more than one level, or null. */
++function twoLevels(p: Plat, chain: ChainRef): string | null {
++  const ls = [...new Set(rowsOfKey(p, roleId(chain.role), handleOf(p, chain.entity), 0).map((r) => p.roles.level[r]))].sort((a, b) => a - b);
++  return ls.length < 2 ? null : `(${chain.role}, ${chain.entity}) stands at ${ls.map((l) => `L${l}`).join(' and ')}: one key, one level (§3.4)`;
++}
++
+ /** The routes of edge pairs at `level` (`ends`: a cut's two ends, route vertices though finer; chains.ts `linesOfRuns`). */
+ function routesOf(p: Plat, pairs: readonly number[], level: Level, ends: readonly VertexId[]): Routes {
+   const runs = runsOfPairs(p, pairs);
+@@ -363,6 +369,8 @@ function removeEdgesIn(o: Overlay, ref: ChainRef | EdgeSetRef | StretchRef | Ver
+     return ok({ profiles: profiles.map((x) => ({ knotRole: x.knotRole })) }, warnings);
+   }
+   // A stretch.
++  const two = twoLevels(p, ref.chain);
++  if (two !== null) return err('E_LEVEL', two);
+   const sp = resolveStretch(p, t.key, ref);
+   if (!sp.ok) return err(sp.code, sp.detail);
+   const span = sp.value;
+@@ -465,6 +473,10 @@ function retypeEdgesIn(
+   const T = p.halfEdges;
+   const R = p.roles;
+   const warnings: Warning[] = [];
++  for (const c of [isStretch(ref) ? ref.chain : ref, ...(rekey === undefined ? [] : [{ role: isStretch(ref) ? ref.chain.role : ref.role, entity: rekey.to }])]) {
++    const two = rekey === undefined && !isStretch(ref) ? null : twoLevels(p, c as ChainRef);
++    if (two !== null) return err('E_LEVEL', two);
++  }
+   let span: Span | null = null;
+   let chain: ChainRef;
+   let pairs: number[];

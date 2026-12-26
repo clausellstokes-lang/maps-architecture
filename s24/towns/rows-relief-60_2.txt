@@ -1,0 +1,1 @@
+{"town":"relief-60:2","failed":"","by":{"district_bound@L1x2":68,"way@L1x2":2,"wall@L1x2":6,"setback@L1x2":3}}

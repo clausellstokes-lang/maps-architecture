@@ -1,0 +1,6 @@
+{"c":"-5203/constructive/1352","rows":[{"way":"way:6","npts":2,"cls":"S","verdict":"certified","text":"certified: (3908, 2463) → (796, 752) cut by (1961, 870)–(2033, 3188) L0 unsplittable","old":true,"noLeak":null}]}
+{"c":"-5407/mandatory/4984","rows":[{"way":"way:m","npts":8,"cls":"E","verdict":"certified","text":"certified: (1992, 438) → (361, 3081) cut by (1068, 1406)–(2469, 2338) L0 no seat","old":true,"noLeak":null}]}
+{"c":"-5623/mandatory/5156","rows":[{"way":"way:m","npts":7,"cls":"S","verdict":"certified","text":"certified: (3468, 1077) → (2683, 3816) cut by (3172, 2525)–(2112, 521) L1 no seat","old":true,"noLeak":null}]}
+{"c":"-5623/random/4863","rows":[{"way":"way:b0","npts":8,"cls":"S","verdict":"open","text":"open","old":false,"noLeak":false}]}
+{"c":"-5801/random/7792","rows":[{"way":"way:b1","npts":310,"cls":"E","verdict":"open","text":"open","old":false,"noLeak":false}]}
+{"c":"-6007/random/1315","rows":[{"way":"way:b1","npts":301,"cls":"E","verdict":"open","text":"open","old":false,"noLeak":false}]}

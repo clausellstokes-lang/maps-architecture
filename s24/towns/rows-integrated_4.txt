@@ -1,0 +1,1 @@
+{"town":"integrated:4","failed":"","by":{"district_bound@L1x2":57,"way@L1x2":5,"wall@L1x2":6}}

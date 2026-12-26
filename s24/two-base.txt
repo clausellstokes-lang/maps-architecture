@@ -1,0 +1,13 @@
+N-s14c-2: coarser over its own finer run
+  L1 c: ok
+  L3 x: ok
+  L2 x: ok | ENCODE THROWS Error: encodeArena: the rows of one level differ along a route edge of that level | SUITE "level-consistency: the vertex (1680, 1680) (L3), finer than its L1 edges, lies inside no single L2 run: their rows of level 2 differ ([28/2/0] and [])"
+finer beside its own coarser run, apart
+  L1 x: ok
+  L3 x: ok
+the same level again
+  L2 x: ok
+  L2 x: ok
+another role of the entity at another level
+  L2 x: ok
+  L3 x: ok
