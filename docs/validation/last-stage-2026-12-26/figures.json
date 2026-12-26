@@ -1,0 +1,13 @@
+{
+ "shift": "[237 towns: being counted; all 77 of the old list move]",
+ "base_beside": "103 runs in the 77 towns",
+ "base_short": "5 in the 77 towns",
+ "evidence": "On 260b53dd with S17's prototype the 77 towns of the old list have 75 runs of later roads (11.2 km, the longest 582 m) and 28 of first gate roads (4.2 km) beside the edge for 60 m or more: S17's joined roads take none of it away. TRIED (trial/edge-prototype.patch): 0 and 0, no road, no gate and no map lost, by eye on ten towns the roads leave the map where they first come to its edge.",
+ "q381": "On the base's 77 towns five ends stand 9 to 29 m short of the edge, river 21 among them; with the prototype none.",
+ "q302": "a counter in the trial, 77 towns, no road.",
+ "q394": "Six of 77 towns: flat 21 1 007 m for a reach of 850, river 21 968 for 850, relief-60 17 924 for 864, relief-60 28 and 60c 28 1 258 for 1 200, river 28 1 204 for 1 200.",
+ "loose": "the 77 towns' groups",
+ "bars": "[counted next]",
+ "q399": "[counted next] On river 30 two lanes before, none after, eight groups on both.",
+ "q403": "[counted next] On river 30 one stretch of 59 m before, none after."
+}

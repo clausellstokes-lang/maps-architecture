@@ -1,0 +1,167 @@
+diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
+index af02e32d0..6e57f7b96 100644
+--- a/plat/packages/layout/src/growth/boundary.ts
++++ b/plat/packages/layout/src/growth/boundary.ts
+@@ -911,15 +911,9 @@ export function traceStage(
+  */
+ export function planGates(kernel: Kernel, arena: PlatKey, water: WaterSet, crossings: readonly BoundaryCrossing[], outline: readonly LatticePoint[]): KernelResult<GatePlan> {
+   const wet = waterRings(water, kernel, arena);
+-  let plan: GatePlan | null = null;
+-  const probe = kernel.tx(l1Spec(arena, STAGES.S5), (o) => {
+-    const r = placeGateVertices(kernel, arena, o, crossings, outline, wet);
+-    if (!r.ok) return r;
+-    plan = r.value;
+-    return err('E_INVARIANT', 'S5a: the gate plan (a batch always rejected)');
+-  });
+-  if (plan === null) return err(probe.ok ? 'E_INVARIANT' : probe.code, `S5a: the gate vertices could not be put on their ways: ${probe.ok ? 'the plan was not made' : probe.detail}`);
+-  return ok(plan);
++  const plan = kernel.dryRun(l1Spec(arena, STAGES.S5), (o) => placeGateVertices(kernel, arena, o, crossings, outline, wet));
++  if (!plan.ok) return err(plan.code, `S5a: the gate vertices could not be put on their ways: ${plan.detail}`);
++  return ok(plan.value);
+ }
+ 
+ /** Where each crossing's gate vertex stands on its way: its point, the way's direction there, and the bridge it heads. */
+@@ -1307,7 +1301,8 @@ function withinTraceBatch(kernel: Kernel, before: (o: Overlay) => KernelResult<n
+       return r;
+     });
+   };
+-  return { kernel: Object.freeze({ ...kernel, tx }) as Kernel, batches: () => opened };
++  const dryRun = (): KernelResult<never> => err('E_INVARIANT', `${what} opened a dry run through S5a's seam, which arms exactly one callback batch (C-0452 (14))`);
++  return { kernel: Object.freeze({ ...kernel, tx, dryRun }) as Kernel, batches: () => opened };
+ }
+ 
+ /**
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index cec1e2e70..e6132f80b 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -68,6 +68,7 @@ import { loadWorkLimits, workLimitOf } from '@plat/tables';
+ import { S4_COUNTERS } from '../backbone/commit.js';
+ import { classGeometryCm, widthBandCm } from '../backbone/classify.js';
+ import { angleBetweenCdeg } from '../backbone/junctions.js';
++import { crossingOf } from '../backbone/graph.js';
+ import { routeGraph, routeLadder, type RouteGraph } from '../backbone/route.js';
+ import { finishChain, simplifyChain } from '../backbone/smooth.js';
+ import { frameEnds, heightsOf, simpleCourse, toEdge, type OutwardCourse, type S4Output } from '../backbone/stage.js';
+@@ -706,6 +707,8 @@ export function roadFault(pts: readonly LatticePoint[], start: LatticePoint, des
+     for (let j = i + 2; j + 1 < pts.length; j += 1) if (segmentsMeet(pts[i], pts[i + 1], pts[j], pts[j + 1])) return 'self';
+     if (i + 2 < pts.length && onSeg(pts[i], [pts[i + 1], pts[i + 2]])) return 'self';
+   }
++  // Nor does it come to itself within the attraction distance, as the insertion lays it (Q302).
++  if (crossingOf(pts) !== null) return 'self';
+   const box = boxOf(pts);
+   const near = (s: Seg): boolean => segBoxMeets(s, [box[0] - 1, box[1] - 1, box[2] + 1, box[3] + 1]);
+   const obs = obstacles.filter(near);
+@@ -1304,6 +1307,17 @@ function courses(
+     work.n += c.settled;
+     return c;
+   };
++  /** The frame's nodes with dry ground before the edge, or on it, and all where there are none: a road is led to these first (Q381). */
++  const dryRims = rims.filter((u) => {
++    const ends = frameEnds(pts[u], pts[u], site.frameRing, lattice.spacingCm);
++    return ends.length === 0 || ends.some((e) => !lattice.costs.water.faces.some((r) => segmentMeetsRing(r, pts[u], e.at)));
++  });
++  const ledTo = dryRims.length > 0 ? dryRims : rims;
++  /** The one of them nearest to a pick's bearing (ties: the lower node). */
++  const rimOf = (pick: MainRoadPick): number => {
++    const at = rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg);
++    return ledTo.reduce((a, b) => (d2(pts[b], pts[at]) < d2(pts[a], pts[at]) ? b : a));
++  };
+   /** A course up to where it comes to the map's edge (`toEdge`), its first `keep` nodes kept. */
+   const atEdge = (part: Part, keep: number): Part => ({ nodes: toEdge(part.nodes, lattice, keep), middles: part.middles });
+   // The nodes the roads' courses stand on: there a course keeps the node where its long step's line would leave it.
+@@ -1332,13 +1346,15 @@ function courses(
+     const openGround = openOn(ground);
+     const free = starts.filter((s) => (foot === null || foot[s.node] === 0) && !left.has(placeOf(cand[s.from].at)));
+     if (free.length === 0) return null;
+-    const bearing = rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg);
+-    let ends = rims.filter((v) => v === bearing || beside[v] !== 1);
++    const bearing = rimOf(pick);
++    let ends = ledTo.filter((v) => v === bearing || beside[v] !== 1);
+     let plain: Course | null = null;
+     // Where the road runs side by side with a standing one it tries the next node of the frame, `FORK_NEXT_CM` or more from those
+     // tried, at up to `OFF_ROADS_MOST` times its cost; where none of them keeps it clear, it stands as it is.
+     for (let tried = 0; tried < FORK_ENDS; tried += 1) {
+-      const to = nearestReached(lattice, free.map((s) => s.node), openGround, ends, bearing);
++      let to = nearestReached(lattice, free.map((s) => s.node), openGround, ends, bearing);
++      // Where the ground leads to none of them, any node of the frame beside no road.
++      if (to === -1 && tried === 0 && ledTo !== rims) to = nearestReached(lattice, free.map((s) => s.node), openGround, rims.filter((v) => v === bearing || beside[v] !== 1), bearing);
+       if (to === -1) break;
+       ends = ends.filter((v) => beside[v] !== 1 && d2(pts[v], pts[to]) >= FORK_NEXT_CM * FORK_NEXT_CM);
+       const r = forkTo(pick, outline, free, to, ground, again);
+@@ -1358,7 +1374,7 @@ function courses(
+     const { course, labelled } = forkCourse(lattice, free, to, openOn(ground), limit);
+     work.n += labelled;
+     if (course === null) return null;
+-    const { nodes, middles } = atEdge(calmed(atEdge(course, 1), ground, -1, -1), 1);
++    const { nodes, middles } = atEdge(calmed(atEdge(course, 3), ground, -1, -1), 3);
+     if (nodes.length < 3) return null;
+     // Its vertex is the one its node had before the stage's first road: no road of the same stage is left so.
+     const { from } = free.find((s) => s.node === nodes[0]) as ForkStart;
+@@ -1399,12 +1415,12 @@ function courses(
+     const offSources = (from: readonly number[]): number[] => (foot === null ? [] : from.filter((w) => foot[w] === 0));
+     // Outward at the radial bearing, else to the nearest frame (S3 (5)'s least-cost outward direction): off the foot first, and what
+     // is laid again of such a course keeps off it too.
+-    const rim = rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg);
++    const rim = rimOf(pick);
+     let plain: number[] | null = null;
+     const outward = (before: number): Part | null => {
+       const off = offFoot(outside);
+-      const free = clear([v], [rim], off, 'out') ?? clear([v], rims, off, 'out-frame');
+-      plain = free ?? search([v], [rim], outside, 'out') ?? search([v], rims, outside, 'out-frame');
++      const free = clear([v], [rim], off, 'out') ?? clear([v], ledTo, off, 'out-frame');
++      plain = free ?? search([v], [rim], outside, 'out') ?? search([v], ledTo, outside, 'out-frame') ?? (ledTo === rims ? null : search([v], rims, outside, 'out-frame'));
+       return plain === null ? null : atEdge(calmed(atEdge({ nodes: plain, middles: [] }, WAY_SPAN_NODES), free === null || off === null ? outside : off, before, -1), WAY_SPAN_NODES);
+     };
+     // The way out again, off the ground beside the roads that stand and to the node of the frame beside none that lies nearest to
+@@ -1413,7 +1429,7 @@ function courses(
+       const near = new Uint8Array(pts.length);
+       markBeside(lattice, near, [v]);
+       const factor = openOn(ground, clear, near);
+-      const to = nearestReached(lattice, [v], factor, rims.filter((w) => beside[w] !== 1), rim);
++      const to = nearestReached(lattice, [v], factor, ledTo.filter((w) => beside[w] !== 1), rim);
+       if (to === -1 || plain === null) return null;
+       const { course, labelled } = forkCourse(lattice, [{ node: v, price: 0 }], to, factor, limit);
+       work.n += labelled;
+@@ -1871,30 +1887,33 @@ function walledField(state: GrowthState, k: number, bank: Bank, held: Uint8Array
+   return fieldT(view, roads, T.a, state.pull === undefined ? {} : { pull: state.pull });
+ }
+ 
+-/** The last stage takes land at the far end of a bridge at most so long (cm; Q352). */
+-const TOWN_BEYOND_CM = 30_000;
++/** The last stage takes land at the far end of a bridge at most so long (cm; Q352, Q375): what its edge can span from both banks, less the lattice step it may lose at each. */
++function townBeyondCm(state: GrowthState): number {
++  return 2 * edgeReachCm(state.slice.site) - 2 * state.slice.lattice.spacingCm;
++}
+ 
+ /**
+  * What lies beyond the bounding rivers for long bridges alone (Q352): 1 on the nodes the standing roads' bridges lead to from the
+- * plaza, but not those of at most `TOWN_BEYOND_CM`; and the roads whose longer bridges lead there. Null where no node is such.
++ * plaza, but not those of at most `townBeyondCm`; and the roads whose longer bridges lead there. Null where no node is such.
+  */
+ function beyondLongBridges(state: GrowthState, bank: Bank): { nodes: Uint8Array; roads: LongBridge[] } | null {
+   const { lattice, deckOf, decks } = state.rg;
+   const { targets, offsets, weights } = lattice.graph;
++  const most = townBeyondCm(state);
+   const wayOver = new Map(state.ways.flatMap((w) => (w.bridge === undefined ? [] : [[w.bridge, w.id] as const])));
+   const lengths = decks.map((d) => (wayOver.has(d.id) ? Math.sqrt(d2(d.a, d.b)) : Infinity));
+-  const reached = (most: number): Uint8Array => {
+-    const open = weights.map((w, e) => (bank.shut[e] < Infinity || (deckOf[e] !== -1 && lengths[deckOf[e]] <= most) ? w : Infinity));
++  const reached = (upTo: number): Uint8Array => {
++    const open = weights.map((w, e) => (bank.shut[e] < Infinity || (deckOf[e] !== -1 && lengths[deckOf[e]] <= upTo) ? w : Infinity));
+     return reach(lattice, open, new Uint8Array(lattice.points.length).fill(1), fieldSources(lattice));
+   };
+-  if (!lengths.some((cm) => cm > TOWN_BEYOND_CM && cm < Infinity)) return null;
+-  const near = reached(TOWN_BEYOND_CM);
++  if (!lengths.some((cm) => cm > most && cm < Infinity)) return null;
++  const near = reached(most);
+   const nodes = reached(Number.MAX_VALUE).map((v, i) => (v === 1 && near[i] === 0 && lattice.water[i] === 0 ? 1 : 0));
+   // The decks that end there, in the plan's order.
+   const ends = new Set<number>();
+   for (let u = 0; u < nodes.length; u += 1) {
+     if (nodes[u] !== 1) continue;
+-    for (let e = offsets[u]; e < offsets[u + 1]; e += 1) if (bank.shut[e] === Infinity && lengths[deckOf[e]] > TOWN_BEYOND_CM && lengths[deckOf[e]] < Infinity) ends.add(deckOf[e]);
++    for (let e = offsets[u]; e < offsets[u + 1]; e += 1) if (bank.shut[e] === Infinity && lengths[deckOf[e]] > most && lengths[deckOf[e]] < Infinity) ends.add(deckOf[e]);
+   }
+   if (ends.size === 0) return null;
+   return { nodes, roads: [...ends].sort((a, b) => a - b).map((d) => ({ way: wayOver.get(decks[d].id) as Id, bridge: decks[d].id, widthM: quot(Math.round(lengths[d]), 100, 'length', 'a long bridge') })) };

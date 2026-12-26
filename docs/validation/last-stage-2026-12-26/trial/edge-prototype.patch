@@ -1,0 +1,132 @@
+diff --git a/plat/packages/layout/src/backbone/stage.ts b/plat/packages/layout/src/backbone/stage.ts
+index ea19c7c0..3f12b715 100644
+--- a/plat/packages/layout/src/backbone/stage.ts
++++ b/plat/packages/layout/src/backbone/stage.ts
+@@ -238,24 +238,23 @@ export function onGateSide(points: readonly RoutePoint[], spans: readonly { at:
+ /** Nearer to the frame than this in both axes (cm), a through-road's last point is brought onto it. */
+ const FRAME_REACH_CM = 100;
+ 
+-/** A road so many lattice steps from the frame or nearer runs beside it (see `toEdge`). */
+-const BESIDE_STEPS = 2;
+-/** More nodes than this beside the frame at a road's end are a run along the map's border, not the way out. */
+-const BESIDE_NODES = 8;
++/** A road that has come so near to the map's edge (cm) ends there (see `toEdge`). */
++const AT_EDGE_CM = 6_000;
+ 
+ /**
+- * A road that has come to the map's edge leaves the map there (c-03 S7): an outer course up to its first rim node; or, where its
+- * end runs beside the frame for more than `BESIDE_NODES` nodes, up to the first of them. Else a road whose own end lies
+- * farther along the border would run to it along the border. The first `keep` nodes, the gate's held corridor, always stay.
++ * A road that has come to the map's edge leaves the map there: an outer course up to its first node within `AT_EDGE_CM` of the
++ * frame, from the first on that lies farther in; `ends` says whether a road may end at a node, and where it may at none of the course
++ * it is cut at its first rim node. The first `keep` nodes, the gate's held corridor, always stay.
+  */
+-export function toEdge(nodes: readonly number[], lattice: Lattice, keep: number): number[] {
+-  const { points, rim, frame: f, spacingCm } = lattice;
+-  const beside = (n: number): boolean => Math.min(points[n].x - f.minX, f.maxX - points[n].x, points[n].y - f.minY, f.maxY - points[n].y) <= BESIDE_STEPS * spacingCm;
+-  let run = nodes.length;
+-  while (run > 0 && beside(nodes[run - 1])) run -= 1;
++export function toEdge(nodes: readonly number[], lattice: Lattice, keep: number, ends: (node: number, from: number) => boolean = () => true): number[] {
++  const { points, rim, frame: f } = lattice;
++  const beside = (n: number): boolean => rim[n] === 1 || Math.min(points[n].x - f.minX, f.maxX - points[n].x, points[n].y - f.minY, f.maxY - points[n].y) <= AT_EDGE_CM;
++  let from = 0;
++  while (from < nodes.length && beside(nodes[from])) from += 1;
++  if (from === nodes.length) from = 0;
++  for (let i = Math.max(from, keep - 1, 1); i < nodes.length; i += 1) if (beside(nodes[i]) && ends(nodes[i], nodes[i - 1])) return nodes.slice(0, i + 1);
+   const first = nodes.findIndex((n) => rim[n] === 1);
+-  const at = nodes.length - run > BESIDE_NODES ? Math.min(run, first === -1 ? run : first) : first;
+-  return at === -1 ? [...nodes] : nodes.slice(0, Math.max(at + 1, keep));
++  return first === -1 ? [...nodes] : nodes.slice(0, Math.max(first + 1, keep));
+ }
+ 
+ /** Farther than this many lattice steps along its last edge a road does not run on to the frame: it turns to the side nearest to it. */
+@@ -280,10 +279,19 @@ export function frameEnds(prev: LatticePoint, last: LatticePoint, frame: readonl
+   const d = unitOf({ x: last.x - prev.x, y: last.y - prev.y });
+   const f = d === null ? null : toFrame(last, d, frame);
+   const on = f === null ? null : ({ x: Math.round(f.x), y: Math.round(f.y) } as LatticePoint);
+-  const ends = on === null || far(on) === 0 || far(on) > FRAME_RUN_STEPS * spacingCm || (on.x === side.x && on.y === side.y) ? [side] : [on, side];
++  // Straight on, or, where that is far, as near to it as a way of twice the distance to the side allows (30 degrees to the side).
++  const ends = on === null || far(on) === 0 || (on.x === side.x && on.y === side.y) ? [side] : far(on) <= Math.max(FRAME_RUN_STEPS * spacingCm, 2 * far(side)) ? [on, side] : [aslant(last, side, d as { x: number; y: number }, xs, ys), side];
+   return ends.map((at) => ({ at, beyond: Math.abs(at.x - last.x) >= FRAME_REACH_CM || Math.abs(at.y - last.y) >= FRAME_REACH_CM }));
+ }
+ 
++/** The point on the frame a road that comes along `d` turns to from `last`: `side` moved on along the side by 1.7 times its distance, no farther than the corner. */
++function aslant(last: LatticePoint, side: LatticePoint, d: { x: number; y: number }, xs: readonly number[], ys: readonly number[]): LatticePoint {
++  const [x, y] = [side.x - last.x, side.y - last.y];
++  const s = Math.sign(x * d.y - y * d.x);
++  const within = (v: number, of: readonly number[]): number => Math.min(Math.max(Math.round(v), Math.min(...of)), Math.max(...of));
++  return { x: within(side.x - 1.7 * s * y, xs), y: within(side.y + 1.7 * s * x, ys) } as LatticePoint;
++}
++
+ /**
+  * The rim node nearest to the node `end` among those that the ground alone reaches from `from` (c-03 S7): over open edges
+  * inside `mask`, none of them along a deck. A node from which the last metres to the frame are `dry` goes before one from
+@@ -467,7 +475,7 @@ export function routesFromSlice(
+ 
+   /** `toEdge` for an outer course; a cut that falls in the middle of a bridge moves on to the bridge's far bank, for a road ends on no deck. */
+   function cutAtEdge(outer: readonly number[]): number[] {
+-    const cut = toEdge(outer, lattice, WAY_SPAN_NODES);
++    const cut = toEdge(outer, lattice, WAY_SPAN_NODES, (u, from) => frameEnds(pts[from], pts[u], site.frameRing, lattice.spacingCm).some((e) => !faces.some((ring) => segmentMeetsRing(ring, pts[u], e.at))));
+     const deck = crossingsOf(rg, outer).find((c) => c.before < cut.length - 1 && cut.length - 1 < c.after);
+     return deck === undefined ? cut : outer.slice(0, deck.after + 1);
+   }
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index bfaa6877..795c20f6 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -1304,8 +1304,18 @@ function courses(
+     work.n += c.settled;
+     return c;
+   };
++  /** May a road that comes from the node `from` end at the map's edge by the node `u`: is the ground before the edge dry there? */
++  const endsDry = (u: number, from: number): boolean => frameEnds(pts[from], pts[u], site.frameRing, lattice.spacingCm).some((e) => !lattice.costs.water.faces.some((r) => segmentMeetsRing(r, pts[u], e.at)));
++  /** The frame's nodes a road is led to: those with dry ground before the edge, and all where there are none (Q381). */
++  const dryRims = rims.filter((u) => endsDry(u, u));
++  const ledTo = dryRims.length > 0 ? dryRims : rims;
++  /** The one of them at a pick's bearing. */
++  const rimOf = (pick: MainRoadPick): number => {
++    const at = rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg);
++    return ledTo.reduce((a, b) => (d2(pts[b], pts[at]) < d2(pts[a], pts[at]) ? b : a));
++  };
+   /** A course up to where it comes to the map's edge (`toEdge`), its first `keep` nodes kept. */
+-  const atEdge = (part: Part, keep: number): Part => ({ nodes: toEdge(part.nodes, lattice, keep), middles: part.middles });
++  const atEdge = (part: Part, keep: number): Part => ({ nodes: toEdge(part.nodes, lattice, keep, endsDry), middles: part.middles });
+   // The nodes the roads' courses stand on: there a course keeps the node where its long step's line would leave it.
+   const stoodOn = new Set([...inwardCourses(slice), ...standingCourses(state)].flatMap((c) => c.nodes));
+   // An unwalled stage's: where its roads may part, the vertices one has left already, and the ground beside the roads.
+@@ -1332,8 +1342,8 @@ function courses(
+     const openGround = openOn(ground);
+     const free = starts.filter((s) => (foot === null || foot[s.node] === 0) && !left.has(placeOf(cand[s.from].at)));
+     if (free.length === 0) return null;
+-    const bearing = rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg);
+-    let ends = rims.filter((v) => v === bearing || beside[v] !== 1);
++    const bearing = rimOf(pick);
++    let ends = ledTo.filter((v) => v === bearing || beside[v] !== 1);
+     let plain: Course | null = null;
+     // Where the road runs side by side with a standing one it tries the next node of the frame, `FORK_NEXT_CM` or more from those
+     // tried, at up to `OFF_ROADS_MOST` times its cost; where none of them keeps it clear, it stands as it is.
+@@ -1399,12 +1409,12 @@ function courses(
+     const offSources = (from: readonly number[]): number[] => (foot === null ? [] : from.filter((w) => foot[w] === 0));
+     // Outward at the radial bearing, else to the nearest frame (S3 (5)'s least-cost outward direction): off the foot first, and what
+     // is laid again of such a course keeps off it too.
+-    const rim = rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg);
++    const rim = rimOf(pick);
+     let plain: number[] | null = null;
+     const outward = (before: number): Part | null => {
+       const off = offFoot(outside);
+-      const free = clear([v], [rim], off, 'out') ?? clear([v], rims, off, 'out-frame');
+-      plain = free ?? search([v], [rim], outside, 'out') ?? search([v], rims, outside, 'out-frame');
++      const free = clear([v], [rim], off, 'out') ?? clear([v], ledTo, off, 'out-frame');
++      plain = free ?? search([v], [rim], outside, 'out') ?? search([v], ledTo, outside, 'out-frame') ?? (ledTo === rims ? null : search([v], rims, outside, 'out-frame'));
+       return plain === null ? null : atEdge(calmed(atEdge({ nodes: plain, middles: [] }, WAY_SPAN_NODES), free === null || off === null ? outside : off, before, -1), WAY_SPAN_NODES);
+     };
+     // The way out again, off the ground beside the roads that stand and to the node of the frame beside none that lies nearest to
+@@ -1413,7 +1423,7 @@ function courses(
+       const near = new Uint8Array(pts.length);
+       markBeside(lattice, near, [v]);
+       const factor = openOn(ground, clear, near);
+-      const to = nearestReached(lattice, [v], factor, rims.filter((w) => beside[w] !== 1), rim);
++      const to = nearestReached(lattice, [v], factor, ledTo.filter((w) => beside[w] !== 1), rim);
+       if (to === -1 || plain === null) return null;
+       const { course, labelled } = forkCourse(lattice, [{ node: v, price: 0 }], to, factor, limit);
+       work.n += labelled;

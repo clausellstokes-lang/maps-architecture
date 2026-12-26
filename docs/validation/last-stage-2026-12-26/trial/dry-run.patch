@@ -1,0 +1,33 @@
+diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
+index af02e32d..6e57f7b9 100644
+--- a/plat/packages/layout/src/growth/boundary.ts
++++ b/plat/packages/layout/src/growth/boundary.ts
+@@ -911,15 +911,9 @@ export function traceStage(
+  */
+ export function planGates(kernel: Kernel, arena: PlatKey, water: WaterSet, crossings: readonly BoundaryCrossing[], outline: readonly LatticePoint[]): KernelResult<GatePlan> {
+   const wet = waterRings(water, kernel, arena);
+-  let plan: GatePlan | null = null;
+-  const probe = kernel.tx(l1Spec(arena, STAGES.S5), (o) => {
+-    const r = placeGateVertices(kernel, arena, o, crossings, outline, wet);
+-    if (!r.ok) return r;
+-    plan = r.value;
+-    return err('E_INVARIANT', 'S5a: the gate plan (a batch always rejected)');
+-  });
+-  if (plan === null) return err(probe.ok ? 'E_INVARIANT' : probe.code, `S5a: the gate vertices could not be put on their ways: ${probe.ok ? 'the plan was not made' : probe.detail}`);
+-  return ok(plan);
++  const plan = kernel.dryRun(l1Spec(arena, STAGES.S5), (o) => placeGateVertices(kernel, arena, o, crossings, outline, wet));
++  if (!plan.ok) return err(plan.code, `S5a: the gate vertices could not be put on their ways: ${plan.detail}`);
++  return ok(plan.value);
+ }
+ 
+ /** Where each crossing's gate vertex stands on its way: its point, the way's direction there, and the bridge it heads. */
+@@ -1307,7 +1301,8 @@ function withinTraceBatch(kernel: Kernel, before: (o: Overlay) => KernelResult<n
+       return r;
+     });
+   };
+-  return { kernel: Object.freeze({ ...kernel, tx }) as Kernel, batches: () => opened };
++  const dryRun = (): KernelResult<never> => err('E_INVARIANT', `${what} opened a dry run through S5a's seam, which arms exactly one callback batch (C-0452 (14))`);
++  return { kernel: Object.freeze({ ...kernel, tx, dryRun }) as Kernel, batches: () => opened };
+ }
+ 
+ /**

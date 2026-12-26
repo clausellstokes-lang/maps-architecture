@@ -1,0 +1,136 @@
+diff --git a/plat/packages/layout/src/growth/clusters.ts b/plat/packages/layout/src/growth/clusters.ts
+index 798869c3..9fd72317 100644
+--- a/plat/packages/layout/src/growth/clusters.ts
++++ b/plat/packages/layout/src/growth/clusters.ts
+@@ -56,6 +56,10 @@ const ROAD_LEFT_CM = 6_000;
+ const LEAVES_DEG = [60, 120] as const;
+ const KNEE_DEG = 20;
+ const BEND_DEG = 25;
++/** A lane runs through a suburb for no more than this (cm): where it would, it leaves its road farther out. */
++const ACROSS_CM = 2_000;
++const ACROSS = 'across a suburb';
++const FARTHER_CM = 2_000;
+ /** The longest lane whose plots begin off its road (cm), and how far its suburb's flank is looked for. */
+ const LANE_CM = 65_000;
+ const FLANK_CM = 50_000;
+@@ -486,13 +490,14 @@ function onRoad(plan: ClusterPlan, road: RoadOut): Place | string {
+ }
+ 
+ /** A cluster on a side lane of its own, on the side of the road its numbers say (`flip`: the other), or why it has no place there. */
+-function onLane(plan: ClusterPlan, road: RoadOut, outline: readonly XY[], flip: boolean): Place | string {
+-  if (plan.atCm > road.endCm) return 'past the road';
+-  const p = road.arc.at(plan.atCm);
+-  const dir = turned(road.arc.along(plan.atCm), (flip ? -1 : 1) * plan.lane.side * plan.lane.deg);
++function onLane(plan: ClusterPlan, road: RoadOut, outline: readonly XY[], flip: boolean, atCm = plan.atCm): Place | string {
++  if (atCm > road.endCm) return 'past the road';
++  const p = road.arc.at(atCm);
++  const dir = turned(road.arc.along(atCm), (flip ? -1 : 1) * plan.lane.side * plan.lane.deg);
+   // Through a suburb its plots begin beyond that suburb's flank, read along the lane's first direction.
+   let flank = 0;
+   for (let v = 500; v <= FLANK_CM; v += 500) if (insideRing(outline, plus(p, dir, v), true)) flank = v;
++  if (flank > ACROSS_CM) return ACROSS;
+   const long = plan.lengthCm;
+   let begin = flank === 0 ? 0 : flank + plan.gapCm;
+   if (plan.kind === 'wedge') begin = Math.max(begin, plan.offCm - long * 0.5);
+@@ -503,8 +508,12 @@ function onLane(plan: ClusterPlan, road: RoadOut, outline: readonly XY[], flip:
+   const middle = plus(start, then, long * 0.5);
+   const end = plus(middle, turned(then, plan.lane.bendDeg), long * 0.5);
+   const core = arcOf([start, middle, end]);
++  const bare = arcOf([p, knee, start]);
++  let across = 0;
++  if (begin > 0) for (let v = 250; v < bare.length; v += 500) if (insideRing(outline, bare.at(v), true)) across += 500;
++  if (across > ACROSS_CM) return ACROSS;
+   const strips = stripsOf(plan, core, OVER_LANE_CM);
+-  return { atCm: plan.atCm, core, strips, landCm2: landOfStrips(strips), lanes: [begin === 0 ? [p, middle, end] : [p, knee, middle, end]], bare: begin === 0 ? null : [p, knee, start] };
++  return { atCm, core, strips, landCm2: landOfStrips(strips), lanes: [begin === 0 ? [p, middle, end] : [p, knee, middle, end]], bare: begin === 0 ? null : [p, knee, start] };
+ }
+ 
+ /** The loose clusters of a stage (see the header). */
+@@ -608,10 +617,17 @@ export function looseClusters(input: ClustersInput): ClustersReport {
+     let passed = 0;
+     const road = open.find((r) => (passed += r.weight) > u[1] * sum) ?? open[open.length - 1];
+     let got = laid(row, plan, road, lane ? onLane(plan, road, outline, false) : onRoad(plan, road));
+-    // A lane that finds no place on its side of the road is tried on the other with the same numbers.
+-    if (lane && typeof got === 'string') {
+-      const other = laid(row, plan, road, onLane(plan, road, outline, true));
+-      if (typeof other !== 'string') got = other;
++    // A lane that finds no place on its side of the road is tried on the other with the same numbers, and one that would cross a
++    // suburb farther out on its road, step by step, on its own side first.
++    if (lane) {
++      for (let atCm = plan.atCm; typeof got === 'string' && atCm <= road.endCm; atCm += FARTHER_CM) {
++        const places = [false, true].map((flip) => onLane(plan, road, outline, flip, atCm));
++        for (const place of places) if (typeof got === 'string') {
++          const next = laid(row, plan, road, place);
++          if (typeof next !== 'string') got = next;
++        }
++        if (!places.includes(ACROSS)) break;
++      }
+     }
+     if (typeof got === 'string') fell.push({ row, kind, why: got });
+     else list.push(got);
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index acdaedfd..33f6e68c 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -2041,7 +2041,42 @@ function outsideWall(state: GrowthState, ground: Field, k: number, wall: readonl
+   });
+   const field = ribbonField(ground, enclosure, courses, stageA(site, k - 1), weights, reaches);
+   const asked = { enclosure, spanReachCm: edgeReachCm(site) };
+-  let boundary: StageBoundary = { ...stageBoundary(field, k, site.land, asked), ribbon: true };
++  /** The nodes that end a chain of single ones: outside the enclosure, no row's, with at most one chosen neighbour. */
++  const tails = (chosen: Uint8Array, keep: ReadonlySet<number>): number[] => {
++    const out: number[] = [];
++    const stand = chosen.slice();
++    const queue = [...stand.keys()];
++    for (let q = 0; q < queue.length; q += 1) {
++      const u = queue[q];
++      if (stand[u] !== 1 || enclosure[u] === 1 || keep.has(u)) continue;
++      const by = [0, 1, 2, 3, 4, 5].map((d) => lattice.adjacency[6 * u + d]).filter((v) => v !== -1 && stand[v] === 1);
++      if (by.length > 1) continue;
++      stand[u] = 0;
++      out.push(u);
++      queue.push(...by);
++    }
++    return out;
++  };
++  const barred = new Set<number>();
++  /** The stage's edge over a field; a suburb's tail one node wide is no land, and its hectares are taken elsewhere. */
++  const edged = (of: Field, over: typeof asked & { lessCm2?: number }, keep: readonly number[]): { b: StageBoundary; of: Field } => {
++    const kept = new Set(keep);
++    const T = of.T.slice();
++    for (const u of barred) if (!kept.has(u)) T[u] = Infinity;
++    const now: Field = { ...of, T };
++    let b = stageBoundary(now, k, site.land, over);
++    for (let turn = 0; turn < 6 && !b.folded; turn += 1) {
++      const t = tails(b.set.selected, kept);
++      if (t.length === 0) break;
++      for (const u of t) {
++        T[u] = Infinity;
++        barred.add(u);
++      }
++      b = stageBoundary(now, k, site.land, over);
++    }
++    return { b, of: now };
++  };
++  let boundary: StageBoundary = { ...edged(field, asked, []).b, ribbon: true };
+   let rows: RowsReport = { chance: even(cells.pair('gateLaw', 'lotsChance'), rowDraw[0]), stretches: [], rows: [] };
+   let clusters: ClustersReport = { wanted: 0, clusters: [], fell: [] };
+   let held: readonly number[] = [];
+@@ -2057,7 +2092,7 @@ function outsideWall(state: GrowthState, ground: Field, k: number, wall: readonl
+     if (held.length > 0) {
+       source = { ...field, T: field.T.slice() };
+       for (const u of held) source.T[u] = 0;
+-      boundary = { ...stageBoundary(source, k, site.land, asked), ribbon: true };
++      boundary = { ...edged(source, asked, held).b, ribbon: true };
+     }
+     clusters = looseClusters({
+       kernel, lattice, wall, outline: boundary.set.outline, lanes: along.lanes, askedCm2, ways, courses,
+@@ -2066,7 +2101,7 @@ function outsideWall(state: GrowthState, ground: Field, k: number, wall: readonl
+     });
+     let lessCm2 = 0;
+     for (const c of clusters.clusters) lessCm2 += c.landCm2;
+-    if (lessCm2 > 0) boundary = { ...stageBoundary(source, k, site.land, { ...asked, lessCm2 }), ribbon: true };
++    if (lessCm2 > 0) boundary = { ...edged(source, { ...asked, lessCm2 }, held).b, ribbon: true };
+     boundary = withClusters(boundary, along.lanes, clusters.clusters);
+   }
+   // Each road's land, and how far from its gate it lies.
