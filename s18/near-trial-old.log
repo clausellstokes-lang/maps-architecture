@@ -1,0 +1,8 @@
+towns-flat.test.ts      × flat 8 36421ms
+towns-flat.test.ts       Tests  1 failed | 10 passed (11)
+towns-river.test.ts      × river 1 51860ms
+towns-river.test.ts      × river 8 50688ms
+towns-river.test.ts       Tests  2 failed | 9 passed (11)
+towns-relief-60.test.ts      × relief-60 4 10872ms
+towns-relief-60.test.ts      × relief-60 8 28217ms
+towns-relief-60.test.ts       Tests  2 failed | 9 passed (11)

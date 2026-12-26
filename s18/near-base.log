@@ -1,0 +1,6 @@
+towns-flat.test.ts       Tests  11 passed (11)
+towns-river.test.ts      × river 8 51169ms
+towns-river.test.ts       Tests  1 failed | 10 passed (11)
+towns-relief-60.test.ts      × relief-60 8 30455ms
+towns-relief-60.test.ts      × together: rows on most, five or more clusters a town, 0.05 to 0.12 of the land outside at the middle 5ms
+towns-relief-60.test.ts       Tests  2 failed | 9 passed (11)

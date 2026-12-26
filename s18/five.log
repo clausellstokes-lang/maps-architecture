@@ -1,0 +1,13 @@
+relief-60 52 0 SIX=1 6.9s {"S1":847,"S3":1835,"S4":1011,"S5":2391,"S6":709} walls 8+0 off0 
+river 52 0 SIX=1 7.3s {"S1":802,"S3":2008,"S4":876,"S5":2785,"S6":634} walls 8+0 off0 
+flat 21 0 SIX=1 9.5s {"S1":220,"S3":1207,"S4":538,"S5":6850,"S6":578} walls 5+0 off0 8+0 off0 
+river 21 0 SIX=1 12.2s {"S1":964,"S3":1583,"S4":668,"S5":8127,"S6":662} walls 5+0 off0 8+0 off0 
+relief-3000 6 0 SIX=1 16.5s {"S1":1416,"S3":2966,"S4":554,"S5":10387,"S6":1005} walls 3+0 off0 8+0 off1 
+ALL DONE
+ALL DONE
+relief-60 52 0 SIX=1 7.4s {"S1":870,"S3":1959,"S4":1062,"S5":2630,"S6":766} walls 8+0 off0 
+river 52 0 SIX=1 7.6s {"S1":801,"S3":2166,"S4":947,"S5":2843,"S6":729} walls 8+0 off0 
+ALL DONE
+relief-60 52 0 SIX=1 7.3s {"S1":887,"S3":1871,"S4":1012,"S5":2636,"S6":756} walls 8+0 off0 
+river 52 0 SIX=1 7.7s {"S1":847,"S3":2214,"S4":947,"S5":2851,"S6":700} walls 8+0 off0 
+ALL DONE

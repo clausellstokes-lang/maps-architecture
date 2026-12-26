@@ -1,0 +1,6 @@
+relief-3000 5
+river 30
+flat 28
+flat 21
+river 21
+river 57

@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/s18-trial/plat
+
+ ❯ |layout| test/growth/s5cd/trim.test.ts (43 tests | 3 failed) 41624ms
+   ❯ the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) (2)
+     × the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand 13331ms
+     × the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand 19771ms
+   ❯ the trim on a town whose street it read from the wrong end (Q247) (1)
+     × flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more 8033ms
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 3 failed) 106569ms
+   ❯ S5a / S5b on the CITY fixture (7)
+     × the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 10841ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     × N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 3023ms
+     × a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2) 3777ms
+ ❯ |layout| test/growth/s5ab/later-roads.test.ts (16 tests | 1 failed) 68248ms
+   ❯ an unwalled stage keeps the floor (§4.4 S5b) (6)
+     × a re-draw is measured against the picks still to be laid, as against the crossings and the roads laid 7449ms
+ ❯ |layout| test/growth/s5ab/later-bank.test.ts (25 tests | 6 failed) 199168ms
+   ❯ no river bounds the later walls: every stage as recorded (8)
+     × flat CITY 1 12879ms
+     × flat CITY 2 4074ms
+     × flat CITY 3 14519ms
+     × river CITY 1 16267ms
+     × river CITY 2 4392ms
+     × river CITY 4 5370ms
+ ❯ |layout| test/growth/s5cd/city.test.ts (11 tests | 3 failed) 44971ms
+   ❯ S5 on the flat fixture (5)
+     × seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in their stage, no wall crossed, records = arena 4400ms
+     × seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in their stage, no wall crossed, records = arena 2839ms
+     × seed 1 {}: streets in their stage, no wall crossed, records = arena 18944ms
+ ❯ |layout| test/growth/s5ab/shared-towns.test.ts (14 tests | 3 failed) 289116ms
+   ❯ two walls on one bank share one line (LINE 1) (4)
+     × no place of a later road on the stretch nor within 60 m of its ends, and none of the stage's roads between it and the older wall 10805ms
+     × what its course is asked: the crossings off the stretch, the plaza alone for a core, the river and the older wall in `apart`; where the walls stand 160 m apart, what it was asked before, and the same wall 16556ms
+   ❯ towns of the base's own families (5)
+     × a town of 30 ha whose larger edge would hold far more than was asked keeps its first one, the land by the older wall outside the later 1160ms
+ ❯ |layout| test/growth/s5ab/later-course.test.ts (15 tests | 4 failed) 210954ms
+   ❯ a later wall is laid by its course (§4.4 S5a *Trace*) (8)
+     × relief-3000 at CITY, seed 8: the road that crosses it once more has no gate on this wall 50190ms
+     × relief-3000 at CITY, seed 1: a road runs 2.8 m along the wall into its gate, and is not counted 48884ms
+     × relief-3000 at CITY, seed 29: a road the insertion laid along the wall for 11 m passes it nowhere 34171ms
+   ❯ where the course is not taken the stage is traced on its edge (7)
+     × two gates of one road that find the same crossing, relief-3000 at CITY, seed 11: a gate each, on the edge 26681ms
+ ❯ |layout| test/districts/integration.test.ts (4 tests | 1 failed) 34347ms
+   ❯ S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2) (1)
+     × river at seed 2 (900 ha, 30 ha walled in two walls): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed 17300ms
+ ❯ |layout| test/growth/s5cd/rim.test.ts (5 tests | 5 failed) 24816ms
+   ❯ S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for four times its land) (2)
+     × the trim runs on the rim's record, which holds provisional streets, each on its own one-armed `end` row 9ms
+     × the trim cuts each at the GROWN boundary and leaves none provisional; the prune then takes the short dangling ones 10ms
+   ❯ S5d's rim: a street of several steps keeps the part on its main road (Q247) (3)
+     × seed 28: way:23 5230ms
+     × seed 54: way:23 5928ms
+     × seed 31: `way:55`, a lane that the trim cuts to 32 cm, stays: for their length secondaries alone are pruned (N-s8c-4) 5024ms
+ ❯ |layout| test/growth/s5cd/seeds.test.ts (3 tests | 3 failed) 21271ms
+   ❯ Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect (3)
+     × seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 10214ms
+     × seed 3: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 6811ms
+     × seed 6: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 4244ms
