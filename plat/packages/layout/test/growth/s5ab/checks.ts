@@ -4,9 +4,10 @@
 // land a walled stage's rounded set holds itself, that set's outline round and outside the last wall, its wall the line of
 // its course; and of the later roads, how far apart they leave and that none crosses its stage's edge twice. Since S10: the
 // field of a ribbon, recomputed here, its count and its crossings on the edge before it; where a forked road starts and that it
-// meets its stage's edge nowhere; and that no two roads of an unwalled stage leave one vertex. Since S15 a ribbon's field is shared among
+// meets its stage's edge nowhere; and that no two roads of a stage leave one vertex. Since S15 a ribbon's field is shared among
 // its roads by the numbers of the town's own stream, both read here anew; it stands at 0 on the rows' nodes, and the loose clusters'
-// land is off what the threshold is asked for.
+// land is off what the threshold is asked for. Since S17 a later road ends at the frame or, in a T, on a vertex of a main road that
+// stood before it, outside its stage's edge; no two of a stage start or end in one vertex.
 import { CONCERNS, createRng, STAGES, type StageId } from '@plat/kernel';
 import { fieldT, levelSet, type GrowthStage, type Site } from '../../../src/index.js';
 import { area, cross, insideRing, lengthInside, meetings, ringDist, roleEdges, segDist, verticesWith, type Grown } from './support.js';
@@ -37,8 +38,8 @@ export function violations(g: Grown): string[] {
   const standing = coursesOf(g);
   for (const st of growth.stages) {
     if (st.k === 1) continue;
-    const leaves = st.roads.map((r) => `${String(r.from.at.x)},${String(r.from.at.y)}`);
-    if (!st.walled && new Set(leaves).size < leaves.length) say(`stage ${String(st.k)}: two of its roads leave one vertex`);
+    const leaves = st.roads.flatMap((r) => [r.from.at, ...(r.to === undefined ? [] : [r.to.at])]).map((p) => `${String(p.x)},${String(p.y)}`);
+    if (new Set(leaves).size < leaves.length) say(`stage ${String(st.k)}: two of its roads leave one vertex`);
     const b = st.boundary;
     if (b === null) {
       if (st.foldedInto === null) say(`stage ${String(st.k)}: no boundary and not folded`);
@@ -174,21 +175,32 @@ export function violations(g: Grown): string[] {
       const fromEdges = wayEdges.get(r.from.way) ?? [];
       if (!fromEdges.some(([a, q]) => (a.x === from.x && a.y === from.y) || (q.x === from.x && q.y === from.y))) say(`${w.id}: its junction (${String(from.x)}, ${String(from.y)}) is no vertex of ${r.from.way}`);
       if (insideRing(prevWall, from) || ringDist(from, prevWall) <= clearCm) say(`${w.id}: its junction lies inside the previous wall or within ${String(clearCm)} cm of it`);
-      // To the frame at its bearing (§4.4 S5b): the lattice course ends at the rim node the radial bearing from its
+      // To the frame at its bearing (§4.4 S5b), or on a standing main road (M0-c-04 S17): the lattice course ends at the rim node the radial bearing from its
       // destination meets — or, having come to the map's edge before that node, at the first rim node on its way or where a run
-      // along the border would begin, at most 1.5 km from it (c-03 S7) —, unless that route found none and the nearest frame was
+      // along the border would begin, at most 1.5 km from it (c-03 S7), a fork's 2 km more for the eight nodes it may try —, unless that route found none and the nearest frame was
       // taken (its `unserved` rung on the route `s5b:<k>/<pick>/out` recorded: the fallback named).
-      const rimEnd = r.nodes[r.nodes.length - 1];
-      const endAt = lattice.points[rimEnd];
-      const { minX, maxX, minY, maxY } = lattice.frame;
-      if (Math.min(endAt.x - minX, maxX - endAt.x, endAt.y - minY, maxY - endAt.y) > 2 * lattice.spacingCm) say(`${w.id}: its course ends at node ${String(rimEnd)}, not at the map's edge`);
-      const atBearing = rimAt(lattice, r.pick.at, r.pick.bearingCdeg);
-      const fellBack = growth.report.rungs.some((x) => x.route === `s5b:${String(st.k)}/${String(r.pick.ordinal)}/out` && x.rung === 'unserved');
-      const cut = r.nodes.slice(0, -1).every((i) => lattice.rim[i] !== 1) && Math.hypot(endAt.x - lattice.points[atBearing].x, endAt.y - lattice.points[atBearing].y) <= 150_000;
-      if (rimEnd !== atBearing && !cut && !fellBack) say(`${w.id}: its course ends at rim node ${String(rimEnd)}, not ${String(atBearing)} at its bearing ${String(r.pick.bearingCdeg)}, and no fallback is recorded`);
+      if (r.to === undefined) {
+        const rimEnd = r.nodes[r.nodes.length - 1];
+        const endAt = lattice.points[rimEnd];
+        const { minX, maxX, minY, maxY } = lattice.frame;
+        if (Math.min(endAt.x - minX, maxX - endAt.x, endAt.y - minY, maxY - endAt.y) > 2 * lattice.spacingCm) say(`${w.id}: its course ends at node ${String(rimEnd)}, not at the map's edge`);
+        const atBearing = rimAt(lattice, r.pick.at, r.pick.bearingCdeg);
+        const fellBack = growth.report.rungs.some((x) => x.route === `s5b:${String(st.k)}/${String(r.pick.ordinal)}/out` && x.rung === 'unserved');
+        const cut = r.nodes.slice(0, -1).every((i) => lattice.rim[i] !== 1) && Math.hypot(endAt.x - lattice.points[atBearing].x, endAt.y - lattice.points[atBearing].y) <= (r.forked ? 350_000 : 150_000);
+        if (rimEnd !== atBearing && !cut && !fellBack) say(`${w.id}: its course ends at rim node ${String(rimEnd)}, not ${String(atBearing)} at its bearing ${String(r.pick.bearingCdeg)}, and no fallback is recorded`);
+      } else {
+        // On a main road that stood before it: a vertex of its line, outside the edge and 60 m or more from it (the outline before a
+        // re-drawn place turned it about itself: 100 cm).
+        const end = r.to;
+        const on = growth.ways.find((x) => x.id === end.way);
+        if (on === undefined || (on.class !== 'primary' && on.class !== 'through') || Number(end.way.slice(4)) >= Number(w.id.slice(4))) say(`${w.id}: ends on ${end.way}, no main road that stood before it`);
+        if (r.forked) say(`${w.id}: a forked road ends on ${end.way}`);
+        if (!(wayEdges.get(end.way) ?? []).some((e) => e.some((p) => p.x === end.at.x && p.y === end.at.y))) say(`${w.id}: its end (${String(end.at.x)}, ${String(end.at.y)}) is no vertex of ${end.way}`);
+        if (insideRing(b.set.outline, end.at) || ringDist(end.at, b.set.outline) < 6_000 - 100) say(`${w.id}: ends inside its stage's edge or within 60 m of it`);
+      }
       // C-0244 (6): an S5b road meets the other ways only at a junction vertex — its own T junction on the way it leaves,
       // or a later road's T junction on it (no unrecorded X junction).
-      const tees = new Set(growth.stages.flatMap((s) => s.roads.map((x) => `${String(x.from.at.x)},${String(x.from.at.y)}`)));
+      const tees = new Set(growth.stages.flatMap((s) => s.roads.flatMap((x) => [x.from.at, ...(x.to === undefined ? [] : [x.to.at])]).map((p) => `${String(p.x)},${String(p.y)}`)));
       for (const [other, oe] of wayEdges) {
         if (other === w.id) continue;
         const off = new Set<string>();
@@ -207,7 +219,7 @@ export function violations(g: Grown): string[] {
       else {
         const e = jEnd[0];
         const f = lattice.frame;
-        if (Math.min(e.x - f.minX, f.maxX - e.x, e.y - f.minY, f.maxY - e.y) > 100) say(`${w.id}: its end (${String(e.x)}, ${String(e.y)}) is not on the frame`);
+        if (r.to !== undefined ? e.x !== r.to.at.x || e.y !== r.to.at.y : Math.min(e.x - f.minX, f.maxX - e.x, e.y - f.minY, f.maxY - e.y) > 100) say(`${w.id}: its end (${String(e.x)}, ${String(e.y)}) is not on the frame, nor where it ends on a road`);
       }
       for (const [eid, wedges] of wallEdges) {
         const ownTrace = st.trace !== null && eid === st.trace.enceinte.id;
