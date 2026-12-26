@@ -1,0 +1,40 @@
+towns 23 refused [] '0' is the stored bound alone 23 two runs one digest 23
+===== L moved ['relief3000 20 rings=drawn', 'relief3000 25 rings=drawn', 'relief3000 6 rings=drawn', 'relief3000 6 rings=drawn coarse=1', 'relief60 36 rings=drawn']
+## relief3000 20 rings=drawn bound m2 262900 inside 16 -> 15 N_d 16 outside 10 -> 10 least inside 65 -> 34017 pieces 0 unowned 0
+   goes [49, 6, 29.1, 65, 'scrap'] at [-175, 338] width 2.3 its borders {'d6|1': 29.1, 'd1|130': 27} into ['remainder', 755617, 1] at [-306, 321] -> [755682, 2] over top+floor by 492782 where it was over by 492717
+   ONLY BY ITS SCRAP [(6, 755617, 755682)] merges gone [] kinds changed []
+## relief3000 25 rings=drawn bound m2 257300 inside 16 -> 15 N_d 16 outside 7 -> 7 least inside 1 -> 10216 pieces 0 unowned 0
+   goes [40, 0, 4.6, 1, 'scrap'] at [425, -64] width 0.2 its borders {'d0|2': 4.6} into ['market', 359458, 1] at [90, -19] -> [359459, 2] over top+floor by 102159 where it was over by 102158
+   ONLY BY ITS SCRAP [(0, 359458, 359459)] merges gone [] kinds changed []
+## relief3000 6 rings=drawn bound m2 258300 inside 17 -> 17 N_d 16 outside 11 -> 11 least inside 121 -> 19416 pieces 0 unowned 0
+   goes [20, 0, 37, 121, 'scrap'] at [-155, -351] width 3.5 its borders {'d0|1': 37, 'd11|130': 31.1} into ['market', 326065, 1] at [-19, -62] -> [326186, 2] over top+floor by 67886 where it was over by 67765
+   MOVES IN ANOTHER WAY [(0, 326065, 326186), (10, 192555, 108304)] merges gone [[15, 10, 400, 84252, 'count']] kinds changed [(7, 'central', 'craft'), (10, 'craft', 'central')]
+## relief3000 6 rings=drawn coarse=1 bound m2 258300 inside 17 -> 17 N_d 16 outside 11 -> 11 least inside 121 -> 19416 pieces 0 unowned 0
+   goes [20, 0, 37, 121, 'scrap'] at [-155, -351] width 3.5 its borders {'d0|1': 37, 'd11|130': 31.1} into ['market', 326065, 1] at [-19, -62] -> [326186, 2] over top+floor by 67886 where it was over by 67765
+   MOVES IN ANOTHER WAY [(0, 326065, 326186), (10, 192555, 108304)] merges gone [[15, 10, 400, 84252, 'count']] kinds changed [(7, 'central', 'craft'), (10, 'craft', 'central')]
+## relief60 36 rings=drawn bound m2 261500 inside 16 -> 16 N_d 16 outside 24 -> 23 least inside 16393 -> 16393 pieces 0 unowned 0
+   goes [47, 31, 47.7, 90, 'scrap'] at [-1773, 613] width 3.8 its borders {'d31|0': 47.7} into ['leftover', 280778, 1] at [-1415, 468] -> [280869, 2] over top+floor by 19369 where it was over by 19278
+   ONLY BY ITS SCRAP [(31, 280778, 280869)] merges gone [] kinds changed []
+===== S moved ['relief3000 20 rings=drawn', 'relief3000 25 rings=drawn', 'relief3000 6 rings=drawn', 'relief3000 6 rings=drawn coarse=1', 'relief60 36 rings=drawn']
+## relief3000 20 rings=drawn bound m2 262900 inside 16 -> 15 N_d 16 outside 10 -> 10 least inside 65 -> 34017 pieces 0 unowned 0
+   goes [49, 6, 29.1, 65, 'street'] at [-175, 338] width 2.3 its borders {'d6|1': 29.1, 'd1|130': 27} into ['remainder', 755617, 1] at [-306, 321] -> [755682, 2] over top+floor by 492782 where it was over by 492717
+   ONLY BY ITS SCRAP [(6, 755617, 755682)] merges gone [] kinds changed []
+## relief3000 25 rings=drawn bound m2 257300 inside 16 -> 15 N_d 16 outside 7 -> 7 least inside 1 -> 10216 pieces 0 unowned 0
+   goes [40, 0, 4.6, 1, 'scrap'] at [425, -64] width 0.2 its borders {'d0|2': 4.6} into ['market', 359458, 1] at [90, -19] -> [359459, 2] over top+floor by 102159 where it was over by 102158
+   ONLY BY ITS SCRAP [(0, 359458, 359459)] merges gone [] kinds changed []
+## relief3000 6 rings=drawn bound m2 258300 inside 17 -> 17 N_d 16 outside 11 -> 11 least inside 121 -> 19416 pieces 0 unowned 0
+   goes [20, 0, 37, 121, 'street'] at [-155, -351] width 3.5 its borders {'d0|1': 37, 'd11|130': 31.1} into ['market', 326065, 1] at [-19, -62] -> [326186, 2] over top+floor by 67886 where it was over by 67765
+   MOVES IN ANOTHER WAY [(0, 326065, 326186), (10, 192555, 108304)] merges gone [[15, 10, 400, 84252, 'count']] kinds changed [(7, 'central', 'craft'), (10, 'craft', 'central')]
+## relief3000 6 rings=drawn coarse=1 bound m2 258300 inside 17 -> 17 N_d 16 outside 11 -> 11 least inside 121 -> 19416 pieces 0 unowned 0
+   goes [20, 0, 37, 121, 'street'] at [-155, -351] width 3.5 its borders {'d0|1': 37, 'd11|130': 31.1} into ['market', 326065, 1] at [-19, -62] -> [326186, 2] over top+floor by 67886 where it was over by 67765
+   MOVES IN ANOTHER WAY [(0, 326065, 326186), (10, 192555, 108304)] merges gone [[15, 10, 400, 84252, 'count']] kinds changed [(7, 'central', 'craft'), (10, 'craft', 'central')]
+## relief60 36 rings=drawn bound m2 261500 inside 16 -> 16 N_d 16 outside 24 -> 23 least inside 16393 -> 16393 pieces 0 unowned 0
+   goes [47, 31, 47.7, 90, ''] at [-1773, 613] width 3.8 its borders {'d31|0': 47.7} into ['leftover', 280778, 1] at [-1415, 468] -> [280869, 2] over top+floor by 19369 where it was over by 19278
+   ONLY BY ITS SCRAP [(31, 280778, 280869)] merges gone [] kinds changed []
+over the bound with more than one face under L [('relief3000 20 rings=drawn', 755682, 2), ('relief3000 25 rings=drawn', 359459, 2), ('relief3000 6 rings=drawn', 326186, 2), ('relief3000 6 rings=drawn coarse=1', 326186, 2), ('relief60 36 rings=drawn', 280869, 2)]
+refused by the bound (trace of the bound alone): name, order, m2, outside, isScrap, plain, taken by L
+    relief3000 20 rings=drawn [49, 65, False, True, True] stands under the bound neighbours [[6, 29.1, 1, 755617, 1], [1, 27, 130, 106567, 3]] L: [[49, 6, 29.1, 65, 'scrap']]
+    relief3000 25 rings=drawn [40, 1, False, True, True] stands under the bound neighbours [[0, 4.6, 2, 359458, 1]] L: [[40, 0, 4.6, 1, 'scrap']]
+    relief3000 6 rings=drawn [20, 121, False, True, True] stands under the bound neighbours [[0, 37, 1, 326065, 1], [11, 31.1, 130, 160042, 2]] L: [[20, 0, 37, 121, 'scrap']]
+    relief3000 6 rings=drawn coarse=1 [20, 121, False, True, True] stands under the bound neighbours [[0, 37, 1, 326065, 1], [11, 31.1, 130, 160042, 2]] L: [[20, 0, 37, 121, 'scrap']]
+    relief60 36 rings=drawn [47, 90, True, True, True] stands under the bound neighbours [[31, 47.7, 0, 280778, 1]] L: [[47, 31, 47.7, 90, 'scrap']]

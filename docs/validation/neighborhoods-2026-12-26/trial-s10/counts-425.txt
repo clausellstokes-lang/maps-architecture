@@ -1,0 +1,36 @@
+towns 425 Counter({'all': 425})
+refused []
+0 inside above top+floor 322 towns 238 more than one face 295 above twice the top 47
+0 outside above top+floor 12 towns 12 more than one face 0 above twice the top 4
+0 inside - N_d {-1: 157, 0: 175, 1: 93} not one piece 0 unowned 0 areas off 0
+0 off by more than one: []
+0 inside remainder/leftover below the floor 120 under 1000 m2 [('relief60 197 rings=drawn coarse=1', 22), ('relief60 1 rings=drawn', 33)]
+0 count-step merges 19
+I inside above top+floor 149 towns 135 more than one face 0 above twice the top 23
+I outside above top+floor 12 towns 12 more than one face 0 above twice the top 4
+I inside - N_d {-1: 129, 0: 188, 1: 108} not one piece 0 unowned 0 areas off 0
+I off by more than one: []
+I inside remainder/leftover below the floor 130 under 1000 m2 [('relief3000 20 rings=drawn', 65), ('relief3000 6 rings=drawn', 121), ('relief60 197 rings=drawn coarse=1', 22), ('relief60 1 rings=drawn', 33)]
+I count-step merges 21
+two runs differ []
+moved 224 moved without a quarter of more than one face above the bound ['flat 41 rings=drawn'] with one and unmoved []
+SMALLEST GETS SMALLER
+   flat 47 rings=drawn bound m2 266800 least 20487 gate -> 18879 remainder at [233, -235] width 66.4 merge gone [[14, 0, 408.9, 18879, '']] neighbours (border m, (m2, faces)); |1 a street, |130 the wall {'d0|0': (408.9, (288461, 1)), 'd9|1': (160, (288019, 1))} all {'d0|0': 408.9, 'd9|1': 160}
+   relief3000 18 rings=drawn bound m2 264900 least 19588 leftover -> 14118 leftover at [-188, -287] width 59.3 merge gone [[30, 0, 315.9, 14118, '']] neighbours (border m, (m2, faces)); |1 a street, |130 the wall {'d0|0': (315.9, (377975, 1)), 'd14|1': (160, (344584, 1))} all {'d0|0': 315.9, 'd14|1': 160}
+   relief3000 20 rings=drawn bound m2 262900 least 34017 gate -> 65 leftover at [-175, 338] width 2.3 merge gone [[49, 6, 29.1, 65, 'street']] neighbours (border m, (m2, faces)); |1 a street, |130 the wall {'d6|1': (29.1, (755617, 1)), 'd1|130': (27, (106567, 3))} all {'d6|1': 29.1, 'd1|130': 27}
+   relief3000 6 rings=drawn bound m2 258300 least 19416 gate -> 121 leftover at [-155, -351] width 3.5 merge gone [[20, 0, 37, 121, 'street']] neighbours (border m, (m2, faces)); |1 a street, |130 the wall {'d0|1': (37, (326065, 1)), 'd11|130': (31.1, (160042, 2))} all {'d0|1': 37, 'd11|130': 31.1}
+   river 15 test=1 bound m2 70500 least 17532 leftover -> 16166 leftover at [225, -192] width 57.2 merge gone [[7, 2, 205.8, 16166, 'street']] neighbours (border m, (m2, faces)); |1 a street, |130 the wall {'d2|1': (205.8, (66283, 2)), 'd0|130': (7.6, (45430, 1))} all {'wall_strip|2': 344.4, 'd4|130': 7.5, 'd2|1': 205.8, 'd0|130': 7.6}
+   river 4 area=240 bound m2 264400 least 17672 gate -> 5529 leftover at [-216, -183] width 36.9 merge gone [[17, 0, 299.6, 5529, '']] neighbours (border m, (m2, faces)); |1 a street, |130 the wall {'d0|0': (299.6, (382439, 1))} all {'d0|0': 299.6}
+one-face list {'inside': 149, 'twice inside': 23, 'outside': 12, 'twice outside': 4}
+KINDS on ten towns: changed, of those that stand in both
+   flat 21 (0, 32, 32, [])
+   flat 44 rings=drawn (0, 33, 33, [])
+   flat 9 (2, 33, 33, [(12, 'craft', 'sprawl'), (14, 'central', 'craft')])
+   relief3000 1 rings=drawn (0, 21, 22, [])
+   relief3000 9 (0, 19, 19, [])
+   relief60 26 rings=drawn (1, 29, 29, [(13, 'sprawl', 'central')])
+   relief60 46 rings=drawn (1, 30, 32, [(8, 'central', 'sprawl')])
+   river 3 (0, 31, 31, [])
+   river 5 (3, 35, 35, [(6, 'sprawl', 'craft'), (8, 'craft', 'central'), (9, 'central', 'sprawl')])
+   river 7 (0, 31, 31, [])
+kinds over all 191 of 10547 on towns 102 most (4, 'river 5 area=300')

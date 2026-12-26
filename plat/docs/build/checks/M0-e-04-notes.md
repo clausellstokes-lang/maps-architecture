@@ -1024,3 +1024,178 @@ None of these rows is a blocker by the closing check's rule. Rows 2 to 4 are tes
 | N-s8c-6 | **Confirmed for the session, each measured again by this lane.** N-s8-2: `relief60` 58 with drawn rings 1.80 ha, 67 with drawn rings 1.57 ha, 38 at the test size 1.50 ha with one piece of 1.01 ha, 0 on the base (`S/n2-tree`, `S/n2-base`). N-s8-3: `river` 5 at 400 ha holds a district of 43.6 ha outside the wall, `relief3000` 5 with drawn rings one of 34.8 (band's top 20.1 and 19.9). N-s8-8: `enceinte/bend.test.ts` is red on this round's tree and green on its base (read from the build lane's store, `new/bend-tree.rc` 1, `new/bend-base.rc` 0); C-0226 (1) itself says a water gate's 'edge(s)', the test holds a named town to one. N-s8-6: 6 895 m on the base, 4 354 m on the tree over the 22 towns (the build lane's stores, folded again). | The session's: S20's union for the first and the third, a top for the merge's taker if it wants one, M0-e-06's seam for the water gates. | M0-c-04 S20; M0-e-06 |
 
 **The refusal census (J264), measured again:** the 425 towns through the checker's own probe (`S/probe/cen.mts`, `S/census-tree/`): 3 refused, `flat` 8, `river` 1 and `river` 8 at 240 ha, each S5's `E_SELF_INTERSECT` before S6; the same three on the base (a sample of 51 run again, `S/census-base/`; the build lane's base store of 425 folded with the checker's lines). 3 → 3: not risen. LAWFUL input, OUR OWN INTERMEDIATE of S5, MAKE-IT-SUCCEED, S5's owner's; S6 refuses none.
+
+## Hardening round S9 (lane `build/M0-e-04-fix-s9`, 2026-12-26): the small districts (LINES 1 to 4; Q376 (a) to (c), Q306, N-s8-3)
+
+The session's hardening round S9 of the item, one file of the grower: `districts/grow.ts` (`goes`, `thin`); the comments of `stage.ts`, `types.ts` and
+`table.ts` say what a loose ring, a row of plots and a merge outside give now. Choices row **C-0792**, CLEAN-ROOM row L-1334. Scratch:
+`/home/user/maps-scratch/waves/build-e04s9/` (`census/` 425 towns, S1 to S6, S6's batch once for each line alone and once for all; `fold.py`, `named.py`;
+`mut.py`, `mut/`; `nb/`, `near/`, `scan.*`). The session's trial (`docs/validation/neighborhoods-2026-12-26/`) was opened whole, as the round allows; the cures are its
+cures, but for LINE 3's measure (below).
+
+| line | outcome | the change | the pins (`ribbon.test.ts`; `ribbon-towns.test.ts` for the real towns) | mutants, each red |
+|---|---|---|---|---|
+| 1: a loose group is one district (Q376 (a)) | fixed | `goes`: the floor's merge crosses a street in a loose ring too; `alone` holds the count step alone | restated: 'two loose rings, 1 ha and 0.4 ha …', 'in a loose ring the two sides of a main road go together …'; new: flat CITY 9 and 2 and relief-60 CITY 64 with drawn rings, every group one district | the street off in a ring; allowed on one hand alone (either); the count step moving one (from, into, both) |
+| 2: the bound outside (Q376 (c), N-s8-3) | fixed | `goes`: a neighbour of a district outside counts only where the two stay within the band's top and floor together | 'the most a district outside the last wall takes in …' (4 cases); flat CITY 2 | no bound; at the top; the taker alone (twice); inside too; read once before the walk; the exact union refused; the longest alone asked; a scrap not bounded |
+| 3: a row of plots at the wall (Q376 (b), N-124) | fixed | `thin`: 10 m and not 20 for one that holds a lane of its own AND meets the wall's line for 20 m or less (`wallCm`) | 'a row of plots 20 m deep …', 'inside the last wall a row …'; flat CITY 9's row at (−416, 800) m | no change; the length alone; the lane alone; the whole boundary with the strip; 10 m for all; inside too; face by face; under 20 for at most 20 |
+| 4: a scrap beside the market (Q306) | fixed | `goes`: last of all ways, the district of the longest shared boundary, a reservation's line between or not | 'a scrap with no other way crosses a reservation’s line' (4 cases); relief-60 CITY 64 with drawn rings | left out; the shortest; the lowest order; across water, the wall's line, the perimeter; before the strips' two rules; what is no scrap too; the hole not asked, or refused |
+
+34 mutants, 34 red. A first pass left two alive (what is no scrap taken across; the rule before the strip across the wall): the pin of the first had its district above the floor and then held by
+the stop at N_d − 1, the second had no case; both cases were laid and the eleven of LINE 4 run again.
+
+**Decided where the text was silent, or against its letter.**
+* *LINE 3, the length on the line itself.* Read edge by edge off the arena's rows (`wall`, `wall_gate`), not off the graph's links: a link's bits are the union over the whole boundary with a
+  neighbour, so a strip that a row meets on its setback line and for some metres on the wall would count whole. The trial's switch read the links; no census town tells the two apart.
+* *LINE 2 and a scrap.* The bound is read before every way, the scraps' last one too. A scrap that is left with none stands (made ground alone; no town).
+* *LINE 1, a group in a town with no wall* (no such town is made): its small parts go only while the floor's stop lets them, like any small district of the town.
+
+**Measured on 425 whole towns** (S1 to S6, the session's list; `fold.py`, `named.py` over `census/`; S6's batch six times on each town's arena). Every line alone has the trial's digests on all 425;
+so have all four together on 423, and on the other two (relief-3000 14 with drawn rings, with and without `coarse`) the trial's all-four column holds an earlier form of LINE 3 (its README): here they keep the base's bytes.
+
+| | base | LINE 1 | LINE 2 | LINE 3 | LINE 4 | all four |
+|---|---|---|---|---|---|---|
+| groups of two or three districts, of 1 502 | 641 | 0 | 641 | 641 | 641 | 0 |
+| districts outside above top + floor (towns) | 83 (77) | 83 (77) | 12 (12) | 83 (77) | 83 (77) | 12 (12) |
+| the largest outside, ha | 39.4 | 39.4 | 32.9 | 39.4 | 39.4 | 32.9 |
+| districts inside under 1 000 m² | 7 | 7 | 7 | 7 | 2 | 2 |
+| districts outside | 5 219 | 4 577 | 5 250 | 5 221 | 5 219 | 4 610 |
+| districts inside | 5 954 | 5 954 | 5 954 | 5 954 | 5 950 | 5 950 |
+| inside against N_d: even / one below / one above | 175/155/95 | 175/155/95 | 175/155/95 | 175/155/95 | 175/157/93 | 175/157/93 |
+| towns moved (with the fault) | — | 243 (243) | 72 (77) | 2 (2) | 5 (7) | 275 |
+
+No town moves without the fault of the line that moves it. Every district is one connected piece, no land is without an owner, on all.
+
+**The named bars.**
+* *LINE 1:* flat 9 outside 22 → 16 by this line alone (6 groups in parts → 0), flat 2 17 → 15 (2 → 0), relief-60 64 with drawn rings 22 → 19 (2 → 0).
+* *LINE 2,* the largest outside in ha: river 5 at 400 ha 32.1 → 25.5 (bound 26.8), flat 2 27.8 → 23.8 (26.7), relief-60 70 with drawn rings 33.8 → 25.9 (26.6), relief-3000 13 with drawn rings 39.4 → 23.0 (25.8).
+  Inside the wall not one figure moves by it.
+* *LINE 3:* flat 9's row, 2 873 m² at (−416, 800) m, 19.2 m wide by its own outline, 7.2 m on the wall's line, is a district and S8 cuts it: one block of 2 461 m². Relief-60 78 with drawn rings, 3 104 m² at
+  (−11, −856) m: two blocks of 1 575 and 531 m². On both towns S8 refuses nothing and leaves no face `unresolved` (`s8/`). Flat 2, 50 and 56 and relief-60 10 keep every byte by this line, relief-3000 14 too.
+* *LINE 4,* the least district inside in m²: relief-60 64 with drawn rings 134 → 16 836 (17 districts → 16 for 16), river 22 at the test size 731 → 26 378 (7 → 6 for 6), relief-60 2 at the test size 23 → 25 302 (5 → 4 for 5),
+  river 2 at 240 ha 165 → 9 082 (16 → 15 for 16), river 6 at 240 ha 226 → 21 326 (17 → 17 for 16).
+
+**The same bytes twice.** 19 of these towns were run once more on the plain tree, in a process of their own: the census's digests on 19 of 19 (a twentieth, flat 1 with drawn rings, is not on the list). 66 made towns that are told of no
+ribbon: the base's output on every one (`ab-base.txt` = `ab-tree.txt`).
+
+**The refusal census (J264)** on the 425 towns, S1 to S6: 0 → 0, and no bug recorded; the six batches of each town commit too. No lawful class is left refused in S6.
+
+**What stays, known to the round and no failing line.** The 12 single coarse faces outside above the bound (relief-3000 14 twice and 20, with drawn rings; river at the test size 1, 8, 12, 13, 20, 21, 25, 28, 29); inside, 22 m² on
+relief-60 197 (`coarse`, drawn rings), with water and open ground alone round it, and 33 m² on relief-60 1 with drawn rings, a river bank's own seed.
+
+**THE SEAM FOR THE SESSION** (LINE 3; not edited here). In `packages/layout/test/growth/s5ab/towns-case.ts` the three lines
+```
+        // Flat 9's third row, 65 m long: its ground touches the wall's line for a few metres beside the gate, so that S6 asks 20 m of
+        // width of it and not 10, and at 19.5 m the wall's strip takes it (M0-e-04's rule; told in the item's notes).
+        expect(open).toEqual(name === 'flat' && seed === 9 ? ['way:19'] : []);
+```
+become the one line
+```
+        expect(open).toEqual([]);
+```
+With it `towns-flat.test.ts` is green in the lane's mirror (11 of 11, `pin.log`); without it 'flat 9' is this round's one red.
+
+**Gates, on the final files.** `install --frozen-lockfile`, build, lint (with its probe-red check) and scan (0 unreviewed) exit 0. **The scan tests** (every test file of `packages/layout/test` that reads sources; 1 000 runs, seed
+779804154): 21 files, 260 of 260. RELATED@1000 is not run (the session's rule).
+
+**NEAR at full strength** (`test/districts`, `test/pipeline`, testkit's `test/layout/districts`; seed 24978439): 33 files, 364 passed, 10 red, all the base's. The eight of layout stand in `reds-j3e.txt` with the same words; the list does not
+cover testkit, so its two were run on the base's sources in the mirror at the same seed: red there with the same words (`collinear-base.log`).
+* `districts/integration.test.ts`:
+  * river at seed 2 (900 ha, 30 ha walled in two walls): no district holds both sides of a s … — *expected false to be true*
+* `districts/loose-check.test.ts`:
+  * no ring, a ring off the map, a ring round the whole frame: 0, 0, every face of the open … — *expected 4 to be greater than 5*
+* `pipeline/base/run.test.ts`:
+  * flat: the stages in §4.1's order, each once, ranked by it; every batch through the façad … — *expected false to be true*
+  * river: the stages in §4.1's order, each once, ranked by it; every batch through the faça … — *expected false to be true*
+  * river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features … — *expected undefined to be 'bridge:8'*
+  * the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridge … — *expected [ [ 'bridge:18', 'way:1', 'through' ] ] to deeply equal [ …(2) ]*
+  * river at seed 11: S4 builds bridge:16 on a through way outside the last wall, both deck … — *expected [ [], [], [] ] to deeply equal [ [ 'bridge:19/end:0' ], [], [] ]*
+  * river from the north at seed 1: the trace crosses the river and S3 commits its water gat … — *expected 0 to be greater than 0*
+* `testkit layout/districts/collinear-chain.test.ts`:
+  * seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter — *expected [ 116, 163 ] to deeply equal [ 34, 46 ]*
+  * a natural outline with two collinear vertices (seed 322): S6 commits the merged outline — *expected +0 to be 2*
+
+**The neighbours** (`test/growth`, `test/infill`; 10 runs, seed 779804154): 100 files, 1 008 passed, 57 red. 55 stand in `reds-j3e.txt` with the same words, and none of that list's reds of these folders is missing. The other two:
+`towns-flat.test.ts` 'flat 9' is LINE 3's, the seam above; `infill/plan/judge.test.ts` (that folder is not in the list) is red on the base too at this seed with the same words, for its counter wants more than ten splits and ten draws give
+one, and green on the tree at full strength (`judge-10-base.log`, `judge-full.log`).
+* `growth/s5ab/foot.test.ts`:
+  * its ring shut, each road leaves a standing road outside and stays 45 m clear of the wall … — *expected [ { x: -13784, y: 36914 }, …(2) ] to deeply equal []*
+* `growth/s5ab/growth.test.ts`:
+  * the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing … — *expected 7 to be 8*
+  * N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks s … — *expected 1 to be 5*
+  * a capped stage that still adds land runs S5b and reports the destinations no candidate w … — *expected [ Array(1) ] to deeply equal []*
+* `growth/s5ab/held-coarse.test.ts`:
+  * relief-60 coarse seed 197: S5 commits, every walled stage's boundary holding the wall be … — *TypeError: .toMatch() expects to receive a string, but got object*
+* `growth/s5ab/held.test.ts`:
+  * relief-60 default at the test size, seed 12: stage 2's edge holds stage 1's wall and kee … — *expected 0 to be greater than 0*
+  * the small river frame, seed 9: stage 2's edge holds stage 1's wall and keeps off it, and … — *expected 0 to be greater than 0*
+  * RIVER at the test size, seed 2: stage 2's edge holds stage 1's wall and keeps off it, an … — *expected undefined to be 15000*
+* `growth/s5ab/later-bank.test.ts`:
+  * the field is T's twin on the stage's own view: the same road set and 1/a, the quay its o … — *expected Float64Array[ 239099.1579495589, …(-222712.05298951967) ] to deeply equal Float64Array[ 239099.1579495589, …( …*
+  * the made town: no node of the stage between the wall and the river, town at the far end … — *expected 31 to be less than or equal to 1*
+  * a town with one wall: its last stage, the second, keeps off that wall's quay the same way — *expected 0 to be greater than 0.5*
+  * a bridge of 310 m gives the far bank no land, and the stage names its road and its lengt … — *expected 31 to be less than or equal to 1*
+  * beyond a long bridge the far bank is land where another standing bridge of 300 m or less … — *expected 0.3247595264191645 to be greater than 0.5*
+  * flat CITY 1 — *expected { lattice: { …(19) }, …(4) } to be { lattice: { …(19) }, …(3) }*
+  * flat CITY 2 — *expected { lattice: { …(19) }, …(4) } to be { lattice: { …(19) }, …(3) }*
+  * flat CITY 3 — *expected { lattice: { …(19) }, …(4) } to be { lattice: { …(19) }, …(3) }*
+  * river CITY 1 — *expected { lattice: { …(19) }, …(4) } to be { lattice: { …(19) }, …(3) }*
+  * river CITY 2 — *expected { lattice: { …(19) }, …(4) } to be { lattice: { …(19) }, …(3) }*
+  * river CITY 3 — *expected { lattice: { …(19) }, …(4) } to be { lattice: { …(19) }, …(3) }*
+  * river CITY 4 — *expected { lattice: { …(19) }, …(4) } to be { lattice: { …(19) }, …(3) }*
+  * river CITY 5 — *expected { lattice: { …(19) }, …(4) } to be { lattice: { …(19) }, …(3) }*
+* `growth/s5ab/later-course.test.ts`:
+  * relief-3000 at CITY, seed 8: the road that crosses it once more has no gate on this wall — *expected +0 to be 1*
+  * relief-3000 at CITY, seed 1: a road runs 2.8 m along the wall into its gate, and is not … — *TypeError: Cannot read properties of undefined (reading 'held')*
+  * relief-3000 at CITY, seed 29: a road the insertion laid along the wall for 11 m passes i … — *TypeError: Cannot read properties of undefined (reading 'held')*
+  * two gates of one road that find the same crossing, relief-3000 at CITY, seed 11: a gate … — *expected { laid: true, why: null, …(2) } to match object { laid: false, …(1) }*
+* `growth/s5ab/later-roads.test.ts`:
+  * a re-draw is measured against the picks still to be laid, as against the crossings and t … — *expected [] to deeply equal [ Array(1) ]*
+* `growth/s5ab/later-towns.test.ts`:
+  * river CITY 9: the last edge stands more than 200 m beyond the last wall along the main r … — *expected 31740.05119718618 to be less than or equal to 30000*
+  * river CITY 16 with two walls, the second 1.6 times the first and let over the river: eig … — *expected 6 to be 8*
+  * the flat town that fills its frame (240 ha, 220 ha walled), seeds 1 to 30: none is refus … — *seed 1: expected [ Array(1) ] to deeply equal []*
+* `growth/s5ab/q173.test.ts`:
+  * relief-60 default seed 118 (was E_INVARIANT (wall, enceinte:2) branches): the boundary h … — *expected 'core' to be null*
+* `growth/s5ab/shared-towns.test.ts`:
+  * no place of a later road on the stretch nor within 60 m of its ends, and none of the sta … — *expected 5 to be greater than 15*
+  * what its course is asked: the crossings off the stretch, the plaza alone for a core, the … — *expected '6d8109b46e7c' to be 'e28b451230a5'*
+  * a town of 30 ha whose larger edge would hold far more than was asked keeps its first one … — *expected 2608901528.900622 to be less than 2498612960.603619*
+* `growth/s5ab/towns-flat.test.ts`:
+  * flat 9 — *expected [] to deeply equal [ 'way:19' ]*
+* `growth/s5ab/towns-named.test.ts`:
+  * river 8: no land of a road farther out than 1 225 m, and none short — *expected 16915010330.371056 to be greater than 17800000000*
+* `growth/s5ab/towns-relief-60.test.ts`:
+  * relief-60 8 — *expected 100216.47220392464 to be less than or equal to 98140.61037485817*
+  * together: rows on most, five or more clusters a town, 0.05 to 0.12 of the land outside a … — *expected 9 to be 10*
+* `growth/s5ab/towns-river.test.ts`:
+  * river 8 — *way:165: expected 585.6325122712888 to be less than or equal to 500*
+* `growth/s5cd/city.test.ts`:
+  * seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in th … — *expected false to be true*
+  * seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in th … — *expected false to be true*
+  * seed 1 {}: streets in their stage, no wall crossed, records = arena — *expected false to be true*
+* `growth/s5cd/draws.test.ts`:
+  * seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves th … — *expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ]*
+  * seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves th … — *expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ]*
+  * seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves th … — *expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ]*
+* `growth/s5cd/ribbon.test.ts`:
+  * any other unwalled stage: T; no ribbon — *expected { lattice: { …(19) }, …(3) } to be { lattice: { …(19) }, …(3) }*
+* `growth/s5cd/rim.test.ts`:
+  * the trim runs on the rim's record, which holds provisional streets, each on its own one- … — *expected [ 'way:48', 'way:49', 'way:50', …(8) ] to deeply equal [ 'way:22', 'way:23', 'way:24', …(4) ]*
+  * the trim cuts each at the GROWN boundary and leaves none provisional; the prune then tak … — *expected [ …(11) ] to deeply equal [ …(7) ]*
+  * seed 28: way:23 — *expected [ undefined, undefined ] to deeply equal [ 59826, 9609 ]*
+  * seed 54: way:23 — *expected [ undefined, undefined ] to deeply equal [ -55601, 19040 ]*
+  * seed 31: 'way:55', a lane that the trim cuts to 32 cm, stays: for their length secondari … — *expected undefined to deeply equal { x: 61851, y: -7252 }*
+* `growth/s5cd/seeds.test.ts`:
+  * seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows n … — *expected 51 to be +0*
+  * seed 3: no stage holds a seed, each for its stated reason; S5c draws nothing and grows n … — *expected 44 to be +0*
+  * seed 6: no stage holds a seed, each for its stated reason; S5c draws nothing and grows n … — *expected 67 to be +0*
+* `growth/s5cd/trim.test.ts`:
+  * the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its pru … — *expected [ 46, 15 ] to deeply equal [ 13, 11 ]*
+  * the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's w … — *expected [ 11, 8 ] to deeply equal [ 9, 9 ]*
+  * flat CITY, integrated seed 2: 'way:83' is cut at the boundary, then pruned, and nothing … — *expected 2293.1465180567866 to be close to 3013.81, received difference is 720.6634819432134, but expected 0.05*
+* `infill/plan/judge.test.ts`:
+  * the inscribed circle, its pole and the interior drawn; the short side; the cut's judgeme … — *split: expected 1 to be greater than 10*
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s9-1 | **`collinear-chain.test.ts` has two cases red on the base** (testkit, this item's own folder): the boundary S5 hands on is another one now (seed 1165799859: 116 points and 163 planted for 34 and 46; seed 322: no collinear vertex for two), and each case stops at that count. In the mirror, with the counts written anew, all three cases are green (`collinear-read-anew.log`): S6 takes the planted ring as before, but seed 322 then tests nothing. | The first case's counts read anew on the joined tree; for the second another seed, or an outline laid by hand that does not follow the growth. | M0 |

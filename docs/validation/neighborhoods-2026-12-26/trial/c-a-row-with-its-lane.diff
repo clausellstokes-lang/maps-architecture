@@ -1,0 +1,26 @@
+--- a/plat/packages/layout/src/districts/grow.ts
++++ b/plat/packages/layout/src/districts/grow.ts
+@@ -301,12 +301,20 @@
+     }
+     return sum;
+   };
+-  const meetsWall = (d: Grown): boolean => d.faces.some((i) => (g.ringBarriers[i] & BARRIER.WALL_LINE) !== 0);
++  /** The length of `d`'s boundary on the wall line. */
++  const wallCm = (d: Grown): number => {
++    let sum = 0;
++    for (const i of d.faces) for (const l of g.links[i].values()) if ((l.barriers & BARRIER.WALL_LINE) !== 0) sum += l.lengthCm;
++    return sum;
++  };
+   /** Is `d` thinner than a scrap's width? An apart district by its own width and outline (see the module comment). */
+   const thin = (d: Grown): boolean => {
+     if (!isApart(d)) return 2 * d.areaCm2 < width * d.perimeterCm;
+-    const least = meetsWall(d) ? width : (opts.apartScrapWidthCm ?? width);
+-    return 2 * d.areaCm2 < least * d.faces.reduce((sum, i) => sum - spurCm(i), d.perimeterCm);
++    const laneCm = d.faces.reduce((sum, i) => sum + spurCm(i), 0);
++    // a row of plots, by the lane that ends inside it, may touch the wall's line where the strip stops beside the gate
++    const touch = wallCm(d);
++    const least = touch > (laneCm > 0 ? width : 0) ? width : (opts.apartScrapWidthCm ?? width);
++    return 2 * d.areaCm2 < least * (d.perimeterCm - laneCm);
+   };
+   const isScrap = (d: Grown): boolean => opts.count !== undefined && plain(d) && d.areaCm2 < floor && thin(d);
+   /** Every district `d` meets: the boundary they share and the union of its barrier bits. */

@@ -1,0 +1,72 @@
+--- /home/user/maps-scratch/waves/trial-e04s9/grow.base.ts	2026-12-26 03:26:00.207390728 +0000
++++ /home/user/maps-scratch/waves/trial-e04s9/grow.switches.ts	2026-12-26 04:50:14.254361912 +0000
+@@ -106,6 +106,8 @@
+ export function grow(seeds: readonly GrowSeed[], faces: GrowFaces, stream: TurnStream, opts: GrowOptions): GrowResult {
+   const g = faces.graph;
+   const n = g.faces.length;
++  // TRIAL: the cures' switches (A within a ring, B the outside's most, C the wall's contact, D across a reservation's line)
++  const on = (x: string): boolean => ((globalThis as { __S9?: Set<string> }).__S9 ?? new Set<string>()).has(x);
+   if (faces.claimable.length !== n) throw new RangeError('grow: the claimable mask is not one flag per face');
+   if (!(opts.turnLimit >= 0 && Number.isFinite(opts.turnLimit))) throw new RangeError(`grow: the turn limit is a count ≥ 0, got ${String(opts.turnLimit)}`);
+   const [floor, top] = opts.bandCm2;
+@@ -301,7 +303,13 @@
+     }
+     return sum;
+   };
+-  const meetsWall = (d: Grown): boolean => d.faces.some((i) => (g.ringBarriers[i] & BARRIER.WALL_LINE) !== 0);
++  const wallCm = (d: Grown): number => {
++    let sum = 0;
++    for (const i of d.faces) for (const l of g.links[i].values()) if ((l.barriers & BARRIER.WALL_LINE) !== 0) sum += l.lengthCm;
++    return sum;
++  };
++  const hasLane = (d: Grown): boolean => d.faces.some((i) => spurCm(i) > 0);
++  const meetsWall = (d: Grown): boolean => (on('E') ? wallCm(d) > 0 && !hasLane(d) : on('F') ? wallCm(d) > width || (wallCm(d) > 0 && !hasLane(d)) : on('C') ? wallCm(d) > width : d.faces.some((i) => (g.ringBarriers[i] & BARRIER.WALL_LINE) !== 0));
+   /** Is `d` thinner than a scrap's width? An apart district by its own width and outline (see the module comment). */
+   const thin = (d: Grown): boolean => {
+     if (!isApart(d)) return 2 * d.areaCm2 < width * d.perimeterCm;
+@@ -361,8 +369,17 @@
+     d.mergedInto = STRIP_TOOK;
+   };
+   /** Sends one small district on its way, by the first rule that takes it; false when none does. */
++  const fits = (d: Grown, m: Meeting): boolean => {
++    const t = byOrder.get(m.order) as Grown;
++    if (on('I') && !isApart(d)) return d.areaCm2 + t.areaCm2 <= top + floor;
++    if (!isApart(d)) return true;
++    if (on('B')) return d.areaCm2 + t.areaCm2 <= top + floor;
++    if (on('T')) return t.areaCm2 <= top;
++    if (on('U')) return d.areaCm2 + t.areaCm2 <= top;
++    return true;
++  };
+   const goes = (d: Grown): boolean => {
+-    const met = longestFirst(d);
++    const met = longestFirst(d).filter((m) => fits(d, m));
+     const refused = blocked(d.seed.kind);
+     const across = holeless(d, met.filter((m) => (m.barriers & refused) === 0));
+     if (across !== undefined) {
+@@ -370,7 +387,7 @@
+       return true;
+     }
+     if (opts.count === undefined || !plain(d)) return false;
+-    const street = isAlone(d) ? undefined : holeless(d, met.filter((m) => (m.barriers & refused & ~BARRIER.ARTERIAL) === 0));
++    const street = isAlone(d) && !on('A') ? undefined : holeless(d, met.filter((m) => (m.barriers & refused & ~BARRIER.ARTERIAL) === 0));
+     if (street !== undefined) {
+       merge(d, street, 'street');
+       return true;
+@@ -387,8 +404,15 @@
+       return true;
+     }
+     const over = strip(d, true);
+-    if (over !== null) giveToStrip(d, over);
+-    return over !== null;
++    if (over !== null) {
++      giveToStrip(d, over);
++      return true;
++    }
++    if (!on('D')) return false;
++    const beside = met.filter((m) => (m.barriers & (refused | BARRIER.WALL_LINE) & ~(BARRIER.ARTERIAL | BARRIER.WALL | BARRIER.RESERVED)) === 0);
++    if (beside.length === 0) return false;
++    merge(d, holeless(d, beside) ?? beside[0], 'scrap');
++    return true;
+   };
+   // One walk: the smallest first; when one goes, the list, the scraps and the stop's count are read again.
+   for (;;) {

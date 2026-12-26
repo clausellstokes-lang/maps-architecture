@@ -1,0 +1,230 @@
+# every quarter above the band's top + floor with the bound inside and LINES 1 to 4: each is ONE coarse face. place: the box round the face, m
+town	side	seed kind	kind by S6	ha	top, ha	top + floor, ha	times the top	x0	y0	x1	y1	of the last wall's land	streets that end in it, m
+flat 1 area=240	inside	remainder	sprawl	32.3	19.48	26.0	1.66	-749	177	291	748	16 %	0
+flat 10 area=300	inside	remainder	sprawl	29.4	19.85	26.5	1.48	-820	-4	-118	835	14 %	1077
+flat 12 area=240	inside	remainder	sprawl	34.8	19.53	26.0	1.78	-748	-750	125	26	17 %	0
+flat 15	inside	remainder	craft	29.5	19.4	25.9	1.52	-2	300	790	969	14 %	0
+flat 15 area=240	inside	remainder	craft	35.6	19.49	26.0	1.83	-178	39	748	724	17 %	0
+flat 15 area=240	inside	remainder	sprawl	32.5	19.49	26.0	1.67	-752	-744	103	-73	16 %	0
+flat 15 rings=drawn	inside	remainder	craft	29.5	19.4	25.9	1.52	-2	300	790	969	14 %	0
+flat 17 area=300	inside	remainder	craft	26.2	19.55	26.1	1.34	-477	-717	475	-268	13 %	152
+flat 18 area=240	inside	market	market	30.3	19.83	26.4	1.53	2	-610	737	22	14 %	1852
+flat 18 area=240	inside	remainder	central	36.7	19.83	26.4	1.85	-744	-65	-5	735	17 %	1974
+flat 19 area=300	inside	remainder	craft	30.7	19.52	26.0	1.57	251	-848	837	99	15 %	1097
+flat 2 area=400	inside	remainder	central	31.9	20.05	26.7	1.59	-694	-789	62	-24	15 %	2410
+flat 202	inside	remainder	sprawl	27.4	20.03	26.7	1.37	-437	603	235	1291	13 %	1572
+flat 21	inside	remainder	sprawl	34.3	19.46	26.0	1.76	216	-887	1056	-3	17 %	964
+flat 21 rings=drawn	inside	remainder	sprawl	34.3	19.46	26.0	1.76	216	-887	1056	-3	17 %	964
+flat 23	inside	remainder	craft	37.0	19.55	26.1	1.89	-1063	-790	-243	105	18 %	1556
+flat 23	inside	remainder	craft	33.1	19.55	26.1	1.69	171	-392	813	667	16 %	923
+flat 23 rings=drawn	inside	remainder	craft	37.0	19.55	26.1	1.89	-1063	-790	-243	105	18 %	1556
+flat 23 rings=drawn	inside	remainder	craft	33.1	19.55	26.1	1.69	171	-392	813	667	16 %	923
+flat 26	inside	remainder	central	32.6	19.99	26.6	1.63	-970	-587	-33	132	15 %	1540
+flat 26 rings=drawn	inside	remainder	central	32.6	19.99	26.6	1.63	-970	-587	-33	132	15 %	1540
+flat 27	inside	remainder	central	26.6	19.57	26.1	1.36	-790	-877	134	-250	13 %	281
+flat 27 rings=drawn	inside	remainder	central	26.6	19.57	26.1	1.36	-790	-877	134	-250	13 %	281
+flat 3 area=400	inside	remainder	craft	27.9	19.48	26.0	1.43	-492	94	191	979	13 %	963
+flat 30	inside	remainder	sprawl	30.2	19.5	26.0	1.55	-175	-773	878	-128	15 %	361
+flat 30 rings=drawn	inside	remainder	sprawl	30.2	19.5	26.0	1.55	-175	-773	878	-128	15 %	361
+flat 32 rings=drawn	inside	remainder	sprawl	28.9	19.3	25.7	1.5	-642	90	176	1162	14 %	0
+flat 36 rings=drawn	inside	remainder	craft	27.5	19.34	25.8	1.42	255	-617	876	381	13 %	1418
+flat 4 area=300	inside	remainder	sprawl	26.6	19.85	26.5	1.34	166	-712	837	8	13 %	637
+flat 4 area=400	inside	remainder	craft	27.6	20.05	26.7	1.38	-495	-977	162	-60	13 %	1099
+flat 42 rings=drawn	inside	remainder	central	29.5	20.07	26.8	1.47	-952	-302	-13	326	14 %	1184
+flat 43 rings=drawn	inside	remainder	sprawl	27.1	19.53	26.0	1.39	-229	210	482	1093	13 %	573
+flat 44 rings=drawn	inside	market	market	39.3	20.01	26.7	1.96	-940	-26	-11	867	18 %	2035
+flat 47 rings=drawn	inside	market	market	28.8	20.01	26.7	1.44	11	-531	998	25	14 %	1444
+flat 47 rings=drawn	inside	remainder	central	28.8	20.01	26.7	1.44	-42	-903	645	-23	13 %	1311
+flat 52 rings=drawn	inside	remainder	central	36.2	20.03	26.7	1.81	-666	23	6	1216	17 %	2608
+flat 6 area=240	inside	remainder	craft	28.7	19.58	26.1	1.47	-752	-75	-300	747	14 %	0
+flat 6 area=400	inside	remainder	craft	27.9	19.54	26.0	1.43	-634	-5	76	822	13 %	540
+flat 61 rings=drawn	inside	remainder	craft	27.7	20.12	26.8	1.37	-1129	-847	-124	-81	13 %	939
+flat 65 rings=drawn	inside	remainder	sprawl	31.7	20.04	26.7	1.58	-462	152	148	1163	15 %	1108
+flat 67 rings=drawn	inside	remainder	central	29.4	20.04	26.7	1.47	-19	22	866	883	14 %	1501
+flat 67 rings=drawn	inside	remainder	sprawl	35.1	20.04	26.7	1.75	153	-20	1173	680	16 %	1904
+flat 7 area=240	inside	remainder	sprawl	27.7	19.58	26.1	1.41	-121	126	655	693	13 %	193
+flat 71 rings=drawn	inside	remainder	sprawl	31.4	19.38	25.8	1.62	301	-220	953	669	15 %	62
+flat 73 rings=drawn	inside	remainder	craft	26.3	19.42	25.9	1.35	-184	-1050	644	-492	13 %	1218
+flat 75 rings=drawn	inside	remainder	sprawl	26.4	19.35	25.8	1.36	-544	-1090	271	-490	13 %	953
+flat 79 rings=drawn	inside	remainder	central	27.3	20.02	26.7	1.36	-752	-641	20	-1	13 %	1230
+flat 9	inside	remainder	craft	27.4	19.54	26.0	1.4	-621	4	42	984	13 %	792
+flat 9 area=400	inside	remainder	craft	28.1	19.53	26.0	1.44	-976	-549	-380	246	13 %	1315
+flat 9 rings=drawn	inside	remainder	craft	27.4	19.54	26.0	1.4	-621	4	42	984	13 %	792
+relief3000 1	inside	remainder	craft	31.9	19.46	26.0	1.64	-415	-250	483	455	15 %	1435
+relief3000 1 rings=drawn	inside	remainder	sprawl	45.0	19.15	25.5	2.35	-861	-807	601	756	22 %	0
+relief3000 1 rings=drawn coarse=1	inside	remainder	sprawl	45.0	19.15	25.5	2.35	-861	-807	601	756	22 %	0
+relief3000 10	inside	remainder	sprawl	60.0	19.03	25.4	3.15	-374	-475	491	564	32 %	4066
+relief3000 10 rings=drawn	inside	market	market	41.0	19.93	26.6	2.06	-358	-339	402	563	19 %	2455
+relief3000 10 rings=drawn coarse=1	inside	market	market	41.0	19.93	26.6	2.06	-358	-339	402	563	19 %	2455
+relief3000 100 rings=drawn coarse=1	inside	market	market	32.1	19.12	25.5	1.68	-326	-307	365	391	16 %	2578
+relief3000 100 rings=drawn coarse=1	inside	remainder	craft	45.7	19.12	25.5	2.39	-808	-685	375	848	22 %	461
+relief3000 11	inside	market	market	35.3	19.5	26.0	1.81	-327	-455	389	283	17 %	2545
+relief3000 11	inside	remainder	sprawl	30.8	19.5	26.0	1.58	-445	-103	565	654	15 %	1205
+relief3000 11 rings=drawn	inside	market	market	28.4	19.81	26.4	1.43	-327	-455	215	284	13 %	1867
+relief3000 12 rings=drawn	inside	remainder	craft	28.6	19.58	26.1	1.46	-440	-880	603	-386	14 %	506
+relief3000 12 rings=drawn	inside	remainder	sprawl	40.9	19.58	26.1	2.09	-192	-357	875	710	20 %	0
+relief3000 13 rings=drawn	inside	remainder	sprawl	81.3	19.37	25.8	4.2	-857	-761	640	801	39 %	1000
+relief3000 14	inside	market	market	31.5	19.06	25.4	1.65	-303	-437	406	238	15 %	2603
+relief3000 14 rings=drawn	inside	leftover	craft	44.2	19.87	26.5	2.22	-297	-718	578	435	21 %	2639
+relief3000 14 rings=drawn	outside	leftover	sprawl	32.9	19.87	26.5	1.66	450	806	1219	1590	-	403
+relief3000 14 rings=drawn coarse=1	inside	leftover	craft	44.2	19.87	26.5	2.22	-297	-718	578	435	21 %	2639
+relief3000 14 rings=drawn coarse=1	outside	leftover	sprawl	32.9	19.87	26.5	1.66	450	806	1219	1590	-	403
+relief3000 15	inside	market	market	38.8	20.82	27.8	1.86	-335	-306	413	502	17 %	2844
+relief3000 15 rings=drawn	inside	market	market	27.0	19.15	25.5	1.41	-287	-240	324	393	13 %	1781
+relief3000 15 rings=drawn	inside	remainder	craft	26.4	19.15	25.5	1.38	-487	260	582	837	13 %	284
+relief3000 16 rings=drawn	inside	remainder	sprawl	61.2	19.12	25.5	3.2	-655	-892	758	732	30 %	0
+relief3000 17 rings=drawn	inside	remainder	craft	80.0	19.37	25.8	4.13	-855	-738	461	696	39 %	299
+relief3000 18 rings=drawn	inside	market	market	37.8	19.87	26.5	1.9	-303	-456	613	218	18 %	2406
+relief3000 18 rings=drawn	inside	remainder	sprawl	30.1	19.87	26.5	1.51	49	90	723	716	14 %	553
+relief3000 18 rings=drawn	inside	remainder	sprawl	34.5	19.87	26.5	1.73	-852	-631	-89	488	16 %	1196
+relief3000 19 rings=drawn	inside	market	market	29.7	19.25	25.7	1.54	-251	-356	397	348	14 %	999
+relief3000 2 rings=drawn	inside	market	market	28.6	19.86	26.5	1.44	-473	-413	323	219	13 %	2088
+relief3000 2 rings=drawn coarse=1	inside	market	market	28.6	19.86	26.5	1.44	-473	-413	323	219	13 %	2088
+relief3000 20 rings=drawn	inside	remainder	sprawl	75.6	19.72	26.3	3.83	-835	-537	524	848	36 %	134
+relief3000 20 rings=drawn	outside	leftover	sprawl	30.3	19.72	26.3	1.53	-1698	27	-1040	638	-	0
+relief3000 21 rings=drawn	inside	remainder	craft	68.4	19.35	25.8	3.53	-814	-782	430	717	33 %	290
+relief3000 21 rings=drawn	outside	leftover	sprawl	130.1	19.35	25.8	6.72	-123	-1638	1687	-147	-	746
+relief3000 22 rings=drawn	inside	market	market	29.1	19.86	26.5	1.46	-200	-543	390	305	14 %	1733
+relief3000 23 rings=drawn	inside	remainder	craft	65.4	19.32	25.8	3.39	-850	-514	618	671	32 %	716
+relief3000 23 rings=drawn	inside	remainder	sprawl	27.2	19.32	25.8	1.41	-451	-696	703	-188	13 %	864
+relief3000 23 rings=drawn	outside	leftover	sprawl	44.2	19.32	25.8	2.29	1026	-508	1891	404	-	121
+relief3000 24 rings=drawn	inside	remainder	sprawl	26.9	19.54	26.0	1.37	-496	-413	312	204	13 %	750
+relief3000 25 rings=drawn	inside	market	market	35.9	19.3	25.7	1.86	-286	-372	433	397	17 %	1687
+relief3000 25 rings=drawn	inside	remainder	sprawl	46.3	19.3	25.7	2.4	-902	-555	142	715	23 %	0
+relief3000 26 rings=drawn	inside	market	market	28.7	19.89	26.5	1.44	-438	-433	303	240	14 %	1921
+relief3000 27 rings=drawn	inside	remainder	sprawl	31.9	19.47	26.0	1.64	303	-735	827	373	15 %	341
+relief3000 28 rings=drawn	inside	remainder	craft	35.1	19.21	25.6	1.83	-510	-800	703	-73	17 %	362
+relief3000 28 rings=drawn	inside	remainder	sprawl	26.0	19.21	25.6	1.35	-390	-471	268	285	13 %	677
+relief3000 29 rings=drawn	inside	remainder	sprawl	69.6	19.24	25.6	3.62	-784	-761	451	819	34 %	857
+relief3000 3 rings=drawn	inside	gate	gate	73.2	19.32	25.8	3.79	-1064	-610	344	673	36 %	454
+relief3000 3 rings=drawn coarse=1	inside	gate	gate	73.2	19.32	25.8	3.79	-1064	-610	344	673	36 %	454
+relief3000 30 rings=drawn	inside	remainder	central	70.2	19.36	25.8	3.63	-792	-573	735	699	34 %	423
+relief3000 4 rings=drawn	inside	market	market	65.4	19.84	26.4	3.3	-587	-893	432	304	31 %	2797
+relief3000 4 rings=drawn coarse=1	inside	market	market	65.4	19.84	26.4	3.3	-587	-893	432	304	31 %	2797
+relief3000 49 rings=drawn coarse=1	inside	remainder	sprawl	74.9	19.29	25.7	3.88	-886	-781	203	776	36 %	553
+relief3000 5	inside	remainder	craft	29.8	20	26.7	1.49	-836	-246	978	746	14 %	0
+relief3000 6 rings=drawn	inside	market	market	32.6	19.37	25.8	1.68	-338	-374	365	284	16 %	1804
+relief3000 6 rings=drawn coarse=1	inside	market	market	32.6	19.37	25.8	1.68	-338	-374	365	284	16 %	1804
+relief3000 7	inside	market	market	31.4	19.53	26.0	1.61	-271	-365	463	368	15 %	1896
+relief3000 7 rings=drawn	inside	remainder	craft	54.4	19.27	25.7	2.83	-848	-499	30	826	26 %	180
+relief3000 7 rings=drawn coarse=1	inside	remainder	craft	54.4	19.27	25.7	2.83	-848	-499	30	826	26 %	180
+relief3000 8 rings=drawn	inside	remainder	craft	43.3	19.13	25.5	2.26	-737	-433	1043	704	21 %	64
+relief3000 8 rings=drawn coarse=1	inside	remainder	craft	43.3	19.13	25.5	2.26	-737	-433	1043	704	21 %	64
+relief3000 9	inside	remainder	sprawl	46.2	18.9	25.2	2.45	-628	-500	347	616	24 %	2389
+relief3000 9 rings=drawn	inside	remainder	craft	44.4	19.4	25.9	2.29	-774	-702	241	451	21 %	2087
+relief3000 9 rings=drawn coarse=1	inside	remainder	craft	44.4	19.4	25.9	2.29	-774	-702	241	451	21 %	2087
+relief60 1 rings=drawn coarse=1	inside	market	market	30.4	19.72	26.3	1.54	-456	-22	343	676	14 %	1274
+relief60 10	inside	remainder	sprawl	28.8	19.62	26.2	1.47	0	66	744	1139	14 %	376
+relief60 12 rings=drawn	inside	remainder	sprawl	28.2	19.36	25.8	1.46	494	-487	1185	263	14 %	690
+relief60 13 rings=drawn coarse=1	inside	remainder	craft	26.3	19.45	25.9	1.35	-301	-1021	410	-140	13 %	0
+relief60 14 rings=drawn	inside	remainder	central	31.5	19.85	26.5	1.59	14	-492	810	111	15 %	1882
+relief60 14 rings=drawn coarse=1	inside	remainder	central	31.5	19.85	26.5	1.59	14	-492	810	111	15 %	1882
+relief60 16 rings=drawn	inside	market	market	37.2	19.34	25.8	1.93	-454	-354	235	519	18 %	91
+relief60 16 rings=drawn coarse=1	inside	market	market	37.2	19.34	25.8	1.93	-454	-354	235	519	18 %	91
+relief60 17 rings=drawn	inside	remainder	craft	28.6	19.54	26.0	1.46	-1102	-435	-272	286	14 %	584
+relief60 19 rings=drawn	inside	remainder	craft	26.9	19.64	26.2	1.37	190	174	876	1095	13 %	448
+relief60 19 rings=drawn coarse=1	inside	remainder	craft	26.9	19.64	26.2	1.37	190	174	876	1095	13 %	448
+relief60 2 test=1	inside	riverbank	riverbank	10.3	7.4	9.9	1.39	-203	-91	204	292	42 %	0
+relief60 23 rings=drawn coarse=1	inside	remainder	riverbank	30.4	19.66	26.2	1.54	-764	-855	202	-295	14 %	0
+relief60 26 rings=drawn	inside	market	market	36.4	20.06	26.8	1.82	0	-163	1089	458	17 %	2034
+relief60 26 rings=drawn coarse=1	inside	market	market	36.4	20.06	26.8	1.82	0	-163	1089	458	17 %	2034
+relief60 3 rings=drawn coarse=1	inside	remainder	craft	26.5	19.37	25.8	1.37	-1060	-698	-489	164	13 %	1451
+relief60 31 rings=drawn coarse=1	inside	remainder	craft	35.4	19.44	25.9	1.82	260	-176	974	580	17 %	253
+relief60 34 rings=drawn coarse=1	inside	remainder	central	32.5	20.1	26.8	1.62	-700	-804	1	176	15 %	939
+relief60 36 rings=drawn	outside	leftover	sprawl	28.1	19.61	26.1	1.43	-2088	-163	-719	821	-	2150
+relief60 38 rings=drawn	inside	riverbank	riverbank	38.4	19.14	25.5	2.0	-529	-672	303	253	19 %	0
+relief60 38 test=1	inside	market	market	9.9	6.3	8.4	1.57	-202	-19	306	331	40 %	0
+relief60 39 rings=drawn	inside	remainder	sprawl	28.4	19.56	26.1	1.45	193	-198	870	664	14 %	366
+relief60 39 rings=drawn coarse=1	inside	remainder	sprawl	28.4	19.56	26.1	1.45	193	-198	870	664	14 %	366
+relief60 4 rings=drawn	inside	remainder	central	30.2	20.09	26.8	1.51	-48	-766	762	0	14 %	1763
+relief60 4 rings=drawn coarse=1	inside	remainder	central	30.2	20.09	26.8	1.51	-48	-766	762	0	14 %	1763
+relief60 43 rings=drawn	inside	remainder	craft	28.9	19.6	26.1	1.48	-47	-934	854	-287	14 %	1077
+relief60 46 rings=drawn	inside	remainder	sprawl	34.1	19.83	26.4	1.72	-595	-1087	260	-297	16 %	926
+relief60 5 rings=drawn	inside	remainder	sprawl	29.2	20.02	26.7	1.46	-231	-958	373	-100	14 %	1274
+relief60 5 rings=drawn coarse=1	inside	remainder	sprawl	29.2	20.02	26.7	1.46	-231	-958	373	-100	14 %	1274
+relief60 54 rings=drawn	inside	remainder	sprawl	31.3	19.33	25.8	1.62	-531	-892	287	-303	15 %	653
+relief60 57 rings=drawn	inside	market	market	30.8	20.07	26.8	1.53	-35	-800	769	0	14 %	1333
+relief60 58 rings=drawn	inside	market	market	29.1	20.28	27.0	1.44	-848	-47	-23	634	13 %	1786
+relief60 6 rings=drawn	inside	remainder	craft	28.2	19.47	26.0	1.45	274	-24	819	827	14 %	684
+relief60 6 rings=drawn coarse=1	inside	remainder	craft	28.2	19.47	26.0	1.45	274	-24	819	827	14 %	684
+relief60 61 rings=drawn	inside	remainder	craft	38.2	19.71	26.3	1.94	-1076	-771	-185	68	18 %	1984
+relief60 62 rings=drawn	inside	remainder	sprawl	54.1	19.64	26.2	2.75	-1403	-288	-490	722	26 %	1208
+relief60 62 rings=drawn	inside	remainder	craft	29.7	19.64	26.2	1.51	-661	-613	427	-90	14 %	898
+relief60 64 rings=drawn	inside	remainder	sprawl	32.0	19.57	26.1	1.63	-159	-71	725	818	15 %	1016
+relief60 65 rings=drawn	inside	remainder	sprawl	36.0	20.07	26.8	1.79	-1034	128	-298	1022	17 %	1530
+relief60 66 rings=drawn	inside	remainder	sprawl	28.7	19.47	26.0	1.47	-668	-85	-98	925	14 %	691
+relief60 74 rings=drawn	inside	remainder	craft	32.3	19.07	25.4	1.69	-673	-432	474	751	16 %	0
+relief60 79 rings=drawn	inside	remainder	central	34.2	20.28	27.0	1.69	-899	-781	20	-22	16 %	1998
+relief60 8 rings=drawn coarse=1	outside	leftover	sprawl	26.4	19.64	26.2	1.34	543	393	1572	1441	-	2932
+relief60 9 rings=drawn	inside	remainder	sprawl	29.4	19.32	25.8	1.52	-101	-687	701	426	14 %	0
+river 1	inside	remainder	sprawl	26.8	19.25	25.7	1.39	-816	149	61	901	13 %	190
+river 1 rings=drawn	inside	remainder	sprawl	26.8	19.25	25.7	1.39	-816	149	61	901	13 %	190
+river 1 test=1	outside	leftover	sprawl	7.7	5.05	6.7	1.52	-399	-250	521	101	-	0
+river 10	inside	market	market	27.6	19.87	26.5	1.39	-76	17	432	1014	13 %	1724
+river 10 area=240	inside	remainder	sprawl	28.8	19.6	26.1	1.47	137	-565	731	361	15 %	486
+river 10 area=300	inside	market	market	35.9	19.85	26.5	1.81	8	-269	778	622	17 %	767
+river 10 area=300	inside	remainder	central	32.8	19.85	26.5	1.65	-661	-821	286	-19	16 %	960
+river 10 rings=drawn	inside	market	market	27.6	19.87	26.5	1.39	-76	17	432	1014	13 %	1724
+river 12 test=1	outside	leftover	riverbank	7.5	5.32	7.1	1.41	-205	-381	264	75	-	0
+river 13	inside	remainder	sprawl	26.9	19.39	25.9	1.39	-134	-1062	777	-150	13 %	546
+river 13 rings=drawn	inside	remainder	sprawl	26.9	19.39	25.9	1.39	-134	-1062	777	-150	13 %	546
+river 13 test=1	outside	leftover	sprawl	12.2	5.75	7.7	2.12	-350	-366	260	357	-	119
+river 14	inside	remainder	central	29.3	19.96	26.6	1.47	34	-329	897	372	14 %	1651
+river 14 rings=drawn	inside	remainder	central	29.3	19.96	26.6	1.47	34	-329	897	372	14 %	1651
+river 2 area=240	inside	remainder	craft	31.4	20.04	26.7	1.57	-752	-744	-95	23	15 %	1512
+river 2 area=300	inside	riverbank	riverbank	91.5	20.12	26.8	4.55	-839	-76	843	814	43 %	0
+river 2 area=400	inside	riverbank	riverbank	102.7	20.18	26.9	5.09	-821	-369	977	814	48 %	0
+river 20 test=1	outside	leftover	sprawl	7.3	4.78	6.4	1.53	-290	-253	67	218	-	0
+river 21 test=1	outside	leftover	sprawl	11.2	4.91	6.5	2.29	-432	-332	446	208	-	156
+river 22	inside	market	market	28.6	20.1	26.8	1.42	-154	37	491	852	13 %	2134
+river 22 rings=drawn	inside	market	market	28.6	20.1	26.8	1.42	-154	37	491	852	13 %	2134
+river 23	inside	remainder	craft	29.4	19.66	26.2	1.49	457	-417	1001	655	14 %	1280
+river 23 rings=drawn	inside	remainder	craft	29.4	19.66	26.2	1.49	457	-417	1001	655	14 %	1280
+river 24	inside	remainder	sprawl	26.7	19.53	26.0	1.37	-1016	-327	-444	736	13 %	756
+river 24 rings=drawn	inside	remainder	sprawl	26.7	19.53	26.0	1.37	-1016	-327	-444	736	13 %	756
+river 25 test=1	outside	leftover	sprawl	11.4	4.97	6.6	2.29	-350	-281	335	294	-	189
+river 27	inside	remainder	craft	33.1	19.53	26.0	1.69	-790	-866	165	-252	16 %	209
+river 27 rings=drawn	inside	remainder	craft	33.1	19.53	26.0	1.69	-790	-866	165	-252	16 %	209
+river 28 test=1	outside	leftover	sprawl	10.7	4.79	6.4	2.22	-273	-291	326	292	-	97
+river 29	inside	remainder	craft	28.7	19.43	25.9	1.48	323	-482	1087	440	14 %	733
+river 29 rings=drawn	inside	remainder	craft	28.7	19.43	25.9	1.48	323	-482	1087	440	14 %	733
+river 29 test=1	outside	leftover	sprawl	8.9	5.69	7.6	1.56	-262	-206	251	315	-	0
+river 3	inside	remainder	craft	42.0	19.42	25.9	2.16	-1078	-910	-356	217	20 %	663
+river 3 area=240	inside	remainder	craft	30.2	19.5	26.0	1.55	228	-390	755	531	15 %	80
+river 3 area=400	inside	remainder	craft	29.6	19.37	25.8	1.53	127	163	700	971	14 %	696
+river 3 rings=drawn	inside	remainder	craft	42.0	19.42	25.9	2.16	-1078	-910	-356	217	20 %	663
+river 30	inside	remainder	central	30.4	19.46	26.0	1.56	-1083	-500	-262	112	15 %	1437
+river 30 rings=drawn	inside	remainder	central	30.4	19.46	26.0	1.56	-1083	-500	-262	112	15 %	1437
+river 31 rings=drawn	inside	remainder	craft	34.6	19.59	26.1	1.77	-1169	-734	-199	111	17 %	403
+river 36 rings=drawn	inside	remainder	sprawl	32.1	19.45	25.9	1.65	-173	-936	906	-150	15 %	750
+river 4 area=240	inside	market	market	38.2	19.83	26.4	1.93	-579	-733	28	196	18 %	2011
+river 41 rings=drawn	inside	remainder	central	33.5	19.9	26.5	1.69	-28	11	492	950	16 %	1607
+river 413	inside	remainder	sprawl	27.3	19.74	26.3	1.38	-694	-1331	-6	-735	13 %	1233
+river 42 rings=drawn	inside	remainder	sprawl	28.4	19.93	26.6	1.43	-643	-906	88	-146	13 %	1313
+river 46 rings=drawn	inside	remainder	sprawl	29.0	19.68	26.2	1.47	-531	-1082	248	-290	14 %	845
+river 47 rings=drawn	inside	riverbank	riverbank	92.8	20.06	26.8	4.63	-758	-552	445	882	43 %	0
+river 47 rings=drawn	inside	remainder	craft	32.1	20.06	26.8	1.6	106	-868	901	-114	15 %	1601
+river 49 rings=drawn	inside	remainder	craft	28.7	19.31	25.8	1.49	165	-65	729	939	14 %	560
+river 5	inside	remainder	sprawl	29.9	20.11	26.8	1.49	-244	-947	373	-93	14 %	1486
+river 5 area=300	inside	remainder	sprawl	28.0	19.94	26.6	1.4	125	-96	837	560	13 %	1204
+river 5 area=300	inside	remainder	central	27.8	19.94	26.6	1.4	-342	-563	548	-16	13 %	965
+river 5 rings=drawn	inside	remainder	sprawl	29.9	20.11	26.8	1.49	-244	-947	373	-93	14 %	1486
+river 5 south=1	inside	remainder	craft	30.1	19.96	26.6	1.51	22	97	607	940	14 %	1552
+river 5 south=1 rings=drawn	inside	remainder	craft	30.1	19.96	26.6	1.51	22	97	607	940	14 %	1552
+river 54 rings=drawn	inside	remainder	craft	27.2	19.44	25.9	1.4	-276	261	399	1083	13 %	493
+river 56 rings=drawn	inside	market	market	36.9	19.99	26.6	1.85	-419	-1048	390	23	17 %	1529
+river 60 rings=drawn	inside	remainder	craft	33.9	19.5	26.0	1.74	163	-689	1009	88	16 %	634
+river 62 rings=drawn	inside	remainder	sprawl	34.2	19.65	26.2	1.74	-1285	-1075	-716	88	16 %	262
+river 62 rings=drawn	inside	remainder	craft	26.7	19.65	26.2	1.36	-488	-613	429	-126	13 %	1315
+river 62 rings=drawn	inside	remainder	craft	29.3	19.65	26.2	1.49	-1066	245	-258	1061	14 %	272
+river 7	inside	remainder	sprawl	38.9	19.48	26.0	2.0	111	-391	1159	413	19 %	726
+river 7 rings=drawn	inside	remainder	sprawl	38.9	19.48	26.0	2.0	111	-391	1159	413	19 %	726
+river 72 rings=drawn	inside	remainder	craft	30.7	19.51	26.0	1.57	27	-212	944	604	15 %	138
+river 72 rings=drawn	inside	remainder	craft	33.3	19.51	26.0	1.71	-835	86	59	816	16 %	220
+river 8	inside	remainder	sprawl	29.7	20.03	26.7	1.48	279	-383	1202	552	14 %	162
+river 8 area=240	inside	remainder	craft	28.7	18.47	24.6	1.55	-751	-414	-190	748	16 %	0
+river 8 area=400	inside	remainder	craft	25.7	19.22	25.6	1.34	-264	-630	508	-115	13 %	1020
+river 8 rings=drawn	inside	remainder	sprawl	29.7	20.03	26.7	1.48	279	-383	1202	552	14 %	162
+river 8 test=1	outside	leftover	sprawl	7.5	5.19	6.9	1.44	3	-373	324	341	-	139
+river 9	inside	remainder	craft	38.9	19.47	26.0	2.0	-89	112	811	1073	19 %	1880
+river 9 rings=drawn	inside	remainder	craft	38.9	19.47	26.0	2.0	-89	112	811	1073	19 %	1880
