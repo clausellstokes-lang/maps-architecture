@@ -24,7 +24,7 @@ Roots and goldens are written once, on the last tree. `ENGINE_VERSION` rises onc
 
 **The merge with the working line, tried on paper on 2026-12-26 (`git merge-tree`, eb6b5101b with 847523fdf):** nine files conflict and none of them is source: docs/ARCHITECTURE-FULL.md (made anew by `tools/bundle_architecture.py`), CLEAN-ROOM.md and choices.md (both sides stay), five landed records (made anew), testkit's `denylist-allow.json` (both sides, one by one). The working line is merged into the integration tree once M0-a-05 S22 stands on it, so that the last trees are tested with the kernel they land with.
 
-**Owed at the landing beside the table:** a choices row for the switch to drawn rings (Q293; so far only C-0770 and the row L-0994 name it; found by the batch named-towns-1).
+**Beside the table:** the choices row for the switch to drawn rings (Q293) stands as C-1320 on the integration tree since L-1218.
 
 ## 3. The design's sentences
 

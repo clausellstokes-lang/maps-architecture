@@ -1251,13 +1251,15 @@
    "session": "session_01FE9mEsYGCJhRiZJ9o8yPx6",
    "branch": "wip/child-c04s8",
    "created": "2026-12-26T05:33Z",
-   "round": "M0-c-04 S8 (main roads along the map's edge, Q392; what is left of the last stage: Q302, Q375, Q381, Q384, Q394, Q135): trial, text, second reader, then built when the seat sends BOUND with the tree that holds S17 and S23",
+   "round": "first M0-c-03 S12 (main roads along the map's edge, the half in backbone/stage.ts; built now on 73647546b; NEXT 16), then M0-c-04 S8 (the half in growth/mainRoads.ts, Q302, Q375, Q381, Q384, Q394, Q399, Q402, Q403, Q135), built when the seat sends BOUND with the tree that holds S17, S23 and S12",
    "lanes": [
+    "build/M0-c-03-fix-s12",
+    "check/M0-c-03-close-s12",
     "build/M0-c-04-fix-s8",
     "check/M0-c-04-close-s8"
    ],
    "base": "trial on 260b53dd8 with the source of M0-c-04 S17 on top",
-   "ids": "NEXT 28; L-2200, C-1260 on",
+   "ids": "S12: NEXT 16, L-2200, C-1260 on; S8: NEXT 28, L-2210, C-1268 on",
    "again": "launches/hv.md (launch-spec.md); folder docs/validation/last-stage-2026-12-26/ on its branch",
    "class": 1,
    "plain": "main roads that run along the edge of the map, and what is left of the last ring of growth",
