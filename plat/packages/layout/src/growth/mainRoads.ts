@@ -1014,11 +1014,41 @@ function forkStarts(state: GrowthState, boundary: StageBoundary, lines: readonly
     for (let e = g.offsets[node]; e < g.offsets[node + 1]; e += 1) if (g.weights[e] < Infinity) perCm = Math.min(perCm, quot(g.weights[e], lattice.length[e], 'length', 'cost per cm'));
     if (perCm < Infinity) starts.push({ node, from: i, price: FORK_ALONG * cm * perCm });
   }
-  const inFrame = starts.filter(({ from }) => {
+  const offFrame = ({ from }: ForkStart): boolean => {
     const { at } = ctx.cand[from];
     return Math.min(at.x - f.minX, f.maxX - at.x, at.y - f.minY, f.maxY - at.y) >= FORK_OFF_FRAME_CM;
-  });
-  return { starts: inFrame.length > 0 ? inFrame : starts, beside: own.map(([node]) => node) };
+  };
+  // Road by road: one that has a start so far from the frame keeps those alone, one that has none keeps what it has.
+  const wayOf = (s: ForkStart): Id => ctx.cand[s.from].way;
+  const far = new Set(starts.filter(offFrame).map(wayOf));
+  return { starts: starts.filter((s) => offFrame(s) || !far.has(wayOf(s))), beside: own.map(([node]) => node) };
+}
+
+/** Of the nodes `ends` those the open steps lead to from `starts`; of these the one nearest to `at` (ties: the lower node), or −1. */
+function nearestReached(lattice: Lattice, starts: readonly number[], factor: StepFactor, ends: readonly number[], at: number): number {
+  const g = lattice.graph;
+  const seen = new Uint8Array(lattice.points.length);
+  const stack = [...starts];
+  for (const s of starts) seen[s] = 1;
+  while (stack.length > 0) {
+    const u = stack.pop() as number;
+    for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
+      const v = g.targets[e];
+      if (seen[v] === 1 || !(factor(e, u, v) < Infinity)) continue;
+      seen[v] = 1;
+      stack.push(v);
+    }
+  }
+  let best = -1;
+  let bestD = Infinity;
+  for (const v of ends) {
+    const d = d2(lattice.points[v], lattice.points[at]);
+    if (seen[v] === 1 && (d < bestD || (d === bestD && v < best))) {
+      best = v;
+      bestD = d;
+    }
+  }
+  return best;
 }
 
 /** Marks in `beside` the nodes within `FORK_BESIDE_STEPS` lattice steps of `nodes`. */
@@ -1142,7 +1172,10 @@ function courses(
   const forked = (pick: MainRoadPick, outline: readonly XY[]): Course | null => {
     const free = starts.filter((s) => !left.has(placeOf(cand[s.from].at)));
     if (free.length === 0) return null;
-    const { course, labelled } = forkCourse(lattice, free, rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg), openGround, limit);
+    const at = rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg);
+    const to = nearestReached(lattice, free.map((s) => s.node), openGround, rims.filter((v) => v === at || beside[v] !== 1), at);
+    if (to === -1) return null;
+    const { course, labelled } = forkCourse(lattice, free, to, openGround, limit);
     work.n += labelled;
     if (course === null) return null;
     const { nodes, middles } = atEdge(calmed(atEdge(course, 1), outside, -1, -1), 1);
@@ -1284,7 +1317,9 @@ function courses(
       if (r === null) {
         // A vertex more turns the outline about it: the roads laid already must meet it as they may.
         const stands = pinned || out.every((x) => keepsOutline(x.points, meets(walled, x.forked, x.pick), now));
-        r = shut ? { why: 'invalid', faults: ['way'] } : stands ? attempt(here, now) : { why: 'invalid', faults: ['outline'] };
+        // A pick on closed ground stands at the foot of the wall, and a road by it would touch the wall and turn away again.
+        const past = c.outside && starts.length > 0;
+        r = shut || past ? { why: 'invalid', faults: ['way'] } : stands ? attempt(here, now) : { why: 'invalid', faults: ['outline'] };
       }
       if ('why' in r) {
         miss ??= r;
@@ -1540,10 +1575,18 @@ function unwalledLattice(state: GrowthState, bank: Bank): { lattice: Lattice; lo
   const room = new Float64Array(lattice.points.length).fill(Infinity);
   const water = lattice.water.slice();
   const rim = lattice.rim.slice();
+  // The road over the bridge keeps its own ground on the quay: its nodes between the enclosure and the far bank stay open.
+  const overBridge = new Set<number>();
+  for (const { nodes } of standingCourses(state)) {
+    let out = -1;
+    nodes.forEach((v, i) => { if (state.enclosure[v] === 1) out = i; });
+    const far = nodes.findIndex((v, i) => i > out && lattice.water[v] === 0 && bank.own[v] !== 1);
+    if (far !== -1) for (let i = out + 1; i < far; i += 1) overBridge.add(nodes[i]);
+  }
   for (let i = 0; i < room.length; i += 1) {
-    if (bank.wet[i] === 1) rim[i] = 1;
+    if (bank.wet[i] === 1 && !overBridge.has(i)) rim[i] = 1;
     if (lattice.water[i] === 1 || state.enclosure[i] === 1) continue;
-    const onQuay = bank.own[i] === 1 && bank.off[i] < near && distToRing(lattice.points[i], wall) < near;
+    const onQuay = bank.own[i] === 1 && bank.off[i] < near && distToRing(lattice.points[i], wall) < near && !overBridge.has(i);
     if (!onQuay && long?.nodes[i] !== 1) continue;
     room[i] = 0;
     water[i] = 1;
@@ -1580,6 +1623,18 @@ function heldBoundary(state: GrowthState, k: number, walled: boolean, weight: St
   return { boundary: { ...b, enclosureCm2, addedCm2, folded: b.capped && addedCm2 <= 0 }, longBridges: [] };
 }
 
+/** Does the road leave the last wall over a river that bounds it, to a far bank that is land of the stage? */
+function leadsOver(state: GrowthState, ground: Field, nodes: readonly number[]): boolean {
+  const { bankLater: bank } = state.slice;
+  if (bank === null) return false;
+  let out = -1;
+  nodes.forEach((v, i) => {
+    if (state.enclosure[v] === 1) out = i;
+  });
+  const far = nodes.find((v, i) => i > out && state.slice.lattice.water[v] === 0);
+  return far !== undefined && nodes.some((v, i) => i > out && bank.own[v] !== 1 && ground.lattice.water[v] === 0);
+}
+
 /** The numbers drawn for the roads: the town's fall, then one for each road of the list; the most roads they serve. */
 const ROAD_DRAWS = 65;
 
@@ -1612,6 +1667,8 @@ function outsideWall(state: GrowthState, ground: Field, k: number, wall: readonl
   if (courses.length >= ROAD_DRAWS) throw new RangeError(`S5a: ${String(courses.length)} main roads stand before stage ${String(k)}, more than ${String(ROAD_DRAWS - 1)}`);
   const sources = roadSources(enclosure, courses);
   const order = roadOrder([...new Set(sources.values())], state.outward.length, roadDraw.slice(1));
+  const over = order.findIndex((i) => leadsOver(state, ground, courses[i].nodes));
+  if (over > 1) [order[1], order[over]] = [order[over], order[1]];
   const fall = even(cells.pair('gateLaw', 'outsideFall'), roadDraw[0]);
   let askedCm2 = -landOf(ground, enclosure);
   for (const ha of site.land.stagesHa.slice(0, k)) askedCm2 += ha * HA_CM2;

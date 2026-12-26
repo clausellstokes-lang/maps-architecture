@@ -724,6 +724,58 @@ function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: Latti
 }
 
 /**
+ * The outline of a town with land outside its last wall: the last stage's edge and all the land the wall's line holds. The edge
+ * itself, where it leaves none of that land out. Water between the edge and a water gate's chord that the edge crosses is the
+ * river's, so the ring comes along the bank to the gate and runs over the whole chord.
+ */
+function townOutline(edge: readonly LatticePoint[], wall: readonly LatticePoint[], chords: readonly (readonly [LatticePoint, LatticePoint])[], waters: readonly (readonly LatticePoint[])[], k: Kernel): KernelResult<LatticePoint[]> {
+  const biggest = (rings: readonly (readonly LatticePoint[])[]): LatticePoint[] | null => {
+    let best: LatticePoint[] | null = null;
+    let most = 0;
+    for (const r of rings) {
+      const a = ringArea2(r);
+      if (a > most) {
+        best = r.slice();
+        most = a;
+      }
+    }
+    return best;
+  };
+  const left = k.geom.booleans('difference', [wall.slice()], [edge.slice()], 'nonzero');
+  if (!left.ok) return refused(left);
+  if (biggest(left.value) === null) return ok(edge.slice());
+  let own: LatticePoint[][] = [edge.slice()];
+  const crossed = chords.filter(([a, b]) => edge.some((p, i) => properlyCross(a, b, p, edge[(i + 1) % edge.length])));
+  if (crossed.length > 0) {
+    const beyond = k.geom.booleans('difference', own, [wall.slice()], 'nonzero');
+    if (!beyond.ok) return refused(beyond);
+    const wet = k.geom.booleans('intersection', beyond.value.map((r) => r.slice()), waters.map((r) => r.slice()), 'nonzero');
+    if (!wet.ok) return refused(wet);
+    const beside = wet.value.filter((r) => ringArea2(r) > 0 && crossed.some(([a, b]) => r.some((p) => onSegment(p, a, b))));
+    if (beside.length > 0) {
+      const less = k.geom.booleans('difference', own, beside.map((r) => r.slice()), 'nonzero');
+      if (!less.ok) return refused(less);
+      own = less.value.map((r) => r.slice());
+    }
+  }
+  const all = k.geom.booleans('union', own, [wall.slice()], 'nonzero');
+  if (!all.ok) return refused(all);
+  // The wall over the water is one edge from bank to bank: no vertex of the ring stands on a chord between its banks.
+  const ring = biggest(all.value)?.filter((p) => !chords.some(([a, b]) => onSegment(p, a, b) && !(p.x === a.x && p.y === a.y) && !(p.x === b.x && p.y === b.y)));
+  return ring === undefined ? err('E_INVARIANT', 'S6: the last edge and the last wall have no outline together') : ok(ring);
+}
+const ringArea2 = (r: readonly LatticePoint[]): number => r.reduce((s, a, i) => s + a.x * r[(i + 1) % r.length].y - r[(i + 1) % r.length].x * a.y, 0);
+const side2 = (a: LatticePoint, b: LatticePoint, p: LatticePoint): number => (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
+const side = (a: LatticePoint, b: LatticePoint, p: LatticePoint): number => Math.sign(side2(a, b, p));
+const properlyCross = (a: LatticePoint, b: LatticePoint, p: LatticePoint, q: LatticePoint): boolean => side(a, b, p) * side(a, b, q) < 0 && side(p, q, a) * side(p, q, b) < 0;
+/** Does p stand on the segment between its ends, within 2 cm of its line? */
+const onSegment = (p: LatticePoint, a: LatticePoint, b: LatticePoint): boolean => {
+  const l2 = (b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y);
+  const along = (p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y);
+  return along > 0 && along < l2 && Math.abs(side2(a, b, p)) <= 2 * Math.sqrt(l2);
+};
+
+/**
  * S6's input as the base composes it from S3's, S4's and S5's records (C-0264 (5)), on the run's tables view: S6 and its
  * sited features read the view every stage reads through the context (Q99, J480; x-04 S2, C-0464), never a view of
  * their own.
@@ -732,6 +784,15 @@ export function baseS6Input(input: S6In, kernel: Kernel, ctx: Pick<PipelineConte
   const o = growthOutlines(input.state, input.commit);
   if (o === null) return err('E_INVARIANT', 'S6: S5 left no stage with land: no last boundary to offset the perimeter from');
   const p = kernel.plat(GROUND);
+  let boundary = o.boundary;
+  if (o.ribbon && o.walls.length > 0) {
+    const last = [...input.state.stages].reverse().find((st) => st.wall !== null);
+    const chords = ((last?.trace ?? input.commit).waterGates).map((g) => g.bankAt as [LatticePoint, LatticePoint]);
+    const waters = input.slice.lattice.costs.water.faces.map((f) => f.map((q) => ({ x: q.x, y: q.y }) as unknown as LatticePoint));
+    const whole = townOutline(o.boundary, o.walls[o.walls.length - 1].line as readonly LatticePoint[], chords, waters, kernel);
+    if (!whole.ok) return refused(whole);
+    boundary = whole.value;
+  }
   const ways: Way[] = input.state.ways.slice();
   const gates: Gate[] = input.state.stages.flatMap((st) => st.gates);
   const reservations = [input.commit.plaza];
@@ -746,7 +807,7 @@ export function baseS6Input(input: S6In, kernel: Kernel, ctx: Pick<PipelineConte
     epoch: 0,
     reroll: ctx.streamOpts(CONCERNS['district.seed'], TOWN_ROOT).reroll,
     rung: input.slice.site.rung,
-    boundary: o.boundary,
+    boundary,
     ...(o.ribbon ? { ribbon: true } : {}),
     ...(o.loose === undefined ? {} : { loose: o.loose }),
     frame: input.slice.site.frameRing,
