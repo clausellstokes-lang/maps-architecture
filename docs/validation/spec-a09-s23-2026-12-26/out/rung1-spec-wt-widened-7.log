@@ -1,0 +1,5 @@
+{"family":"widened","seed":7,"nets":10000,"reads":28729,"readRefused":0,"corr":[0,9996,4],"band":[0,10000,0],"s":151}
+   2049 corridorUnion 2 E_INVARIANT outline: piece 1 of the face 1 ends on a dangling tip at (400, 2554), off the face's boundary (N-57 (2))
+   8011 corridorUnion 2 E_INVARIANT outline: piece 0 of the face 1 ends on a dangling tip at (2544, 746), off the face's boundary (N-57 (2))
+   8325 corridorUnion 2 E_INVARIANT outline: piece 0 of the face 0 ends on a dangling tip at (541, 2664), off the face's boundary (N-57 (2))
+   9469 corridorUnion 2 E_INVARIANT outline: piece 1 of the face 1 ends on a dangling tip at (1942, 1472), off the face's boundary (N-57 (2))
