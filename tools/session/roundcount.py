@@ -6,9 +6,9 @@ PASS, or one whose check asked for a missing test alone that has been laid, gets
 consolidation rounds; rounds older than that form have <ID>.md. TOTAL = done + bound and not done + what is still to bind (TO_BIND below: kept by hand, each with its reason)."""
 import json, re, subprocess, sys
 R = '/home/user/maps-architecture'
-TO_BIND = {'M0-b-03 S14': 'the longest blocks', 'M0-c-01 S21': 'square, bridges, gates', 'M0-c-02 S20': "the wall's own line", 'M0-c-05 S11': 'side streets', 'M0-e-03 S6': 'rivers', 'M0-e-04 S9': 'quarters outside', 'M0-c-04 S17': 'main roads side by side',
+TO_BIND = {'M0-b-03 S14': 'the longest blocks', 'M0-e-04 S10': 'quarters inside', 'M0-c-05 S12': 'faces no street divides', 'M0-c-01 S21': 'square, bridges, gates', 'M0-c-02 S20': "the wall's own line", 'M0-c-05 S11': 'side streets', 'M0-e-03 S6': 'rivers', 'M0-e-04 S9': 'quarters outside', 'M0-c-04 S17': 'main roads side by side',
            'M0-a-07 S6': 'kernel, Q311 Q348', 'M0-a-05 S24': 'last refused lines', 'M0-a-09 S23': 'joining of shapes', 'M0-a-08 S9': 'with it', 'M0-c-04 S8': 'contracts', 'M0-x-04 S5': 'stored references', 'M0-e-06 last': 'end of the phase', 'M0-f-03b S4': 'end of the phase',
-           'batch 3': 'small edits', 'batch 4': 'small edits', 'batch 5': 'small edits', 'named towns 1': 'recorded towns', 'named towns 2': 'recorded towns', 's5-speed-2': 'five rows of speed', 'end-of-phase batch': 'tools and records'}
+           'batch 4': 'small edits', 'batch 5': 'small edits', 'named towns 1': 'recorded towns', 'named towns 2': 'recorded towns', 's5-speed-2': 'five rows of speed', 'end-of-phase batch': 'tools and records'}
 # Rounds of the first flows and one consolidation round, done long ago, whose check stands in <ID>.md or in the round's notes.
 OLD = {('M0-c-06', 's0'), ('M0-c-07', 's0'), ('M0-f-02b', 's0'), ('M0-f-03b', 's0'), ('M0-k-07', 's0'), ('M0-t-00', 's0'), ('M0-x-04', 'c1')}
 def g(*a):
@@ -31,10 +31,12 @@ for (i, n) in rounds:
         if r in refs[:2]: done[(i, n)] = (r, f); break
         t = g('show', f'{r}:plat/docs/build/checks/{f}')[:6000]
         if re.search(r'verdict[^A-Za-z]{0,12}(?:is\s+)?\**PASS', t, re.I): done[(i, n)] = (r, f); break
+# Batches of small edits have no entry in specs.json: counted by hand once they have landed.
+BATCHES = {'batch 3': '7ccbfacd9'}
 open_ = sorted(k for k in rounds if k not in done)
 name = lambda k: f'{k[0]} {k[1].upper()}'
 bound = [k for k in open_]; tb = [k for k in TO_BIND if k not in {name(x) for x in rounds}]
-print(f'done {len(done)} (on the working line {sum(1 for v in done.values() if v[0]=="HEAD")}, on the integration tree {sum(1 for v in done.values() if v[0].endswith("wall-joined-3"))}, checked on their branches {sum(1 for v in done.values() if "/child-" in v[0])}); bound and not done {len(bound)}; still to bind {len(tb)}; total {len(done)+len(bound)+len(tb)}')
+print(f'done {len(done)+len(BATCHES)} (batches {len(BATCHES)}, on the working line {sum(1 for v in done.values() if v[0]=="HEAD")}, on the integration tree {sum(1 for v in done.values() if v[0].endswith("wall-joined-3"))}, checked on their branches {sum(1 for v in done.values() if "/child-" in v[0])}); bound and not done {len(bound)}; still to bind {len(tb)}; total {len(done)+len(BATCHES)+len(bound)+len(tb)}')
 print('not done:', ', '.join(map(name, bound))); print('to bind:', ', '.join(tb))
 if '-v' in sys.argv:
     for k, v in sorted(done.items()): print(name(k), *v)
