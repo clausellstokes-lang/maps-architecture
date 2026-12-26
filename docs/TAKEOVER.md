@@ -129,7 +129,7 @@ Write to them in plain words: no ids, no file names, no jargon; short; what was 
 
 ## 8. Numbers that are free
 
-Ledger rows: J after the last row of `docs/PROGRESS.md`; Q after the last row of the queue; on the working line `land_batch.py` takes the next after the highest (L-1273, C-0748 at 05:06Z); by hand CLEAN-ROOM from L-1019, choices from C-0583 (look before use). On the integration tree the seat's own seams run on: the next is `session/wall-group-22`, row L-1218 (pattern: `tools/session/seat/wg21.py`). Blocks given to children stand in the table of section 5; the next free block is L-2240 / C-1280. Gate child G27; child letters from HW. Round numbers per item: the handbook, section "Numbers".
+Ledger rows: J after the last row of `docs/PROGRESS.md`; Q after the last row of the queue; on the working line `land_batch.py` takes the next after the highest (L-1273, C-0748 at 05:06Z); by hand CLEAN-ROOM from L-1019, choices from C-0583 (look before use). On the integration tree the seat's own seams run on: the next is `session/wall-group-22`, row L-1218 (pattern: `tools/session/seat/wg21.py`). Blocks given to children stand in the table of section 5; the next free block is L-2320 / C-1320. Gate child G27; child letters from HY. Round numbers per item: the handbook, section "Numbers".
 
 ## 9. When something looks wrong
 
