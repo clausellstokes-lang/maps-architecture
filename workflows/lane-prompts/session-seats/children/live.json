@@ -1103,7 +1103,7 @@
    ],
    "base": "bd8386643 (wip/wall-joined-3)",
    "ids": "NEXT 8; L-1800, C-1060 on",
-   "again": "M0-e-03 S6, six lines, bound (9340b9011 on its branch) and building since 05:16Z; NEXT 8",
+   "again": "M0-e-03 S6, six lines, bound (d5a118fe2 and later on its branch); LINE 5 changed at 05:22Z: a body whose mouth is lost is left out whole; build started again then; NEXT 8",
    "class": 2,
    "plain": "what is left of the rivers",
    "launch": "workflows/lane-prompts/session-seats/children/launches/hm.md"
@@ -1226,6 +1226,23 @@
    "class": 1,
    "plain": "two walls that come close become one line; no houses where no road goes",
    "launch": "workflows/lane-prompts/session-seats/children/launches/hs.md"
+  },
+  {
+   "letter": "HU",
+   "session": "session_01FE9mEtRFJJBnJwNrxD4MdJ",
+   "branch": "wip/child-a09s23",
+   "created": "2026-12-26T05:23Z",
+   "round": "M0-a-09 S23 with M0-a-08 S9 (the kernel's joining of shapes, its last round): draft, second reader, then built when the seat sends BOUND",
+   "lanes": [
+    "build/M0-a-09-fix-s23",
+    "check/M0-a-09-close-s23"
+   ],
+   "base": "the working line for packages/kernel, wip/whole-ahead for what the block step uses",
+   "ids": "NEXT 26; L-2160, C-1240 on",
+   "again": "launches/hu.md (launch-spec.md); folder docs/validation/spec-a09-s23-2026-12-26/ on its branch",
+   "class": 2,
+   "plain": "the last repairs of how the core joins shapes, written first and read by a second reader",
+   "launch": "workflows/lane-prompts/session-seats/children/launches/hu.md"
   }
  ],
  "runs": [

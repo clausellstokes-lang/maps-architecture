@@ -27,6 +27,7 @@
 | HR | session_01FE9mEwUuuEuCSRMtoJA3Qj | `wip/child-a05s24` | the text of M0-a-05 S24 on GN's S22 |
 | HT | session_01FE9mEtneuPTVMrSPULWAt5 | `wip/child-b03s14` | M0-b-03 S14 (no block longer than 160 m, pieces no cut takes, blocks without a street), trial first on wip/whole-ahead |
 | HS | session_01FE9mEwUFi1DhE5zqKdteTj | `wip/child-c04s23` | M0-c-04 S23 (walls that come close share one line; ground outside the last wall that no road reaches) |
+| HU | session_01FE9mEtRFJJBnJwNrxD4MdJ | `wip/child-a09s23` | M0-a-09 S23 with M0-a-08 S9 (the kernel's joining of shapes, its last round): draft, second reader, then built when the seat sends BOUND |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
