@@ -93,7 +93,7 @@ describe('a district face with a reservation hole', () => {
 
 // N-52 (4) (C-0288): a block that stops while holding a hole and draws a back lane or a through alley — its spine,
 // through the inscribed circle's centre, can run onto the hole, which the judge reads as a slit. The spine must halve
-// its block, so a slit is refused before the kernel: the block keeps a court (W_DEEP_SPINE_REFUSED, its 'deep' rung
+// its block, so a slit is refused before the kernel: the block keeps rear plots (W_DEEP_SPINE_REFUSED, its 'deep' rung
 // refused 'slit') and no lane stays in the arena. Before the fix the slit lane stayed inserted (a Way, its junction
 // rows) while the block was recorded a court with its pre-slit kerb.
 
@@ -128,7 +128,7 @@ function deepHoled(W: number, H: number, hw: number, seed: number, hh = 1_000): 
 /**
  * Ways ⇔ block interiors: the lanes S8 reports are exactly the lanes in the arena; every lane is one cut or slit rung;
  * a deep spine is cut exactly for each back-lane / through-alley block, which two L1 faces hold; a block refused its
- * spine keeps a court in one face; no deep spine is ever a slit.
+ * spine keeps rear plots in one face; no deep spine is ever a slit.
  */
 function expectWaysAgree(f: Fixture, out: ReturnType<typeof runFixture>): void {
   const fixtureWays = new Set(f.ways.map((w) => w.id));
@@ -239,7 +239,7 @@ describe('a deep block holding a hole: its spine never slits (N-52 (4), C-0288)'
     // The face stops at step 1 (its kerb's minor 39 m < e_lo) as one deep block whose back lane meets the hole.
     expect(rep.faces.map((x) => x.outcome)).toEqual(['block']);
     expect(out.blocks.length).toBe(1);
-    expect(out.blocks[0]).toMatchObject({ depthClass: 'deep', interior: 'court' });
+    expect(out.blocks[0]).toMatchObject({ depthClass: 'deep', interior: 'rear_plots' });
     expect(rep.rungs.filter((r) => r.rung === 'deep')).toEqual([{ face: rep.faces[0].face, rung: 'deep', attempt: 0, outcome: 'refused', why: 'slit' }]);
     expect(rep.warnings).toEqual({ W_DEEP_SPINE_REFUSED: 1 });
     // No lane: none reported, none in the arena, no junction, no width written.
@@ -284,17 +284,18 @@ describe('a deep block holding a hole: its spine never slits (N-52 (4), C-0288)'
   });
 });
 
-describe('a deep block whose spine runs onto a hole tries the spine offset clear of it before the court (notes N-21; C-0426)', () => {
-  // A 120 × 48 m land with a 6 × 2 m hole at its centre (prosperity 0.3, seed 1): the block's back lane through its
-  // centre runs onto the hole (refused 'slit' before this round, the block kept a court); offset 4 m clear of the hole it
-  // halves the block with both children above the floor.
-  it('the 120 × 48 m land with a 6 × 2 m hole: the offset back lane cuts, two faces with a seed each, the hole in one, no slit, no court', { timeout: 120_000 }, () => {
-    const f = deepHoled(12_000, 4_800, 600, 1, 200);
+describe('a deep block whose spine runs onto a hole tries the spine offset clear of it before it keeps rear plots (notes N-21; C-0426)', () => {
+  // A 120 × 59 m land with a 6 × 2 m hole at its centre (prosperity 0.3, seed 12, the first at which it draws a back lane): the
+  // lane through its centre runs onto the hole (refused 'slit' before N-21's round); offset 4 m clear of the hole it halves the
+  // block with both children above the floor.
+  it('the 120 × 59 m land with a 6 × 2 m hole: the offset back lane cuts, two faces with a seed each, the hole in one, no slit, no block without its lane', { timeout: 120_000 }, () => {
+    const f = deepHoled(12_000, 5_900, 600, 12, 200);
     const out = runFixture(f);
     const rep = out.infill.report.districts[0];
     expect(out.infill.report.refused).toEqual([]);
-    const spined = out.blocks.filter((b) => b.interior === 'back_lane' || b.interior === 'through_alley');
+    const spined = out.blocks.filter((b) => b.interior === 'back_lane');
     expect(spined).toHaveLength(1);
+    expect(out.blocks).toHaveLength(1);
     expect(rep.rungs.filter((r) => r.rung === 'deep' && r.outcome === 'refused')).toEqual([]);
     expect(rep.warnings.W_DEEP_SPINE_REFUSED ?? 0).toBe(0);
     expect(out.lanes).toHaveLength(rep.rungs.filter((r) => r.outcome === 'cut' || r.outcome === 'slit').length);
@@ -308,7 +309,7 @@ describe('a deep block whose spine runs onto a hole tries the spine offset clear
       for (let t = 0; t <= 1; t += 0.05) {
         const x = a.x + t * (b.x - a.x);
         const y = a.y + t * (b.y - a.y);
-        expect(x > 5_700 - hw && x < 6_300 + hw && y > 2_300 - hw && y < 2_500 + hw).toBe(false);
+        expect(x > 5_700 - hw && x < 6_300 + hw && y > 2_850 - hw && y < 3_050 + hw).toBe(false);
       }
     }
     expectWaysAgree(f, out);

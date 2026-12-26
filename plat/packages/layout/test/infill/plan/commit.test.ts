@@ -12,12 +12,12 @@ import { BentCutFabric } from '../../../src/index.js';
 import type { FabricStageContext, PartitionResult } from '../../../src/infill/bentCutFabric.js';
 import { MOST_COMMITS, planInGroups, type Planned } from '../../../src/infill/plan/groups.js';
 import { AS_THE_ARENA, AT_THE_SWITCH, planDistrict, readEntry, type DistrictPlan, type PlanHow, type PlanInput } from '../../../src/infill/plan/ladder.js';
-import type { PlanParts, SubdivisionRecord } from '../../../src/infill/plan/parts.js';
+import { PARTS, type PlanParts, type SubdivisionRecord } from '../../../src/infill/plan/parts.js';
 import { recordOfPlan } from '../../../src/infill/plan/prove.js';
 import { readDistrict } from '../../../src/infill/plan/town.js';
 import { handOn, loaderOf, resultOf, townStage, type AskedDistrict, type SharedRecords, type TownStage } from '../../../src/infill/plan/write.js';
 import { fixture, GROUND, P, twoDistricts, type Fixture, type FixtureWay } from '../fabric/support.js';
-import { drawing, firstPlans, inputOf, lanePoints, PARTS, townOf } from './support.js';
+import { drawing, firstPlans, inputOf, lanePoints, townOf } from './support.js';
 
 const SIDE = 16_000;
 const REAR: Partial<PlanInput> = { tables: { interior: drawing('rearPlots') } };
@@ -213,6 +213,12 @@ it('a group whose plans all hold is one batch, and so is a district alone', { ti
   }
 });
 
+/** A result of today's form as the stage hands it on: the commit rung's lines behind its own, one a refusal, 'none' for the last. */
+const withLines = (made: PartitionResult, x: Planned<AskedDistrict>): PartitionResult => {
+  const lines = x.refusals.map((q, i) => ({ face: '', rung: 'commit' as const, attempt: i + 1, outcome: i + 1 < x.refusals.length ? ('cut' as const) : ('none' as const), why: `${q.code} ${q.detail}` }));
+  return { ...made, report: { ...made.report, rungs: [...made.report.rungs, ...lines] } };
+};
+
 /** The first square cut by today's form, beside others planned: the map, the widths, the live list, the warnings and its records. */
 function asToday(r: Run, make: () => Fixture): void {
   othersWritten(r);
@@ -222,7 +228,10 @@ function asToday(r: Run, make: () => Fixture): void {
   const sc = sinkInto(twin.told);
   const today = BentCutFabric.partition(f.districts[0].district, f.seams, { ...inputOf(f, 0, REAR), live: twin.live }, sc, f.k);
   if (!today.ok || !r.result.ok) throw new Error('today\'s form refused the square');
-  expect(r.result.value).toEqual(today.value);
+  const x = firstOf(r);
+  expect(x.refusals).toHaveLength(x.commit + 1);
+  expect(x.refusals[x.commit]).toEqual(x.today);
+  expect(r.result.value).toEqual(withLines(today.value, x));
   expect(today.value.ways.length).toBeGreaterThan(8);
   expect(r.result.value.blockFaces.every((b) => !('land' in b))).toBe(true);
   expect(root(r.f)).toBe(root(f));
@@ -353,7 +362,7 @@ describe('what a grouped run hands on (line 1)', () => {
       const got = r.stage.result(r.planned[t]);
       if (!got.ok) throw new Error(got.detail);
       // The seams of a result are those the whole town left.
-      expect({ ...got.value, seams: [] }).toEqual({ ...made, seams: [] });
+      expect({ ...got.value, seams: [] }).toEqual({ ...(t === turn ? withLines(made, r.planned[t]) : made), seams: [] });
     });
     expect(r.shared.seams).toEqual(seams);
     expect(r.shared.ways).toEqual(ways);

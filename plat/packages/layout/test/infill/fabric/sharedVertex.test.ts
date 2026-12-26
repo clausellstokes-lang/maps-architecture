@@ -31,7 +31,7 @@ import {
   type KerbFace,
   type KerbSpine,
 } from '../../../src/index.js';
-import { CELLS, fixture, GROUND, kerbNow, P, type Fixture, type FixtureDistrict, type FixtureWay } from './support.js';
+import { ARENA, CELLS, fixture, GROUND, kerbNow, P, type Fixture, type FixtureDistrict, type FixtureWay } from './support.js';
 /** The lane the planner slides for: the lane band's top (ladderOn's and the planner's default). */
 const NEW_LANE = widthCells('CITY').bands.lane[1];
 const REACH = (w: number): number => portalGap(CELLS, w, NEW_LANE);
@@ -226,7 +226,8 @@ describe('the gap a spine’s end slides by reads the portals of every seam chai
     }
   });
 
-  for (const seed of [7, 13]) {
+  // Two seeds of the first forty at which a lane ends near V and slid no more than the gap.
+  for (const seed of [6, 10]) {
     it(`S8 on the bend (seed ${String(seed)}): every lane end near V stands the gap from the portal 44 cm past it, through V, and one that slid no more than that (Q108), and the row holds`, { timeout: 300_000 }, () => {
       const { f, seams } = bend(44, { seed });
       const r = runS8({ ...f.input, seams }, { report: undefined } as never);
@@ -533,7 +534,7 @@ describe('the gap readings sized by both lanes, and the insertion read reached (
 
   it('with the planner’s and the ladder’s portal readings switched off (a test seam), only the insertion read keeps the gap: the tip’s lane is taken out again, S8 commits and its row holds (K12, K22)', { timeout: 300_000 }, () => {
     const { f, seams } = antenna(true);
-    const r = runS8({ ...f.input, seams, faults: { portalsUnread: true } }, { report: undefined } as never);
+    const r = runS8({ ...f.input, ...ARENA, seams, faults: { portalsUnread: true } }, { report: undefined } as never);
     if (!r.ok) throw new Error(`S8 refused: ${r.code} ${r.detail}`);
     expect(seamPortalProblems(f.input, GROUND, r.value.infill.seams, r.value.lanes)).toEqual([]);
     const rungs = r.value.infill.report.districts.flatMap((d) => d.rungs);

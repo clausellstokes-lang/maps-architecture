@@ -3,16 +3,16 @@
 // the block ends with where none stands; and a test of a try's landings before the cut. The ladder asks one function for all
 // three and does not know which answer it has.
 //
-//   `todaysSpines`   one line through the pole of the block (its largest circle's centre); where that line ran onto a hole, the
+//   `todaysSpines`   the arena ladder's: one line through the pole of the block (its largest circle's centre); where that line ran onto a hole, the
 //                    two lines beside the hole; then a court (bentCutFabric.ts `makeBlock`).
-//   `fallingSpines`  the ruled form, dark until the switch. (1) An alley is tried across the block through the centre of its
+//   `fallingSpines`  the ruled form, S8's. (1) An alley is tried across the block through the centre of its
 //                    smallest box, where that point lies inside the kerb, and then on today's line. (2) A back lane whose last
 //                    try is refused because a half would be too narrow (`width`, never `floor`, which is found after a cut)
 //                    is tried as an alley on those lines, once, where the quarter's band allows it; the block then records
 //                    `through_alley`. (3) At the end the block keeps rear plots. (4) No spine lands beside the end of a street
 //                    wider than the one it lands on (`besideWiderEnd`).
 //
-// No line draws anything. THE BAND'S FLAG (`laneFallsToAlley`) is handed in: its cell and its reading are not here.
+// No line draws anything. THE BAND'S FLAG (`laneFallsToAlley`) is handed in; deepInterior.ts reads it.
 import { LATTICE, obb } from '@plat/kernel';
 import type { Block } from '@plat/model';
 import { interiorSpine } from '../deepInterior.js';

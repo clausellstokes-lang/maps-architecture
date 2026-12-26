@@ -3,15 +3,16 @@
 // candidate refused after the kernel split ('floor': a child below the block floor, the lane taken out again by
 // removeEdges) left the face merged back under a new slot, and the next candidate that reached the kernel split the
 // dead slot. The ladder now reads the face's slot again after every refusal that re-walked it, so the next rung cuts
-// the live face. Pinned here: both faces, drawn exactly as F-CUT draws them (M0-k-01's `arb.faceSet('holed')` at the
-// seed H32("bentcut/holed/1/<i>"), the district built the bench's way), and a property over random holed districts:
+// the live face. Pinned here: two such faces, drawn exactly as F-CUT draws them (M0-k-01's `arb.faceSet('holed')` at the
+// seed H32("bentcut/holed/1/<i>"), the district built the bench's way), on that ladder (`ARENA`: the planned form undoes a
+// lane on its copy, where a face keeps its number), and a property over random holed districts by S8's registered fabric:
 // S8 returns (a district it cannot cut is a typed refusal in its report), never throws, and every ladder keeps F-CUT's
 // per-face counts.
 import fc from 'fast-check';
 import { runS8 } from '@plat/layout';
 import { describe, expect, it } from 'vitest';
 import { arb, seedFamily } from '../../../src/fuzz/index.js';
-import { districtCase, faceAt } from './support.js';
+import { ARENA, districtCase, faceAt } from './support.js';
 
 /** F-CUT's face i of the holed set at seed 1 (M0-b-04's faceSeed and districtSeed, C-0242 (2)). */
 function fcutHoled(i: number): ReturnType<typeof districtCase> {
@@ -24,15 +25,16 @@ function fcutHoled(i: number): ReturnType<typeof districtCase> {
 const RUNS = 24;
 
 describe('S8 after a refusal that re-walked the face (C-0243)', () => {
-  // #330: a0 'contact', a1 'floor' (the lane taken out: the face under a new slot), a2 'width', then rung (b) cuts.
-  // #464: a0, a1 'width', a2 'floor', (b) 'width', then rung (c) cuts. Both threw at that last kernel call before.
+  // #194: a0 'floor' (the lane taken out: the face under a new slot), then the turned frame cuts. #185: a0, a1 'width', a2 'floor',
+  // (b) 'width', then rung (c) cuts. They stand for #330 and #464, which threw at that last kernel call before C-0243 and meet no
+  // refused child at the depths of M0-s-02 S2; of the first 2 900 faces none has rung (b) cut after one.
   for (const [i, rung] of [
-    [330, 'b'],
-    [464, 'c'],
+    [194, 'a'],
+    [185, 'c'],
   ] as const) {
     it(`F-CUT holed #${String(i)} (seed 1): the rung after the 'floor' refusal cuts the live face`, { timeout: 120_000 }, () => {
       const c = fcutHoled(i);
-      const r = runS8(c.input, { report: undefined } as never);
+      const r = runS8({ ...c.input, ...ARENA }, { report: undefined } as never);
       expect(r.ok).toBe(true);
       if (!r.ok) return;
       expect(r.value.infill.report.refused).toEqual([]);

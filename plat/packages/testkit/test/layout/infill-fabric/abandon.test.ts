@@ -1,5 +1,7 @@
-// The paths after a refusal that re-walked the face, held by fault injection on the faces F-CUT found them on (holed
-// #330 and #464 at seed 1; C-0243; the check's notes N-16, N-17, N-19; C-0426). No honest input reaches them (removeEdges
+// The paths after a refusal that re-walked the face, held by fault injection on two of F-CUT's holed faces (seed 1; C-0243; the
+// check's notes N-16, N-17, N-19; C-0426). They are the ladder's on the arena, and so are its faults and these runs (`ARENA`): the
+// planned form undoes a lane on its copy. F-CUT found them on #330 and #464; at the depths of M0-s-02 S2 those meet no refused
+// child, and #185 and #1305 do (M0-b-03, hardening round S13). No honest input reaches them (removeEdges
 // restores the face, §2.2 rule 3), so S8's test-side `faults` force each one:
 //   N-16  an end row that cannot be written ('end-rows', the lane taken out again) marks the refusal touched: the ladder
 //         reads the face's slot again and a later candidate cuts the live face — no throw, the district commits;
@@ -12,7 +14,7 @@ import { recomputeLevelDigest, seedKey, type Hash128 } from '@plat/kernel';
 import { runS8 } from '@plat/layout';
 import { describe, expect, it } from 'vitest';
 import { arb, seedFamily } from '../../../src/fuzz/index.js';
-import { districtCase, GROUND, twoCase } from './support.js';
+import { ARENA, districtCase, GROUND, twoCase } from './support.js';
 
 /** F-CUT's face i of the holed set at seed 1 (M0-b-04's faceSeed and districtSeed, C-0242 (2)), as relocate.test.ts. */
 function fcutHoled(i: number): ReturnType<typeof districtCase> {
@@ -24,10 +26,10 @@ function fcutHoled(i: number): ReturnType<typeof districtCase> {
 const digests = (c: ReturnType<typeof districtCase>): Hash128[] => [0, 1, 2].map((l) => recomputeLevelDigest(c.plat, l as 0 | 1 | 2));
 
 describe('an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16)', () => {
-  for (const i of [330, 464]) {
+  for (const i of [185, 1305]) {
     it(`F-CUT holed #${String(i)}, the first end rows failing: no throw, the district commits, the face is cut by a later candidate`, { timeout: 300_000 }, () => {
       const c = fcutHoled(i);
-      const r = runS8({ ...c.input, faults: { endRowsFailAt: 1 } }, { report: undefined } as never);
+      const r = runS8({ ...c.input, ...ARENA, faults: { endRowsFailAt: 1 } }, { report: undefined } as never);
       expect(r.ok).toBe(true);
       if (!r.ok) return;
       expect(r.value.infill.report.refused).toEqual([]);
@@ -53,7 +55,7 @@ describe('an end-rows refusal re-reads its face like every touched refusal (note
   it('the two-district case, the first end rows failing and the face then not found: the run is abandoned naming the end-rows refusal', { timeout: 300_000 }, () => {
     const c = twoCase();
     const made = c.build();
-    const r = runS8({ kernel: made.k, key: GROUND, seedKey: seedKey(c.seed), rung: 'CITY', districts: c.districts, ways: c.ways, seams: c.seams, widths: made.widths, faults: { endRowsFailAt: 1, faceLost: true } }, { report: undefined } as never);
+    const r = runS8({ ...ARENA, kernel: made.k, key: GROUND, seedKey: seedKey(c.seed), rung: 'CITY', districts: c.districts, ways: c.ways, seams: c.seams, widths: made.widths, faults: { endRowsFailAt: 1, faceLost: true } }, { report: undefined } as never);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     const refused = r.value.infill.report.refused;
@@ -68,13 +70,13 @@ describe('the run abandoned: a typed refusal, nothing committed, the width map a
     { fault: { faceLost: true }, why: "was not found as it was after a 'floor' refusal" },
   ] as const;
   for (const { fault, why } of cases) {
-    it(`F-CUT holed #330 with ${Object.keys(fault)[0]}: E_INVARIANT '${why}', no lane, no block, the digests and widths unchanged`, { timeout: 300_000 }, () => {
-      const c = fcutHoled(330);
+    it(`F-CUT holed #185 with ${Object.keys(fault)[0]}: E_INVARIANT '${why}', no lane, no block, the digests and widths unchanged`, { timeout: 300_000 }, () => {
+      const c = fcutHoled(185);
       const before = digests(c);
       const version = c.plat.version;
       const widths = [...c.input.widths];
       c.input.widths.set('way:a-foreign-way', 450);
-      const r = runS8({ ...c.input, faults: fault }, { report: undefined } as never);
+      const r = runS8({ ...c.input, ...ARENA, faults: fault }, { report: undefined } as never);
       expect(r.ok).toBe(true);
       if (!r.ok) return;
       const refused = r.value.infill.report.refused;

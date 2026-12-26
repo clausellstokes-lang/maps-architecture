@@ -211,6 +211,21 @@ export function poleOf(rings: Rings, floorCm = 0): LatticePoint | null {
   return { x: Math.round(centre.x), y: Math.round(centre.y) } as LatticePoint;
 }
 
+/**
+ * The least share of the class floor a child's largest circle spans (`underFloor`). A box is as wide as a bent sliver's bend; the
+ * circle is as wide as the sliver. The share is below 2 − √2 = 0.586, the least a triangle's circle spans of the short side of the
+ * box `obb` gives (half a square, its box on its legs), so no triangle that passes by its box is refused for its circle.
+ */
+const LEAST_CIRCLE = 0.58;
+
+/**
+ * Is a child of a cut under the class floor: by the short side of its smallest box, as the arena's ladder asks, or, with `ground`
+ * (ladder.ts), by the largest circle of the land between its rings?
+ */
+export function underFloor(rings: Rings, minWidthCm: number, ground: boolean): boolean {
+  return !(shortSide(rings[0]) >= minWidthCm) || (ground && circleOf(rings).thicknessCm < LEAST_CIRCLE * minWidthCm);
+}
+
 /** deepInterior.ts `deepInterior` on `circleOf`: the rule, its one pair of draws, the same verdict. */
 export function interiorOf(rings: Rings, row: InteriorRow, stream: Stream): DeepInterior {
   const { thicknessCm, centre } = circleOf(rings);

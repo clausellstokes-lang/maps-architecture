@@ -1,29 +1,25 @@
 // The copy of a district (layout/src/infill/plan/town.ts) held to the arena on whole derivations (M0-b-03, hardening
 // round S10). `watchTown` derives a town and stands between S8 and the façade, in the form of runs.ts `watchedKernel`:
 // as a district's batch comes, the district is read from the arena as it stands and every reading of the copy is compared
-// with the arena's (`agree`); the batch then runs as it is; and once it has committed, its cuts are made on the copy in
+// with the arena's (`agree`); the batch, the arena ladder's (`BentCutFabric`), then runs as it is; and once it has committed, its cuts are made on the copy in
 // their order, each compared, and the copy with its lanes is held to the arena that has them (`replay`).
 //
 // THE ORACLES are the kernel's and portals.ts's own functions on the arena: `chainRuns` for a line, `readFace` for the
 // state of its ends and its half-width, `spinePortals` for the portals of a run and whether it bounds, `portalSeamAt` for
 // the seam of a lane end, the arena's rows for junctions. The widths and seams of a turn are the stage's input and what each
 // earlier batch's `PartitionResult` returned.
-import { compareKeys, faceRings, faceWalk, outgoing, resolve, rowKey, rowsOn, STAGES, type FaceId, type Id, type Kernel, type LatticePoint, type Plat } from '@plat/kernel';
-import { chainRuns, cutCells, portalGap, portalSeamAt, spinePortals, spineWidthsOf, vertexAt, wayWidthCm, type GrowthState, type PartitionResult, type PipelineContext, type PipelineStage } from '@plat/layout';
+import { ACROSS_TIP, compareKeys, faceRings, faceWalk, OFF_RINGS, outgoing, resolve, rowKey, rowsOn, STAGES, type FaceId, type Id, type Kernel, type LatticePoint, type Plat } from '@plat/kernel';
+import { BentCutFabric, chainRuns, cutCells, portalGap, portalSeamAt, spinePortals, spineWidthsOf, vertexAt, wayWidthCm, type GrowthState, type PartitionResult, type PipelineContext, type PipelineStage } from '@plat/layout';
 import type { Portal, Seam, Way } from '@plat/model';
-import { exactRegionOfRecord } from '../../../packages/kernel/src/arr/exactPlain.js';
 import { readFace } from '../../../packages/kernel/src/arr/kerb.js';
-import { closeNecks } from '../../../packages/kernel/src/arr/necks.js';
-import { loadSubdivision, proveSubdivision } from '../../../packages/kernel/src/faces/loadSubdivision.js';
-import * as net from '../../../packages/kernel/src/faces/net.js';
-import { ACROSS_TIP, judge, OFF_RINGS, OUTSIDE_JOIN, SHORT_END } from '../../../packages/kernel/src/faces/netLand.js';
-import type { PlanParts } from '../../../packages/layout/src/infill/plan/parts.js';
+import { OUTSIDE_JOIN, SHORT_END } from '../../../packages/kernel/src/faces/netLand.js';
+import { PARTS } from '../../../packages/layout/src/infill/plan/parts.js';
 import { cutLane, lineEnds, linesAt, readDistrict, runPortals, seamAt, undoLane, type Town, type TownLane } from '../../../packages/layout/src/infill/plan/town.js';
 import { derive, GROUND, type RunKind } from '../../src/fusion/runs.js';
 import { TEST_SIZE } from '../fusion/support.js';
+import { withFabric } from './fabric.js';
 import { ringsText, seen, type CutSeen, type EndSeen } from './spy.js';
 
-export const PARTS: PlanParts = { ...net, judge, proveSubdivision, loadSubdivision, exactRegionOfRecord, closeNecks };
 /**
  * The rare cuts the net refuses and the map makes (M0-a-07 S3; queue row Q284), by their details. Since M0-a-07 S4 two are left,
  * OFF_RINGS and ACROSS_TIP; none of the four may be met on a town of the pins (towns.ts), and one that is met is told by its name.
@@ -319,7 +315,10 @@ function sequence(town: Town, draw: (n: number) => number, out: Outcome): void {
 /** How many random sequences a district's copy goes through, half before its lanes stand and half after. */
 const SEQUENCES = 16;
 
-/** Derives a town at the test size and holds the copy of every district, at its turn and with its lanes, to the arena. */
+/**
+ * Derives a town at the test size, its districts cut by the arena's ladder one by one, and holds the copy of every district, at its
+ * turn and with its lanes, to the arena.
+ */
 export function watchTown(kind: RunKind, seed: number, river: boolean): Outcome {
   const out = newOutcome();
   const draw = draws(seed);
@@ -361,7 +360,7 @@ export function watchTown(kind: RunKind, seed: number, river: boolean): Outcome 
     if (print(town) !== start) out.wrong.push(`${district}: the copy with its lanes taken out is not the copy as read`);
     return r;
   };
-  derive(kind, seed, {
+  withFabric(BentCutFabric, () => derive(kind, seed, {
     ...TEST_SIZE,
     river,
     plant: (registry) => {
@@ -380,6 +379,6 @@ export function watchTown(kind: RunKind, seed: number, river: boolean): Outcome 
         },
       };
     },
-  });
+  }));
   return out;
 }

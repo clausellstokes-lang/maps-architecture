@@ -1,13 +1,14 @@
 // The bent-cut signature measured on ours (M0-b-04; §13.5's bent-cut row, §4.6 steps 2–6, §16 M0 (b)'s corner and
 // arrival clauses judged here, C-0073; M0-k-05's metric functions, one metricVersion): the measures on a hand-built face,
-// the replay that finds each committed cut's plan, the fillet share on a face set whose legs are all shorter than
+// the run that is told each committed cut's plan, the fillet share on a face set whose legs are all shorter than
 // w_min, and the two clauses on the PR tier's sample of the M0 (b) faces.
 import { chainRuns, workingFrame } from '@plat/layout';
-import type { Cm, LatticePoint } from '@plat/kernel';
+import { err, type Cm, type LatticePoint } from '@plat/kernel';
 import { cutSigma, metricById, type MetricDoc } from '@plat/testkit';
-import { runS8 } from '@plat/layout';
+import { BENT_CUT, PlannedFabric, runS8, type FabricStrategy } from '@plat/layout';
 import { describe, expect, it } from 'vitest';
 import {
+  districtFaces,
   districtSeed,
   faceAt,
   faceDistrict,
@@ -29,6 +30,7 @@ import {
   type FullRecord,
   type SignatureCut,
 } from '../../src/bentcut/index.js';
+import { ARENA } from './support.js';
 
 const P = (x: number, y: number): LatticePoint => ({ x: x as Cm, y: y as Cm });
 
@@ -132,7 +134,7 @@ describe('the signature measures on a hand-built face', () => {
 });
 
 describe('the replay', () => {
-  it('runs S8’s own batch: the same report as runS8, and every planner cut lands on its committed lane', { timeout: 600_000 }, () => {
+  it('runs S8 itself: the same report as runS8, and every planner cut was told of and lands on its committed lane', { timeout: 600_000 }, () => {
     let cuts = 0;
     for (const kind of M0B_KINDS) {
       for (let i = 0; i < 2; i += 1) {
@@ -141,7 +143,8 @@ describe('the replay', () => {
         const r = replayDistrict(fd, kind);
         if ('error' in r) throw new Error(r.error);
         expect(r.overLimit).toBe(false);
-        const own = runS8(faceDistrict(face.polygon, 900 + i).input, { report: undefined } as never);
+        const fresh = faceDistrict(face.polygon, 900 + i);
+        const own = runS8(fresh.input, { report: undefined } as never);
         expect(own.ok).toBe(true);
         if (!own.ok) continue;
         expect(r.report).toEqual(own.value.infill.report.districts[0]);
@@ -149,8 +152,9 @@ describe('the replay', () => {
         expect(r.counts.matched).toBe(r.counts.planner);
         expect(r.counts.planner + r.counts.fallback + r.counts.deep).toBe(r.counts.cuts);
         expect(r.counts.cuts).toBe(own.value.lanes.length);
-        // The replay leaves the arena as it found it (its transaction is rejected).
-        expect(r.facesAfter).toBeGreaterThanOrEqual(1);
+        // The run stands on the district's own arena, S8's faces and no other.
+        expect(r.facesAfter).toBe(districtFaces(fresh.plat, fresh.input.districts[0].district.id));
+        expect(districtFaces(fd.plat, fd.input.districts[0].district.id)).toBe(r.facesAfter);
         cuts += r.cuts.length;
         for (const c of r.cuts) {
           expect(c.kind).toBe(kind);
@@ -185,9 +189,76 @@ describe('the replay', () => {
     expect(lands(by(20), lane)).toBe(false);
   });
 
-  it('a rung-(c) lane is the ladder’s own: counted, never replayed as a planner cut (K12; F-CUT concave #106, seed 1)', { timeout: 600_000 }, () => {
-    // Every frame of rung (a) planned nothing on #106 and its depth-0 ladder cut by rung (c) (M0-b-03's Q65).
-    const fd = faceDistrict(faceAt('concave', 106, 1).polygon, districtSeed('concave', 1, 106));
+  /** One face's district with S8 run by another fabric. */
+  const districtWith = (fabrics: ReadonlyMap<string, FabricStrategy> | undefined, seed: number): FaceDistrict => {
+    const fd = faceDistrict([RECT], seed);
+    return { ...fd, input: { ...fd.input, ...(fabrics === undefined ? {} : { fabrics }) } };
+  };
+  /** The registered fabric whose ear hears the n-th lane's cut 40 cm beside its place. */
+  const beside = (n: number): FabricStrategy => ({
+    ...PlannedFabric,
+    partitionAll: (all, ...rest) => {
+      let told = 0;
+      return (PlannedFabric.partitionAll as NonNullable<FabricStrategy['partitionAll']>)(all.map((x) => ({
+        ...x,
+        ctx: { ...x.ctx, faults: { ...x.ctx.faults, laid: (lane, face, plan, cut) => x.ctx.faults?.laid?.(lane, face, plan, (told += 1) === n ? { ...cut, chain: cut.chain.map((q) => ({ x: q.x + 40, y: q.y + 40 })) } : cut) } },
+      })), ...rest);
+    },
+  });
+
+  it('a planned chain 40 cm beside its lane is missed, and so is every planner cut of a stage that runs the arena’s ladder and tells of none: the replay clause fails (M0-b-03 S13)', { timeout: 300_000 }, () => {
+    const run = (fabrics?: ReadonlyMap<string, FabricStrategy>) => {
+      const r = replayDistrict(districtWith(fabrics, 77), 'curved');
+      if ('error' in r) throw new Error(r.error);
+      return r;
+    };
+    const clause = (r: ReturnType<typeof run>): unknown => {
+      const s = foldSignature([{ phase: 'full', kind: 'curved', i: 0, setup: null, refused: null, cuts: r.cuts, counts: r.counts, arrivals: r.arrivals } as unknown as FullRecord]);
+      return [s.replay.missed, s.replay.pass];
+    };
+    const good = run();
+    expect(good.counts.planner).toBeGreaterThan(3);
+    expect(clause(good)).toEqual([0, true]);
+    const off = run(new Map([[BENT_CUT, beside(2)]]));
+    expect(off.report).toEqual(good.report);
+    expect([off.counts.matched, off.counts.missed]).toEqual([good.counts.planner - 1, 1]);
+    expect(off.counts.misses).toEqual([expect.stringContaining('does not land on the lane')]);
+    expect(off.cuts).toHaveLength(off.counts.matched);
+    expect(clause(off)).toEqual([1, false]);
+    const arena = run(ARENA.fabrics);
+    expect(arena.counts.planner).toBeGreaterThan(3);
+    expect(arena.counts).toMatchObject({ matched: 0, missed: arena.counts.planner, misses: expect.arrayContaining([expect.stringContaining('the stage did not tell of it')]) as unknown });
+    expect(arena.cuts).toEqual([]);
+    expect(clause(arena)).toEqual([arena.counts.planner, false]);
+  });
+
+  it('a lane of a plan that was refused is not measured: the one laid in its place is, though it has its id (M0-b-03 S13)', { timeout: 300_000 }, () => {
+    const fd = faceDistrict([RECT], 77);
+    const told: string[] = [];
+    let asked = 0;
+    const faults = {
+      prove: (record: { rows: ArrayLike<number>; x: ArrayLike<number>; y: ArrayLike<number>; origin: ArrayLike<number> }, real: (r: never) => ReturnType<typeof err>) => {
+        asked += 1;
+        if (asked > 1) return real(record as never);
+        const e = Array.from(record.rows).indexOf(0);
+        const [a, b] = [2 * e, 2 * e + 1].map((h) => `(${String(record.x[record.origin[h]])}, ${String(record.y[record.origin[h]])})`);
+        told.push(`${a}–${b}`);
+        return err('E_INVARIANT', `subdivision meet: refused by the test at the edge ${a}–${b}`);
+      },
+    };
+    const r = replayDistrict({ ...fd, input: { ...fd.input, faults: faults as never } }, 'curved');
+    if ('error' in r) throw new Error(r.error);
+    expect(told).toHaveLength(1);
+    expect(r.report.rungs.filter((x) => x.rung === 'commit').map((x) => x.outcome)).toEqual(['cut']);
+    expect(r.counts.planner).toBeGreaterThan(3);
+    expect([r.counts.matched, r.counts.missed]).toEqual([r.counts.planner, 0]);
+    expect(r.counts.planner + r.counts.fallback + r.counts.deep).toBe(r.counts.cuts);
+    expect(r.counts.cuts).toBe(r.report.lanes);
+  });
+
+  it('a rung-(c) lane is the ladder’s own: counted, never read as a planner cut (K12; F-CUT concave #1920, seed 1)', { timeout: 600_000 }, () => {
+    // Every frame of rung (a) is refused on #1920 and its depth-0 ladder cuts by rung (c) (M0-b-03's Q65).
+    const fd = faceDistrict(faceAt('concave', 1920, 1).polygon, districtSeed('concave', 1, 1920));
     const r = replayDistrict(fd, 'concave');
     if ('error' in r) throw new Error(r.error);
     const made = r.report.rungs.filter((x) => x.outcome === 'cut' || x.outcome === 'slit');

@@ -1,6 +1,7 @@
 // @plat/layout's infill module (§4.6): the granularity bands (M0-b-01), the bent-cut planner, steps 1–7 (M0-b-02), and
-// BentCutFabric with the S8 stage — the transaction, the ladder, width, continuation, recursion, the deep-interior
-// rule and the seam portals (M0-b-03). Created empty by the scaffold (M0-s-01, C-0013); this index belongs to M0-b-03.
+// S8 with its two fabrics (M0-b-03): PlannedFabric, which plans every district on a copy and writes it once, and behind it
+// BentCutFabric, the ladder on the arena — the transaction, width, continuation, recursion, the deep-interior rule and the
+// seam portals. Created empty by the scaffold (M0-s-01, C-0013); this index belongs to M0-b-03.
 export { bandPlotDepth, blockDepthRange, granularityBands, minFrontage, regimeFloor, upperBlockArea, type GranularityBands, type GranularityBandsOptions } from './granularityBands.js';
 export {
   cutCells,
@@ -24,7 +25,7 @@ export {
   type StopRecord,
 } from './planner.js';
 export { CUT_CLASSES, cutClass, drawWidthExponent, widthCells, widthExponent, widthOf, type ClassBands, type CutClass, type WidthBand, type WidthCells } from './width.js';
-export { DEEP_FACTOR, DEEP_TREATMENTS, deepInterior, interiorRow, interiorSpine, localThickness, pickWeighted, REACHES, type DeepInterior, type DeepTreatment, type InteriorRow, type InteriorRowOptions, type Reach } from './deepInterior.js';
+export { DEEP_FACTOR, DEEP_TREATMENTS, deepInterior, interiorRow, interiorSpine, laneFallsToAlley, localThickness, pickWeighted, REACHES, type DeepInterior, type DeepTreatment, type InteriorRow, type InteriorRowOptions, type Reach } from './deepInterior.js';
 export {
   antennaCut,
   antennaTips,
@@ -79,7 +80,9 @@ export {
   portalSeamAt,
   S8_COUNTERS,
   spineWidthsOf,
+  type AskedDistrict,
   type BlockFaces,
+  type BlockLand,
   type DistrictBatch,
   type DistrictContext,
   type DistrictReport,
@@ -89,7 +92,9 @@ export {
   type LevelledUnit,
   type PartitionResult,
   type RungUse,
+  type SharedRecords,
   type StopUse,
   type WorkCut,
 } from './bentCutFabric.js';
+export { PlannedFabric } from './plan/fabric.js';
 export { BASE_FABRICS, runS8, s8Stage, SEAM_PORTAL_ROW, seamPortalProblems, type S8District, type S8Input, type S8Output, type S8Report } from './stage.js';

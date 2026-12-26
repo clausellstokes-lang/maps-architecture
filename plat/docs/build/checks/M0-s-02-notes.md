@@ -150,3 +150,77 @@ or deliberate-writer escape, or a further hardening test, is a note, never a fai
 |---|---|---|---|
 | N14 | `tableView`'s first registration refusal tests `t instanceof Table`, but `Table` is exported from the barrel and its constructor runs no check, so `tableView(TABLE_IDS, [new Table('s6', { version: 1, section: 'x', rows: { r: { c: { value: 1 } } } })])` is accepted and the view carries a cell with no unit (probe in this check: `parseTable` refuses the same raw, the view accepts the unchecked instance, `cell('r','c').unit` undefined). The message promises "a Table that parseTable checked". No source in `packages/*/src` or `bench/src` constructs a `Table` other than `parseTable` (grep), so only a deliberate writer reaches it. | Brand a checked Table (a module-private symbol or WeakSet that `parseTable` fills, read by `tableView`), or make the constructor private behind `parseTable`; pin it with the probe's instance. An export change, so it waits for a round that may touch the API (J263 Q1). | hardening (M4) |
 | N15 | The hand-over law (`test/data/handover.ts`) compares a handed-over table cell by cell and its version, but not its table-level `section` field; a run item rewriting a handed-over file's `section` past the golden version passes the tables' tests. The field is design-section metadata, not read by any stage and outside the pinning hash, so nothing reads wrongly. | Hold `section` to its version-1 text in `handOverProblems` (one line and one simulated case). | hardening (M4) |
+
+## Hardening round S2 (lane `build/M0-s-02-fix-s2`, 2026-12-25; J848, J865, J873; J237 (2), J238, J567, J264 / N-58)
+
+The numbers of the one new layout of the back streets and their law. Choices row C-0780. Changed: granularity.json,
+interior.json and cut.json (each version 1 → 2), `test/data/handover.ts`, `test/data/tables.test.ts`; nothing else of the
+item. N11 above is answered by this round for interior.json and granularity.json.
+
+| line | row | outcome | pin (test title in `tables.test.ts`) | mutants, all killed |
+|---|---|---|---|---|
+| 1 | Q250, J865 | FIXED and PINNED: the four `depthM` cells, version 2 | "granularity.json: version 2 and the four rows' plot depths" | prosperous and rich at 49 and 67.5; poor's lower end at 12; version 1; modest's provenance 'architecture 2026-09-25' (red by the pin and by "holds every shipped table to it …", where `handOverProblems` names it) |
+| 2 | J865 | FIXED and PINNED: fifteen share cells, version 2; rich's through alley untouched | "interior.json: version 2 and the four rows' shares, rich's through alley left at 0 and 'own'" | poor's court + 0.01 and back lane - 0.01; modest summing to 1.001; rich's through alley re-signed |
+| 3 | Q270 | FIXED and PINNED: the cell `laneFallsToAlley` on six rows; `OWN_CELLS`, its reading in `handOverProblems`, its cells in `simBase` | "interior.json: a refused back lane may fall to an alley in the squalid, poor, modest and comfortable bands alone" (literals); "a run item that changes or loses one of the item's own cells, or adds another cell to a band's row, is refused, each named" | the list ignored; the list read as any cell of the row; one value turned in the table, in the list, in both; the loss not asked; the content not asked |
+| 4 | Q271, J857 | FIXED and PINNED: `arc/frontageFactor` | "cut.json: version 2, the corner rule's width factor and the smallest kept bend with its MFCG preset" | the flag false; 1.7; unit 'm' |
+| 5 | J873 | FIXED and PINNED: `settings/flattenM` 1.6 | the same case | 0.7 with the new provenance |
+
+18 mutants, 18 killed (the mirror, one worker, `packages/tables/test/{cell,loader,data}`; each file restored and compared
+before the next).
+
+**Refusal census** (J264, N-58; one probe over the round's base and its tree): lawful inputs (13 tables, 3 rung profiles, the
+census, `tableView()`, every row and field slice) refused 0 of 504 before and 0 of 511 after; unlawful (every cell without
+its value, unit, provenance or flag; an unknown table by id and in a view) refused 1 658 of 1 658 before and 1 686 of 1 686
+after, each a `TableError`. The 7 and 28 more are the seven new cells.
+
+**The tests of other items that are red by the new numbers, for M0-b-03 S13** (addendum (B); not repaired). The 368
+related test files of other items, once, at PLAT_FUZZ_RUNS=10 and seed 20261225: 4 546 passed, 52 red. Each red file was
+run again alone at one worker, on this tree and on a copy of the round's base: all 52 are red alone; 47 in 24 files are green
+on the base, 5 in 4 files are red there too. The classes are those of docs/validation/s8-switch-2026-12-25/reds.md, which
+was taken with the new cutter in the stage; here the old ladder still cuts, so the counts of a file can differ.
+
+| file | red | class | tests |
+|---|---|---|---|
+| bench/test/bentcut-ng/cells.test.ts | 2 | B | "changes only the named cells, bumps the version, sets the provenance, and round-trips through the loader"; "the data files' own layout: the shipped hand-over tables reproduce byte for byte; a written one differs in the edited lines and the version alone" |
+| bench/test/bentcut-ng/entry.test.ts | 1 | B | "--summary writes the run item's numbers-only summary with its reviewed block; --apply writes the searched cut.flattenM" |
+| bench/test/bentcut-ng/ngruns.test.ts | 1 | B | "labels by the first class flag; seeds by the run seed, the face and the seed index; sets flattenM in memory only" |
+| bench/test/bentcut-ng/phase-a.test.ts | 2 | B | "runs M0-b-04's signature on the M0 (b) faces, judges σ under the rule, proposes and applies the cells"; "--apply on a passing run prints the pass text beside each applied table and exits 0 (hardening S2, N11: probe P1)" |
+| bench/test/bentcut/fcut.test.ts | 2 | C | "the bounded run’s depth-0 ladder is the whole run’s: the same rungs, kernel calls, outcome and faces left"; "on whole districts of the faces: each share is residue / built, flagged above 5 %" |
+| bench/test/bentcut/signature.test.ts | 1 | C | "a rung-(c) lane is the ladder’s own: counted, never replayed as a planner cut (K12; F-CUT concave #106, seed 1)" |
+| bench/test/determinism/pair.test.ts | 1 | not in reds.md: its case (an address handed on before the mint) is no longer met at seed 6, 0 where at least 1 is wanted | "a fresh entity whose natural address the batch retires and hands on takes ~k: 0 duplicate ids (the fusion spike at seed 6)" |
+| bench/test/fusion/drift.test.ts | 1 | D there; here river seed 2 no longer meets its case | "base river seeds 2 and 4 (900 ha, 30 ha walled): no block beyond the bound — S9’s block read where L2 holds no record (the L1 face itself) and its faces’ pinched holes loop by loop" |
+| bench/test/fusion-ng/phase-a.test.ts | 1 | B | "the seed's doc: every working block of S8 with its district, band, depth class and interior; the wall; the junction row equal to M0-c-06's measure" |
+| bench/test/fusion-ng/phase-b.test.ts | 1 | B | "a recalibrated cut table reaches S8 in the real hood stage (S8Input.tables.cut, C-0442 (6)): the shipped table given explicitly changes nothing, settings.flattenM 30 changes the hood's lanes and blocks" |
+| bench/test/fusion-ng/tables.test.ts | 4 | B | "the written table carries the shares with provenance M-1 ⟨date⟩ and a version bump, round-trips through M0-s-02's loader, and differs from the shipped one in those cells' lines and the version line alone"; "through the entry: --cells proposes the table into the output folder; --apply writes the scratch data folder — never the committed table"; "bumps each table it touches by one version, sets the cells and their provenance, and nothing else (a test over the diff)"; "through the entry: taken on this run's statistics miss and a phase-a summary's, the hood runs re-judged with the recalibrated cut table; refused with no miss; never the committed tables" |
+| packages/layout/test/infill/fabric/holedStars.test.ts | 2 | C | "the shipped cells: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused"; "star 281: every rung (c) foot is refused, none for its arrival; a cut of rung (a) or (b), squared, cuts the face" |
+| packages/layout/test/infill/fabric/holes.test.ts | 1 | C | "the 120 × 48 m land with a 6 × 2 m hole: the offset back lane cuts, two faces with a seed each, the hole in one, no slit, no court" |
+| packages/layout/test/infill/fabric/partSeeds.test.ts | 1 | C | "three seeds: one in each of the two parts, one in the other child; each strictly inside its own part and the block, outside the spine’s band, and every part of a child’s kerb inside the block holds exactly one" |
+| packages/layout/test/infill/fabric/splitSeeds.test.ts | 2 | C (reds.md names seed 2; seed 4 no longer splits either) | "fixture seed 4: the face splits; each child's seed lies in the block's part on its side, never in the other component"; "fixture seed 2: the face splits; each child's seed lies in the block's part on its side, never in the other component" |
+| packages/layout/test/infill/plan/ladder.test.ts | 1 | C | "Q290, line 4: stars 281 and 340 under the MFCG preset cost at most one call a face, where the swapped children cost 19 and 87" |
+| packages/layout/test/infill/planner/corner.test.ts | 2 | B | "drops K when the triangle A–K–foot is lower than max(0.7 m, 0.02 × \|A–foot\|), keeps it at or above"; "reads the preset: straightFirst, cut.flattenM 8 m" |
+| packages/testkit/test/edge/repins.test.ts | 1 | B | "EP-01/S8/zero-length at 2521534151 ladders: S8's seam-portals refusal of the lawful arterial is gone (Q41 fixed by M0-b-03 s4, C-0329)" |
+| packages/testkit/test/ladders/coverage.test.ts | 1 | B there; here a fixture no longer reaches its rung (`a@attempt>=1`), as in rungs-s8 | "every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered" |
+| packages/testkit/test/ladders/plain.test.ts | 1 | B | "reaches no stage rung outside F-CUT; F-CUT’s rungs counted (the baseline); bugs empty" |
+| packages/testkit/test/ladders/rungs-s8.test.ts | 7 | C; reds.md counts 5: 'cut/antenna' and 'plain/s8-convex' are not among those it describes | "cut/turned-frame — the top face’s attempt-0 plan is refused and the frame turned once cuts (its turn 36°)"; "cut/mean-normal — the three frames refused, rung (b) cuts the face"; "cut/court — a face within (d)’s area bound that no rung cuts becomes a court block (the substitution, C-0036)"; "above (d)’s bound — F-CUT concave #106 (seed 1), 2.08 × e_hi²: every rung before (c) and every straight foot refused, (c) cuts it, never a court (§4.6 step 8 (d); M0-b-03 N-3)"; "cut/slide — a yard with two pads, above (d)’s bound: (a) and (b) refused, (c)’s foot slid 3 steps past refused feet, W_CUT_SLID 3 in S8’s record and in a generation report"; "cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip"; "plain/s8-convex — a regular hexagon district (110 m radius; convex, not a rectangle) takes no F-CUT rung beyond (a) at attempt 0, no work_cut (notes row 8)" |
+| packages/testkit/test/layout/infill-fabric/abandon.test.ts | 2 | C | "F-CUT holed #330 with takeOutFails: E_INVARIANT 'a lane refused by the floor could not be taken out again', no lane, no block, the digests and widths unchanged"; "F-CUT holed #330 with faceLost: E_INVARIANT 'was not found as it was after a 'floor' refusal', no lane, no block, the digests and widths unchanged" |
+| packages/testkit/test/layout/infill-fabric/relocate.test.ts | 3 | C (#330, #464); the property is not in reds.md, see below | "F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face"; "F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face"; "holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold" |
+| packages/testkit/test/layout/infill-fabric/squared.test.ts | 6 | C | "F-CUT concave #106 (seed 1; before: unresolved, every rung refused): the depth-0 ladder cuts, ≤ 6 kernel calls, every end square"; "F-CUT concave #748 (seed 1; before: unresolved, every rung refused): the depth-0 ladder cuts, ≤ 6 kernel calls, every end square"; "F-CUT concave #1274 (seed 1; before: unresolved, every rung refused): the depth-0 ladder cuts, ≤ 6 kernel calls, every end square"; "F-CUT concave #1361 (seed 1; before: unresolved, every rung refused): the depth-0 ladder cuts, ≤ 6 kernel calls, every end square"; "F-CUT concave #2015 (seed 1; before: unresolved, every rung refused): the depth-0 ladder cuts, ≤ 6 kernel calls, every end square"; "a face within (d)’s bound (x05/round-joined #25, M0-x-05’s cut/court face): (c)’s straight foot refused, the court of (d) as before, no squared end tried" |
+
+The property of relocate.test.ts is no throw and no refusal: its 24 draws, run unshrunk on both trees, all return. At draw 21
+one face (depth 3, outcome cut, 2 faces after) takes 7 kernel calls where the test allows 6; on the base no draw passes 6.
+The 6 is the bar of §4.6 step 8 (F-CUT), so this red is a count over the bar with the old ladder, not a case no longer met.
+
+Red on the base too, with the same message, and so not by the new numbers:
+
+| file | red | known as | tests |
+|---|---|---|---|
+| bench/test/bentcut/planner-scalars.test.ts | 1 | red at 10 runs (a count of cases met); reds.md: deleted by S13 | "C-shaped: 20 faces with streets, under every context, and every question of the sides" |
+| bench/test/site/summary.test.ts | 1 | the canary (J772 (7)) | "the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36)" |
+| packages/layout/test/growth/s5cd/trim.test.ts | 2 | Q296 | "the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand"; "the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand" |
+| packages/layout/test/infill/plan/judge.test.ts | 1 | red at 10 runs (a count of cases met); reds.md says the same | "the inscribed circle, its pole and the interior drawn; the short side; the cut's judgement; the needle's pre-test" |
+
+### The closing check of round S2 (lane `check/M0-s-02-close-s2`, 2026-12-25; verdict `checks/M0-s-02-s2.md`)
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| S2-c1 | No test asks the hand-over law about the version-1 interior table itself. A law that asks for the item's own cells at version 1 too (`t.version >= base.version` in `handOverProblems`) stays green; the source is right there. No table the law is asked about shows it: the shipped file is pinned at version 2, and every simulation holds the cells | one line beside the pin of the own cells: `handOverProblems(parseTable('interior', V1.interior))` is empty | M4 |

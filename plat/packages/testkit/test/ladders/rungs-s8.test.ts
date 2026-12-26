@@ -4,7 +4,7 @@
 // report), (d)'s court — and the recursion stopped at a low cut.recursionDepth floor, `work_cut` with the count; the
 // plain rectangle district leaves none of them. The reader counts a rung only where it took. Hardening round S1: a face
 // above (d)'s area bound is cut by (c), never a court (M0-b-03 N-3); the slid face is above the bound too; a second
-// plain control, a hexagon (notes row 8). S8's warnings reach the generation report of a whole town's run, the district
+// plain control, a hexagon (notes row 8). M0-b-03's round S13: the commit rung, by a refusal planted at the proof. S8's warnings reach the generation report of a whole town's run, the district
 // read from the run.
 import { cutCells, ReportBuilder, s8Stage, type DistrictReport, type ReportSink, type S8Output } from '@plat/layout';
 import { loadTable } from '@plat/tables';
@@ -63,7 +63,7 @@ describe('each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8)',
 
   it('cut/turned-frame — the top face’s attempt-0 plan is refused and the frame turned once cuts (its turn 36°)', { timeout: 120_000 }, () => {
     expect(fixture('cut/turned-frame').run()).toEqual({ 'S8 F-CUT a@attempt>=1': 1 });
-    const f = familyFace('curved', 4);
+    const f = familyFace('curved', 3);
     const rep = only(s8Of(districtOf(f.polygon, f.seed)));
     const turned = rep.rungs.filter((r) => r.rung === 'a' && r.attempt >= 1 && r.outcome === 'cut');
     expect(turned.length).toBe(1);
@@ -79,7 +79,7 @@ describe('each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8)',
 
   it('cut/mean-normal — the three frames refused, rung (b) cuts the face', { timeout: 120_000 }, () => {
     expect(fixture('cut/mean-normal').run()).toEqual({ 'S8 F-CUT b': 1 });
-    const f = familyFace('round-joined', 35);
+    const f = familyFace('round-joined', 130);
     const rep = only(s8Of(districtOf(f.polygon, f.seed)));
     const b = rep.rungs.filter((r) => r.rung === 'b' && r.outcome === 'cut');
     expect(b.length).toBe(1);
@@ -94,7 +94,7 @@ describe('each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8)',
 
   it('cut/court — a face within (d)’s area bound that no rung cuts becomes a court block (the substitution, C-0036)', { timeout: 120_000 }, () => {
     expect(fixture('cut/court').run()).toEqual({ 'S8 F-CUT d': 1 });
-    const f = familyFace('round-joined', 25);
+    const f = familyFace('curved', 5);
     const out = s8Of(districtOf(f.polygon, f.seed));
     const rep = only(out);
     expect(rep.rungs.at(-1)).toMatchObject({ rung: 'd', outcome: 'block' });
@@ -109,7 +109,7 @@ describe('each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8)',
     expect(rep.rungs.filter((r) => r.rung === 'c').length).toBe(1);
   });
 
-  it('above (d)’s bound — F-CUT concave #106 (seed 1), 2.08 × e_hi²: every rung before (c) and every straight foot refused, (c) cuts it, never a court (§4.6 step 8 (d); M0-b-03 N-3)', { timeout: 120_000 }, () => {
+  it('above (d)’s bound — F-CUT concave #1920 (seed 1), 3.92 × e_hi²: every rung before (c) and every straight foot refused, (c) cuts it, never a court (§4.6 step 8 (d); M0-b-03 N-3)', { timeout: 120_000 }, () => {
     const c = fcutConcave(ABOVE_BOUND_FACE);
     const out = s8Of(c.case);
     const rep = only(out);
@@ -154,9 +154,15 @@ describe('each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8)',
     // The slid face is above (d)'s bound (M0-b-03 N-3): its slide ran on past refused feet, no substitution line.
     expect(areaOf(PADDED_YARD[0])).toBeGreaterThan(boundOf(rep, c[0].face));
     expect(rep.faces.find((f) => f.face === c[0].face)).toMatchObject({ depth: 0, outcome: 'cut', facesAfter: 2 });
-    expect(rep.warnings).toEqual({ W_CUT_SLID: 3 });
+    // (One of its blocks also refuses the deep-interior rule's spine, a warning of its own.)
+    expect(rep.warnings).toEqual({ W_CUT_SLID: 3, W_DEEP_SPINE_REFUSED: 1 });
     // §5.4: the sink takes the code with its step count, and the report's S8 entry holds it.
-    expect(report.finish().stages.map((s) => [s.name, s.warnings])).toEqual([['S8', { W_CUT_SLID: 3 }]]);
+    expect(report.finish().stages.map((s) => [s.name, s.warnings])).toEqual([['S8', { W_CUT_SLID: 3, W_DEEP_SPINE_REFUSED: 1 }]]);
+  });
+
+  it('cut/commit — the plain rectangle, the proof of its first plan refused at its first lane: the lane barred, the district planned again', { timeout: 120_000 }, () => {
+    // The face of the barred lane cuts in its turned frame, which the reader counts as well.
+    expect(fixture('cut/commit').run()).toEqual({ 'S8 F-CUT a@attempt>=1': 1, 'S8 F-CUT commit': 1 });
   });
 
   it('cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip', { timeout: 300_000 }, () => {
@@ -252,12 +258,12 @@ describe('the plain district and the reader', () => {
         report: {
           refused: [],
           districts: [
-            district([line('pre', 'refused'), line('pre', 'cut'), line('antenna', 'none'), line('antenna', 'slit'), line('a', 'cut'), line('a', 'refused', 1), line('a', 'cut', 2), line('b', 'refused'), line('b', 'cut'), line('c', 'cut'), line('d', 'block'), line('deep', 'cut'), line('unresolved', 'block')], { W_CUT_SLID: 3, W_DEEP_SPINE_REFUSED: 4 }, [{}, {}]),
+            district([line('pre', 'refused'), line('pre', 'cut'), line('antenna', 'none'), line('antenna', 'slit'), line('a', 'cut'), line('a', 'refused', 1), line('a', 'cut', 2), line('b', 'refused'), line('b', 'cut'), line('c', 'cut'), line('d', 'block'), line('deep', 'cut'), line('unresolved', 'block'), line('commit', 'cut', 1), line('commit', 'none', 2)], { W_CUT_SLID: 3, W_DEEP_SPINE_REFUSED: 4 }, [{}, {}]),
             district([line('a', 'slit', 1)], { W_CUT_SLID: 2 }, []),
           ],
         },
       } as never,
     });
-    expect(t).toEqual({ 'S8 F-CUT pre': 1, 'S8 F-CUT antenna': 1, 'S8 F-CUT a@attempt>=1': 2, 'S8 F-CUT b': 1, 'S8 F-CUT d': 1, 'S8 F-CUT W_CUT_SLID': 5, 'S8 F-WORK work_cut': 2 });
+    expect(t).toEqual({ 'S8 F-CUT pre': 1, 'S8 F-CUT antenna': 1, 'S8 F-CUT a@attempt>=1': 2, 'S8 F-CUT b': 1, 'S8 F-CUT d': 1, 'S8 F-CUT commit': 1, 'S8 F-CUT W_CUT_SLID': 5, 'S8 F-WORK work_cut': 2 });
   });
 });

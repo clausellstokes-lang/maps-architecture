@@ -1,6 +1,6 @@
 // The write of the plan-first form of S8 (§4.6 step 8; §3.3; M0-b-03, hardening round S12): planned districts into the arena in
 // one batch, by the kernel's `loadSubdivision` on the records they were proved by (prove.ts), and the records S8 hands on made
-// of the plan. In the dark: only tests call it.
+// of the plan.
 //
 // THE BATCH is `partition`'s (bentCutFabric.ts `districtBatch`): level 1, S8's stage, the block-floor row, the kernel counters'
 // laws over each district's land as its limit, through the runner's door where the stage's context has one. Of one district it
@@ -11,12 +11,17 @@
 // nothing is minted here. A block's faces have one field more than today's, the list `land` (ladder.ts).
 //
 // WHAT IS HANDED ON (`handOn`) once the batch stands, as `partition` hands it on: the lanes' widths, the live list, the
-// report sink's warnings.
+// report sink's warnings. What the stage's end still finds of a district, a piece of land it cannot find again, goes to the
+// sink then, once, and into the district's report with the rest (`result`).
+//
+// THE COMMIT RUNG'S LINES (groups.ts) stand at the end of a district's rungs, one for each refusal of a plan, in order: outcome
+// 'cut' where a new plan followed, 'none' where the arena's ladder did. None is a lane.
 import { err, ok, sortedKeys, STAGES, type Kernel, type KernelResult, type KernelTx, type Overlay, type PlatKey } from '@plat/kernel';
 import { generatedLifecycle, type District, type Id, type LiveEntry, type Portal, type Seam, type Way } from '@plat/model';
 import { loadWorkLimits } from '@plat/tables';
 import { bearingCdeg } from '../../siting/geom.js';
-import { BentCutFabric, BLOCK_FLOOR_ROW, districtCells, districtCounts, districtTxLimit, S8_COUNTERS, type DistrictContext, type FabricStageContext, type PartitionResult } from '../bentCutFabric.js';
+import { BentCutFabric, BLOCK_FLOOR_ROW, districtCells, districtCounts, districtTxLimit, S8_COUNTERS, type AskedDistrict, type DistrictContext, type FabricStageContext, type PartitionResult, type RungUse, type SharedRecords } from '../bentCutFabric.js';
+import { laneFallsToAlley } from '../deepInterior.js';
 import { blockDepthRange } from '../granularityBands.js';
 import { M_TO_CM } from '../planner.js';
 import type { PlanJob, PlanStage, Planned, Proved } from './groups.js';
@@ -24,7 +29,11 @@ import type { DistrictPlan, PlanInput } from './ladder.js';
 import type { PlanParts } from './parts.js';
 import { readDistrict } from './town.js';
 
+export type { AskedDistrict, SharedRecords };
+
 const { S8 } = STAGES;
+/** A piece of land read again and not found (ladder.ts `record`). */
+const LOST = 'W_BLOCK_SEED_LOST';
 
 /** Where plans are written: the façade, the arena, the stage's context. */
 export interface WriteTo {
@@ -124,38 +133,35 @@ export function resultOf(plan: DistrictPlan, seams: readonly Seam[], epoch: numb
   };
 }
 
+/** The warning counter of a context's report sink, or null for a context without one. */
+function warningSink(sc: FabricStageContext): ((code: string, n: number) => void) | null {
+  const sink = sc.report as { warning?: (code: string, count?: number) => void } | undefined;
+  return typeof sink?.warning === 'function' ? (code, n) => sink.warning?.(code, n) : null;
+}
+
 /** What a written district leaves in S8's shared context, as `partition` leaves it once its batch stands. */
 export function handOn(result: PartitionResult, ctx: Pick<DistrictContext, 'widths' | 'live'>, sc: FabricStageContext): void {
   for (const w of result.ways) ctx.widths.set(w.id, w.width as number);
   ctx.live.push(...result.minted);
-  const sink = sc.report as { warning?: (code: string, count?: number) => void } | undefined;
-  if (typeof sink?.warning === 'function') for (const [code, n] of result.warningList) sink.warning(code, n);
+  const tell = warningSink(sc);
+  if (tell !== null) for (const [code, n] of result.warningList) tell(code, n);
 }
 
 // ---- the stage of a grouped run ----------------------------------------------------------------------------------------------
 
-/** A district as S8 asks its fabric for it. */
-export interface AskedDistrict extends PlanJob {
-  readonly record: District;
-  readonly ctx: DistrictContext;
-}
-
-/** What the districts of a run share: S8's maps and lists, changed as districts are written. */
-export interface SharedRecords {
-  readonly ways: Map<Id, Way>;
-  readonly widths: Map<Id, number>;
-  readonly live: LiveEntry[];
-  /** Replaced by each district's own (`partition`'s form). */
-  seams: Seam[];
-}
-
 /** A grouped run's stage (groups.ts), and each district's result once the run is through. */
 export interface TownStage extends PlanStage<AskedDistrict> {
-  /** Of a planned district, its faces as the stage's end left them; the seams as the whole town left them. */
+  /**
+   * A district's result: of a planned one its faces and warnings as the stage's end left them; the seams as the whole town left
+   * them; the commit rung's lines.
+   */
   result(x: Planned<AskedDistrict>): KernelResult<PartitionResult>;
 }
 
-/** The stage of a grouped run over the shared records; `write` the batch's writer, `extra` what S8's own context does not hold. */
+/**
+ * The stage of a grouped run over the shared records; `write` the batch's writer, `extra` what S8's own context does not hold
+ * beside the band's flag for a refused back lane, which is read here.
+ */
 export function townStage(to: WriteTo, shared: SharedRecords, parts: PlanParts, extra: Partial<PlanInput> = {}, write: Writer = loaderOf(parts)): TownStage {
   const { k, key, sc } = to;
   const { ways, widths, live } = shared;
@@ -166,7 +172,7 @@ export function townStage(to: WriteTo, shared: SharedRecords, parts: PlanParts, 
     delete ctx.faults;
     return ctx;
   };
-  const input = (job: AskedDistrict): PlanInput => ({ ...contextOf(job), ...extra });
+  const input = (job: AskedDistrict): PlanInput => ({ ...contextOf(job), laneFallsToAlley: laneFallsToAlley(job.ctx.prosperity, job.ctx.tables?.interior), ...extra });
   const enter = (job: AskedDistrict, r: PartitionResult): void => {
     shared.seams = r.seams;
     for (const w of r.ways) ways.set(w.id, w);
@@ -193,10 +199,22 @@ export function townStage(to: WriteTo, shared: SharedRecords, parts: PlanParts, 
       else results.set(job.district, r);
       return r;
     },
+    lost: (_job, pieces) => warningSink(sc)?.(LOST, pieces),
     result(x) {
       const r = results.get(x.job.district);
       if (r === undefined) throw new RangeError(`plan/write: the district ${x.job.district} is none of this stage's run`);
-      return r.ok ? ok({ ...r.value, seams: shared.seams, ...(x.plan === null ? {} : { blockFaces: [...x.plan.blockFaces] }) }) : r;
+      if (!r.ok) return r;
+      const { report } = r.value;
+      const rungs = x.refusals.map(({ code, detail }, i): RungUse => ({ face: '', rung: 'commit', attempt: i + 1, outcome: i < x.commit ? 'cut' : 'none', why: `${code} ${detail}` }));
+      let { warnings } = report;
+      if (x.lost > 0) warnings = { ...warnings, [LOST]: (warnings[LOST] ?? 0) + x.lost };
+      return ok({
+        ...r.value,
+        seams: shared.seams,
+        ...(x.plan === null ? {} : { blockFaces: [...x.plan.blockFaces] }),
+        report: { ...report, rungs: [...report.rungs, ...rungs], warnings },
+        warningList: sortedKeys(warnings).map((code) => [code, warnings[code]] as const),
+      });
     },
   };
 }
