@@ -26,7 +26,8 @@ import type { ArenaSpec } from '../step1-2/support.js';
 import { capPer1e4, countedRefusal, FUZZ_PARAMS, MEASURED_COUNT, MEASURED_PER_1E4, poissonCap, refusalCap } from './caps.js';
 import { FIDELITY_CM, fidelityProblems } from './fidelity.js';
 import { noSeat, seatsOf } from './noseat.js';
-import { allProblems, contentPrint, dissolvableProblems, edgeRows, framed, indexed, ins, liveEdges, pt, segDist, TIMEOUT, tx, wideArena } from './support.js';
+import { dissolvableProblems, ins } from './shapeOracle.js';
+import { allProblems, contentPrint, edgeRows, framed, indexed, liveEdges, pt, segDist, TIMEOUT, tx, wideArena } from './support.js';
 import { walkProblems } from './walk.js';
 
 // ---- the fixtures and helpers the readings share --------------------------------------------------------------------
@@ -1342,11 +1343,15 @@ const ROUTER_SET = (JSON.parse(readFileSync(new URL('./register/s15-routerset.js
 // Round S15 (LINES 3 – 5; J697 (4)): the router's set — CITY 73, 243, 310, 751, 999; relief-60 183 in both
 // configurations; relief-3000 77; the flat outlines 3, 8, 9, 10, 11, 16 at 180 m — each input's overlay union captured
 // as the base inserts it (register/s15-routerset.json, its source names the probe). S14's fifth pass committed none of
-// them. Round S18's gate route commits seven (GATED: 310, 751, flat 3, 8, 10, 11, 16), each judged whole; the seven others
-// stay refused with the base's exact detail, writing nothing: 999 and relief-60 183 ×2 provably unroutable (the band
-// certificate, certificate.test.ts), 73, 243, relief-3000 77 and flat 9 open.
-const GATED: ReadonlySet<string> = new Set(['integrated-310', 'integrated-751', 'flat-3', 'flat-8', 'flat-10', 'flat-11', 'flat-16']);
-describe('S15: the router\'s set (register/s15-routerset.json) — the seven inputs round S18\'s gate route commits, judged; the seven others refused with the base\'s exact detail, writing nothing', () => {
+// them. The gate route (round S18, its ends held to step 2 by round S22) commits five (GATED: 310, flat 3, 10, 11, 16), each
+// judged whole; the nine others stay refused with the base's exact detail, writing nothing: 999 and relief-60 183 ×2
+// provably unroutable (the band certificate, certificate.test.ts), 73, 243, relief-3000 77 and flat 9 open — and 751 and
+// flat 8, which round S18 committed with an end beside the standing vertex step 2 puts it onto (C-0712's declared shift):
+// 751's end is asked ON (57 875, 80 875) and stood 43 cm off it; flat 8's start, (−83 683, 16 569), belongs on
+// (−83 676, 16 571), 7.3 cm away, and stood 20.6 cm beside the point it was asked on. No path of the search leaves
+// either vertex in bound: gateEnds.test.ts counts them.
+const GATED: ReadonlySet<string> = new Set(['integrated-310', 'flat-3', 'flat-10', 'flat-11', 'flat-16']);
+describe('S15: the router\'s set (register/s15-routerset.json) — the five inputs the gate route commits, judged; the nine others refused with the base\'s exact detail, writing nothing', () => {
   it('the register holds the set: 73, 243, 310, 751, 999, relief-60 183 ×2, relief-3000 77, the six flat outlines', () => {
     expect(ROUTER_SET.map((c) => c.id)).toEqual(['integrated-73', 'integrated-243', 'integrated-310', 'integrated-751', 'integrated-999', 'site-relief-60-default-183', 'site-relief-60-coarse-183', 'site-relief-3000-default-77', 'flat-3', 'flat-8', 'flat-9', 'flat-10', 'flat-11', 'flat-16']);
   });

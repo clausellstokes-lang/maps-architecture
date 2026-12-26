@@ -17,7 +17,8 @@
 //     exactly two defects, both fixed — a same-level shared stretch's end left undissolved (Q9, M0-a-06 round s4) and a
 //     chain's own fold-back point left carrying the `split` flag (Q10, this item's round S7: `control-refused` and
 //     `pass2-optional`, whose removals tx's index-freshness row refused).
-//   * after every commit and every removal the arena holds no dissolvable vertex (support.ts `dissolvableProblems`).
+//   * after every commit and every removal the arena holds no dissolvable vertex, and every `shape` row that is due and no
+//     other (shapeOracle.ts `dissolvableProblems`; round S21).
 //
 // N-55 (5) (round S7): an overlay kept past its batch — committed or rejected — is closed, and `insertChain` handed it
 // throws at its entry; the arena bit for bit and its version as they were. C-0302.
@@ -38,7 +39,8 @@ import { removeEdges, tx, type Overlay } from '../../../src/tx/index.js';
 import type { Level } from '../../../src/types/index.js';
 import { bits, spec, state } from '../../tx/support.js';
 import { fidelityProblems } from './fidelity.js';
-import { allProblems, contentPrint, dissolvableProblems, fingerprint, framed, indexed, neighbourPoints, pt, snapshot, TIMEOUT, vertexAtPoint } from './support.js';
+import { dissolvableProblems, shapeRows, watchInsertion } from './shapeOracle.js';
+import { allProblems, contentPrint, fingerprint, framed, indexed, neighbourPoints, pt, snapshot, TIMEOUT, vertexAtPoint } from './support.js';
 
 /** One chain of a case, as B-FUZZ draws it. */
 interface Chain {
@@ -74,7 +76,10 @@ const env = (): ReturnType<typeof suiteEnv> => suiteEnv({ report: suiteReport() 
 
 /** The chain inserted in its own batch through the transaction (the suite wired in); its result. */
 function insert(p: Plat, c: Chain): ReturnType<typeof tx> {
-  return tx(p, spec(c.level), (o) => insertChain(o, c.points.map(([x, y]) => pt(x, y)), [{ role: ROLE, entity: c.entity }], c.cls, optsOf(c)), env());
+  const note = watchInsertion(p, c.level, [{ role: ROLE, entity: c.entity }]);
+  const r = tx(p, spec(c.level), (o) => insertChain(o, c.points.map(([x, y]) => pt(x, y)), [{ role: ROLE, entity: c.entity }], c.cls, optsOf(c)), env());
+  if (r.ok) note((r.value as unknown as { value: ChainInsert }).value.placed);
+  return r;
 }
 
 /** The content print split into its face-record lines and every other line (vertices, edges and their rows). */
@@ -153,6 +158,40 @@ describe('N-46 (6) (e), N-55: the undo and remove paths of every kind of fallbac
   }
 });
 
+// ---- RQ2's second pin: an own point outlives a lane that ends on it (round S21, LINE 4; C-0711) ------------------------------
+//
+// The `pass4` case's last chain, way:b2, runs along way:b1 with seventeen points of its own on split vertices. Before round
+// S21 nothing said that they were its own: a lane that ended on (3134, 2551) or (2567, 2363) and was removed took the point
+// with it. At these two the `shape` row alone heals it. At fourteen of the others a lane's removal still clears the
+// vertex's flag — the class of queue row Q181, M0-a-06's round S13 —, and at one nothing was wrong; none of them is held here.
+describe('RQ2: a lane ended on an own point of the pass4 case\'s last chain, and removed, leaves the arena as before it', () => {
+  const c = CASES.find((k) => k.kind === 'pass4') as LifeCase;
+  const last = c.log[c.log.length - 1];
+  for (const [at, from] of [[[3134, 2551], [3060, 2582]], [[2567, 2363], [2567, 2443]]] as const) {
+    it(`at (${at[0]}, ${at[1]}); then the chain removed whole restores the other run exactly`, () => {
+      const p = framed(4000);
+      for (const k of c.log.slice(0, -1)) insert(p, k);
+      const without = snapshot(p);
+      expect(insert(p, last).ok).toBe(true);
+      expect(shapeRows(p)).toContain(`${last.entity}@${at[0]},${at[1]}/L${last.level}`);
+      const before = snapshot(p);
+      const v = vertexAtPoint(p, at[0], at[1]);
+
+      const lane = insert(p, { level: last.level, cls: 'mandatory', closed: false, points: [from, at], entity: 'lane' });
+      expect(lane.ok, lane.ok ? '' : `${lane.code} ${lane.detail}`).toBe(true);
+      expect(outgoing(p, v)).toHaveLength(3);
+      expect([...allProblems(p), ...dissolvableProblems(p)]).toEqual([]);
+
+      for (const [entity, want] of [['lane', before], [last.entity, without]] as const) {
+        const r = tx(p, spec(last.level), (o) => removeEdges(o, { role: ROLE, entity }), env());
+        expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+        expect([...allProblems(p), ...dissolvableProblems(p)]).toEqual([]);
+        expect(snapshot(p)).toEqual(want);
+      }
+    });
+  }
+});
+
 // ---- N-55 (5): insertChain on a closed transaction throws (C-0302) -----------------------------------------------------
 //
 // An overlay outlives its batch only as a programming error. Before N-55 `insertChain` never looked: on the overlay of a
@@ -222,8 +261,10 @@ const FOLD: readonly [number, number] = [2431, 2890];
 
 /** One chain in its own L`level` batch through M0-a-06's transaction (as restore.test.ts and the ruling's probe insert). */
 function insertKerb(p: Plat, level: Level, pts: Pts, entity: string): { placed: VertexId[]; warnings: readonly Warning[] } {
+  const note = watchInsertion(p, level, [{ role: 'kerb', entity }]);
   const r = tx(p, spec(level, { rederivesFrom: 0 as never }), (o) => insertChain(o, pts.map(([x, y]) => pt(x, y)), [{ role: 'kerb', entity }], 'mandatory'));
   if (!r.ok) throw new Error(`${entity} refused: ${r.code} ${r.detail}`);
+  note((r.value.value as ChainInsert).placed);
   return { placed: (r.value.value as ChainInsert).placed, warnings: r.value.record?.warnings ?? [] };
 }
 

@@ -37,7 +37,7 @@ import {
   type Plat,
   type VertexId,
 } from '../arena/index.js';
-import { homeOf, HOT_PIXEL_CM, indexAdd, indexChange, ITEM_FACE, query } from '../index/index.js';
+import { boxesMeet, faceMeetsBox, homeOf, HOT_PIXEL_CM, indexAdd, indexChange, indexOf, ITEM_FACE, itemKey, query, type Box } from '../index/index.js';
 import { area2, err, ok, orient2d, type KernelResult } from '../num/index.js';
 import type { Cm, LatticePoint, Level } from '../types/index.js';
 import { charge, check, workLimitHit, type InsertTx } from './classes.js';
@@ -107,6 +107,15 @@ function insideRing(p: Plat, ring: readonly HalfEdgeId[], qx2: number, qy2: numb
     }
   }
   return inside;
+}
+
+/**
+ * How many new edges one reading of the index for face records serves (round S22, LINE 1). The tests set 1, a reading an
+ * edge, as their oracle; no index exports this.
+ */
+let askedTogether = 16;
+export function setAskedTogether(k: number): void {
+  askedTogether = k;
 }
 
 /** The detail of the E_LEVEL refusal of a batch above L0 whose new edge lies outside every L0 face (§2.2 rule 2): a text tests pin. */
@@ -188,10 +197,30 @@ export function rewalk(tx: InsertTx, touched: Touched, undo?: (() => void)[]): K
   };
   // The candidates are asked `REACH` past each new edge: the index reads a record on its level-n route, the regions below
   // by its walk through any finer Steiner vertex (the S8 survey of Q53's mismatch, C-0349 (3)).
-  for (const e of touched.pairs) {
-    const a = O[2 * e];
-    const b = O[2 * e + 1];
-    for (const f of query(p, tx.key, n, segmentBox(X[a], Y[a], X[b], Y[b], REACH), { faces: true }).faces) addRecord(f);
+  // One reading serves `askedTogether` new edges, over the box of their boxes; each edge in turn takes, in the reading's
+  // order, the records that a reading of its OWN box finds: the records and their order are those of a reading an edge.
+  // (One edge asked for its stretch is not enough: a record can stand within `REACH` of a later edge alone.) The index
+  // finds a record by the box it was entered with, its outer ring's, and then by its rings; both are asked here. A record
+  // entered again after the chain had cut its outer ring has a box that no longer holds every ring its stored half-edges
+  // walk, so its rings may meet a box the index does not find it in. A record without a grid entry stands as it was
+  // packed: its outer ring not split since, every ring of it within its box.
+  const entered = indexOf(p).levels[n].dynamic.entries;
+  const foundIn = (f: FaceId, b: Box): boolean => {
+    const e = entered.get(itemKey(ITEM_FACE, f));
+    return (e === undefined || boxesMeet(e.box, b)) && faceMeetsBox(p, n, f, n, b);
+  };
+  for (let i0 = 0; i0 < touched.pairs.length; i0 += askedTogether) {
+    const boxes = touched.pairs.slice(i0, i0 + askedTogether).map((e) => segmentBox(X[O[2 * e]], Y[O[2 * e]], X[O[2 * e + 1]], Y[O[2 * e + 1]], REACH));
+    const all = boxes.reduce((u, b) => ({ minX: Math.min(u.minX, b.minX), minY: Math.min(u.minY, b.minY), maxX: Math.max(u.maxX, b.maxX), maxY: Math.max(u.maxY, b.maxY) }));
+    let left = query(p, tx.key, n, all, { faces: true }).faces.filter((f) => !recordRegion.has(f));
+    for (const b of boxes) {
+      if (left.length === 0) break;
+      left = left.filter((f) => {
+        if (boxes.length > 1 && !foundIn(f, b)) return true;
+        addRecord(f);
+        return false;
+      });
+    }
   }
   const oldRing = (r: Region, i: number): HalfEdgeId[] => {
     let ring = r.oldRings[i];
