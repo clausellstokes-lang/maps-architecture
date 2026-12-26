@@ -1,28 +1,28 @@
 {
   "schema": "plat-landed-record/1",
   "item": "build-M0-c-01-notes",
-  "lane": "build/M0-c-01-fix-s18",
-  "lanes": ["build/M0-c-01-consolidate-1", "build/M0-c-01-fix-s2", "build/M0-c-01-fix-s3", "build/M0-c-01-fix-s4", "build/M0-c-01-fix-s5", "build/M0-c-01-fix-s6", "session/notes-rows-1", "build/M0-c-01-fix-s8", "build/M0-c-01-fix-s10", "build/M0-c-01-fix-s7", "build/M0-c-01-fix-s9", "session/wall-group-2", "build/M0-c-01-fix-s15", "build/M0-c-01-fix-s11", "build/M0-c-01-fix-s18"],
+  "lane": "build/M0-c-01-fix-s20",
+  "lanes": ["build/M0-c-01-consolidate-1", "build/M0-c-01-fix-s2", "build/M0-c-01-fix-s3", "build/M0-c-01-fix-s4", "build/M0-c-01-fix-s5", "build/M0-c-01-fix-s6", "session/notes-rows-1", "build/M0-c-01-fix-s8", "build/M0-c-01-fix-s10", "build/M0-c-01-fix-s7", "build/M0-c-01-fix-s9", "session/wall-group-2", "build/M0-c-01-fix-s15", "build/M0-c-01-fix-s11", "build/M0-c-01-fix-s18", "build/M0-c-01-fix-s20"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T22:18:23.559Z",
+  "date": "2026-12-26T00:00:46.408Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-c-01-notes.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-c-01-notes.md", "status": "created", "sha256": "888c4f0a326ebc1c8b06d831f97f5ce599bcf6fe019d1c25d9c57d71b8c8fecb", "size": 183269 }
+    { "path": "plat/docs/build/checks/M0-c-01-notes.md", "status": "created", "sha256": "8f608cc1935efb1a9cffec88cd94a087590651c55d0f371875cc12f7b28d3536", "size": 200517 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0460", "L-0601", "L-0603", "L-0816", "L-0818", "L-0886", "L-0908", "L-0964", "L-0966", "L-1102", "L-1103", "L-1105", "L-1106", "L-1107", "L-1350"],
-      "lines": ["85273013a94471ad", "b71384e936169233", "3b4d5451faa95234", "3544546819aa6e1c", "a5619ab4d2a1be43", "c85a732f2183d213", "5c0ae5aeb000ed91", "2251d8ff403d5840", "42873dbf64f6be68", "71bc43bfc15cbd37", "a1aa49570f3c0432", "af627aa1dd21d3d2", "7eb55b45317d39d6", "aff9c365173c6be7", "8cd2ea36444846b9"],
+      "ids": ["L-0460", "L-0601", "L-0603", "L-0816", "L-0818", "L-0886", "L-0908", "L-0964", "L-0966", "L-1102", "L-1103", "L-1105", "L-1106", "L-1107", "L-1350", "L-1461"],
+      "lines": ["85273013a94471ad", "b71384e936169233", "3b4d5451faa95234", "3544546819aa6e1c", "a5619ab4d2a1be43", "c85a732f2183d213", "5c0ae5aeb000ed91", "2251d8ff403d5840", "42873dbf64f6be68", "71bc43bfc15cbd37", "a1aa49570f3c0432", "af627aa1dd21d3d2", "7eb55b45317d39d6", "aff9c365173c6be7", "8cd2ea36444846b9", "f5c2ee1cd6fede88"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0332", "C-0397", "C-0398", "C-0496", "C-0497", "C-0523", "C-0534", "C-0535", "C-0536", "C-0566", "C-0601", "C-0602", "C-0603", "C-0604", "C-0800"],
-      "lines": ["e7e6bc7141860d7f", "caebeab6578b3061", "853ba4d8d309895d", "72e3f25085a704c9", "dc3e0f5e6f8b4c39", "7da50cbbdcb00234", "41729699175fe60d", "b1656dbbf100c635", "135f0cfb23185a54", "4b78b4b42dd2cc08", "0067cc024c0119a4", "a1297ca413094fcf", "18aef0b2ba8677dd", "df2df7044c171590", "36a3b9641d525fb4"],
+      "ids": ["C-0332", "C-0397", "C-0398", "C-0496", "C-0497", "C-0523", "C-0534", "C-0535", "C-0536", "C-0566", "C-0601", "C-0602", "C-0603", "C-0604", "C-0800", "C-0880"],
+      "lines": ["e7e6bc7141860d7f", "caebeab6578b3061", "853ba4d8d309895d", "72e3f25085a704c9", "dc3e0f5e6f8b4c39", "7da50cbbdcb00234", "41729699175fe60d", "b1656dbbf100c635", "135f0cfb23185a54", "4b78b4b42dd2cc08", "0067cc024c0119a4", "a1297ca413094fcf", "18aef0b2ba8677dd", "df2df7044c171590", "36a3b9641d525fb4", "7a42c1197be4368a"],
       "removed": []
     }
   ]

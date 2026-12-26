@@ -462,6 +462,45 @@ describe('the gates by the river and the bridge\'s (LINE 4)', () => {
     }
   });
 
+  /** How far (cm) the bridge's pick stands beside the line of the deck its road takes. */
+  const besideItsDeck = (s: S3Slice): number => {
+    const d = s.lattice.costs.water.decks.find((k) => k.id === s.report.river?.gates?.bridge) as DeckSegment;
+    const p = (s.picks.find((q) => q.ordinal === 0) as S3Slice['picks'][number]).at;
+    return Math.abs((d.b.x - d.a.x) * (p.y - d.a.y) - (d.b.y - d.a.y) * (p.x - d.a.x)) / Math.hypot(d.b.x - d.a.x, d.b.y - d.a.y);
+  };
+
+  it('of the front nodes the one nearest the point 30 m before the deck is tried first: the pick stands within 10 m of the deck\'s line, not a row to the side', () => {
+    // Ranked to the point 30 m out on the deck instead, the first is a node of the front's nearest row, 18 to 26 m beside the line.
+    for (const seed of [1, 2, 4, 5, 6, 7]) for (const w of [4_000, 6_000]) {
+      const s = s3Slice(made({ seed, w }));
+      expect(s.report.river?.gates?.bridge).toBe('bridge:0');
+      expect(besideItsDeck(s)).toBeLessThan(1_000);
+    }
+  });
+
+  it('so too at a deck that runs along no axis, whichever of its ends the plan names first', () => {
+    // The river's bank runs through (150 m, 0) and leans by `lean` m to the east a metre north; the deck of 54 or 69 m from `y` on this bank to `to` on the other.
+    for (const { seed, lean, y, to } of [{ seed: 2, lean: 0, y: 0, to: 3_464 }, { seed: 1, lean: 0, y: 4_000, to: 536 }, { seed: 11, lean: 0, y: 4_000, to: 536 }, { seed: 5, lean: 0.5, y: 0, to: -3_000 }, { seed: 2, lean: -0.5, y: 0, to: 3_000 }]) {
+      const at = (north: number, beyondBank: number): LatticePoint => P(15_000 + beyondBank + lean * north, north);
+      const faces = [[at(-HIGH, 0), at(-HIGH, 6_000), at(HIGH, 6_000), at(HIGH, 0)]];
+      const [near, far] = [at(y, 0), at(to, 6_000)];
+      for (const [a, b] of [[near, far], [far, near]]) {
+        const s = s3Slice(made({ seed, faces, decks: [deck(0, a, b)] }));
+        expect(s.report.river?.gates?.bridge).toBe('bridge:0');
+        expect(besideItsDeck(s)).toBeLessThan(1_000);
+      }
+    }
+  });
+
+  it('the way over the river takes the deck it is looked for at, though a second one lies 25 m beside it: the pick stays at the first deck\'s line', () => {
+    // With every deck's edges open to the way, the road found from the node at deck 0 runs over deck 1; it is refused and the pick moves 20 m off.
+    for (const seed of [5, 6, 7]) {
+      const s = s3Slice(made({ seed, decks: [deck(0, P(15_000, 0), P(21_000, 0)), deck(1, P(15_000, 2_500), P(21_000, 2_500))] }));
+      expect(s.report.river?.gates?.bridge).toBe('bridge:0');
+      expect(besideItsDeck(s)).toBeLessThan(1_000);
+    }
+  });
+
   it('a deck whose far bank ends at a second water 40 m on is passed over for the next; where none is in reach there is no bridge\'s gate', () => {
     const pond = [P(25_000, -12_000), P(45_000, -12_000), P(45_000, 12_000), P(25_000, 12_000)];
     const decks = [deck(0, P(15_000, 0), P(21_000, 0)), deck(1, P(15_000, 30_000), P(21_000, 30_000))];

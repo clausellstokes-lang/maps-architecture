@@ -560,7 +560,8 @@ export function bridgeOf(site: Site, s: BridgeSearch): { gate: BridgeGate | null
       const cm = distance(points[i], end);
       if (cm >= radius && cm <= 2 * radius + BARRED_SLACK_CM && insideTurningCircles(end, other, points[i], radius)) barred[i] = 1;
     }
-    const fronts = nearestFirst(s.front.filter((u) => barred[u] === 0), beyond(near, far, -quay)).slice(0, s.within === undefined ? FRONT_TRIED : 1);
+    // The point the front nodes are ranked to lies on the land, the quay's width before the deck: there the road comes straight to it.
+    const fronts = nearestFirst(s.front.filter((u) => barred[u] === 0), beyond(near, far, quay)).slice(0, s.within === undefined ? FRONT_TRIED : 1);
     const fars = nearestFirst(farBank.filter((i) => barred[i] === 0), beyond(far, near, 2 * radius)).filter((f) => f.cm <= AT_DECK * spacingCm).slice(0, FAR_TRIED);
     if (fars.length === 0) continue;
     const inland = shutAt(barred.map((x, i) => (x === 1 || own[i] === 0 || isClosed(view, i) ? 1 : 0)));
