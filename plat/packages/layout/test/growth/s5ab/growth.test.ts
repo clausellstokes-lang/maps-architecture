@@ -229,8 +229,9 @@ describe('the steps and the Stage declarations', () => {
 
   // The rules' last word end to end (N-3; C-0244 (6), C-0452 (3)): a wall standing across every course — stage 1's line
   // replaced, for stage 3's S5b, by a ring 100 m inside the frame (the walls are among a road's obstacles; the ring and
-  // the junctions still read the last wall, stage 2's) — leaves every destination unserved `invalid`, each level's
-  // fault named, and commits no road.
+  // the junctions still read the last wall, stage 2's) — leaves every destination unserved `invalid` and commits no road.
+  // Its picks lie on closed ground, so that where the stage has places to fork at the fault is the way's (M0-c-04 S20, LINE 5);
+  // the rules' own word, the obstacle, is asked of the same wall in a stage without such places in later-roads.test.ts.
   it('a wall across every course: every destination unserved invalid, its faults named, no road committed', { timeout: 300_000 }, () => {
     const site = flatFixture(1, { frameAreaHa: 900, walledHa: 90 });
     const b = baseRun(site);
@@ -248,11 +249,8 @@ describe('the steps and the Stage declarations', () => {
     expect(r3.value.picks.length).toBeGreaterThan(0);
     expect(r3.value.roads).toEqual([]);
     expect(r3.value.unserved.length).toBe(r3.value.picks.length);
-    for (const u of r3.value.unserved) {
-      expect(u.why).toBe('invalid');
-      expect(u.faults?.length).toBeGreaterThan(0);
-    }
-    expect(r3.value.unserved.some((u) => u.faults?.every((x) => x === 'obstacle'))).toBe(true);
+    expect(r3.value.picks.every((p) => p.outside)).toBe(true);
+    for (const u of r3.value.unserved) expect([u.why, u.faults]).toEqual(['invalid', ['way']]);
     expect(state.ways.length).toBe(ways);
     expect(b.plat.version).toBe(version);
   });

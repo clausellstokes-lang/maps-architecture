@@ -1,14 +1,14 @@
 // S6 on real towns whose last stage is a ribbon outside a wall (M0-e-04 hardening round S8): the base pipeline through S6 on
 // the flat CITY blueprint with the rings a seed draws. The land outside the last wall is the ribbon's and no more, no strip
 // of town runs along the wall between two ribbons, no scrap is a district, and the law's number stands inside the wall. A
-// boundary that S5d's top-up made anew is still the perimeter itself.
+// boundary that S5d's top-up made anew is still the perimeter, with the land inside the last wall (M0-c-04 S20).
 import { faceRings, isFaceLive, stageText, type LatticePoint, type Plat } from '@plat/kernel';
 import type { Id, Seed } from '@plat/model';
 import { describe, expect, it } from 'vitest';
-import { baseArena, countLaw, createRegistry, FLAT_BLUEPRINT, mergeCollinear, registerBase, run, type BaseBlueprint, type GrowthState, type PipelineStage, type S6Output, type StageBoundary } from '../../src/index.js';
+import { baseArena, countLaw, createRegistry, FLAT_BLUEPRINT, registerBase, run, type BaseBlueprint, type GrowthState, type PipelineStage, type S6Output, type StageBoundary } from '../../src/index.js';
 import { capacityCheck, capacityStep } from '../../src/growth/capacity.js';
 import { growthStreams } from '../../src/growth/proposals.js';
-import { area2Of, bySeed, edgesL1, HA, insidePoly, ownerOfL1, ringDist } from './support.js';
+import { area2Of, bySeed, edgesL1, HA, insidePoly, outlineFaults, ownerOfL1, ringDist } from './support.js';
 
 interface Derived {
   readonly p: Plat;
@@ -67,7 +67,7 @@ describe('flat CITY with the rings a seed draws, S1 to S6', () => {
   it('seed 1: the last stage’s districts hold its land, less what of the strips lies on it, and no more', { timeout: 300_000 }, () => {
     const t = city(1);
     expect(lastBoundary(t).ribbon).toBe(true);
-    expect(t.s6.perimeter).toEqual(mergeCollinear(lastBoundary(t).set.outline));
+    expect(outlineFaults(t.s6.perimeter, lastBoundary(t).set.outline, lastWall(t))).toEqual([]);
     const a = areas(t);
     const outside = t.s6.districts.map((d) => (a.get(d.id) as [number, number])[1]).filter((x) => x > 0);
     // the ring's own land outside the wall: the boundary's less the wall's (their few points across each other cancel), less
@@ -133,7 +133,7 @@ describe('flat CITY with the rings a seed draws, S1 to S6', () => {
 });
 
 describe('a ribbon S5d’s top-up grew', () => {
-  it('is still the perimeter itself: the boundary made anew keeps its mark, and S6 is told', { timeout: 300_000 }, () => {
+  it('is still the perimeter, with the land inside the last wall: the boundary made anew keeps its mark, and S6 is told', { timeout: 300_000 }, () => {
     const small: BaseBlueprint = { ...FLAT_BLUEPRINT, size: { ...FLAT_BLUEPRINT.size, areaHa: 900 }, walledHa: 30, rings: { walls: 2, growth: 1.6 } };
     let before: readonly LatticePoint[] = [];
     const t = derive(small, 1, (state) => {
@@ -146,7 +146,7 @@ describe('a ribbon S5d’s top-up grew', () => {
     });
     const b = lastBoundary(t);
     expect(b.set.outline).not.toEqual(before);
-    expect(t.s6.perimeter).toEqual(mergeCollinear(b.set.outline));
+    expect(outlineFaults(t.s6.perimeter, b.set.outline, lastWall(t))).toEqual([]);
     expect(t.s6.report.apart.length).toBeGreaterThan(0);
   });
 });

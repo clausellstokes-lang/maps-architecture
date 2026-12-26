@@ -4,18 +4,18 @@
 // alone on a small lattice, against the kernel's own over the same twelve steps; hand towns with one road; flat towns; and one
 // steep town whose later road is laid again where it doubles back, but for its straight steps before the gate.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { dijkstra, graphFromEdges, STAGES, type KernelTx, type LatticePoint, type StageId } from '@plat/kernel';
-import type { Way } from '@plat/model';
-import { commitS3Slice, flatFixture, growthStart, mainRoadsStep, mainRoadStream, s3Slice, traceStep, type GrowthStage, type GrowthState, type Lattice, type S4Output } from '../../../src/index.js';
+import { dijkstra, graphFromEdges, type LatticePoint } from '@plat/kernel';
+import { flatFixture, mainRoadsStep, mainRoadStream, s3Slice, traceStep, type GrowthStage, type GrowthState } from '../../../src/index.js';
 import { drawRings } from '../../../src/fixtures/flat.js';
 import { withPins, type StageBoundary } from '../../../src/growth/boundary.js';
 import { forkCourse } from '../../../src/growth/mainRoads.js';
 import { bendsOf } from '../../../src/siting/course.js';
-import { leastCourse, leastPerCm, type StepFactor } from '../../../src/siting/wide.js';
+import { leastPerCm, type StepFactor } from '../../../src/siting/wide.js';
 import { EVEN, twelve } from '../../siting/support.js';
 import { alongFromEdge } from './checks.js';
+import { EVERY_50_M, handTown } from './hand-town.js';
 import { deriveToS5, RELIEF_3000 } from './sitefix.js';
-import { grow, GROUND, insideRing, kernelFor, P, regimesWith, ringDist, type Grown } from './support.js';
+import { grow, GROUND, insideRing, P, ringDist, type Grown } from './support.js';
 
 const calm: { on: boolean; asked: { nodes: readonly number[]; after: number }[] } = { on: true, asked: [] };
 afterEach(() => {
@@ -94,40 +94,6 @@ describe('the search from priced starts (`forkCourse`)', () => {
     expect(forkCourse(lattice, [], to, open).course).toBeNull();
   });
 });
-
-const L1: KernelTx = { key: GROUND, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: STAGES.S4 as StageId }, stage: STAGES.S4 as StageId, rederivesFrom: STAGES.S4 as StageId, workLimit: 1_000_000 };
-
-function nodeAt(l: Lattice, p: { x: number; y: number }): number {
-  return l.points.reduce((m, q, i) => (dist(q, p) < dist(l.points[m], p) ? i : m), 0);
-}
-
-/** The points of a road at every 50 m from 400 to 1 400 m (cm). */
-const EVERY_50_M = Array.from({ length: 21 }, (_u, k) => 40_000 + 5_000 * k);
-
-/**
- * A small even town (900 ha of frame, 30 ha inside its one wall) as its last stage begins, with one main road laid by hand from
- * 40 m outside the wall due east to the frame, its points at the distances `xs` (cm) from the centre between the two.
- */
-function handTown(xs: readonly number[], spacingM: number): { state: GrowthState; line: LatticePoint[] } {
-  const site = flatFixture(1, { frameAreaHa: 900, walledHa: 30, rings: { walls: 1, outside: 0.12 }, tables: regimesWith('ribbon', 'mainRoadSpacingM.CITY', spacingM, EVEN) });
-  const { k } = kernelFor(site);
-  const c = commitS3Slice(s3Slice(site), k);
-  if (!c.ok) throw new Error(c.detail);
-  const { slice, traced } = c.value;
-  let x0 = 0;
-  while (insideRing(traced.line, { x: x0, y: 0 })) x0 += 100;
-  const line = [x0 + 4_000, ...xs, slice.lattice.frame.maxX].map((x) => P(x, 0));
-  const ends = [0, line.length - 1].map((index) => ({ index, role: 'junction', ordinal: 0, entity: `junction:${String(index)}` }));
-  const laid = k.tx(L1, (o) => k.geom.insertChain(o, line, [{ role: 'way', entity: 'way:1' }], 'mandatory', { knots: ends }));
-  if (!laid.ok) throw new Error(laid.detail);
-  const { lattice } = slice;
-  const course = leastCourse(lattice, [nodeAt(lattice, P(20_000, 0))], [nodeAt(lattice, line[line.length - 1])], () => 0)?.nodes ?? [];
-  const out = course.findIndex((v) => slice.levelSet.selected[v] === 0);
-  const way = { id: 'way:1', class: 'through' } as unknown as Way;
-  const junctions = ends.map((e) => ({ id: e.entity, vertex: { role: 'junction', entity: e.entity, ordinal: 0 } }));
-  const s4 = { gates: [], network: { ways: [way], junctions }, outward: [{ ordinal: 0, nodes: course.slice(out - 1) }] } as unknown as S4Output;
-  return { state: growthStart({ slice, commit: c.value, s4, kernel: k }), line };
-}
 
 function step(state: GrowthState, k = 2): GrowthStage {
   const m = mainRoadsStep(state, k, mainRoadStream(state.slice));
@@ -282,8 +248,9 @@ const lastOf = (g: Grown): GrowthStage => g.growth.stages[g.growth.stages.length
 const lastWall = (g: Grown): readonly LatticePoint[] => g.growth.stages.map((s) => s.wall).filter((w) => w !== null).at(-1) ?? [];
 
 describe('the last roads of flat towns', () => {
-  it('CITY 1 to 4: they part from standing roads, with one wall or two, 500 m or more from the frame, and none runs within 80 m outside the wall', { timeout: 240_000 }, () => {
+  it('CITY 1 to 4: they part from standing roads, with one wall or two, 500 m or more from the frame where their own road has such a place, and none runs within 80 m outside the wall', { timeout: 240_000 }, () => {
     let other = 0;
+    let nearer = 0;
     for (const seed of [1, 2, 3, 4]) {
       const g = flat(seed);
       const st = lastOf(g);
@@ -293,8 +260,12 @@ describe('the last roads of flat towns', () => {
       other += st.roads.filter((r) => !r.forked).length;
       const beyond = alongFromEdge(g, st.k);
       for (const r of st.roads.filter((x) => x.forked)) {
-        const { x, y } = r.from.at;
-        expect(Math.min(x - minX, maxX - x, y - minY, maxY - y)).toBeGreaterThanOrEqual(50_000);
+        const off = ({ x, y }: { x: number; y: number }): number => Math.min(x - minX, maxX - x, y - minY, maxY - y);
+        if (off(r.from.at) < 50_000) {
+          // M0-c-04 S20: the 500 m are asked road by road.
+          nearer += 1;
+          expect(lineOf(g, r.from.way).filter((p) => off(p) >= 50_000 && (beyond.get(keyOf(p)) ?? 0) >= 6_000)).toEqual([]);
+        }
         expect(beyond.get(keyOf(r.from.at))).toBeGreaterThanOrEqual(6_000);
         expect(alongWall(r.points, lastWall(g), 6_000)).toBe(0);
       }
@@ -304,6 +275,8 @@ describe('the last roads of flat towns', () => {
     }
     // One road of the eighteen, on 2: its course ran on beside the road it left, which is no lawful line, so it leaves by its pick.
     expect(other).toBeLessThanOrEqual(1);
+    // Three of the eighteen, 396 m at the nearest: no start of their road lies farther in.
+    expect(nearer).toBe(3);
     expect(lastOf(flat(1)).roads.every((r) => r.forked)).toBe(true);
   });
 
@@ -350,6 +323,13 @@ describe('the last roads of flat towns', () => {
     expect(all.turn / all.km).toBeLessThanOrEqual(320);
   });
 });
+
+/** The vertices of the standing road `way`. */
+function lineOf(g: Grown, way: string): LatticePoint[] {
+  const r = g.k.resolve({ role: 'way', entity: way }, GROUND);
+  const { vertices: v, halfEdges } = g.plat;
+  return r.view === 'edges' ? r.runs.flatMap((run) => [...run.map((h) => halfEdges.origin[h]), halfEdges.origin[run[run.length - 1] ^ 1]].map((i) => P(v.x[i], v.y[i]))) : [];
+}
 
 /** The standing road `way` from its vertex `at` on, away from the town. */
 function onward(g: Grown, way: string, at: LatticePoint, beyond: ReadonlyMap<string, number>): { x: number; y: number }[] {
