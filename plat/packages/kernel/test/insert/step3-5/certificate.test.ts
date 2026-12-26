@@ -63,8 +63,8 @@ describe('LINE 3 (round S18): the band certificate is sound — a chain that com
       expect(dissolvableProblems(p)).toEqual([]);
     }, TIMEOUT);
   }
-  for (const c of REGISTER.cases) {
-    it(`${c.name}: connected before the gate route commits it`, () => {
+  for (const c of [...REGISTER.cases, ...REGISTER.refused]) {
+    it(`${c.name}: connected before the gate route commits it${REGISTER.refused.includes(c) ? ' (round S18 did; since round S22 the refusal is open)' : ''}`, () => {
       const { p, last } = standing(c);
       expect(certifyChain(p, last.level, last.cls, last.points, optsOf(last))).toBeNull();
     }, TIMEOUT);

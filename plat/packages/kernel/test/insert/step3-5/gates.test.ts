@@ -37,6 +37,19 @@ describe('LINE 1 (round S18): the gate route — a chain the base refuses for th
     }, TIMEOUT);
   }
 
+  // Round S22, LINE 5: committed by round S18 with an end beside the standing vertex it was asked on, refused again.
+  for (const c of REGISTER.refused) {
+    it(`${c.name}: refused with the base's exact detail, writing nothing`, () => {
+      const { p, last } = standing(c);
+      const before = contentPrint(p);
+      const t = tx(p, last.level);
+      const r = ins(t, last.points, [{ role: last.role, entity: last.entity }], last.cls, optsOf(last));
+      expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe(c.refusedOnBase);
+      expect(contentPrint(p)).toBe(before);
+      expect(t.warnings).toEqual([]);
+    }, TIMEOUT);
+  }
+
   it('past the work limit inside it the reading keeps nothing: the base\'s refusal stands, its code and detail, nothing written', () => {
     const c = REGISTER.cases.find((x) => x.name === 'q211-capture') as GateCase;
     const full = standing(c);

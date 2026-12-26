@@ -461,7 +461,7 @@ export function clearanceBreach(ctx: ChainCtx, pairs: readonly number[], splitEn
 }
 
 /** Writes the new edge a → b (checked): linked, the chain's rows, its route-edge item, the journal. */
-function writeEdge(ctx: ChainCtx, a: VertexId, b: VertexId, acute: number): void {
+export function writeEdge(ctx: ChainCtx, a: VertexId, b: VertexId, acute: number): void {
   const p = ctx.p;
   const h = linkEdge(p, a, b, ctx.n);
   ctx.undo.push(() => {
@@ -1096,7 +1096,8 @@ const PORT_RINGS: readonly number[] = [0, 2 * LATTICE.attractCm * LATTICE.attrac
  * every edge outside its one-ring but at most two, its `needs`; the ends' free landings (the caller's lists). An arc
  * joins two ports along a level-≤ n sub-edge both stand on, or by a new edge that keeps §3.10 and §3.3's kept content
  * read on the arena before the route (`openArc`). `next` searches breadth-first by edge count from the start's ports to
- * the end's, the ports in the order of their distance from the input segment, then y, then x; the ends' landings ring by
+ * the end's, the ports in the order of their distance from the input segment, then y, then x; an end step 2 puts onto a
+ * standing vertex (`seatOf`) is looked for on that vertex alone, any other's landings ring by
  * ring (PORT_RINGS), the start's ring outermost, the end's nearest its input point taken first, each pair of rings given
  * its share of PORT_ARCS beside what the pairs before it left. A path is a proposal: what
  * the arcs cannot see — a split that ends an exemption, two seats of one path beside one another — the caller judges on
@@ -1298,14 +1299,27 @@ export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSear
     for (let i = 0; i < N; i++) if (ports[i] === g || (host && g.on >= 0 && ports[i].on === g.on)) lost[i] = 1;
   };
   const d2 = (g: Port, q: LatticePoint): number => (g.x - q.x) * (g.x - q.x) + (g.y - q.y) * (g.y - q.y);
+  /**
+   * §3.6 step 2 for an end not joined yet (round S22, LINE 5): the port of the standing vertex nearest its input point
+   * within `attractCm` (inclusive; ties the lower y, then x), one of level ≤ n before a finer one on a route of level ≤ n
+   * (candidate (b)). The end is looked for on it and nowhere else, given up or not: a vertex given up opens no ring again.
+   * The vertex the other end is joined at is never it (the next nearest is). Null: no such vertex, the end keeps its rings.
+   */
+  const seatOf = (q: LatticePoint): Port | null => {
+    const near = ports.filter((g) => g.vertex >= 0 && g.vertex !== ends.a && g.vertex !== ends.b && d2(g, q) <= ATTRACT * ATTRACT);
+    const finer = (g: Port): number => (L[g.vertex] <= n ? 0 : 1);
+    return near.sort((u, w) => finer(u) - finer(w) || d2(u, q) - d2(w, q) || u.y - w.y || u.x - w.x)[0] ?? null;
+  };
+  const seatA = ends.a >= 0 ? null : seatOf(pa);
+  const seatB = ends.b >= 0 ? null : seatOf(pb);
   const next = (): readonly Port[] | null => {
-    const pairs = (ends.a >= 0 ? [-1] : PORT_RINGS).flatMap((ra) => (ends.b >= 0 ? [-1] : PORT_RINGS).map((rb) => [ra, rb] as const));
+    const pairs = (ends.a >= 0 ? [-1] : seatA !== null ? [0] : PORT_RINGS).flatMap((ra) => (ends.b >= 0 ? [-1] : seatB !== null ? [0] : PORT_RINGS).map((rb) => [ra, rb] as const));
     rings = pairs.length;
     ring = 0;
     for (const [ra, rb] of pairs) {
       ring += 1;
-      const isStart = (g: Port): boolean => (ra < 0 ? g.vertex === ends.a : d2(g, pa) <= ra && (ends.b < 0 || g.vertex !== ends.b));
-      const isEnd = (g: Port): boolean => (rb < 0 ? g.vertex === ends.b : d2(g, pb) <= rb && (ends.a < 0 || g.vertex !== ends.a));
+      const isStart = (g: Port): boolean => (ra < 0 ? g.vertex === ends.a : seatA !== null ? g === seatA : d2(g, pa) <= ra && (ends.b < 0 || g.vertex !== ends.b));
+      const isEnd = (g: Port): boolean => (rb < 0 ? g.vertex === ends.b : seatB !== null ? g === seatB : d2(g, pb) <= rb && (ends.a < 0 || g.vertex !== ends.a));
       // A state is a port and which of its needs the port before it covers; each state is reached once.
       const from = new Int32Array(4 * N).fill(-2);
       const queue: number[] = [];
