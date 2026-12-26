@@ -967,16 +967,16 @@
    "session": "session_01FE9mEwpXMNsvKC6xBwG2ff",
    "branch": "wip/child-c04s20",
    "created": "2026-12-26T01:04Z",
-   "round": "M0-c-04 S20, the joining round (five lines): its own fresh reader and binding, build, closing check (fable, NEXT 22)",
+   "round": "M0-c-04 S20 PASS (06:25Z, pinned wip/child-c04s20-done); now M0-c-04 S18: lanes of loose groups (Q399), the rows reach (Q394 (a)), thin suburbs (Q403 (a)), trial first, on 7e56dc1b9",
    "lanes": [
-    "build/M0-c-04-fix-s20",
-    "check/M0-c-04-close-s20"
+    "build/M0-c-04-fix-s18",
+    "check/M0-c-04-close-s18"
    ],
-   "base": "1caf2109d (integration tree with S15)",
-   "ids": "NEXT 22; the check from L-1521, C-0921 on",
-   "again": "M0-c-04 S20 is built and joined (eb6b5101b, L-1217); its closing check (fable, NEXT 22) runs since 04:01Z",
+   "base": "7e56dc1b9 (wip/wall-joined-3)",
+   "ids": "NEXT 30; L-1522, C-0921 on; notes from N-240",
+   "again": "the order of 06:30Z to child HE in launches/rulings-2026-12-26.md",
    "class": 1,
-   "plain": "the joining round: suburbs across the bridge, one outline for the town, roads that find their gate",
+   "plain": "lanes of loose groups of houses, suburbs too thin for a plot",
    "launch": "tools/session/seat/he-create.json"
   },
   {
@@ -1261,7 +1261,7 @@
    ],
    "base": "trial on 260b53dd8 with the source of M0-c-04 S17 on top",
    "ids": "S12: NEXT 16, L-2200, C-1260 on; S8: NEXT 28, L-2210, C-1268 on",
-   "again": "launches/hv.md (launch-spec.md); folder docs/validation/last-stage-2026-12-26/ on its branch",
+   "again": "launches/hv.md (launch-spec.md); folder docs/validation/last-stage-2026-12-26/ on its branch | since 06:30Z without Q399, Q394 (a), Q403 (a), which went to HE",
    "class": 1,
    "plain": "main roads that run along the edge of the map, and what is left of the last ring of growth",
    "launch": "workflows/lane-prompts/session-seats/children/launches/hv.md"

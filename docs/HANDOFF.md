@@ -12,7 +12,7 @@
 | GN | session_01FE9mEugQPch9fpHJGDnKXU | `wip/child-a05s21` | M0-a-05 S21 LANDED (the 136th); builds M0-a-05 S22 (entry 240, five lines) on wip/child-a05s21-leg1 @ 247536de2; fable; NEXT 27; ids L-1243, C-0712 on |
 | GX | session_01FE9mEwfh3cGEy9BCizq1kV | `wip/child-e04s9` | M0-e-04 S9 (quarters outside) and S10 (quarters inside: the floor's merge gets its bound), one closing check over both, on bd8386643 |
 | HD | session_01FE9mEuJaV6yPFQBKgALYAv | `wip/child-c02s18` | M0-c-02 S18 (Q365: a wall crosses a river by the short way; with Q333, Q334, Q337): trial, text, build, closing check, next 19 |
-| HE | session_01FE9mEwpXMNsvKC6xBwG2ff | `wip/child-c04s20` | M0-c-04 S20, the joining round (five lines): its own fresh reader and binding, build, closing check (fable, NEXT 22) |
+| HE | session_01FE9mEwpXMNsvKC6xBwG2ff | `wip/child-c04s20` | M0-c-04 S20 PASS (06:25Z, pinned wip/child-c04s20-done); now M0-c-04 S18: lanes of loose groups (Q399), the rows reach (Q394 (a)), thin suburbs (Q403 (a)), trial first, on 7e56dc1b9 |
 | HG | session_01FE9mEuwz25npvW3HMtyd6T | `wip/child-c04s17` | M0-c-04 S17 (Q369 with Q361, Q300): roads side by side become one, every gate finds a way; trial on wip/s17-trial-base, then waits for the build's base; NEXT 24; L-1600, C-0960, notes from N-220 |
 | HH | session_01FE9mEskMTowCdM8EnHJjPK | `wip/child-a06s15` | M0-a-06 S15 (Q303, Q373), then M0-a-07 S6 (Q311, Q348): class 2, on my branch at 822fe7276; trial, own binding, build, fable check; NEXT 16 and 7; L-1640, C-0980 |
 | HI | session_01FE9mEwcTaTpfouAXSbmWCH | `wip/child-c03s8` | M0-c-03 S8 (Q301, Q308, Q324, Q347, Q362, N-s11-7): class 2, on J3 @ 1caf2109d; trial, own binding, build, fable check; NEXT 10; L-1680, C-1000 |
