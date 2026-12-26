@@ -4434,7 +4434,8 @@
    "estHours": "4–6",
    "owns": [
     "plat/docs/build/M0-record.md",
-    "plat/docs/build/M0-record.json"
+    "plat/docs/build/M0-record.json",
+    "plat/bench/test/record/ (the record's own tests; C-1164 (1))"
    ],
    "handsOver": [
     "plat/docs/build/M0-record.json → M0-x-03 (the AFTER-M-1 bars appended)"
@@ -4454,7 +4455,7 @@
     "the golden tooling, shift and cascade records → M1 (C-0042)"
    ],
    "tests": [
-    "M0-record.json validates against §13.3's MilestoneRecord field list (a schema test in testkit; its folder is open, C-1164 (1))",
+    "M0-record.json validates against §13.3's MilestoneRecord field list (a schema test in plat/bench/test/record/, C-1164 (1))",
     "every exitCriteria id, <item id>.<place in exitBars from 1>, maps to a bar of M0-work.json (no bar unrecorded, no row without a bar; C-1164)",
     "every evidence string names a file under plat/docs/build/ (checks/, summaries/, M0-timings.json; a pending row M0-work.json, afterM1Needs, C-1164) — never a scratchpad path (C-0067)"
    ],
