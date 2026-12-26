@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 1 failed | 24 skipped) 18ms
+   ❯ a wider edge of the same stage (1)
+     × keeps the lanes, the rings and their land; a ring it runs into is joined to the outline, its land still off the quota 14ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 skipped (25)
+   Start at  00:06:28
+   Duration  4.14s (transform 77%, import 22%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.04s · 77% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -797251616 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-797251616 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > a wider edge of the same stage > keeps the lanes, the rings and their land; a ring it runs into is joined to the outline, its land still off the quota
+AssertionError: expected [ [ { …(3) } ], …(2) ] to deeply equal [ [ { …(3) } ], …(2) ]
+
+- Expected
++ Received
+
+@@ -16,10 +16,28 @@
+      },
+    ],
+    [
+      [
+        {
++         "x": 12000,
++         "y": 0,
++       },
++       {
++         "x": 20000,
++         "y": 0,
++       },
++       {
++         "x": 20000,
++         "y": 8000,
++       },
++       {
++         "x": 12000,
++         "y": 8000,
++       },
++     ],
++     [
++       {
+          "x": 60000,
+          "y": 0,
+        },
+        {
+          "x": 70000,
+
+ ❯ test/growth/s5ab/clusters.test.ts:404:53
+    402|     expect(clear.set.outline).toEqual(at(10_000).set.outline);
+    403|     const into = widerRibbon(kernel, at(15_000), old);
+    404|     expect([into.lanes, into.loose, into.looseCm2]).toEqual([lanes, [f…
+       |                                                     ^
+    405|     expect(area(into.set.outline)).toBe(area(at(15_000).set.outline) +…
+    406|     expect(insideRing(into.set.outline, { x: 19_000, y: 4_000 })).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

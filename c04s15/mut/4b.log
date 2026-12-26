@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/b/plat
+
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 1 failed | 24 skipped) 19ms
+   ❯ what a row's numbers say, the town not asked (8)
+     × over random numbers the two depths of a side lie in 25 to 45 m and 6 m or more apart, neither of them drawn twice for one place in the range 10ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 skipped (25)
+   Start at  00:02:25
+   Duration  4.25s (transform 77%, import 21%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.17s · 77% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1404447679 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1404447679 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > what a row's numbers say, the town not asked > over random numbers the two depths of a side lie in 25 to 45 m and 6 m or more apart, neither of them drawn twice for one place in the range
+AssertionError: expected 367.61367321014404 to be greater than or equal to 599.999999999
+ ❯ test/growth/s5ab/clusters.test.ts:106:40
+    104|         expect(Math.min(first, then)).toBeGreaterThanOrEqual(2_500);
+    105|         expect(Math.max(first, then)).toBeLessThanOrEqual(4_500);
+    106|         expect(Math.abs(first - then)).toBeGreaterThanOrEqual(600 - 1e…
+       |                                        ^
+    107|         expect([cut >= 0.25, cut <= 0.75]).toEqual([true, true]);
+    108|         if (then < first) low += 1;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

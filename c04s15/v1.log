@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1099394830 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1099394830 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/growth.test.ts (13 tests | 2 failed) 172007ms
+   ❯ the steps and the Stage declarations (3)
+     × s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad and growth.weight streams 5467ms
+   ❯ S5a / S5b on the frames whose stages take the other branches (3)
+     × a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2) 7184ms
+ ❯ |layout| test/growth/s5ab/later-fork.test.ts (11 tests | 1 failed) 235599ms
+   ❯ the last roads of flat towns (3)
+     × CITY 1 to 4: they part from standing roads, with one wall or two, 500 m or more from the frame, and none runs within 80 m outside the wall 61438ms

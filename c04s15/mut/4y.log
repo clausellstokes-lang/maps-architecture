@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 1 failed | 24 skipped) 624ms
+   ❯ on a round town with four gate roads (10)
+     × how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road 609ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 skipped (25)
+   Start at  00:06:38
+   Duration  4.82s (transform 67%, import 19%, tests 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.12s · 67% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 932267387 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=932267387 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > on a round town with four gate roads > how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road
+AssertionError: expected [ [ +0, false ], [ 1, false ], …(3) ] to deeply equal [ [ +0, false ], [ 1, true ], …(3) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      0,
+      false,
+    ],
+    [
+      1,
+-     true,
++     false,
+    ],
+    [
+      2,
+      false,
+    ],
+
+ ❯ test/growth/s5ab/clusters.test.ts:194:30
+    192|     const none = rows.map((r) => ({ ...r, size: 0.5 }));
+    193|     expect(large(107, none)).toEqual([[0, false], [1, false], [2, fals…
+    194|     expect(large(109, none)).toEqual([[0, false], [1, true], [2, false…
+       |                              ^
+    195|     expect(large(163, none)).toEqual([[0, false], [1, true], [2, true]…
+    196|     // One that is large by chance counts.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

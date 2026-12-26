@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1234066645 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1234066645 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5ab/clusters.test.ts (25 tests) 3820ms
+   ✓ on a round town with four gate roads (10)
+     ✓ 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another 413ms
+     ✓ how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road 748ms
+   ✓ the ground and the lanes (4)
+     ✓ a river along one side: no cluster stands on it, nor has its lane over it 822ms
+     ✓ steep ground, or the edge of the frame, under any of its plots: none 320ms
+     ✓ a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 414ms
+ ❯ |layout| test/growth/s5ab/top-up.test.ts (4 tests | 1 failed) 13833ms
+   ✓ a stage with loose clusters (2)
+     ✓ is not short for their land: the demand that stands in is its quota less theirs 4029ms
+     ✓ a top-up asks for their land less, keeps them, their lanes and their mark, and grows no street in them again 3480ms
+   ❯ the land S5c grows a stage with loose clusters in (2)
+     ✓ is the edge and the rings: seeds in both, the bounds of both, and both an edge that no street passes; a rim has the rings' edge alone 3294ms
+     × a street that leaves its ring is cut at the ring 3020ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/top-up.test.ts > the land S5c grows a stage with loose clusters in > a street that leaves its ring is cut at the ring
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5ab/top-up.test.ts:88:24
+     86|     const rings = b.loose ?? [];
+     87|     const own = (growthRecord(state, k)?.streets ?? []).filter((s) => …
+     88|     expect(own.length).toBeGreaterThan(0);
+       |                        ^
+     89|     for (const s of own) {
+     90|       const last = s.points[s.points.length - 1];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (5)
+      Tests  1 failed | 28 passed (29)
+   Start at  02:46:15
+   Duration  22.38s (tests 80%, transform 14%, import 6%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M4m.FAST.json

@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/b/plat
+
+ ❯ |layout| test/growth/s5ab/wallside.test.ts (10 tests | 1 failed | 9 skipped) 88ms
+   ❯ the rows of a round town with four gates (9)
+     × a stretch with 50 m of free face has none, whatever length was drawn, and one with 80 m has it 73ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  00:01:58
+   Duration  3.49s (transform 78%, import 18%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.60s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1696444041 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1696444041 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wallside.test.ts > the rows of a round town with four gates > a stretch with 50 m of free face has none, whatever length was drawn, and one with 80 m has it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "depthCm": 3750,
++     "dropped": null,
++     "fromCm": 3000,
++     "gate": "way:0",
++     "landCm2": 37888611.41556919,
++     "laneCm": 6999.691828353563,
++     "lengthCm": 4000,
++     "side": 1,
++     "stretch": 0,
++   },
++ ]
+
+ ❯ test/growth/s5ab/wallside.test.ts:158:60
+    156|     const draw = numbers(1, [[0, side(0, 399), 0.5]]);
+    157|     const suburb = (free: number): LatticePoint[] => [P(60_000, 3_500 …
+    158|     expect(rows(g, { draw, outline: suburb(4_000) }).rows).toEqual([]);
+       |                                                            ^
+    159|     const [x] = rows(g, { draw, outline: suburb(8_500) }).rows;
+    160|     expect(x.lengthCm).toBeGreaterThanOrEqual(6_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

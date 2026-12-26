@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 1 failed | 24 skipped) 389ms
+   ❯ the ground and the lanes (4)
+     × a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 378ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 skipped (25)
+   Start at  00:05:12
+   Duration  4.96s (transform 70%, import 21%, tests 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.38s · 70% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1044773614 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1044773614 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > the ground and the lanes > a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/growth/s5ab/clusters.test.ts:338:61
+    336|       if (same) expect(r.clusters[0]).toEqual(alone);
+    337|       // Barred on its own side of the road, it is laid on the other.
+    338|       else expect(r.clusters[0].ring.every((p) => p.y < 0)).toBe(true);
+       |                                                             ^
+    339|     }
+    340|     // A cluster on the road whose plots would lie on a lane given bef…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

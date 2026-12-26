@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/wallside.test.ts (10 tests | 1 failed | 9 skipped) 90ms
+   ❯ the rows of a round town with four gates (9)
+     × every number 0 and 100 m each: four rows, one a stretch, counter-clockwise from the first road on, land and lane from the road on 87ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  00:03:16
+   Duration  3.94s (transform 79%, import 17%, tests 2%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.99s · 79% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2036436176 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2036436176 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wallside.test.ts > the rows of a round town with four gates > every number 0 and 100 m each: four rows, one a stretch, counter-clockwise from the first road on, land and lane from the road on
+AssertionError: expected -2165 to be greater than -1300
+ ❯ test/growth/s5ab/wallside.test.ts:92:50
+     90|     expect(Math.min(...east.map((u) => X[u].y))).toBeLessThan(2_500);
+     91|     // And none on the road's other side.
+     92|     expect(Math.min(...east.map((u) => X[u].y))).toBeGreaterThan(-1_30…
+       |                                                  ^
+     93|     expect(Math.max(...east.map((u) => X[u].y))).toBeGreaterThan(10_00…
+     94|     // No node of the middle of a stretch is a row's.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

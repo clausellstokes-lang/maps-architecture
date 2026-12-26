@@ -1,0 +1,67 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/growth/s5ab/held.test.ts (8 tests | 4 failed) 106060ms
+   ❯ the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) (8)
+     × relief-60 default at the test size, seed 12: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall) 4041ms
+     × the small river frame, seed 9: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall) 413ms
+     × relief-60 default at CITY, seed 156: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to it) 7923ms
+     × RIVER at the test size, seed 2: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to it) 2135ms
+     ✓ relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 22240ms
+     ✓ relief-60 default seed 84 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 24765ms
+     ✓ relief-60 default seed 156 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 23588ms
+     ✓ relief-60 default seed 162 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 20947ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default at the test size, seed 12: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall)
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > the small river frame, seed 9: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5ab/held.test.ts:85:56
+     83|       expect(defectOf(b.set.outline, [line])).toBeNull();
+     84|       const without = against(line, over(by === 'wet' ? heldSet(state,…
+     85|       if (alone === 'crosses') expect(without.outside).toBeGreaterThan…
+       |                                                        ^
+     86|       else expect(now.near - without.near).toBeGreaterThan(800);
+     87|       // The land is exact as before: the enclosure's land is stage 1'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default at CITY, seed 156: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to it)
+AssertionError: expected 601.6715933408498 to be greater than 800
+ ❯ test/growth/s5ab/held.test.ts:86:44
+     84|       const without = against(line, over(by === 'wet' ? heldSet(state,…
+     85|       if (alone === 'crosses') expect(without.outside).toBeGreaterThan…
+     86|       else expect(now.near - without.near).toBeGreaterThan(800);
+       |                                            ^
+     87|       // The land is exact as before: the enclosure's land is stage 1'…
+     88|       expect(b.enclosureCm2).toBe(landOf(state.field, selection));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > RIVER at the test size, seed 2: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to it)
+AssertionError: expected undefined to be 15000 // Object.is equality
+
+- Expected:
+15000
+
++ Received:
+undefined
+
+ ❯ test/growth/s5ab/held.test.ts:78:30
+     76|       const b = m.value.boundary;
+     77|       // The boundary is rounded, over the held set as stated here: th…
+     78|       expect(b.roundReachCm).toBe(REACH_CM);
+       |                              ^
+     79|       expect(differing(b.held ?? new Uint8Array(0), heldSet(state, fie…
+     80|       const now = against(line, b.set.outline);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  03:43:30
+   Duration  110.19s (tests 96%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/reds/tree/packages__layout__test__growth__s5ab__held.test.ts.json

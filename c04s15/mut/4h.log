@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 1 failed | 24 skipped) 260ms
+   ❯ on a round town with four gate roads (10)
+     × a road whose suburb ends 1 380 m out has none of the kinds on a road; one that leaves 60 m or less is no place either 242ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 skipped (25)
+   Start at  00:00:08
+   Duration  5.09s (transform 71%, import 23%, tests 5%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.46s · 71% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 15351858 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=15351858 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > on a round town with four gate roads > a road whose suburb ends 1 380 m out has none of the kinds on a road; one that leaves 60 m or less is no place either
+TypeError: Cannot read properties of undefined (reading 'atCm')
+ ❯ test/growth/s5ab/clusters.test.ts:225:29
+    223|     // 1 000 m: the drawn place is passed over for the gap beyond the …
+    224|     const some = clusters(g, { outline: finger(100_000), draw: only([{…
+    225|     expect(some.clusters[0].atCm).toBe(100_000 + 6_000 + 4_750);
+       |                             ^
+    226|     const past = clusters(g, { outline: finger(120_000), draw: only([{…
+    227|     expect([past.clusters, past.fell[0].why]).toEqual([[], 'past the r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

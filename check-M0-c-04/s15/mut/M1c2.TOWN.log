@@ -1,0 +1,61 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2052914876 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2052914876 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5ab/towns-flat.test.ts (11 tests) 319330ms
+   ✓ flat CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     ✓ flat 1 43821ms
+     ✓ flat 2 13227ms
+     ✓ flat 3 50824ms
+     ✓ flat 4 11514ms
+     ✓ flat 5 12103ms
+     ✓ flat 6 42939ms
+     ✓ flat 7 38437ms
+     ✓ flat 8 47705ms
+     ✓ flat 9 46972ms
+     ✓ flat 10 11782ms
+ ❯ |layout| test/growth/s5ab/towns-named.test.ts (13 tests | 1 failed) 16314ms
+   ❯ flat towns by name (3)
+     × CITY 3: each road has 0.561 of the one before, the first number of a stream of its own; of eight two are bare, the largest holds 0.40 16304ms
+     · CITY 2: three bare gates of eight, the largest road 0.47 of the land, and no row
+     · CITY 5: two rows, of 85 and 280 m
+   ↓ a share of 0.45 outside, on ten towns (10)
+     · flat 2: no land of a road farther out than 1 225 m, and none short
+     · flat 3: no land of a road farther out than 1 225 m, and none short
+     · flat 10: no land of a road farther out than 1 225 m, and none short
+     · river 1: no land of a road farther out than 1 225 m, and none short
+     · river 2: no land of a road farther out than 1 225 m, and none short
+     · river 4: no land of a road farther out than 1 225 m, and none short
+     · river 8: no land of a road farther out than 1 225 m, and none short
+     · relief-60 3: no land of a road farther out than 1 225 m, and none short
+     · relief-60 5: no land of a road farther out than 1 225 m, and none short
+     · relief-60 7: no land of a road farther out than 1 225 m, and none short
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-named.test.ts > flat towns by name > CITY 3: each road has 0.561 of the one before, the first number of a stream of its own; of eight two are bare, the largest holds 0.40
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/growth/s5ab/towns-named.test.ts:30:61
+     28|     expect(out.roads.map((r) => r.weight === 0)).toEqual([false, false…
+     29|     // S4's four roads first, then the second wall's.
+     30|     expect(out.roads.slice(0, 4).every((r) => r.place < 4)).toBe(true);
+       |                                                             ^
+     31|     expect(Math.abs(parts(s)[0] - 0.4)).toBeLessThanOrEqual(0.05);
+     32|     // One row, of 230 m (the entry: 210 with the floor at 1 ha).
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (3)
+      Tests  1 failed | 11 passed (24)
+   Start at  01:58:20
+   Duration  340.36s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M1c2.TOWN.json

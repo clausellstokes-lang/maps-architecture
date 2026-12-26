@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/b/plat
+
+ ❯ |layout| test/growth/s5ab/wallside.test.ts (10 tests | 1 failed | 9 skipped) 60ms
+   ❯ the rows of a round town with four gates (9)
+     × a stretch has a row where its number is under the town's chance, and with no chance none has 58ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  00:00:52
+   Duration  4.75s (transform 79%, import 19%, tests 1%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.61s · 79% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1750872767 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1750872767 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wallside.test.ts > the rows of a round town with four gates > a stretch has a row where its number is under the town's chance, and with no chance none has
+AssertionError: expected [] to deeply equal [ [ +0, 'way:0' ], [ 2, 'way:3' ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     0,
+-     "way:0",
+-   ],
+-   [
+-     2,
+-     "way:3",
+-   ],
+- ]
++ []
+
+ ❯ test/growth/s5ab/wallside.test.ts:111:52
+    109|     const r = rows(g, { draw: numbers(0.4, [[0.29, side(0, 100), 0], […
+    110|     expect(r.chance).toBeCloseTo(0.3, 12);
+    111|     expect(r.rows.map((x) => [x.stretch, x.gate])).toEqual([[0, 'way:0…
+       |                                                    ^
+    112|     const none = rows(g, { draw: numbers(0, Array.from({ length: 4 }, …
+    113|     expect([none.nodes, none.lanes, none.rows]).toEqual([[], [], []]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

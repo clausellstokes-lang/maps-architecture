@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/top-up.test.ts (4 tests | 1 failed | 3 skipped) 5928ms
+   ❯ the land S5c grows a stage with loose clusters in (2)
+     × is the edge and the rings: seeds in both, the bounds of both, and both an edge that no street passes; a rim has the rings' edge alone 5909ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  00:00:14
+   Duration  10.23s (tests 59%, transform 35%, import 6%)
+
+  Transform  |layout| transforming modules took 3.50s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1575712275 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1575712275 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/top-up.test.ts > the land S5c grows a stage with loose clusters in > is the edge and the rings: seeds in both, the bounds of both, and both an edge that no street passes; a rim has the rings' edge alone
+AssertionError: expected 166 to be greater than 166
+ ❯ test/growth/s5ab/top-up.test.ts:71:34
+     69|     expect(seeds.length).toBeGreaterThan(0);
+     70|     expect(withRing.seeds.length).toBe(without.seeds.length + seeds.le…
+     71|     expect(withRing.maxSegments).toBeGreaterThan(without.maxSegments);
+       |                                  ^
+     72|     const edges = (x: typeof withRing): number => x.features.filter((f…
+     73|     expect(edges(withRing)).toBe(edges(without) + 4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

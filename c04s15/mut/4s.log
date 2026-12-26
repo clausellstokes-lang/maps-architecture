@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/top-up.test.ts (4 tests | 1 failed | 3 skipped) 4140ms
+   ❯ the land S5c grows a stage with loose clusters in (2)
+     × a street that leaves its ring is cut at the ring 4130ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  00:05:52
+   Duration  7.77s (tests 54%, transform 38%, import 7%)
+
+  Transform  |layout| transforming modules took 2.90s · 38% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 632490831 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=632490831 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/top-up.test.ts > the land S5c grows a stage with loose clusters in > a street that leaves its ring is cut at the ring
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5ab/top-up.test.ts:88:24
+     86|     const rings = b.loose ?? [];
+     87|     const own = (growthRecord(state, k)?.streets ?? []).filter((s) => …
+     88|     expect(own.length).toBeGreaterThan(0);
+       |                        ^
+     89|     for (const s of own) {
+     90|       const last = s.points[s.points.length - 1];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

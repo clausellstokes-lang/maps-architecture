@@ -1,0 +1,65 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 669052614 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=669052614 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5ab/shares.test.ts (13 tests) 8850ms
+   ✓ a round town on even ground, four roads a quarter turn apart, each with half the land of the one before (6)
+     ✓ 30 ha: 16, 8, 4 and 2 ha, the first two within a tenth and the last two within a fifth, at two turns of the cross 726ms
+     ✓ a road of weight 0 has a bare gate, and its edges stay cheap for the others 641ms
+     ✓ with reaches and 30 ha asked no road comes near its own: the same threshold, selection and outline as without 502ms
+     ✓ with 200 ha asked each road ends at its reach, 1 200, 1 024, 900 and 812 m, and takes in width what it lost in length 847ms
+   ✓ the numbers in a stage (3)
+     ✓ a road reads the number of its own place, also where the second of the list does not leave the town 2077ms
+     ✓ 64 roads are the most a stage serves 1731ms
+     ✓ shared evenly, with no reach, no row and no cluster, it is the plain ribbon to the last bit 1569ms
+ ✓ |layout| test/growth/s5ab/top-up.test.ts (4 tests) 15672ms
+   ✓ a stage with loose clusters (2)
+     ✓ is not short for their land: the demand that stands in is its quota less theirs 4462ms
+     ✓ a top-up asks for their land less, keeps them, their lanes and their mark, and grows no street in them again 3684ms
+   ✓ the land S5c grows a stage with loose clusters in (2)
+     ✓ is the edge and the rings: seeds in both, the bounds of both, and both an edge that no street passes; a rim has the rings' edge alone 3753ms
+     ✓ a street that leaves its ring is cut at the ring 3769ms
+ ✓ |layout| test/growth/s5ab/clusters.test.ts (25 tests) 3761ms
+   ✓ on a round town with four gate roads (10)
+     ✓ 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another 443ms
+     ✓ how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road 611ms
+   ✓ the ground and the lanes (4)
+     ✓ a river along one side: no cluster stands on it, nor has its lane over it 809ms
+     ✓ steep ground, or the edge of the frame, under any of its plots: none 366ms
+     ✓ a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 470ms
+ ✓ |layout| test/growth/s5ab/given-lanes.test.ts (5 tests) 454ms
+ ❯ |layout| test/growth/s5ab/wallside.test.ts (10 tests | 1 failed) 75ms
+   ✓ the face line (1)
+     ✓ stands its distance off both sides of every corner, outward ones and inward ones 3ms
+   ❯ the rows of a round town with four gates (9)
+     × every number 0 and 100 m each: four rows, one a stretch, counter-clockwise from the first road on, land and lane from the road on 70ms
+     · one number chooses the gate and the length: under a half it begins at the stretch's first gate, else at its second, and runs back
+     · a stretch has a row where its number is under the town's chance, and with no chance none has
+     · stretch 0 begins at the road that stands first in the list, wherever that is
+     · the suburb's own face is passed over, and ground that is steep, wet or out of the frame ends a row, or lets none begin
+     · a stretch with 50 m of free face has none, whatever length was drawn, and one with 80 m has it
+     · the rows hold at most their share of the land asked for the stage: the last stretch's goes first
+     · one gate alone: one stretch, the whole ring; none: no row; more than 64: a RangeError
+     · a road that runs along the face before it turns in: the lane leaves it by the shortest way, 15 m clear of it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wallside.test.ts > the rows of a round town with four gates > every number 0 and 100 m each: four rows, one a stretch, counter-clockwise from the first road on, land and lane from the road on
+AssertionError: expected 4330 to be less than 2500
+ ❯ test/growth/s5ab/wallside.test.ts:90:50
+     88|     }
+     89|     const east = r.nodes.filter((u) => X[u].x > 0 && Math.abs(X[u].y) …
+     90|     expect(Math.min(...east.map((u) => X[u].y))).toBeLessThan(2_500);
+       |                                                  ^
+     91|     // And none on the road's other side.
+     92|     expect(Math.min(...east.map((u) => X[u].y))).toBeGreaterThan(-1_30…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 48 passed (57)
+   Start at  02:33:10
+   Duration  36.00s (tests 81%, transform 10%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M3a.FAST.json

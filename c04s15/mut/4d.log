@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/plat
+
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 1 failed | 17 skipped) 15ms
+   ❯ what a row's numbers say, the town not asked (8)
+     × 0.5 everywhere: both sides 35 m deep in their first half and 41 m in the second, the right one whole, the left one half of it from a quarter on, the lane straight 12ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 skipped (25)
+   Start at  00:03:19
+   Duration  4.13s (transform 77%, import 22%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.05s · 77% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1550836217 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1550836217 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > what a row's numbers say, the town not asked > 0.5 everywhere: both sides 35 m deep in their first half and 41 m in the second, the right one whole, the left one half of it from a quarter on, the lane straight
+AssertionError: expected [ { from: +0, part: 1 }, …(1) ] to deeply equal [ { from: +0, part: 1 }, …(1) ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,9 @@
+    {
+      "from": 0,
+      "part": 1,
+    },
+    {
+-     "from": 0.25,
++     "from": 0,
+      "part": 0.5,
+    },
+  ]
+
+ ❯ test/growth/s5ab/clusters.test.ts:46:37
+     44|     const p = plan({ kind: KIND.wedge });
+     45|     for (const s of [p.left, p.right]) expect([s.first, s.cut, s.then,…
+     46|     expect([p.right.on, p.left.on]).toEqual([{ from: 0, part: 1 }, { f…
+       |                                     ^
+     47|     expect([p.lane.kneeAt, p.lane.kneeDeg, p.lane.bendDeg, p.lane.deg]…
+     48|     expect(p.wideCm).toBe(1.5 * 3_800);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

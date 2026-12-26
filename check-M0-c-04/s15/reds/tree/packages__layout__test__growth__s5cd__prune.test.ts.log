@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/growth/s5cd/prune.test.ts (6 tests | 2 failed) 31358ms
+   ❯ the prune and trim on the CITY town (frame 900 ha) (5)
+     ✓ seed 1: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 7637ms
+     × seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 7596ms
+     × seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 8839ms
+     ✓ over the three seeds the trim and the prune both ran 0ms
+     ✓ an arterial handed to the trim as a provisional street is never trimmed 7271ms
+   ✓ a junction the prune re-arms keeps its arms in key order (1)
+     ✓ a short dangling secondary pruned from a junction of three arms leaves its two others sorted by compareKeys (`way:10` before `way:7`) 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/prune.test.ts > the prune and trim on the CITY town (frame 900 ha) > seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries
+AssertionError: expected 30192.26915950505 to be less than 2
+ ❯ test/growth/s5cd/prune.test.ts:101:21
+     99|           let d = Infinity;
+    100|           for (let i = 0; i < outline.length; i += 1) d = Math.min(d, …
+    101|           expect(d).toBeLessThan(2);
+       |                     ^
+    102|           for (const q of st.points.slice(0, -1)) expect(insideRing(ou…
+    103|           const line = wayLines(state.kernel, [t.way], GROUND)[0];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5cd/prune.test.ts > the prune and trim on the CITY town (frame 900 ha) > seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries
+AssertionError: expected 24011.349691343883 to be less than 2
+ ❯ test/growth/s5cd/prune.test.ts:101:21
+     99|           let d = Infinity;
+    100|           for (let i = 0; i < outline.length; i += 1) d = Math.min(d, …
+    101|           expect(d).toBeLessThan(2);
+       |                     ^
+    102|           for (const q of st.points.slice(0, -1)) expect(insideRing(ou…
+    103|           const line = wayLines(state.kernel, [t.way], GROUND)[0];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  04:00:43
+   Duration  34.78s (tests 91%, transform 8%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/reds/tree/packages__layout__test__growth__s5cd__prune.test.ts.json

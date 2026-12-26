@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/b/plat
+
+ ❯ |layout| test/growth/s5ab/given-lanes.test.ts (5 tests | 1 failed) 309ms
+   ❯ the lanes given to a stage (5)
+     × two that leave one point share its T, and one that runs across another way has an X there 33ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (5)
+   Start at  00:00:46
+   Duration  4.36s (transform 78%, import 14%, tests 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.23s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1321539784 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1321539784 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/given-lanes.test.ts > the lanes given to a stage > two that leave one point share its T, and one that runs across another way has an X there
+AssertionError: expected 11 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 11
+
+ ❯ test/growth/s5ab/given-lanes.test.ts:66:34
+     64|     const shared = rec.junctions.find((j) => l.from.kind === 'junction…
+     65|     expect(shared?.arms).toEqual(['way:0', l.id, r.id]);
+     66|     expect(rec.junctions.length).toBe(6);
+       |                                  ^
+     67|     const x = rec.junctions.find((j) => j.kind === 'X');
+     68|     expect(x?.arms).toEqual([l.id, across.id].sort());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

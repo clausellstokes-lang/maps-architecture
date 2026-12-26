@@ -1,0 +1,73 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/growth.test.ts (13 tests) 143513ms
+   ✓ S5a / S5b on the CITY fixture (7)
+     ✓ every promise holds on seeds 1 – 3 (nesting, N_k − c, gates on their boundary, walls, roads, T) 49185ms
+     ✓ the stages: walled core, walled rings, ribbon; stage 2 walled with one gate per crossing, the ribbon unwalled 19555ms
+     ✓ T is one field: stage 1 stands on S3's, stage 2 reads it as made anew of S4's roads, S5b re-settles that one, never a new one; the ribbon's own is another 16139ms
+     ✓ pins the junction each S5b road leaves on seed 2 18334ms
+     ✓ each S5b road's op carries its way's lineage key (§6.3) 5114ms
+     ✓ is deterministic: the same seed grows the same stages, roads, gates and walls 9894ms
+   ✓ the steps and the Stage declarations (3)
+     ✓ s5bStage(k) then s5aStage(k) are runS5ab's steps: declared, S5, the town root's growth.mainroad and growth.weight streams 4435ms
+     ✓ a wall across every course: every destination unserved invalid, its faults named, no road committed 4818ms
+     ✓ a stage capped with nothing to add folds into the last stage with land, its quota with it 4280ms
+   ✓ S5a / S5b on the frames whose stages take the other branches (3)
+     ✓ N_k ≤ c: a walled stage whose arterials already cross it as often as its gate law asks spawns none, its gates the crossings (900 ha, seed 1) 4739ms
+     ✓ a capped stage that still adds land runs S5b and reports the destinations no candidate was left for (240 ha, 200 of them walled, seed 2) 4459ms
+     ✓ a destination whose every course meets a standing way is unserved `invalid`, each level's fault named, no road (a made case) 2527ms
+ ✓ |layout| test/growth/s5ab/clusters.test.ts (25 tests) 4326ms
+   ✓ on a round town with four gate roads (10)
+     ✓ 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another 483ms
+     ✓ how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road 685ms
+   ✓ the ground and the lanes (4)
+     ✓ a river along one side: no cluster stands on it, nor has its lane over it 1169ms
+     ✓ steep ground, or the edge of the frame, under any of its plots: none 356ms
+     ✓ a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 429ms
+ ✓ |layout| test/growth/s5ab/boundary.test.ts (18 tests) 5105ms
+   ✓ stageBoundary (9)
+     ✓ stage 1 is S3's contour: its threshold, its selection, its contour 1653ms
+     ✓ stage k ≥ 2: {T ≤ t_k} ∪ enclosure(k − 1) holds stages 1 … k's land within one cell and the enclosure 1151ms
+     ✓ a walled stage's boundary is rounded over the enclosure it is handed, and withPins lays the same set again 1079ms
+     ✓ an unwalled stage's boundary takes water by the reach it is asked with, and carries it to withPins; a dry town's is the same 648ms
+ ✓ |layout| test/growth/s5ab/given-lanes.test.ts (5 tests) 637ms
+   ✓ the lanes given to a stage (5)
+     ✓ none given: the batch is the one it was, draw for draw 312ms
+ ✓ |layout| test/growth/s5ab/field-anew.test.ts (2 tests) 16197ms
+   ✓ the field T as S5 begins (2)
+     ✓ a road beyond its gate laid elsewhere: the second stage's edge bulges along the new course, and not along the old 13362ms
+     ✓ no course laid again: S3's own field to the last bit, with a pull and without 2833ms
+stdout | test/growth/s5ab/bar-5.test.ts > the S5a / S5b bar on CITY seeds 81 – 100 > nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed
+§13.2 S5b statistics (descriptive):
+81: 3.350 km/km², gates on primaries 1 of 13
+82: 3.422 km/km², gates on primaries 1 of 14
+83: 2.824 km/km², gates on primaries 1 of 12
+84: 2.831 km/km², gates on primaries 1 of 13
+85: 3.209 km/km², gates on primaries 1 of 8
+86: 3.537 km/km², gates on primaries 1 of 13
+87: 3.629 km/km², gates on primaries 1 of 13
+88: 3.426 km/km², gates on primaries 1 of 13
+89: 2.976 km/km², gates on primaries 1 of 13
+90: 2.684 km/km², gates on primaries 1 of 12
+91: 3.322 km/km², gates on primaries 1 of 12
+92: 3.296 km/km², gates on primaries 1 of 12
+93: 2.841 km/km², gates on primaries 1 of 12
+94: 3.625 km/km², gates on primaries 1 of 13
+95: 3.196 km/km², gates on primaries 1 of 8
+96: 3.724 km/km², gates on primaries 1 of 8
+97: 3.825 km/km², gates on primaries 1 of 8
+98: 3.267 km/km², gates on primaries 1 of 13
+99: 3.406 km/km², gates on primaries 1 of 13
+100: 3.107 km/km², gates on primaries 1 of 13
+
+ ✓ |layout| test/growth/s5ab/bar-5.test.ts (1 test) 344266ms
+   ✓ the S5a / S5b bar on CITY seeds 81 – 100 (1)
+     ✓ nested stages, N_k − c primaries, gates on their boundary, walls, roads and T hold on every seed 344264ms
+
+ Test Files  6 passed (6)
+      Tests  64 passed (64)
+   Start at  00:20:05
+   Duration  522.28s (tests 99%, import 1%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/c04s15/six/chunk-010.json

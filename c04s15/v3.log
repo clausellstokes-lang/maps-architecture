@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1008478624 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1008478624 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/towns-relief-60.test.ts (11 tests | 1 failed) 390420ms
+   ❯ relief-60 CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     × relief-60 8 42942ms
+ ❯ |layout| test/growth/s5ab/towns-flat.test.ts (11 tests | 3 failed) 397160ms
+   ❯ flat CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     × flat 4 14903ms
+     × flat 8 64360ms
+     × flat 9 55925ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 > flat 4
+ FAIL  |layout| test/growth/s5ab/towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 > flat 8
+AssertionError: expected 0.7777777777777778 to be greater than or equal to 0.9
+ ❯ test/growth/s5ab/towns-case.ts:106:80
+    104|         for (const r of loose) {
+    105|           const inner = stepped(r, true, 500).length > 0 ? state.slice…
+    106|           expect(inner.filter((p) => ids.has(owner(p))).length / inner…
+       |                                                                                ^
+    107|         }
+    108|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 > flat 9
+AssertionError: the row on way:19: expected 0 to be greater than or equal to 0.95
+ ❯ test/growth/s5ab/towns-case.ts:101:63
+     99|           });
+    100|           const held = behind.filter((q) => ids.has(owner(q))).length;
+    101|           expect(held / behind.length, `the row on ${l.way}`).toBeGrea…
+       |                                                               ^
+    102|         }
+    103|         // So is every cluster's: the land on each side of its road is…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-relief-60.test.ts > relief-60 CITY 1 to 10, their walls drawn, S1 to S6 > relief-60 8
+AssertionError: expected 0.8333333333333334 to be greater than or equal to 0.9
+ ❯ test/growth/s5ab/towns-case.ts:106:80
+    104|         for (const r of loose) {
+    105|           const inner = stepped(r, true, 500).length > 0 ? state.slice…
+    106|           expect(inner.filter((p) => ids.has(owner(p))).length / inner…
+       |                                                                                ^
+    107|         }
+    108|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 29 passed (33)
+   Start at  23:30:02
+   Duration  495.92s (tests 99%, transform 1%)
+

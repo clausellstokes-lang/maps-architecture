@@ -1,0 +1,1 @@
+{"name":"river:240","seed":8,"upTo":"S6","ms":3802,"bugs":["S5 E_SELF_INTERSECT"],"why":["{\"cls\":\"E_SELF_INTERSECT\",\"entity\":\"town:10bqcwtcw044g\",\"key\":\"S5@town:10bqcwtcw044g\",\"stage\":\"S5\"}"],"warn":{},"keys":["blueprint","terrain","water","resources","s1","s3","s3.slice","s3.commit","reservations","enceintes","gates","ways","junctions","bridges","s4"]}

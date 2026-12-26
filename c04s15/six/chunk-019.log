@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/holes.test.ts (8 tests) 1569ms
+   ✓ a deep block holding a hole: its spine never slits (N-52 (4), C-0288) (2)
+     ✓ over holed lands that stop as one deep block (two lengths, two depths, two holes, four seeds): ways agree with the blocks 1428ms
+ ✓ |layout| test/infill/fabric/ladder.test.ts (19 tests) 19ms
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 605ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 571ms
+ ✓ |layout| test/infill/fabric/holedStars.test.ts (3 tests) 3839ms
+   ✓ a holed face whose plan is refused E_NOT_TWO_CROSSINGS ends its ladder (queue row Q92 (a)) (2)
+     ✓ the shipped cells: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 2684ms
+     ✓ the MFCG preset: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 895ms
+ ✓ |layout| test/infill/fabric/continuation.test.ts (4 tests) 6100ms
+   ✓ step 10 through S8: a crossroads at an interior junction (notes N-6) (2)
+     ✓ collinear (B due north): the antenna’s cut continues across L at J — admitted, a lane ends at J 2047ms
+     ✓ 9° off the arrival (beyond 6°, inside 12° and 60°): refused continuation-angle, and the face is cut by a later rung 2028ms
+   ✓ step 10 never crosses a district-boundary edge (notes N-6, N-23 (a)) (2)
+     ✓ L bounds the district (its east half the second district’s): refused continuation-boundary 1107ms
+     ✓ L in no seam, but B — through J — the district’s seam: the end read on the interior spine L is refused continuation-boundary all the same 913ms
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 2216ms
+   ✓ F-WORK on cut.recursionDepth (C-0085) (4)
+     ✓ cuts fewer faces than the unlimited run, with every block still recorded 1809ms
+
+ Test Files  6 passed (6)
+      Tests  46 passed (46)
+   Start at  00:41:40
+   Duration  26.96s (tests 55%, import 28%, transform 16%, setup 1%)
+
+     Import  |layout| 354 modules were evaluated 2079 times · 7.23s total, 28% of tracked time
+             ~6.00s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/c04s15/six/chunk-019.json

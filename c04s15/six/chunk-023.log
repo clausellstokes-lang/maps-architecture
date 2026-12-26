@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/planner/ends.test.ts (22 tests) 242ms
+ ✓ |layout| test/infill/plan/town.test.ts (12 tests) 1516ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1237ms
+ ✓ |layout| test/infill/planner/corner.test.ts (15 tests) 763ms
+ ✓ |layout| test/infill/plan/refused.test.ts (9 tests) 294ms
+ ✓ |layout| test/infill/plan/write.test.ts (9 tests) 6996ms
+   ✓ S8's output made of the plan is the arena ladder's (line 1) (6)
+     ✓ two districts with a seam, back lanes: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2889ms
+     ✓ two districts with a seam, alleys: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 2027ms
+     ✓ the needle wedge, courts: lanes, blocks with their seeds and stop records, junctions, seams, the report, the live list; the widths, the warnings, the map 1178ms
+   ✓ the layout's own two tests beside the kernel's proof (line 2) (3)
+     ✓ the lane a refusal belongs to: by the row set of the edge named; for a piece of a standing edge, and for the commit's row, the lane that ends on a point named 425ms
+ ✓ |layout| test/infill/planner/determinism.test.ts (12 tests) 138ms
+
+ Test Files  6 passed (6)
+      Tests  79 passed (79)
+   Start at  00:42:47
+   Duration  17.52s (tests 60%, transform 22%, import 16%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/c04s15/six/chunk-023.json

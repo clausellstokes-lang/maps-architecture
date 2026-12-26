@@ -1,0 +1,57 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 543145105 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=543145105 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shares.test.ts (13 tests | 1 failed) 210ms
+   ❯ the rank and the weights (4)
+     ✓ the old roads come first whatever their numbers, then the larger number, then the earlier in the list 2ms
+     ✓ eight roads, each half the one before, 30 ha and a floor of 3: five have none, and three share 17.1, 8.6 and 4.3 ha 1ms
+     ✓ land under the floor goes to one road, and one road alone keeps what there is 0ms
+     × a node two roads share belongs to the earlier one, and a road left with none of its own does not leave 193ms
+   ↓ a round town on even ground, four roads a quarter turn apart, each with half the land of the one before (6)
+     · 30 ha: 16, 8, 4 and 2 ha, the first two within a tenth and the last two within a fifth, at two turns of the cross
+     · a road of weight 0 has a bare gate, and its edges stay cheap for the others
+     · with reaches and 30 ha asked no road comes near its own: the same threshold, selection and outline as without
+     · with 200 ha asked each road ends at its reach, 1 200, 1 024, 900 and 812 m, and takes in width what it lost in length
+     · an island the reach leaves apart from the town is no part of the edge
+     · one road alone and more land asked than its reach holds: capped, no throw
+   ↓ the numbers in a stage (3)
+     · a road reads the number of its own place, also where the second of the list does not leave the town
+     · 64 roads are the most a stage serves
+     · shared evenly, with no reach, no row and no cluster, it is the plain ribbon to the last bit
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shares.test.ts > the rank and the weights > a node two roads share belongs to the earlier one, and a road left with none of its own does not leave
+AssertionError: expected [ 1, 2 ] to deeply equal [ +0, 2 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    2,
+  ]
+
+ ❯ test/growth/s5ab/shares.test.ts:75:53
+     73|     const beside = [...east.slice(0, at + 1), ...walk(g.lattice, east[…
+     74|     const list = [east, beside, west].map((nodes) => ({ nodes }));
+     75|     expect([...roadSources(g.town, list).values()]).toEqual([0, 2]);
+       |                                                     ^
+     76|     // Its edges are a road's all the same; and a road that leaves twi…
+     77|     const [w, e] = [...roadSources(g.town, [{ nodes: twice }]).keys()]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed | 3 passed (13)
+   Start at  02:32:32
+   Duration  4.10s (transform 80%, import 13%, tests 5%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.18s · 80% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M1h.FAST.json

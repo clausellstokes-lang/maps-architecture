@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/plat
+
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 1 failed | 24 skipped) 14ms
+   ❯ what a row's numbers say, the town not asked (8)
+     × 0.2 on the left and 0.8 on the right: 29 m to 0.35 of it and 37 m beyond, 41 m to 0.65 and 33 m beyond 10ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 skipped (25)
+   Start at  00:03:14
+   Duration  4.26s (transform 77%, import 22%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.17s · 77% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -433368248 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-433368248 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > what a row's numbers say, the town not asked > 0.2 on the left and 0.8 on the right: 29 m to 0.35 of it and 37 m beyond, 41 m to 0.65 and 33 m beyond
+AssertionError: expected [ 2900, 0.5, 3700 ] to deeply equal [ 2900, 0.35, 3700 ]
+
+- Expected
++ Received
+
+  [
+    2900,
+-   0.35,
++   0.5,
+    3700,
+  ]
+
+ ❯ test/growth/s5ab/clusters.test.ts:58:91
+     56|   it('0.2 on the left and 0.8 on the right: 29 m to 0.35 of it and 37 …
+     57|     const p = plan({ left: 0.2, cutLeft: 0.2, thenLeft: 0.2, right: 0.…
+     58|     expect([p.left.first, p.left.cut, p.left.then].map((v) => Math.rou…
+       |                                                                                           ^
+     59|     expect([p.right.first, p.right.cut, p.right.then].map((v) => Math.…
+     60|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

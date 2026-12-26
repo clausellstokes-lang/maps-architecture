@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/b/plat
+
+ ❯ |layout| test/growth/s5ab/wallside.test.ts (10 tests | 1 failed | 9 skipped) 68ms
+   ❯ the rows of a round town with four gates (9)
+     × a road that runs along the face before it turns in: the lane leaves it by the shortest way, 15 m clear of it 66ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  00:02:02
+   Duration  4.05s (transform 81%, import 17%, tests 2%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.15s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -427100616 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-427100616 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wallside.test.ts > the rows of a round town with four gates > a road that runs along the face before it turns in: the lane leaves it by the shortest way, 15 m clear of it
+AssertionError: expected 2461.246848390563 to be less than 3
+ ❯ test/growth/s5ab/wallside.test.ts:207:97
+    205|       expect(ringDist(lane[1], WALL)).toBeLessThan(FACE_CM + 6);
+    206|       // It goes straight to the face from the road's nearest point, a…
+    207|       expect(Math.abs(Math.hypot(lane[1].x - lane[0].x, lane[1].y - la…
+       |                                                                                                 ^
+    208|       expect(lane[0].y).toBeGreaterThan(4_000);
+    209|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

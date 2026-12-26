@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1642333463 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1642333463 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/wallside.test.ts (10 tests | 1 failed) 80ms
+   ✓ the face line (1)
+     ✓ stands its distance off both sides of every corner, outward ones and inward ones 3ms
+   ❯ the rows of a round town with four gates (9)
+     × every number 0 and 100 m each: four rows, one a stretch, counter-clockwise from the first road on, land and lane from the road on 75ms
+     · one number chooses the gate and the length: under a half it begins at the stretch's first gate, else at its second, and runs back
+     · a stretch has a row where its number is under the town's chance, and with no chance none has
+     · stretch 0 begins at the road that stands first in the list, wherever that is
+     · the suburb's own face is passed over, and ground that is steep, wet or out of the frame ends a row, or lets none begin
+     · a stretch with 50 m of free face has none, whatever length was drawn, and one with 80 m has it
+     · the rows hold at most their share of the land asked for the stage: the last stretch's goes first
+     · one gate alone: one stretch, the whole ring; none: no row; more than 64: a RangeError
+     · a road that runs along the face before it turns in: the lane leaves it by the shortest way, 15 m clear of it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wallside.test.ts > the rows of a round town with four gates > every number 0 and 100 m each: four rows, one a stretch, counter-clockwise from the first road on, land and lane from the road on
+AssertionError: expected 1000 to be 3000 // Object.is equality
+
+- Expected
++ Received
+
+- 3000
++ 1000
+
+ ❯ test/growth/s5ab/wallside.test.ts:69:24
+     67|     for (const x of r.rows) {
+     68|       expect(Math.abs(x.lengthCm - 10_000)).toBeLessThanOrEqual(1_000);
+     69|       expect(x.fromCm).toBe(3_000);
+       |                        ^
+     70|       expect(x.depthCm).toBe(3_750);
+     71|       expect(Math.abs(x.laneCm - 13_000)).toBeLessThan(60);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed | 1 passed (10)
+   Start at  02:03:11
+   Duration  3.77s (transform 78%, import 19%, tests 2%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.80s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M3j.FAST.json

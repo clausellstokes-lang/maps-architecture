@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/growth/s5cd/city.test.ts (11 tests | 3 failed) 44319ms
+   ❯ S5 on the flat fixture (5)
+     × seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in their stage, no wall crossed, records = arena 4060ms
+     × seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in their stage, no wall crossed, records = arena 2998ms
+     × seed 1 {}: streets in their stage, no wall crossed, records = arena 18929ms
+     ✓ is deterministic: two runs give the same records and the same level digests 5067ms
+     ✓ the growth stage keys its ways in acceptance order (§6.3): the stage’s lineage unit, S5, the acceptance index 1ms
+   ✓ the seeds (C-0254 (3)) (4)
+     ✓ lie on the arterials inside stage 1’s wall, half a seed spacing apart along each, their sides alternating, clear of the bands 1047ms
+     ✓ each seed’s side follows its position along its run — left at an even n, right at an odd one — never the count of seeds kept (C-0260 (2)) 6721ms
+     ✓ seed 1 {}: S5c's streets leave their arterials on both sides 9ms
+     ✓ seed 2 {}: S5c's streets leave their arterials on both sides 5479ms
+   ✓ the Stage declarations (2)
+     ✓ S5c: callback form under S5, the three growth concerns, F-NUM and F-WORK, the growth counters’ laws 1ms
+     ✓ S5d: under S5, F-BUDGET-STAGE’s two rungs 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/city.test.ts > S5 on the flat fixture > seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in their stage, no wall crossed, records = arena
+ FAIL  |layout| test/growth/s5cd/city.test.ts > S5 on the flat fixture > seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in their stage, no wall crossed, records = arena
+ FAIL  |layout| test/growth/s5cd/city.test.ts > S5 on the flat fixture > seed 1 {}: streets in their stage, no wall crossed, records = arena
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/growth/s5cd/city.test.ts:44:101
+     42|           const inner = k >= 2 ? walls[k - 2] : null;
+     43|           for (const q of s.points) {
+     44|             expect(insideRing(outer, q) || outer.some((o) => Math.hypo…
+       |                                                                                                     ^
+     45|             if (inner !== null) expect(insideRing(inner, q)).toBe(fals…
+     46|           }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  03:55:53
+   Duration  47.42s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/reds/tree/packages__layout__test__growth__s5cd__city.test.ts.json

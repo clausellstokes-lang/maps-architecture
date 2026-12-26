@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 1 failed | 24 skipped) 287ms
+   ❯ on a round town with four gate roads (10)
+     × 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another 276ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 skipped (25)
+   Start at  00:06:44
+   Duration  4.47s (transform 72%, import 20%, tests 7%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.13s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1147212891 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1147212891 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > on a round town with four gate roads > 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another
+AssertionError: expected 7332 to be greater than or equal to 7999
+ ❯ holds test/growth/s5ab/clusters.test.ts:153:75
+    151|     expect(apart(c.ring, outline)).toBeGreaterThanOrEqual(6_000 - 1);
+    152|     expect(apart(c.ring, WALL)).toBeGreaterThanOrEqual(6_000 - 1);
+    153|     for (const d of r.clusters.slice(0, i)) expect(apart(c.ring, d.rin…
+       |                                                                           ^
+    154|     for (const p of c.ring) expect(Math.min(...crossings.map((q) => Ma…
+    155|     lines.forEach((l, j) => { if (`way:${String(j)}` !== c.road) expec…
+ ❯ test/growth/s5ab/clusters.test.ts:178:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1203187776 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1203187776 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/top-up.test.ts (4 tests | 1 failed) 17060ms
+   ❯ a stage with loose clusters (2)
+     × a top-up asks for their land less, keeps them, their lanes and their mark, and grows no street in them again 4460ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/top-up.test.ts > a stage with loose clusters > a top-up asks for their land less, keeps them, their lanes and their mark, and grows no street in them again
+AssertionError: expected 1 to be greater than 5
+ ❯ test/growth/s5ab/top-up.test.ts:48:24
+     46|     const rings = b.loose ?? [];
+     47|     const rim = r.value.rim?.streets ?? [];
+     48|     expect(rim.length).toBeGreaterThan(0);
+       |                        ^
+     49|     for (const s of rim) expect(inside(rings, s.points[0]), s.way.id).…
+     50|     expect(state.ways.filter((w) => !before.has(w.id)).length).toBe(ri…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 53 passed (54)
+   Start at  23:45:08
+   Duration  318.98s (tests 98%, transform 1%)
+

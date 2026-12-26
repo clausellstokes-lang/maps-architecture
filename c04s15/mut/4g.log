@@ -1,0 +1,291 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/b/plat
+
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 1 failed | 24 skipped) 170ms
+   ❯ on a round town with four gate roads (10)
+     × a row that falls out moves no other's numbers 159ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 skipped (25)
+   Start at  00:02:35
+   Duration  4.30s (transform 74%, import 21%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.09s · 74% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1009237981 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1009237981 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > on a round town with four gate roads > a row that falls out moves no other's numbers
+AssertionError: expected [ { row: +0, kind: 'fork', …(10) } ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+@@ -65,253 +65,6 @@
+      ],
+      "road": "way:0",
+      "row": 0,
+      "sides": "both",
+    },
+-   {
+-     "atCm": 80000,
+-     "depthsCm": [
+-       3500,
+-       4100,
+-       3500,
+-       4100,
+-     ],
+-     "kind": "wedge",
+-     "landCm2": 113064028,
+-     "lanes": [
+-       {
+-         "kind": "cluster",
+-         "line": [
+-           {
+-             "x": -164572,
+-             "y": 0,
+-           },
+-           {
+-             "x": -170885,
+-             "y": 10935,
+-           },
+-           {
+-             "x": -182072,
+-             "y": 30311,
+-           },
+-           {
+-             "x": -186945,
+-             "y": 38752,
+-           },
+-         ],
+-         "way": "way:2",
+-       },
+-     ],
+-     "large": false,
+-     "left": null,
+-     "lengthCm": 19493.177387914235,
+-     "ring": [
+-       {
+-         "x": -177372,
+-         "y": 21770,
+-       },
+-       {
+-         "x": -174167,
+-         "y": 23620,
+-       },
+-       {
+-         "x": -178991,
+-         "y": 31974,
+-       },
+-       {
+-         "x": -179041,
+-         "y": 32061,
+-       },
+-       {
+-         "x": -178521,
+-         "y": 32361,
+-       },
+-       {
+-         "x": -183394,
+-         "y": 40802,
+-       },
+-       {
+-         "x": -187118,
+-         "y": 38652,
+-       },
+-       {
+-         "x": -184681,
+-         "y": 34431,
+-       },
+-       {
+-         "x": -188059,
+-         "y": 32481,
+-       },
+-       {
+-         "x": -185623,
+-         "y": 28261,
+-       },
+-       {
+-         "x": -185103,
+-         "y": 28561,
+-       },
+-       {
+-         "x": -185053,
+-         "y": 28474,
+-       },
+-       {
+-         "x": -182666,
+-         "y": 24340,
+-       },
+-       {
+-         "x": -179808,
+-         "y": 25990,
+-       },
+-     ],
+-     "road": "way:2",
+-     "row": 2,
+-     "sides": "both",
+-   },
+-   {
+-     "atCm": 25000,
+-     "depthsCm": [
+-       3500,
+-       4100,
+-       3500,
+-       4100,
+-     ],
+-     "kind": "fork",
+-     "landCm2": 108031157,
+-     "lanes": [],
+-     "large": false,
+-     "left": null,
+-     "lengthCm": 19493.177387914227,
+-     "ring": [
+-       {
+-         "x": -3551,
+-         "y": -123293,
+-       },
+-       {
+-         "x": -2100,
+-         "y": -122455,
+-       },
+-       {
+-         "x": -746,
+-         "y": -123237,
+-       },
+-       {
+-         "x": 303,
+-         "y": -121419,
+-       },
+-       {
+-         "x": 303,
+-         "y": -121069,
+-       },
+-       {
+-         "x": -846,
+-         "y": -119078,
+-       },
+-       {
+-         "x": 2437,
+-         "y": -120891,
+-       },
+-       {
+-         "x": 3551,
+-         "y": -118963,
+-       },
+-       {
+-         "x": 3551,
+-         "y": -114863,
+-       },
+-       {
+-         "x": 3032,
+-         "y": -113965,
+-       },
+-       {
+-         "x": 3043,
+-         "y": -110854,
+-       },
+-       {
+-         "x": 1803,
+-         "y": -108672,
+-       },
+-       {
+-         "x": -639,
+-         "y": -110059,
+-       },
+-       {
+-         "x": 303,
+-         "y": -108428,
+-       },
+-       {
+-         "x": 303,
+-         "y": -108078,
+-       },
+-       {
+-         "x": -894,
+-         "y": -106005,
+-       },
+-       {
+-         "x": -2394,
+-         "y": -106871,
+-       },
+-       {
+-         "x": -3031,
+-         "y": -106503,
+-       },
+-       {
+-         "x": -3668,
+-         "y": -107607,
+-       },
+-       {
+-         "x": -4228,
+-         "y": -107930,
+-       },
+-       {
+-         "x": -4041,
+-         "y": -108253,
+-       },
+-       {
+-         "x": -4281,
+-         "y": -108668,
+-       },
+-       {
+-         "x": -4281,
+-         "y": -112168,
+-       },
+-       {
+-         "x": -4042,
+-         "y": -112583,
+-       },
+-       {
+-         "x": -4158,
+-         "y": -112784,
+-       },
+-       {
+-         "x": -4208,
+-         "y": -112871,
+-       },
+-       {
+-         "x": -4727,
+-         "y": -112571,
+-       },
+-       {
+-         "x": -4801,
+-         "y": -112698,
+-       },
+-       {
+-         "x": -4801,
+-         "y": -116798,
+-       },
+-       {
+-         "x": -4735,
+-         "y": -116913,
+-       },
+-       {
+-         "x": -4801,
+-         "y": -117028,
+-       },
+-       {
+-         "x": -4801,
+-         "y": -121127,
+-       },
+-     ],
+-     "road": "way:3",
+-     "row": 3,
+-     "sides": "both",
+-   },
+  ]
+
+ ❯ test/growth/s5ab/clusters.test.ts:273:39
+    271|     const less = clusters(g, { draw: block(rows.map((r, i) => (i === 1…
+    272|     expect(less.fell[0]).toEqual({ row: 1, kind: 'gate', why: 'at the …
+    273|     expect(less.clusters.slice(0, 3)).toEqual([all[0], all[2], all[3]]…
+       |                                       ^
+    274|   });
+    275|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,71 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -789495184 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-789495184 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/pipeline/base/table.test.ts (22 tests) 160ms
+ ✓ |layout| test/growth/s5ab/towns-flat.test.ts (11 tests) 298257ms
+   ✓ flat CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     ✓ flat 1 40228ms
+     ✓ flat 2 11853ms
+     ✓ flat 3 47380ms
+     ✓ flat 4 12238ms
+     ✓ flat 5 13061ms
+     ✓ flat 6 38246ms
+     ✓ flat 7 35023ms
+     ✓ flat 8 44448ms
+     ✓ flat 9 44545ms
+     ✓ flat 10 11233ms
+ ❯ |layout| test/growth/s5ab/towns-named.test.ts (13 tests | 1 failed) 16360ms
+   ❯ flat towns by name (3)
+     × CITY 3: each road has 0.561 of the one before, the first number of a stream of its own; of eight two are bare, the largest holds 0.40 16349ms
+     · CITY 2: three bare gates of eight, the largest road 0.47 of the land, and no row
+     · CITY 5: two rows, of 85 and 280 m
+   ↓ a share of 0.45 outside, on ten towns (10)
+     · flat 2: no land of a road farther out than 1 225 m, and none short
+     · flat 3: no land of a road farther out than 1 225 m, and none short
+     · flat 10: no land of a road farther out than 1 225 m, and none short
+     · river 1: no land of a road farther out than 1 225 m, and none short
+     · river 2: no land of a road farther out than 1 225 m, and none short
+     · river 4: no land of a road farther out than 1 225 m, and none short
+     · river 8: no land of a road farther out than 1 225 m, and none short
+     · relief-60 3: no land of a road farther out than 1 225 m, and none short
+     · relief-60 5: no land of a road farther out than 1 225 m, and none short
+     · relief-60 7: no land of a road farther out than 1 225 m, and none short
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-named.test.ts > flat towns by name > CITY 3: each road has 0.561 of the one before, the first number of a stream of its own; of eight two are bare, the largest holds 0.40
+AssertionError: expected [ false, false, false, false, …(4) ] to deeply equal [ false, false, false, false, …(4) ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+    false,
+    false,
+    false,
+    false,
+    false,
+-   true,
+-   true,
++   false,
++   false,
+  ]
+
+ ❯ test/growth/s5ab/towns-named.test.ts:28:50
+     26|     expect(out.fall.toFixed(3)).toBe('0.561');
+     27|     expect(out.roads.length).toBe(8);
+     28|     expect(out.roads.map((r) => r.weight === 0)).toEqual([false, false…
+       |                                                  ^
+     29|     // S4's four roads first, then the second wall's.
+     30|     expect(out.roads.slice(0, 4).every((r) => r.place < 4)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 33 passed (46)
+   Start at  02:04:55
+   Duration  319.33s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M1f.TOWN.json

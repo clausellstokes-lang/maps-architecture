@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -350623313 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-350623313 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/top-up.test.ts (4 tests | 1 failed) 14255ms
+   ✓ a stage with loose clusters (2)
+     ✓ is not short for their land: the demand that stands in is its quota less theirs 4124ms
+     ✓ a top-up asks for their land less, keeps them, their lanes and their mark, and grows no street in them again 3533ms
+   ❯ the land S5c grows a stage with loose clusters in (2)
+     ✓ is the edge and the rings: seeds in both, the bounds of both, and both an edge that no street passes; a rim has the rings' edge alone 3254ms
+     × a street that leaves its ring is cut at the ring 3333ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/top-up.test.ts > the land S5c grows a stage with loose clusters in > a street that leaves its ring is cut at the ring
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5ab/top-up.test.ts:88:24
+     86|     const rings = b.loose ?? [];
+     87|     const own = (growthRecord(state, k)?.streets ?? []).filter((s) => …
+     88|     expect(own.length).toBeGreaterThan(0);
+       |                        ^
+     89|     for (const s of own) {
+     90|       const last = s.points[s.points.length - 1];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed | 3 passed (4)
+   Start at  02:46:57
+   Duration  17.40s (tests 83%, transform 15%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M5a1.FAST.json

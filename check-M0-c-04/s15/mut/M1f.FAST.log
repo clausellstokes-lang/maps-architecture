@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1725202530 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1725202530 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5ab/top-up.test.ts (4 tests) 15188ms
+   ✓ a stage with loose clusters (2)
+     ✓ is not short for their land: the demand that stands in is its quota less theirs 4474ms
+     ✓ a top-up asks for their land less, keeps them, their lanes and their mark, and grows no street in them again 3768ms
+   ✓ the land S5c grows a stage with loose clusters in (2)
+     ✓ is the edge and the rings: seeds in both, the bounds of both, and both an edge that no street passes; a rim has the rings' edge alone 3465ms
+     ✓ a street that leaves its ring is cut at the ring 3479ms
+ ✓ |layout| test/growth/s5ab/shares.test.ts (13 tests) 9285ms
+   ✓ a round town on even ground, four roads a quarter turn apart, each with half the land of the one before (6)
+     ✓ 30 ha: 16, 8, 4 and 2 ha, the first two within a tenth and the last two within a fifth, at two turns of the cross 689ms
+     ✓ a road of weight 0 has a bare gate, and its edges stay cheap for the others 604ms
+     ✓ with reaches and 30 ha asked no road comes near its own: the same threshold, selection and outline as without 589ms
+     ✓ with 200 ha asked each road ends at its reach, 1 200, 1 024, 900 and 812 m, and takes in width what it lost in length 881ms
+   ✓ the numbers in a stage (3)
+     ✓ a road reads the number of its own place, also where the second of the list does not leave the town 2149ms
+     ✓ 64 roads are the most a stage serves 1816ms
+     ✓ shared evenly, with no reach, no row and no cluster, it is the plain ribbon to the last bit 1827ms
+ ✓ |layout| test/growth/s5ab/clusters.test.ts (25 tests) 3467ms
+   ✓ on a round town with four gate roads (10)
+     ✓ 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another 405ms
+     ✓ how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road 577ms
+   ✓ the ground and the lanes (4)
+     ✓ a river along one side: no cluster stands on it, nor has its lane over it 726ms
+     ✓ steep ground, or the edge of the frame, under any of its plots: none 306ms
+     ✓ a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 378ms
+ ✓ |layout| test/growth/s5ab/wallside.test.ts (10 tests) 461ms
+ ✓ |layout| test/growth/s5ab/given-lanes.test.ts (5 tests) 449ms
+
+ Test Files  5 passed (5)
+      Tests  57 passed (57)
+   Start at  02:04:18
+   Duration  36.46s (tests 80%, transform 11%, import 8%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M1f.FAST.json

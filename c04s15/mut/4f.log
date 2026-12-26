@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/towns-flat.test.ts (11 tests | 1 failed | 10 skipped) 50954ms
+   ❯ flat CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     × flat 1 50936ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  23:59:11
+   Duration  55.83s (tests 92%, transform 7%, import 1%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -626380131 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-626380131 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 > flat 1
+AssertionError: expected 913884822.8793259 to be less than or equal to 5412658.773652742
+ ❯ test/growth/s5ab/towns-case.ts:49:76
+     47|         const lostCm2 = lost.reduce((s, c) => s + c.landCm2, 0);
+     48|         expect(b.capped).toBe(false);
+     49|         expect(Math.abs(b.addedCm2 + (b.looseCm2 ?? 0) + lostCm2 - ask…
+       |                                                                            ^
+     50|
+     51|         // The rows: every lane laid, along the edge's inside, at most…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,136 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1471200581 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1471200581 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/pipeline/base/table.test.ts (22 tests) 189ms
+ ✓ |layout| test/districts/ribbon-towns.test.ts (4 tests) 38399ms
+   ✓ flat CITY with the rings a seed draws, S1 to S6 (3)
+     ✓ seed 1: the last stage’s districts hold its land, less what of the strips lies on it, and no more 17389ms
+     ✓ seeds 1 and 3: the law’s number of districts inside the last wall, give or take one; those outside named apart; none on two sides 18661ms
+   ✓ a ribbon S5d’s top-up grew (1)
+     ✓ is still the perimeter itself: the boundary made anew keeps its mark, and S6 is told 2329ms
+ ✓ |layout| test/growth/s5ab/towns-relief-60.test.ts (11 tests) 339894ms
+   ✓ relief-60 CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     ✓ relief-60 1 60101ms
+     ✓ relief-60 2 12823ms
+     ✓ relief-60 3 54938ms
+     ✓ relief-60 4 11618ms
+     ✓ relief-60 5 14476ms
+     ✓ relief-60 6 46873ms
+     ✓ relief-60 7 33907ms
+     ✓ relief-60 8 33717ms
+     ✓ relief-60 9 55778ms
+     ✓ relief-60 10 15654ms
+ ✓ |layout| test/growth/s5ab/towns-flat.test.ts (11 tests) 337084ms
+   ✓ flat CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     ✓ flat 1 48662ms
+     ✓ flat 2 13055ms
+     ✓ flat 3 55794ms
+     ✓ flat 4 12474ms
+     ✓ flat 5 14549ms
+     ✓ flat 6 43044ms
+     ✓ flat 7 38471ms
+     ✓ flat 8 49703ms
+     ✓ flat 9 49087ms
+     ✓ flat 10 12238ms
+ ✓ |layout| test/growth/s5ab/towns-river.test.ts (11 tests) 411780ms
+   ✓ river CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     ✓ river 1 56662ms
+     ✓ river 2 16444ms
+     ✓ river 3 64516ms
+     ✓ river 4 19344ms
+     ✓ river 5 17828ms
+     ✓ river 6 52282ms
+     ✓ river 7 50045ms
+     ✓ river 8 58139ms
+     ✓ river 9 60944ms
+     ✓ river 10 15570ms
+ ✓ |layout| test/growth/s5ab/top-up.test.ts (4 tests) 14976ms
+   ✓ a stage with loose clusters (2)
+     ✓ is not short for their land: the demand that stands in is its quota less theirs 4378ms
+     ✓ a top-up asks for their land less, keeps them, their lanes and their mark, and grows no street in them again 3615ms
+   ✓ the land S5c grows a stage with loose clusters in (2)
+     ✓ is the edge and the rings: seeds in both, the bounds of both, and both an edge that no street passes; a rim has the rings' edge alone 3548ms
+     ✓ a street that leaves its ring is cut at the ring 3432ms
+ ✓ |layout| test/growth/s5ab/field-anew.test.ts (2 tests) 12921ms
+   ✓ the field T as S5 begins (2)
+     ✓ a road beyond its gate laid elsewhere: the second stage's edge bulges along the new course, and not along the old 10580ms
+     ✓ no course laid again: S3's own field to the last bit, with a pull and without 2339ms
+ ✓ |layout| test/growth/s5ab/shares.test.ts (13 tests) 8926ms
+   ✓ a round town on even ground, four roads a quarter turn apart, each with half the land of the one before (6)
+     ✓ 30 ha: 16, 8, 4 and 2 ha, the first two within a tenth and the last two within a fifth, at two turns of the cross 766ms
+     ✓ a road of weight 0 has a bare gate, and its edges stay cheap for the others 673ms
+     ✓ with reaches and 30 ha asked no road comes near its own: the same threshold, selection and outline as without 502ms
+     ✓ with 200 ha asked each road ends at its reach, 1 200, 1 024, 900 and 812 m, and takes in width what it lost in length 740ms
+     ✓ one road alone and more land asked than its reach holds: capped, no throw 347ms
+   ✓ the numbers in a stage (3)
+     ✓ a road reads the number of its own place, also where the second of the list does not leave the town 2172ms
+     ✓ 64 roads are the most a stage serves 1724ms
+     ✓ shared evenly, with no reach, no row and no cluster, it is the plain ribbon to the last bit 1572ms
+ ✓ |layout| test/growth/s5ab/boundary.test.ts (18 tests) 3998ms
+   ✓ stageBoundary (9)
+     ✓ stage 1 is S3's contour: its threshold, its selection, its contour 1403ms
+     ✓ stage k ≥ 2: {T ≤ t_k} ∪ enclosure(k − 1) holds stages 1 … k's land within one cell and the enclosure 996ms
+     ✓ a walled stage's boundary is rounded over the enclosure it is handed, and withPins lays the same set again 642ms
+     ✓ an unwalled stage's boundary takes water by the reach it is asked with, and carries it to withPins; a dry town's is the same 500ms
+ ✓ |layout| test/growth/s5ab/clusters.test.ts (25 tests) 3703ms
+   ✓ on a round town with four gate roads (10)
+     ✓ 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another 403ms
+     ✓ how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road 642ms
+   ✓ the ground and the lanes (4)
+     ✓ a river along one side: no cluster stands on it, nor has its lane over it 900ms
+     ✓ steep ground, or the edge of the frame, under any of its plots: none 308ms
+     ✓ a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 408ms
+ ✓ |layout| test/growth/s5ab/wallside.test.ts (10 tests) 434ms
+ ✓ |layout| test/growth/s5ab/given-lanes.test.ts (5 tests) 486ms
+ ✓ |layout| test/growth/s5ab/ribbon.test.ts (25 tests) 161236ms
+   ✓ the land along one gate road on even ground (5)
+     ✓ is a wedge along it, 4.6 to 5.2 times as long as half its width at a = 4, and nothing lies along the wall beyond it 1022ms
+     ✓ is half a hexagon round the gate at a = 1: no more than 1.3 times as long as half its width 719ms
+     ✓ two gate roads 200 m apart share one ribbon 302ms
+     ✓ where no road leaves the town there is no land, and the stage folds 345ms
+   ✓ a gate road that takes a bridge right behind its gate (7)
+     ✓ over a river of 20 m the land follows it to the far bank, in one ring 1630ms
+     ✓ over a river of 40 m the land follows it to the far bank, in one ring 1376ms
+     ✓ over a river of 80 m the land follows it to the far bank, in one ring 1432ms
+     ✓ over a river of 150 m the land follows it to the far bank, in one ring 1485ms
+     ✓ over a river of 250 m the land follows it to the far bank, in one ring 1333ms
+     ✓ the same bridge with the road on this bank leaves the far bank empty 545ms
+     ✓ a road that runs 250 m along the quay to its bridge has most of its land over there, and the rest on the quay 313ms
+   ✓ the last stage of flat towns (5)
+     ✓ CITY 1, its own walls and 30 ha outside, shared evenly: nine tenths of that land within 100 m of a main road 18468ms
+     ✓ CITY 7, its own walls and 30 ha outside, shared evenly: nine tenths of that land within 100 m of a main road 13852ms
+     ✓ CITY 101, its own walls and 30 ha outside, shared evenly: nine tenths of that land within 100 m of a main road 14469ms
+     ✓ with one wall it is the second stage, along the gate roads as well, and its boundary says so with other pins too 3412ms
+     ✓ where no wall stands before it the stage grows over T, its count and its crossings read on its own edge 3795ms
+   ✓ how many main roads a ribbon gets (§4.4 S5b) (8)
+     ✓ is read off the edge before it: the same count and the same crossings at a = 4 and a = 1.3, whose outlines are not the same 34782ms
+     ✓ flat CITY 1 with its side streets: the crossings are the last wall's main gates 18222ms
+     ✓ flat CITY 2 with its side streets: the crossings are the last wall's main gates 5025ms
+     ✓ flat CITY 3 with its side streets: the crossings are the last wall's main gates 16263ms
+     ✓ flat CITY 4 with its side streets: the crossings are the last wall's main gates 5244ms
+     ✓ a street and its road beyond the gate that meet on that edge itself are one crossing 1145ms
+     ✓ two walls: the trace of the second and S3's first field are not touched by the ribbon 15772ms
+ ✓ |layout| test/growth/s5ab/towns-named.test.ts (13 tests) 233667ms
+   ✓ flat towns by name (3)
+     ✓ CITY 3: each road has 0.561 of the one before, the first number of a stream of its own; of eight two are bare, the largest holds 0.40 16536ms
+     ✓ CITY 2: three bare gates of eight, the largest road 0.47 of the land, and no row 4427ms
+     ✓ CITY 5: two rows, of 85 and 280 m 3918ms
+   ✓ a share of 0.45 outside, on ten towns (10)
+     ✓ flat 2: no land of a road farther out than 1 225 m, and none short 7563ms
+     ✓ flat 3: no land of a road farther out than 1 225 m, and none short 31135ms
+     ✓ flat 10: no land of a road farther out than 1 225 m, and none short 6533ms
+     ✓ river 1: no land of a road farther out than 1 225 m, and none short 33348ms
+     ✓ river 2: no land of a road farther out than 1 225 m, and none short 7695ms
+     ✓ river 4: no land of a road farther out than 1 225 m, and none short 10139ms
+     ✓ river 8: no land of a road farther out than 1 225 m, and none short 32094ms
+     ✓ relief-60 3: no land of a road farther out than 1 225 m, and none short 41776ms
+     ✓ relief-60 5: no land of a road farther out than 1 225 m, and none short 10190ms
+     ✓ relief-60 7: no land of a road farther out than 1 225 m, and none short 28309ms
+
+ Test Files  14 passed (14)
+      Tests  174 passed (174)
+   Start at  01:47:12
+   Duration  578.41s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/control/control.json

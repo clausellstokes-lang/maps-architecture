@@ -1,0 +1,55 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 517126547 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=517126547 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5ab/towns-named.test.ts (13 tests) 234044ms
+   ✓ flat towns by name (3)
+     ✓ CITY 3: each road has 0.561 of the one before, the first number of a stream of its own; of eight two are bare, the largest holds 0.40 15720ms
+     ✓ CITY 2: three bare gates of eight, the largest road 0.47 of the land, and no row 3474ms
+     ✓ CITY 5: two rows, of 85 and 280 m 3403ms
+   ✓ a share of 0.45 outside, on ten towns (10)
+     ✓ flat 2: no land of a road farther out than 1 225 m, and none short 6340ms
+     ✓ flat 3: no land of a road farther out than 1 225 m, and none short 30058ms
+     ✓ flat 10: no land of a road farther out than 1 225 m, and none short 6703ms
+     ✓ river 1: no land of a road farther out than 1 225 m, and none short 33033ms
+     ✓ river 2: no land of a road farther out than 1 225 m, and none short 7706ms
+     ✓ river 4: no land of a road farther out than 1 225 m, and none short 10023ms
+     ✓ river 8: no land of a road farther out than 1 225 m, and none short 34818ms
+     ✓ relief-60 3: no land of a road farther out than 1 225 m, and none short 42969ms
+     ✓ relief-60 5: no land of a road farther out than 1 225 m, and none short 10401ms
+     ✓ relief-60 7: no land of a road farther out than 1 225 m, and none short 29391ms
+ ❯ |layout| test/growth/s5ab/towns-flat.test.ts (11 tests | 1 failed) 204228ms
+   ❯ flat CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     ✓ flat 1 39754ms
+     ✓ flat 2 11862ms
+     ✓ flat 3 47595ms
+     ✓ flat 4 11319ms
+     ✓ flat 5 12473ms
+     ✓ flat 6 43931ms
+     × flat 7 37279ms
+     · flat 8
+     · flat 9
+     · flat 10
+     · together: rows on most, five or more clusters a town, 0.05 to 0.12 of the land outside at the middle
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 > flat 7
+AssertionError: expected 1001341873.1257573 to be less than or equal to 831639822.8081284
+ ❯ test/growth/s5ab/towns-case.ts:64:25
+     62|         for (const l of lanes) for (const p of stepped(l.line, false, …
+     63|         const rowLand = laid.reduce((s, r) => s + r.landCm2, 0);
+     64|         expect(rowLand).toBeLessThanOrEqual(0.08 * asked);
+       |                         ^
+     65|         const face = stepped(faceLine(wall, 1_660 + 1_500), true, 1_00…
+     66|         const free = face.filter((p) => !insideRing(lastEdge(plain).se…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (3)
+      Tests  1 failed | 19 passed (24)
+   Start at  02:11:14
+   Duration  441.96s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M3i.TOWN.json

@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -161199531 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-161199531 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/wallside.test.ts (10 tests | 1 failed) 150ms
+   ✓ the face line (1)
+     ✓ stands its distance off both sides of every corner, outward ones and inward ones 3ms
+   ❯ the rows of a round town with four gates (9)
+     ✓ every number 0 and 100 m each: four rows, one a stretch, counter-clockwise from the first road on, land and lane from the road on 77ms
+     ✓ one number chooses the gate and the length: under a half it begins at the stretch's first gate, else at its second, and runs back 35ms
+     × a stretch has a row where its number is under the town's chance, and with no chance none has 25ms
+     · stretch 0 begins at the road that stands first in the list, wherever that is
+     · the suburb's own face is passed over, and ground that is steep, wet or out of the frame ends a row, or lets none begin
+     · a stretch with 50 m of free face has none, whatever length was drawn, and one with 80 m has it
+     · the rows hold at most their share of the land asked for the stage: the last stretch's goes first
+     · one gate alone: one stretch, the whole ring; none: no row; more than 64: a RangeError
+     · a road that runs along the face before it turns in: the lane leaves it by the shortest way, 15 m clear of it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wallside.test.ts > the rows of a round town with four gates > a stretch has a row where its number is under the town's chance, and with no chance none has
+AssertionError: expected [ [ +0, 'way:0' ], [ 2, 'way:2' ] ] to deeply equal [ [ +0, 'way:0' ], [ 2, 'way:3' ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      0,
+      "way:0",
+    ],
+    [
+      2,
+-     "way:3",
++     "way:2",
+    ],
+  ]
+
+ ❯ test/growth/s5ab/wallside.test.ts:113:52
+    111|     const r = rows(g, { draw: numbers(0.4, [[0.29, side(0, 100), 0], […
+    112|     expect(r.chance).toBeCloseTo(0.3, 12);
+    113|     expect(r.rows.map((x) => [x.stretch, x.gate])).toEqual([[0, 'way:0…
+       |                                                    ^
+    114|     const none = rows(g, { draw: numbers(0, Array.from({ length: 4 }, …
+    115|     expect([none.nodes, none.lanes, none.rows]).toEqual([[], [], []]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed | 3 passed (10)
+   Start at  02:03:02
+   Duration  3.51s (transform 77%, import 18%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.56s · 77% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M3g.FAST.json

@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/infill/fabric/batchDoor.test.ts (6 tests) 23249ms
+   ✓ S8’s district batches go through the runner’s batch door (queue row Q39, RL3) (5)
+     ✓ with a floor for `block` injected the row reads pass, counted once per committed district batch; the batches’ kernel work is charged under cut.kernelCalls 4385ms
+     ✓ with a floor no block meets every district is refused with the kernel’s code, nothing of it committed, and the row reads failed (M0-x-02’s note 32) 1701ms
+     ✓ the map is the one the façade gives: equal roots, lanes, blocks, portals and records; the door’s faces alone carry S8’s rank 2449ms
+     ✓ the base run: S8’s blocks carry S8’s rank and every committed district batch counts one evaluation of the row 13580ms
+   ✓ a district the door refuses leaves the shared width map as it was (notes N-19, on the door’s way) (1)
+     ✓ a door that runs the batch’s callback and then refuses: every width of the refused run gone, the entries and their order kept 988ms
+ ✓ |layout| test/infill/bands/granularityBands.test.ts (20 tests) 20ms
+ ✓ |layout| test/infill/bands/blockDepthRange.test.ts (14 tests) 13ms
+ ✓ |layout| test/infill/bands/shipped.test.ts (6 tests) 23ms
+ ✓ |layout| test/infill/bands/properties.test.ts (5 tests) 19ms
+ ✓ |layout| test/infill/fabric/cells.test.ts (3 tests) 2058ms
+   ✓ S8 refuses an unreadable cut cell instead of standing in a constant (notes N-12) (3)
+     ✓ the shipped cells read as numbers: the same fixture runs 1980ms
+
+ Test Files  6 passed (6)
+      Tests  54 passed (54)
+   Start at  00:41:06
+   Duration  32.91s (tests 79%, transform 12%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/c04s15/six/chunk-018.json

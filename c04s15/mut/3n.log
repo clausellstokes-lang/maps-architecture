@@ -1,0 +1,64 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/b/plat
+
+ ❯ |layout| test/growth/s5ab/top-up.test.ts (4 tests | 1 failed | 3 skipped) 4422ms
+   ❯ a stage with loose clusters (2)
+     × a top-up asks for their land less, keeps them, their lanes and their mark, and grows no street in them again 4410ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  00:02:12
+   Duration  7.69s (tests 59%, transform 35%, import 6%)
+
+  Transform  |layout| transforming modules took 2.64s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1471334788 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1471334788 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/top-up.test.ts > a stage with loose clusters > a top-up asks for their land less, keeps them, their lanes and their mark, and grows no street in them again
+AssertionError: expected [ { kind: 'row', …(3) }, …(3) ] to be undefined
+
+- Expected:
+undefined
+
++ Received:
+[
+  {
+    "code": null,
+    "kind": "row",
+    "parent": "way:1",
+    "way": "way:143",
+  },
+  {
+    "code": null,
+    "kind": "row",
+    "parent": "way:3",
+    "way": "way:144",
+  },
+  {
+    "code": null,
+    "kind": "cluster",
+    "parent": "way:5",
+    "way": "way:145",
+  },
+  {
+    "code": null,
+    "kind": "cluster",
+    "parent": "way:3",
+    "way": "way:146",
+  },
+]
+
+ ❯ test/growth/s5ab/top-up.test.ts:45:32
+     43|     expect([now.ribbon, now.looseCm2, now.lanes]).toEqual([true, b.loo…
+     44|     expect(Math.abs(now.addedCm2 + (b.looseCm2 ?? 0) - state.slice.sit…
+     45|     expect(r.value.rim?.given).toBeUndefined();
+       |                                ^
+     46|     const rings = b.loose ?? [];
+     47|     const rim = r.value.rim?.streets ?? [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

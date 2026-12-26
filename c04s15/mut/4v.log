@@ -1,0 +1,127 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/top-up.test.ts (4 tests | 1 failed | 3 skipped) 4372ms
+   ❯ the land S5c grows a stage with loose clusters in (2)
+     × is the edge and the rings: seeds in both, the bounds of both, and both an edge that no street passes; a rim has the rings' edge alone 4360ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  00:06:19
+   Duration  8.06s (tests 55%, transform 38%, import 7%)
+
+  Transform  |layout| transforming modules took 2.98s · 38% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1755228492 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1755228492 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/top-up.test.ts > the land S5c grows a stage with loose clusters in > is the edge and the rings: seeds in both, the bounds of both, and both an edge that no street passes; a rim has the rings' edge alone
+AssertionError: expected [ …(2) ] to deeply equal [ [], true ]
+
+- Expected
++ Received
+
+  [
+-   [],
++   [
++     {
++       "along": {
++         "x": 0.9020106545215177,
++         "y": 0.43171376990972066,
++       },
++       "at": {
++         "x": -72325,
++         "y": -141412,
++       },
++       "side": -1,
++       "way": "way:1",
++     },
++     {
++       "along": {
++         "x": 0.8213283727786738,
++         "y": 0.5704556986030866,
++       },
++       "at": {
++         "x": -69749,
++         "y": -139884,
++       },
++       "side": 1,
++       "way": "way:1",
++     },
++     {
++       "along": {
++         "x": 0.8423628582151492,
++         "y": 0.5389107672886156,
++       },
++       "at": {
++         "x": -67273,
++         "y": -138191,
++       },
++       "side": -1,
++       "way": "way:1",
++     },
++     {
++       "along": {
++         "x": 0.8551569522902875,
++         "y": 0.518369160878217,
++       },
++       "at": {
++         "x": -64719,
++         "y": -136617,
++       },
++       "side": 1,
++       "way": "way:1",
++     },
++     {
++       "along": {
++         "x": 0.8519187943365083,
++         "y": 0.523673913667876,
++       },
++       "at": {
++         "x": -62158,
++         "y": -135054,
++       },
++       "side": -1,
++       "way": "way:1",
++     },
++     {
++       "along": {
++         "x": 0.9178118905785205,
++         "y": 0.39701553308741194,
++       },
++       "at": {
++         "x": -59504,
++         "y": -133663,
++       },
++       "side": 1,
++       "way": "way:1",
++     },
++     {
++       "along": {
++         "x": 0.8779989018458805,
++         "y": 0.47866264566751804,
++       },
++       "at": {
++         "x": -56743,
++         "y": -132491,
++       },
++       "side": -1,
++       "way": "way:1",
++     },
++   ],
+    true,
+  ]
+
+ ❯ test/growth/s5ab/top-up.test.ts:80:78
+     78|     const wide = { ...plain, set: { ...b.set, outline: [P(-245_000, -2…
+     79|     const about = growthArea(state, k, { boundary: wide, inner: b.set.…
+     80|     expect([about.filter((s) => insideRing(ring, s.at)), about.length …
+       |                                                                              ^
+     81|   });
+     82|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

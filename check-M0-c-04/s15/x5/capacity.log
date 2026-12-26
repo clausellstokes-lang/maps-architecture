@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat
+
+ ❯ |layout| test/growth/s5cd/capacity.test.ts (13 tests | 2 failed | 6 skipped) 32397ms
+   ❯ the plain fixture takes no top-up (the stand-in demand, C-0016) (7)
+     × seed 1 {}: every stage within 5 %, no top-up, a whole report 20612ms
+     × the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293) 3355ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) > seed 1 {}: every stage within 5 %, no top-up, a whole report
+AssertionError: expected 43301270.18921852 to be less than or equal to 10825317.547305483
+ ❯ test/growth/s5cd/capacity.test.ts:62:67
+     60|         // The stage's land is the land S5a gave it (its cells), withi…
+     61|         const gs = g.run.state.stages[d.k - 1];
+     62|         expect(Math.abs(d.check.landCm2 - gs.boundary!.addedCm2)).toBe…
+       |                                                                   ^
+     63|       }
+     64|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) > the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5cd/capacity.test.ts:104:44
+    102|     const built = g.run.capacity[1].check.faces.filter((f) => f.builtC…
+    103|     expect(built.length).toBeGreaterThan(2);
+    104|     for (const f of built) expect(f.value).toBeGreaterThan(0);
+       |                                            ^
+    105|     expect(() => stageReach(state, 0)).toThrow(RangeError);
+    106|     expect(() => stageReach(state, 4)).toThrow(RangeError);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed | 6 skipped (13)
+   Start at  04:11:21
+   Duration  36.34s (tests 90%, transform 9%, import 1%)
+

@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/b/plat
+
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 1 failed | 24 skipped) 16ms
+   ❯ what a row's numbers say, the town not asked (8)
+     × 0 and 1 for the lane's turn and its bend: 20 degrees to the right at the knee, 25 to the left in the middle of the plots 13ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 skipped (25)
+   Start at  00:02:30
+   Duration  4.28s (transform 78%, import 21%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.21s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1950234796 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1950234796 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > what a row's numbers say, the town not asked > 0 and 1 for the lane's turn and its bend: 20 degrees to the right at the knee, 25 to the left in the middle of the plots
+AssertionError: expected [ +0, +0 ] to deeply equal [ -20, 25 ]
+
+- Expected
++ Received
+
+  [
+-   -20,
+-   25,
++   0,
++   0,
+  ]
+
+ ❯ test/growth/s5ab/clusters.test.ts:64:46
+     62|   it('0 and 1 for the lane\'s turn and its bend: 20 degrees to the rig…
+     63|     const p = plan({ kind: KIND.wedge, kneeTurn: 0, bend: 1 });
+     64|     expect([p.lane.kneeDeg, p.lane.bendDeg]).toEqual([-20, 25]);
+       |                                              ^
+     65|     // The lane leaves to the left under a half, at 60 to 120 degrees …
+     66|     expect([0, 0.25, 0.499, 0.5, 0.75].map((turn) => [plan({ turn }).l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

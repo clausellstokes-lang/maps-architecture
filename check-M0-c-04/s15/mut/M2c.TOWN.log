@@ -1,0 +1,40 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1972600260 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1972600260 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5ab/towns-named.test.ts (13 tests) 229623ms
+   ✓ flat towns by name (3)
+     ✓ CITY 3: each road has 0.561 of the one before, the first number of a stream of its own; of eight two are bare, the largest holds 0.40 15837ms
+     ✓ CITY 2: three bare gates of eight, the largest road 0.47 of the land, and no row 3729ms
+     ✓ CITY 5: two rows, of 85 and 280 m 3611ms
+   ✓ a share of 0.45 outside, on ten towns (10)
+     ✓ flat 2: no land of a road farther out than 1 225 m, and none short 6437ms
+     ✓ flat 3: no land of a road farther out than 1 225 m, and none short 29972ms
+     ✓ flat 10: no land of a road farther out than 1 225 m, and none short 6344ms
+     ✓ river 1: no land of a road farther out than 1 225 m, and none short 32035ms
+     ✓ river 2: no land of a road farther out than 1 225 m, and none short 7795ms
+     ✓ river 4: no land of a road farther out than 1 225 m, and none short 10085ms
+     ✓ river 8: no land of a road farther out than 1 225 m, and none short 34842ms
+     ✓ relief-60 3: no land of a road farther out than 1 225 m, and none short 40547ms
+     ✓ relief-60 5: no land of a road farther out than 1 225 m, and none short 9983ms
+     ✓ relief-60 7: no land of a road farther out than 1 225 m, and none short 28400ms
+ ✓ |layout| test/growth/s5ab/towns-flat.test.ts (11 tests) 303551ms
+   ✓ flat CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     ✓ flat 1 39637ms
+     ✓ flat 2 11810ms
+     ✓ flat 3 48539ms
+     ✓ flat 4 11867ms
+     ✓ flat 5 11933ms
+     ✓ flat 6 40483ms
+     ✓ flat 7 35288ms
+     ✓ flat 8 46089ms
+     ✓ flat 9 45818ms
+     ✓ flat 10 12082ms
+ ✓ |layout| test/pipeline/base/table.test.ts (22 tests) 158ms
+
+ Test Files  3 passed (3)
+      Tests  46 passed (46)
+   Start at  02:04:39
+   Duration  538.60s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M2c.TOWN.json

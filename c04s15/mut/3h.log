@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/b/plat
+
+ ❯ |layout| test/growth/s5ab/wallside.test.ts (10 tests | 1 failed | 9 skipped) 180ms
+   ❯ the rows of a round town with four gates (9)
+     × the rows hold at most their share of the land asked for the stage: the last stretch's goes first 170ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  00:01:03
+   Duration  4.28s (transform 77%, import 18%, tests 4%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.14s · 77% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1310557418 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1310557418 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wallside.test.ts > the rows of a round town with four gates > the rows hold at most their share of the land asked for the stage: the last stretch's goes first
+AssertionError: expected [ 'way:2', 'way:3' ] to deeply equal [ 'way:0', 'way:1' ]
+
+- Expected
++ Received
+
+  [
+-   "way:0",
+-   "way:1",
++   "way:2",
++   "way:3",
+  ]
+
+ ❯ test/growth/s5ab/wallside.test.ts:172:39
+    170|     expect(r.rows.map((x) => x.dropped)).toEqual([null, null, 'share',…
+    171|     expect(r.rows.map((x) => ({ ...x, dropped: null }))).toEqual(all);
+    172|     expect(r.lanes.map((l) => l.way)).toEqual(['way:0', 'way:1']);
+       |                                       ^
+    173|     expect(landOf(g, r.nodes)).toBeCloseTo(land[0] + land[1], 0);
+    174|     expect(rows(g, { share: 0 }).lanes).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

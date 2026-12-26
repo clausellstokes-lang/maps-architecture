@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat
+
+ ❯ |layout| test/growth/s5cd/capacity.test.ts (13 tests | 1 failed) 68190ms
+   ❯ the plain fixture takes no top-up (the stand-in demand, C-0016) (7)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report 4034ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report 2905ms
+     ✓ seed 1 {}: every stage within 5 %, no top-up, a whole report 19368ms
+     ✓ faces: built land = land − reserve, floored at 0; a reservation or a wall strip holds none; the bands from the centroid 3ms
+     × the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293) 3131ms
+     ✓ stage 2’s cut points split the built land of stages 1 and 2 together by the shares (over the land grown so far) 1ms
+     ✓ the cut points split the built land grown so far by the household shares (within one face’s land) 1ms
+   ✓ the 5 % test (capacityCheck) (1)
+     ✓ a demand 4 % above the land is within 5 %; 6 % above is short; a demand moved between bands is short by the move 18ms
+   ✓ the top-up (F-BUDGET-STAGE) (5)
+     ✓ an unwalled stage short by > 5 % takes ONE top-up: its level set grows, S5c grows the rim, the remainder is reported 6642ms
+     ✓ the rim’s streets continue the stage’s acceptance index: their lineage keys are the stage’s next, none reused (§6.3) 15333ms
+     ✓ a stage within 5 % takes none 7820ms
+     ✓ a walled stage short by > 5 % accepts and reports its shortfall (its arc’s re-trace is M1’s); its boundary unchanged 2345ms
+     ✓ a capped stage (no reachable land left) takes none: its shortfall reported 6582ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) > the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/growth/s5cd/capacity.test.ts:104:44
+    102|     const built = g.run.capacity[1].check.faces.filter((f) => f.builtC…
+    103|     expect(built.length).toBeGreaterThan(2);
+    104|     for (const f of built) expect(f.value).toBeGreaterThan(0);
+       |                                            ^
+    105|     expect(() => stageReach(state, 0)).toThrow(RangeError);
+    106|     expect(() => stageReach(state, 4)).toThrow(RangeError);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  03:54:40
+   Duration  71.69s (tests 95%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/reds/plain/packages__layout__test__growth__s5cd__capacity.test.ts.json

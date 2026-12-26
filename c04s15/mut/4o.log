@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 1 failed | 24 skipped) 538ms
+   ❯ the ground and the lanes (4)
+     × a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 520ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 skipped (25)
+   Start at  00:05:18
+   Duration  4.88s (transform 68%, import 19%, tests 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.21s · 68% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1773665853 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1773665853 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > the ground and the lanes > a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too
+AssertionError: expected { row: 1, kind: 'wedge', …(1) } to match object { row: +0, why: 'at a lane' }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "row": 0,
+-   "why": "at a lane",
++   "row": 1,
++   "why": "too far out",
+  }
+
+ ❯ test/growth/s5ab/clusters.test.ts:344:71
+    342|     const fork: Row[] = [{ kind: KIND.fork, road: 0.1, at: 0.6 }];
+    343|     expect(clusters(g, { draw: block(fork) }).clusters.length).toBe(1);
+    344|     expect(clusters(g, { draw: block(fork), lanes: [over] }).fell[0]).…
+       |                                                                       ^
+    345|   });
+    346|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,138 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -463166406 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-463166406 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 1 failed) 3370ms
+   ✓ what a row's numbers say, the town not asked (8)
+     ✓ 0.5 everywhere: both sides 35 m deep in their first half and 41 m in the second, the right one whole, the left one half of it from a quarter on, the lane straight 3ms
+     ✓ 0.2 on the left and 0.8 on the right: 29 m to 0.35 of it and 37 m beyond, 41 m to 0.65 and 33 m beyond 0ms
+     ✓ 0 and 1 for the lane's turn and its bend: 20 degrees to the right at the knee, 25 to the left in the middle of the plots 1ms
+     ✓ the kinds are a quarter each, each with its own place on the road 0ms
+     ✓ one size number for both questions: under 0.1 a large one of 3 to 5 ha, else 0.4 to 2; one in four of those up to 0.9 ha on one side 1ms
+     ✓ a large one has half its land along its road, and there two lanes out of its middle; on a lane of its own it has that half alone 0ms
+     ✓ over random numbers the two depths of a side lie in 25 to 45 m and 6 m or more apart, neither of them drawn twice for one place in the range 108ms
+     ✓ one side of the town in three has nothing; where all have nothing the spare number's has all 0ms
+   ✓ on a round town with four gate roads (10)
+     ✓ 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another 404ms
+     ✓ how many are asked, and how many of them are large by rule: past 108 ha one, past 162 two, of the kinds on a road 547ms
+     ✓ a large one on a road is one ring of 3 to 5 ha, with a lane to each side out of its middle 120ms
+     ✓ a road whose suburb ends 1 380 m out has none of the kinds on a road; one that leaves 60 m or less is no place either 117ms
+     ✓ a side with no weight has no cluster on its roads; one road alone in such a side: none at all, no throw 84ms
+     ✓ a side lane that leaves its road inside a suburb has its plots 60 m or more beyond that suburb's flank 109ms
+     ✓ a lane that finds no place on its side of the road is tried on the other with the same numbers 115ms
+     ✓ a row that falls out moves no other's numbers 75ms
+     ✓ the clusters hold at most their share of the land asked, and one that would pass it is left out for the next 111ms
+     ✓ two roads that come within 120 m of each other are asked no farther than there 15ms
+   ❯ the ground and the lanes (4)
+     ✓ a river along one side: no cluster stands on it, nor has its lane over it 719ms
+     ✓ steep ground, or the edge of the frame, under any of its plots: none 284ms
+     ✓ a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 396ms
+     × no sharp corner at the road: a lane whose road bends after it, so that 15 m out it stands under 10 m from it, is not laid 146ms
+   ↓ a later main road takes a cluster away (2)
+     · through its land, within 15 m of it, or across its lane alone; a road farther off leaves it
+     · its ring, its land and its lane go from the boundary, and the rows' lanes stay
+   ↓ a wider edge of the same stage (1)
+     · keeps the lanes, the rings and their land; a ring it runs into is joined to the outline, its land still off the quota
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > the ground and the lanes > no sharp corner at the road: a lane whose road bends after it, so that 15 m out it stands under 10 m from it, is not laid
+AssertionError: expected [ { row: +0, kind: 'gate', …(10) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "atCm": 9000,
++     "depthsCm": [
++       3500,
++       4100,
++     ],
++     "kind": "gate",
++     "landCm2": 60855059,
++     "lanes": [
++       {
++         "kind": "cluster",
++         "line": [
++           {
++             "x": 93572,
++             "y": 0,
++           },
++           {
++             "x": 96404,
++             "y": 7055,
++           },
++           {
++             "x": 99236,
++             "y": 14110,
++           },
++         ],
++         "way": "way:0",
++       },
++     ],
++     "large": false,
++     "left": null,
++     "lengthCm": 15204.678362573102,
++     "ring": [
++       {
++         "x": 96820,
++         "y": -1304,
++       },
++       {
++         "x": 99615,
++         "y": 5659,
++       },
++       {
++         "x": 100209,
++         "y": 5528,
++       },
++       {
++         "x": 103041,
++         "y": 12583,
++       },
++       {
++         "x": 99050,
++         "y": 14185,
++       },
++       {
++         "x": 96218,
++         "y": 7130,
++       },
++       {
++         "x": 96181,
++         "y": 7037,
++       },
++       {
++         "x": 93386,
++         "y": 75,
++       },
++     ],
++     "road": "way:0",
++     "row": 0,
++     "sides": "right",
++   },
++ ]
+
+ ❯ test/growth/s5ab/clusters.test.ts:364:76
+    362|     // Turned by 100 degrees the road runs beside it: the lane is laid…
+    363|     const turned = run(bent(-3_470, 19_700));
+    364|     expect(turned.clusters.filter((c) => c.ring.some((p) => p.y > 5_00…
+       |                                                                            ^
+    365|     expect([...turned.clusters.map((c) => c.row), ...turned.fell.map((…
+    366|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed | 21 passed (25)
+   Start at  02:47:47
+   Duration  6.63s (tests 52%, transform 36%, import 11%)
+
+  Transform  |layout| transforming modules took 2.36s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M5b.FAST.json

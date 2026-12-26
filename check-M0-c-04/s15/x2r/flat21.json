@@ -1,0 +1,128 @@
+{
+ "bugs": 0,
+ "keys": [
+  "k",
+  "source",
+  "field",
+  "threshold",
+  "set",
+  "askedCm2",
+  "landCm2",
+  "enclosureCm2",
+  "addedCm2",
+  "capped",
+  "shortfallCm2",
+  "folded",
+  "spanReachCm",
+  "ribbon",
+  "lanes",
+  "loose",
+  "looseCm2"
+ ],
+ "spacing": 2500,
+ "cell": 5412658.773652742,
+ "topUp": "none",
+ "roads": [
+  {
+   "place": 1,
+   "rank": 0,
+   "weight": 1,
+   "landHa": 117.23818903731838,
+   "reachCm": 120000,
+   "farthestCm": 119893.97528233018
+  },
+  {
+   "place": 2,
+   "rank": 1,
+   "weight": 0.4159611463546753,
+   "landHa": 19.810331111569035,
+   "reachCm": 98697,
+   "farthestCm": 80665.38851948833
+  },
+  {
+   "place": 3,
+   "rank": 2,
+   "weight": 0.1730236752766956,
+   "landHa": 11.907849302036032,
+   "reachCm": 84958,
+   "farthestCm": 100708.79209383857
+  },
+  {
+   "place": 4,
+   "rank": 3,
+   "weight": 0.07197112631459339,
+   "landHa": 4.384253606658721,
+   "reachCm": 76096,
+   "farthestCm": 45592.17986672714
+  },
+  {
+   "place": 0,
+   "rank": 4,
+   "weight": 0,
+   "landHa": 0,
+   "reachCm": 0,
+   "farthestCm": 0
+  },
+  {
+   "place": 6,
+   "rank": 5,
+   "weight": 0,
+   "landHa": 0,
+   "reachCm": 0,
+   "farthestCm": 0
+  },
+  {
+   "place": 5,
+   "rank": 6,
+   "weight": 0,
+   "landHa": 0,
+   "reachCm": 0,
+   "farthestCm": 0
+  },
+  {
+   "place": 7,
+   "rank": 7,
+   "weight": 0,
+   "landHa": 0,
+   "reachCm": 0,
+   "farthestCm": 0
+  }
+ ],
+ "per": [
+  {
+   "place": 3,
+   "reachCm": 84958,
+   "farthestCm": 100708.79209383857,
+   "selected": 252,
+   "selectedAtInfinity": 2,
+   "selectedFinite": 250,
+   "infinityInsideOutline": 2,
+   "neighboursOfInfinity": {
+    "fin:3": 6,
+    "fin:-1": 6
+   },
+   "sample": [
+    {
+     "x": 41125,
+     "y": 45392
+    },
+    {
+     "x": 37899,
+     "y": 47422
+    }
+   ]
+  }
+ ],
+ "selected": 6967,
+ "selectedAtInfinity": 2,
+ "threshold": {
+  "t": 61667.397726767944,
+  "landCm2": 37450186054.90332,
+  "askedCm2": 37447611671,
+  "capped": false,
+  "shortfallCm2": 0
+ },
+ "landCm2": 37450186054.90332,
+ "addedCm2": 15447728140.004925,
+ "askedCm2": 38596697600
+}

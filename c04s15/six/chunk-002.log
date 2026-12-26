@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/districts/grow.test.ts (23 tests) 846ms
+ ✓ |layout| test/backbone/stage.test.ts (12 tests) 9437ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 4533ms
+   ✓ S4's gate list (§2.7; c-03 S6, Q275) (1)
+     ✓ hands on every gate of S3's commit: the main ones with their way and junction, then the others as S3 wrote them, in its order 1934ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 1684ms
+   ✓ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     ✓ counts each outward part that meets the wall off its gate, and each inward one 1267ms
+ ✓ |layout| test/backbone/water.test.ts (7 tests) 5620ms
+   ✓ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     ✓ seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1543ms
+     ✓ seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1604ms
+   ✓ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     ✓ seed 2: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 1333ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 1096ms
+ ✓ |layout| test/districts/integration.test.ts (4 tests) 36535ms
+   ✓ S6 on the real S3 slice and S4 (flat CITY fixture, S5c stand-in grid) (3)
+     ✓ every land face held; reservation and strip faces keep their owners; the market at the plaza; gate wards at their gates behind the wall 10218ms
+     ✓ S8 cuts S6’s districts as they are (District, Seam, lineage); its child faces keep their district 10102ms
+     ✓ containment through parent: every L2 face corridorUnion lays over a district descends from that district’s L1 faces 1005ms
+   ✓ S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2) (1)
+     ✓ river at seed 2 (900 ha, 30 ha walled in two walls): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed 15207ms
+ ✓ |layout| test/districts/collinear.test.ts (4 tests) 11369ms
+   ✓ the perimeter is invariant under collinear splitting (N-56 (2); Q21) (3)
+     ✓ the 100 count-law seeds: perimeter(ring) === perimeter(collinear(ring)), the kind’s midpoints and drawn runs; the 100 perimeters unchanged by the round 11196ms
+ ✓ |layout| test/districts/bars.test.ts (1 test) 21686ms
+   ✓ the district bars at 100 seeds (§16 M0 (e)) (1)
+     ✓ containment 100 %, the count law within ± 1, the gate wards smaller than the town on ≥ 90 % of seeds 21684ms
+
+ Test Files  6 passed (6)
+      Tests  51 passed (51)
+   Start at  00:15:21
+   Duration  93.72s (tests 92%, transform 4%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/c04s15/six/chunk-002.json

@@ -1,0 +1,79 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1203059966 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1203059966 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/towns-flat.test.ts (11 tests | 1 failed) 42263ms
+   ❯ flat CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     × flat 1 42248ms
+     · flat 2
+     · flat 3
+     · flat 4
+     · flat 5
+     · flat 6
+     · flat 7
+     · flat 8
+     · flat 9
+     · flat 10
+     · together: rows on most, five or more clusters a town, 0.05 to 0.12 of the land outside at the middle
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 > flat 1
+AssertionError: expected [ { x: 143453, y: 19554 }, …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "x": 143453,
++     "y": 19554,
++   },
++   {
++     "x": 146552,
++     "y": 19294,
++   },
++   {
++     "x": 149107,
++     "y": 19475,
++   },
++   {
++     "x": 144987,
++     "y": 21765,
++   },
++   {
++     "x": 147419,
++     "y": 21669,
++   },
++   {
++     "x": 149870,
++     "y": 21179,
++   },
++   {
++     "x": 146500,
++     "y": 23656,
++   },
++   {
++     "x": 148571,
++     "y": 23895,
++   },
++ ]
+
+ ❯ test/growth/s5ab/towns-case.ts:113:59
+    111|         for (const r of loose) {
+    112|           const inner = state.slice.lattice.points.filter((p) => insid…
+    113|           expect(inner.filter((p) => !ids.has(owner(p)))).toEqual([]);
+       |                                                           ^
+    114|         }
+    115|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (3)
+      Tests  1 failed (11)
+   Start at  02:19:13
+   Duration  45.70s (tests 93%, transform 6%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M4o.TOWN.json

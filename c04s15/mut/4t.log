@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/top-up.test.ts (4 tests | 1 failed | 3 skipped) 4430ms
+   ❯ a stage with loose clusters (2)
+     × is not short for their land: the demand that stands in is its quota less theirs 4420ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  00:06:01
+   Duration  7.91s (tests 57%, transform 36%, import 6%)
+
+  Transform  |layout| transforming modules took 2.80s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 349070438 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=349070438 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/top-up.test.ts > a stage with loose clusters > is not short for their land: the demand that stands in is its quota less theirs
+AssertionError: expected 'grown' to be 'none' // Object.is equality
+
+Expected: "none"
+Received: "grown"
+
+ ❯ town test/growth/s5ab/top-up.test.ts:18:41
+     16|   if (!r.ok) throw new Error(r.detail);
+     17|   const k = r.value.state.stages.length;
+     18|   expect(r.value.capacity[k - 1].topUp).toBe('none');
+       |                                         ^
+     19|   return { state: r.value.state, k, b: r.value.state.stages[k - 1].bou…
+     20| }
+ ❯ test/growth/s5ab/top-up.test.ts:25:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

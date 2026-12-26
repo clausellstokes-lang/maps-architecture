@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/towns-flat.test.ts (11 tests | 1 failed | 9 skipped) 13437ms
+   ❯ flat CITY 1 to 10, their walls drawn, S1 to S6 (11)
+     × together: rows on most, five or more clusters a town, 0.05 to 0.12 of the land outside at the middle 6ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 9 skipped (11)
+   Start at  00:05:34
+   Duration  17.10s (tests 79%, transform 17%, import 3%)
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 575160295 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=575160295 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 > together: rows on most, five or more clusters a town, 0.05 to 0.12 of the land outside at the middle
+AssertionError: expected 1 to be 10 // Object.is equality
+
+- Expected
++ Received
+
+- 10
++ 1
+
+ ❯ test/growth/s5ab/towns-case.ts:118:27
+    116|
+    117|     it('together: rows on most, five or more clusters a town, 0.05 to …
+    118|       expect(part.length).toBe(10);
+       |                           ^
+    119|       expect(rows).toBeGreaterThanOrEqual(15);
+    120|       expect(clusters).toBeGreaterThanOrEqual(50);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

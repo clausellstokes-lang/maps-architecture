@@ -1,0 +1,109 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/c/plat
+
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 1 failed | 24 skipped) 233ms
+   ❯ the ground and the lanes (4)
+     × no sharp corner at the road: a lane whose road bends after it, so that 15 m out it stands under 10 m from it, is not laid 218ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 skipped (25)
+   Start at  00:05:24
+   Duration  4.47s (transform 71%, import 23%, tests 5%, setup 1%)
+
+  Transform  |layout| transforming modules took 3.07s · 71% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -263479946 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-263479946 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > the ground and the lanes > no sharp corner at the road: a lane whose road bends after it, so that 15 m out it stands under 10 m from it, is not laid
+AssertionError: expected [ { row: +0, kind: 'gate', …(10) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "atCm": 9000,
++     "depthsCm": [
++       3500,
++       4100,
++     ],
++     "kind": "gate",
++     "landCm2": 60855059,
++     "lanes": [
++       {
++         "kind": "cluster",
++         "line": [
++           {
++             "x": 93572,
++             "y": 0,
++           },
++           {
++             "x": 96404,
++             "y": 7055,
++           },
++           {
++             "x": 99236,
++             "y": 14110,
++           },
++         ],
++         "way": "way:0",
++       },
++     ],
++     "large": false,
++     "left": null,
++     "lengthCm": 15204.678362573102,
++     "ring": [
++       {
++         "x": 96820,
++         "y": -1304,
++       },
++       {
++         "x": 99615,
++         "y": 5659,
++       },
++       {
++         "x": 100209,
++         "y": 5528,
++       },
++       {
++         "x": 103041,
++         "y": 12583,
++       },
++       {
++         "x": 99050,
++         "y": 14185,
++       },
++       {
++         "x": 96218,
++         "y": 7130,
++       },
++       {
++         "x": 96181,
++         "y": 7037,
++       },
++       {
++         "x": 93386,
++         "y": 75,
++       },
++     ],
++     "road": "way:0",
++     "row": 0,
++     "sides": "right",
++   },
++ ]
+
+ ❯ test/growth/s5ab/clusters.test.ts:359:76
+    357|     // Turned by 100 degrees the road runs beside it: the lane is laid…
+    358|     const turned = run(bent(-3_470, 19_700));
+    359|     expect(turned.clusters.filter((c) => c.ring.some((p) => p.y > 5_00…
+       |                                                                            ^
+    360|     expect([...turned.clusters.map((c) => c.row), ...turned.fell.map((…
+    361|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

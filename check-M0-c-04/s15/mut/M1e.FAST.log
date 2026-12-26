@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1998684525 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1998684525 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/shares.test.ts (13 tests | 1 failed) 13ms
+   ❯ the rank and the weights (4)
+     ✓ the old roads come first whatever their numbers, then the larger number, then the earlier in the list 3ms
+     × eight roads, each half the one before, 30 ha and a floor of 3: five have none, and three share 17.1, 8.6 and 4.3 ha 7ms
+     · land under the floor goes to one road, and one road alone keeps what there is
+     · a node two roads share belongs to the earlier one, and a road left with none of its own does not leave
+   ↓ a round town on even ground, four roads a quarter turn apart, each with half the land of the one before (6)
+     · 30 ha: 16, 8, 4 and 2 ha, the first two within a tenth and the last two within a fifth, at two turns of the cross
+     · a road of weight 0 has a bare gate, and its edges stay cheap for the others
+     · with reaches and 30 ha asked no road comes near its own: the same threshold, selection and outline as without
+     · with 200 ha asked each road ends at its reach, 1 200, 1 024, 900 and 812 m, and takes in width what it lost in length
+     · an island the reach leaves apart from the town is no part of the edge
+     · one road alone and more land asked than its reach holds: capped, no throw
+   ↓ the numbers in a stage (3)
+     · a road reads the number of its own place, also where the second of the list does not leave the town
+     · 64 roads are the most a stage serves
+     · shared evenly, with no reach, no row and no cluster, it is the plain ribbon to the last bit
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/shares.test.ts > the rank and the weights > eight roads, each half the one before, 30 ha and a floor of 3: five have none, and three share 17.1, 8.6 and 4.3 ha
+AssertionError: expected [ 1, 0.5, +0, +0 ] to deeply equal [ 1, 0.5, 0.25, +0 ]
+
+- Expected
++ Received
+
+  [
+    1,
+    0.5,
+-   0.25,
++   0,
+    0,
+  ]
+
+ ❯ test/growth/s5ab/shares.test.ts:58:58
+     56|     expect(w.slice(0, 3).map((x) => ((30 * x) / 1.75).toFixed(1))).toE…
+     57|     // Its part goes to the others, and the floor is read again: the t…
+     58|     expect(roadWeights(4, 0.5, 22 * HA_CM2, 3 * HA_CM2)).toEqual([1, 0…
+       |                                                          ^
+     59|   });
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed | 1 passed (13)
+   Start at  02:32:28
+   Duration  3.57s (transform 84%, import 15%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.87s · 84% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M1e.FAST.json

@@ -1,0 +1,56 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -751286797 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-751286797 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/wallside.test.ts (10 tests | 1 failed) 377ms
+   ✓ the face line (1)
+     ✓ stands its distance off both sides of every corner, outward ones and inward ones 3ms
+   ❯ the rows of a round town with four gates (9)
+     ✓ every number 0 and 100 m each: four rows, one a stretch, counter-clockwise from the first road on, land and lane from the road on 84ms
+     ✓ one number chooses the gate and the length: under a half it begins at the stretch's first gate, else at its second, and runs back 38ms
+     ✓ a stretch has a row where its number is under the town's chance, and with no chance none has 32ms
+     ✓ stretch 0 begins at the road that stands first in the list, wherever that is 55ms
+     ✓ the suburb's own face is passed over, and ground that is steep, wet or out of the frame ends a row, or lets none begin 103ms
+     ✓ a stretch with 50 m of free face has none, whatever length was drawn, and one with 80 m has it 23ms
+     × the rows hold at most their share of the land asked for the stage: the last stretch's goes first 36ms
+     · one gate alone: one stretch, the whole ring; none: no row; more than 64: a RangeError
+     · a road that runs along the face before it turns in: the lane leaves it by the shortest way, 15 m clear of it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wallside.test.ts > the rows of a round town with four gates > the rows hold at most their share of the land asked for the stage: the last stretch's goes first
+AssertionError: expected [ 'share', 'share', null, null ] to deeply equal [ null, null, 'share', 'share' ]
+
+- Expected
++ Received
+
+  [
+-   null,
+-   null,
+    "share",
+    "share",
++   null,
++   null,
+  ]
+
+ ❯ test/growth/s5ab/wallside.test.ts:172:42
+    170|     const share = (land[0] + land[1] + 1) / (60 * HA);
+    171|     const r = rows(g, { share });
+    172|     expect(r.rows.map((x) => x.dropped)).toEqual([null, null, 'share',…
+       |                                          ^
+    173|     expect(r.rows.map((x) => ({ ...x, dropped: null }))).toEqual(all);
+    174|     expect(r.lanes.map((l) => l.way)).toEqual(['way:0', 'way:1']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (5)
+      Tests  1 failed | 7 passed (10)
+   Start at  02:03:06
+   Duration  3.95s (transform 72%, import 17%, tests 10%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.73s · 72% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/mut/M3h.FAST.json

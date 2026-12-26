@@ -1,0 +1,118 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/growth/s5cd/draws.test.ts (15 tests | 3 failed) 54399ms
+   ✓ Q150: the growth stage draws at every seed of the site fixture from the sweep's boundary frame (1 100 ha, 50 ha walled) (12)
+     ✓ seed 1: S5c seeds stage 1 and draws from the growth stage's own streams 5213ms
+     ✓ seed 2: S5c seeds stage 1 and draws from the growth stage's own streams 4868ms
+     ✓ seed 3: S5c seeds stage 1 and draws from the growth stage's own streams 3263ms
+     ✓ seed 4: S5c seeds stage 1 and draws from the growth stage's own streams 4019ms
+     ✓ seed 5: S5c seeds stage 1 and draws from the growth stage's own streams 4090ms
+     ✓ seed 6: S5c seeds stage 1 and draws from the growth stage's own streams 3444ms
+     ✓ seed 7: S5c seeds stage 1 and draws from the growth stage's own streams 3041ms
+     ✓ seed 8: S5c seeds stage 1 and draws from the growth stage's own streams 4264ms
+     ✓ seed 9: S5c seeds stage 1 and draws from the growth stage's own streams 4481ms
+     ✓ seed 10: S5c seeds stage 1 and draws from the growth stage's own streams 3235ms
+     ✓ seed 11: S5c seeds stage 1 and draws from the growth stage's own streams 5844ms
+     ✓ seed 12: S5c seeds stage 1 and draws from the growth stage's own streams 3974ms
+   ❯ Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for (3)
+     × seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 1800ms
+     × seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 1809ms
+     × seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 1048ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for > seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's)
+AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ]
+
+- Expected
++ Received
+
+@@ -9,9 +9,9 @@
+      0,
+      0,
+    ],
+    [
+      3,
+-     0,
+-     0,
++     8,
++     8,
+    ],
+  ]
+
+ ❯ test/growth/s5cd/draws.test.ts:41:72
+     39|       const t = throughS5(sized(RIVER_BLUEPRINT, TEST_FRAME.areaHa, TE…
+     40|       expect(t.model.refusals.size).toBe(0);
+     41|       expect(t.s5?.growth.map((g) => [g.k, g.seeds, g.proposalsMade]))…
+       |                                                                        ^
+     42|         [1, 0, 0],
+     43|         [2, 0, 0],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |layout| test/growth/s5cd/draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for > seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's)
+AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ]
+
+- Expected
++ Received
+
+@@ -9,9 +9,9 @@
+      0,
+      0,
+    ],
+    [
+      3,
+-     0,
+-     0,
++     10,
++     10,
+    ],
+  ]
+
+ ❯ test/growth/s5cd/draws.test.ts:41:72
+     39|       const t = throughS5(sized(RIVER_BLUEPRINT, TEST_FRAME.areaHa, TE…
+     40|       expect(t.model.refusals.size).toBe(0);
+     41|       expect(t.s5?.growth.map((g) => [g.k, g.seeds, g.proposalsMade]))…
+       |                                                                        ^
+     42|         [1, 0, 0],
+     43|         [2, 0, 0],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |layout| test/growth/s5cd/draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for > seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's)
+AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ]
+
+- Expected
++ Received
+
+@@ -9,9 +9,9 @@
+      0,
+      0,
+    ],
+    [
+      3,
+-     0,
+-     0,
++     9,
++     9,
+    ],
+  ]
+
+ ❯ test/growth/s5cd/draws.test.ts:41:72
+     39|       const t = throughS5(sized(RIVER_BLUEPRINT, TEST_FRAME.areaHa, TE…
+     40|       expect(t.model.refusals.size).toBe(0);
+     41|       expect(t.s5?.growth.map((g) => [g.k, g.seeds, g.proposalsMade]))…
+       |                                                                        ^
+     42|         [1, 0, 0],
+     43|         [2, 0, 0],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 passed (15)
+   Start at  03:57:32
+   Duration  58.12s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-04/s15/reds/tree/packages__layout__test__growth__s5cd__draws.test.ts.json

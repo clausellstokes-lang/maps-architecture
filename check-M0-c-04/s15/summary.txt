@@ -1,0 +1,381 @@
+## MUTANTS: 47 verdicts; killed 45; survived 2; errors 0; not restored 0
+M1a    killed FAST | shares.test.ts > a round town on even ground, four roads a quarter turn apart, each with half the land of the one before 30 ha: 16, 8, 4 and 2 ha, the first two within a tenth a :: AssertionError: expected [ 465624.9645769247, …(46084) ] to deeply equal [ 584999.4748273885, …(46084) ] at shared (/home/user/maps-scr
+M1b    killed FAST | shares.test.ts > a round town on even ground, four roads a quarter turn apart, each with half the land of the one before 30 ha: 16, 8, 4 and 2 ha, the first two within a tenth a :: AssertionError: expected [ 312499.7374136944, …(46084) ] to deeply equal [ 584999.4748273885, …(46084) ] at shared (/home/user/maps-scr
+M1c    killed FAST | shares.test.ts > the rank and the weights the old roads come first whatever their numbers, then the larger number, then the earlier in the list :: AssertionError: expected [ 3, 5, 1, 2, 4, +0 ] to deeply equal [ 1, 2, +0, 3, 5, 4 ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat/packages/layout/test/grow
+M1c2   killed TOWN | towns-named.test.ts > flat towns by name CITY 3: each road has 0.561 of the one before, the first number of a stream of its own; of eight two are bare, the largest holds 0.40 :: AssertionError: expected false to be true // Object.is equality at /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat/packages/layout
+M1d    killed FAST | shares.test.ts > the numbers in a stage a road reads the number of its own place, also where the second of the list does not leave the town :: AssertionError: expected [ 2, 4, 3, +0 ] to deeply equal [ 3, 4, 2, +0 ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat/packages/layout/test/growth/s5ab/shares.t
+M1e    killed FAST | shares.test.ts > the rank and the weights eight roads, each half the one before, 30 ha and a floor of 3: five have none, and three share 17.1, 8.6 and 4.3 ha :: AssertionError: expected [ 1, 0.5, +0, +0 ] to deeply equal [ 1, 0.5, 0.25, +0 ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat/packages/layout
+M1f    killed TOWN | towns-named.test.ts > flat towns by name CITY 3: each road has 0.561 of the one before, the first number of a stream of its own; of eight two are bare, the largest holds 0.40 :: AssertionError: expected [ false, false, false, false, …(4) ] to deeply equal [ false, false, false, false, …(4) ] at /home/user/maps-scra
+M1g    killed FAST | shares.test.ts > the numbers in a stage a road reads the number of its own place, also where the second of the list does not leave the town :: AssertionError: expected [ 4, +0, 3, 2 ] to deeply equal [ 3, 4, 2, +0 ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat/packages/layout/test/growth/s5ab/shares.t
+M1h    killed FAST | shares.test.ts > the rank and the weights a node two roads share belongs to the earlier one, and a road left with none of its own does not leave :: AssertionError: expected [ 1, 2 ] to deeply equal [ +0, 2 ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat/packages/layout/test/growth/s5ab/shares.test.ts:7
+M2a    killed FAST | shares.test.ts > a round town on even ground, four roads a quarter turn apart, each with half the land of the one before with reaches and 30 ha asked no road comes near its own: :: AssertionError: expected [ Infinity, Infinity, …(46083) ] to deeply equal [ Infinity, Infinity, …(46083) ] at shared (/home/user/maps-s
+M2b    killed FAST | shares.test.ts > a round town on even ground, four roads a quarter turn apart, each with half the land of the one before with 200 ha asked each road ends at its reach, 1 200, 1  :: AssertionError: expected [ 1200, 900, 750, 675 ] to deeply equal [ 1200, 1024, 900, 812 ] at /home/user/maps-scratch/waves/check-M0-c-0
+M2c    SURVIVED
+M2d    killed FAST | shares.test.ts > a round town on even ground, four roads a quarter turn apart, each with half the land of the one before with reaches and 30 ha asked no road comes near its own: :: AssertionError: expected [ Infinity, Infinity, …(46083) ] to deeply equal [ Infinity, Infinity, …(46083) ] at shared (/home/user/maps-s
+M2e    killed FAST | shares.test.ts > a round town on even ground, four roads a quarter turn apart, each with half the land of the one before with reaches and 30 ha asked no road comes near its own: :: AssertionError: expected [ Infinity, Infinity, …(46083) ] to deeply equal [ Infinity, Infinity, …(46083) ] at shared (/home/user/maps-s
+M2f    killed TOWN | towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 flat 2 :: AssertionError: expected 230670707.590271 to be less than or equal to 5412658.773652742 at /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat/packages/layout/test/growth/s5ab/towns-case.ts:49:76
+M3a    killed FAST | wallside.test.ts > the rows of a round town with four gates every number 0 and 100 m each: four rows, one a stretch, counter-clockwise from the first road on, land and lane from t :: AssertionError: expected 4330 to be less than 2500 at /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat/packages/layout/test/gr
+M3b    killed FAST | top-up.test.ts > a stage with loose clusters a top-up asks for their land less, keeps them, their lanes and their mark, and grows no street in them again :: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat/packages/layout/test/growth/s5ab/top-up.test.ts:48:2
+M3c    killed TOWN | towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 flat 1 :: AssertionError: expected 339.9377332212712 to be less than 40 at /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat/packages/layout/test/growth/s5ab/towns-case.ts:61:100 at file:///home/user/maps
+M3d    killed FAST | given-lanes.test.ts > the lanes given to a stage are laid as they are, in their order, before the first street: class lane, a T on the road, an end :: AssertionError: expected [ …(2) ] to deeply equal [ …(2) ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat/packages/layout/test/growth/s5ab/given-lanes.te
+M3e    killed FAST | given-lanes.test.ts > the lanes given to a stage two that leave one point share its T, and one that runs across another way has an X there :: AssertionError: expected 12 to be 6 // Object.is equality at /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat/packages/layout/test/growth/s5ab/given-lanes.test.ts:66:3
+M3f    killed FAST | wallside.test.ts > the rows of a round town with four gates a stretch has a row where its number is under the town's chance, and with no chance none has :: AssertionError: expected [] to deeply equal [ [ +0, 'way:0' ], [ 2, 'way:3' ] ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat/packages/layout/test/
+M3g    killed FAST | wallside.test.ts > the rows of a round town with four gates a stretch has a row where its number is under the town's chance, and with no chance none has :: AssertionError: expected [ [ +0, 'way:0' ], [ 2, 'way:2' ] ] to deeply equal [ [ +0, 'way:0' ], [ 2, 'way:3' ] ] at /home/user/maps-scratch/waves/check-M0-c-04/
+M3h    killed FAST | wallside.test.ts > the rows of a round town with four gates the rows hold at most their share of the land asked for the stage: the last stretch's goes first :: AssertionError: expected [ 'share', 'share', null, null ] to deeply equal [ null, null, 'share', 'share' ] at /home/user/maps-scratch/waves/check-M0-c-04/s1
+M3i    killed TOWN | towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 flat 7 :: AssertionError: expected 1001341873.1257573 to be less than or equal to 831639822.8081284 at /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat/packages/layout/test/growth/s5ab/towns-case.ts:64:2
+M3j    killed FAST | wallside.test.ts > the rows of a round town with four gates every number 0 and 100 m each: four rows, one a stretch, counter-clockwise from the first road on, land and lane from t :: AssertionError: expected 1000 to be 3000 // Object.is equality at /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat/packages/la
+M3k    killed FAST | wallside.test.ts > the rows of a round town with four gates a stretch with 50 m of free face has none, whatever length was drawn, and one with 80 m has it :: AssertionError: expected [ Array(1) ] to deeply equal [] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat/packages/layout/test/growth/s5ab/wallside.
+M3l    killed FAST | wallside.test.ts > the rows of a round town with four gates a road that runs along the face before it turns in: the lane leaves it by the shortest way, 15 m clear of it :: AssertionError: expected 2461.246848390563 to be less than 3 at /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat/packages/layout/test/gro
+M4a    killed FAST | clusters.test.ts > what a row's numbers say, the town not asked 0.2 on the left and 0.8 on the right: 29 m to 0.35 of it and 37 m beyond, 41 m to 0.65 and 33 m beyond :: AssertionError: expected [ 2900, 0.35, 3700 ] to deeply equal [ 4100, 0.65, 3300 ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat/pack
+M4b    killed FAST | clusters.test.ts > what a row's numbers say, the town not asked 0.5 everywhere: both sides 35 m deep in their first half and 41 m in the second, the right one whole, the left one  :: AssertionError: expected [ 3500, 0.5, 3500, 3500 ] to deeply equal [ 3500, 0.5, 4100, 3800 ] at /home/user/maps-scratch/waves/check-M
+M4c    killed FAST | clusters.test.ts > what a row's numbers say, the town not asked 0.2 on the left and 0.8 on the right: 29 m to 0.35 of it and 37 m beyond, 41 m to 0.65 and 33 m beyond :: AssertionError: expected [ 2900, 0.5, 3700 ] to deeply equal [ 2900, 0.35, 3700 ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat/packa
+M4d    killed FAST | clusters.test.ts > what a row's numbers say, the town not asked 0.5 everywhere: both sides 35 m deep in their first half and 41 m in the second, the right one whole, the left one  :: AssertionError: expected [ { from: +0, part: 1 }, …(1) ] to deeply equal [ { from: +0, part: 1 }, …(1) ] at /home/user/maps-scratch/w
+M4e    killed FAST | clusters.test.ts > what a row's numbers say, the town not asked 0 and 1 for the lane's turn and its bend: 20 degrees to the right at the knee, 25 to the left in the middle of the  :: AssertionError: expected [ +0, +0 ] to deeply equal [ -20, 25 ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat/packages/l
+M4f    killed TOWN | towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 flat 1 :: AssertionError: expected 913884822.8793259 to be less than or equal to 5412658.773652742 at /home/user/maps-scratch/waves/check-M0-c-04/s15/m1/plat/packages/layout/test/growth/s5ab/towns-case.ts:49:76
+M4g    killed FAST | clusters.test.ts > on a round town with four gate roads 60 ha asked, every side with land: four clusters, each clear of the town, the roads and one another :: AssertionError: seed 1: [{"row":1,"kind":"wedge","why":"the lane barred"},{"row":2,"kind":"wedge","why":"the lane barred"},{"row":3,"kind":"wedge","why":"the
+M4h    killed FAST | clusters.test.ts > on a round town with four gate roads a side lane that leaves its road inside a suburb has its plots 60 m or more beyond that suburb's flank :: TypeError: Cannot read properties of undefined (reading 'kind') at /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat/packages/layout/test/growth/s5a
+M4i    killed FAST | top-up.test.ts > the land S5c grows a stage with loose clusters in is the edge and the rings: seeds in both, the bounds of both, and both an edge that no street passes; a rim ha :: AssertionError: expected 166 to be greater than 166 at /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat/packages/layout/test/gro
+M4j    killed TOWN | towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 flat 1 :: AssertionError: expected 118499.16793800706 to be less than or equal to 114077.45814705954 at /home/user/maps-scratch/waves/check-M0-c-04/s15/m2/plat/packages/layout/test/growth/s5ab/towns-case.ts:69:
+M4k1   SURVIVED
+M4l    killed FAST | clusters.test.ts > what a row's numbers say, the town not asked one side of the town in three has nothing; where all have nothing the spare number's has all :: AssertionError: expected [ 1, 1, 1, 1, 1, 1 ] to deeply equal [ +0, +0, 0.25, 0.5, 1, +0 ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat/packag
+M4m    killed FAST | top-up.test.ts > the land S5c grows a stage with loose clusters in a street that leaves its ring is cut at the ring :: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat/packages/layout/test/growth/s5ab/top-up.test.ts:88:24 at file:///home/user/maps-scratch/wa
+M4n    killed FAST | top-up.test.ts > a stage with loose clusters is not short for their land: the demand that stands in is its quota less theirs :: AssertionError: expected 'grown' to be 'none' // Object.is equality at town (/home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat/packages/layout/test/growth/s5ab/top-up.test.ts:18:41) 
+M4o    killed TOWN | towns-flat.test.ts > flat CITY 1 to 10, their walls drawn, S1 to S6 flat 1 :: AssertionError: expected [ { x: 143453, y: 19554 }, …(7) ] to deeply equal [] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat/packages/layout/test/growth/s5ab/towns-case.ts:113:59 at file:/
+M4p    killed FAST | top-up.test.ts > a stage with loose clusters a top-up asks for their land less, keeps them, their lanes and their mark, and grows no street in them again :: AssertionError: expected 504770126.7072377 to be less than or equal to 10825317.547305483 at /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat/packages/l
+M5a1   killed FAST | top-up.test.ts > the land S5c grows a stage with loose clusters in a street that leaves its ring is cut at the ring :: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat/packages/layout/test/growth/s5ab/top-up.test.ts:88:24 at file:///home/user/maps-scratch/wa
+M5a2   killed FAST | clusters.test.ts > the ground and the lanes a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too :: AssertionError: expected { row: 1, kind: 'wedge', …(1) } to match object { row: +0, why: 'at a lane' } (1 matching property omitted from actual) at Proxy.<anonymous> (file:/
+M5b    killed FAST | clusters.test.ts > the ground and the lanes no sharp corner at the road: a lane whose road bends after it, so that 15 m out it stands under 10 m from it, is not laid :: AssertionError: expected [ { row: +0, kind: 'gate', …(10) } ] to deeply equal [] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat/package
+M5c    killed FAST | clusters.test.ts > a later main road takes a cluster away through its land, within 15 m of it, or across its lane alone; a road farther off leaves it :: AssertionError: expected [ null, null ] to deeply equal [ 'road', null ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/m3/plat/packages/layout/test/growth/s5a
+
+## NEAR (tools/session/near.sh, full strength): rc 1
+near rc=1: 78 of 78 files, 774 tests passed, 37 failed, seed 781420246, strength full
+  red: packages/layout/test/growth/s5ab/held-coarse.test.ts > towns whose second wall was refused for its edge com
+
+## NEAR REDS: 37 (alone = the file run alone at NEAR's seed in the tree; plain = the same in the mirror with the plain cells; j3b = on the base list by file and title)
+- packages/layout/test/growth/s5ab/held-coarse.test.ts > towns whose second wall was refused for its edge commit S5 (C-0475 (2); N-92) relief-60 coarse seed 197: S5 commits, every walled stage's boundary holding the wall before it, the wall on its course
+    alone: failed | plain: failed | j3b: yes
+    near: TypeError: .toMatch() expects to receive a string, but got object at Proxy.<anonymous> (file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@types+node@24.12.4_esbuild@0.28.2_tsx@4.23.15_/node_modules/vitest/
+    plain says: TypeError: .toMatch() expects to receive a string, but got object at Proxy.<anonymous> (file:///home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.
+- packages/layout/test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) RIVER at the test size, seed 2: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes nearer to 
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected undefined to be 15000 // Object.is equality at /home/user/maps-architecture/plat/packages/layout/test/growth/s5ab/held.test.ts:78:30 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8
+    plain says: AssertionError: expected undefined to be 15000 // Object.is equality at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5ab/held.test.ts:78:30 at file:///home/user/
+- packages/layout/test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) relief-60 default at CITY, seed 156: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone comes neare
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected 601.6715933408498 to be greater than 800 at /home/user/maps-architecture/plat/packages/layout/test/growth/s5ab/held.test.ts:86:44 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.
+    plain says: AssertionError: expected 601.6715933408498 to be greater than 800 at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5ab/held.test.ts:86:44 at file:///home/user/map
+- packages/layout/test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) relief-60 default at the test size, seed 12: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone cro
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected 0 to be greater than 0 at /home/user/maps-architecture/plat/packages/layout/test/growth/s5ab/held.test.ts:85:56 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@types+node@24.1
+    plain says: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5ab/held.test.ts:85:56 at file:///home/user/maps-scratch/waves/ch
+- packages/layout/test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) the small river frame, seed 9: stage 2's edge holds stage 1's wall and keeps off it, and its wall stands on its course (the selection alone crosses that wall
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected 0 to be greater than 0 at /home/user/maps-architecture/plat/packages/layout/test/growth/s5ab/held.test.ts:85:56 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@types+node@24.1
+    plain says: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5ab/held.test.ts:85:56 at file:///home/user/maps-scratch/waves/ch
+- packages/layout/test/growth/s5ab/later-course.test.ts > where the course is not taken the stage is traced on its edge two gates of one road that find the same crossing, relief-3000 at CITY, seed 11: a gate each, on the edge
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected { laid: false, …(3) } to match object { laid: false, …(1) } (2 matching properties omitted from actual) at Proxy.<anonymous> (file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@type
+    plain says: AssertionError: expected { laid: false, …(3) } to match object { laid: false, …(1) } (2 matching properties omitted from actual) at Proxy.<anonymous> (file:///home/user/maps-scratch/waves/check-M0-c-0
+- packages/layout/test/growth/s5ab/later-towns.test.ts > later stages of whole towns (M0-c-04 S9) the flat town that fills its frame (240 ha, 220 ha walled), seeds 1 to 30: none is refused, every wall inside the next edge
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: seed 1: expected [ Array(1) ] to deeply equal [] at /home/user/maps-architecture/plat/packages/layout/test/growth/s5ab/later-towns.test.ts:87:108 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vi
+    plain says: AssertionError: seed 1: expected [ Array(1) ] to deeply equal [] at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5ab/later-towns.test.ts:87:108 at file:///home/u
+- packages/layout/test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report
+    alone: failed | plain: passed | j3b: yes
+    near: AssertionError: expected 688941591.2283895 to be close to 793979824.329613, received difference is 105038233.10122347, but expected 50 at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/capacity.test.ts:59:35 at file:///home/user/maps-archit
+    plain says: 
+- packages/layout/test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) seed 1 {}: every stage within 5 %, no top-up, a whole report
+    alone: failed | plain: passed | j3b: yes
+    near: AssertionError: expected 9014158545.623436 to be close to 9777258791.419231, received difference is 763100245.7957954, but expected 50 at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/capacity.test.ts:59:35 at file:///home/user/maps-archit
+    plain says: 
+- packages/layout/test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: every stage within 5 %, no top-up, a whole report
+    alone: failed | plain: passed | j3b: yes
+    near: AssertionError: expected 720357724.9047571 to be close to 803248248.1594441, received difference is 82890523.25468695, but expected 50 at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/capacity.test.ts:59:35 at file:///home/user/maps-archit
+    plain says: 
+- packages/layout/test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293)
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected 0 to be greater than 0 at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/capacity.test.ts:104:44 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@types+node
+    plain says: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5cd/capacity.test.ts:104:44 at file:///home/user/maps-scratch/wav
+- packages/layout/test/growth/s5cd/capacity.test.ts > the top-up (F-BUDGET-STAGE) an unwalled stage short by > 5 % takes ONE top-up: its level set grows, S5c grows the rim, the remainder is reported
+    alone: failed | plain: passed | j3b: no
+    near: AssertionError: expected 179159005.4079044 to be less than or equal to 10825317.547305483 at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/capacity.test.ts:186:62 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_
+    plain says: 
+- packages/layout/test/growth/s5cd/city.test.ts > S5 on the flat fixture seed 1 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in their stage, no wall crossed, records = arena
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected false to be true // Object.is equality at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/city.test.ts:44:101 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2
+    plain says: AssertionError: expected false to be true // Object.is equality at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5cd/city.test.ts:44:101 at file:///home/user/maps
+- packages/layout/test/growth/s5cd/city.test.ts > S5 on the flat fixture seed 1 {}: streets in their stage, no wall crossed, records = arena
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected false to be true // Object.is equality at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/city.test.ts:44:101 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2
+    plain says: AssertionError: expected false to be true // Object.is equality at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5cd/city.test.ts:44:101 at file:///home/user/maps
+- packages/layout/test/growth/s5cd/city.test.ts > S5 on the flat fixture seed 2 {"frameAreaHa":400,"walledHa":60,"rings":{"walls":2,"growth":1.6}}: streets in their stage, no wall crossed, records = arena
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected false to be true // Object.is equality at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/city.test.ts:44:101 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2
+    plain says: AssertionError: expected false to be true // Object.is equality at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5cd/city.test.ts:44:101 at file:///home/user/maps
+- packages/layout/test/growth/s5cd/draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's)
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/draws.test.ts:41:72 at file:///home/user/maps-architecture/plat/node_mo
+    plain says: AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/gr
+- packages/layout/test/growth/s5cd/draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's)
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/draws.test.ts:41:72 at file:///home/user/maps-architecture/plat/node_mo
+    plain says: AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/gr
+- packages/layout/test/growth/s5cd/draws.test.ts > Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's)
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/draws.test.ts:41:72 at file:///home/user/maps-architecture/plat/node_mo
+    plain says: AssertionError: expected [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] to deeply equal [ [ 1, +0, +0 ], [ 2, +0, +0 ], …(1) ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/gr
+- packages/layout/test/growth/s5cd/edge.test.ts > the towns whose streets went out into the fields (Q345) flat CITY, seed 31: no street of the last stage stands more than 5 m outside its edge and the last wall
+    alone: failed | plain: passed | j3b: no
+    near: AssertionError: expected [ [ 83307, 45597 ], …(30) ] to deeply equal [] at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/edge.test.ts:273:143 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_v
+    plain says: 
+- packages/layout/test/growth/s5cd/edge.test.ts > the towns whose streets went out into the fields (Q345) flat CITY, seed 86: no street of the last stage stands more than 5 m outside its edge and the last wall
+    alone: failed | plain: passed | j3b: no
+    near: AssertionError: expected [ [ 59043, 21909 ], …(32) ] to deeply equal [] at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/edge.test.ts:273:143 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_v
+    plain says: 
+- packages/layout/test/growth/s5cd/prune.test.ts > the prune and trim on the CITY town (frame 900 ha) seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected 30192.26915950505 to be less than 2 at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/prune.test.ts:101:21 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@
+    plain says: AssertionError: expected 4.549907567808802 to be less than 2 at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5cd/prune.test.ts:101:21 at file:///home/user/maps-s
+- packages/layout/test/growth/s5cd/prune.test.ts > the prune and trim on the CITY town (frame 900 ha) seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries
+    alone: failed | plain: passed | j3b: no
+    near: AssertionError: expected 24011.349691343883 to be less than 2 at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/prune.test.ts:101:21 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_
+    plain says: 
+- packages/layout/test/growth/s5cd/rim.test.ts > S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for four times its land) the trim cuts each at the GROWN boundary and leaves none provisional; the prune then takes the short dangling ones
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected [ …(10) ] to deeply equal [ …(7) ] at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/rim.test.ts:115:19 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@typ
+    plain says: AssertionError: way:51: expected 3504.6924258770555 to be close to 3505.5807178112477, received difference is 0.8882919341922388, but expected 5e-7 at /home/user/maps-scratch/waves/check-M0-c-04/s15/P
+- packages/layout/test/growth/s5cd/rim.test.ts > S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for four times its land) the trim runs on the rim's record, which holds provisional streets, each on its own one-armed `end` row
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected [ 'way:49', 'way:50', 'way:52', …(7) ] to deeply equal [ 'way:22', 'way:23', 'way:24', …(4) ] at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/rim.test.ts:69:52 at file:///home/user/maps-architecture/plat/node_modu
+    plain says: AssertionError: expected [ 'way:47', 'way:48', 'way:49', …(30) ] to deeply equal [ 'way:22', 'way:23', 'way:24', …(4) ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/g
+- packages/layout/test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) seed 28: way:23
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected [ undefined, undefined ] to deeply equal [ 59826, 9609 ] at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/rim.test.ts:139:43 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@2
+    plain says: AssertionError: expected [ undefined, undefined ] to deeply equal [ 59826, 9609 ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5cd/rim.test.ts:139:43 at file:
+- packages/layout/test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) seed 31: `way:55`, a lane that the trim cuts to 32 cm, stays: for their length secondaries alone are pruned (N-s8c-4)
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected undefined to deeply equal { x: 61851, y: -7252 } at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/rim.test.ts:160:77 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_v
+    plain says: AssertionError: expected undefined to deeply equal { x: 61851, y: -7252 } at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5cd/rim.test.ts:160:77 at file:///home/
+- packages/layout/test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) seed 54: way:23
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected [ undefined, undefined ] to deeply equal [ -55601, 19040 ] at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/rim.test.ts:139:43 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node
+    plain says: AssertionError: expected [ undefined, undefined ] to deeply equal [ -55601, 19040 ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5cd/rim.test.ts:139:43 at fil
+- packages/layout/test/growth/s5cd/seeds.test.ts > Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected 49 to be +0 // Object.is equality at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/seeds.test.ts:156:27 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@ty
+    plain says: AssertionError: expected 59 to be +0 // Object.is equality at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5cd/seeds.test.ts:156:27 at file:///home/user/maps-scr
+- packages/layout/test/growth/s5cd/seeds.test.ts > Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect seed 3: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected 44 to be +0 // Object.is equality at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/seeds.test.ts:156:27 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@ty
+    plain says: AssertionError: expected 48 to be +0 // Object.is equality at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5cd/seeds.test.ts:156:27 at file:///home/user/maps-scr
+- packages/layout/test/growth/s5cd/seeds.test.ts > Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect seed 6: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected 67 to be +0 // Object.is equality at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/seeds.test.ts:156:27 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@ty
+    plain says: AssertionError: expected 59 to be +0 // Object.is equality at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5cd/seeds.test.ts:156:27 at file:///home/user/maps-scr
+- packages/layout/test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected 1415.682519371946 to be close to 3013.81, received difference is 1598.127480628054, but expected 0.05 at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/trim.test.ts:541:73 at file:///home/user/maps-architecture/plat
+    plain says: AssertionError: expected 1003.0611717574031 to be close to 3013.81, received difference is 2010.7488282425968, but expected 0.05 at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layo
+- packages/layout/test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the 
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected [ 43, 15 ] to deeply equal [ 13, 11 ] at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/trim.test.ts:511:55 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_
+    plain says: AssertionError: expected [ 62, 26 ] to deeply equal [ 13, 11 ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5cd/trim.test.ts:511:55 at file:///home/user/maps-
+- packages/layout/test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected [ 33, 17 ] to deeply equal [ 9, 9 ] at /home/user/maps-architecture/plat/packages/layout/test/growth/s5cd/trim.test.ts:511:55 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@t
+    plain says: AssertionError: expected [ 70, 36 ] to deeply equal [ 9, 9 ] at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/growth/s5cd/trim.test.ts:511:55 at file:///home/user/maps-sc
+- packages/layout/test/pipeline/base/run.test.ts > S3's commits take S1's water: a stage-1 trace across the river gates it (C-0087; C-0264 (3)) river from the north at seed 1: the trace crosses the river and S3 commits its water gates on S1’s river body
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected 0 to be greater than 0 at /home/user/maps-architecture/plat/packages/layout/test/pipeline/base/run.test.ts:564:38 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@types+node@24
+    plain says: AssertionError: expected 0 to be greater than 0 at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/pipeline/base/run.test.ts:564:38 at file:///home/user/maps-scratch/waves/
+- packages/layout/test/pipeline/base/run.test.ts > S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features come in the order the bridges reach S6, and follow it reversed
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected undefined to be 'bridge:8' // Object.is equality at /home/user/maps-architecture/plat/packages/layout/test/pipeline/base/run.test.ts:386:23 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4
+    plain says: AssertionError: expected undefined to be 'bridge:8' // Object.is equality at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/pipeline/base/run.test.ts:386:23 at file:///hom
+- packages/layout/test/pipeline/base/run.test.ts > the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) flat: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected false to be true // Object.is equality at /home/user/maps-architecture/plat/packages/layout/test/pipeline/base/run.test.ts:152:75 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.
+    plain says: AssertionError: expected false to be true // Object.is equality at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/pipeline/base/run.test.ts:152:75 at file:///home/user/map
+- packages/layout/test/pipeline/base/run.test.ts > the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) river: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form
+    alone: failed | plain: failed | j3b: yes
+    near: AssertionError: expected false to be true // Object.is equality at /home/user/maps-architecture/plat/packages/layout/test/pipeline/base/run.test.ts:152:75 at file:///home/user/maps-architecture/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.
+    plain says: AssertionError: expected false to be true // Object.is equality at /home/user/maps-scratch/waves/check-M0-c-04/s15/P/plat/packages/layout/test/pipeline/base/run.test.ts:152:75 at file:///home/user/map
+
+## RED IN THE PLAIN MIRROR ONLY (green in NEAR): 0
+
+## RED IN NEAR, GREEN ALONE (load flakes): 0
+
+## SCAN TESTS (J812) at PLAT_FUZZ_RUNS=1000: rc 0
+RUN  v5.0.3 /home/user/maps-architecture/plat
+
+
+ Test Files  2 passed (2)
+      Tests  24 passed (24)
+   Start at  03:42:40
+   Duration  47.82s (tests 86%, transform 11%, import 3%)
+
+## CENSUS census-tree: 86 records; exit codes {'0': 86}
+- flat S6: 16 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 16; folded 0; capped 0; given lanes refused 0
+    asked ha (120.268, 80.127, 171.718); land short > 1 ha 3; largest part (0.489, 0.279, 0.765); two largest (0.754, 0.534, 0.894); bare gates (3.0, 0, 4); bare with land 0; weighed without land 0; beyond reach 1; rank order broken 0
+    rows 40 on 16 towns, dropped 1; length m (179.963, 65.641, 381.485); rows part of asked (0.027, 0.008, 0.066); row lane off the edge m (max) 11.008816515214862
+    clusters standing 112 ((7.0, 6, 8) a town), left for a later road 5; part of asked (0.09, 0.059, 0.132); ha each (1.381, 0.399, 4.67); kinds {'road': 25, 'fork': 27, 'wedge': 38, 'gate': 22}; large 22
+    least m: ring-outline 53.03058127105626; ring-wall 70.40737543763288; ring-ring 93.12189484755989; lane-lane 40.94263063303015; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.2337824213474331; off the edge alone m (max) 1293.7582567465995
+    clusters in S6: 112 rings; districts a ring {1: 61, 2: 51}; unowned points 1 of 2597; two-district rings under 2 ha: 33 of 94
+- flat:240 S6: 4 towns; refused (bugs) 1; threw 0; with warnings 0; ribbons 3; folded 0; capped 3; given lanes refused 0
+    8: ['S5 E_SELF_INTERSECT']
+    asked ha (156.969, 103.955, 172.525); land short > 1 ha 3; largest part (0.896, 0.564, 1); two largest (1, 0.987, 1); bare gates (1, 1, 3); bare with land 0; weighed without land 13; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0; off the edge alone m (max) 0
+- flat:300 S6: 4 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 4; folded 0; capped 4; given lanes refused 0
+    asked ha (136.773, 103.955, 172.525); land short > 1 ha 4; largest part (0.413, 0.324, 0.548); two largest (0.647, 0.63, 0.738); bare gates (1.0, 1, 3); bare with land 0; weighed without land 5; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0.0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.005680009463430811; off the edge alone m (max) 0.005680009463430811
+- flat:400 S6: 4 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 4; folded 0; capped 1; given lanes refused 0
+    asked ha (136.773, 103.955, 172.525); land short > 1 ha 1; largest part (0.287, 0.259, 0.363); two largest (0.486, 0.444, 0.614); bare gates (1.0, 1, 3); bare with land 0; weighed without land 0; beyond reach 0; rank order broken 0
+    rows 2 on 1 towns, dropped 0; length m (200.0, 130, 270); rows part of asked (0.0, 0.0, 0.024); row lane off the edge m (max) 0.0297262936254355
+    clusters standing 2 ((0.5, 0, 1) a town), left for a later road 0; part of asked (0.006, 0.0, 0.013); ha each (1.403, 1.272, 1.535); kinds {'fork': 1, 'gate': 1}; large 0
+    least m: ring-outline 68.29474938431214; ring-wall 84.00881225862655; ring-ring None; lane-lane 876.0824555942208; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.06618585694251528; off the edge alone m (max) 259.8247232270247
+    clusters in S6: 2 rings; districts a ring {1: 1, 2: 1}; unowned points 0 of 42; two-district rings under 2 ha: 1 of 2
+- relief-60 S6: 13 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 13; folded 0; capped 0; given lanes refused 0
+    asked ha (120.26, 80.127, 170.676); land short > 1 ha 5; largest part (0.408, 0.23, 0.643); two largest (0.697, 0.457, 0.858); bare gates (2, 0, 4); bare with land 0; weighed without land 0; beyond reach 0; rank order broken 0
+    rows 30 on 13 towns, dropped 0; length m (179.963, 65.641, 381.485); rows part of asked (0.033, 0.005, 0.071); row lane off the edge m (max) 8.2385662803903
+    clusters standing 86 ((6, 6, 8) a town), left for a later road 6; part of asked (0.077, 0.038, 0.142); ha each (1.199, 0.419, 4.171); kinds {'road': 16, 'fork': 24, 'wedge': 33, 'gate': 13}; large 9
+    least m: ring-outline 61.03512693267298; ring-wall 82.30749231174359; ring-ring 96.43199313505866; lane-lane 42.07523380802536; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.26837322580575335; off the edge alone m (max) 1231.7898132392554
+    clusters in S6: 86 rings; districts a ring {1: 48, 2: 38}; unowned points 0 of 1680; two-district rings under 2 ha: 31 of 79
+- relief-60:test S6: 20 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 20; folded 0; capped 0; given lanes refused 0
+    asked ha (16.713, 10.946, 23.543); land short > 1 ha 0; largest part (0.545, 0.355, 0.809); two largest (0.939, 0.686, 1); bare gates (1.5, 1, 2); bare with land 0; weighed without land 0; beyond reach 0; rank order broken 0
+    rows 10 on 9 towns, dropped 10; length m (192.869, 71.759, 339.931); rows part of asked (0.0, 0.0, 0.074); row lane off the edge m (max) 11.07770096744773
+    clusters standing 37 ((2.0, 1, 2) a town), left for a later road 0; part of asked (0.122, 0.08, 0.144); ha each (1.084, 0.442, 1.698); kinds {'road': 11, 'wedge': 12, 'gate': 6, 'fork': 8}; large 3
+    least m: ring-outline 101.53457916436243; ring-wall 100.99666586141008; ring-ring 130.24128402468273; lane-lane 349.62821539458173; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.16391246855085803; off the edge alone m (max) 1009.5162273089026
+    clusters in S6: 37 rings; districts a ring {1: 19, 2: 18}; unowned points 0 of 570; two-district rings under 2 ha: 18 of 37
+- river S6: 13 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 13; folded 0; capped 0; given lanes refused 0
+    asked ha (120.26, 80.127, 170.676); land short > 1 ha 4; largest part (0.394, 0.256, 0.734); two largest (0.658, 0.467, 0.906); bare gates (3, 0, 4); bare with land 0; weighed without land 0; beyond reach 1; rank order broken 0
+    rows 30 on 13 towns, dropped 0; length m (155.0, 71.759, 369.604); rows part of asked (0.031, 0.01, 0.056); row lane off the edge m (max) 9.791237927712318
+    clusters standing 88 ((7, 4, 8) a town), left for a later road 6; part of asked (0.092, 0.048, 0.126); ha each (1.374, 0.419, 4.564); kinds {'road': 17, 'wedge': 31, 'fork': 25, 'gate': 15}; large 16
+    least m: ring-outline 60.31442991632926; ring-wall 65.49868916600961; ring-ring 84.68160425972101; lane-lane 31.045151109478024; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.25786538640404266; off the edge alone m (max) 1169.189357845854
+    clusters in S6: 88 rings; districts a ring {1: 47, 2: 41}; unowned points 0 of 1975; two-district rings under 2 ha: 27 of 74
+- river:240 S6: 4 towns; refused (bugs) 1; threw 0; with warnings 0; ribbons 3; folded 0; capped 3; given lanes refused 0
+    8: ['S5 E_SELF_INTERSECT']
+    asked ha (156.969, 103.955, 172.525); land short > 1 ha 3; largest part (1, 0.59, 1); two largest (1, 0.987, 1); bare gates (1, 1, 3); bare with land 0; weighed without land 14; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0; off the edge alone m (max) 0
+- river:300 S6: 4 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 4; folded 0; capped 4; given lanes refused 0
+    asked ha (136.773, 103.955, 172.525); land short > 1 ha 4; largest part (0.386, 0.326, 0.63); two largest (0.737, 0.64, 0.92); bare gates (1.0, 1, 3); bare with land 0; weighed without land 4; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0.0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.004859771865733394; off the edge alone m (max) 0.004859771865733394
+- river:400 S6: 4 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 4; folded 0; capped 1; given lanes refused 0
+    asked ha (136.773, 103.955, 172.525); land short > 1 ha 2; largest part (0.275, 0.255, 0.522); two largest (0.535, 0.508, 0.723); bare gates (1.0, 1, 3); bare with land 0; weighed without land 0; beyond reach 0; rank order broken 0
+    rows 1 on 1 towns, dropped 0; length m (386.99, 386.99, 386.99); rows part of asked (0.0, 0.0, 0.019); row lane off the edge m (max) 0
+    clusters standing 0 ((0.0, 0, 0) a town), left for a later road 1; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.09758737026857371; off the edge alone m (max) 0.09758737026857371
+
+## CENSUS census-s8: 10 records; exit codes {'0': 10}
+- flat S8: 5 towns; refused (bugs) 0; threw 0; with warnings 5; ribbons 5; folded 0; capped 0; given lanes refused 0
+    11: {'S8': {'W_CUT_SLID': 107, 'W_DEEP_SPINE_REFUSED': 515}}
+    12: {'S8': {'W_CUT_SLID': 117, 'W_DEEP_SPINE_REFUSED': 361}}
+    13: {'S8': {'W_CUT_SLID': 19, 'W_DEEP_SPINE_REFUSED': 353}}
+    14: {'S8': {'W_CUT_SLID': 31, 'W_DEEP_SPINE_REFUSED': 505}}
+    15: {'S8': {'W_CUT_SLID': 55, 'W_DEEP_SPINE_REFUSED': 398}}
+    asked ha (120.276, 80.468, 139.084); land short > 1 ha 1; largest part (0.355, 0.279, 0.567); two largest (0.582, 0.534, 0.75); bare gates (1, 0, 3); bare with land 0; weighed without land 0; beyond reach 0; rank order broken 0
+    rows 11 on 5 towns, dropped 0; length m (144.226, 71.759, 381.485); rows part of asked (0.022, 0.015, 0.057); row lane off the edge m (max) 6.942588831924053
+    clusters standing 34 ((7, 6, 8) a town), left for a later road 3; part of asked (0.091, 0.074, 0.109); ha each (1.305, 0.493, 4.251); kinds {'road': 5, 'fork': 11, 'wedge': 11, 'gate': 7}; large 6
+    least m: ring-outline 53.03058127105626; ring-wall 78.37333791353105; ring-ring 193.59612909353328; lane-lane 40.94263063303015; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.1742737728211267; off the edge alone m (max) 942.3014741578197
+    clusters in S6: 34 rings; districts a ring {1: 19, 2: 15}; unowned points 0 of 746; two-district rings under 2 ha: 10 of 29
+- relief-60 S8: 2 towns; refused (bugs) 0; threw 0; with warnings 2; ribbons 2; folded 0; capped 0; given lanes refused 0
+    11: {'S8': {'W_CUT_SLID': 76, 'W_DEEP_SPINE_REFUSED': 491}}
+    12: {'S8': {'W_CUT_SLID': 12, 'W_DEEP_SPINE_REFUSED': 351}}
+    asked ha (112.953, 89.138, 136.767); land short > 1 ha 1; largest part (0.326, 0.23, 0.422); two largest (0.623, 0.457, 0.788); bare gates (1.5, 0, 3); bare with land 0; weighed without land 0; beyond reach 0; rank order broken 0
+    rows 4 on 2 towns, dropped 0; length m (180.565, 71.759, 300); rows part of asked (0.036, 0.013, 0.059); row lane off the edge m (max) 3.6116042996385325
+    clusters standing 13 ((6.5, 6, 7) a town), left for a later road 2; part of asked (0.11, 0.078, 0.142); ha each (1.492, 0.981, 4.171); kinds {'road': 5, 'fork': 3, 'wedge': 3, 'gate': 2}; large 2
+    least m: ring-outline 65.57593842256472; ring-wall 82.30749231174359; ring-ring 171.50122827548498; lane-lane 327.7387404625825; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.26837322580575335; off the edge alone m (max) 842.6168387826106
+    clusters in S6: 13 rings; districts a ring {1: 6, 2: 7}; unowned points 0 of 330; two-district rings under 2 ha: 5 of 11
+- river S8: 3 towns; refused (bugs) 0; threw 0; with warnings 3; ribbons 3; folded 0; capped 0; given lanes refused 0
+    11: {'S8': {'W_CUT_SLID': 19, 'W_DEEP_SPINE_REFUSED': 474}}
+    12: {'S8': {'W_DEEP_SPINE_REFUSED': 322}}
+    13: {'S8': {'W_DEEP_SPINE_REFUSED': 332}}
+    asked ha (89.138, 80.468, 136.767); land short > 1 ha 1; largest part (0.394, 0.256, 0.534); two largest (0.658, 0.467, 0.76); bare gates (2, 0, 3); bare with land 0; weighed without land 0; beyond reach 0; rank order broken 0
+    rows 8 on 3 towns, dropped 0; length m (131.711, 71.759, 369.604); rows part of asked (0.042, 0.02, 0.046); row lane off the edge m (max) 7.4504248348575075
+    clusters standing 20 ((7, 5, 8) a town), left for a later road 1; part of asked (0.098, 0.061, 0.126); ha each (1.45, 0.493, 4.158); kinds {'road': 6, 'wedge': 6, 'fork': 5, 'gate': 3}; large 2
+    least m: ring-outline 70.26913371485931; ring-wall 131.70747669417474; ring-ring 84.68160425972101; lane-lane 65.44044380628175; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.25786538640404266; off the edge alone m (max) 1169.189357845854
+    clusters in S6: 20 rings; districts a ring {1: 9, 2: 11}; unowned points 0 of 428; two-district rings under 2 ha: 9 of 18
+
+## CENSUS census-plain: 86 records; exit codes {'0': 86}
+- flat S6: 16 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 16; folded 0; capped 0; given lanes refused 0
+    asked ha (120.268, 80.127, 171.718); land short > 1 ha 0; largest part (0.2, 0.151, 0.359); two largest (0.372, 0.296, 0.55); bare gates (0.0, 0, 0); bare with land 0; weighed without land 0; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0.0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.22612553612665312; off the edge alone m (max) 0.22612553612665312
+- flat:240 S6: 4 towns; refused (bugs) 1; threw 0; with warnings 0; ribbons 3; folded 0; capped 3; given lanes refused 0
+    8: ['S5 E_SELF_INTERSECT']
+    asked ha (156.969, 103.955, 172.525); land short > 1 ha 3; largest part (0.947, 0.564, 1); two largest (1, 1, 1); bare gates (0, 0, 0); bare with land 0; weighed without land 19; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0; off the edge alone m (max) 0
+- flat:300 S6: 4 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 4; folded 0; capped 4; given lanes refused 0
+    asked ha (136.773, 103.955, 172.525); land short > 1 ha 4; largest part (0.313, 0.301, 0.423); two largest (0.612, 0.508, 0.635); bare gates (0.0, 0, 0); bare with land 0; weighed without land 4; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0.0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.005680009463430811; off the edge alone m (max) 0.005680009463430811
+- flat:400 S6: 4 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 4; folded 0; capped 1; given lanes refused 0
+    asked ha (136.773, 103.955, 172.525); land short > 1 ha 1; largest part (0.23, 0.204, 0.297); two largest (0.435, 0.383, 0.488); bare gates (0.0, 0, 0); bare with land 0; weighed without land 0; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0.0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.062365135212496654; off the edge alone m (max) 0.062365135212496654
+- relief-60 S6: 13 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 13; folded 0; capped 0; given lanes refused 0
+    asked ha (120.26, 80.127, 170.676); land short > 1 ha 0; largest part (0.208, 0.154, 0.365); two largest (0.382, 0.297, 0.566); bare gates (0, 0, 0); bare with land 0; weighed without land 0; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.2542860868964254; off the edge alone m (max) 0.2542860868964254
+- relief-60:test S6: 20 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 20; folded 0; capped 0; given lanes refused 0
+    asked ha (16.713, 10.946, 23.543); land short > 1 ha 0; largest part (0.317, 0.272, 0.441); two largest (0.589, 0.542, 0.768); bare gates (0.0, 0, 0); bare with land 0; weighed without land 0; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0.0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.23321138712001432; off the edge alone m (max) 0.23321138712001432
+- river S6: 13 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 13; folded 0; capped 0; given lanes refused 0
+    asked ha (120.26, 80.127, 170.676); land short > 1 ha 0; largest part (0.192, 0.156, 0.32); two largest (0.366, 0.291, 0.564); bare gates (0, 0, 0); bare with land 0; weighed without land 0; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.20888680802137116; off the edge alone m (max) 0.20888680802137116
+- river:240 S6: 4 towns; refused (bugs) 1; threw 0; with warnings 0; ribbons 3; folded 0; capped 3; given lanes refused 0
+    8: ['S5 E_SELF_INTERSECT']
+    asked ha (156.969, 103.955, 172.525); land short > 1 ha 3; largest part (0.966, 0.5, 1); two largest (1, 0.897, 1); bare gates (0, 0, 0); bare with land 0; weighed without land 17; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0; off the edge alone m (max) 0
+- river:300 S6: 4 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 4; folded 0; capped 4; given lanes refused 0
+    asked ha (136.773, 103.955, 172.525); land short > 1 ha 4; largest part (0.323, 0.239, 0.642); two largest (0.564, 0.447, 0.824); bare gates (0.0, 0, 0); bare with land 0; weighed without land 6; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0.0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.004678641286883275; off the edge alone m (max) 0.004678641286883275
+- river:400 S6: 4 towns; refused (bugs) 0; threw 0; with warnings 0; ribbons 4; folded 0; capped 1; given lanes refused 0
+    asked ha (136.773, 103.955, 172.525); land short > 1 ha 1; largest part (0.234, 0.224, 0.28); two largest (0.413, 0.383, 0.531); bare gates (0.0, 0, 0); bare with land 0; weighed without land 1; beyond reach 0; rank order broken 0
+    rows 0 on 0 towns, dropped 0; length m None; rows part of asked (0.0, 0.0, 0.0); row lane off the edge m (max) 0
+    clusters standing 0 ((0.0, 0, 0) a town), left for a later road 0; part of asked (0.0, 0.0, 0.0); ha each None; kinds {}; large 0
+    least m: ring-outline None; ring-wall None; ring-ring None; lane-lane None; rings inside the outline 0
+    streets of the last stage: farthest vertex off the land, the rings and the given lanes m (max) 0.20856638281126472; off the edge alone m (max) 0.20856638281126472

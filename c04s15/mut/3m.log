@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-c-04-fix-s15/b/plat
+
+ ❯ |layout| test/growth/s5ab/wallside.test.ts (10 tests | 1 failed | 9 skipped) 88ms
+   ❯ the rows of a round town with four gates (9)
+     × stretch 0 begins at the road that stands first in the list, wherever that is 85ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  00:02:07
+   Duration  3.38s (transform 78%, import 19%, tests 3%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.52s · 78% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -38740288 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-38740288 draws the same cases (Q96, C-0057)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/wallside.test.ts > the rows of a round town with four gates > stretch 0 begins at the road that stands first in the list, wherever that is
+AssertionError: expected [ 'way:1', 'way:2', 'way:3', 'way:0' ] to deeply equal [ 'way:2', 'way:3', 'way:0', 'way:1' ]
+
+- Expected
++ Received
+
+  [
++   "way:1",
+    "way:2",
+    "way:3",
+    "way:0",
+-   "way:1",
+  ]
+
+ ❯ test/growth/s5ab/wallside.test.ts:119:44
+    117|     const [e, n, w, s] = crossRoads(g.lattice);
+    118|     const r = rows(g, { courses: [w, e, s, n].map((nodes) => ({ nodes …
+    119|     expect(r.stretches.map((x) => x.from)).toEqual(['way:2', 'way:3', …
+       |                                            ^
+    120|     // One that falls out changes none of the others.
+    121|     const all = rows(g).rows;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
