@@ -1,0 +1,8 @@
+near rc=1: 29 of 29 files, 606 tests passed, 7 failed, seed 944377570, strength full
+  red: packages/layout/test/enceinte/banks.test.ts > through S1 to S3: commit.ts hands the course's stretches on relief-60 121 on the small frame: the wall stands on its course, 40.4 m from the edge at the farthest
+  red: packages/layout/test/enceinte/bend.test.ts > the base RIVER fixture at seed 2, 900 ha, 45 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run
+  red: packages/layout/test/enceinte/corridor.test.ts > a face holding a vertex inside a corridor between the attraction distance and the slack is typed (N-22 (a)) seed 3980833922: that face is wall_strip:2-outer
+  red: packages/layout/test/enceinte/laid.test.ts > stage 1 on its course (`traceWithStrips`) river 13: the course holds; the slice handed back is the one every later stage reads, and each gate is passed by its street
+  red: packages/layout/test/enceinte/laid.test.ts > the wall keeps off the map's border (testkit's EP20 blueprint, the town fills the map; C-0650) seed 1: no vertex of the wall nearer to it than the outer strip's width
+  red: packages/layout/test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) seed 1: no line loose, 3 inner and 4 outer strips round three gates (742 m loose in 7 runs before round S8, 1 inner and 5 outer strips)
+  red: packages/layout/test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report

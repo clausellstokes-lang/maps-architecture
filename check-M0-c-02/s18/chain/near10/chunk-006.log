@@ -1,0 +1,71 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5ab/span.test.ts (15 tests) 14168ms
+   ✓ S5a: a stage boundary crossing a bridge's span (N-54 (3)) (15)
+     ✓ the gate is the bridgehead on the stage's side, the span stays one edge between its deck ends 1578ms
+     ✓ a refused trace leaves the arena as it found it: no gate split, the span whole, the version unchanged 829ms
+     ✓ a boundary crossing the span twice (no single deck end on the stage's side) is refused, nothing written 579ms
+     ✓ a finger of the boundary across the span with neither deck end inside is refused, named verbatim, nothing written (carried: the trace beneath a deck is M3a's) 622ms
+     ✓ a crossing in the water off every span is refused, nothing written 592ms
+     ✓ a trace whose wall crosses a span over the water is refused in its own batch by the chord proof, nothing written 703ms
+     ✓ a trace whose wall would put a vertex on a span is refused in its own batch by the span proof, nothing written (the pond withheld: a caller's miss) 698ms
+     ✓ an outline crossing the dry approach edge 3 m before the bridgehead: the gate split at the crossing, the strips off the pond, the span whole 1061ms
+     ✓ an outline crossing the way 20 m before the bridge: the strips end at the banks, none in the pond 1051ms
+     ✓ the trace makes one callback batch and the strips one, after the gate plan; nothing else is opened 1048ms
+     ✓ two gates at one bridgehead are refused, named, nothing written 538ms
+     ✓ a crossing 20 cm from the far deck end gates at that deck end (the vertex snap first), the span whole 1078ms
+     ✓ a crossing 40 cm from a way vertex takes that vertex as its gate; nothing split beside it 1031ms
+     ✓ a stage-3 trace over the water after stage 2's water gates commits with the lowest free ones, gate:w2 and gate:w3 1706ms
+     ✓ strips that would break a span are refused in their own batch, no setback line written (a line over the deck planted beside theirs) 1048ms
+ ✓ |layout| test/growth/s5ab/ribbon.test.ts (25 tests) 120290ms
+   ✓ the land along one gate road on even ground (5)
+     ✓ is a wedge along it, 4.6 to 5.2 times as long as half its width at a = 4, and nothing lies along the wall beyond it 618ms
+     ✓ is half a hexagon round the gate at a = 1: no more than 1.3 times as long as half its width 386ms
+   ✓ a gate road that takes a bridge right behind its gate (7)
+     ✓ over a river of 20 m the land follows it to the far bank, in one ring 1012ms
+     ✓ over a river of 40 m the land follows it to the far bank, in one ring 1010ms
+     ✓ over a river of 80 m the land follows it to the far bank, in one ring 1001ms
+     ✓ over a river of 150 m the land follows it to the far bank, in one ring 945ms
+     ✓ over a river of 250 m the land follows it to the far bank, in one ring 987ms
+     ✓ the same bridge with the road on this bank leaves the far bank empty 417ms
+   ✓ the last stage of flat towns (5)
+     ✓ CITY 1, its own walls and 30 ha outside: nine tenths of that land within 100 m of a main road 13772ms
+     ✓ CITY 7, its own walls and 30 ha outside: nine tenths of that land within 100 m of a main road 10414ms
+     ✓ CITY 101, its own walls and 30 ha outside: nine tenths of that land within 100 m of a main road 10790ms
+     ✓ with one wall it is the second stage, along the gate roads as well, and its boundary says so with other pins too 2744ms
+     ✓ where no wall stands before it the stage grows over T, its count and its crossings read on its own edge 2947ms
+   ✓ how many main roads a ribbon gets (§4.4 S5b) (8)
+     ✓ is read off the edge before it: the same count and the same crossings at a = 4 and a = 1.3, whose outlines are not the same 25314ms
+     ✓ flat CITY 1 with its side streets: the crossings are the last wall's main gates 14082ms
+     ✓ flat CITY 2 with its side streets: the crossings are the last wall's main gates 4164ms
+     ✓ flat CITY 3 with its side streets: the crossings are the last wall's main gates 12589ms
+     ✓ flat CITY 4 with its side streets: the crossings are the last wall's main gates 4419ms
+     ✓ a street and its road beyond the gate that meet on that edge itself are one crossing 901ms
+     ✓ two walls: the trace of the second and S3's first field are not touched by the ribbon 10858ms
+ ✓ |layout| test/growth/s5ab/spawn.test.ts (10 tests) 890ms
+   ✓ mainRoadCount (1)
+     ✓ walled: the land law on the land inside the enceinte; unwalled: one per 450 m of boundary at CITY 767ms
+ ✓ |layout| test/growth/s5ab/second-try.test.ts (5 tests) 5849ms
+   ✓ a later stage's second try (C-0567) (5)
+     ✓ the insertion moves the trace past its band: the strategy runs twice and the trace commits, in the plan, two trace batches and the strips' 1331ms
+     ✓ nothing beside the wall: the strategy runs once 1166ms
+     ✓ a trace refused for another reason is not tried again 799ms
+     ✓ the second try refused too: the first refusal is the answer 855ms
+     ✓ a strategy that opens two batches in the try that commits is refused, first try or second (C-0452 (14)) 1695ms
+ ✓ |layout| test/growth/s5ab/resettle.test.ts (5 tests) 2541ms
+   ✓ resettleT (5)
+     ✓ equals a full recompute over the extended road set, lowering exactly the nodes whose T falls (60 road sets) 2472ms
+ ✓ |layout| test/growth/s5ab/site.test.ts (4 tests) 106962ms
+   ✓ the gate squares that folded against each other: the seeds commit S5 (relief-3000, CITY; C-0475 (1)) (4)
+     ✓ relief-3000 default seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 39089ms
+     ✓ relief-3000 default seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 14026ms
+     ✓ relief-3000 coarse seed 162: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 40465ms
+     ✓ relief-3000 coarse seed 196: S5 commits (was E_SELF_INTERSECT, F-WALL: the handed boundary touched itself) 13380ms
+
+ Test Files  6 passed (6)
+      Tests  64 passed (64)
+   Start at  05:11:05
+   Duration  257.29s (tests 98%, import 1%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s18/chain/near10/chunk-006.json

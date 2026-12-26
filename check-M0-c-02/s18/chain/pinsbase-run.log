@@ -1,0 +1,1353 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s18/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -577089814 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-577089814 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/repair.test.ts (35 tests | 18 failed) 74072ms
+   ❯ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     ✓ river-190-2: an edge along a river has its course, no side over water, none shorter than a metre 2790ms
+     ✓ river-239-1: an edge along a river has its course, no side over water, none shorter than a metre 1361ms
+     × river-413-1: an edge along a river has its course, no side over water, none shorter than a metre 614ms
+     × cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 6474ms
+     × relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre 2529ms
+     ✓ relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre 1176ms
+     ✓ relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre 2352ms
+     × relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 6769ms
+     × relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre 25648ms
+     ✓ a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch 352ms
+     ✓ an edge that keeps off the water, or on level ground without any: not a byte moves 495ms
+   ✓ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ✓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank 754ms
+     ✓ a crossing gives none: neither its chord nor an edge without water 609ms
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (22)
+     ✓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 6048ms
+     × relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 2033ms
+     × relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 625ms
+     × relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight 1377ms
+     × TWO: straight, the outward turns told with their angles, no corner beside a gate 164ms
+     × STAYS: straight, the outward turns told with their angles, no corner beside a gate 200ms
+     × BETWEEN: straight, the outward turns told with their angles, no corner beside a gate 162ms
+     ✓ THREE: straight, the outward turns told with their angles, no corner beside a gate 157ms
+     ✓ SHORT: straight, the outward turns told with their angles, no corner beside a gate 130ms
+     × AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place 153ms
+     × SENT BACK: a gate the first putting places, no lawful cut on the sides that are there: it goes back to its old place, told as missed 166ms
+     × SENT BACK: a gate the first putting places, its nearest cut there over three bands off: it goes back to its old place, told as far 159ms
+     ✓ the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut 236ms
+     ✓ flat-1-wall1: no side is cut beside a gate, and not a byte moves 619ms
+     ✓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves 319ms
+     ✓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves 706ms
+     × relief-60-1-wall2: no side is cut beside a gate, and not a byte moves 1608ms
+     ✓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves 1336ms
+     × relief-60-42-wall2: no side is cut beside a gate, and not a byte moves 2431ms
+     × relief-60-156-wall2: no side is cut beside a gate, and not a byte moves 1672ms
+     × relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves 727ms
+     ✓ river-9-wall2: no side is cut beside a gate, and not a byte moves 1115ms
+ ❯ |layout| test/enceinte/spike.test.ts (17 tests | 10 failed) 5774ms
+   ❯ LINE 2: no sharp corner on the edge where the wall beside it stands off (12)
+     × river-37-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less 639ms
+     × river-44-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less 1462ms
+     × relief-60-32-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less 268ms
+     ✓ relief-60-coarse-233-wall1: a corner of the edge's own, or one beside a crossing, stays: not a byte moves 605ms
+     ✓ river-20-wall1: a corner of the edge's own, or one beside a crossing, stays: not a byte moves 652ms
+     ✓ river-6-small-wall2: a corner of the edge's own, or one beside a crossing, stays: not a byte moves 110ms
+     ✓ CROSSING: a corner beside a crossing's end stays, for it holds the crossing from turning outward 200ms
+     × NEAR: where the wall beside a corner stands less than 12 m off, the corner is the edge's and stays; drawn in it costs a gate its place 153ms
+     × NO MORE LAWS BROKEN: a share of the way counts only where no more sides break a law than before 161ms
+     × NO GATE LOST: nor where a gate loses its place by it 206ms
+     × ONE AFTER THE OTHER: a second corner is drawn in once the sharpest is 175ms
+     × AS FAR AS IT TAKES: the first share of the way that leaves nothing near it over 45 degrees 211ms
+   ❯ LINE 3: a gate beside a gate that found no place stands on its own straight side (5)
+     × LEFT: the second gate stands on the line from the first, left at its old place, to the wall's next point 250ms
+     × ONCE is not enough: a gate that finds no cut on those sides is left too, and is a bend for the one beside it 189ms
+     ✓ LAWS: the step is undone where more sides would break a law than before 168ms
+     ✓ TOUCH: the step is undone where the line would touch itself 150ms
+     ✓ a wall whose line so changed gives no course has the course it has without 171ms
+ ❯ |layout| test/enceinte/course.test.ts (63 tests | 11 failed) 160386ms
+   ✓ the shape on hand rings (18)
+     ✓ P1: on level ground the points keep their places on the edge, and no side is over 77 m 692ms
+     ✓ P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 647ms
+     ✓ P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 2254ms
+     ✓ P3: a gate on a tip of 25 degrees slides along its street to the straight side 758ms
+     ✓ P4: a slanting river is crossed by the shortest chord the slides allow 463ms
+     ✓ a wide river: the ends slide only as far as the whole chord keeps the band 1089ms
+     ✓ a crossing whose neighbours are drawn inward has them pushed out until it turns by at most 10 degrees 96ms
+     ✓ P14: every point keeps the clearance inside the map's border 96ms
+     ✓ a slid crossing keeps the clearance too: a river that narrows outward 861ms
+     ✓ P12: a gate with a river's bank inside its arm turns outward, and is told with its angle 396ms
+     ✓ P5: between a crossing and a gate 28 m from it stands no point 434ms
+     ✓ a street that ends just outside the edge draws its side out to it 288ms
+     ✓ P11: two streets that change places between the edge and the side: the gates stand in the side's order 236ms
+     ✓ two ways that cross a side less than a metre apart are one crossing: the side is not moved for them (N-109) 257ms
+     ✓ a point the ground draws inward stops 2 m short of the core (N-111) 8981ms
+     ✓ gates at one place, alone on the ring, leave the whole ring to its points 260ms
+     ✓ a ring of four points keeps its places: a pair of corners is read once 7ms
+     ✓ a pond across the edge is passed on dry land 323ms
+   ❯ the stored CITY edges (23)
+     ✓ P6: flat-1-wall1: no place of the wall moves by more than its bar when the edge moves by a centimetre 5990ms
+     ✓ P6: relief-3000-7-wall1: no place of the wall moves by more than its bar when the edge moves by a centimetre 3029ms
+     ✓ P6: relief-3000-8-wall1: no place of the wall moves by more than its bar when the edge moves by a centimetre 6635ms
+     × P6: relief-60-1-wall2: no place of the wall moves by more than its bar when the edge moves by a centimetre 15028ms
+     ✓ P6: relief-60-5-wall2: no place of the wall moves by more than its bar when the edge moves by a centimetre 13713ms
+     × P6: relief-60-42-wall2: no place of the wall moves by more than its bar when the edge moves by a centimetre 2417ms
+     × P6: relief-60-156-wall2: no place of the wall moves by more than its bar when the edge moves by a centimetre 15828ms
+     × P6: relief-60-coarse-197-wall1: no place of the wall moves by more than its bar when the edge moves by a centimetre 6848ms
+     × P6: relief-60-coarse-242-wall1: no place of the wall moves by more than its bar when the edge moves by a centimetre 27929ms
+     ✓ P6: river-9-wall2: no place of the wall moves by more than its bar when the edge moves by a centimetre 10638ms
+     ✓ P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore 617ms
+     ✓ P7, P9, P12, P14: relief-3000-7-wall1: in few steps, every outward turn told, no end beside a corner of its shore 302ms
+     ✓ P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore 710ms
+     × P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1571ms
+     ✓ P7, P9, P12, P14: relief-60-5-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1357ms
+     × P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 2452ms
+     × P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1661ms
+     × P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 708ms
+     × P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore 3035ms
+     ✓ P7, P9, P12, P14: river-9-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1133ms
+     × P7: relief-60 42 is laid for its first crossing's slide given up, and the crossing keeps the ends it had; long as it is, it stays where no short way holds 2405ms
+     ✓ P15: a gate whose street meets its side far along the wall stands there, on its street 704ms
+     ✓ P8: the input is unchanged, two calls and the edge the other way round give the same bytes 1345ms
+   ✓ P10: why there is no course, and what is left as it was (16)
+     ✓ few points: a ring of 20 m radius with two gates, and an edge that is no ring 0ms
+     ✓ turned inside out: a ring of 40 m radius with two gates 0ms
+     ✓ a street in a crossing 5ms
+     ✓ touches itself: two rounds joined by a neck 6 m wide 111ms
+     ✓ over the core: a core that reaches farther across the edge than the wall can go round it 554ms
+     ✓ a river that ends 16 m outside the edge, where the map ends, is passed round its end 68ms
+     ✓ over water: a pond lies across the edge, and a gate in it stays where it was 486ms
+     ✓ out of the band: a river 600 m wide, whose chord runs 80 m inside the edge and 40 m with both ends slid 301ms
+     ✓ a gate whose street misses its side keeps its place, and the reason is given 295ms
+     ✓ no gate stands within 54 cm of water 845ms
+     ✓ a side stands half a metre clear of water 603ms
+     ✓ a gate whose street meets its side more than 120 m away keeps its place, told once with its turn 308ms
+     ✓ a gate whose street cuts its side beyond the band keeps its place, and the reason is given 277ms
+     ✓ a crossing whose cheapest chord cannot be cleared takes the next 873ms
+     ✓ the second laying is not kept where its list of reasons is the longer 144ms
+     ✓ a crossing no pair of ends clears stays as it was found, and the reason is given 420ms
+   ✓ a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) (4)
+     ✓ an edge 30 m behind a waving bank: 15 m at the least, on level ground and on ground that rises 10 m to the bank; without it 3 m and none 1685ms
+     ✓ an edge that stands nearer than asked: the wall keeps what the edge keeps, less half a metre, and a course is given 1110ms
+     ✓ a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course 1955ms
+     ✓ told of none, the course is that without the word 6138ms
+   ✓ P13: heightAt (2)
+     ✓ has one slope on both sides of a line through cells' centres where the ground's slope changes 1ms
+     ✓ gives a plane its own height in metres, each cell's value at its centre, and stays finite off the grid 0ms
+ ❯ |layout| test/enceinte/slant.test.ts (48 tests | 34 failed) 161466ms
+   ❯ how wide a river is where a wall crosses it (2)
+     × is 30 m on a river of 30 m for a slant of 60 degrees, for a square crossing, and beside an island's tip: an island is no bank 7ms
+     × is the least of three places, and infinite where no place of the chord lies in the water or no bank stands within its length 1ms
+   ❯ a crossing longer than 1.5 times the river is taken the short way (17)
+     × a river 30 m wide at 12 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside 463ms
+     × a river 30 m wide at 8 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside 349ms
+     × a river 60 m wide at 8 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside 257ms
+     × the river mirrored: the same length, the wall outside before the crossing and inside after it 277ms
+     ✓ square enough at 20 degrees: the wall is laid once and the slid crossing stays 309ms
+     × a gate 90 m off keeps its place on its street: the wall leaves the edge after it 282ms
+     × a way along the bank is crossed nowhere 279ms
+     × a core 12 m inside the edge is neither cut nor come near: the chord is turned about another point of itself 273ms
+     × a core with a tip beside the walk: the sides stand 2 m off it, not their ends alone 280ms
+     × where no short way holds the crossing stays, and is told 287ms
+     × the frame's clearance: 20 m outside the side no short way holds, 45 m outside one does 185ms
+     × a long crossing told by another word is told by this one too 301ms
+     × a line of `apart` beside the outer bank: the walk keeps its 8 m from it, or there is no short way 291ms
+     × a line of `apart` beside the inner bank: the walk keeps its 8 m from it, or there is no short way 294ms
+     × the chord is asked again once its banks are settled: a spit beside it that the width there meets 326ms
+     × an edge that carries no wall is tried once with its long crossings squared 452ms
+     × squareCrossing itself: the ring it gives runs through the chord, and what it is asked holds on every new side 1ms
+   ❯ the stored walls with a long crossing (29)
+     × river-11-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees 1007ms
+     × river-62-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 1695ms
+     × river-190-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 3352ms
+     × river-413-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 985ms
+     × relief-60-17-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 756ms
+     × relief-60-20-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 1028ms
+     × relief-60-23-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees 555ms
+     × relief-60-31-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 1030ms
+     × relief-60-38-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees 531ms
+     × relief-60-coarse-9-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 1289ms
+     × relief-60-coarse-13-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 949ms
+     × relief-60-coarse-17-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 912ms
+     × relief-60-coarse-38-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 1194ms
+     × relief-60-coarse-88-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 813ms
+     ✓ relief-60 38: about the middle its gate 2 would be left at its old place; another point of the chord wins, and every gate has its place 543ms
+     ✓ river-11-wall1: steady when every point of the edge but the streets' places moves by a centimetre 9614ms
+     ✓ river-62-wall2: steady when every point of the edge but the streets' places moves by a centimetre 15863ms
+     ✓ river-190-wall2: steady when every point of the edge but the streets' places moves by a centimetre 29664ms
+     ✓ river-413-wall2: steady when every point of the edge but the streets' places moves by a centimetre 9950ms
+     ✓ relief-60-17-wall2: steady when every point of the edge but the streets' places moves by a centimetre 7346ms
+     ✓ relief-60-20-wall2: steady when every point of the edge but the streets' places moves by a centimetre 10074ms
+     ✓ relief-60-23-wall1: steady when every point of the edge but the streets' places moves by a centimetre 5261ms
+     ✓ relief-60-31-wall2: steady when every point of the edge but the streets' places moves by a centimetre 9885ms
+     ✓ relief-60-38-wall1: steady when every point of the edge but the streets' places moves by a centimetre 5226ms
+     ✓ relief-60-coarse-9-wall2: steady when every point of the edge but the streets' places moves by a centimetre 12277ms
+     × relief-60-coarse-13-wall2: steady when every point of the edge but the streets' places moves by a centimetre 3148ms
+     ✓ relief-60-coarse-17-wall2: steady when every point of the edge but the streets' places moves by a centimetre 9097ms
+     ✓ relief-60-coarse-38-wall2: steady when every point of the edge but the streets' places moves by a centimetre 10783ms
+     × relief-60-coarse-88-wall2: steady when every point of the edge but the streets' places moves by a centimetre 1719ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 73 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6: relief-60-1-wall2: no place of the wall moves by more than its bar when the edge moves by a centimetre
+AssertionError: expected 'bcd158b90d8efbe1' to be '7064397f5e09587c' // Object.is equality
+
+Expected: "7064397f5e09587c"
+Received: "bcd158b90d8efbe1"
+
+ ❯ test/enceinte/course.test.ts:308:47
+    306|       digest.update(JSON.stringify([moved.line, moved.gates, moved.cro…
+    307|     }
+    308|     expect(digest.digest('hex').slice(0, 16)).toBe(EIGHT[name]);
+       |                                               ^
+    309|   }, 600_000);
+    310|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/73]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6: relief-60-42-wall2: no place of the wall moves by more than its bar when the edge moves by a centimetre
+AssertionError: expected 76.4723348493654 to be less than or equal to 50
+ ❯ test/enceinte/course.test.ts:301:81
+    299|     const ref = laid(c);
+    300|     expect(longestSide(ref)).toBeLessThanOrEqual(7700);
+    301|     for (const place of PASSES[name] ?? []) expect(distToRing(place, r…
+       |                                                                                 ^
+    302|     const digest = createHash('sha256');
+    303|     for (let q = 1; q <= 8; q += 1) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/73]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6: relief-60-156-wall2: no place of the wall moves by more than its bar when the edge moves by a centimetre
+AssertionError: expected '601ef7ddeff12a64' to be 'd9572506d6240bff' // Object.is equality
+
+Expected: "d9572506d6240bff"
+Received: "601ef7ddeff12a64"
+
+ ❯ test/enceinte/course.test.ts:308:47
+    306|       digest.update(JSON.stringify([moved.line, moved.gates, moved.cro…
+    307|     }
+    308|     expect(digest.digest('hex').slice(0, 16)).toBe(EIGHT[name]);
+       |                                               ^
+    309|   }, 600_000);
+    310|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/73]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6: relief-60-coarse-197-wall1: no place of the wall moves by more than its bar when the edge moves by a centimetre
+AssertionError: expected '5f1792a8b194fc2e' to be '2090f96bb3dc2f80' // Object.is equality
+
+Expected: "2090f96bb3dc2f80"
+Received: "5f1792a8b194fc2e"
+
+ ❯ test/enceinte/course.test.ts:308:47
+    306|       digest.update(JSON.stringify([moved.line, moved.gates, moved.cro…
+    307|     }
+    308|     expect(digest.digest('hex').slice(0, 16)).toBe(EIGHT[name]);
+       |                                               ^
+    309|   }, 600_000);
+    310|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/73]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P6: relief-60-coarse-242-wall1: no place of the wall moves by more than its bar when the edge moves by a centimetre
+AssertionError: expected '72887a51fff9a79c' to be 'f1ca06fffb1f8081' // Object.is equality
+
+Expected: "f1ca06fffb1f8081"
+Received: "72887a51fff9a79c"
+
+ ❯ test/enceinte/course.test.ts:308:47
+    306|       digest.update(JSON.stringify([moved.line, moved.gates, moved.cro…
+    307|     }
+    308|     expect(digest.digest('hex').slice(0, 16)).toBe(EIGHT[name]);
+       |                                               ^
+    309|   }, 600_000);
+    310|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/73]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/enceinte/course.test.ts:315:38
+    313|     const ref = laid(c);
+    314|     // P9: two passes a line the wall is laid on, and a laying more fo…
+    315|     expect(squaredAsTold(name, ref)).toBe(true);
+       |                                      ^
+    316|     expect(ref.counts.layings.map((l) => [l.pass, l.unslid])).toEqual(…
+    317|     for (const l of ref.counts.layings) expect(l.newtonSteps).toBeLess…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/73]⎯
+
+ FAIL  |layout| test/enceinte/course.test.ts > the stored CITY edges > P7: relief-60 42 is laid for its first crossing's slide given up, and the crossing keeps the ends it had; long as it is, it stays where no short way holds
+AssertionError: expected [] to deeply equal [ { at: 'water', index: +0, …(1) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "at": "water",
+-     "index": 0,
+-     "why": "slant",
+-   },
+- ]
++ []
+
+ ❯ test/enceinte/course.test.ts:345:22
+    343|     expect(ref.counts.layings.map((l) => [l.pass, l.unslid])).toEqual(…
+    344|     expect(Math.min(...c.waters.flatMap((w) => w.ring).map((q) => gap(…
+    345|     expect(ref.held).toEqual([{ at: 'water', index: 0, why: 'slant' }]…
+       |                      ^
+    346|     // But for that word the wall as it was before the round, to the b…
+    347|     expect(createHash('sha256').update(JSON.stringify([ref.line, ref.g…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > river-413-1: an edge along a river has its course, no side over water, none shorter than a metre
+AssertionError: expected [ { x: 38636, y: -7509 }, …(59) ] to have a length of 62 but got 60
+
+- Expected
++ Received
+
+- 62
++ 60
+
+ ❯ test/enceinte/repair.test.ts:46:20
+     44|     const i = shoreEdge(name);
+     45|     const c = laid(i);
+     46|     expect(c.line).toHaveLength(POINTS[name]);
+       |                    ^
+     47|     expect(squaredAsTold(name, c)).toBe(true);
+     48|     expect(shortest(c)).toBeGreaterThanOrEqual(100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+AssertionError: expected [ { x: 66949, y: 33094 }, …(100) ] to have a length of 115 but got 101
+
+- Expected
++ Received
+
+- 115
++ 101
+
+ ❯ test/enceinte/repair.test.ts:46:20
+     44|     const i = shoreEdge(name);
+     45|     const c = laid(i);
+     46|     expect(c.line).toHaveLength(POINTS[name]);
+       |                    ^
+     47|     expect(squaredAsTold(name, c)).toBe(true);
+     48|     expect(shortest(c)).toBeGreaterThanOrEqual(100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre
+AssertionError: expected [ { x: -13754, y: -63409 }, …(88) ] to have a length of 94 but got 89
+
+- Expected
++ Received
+
+- 94
++ 89
+
+ ❯ test/enceinte/repair.test.ts:46:20
+     44|     const i = shoreEdge(name);
+     45|     const c = laid(i);
+     46|     expect(c.line).toHaveLength(POINTS[name]);
+       |                    ^
+     47|     expect(squaredAsTold(name, c)).toBe(true);
+     48|     expect(shortest(c)).toBeGreaterThanOrEqual(100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+AssertionError: expected [ { x: 66949, y: 33094 }, …(100) ] to have a length of 113 but got 101
+
+- Expected
++ Received
+
+- 113
++ 101
+
+ ❯ test/enceinte/repair.test.ts:46:20
+     44|     const i = shoreEdge(name);
+     45|     const c = laid(i);
+     46|     expect(c.line).toHaveLength(POINTS[name]);
+       |                    ^
+     47|     expect(squaredAsTold(name, c)).toBe(true);
+     48|     expect(shortest(c)).toBeGreaterThanOrEqual(100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 1: the course follows a curved shore by the shore's own corners > relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre
+AssertionError: expected [ { x: 59789, y: 37744 }, …(107) ] to have a length of 116 but got 108
+
+- Expected
++ Received
+
+- 116
++ 108
+
+ ❯ test/enceinte/repair.test.ts:46:20
+     44|     const i = shoreEdge(name);
+     45|     const c = laid(i);
+     46|     expect(c.line).toHaveLength(POINTS[name]);
+       |                    ^
+     47|     expect(squaredAsTold(name, c)).toBe(true);
+     48|     expect(shortest(c)).toBeGreaterThanOrEqual(100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+AssertionError: expected [ { x: 42227, y: 45371 }, …(70) ] to have a length of 78 but got 71
+
+- Expected
++ Received
+
+- 78
++ 71
+
+ ❯ test/enceinte/repair.test.ts:155:20
+    153|     const c = laid(i);
+    154|     expect(bent(c)).toEqual([]);
+    155|     expect(c.line).toHaveLength(points);
+       |                    ^
+    156|     expect(c.held).toEqual(held);
+    157|     expect(squaredAsTold(name, c)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre
+AssertionError: expected [ { x: 26593, y: -59392 }, …(69) ] to have a length of 76 but got 70
+
+- Expected
++ Received
+
+- 76
++ 70
+
+ ❯ test/enceinte/repair.test.ts:155:20
+    153|     const c = laid(i);
+    154|     expect(bent(c)).toEqual([]);
+    155|     expect(c.line).toHaveLength(points);
+       |                    ^
+    156|     expect(c.held).toEqual(held);
+    157|     expect(squaredAsTold(name, c)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/enceinte/repair.test.ts:166:53
+    164|     expect(bent(c)).toEqual([]);
+    165|     expect(c.line).toHaveLength(81);
+    166|     expect(squaredAsTold('relief-60-233-wall1', c)).toBe(true);
+       |                                                     ^
+    167|     outward(c, [[5, 23.4]]);
+    168|     const d = laid(stored('relief-60-coarse-242-wall1'));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > TWO: straight, the outward turns told with their angles, no corner beside a gate
+AssertionError: gate 0: expected 9.76 to be less than or equal to 0.5
+ ❯ test/enceinte/repair.test.ts:116:123
+    114| function outward(c: Course, want: readonly (readonly [number, number])…
+    115|   expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual(want.map((…
+    116|   want.forEach(([, deg], i) => expect(Math.abs((c.held[i].turnCdeg as …
+       |                                                                                                                           ^
+    117| }
+    118|
+ ❯ outward test/enceinte/repair.test.ts:116:8
+ ❯ test/enceinte/repair.test.ts:187:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > STAYS: straight, the outward turns told with their angles, no corner beside a gate
+AssertionError: expected [ [ 'gate', +0, 'outward' ], …(1) ] to deeply equal [ [ 'gate', 1, 'outward' ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "gate",
+-     1,
++     0,
+      "outward",
+    ],
+    [
+      "gate",
+-     2,
++     1,
+      "outward",
+    ],
+  ]
+
+ ❯ outward test/enceinte/repair.test.ts:115:53
+    113| /** The gates told as outward with their angles in degrees, to half a …
+    114| function outward(c: Course, want: readonly (readonly [number, number])…
+    115|   expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual(want.map((…
+       |                                                     ^
+    116|   want.forEach(([, deg], i) => expect(Math.abs((c.held[i].turnCdeg as …
+    117| }
+ ❯ test/enceinte/repair.test.ts:187:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > BETWEEN: straight, the outward turns told with their angles, no corner beside a gate
+AssertionError: gate 0: expected 21.440000000000005 to be less than or equal to 0.5
+ ❯ test/enceinte/repair.test.ts:116:123
+    114| function outward(c: Course, want: readonly (readonly [number, number])…
+    115|   expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual(want.map((…
+    116|   want.forEach(([, deg], i) => expect(Math.abs((c.held[i].turnCdeg as …
+       |                                                                                                                           ^
+    117| }
+    118|
+ ❯ outward test/enceinte/repair.test.ts:116:8
+ ❯ test/enceinte/repair.test.ts:187:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place
+AssertionError: expected [] to deeply equal [ [ 'gate', +0, 'outward' ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "gate",
+-     0,
+-     "outward",
+-   ],
+- ]
++ []
+
+ ❯ outward test/enceinte/repair.test.ts:115:53
+    113| /** The gates told as outward with their angles in degrees, to half a …
+    114| function outward(c: Course, want: readonly (readonly [number, number])…
+    115|   expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual(want.map((…
+       |                                                     ^
+    116|   want.forEach(([, deg], i) => expect(Math.abs((c.held[i].turnCdeg as …
+    117| }
+ ❯ test/enceinte/repair.test.ts:195:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > SENT BACK: a gate the first putting places, no lawful cut on the sides that are there: it goes back to its old place, told as missed
+AssertionError: expected [ [ 'gate', +0, 'missed' ] ] to deeply equal [ [ 'gate', +0, 'missed' ], …(1) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,6 @@
+    [
+      "gate",
+      0,
+      "missed",
+    ],
+-   [
+-     "gate",
+-     1,
+-     "outward",
+-   ],
+  ]
+
+ ❯ test/enceinte/repair.test.ts:221:55
+    219|     expect(c.gates[0]).toEqual(i.streets[0].at);
+    220|     expect(c.line.filter((p) => same(p, i.streets[0].at))).toHaveLengt…
+    221|     expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual([['gate'…
+       |                                                       ^
+    222|     expect(Math.abs((c.held[1].turnCdeg as number) / 100 - deg)).toBeL…
+    223|     expect(nearest(c.line)).toBeGreaterThan(26);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > SENT BACK: a gate the first putting places, its nearest cut there over three bands off: it goes back to its old place, told as far
+AssertionError: expected [ [ 'gate', +0, 'far' ] ] to deeply equal [ [ 'gate', +0, 'far' ], …(1) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,6 @@
+    [
+      "gate",
+      0,
+      "far",
+    ],
+-   [
+-     "gate",
+-     1,
+-     "outward",
+-   ],
+  ]
+
+ ❯ test/enceinte/repair.test.ts:221:55
+    219|     expect(c.gates[0]).toEqual(i.streets[0].at);
+    220|     expect(c.line.filter((p) => same(p, i.streets[0].at))).toHaveLengt…
+    221|     expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual([['gate'…
+       |                                                       ^
+    222|     expect(Math.abs((c.held[1].turnCdeg as number) / 100 - deg)).toBeL…
+    223|     expect(nearest(c.line)).toBeGreaterThan(26);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-1-wall2: no side is cut beside a gate, and not a byte moves
+AssertionError: expected 'd74b93f5f0eb5f6a' to be '11d3a6b68c46e4c7' // Object.is equality
+
+Expected: "11d3a6b68c46e4c7"
+Received: "d74b93f5f0eb5f6a"
+
+ ❯ test/enceinte/repair.test.ts:250:39
+    248|   ];
+    249|   it.each(BEFORE)('%s: no side is cut beside a gate, and not a byte mo…
+    250|     expect(bytes(laid(stored(name)))).toBe(was);
+       |                                       ^
+    251|   });
+    252| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-42-wall2: no side is cut beside a gate, and not a byte moves
+AssertionError: expected '9958cc44be6aebeb' to be '3b8240b52ff7e8df' // Object.is equality
+
+Expected: "3b8240b52ff7e8df"
+Received: "9958cc44be6aebeb"
+
+ ❯ test/enceinte/repair.test.ts:250:39
+    248|   ];
+    249|   it.each(BEFORE)('%s: no side is cut beside a gate, and not a byte mo…
+    250|     expect(bytes(laid(stored(name)))).toBe(was);
+       |                                       ^
+    251|   });
+    252| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-156-wall2: no side is cut beside a gate, and not a byte moves
+AssertionError: expected 'f9888a2e852bc32d' to be '062b4d54a50eaf01' // Object.is equality
+
+Expected: "062b4d54a50eaf01"
+Received: "f9888a2e852bc32d"
+
+ ❯ test/enceinte/repair.test.ts:250:39
+    248|   ];
+    249|   it.each(BEFORE)('%s: no side is cut beside a gate, and not a byte mo…
+    250|     expect(bytes(laid(stored(name)))).toBe(was);
+       |                                       ^
+    251|   });
+    252| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/73]⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves
+AssertionError: expected '2fbf0700935cd329' to be '92f77829911f5131' // Object.is equality
+
+Expected: "92f77829911f5131"
+Received: "2fbf0700935cd329"
+
+ ❯ test/enceinte/repair.test.ts:250:39
+    248|   ];
+    249|   it.each(BEFORE)('%s: no side is cut beside a gate, and not a byte mo…
+    250|     expect(bytes(laid(stored(name)))).toBe(was);
+       |                                       ^
+    251|   });
+    252| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > how wide a river is where a wall crosses it > is 30 m on a river of 30 m for a slant of 60 degrees, for a square crossing, and beside an island's tip: an island is no bank
+TypeError: riverWidth is not a function
+ ❯ test/enceinte/slant.test.ts:57:23
+     55|     for (const [a, b] of [[P(20_000, 0), P(25_196, 3000)], [P(20_000, …
+     56|       const w = { ring: strip, holes: [island] };
+     57|       expect(Math.abs(riverWidth(w, a, b) - 3000)).toBeLessThanOrEqual…
+       |                       ^
+     58|     }
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > how wide a river is where a wall crosses it > is the least of three places, and infinite where no place of the chord lies in the water or no bank stands within its length
+TypeError: riverWidth is not a function
+ ❯ test/enceinte/slant.test.ts:63:18
+     61|     // A river that narrows from 40 m to 20 along the crossing: 30 m a…
+     62|     const funnel = [P(0, -2000), P(10_000, -1000), P(10_000, 1000), P(…
+     63|     const wide = riverWidth({ ring: funnel }, P(1000, -1900), P(9000, …
+       |                  ^
+     64|     expect(wide).toBeLessThanOrEqual(2600);
+     65|     expect(wide).toBeGreaterThan(2550);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > a river 30 m wide at 12 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside
+AssertionError: expected 24.09923641275283 to be less than or equal to 0.1
+ ❯ test/enceinte/slant.test.ts:81:44
+     79|     const c = laid(i);
+     80|     const { entry, exit } = eastOf(c);
+     81|     expect(Math.abs(eastLength(c) - long)).toBeLessThanOrEqual(0.1);
+       |                                            ^
+     82|     expect(gap(entry, { x: ax, y: ay })).toBeLessThanOrEqual(5);
+     83|     expect(gap(exit, { x: bx, y: by })).toBeLessThanOrEqual(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > a river 30 m wide at 8 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside
+AssertionError: expected 92.83422086598074 to be less than or equal to 0.1
+ ❯ test/enceinte/slant.test.ts:81:44
+     79|     const c = laid(i);
+     80|     const { entry, exit } = eastOf(c);
+     81|     expect(Math.abs(eastLength(c) - long)).toBeLessThanOrEqual(0.1);
+       |                                            ^
+     82|     expect(gap(entry, { x: ax, y: ay })).toBeLessThanOrEqual(5);
+     83|     expect(gap(exit, { x: bx, y: by })).toBeLessThanOrEqual(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > a river 60 m wide at 8 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside
+AssertionError: expected 263.01631382650436 to be less than or equal to 0.1
+ ❯ test/enceinte/slant.test.ts:81:44
+     79|     const c = laid(i);
+     80|     const { entry, exit } = eastOf(c);
+     81|     expect(Math.abs(eastLength(c) - long)).toBeLessThanOrEqual(0.1);
+       |                                            ^
+     82|     expect(gap(entry, { x: ax, y: ay })).toBeLessThanOrEqual(5);
+     83|     expect(gap(exit, { x: bx, y: by })).toBeLessThanOrEqual(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > the river mirrored: the same length, the wall outside before the crossing and inside after it
+AssertionError: expected 24.09923641275283 to be less than or equal to 0.1
+ ❯ test/enceinte/slant.test.ts:101:42
+     99|     const ring = riverAt(30, -12);
+    100|     const c = laid(beside(ring));
+    101|     expect(Math.abs(eastLength(c) - 44)).toBeLessThanOrEqual(0.1);
+       |                                          ^
+    102|     expect(room(c, ring)).toBeGreaterThanOrEqual(7.5);
+    103|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > a gate 90 m off keeps its place on its street: the wall leaves the edge after it
+AssertionError: expected 24.09923641275283 to be less than or equal to 0.1
+ ❯ test/enceinte/slant.test.ts:115:42
+    113|   it('a gate 90 m off keeps its place on its street: the wall leaves t…
+    114|     const c = laid(beside(riverAt(30, 12), {}, [slant(400, 90, 0)]));
+    115|     expect(Math.abs(eastLength(c) - 44)).toBeLessThanOrEqual(0.1);
+       |                                          ^
+    116|     expect(gap(c.gates[0], P(38_794, 9000))).toBeLessThanOrEqual(5);
+    117|     expect(c.held).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > a way along the bank is crossed nowhere
+AssertionError: expected 24.09923641275283 to be less than or equal to 0.1
+ ❯ test/enceinte/slant.test.ts:124:42
+    122|     const i = beside(riverAt(30, 12));
+    123|     const c = laid({ ...i, ways: [...i.ways, way] });
+    124|     expect(Math.abs(eastLength(c) - 44)).toBeLessThanOrEqual(0.1);
+       |                                          ^
+    125|     expect(crosses(c, way)).toBe(0);
+    126|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > a core 12 m inside the edge is neither cut nor come near: the chord is turned about another point of itself
+AssertionError: expected 24.09923641275283 to be less than or equal to 0.1
+ ❯ test/enceinte/slant.test.ts:131:42
+    129|     const core = [P(20_000, -20_000), P(38_800, -20_000), P(38_800, 20…
+    130|     const c = laid(beside(riverAt(30, 12), { core: [core] }));
+    131|     expect(Math.abs(eastLength(c) - 44)).toBeLessThanOrEqual(0.1);
+       |                                          ^
+    132|     for (const [a, b] of sidesOf(c.line)) for (const [u, v] of sidesOf…
+    133|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > a core with a tip beside the walk: the sides stand 2 m off it, not their ends alone
+AssertionError: expected 24.09923641275283 to be less than or equal to 0.1
+ ❯ test/enceinte/slant.test.ts:138:42
+    136|     const core = [P(20_000, -3500), P(38_700, 2500), P(20_000, 8500)];
+    137|     const c = laid(beside(riverAt(30, 12), { core: [core] }));
+    138|     expect(Math.abs(eastLength(c) - 44)).toBeLessThanOrEqual(0.1);
+       |                                          ^
+    139|     for (const [a, b] of sidesOf(c.line)) for (const [u, v] of sidesOf…
+    140|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > where no short way holds the crossing stays, and is told
+AssertionError: expected [] to deeply equal [ { at: 'water', index: 1, …(1) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "at": "water",
+-     "index": 1,
+-     "why": "slant",
+-   },
+- ]
++ []
+
+ ❯ test/enceinte/slant.test.ts:152:20
+    150|     const c = laid({ ...i, ways: [...i.ways, ...eightWays()] });
+    151|     expect(Math.abs(eastLength(c) - 68.1)).toBeLessThanOrEqual(0.1);
+    152|     expect(c.held).toEqual([{ at: 'water', index: c.crossings.indexOf(…
+       |                    ^
+    153|     expect(longOnes(c, i)).toEqual(c.held.map((h) => h.index));
+    154|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > the frame's clearance: 20 m outside the side no short way holds, 45 m outside one does
+AssertionError: expected [] to deeply equal [ [ 'water', 'slant' ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "water",
+-     "slant",
+-   ],
+- ]
++ []
+
+ ❯ test/enceinte/slant.test.ts:160:49
+    158|     const near = laid(beside(riverAt(30, 12), { frame: frame(20) }));
+    159|     expect(Math.abs(eastLength(near) - 82.7)).toBeLessThanOrEqual(0.1);
+    160|     expect(near.held.map((h) => [h.at, h.why])).toEqual([['water', 'sl…
+       |                                                 ^
+    161|     const far = laid(beside(riverAt(30, 12), { frame: frame(45) }));
+    162|     expect(Math.abs(eastLength(far) - 44)).toBeLessThanOrEqual(0.1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > a long crossing told by another word is told by this one too
+AssertionError: expected [ { at: 'water', index: 1, …(1) } ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,6 @@
+    {
+      "at": "water",
+      "index": 1,
+      "why": "unslid",
+    },
+-   {
+-     "at": "water",
+-     "index": 1,
+-     "why": "slant",
+-   },
+  ]
+
+ ❯ test/enceinte/slant.test.ts:176:20
+    174|     const index = c.crossings.indexOf(eastOf(c));
+    175|     expect(Math.abs(eastLength(c) - 144.3)).toBeLessThanOrEqual(0.1);
+    176|     expect(c.held).toEqual([{ at: 'water', index, why: 'unslid' }, { a…
+       |                    ^
+    177|   });
+    178|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > a line of `apart` beside the outer bank: the walk keeps its 8 m from it, or there is no short way
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > a line of `apart` beside the inner bank: the walk keeps its 8 m from it, or there is no short way
+AssertionError: expected 24.09923641275283 to be less than or equal to 0.1
+ ❯ test/enceinte/slant.test.ts:186:42
+    184|     const off = (c: Course): number => Math.sqrt(Math.min(...sidesOf(c…
+    185|     const c = laid(beside(riverAt(30, 12), { apart: [{ ring: line, cm:…
+    186|     expect(Math.abs(eastLength(c) - 44)).toBeLessThanOrEqual(0.1);
+       |                                          ^
+    187|     expect(off(c)).toBeGreaterThanOrEqual(800);
+    188|     expect(c.held).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > the chord is asked again once its banks are settled: a spit beside it that the width there meets
+TypeError: riverWidth is not a function
+ ❯ test/enceinte/slant.test.ts:40:128
+     38| /** The crossings longer than 1.5 times the river there. */
+     39| const longOnes = (c: Course, i: CourseInput): number[] =>
+     40|   c.crossings.flatMap((x, k) => (gap(x.entry, x.exit) > 1.5 * Math.min…
+       |                                                                                                                                ^
+     41| /** The deepest a side that is no crossing lies in the water (cm). */
+     42| const deepest = (c: Course, i: CourseInput): number =>
+ ❯ test/enceinte/slant.test.ts:40:117
+ ❯ longOnes test/enceinte/slant.test.ts:40:15
+ ❯ test/enceinte/slant.test.ts:206:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > an edge that carries no wall is tried once with its long crossings squared
+Error: course.test: no course: over water
+ ❯ laid test/enceinte/courses.ts:72:25
+     70| export function laid(c: CourseInput): Course {
+     71|   const r = layCourse(c);
+     72|   if ('why' in r) throw new Error(`course.test: no course: ${r.why}`);
+       |                         ^
+     73|   return r;
+     74| }
+ ❯ test/enceinte/slant.test.ts:221:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > a crossing longer than 1.5 times the river is taken the short way > squareCrossing itself: the ring it gives runs through the chord, and what it is asked holds on every new side
+TypeError: squareCrossing is not a function
+ ❯ test/enceinte/slant.test.ts:241:15
+    239|     const asked: (readonly [Pt, Pt])[] = [];
+    240|     const how = { edge: square(400, 150), bandCm: 4000, near: () => []…
+    241|     const s = squareCrossing(line, crossing, [water], { ...how, lawful…
+       |               ^
+    242|     if (s === null) throw new Error('slant.test: no short way');
+    243|     expect(gap(s.crossing.entry, s.crossing.exit)).toBeLessThanOrEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > river-11-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 0: expected 61.28653431392772 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > river-62-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 2: expected 57.38753087519848 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > river-190-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 1: expected 144.7558889662076 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > river-413-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 0: expected 22.11438087200058 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > relief-60-17-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 1: expected 7.681539403588047 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > relief-60-20-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 0: expected 48.10578104112228 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > relief-60-23-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 0: expected 138.47567508739797 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > relief-60-31-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 0: expected 23.92199335840835 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > relief-60-38-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 1: expected 4.693871887946344 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > relief-60-coarse-9-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 1: expected 35.042754955853624 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > relief-60-coarse-13-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 1: expected 39.62718361968272 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > relief-60-coarse-17-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 0: expected 1.1490908456394067 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > relief-60-coarse-38-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 0: expected 26.396001004410664 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > relief-60-coarse-88-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: crossing 1: expected 35.63562237537924 to be less than or equal to 0.5
+ ❯ test/enceinte/slant.test.ts:285:61
+    283|     const { now, before, points, laid: times } = WALLS[name];
+    284|     lengths(c).forEach((l, k) => {
+    285|       expect(Math.abs(l - now[k]), `crossing ${String(k)}`).toBeLessTh…
+       |                                                             ^
+    286|     });
+    287|     expect(c.crossings).toHaveLength(before.length);
+ ❯ test/enceinte/slant.test.ts:284:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > relief-60-coarse-13-wall2: steady when every point of the edge but the streets' places moves by a centimetre
+AssertionError: draw 2: expected 47.995663231202556 to be less than or equal to 30
+ ❯ test/enceinte/slant.test.ts:306:133
+    304|     const still = i.streets.map((s) => s.at);
+    305|     const c = laid(i);
+    306|     for (let q = 1; q <= 8; q += 1) expect(apart(c.line, laid({ ...i, …
+       |                                                                                                                                     ^
+    307|   }, 600_000);
+    308| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/73]⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > relief-60-coarse-88-wall2: steady when every point of the edge but the streets' places moves by a centimetre
+AssertionError: draw 1: expected 45.154759381697545 to be less than or equal to 30
+ ❯ test/enceinte/slant.test.ts:306:133
+    304|     const still = i.streets.map((s) => s.at);
+    305|     const c = laid(i);
+    306|     for (let q = 1; q <= 8; q += 1) expect(apart(c.line, laid({ ...i, …
+       |                                                                                                                                     ^
+    307|   }, 600_000);
+    308| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/73]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > river-37-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less
+AssertionError: expected [ 86.77133828172194 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   86.77133828172194,
++ ]
+
+ ❯ test/enceinte/spike.test.ts:38:28
+     36|   it.each(DRAWN)('%s: no corner over 60 degrees, every gate in its pla…
+     37|     const c = laid(stored(name));
+     38|     expect(over60(c.line)).toEqual([]);
+       |                            ^
+     39|     told(c, want);
+     40|     for (const h of c.held) expect(h.turnCdeg).toBe(Math.round(100 * o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/73]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > river-44-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less
+AssertionError: expected [ 87.2102419848714 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   87.2102419848714,
++ ]
+
+ ❯ test/enceinte/spike.test.ts:38:28
+     36|   it.each(DRAWN)('%s: no corner over 60 degrees, every gate in its pla…
+     37|     const c = laid(stored(name));
+     38|     expect(over60(c.line)).toEqual([]);
+       |                            ^
+     39|     told(c, want);
+     40|     for (const h of c.held) expect(h.turnCdeg).toBe(Math.round(100 * o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/73]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > relief-60-32-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less
+AssertionError: expected [ 72.48960218413727 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   72.48960218413727,
++ ]
+
+ ❯ test/enceinte/spike.test.ts:38:28
+     36|   it.each(DRAWN)('%s: no corner over 60 degrees, every gate in its pla…
+     37|     const c = laid(stored(name));
+     38|     expect(over60(c.line)).toEqual([]);
+       |                            ^
+     39|     told(c, want);
+     40|     for (const h of c.held) expect(h.turnCdeg).toBe(Math.round(100 * o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/73]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > NEAR: where the wall beside a corner stands less than 12 m off, the corner is the edge's and stays; drawn in it costs a gate its place
+AssertionError: expected [ 71.78985523581558 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   71.78985523581558,
++ ]
+
+ ❯ test/enceinte/spike.test.ts:64:28
+     62|   it('NEAR: where the wall beside a corner stands less than 12 m off, …
+     63|     const c = laid(made(455, 40, [slant(455, 430, 11), slant(455, 405,…
+     64|     expect(over60(c.line)).toEqual([]);
+       |                            ^
+     65|     told(c, [[1, 'far', 53.6], [0, 'outward', 23.7]]);
+     66|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/73]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > NO MORE LAWS BROKEN: a share of the way counts only where no more sides break a law than before
+AssertionError: expected [ -64.85447216716929, …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   -64.85447216716929,
++   113.9626687181487,
++ ]
+
+ ❯ test/enceinte/spike.test.ts:70:28
+     68|   it('NO MORE LAWS BROKEN: a share of the way counts only where no mor…
+     69|     const c = laid(made(410, 10, [slant(410, 380, 10), slant(410, 320,…
+     70|     expect(over60(c.line)).toEqual([]);
+       |                            ^
+     71|     told(c, [[0, 'outward', 34.5]]);
+     72|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/73]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > NO GATE LOST: nor where a gate loses its place by it
+AssertionError: expected 7.730000000000004 to be less than or equal to 0.5
+ ❯ test/enceinte/spike.test.ts:21:84
+     19|   expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual(want.map((…
+     20|   want.forEach(([, , deg], i) => {
+     21|     if (deg !== null) expect(Math.abs((c.held[i].turnCdeg as number) /…
+       |                                                                                    ^
+     22|   });
+     23| }
+ ❯ told test/enceinte/spike.test.ts:20:8
+ ❯ test/enceinte/spike.test.ts:76:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/73]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > ONE AFTER THE OTHER: a second corner is drawn in once the sharpest is
+AssertionError: expected [ [ 'gate', 1, 'outward' ] ] to deeply equal [ [ 'gate', +0, 'outward' ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "gate",
+-     0,
+-     "outward",
+-   ],
+-   [
+-     "gate",
+      1,
+      "outward",
+    ],
+  ]
+
+ ❯ told test/enceinte/spike.test.ts:19:53
+     17| /** What is told of the gates: index, word and angle in degrees; the a…
+     18| function told(c: Course, want: readonly (readonly [number, Course['hel…
+     19|   expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual(want.map((…
+       |                                                     ^
+     20|   want.forEach(([, , deg], i) => {
+     21|     if (deg !== null) expect(Math.abs((c.held[i].turnCdeg as number) /…
+ ❯ test/enceinte/spike.test.ts:83:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/73]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > AS FAR AS IT TAKES: the first share of the way that leaves nothing near it over 45 degrees
+AssertionError: expected [ { at: 'gate', index: +0, …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "at": "gate",
++     "index": 0,
++     "turnCdeg": 1822,
++     "why": "outward",
++   },
++ ]
+
+ ❯ test/enceinte/spike.test.ts:89:20
+     87|     const c = laid(made(450, 40, [slant(450, 440, 50), slant(450, 380,…
+     88|     expect(over60(c.line)).toEqual([]);
+     89|     expect(c.held).toEqual([]);
+       |                    ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/73]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 3: a gate beside a gate that found no place stands on its own straight side > LEFT: the second gate stands on the line from the first, left at its old place, to the wall's next point
+AssertionError: expected 3324.476650542157 to be less than or equal to 5
+ ❯ test/enceinte/spike.test.ts:97:55
+     95|     const c = laid(made(430, 20, [slant(430, 410, -50), slant(430, 370…
+     96|     expect(c.gates[0]).toEqual(slant(430, 410, -50).at);
+     97|     expect(gap(c.gates[1], { x: 43_380, y: 37_138 })).toBeLessThanOrEq…
+       |                                                       ^
+     98|     expect(Math.abs(atGate(c, 1))).toBeLessThanOrEqual(0.1);
+     99|     told(c, [[0, 'missed', null], [1, 'outward', 31.0]]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/73]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 3: a gate beside a gate that found no place stands on its own straight side > ONCE is not enough: a gate that finds no cut on those sides is left too, and is a bend for the one beside it
+AssertionError: expected [ [ 'gate', +0, 'missed' ] ] to deeply equal [ [ 'gate', 2, 'missed' ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "gate",
+-     2,
+-     "missed",
+-   ],
+-   [
+-     "gate",
+      0,
+      "missed",
+    ],
+  ]
+
+ ❯ told test/enceinte/spike.test.ts:19:53
+     17| /** What is told of the gates: index, word and angle in degrees; the a…
+     18| function told(c: Course, want: readonly (readonly [number, Course['hel…
+     19|   expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual(want.map((…
+       |                                                     ^
+     20|   want.forEach(([, , deg], i) => {
+     21|     if (deg !== null) expect(Math.abs((c.held[i].turnCdeg as number) /…
+ ❯ test/enceinte/spike.test.ts:104:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/73]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  73 failed | 90 passed (163)
+   Start at  04:27:31
+   Duration  163.85s (tests 98%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s18/chain/pinsbase-run.json

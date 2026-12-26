@@ -1,0 +1,85 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s18/m2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1575878828 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1575878828 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/slant.test.ts (48 tests | 1 failed) 24080ms
+   ✓ how wide a river is where a wall crosses it (2)
+     ✓ is 30 m on a river of 30 m for a slant of 60 degrees, for a square crossing, and beside an island's tip: an island is no bank 3ms
+     ✓ is the least of three places, and infinite where no place of the chord lies in the water or no bank stands within its length 1ms
+   ✓ a crossing longer than 1.5 times the river is taken the short way (17)
+     ✓ a river 30 m wide at 12 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside 765ms
+     ✓ a river 30 m wide at 8 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside 609ms
+     ✓ a river 60 m wide at 8 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside 522ms
+     ✓ the river mirrored: the same length, the wall outside before the crossing and inside after it 590ms
+     ✓ square enough at 20 degrees: the wall is laid once and the slid crossing stays 300ms
+     ✓ a gate 90 m off keeps its place on its street: the wall leaves the edge after it 608ms
+     ✓ a way along the bank is crossed nowhere 587ms
+     ✓ a core 12 m inside the edge is neither cut nor come near: the chord is turned about another point of itself 623ms
+     ✓ a core with a tip beside the walk: the sides stand 2 m off it, not their ends alone 613ms
+     ✓ where no short way holds the crossing stays, and is told 365ms
+     ✓ the frame's clearance: 20 m outside the side no short way holds, 45 m outside one does 747ms
+     ✓ a long crossing told by another word is told by this one too 330ms
+     ✓ a line of `apart` beside the outer bank: the walk keeps its 8 m from it, or there is no short way 936ms
+     ✓ a line of `apart` beside the inner bank: the walk keeps its 8 m from it, or there is no short way 1012ms
+     ✓ the chord is asked again once its banks are settled: a spit beside it that the width there meets 615ms
+     ✓ an edge that carries no wall is tried once with its long crossings squared 712ms
+     ✓ squareCrossing itself: the ring it gives runs through the chord, and what it is asked holds on every new side 23ms
+   ❯ the stored walls with a long crossing (29)
+     ✓ river-11-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees 1961ms
+     ✓ river-62-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 3433ms
+     × river-190-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 8711ms
+     · river-413-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+     · relief-60-17-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+     · relief-60-20-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+     · relief-60-23-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees
+     · relief-60-31-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+     · relief-60-38-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees
+     · relief-60-coarse-9-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+     · relief-60-coarse-13-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+     · relief-60-coarse-17-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+     · relief-60-coarse-38-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+     · relief-60-coarse-88-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+     · relief-60 38: about the middle its gate 2 would be left at its old place; another point of the chord wins, and every gate has its place
+     · river-11-wall1: steady when every point of the edge but the streets' places moves by a centimetre
+     · river-62-wall2: steady when every point of the edge but the streets' places moves by a centimetre
+     · river-190-wall2: steady when every point of the edge but the streets' places moves by a centimetre
+     · river-413-wall2: steady when every point of the edge but the streets' places moves by a centimetre
+     · relief-60-17-wall2: steady when every point of the edge but the streets' places moves by a centimetre
+     · relief-60-20-wall2: steady when every point of the edge but the streets' places moves by a centimetre
+     · relief-60-23-wall1: steady when every point of the edge but the streets' places moves by a centimetre
+     · relief-60-31-wall2: steady when every point of the edge but the streets' places moves by a centimetre
+     · relief-60-38-wall1: steady when every point of the edge but the streets' places moves by a centimetre
+     · relief-60-coarse-9-wall2: steady when every point of the edge but the streets' places moves by a centimetre
+     · relief-60-coarse-13-wall2: steady when every point of the edge but the streets' places moves by a centimetre
+     · relief-60-coarse-17-wall2: steady when every point of the edge but the streets' places moves by a centimetre
+     · relief-60-coarse-38-wall2: steady when every point of the edge but the streets' places moves by a centimetre
+     · relief-60-coarse-88-wall2: steady when every point of the edge but the streets' places moves by a centimetre
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/slant.test.ts > the stored walls with a long crossing > river-190-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees
+AssertionError: expected [ Array(4) ] to have a length of 2 but got 4
+
+- Expected
++ Received
+
+- 2
++ 4
+
+ ❯ test/enceinte/slant.test.ts:294:83
+    292|     expect(over60(c.line).map(Math.round)).toEqual(name === 'river-62-…
+    293|     expect(c.line).toHaveLength(points);
+    294|     expect(c.counts.layings.filter((l) => l.pass === 0 && l.unslid.len…
+       |                                                                                   ^
+    295|   });
+    296|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (4)
+      Tests  1 failed | 21 passed (48)
+   Start at  05:42:51
+   Duration  26.62s (tests 91%, transform 8%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s18/mut/W21.json

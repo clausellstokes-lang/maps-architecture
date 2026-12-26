@@ -1,0 +1,143 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s18/m2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -646657566 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-646657566 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/enceinte/course.test.ts (63 tests) 350291ms
+   ✓ the shape on hand rings (18)
+     ✓ P1: on level ground the points keep their places on the edge, and no side is over 77 m 548ms
+     ✓ P1b: a steady slope moves the wall uphill, by at most 17 m at 30 % 597ms
+     ✓ P2: a ridge 20 m outside draws the wall as far as its gain is worth the turn 2218ms
+     ✓ P3: a gate on a tip of 25 degrees slides along its street to the straight side 770ms
+     ✓ P4: a slanting river is crossed by the shortest chord the slides allow 404ms
+     ✓ a wide river: the ends slide only as far as the whole chord keeps the band 1047ms
+     ✓ a slid crossing keeps the clearance too: a river that narrows outward 870ms
+     ✓ P12: a gate with a river's bank inside its arm turns outward, and is told with its angle 392ms
+     ✓ P5: between a crossing and a gate 28 m from it stands no point 403ms
+     ✓ a point the ground draws inward stops 2 m short of the core (N-111) 9111ms
+     ✓ a pond across the edge is passed on dry land 324ms
+   ✓ the stored CITY edges (23)
+     ✓ P6: flat-1-wall1: no place of the wall moves by more than its bar when the edge moves by a centimetre 5744ms
+     ✓ P6: relief-3000-7-wall1: no place of the wall moves by more than its bar when the edge moves by a centimetre 2987ms
+     ✓ P6: relief-3000-8-wall1: no place of the wall moves by more than its bar when the edge moves by a centimetre 6467ms
+     ✓ P6: relief-60-1-wall2: no place of the wall moves by more than its bar when the edge moves by a centimetre 29238ms
+     ✓ P6: relief-60-5-wall2: no place of the wall moves by more than its bar when the edge moves by a centimetre 13356ms
+     ✓ P6: relief-60-42-wall2: no place of the wall moves by more than its bar when the edge moves by a centimetre 61879ms
+     ✓ P6: relief-60-156-wall2: no place of the wall moves by more than its bar when the edge moves by a centimetre 65754ms
+     ✓ P6: relief-60-coarse-197-wall1: no place of the wall moves by more than its bar when the edge moves by a centimetre 32074ms
+     ✓ P6: relief-60-coarse-242-wall1: no place of the wall moves by more than its bar when the edge moves by a centimetre 46521ms
+     ✓ P6: river-9-wall2: no place of the wall moves by more than its bar when the edge moves by a centimetre 10133ms
+     ✓ P7, P9, P12, P14: flat-1-wall1: in few steps, every outward turn told, no end beside a corner of its shore 598ms
+     ✓ P7, P9, P12, P14: relief-3000-8-wall1: in few steps, every outward turn told, no end beside a corner of its shore 676ms
+     ✓ P7, P9, P12, P14: relief-60-1-wall2: in few steps, every outward turn told, no end beside a corner of its shore 3163ms
+     ✓ P7, P9, P12, P14: relief-60-5-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1265ms
+     ✓ P7, P9, P12, P14: relief-60-42-wall2: in few steps, every outward turn told, no end beside a corner of its shore 6661ms
+     ✓ P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end beside a corner of its shore 7340ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-197-wall1: in few steps, every outward turn told, no end beside a corner of its shore 3592ms
+     ✓ P7, P9, P12, P14: relief-60-coarse-242-wall1: in few steps, every outward turn told, no end beside a corner of its shore 5094ms
+     ✓ P7, P9, P12, P14: river-9-wall2: in few steps, every outward turn told, no end beside a corner of its shore 1071ms
+     ✓ P7: relief-60 42 is laid for its first crossing's slide given up, and the crossing keeps the ends it had; long as it is, it stays where no short way holds 2453ms
+     ✓ P15: a gate whose street meets its side far along the wall stands there, on its street 674ms
+     ✓ P8: the input is unchanged, two calls and the edge the other way round give the same bytes 1296ms
+   ✓ P10: why there is no course, and what is left as it was (16)
+     ✓ over the core: a core that reaches farther across the edge than the wall can go round it 536ms
+     ✓ over water: a pond lies across the edge, and a gate in it stays where it was 453ms
+     ✓ no gate stands within 54 cm of water 788ms
+     ✓ a side stands half a metre clear of water 570ms
+     ✓ a crossing whose cheapest chord cannot be cleared takes the next 799ms
+     ✓ a crossing no pair of ends clears stays as it was found, and the reason is given 392ms
+   ✓ a course keeps off the lines it is told of (`apart`; M0-c-01 S18, Q339) (4)
+     ✓ an edge 30 m behind a waving bank: 15 m at the least, on level ground and on ground that rises 10 m to the bank; without it 3 m and none 1578ms
+     ✓ an edge that stands nearer than asked: the wall keeps what the edge keeps, less half a metre, and a course is given 1104ms
+     ✓ a finger of the edge narrower than two sides falls out at its neck, every gate on the line; with a gate at its tip there is no course 1865ms
+     ✓ told of none, the course is that without the word 14601ms
+ ✓ |layout| test/enceinte/slant.test.ts (48 tests) 432485ms
+   ✓ a crossing longer than 1.5 times the river is taken the short way (17)
+     ✓ a river 30 m wide at 12 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside 706ms
+     ✓ a river 30 m wide at 8 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside 575ms
+     ✓ a river 60 m wide at 8 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside 489ms
+     ✓ the river mirrored: the same length, the wall outside before the crossing and inside after it 579ms
+     ✓ a gate 90 m off keeps its place on its street: the wall leaves the edge after it 579ms
+     ✓ a way along the bank is crossed nowhere 576ms
+     ✓ a core 12 m inside the edge is neither cut nor come near: the chord is turned about another point of itself 597ms
+     ✓ a core with a tip beside the walk: the sides stand 2 m off it, not their ends alone 582ms
+     ✓ where no short way holds the crossing stays, and is told 316ms
+     ✓ the frame's clearance: 20 m outside the side no short way holds, 45 m outside one does 699ms
+     ✓ a long crossing told by another word is told by this one too 309ms
+     ✓ a line of `apart` beside the outer bank: the walk keeps its 8 m from it, or there is no short way 895ms
+     ✓ a line of `apart` beside the inner bank: the walk keeps its 8 m from it, or there is no short way 929ms
+     ✓ the chord is asked again once its banks are settled: a spit beside it that the width there meets 585ms
+     ✓ an edge that carries no wall is tried once with its long crossings squared 692ms
+   ✓ the stored walls with a long crossing (29)
+     ✓ river-11-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees 1835ms
+     ✓ river-62-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 3276ms
+     ✓ river-190-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 4679ms
+     ✓ river-413-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 1896ms
+     ✓ relief-60-17-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 1517ms
+     ✓ relief-60-20-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 2607ms
+     ✓ relief-60-23-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees 3596ms
+     ✓ relief-60-31-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 2055ms
+     ✓ relief-60-38-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees 2177ms
+     ✓ relief-60-coarse-9-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 4505ms
+     ✓ relief-60-coarse-13-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 2152ms
+     ✓ relief-60-coarse-17-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 1723ms
+     ✓ relief-60-coarse-38-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 2255ms
+     ✓ relief-60-coarse-88-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 7170ms
+     ✓ relief-60 38: about the middle its gate 2 would be left at its old place; another point of the chord wins, and every gate has its place 2178ms
+     ✓ river-11-wall1: steady when every point of the edge but the streets' places moves by a centimetre 17230ms
+     ✓ river-62-wall2: steady when every point of the edge but the streets' places moves by a centimetre 29631ms
+     ✓ river-190-wall2: steady when every point of the edge but the streets' places moves by a centimetre 42408ms
+     ✓ river-413-wall2: steady when every point of the edge but the streets' places moves by a centimetre 17358ms
+     ✓ relief-60-17-wall2: steady when every point of the edge but the streets' places moves by a centimetre 13424ms
+     ✓ relief-60-20-wall2: steady when every point of the edge but the streets' places moves by a centimetre 23844ms
+     ✓ relief-60-23-wall1: steady when every point of the edge but the streets' places moves by a centimetre 32782ms
+     ✓ relief-60-31-wall2: steady when every point of the edge but the streets' places moves by a centimetre 19172ms
+     ✓ relief-60-38-wall1: steady when every point of the edge but the streets' places moves by a centimetre 17910ms
+     ✓ relief-60-coarse-9-wall2: steady when every point of the edge but the streets' places moves by a centimetre 41829ms
+     ✓ relief-60-coarse-13-wall2: steady when every point of the edge but the streets' places moves by a centimetre 21041ms
+     ✓ relief-60-coarse-17-wall2: steady when every point of the edge but the streets' places moves by a centimetre 16602ms
+     ✓ relief-60-coarse-38-wall2: steady when every point of the edge but the streets' places moves by a centimetre 20116ms
+     ✓ relief-60-coarse-88-wall2: steady when every point of the edge but the streets' places moves by a centimetre 66083ms
+ ✓ |layout| test/enceinte/repair.test.ts (35 tests) 191741ms
+   ✓ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     ✓ river-190-2: an edge along a river has its course, no side over water, none shorter than a metre 2509ms
+     ✓ river-239-1: an edge along a river has its course, no side over water, none shorter than a metre 1285ms
+     ✓ river-413-1: an edge along a river has its course, no side over water, none shorter than a metre 2528ms
+     ✓ cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 22563ms
+     ✓ relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre 2600ms
+     ✓ relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre 1173ms
+     ✓ relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre 2289ms
+     ✓ relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 29462ms
+     ✓ relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre 32459ms
+     ✓ a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch 325ms
+     ✓ an edge that keeps off the water, or on level ground without any: not a byte moves 492ms
+   ✓ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ✓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank 706ms
+     ✓ a crossing gives none: neither its chord nor an edge without water 597ms
+   ✓ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (22)
+     ✓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 5696ms
+     ✓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 33134ms
+     ✓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 17885ms
+     ✓ relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight 7969ms
+     ✓ flat-1-wall1: no side is cut beside a gate, and not a byte moves 634ms
+     ✓ relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves 311ms
+     ✓ relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves 704ms
+     ✓ relief-60-1-wall2: no side is cut beside a gate, and not a byte moves 3335ms
+     ✓ relief-60-5-wall2: no side is cut beside a gate, and not a byte moves 1345ms
+     ✓ relief-60-42-wall2: no side is cut beside a gate, and not a byte moves 7163ms
+     ✓ relief-60-156-wall2: no side is cut beside a gate, and not a byte moves 7822ms
+     ✓ relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves 3988ms
+     ✓ river-9-wall2: no side is cut beside a gate, and not a byte moves 1177ms
+ ✓ |layout| test/enceinte/spike.test.ts (17 tests) 5923ms
+   ✓ LINE 2: no sharp corner on the edge where the wall beside it stands off (12)
+     ✓ river-37-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less 625ms
+     ✓ river-44-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less 1540ms
+     ✓ relief-60-coarse-233-wall1: a corner of the edge's own, or one beside a crossing, stays: not a byte moves 603ms
+     ✓ river-20-wall1: a corner of the edge's own, or one beside a crossing, stays: not a byte moves 637ms
+     ✓ NO GATE LOST: nor where a gate loses its place by it 366ms
+
+ Test Files  4 passed (4)
+      Tests  163 passed (163)
+   Start at  05:26:19
+   Duration  984.26s (tests 100%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s18/mut/W14.json

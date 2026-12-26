@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/s5seeds.test.ts (26 tests) 374142ms
+   ✓ F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) (26)
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 8: S1 – S5 commit, no bug 3300ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 12: S1 – S5 commit, no bug 3397ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 14: S1 – S5 commit, no bug 2246ms
+     ✓ RIVER_BLUEPRINT (Q46: 3, 4 S5 F-WALL; 5 S3 F-WALL) — seed 3: S1 – S5 commit, no bug 15482ms
+     ✓ RIVER_BLUEPRINT (Q46: 3, 4 S5 F-WALL; 5 S3 F-WALL) — seed 4: S1 – S5 commit, no bug 5911ms
+     ✓ RIVER_BLUEPRINT (Q46: 3, 4 S5 F-WALL; 5 S3 F-WALL) — seed 5: S1 – S5 commit, no bug 5665ms
+     ✓ the relief-60 site spike, default (N-33, Q88: seed 2) — seed 2: S1 – S5 commit, no bug 12570ms
+     ✓ the relief-60 site spike, coarse (Q88: seed 1; e-06 S5 F-WALL) — seed 1: S1 – S5 commit, no bug 24391ms
+     ✓ the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 1: S1 – S5 commit, no bug 24436ms
+     ✓ the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 31: S1 – S5 commit, no bug 17998ms
+     ✓ the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 20: S1 – S5 commit, no bug 19799ms
+     ✓ the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 44: S1 – S5 commit, no bug 21331ms
+     ✓ the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 67: S1 – S5 commit, no bug 17457ms
+     ✓ RIVER from the north 900 ha (KI-10, R-30; Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 1: S1 – S5 commit, no bug 3451ms
+     ✓ RIVER from the north 900 ha (KI-10, R-30; Q202: S5 F-WALL, later rungs, until C-0475 (2)) — seed 6: S1 – S5 commit, no bug 3262ms
+     ✓ the relief-60 site spike, default (the S7 census, its one F-WALL refusal, an acute corner) — seed 42: S1 – S5 commit, no bug 21240ms
+     ✓ the relief-60 site spike, coarse (the site runs of 2026-12-22: S5 F-WALL, a walk back over followed shore) — seed 239: S1 – S5 commit, no bug 27368ms
+     ✓ the small river frame (testkit's SMALL_RIVER; S5 F-WALL, the core) — seed 6: S1 – S5 commit, no bug 409ms
+     ✓ the relief-3000 site spike, default (S5 `branches`) — seed 307: S1 – S5 commit, no bug 11524ms
+     ✓ the relief-3000 site spike, coarse (S5 `branches`) — seed 307: S1 – S5 commit, no bug 10781ms
+     ✓ the relief-60 site spike, coarse (S3 F-WALL: 305; S5 `water`: 343; 307, 330, 197) — seed 305: S1 – S5 commit, no bug 29724ms
+     ✓ the relief-60 site spike, coarse (S3 F-WALL: 305; S5 `water`: 343; 307, 330, 197) — seed 343: S1 – S5 commit, no bug 14158ms
+     ✓ the relief-60 site spike, coarse (S3 F-WALL: 305; S5 `water`: 343; 307, 330, 197) — seed 307: S1 – S5 commit, no bug 14152ms
+     ✓ the relief-60 site spike, coarse (S3 F-WALL: 305; S5 `water`: 343; 307, 330, 197) — seed 330: S1 – S5 commit, no bug 19471ms
+     ✓ the relief-60 site spike, coarse (S3 F-WALL: 305; S5 `water`: 343; 307, 330, 197) — seed 197: S1 – S5 commit, no bug 23406ms
+     ✓ the relief-60 site spike, default (S5 F-WALL, the core) — seed 156: S1 – S5 commit, no bug 21203ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  04:42:34
+   Duration  376.88s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s18/chain/nearfull/s5-commits.json

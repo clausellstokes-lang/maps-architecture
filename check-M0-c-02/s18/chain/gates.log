@@ -1,0 +1,5 @@
+install exit 0
+lint exit 0
+build exit 0
+scan exit 0
+verify exit 0

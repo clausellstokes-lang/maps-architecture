@@ -1,0 +1,30 @@
+  towns      base    299   new    299
+  walls      base    504   new    504
+  gates      base    114   new    114
+  over       base     15   new      0
+  fineOver   base     15   new      1
+  over60m    base     14   new      5
+  corners    base     40   new     36
+  off        base      7   new      7
+  refused    base      0   new      0
+COMMITTED WALLS with a water gate over 1.5 widths on either side, or that differ:
+  relief-60-17 wall 2: base [(52.4, 1.0, 1.0), (84.5, 1.63, 1.63)] 221.89 ha corners 0 | new [(52.4, 1.0, 1.0), (76.8, 1.48, 1.48)] 222.04 ha (+0.07 %) corners 0
+  relief-60-20 wall 2: base [(80.0, 3.65, 3.65), (20.3, 1.0, 1.0)] 221.88 ha corners 0 | new [(31.9, 1.45, 1.45), (20.3, 1.0, 1.0)] 221.81 ha (-0.03 %) corners 0
+  relief-60-23 wall 1: base [(190.5, 5.39, 5.39), (37.3, 1.0, 1.01)] 49.88 ha corners 0 | new [(52.0, 1.47, 1.47), (37.3, 1.0, 1.01)] 50.08 ha (+0.39 %) corners 0
+  relief-60-31 wall 1: base [] 45.48 ha corners 0 | new [] 45.50 ha (+0.04 %) corners 0
+  relief-60-31 wall 2: base [(59.0, 2.45, 2.45), (23.6, 1.0, 1.0)] 220.97 ha corners 0 | new [(35.1, 1.46, 1.46), (23.6, 1.0, 1.0)] 220.99 ha (+0.01 %) corners 0
+  relief-60-32 wall 1: base [] 86.72 ha corners 1 | new [] 86.50 ha (-0.25 %) corners 0
+  relief-60-38 wall 1: base [(43.2, 1.0, 1.01), (46.2, 1.63, 1.63)] 106.59 ha corners 0 | new [(43.2, 1.0, 1.01), (41.5, 1.46, 1.47)] 107.01 ha (+0.39 %) corners 0
+  relief-60c-13 wall 2: base [(25.2, 1.0, 1.0), (77.5, 2.99, 2.99)] 223.16 ha corners 0 | new [(25.2, 1.0, 1.0), (37.9, 1.46, 1.46)] 223.11 ha (-0.02 %) corners 0
+  relief-60c-17 wall 2: base [(78.1, 1.5, 1.5), (52.1, 1.0, 1.0)] 223.67 ha corners 0 | new [(77.0, 1.48, 1.48), (52.1, 1.0, 1.0)] 223.63 ha (-0.02 %) corners 0
+  relief-60c-233 wall 2: base [(370.8, 10.29, 10.3), (35.5, 1.01, 1.01), (20.4, 1.01, 1.01), (19.2, 1.0, 1.0)] 224.14 ha corners 0 | new [(53.4, 1.47, 1.47), (35.5, 1.01, 1.01), (20.4, 1.01, 1.01), (19.2, 1.0, 1.0)] 224.49 ha (+0.16 %) corners 0
+  relief-60c-32 wall 1: base [] 86.72 ha corners 1 | new [] 86.50 ha (-0.25 %) corners 0
+  relief-60c-38 wall 2: base [(91.6, 2.07, 2.07), (28.6, 1.0, 1.0)] 225.42 ha corners 0 | new [(65.2, 1.48, 1.48), (28.6, 1.0, 1.0)] 225.27 ha (-0.07 %) corners 0
+  relief-60c-88 wall 2: base [(39.5, 1.0, 1.01), (94.1, 2.37, 2.37), (315.7, 7.82, 7.9), (41.0, 1.0, 1.01)] 222.88 ha corners 0 | new [(39.5, 1.0, 1.01), (58.5, 1.47, 1.47), (59.0, 1.48, 1.48), (41.0, 1.0, 1.01)] 223.41 ha (+0.24 %) corners 0
+  relief-60c-9 wall 2: base [(22.4, 1.0, 1.0), (67.8, 3.01, 3.01)] 219.38 ha corners 0 | new [(22.4, 1.0, 1.0), (32.8, 1.46, 1.46)] 219.24 ha (-0.06 %) corners 0
+  river-11 wall 1: base [(118.3, 5.7, 5.7), (18.2, 1.0, 1.01)] 222.41 ha corners 0 | new [(57.0, 1.47, 1.76), (18.2, 1.0, 1.01)] 222.62 ha (+0.09 %) corners 0
+  river-190 wall 2: base [(43.3, 1.0, 1.01), (206.8, 4.92, 4.92)] 221.55 ha corners 0 | new [(43.3, 1.0, 1.01), (62.1, 1.48, 1.48)] 221.27 ha (-0.13 %) corners 0
+  river-37 wall 1: base [] 78.99 ha corners 1 | new [] 78.87 ha (-0.16 %) corners 0
+  river-413 wall 2: base [(101.6, 1.89, 1.9), (34.6, 1.0, 1.01)] 227.94 ha corners 0 | new [(79.5, 1.48, 1.48), (34.6, 1.0, 1.01)] 228.28 ha (+0.15 %) corners 0
+  river-44 wall 1: base [] 221.93 ha corners 1 | new [] 221.83 ha (-0.05 %) corners 0
+  river-62 wall 2: base [(40.6, 1.38, 1.38), (29.7, 1.0, 1.01), (115.7, 2.92, 2.92), (40.3, 1.0, 1.01), (27.8, 1.01, 1.01), (36.2, 1.25, 1.25)] 226.59 ha corners 2 | new [(40.6, 1.38, 1.38), (29.7, 1.0, 1.01), (58.3, 1.47, 1.48), (40.3, 1.0, 1.01), (27.8, 1.01, 1.01), (36.2, 1.25, 1.25)] 226.63 ha (+0.02 %) corners 2

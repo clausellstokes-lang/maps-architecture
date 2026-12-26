@@ -1,0 +1,144 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s18/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1503862774 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1503862774 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/spike.test.ts (17 tests | 5 failed) 5629ms
+   ❯ LINE 2: no sharp corner on the edge where the wall beside it stands off (12)
+     × river-37-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less 599ms
+     × river-44-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less 1499ms
+     × relief-60-32-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less 281ms
+     ✓ relief-60-coarse-233-wall1: a corner of the edge's own, or one beside a crossing, stays: not a byte moves 595ms
+     ✓ river-20-wall1: a corner of the edge's own, or one beside a crossing, stays: not a byte moves 626ms
+     ✓ river-6-small-wall2: a corner of the edge's own, or one beside a crossing, stays: not a byte moves 106ms
+     ✓ CROSSING: a corner beside a crossing's end stays, for it holds the crossing from turning outward 202ms
+     ✓ NEAR: where the wall beside a corner stands less than 12 m off, the corner is the edge's and stays; drawn in it costs a gate its place 148ms
+     ✓ NO MORE LAWS BROKEN: a share of the way counts only where no more sides break a law than before 126ms
+     ✓ NO GATE LOST: nor where a gate loses its place by it 236ms
+     × ONE AFTER THE OTHER: a second corner is drawn in once the sharpest is 186ms
+     × AS FAR AS IT TAKES: the first share of the way that leaves nothing near it over 45 degrees 141ms
+   ✓ LINE 3: a gate beside a gate that found no place stands on its own straight side (5)
+     ✓ LEFT: the second gate stands on the line from the first, left at its old place, to the wall's next point 146ms
+     ✓ ONCE is not enough: a gate that finds no cut on those sides is left too, and is a bend for the one beside it 168ms
+     ✓ LAWS: the step is undone where more sides would break a law than before 166ms
+     ✓ TOUCH: the step is undone where the line would touch itself 146ms
+     ✓ a wall whose line so changed gives no course has the course it has without 255ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > river-37-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less
+AssertionError: expected [ 86.77133828172194 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   86.77133828172194,
++ ]
+
+ ❯ test/enceinte/spike.test.ts:38:28
+     36|   it.each(DRAWN)('%s: no corner over 60 degrees, every gate in its pla…
+     37|     const c = laid(stored(name));
+     38|     expect(over60(c.line)).toEqual([]);
+       |                            ^
+     39|     told(c, want);
+     40|     for (const h of c.held) expect(h.turnCdeg).toBe(Math.round(100 * o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > river-44-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less
+AssertionError: expected [ 87.2102419848714 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   87.2102419848714,
++ ]
+
+ ❯ test/enceinte/spike.test.ts:38:28
+     36|   it.each(DRAWN)('%s: no corner over 60 degrees, every gate in its pla…
+     37|     const c = laid(stored(name));
+     38|     expect(over60(c.line)).toEqual([]);
+       |                            ^
+     39|     told(c, want);
+     40|     for (const h of c.held) expect(h.turnCdeg).toBe(Math.round(100 * o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > relief-60-32-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less
+AssertionError: expected [ 72.48960218413727 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   72.48960218413727,
++ ]
+
+ ❯ test/enceinte/spike.test.ts:38:28
+     36|   it.each(DRAWN)('%s: no corner over 60 degrees, every gate in its pla…
+     37|     const c = laid(stored(name));
+     38|     expect(over60(c.line)).toEqual([]);
+       |                            ^
+     39|     told(c, want);
+     40|     for (const h of c.held) expect(h.turnCdeg).toBe(Math.round(100 * o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > ONE AFTER THE OTHER: a second corner is drawn in once the sharpest is
+AssertionError: expected [ 101.5982195477639, …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   101.5982195477639,
++   -61.776893813587776,
++ ]
+
+ ❯ test/enceinte/spike.test.ts:82:28
+     80|   it('ONE AFTER THE OTHER: a second corner is drawn in once the sharpe…
+     81|     const c = laid(made(387.3, 40, [slant(387.3, 354.6, 40), slant(387…
+     82|     expect(over60(c.line)).toEqual([]);
+       |                            ^
+     83|     told(c, [[0, 'outward', 36.8], [1, 'outward', 33.6]]);
+     84|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > AS FAR AS IT TAKES: the first share of the way that leaves nothing near it over 45 degrees
+AssertionError: expected [ 69.45600221712668 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   69.45600221712668,
++ ]
+
+ ❯ test/enceinte/spike.test.ts:88:28
+     86|   it('AS FAR AS IT TAKES: the first share of the way that leaves nothi…
+     87|     const c = laid(made(450, 40, [slant(450, 440, 50), slant(450, 380,…
+     88|     expect(over60(c.line)).toEqual([]);
+       |                            ^
+     89|     expect(c.held).toEqual([]);
+     90|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 12 passed (17)
+   Start at  07:03:57
+   Duration  8.29s (tests 69%, transform 26%, import 4%)
+
+  Transform  |layout| transforming modules took 2.15s · 26% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s18/r1/D04.json

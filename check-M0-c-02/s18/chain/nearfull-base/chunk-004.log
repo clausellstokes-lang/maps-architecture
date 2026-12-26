@@ -1,0 +1,65 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s18/base/plat
+
+ ❯ |layout| test/enceinte/water.test.ts (17 tests | 1 failed) 6998ms
+   ❯ the water gate on a synthetic river (C-0087) (7)
+     ✓ seed 1: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 3001ms
+     ✓ seed 1: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water 3ms
+     ✓ seed 1: the strips end at the banks — no strip face lies in the water 4ms
+     ✓ seed 5: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 3446ms
+     × seed 5: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water 6ms
+     ✓ seed 5: the strips end at the banks — no strip face lies in the water 6ms
+     ✓ waterGates(trace, water, k) reads the water through the façade: one gate per crossing, in trace order 1ms
+   ✓ crossings and grazes (C-0226 (7)) (3)
+     ✓ a boundary crossing the river bank to bank makes one crossing per passage, its bank points on the two banks, the chord across 0ms
+     ✓ a boundary dipping into the water and back to the same bank is a graze: no gate, the trace follows the shore 0ms
+     ✓ a main gate standing in the water keeps the boundary's own course between the banks (no chord across it) 0ms
+   ✓ the chord in the water, tested exactly (N-10): no ring side crossed, the islands among them (3)
+     ✓ a land spit 5 cm wide across the chord between two of its nine-tenths samples: the chord is not taken 1ms
+     ✓ an island under the chord, above the course: the chord crosses the hole's ring and is not taken; the same river without the island takes it 1ms
+     ✓ waterRings reads a water face's holes (its islands) through the façade 6ms
+   ✓ a crossing whose chord would leave the water (C-0226 (7); §2.2 rule 7) (2)
+     ✓ crossWater: the oblique crossing takes no chord and keeps the boundary's own course between its banks; the square crossing takes the chord 1ms
+     ✓ through the strategy: the oblique crossing is routed along its banks to a clear chord and commits, each water gate one wall_gate edge (C-0324; was refused E_INVARIANT `water` under C-0300) 518ms
+   ✓ the generated lifecycle stamp is @plat/model's one builder (Q87, c-02's copy; m-01 S1's L30) (2)
+     ✓ generated(epoch) deep-equals generatedLifecycle(epoch) at epoch 0 and a later epoch, a fresh object per call 1ms
+     ✓ an unlawful epoch is refused as the builder refuses it (the same RangeError) 0ms
+ ✓ |layout| test/enceinte/words.test.ts (8 tests) 22663ms
+   ✓ every call of the enceinte goes to the one engine and names none (C-0650 line 2; M0-a-08 S7) (2)
+     ✓ a CITY town's S3 and its stage 2's wall: `buffer`, from both of its places 17484ms
+     ✓ the bent slot: `booleans`, once 414ms
+   ✓ a refusal keeps its own words (C-0650 line 5) (6)
+     ✓ the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands 1007ms
+     ✓ the strips: the engine's refusal of either line comes out of S3 with its code and text 493ms
+     ✓ through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer 2067ms
+     ✓ the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or beside the rung it ran in 908ms
+ ✓ |layout| test/enceinte/ways.test.ts (9 tests) 319ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/water.test.ts > the water gate on a synthetic river (C-0087) > seed 5: the trace crosses the water only at its water gates, each once, the wall's edge between the banks lying across the water
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/enceinte/water.test.ts:92:23
+     90|       for (const e of across) {
+     91|         const gates = e.rows.filter((r) => r.role === 'wall_gate');
+     92|         expect(gates).toHaveLength(1);
+       |                       ^
+     93|       }
+     94|       for (const g of c.commit.waterGates) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 33 passed (34)
+   Start at  06:57:33
+   Duration  34.44s (tests 88%, transform 9%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s18/chain/nearfull-base/chunk-004.json

@@ -1,0 +1,56 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s18/m1/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -320318985 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-320318985 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/spike.test.ts (17 tests | 1 failed) 4096ms
+   ❯ LINE 2: no sharp corner on the edge where the wall beside it stands off (12)
+     ✓ river-37-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less 586ms
+     ✓ river-44-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less 1413ms
+     ✓ relief-60-32-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less 265ms
+     ✓ relief-60-coarse-233-wall1: a corner of the edge's own, or one beside a crossing, stays: not a byte moves 577ms
+     ✓ river-20-wall1: a corner of the edge's own, or one beside a crossing, stays: not a byte moves 626ms
+     ✓ river-6-small-wall2: a corner of the edge's own, or one beside a crossing, stays: not a byte moves 95ms
+     ✓ CROSSING: a corner beside a crossing's end stays, for it holds the crossing from turning outward 180ms
+     ✓ NEAR: where the wall beside a corner stands less than 12 m off, the corner is the edge's and stays; drawn in it costs a gate its place 148ms
+     × NO MORE LAWS BROKEN: a share of the way counts only where no more sides break a law than before 197ms
+     · NO GATE LOST: nor where a gate loses its place by it
+     · ONE AFTER THE OTHER: a second corner is drawn in once the sharpest is
+     · AS FAR AS IT TAKES: the first share of the way that leaves nothing near it over 45 degrees
+   ↓ LINE 3: a gate beside a gate that found no place stands on its own straight side (5)
+     · LEFT: the second gate stands on the line from the first, left at its old place, to the wall's next point
+     · ONCE is not enough: a gate that finds no cut on those sides is left too, and is a bend for the one beside it
+     · LAWS: the step is undone where more sides would break a law than before
+     · TOUCH: the step is undone where the line would touch itself
+     · a wall whose line so changed gives no course has the course it has without
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/spike.test.ts > LINE 2: no sharp corner on the edge where the wall beside it stands off > NO MORE LAWS BROKEN: a share of the way counts only where no more sides break a law than before
+AssertionError: expected [ -64.85447216716929, …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   -64.85447216716929,
++   113.9626687181487,
++ ]
+
+ ❯ test/enceinte/spike.test.ts:70:28
+     68|   it('NO MORE LAWS BROKEN: a share of the way counts only where no mor…
+     69|     const c = laid(made(410, 10, [slant(410, 380, 10), slant(410, 320,…
+     70|     expect(over60(c.line)).toEqual([]);
+       |                            ^
+     71|     told(c, [[0, 'outward', 34.5]]);
+     72|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (3)
+      Tests  1 failed | 8 passed (17)
+   Start at  06:28:30
+   Duration  6.30s (tests 66%, transform 29%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s18/mut/D09.json

@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s18/base/plat
+
+ ✓ |layout| test/enceinte/s3seeds.test.ts (127 tests | 123 skipped) 46983ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (127)
+     ✓ F-WALL — relief-3000 default (4 seeds) (4)
+       ✓ seed 4: S3 commits — no bug, the trace one simple closed run, both strips typed 5278ms
+       ✓ seed 49: S3 commits — no bug, the trace one simple closed run, both strips typed 15018ms
+       ✓ seed 54: S3 commits — no bug, the trace one simple closed run, both strips typed 6867ms
+       ✓ seed 168: S3 commits — no bug, the trace one simple closed run, both strips typed 19810ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 123 skipped (127)
+   Start at  06:48:05
+   Duration  49.79s (tests 95%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s18/chain/nearfull-base/s3-F-WALL-relief-3000-default-.json

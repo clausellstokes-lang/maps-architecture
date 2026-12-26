@@ -1,0 +1,62 @@
+TOWNS 299 WALLS (layCourse calls) 504 PROBLEMS []
+  walls        base      504   new      504
+  nocourse     base        1   new        1
+  crossings    base      112   new      112
+  long         base       16   new        0
+  longWalls    base       15   new        0
+  maxRatio     base    10.29   new     1.48
+  fineOver     base       15   new        1
+  over60m      base       14   new        5
+  corners      base       53   new       49
+  cornersFree  base       38   new       36
+  outGate      base       20   new       21
+  outWater     base        3   new        2
+  left         base       14   new       12
+  slant        base        0   new        0
+  unslid       base        1   new        0
+WALLS THAT MOVE (the new source on the base input): 20
+  relief-60-17-2: base 52.4/52.1=1.0(fine 1.0) 84.5/51.9=1.63(fine 1.63) ; corners [] ; held  ; 221.89 ha ; 88 pts
+                  new  52.4/52.1=1.0(fine 1.0) 76.8/51.9=1.48(fine 1.48) ; corners [] ; held  ; 222.04 ha (+0.07 %) ; 87 pts ; laid 2 times (4 layings) ; shores 3
+  relief-60-20-2: base 80.0/21.9=3.65(fine 3.65) 20.3/20.2=1.0(fine 1.0) ; corners [] ; held  ; 221.88 ha ; 91 pts
+                  new  31.9/21.9=1.45(fine 1.45) 20.3/20.2=1.0(fine 1.0) ; corners [] ; held  ; 221.81 ha (-0.03 %) ; 97 pts ; laid 2 times (4 layings) ; shores 2
+  relief-60-23-1: base 190.5/35.4=5.39(fine 5.39) 37.3/37.1=1.0(fine 1.01) ; corners [] ; held  ; 49.88 ha ; 45 pts
+                  new  52.0/35.4=1.47(fine 1.47) 37.3/37.1=1.0(fine 1.01) ; corners [] ; held  ; 50.08 ha (+0.39 %) ; 50 pts ; laid 4 times (8 layings) ; shores 4
+  relief-60-31-1: base  ; corners [] ; held gate0outward2523 ; 45.48 ha ; 41 pts
+                  new   ; corners [] ; held gate0outward2881 ; 45.50 ha (+0.04 %) ; 41 pts ; laid 1 times (2 layings) ; shores 0
+  relief-60-31-2: base 59.0/24.1=2.45(fine 2.45) 23.6/23.5=1.0(fine 1.0) ; corners [] ; held  ; 220.97 ha ; 93 pts
+                  new  35.1/24.1=1.46(fine 1.46) 23.6/23.5=1.0(fine 1.0) ; corners [] ; held  ; 220.99 ha (+0.01 %) ; 95 pts ; laid 2 times (4 layings) ; shores 2
+  relief-60-32-1: base  ; corners [72] ; held gate0far7167 ; 86.72 ha ; 57 pts
+                  new   ; corners [] ; held gate0outward1707 ; 86.50 ha (-0.25 %) ; 57 pts ; laid 1 times (2 layings) ; shores 0
+  relief-60-38-1: base 43.2/43.0=1.0(fine 1.01) 46.2/28.4=1.63(fine 1.63) ; corners [] ; held  ; 106.59 ha ; 63 pts
+                  new  43.2/43.0=1.0(fine 1.01) 41.5/28.4=1.46(fine 1.47) ; corners [] ; held  ; 107.01 ha (+0.39 %) ; 63 pts ; laid 4 times (8 layings) ; shores 2
+  relief-60c-13-2: base 25.2/25.1=1.0(fine 1.0) 77.5/25.9=2.99(fine 2.99) ; corners [] ; held  ; 223.16 ha ; 99 pts
+                   new  25.2/25.1=1.0(fine 1.0) 37.9/25.9=1.46(fine 1.46) ; corners [] ; held  ; 223.11 ha (-0.02 %) ; 106 pts ; laid 2 times (4 layings) ; shores 2
+  relief-60c-17-2: base 78.1/52.0=1.5(fine 1.5) 52.1/51.9=1.0(fine 1.0) ; corners [] ; held  ; 223.67 ha ; 97 pts
+                   new  77.0/52.0=1.48(fine 1.48) 52.1/51.9=1.0(fine 1.0) ; corners [] ; held  ; 223.63 ha (-0.02 %) ; 96 pts ; laid 2 times (4 layings) ; shores 3
+  relief-60c-233-2: base 370.8/36.0=10.29(fine 10.3) 35.5/35.3=1.01(fine 1.01) 20.4/20.3=1.01(fine 1.01) 19.2/19.2=1.0(fine 1.0) ; corners [] ; held water0unslid1736 ; 224.14 ha ; 88 pts
+                    new  53.4/36.3=1.47(fine 1.47) 35.5/35.3=1.01(fine 1.01) 20.4/20.3=1.01(fine 1.01) 19.2/19.2=1.0(fine 1.0) ; corners [] ; held  ; 224.49 ha (+0.16 %) ; 95 pts ; laid 4 times (8 layings) ; shores 4
+  relief-60c-32-1: base  ; corners [72] ; held gate0far7167 ; 86.72 ha ; 57 pts
+                   new   ; corners [] ; held gate0outward1707 ; 86.50 ha (-0.25 %) ; 57 pts ; laid 1 times (2 layings) ; shores 0
+  relief-60c-38-2: base 91.6/44.2=2.07(fine 2.07) 28.6/28.4=1.0(fine 1.0) ; corners [] ; held  ; 225.42 ha ; 92 pts
+                   new  65.2/44.2=1.48(fine 1.48) 28.6/28.4=1.0(fine 1.0) ; corners [] ; held  ; 225.28 ha (-0.07 %) ; 93 pts ; laid 2 times (4 layings) ; shores 2
+  relief-60c-88-2: base 39.5/39.3=1.0(fine 1.01) 94.1/39.8=2.37(fine 2.37) 315.7/40.3=7.82(fine 7.9) 41.0/40.8=1.0(fine 1.01) ; corners [] ; held  ; 222.88 ha ; 94 pts
+                   new  39.5/39.3=1.0(fine 1.01) 58.5/39.8=1.47(fine 1.47) 59.0/40.0=1.48(fine 1.48) 41.0/40.8=1.0(fine 1.01) ; corners [] ; held  ; 223.41 ha (+0.24 %) ; 106 pts ; laid 5 times (10 layings) ; shores 6
+  relief-60c-9-2: base 22.4/22.3=1.0(fine 1.0) 67.8/22.6=3.01(fine 3.01) ; corners [] ; held gate0outward1118,water0outward1338 ; 219.38 ha ; 92 pts
+                  new  22.4/22.3=1.0(fine 1.0) 32.8/22.6=1.46(fine 1.46) ; corners [] ; held  ; 219.24 ha (-0.06 %) ; 95 pts ; laid 4 times (8 layings) ; shores 2
+  river-11-1: base 118.3/20.7=5.7(fine 5.7) 18.2/18.1=1.0(fine 1.01) ; corners [] ; held  ; 222.41 ha ; 91 pts
+              new  57.0/38.7=1.47(fine 1.76) 18.2/18.1=1.0(fine 1.01) ; corners [] ; held  ; 222.62 ha (+0.09 %) ; 93 pts ; laid 2 times (4 layings) ; shores 3
+  river-190-2: base 43.3/43.1=1.0(fine 1.01) 206.9/42.0=4.92(fine 4.92) ; corners [] ; held  ; 221.55 ha ; 87 pts
+               new  43.3/43.1=1.0(fine 1.01) 62.1/42.0=1.48(fine 1.48) ; corners [] ; held  ; 221.27 ha (-0.13 %) ; 94 pts ; laid 2 times (6 layings) ; shores 3
+  river-37-1: base  ; corners [87] ; held gate3outward3124 ; 78.99 ha ; 54 pts
+              new   ; corners [] ; held gate3outward1061 ; 78.87 ha (-0.16 %) ; 53 pts ; laid 1 times (2 layings) ; shores 0
+  river-413-2: base 101.6/53.6=1.89(fine 1.9) 34.6/34.4=1.0(fine 1.01) ; corners [] ; held  ; 227.94 ha ; 89 pts
+               new  79.5/53.7=1.48(fine 1.48) 34.6/34.4=1.0(fine 1.01) ; corners [] ; held  ; 228.28 ha (+0.15 %) ; 92 pts ; laid 2 times (4 layings) ; shores 2
+  river-44-1: base  ; corners [87] ; held gate0outward3213 ; 221.93 ha ; 93 pts
+              new   ; corners [] ; held gate0outward1038 ; 221.83 ha (-0.05 %) ; 92 pts ; laid 1 times (2 layings) ; shores 0
+  river-62-2: base 40.6/29.4=1.38(fine 1.38) 29.7/29.5=1.0(fine 1.01) 115.7/39.6=2.92(fine 2.92) 40.3/40.1=1.0(fine 1.01) 27.8/27.7=1.01(fine 1.01) 36.2/29.1=1.25(fine 1.25) ; corners [-77, -64] ; held  ; 226.59 ha ; 102 pts
+              new  40.6/29.4=1.38(fine 1.38) 29.7/29.5=1.0(fine 1.01) 58.3/39.6=1.47(fine 1.48) 40.3/40.1=1.0(fine 1.01) 27.8/27.7=1.01(fine 1.01) 36.2/29.1=1.25(fine 1.25) ; corners [-76, -64] ; held  ; 226.63 ha (+0.02 %) ; 104 pts ; laid 2 times (4 layings) ; shores 3
+NEW: long crossings left and how told: []
+NEW: fine measure over 1.5 (a note, not the rule): [('river-11-1', [(57.0, 1.47, 1.76)])]
+NEW: walls laid more than once though nothing moved, or over the pin: []
+LAND: greatest change of one wall 0.39 %
+TOWNS with a wall over water or a wall that moves: 46 ; with a long crossing: ['relief-60-17', 'relief-60-20', 'relief-60-23', 'relief-60-31', 'relief-60-38', 'relief-60c-13', 'relief-60c-17', 'relief-60c-233', 'relief-60c-38', 'relief-60c-88', 'relief-60c-9', 'river-11', 'river-190', 'river-413', 'river-62']

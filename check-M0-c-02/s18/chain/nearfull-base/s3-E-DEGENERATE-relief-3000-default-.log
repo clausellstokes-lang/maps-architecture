@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s18/base/plat
+
+ ✓ |layout| test/enceinte/s3seeds.test.ts (127 tests | 102 skipped) 206503ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (127)
+     ✓ E_DEGENERATE — relief-3000 default (25 seeds) (25)
+       ✓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed 5365ms
+       ✓ seed 7: S3 commits — no bug, the trace one simple closed run, both strips typed 15731ms
+       ✓ seed 10: S3 commits — no bug, the trace one simple closed run, both strips typed 5625ms
+       ✓ seed 12: S3 commits — no bug, the trace one simple closed run, both strips typed 10024ms
+       ✓ seed 13: S3 commits — no bug, the trace one simple closed run, both strips typed 5231ms
+       ✓ seed 23: S3 commits — no bug, the trace one simple closed run, both strips typed 4733ms
+       ✓ seed 25: S3 commits — no bug, the trace one simple closed run, both strips typed 12215ms
+       ✓ seed 38: S3 commits — no bug, the trace one simple closed run, both strips typed 5523ms
+       ✓ seed 50: S3 commits — no bug, the trace one simple closed run, both strips typed 10179ms
+       ✓ seed 58: S3 commits — no bug, the trace one simple closed run, both strips typed 12365ms
+       ✓ seed 60: S3 commits — no bug, the trace one simple closed run, both strips typed 10480ms
+       ✓ seed 69: S3 commits — no bug, the trace one simple closed run, both strips typed 10057ms
+       ✓ seed 78: S3 commits — no bug, the trace one simple closed run, both strips typed 6038ms
+       ✓ seed 91: S3 commits — no bug, the trace one simple closed run, both strips typed 7705ms
+       ✓ seed 100: S3 commits — no bug, the trace one simple closed run, both strips typed 7186ms
+       ✓ seed 127: S3 commits — no bug, the trace one simple closed run, both strips typed 9430ms
+       ✓ seed 138: S3 commits — no bug, the trace one simple closed run, both strips typed 8676ms
+       ✓ seed 158: S3 commits — no bug, the trace one simple closed run, both strips typed 6855ms
+       ✓ seed 165: S3 commits — no bug, the trace one simple closed run, both strips typed 4051ms
+       ✓ seed 166: S3 commits — no bug, the trace one simple closed run, both strips typed 7070ms
+       ✓ seed 179: S3 commits — no bug, the trace one simple closed run, both strips typed 18013ms
+       ✓ seed 180: S3 commits — no bug, the trace one simple closed run, both strips typed 5339ms
+       ✓ seed 189: S3 commits — no bug, the trace one simple closed run, both strips typed 5982ms
+       ✓ seed 194: S3 commits — no bug, the trace one simple closed run, both strips typed 7844ms
+       ✓ seed 199: S3 commits — no bug, the trace one simple closed run, both strips typed 4776ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed | 102 skipped (127)
+   Start at  06:48:56
+   Duration  209.41s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s18/chain/nearfull-base/s3-E-DEGENERATE-relief-3000-default-.json

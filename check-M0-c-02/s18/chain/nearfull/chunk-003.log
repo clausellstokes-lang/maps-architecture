@@ -1,0 +1,157 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |layout| test/enceinte/strips.test.ts (17 tests | 2 failed) 9777ms
+   ✓ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 847ms
+     ✓ seed 3: the strips end at each gate's corridor — none enters it, each reaches it 18ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 773ms
+     ✓ seed 5: the strips end at each gate's corridor — none enters it, each reaches it 33ms
+     ✓ the setback lines are L1 chains carrying the structural setback role on the enceinte; a strip cannot be merged away 6ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 524ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 500ms
+   ✓ the strips at the map border and from the arena alone (3)
+     ✓ a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 257ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 478ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 501ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 512ms
+   ✓ the wall is a barrier (§4.6): kerb(F) beside the wall stops at the strip (2)
+     ✓ the town face's kerb meets no strip and keeps the inner setback distance from the wall outside the gates' corridors 5ms
+     ✓ a synthetic L1 lane planned through the strip is refused by the barrier; one inside the town is admitted 5ms
+   ❯ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 1916ms
+     × seed 1: no line loose, 3 inner and 4 outer strips round three gates (742 m loose in 7 runs before round S8, 1 inner and 5 outer strips) 1535ms
+     × seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 1816ms
+   ✓ a pocket outside the wall (C-0650) (1)
+     ✓ wider than twice the strip it has a setback line of its own, on the outer side: the strip ends there and the pocket's middle is nobody's 45ms
+ ✓ |layout| test/enceinte/slant.test.ts (48 tests) 466022ms
+   ✓ a crossing longer than 1.5 times the river is taken the short way (17)
+     ✓ a river 30 m wide at 12 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside 756ms
+     ✓ a river 30 m wide at 8 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside 593ms
+     ✓ a river 60 m wide at 8 degrees: turned about its middle, the wall 8 m off its banks inside and 15 outside 514ms
+     ✓ the river mirrored: the same length, the wall outside before the crossing and inside after it 593ms
+     ✓ square enough at 20 degrees: the wall is laid once and the slid crossing stays 305ms
+     ✓ a gate 90 m off keeps its place on its street: the wall leaves the edge after it 611ms
+     ✓ a way along the bank is crossed nowhere 582ms
+     ✓ a core 12 m inside the edge is neither cut nor come near: the chord is turned about another point of itself 621ms
+     ✓ a core with a tip beside the walk: the sides stand 2 m off it, not their ends alone 602ms
+     ✓ where no short way holds the crossing stays, and is told 330ms
+     ✓ the frame's clearance: 20 m outside the side no short way holds, 45 m outside one does 738ms
+     ✓ a long crossing told by another word is told by this one too 336ms
+     ✓ a line of `apart` beside the outer bank: the walk keeps its 8 m from it, or there is no short way 948ms
+     ✓ a line of `apart` beside the inner bank: the walk keeps its 8 m from it, or there is no short way 1031ms
+     ✓ the chord is asked again once its banks are settled: a spit beside it that the width there meets 612ms
+     ✓ an edge that carries no wall is tried once with its long crossings squared 704ms
+   ✓ the stored walls with a long crossing (29)
+     ✓ river-11-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees 1930ms
+     ✓ river-62-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 3497ms
+     ✓ river-190-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 5000ms
+     ✓ river-413-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 2078ms
+     ✓ relief-60-17-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 1618ms
+     ✓ relief-60-20-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 2781ms
+     ✓ relief-60-23-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees 3919ms
+     ✓ relief-60-31-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 2226ms
+     ✓ relief-60-38-wall1: every crossing short, dry between them, nothing told, no corner over 60 degrees 2333ms
+     ✓ relief-60-coarse-9-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 4863ms
+     ✓ relief-60-coarse-13-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 2379ms
+     ✓ relief-60-coarse-17-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 1879ms
+     ✓ relief-60-coarse-38-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 2402ms
+     ✓ relief-60-coarse-88-wall2: every crossing short, dry between them, nothing told, no corner over 60 degrees 7703ms
+     ✓ relief-60 38: about the middle its gate 2 would be left at its old place; another point of the chord wins, and every gate has its place 2355ms
+     ✓ river-11-wall1: steady when every point of the edge but the streets' places moves by a centimetre 18546ms
+     ✓ river-62-wall2: steady when every point of the edge but the streets' places moves by a centimetre 31436ms
+     ✓ river-190-wall2: steady when every point of the edge but the streets' places moves by a centimetre 45868ms
+     ✓ river-413-wall2: steady when every point of the edge but the streets' places moves by a centimetre 19332ms
+     ✓ relief-60-17-wall2: steady when every point of the edge but the streets' places moves by a centimetre 14937ms
+     ✓ relief-60-20-wall2: steady when every point of the edge but the streets' places moves by a centimetre 26401ms
+     ✓ relief-60-23-wall1: steady when every point of the edge but the streets' places moves by a centimetre 36581ms
+     ✓ relief-60-31-wall2: steady when every point of the edge but the streets' places moves by a centimetre 21132ms
+     ✓ relief-60-38-wall1: steady when every point of the edge but the streets' places moves by a centimetre 19017ms
+     ✓ relief-60-coarse-9-wall2: steady when every point of the edge but the streets' places moves by a centimetre 45182ms
+     ✓ relief-60-coarse-13-wall2: steady when every point of the edge but the streets' places moves by a centimetre 22490ms
+     ✓ relief-60-coarse-17-wall2: steady when every point of the edge but the streets' places moves by a centimetre 17153ms
+     ✓ relief-60-coarse-38-wall2: steady when every point of the edge but the streets' places moves by a centimetre 20770ms
+     ✓ relief-60-coarse-88-wall2: steady when every point of the edge but the streets' places moves by a centimetre 70293ms
+ ✓ |layout| test/enceinte/trace.test.ts (18 tests) 7991ms
+   ✓ §4.2 S3 (9)'s test on the CITY flat fixture (2)
+     ✓ seed 1: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 1896ms
+     ✓ seed 7: every gate vertex lies on the committed trace exactly; the trace departs from the boundary by ≤ 40 m everywhere 1488ms
+   ✓ the committed trace (§4.4 S5a (3): a mandatory L1 chain carrying wall, gate vertices carrying their gate) (3)
+     ✓ inserts one closed mandatory chain carrying only wall on the enceinte, at L1 596ms
+     ✓ every wall edge is an L1 edge carrying wall on the enceinte (no wall_gate without a water gate); the chain is one closed run 595ms
+   ✓ the line of a stage no course lies on: smooth and simplify on the flat fixture (§4.4 S5a (3)) (2)
+     ✓ the CITY fixture stands on its course and nothing else ran; its edge alone gives 3 pinned smoothing passes, no rung, and no free vertex below 20 m or 100° 675ms
+     ✓ reads the smoothing passes and the simplify's minimum segment from walls.json (a changed cell changes the trace) 355ms
+   ✓ the registered strategy and its staged branches (§4.12; §4b) (4)
+     ✓ commits the trace and its strips in S5a's one batch (§4.1's S5 row, k = 1; C-0650) after S3's 618ms
+   ✓ determinism (1)
+     ✓ the same slice committed twice on fresh arenas gives the same arena, edge for edge 896ms
+ ✓ |layout| test/enceinte/spike.test.ts (17 tests) 5735ms
+   ✓ LINE 2: no sharp corner on the edge where the wall beside it stands off (12)
+     ✓ river-37-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less 591ms
+     ✓ river-44-wall1: no corner over 60 degrees, every gate in its place, the one beside the corner turning less 1447ms
+     ✓ relief-60-coarse-233-wall1: a corner of the edge's own, or one beside a crossing, stays: not a byte moves 595ms
+     ✓ river-20-wall1: a corner of the edge's own, or one beside a crossing, stays: not a byte moves 654ms
+     ✓ NO GATE LOST: nor where a gate loses its place by it 366ms
+ ✓ |layout| test/enceinte/simplify.test.ts (8 tests) 2775ms
+   ✓ the trace's simplify and its refusals (5)
+     ✓ removes the spike's tip (interior angle 90° < 100°) when nothing refuses it 344ms
+     ✓ a removal that would make the trace touch itself is refused: with a notch reaching up under the spike, the tip stands and the trace stays simple 732ms
+     ✓ a removal that would enter a reservation (the core) is refused 326ms
+     ✓ a removal that would cross the water is refused 315ms
+     ✓ a pinned vertex is never removed: a gate on the spike's tip 310ms
+   ✓ the simplify held within the band (C-0226 (4), C-0232 (1)) (1)
+     ✓ a side of its input that leaves the band is not the simplify's to repair: it returns null (the line then refused), never a result with that side 744ms
+ ✓ |layout| test/enceinte/siteseeds.test.ts (3 tests) 243ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 1: no line loose, 3 inner and 4 outer strips round three gates (742 m loose in 7 runs before round S8, 1 inner and 5 outer strips)
+AssertionError: expected { inner: 3, outer: 2 } to deeply equal { inner: 3, outer: 4 }
+
+- Expected
++ Received
+
+  {
+    "inner": 3,
+-   "outer": 4,
++   "outer": 2,
+  }
+
+ ❯ test/enceinte/strips.test.ts:423:26
+    421|     const { strips, warnings } = throughS3(1);
+    422|     expect(strips.loose).toEqual([]);
+    423|     expect(strips.faces).toEqual({ inner: 3, outer: 4 });
+       |                          ^
+    424|     expect(warnings).not.toHaveProperty('W_SETBACK_LOOSE');
+    425|   }, 300_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/enceinte/strips.test.ts:429:26
+    427|   it('seed 3: a tip where the line meets a road at a sharp angle is in…
+    428|     const { strips, warnings } = throughS3(3);
+    429|     expect(strips.loose).toHaveLength(1);
+       |                          ^
+    430|     expect(strips.loose[0].lengthCm).toBeLessThan(100);
+    431|     expect(warnings).not.toHaveProperty('W_SETBACK_LOOSE');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 109 passed (111)
+   Start at  04:48:52
+   Duration  497.96s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s18/chain/nearfull/chunk-003.json

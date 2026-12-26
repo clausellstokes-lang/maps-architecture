@@ -1,0 +1,72 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-c-02/s18/m2/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2146845863 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2146845863 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/enceinte/repair.test.ts (35 tests | 1 failed) 164523ms
+   ✓ LINE 1: the course follows a curved shore by the shore's own corners (11)
+     ✓ river-190-2: an edge along a river has its course, no side over water, none shorter than a metre 2573ms
+     ✓ river-239-1: an edge along a river has its course, no side over water, none shorter than a metre 1312ms
+     ✓ river-413-1: an edge along a river has its course, no side over water, none shorter than a metre 2587ms
+     ✓ cure-relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 23154ms
+     ✓ relief-60-44-1: an edge along a river has its course, no side over water, none shorter than a metre 2667ms
+     ✓ relief-60c-17-2: an edge along a river has its course, no side over water, none shorter than a metre 1193ms
+     ✓ relief-60c-44-1: an edge along a river has its course, no side over water, none shorter than a metre 2353ms
+     ✓ relief-60-95-1: an edge along a river has its course, no side over water, none shorter than a metre 30147ms
+     ✓ relief-60c-95-1: an edge along a river has its course, no side over water, none shorter than a metre 33957ms
+     ✓ a pond that reaches 38 m inside the edge: the wall goes round it, no two of its points close enough to touch 341ms
+     ✓ an edge that keeps off the water, or on level ground without any: not a byte moves 502ms
+   ✓ LINE 2: a bank the edge comes back to stands for the edge in the band (2)
+     ✓ the course returns the stretch, from where the edge meets the bank to where it leaves it, and lays the wall on that bank 753ms
+     ✓ a crossing gives none: neither its chord nor an edge without water 600ms
+   ❯ LINE 3: a gate whose straight side the laws cut is put again on the sides that are there (22)
+     ✓ relief-60-67-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 5738ms
+     ✓ relief-60-156-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 33606ms
+     ✓ relief-60-coarse-153-wall1: every gate on its straight side, no sharp corner beside one, steady under a centimetre 17421ms
+     × relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight 5604ms
+     · TWO: straight, the outward turns told with their angles, no corner beside a gate
+     · STAYS: straight, the outward turns told with their angles, no corner beside a gate
+     · BETWEEN: straight, the outward turns told with their angles, no corner beside a gate
+     · THREE: straight, the outward turns told with their angles, no corner beside a gate
+     · SHORT: straight, the outward turns told with their angles, no corner beside a gate
+     · AGAIN: a street that doubles back: the gate put again takes the cut nearest its old place
+     · SENT BACK: a gate the first putting places, no lawful cut on the sides that are there: it goes back to its old place, told as missed
+     · SENT BACK: a gate the first putting places, its nearest cut there over three bands off: it goes back to its old place, told as far
+     · the reasons stand in the ring's order, not the streets'; a street that doubles back has its gate at the nearer cut
+     · flat-1-wall1: no side is cut beside a gate, and not a byte moves
+     · relief-3000-7-wall1: no side is cut beside a gate, and not a byte moves
+     · relief-3000-8-wall1: no side is cut beside a gate, and not a byte moves
+     · relief-60-1-wall2: no side is cut beside a gate, and not a byte moves
+     · relief-60-5-wall2: no side is cut beside a gate, and not a byte moves
+     · relief-60-42-wall2: no side is cut beside a gate, and not a byte moves
+     · relief-60-156-wall2: no side is cut beside a gate, and not a byte moves
+     · relief-60-coarse-197-wall1: no side is cut beside a gate, and not a byte moves
+     · river-9-wall2: no side is cut beside a gate, and not a byte moves
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/repair.test.ts > LINE 3: a gate whose straight side the laws cut is put again on the sides that are there > relief-60-233-wall1 has its course, its gate 5 told as outward; relief-60-coarse-242-wall1 has its gate 4 straight
+AssertionError: expected [ { x: 61763, y: 12561 }, …(79) ] to have a length of 81 but got 80
+
+- Expected
++ Received
+
+- 81
++ 80
+
+ ❯ test/enceinte/repair.test.ts:165:20
+    163|     const c = laid(stored('relief-60-233-wall1'));
+    164|     expect(bent(c)).toEqual([]);
+    165|     expect(c.line).toHaveLength(81);
+       |                    ^
+    166|     expect(squaredAsTold('relief-60-233-wall1', c)).toBe(true);
+    167|     outward(c, [[5, 23.4]]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (4)
+      Tests  1 failed | 16 passed (35)
+   Start at  05:57:43
+   Duration  166.94s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s18/mut/D08.json

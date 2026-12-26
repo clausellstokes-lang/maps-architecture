@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/enceinte/water.test.ts (17 tests) 8755ms
+   ✓ the water gate on a synthetic river (C-0087) (7)
+     ✓ seed 1: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 3284ms
+     ✓ seed 5: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 4935ms
+   ✓ a crossing whose chord would leave the water (C-0226 (7); §2.2 rule 7) (2)
+     ✓ through the strategy: the oblique crossing is routed along its banks to a clear chord and commits, each water gate one wall_gate edge (C-0324; was refused E_INVARIANT `water` under C-0300) 502ms
+ ✓ |layout| test/enceinte/words.test.ts (8 tests) 22634ms
+   ✓ every call of the enceinte goes to the one engine and names none (C-0650 line 2; M0-a-08 S7) (2)
+     ✓ a CITY town's S3 and its stage 2's wall: `buffer`, from both of its places 18066ms
+     ✓ the bent slot: `booleans`, once 419ms
+   ✓ a refusal keeps its own words (C-0650 line 5) (6)
+     ✓ the union: the engine's refusal comes out of S3 with its code and text; nothing of the wall stands 998ms
+     ✓ through S3: the course's strips refused by the engine, the reason told; the traced line's refused as well, S3's own answer 1975ms
+     ✓ the simplify: refused, the line goes on as it was, the refusal's code and text beside `skipped`, or beside the rung it ran in 586ms
+ ✓ |layout| test/enceinte/ways.test.ts (9 tests) 281ms
+
+ Test Files  3 passed (3)
+      Tests  34 passed (34)
+   Start at  04:52:07
+   Duration  35.19s (tests 91%, transform 6%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-c-02/s18/chain/nearfull/chunk-004.json

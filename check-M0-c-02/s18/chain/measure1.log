@@ -1,0 +1,6 @@
+base replay: 504 calls, 0 differ from the dumped answer
+NEW: long crossings left and how told: []
+NEW: fine measure over 1.5 (a note, not the rule): [('river-11-1', [(57.0, 1.47, 1.76)])]
+NEW: walls laid more than once though nothing moved, or over the pin: []
+LAND: greatest change of one wall 0.39 %
+TOWNS with a wall over water or a wall that moves: 46 ; with a long crossing: ['relief-60-17', 'relief-60-20', 'relief-60-23', 'relief-60-31', 'relief-60-38', 'relief-60c-13', 'relief-60c-17', 'relief-60c-233', 'relief-60c-38', 'relief-60c-88', 'relief-60c-9', 'river-11', 'river-190', 'river-413', 'river-62']

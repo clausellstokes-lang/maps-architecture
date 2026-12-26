@@ -1,0 +1,47 @@
+W01 L1 RED rc=1 passed=21 | ratio 1.5 made 3 | course: the stored CITY edges P6: relief-60-1-wall2: no place of the wall moves by more than its bar when the edge mov
+W02 L1 RED rc=1 passed=8 | ratio 1.5 made 1.05 | course: the shape on hand rings a slid crossing keeps the clearance too: a river that narrows outward
+W03 L1 RED rc=1 passed=63 | islands read as banks (clause 1) | slant: how wide a river is where a wall crosses it is 30 m on a river of 30 m for a slant of 60 degrees, for a square
+W04 L1 RED rc=1 passed=23 | the width at the middle alone, not the least of three | course: the stored CITY edges P6: relief-60-42-wall2: no place of the wall moves by more than its bar when the edge mo
+W05 L1 GREEN (alive) rc=0 passed=163 | a crossing without a chord asked too | 
+W06 L1 RED rc=1 passed=24 | only the lesser turn tried | course: the stored CITY edges P6: relief-60-156-wall2: no place of the wall moves by more than its bar when the edge m
+W08 L1 RED rc=1 passed=16 | the settled chord not asked again for its length | slant: a crossing longer than 1.5 times the river is taken the short way the chord is asked again once its banks are 
+W10 L1 RED rc=1 passed=21 | inside and outside swapped (8 m / 15 m) | course: the stored CITY edges P6: relief-60-1-wall2: no place of the wall moves by more than its bar when the edge mov
+W11 L1 RED rc=1 passed=2 | the walk on the bank itself | slant: a crossing longer than 1.5 times the river is taken the short way a river 30 m wide at 12 degrees: turned abou
+W14 L1 GREEN (alive) rc=0 passed=163 | the frame not asked of the walk | 
+W16 L1 RED rc=1 passed=82 | the walk not asked to be dry | course: the stored CITY edges P7, P9, P12, P14: relief-60-156-wall2: in few steps, every outward turn told, no end bes
+W18 L1 RED rc=1 passed=7 | the walk not drawn taut | slant: a crossing longer than 1.5 times the river is taken the short way a gate 90 m off keeps its place on its stree
+W20 L1 RED rc=1 passed=21 | no stop asked where the wall leaves the edge | course: the stored CITY edges P6: relief-60-1-wall2: no place of the wall moves by more than its bar when the edge mov
+W21 L1 RED rc=1 passed=21 | the place the wall leaves the edge at not found by halving | slant: the stored walls with a long crossing river-190-wall2: every crossing short, dry between them, nothing told, n
+C01 L1 RED rc=1 passed=65 | the walked bank not told in shores | slant: a crossing longer than 1.5 times the river is taken the short way a river 30 m wide at 12 degrees: turned abou
+C02 L1 RED rc=1 passed=11 | the standing ways not asked of the walk | slant: a crossing longer than 1.5 times the river is taken the short way where no short way holds the crossing stays,
+C03 L1 RED rc=1 passed=9 | the core not asked of the walk | slant: a crossing longer than 1.5 times the river is taken the short way a core 12 m inside the edge is neither cut n
+C04 L1 RED rc=1 passed=14 | apart not asked of the walk | slant: a crossing longer than 1.5 times the river is taken the short way a line of `apart` beside the outer bank: the
+C05 L1 RED rc=1 passed=7 | the street's place no stop | slant: a crossing longer than 1.5 times the river is taken the short way a gate 90 m off keeps its place on its stree
+C07 L1 RED rc=1 passed=2 | the squared crossing slid afterwards | slant: a crossing longer than 1.5 times the river is taken the short way a river 30 m wide at 12 degrees: turned abou
+C08 L1 RED rc=1 passed=11 | 'slant' not told | slant: a crossing longer than 1.5 times the river is taken the short way where no short way holds the crossing stays,
+C09 L1 RED rc=1 passed=13 | 'slant' not told where another word stands | slant: a crossing longer than 1.5 times the river is taken the short way a long crossing told by another word is told
+C10 L1 RED rc=1 passed=32 | one crossing a wall alone | slant: the stored walls with a long crossing relief-60-coarse-88-wall2: every crossing short, dry between them, nothi
+C11 L1 RED rc=1 passed=2 | the distance from the walked bank not kept in the course | slant: a crossing longer than 1.5 times the river is taken the short way a river 30 m wide at 12 degrees: turned abou
+C12 L1 RED rc=1 passed=21 | points pushed and pulled to the walked bank | slant: the stored walls with a long crossing river-190-wall2: every crossing short, dry between them, nothing told, n
+C16 L1 RED rc=1 passed=9 | only the middle M tried | slant: a crossing longer than 1.5 times the river is taken the short way a core 12 m inside the edge is neither cut n
+C17 L1 RED rc=1 passed=2 | all three M always laid (the layings pin, C-0047) | slant: a crossing longer than 1.5 times the river is taken the short way a river 30 m wide at 12 degrees: turned abou
+C18 L1 RED rc=1 passed=25 | the middle stands whatever it costs | slant: the stored walls with a long crossing relief-60-23-wall1: every crossing short, dry between them, nothing told
+C20 L1 RED rc=1 passed=17 | a wall without a course not tried with its long crossings squared | slant: a crossing longer than 1.5 times the river is taken the short way an edge that carries no wall is tried once w
+C21 L1 RED rc=1 passed=4 | the walk's corners not taken by a cut side | slant: a crossing longer than 1.5 times the river is taken the short way a river 60 m wide at 8 degrees: turned about
+D01 L2 RED rc=1 passed=21 | LINE 2 left out | course: the stored CITY edges P6: relief-60-1-wall2: no place of the wall moves by more than its bar when the edge mov
+D02 L2 RED rc=1 passed=21 | the whole way always | course: the stored CITY edges P6: relief-60-1-wall2: no place of the wall moves by more than its bar when the edge mov
+D03 L2 RED rc=1 passed=21 | the gates not put again | course: the stored CITY edges P6: relief-60-1-wall2: no place of the wall moves by more than its bar when the edge mov
+D04 L2 RED rc=1 passed=21 | 60 degrees made 90 | course: the stored CITY edges P6: relief-60-1-wall2: no place of the wall moves by more than its bar when the edge mov
+D05 L2 RED rc=1 passed=79 | the metre off the edge not asked | repair: LINE 3: a gate whose straight side the laws cut is put again on the sides that are there relief-60-233-wall1 h
+D06 L2 RED rc=1 passed=83 | the neighbour's 12 m not asked | repair: LINE 3: a gate whose straight side the laws cut is put again on the sides that are there THREE: straight, the 
+D07 L2 RED rc=1 passed=104 | a crossing's neighbour drawn in | spike: LINE 2: no sharp corner on the edge where the wall beside it stands off CROSSING: a corner beside a crossing's
+D08 L2 RED rc=1 passed=16 | a corner along a walked bank not exempt from the metre | repair: LINE 3: a gate whose straight side the laws cut is put again on the sides that are there relief-60-233-wall1 h
+D09 L2 RED rc=1 passed=8 | 'no more sides break a law' not asked of a share | spike: LINE 2: no sharp corner on the edge where the wall beside it stands off NO MORE LAWS BROKEN: a share of the wa
+D10 L2 RED rc=1 passed=107 | 'no more gates missed or far' not asked of a share | spike: LINE 2: no sharp corner on the edge where the wall beside it stands off NO GATE LOST: nor where a gate loses i
+D14 L2 RED rc=1 passed=16 | the laying not put together again without LINES 2 and 3 | spike: LINE 3: a gate beside a gate that found no place stands on its own straight side a wall whose line so changed 
+E01 L3 RED rc=1 passed=7 | LINE 3 left out | spike: LINE 2: no sharp corner on the edge where the wall beside it stands off NEAR: where the wall beside a corner s
+E02 L3 RED rc=1 passed=98 | not done after the gates are put again | repair: LINE 3: a gate whose straight side the laws cut is put again on the sides that are there STAYS: straight, the 
+E03 L3 RED rc=1 passed=13 | done once, not until none is lost | spike: LINE 3: a gate beside a gate that found no place stands on its own straight side ONCE is not enough: a gate th
+E04 L3 RED rc=1 passed=112 | the undoing left out | spike: LINE 3: a gate beside a gate that found no place stands on its own straight side LAWS: the step is undone wher
+E05 L3 RED rc=1 passed=14 | undone for a touch alone | spike: LINE 3: a gate beside a gate that found no place stands on its own straight side LAWS: the step is undone wher
+E06 L3 RED rc=1 passed=15 | undone for the laws alone | spike: LINE 3: a gate beside a gate that found no place stands on its own straight side TOUCH: the step is undone whe

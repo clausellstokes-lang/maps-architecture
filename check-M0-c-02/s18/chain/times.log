@@ -1,0 +1,16 @@
+relief-60-17.jsonl 5729 -> 6303
+relief-60-20.jsonl 5530 -> 6606
+relief-60-23.jsonl 6032 -> 6045
+relief-60-31.jsonl 5842 -> 6876
+relief-60-38.jsonl 5304 -> 5280
+relief-60c-13.jsonl 5721 -> 6400
+relief-60c-17.jsonl 5556 -> 6112
+relief-60c-233.jsonl 12525 -> 18023
+relief-60c-38.jsonl 5437 -> 6086
+relief-60c-88.jsonl 5802 -> 9111
+relief-60c-9.jsonl 5886 -> 7928
+river-11.jsonl 1827 -> 1794
+river-190.jsonl 6532 -> 7402
+river-413.jsonl 5098 -> 5821
+river-62.jsonl 6012 -> 6846
+S5 mean of 15 towns: 5922 -> 7109 ms, ratio 1.20
