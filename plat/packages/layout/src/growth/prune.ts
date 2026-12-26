@@ -6,8 +6,11 @@
 //     are never trimmed (only S5c's streets are candidates, and a `through` or `primary` way never is);
 //   * prune: a dangling `secondary` street — a dead end that no other way meets but at its origin — shorter than one
 //     block width (the regime's minimum block depth) is removed with its junctions, children before parents, until none
-//     is left (a parent left dangling by its pruned children is pruned in turn when short);
-//   * last, an `end` that another way stands on, joined to it by no junction, becomes the T of the two.
+//     is left (a parent left dangling by its pruned children is pruned in turn when short); a street of any class goes so
+//     when it is shorter than its own corridor is wide;
+//   * last, the junctions are read against the arena (`joinStanding`): an arm that does not pass its vertex is given up, an `end`
+//     that another way stands on becomes the T of the two, and every two ways on a vertex of a street are named by a junction.
+//     Last, for the trim ends a street on the last junction that names it and the prune keeps one that a junction names.
 import { compareKeys, LATTICE, ok, outgoing, rowKey, rowsOn, STAGES, type KernelResult, type LatticePoint, type StageId } from '@plat/kernel';
 import type { Id, Junction } from '@plat/model';
 import { crossParams, lat } from '../enceinte/plane.js';
@@ -16,7 +19,7 @@ import { insideRing } from '../siting/geom.js';
 import type { StageBoundary } from './boundary.js';
 import type { GrowthState } from './mainRoads.js';
 import type { XY } from './legality.js';
-import { falseCrossings, growthRecord, growthRules, idNumber, joinEnds, streetLine, type GrownStreet, type S5cRecord } from './proposals.js';
+import { falseCrossings, growthRecord, growthRules, idNumber, joinStanding, streetLine, type GrownStreet, type S5cRecord } from './proposals.js';
 
 /** A growth stage as the prune, the trim and S5d read it: the growth state, the stage and its S5c record. */
 export interface StageRef {
@@ -246,17 +249,18 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
         for (let i = rec.streets.length - 1; i >= 0; i -= 1) {
           const st: GrownStreet = rec.streets[i];
           if (gone.has(st.way.id)) continue;
-          // Secondaries alone are pruned for their length; a street cut on its own origin has no chain left, and it goes
-          // whatever its class (a lane kept there would be a way without a line).
+          // Secondaries alone are pruned for the block width, a street of any class where its own corridor is wider than it is
+          // long (a width given by a profile counts as 0); one cut on its own origin has no chain left, and it goes whatever its
+          // class (a lane kept there would be a way without a line).
           const len = lengthOf(st.points);
-          if (st.way.class !== 'secondary' && len > 0) continue;
+          const width = typeof st.way.width === 'number' ? st.way.width : 0;
+          if (len > 0 && !(len < width) && !(st.way.class === 'secondary' && len < rules.blockDepthCm)) continue;
           if (st.ends === 'T' || st.ends === 'snap' || st.ends === null) continue;
           const from = st.way.from.kind === 'junction' ? st.way.from.id : '';
           const to = st.way.to.kind === 'junction' ? st.way.to.id : '';
           // Dangling: no other way meets it but at its origin. What met a street that has no chain left did so on its origin.
           const meets = [...state.junctions, ...rec.junctions].filter((j) => j.id !== from && j.id !== to && j.arms.includes(st.way.id));
           if (meets.length > 0 && len > 0) continue;
-          if (!(len < rules.blockDepthCm)) continue;
           const removed = kernel.geom.removeEdges(o, { role: 'way', entity: st.way.id });
           if (!removed.ok) {
             refuse(removed.code);
@@ -286,8 +290,29 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
         for (let i = rec.streets.length - 1; i >= 0; i -= 1) if (gone.has(rec.streets[i].way.id)) rec.streets.splice(i, 1);
         for (let i = state.ways.length - 1; i >= 0; i -= 1) if (gone.has(state.ways[i].id)) state.ways.splice(i, 1);
       }
-      // An end that another way stands on, with no junction to join the two, is a T.
-      joinEnds(kernel, key, rec, setJunction);
+      // The junctions of the streets left, read against the arena.
+      joinStanding(kernel, key, rec, {
+        all: () => [...state.junctions, ...rec.junctions],
+        set: setJunction,
+        drop: (j) => {
+          kernel.geom.removeEdges(o, { role: 'junction', entity: j.id, ordinal: 0 });
+          dropJunction(j.id);
+        },
+        add: (h, at, arms, kind) => {
+          const id = `junction:${String(jN)}`;
+          const vertex = { role: 'junction', entity: id, ordinal: 0 } as const;
+          const s = kernel.geom.splitThrough(o, h, at, vertex);
+          if (!s.ok) {
+            refuse(s.code);
+            return null;
+          }
+          jN += 1;
+          const j: Junction = { id, vertex, arms, kind, lifecycle: generated(0) };
+          rec.junctions.push(j);
+          if (rec.streets.some((st) => arms.includes(st.way.id) && state.ways.includes(st.way))) state.junctions.push(j);
+          return j;
+        },
+      });
       return ok(null);
     },
   );

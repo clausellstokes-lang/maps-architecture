@@ -1,0 +1,874 @@
+--- a/plat/packages/layout/src/growth/capacity.ts
++++ b/plat/packages/layout/src/growth/capacity.ts
+@@ -17,17 +17,24 @@
+ //     S5c grows the added rim (then its prune and trim); a walled stage's arc re-trace is M1's — its shortfall is
+ //     accepted and reported (C-0254 (11)); a capped stage has no reachable land left, so it takes none. The remainder is
+ //     reported, never a restart.
+-import { area2, compareKeys, CONCERNS, err, faceRings, faceWalk, idOf, isFaceLive, ok, orient2d, rowKey, rowsOn, STAGES, type FaceId, type KernelResult, type Plat, type StageId } from '@plat/kernel';
+-import type { Id, Rung, Scope, Stage, StageContext } from '@plat/model';
++import { area2, compareKeys, CONCERNS, dmath, err, faceRings, faceWalk, idOf, isFaceLive, ok, orient2d, outgoing, rowKey, rowsOn, STAGES, type FaceId, type KernelResult, type Knot, type LatticePoint, type Overlay, type Plat, type StageId, type VertexId } from '@plat/kernel';
++import { lineageHash, type Cm, type Id, type Junction, type Rung, type Scope, type Stage, type StageContext, type Way } from '@plat/model';
+ import { TOWN_ROOT as TOWN_HANDLE } from '@plat/site';
+ import { bandOf, loadTable, type BandCuts } from '@plat/tables';
++import { edgeLength, faceGraph, s6Takes, type FaceGraph } from '../districts/faces.js';
++import { countLaw } from '../districts/law.js';
++import { faceInRing } from '../districts/seeds.js';
++import { districtCells } from '../districts/table.js';
++import { crossParams, footOn, lat } from '../enceinte/plane.js';
+ import type { EnceinteEnv } from '../enceinte/types.js';
+-import { quot } from '../siting/geom.js';
+-import { HA_CM2, stageBoundary, type StageBoundary } from './boundary.js';
++import { generated } from '../enceinte/water.js';
++import { insideRing, PI, quot } from '../siting/geom.js';
++import { HA_CM2, stageBoundary, wayLines, type StageBoundary } from './boundary.js';
+ import { widerRibbon } from './clusters.js';
+ import { growthStart, mainRoadsStep, mainRoadStream, traceStep, type GrowthInput, type GrowthState, type S5Input } from './mainRoads.js';
+-import type { XY } from './legality.js';
+-import { acceptedStreets, growthStep, growthStreams, keepRecord, type GrowthRuleOptions, type GrowthStreams, type S5cRecord, type StreetGrowOptions } from './proposals.js';
++import { wrapAngle } from './heading.js';
++import { FeatureIndex, joinOf, legal, streetOrigin, type EndKind, type Feature, type LegalityContext, type StreetOrigin, type Verdict, type XY } from './legality.js';
++import { acceptedStreets, acceptMore, emptyRecord, growthRules, growthStageLineage, growthStep, growthStreams, idNumber, joinStanding, keepRecord, keepRim, segments, standingFeatures, streetLine, streetRecords, waysAt, type GrownStreet, type StreetLine, type GrowthRuleOptions, type GrowthRules, type GrowthStreams, type S5cRecord, type StreetGrowOptions } from './proposals.js';
+ import { pruneAndTrim, type PruneRecord, type StageRef } from './prune.js';
+ 
+ /** The stage's tolerance before a top-up: 5 % of its demand (§4.4 S5d). */
+@@ -406,6 +413,8 @@
+   /** The shortfall left, reported (F-BUDGET-STAGE; at M0 it goes to M1's exact check after S10). */
+   readonly shortfallCm2: number;
+   readonly rungs: readonly BudgetRung[];
++  /** The close of S5, on its last stage's record (absent: any other stage, or nothing to do). */
++  readonly cut?: CloseRecord;
+ }
+ 
+ /** The options of S5d. */
+@@ -421,6 +430,14 @@
+  * reported. `streams` are S5c's (the rim grows from them, continued).
+  */
+ export function capacityStep(state: GrowthState, k: number, streams: GrowthStreams, opts: CapacityOptions = {}): KernelResult<S5dRecord> {
++  const r = capacityOf(state, k, streams, opts);
++  if (!r.ok || k !== state.slice.site.land.stagesHa.length) return r;
++  const cut = closeStreets(state, opts);
++  return cut === null ? r : ok({ ...r.value, cut }, r.warnings);
++}
++
++/** S5d of a stage alone, before the close. */
++function capacityOf(state: GrowthState, k: number, streams: GrowthStreams, opts: CapacityOptions): KernelResult<S5dRecord> {
+   const gs = state.stages[k - 1];
+   if (gs === undefined || gs.k !== k) throw new RangeError(`capacityStep: stage ${String(k)} has no S5a / S5b record`);
+   const field = opts.field ?? syntheticRamp(state.slice.site.centre, stageReach(state, k));
+@@ -451,6 +468,7 @@
+   // The rim's streets continue the stage's acceptance index (§6.3; no lineage key reused).
+   const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });
+   if (!rim.ok) return err(rim.code, rim.detail);
++  keepRim(state, rim.value);
+   const pr = pruneAndTrim({ state, k, record: rim.value }, { boundary: grown });
+   if (!pr.ok) return err(pr.code, pr.detail);
+   // The stage's boundary is the grown one; the next stage nests on it.
+@@ -462,6 +480,624 @@
+   return ok({ k, check, topUp: 'grown', extraCm2: extra, boundary: grownFull, rim: rim.value, rimPrune: pr.value, after, shortfallCm2: after.shortfallCm2, rungs });
+ }
+ 
++// ---- the close of S5: ends beside a way joined, coarse faces parted -----------------------------------------------------------
++
++/** How far before a dead end another way may stand for the street to be led on to it (cm). */
++export const JOIN_REACH_CM = 500;
++
++/** How far from every way and the square walled land may lie, and how large such a piece may be, before a street goes there (cm, cm²). */
++export const FAR_CM = 20_000;
++export const FAR_PIECE_CM2 = 2 * HA_CM2;
++
++/** A dead end that runs on for less than this behind a meeting is short (cm). */
++export const SHORT_TAIL_CM = 1_200;
++
++/** A street that the close led on, or laid. */
++export interface CloseStreet {
++  readonly way: Id;
++  /** `join`: a dead end led on to the way before it; `end`: a dead end run on across its face; `side`: a street of its own from a side of the face. */
++  readonly how: 'join' | 'end' | 'side';
++  /** The way that a street of its own leaves (absent: a dead end led on). */
++  readonly on?: Id;
++  readonly from: LatticePoint;
++  readonly to: LatticePoint;
++  readonly lengthCm: number;
++  readonly ends: EndKind;
++  readonly meets: Id | null;
++  /** The face it parts, by the lowest-then-leftmost vertex, its two parts (cm²) and the pass that it was found in (absent: a join). */
++  readonly face?: string;
++  readonly parts?: readonly [number, number];
++  readonly pass?: number;
++  /** Laid for a piece of land far from every street: the piece's area before it and after it (cm²). */
++  readonly far?: readonly [number, number];
++}
++
++/** What the close of S5 did. Absent from the record of a town that had nothing to close. */
++export interface CloseRecord {
++  /** The most a face inside the last wall may hold, and the least a street may cut off (cm²). */
++  readonly boundCm2: number;
++  readonly leastCm2: number;
++  readonly laid: CloseStreet[];
++  /** The streets that end now where they meet another a few metres before both ended, or went whole, that other, and what went of them (absent: none). */
++  readonly ended?: { readonly way: Id; readonly at: LatticePoint; readonly meets: Id; readonly removedCm: number }[];
++  /** The pieces of walled land far from every street that no street reaches: a node of each, its area, and what refused each street asked for (absent: none). */
++  readonly far?: { readonly at: LatticePoint; readonly areaCm2: number; readonly refused: Record<string, number> }[];
++  /** The streets that are the close's own, and the junctions that it wrote. */
++  readonly record: S5cRecord;
++  /** The faces above the bound that no street parts, with what refused each street asked for, by its count. */
++  readonly left: { readonly face: string; readonly areaCm2: number; readonly refused: Record<string, number> }[];
++  /** Kernel refusals by code (each leaves its street unlaid). */
++  readonly refused: Record<string, number>;
++}
++
++/** The headings a street of the close is asked on, in shares of the greatest turn to either hand, in their order. */
++const TURNS = [0, -0.5, 0.5, -1, 1];
++/** A square of a grid and the eight round it, itself first. */
++const AROUND: readonly (readonly [number, number])[] = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
++/** The passes in which a face is asked for a street, each where the one before it has none. */
++const PASSES = [0, 1, 2];
++
++/** A place on a face's outer ring: on the edge from its vertex `i` on. */
++interface RingPlace {
++  readonly i: number;
++  readonly at: XY;
++}
++
++/** A street that would part a face. */
++interface Parting {
++  readonly how: 'end' | 'side';
++  readonly way: Id;
++  readonly points: readonly LatticePoint[];
++  readonly ends: EndKind;
++  readonly meets: Id | null;
++  readonly parts: readonly [number, number];
++}
++
++function between(a: XY, b: XY): number {
++  return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
++}
++
++/** Does p lie to the left of a → b? */
++function toLeft(a: XY, b: XY, p: XY): boolean {
++  return (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x) > 0;
++}
++
++/** The place where a line that comes from `before` ends on a ring whose face lies on its left: on the edge met from the face, or at the corner that opens to it; null: on none. */
++function placeOn(ring: readonly XY[], at: XY, before: XY): RingPlace | null {
++  const n = ring.length;
++  let best: RingPlace | null = null;
++  let bestD2 = 4;
++  for (let i = 0; i < n; i += 1) {
++    const a = ring[i];
++    const b = ring[(i + 1) % n];
++    const corner = between(a, at) < 2;
++    const d2 = corner ? 0 : footOn(at, a, b).d2;
++    if (!(d2 < bestD2) || (!corner && between(b, at) < 2)) continue;
++    if (corner) {
++      const z = ring[(i - 1 + n) % n];
++      const wide = toLeft(z, a, b);
++      if (wide ? !(toLeft(z, a, before) && toLeft(a, b, before)) : !(toLeft(z, a, before) || toLeft(a, b, before))) continue;
++    } else if (!toLeft(a, b, before)) continue;
++    best = { i, at };
++    bestD2 = d2;
++  }
++  return best;
++}
++
++/** The two parts (cm²) that a line from one place of a ring to another cuts it into. */
++function partsOf(ring: readonly XY[], from: RingPlace, line: readonly XY[], to: RingPlace): [number, number] {
++  const n = ring.length;
++  const a: XY[] = [];
++  if (from.i !== to.i || between(ring[from.i], to.at) < between(ring[from.i], from.at)) {
++    let k = from.i;
++    do {
++      k = (k + 1) % n;
++      a.push(ring[k]);
++    } while (k !== to.i);
++  }
++  for (let k = line.length - 1; k >= 0; k -= 1) a.push(line[k]);
++  const one = Math.abs(area2(a as LatticePoint[])) / 2;
++  const all = Math.abs(area2(ring as LatticePoint[])) / 2;
++  return [one, all - one];
++}
++
++/**
++ * The close of S5, once, after its last stage's S5d: what the growth of every stage left. No stream is drawn from.
++ *   * A dead end with another way open before it within `JOIN_REACH_CM` is led on to that way's foot, in a T (`joinOf`), each street
++ *     in the state's order.
++ *   * A face inside the last wall may hold the count law's top and its floor together (./districts/law.ts, over the land inside that
++ *     wall as it stands): more, and it could be no quarter of its own size. Such a face, the first in the canonical order, is parted
++ *     by one street, and the faces are read again, until none is left but those that no street parts. The street is a secondary, laid
++ *     whole or not at all, that starts at a place of the face's outline and runs straight on, step by step, judged by `legal` as
++ *     every other and turned by it alone, to the first line that ends it: it crosses nothing. It parts the face if each part holds
++ *     the law's floor. A dead end in the face is asked first, on its own heading and up to the legal angle to either hand; then the
++ *     sides along ways, square to them and up to the branch jitter to either hand. Of the streets of the first kind that has one, the
++ *     one whose larger part is the smallest is laid. Where neither kind has one at the regime's separation, both are asked again with
++ *     the clearance of a street within a block, the least block depth; and where none has one still, once more so, each refused
++ *     step turned off its line by up to the legal angle.
++ */
++export function closeStreets(state: GrowthState, opts: GrowthRuleOptions & { readonly reroll?: number } = {}): CloseRecord | null {
++  const { kernel, key } = state;
++  const site = state.slice.site;
++  const K = state.stages.length;
++  const walls = state.stages.flatMap((s) => (s.wall === null ? [] : [{ k: s.k, line: s.wall }]));
++  const grown = new Map<Id, GrownStreet>();
++  for (const r of streetRecords(state)) for (const st of r.streets) grown.set(st.way.id, st);
++  const junctionOf = (id: Id): Junction | undefined => state.junctions.find((j) => j.id === id);
++  /** The street that ends dead on a way's last vertex. */
++  const deadEnd = (w: Id): GrownStreet | null => {
++    const st = grown.get(w);
++    const j = st?.way.to.kind === 'junction' ? junctionOf(st.way.to.id) : undefined;
++    return st !== undefined && j?.kind === 'end' && j.arms.length === 1 ? st : null;
++  };
++  const rulesOf = (k: number): GrowthRules => growthRules(site.tables, state.stages[k - 1].regime, site.rung, opts);
++
++  const read = (): { g: FaceGraph; coarse: number[]; most: number; least: number } | null => {
++    const last = walls.at(-1);
++    if (last === undefined) return null;
++    const g = faceGraph(kernel.plat(key), { ways: new Map(state.ways.map((w) => [w.id, w.class])), minBarrierClass: 'primary', perimeter: '', water: new Set(state.water.bodies.map((b) => b.id)) });
++    const inside = g.faces.flatMap((f, i) => (f.side !== 'margin' && s6Takes(f, f.side) && faceInRing(g, i, last.line) ? [i] : []));
++    const law = countLaw(quot(inside.reduce((s, i) => s + g.faces[i].areaCm2, 0), HA_CM2, 'count', 'land in ha'), districtCells(site.tables));
++    const most = (law.bandHa[0] + law.bandHa[1]) * HA_CM2;
++    return { g, coarse: inside.filter((i) => g.faces[i].areaCm2 > most), most, least: law.bandHa[0] * HA_CM2 };
++  };
++  const edges = state.stages.flatMap((s) => (s.boundary === null || s.wall !== null ? [] : [s.boundary.set.outline, ...(s.boundary.loose ?? [])]));
++  /** Does nothing else stand on a street's last vertex, a wall's setback line or an edge either? */
++  const bare = (line: StreetLine): boolean => outgoing(kernel.plat(key), line.vertices[line.vertices.length - 1]).length === 1;
++  const lineOf = new Map(state.ways.filter((w) => grown.has(w.id)).map((w) => [w.id, streetLine(kernel, key, w)]));
++  const dead = state.ways.flatMap((way) => {
++    const line = lineOf.get(way.id);
++    return line === undefined || line === null || deadEnd(way.id) === null || waysAt(kernel, key, line.vertices[line.vertices.length - 1]).length > 1 ? [] : [{ way, line }];
++  });
++  // Two streets that meet a few metres before both end, as they do where both run on to the town's edge: of those that meet on one
++  // vertex one goes on, a street that ends on a wall's setback line before one that ends in the open, then a street that passes it before
++  // one that starts there, then the one that runs on the farthest, then the first by its id; each other ends there, and one that starts
++  // there goes whole.
++  /** The junction on a vertex that names two ways. */
++  const naming = (v: VertexId, a: Id, b: Id): Junction | undefined => {
++    const p = kernel.plat(key);
++    const here = rowsOn(p, 'vertex', v).map((r) => rowKey(p, r).entity);
++    return state.junctions.find((j) => here.includes(j.id) && j.arms.includes(a) && j.arms.includes(b));
++  };
++  /** A dead end's last vertex but its tip that another way leaves, and how far it runs on behind it. */
++  const tailOf = (line: StreetLine): { at: number; tail: number } => {
++    const p = kernel.plat(key);
++    let at = line.points.length - 1;
++    let tail = 0;
++    do {
++      tail += between(line.points[at], line.points[at - 1]);
++      at -= 1;
++    } while (at > 0 && tail < SHORT_TAIL_CM && outgoing(p, line.vertices[at]).length === 2);
++    return { at, tail };
++  };
++  const ending = new Map<Id, { at: number; removedCm: number; meets: Id }>();
++  const meetings = new Map<VertexId, { way: Id; at: number; tail: number; open: boolean }[]>();
++  for (const { way, line } of dead) {
++    const { at, tail } = tailOf(line);
++    if (tail >= SHORT_TAIL_CM) continue;
++    const l = meetings.get(line.vertices[at]);
++    const e = { way: way.id, at, tail, open: bare(line) };
++    if (l === undefined) meetings.set(line.vertices[at], [e]);
++    else l.push(e);
++  }
++  for (const [v, l] of meetings) {
++    l.sort((a, b) => Number(a.open) - Number(b.open) || Math.sign(b.at) - Math.sign(a.at) || b.tail - a.tail || compareKeys(a.way, b.way));
++    for (const e of l.slice(1)) if (e.at === 0 || naming(v, e.way, l[0].way) !== undefined) ending.set(e.way, { at: e.at, removedCm: e.tail, meets: l[0].way });
++  }
++  const loose = dead.filter((d) => !ending.has(d.way.id)).map((d) => ({ way: d.way, points: d.line.points }));
++  let now = read();
++
++  // What stands: the walls, the shores and the reservations, and each street with the way that it left and its side there.
++  const index = new FeatureIndex();
++  const numberOf = (w: Id): number => idNumber(w, 'way:');
++  const originOf = (st: GrownStreet | undefined): { origin?: StreetOrigin } => (st?.side === undefined ? {} : { origin: { way: st.parent, side: st.side } });
++  const lengthOf = new Map<Id, number>();
++  const stand = (w: Id, points: readonly XY[]): void => {
++    const st = grown.get(w);
++    const n = lengthOf.get(w) ?? 0;
++    segments(points, false).forEach(([a, b], i) => index.add({ a, b, kind: 'way', way: w, cls: st?.way.class ?? 'secondary', street: numberOf(w), step: n + i, ...originOf(st) }));
++    lengthOf.set(w, n + points.length - 1);
++  };
++  const legalAngle = rulesOf(1).legality.legalAngle;
++  const fill = (): void => {
++    const byWay = new Map<Id, Feature[]>();
++    for (const f of standingFeatures(state, edges).features) {
++      if (f.kind !== 'way' || f.way === undefined || !grown.has(f.way)) index.add(f);
++      else byWay.set(f.way, [...(byWay.get(f.way) ?? []), f]);
++    }
++    for (const [w, own] of byWay) {
++      const line = lineOf.get(w) ?? null;
++      if (ending.get(w)?.at === 0) continue;
++      if (line === null) for (const f of own) index.add(f);
++      else stand(w, line.points.slice(0, (ending.get(w)?.at ?? line.points.length - 1) + 1));
++    }
++  };
++  fill();
++  const joins = loose.filter((d) => joinOf({ street: numberOf(d.way.id), at: d.points[d.points.length - 1], from: d.points[d.points.length - 2], reachCm: JOIN_REACH_CM }, { index, legalAngle }) !== null);
++
++  // The land inside the last wall by the site's lattice, and what of it lies far from every way and the square, in pieces that hang together.
++  const lattice = state.slice.lattice;
++  const lastWall = walls.at(-1)?.line ?? [];
++  const [west, east, south, north] = [Math.min(...lastWall.map((q) => q.x)), Math.max(...lastWall.map((q) => q.x)), Math.min(...lastWall.map((q) => q.y)), Math.max(...lastWall.map((q) => q.y))];
++  const land = lattice.points.flatMap((q, i) => (q.x > west && q.x < east && q.y > south && q.y < north && lattice.interior[i] === 1 && lattice.water[i] === 0 && insideRing(lastWall, q) ? [i] : []));
++  const farFrom = (nodes: readonly number[], lines: readonly (readonly [XY, XY])[]): number[] => {
++    // The lines by squares of the reach's side: a node reads its own square first, then the eight round it.
++    const cell = (v: number): number => Math.floor(quot(v, FAR_CM, 'length', 'far cell'));
++    const cells = new Map<string, (readonly [XY, XY])[]>();
++    for (const l of lines) {
++      const [a, b] = l;
++      for (let y = cell(Math.min(a.y, b.y)); y <= cell(Math.max(a.y, b.y)); y += 1) {
++        for (let x = cell(Math.min(a.x, b.x)); x <= cell(Math.max(a.x, b.x)); x += 1) {
++          const k = `${String(x)},${String(y)}`;
++          const had = cells.get(k);
++          if (had === undefined) cells.set(k, [l]);
++          else had.push(l);
++        }
++      }
++    }
++    return nodes.filter((i) => {
++      const q = lattice.points[i];
++      const x = cell(q.x);
++      const y = cell(q.y);
++      return !AROUND.some(([dx, dy]) => cells.get(`${String(x + dx)},${String(y + dy)}`)?.some(([a, b]) => footOn(q, a, b).d2 <= FAR_CM * FAR_CM) === true);
++    });
++  };
++  const piecesOf = (nodes: readonly number[]): number[][] => {
++    const open = new Set(nodes);
++    const out: number[][] = [];
++    for (const i of nodes) {
++      if (!open.delete(i)) continue;
++      const piece = [i];
++      for (const j of piece) for (let d = 0; d < 6; d += 1) if (open.delete(lattice.adjacency[6 * j + d])) piece.push(lattice.adjacency[6 * j + d]);
++      out.push(piece.sort((a, b) => a - b));
++    }
++    return out.filter((l) => l.length * lattice.cellAreaCm2 > FAR_PIECE_CM2).sort((a, b) => b.length - a.length || a[0] - b[0]);
++  };
++  const farLand = (): number[] => (land.length === 0 ? [] : farFrom(land, [...segments(state.slice.plaza.ring, true), ...wayLines(kernel, state.ways.map((w) => w.id), key).flatMap((l) => l.runs.flatMap((r) => segments(r.points, false)))]));
++  let far = piecesOf(farLand());
++  if (joins.length === 0 && ending.size === 0 && (now?.coarse.length ?? 0) === 0 && far.length === 0) return null;
++
++  let nextWay = Math.max(0, ...state.ways.map((w) => idNumber(w.id, 'way:') + 1));
++  let nextJunction = Math.max(0, ...state.junctions.map((j) => idNumber(j.id, 'junction:') + 1));
++  const out: CloseRecord = { boundCm2: now?.most ?? 0, leastCm2: now?.least ?? 0, laid: [], record: emptyRecord(K, rulesOf(K)), left: [], refused: {} };
++  const touched = new Set<GrownStreet>();
++  const ended: { way: Id; at: LatticePoint; meets: Id; removedCm: number }[] = [];
++  const farLeft: { at: LatticePoint; areaCm2: number; refused: Record<string, number> }[] = [];
++  const more = new Map<number, number>();
++  const saved = { streets: streetRecords(state).map((x) => ({ x, l: x.streets.slice() })), ways: state.ways.slice(), junctions: state.junctions.slice(), each: [...grown.values()].map((st) => ({ st, points: st.points.slice(), to: st.way.to, ends: st.ends, meets: st.meets })) };
++  const count = (m: Record<string, number>, c: string): void => {
++    m[c] = (m[c] ?? 0) + 1;
++  };
++  const newJunction = (arms: readonly Id[], kind: Junction['kind']): Id => {
++    const id = `junction:${String(nextJunction)}`;
++    nextJunction += 1;
++    const j: Junction = { id, vertex: { role: 'junction', entity: id, ordinal: 0 }, arms: arms.slice().sort(compareKeys), kind, lifecycle: generated(0) };
++    out.record.junctions.push(j);
++    state.junctions.push(j);
++    return id;
++  };
++  const setJunction = (j: Junction): void => {
++    for (const l of [out.record.junctions, state.junctions]) {
++      const i = l.findIndex((x) => x.id === j.id);
++      if (i >= 0) l[i] = j;
++    }
++  };
++  const dropJunction = (id: Id): void => {
++    for (const l of [out.record.junctions, state.junctions]) {
++      const i = l.findIndex((x) => x.id === id);
++      if (i >= 0) l.splice(i, 1);
++    }
++  };
++
++  /** A line laid whole: the street `on` led on from its dead end, or (null) a new one of stage k from `parent`. Its way, or null: the kernel refused it. */
++  const lay = (o: Overlay, on: GrownStreet | null, parent: Id, k: number, points: readonly LatticePoint[], ends: EndKind, meets: Id | null): Id | null => {
++    const id = on?.way.id ?? `way:${String(nextWay)}`;
++    const knots: Knot[] = [...(on === null ? [0] : []), ...(ends === 'snap' ? [] : [points.length - 1])].map((index, i) => ({ index, role: 'junction', ordinal: 0, entity: `junction:${String(nextJunction + i)}` }));
++    const res = kernel.geom.insertChain(o, points, [{ role: 'way', entity: id }], 'optional', { pinned: points.map((_, i) => i), knots });
++    if (!res.ok) {
++      count(out.refused, res.code);
++      return null;
++    }
++    let st = on;
++    if (st === null) {
++      nextWay += 1;
++      const at = acceptedStreets(state, k) + (more.get(k) ?? 0);
++      more.set(k, (more.get(k) ?? 0) + 1);
++      const side = streetOrigin(index, parent, points[0], points[1]);
++      const way: Way = { id, class: 'secondary', spine: { role: 'way', entity: id }, width: rulesOf(k).widthCm('secondary') as Cm, from: { kind: 'junction', id: newJunction([parent, id], 'T') }, to: { kind: 'junction', id: '' }, growthStage: k, epoch: 0, provisional: false, lifecycle: generated(0) };
++      const reroll = opts.reroll ?? 0;
++      st = { way, lineage: lineageHash({ arena: key, unit: growthStageLineage(key, k, reroll), stage: STAGES.S5 as StageId, epoch: 0, index: at, reroll }), index: at, proposal: -1, parent, ...(side === null ? {} : { side: side.side }), points: [points[0]], ends: null, meets: null, provisional: false };
++      out.record.streets.push(st);
++      state.ways.push(way);
++      grown.set(id, st);
++    } else if (st.way.to.kind === 'junction') {
++      kernel.geom.removeEdges(o, { role: 'junction', entity: st.way.to.id, ordinal: 0 });
++      dropJunction(st.way.to.id);
++    }
++    stand(id, points);
++    st.points.push(...points.slice(1));
++    st.ends = ends;
++    st.meets = meets;
++    const j = ends === 'snap' ? junctionOf(meets ?? '') : undefined;
++    if (j !== undefined) {
++      const arms = [...j.arms, id].sort(compareKeys);
++      setJunction({ ...j, arms, kind: arms.length >= 4 ? 'X' : j.kind });
++    }
++    st.way.to = { kind: 'junction', id: j?.id ?? newJunction(meets === null ? [id] : [meets, id], meets === null ? 'end' : 'T') };
++    touched.add(st);
++    return id;
++  };
++
++  /** The streets that would part face i of stage k's land, asked in the order of its outline; `pass` 0: at the regime's clearance; 1: at that of a street within a block; 2: so, and turned where it is refused. */
++  const partings = (g: FaceGraph, i: number, k: number, least: number, pass: number, why: Record<string, number>): Parting[] => {
++    const p = kernel.plat(key);
++    const { origin } = p.halfEdges;
++    const { x: X, y: Y } = p.vertices;
++    // The outline from its key's edge on: no start hangs on the arena's slots.
++    const walk = g.rings[i][0];
++    const [x0, y0, x1, y1] = g.faces[i].key;
++    const first = Math.max(0, walk.findIndex((h) => X[origin[h]] === x0 && Y[origin[h]] === y0 && X[origin[h ^ 1]] === x1 && Y[origin[h ^ 1]] === y1));
++    const edges = [...walk.slice(first), ...walk.slice(0, first)];
++    const n = edges.length;
++    const ring = edges.map((h): XY => ({ x: X[origin[h]], y: Y[origin[h]] }));
++    const wayOf = edges.map((h) => rowsOn(p, 'edge', h).map((r) => rowKey(p, r)).filter((r) => r.role === 'way').map((r) => r.entity).sort(compareKeys).at(0) ?? null);
++    const rules = rulesOf(k);
++    const [lo, hi] = rules.stepCm('secondary');
++    const stepCm = Math.round((lo + hi) / 2);
++    const blockCm = Math.max(rules.blockDepthCm, site.tables.table('ways').num('secondary', 'separationM') * 50) + rules.widthCm('secondary') / 2;
++    const junctions = state.junctions.flatMap((j) => {
++      const at = j.kind === 'T' || j.kind === 'X' || j.kind === 'Y' ? kernel.resolve(j.vertex, key) : null;
++      return at?.view === 'vertices' && at.vertices.length > 0 ? [{ id: j.id, at: { x: X[at.vertices[0]], y: Y[at.vertices[0]] } }] : [];
++    });
++    const ctx: LegalityContext = { index, junctions, rules: { ...rules.legality, matrix: { preset: 'organic', act: () => 'T' }, ...(pass > 0 ? { clearanceCm: () => blockCm } : {}) } };
++    // No line across a face is longer than half its outline.
++    const most = Math.ceil(quot(edges.reduce((s, h) => s + edgeLength(p, h), 0), 2 * stepCm, 'length', 'steps across a face'));
++    const found: Parting[] = [];
++    let asked = 0;
++    const ask = (how: 'end' | 'side', way: Id, from: RingPlace, heading: number): void => {
++      asked += 1;
++      const start = lat(from.at);
++      if (how === 'side' && junctions.some((j) => between(j.at, start) < SHORT_TAIL_CM)) return count(why, 'junction');
++      const points: LatticePoint[] = [start];
++      let at = start;
++      let h = heading;
++      let steps = how === 'end' ? (lengthOf.get(way) ?? 1) : 0;
++      let origin = how === 'end' ? originOf(grown.get(way)) : {};
++      for (let s = 0; s < most; s += 1) {
++        const step = (x: number): Verdict => legal({ street: how === 'end' ? numberOf(way) : -1, class: 'secondary', at, heading: wrapAngle(x), stepCm, turn: 0, steps, ...origin }, ctx);
++        let v = step(h);
++        if (pass === 2 && s > 0) for (const t of TURNS) if (v.verdict === 'reject' && t !== 0) v = step(h + t * rules.legality.legalAngle);
++        if (v.verdict === 'reject') return count(why, v.why);
++        if (segments(points, false).slice(0, -1).some(([a, b]) => crossParams(at, v.to, a, b) !== null)) return count(why, 'itself');
++        if (how === 'side' && s === 0) {
++          const side = streetOrigin(index, way, start, v.to);
++          origin = side === null ? {} : { origin: side };
++        }
++        points.push(v.to);
++        at = v.to;
++        h = v.heading;
++        steps += 1;
++        if (v.ends === null) continue;
++        const to = placeOn(ring, at, points[points.length - 2]);
++        if (to === null) return count(why, 'elsewhere');
++        const parts = partsOf(ring, from, points, to);
++        if (Math.min(...parts) < least) return count(why, 'small');
++        found.push({ how, way, points, ends: v.ends, meets: v.meets, parts });
++        return;
++      }
++      count(why, 'long');
++    };
++    const tip = (q: number): boolean => ring[(q - 1 + n) % n].x === ring[(q + 1) % n].x && ring[(q - 1 + n) % n].y === ring[(q + 1) % n].y;
++    for (let q = 0; q < n; q += 1) {
++      const w = wayOf[q];
++      if (w === null || !tip(q) || deadEnd(w) === null) continue;
++      const a = ring[(q + 1) % n];
++      const h = dmath.atan2(ring[q].y - a.y, ring[q].x - a.x);
++      for (const t of TURNS) ask('end', w, { i: q, at: ring[q] }, wrapAngle(h + t * rules.legality.legalAngle));
++    }
++    // The sides: the stretches of the outline along one way, each hand of a dead end one of its own.
++    const starts = ring.flatMap((_, q) => (wayOf[q] !== wayOf[(q - 1 + n) % n] || tip(q) ? [q] : []));
++    starts.forEach((q0, s) => {
++      const w = wayOf[q0];
++      if (w === null) return;
++      const m = (starts[(s + 1) % starts.length] - q0 + n) % n || n;
++      const side = Array.from({ length: m }, (_, j) => (q0 + j) % n);
++      const len = side.map((q) => between(ring[q], ring[(q + 1) % n]));
++      const whole = len.reduce((x, y) => x + y, 0);
++      const places = Math.max(1, Math.floor(quot(2 * whole, rules.seedSpacingCm, 'length', 'places on a side')));
++      for (let c = 0; c < places; c += 1) {
++        let rest = quot((c + 0.5) * whole, places, 'count', 'place on a side');
++        let j = 0;
++        while (j < m - 1 && rest > len[j]) {
++          rest -= len[j];
++          j += 1;
++        }
++        const a = ring[side[j]];
++        const b = ring[(side[j] + 1) % n];
++        const t = quot(rest, len[j], 'length', 'place on an edge');
++        const h = dmath.atan2(b.y - a.y, b.x - a.x) + PI * 0.5;
++        for (const u of TURNS) ask('side', w, { i: side[j], at: { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) } }, wrapAngle(h + u * rules.branch.jitterRad));
++      }
++    });
++    if (asked === 0 && pass === 0) count(why, 'no way');
++    return found.sort((a, b) => (a.how === b.how ? Math.max(...a.parts) - Math.max(...b.parts) : a.how === 'end' ? -1 : 1));
++  };
++
++  /** A dead end cut back to its vertex `at`, where it meets another way: the junction there names both. */
++  const endAt = (o: Overlay, st: GrownStreet, line: StreetLine, at: number, meets: Id, removedCm: number): void => {
++    const j = naming(line.vertices[at], st.way.id, meets);
++    if (j === undefined || st.way.to.kind !== 'junction') return;
++    const gone = kernel.geom.removeEdges(o, { chain: { role: 'way', entity: st.way.id }, from: line.points[at], to: line.points[line.points.length - 1] });
++    if (!gone.ok) return count(out.refused, gone.code);
++    kernel.geom.removeEdges(o, { role: 'junction', entity: st.way.to.id, ordinal: 0 });
++    dropJunction(st.way.to.id);
++    if (j.arms.length === 2) setJunction({ ...j, kind: 'T' });
++    st.way.to = { kind: 'junction', id: j.id };
++    st.ends = 'T';
++    st.meets = meets;
++    st.points.splice(0, st.points.length, ...line.points.slice(0, at + 1));
++    ended.push({ way: st.way.id, at: line.points[at], meets, removedCm });
++  };
++  const result = (): CloseRecord => ({ ...out, ...(ended.length === 0 ? {} : { ended }), ...(farLeft.length === 0 ? {} : { far: farLeft }) });
++  const r = kernel.tx(
++    { key, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: STAGES.S5 as StageId }, stage: STAGES.S5 as StageId, rederivesFrom: STAGES.S5 as StageId, workLimit: 10_000_000 },
++    (o) => {
++      for (const { way, line } of dead) {
++        const e = ending.get(way.id);
++        if (e === undefined || way.to.kind !== 'junction') continue;
++        const st = grown.get(way.id) as GrownStreet;
++        const at = line.points[e.at];
++        if (e.at === 0) {
++          const from = way.from.kind === 'junction' ? junctionOf(way.from.id) : undefined;
++          const gone = kernel.geom.removeEdges(o, { role: 'way', entity: way.id });
++          if (!gone.ok) {
++            count(out.refused, gone.code);
++            continue;
++          }
++          kernel.geom.removeEdges(o, { role: 'junction', entity: way.to.id, ordinal: 0 });
++          dropJunction(way.to.id);
++          if (from !== undefined) {
++            const arms = from.arms.filter((a) => a !== way.id);
++            if (arms.length > 1) setJunction({ ...from, arms });
++            else {
++              kernel.geom.removeEdges(o, { role: 'junction', entity: from.id, ordinal: 0 });
++              dropJunction(from.id);
++            }
++          }
++          for (const x of streetRecords(state)) if (x.streets.includes(st)) x.streets.splice(x.streets.indexOf(st), 1);
++          state.ways.splice(state.ways.indexOf(way), 1);
++          grown.delete(way.id);
++          ended.push({ way: way.id, at, meets: e.meets, removedCm: e.removedCm });
++          continue;
++        }
++        endAt(o, st, line, e.at, e.meets, e.removedCm);
++      }
++      for (const d of joins) {
++        const from = d.points[d.points.length - 1];
++        // Asked again: a street led on before it may stand between, or be the nearer.
++        const to = joinOf({ street: numberOf(d.way.id), at: from, from: d.points[d.points.length - 2], reachCm: JOIN_REACH_CM }, { index, legalAngle });
++        const st = grown.get(d.way.id) as GrownStreet;
++        if (to !== null && lay(o, st, st.parent, st.way.growthStage, [from, to.at], 'T', to.way) !== null) out.laid.push({ way: d.way.id, how: 'join', from, to: to.at, lengthCm: between(from, to.at), ends: 'T', meets: to.way });
++      }
++      if (out.laid.length > 0 && now !== null) now = read();
++      const left = new Set<string>();
++      while (now !== null) {
++        const { g, least } = now;
++        const i = now.coarse.find((x) => !left.has(g.faces[x].key.join()));
++        if (i === undefined) break;
++        const [x, y] = g.faces[i].key;
++        const face = `${String(x)},${String(y)}`;
++        const k = walls.find((w) => faceInRing(g, i, w.line))?.k ?? K;
++        const why: Record<string, number> = {};
++        let laid = false;
++        for (const pass of PASSES) {
++          for (const c of laid ? [] : partings(g, i, k, least, pass, why)) {
++            const way = lay(o, c.how === 'end' ? (grown.get(c.way) as GrownStreet) : null, c.way, k, c.points, c.ends, c.meets);
++            if (way === null) continue;
++            const lengthCm = segments(c.points, false).reduce((s, [a, b]) => s + between(a, b), 0);
++            out.laid.push({ way, how: c.how, ...(c.how === 'side' ? { on: c.way } : {}), from: c.points[0], to: c.points[c.points.length - 1], lengthCm, ends: c.ends, meets: c.meets, face, parts: c.parts, pass });
++            laid = true;
++            break;
++          }
++        }
++        if (laid) now = read();
++        else {
++          left.add(g.faces[i].key.join());
++          out.left.push({ face, areaCm2: g.faces[i].areaCm2, refused: why });
++        }
++      }
++      // The land far from every street, read when the faces are parted.
++      if (out.laid.some((l) => l.how !== 'join')) far = piecesOf(farLand());
++      const kept = new Set<number>();
++      while (far.length > 0) {
++        const piece = far.find((l) => !kept.has(l[0]));
++        if (piece === undefined) break;
++        const why: Record<string, number> = {};
++        const g = faceGraph(kernel.plat(key), { ways: new Map(state.ways.map((w) => [w.id, w.class])), minBarrierClass: 'primary', perimeter: '', water: new Set(state.water.bodies.map((b) => b.id)) });
++        const at = faceLocator(kernel.plat(key));
++        const held = new Map<number, number>();
++        const faceAt = new Map(g.faces.map((f, i) => [f.face, i]));
++        for (const n of piece) {
++          const f = at(lattice.points[n].x, lattice.points[n].y);
++          const i = f === null ? undefined : faceAt.get(f);
++          const side = i === undefined ? 'margin' : g.faces[i].side;
++          if (i !== undefined && side !== 'margin' && s6Takes(g.faces[i], side)) held.set(i, (held.get(i) ?? 0) + 1);
++        }
++        const i = [...held.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).at(0)?.[0];
++        let laid = false;
++        if (i !== undefined) {
++          const [x, y] = g.faces[i].key;
++          const k = walls.find((w) => faceInRing(g, i, w.line))?.k ?? K;
++          for (const pass of PASSES) {
++            if (laid) break;
++            const found = partings(g, i, k, 0, pass, why).map((c) => ({ c, rest: farFrom(piece, segments(c.points, false)).length })).filter((c) => c.rest * lattice.cellAreaCm2 <= FAR_PIECE_CM2 || (piece.length - c.rest) * lattice.cellAreaCm2 > FAR_PIECE_CM2);
++            if (found.length === 0) count(why, 'far');
++            for (const { c, rest } of found.sort((a, b) => a.rest - b.rest || Math.max(...a.c.parts) - Math.max(...b.c.parts))) {
++              const way = lay(o, c.how === 'end' ? (grown.get(c.way) as GrownStreet) : null, c.way, k, c.points, c.ends, c.meets);
++              if (way === null) continue;
++              const lengthCm = segments(c.points, false).reduce((s, [a, b]) => s + between(a, b), 0);
++              out.laid.push({ way, how: c.how, ...(c.how === 'side' ? { on: c.way } : {}), from: c.points[0], to: c.points[c.points.length - 1], lengthCm, ends: c.ends, meets: c.meets, face: `${String(x)},${String(y)}`, parts: c.parts, pass, far: [piece.length * lattice.cellAreaCm2, rest * lattice.cellAreaCm2] });
++              laid = true;
++              break;
++            }
++          }
++        } else count(why, 'no face');
++        if (laid) far = piecesOf(farLand());
++        else {
++          kept.add(piece[0]);
++          farLeft.push({ at: lattice.points[piece[0]], areaCm2: piece.length * lattice.cellAreaCm2, refused: why });
++        }
++      }
++      if (now !== null && out.left.length > 0) {
++        // A face that no street parted may have been parted by one laid for the land in it.
++        const still = read();
++        const names = new Set((still?.coarse ?? []).map((i) => (still as { g: FaceGraph }).g.faces[i].key.slice(0, 2).join()));
++        out.left.splice(0, out.left.length, ...out.left.filter((l) => names.has(l.face)));
++      }
++      // A street of the close that leaves a dead end, or ends on one, just before its tip: the dead end stops there.
++      for (const l of out.laid) {
++        for (const w of [...(l.how === 'side' ? [l.on as Id] : []), ...(l.ends === 'T' && l.meets !== null ? [l.meets] : [])]) {
++          const st = deadEnd(w);
++          const line = st === null ? null : streetLine(kernel, key, st.way);
++          if (st === null || line === null || !bare(line)) continue;
++          const { at, tail } = tailOf(line);
++          if (at > 0 && tail < SHORT_TAIL_CM) endAt(o, st, line, at, l.way, tail);
++        }
++      }
++      if (touched.size > 0) {
++        joinStanding(kernel, key, { streets: [...touched], junctions: out.record.junctions }, () => state.junctions, {
++          set: setJunction,
++          drop: (j) => {
++            kernel.geom.removeEdges(o, j.vertex);
++            dropJunction(j.id);
++          },
++          add: (h, at, arms, kind) => {
++            const s = kernel.geom.splitThrough(o, h, at, { role: 'junction', entity: `junction:${String(nextJunction)}`, ordinal: 0 });
++            if (s.ok) newJunction(arms, kind);
++            else count(out.refused, s.code);
++          },
++        });
++      }
++      return ok(null);
++    },
++  );
++  if (!r.ok) {
++    // The batch refused whole writes nothing: what the growth left stands, and the record says why.
++    state.ways.splice(0, state.ways.length, ...saved.ways);
++    state.junctions.splice(0, state.junctions.length, ...saved.junctions);
++    for (const { x, l } of saved.streets) x.streets.splice(0, x.streets.length, ...l);
++    for (const e of saved.each) {
++      e.st.points.splice(0, e.st.points.length, ...e.points);
++      e.st.way.to = e.to;
++      e.st.ends = e.ends;
++      e.st.meets = e.meets;
++    }
++    return { ...out, laid: [], record: emptyRecord(K, rulesOf(K)), left: [], refused: { [`batch:${r.code}`]: 1 } };
++  }
++  for (const [k, n] of more) acceptMore(state, k, n);
++  return result();
++}
++
+ /** What S5d's Stage reads: the growth state, and optionally the demand and the field. */
+ export interface S5dInput extends S5Input {
+   readonly demand?: CapacityDemand;
+--- a/plat/packages/layout/src/growth/proposals.ts
++++ b/plat/packages/layout/src/growth/proposals.ts
+@@ -327,7 +327,7 @@
+ }
+ 
+ /** The ways that stand on a vertex, one entry a half-edge: twice where a way runs through, once where it starts or stops. */
+-function waysAt(kernel: Kernel, key: PlatKey, v: VertexId): Id[] {
++export function waysAt(kernel: Kernel, key: PlatKey, v: VertexId): Id[] {
+   const p = kernel.plat(key);
+   return outgoing(p, v)
+     .flatMap((h) => rowsOn(p, 'edge', h).map((r) => rowKey(p, r)))
+@@ -438,7 +438,7 @@
+ }
+ 
+ /** The segments of a polyline (closed: its closing side too). */
+-function segments(pts: readonly XY[], closed: boolean): [XY, XY][] {
++export function segments(pts: readonly XY[], closed: boolean): [XY, XY][] {
+   const out: [XY, XY][] = [];
+   for (let i = 0; i + 1 < pts.length; i += 1) out.push([pts[i], pts[i + 1]]);
+   if (closed && pts.length > 2) out.push([pts[pts.length - 1], pts[0]]);
+@@ -498,6 +498,28 @@
+   return state.stages.map((s) => s.wall);
+ }
+ 
++/** The features that stand on a growth state: the walls and their setback lines, the ways, the shores, the reservations, and the rings given as a stage's edge. */
++export function standingFeatures(state: GrowthState, edges: readonly (readonly XY[])[]): { features: Feature[]; lines: ReturnType<typeof wayLines>; clsOf: Map<Id, WayClass> } {
++  const { kernel, key } = state;
++  const features: Feature[] = [];
++  // Every enceinte's wall and setback lines: a band never crossed.
++  const enceintes = new Set<Id>();
++  for (const s of state.stages) for (const g of s.gates) enceintes.add(g.enceinte);
++  for (const e of [...enceintes].sort(compareKeys)) {
++    for (const role of ['wall', 'setback']) for (const [a, b] of roleSegments(kernel, key, role, e)) features.push({ a, b, kind: 'band' });
++  }
++  // The ways standing, with their classes.
++  const lines = wayLines(kernel, state.ways.map((w) => w.id), key);
++  const clsOf = new Map<Id, WayClass>(state.ways.map((w) => [w.id, w.class]));
++  for (const l of lines) for (const run of l.runs) for (const [a, b] of segments(run.points, false)) features.push({ a, b, kind: 'way', way: l.way, cls: clsOf.get(l.way) ?? 'secondary' });
++  // Shores and the reservations.
++  for (const ring of state.slice.lattice.costs.water.faces) for (const [a, b] of segments(ring, true)) features.push({ a, b, kind: 'shore' });
++  for (const [a, b] of segments(state.slice.plaza.ring, true)) features.push({ a, b, kind: 'reservation' });
++  // An unwalled stage's boundary: crossed only provisionally.
++  for (const ring of edges) for (const [a, b] of segments(ring, true)) features.push({ a, b, kind: 'boundary' });
++  return { features, lines, clsOf };
++}
++
+ /**
+  * Stage k's growth area (C-0254 (3)): its land — inside its own wall (walled) or its boundary (unwalled), the rings of a
+  * ribbon's loose clusters with it, outside the previous stage's wall or boundary — the features standing, the snap junctions, the
+@@ -529,22 +551,7 @@
+   const land = opts.inner === undefined ? [outer, ...loose] : [outer];
+   const inRegion = (p: XY): boolean => land.some((ring) => insideRing(ring, p)) && (inner === null || !insideRing(inner, p, true)) && !grownRings.some((ring) => insideRing(ring, p, true));
+ 
+-  const features: Feature[] = [];
+-  // Every enceinte's wall and setback lines: a band never crossed.
+-  const enceintes = new Set<Id>();
+-  for (const s of state.stages) for (const g of s.gates) enceintes.add(g.enceinte);
+-  for (const e of [...enceintes].sort(compareKeys)) {
+-    for (const role of ['wall', 'setback']) for (const [a, b] of roleSegments(kernel, key, role, e)) features.push({ a, b, kind: 'band' });
+-  }
+-  // The ways standing, with their classes.
+-  const lines = wayLines(kernel, state.ways.map((w) => w.id), key);
+-  const clsOf = new Map<Id, WayClass>(state.ways.map((w) => [w.id, w.class]));
+-  for (const l of lines) for (const run of l.runs) for (const [a, b] of segments(run.points, false)) features.push({ a, b, kind: 'way', way: l.way, cls: clsOf.get(l.way) ?? 'secondary' });
+-  // Shores and the reservations.
+-  for (const ring of state.slice.lattice.costs.water.faces) for (const [a, b] of segments(ring, true)) features.push({ a, b, kind: 'shore' });
+-  for (const [a, b] of segments(state.slice.plaza.ring, true)) features.push({ a, b, kind: 'reservation' });
+-  // An unwalled stage's boundary: crossed only provisionally.
+-  if (ownWall === null) for (const ring of [boundary.set.outline, ...loose]) for (const [a, b] of segments(ring, true)) features.push({ a, b, kind: 'boundary' });
++  const { features, lines, clsOf } = standingFeatures(state, ownWall === null ? [boundary.set.outline, ...loose] : []);
+ 
+   // The junction vertices standing (T, X and Y: a gate, a square or an end is no place to join).
+   const p = kernel.plat(key);
+@@ -1091,7 +1098,7 @@
+ }
+ 
+ /** A record of no growth (a folded stage; a batch refused whole). */
+-function emptyRecord(k: number, rules: GrowthRules): S5cRecord {
++export function emptyRecord(k: number, rules: GrowthRules): S5cRecord {
+   return {
+     k,
+     regime: rules.regime,
+@@ -1112,7 +1119,7 @@
+ }
+ 
+ /** The junctions S5c snapped to that it made itself take the new arm here (a standing one's record is updated by the caller). */
+-function snapArm(rec: S5cRecord, jId: Id, wayId: Id): void {
++export function snapArm(rec: S5cRecord, jId: Id, wayId: Id): void {
+   const j = rec.junctions.find((x) => x.id === jId);
+   if (j === undefined) return;
+   j.arms = [...j.arms, wayId].sort(compareKeys);
+@@ -1186,6 +1193,16 @@
+   return ACCEPTED.get(state)?.get(k) ?? 0;
+ }
+ 
++/** Stage k's growth takes `n` streets more, laid after its own were counted (the streets that close S5). */
++export function acceptMore(state: GrowthState, k: number, n: number): void {
++  let m = ACCEPTED.get(state);
++  if (m === undefined) {
++    m = new Map();
++    ACCEPTED.set(state, m);
++  }
++  m.set(k, (m.get(k) ?? 0) + n);
++}
++
+ /** The record's ways and junctions joined to the growth state; a standing junction a street snapped to takes its arm. */
+ export function joinState(state: GrowthState, rec: S5cRecord): void {
+   for (const s of rec.streets) {
+@@ -1229,6 +1246,21 @@
+   return RECORDS.get(state)?.get(k);
+ }
+ 
++/** The records of the rims a growth state grew (S5d's), in their order. */
++const RIMS = new WeakMap<GrowthState, S5cRecord[]>();
++
++/** Every record of streets a growth state holds: each stage's, then each rim's. */
++export function streetRecords(state: GrowthState): S5cRecord[] {
++  return [...[...(RECORDS.get(state)?.entries() ?? [])].sort((a, b) => a[0] - b[0]).map(([, r]) => r), ...(RIMS.get(state) ?? [])];
++}
++
++/** Records a rim S5d grew. */
++export function keepRim(state: GrowthState, rec: S5cRecord): void {
++  const l = RIMS.get(state);
++  if (l === undefined) RIMS.set(state, [rec]);
++  else l.push(rec);
++}
++
+ /** Records stage k's S5c run on the state. */
+ export function keepRecord(state: GrowthState, rec: S5cRecord): void {
+   let m = RECORDS.get(state);
+--- a/plat/packages/layout/src/growth/legality.ts
++++ b/plat/packages/layout/src/growth/legality.ts
+@@ -30,7 +30,7 @@
+ //   * a proposal's first step leaves its junction as proposed — square to its arterial, or its branch's heading — with
+ //     neither the destination bias nor a deflection (C-0258 (2)): illegal, the proposal is rejected there.
+ // Geometry in cm (values, never arena slots); angles in radians.
+-import { dmath, type LatticePoint } from '@plat/kernel';
++import { dmath, LATTICE, type LatticePoint } from '@plat/kernel';
+ import type { Id, WayClass } from '@plat/model';
+ import { crossParams, footOn, lat } from '../enceinte/plane.js';
+ import { PI, quot, segmentsMeet } from '../siting/geom.js';
+@@ -858,3 +858,42 @@
+   if (Math.abs(wrapAngle(h2 - proposal.heading)) > context.rules.legalAngle) return first.v;
+   return attempt({ ...proposal, turn: proposal.turn + wrapAngle(h2 - proposal.heading) }, h2, context, true).v;
+ }
++
++/** A dead end that may be led on to the way before it. */
++export interface LooseEnd {
++  readonly street: number;
++  /** Its last vertex and the one before it. */
++  readonly at: XY;
++  readonly from: XY;
++  readonly reachCm: number;
++}
++
++/**
++ * The way that a dead end is led on to: of the ways of other streets, the one with the nearest foot of the end within the reach,
++ * ahead of it, met there at the legal angle by every arm, with nothing standing between; null: none. An end that stands on a line
++ * that is no way ends there and is led nowhere.
++ */
++export function joinOf(e: LooseEnd, ctx: { readonly index: FeatureIndex; readonly legalAngle: number }): { readonly at: LatticePoint; readonly way: Id } | null {
++  const { at, from, reachCm: r } = e;
++  const F = ctx.index.features;
++  const near = ctx.index.near(at.x - r, at.y - r, at.x + r, at.y + r);
++  const c: StepCandidate = { street: e.street, class: 'secondary', at, heading: 0, stepCm: r, turn: 0, steps: 0 };
++  if (near.some((i) => F[i].kind !== 'way' && footOn(at, F[i].a, F[i].b).d2 <= LATTICE.attractCm * LATTICE.attractCm)) return null;
++  let best = -1;
++  let bestD2 = r * r;
++  let foot: XY = at;
++  for (const i of near) {
++    const f = F[i];
++    if (f.kind !== 'way' || f.street === e.street) continue;
++    const g = footOn(at, f.a, f.b);
++    if (g.d2 < 1 || !(g.d2 < bestD2)) continue;
++    const v = sub(g.at, at);
++    if (v.x * (at.x - from.x) + v.y * (at.y - from.y) <= 0) continue;
++    if (lineAngle(v, sub(f.b, f.a)) < ctx.legalAngle || !armsSquare(ctx.index, g.at, v, ctx.legalAngle, (x) => x.street === e.street)) continue;
++    if (blocked(ctx.index, { ...c, steps: 1e9 }, g.at, i)) continue;
++    best = i;
++    bestD2 = g.d2;
++    foot = g.at;
++  }
++  return best < 0 ? null : { at: nearSide(at, foot, F[best]), way: F[best].way as Id };
++}

@@ -1,0 +1,300 @@
+river 1
+flat 1
+relief60 1
+relief60 1 coarse=1
+relief3000 1
+river 2
+flat 2
+relief60 2
+river 1 area=30 walled=6
+river 3
+relief60 2 coarse=1
+flat 3
+relief60 3
+river 4
+relief3000 2
+relief3000 1 coarse=1
+river 5
+flat 4
+relief60 4
+relief60 3 coarse=1
+river 6
+flat 5
+relief60 5
+river 2 area=30 walled=6
+river 7
+relief3000 3
+relief60 4 coarse=1
+flat 6
+relief60 6
+river 8
+river 9
+flat 7
+relief60 7
+relief60 5 coarse=1
+relief3000 4
+river 10
+flat 8
+relief60 8
+river 3 area=30 walled=6
+river 11
+relief60 6 coarse=1
+flat 9
+relief60 9
+river 12
+relief3000 5
+relief3000 2 coarse=1
+river 13
+flat 10
+relief60 10
+relief60 7 coarse=1
+river 14
+flat 11
+relief60 11
+river 4 area=30 walled=6
+river 15
+relief3000 6
+relief60 8 coarse=1
+flat 12
+relief60 12
+river 16
+river 17
+flat 13
+relief60 13
+relief60 9 coarse=1
+relief3000 7
+river 18
+flat 14
+relief60 14
+river 5 area=30 walled=6
+river 19
+relief60 10 coarse=1
+flat 15
+relief60 15
+river 20
+relief3000 8
+relief3000 3 coarse=1
+river 21
+flat 16
+relief60 16
+relief60 11 coarse=1
+river 22
+flat 17
+relief60 17
+river 6 area=30 walled=6
+river 23
+relief3000 9
+relief60 12 coarse=1
+flat 18
+relief60 18
+river 24
+river 25
+flat 19
+relief60 19
+relief60 13 coarse=1
+relief3000 10
+river 26
+flat 20
+relief60 20
+river 7 area=30 walled=6
+river 27
+relief60 14 coarse=1
+flat 21
+relief60 21
+river 28
+relief3000 11
+relief3000 4 coarse=1
+river 29
+flat 22
+relief60 22
+relief60 15 coarse=1
+river 30
+flat 23
+relief60 23
+river 8 area=30 walled=6
+river 31
+relief3000 12
+relief60 16 coarse=1
+flat 24
+relief60 24
+river 32
+river 33
+flat 25
+relief60 25
+relief60 17 coarse=1
+relief3000 13
+river 34
+flat 26
+relief60 26
+river 9 area=30 walled=6
+river 35
+relief60 18 coarse=1
+flat 27
+relief60 27
+river 36
+relief3000 14
+relief3000 5 coarse=1
+river 37
+flat 28
+relief60 28
+relief60 19 coarse=1
+river 38
+flat 29
+relief60 29
+river 10 area=30 walled=6
+river 39
+relief3000 15
+relief60 20 coarse=1
+flat 30
+relief60 30
+river 40
+river 41
+flat 31
+relief60 31
+relief60 21 coarse=1
+relief3000 16
+river 42
+flat 32
+relief60 32
+river 11 area=30 walled=6
+river 43
+relief60 22 coarse=1
+flat 33
+relief60 33
+river 44
+relief3000 17
+relief3000 6 coarse=1
+river 45
+flat 34
+relief60 34
+relief60 23 coarse=1
+river 46
+flat 35
+relief60 35
+river 12 area=30 walled=6
+river 47
+relief3000 18
+relief60 24 coarse=1
+flat 36
+relief60 36
+river 48
+river 49
+flat 37
+relief60 37
+relief60 25 coarse=1
+relief3000 19
+river 50
+flat 38
+relief60 38
+river 13 area=30 walled=6
+river 51
+relief60 26 coarse=1
+flat 39
+relief60 39
+river 52
+relief3000 20
+relief3000 7 coarse=1
+river 53
+flat 40
+relief60 40
+relief60 27 coarse=1
+river 54
+flat 41
+relief60 41
+river 14 area=30 walled=6
+river 55
+relief3000 21
+relief60 28 coarse=1
+flat 42
+relief60 42
+river 56
+river 57
+flat 43
+relief60 43
+relief60 29 coarse=1
+relief3000 22
+river 58
+flat 44
+relief60 44
+river 15 area=30 walled=6
+river 59
+relief60 30 coarse=1
+flat 45
+relief60 45
+river 60
+relief3000 23
+relief3000 8 coarse=1
+river 61
+flat 46
+relief60 46
+relief60 31 coarse=1
+river 62
+flat 47
+relief60 47
+river 16 area=30 walled=6
+river 63
+relief3000 24
+relief60 32 coarse=1
+flat 48
+relief60 48
+river 64
+river 65
+flat 49
+relief60 49
+relief60 33 coarse=1
+relief3000 25
+river 66
+flat 50
+relief60 50
+river 17 area=30 walled=6
+river 67
+relief60 34 coarse=1
+flat 51
+relief60 51
+river 68
+relief3000 26
+relief3000 9 coarse=1
+river 69
+flat 52
+relief60 52
+relief60 35 coarse=1
+river 70
+flat 53
+relief60 53
+river 18 area=30 walled=6
+river 71
+relief3000 27
+relief60 36 coarse=1
+flat 54
+relief60 54
+river 72
+river 73
+flat 55
+relief60 55
+relief60 37 coarse=1
+relief3000 28
+river 74
+flat 56
+relief60 56
+river 19 area=30 walled=6
+river 75
+relief60 38 coarse=1
+flat 57
+relief60 57
+river 76
+relief3000 29
+relief3000 10 coarse=1
+river 77
+flat 58
+relief60 58
+relief60 39 coarse=1
+river 78
+flat 59
+relief60 59
+river 20 area=30 walled=6
+river 79
+relief3000 30
+relief60 40 coarse=1
+flat 60
+relief60 60
+river 80

@@ -1,0 +1,163 @@
+                                           flat        ha900        plain       relief        river        small          all
+towns                                        61           10           25           30           40           10          176
+error                                         0            0            0            0            0            0            0
+shared                                  10 (10)        4 (4)        7 (5)      12 (10)       13 (9)        0 (0)      46 (38)
+arm                                       1 (1)        0 (0)        0 (0)        0 (0)        0 (0)        0 (0)        1 (1)
+stand                                   10 (10)        1 (1)        0 (0)        5 (5)        8 (7)        0 (0)      24 (23)
+to                                        0 (0)        0 (0)        0 (0)        0 (0)        0 (0)        0 (0)        0 (0)
+turn                                      0 (0)        0 (0)        0 (0)        0 (0)        0 (0)        1 (1)        1 (1)
+touch                                     0 (0)        0 (0)        0 (0)        0 (0)        0 (0)        0 (0)        0 (0)
+stubW                                     6 (6)        0 (0)        3 (3)        6 (6)        3 (3)        0 (0)      18 (18)
+stub12                                  38 (31)        2 (2)        7 (7)      17 (13)      16 (15)        1 (1)      81 (69)
+tailW                                  125 (52)       15 (8)      54 (22)      60 (28)      58 (28)        7 (4)    319 (142)
+tail12                                 237 (60)       39 (9)     104 (25)     114 (29)     121 (34)       12 (7)    627 (164)
+open5                                   25 (21)        2 (2)       12 (7)      16 (12)      14 (12)        0 (0)      69 (54)
+open10                                 104 (49)       13 (8)      40 (18)      59 (25)      76 (30)        1 (1)    293 (131)
+falseX                                    0 (0)        0 (0)        0 (0)        0 (0)        0 (0)        0 (0)        0 (0)
+noLine                                    0 (0)        0 (0)        0 (0)        0 (0)        0 (0)        0 (0)        0 (0)
+beside5                                     542          102          251          285          329           23         1532
+beside10                                    743          137          333          384          463           29         2089
+dead                                      11320         1857         4713         5329         7202          592        31013
+streets                                   13091         2192         5452         6140         8252          643        35770
+T                                         15266         2599         6362         7164         9563          717        41671
+km                                         1805          303          736          828         1134           68         4876
+r:rungs re_propose E_BELOW_MIN_ANGLE            1            0            0            0            0            0            1
+r:rungs re_propose E_BELOW_MIN_EDGE           17            4            9            3           12            1           46
+r:rungs reject E_BELOW_MIN_EDGE              16            4            9            3           12            1           45
+r:rungs reject illegal:parallel               1            0            0            0            0            0            1
+flat-3 reject k2 p1 E_BELOW_MIN_EDGE way:29 at -104229,-43873
+flat-3 reject k3 p32 E_BELOW_MIN_EDGE way:109 at -107404,-106697
+flat-6 shared way:283 way:302 1193 cm, 1 of 2 ends bare: 119793,123154
+flat-8 stand way:112(tip) way:49(thru) 113049,50146 ways 3 here [T way:261 way:49; T way:112 way:261]
+flat-8 reject k2 p15 E_BELOW_MIN_EDGE way:63 at 73325,-85504
+flat-10 shared way:302 way:308 1431 cm, 1 of 2 ends bare: -99823,-12345
+flat-14 stand way:69(tip) way:2(thru) -31505,16959 ways 3 here [T way:2 way:28; T way:28 way:69]
+flat-15 stubW way:246 lane 0.64 m, wide 3, tail 0.64, ends dead 89878,91962 89839,92013, crossed 0
+flat-15 reject k3 p185 E_BELOW_MIN_EDGE way:232 at 76627,74223
+flat-15 reject k3 p211 E_BELOW_MIN_EDGE way:252 at -73761,-22998
+flat-17 shared way:169 way:246 1615 cm, 1 of 2 ends bare: 157319,-118470
+flat-17 stand way:136(tip) way:257(tip) -103643,68191 ways 3 here [T way:134 way:136; T way:134 way:257]
+flat-18 shared way:11 way:116 53 cm, 1 of 2 ends bare: -63567,19455
+flat-23 reject k2 p49 E_BELOW_MIN_EDGE way:61 at -103150,-24146
+flat-24 stand way:232(tip) way:233(tip) -148272,-16857 ways 3 here [end way:158; T way:158 way:233; T way:158 way:232]
+flat-25 stand way:19(tip) way:27(tip) 21280,10941 ways 3 here [T way:11 way:19; T way:11 way:27]
+flat-25 reject k2 p42 E_BELOW_MIN_EDGE way:65 at -74308,-80817
+flat-29 stand way:17(tip) way:8(thru) 18408,-4551 ways 3 here [T way:21 way:8; T way:17 way:21]
+flat-30 stand way:47(from) way:61(tip) -45995,-33759 ways 3 here [T way:37 way:47; T way:37 way:61]
+flat-31 reject k3 p181 E_BELOW_MIN_EDGE way:244 at -43226,58925
+flat-35 reject k3 p62 E_BELOW_MIN_EDGE way:141 at -78854,-36725
+flat-36 reject k1 p15 E_BELOW_MIN_EDGE way:27 at 36587,22554
+flat-37 reject k2 p18 E_BELOW_MIN_EDGE way:53 at 26365,-84653
+flat-39 shared way:149 way:178 1906 cm, 1 of 2 ends bare: 164472,-20080
+flat-39 reject k2 p19 illegal:parallel way:41 at -13208,57094
+flat-40 reject k1 p10 E_BELOW_MIN_EDGE way:20 at -35346,-6694
+flat-41 shared way:287 way:311 896 cm, 1 of 2 ends bare: -159038,56288
+flat-41 stubW way:290 lane 1.06 m, wide 3, tail 1.06, ends dead 105233,162473 105127,162472, crossed 0
+flat-42 stubW way:279 lane 2.18 m, wide 3, tail 2.18, ends dead -143955,25930 -144171,25958, crossed 0
+flat-44 reject k1 p35 E_BELOW_MIN_EDGE way:50 at -27377,119036
+flat-46 shared way:201 way:219 1211 cm, 1 of 2 ends bare: -104055,-106919
+flat-46 stubW way:211 lane 1.32 m, wide 3, tail 1.32, ends dead -50699,68015 -50572,67980, crossed 0
+flat-47 reject k1 p35 E_BELOW_MIN_EDGE way:50 at -71307,27449
+flat-51 shared way:18 way:34 31 cm, 1 of 2 ends bare: -6881,-27615
+flat-52 shared way:337 way:341 1693 cm, 1 of 2 ends bare: -117379,80845
+flat-54 stubW way:225 lane 0.86 m, wide 3, tail 0.86, ends dead -8192,135088 -8236,135162, crossed 0
+flat-55 shared way:256 way:278 1222 cm, 1 of 2 ends bare: 24334,-111082
+flat-55 reject k1 p39 E_BELOW_MIN_EDGE way:49 at 45723,-14330
+flat-57 stand way:19(thru) way:94(tip) 25692,-36352 ways 3 here [T way:19 way:69; T way:69 way:94]
+flat-57 reject k2 p93 E_BELOW_MIN_EDGE way:197 at -37066,-95809
+flat-59 stand way:35(tip) way:94(tip) -48985,-26880 ways 3 here [T way:35 way:48; end way:48; T way:48 way:94]
+flat-149 arm junction:478 T [way:183 way:185] names way:183, not at 13207,-161728
+flat-149 stand way:183(thru) way:185(thru) 13242,-161734 ways 2 here []
+flat-149 stubW way:299 lane 1.61 m, wide 3, tail 1.61, ends dead 25456,-117772 25574,-117882, crossed 0
+ha900-2 shared way:314 way:317 934 cm, 1 of 2 ends bare: -113069,-51308
+ha900-3 shared way:253 way:97 31 cm, 1 of 2 ends bare: -91108,54868
+ha900-3 reject k2 p20 E_BELOW_MIN_EDGE way:43 at 53767,-73256
+ha900-4 shared way:255 way:270 2066 cm, 1 of 2 ends bare: 127325,2593
+ha900-5 reject k2 p33 E_BELOW_MIN_EDGE way:155 at -49989,58223
+ha900-6 reject k1 p6 E_BELOW_MIN_EDGE way:13 at 35810,7371
+ha900-6 reject k3 p105 E_BELOW_MIN_EDGE way:168 at 63345,-63620
+ha900-7 shared way:174 way:176 1075 cm, 1 of 2 ends bare: 57940,-104726
+ha900-10 stand way:118(from) way:185(tip) -76443,-138329 ways 3 here [T way:118 way:7; T way:185 way:7]
+plain-1 reject k2 p7 E_BELOW_MIN_EDGE way:61 at -45687,28251
+plain-5 shared way:214 way:335 1849 cm, 1 of 2 ends bare: -84895,85671
+plain-5 stubW way:352 lane 1.01 m, wide 3, tail 1.01, ends band -57699,54330 -57606,54369, crossed 0
+plain-6 reject k3 p166 E_BELOW_MIN_EDGE way:236 at 42614,-54169
+plain-9 reject k2 p35 E_BELOW_MIN_EDGE way:56 at -24712,-26934
+plain-10 reject k2 p184 E_BELOW_MIN_EDGE way:276 at -75896,7807
+plain-11 reject k2 p227 E_BELOW_MIN_EDGE way:320 at 63527,-33384
+plain-12 stubW way:188 lane 1.03 m, wide 3, tail 1.03, ends dead 162256,75148 162352,75185, crossed 0
+plain-13 reject k2 p17 E_BELOW_MIN_EDGE way:45 at -69944,-32681
+plain-14 shared way:246 way:330 1223 cm, 1 of 2 ends bare: -38152,-108603
+plain-14 reject k1 p32 E_BELOW_MIN_EDGE way:47 at 40579,80493
+plain-15 reject k1 p2 E_BELOW_MIN_EDGE way:12 at 36027,-9098
+plain-20 shared way:144 way:208 1794 cm, 1 of 2 ends bare: 145576,102316
+plain-20 shared way:185 way:202 669 cm, 1 of 2 ends bare: 82810,93506
+plain-21 reject k3 p231 E_BELOW_MIN_EDGE way:276 at -86622,-36648
+plain-23 shared way:198 way:201 794 cm, 1 of 2 ends bare: -95244,83745
+plain-24 shared way:39 way:78 27 cm, 1 of 2 ends bare: 107037,-13268
+plain-24 shared way:220 way:232 1687 cm, 1 of 2 ends bare: -138873,124587
+plain-43 stubW way:299 lane 1.90 m, wide 3, tail 1.90, ends dead 4561,204849 4584,205038, crossed 0
+relief-2 shared way:171 way:293 2086 cm, 1 of 2 ends bare: 69871,88371
+relief-2 shared way:297 way:304 1408 cm, 1 of 2 ends bare: 110576,121452
+relief-3 shared way:112 way:260 1581 cm, 1 of 2 ends bare: -78808,-115201
+relief-3 shared way:249 way:258 28 cm, 1 of 2 ends bare: -103556,-99884
+relief-3 stubW way:263 lane 2.26 m, wide 3, tail 2.26, ends dead -105289,-140919 -105084,-141014, crossed 0
+relief-4 shared way:271 way:299 1393 cm, 1 of 2 ends bare: 83268,12630
+relief-6 stubW way:280 lane 0.38 m, wide 3, tail 0.38, ends dead 122049,44674 122012,44666, crossed 0
+relief-8 shared way:44 way:47 1916 cm, 1 of 2 ends bare: -47417,-7452
+relief-8 reject k1 p3 E_BELOW_MIN_EDGE way:15 at 45337,-43329
+relief-10 shared way:308 way:319 912 cm, 1 of 2 ends bare: -114162,6915
+relief-11 stand way:93(tip) way:95(tip) 35035,-73590 ways 3 here [T way:53 way:95; T way:53 way:93]
+relief-12 stubW way:207 lane 2.02 m, wide 3, tail 2.02, ends dead -53227,12406 -53408,12495, crossed 0
+relief-16 shared way:16 way:25 2717 cm, 1 of 2 ends bare: 21995,-44171
+relief-16 stand way:57(from) way:91(tip) 70244,-98587 ways 3 here [T way:1 way:57; T way:1 way:91]
+relief-16 stubW way:201 lane 2.73 m, wide 3, tail 2.73, ends dead 110764,16313 110659,16061, crossed 0
+relief-18 stand way:22(tip) way:69(thru) 34461,-41477 ways 3 here [T way:69 way:70; T way:22 way:70]
+relief-19 stubW way:253 lane 1.99 m, wide 3, tail 1.99, ends dead 154302,91780 154495,91732, crossed 0
+relief-20 shared way:5 way:57 27 cm, 1 of 2 ends bare: -130734,-23896
+relief-22 stubW way:280 lane 1.44 m, wide 3, tail 1.44, ends dead -120276,-10112 -120408,-10054, crossed 0
+relief-23 shared way:187 way:91 1463 cm, 1 of 2 ends bare: 62060,136333
+relief-23 stand way:186(tip) way:192(tip) 56578,117263 ways 3 here [T way:174 way:186; end way:174; T way:174 way:192]
+relief-25 shared way:163 way:196 1803 cm, 1 of 2 ends bare: -69482,-146980
+relief-26 reject k1 p11 E_BELOW_MIN_EDGE way:28 at 54870,-44442
+relief-30 shared way:256 way:272 34 cm, 1 of 2 ends bare: -149454,-8226
+relief-30 stand way:276(from) way:285(tip) -112926,-51312 ways 3 here [end way:208; T way:208 way:276; T way:208 way:285]
+relief-30 reject k3 p262 E_BELOW_MIN_EDGE way:297 at -113468,-22985
+river-1 shared way:226 way:232 1352 cm, 1 of 2 ends bare: 88397,-98161
+river-5 shared way:63 way:95 2251 cm, 1 of 2 ends bare: 57030,-12948
+river-5 shared way:340 way:343 1471 cm, 1 of 2 ends bare: 65071,96440
+river-5 stubW way:339 lane 1.93 m, wide 3, tail 1.93, ends dead 89659,103062 89505,102945, crossed 0
+river-6 reject k1 p0 E_BELOW_MIN_EDGE way:8 at -35028,-18148
+river-6 reject k2 p6 E_BELOW_MIN_EDGE way:30 at 108058,-6732
+river-9 stubW way:242 lane 2.87 m, wide 3, tail 2.87, ends dead 21340,182769 21158,182991, crossed 0
+river-9 reject k2 p13 E_BELOW_MIN_EDGE way:34 at -50690,-47695
+river-9 reject k2 p16 E_BELOW_MIN_EDGE way:37 at -57250,-10232
+river-10 shared way:14 way:34 28 cm, 1 of 2 ends bare: 32539,4026
+river-10 shared way:18 way:96 2909 cm, 1 of 2 ends bare: -19533,38317
+river-10 shared way:34 way:69 27 cm, 1 of 2 ends bare: 32539,4026
+river-11 reject k1 p18 E_BELOW_MIN_EDGE way:33 at 72377,11812
+river-12 shared way:203 way:206 1519 cm, 1 of 2 ends bare: 84736,-59229
+river-12 reject k2 p13 E_BELOW_MIN_EDGE way:45 at 6571,-49377
+river-12 reject k2 p10 E_BELOW_MIN_EDGE way:42 at 9776,73020
+river-15 reject k2 p35 E_BELOW_MIN_EDGE way:69 at 65455,-35932
+river-17 stubW way:264 lane 1.56 m, wide 3, tail 1.56, ends dead 108280,-25282 108207,-25144, crossed 0
+river-19 stand way:57(tip) way:1(thru) 32800,108872 ways 3 here [T way:1 way:36; T way:36 way:57]
+river-20 stand way:181(tip) way:22(thru) 85131,-4236 ways 3 here [T way:213 way:22; T way:181 way:213]
+river-21 shared way:87 way:89 32 cm, 1 of 2 ends bare: 132589,-177522
+river-21 shared way:200 way:217 1641 cm, 1 of 2 ends bare: 69470,-145612
+river-21 stand way:104(thru) way:240(tip) 67747,-180651 ways 3 here [T way:104 way:198; T way:198 way:240]
+river-21 stand way:196(tip) way:198(tip) 72777,-163263 ways 3 here [T way:106 way:196; T way:106 way:198]
+river-22 stand way:311(from) way:324(tip) -120773,-60914 ways 3 here [T way:165 way:311; T way:165 way:324]
+river-24 shared way:230 way:232 1374 cm, 1 of 2 ends bare: -92296,104678
+river-24 reject k2 p19 E_BELOW_MIN_EDGE way:57 at -88396,-51977
+river-25 shared way:13 way:26 35 cm, 1 of 2 ends bare: 8136,11966
+river-26 shared way:112 way:115 2587 cm, 1 of 2 ends bare: 61566,28736
+river-28 reject k2 p1 E_BELOW_MIN_EDGE way:35 at 54390,-50221
+river-31 shared way:31 way:71 2517 cm, 1 of 2 ends bare: -79952,-46791
+river-32 stand way:12(tip) way:32(tip) 14631,11887 ways 3 here [T way:20 way:32; T way:12 way:20]
+river-34 reject k2 p175 E_BELOW_MIN_EDGE way:258 at 35766,-97549
+river-36 stand way:27(tip) way:28(tip) 170,22669 ways 3 here [T way:23 way:27; T way:23 way:28]
+river-38 reject k1 p23 E_BELOW_MIN_EDGE way:31 at -32698,-67077
+river-39 stand way:186(tip) way:187(tip) -72882,-80657 ways 3 here [end way:92; T way:187 way:92; T way:186 way:92]
+small-1 turn way:12 106 deg at -28116,-20315 -26616,-19669 -26285,-22118 here []
+small-5 reject k2 p87 E_BELOW_MIN_EDGE way:109 at 11986,-39706

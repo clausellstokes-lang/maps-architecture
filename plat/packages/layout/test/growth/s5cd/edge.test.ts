@@ -213,11 +213,11 @@ describe('what the trim takes lies outside the stage', () => {
     const short = cut(2_000);
     trim(short);
     expect([streets(short), short.state.junctions]).toEqual([[], []]);
-    // where two ways stand on that vertex the T takes the first by id, the one that runs through or the one that starts there
+    // where two ways stand on that vertex the street has a T with each, in the order of their ids: the one that runs through and the one that starts there
     for (const [through, start] of [['way:9', 'way:10'], ['way:10', 'way:9']] as const) {
       const two = grownIn([[-30_000, -20_000], [30_000, -20_000], [30_000, 3_100], [-30_000, 3_100]], [north()], 0.5, [[through, [[-20_000, 3_130], [20_000, 3_130]]], [start, [[0, 3_130], [9_000, 12_130]]]]);
       trim(two);
-      expect(two.state.junctions.filter((j) => !j.arms.includes('way:0')).map((j) => [j.kind, j.arms])).toEqual([['T', ['way:10', 'way:20']]]);
+      expect(two.state.junctions.filter((j) => !j.arms.includes('way:0')).map((j) => [j.kind, j.arms])).toEqual([['T', ['way:10', 'way:20']], ['T', ['way:20', 'way:9']]]);
     }
   });
 

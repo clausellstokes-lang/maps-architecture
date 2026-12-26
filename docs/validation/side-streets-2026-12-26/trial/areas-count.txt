@@ -1,0 +1,31 @@
+100000 areas, not laid [165, 165] ; differ 8950 ; without a sign 0 []
+areas that show it: base close, base end, tree close, tree end
+shared                                      1390    1351    1314       0
+arm                                          426     411     428       0
+stand                                       7243    4659    7275       1
+to                                             5       5       0       0
+turn                                          84      84      84      84
+touch                                         24      24      24    1141
+stubW                                        943     146     943     164
+stub12                                      3678     629    3678     657
+tailW                                       2903    2966    2920    3318
+tail12                                      3302    3411    3327    3866
+open5                                       3817    2125    4487    2756
+open10                                      5438    3060    6451    3995
+falseX                                         0       0       0       0
+noLine                                         0       0       0       0
+code batch E_INVARIANT                         0       3       0       3
+code prune batch:E_INVARIANT                   0       1       0       1
+code reject E_BELOW_MIN_ANGLE                  0      22       0       5
+code reject E_BELOW_MIN_EDGE                   0     702       0     659
+code reject illegal:angle                      0       1       0       1
+code reject illegal:parallel                   0      20       0       1
+seen arm                                       0       0       0     413
+seen bend                                      0       0       0    1145
+seen edge                                      0       0       0      47
+seen flat                                      0       0       0    3282
+seen r1                                        0       0       0       2
+seen r2                                        0       0       0     319
+seen stand                                     0       0       0    5725
+seen to                                        0       0       0       5
+totals {'streets': 66085, 'dead': 34854, 'T': 100848} {'streets': 64539, 'dead': 36045, 'T': 100177}

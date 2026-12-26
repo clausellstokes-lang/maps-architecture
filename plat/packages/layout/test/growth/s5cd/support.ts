@@ -278,10 +278,48 @@ export function strayArms(state: Pick<GrowthState, 'kernel' | 'key' | 'ways' | '
   return out;
 }
 
-/** `strayArms`, asked of every town this folder's tests derive (here, in `through.ts` and in `prune.test.ts`): a stray arm throws. */
+/**
+ * The pairs of ways that stand on one vertex, one of them a street of S5c (a `secondary` or a `lane`), and that no junction there
+ * names together, one line each (empty: every pair is named). A vertex inside a piece that the two share, both on two of its edges,
+ * is none: such a piece has a junction at each of its ends. Read from the arena's edge rows alone.
+ */
+export function unnamedPairs(state: Pick<GrowthState, 'kernel' | 'key' | 'ways' | 'junctions'>): string[] {
+  const p = state.kernel.plat(state.key);
+  const cls = new Map(state.ways.map((w) => [w.id, w.class]));
+  const street = (id: Id): boolean => cls.get(id) === 'secondary' || cls.get(id) === 'lane';
+  const edges = new Map<number, Id[][]>();
+  for (let h = 0; h < 2 * p.slots.pair.top; h += 1) {
+    if (!isHalfEdgeLive(p, h)) continue;
+    const on = rowsOn(p, 'edge', h).map((x) => rowKey(p, x)).filter((x) => x.role === 'way').map((x) => x.entity);
+    if (on.length === 0) continue;
+    const v = p.halfEdges.origin[h];
+    edges.set(v, [...(edges.get(v) ?? []), on]);
+  }
+  const named = new Map<number, (readonly Id[])[]>();
+  for (const j of state.junctions) {
+    const r = state.kernel.resolve(j.vertex, state.key);
+    if (r.view === 'vertices') for (const v of r.vertices) named.set(v, [...(named.get(v) ?? []), j.arms]);
+  }
+  const out: string[] = [];
+  for (const [v, on] of edges) {
+    const here = [...new Set(on.flat())].sort();
+    here.forEach((a, i) => {
+      for (const b of here.slice(i + 1)) {
+        if (!street(a) && !street(b)) continue;
+        if (on.filter((e) => e.includes(a) && e.includes(b)).length > 1) continue;
+        if (named.get(v)?.some((arms) => arms.includes(a) && arms.includes(b)) !== true) out.push(`${a} and ${b} at ${String(p.vertices.x[v])},${String(p.vertices.y[v])}`);
+      }
+    });
+  }
+  return out;
+}
+
+/** `strayArms` and `unnamedPairs`, asked of every town this folder's tests derive (here, in `through.ts` and in `prune.test.ts`): one of either throws. */
 export function noStrayArm(state: Pick<GrowthState, 'kernel' | 'key' | 'ways' | 'junctions'>): void {
   const stray = strayArms(state);
   if (stray.length > 0) throw new Error(`junction arms: ${stray.join('; ')}`);
+  const unnamed = unnamedPairs(state);
+  if (unnamed.length > 0) throw new Error(`two ways on a vertex that no junction names together: ${unnamed.join('; ')}`);
 }
 
 /**
