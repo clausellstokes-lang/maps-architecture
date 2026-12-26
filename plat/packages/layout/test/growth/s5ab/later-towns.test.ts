@@ -1,11 +1,11 @@
 // Whole towns whose later stages went wrong in one of the ways M0-c-04's hardening round S9 mends, each derived through S1,
 // S3 and S4 of the base registration and then S5a and S5b of its later stages (2 – 20 s each): the second wall that ran in
-// mid-river, the last edge that ran up the river, the gates that stood in a bunch, the town that fills its frame.
+// mid-river, the last edge that ran up the river (a ribbon along the gate roads since S10), the gates that stood in a bunch, the town that fills its frame.
 import { describe, expect, it } from 'vitest';
 import { FLAT_BLUEPRINT, mainRoadsStep, mainRoadStream, RIVER_BLUEPRINT, traceStep, type BaseBlueprint, type GrowthState } from '../../../src/index.js';
 import { gapOf } from './checks.js';
 import { deriveToS5, insideOf, RELIEF_3000, RELIEF_60, roundBreaks } from './sitefix.js';
-import { ringDist, verticesWith } from './support.js';
+import { ringDist, roleEdges, segDist, verticesWith } from './support.js';
 
 /** S5a and S5b of the stages 2 … `last`; a refusal throws. */
 function grown(bp: BaseBlueprint, seed: number, config: 'default' | 'coarse' = 'default', last = 3): GrowthState {
@@ -33,12 +33,16 @@ describe('later stages of whole towns (M0-c-04 S9)', () => {
     expect(g.stages[1].trace?.traced.report.course).toMatchObject({ laid: true, why: null });
   });
 
-  it('river CITY 9: no point of the last edge more than 200 m beyond the last wall (603 m where the edge ran up the river)', { timeout: 300_000 }, () => {
+  it('river CITY 9: the last edge stands more than 200 m beyond the last wall along the main roads alone, and not up the river (603 m once), nor where S3 saw a road and none was laid', { timeout: 300_000 }, () => {
     const g = grown(RIVER_BLUEPRINT, 9);
     const wall = g.stages[1].wall ?? [];
     const edge = g.stages[2].boundary?.set.outline ?? [];
     expect(edge.length).toBeGreaterThan(100);
-    expect(Math.max(...edge.map((p) => (insideOf(wall, p) ? 0 : ringDist(p, wall))))).toBeLessThanOrEqual(20_000);
+    const own = new Set(g.stages[2].roads.map((r) => r.way.id));
+    const roads = [...roleEdges(g.kernel.plat(g.key), 'way')].filter(([id]) => !own.has(id)).flatMap(([, e]) => e);
+    const far = edge.filter((p) => !insideOf(wall, p) && ringDist(p, wall) > 20_000);
+    expect(far.length).toBeGreaterThan(100);
+    expect(Math.max(...far.map((p) => Math.min(...roads.map(([a, b]) => segDist(p, a, b)))))).toBeLessThanOrEqual(25_000);
   });
 
   it('river CITY 16 with two walls, the second 1.6 times the first: eight gates (one was lost to a place only a bridge led on from)', { timeout: 300_000 }, () => {
@@ -49,7 +53,8 @@ describe('later stages of whole towns (M0-c-04 S9)', () => {
 
   it('relief-3000 CITY 1: every gate of the second wall this stage spawned keeps the floor, 22.5 degrees, from every other (three stood within 3 degrees of a road)', { timeout: 300_000 }, () => {
     const s = grown(RELIEF_3000, 1, 'default', 2).stages[1];
-    expect([s.count.n, s.crossings.length, s.roads.length]).toEqual([8, 5, 3]);
+    expect([s.count.n, s.crossings.length + s.roads.length]).toEqual([8, 8]);
+    expect(s.roads.length).toBeGreaterThan(2);
     const all = [...s.crossings.map((x) => x.bearingCdeg), ...s.roads.map((r) => r.pick.bearingCdeg)];
     s.roads.forEach((_r, i) => {
       const at = s.crossings.length + i;
@@ -62,6 +67,17 @@ describe('later stages of whole towns (M0-c-04 S9)', () => {
       const g = grown({ ...bp, rings: 'drawn' }, seed, 'default', 2);
       expect(gatesOf(g).count).toBeGreaterThanOrEqual(g.stages[1].count.n);
       expect(gatesOf(g).near).toBeGreaterThanOrEqual(6_000);
+    });
+  }
+
+  for (const from of [1, 6, 11]) {
+    it(`relief-3000 CITY ${String(from)} to ${String(from + 4)}: no two roads of the last stage leave one vertex of a standing road, and none of them is unserved`, { timeout: 900_000 }, () => {
+      for (let seed = from; seed < from + 5; seed += 1) {
+        const [, , last] = grown(RELIEF_3000, seed).stages;
+        const at = last.roads.map((r) => `${String(r.from.at.x)},${String(r.from.at.y)}`);
+        expect(new Set(at).size, `seed ${String(seed)}`).toBe(at.length);
+        expect(last.unserved, `seed ${String(seed)}`).toEqual([]);
+      }
     });
   }
 

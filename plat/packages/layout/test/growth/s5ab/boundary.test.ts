@@ -8,6 +8,7 @@ import type { LatticePoint } from '@plat/kernel';
 import { flatFixture, levelSet, s3Slice, type Field, type S3Slice } from '../../../src/index.js';
 import { boundaryCrossings, crossingsThrough, HA_CM2, insertOnOutline, landOf, setAsked, squareGates, stageBoundary, unionField, withPins, type WayLine } from '../../../src/growth/boundary.js';
 import { selfTouches } from '../../../src/enceinte/plane.js';
+import { solvedField } from '../../siting/support.js';
 import { sharpest } from './checks.js';
 import { P } from './support.js';
 
@@ -43,7 +44,8 @@ describe('stageBoundary', () => {
     expect(b.threshold.t).toBe(s.threshold.t);
     expect(b.landCm2).toBe(s.threshold.landCm2);
     expect([...b.set.selected]).toEqual([...s.levelSet.selected]);
-    expect(b.set.contour).toEqual(s.levelSet.contour);
+    // The slice's lines were read before the middle nodes of its roads' long steps were moved (C-0604).
+    expect(stageBoundary(solvedField(s), 1, s.site.land, { roundReachCm: REACH_CM }).set.contour).toEqual(s.levelSet.contour);
     expect(b.enclosureCm2).toBe(0);
     expect(b.folded).toBe(false);
     expect(b.askedCm2).toBe(s.site.land.stagesHa[0] * HA_CM2);

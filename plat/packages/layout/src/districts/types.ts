@@ -156,20 +156,28 @@ export interface S6Report {
   readonly work: { readonly 'grower.turns': number; readonly limit: number };
   /** F-WORK's rung (C-0085): 'work_cut' with the count when grower.turns was reached. */
   readonly workCut: { readonly code: 'work_cut'; readonly count: number; readonly limit: number } | null;
-  /** The settlement's land A (ha), N_d and the band (ha). */
+  /** The land A of the count law (ha), N_d and the band (ha): the settlement's, in a ribbon town the land inside its last wall. */
   readonly landHa: number;
   readonly nd: number;
   readonly bandHa: readonly [number, number];
   readonly seeds: number;
-  /** Sited features not seeded: no claimable face left, no seat within the wards' reach, or beyond the wards' limit. */
+  /** Sited features not seeded: no claimable face left, no seat within the wards' reach, beyond the wards' limit, or outside a ribbon town's last wall. */
   readonly seedsDropped: readonly Id[];
   readonly leftovers: number;
   readonly merges: number;
   readonly belowFloor: number;
   /** N_q and L (§4.5 *Quarters*). */
   readonly nq: number;
+  /** Every district that stands, those of `apart` among them. */
   readonly districts: number;
-  /** Coarse faces inside the perimeter that neither a district holds nor a strip took (0: containment by construction). */
+  /**
+   * A ribbon town's districts outside its last wall, those of the loose rings among them, beside N_d: their seed orders,
+   * ascending. Empty in every other town.
+   */
+  readonly apart: readonly number[];
+  /** A ribbon town's land outside its last wall in parts too small for a district (`s6.open.leastM2`), left to the hinterland: how many parts, their area. */
+  readonly leftOpen: { readonly parts: number; readonly areaCm2: number };
+  /** Coarse faces inside the perimeter that neither a district holds nor a strip took, but for those of `leftOpen` (0: containment by construction). */
   readonly unowned: number;
   /**
    * The scraps given to a wall strip of their own side and their faces; and, apart from them, those given to a strip

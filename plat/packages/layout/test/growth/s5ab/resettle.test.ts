@@ -61,7 +61,7 @@ describe('resettleT', () => {
       const r = rng(1000 + c);
       const roads = Array.from({ length: 1 + Math.floor(r() * 3) }, () => ({ nodes: walk(s, r, 5 + Math.floor(r() * 60)) }));
       const out = resettleT(s.field, roads);
-      const full = fieldT(s.lattice, [...s.routes, ...roads], s.field.a);
+      const full = fieldT(s.lattice, [...s.solvedRoutes, ...roads], s.field.a);
       expect(sameT(out.field.T, full.T)).toBe(0);
       expect([...out.field.road]).toEqual([...full.road]);
       expect(out.field.a).toBe(s.field.a);
@@ -84,12 +84,12 @@ describe('resettleT', () => {
     const s = small();
     const c = s.site.centre;
     const pull: WaterPull = { weight: 0.4, q: (p) => Math.max(0, 1 - Math.hypot(p.x - c.x - 30_000, p.y - c.y) / 50_000) };
-    const base = fieldT(s.lattice, s.routes, s.field.a, { pull });
+    const base = fieldT(s.lattice, s.solvedRoutes, s.field.a, { pull });
     for (let k = 0; k < 10; k += 1) {
       const r = rng(77 + k);
       const roads = [{ nodes: walk(s, r, 40) }, { nodes: walk(s, r, 25) }];
       const out = resettleT(base, roads, { pull });
-      const full = fieldT(s.lattice, [...s.routes, ...roads], s.field.a, { pull });
+      const full = fieldT(s.lattice, [...s.solvedRoutes, ...roads], s.field.a, { pull });
       expect(sameT(out.field.T, full.T)).toBe(0);
     }
   });
@@ -119,7 +119,7 @@ describe('resettleT', () => {
     const s = small();
     const r = rng(31);
     const roads = [{ nodes: walk(s, r, 40) }, { nodes: walk(s, r, 30) }];
-    const priced = fieldT(s.lattice, [...s.routes, ...roads], s.field.a);
+    const priced = fieldT(s.lattice, [...s.solvedRoutes, ...roads], s.field.a);
     const tied = resettleT({ lattice: s.lattice, T: priced.T, road: s.field.road, a: s.field.a }, roads);
     expect(tied.addedEdges).toBeGreaterThan(0);
     expect(tied.lowered).toEqual([]);
@@ -147,10 +147,10 @@ describe('resettleT', () => {
 
   it('a road along edges already in the road set lowers nothing; a road of non-neighbours is refused', { timeout: 60_000 }, () => {
     const s = small();
-    const r = resettleT(s.field, [{ nodes: s.routes[0].nodes.slice(0, 20) }]);
+    const r = resettleT(s.field, [{ nodes: s.solvedRoutes[0].nodes.slice(0, 20) }]);
     expect(r.addedEdges).toBe(0);
     expect(r.lowered).toEqual([]);
-    const far = s.routes[0].nodes;
+    const far = s.solvedRoutes[0].nodes;
     expect(() => resettleT(s.field, [{ nodes: [far[0], far[far.length - 1]] }])).toThrow(RangeError);
   });
 });

@@ -4,11 +4,14 @@
 // One L1 callback batch, built from the arena it runs on (`s6Batch`, so M0-d-08's harness runs it on any slot
 // assignment):
 //   1. the perimeter (`settlementPerimeter`, a value computed before the batch) inserted as a closed chain carrying
-//      `district_bound` on the hinterland pseudo-district's id;
+//      `district_bound` on the hinterland pseudo-district's id, and each loose ring (`S6Input.loose`) as one of its own;
 //   2. the coarse-face graph read in canonical order (./faces.ts); the land A = the claimable faces (`s6Takes`: inside
 //      the perimeter, not water, and unowned before S6 or owned by an S1 land component `land:<n>` — C-0265, N-51; a
 //      reservation's and the wall strips' faces keep their owner);
-//      N_d and the band by the count law (C-0245 (16));
+//      N_d and the band by the count law (C-0245 (16)). In a RIBBON TOWN — its last stage with land unwalled and outside a
+//      wall (`S6Input.ribbon`), which is its own perimeter, with no offset — A is the land inside the last wall alone, and
+//      the seeds stand there; the land outside is the leftover rule's, its districts beside N_d (`S6Report.apart`), and a part
+//      of it too small for a district is left to the hinterland (`S6Report.leftOpen`);
 //   3. the seeds (./seeds.ts) and the grower (./grow.ts), its turns on `district.seed` keyed by (the seed lineage, the
 //      turn), grower.turns charged against its law (F-WORK); the gates' and bridgeheads' wards limited and seated on
 //      real land, the floor's merge, the scraps and the count step held to N_d (Q217);
@@ -75,7 +78,7 @@ import { countLaw, quarterCount, wardLimit } from './law.js';
 import { settlementPerimeterRung } from './perimeter.js';
 import { quarterTree, type QuarterAdjacency } from './quarters.js';
 import { seamEdges, seamRuns } from './seams.js';
-import { faceInRing, placeSeeds } from './seeds.js';
+import { compartments, faceInRing, placeSeeds, ringDist2, SIDE_DECISIVE_CM } from './seeds.js';
 import { districtCells, mergeCells, minBarrierClass, rosterBuildings, s6TableIn, typingCells } from './table.js';
 import { typeDistricts, type TypingDistrict } from './typing.js';
 import type { Grown, S6Output, S6Report, SeedFeature, WallLine, XY } from './types.js';
@@ -104,6 +107,19 @@ export interface S6Input {
   readonly rung: BaseRung;
   /** The last stage's boundary (counter-clockwise lattice ring): the perimeter is offset from it. */
   readonly boundary: readonly LatticePoint[];
+  /**
+   * The last stage with land is unwalled and has a wall before it (a ribbon along the gate roads, M0-c-04's
+   * `StageBoundary.ribbon`): its boundary is the perimeter itself, with no offset, and with a wall line in `walls` the count
+   * law reads the land inside the last of them alone. Absent or false: the perimeter lies the cell's offset out, the law reads
+   * all the land.
+   */
+  readonly ribbon?: boolean;
+  /**
+   * Rings of land beside the last stage's boundary, each counter-clockwise, simple, clear of the boundary and of each other:
+   * what lies in one is the town's, what lies between them the hinterland's. The land on each side of a main road in one is
+   * a district of its own, however small.
+   */
+  readonly loose?: readonly (readonly LatticePoint[])[];
   /** The frame rectangle (counter-clockwise): the perimeter is clipped to it. */
   readonly frame?: readonly LatticePoint[];
   /** Each growth stage's boundary, k = 1 … K: a district's growthStage is the first that holds its seed face. */
@@ -120,7 +136,7 @@ export interface S6Input {
    */
   readonly wall?: readonly LatticePoint[];
   /**
-   * Every enceinte's wall line (each walled growth stage's, C-0257): a district is `extramural` when its seed face lies
+   * Every enceinte's wall line (each walled growth stage's, in stage order, C-0257): a district is `extramural` when its seed face lies
    * outside every wall line given (`walls` and `wall`).
    */
   readonly walls?: readonly WallLine[];
@@ -222,6 +238,12 @@ export function siteFeatures(
   return out;
 }
 
+/** Does a feature's point lie outside `wall`, farther from the line than a face's side is read at (a bridgehead on the far bank)? */
+function standsOutside(f: SeedFeature, wall: readonly XY[]): boolean {
+  const a = f.anchor;
+  return a.kind === 'point' && !insideRing(wall, a.at) && ringDist2(wall, a.at) > SIDE_DECISIVE_CM * SIDE_DECISIVE_CM;
+}
+
 /** The batch's work limit (§5.1 (5)): the insert counters' laws over the arena's live vertices (and the perimeter's, twice) and twice its L1 faces. */
 export function s6WorkLimit(p: Plat, perimeterPoints: number, wl: WorkLimitsTable = loadWorkLimits()): number {
   let faces = 0;
@@ -259,6 +281,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
   // the synthetic demand table, the edge test's class and the roster's B: the run's `s6` when its tables carry one
   const s6t = s6TableIn(tables);
   const turnLimit = input.turnLimit ?? growerTurnLimit(p, wl);
+  const loose = input.loose ?? [];
   const spec: KernelTx = {
     key,
     level: 1,
@@ -268,7 +291,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
     batch: { kind: 'stage', stage: S6 },
     stage: S6,
     rederivesFrom: S6,
-    workLimit: s6WorkLimit(p, perimeter.length, wl),
+    workLimit: s6WorkLimit(p, loose.reduce((n, r) => n + r.length, perimeter.length), wl),
   };
   const fn = (o: Overlay): KernelResult<S6Output> => {
     const rng = createRng();
@@ -282,6 +305,10 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
     const hinterland = mintOne('hinterland', null, HINTERLAND_INDEX).id;
     const per = insertChain(o, perimeter, [{ role: 'district_bound', entity: hinterland }], 'mandatory', { closed: true });
     if (!per.ok) return err(per.code, `S6: the perimeter: ${per.detail}`);
+    for (const ring of loose) {
+      const l = insertChain(o, ring, [{ role: 'district_bound', entity: hinterland }], 'mandatory', { closed: true });
+      if (!l.ok) return err(l.code, `S6: a loose ring: ${l.detail}`);
+    }
     // 2. The graph and the land.
     const ways = new Map(input.ways.map((w) => [w.id, w]));
     let g: FaceGraph;
@@ -290,16 +317,36 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
     } catch (e) {
       return err('E_INVARIANT', (e as Error).message);
     }
+    const small = mergeCells(s6t);
     const claimable = g.faces.map((f) => s6Takes(f, 'inside'));
+    // a ribbon town: the land outside its last wall, less the parts too small for a district, which are the hinterland's
+    const lastWall = input.ribbon === true ? input.walls?.at(-1)?.line : undefined;
+    const beyond = g.faces.map((_, i) => lastWall !== undefined && claimable[i] && !faceInRing(g, i, lastWall));
+    const open = g.faces.map(() => false);
+    const leftOpen = { parts: 0, areaCm2: 0 };
+    for (const part of compartments(g, beyond)) {
+      const areaCm2 = part.reduce((sum, i) => sum + g.faces[i].areaCm2, 0);
+      if (areaCm2 >= small.openLeastCm2) continue;
+      leftOpen.parts += 1;
+      leftOpen.areaCm2 += areaCm2;
+      for (const i of part) {
+        open[i] = true;
+        claimable[i] = false;
+      }
+    }
+    // the count law's land, where every one of the N_d seeds stands: all of it, in a ribbon town what the last wall holds
+    const counted = claimable.map((c, i) => c && !beyond[i]);
     let landCm2 = 0;
     g.faces.forEach((f, i) => {
-      if (claimable[i]) landCm2 += f.areaCm2;
+      if (counted[i]) landCm2 += f.areaCm2;
     });
     const landHa = landCm2 / HA_CM2;
     const law = countLaw(landHa, cells);
     // 3. Seeds and growth.
-    const small = mergeCells(s6t);
-    const placed = placeSeeds(g, claimable, input.features, law.n, cells.rate, law.bandHa[0] * HA_CM2, { reachCm: small.wardReachCm, limit: wardLimit(law.n, cells) });
+    // a feature whose point lies outside a ribbon town's last wall has no place among them: no seed is set across the wall
+    const inside = lastWall === undefined ? input.features : input.features.filter((f) => !standsOutside(f, lastWall));
+    const placed = placeSeeds(g, counted, inside, law.n, cells.rate, law.bandHa[0] * HA_CM2, { reachCm: small.wardReachCm, limit: wardLimit(law.n, cells) });
+    const dropped = lastWall === undefined ? placed.dropped : input.features.filter((f) => !inside.includes(f) || placed.dropped.includes(f.id)).map((f) => f.id);
     const turnStream = (lineage: Readonly<LineageHash>, turn: number) => {
       const tl = lineageHash({ arena: key, unit: lineage, stage: S6, epoch, index: turn, reroll });
       return rng.stream(entityKey(input.seedKey, tl, key), S6, CONCERNS['district.seed'], { reroll, attempt: 0, epoch, salt: 0 });
@@ -312,6 +359,8 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
       count: law.n,
       scrapWidthCm: small.scrapWidthCm,
       stripOf: (i) => stripOwnerOf(g.faces[i]),
+      ...(lastWall === undefined ? {} : { apart: (i: number) => beyond[i], apartScrapWidthCm: small.apartScrapWidthCm }),
+      ...(loose.length === 0 ? {} : { alone: (i: number) => loose.some((ring) => faceInRing(g, i, ring)) }),
     });
     const alive = grown.grown.filter((d) => d.mergedInto < 0);
     const grownOf = new Map(grown.grown.map((d) => [d.seed.order, d]));
@@ -333,7 +382,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
       scraps[s.acrossWall ? 'acrossWall' : 'toStrips'] += 1;
       scraps[s.acrossWall ? 'acrossWallFaces' : 'faces'] += faces.length;
     }
-    const outside = g.faces.filter((f) => s6Takes(f, 'outside')).map((f) => f.face);
+    const outside = g.faces.filter((f, i) => open[i] || s6Takes(f, 'outside')).map((f) => f.face);
     if (outside.length > 0) {
       const own = setOwner(o, outside, hinterland);
       if (!own.ok) return err(own.code, `S6: the hinterland's owner: ${own.detail}`);
@@ -344,7 +393,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
     const districtIds = new Set([...ids.values()].map((x) => x.id));
     const sideOf = (i: number): Id | null => {
       if (sideIdx[i] >= 0) return (ids.get(sideIdx[i]) as { id: Id }).id;
-      return s6Takes(g.faces[i], 'outside') ? hinterland : null;
+      return open[i] || s6Takes(g.faces[i], 'outside') ? hinterland : null;
     };
     const runs = seamRuns(g, sideOf, (id) => districtIds.has(id));
     const seamRun = townLineage(key, epoch, SEAM_RUN_INDEX, reroll);
@@ -408,7 +457,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
         return;
       }
       // A face no district holds (a wall strip, water, a reservation): the districts around it meet across it.
-      if (f.side === 'outside' && !f.water) return;
+      if (open[i] || (f.side === 'outside' && !f.water)) return;
       const around = [...new Set([...g.links[i].keys()].filter((j) => sideIdx[j] >= 0).map((j) => leafOf.get(sideIdx[j]) as number))].sort((a, b) => a - b);
       const sep = f.water || (g.ringBarriers[i] & (BARRIER.WALL | BARRIER.WATER)) !== 0;
       for (let x = 0; x < around.length; x += 1) for (let y = x + 1; y < around.length; y += 1) addAdj(around[x], around[y], sep);
@@ -466,12 +515,14 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
       nd: law.n,
       bandHa: law.bandHa,
       seeds: placed.seeds.length,
-      seedsDropped: placed.dropped,
+      seedsDropped: dropped,
       leftovers: grown.leftovers.length,
       merges: grown.merges.length,
       belowFloor: grown.belowFloor.length,
       nq,
       districts: L,
+      apart: alive.filter((d) => beyond[d.seed.face]).map((d) => d.seed.order).sort((a, b) => a - b),
+      leftOpen,
       unowned,
       scraps,
     };
@@ -515,7 +566,7 @@ function warningSink(ctx: StageContext | undefined): { warning(code: string, cou
 /** `runS6`, the perimeter's buffer rung written to `sink` (the stage's report) as `W_PERIMETER_BUFFER`. */
 function runS6Reporting(input: S6Input, sink?: { warning(code: string, count?: number): void }): KernelResult<S6Output> {
   const key = input.key ?? GROUND_KEY;
-  const per = settlementPerimeterRung(input.boundary, input.kernel, { ...(input.frame === undefined ? {} : { frame: input.frame }), ...(input.tables === undefined ? {} : { tables: input.tables }) });
+  const per = settlementPerimeterRung(input.boundary, input.kernel, { ...(input.ribbon === true ? { offsetCm: 0 } : {}), ...(input.frame === undefined ? {} : { frame: input.frame }), ...(input.tables === undefined ? {} : { tables: input.tables }) });
   if (!per.ok) return err(per.code, per.detail);
   if (per.value.rung === 'buffer') sink?.warning(W_PERIMETER_BUFFER);
   const b = s6Batch(input.kernel.plat(key), input, per.value.ring);
