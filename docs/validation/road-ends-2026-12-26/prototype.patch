@@ -253,7 +253,7 @@ index c7e46c12..3e5a9c4a 100644
  
  /**
 diff --git a/plat/packages/layout/src/enceinte/commit.ts b/plat/packages/layout/src/enceinte/commit.ts
-index 5a6ff6c7..b1c49a5a 100644
+index 5a6ff6c7..8fba4010 100644
 --- a/plat/packages/layout/src/enceinte/commit.ts
 +++ b/plat/packages/layout/src/enceinte/commit.ts
 @@ -20,6 +20,8 @@ import { withGatesAt } from '../siting/slice.js';
@@ -261,7 +261,7 @@ index 5a6ff6c7..b1c49a5a 100644
  import { heightAt, layCourse, type CourseInput } from './course.js';
  import { crossParams, d2, dist, inside, lat, unitOf } from './plane.js';
 +import { joinRule, LEAD_NODES, passageOf, type Passage } from './passage.js';
-+import { segmentMeetsRing } from '../siting/geom.js';
++import { segmentsMeet } from '../siting/geom.js';
  import { layStrips, stripWidths, toFrame } from './strips.js';
  import { BAND_SLACK_CM, bandMoved, baseEnceinte, courseCells, l1Spec } from './trace.js';
  import type { CourseReport, EnceinteContext, LaidLine, StripsLaid, StripStop, Traced, TraceOptions, WaterGate, XY } from './types.js';
@@ -283,14 +283,21 @@ index 5a6ff6c7..b1c49a5a 100644
  
  /**
   * S5a's trace for the slice and its strips (§4.4 S5a for k = 1; C-0033, C-0226 (2), (10), C-0650). The arena must already
-@@ -318,6 +322,45 @@ export function traceWithStrips(slice: S3Slice, k: Kernel, arena: PlatKey, water
+@@ -318,6 +322,52 @@ export function traceWithStrips(slice: S3Slice, k: Kernel, arena: PlatKey, water
    return told(second.ok ? second : first, course);
  }
  
 +/** A stage 1 gate's passage, read from its route's own nodes: those before the first that lies over water, `LEAD_NODES` of them at most to be left out. */
 +function gatePassage(slice: S3Slice, route: S3Slice['routes'][number], g: S3Slice['gates'][number], line: readonly LatticePoint[], rule: ReturnType<typeof joinRule>, widths: { inner: number; outer: number }, half: number, closed: readonly (readonly LatticePoint[])[]): Passage | null {
 +  const pts = slice.lattice.points;
-+  const clear = (a: XY, b: XY): boolean => !closed.some((r) => segmentMeetsRing(r, a, b));
++  // Only what lies near the gate is asked, on courses no longer than a passage can read.
++  const near = 40_000;
++  const reads = LEAD_NODES + 5;
++  const shut = closed.flatMap((r) => r.map((a, i) => [a, r[i + 1 === r.length ? 0 : i + 1]] as const)).filter(([a, b]) => Math.max(a.x, b.x) >= g.at.x - near && Math.min(a.x, b.x) <= g.at.x + near && Math.max(a.y, b.y) >= g.at.y - near && Math.min(a.y, b.y) <= g.at.y + near);
++  const clear = (a: XY, b: XY): boolean => {
++    const [x0, x1, y0, y1] = [Math.min(a.x, b.x), Math.max(a.x, b.x), Math.min(a.y, b.y), Math.max(a.y, b.y)];
++    return !shut.some(([c, d]) => Math.max(c.x, d.x) >= x0 && Math.min(c.x, d.x) <= x1 && Math.max(c.y, d.y) >= y0 && Math.min(c.y, d.y) <= y1 && segmentsMeet(a, b, c, d));
++  };
 +  // Where a bridge follows, the course reads on over the deck's two ends: the road must come round into its direction in time.
 +  const dry = (nodes: readonly number[]): { at: LatticePoint[]; most: number; quay?: { end: LatticePoint; far: LatticePoint; drop: number } } => {
 +    const at = nodes.map((n) => pts[n]);
@@ -310,8 +317,8 @@ index 5a6ff6c7..b1c49a5a 100644
 +    const [end, far] = deck ?? [null, null];
 +    return { ...(end === null || far === null ? {} : { quay: { end, far, drop: land.length } }), at: deck === null ? land : [...land, ...deck], most: Math.min(LEAD_NODES, deck === null ? land.length - 1 : land.length) };
 +  };
-+  const inside = dry(route.nodes.slice(0, g.routeIndex + 1).reverse());
-+  const outside = dry(route.nodes.slice(g.routeIndex + 1));
++  const inside = dry(route.nodes.slice(Math.max(0, g.routeIndex + 1 - reads), g.routeIndex + 1).reverse());
++  const outside = dry(route.nodes.slice(g.routeIndex + 1, g.routeIndex + 1 + reads));
 +  const at = (nodes: readonly number[]): LatticePoint[] => nodes.map((n) => pts[n]);
 +  const gi = g.routeIndex;
 +  const others = joinRule([...slice.routes.filter((r) => r.ordinal !== route.ordinal).map((r) => at(r.nodes)), at(route.nodes.slice(0, Math.max(0, gi - LEAD_NODES) + 1)), at(route.nodes.slice(gi + 1 + LEAD_NODES))], 0);
@@ -329,7 +336,7 @@ index 5a6ff6c7..b1c49a5a 100644
  /**
   * One form of the wall, written through `k`: the registered strategy `base` on S3's outline and gate sites around the
   * plaza, then the strip stand-in — the strips stopping at each main gate's way, taken along the gate route's own lattice
-@@ -343,18 +386,27 @@ function wallOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet, plaz
+@@ -343,18 +393,27 @@ function wallOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet, plaz
    const half = Math.round(site.tables.table('ways').pair('through', `widthM.${site.rung}`)[1] * 50);
    const stops: StripStop[] = [];
    const corridors: Extract<StripStop, { kind: 'way' }>[] = [];
@@ -360,7 +367,7 @@ index 5a6ff6c7..b1c49a5a 100644
        toRim(whole);
        corridors.push({ kind: 'way', gate: t.gates[i].id, at: g.at, path: whole, halfWidthCm: half });
      }
-@@ -367,7 +419,7 @@ function wallOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet, plaz
+@@ -367,7 +426,7 @@ function wallOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet, plaz
    if (!strips.ok) return err(strips.code, strips.detail);
    return {
      ok: true,
@@ -371,10 +378,10 @@ index 5a6ff6c7..b1c49a5a 100644
  }
 diff --git a/plat/packages/layout/src/enceinte/passage.ts b/plat/packages/layout/src/enceinte/passage.ts
 new file mode 100644
-index 00000000..9dd04b6a
+index 00000000..f17d7a41
 --- /dev/null
 +++ b/plat/packages/layout/src/enceinte/passage.ts
-@@ -0,0 +1,220 @@
+@@ -0,0 +1,226 @@
 +// THE ROAD AT A FIXED PLACE (M0-c-03 S13, trial): one straight piece through a wall's gate, off a bridge's deck, from the square's
 +// corner, and beyond it a bend that keeps the class's least radius. The strips beside the wall and the road read the SAME passage.
 +import { dmath, type LatticePoint } from '@plat/kernel';
@@ -585,7 +592,13 @@ index 00000000..9dd04b6a
 +    const after = before === null ? null : leadFrom(outer, d, p.outside, p.radius, p.mostOut, offWall, p.join);
 +    if (before === null || after === null) continue;
 +    // Ten degrees off the square are as dear as a metre and a half the bend misses.
-+    const at = before.miss + after.miss + Math.abs(deg) * 15;
++    // Where a bridge follows and points before it stay, the turn from the last of them into the deck counts too.
++    const q = p.quay;
++    const last = q === undefined || after.drop >= q.drop ? null : p.outside[q.drop - 1];
++    const u = q === undefined || last === null ? null : unitOf({ x: q.end.x - last.x, y: q.end.y - last.y });
++    const v = q === undefined ? null : unitOf({ x: q.far.x - q.end.x, y: q.far.y - q.end.y });
++    const bank = u === null || v === null ? 0 : p.radius * halfTan(u, v);
++    const at = before.miss + after.miss + bank + Math.abs(deg) * 15;
 +    if (at < cost) {
 +      cost = at;
 +      best = { inner, outer, before, after, turnDeg: deg };

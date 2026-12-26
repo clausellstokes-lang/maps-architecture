@@ -1,0 +1,24 @@
+relief-60 1
+river 4
+river 7
+relief-3000 4
+relief-60 10
+flat 13
+relief-60c 10
+river 25
+relief-3000 10
+flat 22
+flat 25
+river 37
+river 10 30:6
+relief-3000 16
+relief-60 34
+relief-60 37
+river 52
+river 55
+relief-3000 22
+relief-60 46
+flat 49
+relief-60c 34
+river 73
+relief-3000 28
