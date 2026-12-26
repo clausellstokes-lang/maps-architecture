@@ -1,0 +1,36 @@
+## relief-60
+  towns 100
+  s3 60
+  moved 21
+  gates 0
+  decks 1347
+  dead 251
+  left 9
+  newdeck (12, [('relief-60-15', ['bridge:37']), ('relief-60-16', ['bridge:20']), ('relief-60-23', ['bridge:12', 'bridge:26']), ('relief-60-26', ['bridge:13']), ('relief-60-29', ['bridge:10']), ('relief-60-31', ['bridge:18']), ('relief-60-59', ['bridge:30']), ('relief-60-64', ['bridge:27', 'bridge:44']), ('relief-60-83', ['bridge:33']), ('relief-60-88', ['bridge:31']), ('relief-60-9', ['bridge:19']), ('relief-60-95', ['bridge:65'])])
+  len [1658.112357307852, 1665.1616620589666]
+  short (15, [('relief-60-15', 0, -379), ('relief-60-15', 1, -464), ('relief-60-16', 1, -297), ('relief-60-16', 3, -537), ('relief-60-16', 4, -335), ('relief-60-23', 1, -559), ('relief-60-23', 3, -599), ('relief-60-26', 4, -207), ('relief-60-29', 2, -202), ('relief-60-54', 2, -329), ('relief-60-64', 3, -737), ('relief-60-76', 5, -200), ('relief-60-95', 0, -992), ('relief-60-95', 1, -255), ('relief-60-95', 6, -644)])
+  long (12, [('relief-60-15', 2, 291), ('relief-60-16', 0, 424), ('relief-60-16', 2, 665), ('relief-60-23', 0, 666), ('relief-60-31', 1, 692), ('relief-60-31', 2, 742), ('relief-60-38', 2, 378), ('relief-60-64', 0, 294), ('relief-60-64', 2, 530), ('relief-60-9', 0, 235), ('relief-60-95', 3, 476), ('relief-60-95', 5, 274)])
+  refused [0, 0]
+  unserved [0, 0]
+  unl (0, [])
+  ms [1857, 1875]
+  nums [563, 563]
+  overs [0, 0]
+## river
+  towns 100
+  s3 57
+  moved 23
+  gates 0
+  decks 920
+  dead 200
+  left 14
+  newdeck (12, [('river-11', ['bridge:14']), ('river-25', ['bridge:23']), ('river-34', ['bridge:16']), ('river-42', ['bridge:16']), ('river-50', ['bridge:9']), ('river-51', ['bridge:17']), ('river-64', ['bridge:24']), ('river-74', ['bridge:14']), ('river-8', ['bridge:17']), ('river-88', ['bridge:17']), ('river-90', ['bridge:17']), ('river-97', ['bridge:29'])])
+  len [1727.4820351155597, 1728.7653437535498]
+  short (12, [('river-11', 3, -247), ('river-11', 6, -279), ('river-25', 3, -452), ('river-34', 0, -425), ('river-34', 4, -212), ('river-34', 6, -613), ('river-42', 0, -953), ('river-42', 1, -922), ('river-42', 2, -806), ('river-43', 3, -279), ('river-51', 2, -260), ('river-55', 5, -835)])
+  long (6, [('river-34', 1, 778), ('river-34', 2, 768), ('river-34', 3, 436), ('river-42', 3, 969), ('river-42', 4, 781), ('river-42', 5, 256)])
+  refused [0, 0]
+  unserved [0, 0]
+  unl (0, [])
+  ms [1505, 1556]
+  nums [572, 572]
+  overs [0, 0]

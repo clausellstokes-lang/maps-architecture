@@ -1,0 +1,500 @@
+town	corners	wetm2	room	nostreet	s4un	n	gates	drops	bounded	roles	bridge	near30	near20	again	near26	apart	work	sec	d3	d4
+flat-1						6	6									428	281150	1.5	306141fc32289fb3	004e4eeb0e3b71f3
+flat-2						8	8									580	420380	1.7	4e48a7da349663b4	8fa986360b81aaaf
+flat-3						4	4									498	338878	1.1	0599341ee1f4334a	ff3a076da7333615
+flat-4						8	8									520	318824	1.5	38913daaeb1e610e	7986d5ac484f7404
+flat-5						8	8									481	356774	1.8	dd6c6b6eebff9afe	5dfec432bc72f357
+flat-6						4	4									523	287467	1.2	712917f85d84fe90	ee207e3bdc64acfd
+flat-7						4	4									562	251301	1.1	aaa9d898c520af8f	2da263f159026b47
+flat-8						6	6									411	305905	1.3	459c5dddb73c5b09	48a406c45b0b55ac
+flat-9						4	4									532	227800	1	063f34ddf38e1e87	7b5367fd5f0b6fa5
+flat-10						8	8									497	318724	1.6	c4f5e7ed73494baa	6b546f4b98d7e9dc
+flat-11						8	8									596	314471	1.9	cd8aead9446fff34	1feec45514c3ad62
+flat-12						5	5									435	375844	1.3	830b5802a63b5488	52044a61628e944b
+flat-13						5	5									368	209833	1.1	607fb34726e90543	a811f93cf48a4708
+flat-14						8	8									503	375036	1.9	eeb2ab19f6cd459e	4997618815f304cf
+flat-15						5	5									399	164576	1.1	92802db2519e89c2	0bb69a2a343472cb
+flat-16						5	5									350	379278	1	3abf97ec4e3534f2	4547a7776857db0b
+flat-17						4	4									488	262967	1	53c4b9863a2f0e29	d93cf6bf67e74df9
+flat-18						8	8									494	358996	1.5	3e812b8be7866e0a	92cedcac86842146
+flat-19						5	5									382	234569	1.1	074a2b2a7cbe78df	55124f67db845cd4
+flat-20						4	4									530	248824	1.1	fb314999bc6321ca	2cf04313ba7f6be4
+flat-21						5	5									285	231676	1	621672aec44ca624	71d959456cf85487
+flat-22						8	8									524	359470	1.7	7ae8b84889fd06b9	5c647b1f3b80066b
+flat-23						4	4									521	250151	1	7eba857008689dc4	d96a69bcbb03c01e
+flat-24						5	5									173	298906	1.1	92cc4c32932ecb02	d5cfcdd69a81a555
+flat-25						5	5									364	412885	1.2	a432f46fadf016a3	5aafadd5b12f2bb0
+flat-26						8	8									531	324667	1.8	4981d1b07f916182	f398db6d64977580
+flat-27						4	4									487	269495	1	5146f4928aea19e8	99baf948975538ea
+flat-28						5	5									376	312299	1.1	678356f3622acbd6	a3734ce46044d4e1
+flat-29						5	5									523	317570	1.3	cff532b558aeb542	04234e6711f83d86
+flat-30						4	4									530	234583	1.2	23ce7437bb5abe88	6872d8abff689468
+flat-31						4	4									506	173781	0.9	962dc709aa6e6116	6eaaf752549d0fd3
+flat-32						5	5									359	266800	1.5	04912a9f65ade57c	f6129cce0c9b71b9
+flat-33						5	5									354	367522	1.1	8d63c30b7beec71e	5e5fba3ee13d1ea5
+flat-34						8	8									523	411326	1.6	fc0728f1590cd20c	193d8a9ba28b27da
+flat-35						4	4									562	270472	1.8	b5393325efad75b6	535ddb90047f7858
+flat-36						5	5									289	270528	1.3	4a1f1bf0599fd17a	083efe2fc2a3580a
+flat-37						5	5									399	335322	1.2	19246671c0b257f0	95050fe41a620efd
+flat-38						6	6									384	412335	3	034f72c67d92313b	c1549acf9322ea5e
+flat-39						4	4									490	189901	0.7	47d6f8417976a422	b1d4a0f55f381105
+flat-40						5	5									316	299311	1.4	28d472a0ae471ed4	43937aca75498d62
+made-1-0			114.88			5	5		True	["wide"]	bridge:0					498	68367	0.2	5070b4bd731744d5	
+made-2-0			113.02			5	5		True	["wide"]	bridge:0					642	67138	0.2	9e56d446f941ce06	
+made-3-0			110.91			5	5		True	["wide"]	bridge:0					468	81325	0.2	6378e0dabdfd3740	
+made-4-0			114.35			5	5		True	["wide"]	bridge:0					573	54075	0.3	69febcd255f01d73	
+made-5-0			110.79			5	5		True	["wide"]	bridge:0					600	67479	0.2	43be226f4ea05866	
+made-6-0			109.27			5	5		True	["wide"]	bridge:0					496	96227	0.3	1bf6e64d7c78935d	
+made-1-30			106.9			5	5		True	["wide"]	bridge:0					631	65911	0.7	899d2ada88d69c80	
+made-1-60			110.47			5	5		True	["wide"]	bridge:0					586	68452	0.7	a2ca05e1beea5722	
+made-1-90			108.38			5	5		True	["wide"]	bridge:0					548	63176	0.3	85284a21cdaac03d	
+made-2-30			111.25			5	5		True	["wide"]	bridge:0					579	73392	0.7	4dfeaaa96e9ad4f5	
+made-2-60			115.33			5	5		True	["wide"]	bridge:0					474	65996	0.7	51e439cfa95d987e	
+made-2-90			110.97			5	5		True	["wide"]	bridge:0					675	68533	0.3	d14f0e2be317fdb7	
+made-3-30			103.63			5	5		True	["wide"]	bridge:0					570	73301	0.7	bf5a53017523a449	
+made-3-60			108.78			5	5		True	["wide"]	bridge:0					478	75276	0.7	b10c081e037ca33f	
+made-3-90			101.53			5	5		True	["wide"]	bridge:0					627	67447	0.3	fb92b45c3d24f6c7	
+made-4-30			109.9			5	5		True	["wide"]	bridge:0					472	71893	0.7	024de868fcf853b0	
+made-4-60			116.19			5	5		True	["wide"]	bridge:0					445	73287	0.6	0bb7cd3f38195a5e	
+made-4-90			109.94			5	5		True	["wide"]	bridge:0					491	67132	0.3	25b45725f004ab6d	
+made-5-30			100.85			5	5		True	["wide"]	bridge:0					593	82776	1.5	5832a0cf7dd9405d	
+made-5-60			104.09			5	5		True	["wide"]	bridge:0					632	79082	0.7	4d6feee83594ef43	
+made-5-90			103.22			5	5		True	["wide"]	bridge:0					614	73430	0.2	9f24bf3dc662aff5	
+made-6-30			114.19			5	5		True	["wide"]	bridge:0					622	95493	1.5	dc3db938788f44ea	
+made-6-60			106.45			5	5		True	["wide"]	bridge:0					592	87538	1.5	5b7f30a4ba88e50e	
+made-6-90			110.39			5	5		True	["wide"]	bridge:0					561	87008	0.3	e1cd87d3c2664428	
+made-1-120			106.65			5	5		True	["wide"]	bridge:0					563	68025	1.4	42f7377281fd3d5b	
+made-1-150			114.6			5	5		True	["wide"]	bridge:0					546	69698	1.5	09018ff3990165b9	
+made-1-180			109.26			5	5		True	["wide"]	bridge:0					476	71199	0.4	953582d4155c8c91	
+made-1-210			114.83			5	5		True	["wide"]	bridge:0					574	79506	1.6	35f4e18e17dd3954	
+made-1-240			110.98			5	5		True	["wide"]	bridge:0					619	105802	0.7	c3095c944b2c4e6a	
+made-1-270			111.92			5	5		True	["wide"]	bridge:0					539	58675	0.3	f62f098e32eb6dde	
+made-1-300			112.14			5	5		True	["wide"]	bridge:0					601	63153	0.8	433489deb9de6a62	
+made-1-330			110.21			5	5		True	["wide"]	bridge:0					525	70640	0.7	085603505f43578a	
+made-2-120			115.41			5	5		True	["wide"]	bridge:0					356	77445	0.8	a2c04b5d9060102e	
+made-2-150			110.92			5	5		True	["wide"]	bridge:0					546	66986	0.7	a5a88ce61dbf72fb	
+made-2-180			114.1			5	5		True	["wide"]	bridge:0					521	66309	0.2	8861701f058a0181	
+made-2-210			108.73			5	5		True	["wide"]	bridge:0					380	97480	0.8	440bdb61670ecec1	
+made-2-240			113.24			5	5		True	["wide"]	bridge:0					513	74521	0.6	61c33058dcac7c32	
+made-2-270			107.4			5	5		True	["wide"]	bridge:0					546	77420	0.3	959ef4a5e44d3ee0	
+made-2-300			112.97			5	5		True	["wide"]	bridge:0					607	84041	0.8	ff969d9c9600e429	
+made-2-330			107.61			5	5		True	["wide"]	bridge:0					567	68755	0.7	5ce382f797a22bcf	
+made-3-120			101.92			5	5		True	["wide"]	bridge:0					579	69197	0.8	639e6cda68369aa6	
+made-3-150			108.18			5	5		True	["wide"]	bridge:0					643	83078	1.5	8131e8ef03a06ba2	
+made-3-180			101.98			5	5		True	["wide"]	bridge:0					608	72079	0.3	b46389a09f0899ca	
+made-3-210			108.65			5	5		True	["wide"]	bridge:0					534	69045	0.7	ab4a8bf2090d0d7e	
+made-3-240			101.8			5	5		True	["wide"]	bridge:0					597	71144	1.5	5ddbd005e4bb43aa	
+made-3-270			103.77			5	5		True	["wide"]	bridge:0					562	70669	0.3	5ffffb47110ba2e7	
+made-3-300			105.27			5	5		True	["wide"]	bridge:0					461	79692	0.7	f6d64a2add20caa6	
+made-3-330			102.93			5	5		True	["wide"]	bridge:0					674	80326	1.5	0d693d256b06e2be	
+made-4-120			110.58			5	5		True	["wide"]	bridge:0					442	77544	0.8	3439e540208e76f5	
+made-4-150			111.51			5	5		True	["wide"]	bridge:0					520	65010	1.5	17d13eac1c5dad62	
+made-4-180			107.91			5	5		True	["wide"]	bridge:0					541	59296	0.2	7c0ee30da6f5300a	
+made-4-210			115.59			5	5		True	["wide"]	bridge:0					620	67921	0.8	43e316b446f949e3	
+made-4-240			109.25			5	5		True	["wide"]	bridge:0					619	97077	0.8	2f478e9ac126bc9a	
+made-4-270			112.26			5	5		True	["wide"]	bridge:0					596	72563	0.3	fcf986cdb06b5280	
+made-4-300			109.28			5	5		True	["wide"]	bridge:0					548	63812	0.7	0a637726f82c332d	
+made-4-330			108.56			5	5		True	["wide"]	bridge:0					532	65358	1.6	7c79f64c87062866	
+made-5-120			101.53			5	5		True	["wide"]	bridge:0					504	75114	0.7	960327e8e291ab02	
+made-5-150			108.66			5	5		True	["wide"]	bridge:0					553	83291	1.5	ca8a8301622d7547	
+made-5-180			100.44			5	5		True	["wide"]	bridge:0					556	126017	0.2	4fc9b1d60012df35	
+made-5-210			105.5			5	5		True	["wide"]	bridge:0					552	70490	0.8	15b259534f5d2e49	
+made-5-240			105.25			5	5		True	["wide"]	bridge:0					522	74059	0.7	db5069d2afe3ee5a	
+made-5-270			105.1			5	5		True	["wide"]	bridge:0					547	74830	0.3	9a06b2428d6ca83e	
+made-5-300			103.91			5	5		True	["wide"]	bridge:0					600	120617	0.8	3d0d4ef55632ce28	
+made-5-330			100.76			5	5		True	["wide"]	bridge:0					618	77482	0.7	74a06130b62a84af	
+made-6-120			109.6			5	5		True	["wide"]	bridge:0					551	86778	0.7	3f2c3c856c4642cd	
+made-6-150			109.12			5	5		True	["wide"]	bridge:0					597	84372	0.7	83068f211c77cbc2	
+made-6-180			111.98			5	5		True	["wide"]	bridge:0					493	90948	0.2	0337194d7adc1bac	
+made-6-210			107.76			5	5		True	["wide"]	bridge:0					517	90084	0.8	e15420818ea59b8a	
+made-6-240			114.85			5	5		True	["wide"]	bridge:0					445	87509	1.6	25eddf163b6505be	
+made-6-270			107.06			5	5		True	["wide"]	bridge:0					566	86558	0.2	b99a3841d9e703c7	
+made-6-300			108.87			5	5		True	["wide"]	bridge:0					643	82415	0.7	67f4fff1102b0e82	
+made-6-330			110.81			5	5		True	["wide"]	bridge:0					495	106098	1.5	50094528bf3f785e	
+relief-3000-1			4048.17			6	6			["far"]		[[28, 26.6, 556]]				121	1204527	4.9	9f452b3de60b14ad	76032e4c024161de
+relief-3000-2			3142.3			8	8			["crossed"]		[[34, 19.6, 577]]	[[29, 16.8, 585]]			55	3488813	8.9	c817fbf4e1860631	550458bc1e338bd9
+relief-3000-3			3058.11			4	4			["crossed"]		[[59, 25.6, 417]]				104	984706	3.4	8bf10bd06bb5065b	7a1a578706fa1bf3
+relief-3000-4			3763.11			8	8			["far"]		[[111, 15.5, 950], [48, 21.8, 935]]	[[52, 12.0, 966]]			198	3518901	7.8	89ffedb8a756b9a3	abfd80a7faf86c1a
+relief-3000-5			3932.42			8	8			["far"]		[[99, 20.9, 847], [62, 16.5, 1016]]	[[33, 17.2, 828]]			122	3204293	6.6	e309dd8d26047c1a	bd5da8bf1bbaed21
+relief-3000-6			3077.47			4	4			["crossed"]						354	2028895	5.1	1fa62a117b3728e6	eefc94e06c68b63c
+relief-3000-7			2763.69			4	4			["far"]		[[97, 24.9, 399]]				211	1012563	3.8	6903b109a234a8bf	32e945cc5db3051d
+relief-3000-8			2020.13			6	6			["far"]						382	2080726	8.7	a8dede8d9ee593c5	8bd060393e427a46
+relief-3000-9			3938.56			4	4			["far"]		[[63, 17.6, 362], [31, 18.6, 364]]	[[31, 16.1, 360]]			139	832667	2.8	f9182aa149ed584f	262b03b231b6f1d8
+relief-3000-10			3316.02			8	8			["far"]		[[42, 18.8, 912], [26, 24.1, 857]]				149	3109343	8.8	9264fec6a4c49390	7579b8a025843f21
+relief-3000-11			2695.55			8	8			["crossed"]						240	3875688	10.9	b88021d234a04a28	67af1853a9727afb
+relief-3000-12			2700.92			5	5			["crossed"]		[[72, 18.0, 516]]				311	991438	4	a62cc8b8c6d38bf2	0669cc47ae4c43a6
+relief-3000-13			4406.53			5	5			["far"]		[[57, 19.6, 484], [31, 24.1, 495]]				275	1221960	3.6	0d4703ef9f62943c	0473cce8d7c36900
+relief-3000-14			4004.56			8	8			["far"]		[[104, 20.8, 843], [49, 23.5, 844], [31, 16.0, 882]]				129	1793160	10.1	888b7881b5baedc7	f5fb955bcba19ebd
+relief-3000-15			3113.35			5	5			["far"]						338	1211145	4	7d8e3db77ac03a37	c3e3fe200cd07c92
+relief-3000-16			2346.51			5	5			["crossed"]		[[39, 24.0, 519]]				276	2068708	7	d0f7388b27679cb4	803f495b337ee2b6
+relief-3000-17			4125.59			4	4			["far"]		[[44, 15.5, 396]]	[[29, 10.4, 392]]			284	829369	4.2	6207ad3667e17bed	95bab0e6eb4416e1
+relief-3000-18			2882.98			8	8			["far"]		[[143, 16.3, 873], [89, 17.7, 897], [27, 22.5, 571]]	[[88, 15.3, 871], [56, 17.7, 897]]			88	4490190	15	86714a14b4ac7256	a73457cc69adb840
+relief-3000-19			1417.68			5	5			["crossed"]		[[41, 19.5, 404]]	[[32, 17.2, 403]]			227	1113960	6.6	6481c4b6f5670baa	d89a3c00d1e40b76
+relief-3000-20			2600.92			4	4			["far"]		[[30, 15.6, 397]]				416	802361	4.3	e1b15d9e29983fe0	fe0be598eb047c7c
+relief-3000-21			3255.54			5	5			["far"]		[[47, 19.5, 411]]	[[36, 14.8, 407]]			202	1043047	4.3	7ad0fcd39252a5f8	9409d81c58a5d436
+relief-3000-22			2597.05			8	8			["crossed"]						205	5890776	11.9	6b9d4f57754e1b94	e8f45de89723c585
+relief-3000-23			3765.35			4	4			["far"]		[[28, 25.3, 414]]				183	881055	2.8	cd3b02c1b270b862	06121f1c8e876b78
+relief-3000-24			4101.86			5	5			["far"]						169	1048227	4.3	715da1d1114760ae	42759e092c123f0f
+relief-3000-25			1603.2			5	5			["crossed"]						236	1563720	5.8	495214609bee0b54	1870a4a7744f8689
+relief-3000-26			4009.04			8	8			["far"]		[[48, 21.8, 1117]]	[[27, 15.9, 1110]]			78	2405808	6.2	51e6d46feb5d0bb1	3f59b511a5d9947c
+relief-3000-27			2215.14			4	4			["crossed"]		[[88, 22.7, 370], [62, 21.4, 401], [42, 23.5, 367], [39, 24.3, 347]]				152	1798504	7.8	a555a3c40df72abd	fc770a29d1cda012
+relief-3000-28			3941.27			5	5			["far"]		[[105, 26.7, 459]]				306	1026882	2.9	6369fdff6cd708e3	dcef8ca1879b762e
+relief-3000-29			3946.27			5	5			["far"]						474	1623585	3.9	897dfed79d252298	064dcc814aae3dfe
+relief-3000-30			3288.25			4	4			["far"]						265	860583	5	a50e5f0b9362c5ce	9d6103cc7ed1f11a
+relief-3000-31			2448.43			4	4			["far"]		[[47, 24.4, 345]]				200	823428	4.3	006e113a8abc5724	1463c4078113f7e7
+relief-3000-32			4342.65			5	5			["far"]						319	1266420	3.6	d2bef5d7161c223f	67f6c6f6cf327719
+relief-3000-33			3942.39			5	5			["far"]		[[128, 24.1, 440]]	[[61, 19.8, 428]]			127	2549577	4.1	22ea1c46c25fdd08	120a7087bd11eed5
+relief-3000-34			3126.21	[0]		8	8			["far"]		[[27, 26.3, 741]]				44	3801453	7.3	30f49f3461104905	90eb4052af0fd036
+relief-3000-35			2427.64			4	4			["crossed"]		[[34, 25.0, 448]]				156	788856	5.2	823e33b6af738ee9	46577239b69c6058
+relief-3000-36			2515.12			5	5			["crossed"]		[[40, 14.8, 478], [27, 22.5, 392]]	[[27, 10.0, 478]]			158	982014	5.4	b687c996943f45ed	67d93a8a6e147a12
+relief-3000-37			3934.45			5	5			["far"]						282	1118536	3.3	f9901b747687fc9b	d6ef6f65f5dfa73d
+relief-3000-38			3355.36			6	6			["crossed"]						228	2084312	5.4	a2a4a6cc865cf64a	2be2076ec3f8186b
+relief-3000-39			3640.61			4	4			["far"]		[[68, 19.9, 426]]	[[44, 15.2, 427]]			153	742669	3.3	b3b8e51178397a8e	bc6b84459ab4896f
+relief-3000-40			2766.81			5	5			["crossed"]		[[34, 20.7, 532]]				383	2283112	5.8	2264dc7e4df4689d	5c784b70d5f6e5d6
+relief-60-1			343.9			5	5		True	["wide"]	bridge:52					399	313178	7.7	5776e16699f927a2	e9dea04458174a59
+relief-60-2			3300.55			8	8			["far"]						547	429848	2.5	4cb5aaf240760a8a	c6fd3eeeccf5a53e
+relief-60-3			871.39			4	4			["far"]						515	338513	2.9	ecfdd155e629713a	cee46abbcae94c8d
+relief-60-4			3112.28			8	8			["far"]						487	349695	2.4	045c54d07f4d5d71	37eb8364d0b20df3
+relief-60-5			3736.2			8	8			["far"]						573	365197	2.6	ee05d1894ef1e098	5edd7469cfd70d8c
+relief-60-6			2558.05			4	4			["crossed"]						588	227002	2.1	95c8cdb742d882c1	dabe26783f33ed93
+relief-60-7			2545.96			4	4			["far"]						547	263537	1.7	2547bc44c0294ee6	3ddb59a94f728f2e
+relief-60-8			1950.97			6	6			["far"]						344	368680	2.1	ac79b79f1166fb26	113023696c42d954
+relief-60-9			705.14			4	4		True	["piece"]	bridge:18					409	207771	3	9fff31116437f974	4f090a597dc257f4
+relief-60-10			2488.74			8	8			["far"]						547	299492	3.4	1f5a5460eb1d8cd5	0f8d65ee5864a7d3
+relief-60-11			193.92			7	7		True	["wide"]	bridge:18					406	299549	5.6	3ccb36fd27922f53	5d7ef752552fb1e7
+relief-60-12			124.19			4	4		True	["wide"]	bridge:28					462	241446	4.1	702f861bf3298563	bf27bbeeb747d3be
+relief-60-13			388.87			5	5		True	["first"]	bridge:23					112	291934	4.6	38883ded45e7290a	21dbbcd9e598f529
+relief-60-14			3131.28			8	8			["far"]						461	383534	3.3	c0a540af60c85001	23d0c03a2f5a459a
+relief-60-15			120.86			4	4		True	["wide"]	bridge:38					115	544187	6.1	eb9220b838415625	e75ec74216e5e44b
+relief-60-16			751.33			5	5		True	["wide"]	bridge:18					371	383284	4.1	61cc96219246d765	d4cb45feb9710272
+relief-60-17			729.47			4	4		True	["wide"]	bridge:15					491	231311	2.4	105b79870a4d9120	f3de4f518187c31c
+relief-60-18			1750.3			8	8			["far"]						454	367458	3.5	f5bd10223bfd49d3	e82a84f53e8c5d9f
+relief-60-19			2802.84			5	5			["crossed"]						358	287387	2	bbc2009c756b632b	12c0f779c5c33454
+relief-60-20			305.42			4	4		True	["first"]	bridge:19					516	196820	3.3	74c5318009df060e	a6866ed9658446c5
+relief-60-21			2320.97			5	5			["crossed"]						246	287337	2.2	009c86c6cf297166	0eb9af6f40cef7e0
+relief-60-22			3623.17			8	8			["far"]						541	320686	2.4	d3b45ee1c1bd59ca	1d441396415ae730
+relief-60-23			25.55			4	4			["near"]						423	284325	11	90316963aae29142	6118e794b2739b4c
+relief-60-24			2398.63			5	5			["far"]						361	259124	2.3	ef892812aaef1968	8b687906a6f24f4a
+relief-60-25			1110.86			5	5			["far"]						440	321690	3.3	3bf3837ded5f262d	ba6c9cb1c0a130ed
+relief-60-26			1597.1			8	8			["crossed"]						591	320259	3.6	6ed3b141898fe25d	9ae85100f4fca4cc
+relief-60-27			3157.34			4	4			["crossed"]						502	288643	1.8	36586595a60bf5e4	28e4b1932ee958b6
+relief-60-28			2549.96			5	5			["crossed"]						365	334004	2	a42ca63c89f2c0c0	ea505a67df6e4469
+relief-60-29			641.42			5	5			["crossed"]						366	319285	2.4	13c014c5fb3cc1ad	5f7c5869e5c7450d
+relief-60-30			3043.92			4	4			["far"]						517	235456	1.6	fac380609fd056e4	05f52cdd35104c68
+relief-60-31			239.95			4	4		True	["wide"]	bridge:17					524	190836	3.2	030bc9f074f196a7	a30b25579a717bbc
+relief-60-32			2240.3			5	5			["crossed"]						477	205501	2.2	4865330c7583ce42	0b915462d04012a8
+relief-60-33			813.97			5	5			["far"]						329	291516	2.8	05a7c5ff315e6294	96a96a0aa06c1073
+relief-60-34			360.12			7	7		True	["wide"]	bridge:14					692	393561	3.3	d66ae39f4a638f43	2314df9a570d5940
+relief-60-35			2159.86			4	4			["far"]						487	305521	2	038f6c709a0b848c	de399b24d1466fda
+relief-60-36			1820.77			5	5			["far"]						406	260590	3.2	3634bf7cccfa3743	69916865b90aca03
+relief-60-37			3473.53			5	5			["far"]						384	322109	1.8	5892962619aa1fa2	0618ee400c038d98
+relief-60-38			25.08			6	6			["near"]						469	360326	5	41aea7e40a5b2640	d42fa17ad1158bde
+relief-60-39			2116.54			4	4			["far"]						459	212797	2.9	7de6a4241f84a368	b8de3c1a720ebaff
+relief-60-40			2494.99			5	5			["crossed"]						405	291907	1.5	603c00763e8b1266	62cbfe02903fe6d3
+relief-60-41			2515.97			8	8			["far"]						529	360803	2.5	8bb2934a92307109	2653f1d9e3d8de03
+relief-60-42			267.44			7	7		True	["wide"]	bridge:17					198	373583	6.1	617451ae0abe6ab1	96cb696311c01ba3
+relief-60-43			1676.75			4	4			["far"]						503	247618	3.5	2bd5dcd690016b3a	8a23d05942e48aab
+relief-60-44			413.78			7	5	2	True	["wide"]	bridge:50					133	1503615	10.8	20e1d8e0ad8c5dc4	125b2b4371b81765
+relief-60-45			3455.4			6	6			["far"]						389	368734	1.8	16b491f64fdb3c04	d342636542281a0f
+relief-60-46			3940.06			4	4			["far"]						493	266040	1.6	41108c64e686bbca	5be87a0f50d29459
+relief-60-47			44.69			7	7		True	["wide"]	bridge:23					287	280492	4.8	1f74502c0ae1d8ea	89f5d21adf36c6d0
+relief-60-48			2711.88			5	5			["far"]						337	274515	1.8	7b04931cbdc40543	a9276e558d93c4c7
+relief-60-49			3082.61			5	5			["far"]						390	309306	1.7	38a33eddd34f6cc2	686c212ad2ed448b
+relief-60-50			1383.42			8	8			["far"]						566	370031	3.6	8d0386de7d2eaa63	0cb5922fbb70639e
+relief-60-51			1469.25			5	5			["far"]						347	284902	2.5	918ea4cd0a691108	85df2dd9cc102c4e
+relief-60-52			3728.36			8	8			["far"]						455	343136	2.2	167565765d88d55e	3ca787eab43692f8
+relief-60-53			2754.19			6	6			["far"]						399	345943	2.2	759ec7ef0f8f9c1b	fef2d207a741a373
+relief-60-54			1944.4			5	5			["far"]						288	292433	2.5	82927e2dd1eb55ac	b393b5720d8588f3
+relief-60-55			2912.28			6	6			["far"]						402	272898	1.9	eb27c8a53dab337f	61c97b8a7337e65c
+relief-60-56			2055.1			8	8			["far"]						541	353415	3	e545319f8e57ec50	fdd78261b4103c14
+relief-60-57			1598.6			8	8			["far"]						518	359507	2.6	b6c0afc14d309341	7c35e4cc681cca55
+relief-60-58			2559.61			8	8			["crossed"]						541	358679	3	7d1334af07d1da1b	1af5e462fed6ea78
+relief-60-59			1063.74			8	8			["far"]						487	591271	6.2	1b73792dfb26e731	df040d3dbb0f917e
+relief-60-60			1144.98			4	4			["crossed"]						492	235899	3.2	be5acaa652632176	4f2b87e45b40c579
+relief-60-62			231.16			5	5		True	["wide"]	bridge:26					203	634185	4.9	98b3b153e2c17bbb	9afea66b66d7da8a
+relief-60-67			343.59			7	7		True	["wide"]	bridge:19					145	735049	4.6	94d23a62e210de9c	6df744ce6772266f
+relief-60-69			1053.14			8	8		True	["wide"]	bridge:15					473	499932	3.7	0709446644d0faed	4d68d173598f4e22
+relief-60-74			649.63			5	5		True	["wide"]	bridge:26					131	289133	7.8	616c6707148f767f	a715ad4effb7f709
+relief-60-83			689.99			4	4		True	["piece"]	bridge:33					607	426111	5.8	1a21cac074f10d70	de7e9a1e766c882c
+relief-60-84			163.49			4	4		True	["wide"]	bridge:20					627	253964	3.9	04440114346e2af9	936c6c6e2bf796a2
+relief-60-85			1029.17			7	7		True	["wide"]	bridge:29					240	477897	7.2	7f72978b5a5e04a6	737216e5e1e41255
+relief-60-91			124.37			4	4		True	["first"]	bridge:17					434	193467	3.2	978e3377e15da592	9612aa57ffcf49d3
+relief-60-95			449.03			7	7		True	["wide"]	bridge:58		[[26, 16.6, 100]]			323	330671	11.2	81ce0c36e4f78ce9	4d51d2cd772ef4fe
+relief-60-96			748.6			7	7		True	["wide"]	bridge:22					311	478494	6.8	f82a6d6ce6f1e599	72dd13647b0a9c85
+relief-60-114			473.22			4	4		True	["wide"]	bridge:29					452	238396	4.8	8355eb97898fbf8b	8af18a3b6e813dd3
+relief-60c-1			331.76			5	5		True	["wide"]	bridge:52					416	269389	7.3	7fed11be76be208d	27b869018f65bdb6
+relief-60c-2			3279.48			8	8			["far"]						547	429845	2.1	0ded6ea1fdbe61f7	bf90383668b809e0
+relief-60c-3			927.94			4	4			["far"]						515	340866	2.6	9d38e55ee9b99cc1	b39cbda3af75987a
+relief-60c-4			3109.08			8	8			["far"]						487	349697	2.6	ba4c71a824b49b90	22180dcc083a8c31
+relief-60c-5			3753.03			8	8			["far"]						573	365197	2.5	ee05d1894ef1e098	4b82a303e8a80dda
+relief-60c-6			2515.5			4	4			["crossed"]						588	227006	1.6	3977d398885c042e	f52e0bc2efe96672
+relief-60c-7			2529.38			4	4			["far"]						547	263537	1.7	2547bc44c0294ee6	c6467432fd1a3ac8
+relief-60c-8			1978.32			6	6			["far"]						344	440998	2.6	24db9d841c82f7d2	3662a98e11ba13e8
+relief-60c-9			687.91			4	4		True	["piece"]	bridge:18					441	230807	2.9	9bb6de54f70564c8	3213e5ed3eb8007e
+relief-60c-10			2483.42			8	8			["far"]						547	299480	2.8	5fa1fcd9506fd77a	809420a0ffaeda88
+relief-60c-11			178.0			7	7		True	["wide"]	bridge:18					340	306502	4.8	fa4d54d07f994255	ce3c611ca3c2fb29
+relief-60c-12			137.38			4	4		True	["wide"]	bridge:28					530	226191	4.8	18f4f69c71800216	172df686384a2c5c
+relief-60c-13			384.12			4	4		True	["wide"]	bridge:23					604	242580	4.3	124a4e690c028349	f54c99ec3ac079bd
+relief-60c-14			3126.64			8	8			["far"]						461	383534	2.8	c0a540af60c85001	1af0669201db2fbd
+relief-60c-15			124.13			4	4		True	["wide"]	bridge:38					105	358503	6.2	224395c18f0ae74d	d1f721a9567b66ef
+relief-60c-16			755.96			5	5		True	["wide"]	bridge:18					378	303249	3.9	ec65bdb6b14f4006	97254d0bb11b2ef5
+relief-60c-17			738.02			4	4		True	["wide"]	bridge:13					539	254367	2.3	6805c027680ee357	25e7201458b6d439
+relief-60c-18			1728.36			8	8			["far"]						454	366004	3.9	3f1689e834b850a4	24b2f3afbf31e962
+relief-60c-19			2772.29			5	5			["crossed"]						358	287398	2.2	1f2010d8c3d39190	b3c2626fe8829fdc
+relief-60c-20			296.98			4	4		True	["first"]	bridge:19					376	260197	4.5	f2247f40c071ace0	c4ab3af88163944f
+relief-60c-21			2307.97			5	5			["crossed"]						246	287335	2.1	5f88bc4bdf73a376	b5ce42f188612090
+relief-60c-22			3621.22			8	8			["far"]						541	320686	2.3	d3b45ee1c1bd59ca	5c7e69c32c3eef95
+relief-60c-23			25.11			4	4			["near"]						361	298929	12.9	df51181ce275dcca	2b6af9c7956ec530
+relief-60c-24			2418.4			5	5			["far"]						361	259118	1.9	d34e78222c860d2d	a08b8b54a495619f
+relief-60c-25			1121.34			5	5			["far"]						422	434389	2.5	8814705ab25c6e91	9c8dc090a561a3fe
+relief-60c-26			1600.82			8	8			["crossed"]						591	319833	2.9	4ce1b53b654c0a09	eac083fe562d55f8
+relief-60c-27			3165.68			4	4			["crossed"]						502	288644	1.6	213fd810f48e5d18	fbb62da79f43d1ca
+relief-60c-28			2553.4			5	5			["crossed"]						365	334003	2	c37ce98413be7df8	778595e35eb39219
+relief-60c-29			627.18			5	5			["far"]						366	313960	2.7	619b56d1bb88bf89	e8da4b011f1a0bb1
+relief-60c-30			3061.24			4	4			["far"]						517	235452	1.4	f5c700ecbf1186ed	adca6400f5721e17
+relief-60c-31			241.99			4	4		True	["wide"]	bridge:18					440	278139	3.3	0ae46639988144e0	5db0f317f9a30fc3
+relief-60c-32			2263.87			5	5			["crossed"]						477	205503	1.9	dafba1e79ddd4e87	605c05cf89c835a1
+relief-60c-33			787.41			5	5			["far"]						329	284518	2.9	9392f8f3f1c0eb1b	212f519dff432f59
+relief-60c-34			365.35			7	7		True	["wide"]	bridge:15					637	401407	3.8	17de9c8142b24bdc	63919bfff58da9ec
+relief-60c-35			2145.69			4	4			["far"]						487	305526	1.9	e2bb5816de859ae6	a7b7cb74200a929e
+relief-60c-36			1815.93			5	5			["far"]						406	262528	2.8	6dfabec270a2e813	064e4d0af6a0583b
+relief-60c-37			3482.43			5	5			["far"]						384	322109	1.6	5892962619aa1fa2	0511bf531f7de2d6
+relief-60c-38			45.32			5	5		True	["wide"]	bridge:25					288	267286	3.3	37ab91050438599b	b7cd1d5132b725ac
+relief-60c-39			2097.57			4	4			["far"]						459	212887	2.3	e48b04c6be7f6eb1	0a9f795489503f82
+relief-60c-40			2500.17			5	5			["crossed"]						405	291899	1.5	b393f83968edc7ad	3a33208caeb9ec64
+relief-60c-41			2501.47			8	8			["far"]						529	360883	2.4	a82746cf99f2adf1	1f19b8489cffcd06
+relief-60c-42			269.23			7	7		True	["wide"]	bridge:17	[[44, 18.3, 73]]	[[37, 14.7, 74]]			312	415427	5.8	c471743ae273f707	d78c8effa33ae148
+relief-60c-43			1655.5			4	4			["far"]						503	249101	3.2	977ddc415ac44670	79429ab3ef69439a
+relief-60c-44			401.02			7	6	1	True	["wide"]	bridge:48					149	956869	8.5	15adf81df11f1abe	2851648c362e02e4
+relief-60c-45			3436.99			6	6			["far"]						389	368734	1.7	16b491f64fdb3c04	7e786444c3b3b7fa
+relief-60c-46			3936.58			4	4			["far"]						493	266040	1.5	41108c64e686bbca	58d6fa8f77a31fce
+relief-60c-47			35.2			8	8			["near"]						469	409777	4.9	173e8218e76041ee	44372272102695cc
+relief-60c-48			2669.0			5	5			["far"]						337	274507	1.6	b0e2061660cad721	8b352bae882ca335
+relief-60c-49			3073.76			5	5			["far"]						390	309306	1.6	38a33eddd34f6cc2	1dd882af1e4dbb88
+relief-60c-50			1378.26			8	8			["far"]						566	369941	2.6	b57cdea2bf48fcfa	a7dcadd71a9fb3be
+relief-60c-51			1453.15			5	5			["far"]						347	283936	2.3	b03b3814bedb3448	add9b461e23a5868
+relief-60c-52			3738.12			8	8			["far"]						455	343136	2.2	167565765d88d55e	ef4310608c5d3a50
+relief-60c-53			2761.78			6	6			["far"]						399	345925	2.4	0aa985b6bbbc9d19	928417d014b0d29f
+relief-60c-54			1930.12			5	5			["far"]						288	290701	2.2	7deafd8d1b7ced24	2f76591587691266
+relief-60c-55			2888.81			6	6			["far"]						402	272901	1.8	efb6a23af0d17870	027d140a4083c71e
+relief-60c-56			2048.93			8	8			["crossed"]						541	353410	2.8	c09fb7031b5a25be	571ab157a09519e1
+relief-60c-57			1607.89			8	8			["far"]						518	434590	2.6	7e390716815ac3c4	bc4245afcdc21220
+relief-60c-58			2544.36			8	8			["crossed"]						541	358636	2.9	00c3c3ea1f969473	dcbc8fbf29b6b0e4
+relief-60c-59			1059.29			8	8			["far"]						487	523029	5.9	16421f758deb30b0	da9a8772a238f963
+relief-60c-60			1125.82			4	4			["crossed"]						492	238711	2.7	295a38f69a7f88f3	594c5b5c32bb3fb4
+river-1			1035.79			6	6			["far"]						428	323999	4.1	41787c9846be5530	bb561ad4a649a258
+river-2			3899.57			8	8			["far"]						573	417081	3.7	9adc255502b8c23c	1db5dca09e9b8650
+river-3			2480.31			4	4			["far"]						493	344357	3.5	9033846578708716	4eca2fca4786391b
+river-4			3293.3			8	8			["far"]						505	347859	3.3	a5b75382ae3edaff	3d8a8621bac254b1
+river-5			3795.64			8	8			["far"]						557	378407	3.1	a1b1c81efdab4e92	44019f329d52ffa0
+river-6			3437.43			4	4			["far"]						602	227626	2.1	27446bf0466e43a3	58f407c0d7d97947
+river-7			2504.72			4	4			["far"]						539	267007	1.9	409c724c6acba2b5	d7c106935e212cee
+river-8			1786.71			6	6			["far"]						383	364566	2.9	1cebdfe0c4c250c1	6b23964502e76a5b
+river-9			741.93			4	4		True	["piece"]	bridge:18					461	246720	3.4	f01b0c780221cafe	cf6c3fb37eadb5ef
+river-10			2931.48			8	8			["far"]						512	295485	2.7	1e52752c762d51a6	0d79b2d9cc54940a
+river-11			184.3			8	8			["crossed"]					1	485	319558	5	dfae779eb43e1ee1	2e0072e55836dc59
+river-12			1403.93			5	5			["far"]						298	389133	2.7	2d076a58e7cc74d1	fc21c900180aa5ad
+river-13			375.27			4	4		True	["wide"]	bridge:22					545	232287	3.2	154ed02f5461d932	9f3688965e4016ff
+river-14			3125.33			8	8			["far"]						563	363357	2.7	c8002953d70b7779	be6bf661584ffe4f
+river-15			2546.4			5	5			["far"]						359	217445	2.1	c94285500f8d02ae	895a51d5069128cf
+river-16			745.34			5	5		True	["wide"]	bridge:18					367	456435	3.1	da9d02a703fec150	ed5d0ea4df8845e2
+river-17			2454.18			4	4			["far"]						494	229669	1.9	937f3ff467eb0a5a	d90fd38063f37bb9
+river-18			1646.66			8	8			["far"]						528	359903	2.8	b1c9a59cbcb85cb8	e75b9bde5cf27a96
+river-19			3138.93			5	5			["far"]						395	286170	1.8	1399cd85393741a1	c8a056958b08f700
+river-20			295.55			4	4		True	["first"]	bridge:19					534	245535	3.4	7215316aac105f5c	129bc0f3fe7c3a85
+river-21			2285.46			5	5			["crossed"]						374	275882	2.2	bdccc223c89f5803	c1041d5cf7969dbc
+river-22			3623.17			8	8			["far"]						582	316048	2.2	fbc2feb15c92ea45	08c98f2b449a3fb0
+river-23			74.42			4	4		True	["wide"]	bridge:22					112	278351	3	8b9626a7fa6ad958	3fb067dc1b830bdd
+river-24			2575.83			5	5			["far"]						429	401903	2.2	ca86848a9afac287	ceb5d17bdaa11023
+river-25			1096.0			5	5			["far"]						337	333506	2.8	6e57b4abb23c4d7f	012263f66774b8fe
+river-26			1585.1			8	8			["crossed"]						595	336173	3	5f43a0f4c03e0214	842ee0594b04bfa3
+river-27			3126.66			4	4			["crossed"]						484	270466	1.8	532c9ccc19b79fc0	f61e31251c5226e6
+river-28			2544.54			5	5			["crossed"]						338	327225	2	e32d67295cfc947e	0af0bbf0f243500f
+river-29			900.16			5	5			["crossed"]						371	319667	2.1	d15e9f593d3cc8cb	fe573747e1a56b05
+river-30			3082.06			4	4			["far"]						529	260808	1.6	d9c30188ade4abac	f69391e4127dbadb
+river-31			230.5			4	4		True	["wide"]	bridge:17					439	249941	2.7	9d9e015239c2713d	73fb0229235c6e33
+river-32			2345.33			5	5			["far"]						374	218076	1.8	7623c3ba5958f9d7	a8cd106ad76f0430
+river-33			878.23			5	5			["far"]						377	276809	2.5	4d770d44e3166c0f	24cbb5cdd647253d
+river-34			381.46			7	7		True	["wide"]	bridge:17					603	343303	3.3	2cc2547cfac069c2	23768487c98f7e5e
+river-35			2233.54			4	4			["far"]						558	272833	1.7	3e633fca6b394fd4	9949145e1cc2b42e
+river-36			3117.38			5	5			["far"]						420	253065	1.8	16ac12ad1562e31b	7ecfe16adf27af9b
+river-37			3473.09			5	5			["far"]						324	335660	1.8	06092867d8ce437f	8e913af239de9af8
+river-38			25.02			6	6			["near"]						462	443691	9.7	31139102e755cf55	8f29cc34f1fc54ed
+river-39			2166.11			4	4			["far"]						440	247105	2.1	f6ba408e5d9990e1	4712af6771e3325b
+river-40			2501.4			5	5			["crossed"]						346	272391	1.8	31afc9626ed7f3ab	50a1b0aa220c1e90
+river-41			2502.34			8	8			["far"]						568	322298	2.7	6a671d86f5e399aa	5e8d54358070499c
+river-42			371.76			7	7		True	["wide"]	bridge:17					465	402628	4.8	1c6aad81d86c16f4	1065ea2113764e44
+river-43			1756.28			4	4			["far"]						456	303486	2.9	8ac697b04ef88cc6	82a0dfe1abc34afa
+river-44			3497.98			8	8			["far"]						506	333476	2.8	fae082c3e4d96ed3	1865a6dad19642d4
+river-45			3450.0			6	6			["far"]						376	336833	1.8	245fb9e98444554c	4e49d4da2936e95c
+river-46			3940.06			4	4			["far"]						489	237037	1.3	2c8fa60347a1b628	fa93cc87e3a62e9a
+river-47			25.38			8	8			["near"]						533	326640	5.8	782e0f707ff73f66	dcaee3f358da1453
+river-48			2698.53			5	5			["far"]						324	292246	1.7	3090fd761933bb6b	1e1f9eb58ff3f83c
+river-49			2896.99			5	5			["far"]						380	305233	1.5	e3d2e704862f1cd2	f6e3ccc84f1bc322
+river-50			1374.08			8	8			["far"]						538	381471	2.9	9a5cd7c6a5b04b68	3a022cec6dc328b0
+river-51			1415.72			5	5			["far"]						306	263353	1.9	6cfd96f6539af7c6	8b746c160e9cd7c0
+river-52			3564.12			8	8			["far"]		[[37, 21.3, 87]]	[[26, 14.1, 72]]			481	329441	2.7	1fb360195d95b351	5598743e4a163b41
+river-53			2747.73			6	6			["far"]						384	316203	1.7	61f77606a069e77d	798ddaa9d3ff924c
+river-54			1919.28			5	5			["far"]						323	293871	2.1	e88ce3a2843e809f	559c855630be0a27
+river-55			2916.97			6	6			["far"]						340	325159	2.1	d09144329353d0f3	2fe424ec62fb8e1e
+river-56			2043.13			8	8			["crossed"]						468	355021	2.9	79501f24e54943a5	21e539cc3e7291a0
+river-57			2169.16			8	8			["far"]						520	356655	2.4	11324c9eae9e862c	64ce9fa2f15c4895
+river-58			2534.5			8	8			["crossed"]						487	366362	2.2	12e5361e6a631a12	bc487846df264b81
+river-59			1078.99			8	8			["far"]						498	488070	4.9	ca3e42ef508c27df	e364ea9c01bb7d7c
+river-60			1457.44			4	4			["crossed"]						513	231409	2	6973b4d29ba454ec	973b90812257c95f
+river-61			1732.54			8	8			["far"]						528	474044	3.4	4b778a9e7146f7c7	c727833eb274c9da
+river-62			189.21			5	5		True	["wide"]	bridge:26					340	890859	4.1	0d8729d3e0cd1083	5350ba040183e22a
+river-63			1574.52			4	4			["far"]						618	186699	2.2	19c8cdf0195e7e96	79732312d60da334
+river-64			1678.82			4	4			["crossed"]						490	226321	2.2	20e90779c630eae9	b22a29cc2bbc11c2
+river-65			2268.21			8	8			["far"]						479	391090	2.5	8fe06141d7d71748	d8c93fed270635eb
+river-66			3109.72			4	4			["far"]						560	241335	1.4	9aaf1d0d61b870aa	f4c0017f6ef2455f
+river-67			2893.88			8	8			["crossed"]						334	674772	3	136b7fec03acdc81	b977c61e5c698799
+river-68			2779.97			6	6			["far"]						401	379202	1.6	5380f67913400f57	5a3ba1e06bb8cda1
+river-69			2619.03			8	8			["far"]						370	488406	2.7	65bdb7bf8b3a8bf6	03b345eb3a2287b7
+river-70			2808.78			8	8			["far"]						483	342941	2.3	fe1a1a74b76f76ae	968752629a513e01
+river-71			3558.36			5	5			["far"]						439	226693	1.6	e5aefe35e7b8a2c0	7933f887c8e89c98
+river-72			3412.39			4	4			["far"]						478	310595	1.3	d90d5c8e4318a381	dfb7c20d2c485e89
+river-73			2753.36			5	5			["far"]						387	224427	1.6	c8d63b18592497d2	c509b03676d43948
+river-74			975.78			5	5			["far"]						362	399725	3.1	5cfa5bd6a6931365	db79223317ae0c23
+river-75			3163.52			5	5			["far"]						341	314073	1.5	ff0cbf80cdb683f3	22a125671d457f4e
+river-76			735.65			8	8			["crossed"]						413	411341	3	57f91fbaffaccb77	04c348efe20b5bfa
+river-77			3229.9			4	4			["far"]						561	233757	1.3	37cb656355bc2fd9	456ab25d0b24f149
+river-78			3847.79			8	8			["far"]						482	331672	2.1	5027cbf19746faa5	65037dd8aaacda3e
+river-79			3882.86			8	8			["far"]						581	370704	2	6e4f13297144df72	8b0f5308d5fd7926
+river-80			3108.44			4	4			["far"]						537	314055	1.6	0294ca64ecf451d0	8f8608b352243edf
+river-81			3551.76			5	5			["far"]						350	235505	1.6	d17aac42ed921091	95dfc78f4f997e41
+river-82			3304.84			6	6			["far"]						387	327114	1.6	2c5b4fd4756a6666	073f6351d79ce68c
+river-83			3235.11			4	4			["far"]						557	271360	1.5	d8d25030c7280422	fd14495da3f905d4
+river-84			727.29			5	5		True	["wide"]	bridge:21					296	375896	3	1527e8de25fe2df5	d16cfac48abe3610
+river-85			1081.09			7	7		True	["wide"]	bridge:14	[[37, 26.1, 62]]				533	430601	3.5	59ca2eec1cfd6efe	9adf67d4c23e1303
+river-86			1468.9			5	5			["far"]						337	355314	2.5	4989f9e13939843f	306201e98c23645a
+river-87			1964.76			5	5			["far"]						341	317332	2.2	e40e8a3926d4733c	ffe3f495011f3e20
+river-88			1174.76			5	5			["far"]						318	265565	2.5	d37d1b9423fa0472	b33a19a35a3cf4e4
+river-89			2991.49			5	5			["far"]						374	206769	1.7	b5284606393b45de	10d74c451968ca8e
+river-90			1295.11			4	4			["crossed"]						498	225647	2.2	29187d609a970e7c	95e6cb5cf2f7c2d1
+river-91			153.36			4	4		True	["wide"]	bridge:17					467	256391	2.8	0dcc2039c432fee3	ff8eff248c530bc4
+river-92			2848.21			4	4			["crossed"]						512	242696	1.7	9be9518cce0a9778	32d6fd977d5d577f
+river-93			2173.94			4	4			["far"]						436	307497	1.6	ebb11956697efb0a	cc78cdd72dc7b765
+river-94			3684.04			5	5			["far"]						271	309656	1.7	e7a816737aa2572e	562ae500ba443ff3
+river-95			762.73			7	7		True	["wide"]	bridge:14					553	355598	3	45f6da9e1393eea5	0f44d01f89f17fd5
+river-96			721.15			7	7		True	["wide"]	bridge:20					322	1299060	5.3	f61d3e45e0d62fdb	deff4ac52e6719d9
+river-97			655.61			8	8			["far"]						503	400987	4	4d9adfe27de820a9	0eb7a3809c7b88e4
+river-98			3655.31			5	5			["far"]						313	259795	1.4	4fd948ff3e9fd437	967f435327b662d2
+river-99			3690.43			5	5			["far"]						330	269408	1.7	a1e84445f967f811	d613b402b31f6d95
+river-100			2763.71			5	5			["crossed"]						495	284240	2.2	ff0510d0e7162266	f56b2ae85fa7c9ce
+river-114			486.33			4	4		True	["wide"]	bridge:29					411	251095	3.2	b5c31737cd99252d	63e12371a2672e3c
+river-127			729.18			5	5		True	["wide"]	bridge:18					341	382477	3.9	152880a03c3887a8	cad8b1827c2479a5
+river-151			659.12			4	4		True	["wide"]	bridge:20					538	404480	2.9	199c343052cba188	a55764e2c946f16a
+river-153			282.66			4	4		True	["wide"]	bridge:17					475	181022	2.7	9edd32018d57b18d	9f478153d5961057
+river-156			505.1			4	4		True	["wide"]	bridge:17					518	198260	2.6	6e2be4b439f6c68b	84ddb9f17fd92b09
+river-162			294.44			4	4		True	["wide"]	bridge:21					497	233310	2.8	98a10ecc7e913c79	5185f44a6133cee2
+river-173			329.11			7	7		True	["wide"]	bridge:22					121	357230	4.6	270f7b978d294a88	7a1ce8389022d93f
+river-178			557.81			7	7		True	["wide"]	bridge:15					528	390491	3.7	2a1d93d63f3de600	46022ef9c5c8c59c
+river-190			594.4			4	4		True	["wide"]	bridge:19					534	196138	2.9	a4e958b33bb33dae	b90172f506459d58
+river-196			421.31			4	4		True	["wide"]	bridge:28					424	491519	3.4	a8d94ed1dd6b978d	4feeddf716712b10
+river-207			953.53			5	5		True	["wide"]	bridge:15					299	271016	2.2	3b232db448fd43d7	6c82759a7bc0a8d6
+river-208			390.16			4	4		True	["first"]	bridge:19					157	258321	4.4	0f36d9b3e902caf2	78a85f3188b8a1b8
+river-211			979.31			5	5		True	["wide"]	bridge:16					157	334328	3.1	ba8161b80e3f0a09	27c2f62b06e44f56
+river-215			524.44			4	4		True	["wide"]	bridge:28					543	244966	3.9	192832ac14e45a1a	1763fd725d5a68c3
+river-1-30x6			87.86			2	2		True	["piece"]	none					112	1391	0.2	832c5b69f2ed0f26	bc95f0b1670c717b
+river-2-30x6			232.15			2	2			["crossed"]						235	827	0.2	78b9c4d5431dc7ab	74b526b2f1244c07
+river-3-30x6			355.43			2	2			["far"]						104	840	0.1	567b7189674fd935	94bfcafee0fe6452
+river-4-30x6			343.6			2	2			["far"]						220	856	0.1	255a724fc638352e	a7572f4aa777131d
+river-5-30x6			347.01			2	2			["far"]						223	1128	0.1	caa330c5d0ac2969	6349d1337428f576
+river-6-30x6			36.46			2	2			["crossed"]						121	990	0.1	81f899dbaf28cb27	257cf8066eea2513
+river-7-30x6			338.37			2	2			["far"]						121	966	0.1	97945b27cad5ba5b	9a78c9bdf35e72be
+river-8-30x6			231.32			2	2			["far"]						125	762	0.1	da85c4c956641968	b602bd1f8dccf9d1
+river-9-30x6			38.78			2	2		True	["piece"]	bridge:1					102	1534	0.1	2e319ffb776e017f	0d34d34bc959c5fe
+river-10-30x6			274.8			2	2			["crossed"]						217	984	0.1	02e4da3169513b2a	107545187bcf17ad
+river-11-30x6			211.91			2	2			["far"]						231	835	0.1	9b7e2a543253d50d	5545d717848f29ee
+river-12-30x6			244.11			2	2			["far"]						96	1116	0.1	902eef54fbeb80ba	04176e8a2208cfed
+river-13-30x6			217.24			2	2			["far"]						154	958	0.1	7f1b047d70368275	d7882e98dedb2010
+river-14-30x6			183.69			2	2			["crossed"]						216	1092	0.1	992e1ba49d753412	c2913bc772e0e488
+river-15-30x6			178.26			2	2			["crossed"]						161	921	0.2	2b5d6008c8c77029	411d5b38e40b8dba
+river-16-30x6			189.73			2	2			["crossed"]						108	883	0.1	8a72bba55ae2f305	0060b86f08a6229c
+river-17-30x6			182.9			2	2			["crossed"]						124	1081	0.1	b1b99ac2e0d2b432	8951a993248e673e
+river-18-30x6			261.63			2	2			["far"]						241	790	0.1	95a84592d26c2b93	c9650a82920e8408
+river-19-30x6			366.41			2	2			["far"]						135	857	0.1	b10e3a9a29fc59dd	1fd2098e56b1b476
+river-20-30x6			275.75			2	2			["far"]						132	918	0.1	b44835a94d89a4b9	e05d5a7ade7633a6
+river-21-30x6			340.92			2	2			["far"]						146	781	0.1	da671b1a41e0eae7	026c7e946707335a
+river-22-30x6			27.4			2	2			["crossed"]						324	880	1.2	c6ed9ce49c61b4c0	9784fa4ae0835575
+river-23-30x6			25.25			2	2			["crossed"]						110	816	0.6	6f1291e7b9a58549	6832de2637f01680
+river-24-30x6			248.5			2	2			["far"]						101	800	0.1	25fc101eb0b4d9a0	fca2b1b621adf8b6
+river-25-30x6			281.88			2	2			["far"]						164	804	0.1	5303526271221b24	c9fab3b93808f4a9
+river-26-30x6			62.43			2	2		True	["piece"]	bridge:2					288	2955	0.2	2fdf8423d8351070	022aa67214dddceb
+river-27-30x6			56.68			2	2		True	["piece"]	bridge:2					106	2467	0.1	fae3481ec40f52c4	3b2e600182d5409f
+river-28-30x6			341.81			2	2			["far"]						179	806	0.1	49ff9f951469c682	89c096631c943cfb
+river-29-30x6			153.72			2	2			["crossed"]						150	795	0.2	8232dfb5b6f5cb5b	5266bacdbf9c1c6e
+river-30-30x6			142.51			2	2		True	["piece"]	none					108	1485	0.1	4b5cd6f0810c3add	2627d17b095e049b
+river-31-30x6			333.7			2	2			["far"]						93	1194	0.1	768196efe78d3007	323ac8951a4c80a7
+river-32-30x6			71.38			2	2		True	["piece"]	bridge:1					182	1341	0.2	cd2ad7179a312092	e10e270bed7aefc9
+river-33-30x6			356.27			2	2			["far"]						158	962	0.1	7a2cb016ad2f6ed6	ffd45f497a763776
+river-34-30x6			314.28			2	2			["far"]						219	1146	0.1	4f9b95d5e7392769	3f9b481f4001f590
+river-35-30x6			78.15			2	2		True	["piece"]	none					108	1688	0.2	8934e07281655d82	19aebc5ab39c6406
+river-36-30x6			331.28			2	2			["far"]						93	973	0.1	aa813bd5eef5e5bf	826df7621746b048
+river-37-30x6			355.74			2	2			["far"]						120	790	0.1	be4a791635128ce2	6dd413672c908844
+river-38-30x6			325.58			2	2			["far"]						112	821	0.1	40bf0fb6a6b64061	e251e0dbf6c2b925
+river-39-30x6			273.53			2	2			["far"]						121	772	0.1	01d8fa61de4ed4a0	9381dbf852b4557c
+river-40-30x6			271.05			2	2			["far"]						95	857	0.1	71d805a7ebfafb0e	04bcb28071e61906
+river-41-30x6			285.57			2	2			["far"]						231	782	0.1	8992aa9e50fb54f5	c3d31b401d8217a5
+river-42-30x6			345.96			2	2			["far"]						234	777	0.1	856693d01d925285	fec187734ad11cdf
+river-43-30x6			239.52			2	2			["far"]						134	833	0.1	8d6c634fd6cab7c1	9bd38f9355290c8e
+river-44-30x6			347.39			2	2			["far"]						244	775	0.1	bf0425d5e8dde8a0	2bc7a876997ae03f
+river-45-30x6			26.79			2	2			["crossed"]						150	913	0.5	7b2cdad212e6f6e9	c8ec2a8567b3bec4
+river-46-30x6			44.78			2	1	1	True	["piece"]	none						1429	0.2	ed1d7bfd28941d20	bda4ebbc6afe96a8
+river-47-30x6			25.11		["gate:1/out"]	2	2			["crossed"]						171	1159	1	26f6ccbfc45660fc	42707faf6a1e725e
+river-48-30x6			331.25			2	2			["far"]						114	826	0.1	75f30d7511d64b53	70ba45c5a5c5f5c6
+river-49-30x6			26.36			2	2			["crossed"]					1	98	745	1.7	9310d6b91897e9f4	90e3151906abe4f8
+river-50-30x6			362.63			2	2			["far"]						200	1014	0.1	8e66831298267ca1	a88cd0c283857a13
+river-51-30x6			335.1			2	2			["far"]						98	783	0.1	07ef8170ef776bd9	79c1a65a4d136832
+river-52-30x6			339.53			2	2			["far"]						250	923	0.1	3cdfa894a9afc968	19805979d106c9cd
+river-53-30x6			52.22			2	2		True	["piece"]	bridge:2					113	808	1.1	44e3837d5d0db907	47752cc9dd89ea0c
+river-54-30x6			189.71			2	2			["far"]						107	989	0.1	03e56c62fd008263	a8765c7198e9b3e9
+river-55-30x6			172.63			2	2			["crossed"]						115	717	0.1	8857c7ce05b43fb8	39c184b48469726a
+river-56-30x6			354.92			2	2			["far"]						219	814	0.1	9169154c62e2515c	ab3929eb0fb265b9
+river-57-30x6			336.63			2	2			["far"]						214	959	0.1	ef29e7f1daac1ba3	455d2c00c1047742
+river-58-30x6			176.58			2	2			["crossed"]		[[41, 22.0, 153]]				237	848	0.1	dfc6a702a4c533fb	fce31a0f78a6eec7
+river-59-30x6			303.13			2	2			["far"]						229	811	0.1	271d528a2e410bf4	f47882a963b77c64
+river-60-30x6			177.59			2	2			["far"]						104	779	0.1	e835f1a4666298ac	a8b59bbf10fd7cd3
+river-61-30x6			357.26			2	2			["far"]						242	703	0.1	1743df911803b123	f2007112d7995dac
+river-62-30x6			181.43			2	2		True	["piece"]	none					107	1337	0.1	58d91e236a16d1af	33cc63595c2e4ba3
+river-63-30x6			355.8			2	2			["far"]						148	799	0.1	71d4a55a56247615	301777ee8b5000a9
+river-64-30x6			26.92	[1]		2	2			["crossed"]						129	1502	0.1	7a668cd2e6ff281b	6b54d0140e8a9755
+river-65-30x6			347.74			2	2			["far"]						227	841	0.1	fd231bba4089eea2	b002de2d4585047b
+river-66-30x6			210.08			2	2			["far"]						129	1102	0.1	1676a0b638903db0	bbb2e198b9932532
+river-67-30x6			310.03			2	2			["far"]						214	983	0.1	90ee938aa4094b63	2c468df6230ba04c
+river-68-30x6			165.29			2	2		True	["piece"]	none					116	1564	0.1	544e3cedf33bccf4	1c502478ccf461ef
+river-69-30x6			343.4			2	2			["far"]						249	731	0.1	7f5a1b649ec807bd	e089ddf025f6b077
+river-70-30x6			57.92			2	2		True	["piece"]	bridge:2					247	1123	0.1	bfe55cfa39830186	600ff079a66bac7b
+river-71-30x6			230.02			2	2			["far"]						164	1062	0.1	4a7379ef08034788	bef219997a393a70
+river-72-30x6			258.65			2	2			["far"]						111	837	0.1	9b518bd295b1a8b3	d340b2a0363e685b
+river-73-30x6			165.14			2	2			["crossed"]						107	782	0.1	10a83fa3e7421245	038d2544c470bc99
+river-74-30x6			339.36			2	2			["far"]						173	1340	0.1	9866220723b0c951	e44da8f3558d3b10
+river-75-30x6			260.18			2	2			["far"]						127	979	0.1	072471096662751f	4ea1eb1cf9d6d50b
+river-76-30x6			322.52			2	2			["far"]						224	977	0.1	55a2b8d00fe69080	0533764ad04891ca
+river-77-30x6			307.62			2	2			["far"]						96	743	0.1	500d3786174bafd9	0c5b1630131298c5
+river-78-30x6			290.88			2	2			["far"]						233	871	0.1	859705aace87c359	4f9d82b61e3b0d55
+river-79-30x6			147.1			2	2		True	["piece"]	none					187	1368	0.2	7637f7c61bd3f471	a717c0366d7ac0f1
+river-80-30x6			345.92			2	2			["far"]						134	801	0.1	2ed159a539d34821	704e379002403675
+river-81-30x6			344.7			2	2			["far"]						92	842	0.1	e917de056c622113	a7eb03314a31ed35
+river-82-30x6			25.15			2	2			["crossed"]					1	123	1293	0.3	0f5bf6ea6a647058	5a6d1ef127ec83e6
+river-83-30x6			349.24			2	2			["far"]						170	773	0.1	ef571c4fe5d18ef4	80dfa61523965735
+river-84-30x6			107.0			2	2		True	["piece"]	none					102	1325	0.1	a443cb838c4e3362	d33ef6505ad6d4ff
+river-85-30x6			257.66			2	2			["far"]						227	934	0.1	6a1e7d1f45a2dc80	9377768235dcc4dc
+river-86-30x6			377.82			2	2			["far"]						94	788	0.1	48393de6e6e76eef	6429196cf9810df4
+river-87-30x6			90.52			2	2		True	["piece"]	bridge:1					140	1132	0.1	ce7ab7ea4297b5bf	e57a021494d81bb1
+river-88-30x6			256.24			2	2			["far"]						104	848	0.1	b97f135484cc1e41	ebd566fdea740140
+river-89-30x6			185.6			2	2		True	["piece"]	none					127	1301	0.1	03ea54c2fc7e884a	62324f22aff57273
+river-90-30x6			350.34			2	2			["far"]						132	1114	0.1	280f84e586075e5e	575563cb3c367b11
+river-91-30x6			338.9			2	2			["far"]						129	833	0.1	ede32c7a956bb4d8	e6686809d7318bec
+river-92-30x6			194.36			2	2			["crossed"]						130	913	0.1	bfbbb8b0f717de5a	2855c3087dbacffc
+river-93-30x6			81.89			2	2		True	["piece"]	bridge:1					151	2569	0.1	02237be12554268b	bd1b8b52a594796b
+river-94-30x6			291.33			2	2			["far"]						150	739	0.1	564ec2a46f6f26c7	cbb6aa17b896a879
+river-95-30x6			212.62			2	2			["far"]						232	824	0.1	ae2c53c3c4d2b7e1	6b58922cac08cf7f
+river-96-30x6			319.65			2	2			["far"]						249	739	0.1	a06fc524581de2ee	0f3dd1cd6c5f50ef
+river-97-30x6			182.38			2	2			["crossed"]						234	733	0.1	9cb6c3091d32a75c	4004c4b7d80939f6
+river-98-30x6			209.05			2	2			["far"]						128	1028	0.1	a0ac05b9090b3769	81dae61c4bc67873
+river-99-30x6			366.6			2	2			["far"]						151	967	0.1	b63a80f67ab272d4	7ca12e6c5fb0fa0e
+river-100-30x6			91.3			2	2		True	["piece"]	bridge:1					116	1269	0.1	2f11793657d9c8fd	bc866a4849a8a0b3
+river-386-30x6			38.04			2	2		True	["piece"]	bridge:2					241	1239	0.2	a2f6c05316ebf0ae	d2cbdb799e658a4e
+river-670-30x6			64.79			2	2		True	["piece"]	bridge:1					128	2018	0.9	f5ec99afa1ecbf64	8a72ad13e24addaf

@@ -6,8 +6,10 @@
 // radius jitter; the polygon is scaled about the nucleus to the drawn area and snapped (§3.2 (7)).
 import { dmath, type LatticePoint, type Stream } from '@plat/kernel';
 import type { BaseRung } from '@plat/tables';
-import { area2Of, compactnessOf, HA_CM2, latticeAt, PI, quot, type XY } from './geom.js';
-import type { Plaza } from './types.js';
+import { segD2 } from '../enceinte/plane.js';
+import { area2Of, compactnessOf, HA_CM2, insideRing, latticeAt, PI, quot, type XY } from './geom.js';
+import { boxOf } from './lattice.js';
+import type { Plaza, WaterPlan } from './types.js';
 
 /**
  * §4.2 S3 (2)'s plaza area bands (ha) by rung — design values held here until M1's reservation rows (the tables'
@@ -64,4 +66,60 @@ export function plaza(centre: LatticePoint, stream: Stream, opts: PlazaOptions =
   const scale = Math.sqrt(quot(areaHa * HA_CM2, unit, 'count', 'plaza scale'));
   const ring = raw.map((p) => latticeAt(centre.x + p.x * scale, centre.y + p.y * scale));
   return { ring, areaCm2: Math.abs(area2Of(ring)) * 0.5, compactness: compactnessOf(ring), vertices: n };
+}
+
+/** How far (cm) the square is looked for about the nucleus, and the step of the places tried. */
+const DRY_REACH_CM = 30_000;
+const DRY_STEP_CM = 100;
+
+/** The side of a ring after its corner `i`. */
+const sideOf = <T>(ring: readonly T[], i: number): readonly [T, T] => [ring[i], ring[i + 1 === ring.length ? 0 : i + 1]];
+
+/** A side of a water face, with the distance (cm) a square keeps from it. */
+interface Shore {
+  readonly a: XY;
+  readonly b: XY;
+  readonly cm: number;
+}
+
+/** Does `ring` keep its distance from every side of `shores`, and neither hold a face nor stand in one? `shores` may leave out sides too far to matter. */
+function standsDry(ring: readonly XY[], faces: readonly (readonly XY[])[], shores: readonly Shore[], cmOf: (s: Shore) => number): boolean {
+  for (const s of shores) for (let k = 0; k < ring.length; k += 1) if (segD2(...sideOf(ring, k), s.a, s.b) < cmOf(s) * cmOf(s)) return false;
+  return faces.every((face) => !insideRing(face, ring[0], true) && !insideRing(ring, face[0], true));
+}
+
+/**
+ * The square on dry ground (Q380): as drawn where it stands `clearCm` or more from every water face (one number a face); else moved whole,
+ * its shape and size kept, to the nearest place by whole metres within 300 m that does and is `deckCm` or more from every bridge site (of
+ * two as near the one farther south, then west). Where there is none, the nearest that keeps from the water alone; where none does, the
+ * nearest on dry ground; else as drawn.
+ */
+export function onDryGround(drawn: Plaza, water: WaterPlan, frame: readonly LatticePoint[], clearCm: readonly number[], deckCm: number): Plaza {
+  const { faces, decks } = water;
+  const shores: Shore[] = faces.flatMap((ring, f) => ring.map((_, i) => ({ a: sideOf(ring, i)[0], b: sideOf(ring, i)[1], cm: clearCm[f] })));
+  const asked = (s: Shore): number => s.cm;
+  if (standsDry(drawn.ring, faces, shores, asked)) return drawn;
+  const [x0, y0, x1, y1] = boxOf(drawn.ring);
+  // The sides no place tried can come too near to are left out once: a river has thousands.
+  const near = shores.filter((s) => {
+    const cm = DRY_REACH_CM + s.cm;
+    return Math.max(s.a.x, s.b.x) > x0 - cm && Math.min(s.a.x, s.b.x) < x1 + cm && Math.max(s.a.y, s.b.y) > y0 - cm && Math.min(s.a.y, s.b.y) < y1 + cm;
+  });
+  const offDecks = (ring: readonly XY[]): boolean => decks.every((d) => ring.every((_, k) => segD2(...sideOf(ring, k), d.a, d.b) >= deckCm * deckCm));
+  const steps = Math.floor(DRY_REACH_CM / DRY_STEP_CM);
+  const places: { x: number; y: number; d2: number }[] = [];
+  for (let y = -steps; y <= steps; y += 1) for (let x = -steps; x <= steps; x += 1) if (x * x + y * y <= steps * steps) places.push({ x, y, d2: x * x + y * y });
+  places.sort((a, b) => a.d2 - b.d2 || a.y - b.y || a.x - b.x);
+  let clear: LatticePoint[] | null = null;
+  let dry: LatticePoint[] | null = null;
+  for (const { x, y } of places) {
+    const ring = drawn.ring.map((p) => latticeAt(p.x + x * DRY_STEP_CM, p.y + y * DRY_STEP_CM));
+    if (!ring.every((p) => insideRing(frame, p))) continue;
+    if (standsDry(ring, faces, near, asked)) {
+      if (offDecks(ring)) return { ...drawn, ring };
+      clear ??= ring;
+    } else if (clear === null && dry === null && standsDry(ring, faces, near, () => 1)) dry = ring;
+  }
+  const kept = clear ?? dry;
+  return kept === null ? drawn : { ...drawn, ring: kept };
 }

@@ -1,0 +1,438 @@
+town	decks	with a way over in the lattice
+made 1 0	1	1
+made 1 120	1	0
+made 1 150	1	0
+made 1 180	1	0
+made 1 210	1	0
+made 1 240	1	1
+made 1 270	1	0
+made 1 30	1	1
+made 1 300	1	1
+made 1 330	1	1
+made 1 60	1	1
+made 1 90	1	0
+made 2 0	1	1
+made 2 120	1	1
+made 2 150	1	1
+made 2 180	1	1
+made 2 210	1	1
+made 2 240	1	1
+made 2 270	1	0
+made 2 30	1	1
+made 2 300	1	1
+made 2 330	1	1
+made 2 60	1	1
+made 2 90	1	0
+made 3 0	1	1
+made 3 120	1	1
+made 3 150	1	0
+made 3 180	1	0
+made 3 210	1	1
+made 3 240	1	0
+made 3 270	1	0
+made 3 30	1	1
+made 3 300	1	1
+made 3 330	1	0
+made 3 60	1	1
+made 3 90	1	1
+made 4 0	1	1
+made 4 120	1	1
+made 4 150	1	0
+made 4 180	1	1
+made 4 210	1	1
+made 4 240	1	1
+made 4 270	1	0
+made 4 30	1	1
+made 4 300	1	1
+made 4 330	1	0
+made 4 60	1	1
+made 4 90	1	1
+made 5 0	1	1
+made 5 120	1	1
+made 5 150	1	0
+made 5 180	1	1
+made 5 210	1	1
+made 5 240	1	1
+made 5 270	1	0
+made 5 30	1	0
+made 5 300	1	1
+made 5 330	1	1
+made 5 60	1	1
+made 5 90	1	1
+made 6 0	1	1
+made 6 120	1	1
+made 6 150	1	1
+made 6 180	1	1
+made 6 210	1	1
+made 6 240	1	0
+made 6 270	1	1
+made 6 30	1	0
+made 6 300	1	1
+made 6 330	1	0
+made 6 60	1	0
+made 6 90	1	0
+relief-3000 1	0	0
+relief-3000 10	0	0
+relief-3000 11	5	4
+relief-3000 12	6	3
+relief-3000 13	0	0
+relief-3000 14	0	0
+relief-3000 15	0	0
+relief-3000 16	7	6
+relief-3000 17	0	0
+relief-3000 18	0	0
+relief-3000 19	18	15
+relief-3000 2	2	1
+relief-3000 20	0	0
+relief-3000 21	0	0
+relief-3000 22	7	7
+relief-3000 23	0	0
+relief-3000 24	0	0
+relief-3000 25	18	14
+relief-3000 26	0	0
+relief-3000 27	3	2
+relief-3000 28	0	0
+relief-3000 29	0	0
+relief-3000 3	2	1
+relief-3000 30	0	0
+relief-3000 31	10	9
+relief-3000 32	0	0
+relief-3000 33	0	0
+relief-3000 34	0	0
+relief-3000 35	5	4
+relief-3000 36	4	3
+relief-3000 37	0	0
+relief-3000 38	1	1
+relief-3000 39	0	0
+relief-3000 4	0	0
+relief-3000 40	4	4
+relief-3000 5	0	0
+relief-3000 6	2	2
+relief-3000 7	0	0
+relief-3000 8	13	11
+relief-3000 9	0	0
+relief-60 1	50	40
+relief-60 10	6	6
+relief-60 11	29	24
+relief-60 12	32	27
+relief-60 13	23	17
+relief-60 14	0	0
+relief-60 15	33	28
+relief-60 16	20	16
+relief-60 17	21	13
+relief-60 18	14	13
+relief-60 19	4	4
+relief-60 2	0	0
+relief-60 20	24	23
+relief-60 21	5	5
+relief-60 22	0	0
+relief-60 23	26	19
+relief-60 24	1	1
+relief-60 25	20	18
+relief-60 26	12	10
+relief-60 27	2	2
+relief-60 28	5	4
+relief-60 29	17	9
+relief-60 3	19	17
+relief-60 30	3	2
+relief-60 31	26	19
+relief-60 32	4	4
+relief-60 33	20	18
+relief-60 34	20	15
+relief-60 35	7	6
+relief-60 36	14	11
+relief-60 37	0	0
+relief-60 38	26	22
+relief-60 39	17	12
+relief-60 4	0	0
+relief-60 40	1	1
+relief-60 41	6	6
+relief-60 42	24	20
+relief-60 43	24	14
+relief-60 44	46	35
+relief-60 45	0	0
+relief-60 46	0	0
+relief-60 47	26	20
+relief-60 48	5	4
+relief-60 49	0	0
+relief-60 5	0	0
+relief-60 50	15	14
+relief-60 51	11	9
+relief-60 52	0	0
+relief-60 53	0	0
+relief-60 54	10	6
+relief-60 55	1	1
+relief-60 56	8	5
+relief-60 57	13	13
+relief-60 58	6	6
+relief-60 59	25	19
+relief-60 6	3	3
+relief-60 60	22	16
+relief-60 7	0	0
+relief-60 8	9	8
+relief-60 9	21	19
+relief-60c 1	51	45
+relief-60c 10	6	6
+relief-60c 11	29	27
+relief-60c 12	33	28
+relief-60c 13	25	20
+relief-60c 14	0	0
+relief-60c 15	33	24
+relief-60c 16	22	17
+relief-60c 17	20	18
+relief-60c 18	14	9
+relief-60c 19	4	2
+relief-60c 2	0	0
+relief-60c 20	24	19
+relief-60c 21	5	5
+relief-60c 22	0	0
+relief-60c 23	25	18
+relief-60c 24	0	0
+relief-60c 25	20	17
+relief-60c 26	12	10
+relief-60c 27	2	2
+relief-60c 28	6	5
+relief-60c 29	17	16
+relief-60c 3	19	16
+relief-60c 30	3	1
+relief-60c 31	27	20
+relief-60c 32	5	5
+relief-60c 33	20	18
+relief-60c 34	21	19
+relief-60c 35	7	4
+relief-60c 36	15	12
+relief-60c 37	0	0
+relief-60c 38	26	23
+relief-60c 39	17	15
+relief-60c 4	0	0
+relief-60c 40	1	1
+relief-60c 41	6	5
+relief-60c 42	24	21
+relief-60c 43	23	19
+relief-60c 44	46	40
+relief-60c 45	0	0
+relief-60c 46	0	0
+relief-60c 47	25	17
+relief-60c 48	3	2
+relief-60c 49	0	0
+relief-60c 5	0	0
+relief-60c 50	13	10
+relief-60c 51	11	10
+relief-60c 52	0	0
+relief-60c 53	0	0
+relief-60c 54	10	7
+relief-60c 55	2	1
+relief-60c 56	9	7
+relief-60c 57	12	12
+relief-60c 58	6	4
+relief-60c 59	26	16
+relief-60c 6	3	3
+relief-60c 60	22	18
+relief-60c 7	0	0
+relief-60c 8	14	10
+relief-60c 9	22	20
+river 1 30:6	1	1
+river 1	16	10
+river 10 30:6	1	0
+river 10	3	3
+river 100 30:6	1	1
+river 100	5	4
+river 11 30:6	0	0
+river 11	21	17
+river 12 30:6	0	0
+river 12	12	10
+river 127	16	10
+river 13 30:6	0	0
+river 13	21	18
+river 14 30:6	1	0
+river 14	0	0
+river 15 30:6	1	1
+river 15	1	1
+river 151	19	15
+river 16 30:6	1	0
+river 16	22	19
+river 17 30:6	1	1
+river 17	7	4
+river 18 30:6	0	0
+river 18	14	8
+river 19 30:6	0	0
+river 19	0	0
+river 2 30:6	1	1
+river 2	0	0
+river 20 30:6	0	0
+river 20	24	20
+river 208	40	30
+river 21 30:6	0	0
+river 21	4	4
+river 22 30:6	2	2
+river 22	0	0
+river 23 30:6	3	3
+river 23	26	21
+river 24 30:6	0	0
+river 24	0	0
+river 25 30:6	0	0
+river 25	20	16
+river 26 30:6	3	3
+river 26	12	10
+river 27 30:6	2	2
+river 27	2	2
+river 28 30:6	0	0
+river 28	5	1
+river 29 30:6	1	1
+river 29	16	13
+river 3 30:6	0	0
+river 3	7	6
+river 30 30:6	1	1
+river 30	2	1
+river 31 30:6	0	0
+river 31	25	20
+river 32 30:6	2	2
+river 32	2	1
+river 33 30:6	0	0
+river 33	19	15
+river 34 30:6	0	0
+river 34	21	15
+river 35 30:6	1	1
+river 35	2	1
+river 36 30:6	0	0
+river 36	3	3
+river 37 30:6	0	0
+river 37	0	0
+river 38 30:6	0	0
+river 38	22	17
+river 386 30:6	3	3
+river 39 30:6	0	0
+river 39	11	10
+river 4 30:6	0	0
+river 4	0	0
+river 40 30:6	0	0
+river 40	1	1
+river 41 30:6	0	0
+river 41	7	6
+river 42 30:6	0	0
+river 42	22	16
+river 43 30:6	0	0
+river 43	24	21
+river 44 30:6	0	0
+river 44	0	0
+river 45 30:6	2	2
+river 45	0	0
+river 46 30:6	2	1
+river 46	0	0
+river 47 30:6	2	2
+river 47	25	19
+river 48 30:6	0	0
+river 48	5	5
+river 49 30:6	1	1
+river 49	0	0
+river 5 30:6	0	0
+river 5	0	0
+river 50 30:6	0	0
+river 50	14	11
+river 51 30:6	0	0
+river 51	12	8
+river 52 30:6	0	0
+river 52	0	0
+river 53 30:6	2	2
+river 53	0	0
+river 54 30:6	0	0
+river 54	8	7
+river 55 30:6	2	2
+river 55	2	1
+river 56 30:6	0	0
+river 56	9	9
+river 57 30:6	0	0
+river 57	8	8
+river 58 30:6	1	1
+river 58	5	4
+river 59 30:6	0	0
+river 59	29	19
+river 6 30:6	2	2
+river 6	0	0
+river 60 30:6	0	0
+river 60	14	11
+river 61 30:6	0	0
+river 61	21	20
+river 62 30:6	1	1
+river 62	28	24
+river 63 30:6	0	0
+river 63	18	13
+river 64 30:6	2	2
+river 64	17	16
+river 65 30:6	0	0
+river 65	8	7
+river 66 30:6	0	0
+river 66	0	0
+river 67 30:6	0	0
+river 67	3	2
+river 670 30:6	2	0
+river 68 30:6	2	2
+river 68	1	0
+river 69 30:6	0	0
+river 69	5	3
+river 7 30:6	0	0
+river 7	0	0
+river 70 30:6	2	1
+river 70	4	3
+river 71 30:6	0	0
+river 71	0	0
+river 72 30:6	0	0
+river 72	0	0
+river 73 30:6	1	1
+river 73	5	4
+river 74 30:6	0	0
+river 74	20	13
+river 75 30:6	0	0
+river 75	0	0
+river 76 30:6	0	0
+river 76	26	24
+river 77 30:6	0	0
+river 77	0	0
+river 78 30:6	0	0
+river 78	0	0
+river 79 30:6	3	1
+river 79	0	0
+river 8 30:6	0	0
+river 8	11	7
+river 80 30:6	0	0
+river 80	0	0
+river 81 30:6	0	0
+river 81	0	0
+river 82 30:6	2	2
+river 82	0	0
+river 83 30:6	0	0
+river 83	0	0
+river 84 30:6	1	1
+river 84	22	16
+river 85 30:6	0	0
+river 85	22	15
+river 86 30:6	0	0
+river 86	13	8
+river 87 30:6	1	1
+river 87	10	6
+river 88 30:6	0	0
+river 88	19	15
+river 89 30:6	1	1
+river 89	0	0
+river 9 30:6	1	1
+river 9	21	18
+river 90 30:6	0	0
+river 90	15	12
+river 91 30:6	0	0
+river 91	23	18
+river 92 30:6	1	1
+river 92	2	2
+river 93 30:6	1	0
+river 93	8	5
+river 94 30:6	0	0
+river 94	0	0
+river 95 30:6	0	0
+river 95	17	10
+river 96 30:6	0	0
+river 96	30	24
+river 97 30:6	1	0
+river 97	21	18
+river 98 30:6	0	0
+river 98	0	0
+river 99 30:6	0	0
+river 99	0	0

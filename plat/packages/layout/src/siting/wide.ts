@@ -27,7 +27,7 @@ export interface Course {
 }
 
 /** The area (cm²) under which `straighten` lets no triangle of the lattice fall (a regular one has 270 m²). */
-const LEAST_TRIANGLE_CM2 = 500_000;
+export const LEAST_TRIANGLE_CM2 = 500_000;
 
 /**
  * The long steps of a lattice: `cost(u, z)` prices the straight segment, `deck(u, v)` says whether the open short edge from u to v takes one.
@@ -250,7 +250,7 @@ export function costToGo(lattice: Lattice, factor: StepFactor, from: number, to:
 /** How far beyond the way of its start `costToGo` settles nodes. */
 const BEYOND = 1.15;
 
-const opposite = (d: number): number => (d < 3 ? d + 3 : d - 3);
+export const opposite = (d: number): number => (d < 3 ? d + 3 : d - 3);
 
 /** Is `v` the middle node of the lattice's long step from `u` to `z`? */
 function isMiddle(lattice: Lattice, u: number, v: number, z: number): boolean {

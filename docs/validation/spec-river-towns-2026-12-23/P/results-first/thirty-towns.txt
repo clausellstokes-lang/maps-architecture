@@ -1,0 +1,14 @@
+out/F0.jsonl streets astray (m) []
+out/F1.jsonl streets astray (m) []
+out/F2.jsonl streets astray (m) [('flat', 7, 48), ('river', 7, 26)]
+towns 30 refused [] | walls, gates, bare gates, districts inside as with rows [30, 30, 30, 30]
+fingers within 100 m of a main road 0.56 (0.43-0.73) | land outside ha 135 (106-176) | farthest from its gate m 1206 (969-1213)
+rows within 100 m of a main road 0.56 (0.43-0.72) | land outside ha 135 (106-176) | farthest from its gate m 1206 (969-1213)
+clusters within 100 m of a main road 0.58 (0.47-0.72) | land outside ha 133 (105-176) | farthest from its gate m 1303 (1107-1380)
+clusters a town 8 (5-8) part of the land outside 0.09 (0.05-0.12) with rows 0.11 (0.07-0.18) size ha 1.29 (0.41-4.95) on lanes 104 of 233 crossed 4 rings [('flat', 7)]
+out/F0.jsonl 30 refused []
+   {'land': '135 (106-176)', 'short': '218 (215-219)', 'suburb': '1206 (969-1213)', 'far': '1206 (969-1213)', 'near': '0.56 (0.43-0.73)', 'out': '12 (9-15)', 'big': '24 (17-30)', 'streets': '167 (110-222)', 's5': '5.5 (3.0-9.2)', 's8': '0.0 (0.0-0.0)', 'cl': '0.0 (0.0-0.0)', 'rows': '0.0 (0.0-0.0)', 'inn': '16 (15-17)'}
+out/F2.jsonl 30 refused []
+   {'land': '133 (105-176)', 'short': '-2 (-5-1)', 'suburb': '1206 (922-1215)', 'far': '1303 (1107-1380)', 'near': '0.58 (0.47-0.72)', 'out': '19 (16-23)', 'big': '22 (15-34)', 'streets': '176 (125-214)', 's5': '6.6 (3.4-10.2)', 's8': '0.0 (0.0-0.0)', 'cl': '9.1 (5.0-11.8)', 'rows': '2.1 (0.0-6.8)', 'inn': '16 (15-17)'}
+
+[exited with code 0]

@@ -1,0 +1,46 @@
+[
+ {
+  "base": "eb6b5101",
+  "town": "river 51",
+  "mode": "w110",
+  "centre": [
+   -140034,
+   97171
+  ],
+  "off_m": 58,
+  "why": "E_INVARIANT water: the crossing from -192064,87776 to -159596,56242 has no clear chord between its two bank pins (its chord would leave the water, and no route along its banks within the band gives a clear chord (C-0324)); a water gate's wet side is that chord, one edge (\u00a74.4 *Water and the waterfront*, \u00a72.2 rule 7; N-54 (1); C-0300)"
+ },
+ {
+  "base": "eb6b5101",
+  "town": "relief-60 25",
+  "mode": "w110",
+  "centre": [
+   -133956,
+   32449
+  ],
+  "off_m": 82,
+  "why": "E_INVARIANT water: the crossing from -146785,-7877 to -122792,13281 has no clear chord between its two bank pins (its chord would leave the water, and no route along its banks within the band gives a clear chord (C-0324)); a water gate's wet side is that chord, one edge (\u00a74.4 *Water and the waterfront*, \u00a72.2 rule 7; N-54 (1); C-0300)"
+ },
+ {
+  "base": "eb6b5101",
+  "town": "relief-60 59",
+  "mode": "w110",
+  "centre": [
+   -48615,
+   -100379
+  ],
+  "off_m": 81,
+  "why": "E_INVARIANT band: the trace departs from its boundary by more than 4000 cm on 1 side(s), first from -138065,-134974 (\u00a74.2 S3 (9); C-0232)"
+ },
+ {
+  "base": "eb6b5101",
+  "town": "relief-60 44",
+  "mode": "c110",
+  "centre": [
+   -91412,
+   -99015
+  ],
+  "off_m": 110,
+  "why": "E_INVARIANT layStrips: a setback vertex (-250009, -19028) lies beyond the frame (\u00a74.13 wall \u00d7 frame; N-54 (1))"
+ }
+]

@@ -1,0 +1,767 @@
+diff --git a/plat/packages/layout/src/siting/bank.ts b/plat/packages/layout/src/siting/bank.ts
+index 44011e16..478d9763 100644
+--- a/plat/packages/layout/src/siting/bank.ts
++++ b/plat/packages/layout/src/siting/bank.ts
+@@ -20,7 +20,7 @@ import { segD2 } from '../enceinte/plane.js';
+ import { stripWidths } from '../enceinte/strips.js';
+ import { fieldT, stageThreshold } from './field.js';
+ import { bearingCdeg, distToSegment, distToSegment2, HA_CM2, insideRing, latticeAt, quot, type XY } from './geom.js';
+-import { boxOf, meetsFace } from './lattice.js';
++import { boxOf, latticeSpacing, meetsFace } from './lattice.js';
+ import { levelSet } from './levelset.js';
+ import { isClosed } from './rounded.js';
+ import { alongRadius, outwardHeuristic, rimNodes, WorkLimitReached } from './routes.js';
+@@ -135,6 +135,41 @@ export function quayCm(site: Site, k: number, between: boolean): number {
+   return between && k < lastWalled(site) ? quay + site.tables.table('walls').num('gateLaw', 'wallsApartM') * 100 + BETWEEN_SLACK_CM : quay;
+ }
+ 
++/** The room (cm) a square leaves before a river that bounds the town: a wall and its quay. Nearer than that a wide river cannot bound it. */
++export function wallClearCm(site: Site): number {
++  const { inner, outer } = stripsOf(site);
++  return 2 * outer + inner;
++}
++
++/** A river so wide (cm) is never walled across here: of the 27 towns J896's study read on one wider than about 100 m none did it. */
++const NEVER_CROSSED_CM = 10_000;
++
++/**
++ * How far (cm) the square keeps from each water face (Q380): one step of the lattice, so that a street passes before it; from a river
++ * 100 m wide or wider at the deck nearest the nucleus, or that no deck leads over, the room of a wall and its quay, for such a river
++ * must bound the town and no wall can go over it (Q385).
++ */
++export function squareClearCm(site: Site): number[] {
++  const { spacingCm } = latticeSpacing(site);
++  return site.water.faces.map((ring) => {
++    let least = Infinity;
++    let width = Infinity;
++    for (const d of site.water.decks) {
++      const cm = distToSegment(site.centre, d.a, d.b);
++      if (cm < least && deckIn(ring, d)) [least, width] = [cm, distance(d.a, d.b)];
++    }
++    return width >= NEVER_CROSSED_CM ? wallClearCm(site) : spacingCm;
++  });
++}
++
++/**
++ * How far (cm) a square that is moved keeps from every bridge site: a through road's least radius and a wall's outer strip. The road
++ * over a bridge comes to it straight for that radius; with the square nearer before the deck no road could.
++ */
++export function deckClearCm(site: Site): number {
++  return site.tables.table('ways').num('through', 'minRadiusM') * 100 + stripsOf(site).outer;
++}
++
+ /** The squared distance between the sides of two rings. */
+ function ringGap2(a: readonly XY[], b: readonly XY[]): number {
+   let least = Infinity;
+@@ -343,13 +378,13 @@ function frontNodes(view: Lattice, contourEdges: LevelSet['contourEdges']): numb
+ }
+ 
+ /** The last walled stage as the terrain alone lays it: its view, and the front nodes of the level set of all the walled land together. */
+-export function lastFront(site: Site, lattice: Lattice, bank: Bank): { view: Lattice; quay: number; front: number[] } {
++export function lastFront(site: Site, lattice: Lattice, bank: Bank): { view: Lattice; quay: number; front: number[]; set: LevelSet } {
+   const last = lastWalled(site);
+   const quay = quayCm(site, last, false);
+   const view = walledView(lattice, bank, quay);
+   const field = fieldT(view, [], 1);
+   const set = levelSet(field, stageThreshold(field, walledHa(site, last) * HA_CM2).t);
+-  return { view, quay, front: frontNodes(view, set.contourEdges) };
++  return { view, quay, front: frontNodes(view, set.contourEdges), set };
+ }
+ 
+ /** What a walled stage at threshold `t` holds beyond the one river `off` is read from, whose bank `own` is the plaza's. */
+@@ -391,7 +426,7 @@ export function bankOf(site: Site, lattice: Lattice, dist: Float64Array): Banks
+   };
+   faces.forEach((_, i) => {
+     const wide = last > 0 && widths[i] >= riverLimitM * 100;
+-    const role = !wide ? 'crossed' : rooms[i] >= 2 * strips.outer + strips.inner ? 'wide' : 'near';
++    const role = !wide ? 'crossed' : rooms[i] >= wallClearCm(site) ? 'wide' : 'near';
+     roles.push({ widthM: widths[i] < Infinity ? Math.round(widths[i]) / 100 : null, role });
+   });
+   const withRole = (...of: RiverRole[]): number[] => roles.flatMap((r, i) => (of.includes(r.role) ? [i] : []));
+@@ -406,7 +441,7 @@ export function bankOf(site: Site, lattice: Lattice, dist: Float64Array): Banks
+   }
+ 
+   // The narrower ones, each by itself, with the wide ones shut: what would the stages hold beyond it?
+-  const narrow = last === 0 ? [] : withRole('crossed').filter((i) => widths[i] < riverLimitM * 100 && rooms[i] >= 2 * strips.outer + strips.inner);
++  const narrow = last === 0 ? [] : withRole('crossed').filter((i) => widths[i] < riverLimitM * 100 && rooms[i] >= wallClearCm(site));
+   if (narrow.length > 0) {
+     const field = fieldT(bank === null ? lattice : { ...lattice, graph: { ...lattice.graph, weights: bank.shut } }, [], 1);
+     const at = [...new Set([1, last])].map((k) => stageThreshold(field, walledHa(site, k) * HA_CM2).t);
+@@ -462,10 +497,26 @@ export interface BridgeSearch {
+   readonly front: readonly number[];
+   /** The first stage's pick contour, where the front is the last wall's: the pick stands where the way leaves it. */
+   readonly within?: Uint8Array;
++  /**
++   * A second look, where the first found no road (Q377): the land the stage takes (1). The way from the front to the deck may then use
++   * any ground of the plaza's bank outside it, not the quay alone, and as many front nodes are tried for the last wall as for the first.
++   */
++  readonly taken?: Uint8Array;
++  /** How far (cm) from a front node the deck may begin; default two lattice steps beyond the quay. */
++  readonly reachCm?: number;
+   /** route.nodes' limit, for each search. */
+   readonly limit: number;
+ }
+ 
++/** How far (cm) from a wall that stands back from the quay a deck may begin and still be the town's bridge, and what a second look's way to it may be longer than the straight one. */
++export const DECK_REACH_CM = 15_000;
++
++/** The inside nodes of a contour, open and clear of the plaza, by index: where a gate that stands back from the quay can open. */
++export function contourNodes(view: Lattice, set: Pick<LevelSet, 'contourEdges'>): number[] {
++  const reserved = new Set(view.reservedNodes);
++  return [...new Set(set.contourEdges.filter(([u]) => view.interior[u] === 1 && view.water[u] === 0 && !reserved.has(u)).map(([u]) => u))].sort((a, b) => a - b);
++}
++
+ /** The bridge's gate: its pick, its whole route, and the deck. */
+ export interface BridgeGate {
+   readonly pick: GatePick;
+@@ -480,9 +531,9 @@ export const frontOf = (view: Lattice, set: LevelSet): number[] => frontNodes(vi
+  * The gate a town has at its bridge (§4.2 S3 (4), (5); J896): of the bounding rivers' decks that lead from the plaza's bank to another
+  * and begin near the front, in the order of the way to them from the plaza, the first over which a road leads that S4 can lay: from the
+  * plaza to a front node, over the quay and the deck to a node 120 m beyond it, and on to the frame. `charged`: the nodes its searches
+- * labelled, whether or not one is found.
++ * labelled, whether or not one is found; `near`: the decks within reach, in the order they were tried.
+  */
+-export function bridgeOf(site: Site, s: BridgeSearch): { gate: BridgeGate | null; charged: number } {
++export function bridgeOf(site: Site, s: BridgeSearch): { gate: BridgeGate | null; charged: number; near: DeckSegment[] } {
+   const { lattice, dist, bank, view, quay, limit } = s;
+   const { points, water, interior, rim, spacingCm, graph } = lattice;
+   const n = points.length;
+@@ -512,14 +563,14 @@ export function bridgeOf(site: Site, s: BridgeSearch): { gate: BridgeGate | null
+     }
+     return best;
+   };
+-  const reach = quay + REACH_STEPS * spacingCm;
+-  const decks: { near: LatticePoint; far: LatticePoint; way: number }[] = [];
++  const reach = s.reachCm ?? quay + REACH_STEPS * spacingCm;
++  const decks: { deck: DeckSegment; near: LatticePoint; far: LatticePoint; way: number }[] = [];
+   for (const d of lattice.costs.water.decks) {
+     if (!bank.rivers.some((r) => deckIn(r.ring, d))) continue;
+     const [a, b] = [nearestDry(d.a), nearestDry(d.b)];
+     if (own[a] === own[b]) continue;
+     const [near, far, at] = own[a] === 1 ? [d.a, d.b, a] : [d.b, d.a, b];
+-    if (s.front.some((u) => distance(points[u], near) <= reach)) decks.push({ near, far, way: dist[at] });
++    if (s.front.some((u) => distance(points[u], near) <= reach)) decks.push({ deck: d, near, far, way: dist[at] });
+   }
+   decks.sort((p, q) => (p.way === q.way ? 0 : p.way - q.way) || p.near.x - q.near.x || p.near.y - q.near.y);
+ 
+@@ -561,15 +612,17 @@ export function bridgeOf(site: Site, s: BridgeSearch): { gate: BridgeGate | null
+       if (cm >= radius && cm <= 2 * radius + BARRED_SLACK_CM && insideTurningCircles(end, other, points[i], radius)) barred[i] = 1;
+     }
+     // The point the front nodes are ranked to lies on the land, the quay's width before the deck: there the road comes straight to it.
+-    const fronts = nearestFirst(s.front.filter((u) => barred[u] === 0), beyond(near, far, quay)).slice(0, s.within === undefined ? FRONT_TRIED : 1);
++    const fronts = nearestFirst(s.front.filter((u) => barred[u] === 0), beyond(near, far, quay)).slice(0, s.within === undefined || s.taken !== undefined ? FRONT_TRIED : 1);
+     const fars = nearestFirst(farBank.filter((i) => barred[i] === 0), beyond(far, near, 2 * radius)).filter((f) => f.cm <= AT_DECK * spacingCm).slice(0, FAR_TRIED);
+     if (fars.length === 0) continue;
+     const inland = shutAt(barred.map((x, i) => (x === 1 || own[i] === 0 || isClosed(view, i) ? 1 : 0)));
++    /** On a second look: a node so far aside that the way over it from `u` to the deck is 150 m longer than the straight one, a road round the town. */
++    const astray = (i: number, u: number): boolean => distance(points[i], points[u]) + distance(points[i], near) > distance(points[u], near) + DECK_REACH_CM;
+     const besideDeck = (i: number): boolean => distToSegment(points[i], near, far) <= spacingCm;
+     for (const { i: u } of fronts) {
+       const inn = search(roots.filter((r) => barred[r] === 0), [u], inland);
+       if (inn === null) continue;
+-      const quayside = shutAt(barred.map((x, i) => (x === 1 || (own[i] === 1 && i !== u && !isClosed(view, i)) ? 1 : 0)));
++      const quayside = shutAt(barred.map((x, i) => (x === 1 || (own[i] === 1 && i !== u && (s.taken === undefined ? !isClosed(view, i) : s.taken[i] === 1 || astray(i, u))) ? 1 : 0)));
+       const overDeck: StepFactor = (e, a, b) => (bank.shut[e] === Infinity && graph.weights[e] < Infinity && !(besideDeck(a) && besideDeck(b)) ? Infinity : quayside(e, a, b));
+       for (const { i: f } of fars) {
+         const over = search([u], [f], overDeck);
+@@ -609,9 +662,10 @@ export function bridgeOf(site: Site, s: BridgeSearch): { gate: BridgeGate | null
+             deck,
+           },
+           charged,
++          near: decks.map((d) => d.deck),
+         };
+       }
+     }
+   }
+-  return { gate: null, charged };
++  return { gate: null, charged, near: decks.map((d) => d.deck) };
+ }
+diff --git a/plat/packages/layout/src/siting/plaza.ts b/plat/packages/layout/src/siting/plaza.ts
+index 67ea8d5d..f56fff0f 100644
+--- a/plat/packages/layout/src/siting/plaza.ts
++++ b/plat/packages/layout/src/siting/plaza.ts
+@@ -6,8 +6,10 @@
+ // radius jitter; the polygon is scaled about the nucleus to the drawn area and snapped (§3.2 (7)).
+ import { dmath, type LatticePoint, type Stream } from '@plat/kernel';
+ import type { BaseRung } from '@plat/tables';
+-import { area2Of, compactnessOf, HA_CM2, latticeAt, PI, quot, type XY } from './geom.js';
+-import type { Plaza } from './types.js';
++import { segD2 } from '../enceinte/plane.js';
++import { area2Of, compactnessOf, HA_CM2, insideRing, latticeAt, PI, quot, type XY } from './geom.js';
++import { boxOf } from './lattice.js';
++import type { Plaza, WaterPlan } from './types.js';
+ 
+ /**
+  * §4.2 S3 (2)'s plaza area bands (ha) by rung — design values held here until M1's reservation rows (the tables'
+@@ -65,3 +67,57 @@ export function plaza(centre: LatticePoint, stream: Stream, opts: PlazaOptions =
+   const ring = raw.map((p) => latticeAt(centre.x + p.x * scale, centre.y + p.y * scale));
+   return { ring, areaCm2: Math.abs(area2Of(ring)) * 0.5, compactness: compactnessOf(ring), vertices: n };
+ }
++
++/** How far (cm) the square is looked for about the nucleus, and the step of the places tried. */
++const DRY_REACH_CM = 30_000;
++const DRY_STEP_CM = 100;
++
++/** The side of a ring after its corner `i`. */
++const sideOf = <T>(ring: readonly T[], i: number): readonly [T, T] => [ring[i], ring[i + 1 === ring.length ? 0 : i + 1]];
++
++/** The sides of the water faces, each with the distance (cm) a square keeps from it. */
++interface Shore {
++  readonly a: XY;
++  readonly b: XY;
++  readonly cm: number;
++}
++
++/** Does `ring` keep from every side of `shores` its distance, and hold no water and stand in none? `shores` may leave out sides too far to matter. */
++function standsDry(ring: readonly XY[], faces: readonly (readonly XY[])[], shores: readonly Shore[], cmOf: (s: Shore) => number): boolean {
++  for (const s of shores) for (let k = 0; k < ring.length; k += 1) if (segD2(...sideOf(ring, k), s.a, s.b) < cmOf(s) * cmOf(s)) return false;
++  return faces.every((face) => !insideRing(face, ring[0], true) && !insideRing(ring, face[0], true));
++}
++
++/**
++ * The square on dry ground (Q380): as drawn where it stands `clearCm` or more from every water face (one number a face); else moved whole, its shape and
++ * size kept, to the nearest place by whole metres within 300 m that does and is `deckCm` or more from every bridge site (of two as near the one
++ * farther south, then west). Where there is none, the nearest that keeps from the water alone; where none does, the nearest on dry ground; else as drawn.
++ */
++export function onDryGround(drawn: Plaza, water: WaterPlan, frame: readonly LatticePoint[], clearCm: readonly number[], deckCm: number): Plaza {
++  const { faces, decks } = water;
++  const shores: Shore[] = faces.flatMap((ring, f) => ring.map((_, i) => ({ a: sideOf(ring, i)[0], b: sideOf(ring, i)[1], cm: clearCm[f] })));
++  const asked = (s: Shore): number => s.cm;
++  if (standsDry(drawn.ring, faces, shores, asked)) return drawn;
++  const [x0, y0, x1, y1] = boxOf(drawn.ring);
++  const near = shores.filter((s) => {
++    const cm = DRY_REACH_CM + s.cm;
++    return Math.max(s.a.x, s.b.x) > x0 - cm && Math.min(s.a.x, s.b.x) < x1 + cm && Math.max(s.a.y, s.b.y) > y0 - cm && Math.min(s.a.y, s.b.y) < y1 + cm;
++  });
++  const offDecks = (ring: readonly XY[]): boolean => decks.every((d) => ring.every((_, k) => segD2(...sideOf(ring, k), d.a, d.b) >= deckCm * deckCm));
++  const steps = Math.floor(DRY_REACH_CM / DRY_STEP_CM);
++  const places: { x: number; y: number; d2: number }[] = [];
++  for (let y = -steps; y <= steps; y += 1) for (let x = -steps; x <= steps; x += 1) if (x * x + y * y <= steps * steps) places.push({ x, y, d2: x * x + y * y });
++  places.sort((a, b) => a.d2 - b.d2 || a.y - b.y || a.x - b.x);
++  let clear: LatticePoint[] | null = null;
++  let dry: LatticePoint[] | null = null;
++  for (const { x, y } of places) {
++    const ring = drawn.ring.map((p) => latticeAt(p.x + x * DRY_STEP_CM, p.y + y * DRY_STEP_CM));
++    if (!ring.every((p) => insideRing(frame, p))) continue;
++    if (standsDry(ring, faces, near, asked)) {
++      if (offDecks(ring)) return { ...drawn, ring };
++      clear ??= ring;
++    } else if (clear === null && dry === null && standsDry(ring, faces, near, () => 1)) dry = ring;
++  }
++  const kept = clear ?? dry;
++  return kept === null ? drawn : { ...drawn, ring: kept };
++}
+diff --git a/plat/packages/layout/src/siting/slice.ts b/plat/packages/layout/src/siting/slice.ts
+index 8e9bf4f3..6de2d08b 100644
+--- a/plat/packages/layout/src/siting/slice.ts
++++ b/plat/packages/layout/src/siting/slice.ts
+@@ -41,17 +41,19 @@
+ import { CONCERNS, err, ok, STAGES, type KernelResult, type LatticePoint } from '@plat/kernel';
+ import type { Destination, GateSite } from '@plat/model';
+ import { workLimitOf, loadWorkLimits } from '@plat/tables';
+-import { bankOf, bridgeOf, frontOf, frontShare, gatesByWater, landLattice, lastFront, lastWalled, movedBank, quayCm, walledView, type Bank, type BridgeGate, type RiverReport } from './bank.js';
++import { bankOf, bridgeOf, contourNodes, DECK_REACH_CM, deckClearCm, frontOf, frontShare, gatesByWater, landLattice, lastFront, lastWalled, movedBank, quayCm, squareClearCm, walledView, type Bank, type BridgeGate, type RiverReport } from './bank.js';
+ import { bendsOf, layCourses, meetAgain } from './course.js';
+ import { fieldT, stageThreshold, type FieldOptions } from './field.js';
+-import { clearPoint, GATE_CLEAR_CM, gateCount, gatePicks, gatesOnBoundary } from './gates.js';
++import { clearPoint, GATE_CLEAR_CM, gateCount, gatePicks, gatesOnBoundary, PICK_SLOPE_WEIGHT, pickCandidates } from './gates.js';
+ import { angularGap, bearingCdeg, distToSegment2, HA_CM2, quot } from './geom.js';
+ import { joinCourses } from './join.js';
+ import { buildLattice, inWater, nearShore, siteCosts } from './lattice.js';
+ import { levelSet, movedOutline, type LevelSetOptions } from './levelset.js';
+-import { plaza as drawPlaza } from './plaza.js';
++import { onDryGround, plaza as drawPlaza } from './plaza.js';
+ import { gateRoutes, plazaTree, rerouteOutside, resolveOffDecks } from './routes.js';
+-import { straighten } from './wide.js';
++import { servedStreets } from './streets.js';
++import { threaded } from './thread.js';
++import { distance, straighten } from './wide.js';
+ import type { Field, Gate, GatePick, GateRoute, GateRung, Lattice, LevelSet, S3Slice, Site, Threshold, UnservedRoute } from './types.js';
+ 
+ /** The slice's options: a requested N₁, requested bearings, the water pull, route.nodes' limit, F-WALL's attempts. */
+@@ -68,6 +70,10 @@ export interface SliceOptions {
+ /** F-WALL's re-draw cap (§4.2 S3 (7): "≤ 3 attempts"). */
+ export const GATE_REDRAWS = 3;
+ 
++/** How many places on the land side are tried for a pick that every re-draw left beside another gate, and how often one pick may take one. */
++export const FRESH_PLACES = 8;
++export const FRESH_DRAWS = 5;
++
+ /** How far from its route's lattice edge a gate's new point may stand (cm; `withGatesAt`). */
+ export const GATE_OFF_ROUTE_CM = 60;
+ 
+@@ -159,6 +165,24 @@ function nextPlace(lattice: Lattice, ranked: readonly number[], offered: Readonl
+   return next;
+ }
+ 
++/**
++ * The places on the land side a pick that would be dropped is drawn again to (Q370), the first choice first: of the contour's candidates
++ * those farther than `apartCm` from every place it was `tried` at and from every gate in `standing`, by the gap of their bearing to
++ * those gates less their slope, as the first draw scores them, each farther than `apartCm` from the ones before it.
++ */
++function freshPlaces(lattice: Lattice, candidates: readonly number[], tried: readonly number[], standing: readonly LatticePoint[], centre: LatticePoint, apartCm: number): number[] {
++  const { points } = lattice;
++  const bearing = (p: LatticePoint): number => bearingCdeg(p.x - centre.x, p.y - centre.y);
++  const gates = standing.map(bearing);
++  const far = (v: number, from: readonly LatticePoint[]): boolean => from.every((p) => distance(points[v], p) > apartCm);
++  const near = [...tried.map((v) => points[v]), ...standing];
++  const scored = candidates.filter((v) => far(v, near)).map((v) => ({ v, score: Math.min(18_000, ...gates.map((g) => angularGap(g, bearing(points[v])))) / 18_000 - PICK_SLOPE_WEIGHT * lattice.slope[v] }));
++  scored.sort((a, b) => b.score - a.score || a.v - b.v);
++  const out: number[] = [];
++  for (const { v } of scored) if (out.length < FRESH_PLACES && far(v, out.map((u) => points[u]))) out.push(v);
++  return out;
++}
++
+ /** The stage-1 regime's anisotropy a₁ (regimes.json's `a` of the first stage's regime; walled core 1.3). */
+ export function stageA(site: Site, k = 0): number {
+   return site.tables.table('regimes').num(site.land.regimes[k], 'a');
+@@ -196,12 +220,23 @@ interface Riverside {
+   readonly report: RiverReport | undefined;
+ }
+ 
+-/** The gate at the bridge of a river that bounds stage 1; where its wall does not reach one, of a river that bounds the last. */
+-function bridgeGate(site: Site, lattice: Lattice, dist: Float64Array, view: Lattice, bank: Bank, later: Bank | null, pickSet: LevelSet, limit: number): ReturnType<typeof bridgeOf> {
+-  const one = bridgeOf(site, { lattice, dist, bank, view, quay: quayCm(site, 1, bank.between), front: frontOf(view, pickSet), limit });
+-  if (one.gate !== null || later === null || lastWalled(site) < 2) return one;
+-  const two = bridgeOf(site, { lattice, dist, bank: later, ...lastFront(site, lattice, later), within: pickSet.selected, limit });
+-  return { gate: two.gate, charged: one.charged + two.charged };
++/**
++ * The gate at the bridge of a river that bounds stage 1; where its wall does not reach one, of a river that bounds the last. `again`:
++ * the second look (Q377), which lets the way run over any ground outside the stage and tries as many places at the last wall as at the
++ * first; and where neither wall comes to the quay at a deck, one that begins within 150 m of the first is taken from the wall nearest it.
++ */
++function bridgeGate(site: Site, lattice: Lattice, dist: Float64Array, view: Lattice, bank: Bank, later: Bank | null, pickSet: LevelSet, limit: number, again: boolean): ReturnType<typeof bridgeOf> {
++  const quay = quayCm(site, 1, bank.between);
++  const one = bridgeOf(site, { lattice, dist, bank, view, quay, front: frontOf(view, pickSet), limit, ...(again ? { taken: pickSet.selected } : {}) });
++  let found = one;
++  if (found.gate === null && later !== null && lastWalled(site) >= 2) {
++    const { set, ...last } = lastFront(site, lattice, later);
++    const two = bridgeOf(site, { lattice, dist, bank: later, ...last, within: pickSet.selected, limit, ...(again ? { taken: set.selected, reachCm: DECK_REACH_CM } : {}) });
++    found = { gate: two.gate, charged: one.charged + two.charged, near: [...one.near, ...two.near] };
++  }
++  if (found.gate !== null || !again) return found;
++  const three = bridgeOf(site, { lattice, dist, bank, view, quay, front: contourNodes(view, pickSet), taken: pickSet.selected, reachCm: DECK_REACH_CM, limit });
++  return { gate: three.gate, charged: found.charged + three.charged, near: [...found.near, ...three.near] };
+ }
+ 
+ /**
+@@ -213,27 +248,48 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+   const round = stageOneRound(site);
+   const areaCm2 = site.land.stagesHa[0] * HA_CM2;
+   const bearingHint = contourBearing(site);
+-  const thePlaza = drawPlaza(site.centre, site.stream(CONCERNS['reserve.plaza']), bearingHint === undefined ? { rung: site.rung } : { rung: site.rung, contourBearingCdeg: bearingHint });
++  const drawn = drawPlaza(site.centre, site.stream(CONCERNS['reserve.plaza']), bearingHint === undefined ? { rung: site.rung } : { rung: site.rung, contourBearingCdeg: bearingHint });
++  const thePlaza = site.water.faces.length === 0 ? drawn : onDryGround(drawn, site.water, site.frameRing, squareClearCm(site), deckClearCm(site));
+   const costs = siteCosts(site, [{ id: 'plaza:0', ring: thePlaza.ring, attach: thePlaza.ring }]);
+-  const lattice = buildLattice(site, costs, site.stream(CONCERNS.route));
+-  const limit = opts.routeNodesLimit ?? workLimitOf(loadWorkLimits().law('route.nodes'), { kind: 'stage', stage: STAGES.S3 }, { latticeNodes: lattice.points.length });
++  const solved = buildLattice(site, costs, site.stream(CONCERNS.route));
++  const limit = opts.routeNodesLimit ?? workLimitOf(loadWorkLimits().law('route.nodes'), { kind: 'stage', stage: STAGES.S3 }, { latticeNodes: solved.points.length });
+ 
+-  // The rivers that bound the town, and the lattices its first stage and its land roads then have.
+-  const whole = plazaTree(lattice);
+-  const { bank, later, report: rivers } = bankOf(site, lattice, whole.dist);
+-  const view = bank === null ? lattice : walledView(lattice, bank, quayCm(site, 1, bank.between));
+-  const land = bank === null ? lattice : landLattice(lattice, view);
+-
+-  // (4) The pick contour: stage 1's land in the terrain-only field (a = 1), then the nested picks.
+-  const pickField = fieldT(view, [], 1);
+-  const pickT = stageThreshold(pickField, areaCm2);
+-  const pickSet = levelSet(pickField, pickT.t);
++  /** The rivers that bound the town on the lattice `on`, the lattices its first stage and its land roads then have, (4)'s pick contour, N and the bridge's gate. */
+   const gateLaw = site.tables.table('walls');
+   const apartCm = gateLaw.num('gateLaw', 'apartM') * 100;
+   const nLand = opts.requestedN ?? gateCount(site.land.stagesHa[0], site.tables);
+-  const share = bank === null ? 0 : frontShare(pickSet, view);
+-  const n = bank === null || opts.requestedN !== undefined ? nLand : gatesByWater(nLand, share, gateLaw.num('gateLaw', 'waterfrontShare'));
+-  const { gate: bridge, charged: bridging } = bank === null || opts.picks !== undefined || n < 1 ? { gate: null, charged: 0 } : bridgeGate(site, lattice, whole.dist, view, bank, later, pickSet, limit);
++  let searched = 0;
++  const groundOf = (on: Lattice, again: boolean) => {
++    const whole = plazaTree(on);
++    const { bank, later, report: rivers } = bankOf(site, on, whole.dist);
++    const view = bank === null ? on : walledView(on, bank, quayCm(site, 1, bank.between));
++    const land = bank === null ? on : landLattice(on, view);
++    // (4) The pick contour: stage 1's land in the terrain-only field (a = 1), then the nested picks.
++    const pickField = fieldT(view, [], 1);
++    const pickSet = levelSet(pickField, stageThreshold(pickField, areaCm2).t);
++    const share = bank === null ? 0 : frontShare(pickSet, view);
++    const n = bank === null || opts.requestedN !== undefined ? nLand : gatesByWater(nLand, share, gateLaw.num('gateLaw', 'waterfrontShare'));
++    const found = bank === null || opts.picks !== undefined || n < 1 ? { gate: null, charged: 0, near: [] } : bridgeGate(site, on, whole.dist, view, bank, later, pickSet, limit, again);
++    searched += found.charged;
++    return { lattice: on, whole, bank, later, rivers, view, land, pickSet, share, n, bridge: found.gate, near: found.near };
++  };
++  let ground = groundOf(solved, false);
++  // A bounded town with no road over its river looks again, then over each deck in reach that the lattice has no way over (thread.ts).
++  if (ground.bank !== null && ground.bridge === null && opts.picks === undefined && ground.n >= 1) {
++    const second = groundOf(solved, true);
++    if (second.bridge !== null) ground = second;
++    else {
++      for (const deck of new Set(second.near)) {
++        const on = threaded(solved, deck);
++        const third = on === null ? null : groundOf(on, true);
++        if (third === null || third.bridge === null) continue;
++        ground = third;
++        break;
++      }
++    }
++  }
++  const { lattice, whole, bank, later, rivers, view, land, pickSet, share, n, bridge } = ground;
++  const bridging = searched;
+   const river: Riverside = { bank, later, view, land, bridge, report: rivers === undefined || bank === null ? rivers : { ...rivers, gates: { frontShare: share, nLand, n, bridge: bridge?.deck ?? 'none' } } };
+   const pickOpts = {
+     centre: site.centre,
+@@ -242,8 +298,8 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+     ...(bridge === null ? {} : { made: [bridge.pick.node] }),
+   };
+   // The bridge's gate is one of the N, its ordinal 0; the drawn ones count on from it.
+-  const drawn = opts.picks ?? gatePicks(pickSet, bridge === null ? n : n - 1, site.stream(CONCERNS['gate.pick']), pickOpts);
+-  let picks: GatePick[] = drawn.map((p) => ({ ...p, ordinal: bridge === null ? p.ordinal : p.ordinal + 1, ranked: [...p.ranked] }));
++  const firstPicks = opts.picks ?? gatePicks(pickSet, bridge === null ? n : n - 1, site.stream(CONCERNS['gate.pick']), pickOpts);
++  let picks: GatePick[] = firstPicks.map((p) => ({ ...p, ordinal: bridge === null ? p.ordinal : p.ordinal + 1, ranked: [...p.ranked] }));
+ 
+   // (5) – (7) with F-WALL's gate rungs and the reroute of a route that re-enters the stage after its gate.
+   const tree = bank === null ? whole : plazaTree(land);
+@@ -253,6 +309,8 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+   const attempts = new Map<number, number>();
+   // Per re-drawn pick, by its ordinal, the places of its ranked list it has been offered: its first is the pick itself.
+   const offered = new Map<number, Set<number>>();
++  /** Per pick, the places on the land side it has been given beyond its ranked ones. */
++  const fresh = new Map<number, number[]>();
+   const reroutes = new Map<number, number>();
+   // (7)'s deck rule: per re-solved route, the route as (5) solved it (T and the boundary read it), and its re-solves.
+   const solvedAs = new Map<number, GateRoute>();
+@@ -270,6 +328,44 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+     routes = [bridge.route, ...routes];
+     picks = [bridge.pick, ...picks];
+   }
++  /**
++   * The pick at `at` drawn again on the land side (Q370): the first of `freshPlaces` whose road leaves the stage as it stands farther
++   * than the gates' least distance from every gate in `standing`, at half the even spacing or more from each as `nextPlace` asks, and
++   * does not come back into it for good; where none keeps that spacing, the first that does all the rest. Null where none is left.
++   */
++  const drawAfresh = (at: number, beside: number, standing: readonly LatticePoint[], b: ReturnType<typeof boundaryOf>): GateRoute | null => {
++    const p = picks[at];
++    const been = fresh.get(p.ordinal) ?? [];
++    if (opts.picks !== undefined || been.length >= FRESH_DRAWS) return null;
++    const bearing = (q: LatticePoint): number => bearingCdeg(q.x - site.centre.x, q.y - site.centre.y);
++    let best: { route: GateRoute; to: number } | null = null;
++    const offers = [...(offered.get(p.ordinal) ?? [0])].map((i) => p.ranked[i]);
++    for (const to of freshPlaces(lattice, pickCandidates(pickSet, bank === null ? 0 : apartCm), [...offers, ...been], standing, site.centre, apartCm)) {
++      const moved = { ...p, node: to, at: lattice.points[to] };
++      const again = gateRoutes(tree, [moved], routeOpts);
++      work += again.charged;
++      if (again.routes.length === 0) continue;
++      const [route] = again.routes;
++      const [out] = gatesOnBoundary([route], b.threshold.t, b.set);
++      if (out === null || standing.some((g) => distance(g, out.at) <= apartCm)) continue;
++      if (route.nodes.slice(out.routeIndex + 1).some((v) => b.set.selected[v] === 1)) {
++        const round = rerouteOutside(land, route, out.routeIndex, b.set.selected, out.at, limit);
++        if (round === null) continue;
++        work += round.charged;
++      }
++      const spaced = standing.every((g) => angularGap(bearing(g), bearing(out.at)) * n >= 18_000);
++      if (spaced || best === null) best = { route, to };
++      if (spaced) break;
++    }
++    if (best === null) return null;
++    const { route, to } = best;
++    const attempt = (attempts.get(p.ordinal) ?? 0) + 1;
++    attempts.set(p.ordinal, attempt);
++    fresh.set(p.ordinal, [...been, to]);
++    rungs.push({ rung: 'redraw', ordinal: p.ordinal, with: beside, attempt, from: p.node, to });
++    picks = picks.map((q, i) => (i === at ? { ...p, node: to, at: lattice.points[to] } : q));
++    return route;
++  };
+   for (;;) {
+     const solvedRoutes = routes.map((r) => solvedAs.get(r.ordinal) ?? r);
+     const b = boundaryOf(view, solvedRoutes, routes, a1, areaCm2, round, opts.pull);
+@@ -298,6 +394,8 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+           picks = picks.map((q, i) => (i === at ? moved : q));
+         }
+       }
++      // Before it is dropped, a place on the land side whose road leaves the stage well apart from every gate that stands (Q370).
++      solved ??= drawAfresh(at, earlier, standing, b);
+       solvedAs.delete(later);
+       if (solved === null) {
+         rungs.push({ rung: 'drop', ordinal: later, with: earlier, attempt: 0, from: p.node, to: -1 });
+@@ -352,6 +450,14 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+         work += re.charged;
+         routes = routes.map((q) => (q.ordinal === r.ordinal ? re.route : q));
+         rerouted = true;
++      } else if (bridge === null || r.ordinal !== bridge.pick.ordinal) {
++        // No way round the stage: the gate is drawn again where its road does not come back (Q320, Q350).
++        const next = drawAfresh(picks.findIndex((q) => q.ordinal === r.ordinal), -1, b.gates.filter((q) => q !== null && q.ordinal !== r.ordinal).map((q) => (q as Gate).at), b);
++        if (next === null) continue;
++        solvedAs.delete(r.ordinal);
++        reroutes.set(r.ordinal, tried);
++        routes = routes.map((q) => (q.ordinal === r.ordinal ? next : q));
++        rerouted = true;
+       }
+     }
+     if (rerouted) continue;
+@@ -387,7 +493,9 @@ function finish(
+   const { selected } = b.set;
+   const overBridge = river.bridge === null ? undefined : river.bridge.pick.ordinal;
+   const laid = layCourses(land, settledRoutes, pinned.gates, { selected, picks: settledPicks, nearCm, limit, stands: overBridge });
+-  const { routes, gates } = joinCourses(land, laid.routes, laid.gates, { selected, picks: settledPicks, joinCm, bridge: overBridge });
++  const joined = joinCourses(land, laid.routes, laid.gates, { selected, picks: settledPicks, joinCm, bridge: overBridge });
++  // A street S4 would give up at a deck inside the stage is laid again (streets.ts).
++  const { routes, gates, charged: again } = servedStreets(land, joined.routes, joined.gates, { selected, radiusCm: site.tables.table('ways').num('primary', 'minRadiusM') * 100, bandCm: site.tables.table('terrain').num('crossing', 'searchBandM') * 100, limit });
+   // The lattice the roads lie on. What was read of the one they were solved on stands: no node beside the boundary moves.
+   const lattice = straighten(solvedOn, routes, selected);
+   // T over every deck, for the later stages; and stage 1's own, on its view of that lattice.
+@@ -417,7 +525,7 @@ function finish(
+     gateSites,
+     destinations,
+     report: {
+-      work: { 'route.nodes': work + laid.settled },
++      work: { 'route.nodes': work + laid.settled + again },
+       routeNodesLimit: limit,
+       gateRungs: rungs,
+       unserved,
+diff --git a/plat/packages/layout/src/siting/streets.ts b/plat/packages/layout/src/siting/streets.ts
+new file mode 100644
+index 00000000..f5a505fa
+--- /dev/null
++++ b/plat/packages/layout/src/siting/streets.ts
+@@ -0,0 +1,107 @@
++// A street from every gate to the square (§4.2 S3 (7), §4.3; Q380; M0-c-01). Inside the stage a gate's street may cross a river the walls
++// cross. S3 lays it by cost, and S4 gives a street up whose road comes to a deck from the side, or out of it, inside the class's turning
++// circle, or that touches the water off the deck. The gate then stands without a way to the square. So each street is read here by S4's
++// own ladder; where that finds no way, not over another deck either, its way from the square to the nodes its gate's corridor holds is laid again inside the stage, the nodes
++// about the deck that no approach may pass kept off (as bank.ts does for the bridge's gate), then without that deck. The boundary, the
++// field T and the gate stay. Where no way holds, the street stands as it was and S4 reports it by name.
++import { meetsWaterOff, waterSides } from '../backbone/commit.js';
++import { approachUsable, crossingsOf, insideTurningCircles, routeGraph, routeLadder, type Crossing, type RouteGraph } from '../backbone/route.js';
++import { distToSegment } from './geom.js';
++import { outwardHeuristic, WorkLimitReached } from './routes.js';
++import type { DeckSegment, Gate, GateRoute, Lattice } from './types.js';
++import { costAlong, distance, leastCourse, shutAt, straighten, trueMiddles, type StepFactor } from './wide.js';
++
++/** The nodes before its gate that a street keeps: S4 holds them through the wall's strips. */
++const HELD_NODES = 4;
++/** How much farther than two radii an approach is kept clear (cm). */
++const BARRED_SLACK_CM = 100;
++
++/** What `servedStreets` reads: the stage's selection, the main streets' least radius (cm), the reach of S4's search for another deck, route.nodes' limit. */
++export interface StreetOptions {
++  readonly selected: Uint8Array;
++  readonly radiusCm: number;
++  /** How far from a deck S4 looks for another (cm; terrain.json's `crossing.searchBandM`). */
++  readonly bandCm: number;
++  readonly limit: number;
++}
++
++/** The routes with every inner street S4 would give up laid again where a way holds; `gates` with their places in them; `charged`: the nodes searched. */
++export function servedStreets(solvedOn: Lattice, routes: readonly GateRoute[], gates: readonly Gate[], opts: StreetOptions): { routes: GateRoute[]; gates: Gate[]; charged: number } {
++  const { selected, radiusCm, bandCm, limit } = opts;
++  const out = routes.slice();
++  const placed = gates.slice();
++  if (solvedOn.costs.water.decks.length === 0) return { routes: out, gates: placed, charged: 0 };
++  const { points } = solvedOn;
++  const shores = waterSides(solvedOn.costs.water.faces);
++  const first = routeGraph(solvedOn);
++  let charged = 0;
++  /** The router's graph on the lattice the roads of `all` lie on. */
++  const lying = (all: readonly GateRoute[]): RouteGraph => ({ ...first, lattice: straighten(solvedOn, all, selected) });
++  /** The crossings of a street S4 cannot lay as they are. */
++  const failing = (rg: RouteGraph, nodes: readonly number[]): Crossing[] => {
++    const over = crossingsOf(first, nodes);
++    return over.filter((c) => !approachUsable(rg, nodes, c, radiusCm) || meetsWaterOff(rg.lattice.points[nodes[c.before]], c.entry, shores, [c.entry]) || meetsWaterOff(c.exit, rg.lattice.points[nodes[c.after]], shores, [c.exit]));
++  };
++  placed.forEach((gate, i) => {
++    const at = out.findIndex((r) => r.ordinal === gate.ordinal);
++    const r = out[at];
++    const inner = r.nodes.slice(0, gate.routeIndex + 1);
++    if (crossingsOf(first, inner).length === 0) return;
++    const now = lying(out);
++    let bad = failing(now, inner).map((c) => c.deck);
++    if (bad.length === 0) return;
++    const keep = Math.max(0, gate.routeIndex - HELD_NODES);
++    const held = r.nodes.slice(keep + 1);
++    // S4's own ladder first: a street it lays over another deck by itself is no fault.
++    const mask = selected.slice();
++    for (const v of inner.slice(keep + 1)) mask[v] = 0;
++    const work = { n: 0 };
++    const own = routeLadder(now, [inner[0]], [inner[keep]], { class: 'primary', radiusCm: () => radiusCm, searchBandCm: bandCm, route: '', mask, nodeLimit: limit }, [], work, inner.slice(0, keep + 1));
++    charged += work.n;
++    if (own.ok && own.value !== null) return;
++    const told: DeckSegment[] = [];
++    // First each deck that failed with its approaches kept clear, then without it: each failing deck takes both steps once.
++    const without: DeckSegment[] = [];
++    for (let tries = 0; tries < 6; tries += 1) {
++      for (const d of bad) (told.includes(d) ? without : told).push(d);
++      const closed = new Uint8Array(points.length);
++      for (let v = 0; v < closed.length; v += 1) {
++        if (selected[v] !== 1) closed[v] = 1;
++        else if (solvedOn.water[v] === 0) {
++          for (const d of told) {
++            const [end, other] = distance(points[v], d.a) <= distance(points[v], d.b) ? [d.a, d.b] : [d.b, d.a];
++            const cm = distance(points[v], end);
++            if (cm >= radiusCm && cm <= 2 * radiusCm + BARRED_SLACK_CM && insideTurningCircles(end, other, points[v], radiusCm)) closed[v] = 1;
++          }
++        }
++      }
++      for (const v of held) closed[v] = 1;
++      const open = shutAt(closed);
++      const beside = (d: DeckSegment, v: number): boolean => distToSegment(points[v], d.a, d.b) <= solvedOn.spacingCm;
++      const factor: StepFactor = (e, u, v) => (first.deckOf[e] !== -1 && without.some((d) => first.decks[first.deckOf[e]].id === d.id || (beside(d, u) && beside(d, v))) ? Infinity : open(e, u, v));
++      const roots = solvedOn.attachNodes[0].filter((v) => closed[v] === 0);
++      if (closed[r.nodes[keep]] === 1 || roots.length === 0) return;
++      const search = outwardHeuristic(solvedOn, points[r.nodes[keep]], limit);
++      let way;
++      try {
++        way = leastCourse(solvedOn, roots, [r.nodes[keep]], search.h, factor);
++      } catch (e) {
++        if (!(e instanceof WorkLimitReached)) throw e;
++        way = null;
++      }
++      charged += search.count;
++      if (way === null) return;
++      const nodes = [...way.nodes, ...held];
++      const attachIndex = solvedOn.attachNodes[0].indexOf(nodes[0]);
++      const routeIndex = gate.routeIndex - keep + way.nodes.length - 1;
++      const next: GateRoute = { ...r, attach: solvedOn.costs.reservations[0].attach[attachIndex], attachIndex, nodes, middles: trueMiddles(solvedOn, nodes, [...way.middles, ...r.middles]), pickAt: Math.min(Math.max(0, r.pickAt - keep + way.nodes.length - 1), routeIndex), cost: costAlong(solvedOn, nodes) };
++      const all = out.map((q, k) => (k === at ? next : q));
++      bad = failing(lying(all), nodes.slice(0, routeIndex + 1)).map((c) => c.deck);
++      if (bad.length > 0) continue;
++      out[at] = next;
++      placed[i] = { ...gate, routeIndex };
++      return;
++    }
++  });
++  return { routes: out, gates: placed, charged };
++}
+diff --git a/plat/packages/layout/src/siting/thread.ts b/plat/packages/layout/src/siting/thread.ts
+new file mode 100644
+index 00000000..bf10b707
+--- /dev/null
++++ b/plat/packages/layout/src/siting/thread.ts
+@@ -0,0 +1,114 @@
++// A way over a deck for the lattice (§4.3 *Decks*; C-0076; Q377, Q371; M0-c-01). An edge crosses water only along a deck: both ends within
++// one spacing of it and within 30 degrees of its line. A deck that lies between two of the lattice's six directions, or whose nodes the
++// jitter has put aside, can have no such chain of edges from bank to bank: then no road can take the bridge, whatever its cost. For the
++// bridge a bounded town asks for, the nodes of the chain that lies nearest the deck are laid onto its line: a dry one on either bank and
++// the wet ones between. Their edges are asked again by §4.3's own rule; no other node moves.
++import type { LatticePoint } from '@plat/kernel';
++import { latticeAt, quot, type XY } from './geom.js';
++import { edgeCost, inWater, meetsWater } from './lattice.js';
++import type { DeckSegment, Lattice } from './types.js';
++import { distance } from './wide.js';
++
++/** The area (cm²) under which no triangle of the lattice falls when a node moves (as `straighten`'s). */
++const LEAST_TRIANGLE_CM2 = 500_000;
++/** A node this many spacings beside the deck's line, or beyond its ends, may be laid onto it; the least step along the line, in spacings. */
++const ASIDE = 0.8;
++const BEYOND = 2;
++const LEAST_STEP = 0.4;
++
++/** A dry end of the chain stands at most so many spacings before the deck: §4.3 asks both ends of an edge within one. */
++const AT_END = 0.95;
++
++/** The direction back along the edge in direction `d`. */
++const back = (d: number): number => (d < 3 ? d + 3 : d - 3);
++
++/** The nodes of the chain nearest the deck's line, in order along it, and each one's place on the line (cm from `deck.a`); null where there is none. */
++function chainAt(lattice: Lattice, deck: DeckSegment): { nodes: number[]; at: number[] } | null {
++  const { points, adjacency, water, interior, spacingCm } = lattice;
++  const cm = distance(deck.a, deck.b);
++  const [ux, uy] = [quot(deck.b.x - deck.a.x, cm, 'length', 'a deck\'s line'), quot(deck.b.y - deck.a.y, cm, 'length', 'a deck\'s line')];
++  const along = new Map<number, { t: number; off2: number }>();
++  // The square's own nodes stay: its attach points are read at them.
++  const kept = new Set([...lattice.reservedNodes, ...lattice.attachNodes.flat()]);
++  points.forEach((p, v) => {
++    if (interior[v] !== 1 || kept.has(v)) return;
++    const [x, y] = [p.x - deck.a.x, p.y - deck.a.y];
++    const t = x * ux + y * uy;
++    const off = x * uy - y * ux;
++    if (t >= -BEYOND * spacingCm && t <= cm + BEYOND * spacingCm && Math.abs(off) <= ASIDE * spacingCm) along.set(v, { t, off2: off * off });
++  });
++  // Over the nodes in their order along the line, the least sum of squared moves that reaches each.
++  const order = [...along.keys()].sort((a, b) => (along.get(a) as { t: number }).t - (along.get(b) as { t: number }).t || a - b);
++  const best = new Map<number, { sum: number; from: number }>();
++  let end = -1;
++  for (const v of order) {
++    const { t, off2 } = along.get(v) as { t: number; off2: number };
++    const dry = water[v] === 0;
++    if (dry && t < 0) best.set(v, { sum: off2, from: -1 });
++    else {
++      let least: { sum: number; from: number } | null = null;
++      for (let d = 0; d < 6; d += 1) {
++        const u = adjacency[6 * v + d];
++        const was = u === -1 ? undefined : best.get(u);
++        if (was === undefined || t - (along.get(u) as { t: number }).t < LEAST_STEP * spacingCm || (water[u] === 0 && (along.get(u) as { t: number }).t > cm)) continue;
++        if (least === null || was.sum + off2 < least.sum) least = { sum: was.sum + off2, from: u };
++      }
++      if (least === null) continue;
++      if (dry && t <= cm) continue;
++      if (!dry && t > cm) continue;
++      best.set(v, least);
++      if (dry && (end === -1 || least.sum < (best.get(end) as { sum: number }).sum)) end = v;
++    }
++  }
++  if (end === -1) return null;
++  const nodes: number[] = [];
++  for (let v = end; v !== -1; v = (best.get(v) as { from: number }).from) nodes.push(v);
++  nodes.reverse();
++  return { nodes, at: nodes.map((v) => Math.min(Math.max((along.get(v) as { t: number }).t, -AT_END * spacingCm), cm + AT_END * spacingCm)) };
++}
++
++/** The lattice with a chain of its nodes laid onto the deck's line; null where no chain is near or a triangle beside it would fold. The lattice given is not written. */
++export function threaded(lattice: Lattice, deck: DeckSegment): Lattice | null {
++  const chain = chainAt(lattice, deck);
++  if (chain === null) return null;
++  const { adjacency, slot, graph } = lattice;
++  const cm = distance(deck.a, deck.b);
++  const points = lattice.points.slice();
++  chain.nodes.forEach((v, k) => (points[v] = latticeAt(deck.a.x + quot(chain.at[k] * (deck.b.x - deck.a.x), cm, 'length', 'a place on a deck\'s line'), deck.a.y + quot(chain.at[k] * (deck.b.y - deck.a.y), cm, 'length', 'a place on a deck\'s line'))));
++  const twiceArea = (a: XY, b: XY, c: XY): number => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
++  for (const v of chain.nodes) for (let d = 0; d < 6; d += 1) if (twiceArea(points[v], points[adjacency[6 * v + d]], points[adjacency[6 * v + (d === 5 ? 0 : d + 1)]]) < 2 * LEAST_TRIANGLE_CM2) return null;
++
++  const weights = Float64Array.from(graph.weights);
++  const length = lattice.length.slice();
++  const water = lattice.water.slice();
++  const xy = graph.xy?.slice();
++  const long = lattice.long === undefined ? undefined : { ...lattice.long, to: lattice.long.to.slice(), weight: lattice.long.weight.slice() };
++  let { minCostPerCm } = lattice;
++  const moved = new Set(chain.nodes);
++  for (const v of chain.nodes) {
++    const p = points[v] as LatticePoint;
++    water[v] = inWater(lattice, p) ? 1 : 0;
++    if (xy !== undefined) [xy[2 * v], xy[2 * v + 1]] = [p.x, p.y];
++    for (let d = 0; d < 6; d += 1) {
++      const u = adjacency[6 * v + d];
++      const [e, f] = [slot[6 * v + d], slot[6 * u + back(d)]];
++      const l = distance(p, points[u]);
++      // The level price of the edge as it lies now: what it cost stands where it was open and still is; over the deck it is that price.
++      const now = edgeCost(lattice.costs, p, points[u], 0, 0, lattice.spacingCm);
++      const w = now === Infinity ? Infinity : weights[e] < Infinity ? weights[e] : meetsWater(lattice, p, points[u]) ? now : Infinity;
++      for (const q of [e, f]) [length[q], weights[q]] = [l, w];
++      if (w < Infinity) minCostPerCm = Math.min(minCostPerCm, quot(w, l, 'length', 'cost per cm'));
++    }
++  }
++  if (long !== undefined) {
++    // No long step passes or ends at a node that has moved: its price was read where the node lay.
++    for (let q = 0; q < long.to.length; q += 1) {
++      const u = Math.floor(q / 6);
++      const d = q - 6 * u;
++      if (long.to[q] === -1 || ![u, long.to[q], adjacency[q], adjacency[6 * u + (d === 5 ? 0 : d + 1)]].some((v) => moved.has(v))) continue;
++      long.to[q] = -1;
++      long.weight[q] = Infinity;
++    }
++  }
++  return { ...lattice, points, water, length, minCostPerCm, graph: { ...graph, weights, ...(xy === undefined ? {} : { xy }) }, long };
++}
+diff --git a/plat/packages/layout/src/siting/types.ts b/plat/packages/layout/src/siting/types.ts
+index 150755d3..bd76bfcd 100644
+--- a/plat/packages/layout/src/siting/types.ts
++++ b/plat/packages/layout/src/siting/types.ts
+@@ -254,7 +254,7 @@ export interface GateRung {
+   ordinal: number;
+   /** The pick ordinal whose gate it stood too near to (−1 for a reroute). */
+   with: number;
+-  /** The re-draw's or reroute's attempt (1 … 3); 0 for a drop. */
++  /** The re-draw's attempt (1 … 3, beyond them its places on the land side) or the reroute's (1 … 3); 0 for a drop. */
+   attempt: number;
+   /** The pick node (re-draw, drop) or the route's old rim node (reroute). */
+   from: number;
