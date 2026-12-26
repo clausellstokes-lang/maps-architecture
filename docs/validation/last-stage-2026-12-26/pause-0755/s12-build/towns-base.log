@@ -1,0 +1,150 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-c-03-s12/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -21698364 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-21698364 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/edge-towns.test.ts (8 tests | 7 failed) 163979ms
+   ❯ no main road runs along the map's edge (c-03 S12) (8)
+     × flat CITY 52: none for 60 m or more (way:3 before: 221 m), every loose end on the frame, as many roads and gates as before 12834ms
+     × river CITY 55: none for 60 m or more (way:9 before: 582 m), every loose end on the frame, as many roads and gates as before 25986ms
+     × flat CITY 19: none for 60 m or more (way:3 before: 172 m), every loose end on the frame, as many roads and gates as before 25785ms
+     × river CITY 21: none for 60 m or more (way:70 before: 410 m), every loose end on the frame, as many roads and gates as before 25787ms
+     × flat CITY 13: none for 60 m or more (way:24 before: 486 m), every loose end on the frame, as many roads and gates as before 18312ms
+     × flat CITY 9: none for 60 m or more (way:20 before: 353 m), every loose end on the frame, as many roads and gates as before 21841ms
+     × river CITY 76: way:101 comes to the edge on one even slant, 73 m within 60 m of it, and is the same line as before; no other road runs beside it 10501ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/edge-towns.test.ts > no main road runs along the map's edge (c-03 S12) > flat CITY 52: none for 60 m or more (way:3 before: 221 m), every loose end on the frame, as many roads and gates as before
+ FAIL  |layout| test/backbone/edge-towns.test.ts > no main road runs along the map's edge (c-03 S12) > flat CITY 19: none for 60 m or more (way:3 before: 172 m), every loose end on the frame, as many roads and gates as before
+AssertionError: expected [ 'way:3' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "way:3",
++ ]
+
+ ❯ test/backbone/edge-towns.test.ts:73:23
+     71|   ] as const)('%s CITY %i: none for 60 m or more (%s before: %i m), ev…
+     72|     const t = townOf(kind, seed);
+     73|     expect(beside(t)).toEqual([]);
+       |                       ^
+     74|     expect(looseOff(t)).toEqual([]);
+     75|     expect(byStage(t)).toEqual(roads);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |layout| test/backbone/edge-towns.test.ts > no main road runs along the map's edge (c-03 S12) > river CITY 55: none for 60 m or more (way:9 before: 582 m), every loose end on the frame, as many roads and gates as before
+AssertionError: expected [ 'way:9' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "way:9",
++ ]
+
+ ❯ test/backbone/edge-towns.test.ts:73:23
+     71|   ] as const)('%s CITY %i: none for 60 m or more (%s before: %i m), ev…
+     72|     const t = townOf(kind, seed);
+     73|     expect(beside(t)).toEqual([]);
+       |                       ^
+     74|     expect(looseOff(t)).toEqual([]);
+     75|     expect(byStage(t)).toEqual(roads);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |layout| test/backbone/edge-towns.test.ts > no main road runs along the map's edge (c-03 S12) > river CITY 21: none for 60 m or more (way:70 before: 410 m), every loose end on the frame, as many roads and gates as before
+AssertionError: expected [ 'way:70' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "way:70",
++ ]
+
+ ❯ test/backbone/edge-towns.test.ts:73:23
+     71|   ] as const)('%s CITY %i: none for 60 m or more (%s before: %i m), ev…
+     72|     const t = townOf(kind, seed);
+     73|     expect(beside(t)).toEqual([]);
+       |                       ^
+     74|     expect(looseOff(t)).toEqual([]);
+     75|     expect(byStage(t)).toEqual(roads);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |layout| test/backbone/edge-towns.test.ts > no main road runs along the map's edge (c-03 S12) > flat CITY 13: none for 60 m or more (way:24 before: 486 m), every loose end on the frame, as many roads and gates as before
+AssertionError: expected [ 'way:24' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "way:24",
++ ]
+
+ ❯ test/backbone/edge-towns.test.ts:73:23
+     71|   ] as const)('%s CITY %i: none for 60 m or more (%s before: %i m), ev…
+     72|     const t = townOf(kind, seed);
+     73|     expect(beside(t)).toEqual([]);
+       |                       ^
+     74|     expect(looseOff(t)).toEqual([]);
+     75|     expect(byStage(t)).toEqual(roads);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |layout| test/backbone/edge-towns.test.ts > no main road runs along the map's edge (c-03 S12) > flat CITY 9: none for 60 m or more (way:20 before: 353 m), every loose end on the frame, as many roads and gates as before
+AssertionError: expected [ 'way:17', 'way:20' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "way:17",
++   "way:20",
++ ]
+
+ ❯ test/backbone/edge-towns.test.ts:73:23
+     71|   ] as const)('%s CITY %i: none for 60 m or more (%s before: %i m), ev…
+     72|     const t = townOf(kind, seed);
+     73|     expect(beside(t)).toEqual([]);
+       |                       ^
+     74|     expect(looseOff(t)).toEqual([]);
+     75|     expect(byStage(t)).toEqual(roads);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |layout| test/backbone/edge-towns.test.ts > no main road runs along the map's edge (c-03 S12) > river CITY 76: way:101 comes to the edge on one even slant, 73 m within 60 m of it, and is the same line as before; no other road runs beside it
+AssertionError: expected [ 'way:13', 'way:101' ] to deeply equal [ 'way:101' ]
+
+- Expected
++ Received
+
+  [
++   "way:13",
+    "way:101",
+  ]
+
+ ❯ test/backbone/edge-towns.test.ts:88:23
+     86|   it('river CITY 76: way:101 comes to the edge on one even slant, 73 m…
+     87|     const t = townOf('river', 76);
+     88|     expect(beside(t)).toEqual(['way:101']);
+       |                       ^
+     89|     expect(looseOff(t)).toEqual([]);
+     90|     expect(byStage(t)).toEqual([16, 5, 0]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 1 passed (8)
+   Start at  07:17:18
+   Duration  168.01s (tests 98%, transform 2%)
+

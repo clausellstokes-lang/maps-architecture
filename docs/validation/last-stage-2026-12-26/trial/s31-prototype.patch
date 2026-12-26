@@ -1,0 +1,82 @@
+diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
+index 6e57f7b96..122c9f969 100644
+--- a/plat/packages/layout/src/growth/boundary.ts
++++ b/plat/packages/layout/src/growth/boundary.ts
+@@ -610,6 +610,32 @@ export interface BoundaryCrossing {
+   readonly bearingCdeg: number;
+ }
+ 
++/** The height of a row of an outline's sides (cm). */
++const ROW_CM = 10_000;
++
++/** The sides of a closed outline by rows of height: the sides, by their place, that may meet the heights `lo` to `hi`, each once, in order. */
++function sideRows(outline: readonly XY[]): (lo: number, hi: number) => readonly number[] {
++  const n = outline.length;
++  const rowOf = (y: number): number => Math.floor(quot(y, ROW_CM, 'length', 'row of an outline'));
++  const rows = new Map<number, number[]>();
++  for (let i = 0; i < n; i += 1) {
++    const c = outline[i];
++    const d = outline[i + 1 === n ? 0 : i + 1];
++    for (let r = rowOf(Math.min(c.y, d.y)); r <= rowOf(Math.max(c.y, d.y)); r += 1) {
++      const l = rows.get(r);
++      if (l === undefined) rows.set(r, [i]);
++      else l.push(i);
++    }
++  }
++  return (lo, hi) => {
++    const [r0, r1] = [rowOf(lo), rowOf(hi)];
++    if (r0 === r1) return rows.get(r0) ?? [];
++    const seen = new Set<number>();
++    for (let r = r0; r <= r1; r += 1) for (const i of rows.get(r) ?? []) seen.add(i);
++    return [...seen].sort((a, b) => a - b);
++  };
++}
++
+ /**
+  * Every crossing of the ways' lines with the closed outline (§4.4 S5b: "the existing arterials … cross the new
+  * boundary c times on ground part 0"; M0 has no raised way), in way order then along each way; two crossings closer
+@@ -618,6 +644,7 @@ export interface BoundaryCrossing {
+ export function boundaryCrossings(outline: readonly XY[], lines: readonly WayLine[], centre: XY): BoundaryCrossing[] {
+   const out: BoundaryCrossing[] = [];
+   const n = outline.length;
++  const rows = sideRows(outline);
+   for (const line of lines) {
+     const mine: BoundaryCrossing[] = [];
+     for (const run of line.runs) {
+@@ -625,7 +652,7 @@ export function boundaryCrossings(outline: readonly XY[], lines: readonly WayLin
+         const a = run.points[j];
+         const b = run.points[j + 1];
+         const hits: BoundaryCrossing[] = [];
+-        for (let i = 0; i < n; i += 1) {
++        for (const i of rows(Math.min(a.y, b.y), Math.max(a.y, b.y))) {
+           const c = outline[i];
+           const d = outline[i + 1 === n ? 0 : i + 1];
+           if (Math.max(a.x, b.x) < Math.min(c.x, d.x) || Math.min(a.x, b.x) > Math.max(c.x, d.x) || Math.max(a.y, b.y) < Math.min(c.y, d.y) || Math.min(a.y, b.y) > Math.max(c.y, d.y)) continue;
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index 699270128..026939d69 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -825,7 +825,12 @@ interface NodeGrid {
+   cellOf(x: number, y: number): [number, number];
+ }
+ 
++/** The grid of each lattice, kept with it. */
++const GRIDS = new WeakMap<Lattice, NodeGrid>();
++
+ function nodeGrid(lattice: Lattice): NodeGrid {
++  const kept = GRIDS.get(lattice);
++  if (kept !== undefined) return kept;
+   const s = lattice.spacingCm;
+   const f = lattice.frame;
+   const cols = Math.ceil(quot(f.maxX - f.minX, s, 'length', 'grid')) + 1;
+@@ -839,7 +844,9 @@ function nodeGrid(lattice: Lattice): NodeGrid {
+     if (l === undefined) buckets.set(key, [i]);
+     else l.push(i);
+   }
+-  return { cols, buckets, cellOf };
++  const grid = { cols, buckets, cellOf };
++  GRIDS.set(lattice, grid);
++  return grid;
+ }
+ 
+ /** Every lattice edge that meets one of the segments made impassable in `weights` (S5b's roads never cross a way). */

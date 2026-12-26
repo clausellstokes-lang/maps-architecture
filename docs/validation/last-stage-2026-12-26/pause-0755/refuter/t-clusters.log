@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/ref-wt/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 91897404 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=91897404 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/clusters.test.ts (25 tests | 2 failed) 5200ms
+   ❯ on a round town with four gate roads (10)
+     × a side lane that leaves its road inside a suburb has its plots 60 m or more beyond that suburb's flank 135ms
+   ❯ the ground and the lanes (4)
+     × a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too 279ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > on a round town with four gate roads > a side lane that leaves its road inside a suburb has its plots 60 m or more beyond that suburb's flank
+TypeError: Cannot read properties of undefined (reading 'kind')
+ ❯ test/growth/s5ab/clusters.test.ts:245:15
+    243|     const wide = [P(WALLED_CM - 5_000, -9_000), P(WALLED_CM + 41_000, …
+    244|     const [c] = clusters(g, { outline: wide, draw: block([{ kind: KIND…
+    245|     expect([c.kind, c.road]).toEqual(['gate', 'way:0']);
+       |               ^
+    246|     expect(apart(c.ring, wide)).toBeGreaterThanOrEqual(6_000 - 1);
+    247|     expect(apart(c.ring, wide)).toBeLessThan(6_600);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/growth/s5ab/clusters.test.ts > the ground and the lanes > a lane keeps 30 m from every lane given before it, a row's or a cluster's, and the plots do too
+TypeError: Cannot read properties of undefined (reading 'lanes')
+ ❯ test/growth/s5ab/clusters.test.ts:336:24
+    334|     const rows: Row[] = [{ kind: KIND.gate, road: 0.1, at: 0.9, turn: …
+    335|     const [alone] = clusters(g, { outline: wide, draw: block(rows) }).…
+    336|     const bare = alone.lanes[0].line;
+       |                        ^
+    337|     // A given lane beside its bare part, 25 m or 35 m off it, up to w…
+    338|     const beside = (cm: number): GivenLane => ({ line: [P(bare[0].x + …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 23 passed (25)
+   Start at  06:14:45
+   Duration  10.16s (tests 52%, transform 35%, import 12%)
+
+  Transform  |layout| transforming modules took 3.54s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

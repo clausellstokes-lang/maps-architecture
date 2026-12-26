@@ -1,0 +1,17 @@
+hook 20 self
+hook 26 self
+hook 30 null
+point 20 from a side self
+short first step 10 cm null
+short first step 100 cm, sharp back self
+short first step 100 cm, back at 3 deg null
+short first 30 cm then back square null
+short first 50 cm, back 150 deg self
+l4 w 240 x 260 parts 246.70898690309195 far ha 5.85 long null
+l4 w 250 x 260 parts 246.70898690309195 far ha 5.68 long null
+l4 w 250 x 267 parts 246.7631134908285 far ha 4.01 long null
+l4 w 250 x 273 parts 247.9538984210321 far ha 2.44 long null
+l4 w 250 x 281 parts 246.70898690309195 far ha 3.79 long null
+l4 w 260 x 260 parts 246.70898690309195 far ha 5.63 long null
+l4 w 260 x 273 parts 245.788834911571,2.1650635094610964 far ha 2.17 long null
+l4 w 270 x 260 parts 241.40458130491226,5.304405598179686 far ha 5.30 long null

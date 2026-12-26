@@ -1,0 +1,40 @@
+river 30
+edged: barred 16 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 1555@1.00 371@0.65 313@0.42 426@0.27 99@0.18 119@0.12 51@0.08 0@0.00 capped false
+edged: barred 16 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 1526@1.00 360@0.65 352@0.42 415@0.27 99@0.18 131@0.12 58@0.08 0@0.00 capped false
+ row 1 gate step 26 STANDS
+ row 4 STOPPED: would stand 28 steps on
+ row 8 STOPPED: would stand 5 steps on
+ row 11 gate step 16 STANDS
+ row 12 STOPPED: would stand 29 steps on
+ row 14 STOPPED: would stand 30 steps on
+ row 15 wedge step 0 STANDS
+edged: barred 23 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 1414@1.00 326@0.65 321@0.42 386@0.27 92@0.18 127@0.12 53@0.08 0@0.00 capped false
+flat 21
+edged: barred 10 chosen all the same 0 unchosen with 3+ chosen neighbours 1 tails left 0 in 0 wet; cells by road 2352@1.00 415@0.42 240@0.17 84@0.07 0@0.00 0@0.00 0@0.00 0@0.00 capped false
+edged: barred 11 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 2339@1.00 403@0.42 270@0.17 82@0.07 0@0.00 0@0.00 0@0.00 0@0.00 capped false
+ row 1 STOPPED: would stand 1 steps on
+ row 2 gate step 9 STANDS
+ row 8 STOPPED: 
+ row 12 gate step 14 STANDS
+edged: barred 16 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 2205@1.00 363@0.42 253@0.17 82@0.07 0@0.00 0@0.00 0@0.00 0@0.00 capped false
+relief-60 5
+edged: barred 15 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 1657@1.00 697@0.60 148@0.36 386@0.22 167@0.13 89@0.08 44@0.05 0@0.00 capped false
+edged: barred 15 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 1662@1.00 695@0.60 143@0.36 402@0.22 165@0.13 87@0.08 43@0.05 0@0.00 capped false
+edged: barred 28 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 1507@1.00 622@0.60 127@0.36 360@0.22 141@0.13 80@0.08 38@0.05 0@0.00 capped false
+river 21
+edged: barred 7 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 2186@1.00 593@0.42 216@0.17 71@0.07 0@0.00 0@0.00 0@0.00 0@0.00 capped false
+edged: barred 7 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 2165@1.00 589@0.42 243@0.17 71@0.07 0@0.00 0@0.00 0@0.00 0@0.00 capped false
+ row 0 STOPPED: would stand 3 steps on
+ row 1 gate step 5 STANDS
+ row 2 gate step 3 STANDS
+ row 11 gate step 9 STANDS
+edged: barred 11 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 1991@1.00 525@0.42 222@0.17 60@0.07 0@0.00 0@0.00 0@0.00 0@0.00 capped false
+relief-3000 6
+edged: barred 17 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 2591@1.00 97@0.66 67@0.43 102@0.29 39@0.19 18@0.12 3@0.08 0@0.00 capped false
+flat 9
+edged: barred 12 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 1305@1.00 746@0.50 128@0.25 100@0.13 23@0.06 0@0.00 0@0.00 0@0.00 capped false
+edged: barred 13 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 1297@1.00 735@0.50 125@0.25 99@0.13 48@0.06 0@0.00 0@0.00 0@0.00 capped false
+ row 1 STOPPED: would stand 5 steps on
+ row 5 gate step 2 STANDS
+ row 6 gate step 14 STANDS
+edged: barred 22 chosen all the same 0 unchosen with 3+ chosen neighbours 0 tails left 0 in 0 wet; cells by road 1163@1.00 658@0.50 114@0.25 76@0.13 46@0.06 0@0.00 0@0.00 0@0.00 capped false

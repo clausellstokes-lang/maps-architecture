@@ -1,0 +1,98 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/ref-wt/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 483451837 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=483451837 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/growth/s5ab/far-bank-towns.test.ts (6 tests | 4 failed) 144665ms
+   ❯ the far bank hangs on the town by its bridge, and has streets (3)
+     × river CITY 207 (18.2 ha, 61 m apart) 26500ms
+   ❯ what the round leaves as it was, by the digests of the tree before it (2)
+     × no wall and no gate moves: flat CITY 5, and the three towns by a river here 7500ms
+     × relief-60 CITY 12, whose far bank hung on the town already and whose bridge's road stood second or first: the last stage as it was 31490ms
+   ❯ the bridge's road among the first two (1)
+     × river CITY 31: drawn fourth, it stands second, and the far bank has 20 ha and more; by the drawn order, under 10 30636ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank-towns.test.ts > the far bank hangs on the town by its bridge, and has streets > river CITY 207 (18.2 ha, 61 m apart)
+AssertionError: expected '72010ac5d429' to be 'cf2a030eb513' // Object.is equality
+
+Expected: "cf2a030eb513"
+Received: "72010ac5d429"
+
+ ❯ test/growth/s5ab/far-bank-towns.test.ts:26:29
+     24|     const g = through(RIVER_BLUEPRINT, 207);
+     25|     hangsOn(g);
+     26|     expect(walledDigest(g)).toBe('cf2a030eb513');
+       |                             ^
+     27|   });
+     28| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank-towns.test.ts > what the round leaves as it was, by the digests of the tree before it > no wall and no gate moves: flat CITY 5, and the three towns by a river here
+AssertionError: expected [ '77422215eccb', '34944d081a87' ] to deeply equal [ '77422215eccb', 'cbf37e2d7432' ]
+
+- Expected
++ Received
+
+  [
+    "77422215eccb",
+-   "cbf37e2d7432",
++   "34944d081a87",
+  ]
+
+ ❯ test/growth/s5ab/far-bank-towns.test.ts:34:46
+     32|     const g = through(FLAT_BLUEPRINT, 5);
+     33|     // No river: the last stage too, to the last vertex of its roads.
+     34|     expect([walledDigest(g), lastDigest(g)]).toEqual(['77422215eccb', …
+       |                                              ^
+     35|   });
+     36|   it('relief-60 CITY 12, whose far bank hung on the town already and w…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank-towns.test.ts > what the round leaves as it was, by the digests of the tree before it > relief-60 CITY 12, whose far bank hung on the town already and whose bridge's road stood second or first: the last stage as it was
+AssertionError: expected [ '6f5ff61a7c35', '292a58c02a96' ] to deeply equal [ 'c366bc6117ff', 'd5f2e4b761e7' ]
+
+- Expected
++ Received
+
+  [
+-   "c366bc6117ff",
+-   "d5f2e4b761e7",
++   "6f5ff61a7c35",
++   "292a58c02a96",
+  ]
+
+ ❯ test/growth/s5ab/far-bank-towns.test.ts:39:46
+     37|     const g = through(RELIEF_60, 12);
+     38|     expect(bankOfTown(g)).not.toBeNull();
+     39|     expect([walledDigest(g), lastDigest(g)]).toEqual(['c366bc6117ff', …
+       |                                              ^
+     40|   });
+     41| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |layout| test/growth/s5ab/far-bank-towns.test.ts > the bridge's road among the first two > river CITY 31: drawn fourth, it stands second, and the far bank has 20 ha and more; by the drawn order, under 10
+AssertionError: expected 'd85dc6389be5' to be '8f1677b4fd27' // Object.is equality
+
+Expected: "8f1677b4fd27"
+Received: "d85dc6389be5"
+
+ ❯ test/growth/s5ab/far-bank-towns.test.ts:46:29
+     44|   it('river CITY 31: drawn fourth, it stands second, and the far bank …
+     45|     const g = through(RIVER_BLUEPRINT, 31);
+     46|     expect(walledDigest(g)).toBe('8f1677b4fd27');
+       |                             ^
+     47|     const b = lastEdge(g);
+     48|     const { roads, fall } = shared(g);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  06:18:48
+   Duration  149.72s (tests 97%, transform 3%, import 1%)
+

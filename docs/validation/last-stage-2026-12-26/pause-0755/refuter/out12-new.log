@@ -1,0 +1,223 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/ref12-wt/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 141468748 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=141468748 draws the same cases (Q96, C-0057)
+ ❯ |layout| test/backbone/outward.test.ts (26 tests | 10 failed) 122071ms
+   ❯ a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) (8)
+     × a route kept as given is unchanged, and the record holds its own nodes for it, the last inside the edge first 1053ms
+     × to that rim node the course stays dry, though a bridge it could use would shorten it 1220ms
+     × no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder 1032ms
+     × river CITY 9: no outward course ends within 5 degrees of west; the one solved again goes down along the river 7220ms
+   ❯ a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) (9)
+     × frameEnds: straight on where that is at most two lattice steps away, then the foot on the nearest side; an edge nearly along the frame gives the foot alone 1ms
+     × toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins 1ms
+     × a cut that would fall in the middle of a bridge moves on to its far bank 1062ms
+     × flat CITY 61: no last piece of a road out is longer than 60 m (4 097 m on the way of gate:1 before) 4928ms
+     × river CITY 10: every road out ends on the map border, one of them straight on where the nearest side is across water 5276ms
+     × relief-60 CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge 21788ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > a route kept as given is unchanged, and the record holds its own nodes for it, the last inside the edge first
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/backbone/outward.test.ts:272:62
+    270|       expect(row?.nodes).toEqual(nodes.slice(g.routeIndex));
+    271|       expect(r.slice.levelSet.selected[row?.nodes[0] ?? -1]).toBe(1);
+    272|       expect(r.slice.levelSet.selected[row?.nodes[1] ?? -1]).toBe(0);
+       |                                                              ^
+    273|     }
+    274|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > to that rim node the course stays dry, though a bridge it could use would shorten it
+AssertionError: expected [ [ 'bridge:1', false ] ] to deeply equal [ [ 'bridge:1', true ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "bridge:1",
+-     true,
++     false,
+    ],
+  ]
+
+ ❯ test/backbone/outward.test.ts:319:147
+    317|     if (!dryWay.ok || !wetWay.ok) throw new Error('the case has no suc…
+    318|     expect(wetWay.cost).toBeLessThan(dryWay.cost);
+    319|     expect(crossingsOf(rg, wetWay.nodes).map((q) => [q.deck.id, approa…
+       |                                                                                                                                                   ^
+    320|   });
+    321|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > no ground way to the frame at all: any rim node is a target, as it was before, and the rung says so; the search cut at route.nodes stops the ladder
+AssertionError: expected [ { route: 'gate:1/out', …(5) }, …(2) ] to deeply equal [ { route: 'gate:1/out', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -12,13 +12,11 @@
+      "route": "gate:1/out",
+      "rung": "extra_bridge",
+      "why": "notBuilt(M1)",
+    },
+    {
+-     "from": "bridge:0",
+      "held": true,
+      "route": "gate:1/out",
+-     "rung": "another_site",
+-     "target": "rim",
+-     "to": "bridge:1",
++     "rung": "unserved",
++     "why": "no path",
+    },
+  ]
+
+ ❯ test/backbone/outward.test.ts:331:51
+    329|     const { points, rim } = made.lattice;
+    330|     const r = routesFromSlice(made, commit, rg);
+    331|     expect(r.rungs.filter((x) => x.route === id)).toEqual([
+       |                                                   ^
+    332|       { route: id, rung: 'another_site', from: SLANT.id, to: null, hel…
+    333|       { route: id, rung: 'extra_bridge', held: false, why: 'notBuilt(M…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road S4 solves again keeps its own end at the frame (c-03 S7, LINE 2) > river CITY 9: no outward course ends within 5 degrees of west; the one solved again goes down along the river
+AssertionError: expected 0 to be greater than 0
+ ❯ test/backbone/outward.test.ts:391:26
+    389|     rowsAreRoads('river 9', s4);
+    390|     const again = s4.report.rungs.filter((x) => x.held);
+    391|     expect(again.length).toBeGreaterThan(0);
+       |                          ^
+    392|     for (const x of again) expect(x.target).toBe('bank');
+    393|     for (const q of s4.routes.filter((x) => x.part === 'outward')) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > frameEnds: straight on where that is at most two lattice steps away, then the foot on the nearest side; an edge nearly along the frame gives the foot alone
+AssertionError: expected [ …(2) ] to deeply equal [ { at: { x: +0, y: 5001 }, …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+        "x": 0,
++       "y": 8401,
++     },
++     "beyond": true,
++   },
++   {
++     "at": {
++       "x": 0,
+        "y": 5001,
+      },
+      "beyond": true,
+    },
+  ]
+
+ ❯ test/backbone/outward.test.ts:414:65
+    412|     expect(frameEnds(P(5000, 5000), P(6000, 5500), FRAME, STEP)).toEqu…
+    413|     // Each of the four sides may be the nearest.
+    414|     expect(frameEnds(P(2000, 5000), P(2000, 5001), FRAME, 100)).toEqua…
+       |                                                                 ^
+    415|     expect(frameEnds(P(5000, 2000), P(5001, 2000), FRAME, 100)).toEqua…
+    416|     expect(frameEnds(P(5000, 8000), P(5001, 8000), FRAME, 100)).toEqua…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins
+AssertionError: expected 21 to be 19 // Object.is equality
+
+- Expected
++ Received
+
+- 19
++ 21
+
+ ❯ test/backbone/outward.test.ts:435:57
+    433|     // It touches the rim (node 20) and goes on for five nodes; then f…
+    434|     expect(cutOf(turning(100_000, 5), (i) => i >= 20)).toBe(21);
+    435|     expect(cutOf(turning(100_000, 30), (i) => i >= 20)).toBe(19);
+       |                                                         ^
+    436|     // Thirty nodes 25 m inside, the rim at the last alone.
+    437|     expect(cutOf(turning(97_500, 30), (i) => i === 50)).toBe(20);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > a cut that would fall in the middle of a bridge moves on to its far bank
+AssertionError: expected 3840 to be 3920 // Object.is equality
+
+- Expected
++ Received
+
+- 3920
++ 3840
+
+ ❯ test/backbone/outward.test.ts:506:74
+    504|     const id = `gate:${String(g.ordinal)}/out`;
+    505|     expect(r.unserved).toEqual([]);
+    506|     expect(r.outward.find((x) => x.ordinal === g.ordinal)?.nodes.at(-1…
+       |                                                                          ^
+    507|     const part = r.routes.find((q) => q.id === id);
+    508|     expect(part?.spans.map((x) => x.bridge)).toEqual([deck.id]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > flat CITY 61: no last piece of a road out is longer than 60 m (4 097 m on the way of gate:1 before)
+AssertionError: flat 61 gate:2/out: expected 9492.622503818426 to be less than or equal to 6000
+ ❯ readEnds test/backbone/outward.test.ts:541:66
+    539|         for (const e of places) expect(slice.lattice.costs.water.faces…
+    540|       }
+    541|       expect(Math.hypot(end.x - before.x, end.y - before.y), id).toBeL…
+       |                                                                  ^
+    542|       const row = s4.outward.find((x) => q.id === `gate:${String(x.ord…
+    543|       const node = slice.lattice.points[row?.nodes.at(-1) ?? -1];
+ ❯ test/backbone/outward.test.ts:554:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > river CITY 10: every road out ends on the map border, one of them straight on where the nearest side is across water
+AssertionError: expected 0 to be greater than 0
+ ❯ test/backbone/outward.test.ts:570:18
+    568|       if (places.length === 2 && key(places[0].at) === key(end) && !we…
+    569|     }
+    570|     expect(live).toBeGreaterThan(0);
+       |                  ^
+    571|   });
+    572|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  |layout| test/backbone/outward.test.ts > a road that has come to the map edge leaves the map there (c-03 S7, LINE 4) > relief-60 CITY 1 to 5: every road out ends on the map border, or where every way to it is water; some course is cut at the edge
+AssertionError: relief-60 1 gate:0/out: expected 10455.46483902079 to be less than or equal to 6000
+ ❯ readEnds test/backbone/outward.test.ts:541:66
+    539|         for (const e of places) expect(slice.lattice.costs.water.faces…
+    540|       }
+    541|       expect(Math.hypot(end.x - before.x, end.y - before.y), id).toBeL…
+       |                                                                  ^
+    542|       const row = s4.outward.find((x) => q.id === `gate:${String(x.ord…
+    543|       const node = slice.lattice.points[row?.nodes.at(-1) ?? -1];
+ ❯ test/backbone/outward.test.ts:582:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 16 passed (26)
+   Start at  06:01:59
+   Duration  127.32s (tests 96%, transform 3%, import 1%)
+

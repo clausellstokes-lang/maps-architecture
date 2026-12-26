@@ -3,7 +3,7 @@
 // S4 solves again, because its bridge cannot be reached at the class radius, keeps the end S3 gave it; where that end lies across
 // the river it goes down along the river, over no bridge; and S4 hands on the lattice nodes of the outward courses it committed.
 // LINE 4: a road that has come to the map's edge leaves the map there; it neither runs on along the border nor stops on a wet bank
-// where dry ground leads to the edge.
+// where dry ground leads to the edge. c-03 S12 (Q392): its way at the edge is at most 75 m long, and it goes out at a slant.
 import { describe, expect, it } from 'vitest';
 import { ok, STAGES, type KernelResult, type LatticePoint, type Seed } from '@plat/kernel';
 import { approachUsable, baseArena, buildLattice, classGeometryCm, commitS3Slice, createRegistry, crossingsOf, flatFixture, registerBase, RIVER_BLUEPRINT, routeGraph, routesFromSlice, run, s3Slice, siteCosts, solve, WAY_SPAN_NODES, type PipelineStage, type BaseBlueprint, type Lattice, type RouteGraph, type S3Commit, type S3Slice, type S4Output } from '../../src/index.js';
@@ -44,8 +44,11 @@ describe('a through-road that ends less than 1 m from the map edge is brought on
     expect(ends(P(5000, 2000), P(5000, -9))).toEqual([{ at: P(5000, 0), beyond: false }]);
   });
 
-  /** S4's routes with the gate whose road ends nearest the frame's east side, that road's last node put `short` cm inside that side and `north` cm north of the node before it; `faces` the water the parts are read against. */
-  function eastTown(short: number, faces: readonly (readonly LatticePoint[])[] = [], north = 0): { r: ReturnType<typeof routesFromSlice>; node: LatticePoint; before: LatticePoint; gate: S3Slice['gates'][number] } {
+  /**
+   * S4's routes with the gate whose road ends nearest the frame's east side, that road's last node put `short` cm inside that side and `north` cm north of the node before it; `faces` the water the parts are read against.
+   * `row`: the node before is put so many cm inside that side.
+   */
+  function eastTown(short: number, faces: readonly (readonly LatticePoint[])[] = [], north = 0, row?: number): { r: ReturnType<typeof routesFromSlice>; node: LatticePoint; before: LatticePoint; gate: S3Slice['gates'][number] } {
     const site = smallSite(1, undefined, LEVEL);
     const slice = s3Slice(site, { requestedBearingsCdeg: [9000] });
     const { k } = kernelFor(site);
@@ -56,15 +59,16 @@ describe('a through-road that ends less than 1 m from the map edge is brought on
     const gate = s.gates.reduce((a, b) => (s.lattice.points[(s.routes.find((q) => q.ordinal === a.ordinal)?.nodes ?? []).at(-1) ?? 0].x >= s.lattice.points[(s.routes.find((q) => q.ordinal === b.ordinal)?.nodes ?? []).at(-1) ?? 0].x ? a : b));
     const nodes = s.routes.find((q) => q.ordinal === gate.ordinal)?.nodes ?? [];
     const last = nodes[nodes.length - 1];
-    const before = s.lattice.points[nodes[nodes.length - 2]];
+    const own = s.lattice.points[nodes[nodes.length - 2]];
+    const before = row === undefined ? own : P(x1 - row, own.y);
     const node = P(x1 - short, before.y + north);
-    const made: S3Slice = { ...s, lattice: { ...s.lattice, points: s.lattice.points.map((p, i) => (i === last ? node : p)), costs: { ...s.lattice.costs, water: { ...s.lattice.costs.water, faces: faces.map((f) => f.slice()) } } } };
+    const made: S3Slice = { ...s, lattice: { ...s.lattice, points: s.lattice.points.map((p, i) => (i === last ? node : i === nodes[nodes.length - 2] ? before : p)), costs: { ...s.lattice.costs, water: { ...s.lattice.costs.water, faces: faces.map((f) => f.slice()) } } } };
     return { r: routesFromSlice(made, c.value, routeGraph(made.lattice)), node, before, gate };
   }
 
   /** The outward part of that gate. */
-  function eastRoad(short: number, faces: readonly (readonly LatticePoint[])[] = [], north = 0): { points: S4Output['routes'][number]['points']; node: LatticePoint; before: LatticePoint; bearing: number; gate: XY; unserved: string[] } {
-    const { r, node, before, gate } = eastTown(short, faces, north);
+  function eastRoad(short: number, faces: readonly (readonly LatticePoint[])[] = [], north = 0, row?: number): { points: S4Output['routes'][number]['points']; node: LatticePoint; before: LatticePoint; bearing: number; gate: XY; unserved: string[] } {
+    const { r, node, before, gate } = eastTown(short, faces, north, row);
     const part = r.routes.find((q) => q.id === `gate:${String(gate.ordinal)}/out`);
     if (part === undefined) throw new Error('no outward part');
     return { points: part.points, node, before, bearing: part.to.kind === 'bearing' ? part.to.bearingCdeg : -1, gate: gate.at, unserved: r.unserved };
@@ -128,6 +132,19 @@ describe('a through-road that ends less than 1 m from the map edge is brought on
     expect(wet.unserved).toEqual([]);
     expect(wet.points.slice(-2)).toEqual([{ at: dry.node }, { at: on, pin: 'frame' }]);
     expect(wet.points).toEqual(dry.points);
+  });
+
+  it('50 m inside, on an edge at 27 degrees to that side: at 30 degrees to it; across water on that way alone, the foot (c-03 S12)', { timeout: 60_000 }, () => {
+    const dry = eastRoad(5000, [], 2200, 6100);
+    const x1 = dry.node.x + 5000;
+    expect(dry.points.slice(-3)).toEqual([{ at: dry.before }, { at: dry.node }, { at: P(x1, dry.node.y + 8500), pin: 'frame' }]);
+    // A pool of 10 cm half way to that place, then one there and one half way to the foot.
+    const pool = (y: number): LatticePoint[] => [P(x1 - 2505, y - 5), P(x1 - 2495, y - 5), P(x1 - 2495, y + 5), P(x1 - 2505, y + 5)];
+    const wet = eastRoad(5000, [pool(dry.node.y + 4250)], 2200, 6100);
+    expect(wet.unserved).toEqual([]);
+    expect(wet.points.slice(-2)).toEqual([{ at: dry.node }, { at: P(x1, dry.node.y), pin: 'frame' }]);
+    expect(eastRoad(5000, [pool(dry.node.y)], 2200, 6100).points).toEqual(dry.points);
+    expect(eastRoad(5000, [pool(dry.node.y + 4250), pool(dry.node.y)], 2200, 6100).points.at(-1)).toEqual({ at: dry.node, pin: 'frame' });
   });
 
   it('a road out given up for water has no row in the record `outward`; the other gates keep theirs', { timeout: 60_000 }, () => {
@@ -410,42 +427,132 @@ describe('a road that has come to the map edge leaves the map there (c-03 S7, LI
     expect(frameEnds(P(9900, 2000), P(9937, 5000), FRAME, 2600)).toEqual([{ at: P(9999, 10_000), beyond: true }, { at: P(10_000, 5000), beyond: false }]);
     // A slant edge 40 m from the frame, 44.7 m along its ray.
     expect(frameEnds(P(5000, 5000), P(6000, 5500), FRAME, STEP)).toEqual([{ at: P(10_000, 7500), beyond: true }, { at: P(10_000, 5500), beyond: true }]);
-    // Each of the four sides may be the nearest.
-    expect(frameEnds(P(2000, 5000), P(2000, 5001), FRAME, 100)).toEqual([{ at: P(0, 5001), beyond: true }]);
-    expect(frameEnds(P(5000, 2000), P(5001, 2000), FRAME, 100)).toEqual([{ at: P(5001, 0), beyond: true }]);
-    expect(frameEnds(P(5000, 8000), P(5001, 8000), FRAME, 100)).toEqual([{ at: P(5001, 10_000), beyond: true }]);
+    // Each of the four sides may be the nearest, one step away.
+    expect(frameEnds(P(2000, 5000), P(2000, 5001), FRAME, 2000)).toEqual([{ at: P(0, 5001), beyond: true }]);
+    expect(frameEnds(P(5000, 2000), P(5001, 2000), FRAME, 2000)).toEqual([{ at: P(5001, 0), beyond: true }]);
+    expect(frameEnds(P(5000, 8000), P(5001, 8000), FRAME, 2000)).toEqual([{ at: P(5001, 10_000), beyond: true }]);
     // No direction to go straight on in: the foot.
     expect(frameEnds(P(9000, 5000), P(9000, 5000), FRAME, STEP)).toEqual([{ at: P(10_000, 5000), beyond: true }]);
   });
 
-  /** A course on a made lattice (frame 1 000 m square, step 25 m): its points, the indices of its rim nodes, and what `toEdge` leaves of it. */
-  const cutOf = (points: LatticePoint[], rims: (i: number) => boolean, keep = WAY_SPAN_NODES): number => {
-    const lattice = { points, rim: Uint8Array.from(points, (_p, i) => (rims(i) ? 1 : 0)), frame: { minX: 0, minY: 0, maxX: 100_000, maxY: 100_000 }, spacingCm: STEP, costs: { water: { faces: [] } } } as unknown as Lattice;
+  /** The sides of a made lattice in turn: a point as it is (the east side), and as it lies for the west, the north and the south side. */
+  const TURNS: readonly ((p: XY) => LatticePoint)[] = [(p) => P(p.x, p.y), (p) => P(100_000 - p.x, p.y), (p) => P(p.y, p.x), (p) => P(p.y, 100_000 - p.x)];
+  /**
+   * What `toEdge` leaves of a course on a made lattice (frame 1 000 m square, step 25 m), its rim nodes by their indices, `faces` the water: how many nodes, the same on each of
+   * the four sides, and what is left is left as it is by a second cut.
+   */
+  const cutOf = (points: readonly XY[], rims: (i: number) => boolean, keep = WAY_SPAN_NODES, faces: readonly (readonly XY[])[] = []): number => {
     const nodes = points.map((_p, i) => i);
-    const left = toEdge(nodes, lattice, keep);
-    expect(left).toEqual(nodes.slice(0, left.length));
-    return left.length;
+    const lengths = TURNS.map((turn) => {
+      const lattice = { points: points.map(turn), rim: Uint8Array.from(points, (_p, i) => (rims(i) ? 1 : 0)), frame: { minX: 0, minY: 0, maxX: 100_000, maxY: 100_000 }, spacingCm: STEP, costs: { water: { faces: faces.map((f) => f.map(turn)) } } } as unknown as Lattice;
+      const left = toEdge(nodes, lattice, keep);
+      expect(left).toEqual(nodes.slice(0, left.length));
+      expect(toEdge(left, lattice, keep)).toEqual(left);
+      return left.length;
+    });
+    expect(new Set(lengths).size).toBe(1);
+    return lengths[0];
   };
-  /** Straight in to the east side, `x` the x of its last node there, and north from there for `on` nodes more. */
-  const turning = (x: number, on: number): LatticePoint[] => [...Array.from({ length: 21 }, (_v, i) => P(x - (20 - i) * STEP, 30_000)), ...Array.from({ length: on }, (_v, i) => P(x, 30_000 + (i + 1) * STEP))];
+  /** Twenty nodes straight in to the east side, then one `x` along (the 21st, index 20) and `on` nodes north from there. */
+  const turning = (x: number, on: number): LatticePoint[] => [...Array.from({ length: 21 }, (_v, i) => P(x - (20 - i) * STEP, 10_000)), ...Array.from({ length: on }, (_v, i) => P(x, 10_000 + (i + 1) * STEP))];
 
-  it('toEdge: a course ends at its first rim node, or where a run of more than eight nodes beside the edge begins', () => {
-    // It touches the rim (node 20) and goes on for five nodes; then for thirty, whose run beside the frame begins two nodes before that one.
-    expect(cutOf(turning(100_000, 5), (i) => i >= 20)).toBe(21);
-    expect(cutOf(turning(100_000, 30), (i) => i >= 20)).toBe(19);
-    // Thirty nodes 25 m inside, the rim at the last alone.
-    expect(cutOf(turning(97_500, 30), (i) => i === 50)).toBe(20);
-    // Eight nodes beside the frame, the last of them the rim node: as it is; with nine it is cut where they begin.
-    expect(cutOf(turning(97_500, 6), (i) => i === 26)).toBe(27);
-    expect(cutOf(turning(97_500, 7), (i) => i === 27)).toBe(20);
-    // The rim before a run at the end: the rim.
-    expect(cutOf([P(97_500, 20_000), P(100_000, 22_500), P(92_500, 25_000), ...turning(97_500, 30).slice(20)], (i) => i === 1, 1)).toBe(2);
-    // The gate beside the frame: its corridor of four nodes stays.
-    expect(cutOf(turning(97_500, 30).slice(20), (i) => i === 30)).toBe(WAY_SPAN_NODES);
-    expect(cutOf(turning(100_000, 30).slice(20), () => true)).toBe(WAY_SPAN_NODES);
-    // Never at the rim, two nodes beside the frame: as it is. The other three sides alike.
-    expect(cutOf(turning(97_500, 0), () => false)).toBe(21);
-    for (const turn of [(p: XY): LatticePoint => P(100_000 - p.x, p.y), (p: XY): LatticePoint => P(p.y, p.x), (p: XY): LatticePoint => P(p.y, 100_000 - p.x)]) expect(cutOf(turning(97_500, 30).map(turn), (i) => i === 50)).toBe(20);
+  it('toEdge: a course ends at its first rim node, or, where its way there from its first node at the edge is longer than 75 m, at that node (c-03 S12)', () => {
+    // It touches the rim (node 20), two steps after it came to the edge (node 18), and goes on for five nodes, for thirty.
+    for (const on of [5, 30]) expect(cutOf(turning(100_000, on), (i) => i >= 20)).toBe(21);
+    // One row inside the rim, 50 m from the frame, the rim at the last node alone: a way of 50 and of 75 m is as it is, of 125 m or more it is cut where it comes to the edge.
+    for (const on of [2, 3]) expect(cutOf(turning(95_000, on), (i) => i === 20 + on), String(on)).toBe(21 + on);
+    for (const on of [5, 8, 9, 30]) expect(cutOf(turning(95_000, on), (i) => i === 20 + on), String(on)).toBe(21);
+    // 75 m to the centimetre, and one more.
+    const last = (y: number): LatticePoint[] => [...turning(95_000, 2), P(95_000, y)];
+    expect(cutOf(last(17_500), (i) => i === 23)).toBe(24);
+    expect(cutOf(last(17_501), (i) => i === 23)).toBe(21);
+    // The same with no rim node at all: the way to its end counts.
+    expect(cutOf(last(17_500), () => false)).toBe(24);
+    expect(cutOf(last(17_501), () => false)).toBe(21);
+    // The edge begins 60 m from the frame.
+    expect(cutOf(turning(94_000, 9), (i) => i === 29)).toBe(21);
+    expect(cutOf(turning(93_999, 9), (i) => i === 29)).toBe(30);
+    // A rim node is at the edge wherever it stands.
+    expect(cutOf([P(80_000, 30_000), P(93_000, 30_000), P(93_000, 32_500)], (i) => i === 1, 1)).toBe(2);
+    // Straight out from 60 m, and at 30 degrees to the side: as they are.
+    expect(cutOf([P(80_000, 30_000), P(94_000, 30_000), P(96_500, 30_000), P(97_100, 30_000)], (i) => i === 3, 1)).toBe(4);
+    expect(cutOf([P(80_000, 30_000), P(94_001, 30_000), P(95_251, 32_165), P(96_501, 34_330), P(97_501, 36_062)], (i) => i === 4, 1)).toBe(5);
+  });
+
+  it('toEdge: the way counts from the first node at the edge that comes after one farther in (c-03 S12)', () => {
+    const goesIn = [P(92_500, 40_000), P(90_000, 42_500), P(92_500, 45_000)];
+    // It touches the 60 m, goes in again and comes back, once within 75 m and once not.
+    expect(cutOf([P(90_000, 30_000), P(95_000, 30_000), P(92_500, 31_000), P(95_000, 32_000), P(97_500, 32_000)], (i) => i === 4, 1)).toBe(2);
+    expect(cutOf([P(92_500, 30_000), P(94_000, 30_000), P(93_500, 31_000), P(95_000, 32_000), P(97_500, 32_000)], (i) => i === 4, 1)).toBe(5);
+    // It begins at the edge, on the rim or not, goes in and comes out: straight, or along the frame.
+    for (const from of [P(95_000, 38_000), P(97_500, 38_000)]) {
+      const rims = (at: number) => (i: number): boolean => i === at || (i === 0 && from.x === 97_500);
+      expect(cutOf([from, ...goesIn, P(95_000, 45_000), P(97_500, 45_000)], rims(5), 1)).toBe(6);
+      expect(cutOf([from, ...goesIn, P(95_000, 45_000), P(95_000, 47_500), P(95_000, 50_000), P(95_000, 52_500), P(97_500, 52_500)], rims(8), 1)).toBe(5);
+      expect(cutOf([from, ...goesIn], rims(0), 1)).toBe(4);
+    }
+    // It never leaves the edge: the nodes the gate holds; of 75 m or less the course as it is, or up to its rim node.
+    for (const keep of [1, 4, 7]) {
+      expect(cutOf(turning(95_000, 30).slice(20), (i) => i === 30, keep)).toBe(keep);
+      expect(cutOf(turning(95_000, 30).slice(20), () => false, keep)).toBe(keep);
+      expect(cutOf(turning(97_500, 30).slice(20), () => true, keep)).toBe(keep);
+    }
+    expect(cutOf(turning(95_000, 3).slice(20), () => false, 1)).toBe(4);
+    expect(cutOf(turning(95_000, 3).slice(20), (i) => i === 2, 1)).toBe(3);
+    // What the gate holds stays where the road comes to the edge sooner, too.
+    for (const keep of [1, 4, 7]) expect(cutOf(turning(95_000, 30).slice(18), (i) => i === 32, keep)).toBe(Math.max(3, keep));
+  });
+
+  it('toEdge: with water before the frame at the cut the road goes on to the first of all its next nodes at the edge with a dry way, else to its first rim node, else it is cut there (c-03 S12)', () => {
+    // A ditch along the row, from below the cut to half a step below the node `dry` steps after it.
+    const ditch = (dry: number): XY[] => [P(95_500, 5000), P(96_000, 5000), P(96_000, 10_000 + dry * STEP - 1250), P(95_500, 10_000 + dry * STEP - 1250)];
+    const row = turning(95_000, 30);
+    for (const dry of [0, 1, 2, 9, 10, 25]) expect(cutOf(row, (i) => i === 50, 4, [ditch(dry)]), String(dry)).toBe(21 + dry);
+    // Water before all of them: the first rim node, or, where the road has none, the cut.
+    expect(cutOf(row, (i) => i === 46 || i === 50, 4, [ditch(40)])).toBe(47);
+    expect(cutOf(row, () => false, 4, [ditch(40)])).toBe(21);
+    // A dry node farther in than the edge is passed over.
+    const bulge = row.map((p, i) => (i === 22 || i === 23 ? P(93_000, p.y) : p));
+    const gap = [[P(95_500, 5000), P(96_000, 5000), P(96_000, 14_000), P(95_500, 14_000)], [P(95_500, 16_500), P(96_000, 16_500), P(96_000, 26_000), P(95_500, 26_000)]];
+    expect(cutOf(row, (i) => i === 50, 4, gap)).toBe(23);
+    expect(cutOf(bulge, (i) => i === 50, 4, gap)).toBe(28);
+    // At a rim node with water before the frame too, and past the ninth node on.
+    expect(cutOf(turning(97_500, 12), (i) => i >= 20, 4, [[P(98_000, 5000), P(98_500, 5000), P(98_500, 36_000), P(98_000, 36_000)]])).toBe(32);
+    // The gate's nodes stay whatever lies before them.
+    for (const keep of [1, 4, 7]) expect(cutOf(row.slice(20), (i) => i === 30, keep, [ditch(2)])).toBe(Math.max(3, keep));
+  });
+
+  it('frameEnds: from a road cut more than a step and a half before the frame it goes on straight, or at some 30 degrees to the side, no farther than the corner; nearer than that all is as it was (c-03 S12)', () => {
+    const BIG = [P(0, 0), P(100_000, 0), P(100_000, 100_000), P(0, 100_000)];
+    const BACK: readonly ((q: XY) => XY)[] = [(q) => q, (q) => ({ x: 100_000 - q.x, y: q.y }), (q) => ({ x: q.y, y: q.x }), (q) => ({ x: 100_000 - q.y, y: q.x })];
+    /** The places from a node `inset` cm inside the east side at height y, for a road that heads up along it and `degrees` towards it (away from it below 0, down it past 90); the same on the other three sides. */
+    const ends = (inset: number, degrees: number, y = 50_000): string[] => {
+      const a = (degrees * Math.PI) / 180;
+      const last = { x: 100_000 - inset, y };
+      const prev = { x: last.x - Math.round(100_000 * Math.sin(a)), y: last.y - Math.round(100_000 * Math.cos(a)) };
+      const all = TURNS.map((turn, i) => frameEnds(turn(prev), turn(last), BIG, STEP).map((e) => key(BACK[i](e.at))));
+      for (const places of all) expect(places).toEqual(all[0]);
+      return all[0];
+    };
+    // 50 m from the side. At 31 degrees to it straight on; at 29 it is turned to 85 m along; the foot after either.
+    expect(ends(5000, 31)).toEqual(['100000,58321', '100000,50000']);
+    expect(ends(5000, 29)).toEqual(['100000,58500', '100000,50000']);
+    expect(ends(5000, 151)).toEqual(['100000,41500', '100000,50000']);
+    expect(ends(5000, 0)).toEqual(['100000,58500', '100000,50000']);
+    expect(ends(5000, -20)).toEqual(['100000,58500', '100000,50000']);
+    // Square to the side, towards it or away from it, and with no direction: the foot alone.
+    expect(ends(5000, 90)).toEqual(['100000,50000']);
+    expect(ends(5000, -90)).toEqual(['100000,50000']);
+    expect(frameEnds(P(95_000, 50_000), P(95_000, 50_000), BIG, STEP)).toEqual([{ at: P(100_000, 50_000), beyond: true }]);
+    // The corner stands 70 m on.
+    expect(ends(5000, 20, 93_000)).toEqual(['100000,100000', '100000,93000']);
+    // Straight on lies on the other side, 91 m on, under twice 50 m: that is no way out of this one. Within two steps it is, as it was.
+    expect(ends(5000, 10, 91_000)).toEqual(['100000,99500', '100000,91000']);
+    expect(ends(4900, 2, 95_050)).toEqual(['95273,100000', '100000,95050']);
+    // A step and a half: straight on where that is within two steps, else the foot; one centimetre more, and it is turned.
+    expect(ends(3750, 50)).toEqual(['100000,53147', '100000,50000']);
+    for (const a of [31, 29, 0]) expect(ends(3750, a)).toEqual(['100000,50000']);
+    expect(ends(3751, 29)).toEqual(['100000,56377', '100000,50000']);
   });
 
   it('rimByGround: a node with dry ground before the frame goes before a nearer one without; of equals the nearest, then the lower index', () => {
@@ -470,13 +577,14 @@ describe('a road that has come to the map edge leaves the map there (c-03 S7, LI
   });
 
   it('a cut that would fall in the middle of a bridge moves on to its far bank', { timeout: 60_000 }, () => {
-    // A river 65 m wide along the east side, the land beyond it 30 m; the bridge stands where a node lies on it within two steps of the frame.
-    const [X0, X1] = [90_500, 97_000];
-    const plain = buildLattice(smallSite(2, undefined, LEVEL), siteCosts(smallSite(2, undefined, LEVEL)));
-    const over = [...plain.points.keys()].filter((i) => plain.points[i].x >= 95_200 && plain.points[i].x < X1 - 1000 && plain.points[i].y > 0);
+    // A river 65 m wide along the east side, the land beyond it 48 m, a ditch 3 m wide down that land 17 m from the frame. The bridge stands where a node lies on it within 60 m of the frame: there
+    // the road comes to the edge, and on the far bank it runs on along the frame, no rim node on its way and the ditch before every one (c-03 S12).
+    const [X0, X1] = [88_700, 95_200];
+    const plain = buildLattice(smallSite(1, undefined, LEVEL), siteCosts(smallSite(1, undefined, LEVEL)));
+    const over = [...plain.points.keys()].filter((i) => plain.points[i].x >= 94_000 && plain.points[i].x < X1 - 600 && plain.points[i].y > 0);
     const y = plain.points[over.reduce((a, b) => (plain.points[b].y < plain.points[a].y ? b : a))].y;
     const deck: Site0 = { id: 'bridge:0', a: P(X0, y), b: P(X1, y) };
-    const site = smallSite(2, { faces: [riverRing(X0, X1, -100_000, 100_000)], decks: [deck] }, waysWith('through', 'minRadiusM', 1, LEVEL));
+    const site = smallSite(1, { faces: [riverRing(X0, X1, -100_000, 100_000), riverRing(98_000, 98_300, -100_000, 100_000)], decks: [deck] }, waysWith('through', 'minRadiusM', 1, LEVEL));
     const { k } = kernelFor(site);
     const c = commitS3Slice(s3Slice(site, { requestedBearingsCdeg: [9000] }), k);
     if (!c.ok) throw new Error('S3 refused');
@@ -486,27 +594,28 @@ describe('a road that has come to the map edge leaves the map there (c-03 S7, LI
     const g = s.gates.reduce((a, b) => (a.at.x >= b.at.x ? a : b));
     const nodes = s.routes.find((q) => q.ordinal === g.ordinal)?.nodes ?? [];
     const at = g.routeIndex + 1 + WAY_SPAN_NODES;
-    const mask = Uint8Array.from(s.levelSet.selected, (v) => (v === 1 ? 0 : 1));
+    const mask = Uint8Array.from(s.levelSet.selected, (v, i) => (v === 1 || rim[i] === 1 ? 0 : 1));
     for (const n of nodes.slice(g.routeIndex + 1, at)) mask[n] = 0;
-    // Over the bridge and south along the far bank to the rim node nearest to 200 m on.
-    const rims = [...points.keys()].filter((i) => rim[i] === 1 && points[i].x > X1);
-    const to = rims.reduce((a, b) => (Math.abs(points[b].y - y + 20_000) < Math.abs(points[a].y - y + 20_000) ? b : a));
+    // Over the bridge and south along the far bank to the node nearest to 100 m on.
+    const bank = [...points.keys()].filter((i) => mask[i] === 1 && points[i].x > X1 && points[i].x < 98_000);
+    const to = bank.reduce((a, b) => (Math.abs(points[b].y - y + 10_000) < Math.abs(points[a].y - y + 10_000) ? b : a));
     const own = solve(rg, [nodes[at]], [to], { class: 'through', mask });
     if (!own.ok) throw new Error('the case has no road over the bridge');
     const [span] = crossingsOf(rg, own.nodes);
-    expect(span.after - span.before).toBeGreaterThan(1);
     const made: S3Slice = { ...s, routes: s.routes.map((q) => (q.ordinal === g.ordinal ? { ...q, nodes: [...nodes.slice(0, at), ...own.nodes] } : q)) };
-    const course = [...nodes.slice(g.routeIndex + 1, at), ...own.nodes];
-    // `toEdge` itself passes the wet node on the bridge (c-03 S8).
-    const cut = toEdge(course, s.lattice, WAY_SPAN_NODES);
-    expect(points[cut[cut.length - 1]].x).toBeGreaterThan(X1);
+    // `toEdge` itself leaves it on the bridge, between its two banks.
+    const cut = toEdge([...nodes.slice(g.routeIndex + 1, at), ...own.nodes], s.lattice, WAY_SPAN_NODES);
+    const left = own.nodes.indexOf(cut[cut.length - 1]);
+    expect(left).toBeGreaterThan(span.before);
+    expect(left).toBeLessThan(span.after);
     const r = routesFromSlice(made, c.value, rg);
     const id = `gate:${String(g.ordinal)}/out`;
     expect(r.unserved).toEqual([]);
     expect(r.outward.find((x) => x.ordinal === g.ordinal)?.nodes.at(-1)).toBe(own.nodes[span.after]);
     const part = r.routes.find((q) => q.id === id);
     expect(part?.spans.map((x) => x.bridge)).toEqual([deck.id]);
-    expect(part?.points.at(-1)).toMatchObject({ at: { x: 100_000 }, pin: 'frame' });
+    // The ditch lies before it: it ends at its node.
+    expect(part?.points.at(-1)).toEqual({ at: points[own.nodes[span.after]], pin: 'frame' });
   });
 
   /** A town through S1, S3 and S4 alone. */
@@ -522,7 +631,10 @@ describe('a road that has come to the map edge leaves the map there (c-03 S7, LI
   };
   const RELIEF_60: BaseBlueprint = { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null }, terrain: 'base' };
 
-  /** Every road out ends on the frame's line, or at a node from which every way to it is water; none has a last piece over 60 m; the record's course is the road's. The courses cut short of S3's. */
+  /**
+   * Every road out ends on the frame's line, or at a node from which every way to it is water; its last piece is at most 60 m long, or, from a node more than a step and a half
+   * inside (c-03 S12), at most twice as long as the frame is far there: 121 m; the record's course is the road's. The courses cut short of S3's.
+   */
   const readEnds = (name: string, s4: S4Output, slice: S3Slice): number => {
     const [x0, y0, x1, y1] = boxOf(slice.site.frameRing);
     const inset = (p: XY): number => Math.min(p.x - x0, x1 - p.x, p.y - y0, y1 - p.y);
@@ -538,7 +650,7 @@ describe('a road that has come to the map edge leaves the map there (c-03 S7, LI
         expect(places.length, id).toBeGreaterThan(0);
         for (const e of places) expect(slice.lattice.costs.water.faces.some((f) => segmentMeetsRing(f, end, e.at)), `${id} at ${key(e.at)}`).toBe(true);
       }
-      expect(Math.hypot(end.x - before.x, end.y - before.y), id).toBeLessThanOrEqual(6000);
+      expect(Math.hypot(end.x - before.x, end.y - before.y), id).toBeLessThanOrEqual(inset(before) > 3750 ? Math.min(12_100, 2 * inset(before) + 100) : 6000);
       const row = s4.outward.find((x) => q.id === `gate:${String(x.ordinal)}/out`);
       const node = slice.lattice.points[row?.nodes.at(-1) ?? -1];
       // The course's last node is the road's end, moved under 1 m, or the point before the extra one.
@@ -549,7 +661,7 @@ describe('a road that has come to the map edge leaves the map there (c-03 S7, LI
     return cut;
   };
 
-  it('flat CITY 61: no last piece of a road out is longer than 60 m (4 097 m on the way of gate:1 before)', { timeout: 120_000 }, () => {
+  it('flat CITY 61: no last piece of a road out is longer than 121 m (4 097 m on the way of gate:1 before c-03 S7)', { timeout: 120_000 }, () => {
     const r = runSite(flatFixture(61));
     readEnds('flat 61', r.s4, r.slice);
   });

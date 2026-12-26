@@ -1,0 +1,62 @@
+diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
+index 6992701..78757d0 100644
+--- a/plat/packages/layout/src/growth/mainRoads.ts
++++ b/plat/packages/layout/src/growth/mainRoads.ts
+@@ -814,6 +814,7 @@ interface Course {
+ const AT_EDGE_CM = 6_000;
+ 
+ function atMapEdge(lattice: Lattice, p: XY): boolean {
++  if ((globalThis as any).__NOL5 === true) return false;
+   const f = lattice.frame;
+   return Math.min(p.x - f.minX, f.maxX - p.x, p.y - f.minY, f.maxY - p.y) <= AT_EDGE_CM;
+ }
+@@ -931,13 +932,13 @@ function routing(state: GrowthState, boundary: StageBoundary, lines: readonly Wa
+   for (const line of lines) {
+     for (const run of line.runs) {
+       for (const q of run.points) {
+-        if (taken.has(`${String(q.x)},${String(q.y)}`) || !clearOf(q) || atMapEdge(lattice, q)) continue;
++        if (taken.has(`${String(q.x)},${String(q.y)}`) || !clearOf(q) || (!(globalThis as any).__KEEP && atMapEdge(lattice, q))) continue;
+         cand.push({ way: line.way, at: q });
+       }
+     }
+   }
+   const sourceOf = new Map<number, number>();
+-  const outsideSourceOf = new Map<number, number>();
++  const outsideSourceOf = new Map<number, number>(); const full = new Map<number, number>(); (globalThis as any).__FULL = full;
+   // The nodes within one spacing of a candidate (on either side of its way) are the searches' sources: the ring's for a
+   // candidate inside the boundary; the outside's, for a road that stays outside, for one outside it, from where a road
+   // through the ring would cross the boundary twice. A node keeps its nearest candidate (ties: the earlier).
+@@ -956,6 +957,8 @@ function routing(state: GrowthState, boundary: StageBoundary, lines: readonly Wa
+       for (let dy = -1; dy <= 1; dy += 1) {
+         for (let dx = -1; dx <= 1; dx += 1) {
+           for (const n of grid.buckets.get((cy + dy) * grid.cols + (cx + dx)) ?? []) {
++            if (!inside && outside[n] === 1) offer(full, n, i);
++            if ((globalThis as any).__KEEP && atMapEdge(lattice, c)) continue;
+             if (inside && mask[n] === 1) offer(sourceOf, n, i);
+             if (!inside && outside[n] === 1) offer(outsideSourceOf, n, i);
+           }
+@@ -1206,7 +1209,7 @@ function forkStarts(state: GrowthState, boundary: StageBoundary, lines: readonly
+   // Asked road by road: one that has no start so far from the frame keeps those it has.
+   const wayOf = ({ from }: ForkStart): Id => ctx.cand[from].way;
+   const some = new Set(starts.filter(inFrame).map(wayOf));
+-  return { starts: starts.filter((s) => inFrame(s) || !some.has(wayOf(s))), beside: own.map(([node]) => node) };
++  return { starts: starts.filter((s) => inFrame(s) || !some.has(wayOf(s))), beside: (globalThis as any).__KEEP ? [...((globalThis as any).__FULL as Map<number, number>)].filter(([, i]) => main.has(ctx.cand[i].way)).map(([node]) => node) : own.map(([node]) => node) };
+ }
+ 
+ /**
+@@ -1383,6 +1386,7 @@ function courses(
+   const left = new Set<string>();
+   const beside = new Uint8Array(pts.length);
+   markBeside(lattice, beside, besideStanding);
++  if (!walled) (globalThis as any).__BESIDE?.push({ k, rims: rims.filter((v) => beside[v] === 1), starts: starts.length });
+   // A walled stage's roads keep off the ground beside the standing roads, where there is other ground on the way to the frame.
+   if (walled) markBeside(lattice, beside, standingCourses(state).flatMap((c) => c.nodes.filter((w) => outside[w] === 1)));
+   /** The steps over `ground` that cross no way and take no deck, so much dearer beside a road, but on the nodes `near`, and off the nodes `clear`. */
+@@ -1565,6 +1569,7 @@ function courses(
+   /** Per vertex a road may end at (an index of `cand`): a main road's, far enough beyond the edge, from every gate and from every junction. */
+   const mayStop = (i: number, pick: MainRoadPick): boolean => {
+     const { way, at } = cand[i];
++    if ((globalThis as any).__KEEP && atMapEdge(lattice, at)) return false;
+     if (!(main.has(way) || out.some((x) => x.wayId === way)) || insideRing(boundary.set.outline, at)) return false;
+     if (distToRing(at, boundary.set.outline) < FORK_OUT_CM || [...met, ...out.flatMap((x) => [x.points[0], x.points[x.points.length - 1]])].some((q) => d2(q, at) < mergeCm * mergeCm)) return false;
+     return [pick.at, ...crossings.map((c) => c.at), ...out.filter((x) => !x.forked).map((x) => x.pick.at)].every((q) => d2(q, at) > apart2);

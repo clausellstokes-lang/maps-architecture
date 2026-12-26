@@ -1,0 +1,30 @@
+import { it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { flatFixture, FLAT_BLUEPRINT, RIVER_BLUEPRINT } from '../../../src/index.js';
+import { grow } from './support.js';
+const say = (s: string): void => appendFileSync('/tmp/claude-0/s/594938299155/scratchpad/l5.out', s + '\n');
+const G = globalThis as any;
+type XY = { x: number; y: number };
+const CASES: [string, number, any][] = [];
+for (const s of [1, 2, 3, 4, 5, 6]) CASES.push(['240/90', s, { frameAreaHa: 240, walledHa: 90, rings: { walls: 2, growth: 1.6 } }]);
+for (const s of [1, 2, 3, 4]) CASES.push(['100/30', s, { frameAreaHa: 100, walledHa: 30, rings: { walls: 2, growth: 1.6 } }]);
+for (const s of [1, 2, 3, 4]) CASES.push(['240/220', s, { frameAreaHa: 240, walledHa: 220 }]);
+for (const s of [1, 2, 3]) CASES.push(['400/30', s, { frameAreaHa: 400, walledHa: 30, rings: { walls: 2, growth: 1.6 } }]);
+for (const s of [1, 2]) CASES.push(['900/220', s, { frameAreaHa: 900, walledHa: 220, rings: { walls: 1 } }]);
+for (const [n, seed, o] of CASES.filter((c) => c[0] === '900/220' || (c[0].startsWith('240') && c[1] <= 3))) it(n + ' ' + seed, { timeout: 200_000 }, () => {
+  const res = [0, 1].map((m) => {
+    G.__NOL5 = m === 0; G.__KEEP = m === 1; G.__BESIDE = [];
+    try {
+      const g = grow(flatFixture(seed, o)) as any; const st = g.growth.stages;
+      const l = g.slice.lattice; const f = l.frame; const e = (p: XY): number => Math.min(p.x - f.minX, f.maxX - p.x, p.y - f.minY, f.maxY - p.y) / 100;
+      const roads = st.flatMap((s: any) => s.roads.map((r: any) => ({ k: s.k, id: r.way.id, p: r.points })));
+      const ends = [...g.s4.routes.filter((r: any) => r.part === 'outward').map((r: any) => ({ id: r.id, q: r.points.at(-1).at })), ...roads.map((r: any) => ({ id: r.id, q: r.p.at(-1) }))].filter((x: any) => e(x.q) < 1);
+      const close: string[] = [];
+      for (const r of roads) { const q = r.p.at(-1); if (e(q) >= 1) continue; const d = Math.min(...ends.filter((x: any) => x.id !== r.id).map((x: any) => Math.hypot(x.q.x - q.x, x.q.y - q.y) / 100)); if (d < 150) close.push(r.id + ':' + d.toFixed(0)); }
+      return { roads: st.map((s: any) => s.roads.length).join('/'), un: st.map((s: any) => (s.unserved?.length ?? 0) + '+' + (s.short ?? 0)).join('/'), picks: JSON.stringify(st.map((s: any) => s.picks.map((p: any) => p.at))), pts: JSON.stringify(roads.map((r: any) => r.p)), starts: roads.filter((r: any) => e(r.p[0]) <= 60).length, close: close.join(' '), b: G.__BESIDE };
+    } catch (x) { return { roads: 'REFUSED ' + String(x).slice(0, 90) } as any; }
+  });
+  G.__NOL5 = false;
+  const [a, b] = res;
+  say([n, seed, 'roads', a.roads, '->', b.roads, 'unserved', a.un, '->', b.un, 'picks same', a.picks === b.picks, 'roads same', a.pts === b.pts, 'starts at edge', a.starts, '->', b.starts, 'rims beside', JSON.stringify(a.b?.map((x: any) => x.rims.length)), '->', JSON.stringify(b.b?.map((x: any) => x.rims.length)), 'fork starts', JSON.stringify(a.b?.map((x: any) => x.starts)), '->', JSON.stringify(b.b?.map((x: any) => x.starts)), 'ends within 150 m', a.close, '->', b.close].join(' '));
+});

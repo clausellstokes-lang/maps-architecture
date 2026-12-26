@@ -1,0 +1,14 @@
+towns 101 no map 0 logs 0 | 7i over 150 m (towns, runs, m): later (3, 3, 1163) first (0, 0, 0) | beside over 60 m: later (5, 5, 687) first (0, 0, 0) | ends short: later (8, 8, 160) first (0, 0, 0) | roads [1090, 446, 335, 0] at the edge 1171 gates 1102 unserved 22 km 3095.2 S5 s 1209
+towns 101 no map 0 logs 0 | 7i over 150 m (towns, runs, m): later (0, 0, 0) first (0, 0, 0) | beside over 60 m: later (2, 2, 134) first (0, 0, 0) | ends short: later (0, 0, 0) first (0, 0, 0) | roads [1090, 448, 335, 0] at the edge 1182 gates 1102 unserved 20 km 3084.9 S5 s 1221
+relief-3000-25 long [] beside [(61, 'way:63', 3, -2499, 1752)] short []
+river-76 long [] beside [(73, 'way:101', 2, 2499, 1061)] short []
+moved 26 flat-19 flat-22 flat-23 flat-28 flat-51 flat-9 relief-3000-44 relief-60-24 relief-60-35 relief-60-39 relief-60-42 relief-60-43 relief-60-44 relief-60-6 relief-60c-12 relief-60c-39 river-13 river-21 river-35 river-39 river-51 river-6 river-62 river-64 river-65 river-8
+DIFF relief-3000-44 ('roads', [2, 9, 0, 0], [2, 11, 0, 0]) ('uns', 2, 0) ('ends', 10, 12)
+DIFF relief-60-24 ('ends', 12, 13)
+DIFF relief-60-35 ('ends', 10, 12)
+DIFF relief-60-39 ('ends', 12, 13)
+DIFF relief-60-44 ('ends', 2, 3)
+DIFF river-35 ('ends', 11, 12)
+DIFF river-39 ('ends', 12, 13)
+DIFF river-51 ('ends', 11, 12)
+DIFF river-64 ('ends', 12, 13)

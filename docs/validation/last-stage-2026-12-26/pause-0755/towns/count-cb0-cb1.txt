@@ -1,0 +1,3 @@
+towns 10 no map 0 logs 0 | 7i over 150 m (towns, runs, m): later (1, 1, 625) first (0, 0, 0) | beside over 60 m: later (1, 1, 256) first (0, 0, 0) | ends short: later (0, 0, 0) first (0, 0, 0) | roads [104, 48, 39, 0] at the edge 107 gates 123 unserved 0 km 328.3 S5 s 184
+towns 10 no map 0 logs 0 | 7i over 150 m (towns, runs, m): later (0, 0, 0) first (0, 0, 0) | beside over 60 m: later (0, 0, 0) first (0, 0, 0) | ends short: later (0, 0, 0) first (0, 0, 0) | roads [104, 48, 39, 0] at the edge 107 gates 123 unserved 0 km 326.1 S5 s 184
+moved 5 flat-19 flat-22 flat-23 flat-28 flat-51

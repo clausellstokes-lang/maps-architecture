@@ -1,0 +1,13 @@
+corner: 50 m from E, 99 m from N, 2 deg E of N [[95317,100000,9905],[100000,90100,5000]] angle to a N-S side 1.8,90
+corner: 58 m from E, 115 m from N [[94660,100000,11509],[100000,88500,5800]] angle to a N-S side 2.3,90
+inward at 55 m, came from 30 m [[100000,59450,10848],[100000,50100,5500]] angle to a N-S side 30.5,90
+inward slanted [[100000,60850,10848],[100000,51500,5500]] angle to a N-S side 30.5,90
+along NE [[100000,62530,11637],[100000,52500,5900]] angle to a N-S side 30.5,90
+along SE [[100000,37470,11637],[100000,47500,5900]] angle to a N-S side 30.5,90
+W side N [[0,62530,11637],[0,52500,5900]] angle to a N-S side 30.5,90
+N side E [[62530,100000,11637],[52500,100000,5900]] angle to a N-S side 59.5,0
+S side W [[37470,0,11637],[47500,0,5900]] angle to a N-S side 59.5,0
+starts at the rim, goes in, comes out: 7 nodes, cut to 1 4
+30 nodes at 50 m beside water to y=90000: cut to 16
+row 45 m from the edge for 75 m, then the rim: cut to 6 of 6
+fork start 62 m from the edge, then along: 2 start 50 m, along: 1 keep 3: 3 3

@@ -1,0 +1,8 @@
+240/90 1 roads 0/0/4 -> 0/0/4 unserved 0+0/0+0/0+0 -> 0+0/0+0/0+0 picks same true roads same true starts at edge 0 -> 0 rims beside [33] -> [33] fork starts [48] -> [36] ends within 150 m  -> 
+240/90 2 roads 0/0/4 -> 0/0/4 unserved 0+0/0+0/0+0 -> 0+0/0+0/0+0 picks same true roads same false starts at edge 2 -> 0 rims beside [42] -> [42] fork starts [89] -> [70] ends within 150 m way:12:37 -> 
+240/90 3 roads 0/0/4 -> 0/0/4 unserved 0+0/0+0/0+0 -> 0+0/0+0/0+0 picks same true roads same true starts at edge 0 -> 0 rims beside [38] -> [38] fork starts [56] -> [38] ends within 150 m  -> 
+240/220 1 roads 0/2/0 -> 0/2/0 unserved 0+0/0+0/2+4 -> 0+0/0+0/0+6 picks same false roads same true starts at edge 0 -> 0 rims beside [27] -> [27] fork starts [1] -> [0] ends within 150 m  -> 
+240/220 2 roads 0/2 -> 0/0 unserved 0+0/0+4 -> 0+0/0+6 picks same false roads same false starts at edge 2 -> 0 rims beside [16] -> [16] fork starts [0] -> [0] ends within 150 m  -> 
+240/220 3 roads 0/4/2 -> 0/4/0 unserved 0+0/0+0/2+1 -> 0+0/0+0/0+5 picks same false roads same false starts at edge 3 -> 0 rims beside [19] -> [19] fork starts [0] -> [0] ends within 150 m  -> 
+900/220 1 roads 0/5 -> 0/5 unserved 0+0/0+0 -> 0+0/0+0 picks same true roads same false starts at edge 2 -> 0 rims beside [75] -> [75] fork starts [213] -> [199] ends within 150 m way:17:57 -> 
+900/220 2 roads 0/5 -> 0/5 unserved 0+0/0+0 -> 0+0/0+0 picks same true roads same false starts at edge 1 -> 0 rims beside [85] -> [85] fork starts [213] -> [187] ends within 150 m way:16:123 -> way:16:123
