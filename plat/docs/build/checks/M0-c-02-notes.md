@@ -2431,3 +2431,104 @@ J237 (2), J238, J567, J868, J906; J264 / N-58, J290, J263 Q1). Choices row C-090
     the digest of relief-60 38's slice, whose gate 2 moves by 19.8 m with the first wall; it is `2c98b9c41187fb2a` now for
     `7bb5146cb9e804b1` (line 399). The file is not this item's: for the session to record at the landing. RELATED@1000 was not run (the
     round's rule), so no pin in `packages/testkit` or `bench` was asked.
+
+## Closing check of hardening round S18 (`check/M0-c-02-close-s18`, 2026-12-26)
+
+All three lines of the round are confirmed (`M0-c-02-s18.md`). These notes come from this lane's own census (299 towns on
+the base, their 504 walls laid again on the new source, 46 towns S1 to S5), 900 made squares of its own draw, its own
+nudges, 47 mutants and the gates, in its mirrors and logs under `/home/user/maps-scratch/waves/check-M0-c-02/s18/`
+(`figures.md`, `chain/`, `mut/`, `r1/`). Under the blocker rule none is a blocker; N-170, N-171 and N-174 are for the
+session.
+
+170. **N-170 session (the one red the round leaves in another item's test; M0-c-01): `test/siting/bank.test.ts` line 399,
+    confirmed.** The neighbours at PLAT_FUZZ_RUNS=10, seed 779804154 (`chain/near10/`): 880 passed, 108 red; 107 stand on
+    `reds-j3c.txt` with the same words, none of that list is green now. The one beyond it is the recorded digest of
+    relief-60 38's slice: `[38, null, '2c98b9c41187fb2a', ['near']]` for `'7bb5146cb9e804b1'`; the town, the bank (`null`)
+    and the river's role are as recorded, the digest alone differs. relief-60 38's first wall is one of the fifteen
+    declared walls of LINE 1 (its crossing 46 m to 42, gate 2 by 19.8 m); C-0900 and N-169 name the digest. The file is
+    not this item's (hardening rule (1)). Handling: the session records the new digest at the landing.
+171. **N-171 session (three reds of `test/enceinte` that stand on the base and are not on the round's list of them).** NEAR
+    whole at full strength (seed 944377570): 606 passed, 7 red. Four are the list's (`banks` relief-60 121 on the small
+    frame; `bend` the base river fixture at seed 2; `laid` river 13 and the EP20 seed 1). Three are not:
+    `corridor.test.ts` 'seed 3980833922: that face is wall_strip:2-outer' (`expected [] to include 'wall_strip:2-outer'`)
+    and `strips.test.ts` 'steep towns: one corridor a road', seed 1 (`{ inner: 3, outer: 2 }` for `{ inner: 3, outer: 4 }`)
+    and seed 3 (`expected [] to have a length of 1`). All seven are red with the same words on the base mirror (the tree
+    with the base's `course.ts`, `water.ts`, `plane.ts`) at the same seed (`chain/nearfull-base/`), and the three are red
+    again alone at one worker in the tree (`r1/alone-tree.json`: 46 passed, 3 red). None is the round's. Handling: the
+    session's list of the base's reds of `test/enceinte` gains the three.
+172. **N-172 M4 (a clause of LINE 1 (4) without a pin that decides it: the walk keeps the frame's clearance).** Mutant W14
+    of this lane takes `(!s.framed(a) || s.framed(b))` out of `holds` in `walkIn` (`water.ts`) and stays green on all four
+    pin files (163 tests): the FRAME case of `slant.test.ts` is decided by the chord's ends (the frame 20 m outside: the
+    turned chord's outer end would stand 11.3 m outside the side), not by the walk. The clause is in the source and it
+    decides: on that case's site with the frame 21 to 32 m outside the east side (clearance 15 m) the wall of the tree
+    keeps 15.04 m or more from the frame at every point, and without the clause 9.2 m (frame 21 m outside), 10.2, 11.2, …
+    (`r1/frame-pristine.jsonl`, `r1/frame-W14.jsonl`; 48 of 164 sites differ). **The test, in words:** 'the walk keeps the
+    clearance too: the river 30 m wide at 12 degrees, the frame 21 m outside the east side with a clearance of 15 m: the
+    crossing is 44.0 m, `held` is empty, and no point of the wall stands nearer than 15 m to the frame'. A missing test
+    alone (the round's rule): no further round.
+173. **N-173 M4 (a clause of LINE 1 (2) without a pin: a crossing without a chord is never long).** Mutant W05 drops
+    `c.chord &&` from `isLong` and stays green. No crossing of the 504 walls is without a chord (112 of 112 have one,
+    base and new), and no made site of the tests has one that is longer than 1.5 widths. **The test, in words:** 'a
+    crossing whose course keeps the boundary's own points between its banks (`chord` false; a gate pinned in the water,
+    as `water.test.ts` makes one), its banks farther apart than 1.5 times the river there: the wall is laid once, the
+    crossing is as found, and `held` has no 'slant''. A missing test alone.
+174. **N-174 session, M4 (what LINES 2 and 3 can cost through the second laying: the choice between the two layings counts
+    reasons only).** This lane's 900 made squares (half width 370 to 490 m, corner arcs 10 to 130 m, two to four slanting
+    streets through the east side, a third with a river, a sixth with a pond; `ck/fuzz.mts`, `fuzzcmp.py`): 739 laid
+    before and after, the same 161 without a course with the same words and bytes; gates bent beside a left one and untold
+    25 to 1; corners over 60 degrees at points 41 to 28, on the edge with the wall beside them off it 11 to 1; long
+    crossings 146 on 142 squares to 0, none told 'slant'; gates left 71 to 57. Singly, 9 squares have one more gate left
+    than before (12 have fewer) and 9 a sharp corner they had not. Where LINE 1 squares a crossing (3 of the 9: clause (7)
+    takes the point M with the fewest) that is the ruled rule. On the five squares below the cause is not in the lines:
+    laid with the first laying alone (`r1/pass0.py`, `r1/pass0.log`) each line does there what the entry says (no gate
+    lost, the spike less sharp, a bent gate told), and `layOn` then chooses between the two layings by 'unless its list of
+    reasons is the longer' (`held.length`, the base's rule, line 1420 of `course.ts`), which reads neither a gate left for
+    a gate turned outward nor a corner. **The squares:**
+    `made(440, 30, [slant(440, 398, -6, 20), slant(440, 342, 13, 20), slant(440, 276, -29), slant(440, 210, -40), west(440)], { crossingSlideCm: 4000 })`
+    with a pond of radius 36 m at (471, 352): the base has gate 0 in its place, turned outward by 44 degrees, and a spike
+    of 115 on the edge; the first laying with LINE 2 has the spike at 111, 11 m off the edge, and the gate outward by 34;
+    the second, kept with one reason for one, has gate 0 'missed' and the wall turning by 159 degrees at it.
+    `made(468, 14, [slant(468, 443, -2), slant(468, 404, 5), slant(468, 360, -36), slant(468, 323, -28), west(468)], { crossingSlideCm: 0 })`:
+    the same, 165 degrees at the gate. `made(405, 31, [slant(405, 367, 50), slant(405, 303, -12), west(405)], { crossingSlideCm: 0 })`:
+    the base has no corner over 60 (its first laying has a spike of 106 on the edge and one reason, its second neither);
+    with LINE 2 the first laying has no reason left, and the answer has that laying's figures: corners of 63 and 99
+    degrees 15 and 11 m off the edge.
+    `made(395, 20, [slant(395, 365, -23), slant(395, 330, -11, 20), west(395)], { crossingSlideCm: 4000 })`: with LINE 3 the
+    first laying has gate 0 'missed' and gate 1 told outward by 27 degrees; the second, kept with two reasons for two, has
+    both gates 'missed' and a point where the wall turns by 175 degrees, 8 m off the edge.
+    `made(401, 17, [slant(401, 366, 10, 20), slant(401, 326, 12), slant(401, 294, 22), slant(401, 227, -8), west(401)], { crossingSlideCm: 4000 })`:
+    the base has every gate in its place (its second laying, one reason); with LINE 3 the first laying has two reasons
+    (gate 0 'far', gate 1 told outward where it was bent and untold), and the answer has that laying's figures: gate 0
+    left at its old place. No town of the
+    299 shows any of this (gates left 14 to 12, corners 53 to 49; relief-60 31's first wall is the declared one). Fails
+    safely: a course is given, every gate left is told. Handling: for the session's ruling, since a cure moves walls
+    (J906): the choice between the two layings to read gates left and the sum beyond 60 degrees before the count of
+    reasons; until then a KI row.
+175. **N-175 M4 (what the lines leave on made squares).** Of the 900: one gate still bent beside a left one and untold
+    (`made(402, 21, [slant(402, 361, -46, 20), slant(402, 299, 1), slant(402, 255, -27), west(402)], { crossingSlideCm: 0 })`,
+    a pond of radius 36 m at (426, 303): gate 1 bent by 33 degrees; the base's bytes, the step undone), as the entry
+    expects of a few (its trial: 8); one spike of 118 degrees on the edge that no share cures
+    (`made(430, 33, [slant(430, 382, -46, 20), slant(430, 350, -13), slant(430, 293, -9), west(430)], { crossingSlideCm: 4000 })`,
+    a river 44 m wide at -1 degree through (422, -84); the base's bytes); and beside a squared crossing a corner of 61
+    to 105 degrees 17 to 40 m off the edge on 6 squares that had none (seeds 234, 270, 407, 475 and 510 of the draw: the
+    same with LINE 2 or LINE 3 taken out; 419 only with LINE 3, and it has two gates left for four). The fourteen stored
+    walls have none (pinned). Handling: KI; a made-square pin of
+    'no corner over 60 degrees beside a squared crossing' with the hardening pass.
+176. **N-176 M4 (steadiness under other draws than `nudged`'s).** This lane's nudge (xorshift32, every point of the edge
+    that is no street's place moved by -1, 0 or 1 cm each way, eight draws; `ck/steady.mts`, `chain/steady.log`) on the
+    fourteen walls: river 190 1.27 m, relief-60 17 1.52 m, `coarse` 38 0.42 m, relief-60 38 0.07 m (all inside their
+    bars); **river 11's first wall 1.51 m in one draw of eight** (the others at most 6 cm; the base at most 4 cm), where
+    the bar on `nudged`'s draws is 30 cm; the other nine at most 26 cm. The bars are pinned on `nudged`'s eight draws and
+    hold there; the entry allows what the walk drawn taut does (N-166). Handling: KI with N-166's two.
+177. **N-177 M4 (the width by a finer measure).** Clause (1) reads three places and 60 directions. With 7 places and 360
+    directions river 11's first wall, squared, is 57.0 m where the river is 32.4 m at its narrowest place under the
+    chord (1.76); clause (1) reads 38.7 m there (1.47). Every other crossing of the 504 walls is at most 1.48 by both. The
+    rule is clause (1)'s; no handling but this row.
+178. **N-178 M4 (three figures of the tests).** `course.test.ts` P7 allows 60 Newton steps for 45 on the stored edges
+    relief-60 156 second wall and `coarse` 242 (both squared now: a wider bar, named in N-167 by its fixtures but not as a
+    bar); `spike.test.ts` LEFT asks 5 cm of gate 1's place where the entry says 3 cm; three conditions of LINE 2 have
+    no pin by the author's own word (N-162: the moved point not barred, no more ways off a gate, the sum beyond 60
+    degrees falling). Missing tests alone. Seven of this lane's mutants (the ratio 3, inside and outside swapped, no
+    stop where the wall leaves the edge, and LINE 2 left out, the whole way always, the gates not put again, 90 degrees)
+    were first stopped at a re-recorded digest of `course.test.ts`; run again against the entry's own pins they are red
+    there too (`r1/`: river 37, 44 and relief-60 32; the river at 12 and 8 degrees, the gate 90 m off).

@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-02",
-  "lane": "build/M0-c-02-fix-s18",
-  "lanes": ["build/M0-c-02", "build/M0-c-02-fix1", "build/M0-c-02-fix-s1", "build/M0-c-02-fix-s2", "build/M0-c-02-fix-s3", "build/M0-c-02-fix-s4", "build/M0-c-02-consolidate-1", "build/M0-c-02-fix-s5", "build/M0-c-02-fix-s6", "build/M0-c-02-fix-s7", "session/a08s6-scope-1", "session/wall-seams-1", "session/wall-group-4", "session/wall-group-6", "build/M0-c-02-fix-s16", "session/wall-group-7", "build/M0-c-02-fix-s17", "session/wall-group-8", "session/wall-group-10", "build/M0-c-02-fix-s8", "build/M0-c-01-fix-s18", "build/M0-c-04-fix-s16", "build/M0-c-02-fix-s18"],
+  "lane": "session/wall-group-25",
+  "lanes": ["build/M0-c-02", "build/M0-c-02-fix1", "build/M0-c-02-fix-s1", "build/M0-c-02-fix-s2", "build/M0-c-02-fix-s3", "build/M0-c-02-fix-s4", "build/M0-c-02-consolidate-1", "build/M0-c-02-fix-s5", "build/M0-c-02-fix-s6", "build/M0-c-02-fix-s7", "session/a08s6-scope-1", "session/wall-seams-1", "session/wall-group-4", "session/wall-group-6", "build/M0-c-02-fix-s16", "session/wall-group-7", "build/M0-c-02-fix-s17", "session/wall-group-8", "session/wall-group-10", "build/M0-c-02-fix-s8", "build/M0-c-01-fix-s18", "build/M0-c-04-fix-s16", "build/M0-c-02-fix-s18", "session/wall-group-25"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-26T03:43:07.681Z",
+  "date": "2026-12-26T07:19:56.239Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/enceinte/", "plat/packages/layout/test/enceinte/", "plat/packages/testkit/test/edge/repins.test.ts (seam from M0-x-06: J601 — the Q37 census pin re-pinned by c-02 S5)"],
   "counts": { "created": 93, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -108,8 +108,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0224", "L-0243", "L-0352", "L-0388", "L-0415", "L-0444", "L-0478", "L-0700", "L-0763", "L-0940", "L-0993", "L-1174", "L-1201", "L-1202", "L-1203", "L-1205", "L-1230", "L-1232", "L-1350", "L-1352", "L-1490"],
-      "lines": ["280a019e57f34af9", "9c0e54beadd96c67", "cba5119a2b700d41", "b313b563ab2a849c", "068621240819c84a", "ccc0bdbef1259cd5", "c4515b40afaf5c0b", "b5a5e6b8c5879048", "c151644e9fcc7f3e", "2df1e77d5db59421", "1671f93e79e3ec08", "9048f93f44dc60ce", "6300ed3377cc3481", "c671fca9c4fe86c0", "fca01b25f5b6724c", "83d2608ffcc17cc7", "37aaebe0b4f74820", "a4652614e6ccf6fb", "8cd2ea36444846b9", "e1cc08aabc303693", "d58783aa96c55f2e"],
+      "ids": ["L-0224", "L-0243", "L-0352", "L-0388", "L-0415", "L-0444", "L-0478", "L-0700", "L-0763", "L-0940", "L-0993", "L-1174", "L-1201", "L-1202", "L-1203", "L-1205", "L-1222", "L-1230", "L-1232", "L-1350", "L-1352", "L-1490"],
+      "lines": ["280a019e57f34af9", "9c0e54beadd96c67", "cba5119a2b700d41", "b313b563ab2a849c", "068621240819c84a", "ccc0bdbef1259cd5", "c4515b40afaf5c0b", "b5a5e6b8c5879048", "c151644e9fcc7f3e", "2df1e77d5db59421", "1671f93e79e3ec08", "9048f93f44dc60ce", "6300ed3377cc3481", "c671fca9c4fe86c0", "fca01b25f5b6724c", "83d2608ffcc17cc7", "a220ac67a0eeaa9d", "37aaebe0b4f74820", "a4652614e6ccf6fb", "8cd2ea36444846b9", "e1cc08aabc303693", "d58783aa96c55f2e"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
