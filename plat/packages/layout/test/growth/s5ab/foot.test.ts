@@ -111,8 +111,8 @@ describe('a stage without a wall: off the last wall', { timeout: 240_000 }, () =
       }
       if (seed === 3) expect(st.roads.some((r) => ringDist(r.from.at, wall) > 20_000 && gap(bearingOf(state, r.from.at), bearingOf(state, r.points.at(-1) as LatticePoint)) > 20)).toBe(true);
     }
-    // The stage's own edge, on which no wall will stand, is no line to keep off.
-    expect(byTheEdge).toBeGreaterThan(20);
+    // The stage's own edge, on which no wall will stand, is no line to keep off (8 places; 20 and more before the roads left out in the open, M0-c-04 S20).
+    expect(byTheEdge).toBeGreaterThan(4);
   });
 });
 

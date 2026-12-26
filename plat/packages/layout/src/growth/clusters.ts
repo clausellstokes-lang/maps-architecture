@@ -353,11 +353,12 @@ export function sideWeights(spare: number, numbers: readonly number[]): number[]
 function roadsOut(input: ClustersInput): RoadOut[] {
   const { lattice, outline, draw } = input;
   const wall = input.wall;
-  const centre: { x: number; y: number } = { x: 0, y: 0 };
+  let [midX, midY] = [0, 0];
   for (const p of wall) {
-    centre.x += quot(p.x, wall.length, 'count', 'middle of the wall');
-    centre.y += quot(p.y, wall.length, 'count', 'middle of the wall');
+    midX += quot(p.x, wall.length, 'count', 'middle of the wall');
+    midY += quot(p.y, wall.length, 'count', 'middle of the wall');
   }
+  const centre: XY = { x: midX, y: midY };
   const weights = sideWeights(draw[1], draw.slice(2, 2 + SIDES));
   const found = input.ways
     .map((line) => ({ line, points: outward(line, wall) }))

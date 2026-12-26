@@ -5,8 +5,8 @@
 // never enter the town. A re-draw stands four lattice steps from every candidate that was routed and failed, and is
 // measured when it is taken. A place from which only a bridge leads to the frame is none. The search is replaced by itself
 // with a switch, by which a case makes a course fail. An unwalled stage's road is first laid forked, out in the open (M0-c-04
-// S10; later-fork.test.ts): the cases here are about the road that leaves by its pick, laid where no fork is, so their forked
-// courses are switched off.
+// S10; later-fork.test.ts), and by a pick on closed ground, at the wall's foot, only where the stage has no place at all to fork at
+// (M0-c-04 S20; wall-foot.test.ts): the cases here are about the road that leaves by its pick, so such places are switched off.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { STAGES, type KernelTx, type LatticePoint, type StageId } from '@plat/kernel';
 import { flatFixture, growthStart, mainRoadsStep, mainRoadStream, stageBoundary, traceStep, type GrowthStage, type GrowthState } from '../../../src/index.js';
@@ -19,15 +19,21 @@ interface Search {
   readonly what: string;
   readonly target: LatticePoint;
 }
-const router: { fail: (s: Search) => boolean; made: Search[]; forks: boolean } = { fail: () => false, made: [], forks: true };
+/** `forks` off: no place of a standing road has a price, so that the stage has none to part at. `steps` off: it has, and no way leads from them. */
+const router = vi.hoisted((): { fail: (s: Search) => boolean; made: Search[]; forks: boolean; steps: boolean } => ({ fail: () => false, made: [], forks: true, steps: true }));
 afterEach(() => {
   router.fail = () => false;
   router.made = [];
   router.forks = true;
+  router.steps = true;
+});
+vi.mock('../../../src/siting/geom.js', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../../src/siting/geom.js')>();
+  return { ...real, quot: (...a: Parameters<typeof real.quot>): number => (!router.forks && a[3] === 'cost per cm' ? Infinity : real.quot(...a)) };
 });
 vi.mock('../../../src/siting/wide.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/siting/wide.js')>();
-  return { ...real, stepsOf: (l: Parameters<typeof real.stepsOf>[0]): number => (router.forks ? real.stepsOf(l) : 0) };
+  return { ...real, stepsOf: (l: Parameters<typeof real.stepsOf>[0]): number => (router.steps ? real.stepsOf(l) : 0) };
 });
 vi.mock('../../../src/backbone/route.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/backbone/route.js')>();
@@ -216,6 +222,32 @@ describe('an unwalled stage keeps the floor (§4.4 S5b)', () => {
     for (const { way, pick, points } of st.roads) expect(way.to).toEqual({ kind: 'bearing', bearingCdeg: (Math.round((Math.atan2(points[points.length - 1].x - pick.at.x, points[points.length - 1].y - pick.at.y) * 18_000) / Math.PI) + 36_000) % 36_000 });
     // No such place is a pin of the outline: the boundary is the one picked on.
     expect(b.set.outline).toEqual(stageBoundary(b.source, 3, state.slice.site.land, { enclosure: state.enclosure, spanReachCm: 15_000 }).set.outline);
+  });
+
+  it('nor by such a place at all where the stage has places to fork at, whatever kept the fork from it: every try has failed, and none was searched (M0-c-04 S20)', { timeout: 120_000 }, () => {
+    const { contour } = contourOf(3, 1, 250);
+    const state = begins(3, 1, 250);
+    for (const e of edgesAt(state, new Set(contour.map((c) => c.edge[0])))) state.slice.lattice.graph.weights[e] = Infinity;
+    router.steps = false;
+    const st = step(state, 3);
+    expect(st.picks.length).toBeGreaterThan(1);
+    expect(st.picks.every((p) => p.outside)).toBe(true);
+    expect([st.roads, router.made]).toEqual([[], []]);
+    expect(st.unserved).toEqual(st.picks.map((p) => ({ stage: 3, pick: p.ordinal, why: 'invalid', faults: ['way'] })));
+  });
+
+  // The rules' last word (N-3; C-0244 (6)): the first wall's line replaced by a ring 100 m inside the frame.
+  it('a wall across every course: every destination unserved, the obstacle named, no road committed', { timeout: 120_000 }, () => {
+    const state = begins(3, 1, 250);
+    router.forks = false;
+    const f = state.slice.lattice.frame;
+    state.stages[0].wall = [P(f.minX + 10_000, f.minY + 10_000), P(f.maxX - 10_000, f.minY + 10_000), P(f.maxX - 10_000, f.maxY - 10_000), P(f.minX + 10_000, f.maxY - 10_000)];
+    const ways = state.ways.length;
+    const st = step(state, 3);
+    expect(st.picks.length).toBeGreaterThan(1);
+    expect([st.roads, state.ways.length]).toEqual([[], ways]);
+    expect(st.unserved.map((u) => u.why)).toEqual(st.picks.map(() => 'invalid'));
+    expect(st.unserved.some((u) => u.faults?.every((x) => x === 'obstacle'))).toBe(true);
   });
 
   it('a road that stays outside comes to its place by another way than it leaves: with one passage there it is unserved, not laid over itself', { timeout: 120_000 }, () => {

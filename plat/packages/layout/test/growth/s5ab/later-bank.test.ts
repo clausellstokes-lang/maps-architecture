@@ -6,12 +6,12 @@
 import { createHash } from 'node:crypto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { LatticePoint } from '@plat/kernel';
-import { fieldT, flatFixture, FLAT_BLUEPRINT, gateCount, growthStart, HA_CM2, levelSet, mainRoadCount, mainRoadsStep, mainRoadStream, RIVER_BLUEPRINT, spawnPrimaries, traceStep, type BaseBlueprint, type DeckSegment, type GrowthStage, type GrowthState, type Site, type StageBoundary } from '../../../src/index.js';
+import { fieldT, FLAT_BLUEPRINT, gateCount, HA_CM2, levelSet, mainRoadCount, mainRoadsStep, mainRoadStream, RIVER_BLUEPRINT, spawnPrimaries, type BaseBlueprint, type GrowthStage, type GrowthState, type StageBoundary } from '../../../src/index.js';
 import type { CourseInput } from '../../../src/enceinte/course.js';
 import { capacityCheck, capacityStep } from '../../../src/growth/capacity.js';
 import { growthStep, growthStreams } from '../../../src/growth/proposals.js';
-import { quayCm, walledView, type Bank } from '../../../src/siting/bank.js';
-import { handBuildRiver, runSite } from '../../backbone/support.js';
+import { quayCm, walledView } from '../../../src/siting/bank.js';
+import { bankOfTown, exactLand, haOf, roadsOver, stage, town } from './bank-town.js';
 import { deriveToS5, roundBreaks } from './sitefix.js';
 import { P, ringDist } from './support.js';
 
@@ -28,43 +28,6 @@ vi.mock('../../../src/enceinte/course.js', async (importOriginal) => {
     },
   };
 });
-
-/** The half side (cm) of a made river: it runs out of a frame of 900 ha at both ends. */
-const HIGH = 152_000;
-
-interface Made {
-  seed?: number;
-  /** The river's near bank (cm east of the centre) and its width. */
-  x?: number;
-  w?: number;
-  between?: boolean;
-  limit?: number;
-  /** The far bank north of 300 m, where the river is narrower or wider there; and its decks. */
-  north?: number;
-  decks?: DeckSegment[];
-  /** One wall about it all in place of two. */
-  one?: boolean;
-}
-
-/** A town of 220 ha in two walls, the second 2.5 times the first, a river of 60 m 260 m east of its centre with one bridge due east. */
-function town(o: Made = {}): GrowthState {
-  const { seed = 5, x = 26_000, w = 6_000, between = true, limit = 20, north } = o;
-  const decks = o.decks ?? [{ id: 'bridge:0', a: P(x, 0), b: P(x + w, 0) }];
-  const ring = north === undefined ? [P(x, -HIGH), P(x + w, -HIGH), P(x + w, HIGH), P(x, HIGH)] : [P(x, -HIGH), P(x + w, -HIGH), P(x + w, 25_000), P(north, 30_000), P(north, HIGH), P(x, HIGH)];
-  const site: Site = flatFixture(seed, { frameAreaHa: 900, walledHa: 220, rings: { ...(o.one === true ? { walls: 1 } : { walls: 2, growth: 2.5 }), riverLimitM: limit, between }, water: { faces: [ring], decks } });
-  const run = runSite(site, { prepare: (k) => handBuildRiver(k, ring, decks) });
-  return growthStart({ slice: run.slice, commit: run.commit, s4: run.s4, kernel: run.k, water: run.water });
-}
-
-/** Stage k's S5a and S5b, and its wall; a refusal throws. */
-function stage(state: GrowthState, k: number): GrowthStage & { boundary: StageBoundary } {
-  const m = mainRoadsStep(state, k, STREAMS.get(state) ?? STREAMS.set(state, mainRoadStream(state.slice)).get(state)!);
-  if (!m.ok) throw new Error(`later-bank.test: stage ${String(k)}: ${m.code} ${m.detail}`);
-  const t = traceStep(state, k);
-  if (!t.ok) throw new Error(`later-bank.test: the wall of stage ${String(k)}: ${t.code} ${t.detail}`);
-  return t.value as GrowthStage & { boundary: StageBoundary };
-}
-const STREAMS = new WeakMap<GrowthState, ReturnType<typeof mainRoadStream>>();
 
 /** The made town of the round, every stage laid (its stages are read, never written). */
 let whole: GrowthState | undefined;
@@ -87,20 +50,13 @@ function along(ring: readonly XY[]): XY[] {
   });
 }
 const median = (v: number[]): number => v.sort((a, b) => a - b)[Math.floor(v.length / 2)];
-const bankOfTown = (g: GrowthState): Bank => g.slice.bankLater as Bank;
-/** The dry nodes of a selection where `where` holds, in hectares. */
-function haOf(g: GrowthState, selected: Uint8Array, where: (i: number) => boolean): number {
-  const l = g.slice.lattice;
-  return (selected.reduce((n, v, i) => n + (v === 1 && l.water[i] === 0 && where(i) ? 1 : 0), 0) * l.cellAreaCm2) / HA_CM2;
-}
-/** T's road set after stage `s`: S3's roads and the ones it laid. */
-const withRoads = (g: GrowthState, s: GrowthStage): { nodes: number[] }[] => [...g.slice.solvedRoutes, ...s.roads.map((r) => ({ nodes: [...r.nodes] }))];
-/** Is a stage's land the asked land to a cell? */
-function exactLand(g: GrowthState, b: StageBoundary): void {
-  const cell = g.slice.lattice.cellAreaCm2;
-  expect(Math.abs(Math.round(b.set.landCm2 / cell) - Math.round(b.askedCm2 / cell))).toBeLessThanOrEqual(1);
-}
-
+/** T's road set after the stages `s`: the gates' streets of the slice, the roads beyond them as S4 laid them (`growthStart`), and the ones the stages laid. */
+const roadsOf = (g: GrowthState, ...s: readonly GrowthStage[]): { nodes: number[] }[] => [
+  ...g.slice.gates.map((q) => ({ nodes: g.slice.routes.filter((r) => r.ordinal === q.ordinal).flatMap((r) => r.nodes.slice(0, q.routeIndex + 1)) })),
+  ...[...g.outward, ...s.flatMap((x) => x.roads)].map((r) => ({ nodes: [...r.nodes] })),
+];
+/** The first place two fields differ at, or −1. */
+const apart = (a: Float64Array, b: Float64Array): number => (a.length === b.length ? a.findIndex((v, i) => v !== b[i]) : 0);
 describe('a later walled stage grows on the same bank (LINE 1)', { timeout: 120_000 }, () => {
   it('a river of 60 m, town between the two walls: both edges on one bank, the second 30 m from it, the walls 150 m apart along the river', () => {
     const g = wholeTown();
@@ -118,7 +74,7 @@ describe('a later walled stage grows on the same bank (LINE 1)', { timeout: 120_
     expect(Math.min(...byRiver.map((p) => 26_000 - p.x))).toBeGreaterThanOrEqual(1_500);
     expect(roundBreaks(g)).toEqual([]);
     expect(b.set.rings).toBe(1);
-    exactLand(g, b);
+    exactLand(g, s2);
     expect(s2.trace?.traced.report.course).toMatchObject({ laid: true, why: null });
   });
 
@@ -130,8 +86,8 @@ describe('a later walled stage grows on the same bank (LINE 1)', { timeout: 120_
     const s2 = stage(g, 2);
     const b = s2.boundary;
     const view = walledView(slice.lattice, bank, quayCm(slice.site, 2, true), b.held);
-    // Its roads are S3's, no other has been laid when stage 2 begins.
-    expect(b.source.T).toEqual(fieldT(view, slice.solvedRoutes, slice.field.a).T);
+    // Its roads are those that stand when stage 2 begins.
+    expect(apart(b.source.T, fieldT(view, roadsOf(g), slice.field.a).T)).toBe(-1);
     expect(b.source.road).toEqual(open.road);
     // The held nodes stand as far from the ground that is shut as they do from the bank; the others, less the quay.
     expect(b.source.lattice.water).toEqual(view.water);
@@ -142,7 +98,7 @@ describe('a later walled stage grows on the same bank (LINE 1)', { timeout: 120_
     expect(levelSet(b.field, b.threshold.t, { round: { reachCm: b.roundReachCm as number, keep: b.held ?? null, first: false } }).selected).toEqual(b.set.selected);
     // T went on over every deck, with this stage's roads.
     expect(g.field.lattice).toBe(slice.lattice);
-    expect(g.field.T).toEqual(fieldT(slice.lattice, withRoads(g, s2), slice.field.a).T);
+    expect(apart(g.field.T, fieldT(slice.lattice, roadsOf(g, s2), slice.field.a).T)).toBe(-1);
     // The land the stage adds is counted from the selection before it.
     const cells = before.reduce((n, v, i) => n + (v === 1 && slice.lattice.water[i] === 0 ? 1 : 0), 0);
     expect(b.addedCm2).toBe(b.landCm2 - cells * slice.lattice.cellAreaCm2);
@@ -240,13 +196,14 @@ const SECOND_ALONE = 68_000;
 const TOUCHES = 96_000;
 
 describe('the quay is no land of the last stage (LINE 3)', { timeout: 120_000 }, () => {
-  /** The own, dry nodes outside the selection of the last wall (stage `last`'s) that stand nearer both the river and that wall than 60 m. */
+  /** The own, dry nodes outside the selection of the last wall (stage `last`'s) that stand nearer both the river and that wall than 60 m, those of the bridge's own road apart (M0-c-04 S20, LINE 4). */
   function strip(g: GrowthState, last = 2): Set<number> {
     const { points, water } = g.slice.lattice;
     const { own } = bankOfTown(g);
     const wall = g.stages[last - 1].wall ?? [];
     const held = g.stages[last - 1].boundary?.set.selected ?? new Uint8Array(0);
-    return new Set(points.flatMap((p, i) => (water[i] === 0 && own[i] === 1 && held[i] === 0 && 26_000 - p.x < 6_000 && ringDist(p, wall) < 6_000 ? [i] : [])));
+    const road = new Set(roadsOver(g, last + 1).flatMap((r) => r.way));
+    return new Set(points.flatMap((p, i) => (!road.has(i) && water[i] === 0 && own[i] === 1 && held[i] === 0 && 26_000 - p.x < 6_000 && ringDist(p, wall) < 6_000 ? [i] : [])));
   }
 
   it('the made town: no node of the stage between the wall and the river, town at the far end of the bridge, the land exact, what the wall holds still land', () => {
@@ -256,7 +213,7 @@ describe('the quay is no land of the last stage (LINE 3)', { timeout: 120_000 },
     expect(quay.size).toBeGreaterThan(40);
     expect([...quay].filter((i) => b.set.selected[i] === 1)).toEqual([]);
     expect(haOf(g, b.set.selected, (i) => bankOfTown(g).own[i] === 0)).toBeGreaterThanOrEqual(0.5);
-    exactLand(g, b);
+    exactLand(g, g.stages[2]);
     expect(b.threshold.landCm2).toBe(b.set.landCm2);
     const { lattice } = b.set.field;
     const { water } = g.slice.lattice;
@@ -272,8 +229,9 @@ describe('the quay is no land of the last stage (LINE 3)', { timeout: 120_000 },
     // Farther along, where no wall stands behind it, the bank is land as any.
     const free = g.slice.lattice.points.findIndex((p, i) => 26_000 - p.x < 2_500 && p.x < 26_000 && Math.abs(p.y) > 120_000 && water[i] === 0);
     expect([lattice.water[free], lattice.room?.[free]]).toEqual([0, Infinity]);
-    // T as it stood when the stage began, over every deck.
-    expect(b.source.T).toEqual(fieldT(g.slice.lattice, withRoads(g, g.stages[1]), g.slice.field.a).T);
+    // Its land is taken by a field of its own over that ground (S15); T itself goes on over every deck, with this stage's roads.
+    expect([b.ribbon, b.source.lattice === lattice, b.source === g.field]).toEqual([true, true, false]);
+    expect(apart(g.field.T, fieldT(g.slice.lattice, roadsOf(g, g.stages[1], g.stages[2]), g.slice.field.a).T)).toBe(-1);
     expect('longBridges' in g.stages[2]).toBe(false);
   });
 
@@ -285,7 +243,7 @@ describe('the quay is no land of the last stage (LINE 3)', { timeout: 120_000 },
     s2.boundary.set.field.lattice.points.forEach((_, i) => expect(s2.boundary.set.field.lattice.room?.[i]).toBe(quay.has(i) ? 0 : Infinity));
     expect([...quay].filter((i) => s2.boundary.set.selected[i] === 1)).toEqual([]);
     expect(haOf(g, s2.boundary.set.selected, (i) => bankOfTown(g).own[i] === 0)).toBeGreaterThan(0.5);
-    exactLand(g, s2.boundary);
+    exactLand(g, s2);
   });
 
   it('a pocket between the wall and a suburb beyond the river, with the quay and the water in it, is not filled; one of plain ground is', () => {
@@ -317,8 +275,9 @@ describe('the quay is no land of the last stage (LINE 3)', { timeout: 120_000 },
       else expect(far).toBeGreaterThan(0.5);
       expect(s3.longBridges).toEqual(long ? [{ way: over?.id, bridge: 'bridge:0', widthM: 310 }] : undefined);
       // Its land goes elsewhere.
-      exactLand(g, s3.boundary);
-      expect(s3.boundary.addedCm2).toBeGreaterThan(29 * HA_CM2);
+      exactLand(g, s3);
+      const loose = (s3.outside?.clusters.clusters ?? []).reduce((n, c) => n + c.landCm2, 0);
+      expect(s3.boundary.addedCm2 + loose).toBeGreaterThan(29 * HA_CM2);
     }
   });
 
@@ -360,16 +319,19 @@ describe('the quay is no land of the last stage (LINE 3)', { timeout: 120_000 },
     for (const i of quay) expect([bank.own[i], lattice.water[i], lattice.room?.[i]]).toEqual([1, 1, 0]);
     expect([...quay].filter((i) => s3.boundary.set.selected[i] === 1)).toEqual([]);
     expect(haOf(g, s3.boundary.set.selected, (i) => bank.own[i] === 0)).toBeGreaterThanOrEqual(0.5);
-    exactLand(g, s3.boundary);
+    exactLand(g, s3);
   });
 
-  it("the quay's nodes and the bounding river's are rim of the stage's lattice, each kind for itself, and no other node is more", () => {
+  it("the quay's nodes and the bounding river's are rim of the stage's lattice, each kind for itself, but not the bridge's own road; and no other node is more", () => {
     const g = wholeTown();
     const { lattice } = (g.stages[2].boundary as StageBoundary).set.field;
     const [quay, bank, frame] = [strip(g), bankOfTown(g), g.slice.lattice.rim];
+    const road = new Set(roadsOver(g, 3).flatMap((r) => r.way));
     expect([...quay].every((i) => bank.wet[i] === 0 && frame[i] === 0)).toBe(true);
-    expect(bank.wet.some((v, i) => v === 1 && frame[i] === 0)).toBe(true);
-    lattice.points.forEach((_, i) => expect(lattice.rim[i]).toBe(quay.has(i) || bank.wet[i] === 1 ? 1 : frame[i]));
+    expect(bank.wet.some((v, i) => v === 1 && frame[i] === 0 && !road.has(i))).toBe(true);
+    // The road that leads over keeps its nodes on the quay and over the water (M0-c-04 S20, LINE 4): neither kind of them is rim.
+    expect([0, 1].map((wet) => [...road].some((i) => bank.wet[i] === wet && frame[i] === 0))).toEqual([true, true]);
+    lattice.points.forEach((_, i) => expect(lattice.rim[i]).toBe(quay.has(i) || (bank.wet[i] === 1 && !road.has(i)) ? 1 : frame[i]));
   });
 
   it("S5d's top-up grows on the stage's own lattice: no quay by it either", () => {
@@ -397,17 +359,19 @@ function digestOfStage(s: GrowthStage): string {
 }
 
 describe('no river bounds the later walls: every stage as recorded', { timeout: 300_000 }, () => {
-  // Recorded before S14, which left them as they were. The four towns with two walls anew by S16: a later road keeps off the foot of a wall.
-  /** A digest a later stage, in their order: the last is the unwalled one's. */
+  /**
+   * A digest a later stage, in their order: the last is the unwalled one's. S14 left them as they were, and so did S20's LINES 1, 2 and 4; recorded
+   * anew on the tree that holds S16 (a later road keeps off the foot of a wall) and S20's LINE 5 (where a road parts from the one it stands on).
+   */
   const RECORDED: readonly [string, BaseBlueprint, number, string[]][] = [
-    ['flat', FLAT_BLUEPRINT, 1, ['626138cf016affdb', '704eccbb16ee1865']],
-    ['flat', FLAT_BLUEPRINT, 2, ['1ec289efaecae2e5']],
-    ['flat', FLAT_BLUEPRINT, 3, ['4fe53bb74a26a26a', '17631b482853aa23']],
-    ['river', RIVER_BLUEPRINT, 1, ['ba25db8135f7fe73', '08fbc34845b37d64']],
-    ['river', RIVER_BLUEPRINT, 2, ['879b9eee0134232c']],
-    ['river', RIVER_BLUEPRINT, 3, ['dd22f26d8bfc81f9', 'f21bc145d3b723fc']],
-    ['river', RIVER_BLUEPRINT, 4, ['01b528f0823b21d3']],
-    ['river', RIVER_BLUEPRINT, 5, ['d3ec4989513768f2']],
+    ['flat', FLAT_BLUEPRINT, 1, ['562d5015678e48f2', 'a3c6244f29bbc56c']],
+    ['flat', FLAT_BLUEPRINT, 2, ['a1b6a819e93cc0e7']],
+    ['flat', FLAT_BLUEPRINT, 3, ['a559226699f325da', '40d7bfbe918d3eeb']],
+    ['river', RIVER_BLUEPRINT, 1, ['13b2fc88b44a2010', '02a78a8c94913656']],
+    ['river', RIVER_BLUEPRINT, 2, ['a1348c08bb546d44']],
+    ['river', RIVER_BLUEPRINT, 3, ['7000a700d3dfa1f5', '77070bf43d395d79']],
+    ['river', RIVER_BLUEPRINT, 4, ['e6d2544511749bac']],
+    ['river', RIVER_BLUEPRINT, 5, ['ed034b49c0c4f6c6']],
   ];
   for (const [name, bp, seed, digests] of RECORDED) {
     it(`${name} CITY ${String(seed)}`, () => {
@@ -416,8 +380,8 @@ describe('no river bounds the later walls: every stage as recorded', { timeout: 
       const got = digests.map((_, i) => {
         const T = g.field;
         const s = stage(g, i + 2);
-        // T itself, the very object, and not a copy of it.
-        expect(s.boundary.source).toBe(T);
+        // T itself, the very object, and not a copy of it; the last stage's land is taken by a field of its own (S15), on T's lattice.
+        expect([s.boundary.source === T, s.boundary.source.lattice === T.lattice]).toEqual([s.walled, true]);
         return digestOfStage(s);
       });
       expect(got).toEqual(digests);
