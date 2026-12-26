@@ -12,7 +12,8 @@ import { describe, expect, it } from 'vitest';
 import type { Plat, VertexId } from '../../../src/arena/index.js';
 import { fidelityProblems, routedRuns } from './fidelity.js';
 import { insert, optsOf, REGISTER, standing, type Chain, type GateCase, type P2 } from './gateCases.js';
-import { allProblems, contentPrint, dissolvableProblems, framed, ins, TIMEOUT, tx, vertexAtPoint } from './support.js';
+import { dissolvableProblems, ins } from './shapeOracle.js';
+import { allProblems, contentPrint, framed, TIMEOUT, tx, vertexAtPoint } from './support.js';
 import { walkProblems } from './walk.js';
 
 /** Every judge of a commit (§3.6's bound against the input, §3.10 and the records, no dissolvable vertex, the walk). */
@@ -33,6 +34,19 @@ describe('LINE 1 (round S18): the gate route — a chain the base refuses for th
       judge(p, last, r.value.placed);
       expect(r.warnings).toEqual(c.warnings);
       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[v]])).toEqual(c.placed);
+    }, TIMEOUT);
+  }
+
+  // Round S22, LINE 5: committed by round S18 with an end beside the standing vertex it was asked on, refused again.
+  for (const c of REGISTER.refused) {
+    it(`${c.name}: refused with the base's exact detail, writing nothing`, () => {
+      const { p, last } = standing(c);
+      const before = contentPrint(p);
+      const t = tx(p, last.level);
+      const r = ins(t, last.points, [{ role: last.role, entity: last.entity }], last.cls, optsOf(last));
+      expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe(c.refusedOnBase);
+      expect(contentPrint(p)).toBe(before);
+      expect(t.warnings).toEqual([]);
     }, TIMEOUT);
   }
 

@@ -17,7 +17,8 @@ import type { P2, Rules } from './certificate.js';
 import { certifyChain } from './certifyChain.js';
 import { fidelityProblems } from './fidelity.js';
 import { insert, optsOf, REGISTER, ROUTER_SET_REFUSED, standing, type GateCase } from './gateCases.js';
-import { allProblems, dissolvableProblems, framed, indexed, ins, TIMEOUT, tx } from './support.js';
+import { dissolvableProblems, ins } from './shapeOracle.js';
+import { allProblems, framed, indexed, TIMEOUT, tx } from './support.js';
 
 /** An L0 arena in the 4 000 cm square: polylines, each run's vertices given once (shared points one vertex). */
 function runs(...lines: readonly (readonly P2[])[]): Plat {
@@ -62,8 +63,8 @@ describe('LINE 3 (round S18): the band certificate is sound — a chain that com
       expect(dissolvableProblems(p)).toEqual([]);
     }, TIMEOUT);
   }
-  for (const c of REGISTER.cases) {
-    it(`${c.name}: connected before the gate route commits it`, () => {
+  for (const c of [...REGISTER.cases, ...REGISTER.refused]) {
+    it(`${c.name}: connected before the gate route commits it${REGISTER.refused.includes(c) ? ' (round S18 did; since round S22 the refusal is open)' : ''}`, () => {
       const { p, last } = standing(c);
       expect(certifyChain(p, last.level, last.cls, last.points, optsOf(last))).toBeNull();
     }, TIMEOUT);

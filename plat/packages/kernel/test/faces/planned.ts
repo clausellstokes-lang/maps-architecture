@@ -5,7 +5,7 @@
 // slot-free content print; the index's fresh-state check, its grid's items and their boxes; the journal's changed items; the
 // commit record. `chargesOf` counts by itself what the door must charge.
 import { expect } from 'vitest';
-import { faceHoles, faceWalk, isFaceLive, isHalfEdgeLive, isVertexLive, nextAt, rowKey, rowsOn, VERTEX_SPLIT, walkRing, type FaceId, type HalfEdgeId, type Plat, type RoleRow, type VertexId } from '../../src/arena/index.js';
+import { faceHoles, faceWalk, isFaceLive, isHalfEdgeLive, isVertexLive, nextAt, removeRoleRow, rowKey, rowsOn, VERTEX_SPLIT, walkRing, type FaceId, type HalfEdgeId, type Plat, type RoleRow, type VertexId } from '../../src/arena/index.js';
 import { attachLevelDigests, levelDigest, levelDigestBuilds, recomputeLevelDigest, updateLevelDigests } from '../../src/digest/index.js';
 import { loadSubdivision, proveSubdivision, type OutlineEdge, type PlannedFace, type SubdivisionLoaded, type SubdivisionRecord } from '../../src/faces/loadSubdivision.js';
 import { keyPoints } from '../../src/faces/common.js';
@@ -387,7 +387,9 @@ export function sameAsOracle(p: Plat, level: Level, sources: readonly FaceId[], 
   let changed: string[] = [];
   let drawn = '';
   const r = tx(p, spec(level), (o): KernelResult<null> => {
+    const stood = shapeRows(p);
     cut(o);
+    dropShape(p, stood);
     trace = traceOf(o);
     changed = changedItems(o, before, false);
     drawn = journalPrint(o);
@@ -461,12 +463,28 @@ export function sameAsOracle(p: Plat, level: Level, sources: readonly FaceId[], 
   return { record, loaded: l.value.value as SubdivisionLoaded };
 }
 
+/** The slots of the `shape` rows that stand: the insertion's own mark (§2.2 rule 3), which no record names and the loader does not write. */
+export function shapeRows(p: Plat): Set<number> {
+  const out = new Set<number>();
+  for (let v = 0; v < p.slots.vertex.top; v++) if (isVertexLive(p, v)) for (const r of rowsOn(p, 'vertex', v)) if ((rowKey(p, r).role as string) === 'shape') out.add(r);
+  return out;
+}
+
+/** Takes the doors' new `shape` rows out again, inside their batch; how many. */
+export function dropShape(p: Plat, stood: ReadonlySet<number>): number {
+  const fresh = [...shapeRows(p)].filter((r) => !stood.has(r));
+  for (const r of fresh) removeRoleRow(p, r);
+  return fresh.length;
+}
+
 /** The record of what the doors draw in one batch, the batch rejected (the arena as before); null where they drew nothing a record holds. */
 export function doorsRecord(p: Plat, level: Level, sources: readonly FaceId[], cut: (o: Overlay) => void, read: () => void = () => {}): SubdivisionRecord | null {
   const before = readBefore(p, level, sources);
   const out: { record: SubdivisionRecord | null } = { record: null };
   tx(p, spec(level), (o): KernelResult<null> => {
+    const stood = shapeRows(p);
     cut(o);
+    dropShape(p, stood);
     if (openTx(o).journal.vertices.length + chainJournal(openTx(o)).newPairs.length > 0) out.record = recordOf(p, before, traceOf(o));
     read();
     return err('E_SCOPE', 'read and undone by the test');

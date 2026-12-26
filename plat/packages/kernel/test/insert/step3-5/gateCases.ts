@@ -32,7 +32,7 @@ export interface GateCase {
   readonly warnings: readonly { readonly code: string; readonly count: number }[];
   readonly placed: readonly P2[];
 }
-export const REGISTER = JSON.parse(readFileSync(new URL('./register/s18-gates.json', import.meta.url), 'utf8')) as { readonly cases: GateCase[]; readonly level: GateCase[]; readonly cut: (GateCase & { readonly segment: readonly [P2, P2] })[] };
+export const REGISTER = JSON.parse(readFileSync(new URL('./register/s18-gates.json', import.meta.url), 'utf8')) as { readonly cases: GateCase[]; readonly refused: GateCase[]; readonly level: GateCase[]; readonly cut: (GateCase & { readonly segment: readonly [P2, P2] })[] };
 const ROUTER_SET = (JSON.parse(readFileSync(new URL('./register/s15-routerset.json', import.meta.url), 'utf8')) as { cases: { id: string; gridCellCm: number; frame: P2[]; segments: P2[][]; refused: string }[] }).cases;
 
 /** The refusal register/s15-routerset.json records of each of its inputs. */

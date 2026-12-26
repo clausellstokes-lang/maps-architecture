@@ -1,0 +1,22 @@
+// Question 3: the gated chains put through the transaction door (tx + suiteEnv: every hard batch row, then checkStageEnd) as town rows.
+import { readFileSync } from 'node:fs'; import { C } from './gatelib.mts';
+const T=(process.env.TREE??'/home/user/wt-eh')+'/plat/packages/kernel/src/'; const AR:any=await import(T+'arena/index.ts'),IX:any=await import(T+'index/index.ts'),TX:any=await import(T+'tx/index.ts'),IC:any=await import(T+'insert/insertChain.ts'),INV:any=await import(T+'invariants/index.ts');
+const key={layer:'ground',part:0};
+const spec=(level:number,n=0)=>({key,level,ops:[],expect:INV.kernelExpect(),onFail:'reject',batch:{kind:'stage',stage:5},stage:5,rederivesFrom:5,workLimit:5_000_000});
+const env=()=>INV.suiteEnv();
+function arena(pts:any[]){const p=AR.createPlat(key,{widthCm:4_000_000,heightCm:4_000_000,aspect:1,marginShare:0});IX.attachIndex(p,{gridCellCm:512});const xs=pts.map(q=>q.x),ys=pts.map(q=>q.y),m=5000;const f=[[Math.min(...xs)-m,Math.min(...ys)-m],[Math.max(...xs)+m,Math.min(...ys)-m],[Math.max(...xs)+m,Math.max(...ys)+m],[Math.min(...xs)-m,Math.max(...ys)+m]].map(([x,y])=>({x,y}));
+ const r=TX.tx(p,{...spec(0),stage:1,rederivesFrom:1,batch:{kind:'stage',stage:1}},(o:any)=>IC.insertChain(o,f,[{role:'border',entity:'site'}],'mandatory',{closed:true}),env()); if(!r.ok)throw Error(r.code+r.detail); return p;}
+function lay(name:string,level:number,chains:{pts:any[],role:string,entity:string,closed?:boolean,knots?:any[]}[],oneBatch=false){const p=arena(chains.flatMap(c=>c.pts)); C.out.length=0; const lines:string[]=[]; const put=(o:any,c:any)=>IC.insertChain(o,c.pts,[{role:c.role,entity:c.entity}],'mandatory',{...(c.closed?{closed:true}:{}),...(c.knots?{knots:c.knots}:{}),...(c.pinned?{pinned:c.pinned}:{})});
+ if(oneBatch){const r=TX.tx(p,spec(level),(o:any)=>{for(const c of chains){const q=put(o,c);if(!q.ok)return q;}return{ok:true,value:0,warnings:[]};},env()); lines.push(r.ok?'batch COMMITTED':`batch REFUSED ${r.code} ${r.detail}`);}
+ else for(const c of chains){const k=C.out.length; const r=TX.tx(p,spec(level),(o:any)=>put(o,c),env()); const g=C.out.slice(k); if(!r.ok||g.length)lines.push(`${c.entity} ${JSON.stringify(c.pts.map((q:any)=>[q.x,q.y]))}: ${r.ok?'COMMITTED':'REFUSED '+r.code+' '+r.detail}${g.map(x=>` [gate route: wrong side ${x.wrong.length}, ends ${x.ends.filter((e:any)=>e.moved).map((e:any)=>`moved ${e.moved} cm, standing vertex ${e.near.d} cm from the asked end${e.leftVertex?' LEFT':''}, across ${e.acrossEdge} standing edges`).join('; ')}]`).join('')}`);}
+ if(oneBatch)for(const x of C.out)lines.push(`   gated ${x.entity}: wrong side ${x.wrong.length}, ends ${x.ends.filter((e:any)=>e.moved).map((e:any)=>`moved ${e.moved}${e.leftVertex?' LEFT '+e.near.d:''} across ${e.acrossEdge}`).join('; ')}`);
+ const st=INV.checkStageEnd(p); const save=INV.checkSave?INV.checkSave(p):[]; lines.push('stage end: '+JSON.stringify(INV.hardProblems(st).slice(0,3))+' save: '+JSON.stringify(INV.hardProblems(save).slice(0,3))); console.log(`## ${name}`);for(const l of lines)console.log('  '+l);}
+const R=JSON.parse(readFileSync('/home/user/maps-scratch/gateroute/rings2-5.json','utf8')); const seg=(role:string,ent:(ri:number,i:number)=>string)=>R.flatMap((r:any,ri:number)=>r.map((a:any,i:number)=>({pts:[a,r[(i+1)%r.length]],role,entity:ent(ri,i)})));
+const L=Number(process.env.LV??1);
+const two=seg('way',(r,i)=>`way:${r}${i}`); 
+lay('A. every side of the three triangles its own way (as streets that meet)',L,two);
+lay('B. A, then the way asked from v12 to v13',L,[...two,{pts:[{x:-2129,y:3199},{x:-2177,y:3151}],role:'way',entity:'way:bridge'}]);
+lay('C. each triangle one way, side by side in one batch',L,seg('way',(r)=>`way:${r}`),true);
+lay('D. each triangle one setback line, one batch',L,seg('setback',(r)=>`enceinte:${r}`),true);
+lay('E. triangles as closed chains',L,R.map((r:any,i:number)=>({pts:r,role:'way',entity:`way:${i}`,closed:true})));
+const G=JSON.parse(readFileSync('/home/user/wt-eh/plat/packages/kernel/test/insert/step3-5/register/s18-gates.json','utf8')); for(const c of G.cases){if(!c.segments)continue; lay(`F. S18 register ${c.name} (${c.shape}) as ways`,L,c.segments.map((s:any,i:number)=>({pts:s.map((q:any)=>({x:q[0],y:q[1]})),role:'way',entity:`way:${i}`})));}
