@@ -82,7 +82,7 @@ describe('S5a / S5b on the CITY fixture', () => {
     expect(s5bStatistics(g).gateShare).toBe(1);
   });
 
-  it('the S5b roads: ways after S4\'s, a T junction on a standing way, an end at the frame, rows in the arena', { timeout: 300_000 }, () => {
+  it('the S5b roads: ways after S4\'s, a T junction on a standing way, an end at the frame or in a T on a standing main road, rows in the arena', { timeout: 300_000 }, () => {
     const g = cityGrown(2);
     const s4ways = g.s4.network.ways.length;
     const roads = g.growth.stages.flatMap((s) => s.roads);
@@ -90,13 +90,13 @@ describe('S5a / S5b on the CITY fixture', () => {
     roads.forEach((r, i) => {
       expect(r.way.id).toBe(`way:${String(s4ways + i)}`);
       expect(r.way.from).toEqual({ kind: 'junction', id: r.from.junction });
-      expect(r.way.to.kind).toBe('bearing');
+      expect(r.way.to).toEqual(r.to === undefined ? { kind: 'bearing', bearingCdeg: expect.any(Number) as number } : { kind: 'junction', id: r.end });
       const jt = g.growth.junctions.find((j) => j.id === r.from.junction);
       const je = g.growth.junctions.find((j) => j.id === r.end);
       expect(jt?.kind).toBe('T');
       expect(jt?.arms).toEqual([r.from.way, r.way.id].sort());
-      expect(je?.kind).toBe('end');
-      expect(je?.arms).toEqual([r.way.id]);
+      expect(je?.kind).toBe(r.to === undefined ? 'end' : 'T');
+      expect(je?.arms).toEqual(r.to === undefined ? [r.way.id] : [r.to.way, r.way.id].sort());
       expect(verticesWith(g.plat, 'junction', r.from.junction)).toEqual([r.from.at]);
       // The road's edges carry its way row in the arena.
       expect((roleEdges(g.plat, 'way').get(r.way.id) ?? []).length).toBeGreaterThan(0);
