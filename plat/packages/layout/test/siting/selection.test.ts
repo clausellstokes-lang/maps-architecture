@@ -141,7 +141,7 @@ describe('levelSet answers as on a fresh field, whatever it was asked before', {
 
   it("with an unwalled stage's reach over water between, on a town with a river", () => {
     const band = [P(10_000, -100_000), P(16_000, -100_000), P(16_000, 100_000), P(10_000, 100_000)];
-    const { field, threshold } = s3Slice(smallSite(21, { water: { faces: [band], decks: [{ id: 'bridge:0', a: P(10_000, 0), b: P(16_000, 0) }] } }), { requestedN: 3 });
+    const { field, threshold } = s3Slice(smallSite(21, { rings: { walls: 1 }, water: { faces: [band], decks: [{ id: 'bridge:0', a: P(10_000, 0), b: P(16_000, 0) }] } }), { requestedN: 3 });
     const f = copyOf(field);
     const asked: LevelSetOptions[] = [{}, { spanReachCm: 15_000 }, { spanReachCm: 5_000 }, {}, { spanReachCm: 15_000, round: { reachCm: 15_000, first: true } }, { round: { reachCm: 15_000, first: true } }];
     const want = asked.map((o) => fresh(field, threshold.t, o));
@@ -152,9 +152,10 @@ describe('levelSet answers as on a fresh field, whatever it was asked before', {
   });
 
   it('beside the rounding the reach over water changes nothing, on a town where the two rules differ', () => {
-    // The check of round S9's town (its F2), on level ground with no land on it: 60 m of river 150 m east of the plaza, one bridge.
+    // As the check of round S9 had it (its F2), on level ground with no land on it: 60 m of river 150 m east of the plaza, one bridge; the
+    // first town of five looked at with more than five nodes of water the two rules part on.
     const water = { faces: [[P(15_000, -200_000), P(21_000, -200_000), P(21_000, 200_000), P(15_000, 200_000)]], decks: [{ id: 'bridge:0', a: P(15_000, 0), b: P(21_000, 0) }] };
-    const town = s3Slice(smallSite(4, { frameAreaHa: 900, walledHa: 30, water, tables: EVEN }), { requestedN: 3 });
+    const town = s3Slice(smallSite(1, { frameAreaHa: 900, walledHa: 30, water, tables: EVEN }), { requestedN: 3 });
     const field = solvedField(town);
     const ask = { keepClear: town.lattice.costs.reservations.map((r) => r.ring), round: { reachCm: 15_000, first: true } };
     const plain = fresh(field, town.threshold.t, ask);

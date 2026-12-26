@@ -56,10 +56,11 @@ function crossings(set: LevelSet, x0: number, x1: number): number {
 const wetIn = (L: Lattice, selected: Uint8Array): number => selected.reduce((n, s, i) => n + (s === 1 && L.water[i] === 1 ? 1 : 0), 0);
 
 describe('an unwalled stage takes the water between its own banks and no other (C-0602)', () => {
+  // Of the towns on the widest river 9 is the first with water between its banks that has under half the land about it chosen.
   for (const [width, x0, seed] of [
     [6_000, 5_000, 3],
     [10_000, 22_000, 4],
-    [20_000, 14_000, 4],
+    [20_000, 14_000, 9],
   ] as const) {
     it(`a river ${String(width / 100)} m wide, the town on both banks: one ring that crosses it once at each end, the far bank's land inside`, () => {
       const { field, lattice: L, threshold } = town(river(x0, width), seed);

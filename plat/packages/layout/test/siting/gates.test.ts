@@ -5,6 +5,7 @@ import { astar } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
 import { angularGap, bearingCdeg, flatFixture, gatesOnBoundary, gateRoutes, levelSet, plazaTree, s3Slice, type S3Slice } from '../../src/index.js';
 import { crossingAt } from '../../src/siting/rounded.js';
+import { leastCourse } from '../../src/siting/wide.js';
 import { off, priced, searched, SEEDS, sliceOf, smallSite, solvedField, twelve, unlaid, vertexIndex } from './support.js';
 
 function check(s: S3Slice): void {
@@ -317,7 +318,9 @@ describe('gate routes (§4.2 S3 (5))', () => {
   });
 
   it("F-WORK (C-0085): a route whose search reaches route.nodes' limit takes F-ROUTE's unserved rung, reported work_cut with the count", () => {
-    const s = sliceOf(1);
+    // The first of the flat towns, four looked at, with no way out that steps back onto the way in: such a one is searched twice, and the
+    // nodes of both searches count against the one limit (C-0249).
+    const s = sliceOf(4);
     const L = unlaid(s);
     const tree = plazaTree(L);
     const solved = gateRoutes(tree, s.picks, { nodeLimit: 50 });
@@ -345,6 +348,10 @@ describe('gate routes (§4.2 S3 (5))', () => {
         return labelled;
       }),
     );
+    for (const [i, p] of s.picks.entries()) {
+      const inward = new Set(s.solvedRoutes[i].nodes.slice(0, s.solvedRoutes[i].pickAt));
+      expect(leastCourse(L, [p.node], targets, () => 0)?.nodes.some((v) => inward.has(v))).toBe(false);
+    }
     expect(gateRoutes(tree, s.picks, { nodeLimit: most + 1 }).unserved).toEqual([]);
     expect(gateRoutes(tree, s.picks, { nodeLimit: most }).unserved.length).toBeGreaterThan(0);
   });

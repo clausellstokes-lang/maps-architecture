@@ -107,8 +107,9 @@ describe('withGatesAt: a slice takes its gates\' new places (C-0602)', () => {
   it('a list of another length than the gates is refused', () => {
     const s = sliceOf(1);
     const points = s.gates.map((g) => g.at);
+    expect(points).toHaveLength(6);
     for (const list of [points.slice(1), [...points, points[0]], []]) {
-      expect(withGatesAt(s, list)).toEqual({ ok: false, code: 'E_INVARIANT', detail: `withGatesAt: ${String(list.length)} points for 7 gates` });
+      expect(withGatesAt(s, list)).toEqual({ ok: false, code: 'E_INVARIANT', detail: `withGatesAt: ${String(list.length)} points for 6 gates` });
     }
   });
 

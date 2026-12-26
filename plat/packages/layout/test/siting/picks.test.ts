@@ -32,7 +32,7 @@ import { inWater, meetsWater } from '../../src/siting/lattice.js';
 import { resolveOffDecks } from '../../src/siting/routes.js';
 import { derived, EVEN, P, sliceOf, smallSite, unlaid } from './support.js';
 
-/** The pick contour of a small site: 30 ha inside one wall in a 4 km² frame, its candidates in every fourth degree about the nucleus or nearer. */
+/** The pick contour of a small site: 30 ha inside one wall in a 4 km² frame. */
 function pickContour(seed: number): LevelSet {
   const site = smallSite(seed, { rings: { walls: 1 } });
   const p = plaza(site.centre, site.stream(CONCERNS['reserve.plaza']), { rung: 'TOWN' });
@@ -212,18 +212,19 @@ describe("§4.2 S3 (7)'s deck rule excludes a straddling deck edge in both direc
   });
 
   it('a gate on a deck edge whose point is dry stands as (5) solved it: the rule re-solves a gate standing in the water only', () => {
-    // The river at x 250–290 m, its deck at y 50 m: seed 4's second route leaves the stage on the deck edge from the west
-    // bank's last node into the water, its gate (242.03 m, 65.46 m) on land, west of the shore. NO-SHIFT: such a gate
-    // was pinned by the trace before the rule, and stands (C-0397).
-    const x0 = 25_000;
+    // The river at x 80–120 m, which the town's one wall crosses (C-0800), its decks at y 0 and -320 m: seed 15's first route leaves the
+    // stage on the deck edge from the west bank's last node into the water, its gate (73.40 m, -323.88 m) on land, west of the shore.
+    // NO-SHIFT: such a gate was pinned by the trace before the rule, and stands (C-0397).
+    const x0 = 8_000;
     const band = [P(x0, -100_000), P(x0 + 4_000, -100_000), P(x0 + 4_000, 100_000), P(x0, 100_000)];
-    const water = { faces: [band], decks: [{ id: 'bridge:0', a: P(x0, 5_000), b: P(x0 + 4_000, 5_000) }] };
-    const s = s3Slice(smallSite(4, { water, tables: EVEN }), { requestedN: 3 });
+    const water = { faces: [band], decks: [0, -32_000].map((y, i) => ({ id: `bridge:${String(i)}`, a: P(x0, y), b: P(x0 + 4_000, y) })) };
+    const s = s3Slice(smallSite(15, { water, tables: EVEN, rings: { walls: 1 } }), { requestedN: 3 });
+    expect(s.report.river?.rivers).toEqual([{ widthM: 40, role: 'crossed' }]);
     const L = unlaid(s);
     const solved = gateRoutes(plazaTree(L), s.picks, { nodeLimit: s.report.routeNodesLimit }).routes;
     expect(s.solvedRoutes).toEqual(solved);
-    const g = s.gates.find((q) => q.ordinal === 1);
-    expect(g?.at).toEqual(P(24_203, 6_546));
+    const g = s.gates.find((q) => q.ordinal === 0);
+    expect(g?.at).toEqual(P(7_340, -32_388));
     if (g === undefined) return;
     expect(meetsWater(L, L.points[g.edge[0]], L.points[g.edge[1]])).toBe(true);
     expect(inWater(L, g.at)).toBe(false);
@@ -236,18 +237,19 @@ describe('picks on a river site: land only (§4.2 S3 (4); C-0201 (8), C-0204)', 
   // A 40 m river band across the small site, its deck placed so the pick contour's selection reaches over the water.
   // Before C-0204 the inside ends of the contour's crossings over the water were candidates: a pick landed in the
   // river, the plaza tree never reached it, and the town got N − 1 gates (check M0-c-01 B-1, probes P5 and P7).
-  // The second layout's stage spans the river along its deck: as (5) solves it, one route leaves the stage at the far
-  // bridgehead, the midpoint of the deck's last water node and the east bank (C-0204 (2)) — a gate in the river, which
+  // The second layout's stage spans the river along two decks: as (5) solves it, one route leaves the stage at the far
+  // bridgehead of the southern one, between the deck's last water node and the east bank (C-0204 (2)) — a gate in the river, which
   // the trace refused (`gate … is not on the committed trace`, R-28). §4.2 S3 (7)'s deck rule re-solves that route off
   // the decks straddling the boundary, T and the boundary kept as (5) solved it (C-0397): every gate stands on ground.
-  const layouts: readonly { seed: number; x0: number; deckY: number; bridgehead: boolean }[] = [
+  // Both rivers are ones the town's wall crosses (C-0800), and no road of either site is laid again (C-0603), whose searches would count.
+  const layouts: readonly { seed: number; x0: number; deckY: number; second?: number; bridgehead: boolean }[] = [
     { seed: 21, x0: 8_000, deckY: 20_000, bridgehead: false },
-    { seed: 3, x0: 20_000, deckY: 0, bridgehead: true },
+    { seed: 15, x0: 8_000, deckY: -28_000, second: 0, bridgehead: true },
   ];
-  for (const { seed, x0, deckY, bridgehead } of layouts) {
-    it(`seed ${String(seed)}, river at x ${String(x0 / 100)}–${String(x0 / 100 + 40)} m, deck at y ${String(deckY / 100)} m: no pick or gate on water, every route served, N gates`, () => {
+  for (const { seed, x0, deckY, second, bridgehead } of layouts) {
+    it(`seed ${String(seed)}, river at x ${String(x0 / 100)}–${String(x0 / 100 + 40)} m, ${second === undefined ? 'deck' : `decks at y ${String(second / 100)} m and`} at y ${String(deckY / 100)} m: no pick or gate on water, every route served, N gates`, () => {
       const band = [P(x0, -100_000), P(x0 + 4_000, -100_000), P(x0 + 4_000, 100_000), P(x0, 100_000)];
-      const water = { faces: [band], decks: [{ id: 'bridge:0', a: P(x0, deckY), b: P(x0 + 4_000, deckY) }] };
+      const water = { faces: [band], decks: [deckY, ...(second === undefined ? [] : [second])].map((y, i) => ({ id: `bridge:${String(i)}`, a: P(x0, y), b: P(x0 + 4_000, y) })) };
       // One wall about it all: a first wall of two would hold no real piece beyond the river and stop at it (Q339).
       const s = s3Slice(smallSite(seed, { water, tables: EVEN, rings: { walls: 1 } }), { requestedN: 3 });
       const L = unlaid(s);

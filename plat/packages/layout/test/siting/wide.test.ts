@@ -143,7 +143,8 @@ describe('a course at 30 degrees to an axis is straight (C-0604)', () => {
   }
 
   it('the deck rule\'s re-solve keeps the six directions: no middle node in its course', () => {
-    const s = s3Slice(smallSite(3));
+    // The first of the small sites, two looked at, whose first road has more than five of them.
+    const s = s3Slice(smallSite(2));
     const L = unlaid(s);
     const pick = s.picks[0] as GatePick;
     const off = resolveOffDecks(L, pick, new Uint8Array(L.points.length));
@@ -232,9 +233,10 @@ function sound(s: S3Slice): void {
 }
 
 describe('the lattice the roads lie on (C-0604)', () => {
-  it('a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, and where a triangle would get too small', { timeout: 120_000 }, () => {
-    const seen = { moved: 0, shared: 0, edge: 0 };
-    for (const s of [s3Slice(smallSite(1)), s3Slice(smallSite(12)), s3Slice(flatFixture(3)), s3Slice(flatFixture(4, { rings: { walls: 2, growth: 3 } }))]) {
+  it('a middle node is laid on the middle of its long step, but where another course passes it otherwise or ends at it, beside the edge, at the map\'s rim, and where a triangle would get too small', { timeout: 120_000 }, () => {
+    const seen = { moved: 0, shared: 0, edge: 0, rim: 0 };
+    // At flat CITY 5 two roads pass a middle node by other steps.
+    for (const s of [s3Slice(smallSite(1)), s3Slice(smallSite(12)), s3Slice(flatFixture(3)), s3Slice(flatFixture(4, { rings: { walls: 2, growth: 3 } })), s3Slice(flatFixture(5))]) {
       const before = unlaid(s);
       const [L, sel] = [s.lattice, s.levelSet.selected];
       const crossed = (v: number): boolean => [0, 1, 2, 3, 4, 5].some((d) => L.adjacency[6 * v + d] !== -1 && sel[L.adjacency[6 * v + d]] !== sel[v]);
@@ -247,6 +249,7 @@ describe('the lattice the roads lie on (C-0604)', () => {
           expect(before.long?.middle.subarray(6 * nodes[i - 1], 6 * nodes[i - 1] + 6)).toContain(v);
           if ((ways.get(v)?.size ?? 0) > 1) seen.shared += 1;
           else if (crossed(v) || [0, 1, 2, 3, 4, 5].some((d) => crossed(L.adjacency[6 * v + d]))) seen.edge += 1;
+          else if ([0, 1, 2, 3, 4, 5].some((d) => L.adjacency[6 * v + d] === -1)) seen.rim += 1;
           else may.set(v, [nodes[i - 1], nodes[i + 1]]);
         }
       }
@@ -271,6 +274,7 @@ describe('the lattice the roads lie on (C-0604)', () => {
     expect(seen.moved).toBeGreaterThan(500);
     expect(seen.shared).toBeGreaterThan(0);
     expect(seen.edge).toBeGreaterThan(3);
+    expect(seen.rim).toBeGreaterThan(0);
   });
 
   it('a triangle that would fold or fall under 50 square metres keeps the node, one that would not lets it move', () => {

@@ -164,7 +164,9 @@ describe('the level set (C-0017)', () => {
   it('spans a river: the water the selection reaches from its banks is selected, never counted as land, and the boundary crosses the river (C-0201 (8))', () => {
     const band = [P(10_000, -100_000), P(14_000, -100_000), P(14_000, 100_000), P(10_000, 100_000)];
     const water = { faces: [band], decks: [{ id: 'bridge:0', a: P(10_000, 0), b: P(14_000, 0) }] };
-    const s = s3Slice(smallSite(21, { water }), { requestedN: 3 });
+    // One wall about 40 ha: with fewer the town holds no real piece of land beyond the river and stops at it (C-0800).
+    const s = s3Slice(smallSite(21, { water, walledHa: 40, rings: { walls: 1 } }), { requestedN: 3 });
+    expect(s.report.river?.rivers).toEqual([{ widthM: 40, role: 'crossed' }]);
     const L = s.lattice;
     const set = s.levelSet;
     let wet = 0;

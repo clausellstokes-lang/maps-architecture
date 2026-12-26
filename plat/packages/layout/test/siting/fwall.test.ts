@@ -1,7 +1,8 @@
 // F-WALL's gate rungs by fixture (§4.2 S3 (7), §5.2; C-0085, C-0603; M0-c-01): two routes leaving the stage at one point, or at
 // most 100 m apart, re-draw the later pick from its ranked candidates (≤ 3 attempts), the first well apart from every other
 // gate before the rest in rank order, then drop it and report. The reroute's sites are tilted ones, found again when the roads
-// took their own radius (C-0603): of seeds 1 – 24 on one tilt of three, six reroute a route.
+// took their own radius (C-0603) and again when the towns drew their walls (Q293): of seeds 1 – 24 on this tilt five reroute a route and
+// have no other rung, 8, 10, 11, 15 and 16.
 import { dijkstraTree } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
 import { angularGap, bearingCdeg, fieldT, flatFixture, GATE_REDRAWS, gateRoutes, pickCandidates, plazaTree, s3Slice, type GatePick, type GateRoute, type S3Slice, type Site } from '../../src/index.js';
@@ -175,10 +176,10 @@ describe("F-WALL's gate rungs (C-0085)", () => {
   });
 
   it('a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6))', () => {
-    // A tilted site (20 % east, 5 % north) bends one route of seed 7 back into the stage beyond its gate.
-    const s = s3Slice(onPlane(7));
+    // A tilted site (20 % east, 5 % north) bends one route of seed 8 back into the stage beyond its gate.
+    const s = s3Slice(onPlane(8));
     const re = s.report.gateRungs.filter((r) => r.rung === 'reroute');
-    expect(re.map((r) => r.ordinal)).toEqual([3]);
+    expect(re.map((r) => r.ordinal)).toEqual([5]);
     for (const r of re) {
       expect(r.to).not.toBe(-1);
       expect(r.attempt).toBeGreaterThanOrEqual(1);
@@ -208,7 +209,7 @@ describe("F-WALL's gate rungs (C-0085)", () => {
   it('a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to its own end (N-c1c-3)', { timeout: 60_000 }, () => {
     // C-0201 (6), C-0603, C-0604: the reroute is heap A* over twelve steps from the node just outside the gate to the rim node the
     // route had, every selected node impassable; with an admissible heuristic its cost is that of a Dijkstra on that blocked graph.
-    for (const seed of [7, 10, 19]) {
+    for (const seed of [8, 10, 11]) {
       const s = s3Slice(onPlane(seed));
       const L = unlaid(s);
       const sel = s.levelSet.selected;

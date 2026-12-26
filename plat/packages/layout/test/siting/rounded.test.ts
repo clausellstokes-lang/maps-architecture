@@ -540,7 +540,7 @@ describe('a bank the rounding takes itself: the water between two banks of the r
     const [c, s] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
     return [(p.x * c + p.y * s) / M, (p.y * c - p.x * s) / M];
   };
-  const leftOut = (L: Lattice, r: Rounded): number[] => {
+  const leftOut = (L: Lattice, r: Pick<Rounded, 'selected'>): number[] => {
     const between = spannedWater(fieldOn(L), r.selected, REACH);
     return [...between.keys()].filter((i) => between[i] === 1 && r.selected[i] === 0);
   };
@@ -599,27 +599,43 @@ describe('a bank the rounding takes itself: the water between two banks of the r
     }
   });
 
-  it('relief-60 at CITY, seed 95: S3 commits, and no two sides of the edge fold onto one another', { timeout: 300_000 }, () => {
-    const { bugs, slice } = derived(RELIEF_60, 95);
-    expect(bugs).toEqual([]);
-    const ring = slice?.levelSet.outline ?? [];
-    const s = [0];
-    ring.forEach((p, i) => s.push(s[i] + Math.hypot(ring[(i + 1) % ring.length].x - p.x, ring[(i + 1) % ring.length].y - p.y)));
-    const length = s[ring.length];
-    // Read every 10 m along the edge.
-    const points: XY[] = [];
-    for (let t = 0, k = 0; t < length; t += 1_000) {
-      while (s[k + 1] < t) k += 1;
-      const f = (t - s[k]) / (s[k + 1] - s[k]);
-      const [a, b] = [ring[k], ring[(k + 1) % ring.length]];
-      points.push({ x: a.x + f * (b.x - a.x), y: a.y + f * (b.y - a.y) });
-    }
-    expect(points.length).toBeGreaterThan(300);
-    for (let i = 0; i < points.length; i += 1) {
-      for (let j = i + 3; j < points.length; j += 1) {
-        const way = Math.min((j - i) * 1_000, length - (j - i) * 1_000);
-        if (way >= 3_000) expect(Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y)).toBeGreaterThan(way / 2 - 1_000);
+  // Two CITY towns where the rounding takes a bank itself: of 188 looked at four do. At seed 188 the bar holds for every length of way; at
+  // the other three (23, 38, 169) two far sides of the town's own shape stand 480 to 1 390 m apart with a little over twice as much way
+  // between them, which is no fold. At seed 23 the edge comes back to within 16 m of itself after 50 m of way without the rule, and there
+  // the same bar is read for ways of up to 400 m.
+  for (const [seed, upTo] of [[188, Infinity], [23, 40_000]] as const) {
+    it(`relief-60 at CITY, seed ${String(seed)}: S3 commits, and no two sides of the edge fold onto one another`, { timeout: 300_000 }, () => {
+      const { bugs, slice } = derived(RELIEF_60, seed);
+      expect(bugs).toEqual([]);
+      if (slice === undefined) throw new Error('no slice');
+      const { levelSet: set, plaza: square, threshold } = slice;
+      // The premise: the wall crosses the river, and a value there is not the one the banks of the threshold's land give.
+      expect(slice.bank).toBeNull();
+      const field = solvedField(slice);
+      const L = field.lattice;
+      const first = firstValues(L, levelSet(field, threshold.t, { keepClear: [square.ring] }).selected);
+      const share = set.rounded?.share ?? new Float64Array(0);
+      expect([...share.keys()].filter((i) => L.interior[i] === 1 && L.water[i] === 1 && share[i] !== 1 && share[i] !== first[i]).length).toBeGreaterThan(0);
+      expect(leftOut(L, set)).toEqual([]);
+      const ring = set.outline;
+      const s = [0];
+      ring.forEach((p, i) => s.push(s[i] + Math.hypot(ring[(i + 1) % ring.length].x - p.x, ring[(i + 1) % ring.length].y - p.y)));
+      const length = s[ring.length];
+      // Read every 10 m along the edge.
+      const points: XY[] = [];
+      for (let t = 0, k = 0; t < length; t += 1_000) {
+        while (s[k + 1] < t) k += 1;
+        const f = (t - s[k]) / (s[k + 1] - s[k]);
+        const [a, b] = [ring[k], ring[(k + 1) % ring.length]];
+        points.push({ x: a.x + f * (b.x - a.x), y: a.y + f * (b.y - a.y) });
       }
-    }
-  });
+      expect(points.length).toBeGreaterThan(seed === 23 ? 250 : 300);
+      for (let i = 0; i < points.length; i += 1) {
+        for (let j = i + 3; j < points.length; j += 1) {
+          const way = Math.min((j - i) * 1_000, length - (j - i) * 1_000);
+          if (way >= 3_000 && way <= upTo) expect(Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y)).toBeGreaterThan(way / 2 - 1_000);
+        }
+      }
+    });
+  }
 });
